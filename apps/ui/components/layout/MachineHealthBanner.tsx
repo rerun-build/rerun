@@ -35,6 +35,8 @@ function MachineLoadAlert({ kind, resources }: { kind: Exclude<MachineAlertKind,
     const sellsMachines = !!workspace && isStoragePackOffered(workspace)
     const canUpgrade = sellsMachines && role === 'admin'
     const canAskAdmin = sellsMachines && role !== 'admin'
+    // Busy processors slow the coworkers down without stopping them: a warning, as on the mobile app.
+    const warning = kind === 'cpu'
 
     const top = kind === 'memory' ? resources?.top[0] : undefined
     const topName = top ? agents.find(agent => agent.id === top.agentId)?.name : undefined
@@ -42,7 +44,7 @@ function MachineLoadAlert({ kind, resources }: { kind: Exclude<MachineAlertKind,
 
     return (
         <div className="shrink-0 px-2 pt-2 md:px-0 md:pt-0 md:pb-2">
-            <Alert variant="danger" stripes className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-3">
+            <Alert variant={warning ? 'warning' : 'danger'} stripes={!warning} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-3">
                 <ServerIcon className="size-4 shrink-0" />
                 <div className="min-w-0 flex-1 basis-56">
                     <AlertTitle>{t(`${kind}.title`)}</AlertTitle>
