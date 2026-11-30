@@ -30,7 +30,11 @@ function MachineLoadAlert({ kind, resources }: { kind: Exclude<MachineAlertKind,
     const { workspace, role } = useSession()
     const openBilling = useBillingStore(s => s.openBilling)
     const agents = useBoardStore(s => s.agents)
-    const canUpgrade = role === 'admin' && !!workspace && isStoragePackOffered(workspace)
+    // A plan that sells no machine (a trial, the restricted lifetime plan, an organization, a
+    // self-hosted server) has nothing to offer the admin, nor anything a member could ask them for.
+    const sellsMachines = !!workspace && isStoragePackOffered(workspace)
+    const canUpgrade = sellsMachines && role === 'admin'
+    const canAskAdmin = sellsMachines && role !== 'admin'
 
     const top = kind === 'memory' ? resources?.top[0] : undefined
     const topName = top ? agents.find(agent => agent.id === top.agentId)?.name : undefined
@@ -45,7 +49,7 @@ function MachineLoadAlert({ kind, resources }: { kind: Exclude<MachineAlertKind,
                     <AlertDescription>
                         {kind === 'memory' ? t('memory.description', { limit: limitGb }) : t(`${kind}.description`)}
                         {top && topName ? <span className="block">{t('memory.top', { name: topName, size: formatNumber(top.memoryMb / 1024, locale, { maximumFractionDigits: 1 }) })}</span> : null}
-                        {!canUpgrade ? <span className="block">{t('noUpgrade')}</span> : null}
+                        {canAskAdmin ? <span className="block">{t('noUpgrade')}</span> : null}
                     </AlertDescription>
                 </div>
                 {canUpgrade && (
