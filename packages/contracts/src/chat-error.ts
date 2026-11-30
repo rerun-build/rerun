@@ -119,8 +119,10 @@ export const CONTEXT_WINDOW = /context.?window|too many tokens|prompt is too lon
 
 // The machine of the workspace, not the model: its memory or its disk ran out (the engine's own
 // sentences, SQLite, the kernel), or it was too busy to answer the hub in time (undici's timeouts).
+// A bare ENOSPC is not the disk (the inotify watches, a full /tmp): the engine says the disk is full
+// in its own sentence once it has measured it.
 export const MACHINE_MEMORY = /memory of the machine (is full|filled up)|cannot allocate memory|\benomem\b/i
-export const MACHINE_DISK = /disk of the machine is full|sqlite_full|database or disk is full|no space left on device|\benospc\b|\bdisk_full\b/i
+export const MACHINE_DISK = /disk of the machine is full|sqlite_full|database or disk is full|\bdisk_full\b/i
 export const MACHINE_BUSY = /body timeout|und_err_body_timeout|headers timeout|und_err_headers_timeout/i
 
 // The API quotes the field names ("Invalid `signature` in `thinking` block"), a copy pasted out of a

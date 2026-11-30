@@ -44,6 +44,7 @@ describe('machine errors', () => {
         expect(classifyChatError('spawn ENOMEM')).toBe('machine_memory')
         expect(classifyChatError('The disk of the machine is full: nothing more can be saved until space is freed.')).toBe('machine_disk')
         expect(classifyChatError('SQLITE_FULL: database or disk is full')).toBe('machine_disk')
+        expect(classifyChatError("ENOSPC: System limit for number of file watchers reached, watch '/home/rerun/app'")).toBe('generic')
         expect(classifyChatError('TypeError: fetch failed (UND_ERR_BODY_TIMEOUT: Body Timeout Error)')).toBe('machine_busy')
         expect(classifyChatError('The provider is overloaded')).toBe('overloaded')
     })

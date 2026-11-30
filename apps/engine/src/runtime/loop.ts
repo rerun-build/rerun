@@ -54,7 +54,7 @@ import { refreshBrand } from '../brand/brand.js'
 import { starterOf } from './run-starter.js'
 import { offersTeamRequests, runsReadOnly, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from './context.js'
 import { partialResultsNote } from './partial-results.js'
-import { checkDiskNow, memoryNoteForTurn, workOomKills } from './resources/monitor.js'
+import { diskIsShortNow, memoryNoteForTurn, workOomKills } from './resources/monitor.js'
 import { DISK_FULL_MESSAGE, isDiskFullError } from './resources/disk.js'
 import { stoppedTurn } from './stopped-turn.js'
 import { streamedTurn } from './streamed-turn.js'
@@ -450,10 +450,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             const outOfCredits = settlement.errorCode === RUN_ERROR_CODES.usageLimit ? (openAiCreditsError(provider, settlement.error) ?? chatGptWorkspaceError(provider, settlement.error)) : null
             if (outOfCredits) settlement = { ...settlement, error: outOfCredits }
             // A run whose writes failed for want of space says so instead of SQLITE_FULL.
-            if (isDiskFullError(settlement.error)) {
-                checkDiskNow()
-                settlement = { ...settlement, error: new Error(DISK_FULL_MESSAGE) }
-            }
+            if (isDiskFullError(settlement.error) && diskIsShortNow()) settlement = { ...settlement, error: new Error(DISK_FULL_MESSAGE) }
             const errorCode = settlement.errorCode ?? null
             const errorMessage = errorMessageOf(settlement.error)
             forgetCodexThread(agent.id, sessionId)

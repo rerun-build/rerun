@@ -16,7 +16,8 @@ const MIB = 1024 ** 2
 // back when the disk fills, which leaves the engine room to write its databases and say so.
 export const RESERVE_BYTES = 512 * MIB
 
-// What a full disk throws: SQLite, Node, and the commands a coworker runs.
+// What a full disk throws: SQLite, Node, and the commands a coworker runs. Other things say ENOSPC too
+// (the inotify watches, a full /tmp): whoever tells someone the disk is full asks `diskIsShortNow` first.
 const DISK_FULL = /SQLITE_FULL|database or disk is full|ENOSPC|No space left on device/i
 
 export function isDiskFullError(err: unknown): boolean {

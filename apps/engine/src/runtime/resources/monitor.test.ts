@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { WorkCgroup } from './cgroups.js'
-import { CPU_PRESSURE, MEMORY_SHARE, memoryNoteForTurn, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, topConsumers } from './monitor.js'
+import { CPU_PRESSURE, diskIsShortNow, MEMORY_SHARE, memoryNoteForTurn, memoryStatBytes, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, startResourceMonitor, topConsumers, workPids } from './monitor.js'
 
 const MIB = 1024 ** 2
 const GIB = 1024 ** 3
-const WORK: WorkCgroup = { service: '/cg/rerun.service', engine: '/cg/rerun.service/engine', work: '/cg/rerun.service/work', memoryMax: 6.75 * GIB }
+const WORK: WorkCgroup = { service: '/cg/rerun.service', engine: '/cg/rerun.service/engine', work: '/cg/rerun.service/work', interactive: '/cg/rerun.service/work/interactive', background: '/cg/rerun.service/work/background', memoryMax: 6.75 * GIB }
 
 const MEMINFO = 'MemTotal:        8117264 kB\nMemFree:          200000 kB\nMemAvailable:    1468000 kB\n'
 const env = (vars: Record<string, string>) => Object.entries(vars).map(([key, value]) => `${key}=${value}`).join('\0')
@@ -107,5 +107,21 @@ describe('memoryNoteForTurn', () => {
         expect(memoryNoteForTurn('codex', 3, WORK, events(3))).toBeNull()
         expect(memoryNoteForTurn('openrouter', 0, WORK, events(3))).toBeNull()
         expect(memoryNoteForTurn('codex', null, null, events(3))).toBeNull()
+    })
+})
+
+describe('diskIsShortNow', () => {
+    it('believes the error without a monitor, then answers from a sample taken at once', () => {
+        expect(diskIsShortNow()).toBe(true)
+
+        const disk = { freeBytes: 10 * GIB, totalBytes: 19 * GIB }
+        const stop = startResourceMonitor({ read: path => (path === '/proc/meminfo' ? MEMINFO : null), pids: () => [], statfs: () => disk }, null)
+        try {
+            expect(diskIsShortNow()).toBe(false)
+            disk.freeBytes = 300 * MIB
+            expect(diskIsShortNow()).toBe(true)
+        } finally {
+            stop()
+        }
     })
 })

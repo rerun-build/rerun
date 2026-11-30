@@ -169,10 +169,13 @@ export function workOomKills(cgroup: WorkCgroup | null = activeWorkCgroup(), sou
 
 let sampleNow: () => void = () => {}
 
-// A write that failed for want of space: the next sample is taken at once, so the reserve and the
-// caches go now rather than within 5 s.
-export function checkDiskNow(): void {
+// Something said the disk is full. ENOSPC is also what the kernel answers when the inotify watches run
+// out, and a full /tmp is memory, not the disk: a sample is taken at once (the reserve and the caches
+// go now rather than within 5 s) and tells whether the disk is really short. Without a monitor (macOS
+// in dev) the error is believed.
+export function diskIsShortNow(): boolean {
     sampleNow()
+    return latest === null || latest.disk.state !== 'ok'
 }
 
 // A developer's checkout keeps its own caches: only a box or an image looks after its disk.
