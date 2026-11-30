@@ -59,9 +59,10 @@ export function releaseReserve(path: string): boolean {
 // The caches a coworker's installs leave in the home of the service user: they come back on the next
 // install. Never anything under the data-dir, where the coworkers' own files are. A tight disk only
 // loses downloads nothing runs from. `~/.npm/_npx` and `~/.cache/uv` hold the code of what `npx` and
-// `uvx` started (an MCP server): they go only once the disk is full.
+// `uvx` started (an MCP server): they go only once the disk is full. Of `~/.cache/huggingface` only
+// what was downloaded goes: `token` beside it is the coworker's sign-in.
 export const TIGHT_CACHES = ['.cache/pip', '.npm/_cacache', '.cache/yarn'] as const
-export const FULL_CACHES = ['.npm', '.cache/uv', '.cache/huggingface'] as const
+export const FULL_CACHES = ['.npm', '.cache/uv', '.cache/huggingface/hub', '.cache/huggingface/datasets', '.cache/huggingface/xet'] as const
 
 export type CleanRunner = {
     remove: (path: string) => Promise<void>

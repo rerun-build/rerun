@@ -295,7 +295,8 @@ On a box or an image (never a checkout), the engine also looks after the disk. I
 with `fallocate` once 2.75 GiB are free. Under 2 GiB free (`tight`) it empties the caches the
 coworkers' installs leave in the service user's home (`~/.cache/pip`, `~/.npm/_cacache`,
 `~/.cache/yarn`) and apt's `.deb` files, at most once an hour; under 500 MiB (`full`) it gives the
-reserve back and empties the rest of `~/.npm`, `~/.cache/uv` and `~/.cache/huggingface` too: what
+reserve back and empties the rest of `~/.npm`, `~/.cache/uv` and what Hugging Face downloaded
+(`hub`, `datasets` and `xet` of `~/.cache/huggingface`, never the `token` beside them) too: what
 `npx` and `uvx` run from goes only then. It never touches the data-dir. What it freed shows in
 `resources.disk.cleanedMb`. A write that fails for want of space (`SQLITE_FULL`, `ENOSPC`) while the
 disk is `tight` or `full` answers 507 with `code: "disk_full"` instead of a 500, a run that fails on
