@@ -23,7 +23,8 @@
         "template": "Vorlage",
         "create": "Erstellen",
         "search": "Suchen",
-        "unplaced": "{count} nicht platziert"
+        "unplaced": "{count} nicht platziert",
+        "note": "Notiz"
     },
     "isoBoard": {
         "boxCta": "Vorlagen für {name} entdecken",
@@ -135,5 +136,14 @@
         "shareLinkGone": "Dieser Freigabelink ist nicht mehr verfügbar",
         "prepareBoxFailed": "Deine Box konnte nicht vorbereitet werden",
         "startCoworkerFailed": "Dein Coworker konnte nicht gestartet werden"
+    },
+    "notes": {
+        "label": "Haftnotiz",
+        "placeholder": "Notiz schreiben…",
+        "drag": "Zum Verschieben ziehen",
+        "delete": "Notiz löschen",
+        "addFailed": "Diese Notiz konnte nicht hinzugefügt werden",
+        "saveFailed": "Diese Notiz konnte nicht gespeichert werden",
+        "deleteFailed": "Diese Notiz konnte nicht gelöscht werden"
     }
 }

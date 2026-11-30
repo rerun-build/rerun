@@ -23,7 +23,8 @@
         "template": "範本",
         "create": "建立",
         "search": "搜尋",
-        "unplaced": "{count} 位未放置"
+        "unplaced": "{count} 位未放置",
+        "note": "便利貼"
     },
     "isoBoard": {
         "boxCta": "探索 {name} 範本",
@@ -135,5 +136,14 @@
         "shareLinkGone": "這個分享連結已無法使用",
         "prepareBoxFailed": "無法準備您的 Box",
         "startCoworkerFailed": "無法啟動您的同事"
+    },
+    "notes": {
+        "label": "便利貼",
+        "placeholder": "寫一張便利貼…",
+        "drag": "拖曳以移動",
+        "delete": "刪除便利貼",
+        "addFailed": "無法新增此便利貼",
+        "saveFailed": "無法儲存此便利貼",
+        "deleteFailed": "無法刪除此便利貼"
     }
 }

@@ -23,7 +23,8 @@
         "template": "Template",
         "create": "Créer",
         "search": "Rechercher",
-        "unplaced": "{count} à placer"
+        "unplaced": "{count} à placer",
+        "note": "Note"
     },
     "isoBoard": {
         "boxCta": "Explorer les templates {name}",
@@ -135,5 +136,14 @@
         "shareLinkGone": "Ce lien de partage n'est plus disponible",
         "prepareBoxFailed": "Impossible de préparer votre Box",
         "startCoworkerFailed": "Impossible de démarrer votre coworker"
+    },
+    "notes": {
+        "label": "Note autocollante",
+        "placeholder": "Écrivez une note…",
+        "drag": "Faites glisser pour déplacer",
+        "delete": "Supprimer la note",
+        "addFailed": "Impossible d'ajouter cette note",
+        "saveFailed": "Impossible d'enregistrer cette note",
+        "deleteFailed": "Impossible de supprimer cette note"
     }
 }
