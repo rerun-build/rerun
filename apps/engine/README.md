@@ -290,7 +290,9 @@ in use is `memory.current` of `work/` less the page cache of the files its proce
 (`file` minus `shmem` of `memory.stat`), which the kernel gives back when they need it. A shell
 command the kernel kills for memory tells the coworker so, a turn on a subscription CLI during which
 the kernel killed a command ends on a note saying why, and no new browser opens while the memory is
-full.
+full. A run whose wait for a model times out while the last sample shows the processors or the memory
+`tight` or `full` says the machine was too busy; on a machine at rest the timeout stays the
+provider's.
 
 On a box or an image (never a checkout), the engine also looks after the disk. It keeps a 512 MiB
 `reserve` file beside the code (`/opt/rerun/reserve`, outside the data-dir, so never archived), taken

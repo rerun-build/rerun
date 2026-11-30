@@ -188,6 +188,15 @@ export function memoryIsFull(): boolean {
     return latest?.memory.state === 'full'
 }
 
+export const MACHINE_BUSY_MESSAGE = 'The machine was too busy to finish this request in time: too much runs on it at once.'
+
+// A machine short of processor or memory makes the engine itself late, and its wait for a model then
+// times out like a provider that never answered. Only a sample that shows the load tells the two
+// apart: without one (macOS in dev) the timeout stays the provider's.
+export function machineIsBusy(sample: MachineResources | null = latest): boolean {
+    return sample !== null && (sample.cpu.state !== 'ok' || sample.memory.state !== 'ok')
+}
+
 // How many commands the kernel killed for memory in work/ so far: read fresh, a command compares it
 // before and after it ran.
 export function workOomKills(cgroup: WorkCgroup | null = activeWorkCgroup(), source: ProcSource = procSource): number | null {

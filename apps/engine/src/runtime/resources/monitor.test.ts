@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WorkCgroup } from './cgroups.js'
-import { CPU_PRESSURE, diskIsShortNow, MEMORY_SHARE, memoryNoteForTurn, memoryStatBytes, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, startResourceMonitor, topConsumers, workPids } from './monitor.js'
+import { CPU_PRESSURE, diskIsShortNow, machineIsBusy, MEMORY_SHARE, memoryNoteForTurn, memoryStatBytes, meminfoKb, nextDiskState, nextState, oomKills, pressureAvg10, type ProcSource, sampleResources, startResourceMonitor, topConsumers, workPids } from './monitor.js'
 
 const MIB = 1024 ** 2
 const GIB = 1024 ** 3
@@ -147,5 +147,20 @@ describe('diskIsShortNow', () => {
         } finally {
             stop()
         }
+    })
+})
+
+describe('machineIsBusy', () => {
+    const monitor = (cpu: string) => startResourceMonitor({ read: path => (path === '/proc/meminfo' ? MEMINFO : path === '/proc/pressure/cpu' ? cpu : null), pids: () => [], statfs: () => null }, null)
+
+    it('is never said without a sample', () => {
+        expect(machineIsBusy(null)).toBe(false)
+    })
+
+    it('follows the last sample: busy while the processors are short, not once the load is gone', () => {
+        monitor('some avg10=93.20 avg60=80.00 avg300=40.00 total=1')()
+        expect(machineIsBusy()).toBe(true)
+        monitor('some avg10=4.00 avg60=30.00 avg300=40.00 total=2')()
+        expect(machineIsBusy()).toBe(false)
     })
 })
