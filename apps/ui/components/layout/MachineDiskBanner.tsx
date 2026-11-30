@@ -48,7 +48,9 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
 
     // Once nearly full, a warning put away earlier comes back the next time the disk crosses 80 %.
     useEffect(() => {
-        if (full) localStorage.removeItem(key)
+        if (!full) return
+        localStorage.removeItem(key)
+        setDismissedNow(null)
     }, [full, key])
 
     if (!full && (dismissedNow ?? readDismissed(key))) return null
@@ -63,6 +65,8 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
         total: formatNumber(alert.diskGib, locale),
         percent: formatNumber(Math.min(alert.usedGib / alert.diskGib, 1), locale, { style: 'percent', maximumFractionDigits: 0 }),
     }
+    // Shown to one decimal: under 0.1 GB the line would read "0 GB".
+    const cleanedGb = Math.round(((cleanedMb ?? 0) / 1024) * 10) / 10
     const price = formatNumber(PLAN_PRICES_CENTS.monthly.storage_pack / 100, locale, { style: 'currency', currency: PLAN_CURRENCY, maximumFractionDigits: 0 })
 
     return (
@@ -73,7 +77,7 @@ export function MachineDiskAlertView({ alert, cleanedMb }: { alert: MachineDiskA
                     <AlertTitle>{full ? t('full.title', usage) : t('warn.title', usage)}</AlertTitle>
                     <AlertDescription>
                         {alert.canAddStorage ? t(full ? 'full.canAdd' : 'warn.canAdd', usage) : t(full ? 'full.cannotAdd' : 'warn.cannotAdd', usage)}
-                        {cleanedMb ? <span className="block">{t('cleaned', { size: formatNumber(cleanedMb / 1024, locale, { maximumFractionDigits: 1 }) })}</span> : null}
+                        {cleanedGb > 0 ? <span className="block">{t('cleaned', { size: formatNumber(cleanedGb, locale, { maximumFractionDigits: 1 }) })}</span> : null}
                     </AlertDescription>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
