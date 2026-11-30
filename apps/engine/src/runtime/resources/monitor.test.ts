@@ -123,7 +123,7 @@ describe('memoryNoteForTurn', () => {
     const events = (kills: number) => source({ [`${WORK.work}/memory.events`]: `oom_kill ${kills}\n` })
 
     it('tells a CLI turn that the system stopped a command for memory while it ran', () => {
-        expect(memoryNoteForTurn('codex', 2, WORK, events(3))).toBe('The memory of the machine filled up during this turn and the system stopped a command (limit 6.8 GB). A command that printed "Killed" was stopped for that reason: free some memory or split the work before running it again.')
+        expect(memoryNoteForTurn('codex', 2, WORK, events(3))).toBe('The memory of the machine filled up during this turn and the system stopped a command on it (limit 6.8 GB). If a command of this turn printed "Killed", it was stopped for that reason: free some memory or split the work before running it again.')
         expect(memoryNoteForTurn('claude', 0, WORK, events(2))).toContain('stopped 2 commands')
     })
 

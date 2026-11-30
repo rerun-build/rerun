@@ -247,5 +247,5 @@ export function memoryNoteForTurn(provider: string, oomKillsAtStart: number | nu
     if (killed <= 0) return null
     const limit = cgroup ? ` (limit ${(cgroup.memoryMax / 1024 ** 3).toFixed(1)} GB)` : ''
     const what = killed === 1 ? 'a command' : `${killed} commands`
-    return `The memory of the machine filled up during this turn and the system stopped ${what}${limit}. A command that printed "Killed" was stopped for that reason: free some memory or split the work before running it again.`
+    return `The memory of the machine filled up during this turn and the system stopped ${what} on it${limit}. If a command of this turn printed "Killed", it was stopped for that reason: free some memory or split the work before running it again.`
 }
