@@ -259,19 +259,22 @@ other is paired from Servers, in the workspace menu (see https://docs.rerun.buil
 
 Under systemd (the release layout, `rerun install-layout`), the unit carries `Delegate=cpu memory
 pids` and the engine splits its cgroup in two at boot: `engine/` holds the engine alone
-(`memory.low` 1 GiB, `cpu.weight` 1000), `work/` everything its coworkers start: CLIs, shell
-commands, browsers, MCP servers. A sweep every second moves each new process from `engine/` to
+(`cpu.weight` 1000), `work/` everything its coworkers start: CLIs, shell commands, browsers, MCP
+servers. A sweep every second moves each new process from `engine/` to
 `work/`, and its children follow. `work/` gets `memory.max` = the machine's RAM minus 1.25 GiB,
 `memory.swap.max` 512 MiB, `pids.max` 16384 and `cpu.weight` 100: when the machine saturates, the
 engine keeps 90% of a CPU and answers `/health`, and a command that fills the memory is killed
 alone at the ceiling. There is no `memory.high`: past it the kernel throttles a process without
-ever killing it.
+ever killing it. Nor a `memory.low` on `engine/`: the kernel caps it by the `memory.low` of the
+service and of `system.slice`, which have none, so the ceiling of `work/` is what keeps the engine
+its memory.
 
 `work/` has two halves. `interactive/` (`cpu.weight` 100) holds what a run started by a person in
-the chat runs, `background/` (`cpu.weight` 20) the rest: routines, check-ins, triggers, a coworker
-called by another, scripts, MCP servers and the engine's own installs. The engine writes
-`RERUN_RUN_CLASS=interactive` in the environment of what it starts for a person's run, and the sweep
-reads it; a process without it goes to `background/`, where it also gets an `oom_score_adj` of 200.
+the chat runs and what someone watches (the virtual display the browsers draw on, the desktop and
+its VNC server, the browser of a takeover), `background/` (`cpu.weight` 20) the rest: routines,
+check-ins, triggers, a coworker called by another, scripts, MCP servers and the engine's own
+installs. The engine writes `RERUN_RUN_CLASS=interactive` in the environment of what it starts for a
+person's run or for someone watching, and the sweep reads it; a process without it goes to `background/`, where it also gets an `oom_score_adj` of 200.
 When the machine saturates, a person who writes keeps the hand and the routines slow down without
 stopping; at the memory ceiling the kernel kills Chromium's tabs first (300 and more), then the
 commands of the routines, then those of a person's run. No run waits nor is refused.
@@ -280,7 +283,9 @@ Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the e
 `coworker processes share the engine cgroup` once and runs as before.
 
 Every 5 s the engine samples what the machine has left (memory, processor pressure, the free space
-of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`). A shell
+of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`). The memory
+in use is `memory.current` of `work/` less the page cache of the files its processes read and wrote
+(`file` minus `shmem` of `memory.stat`), which the kernel gives back when they need it. A shell
 command the kernel kills for memory tells the coworker so, a turn on a subscription CLI during which
 the kernel killed a command ends on a note saying why, and no new browser opens while the memory is
 full.
@@ -288,12 +293,14 @@ full.
 On a box or an image (never a checkout), the engine also looks after the disk. It keeps a 512 MiB
 `reserve` file beside the code (`/opt/rerun/reserve`, outside the data-dir, so never archived), taken
 with `fallocate` once 2.75 GiB are free. Under 2 GiB free (`tight`) it empties the caches the
-coworkers' installs leave in the service user's home (`~/.cache/pip`, `~/.npm`, `~/.cache/uv`,
+coworkers' installs leave in the service user's home (`~/.cache/pip`, `~/.npm/_cacache`,
 `~/.cache/yarn`) and apt's `.deb` files, at most once an hour; under 500 MiB (`full`) it gives the
-reserve back and empties `~/.cache/huggingface` too. It never touches the data-dir. What it freed
-shows in `resources.disk.cleanedMb`. A write that fails for want of space (`SQLITE_FULL`, `ENOSPC`)
-answers 507 with `code: "disk_full"` instead of a 500, a run that fails on it says the disk is full,
-and a shell command that hits it tells the coworker.
+reserve back and empties the rest of `~/.npm`, `~/.cache/uv` and `~/.cache/huggingface` too: what
+`npx` and `uvx` run from goes only then. It never touches the data-dir. What it freed shows in
+`resources.disk.cleanedMb`. A write that fails for want of space (`SQLITE_FULL`, `ENOSPC`) while the
+disk is `tight` or `full` answers 507 with `code: "disk_full"` instead of a 500, a run that fails on
+it says the disk is full, and a shell command that hits it tells the coworker. An `ENOSPC` on a disk
+with room (the inotify watches, a full `/tmp`) is left as it was said.
 
 ### Securing a public deployment
 

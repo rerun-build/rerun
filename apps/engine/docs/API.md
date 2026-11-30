@@ -83,14 +83,15 @@ version the folder is at against the one this build takes it to.
 - `resources` is the last sample of the machine, taken every 5 s (absent until the first one, or on a
   machine whose `/proc` the engine cannot read). Each of `memory`, `cpu` and `disk` is `ok`, `tight`
   or `full`. Memory counts what the coworkers' processes hold against `limitMb`: the memory ceiling
-  of their cgroup when `isolated` (the machine's RAM minus 1.25 GiB), the whole machine otherwise;
+  of their cgroup when `isolated` (the machine's RAM minus 1.25 GiB), the whole machine otherwise.
+  The page cache of the files they read and wrote is left out of `usedMb`, the kernel gives it back;
   `tight` from 85%, `full` from 95%, back 5 points under. CPU reads the processor pressure (`some
   avg10` of `/proc/pressure/cpu`): `tight` from 60, `full` from 90, back 15 under. Disk reads the free
   space of the data-dir: `tight` under 2 GiB, `full` under 500 MiB; `cleanedMb`, once present, is what
-the engine freed of the regenerable caches since it started. `oomKills` counts the commands the
+  the engine freed of the regenerable caches since it started. `oomKills` counts the commands the
   kernel killed for memory in the coworkers' cgroup. `top` lists the coworkers whose processes hold
   the most memory, from the `RERUN_AGENT_ID` the engine puts in their environment.
-- A route whose write fails for want of space answers `507` with `{ "error": "...", "code": "disk_full" }`.
+- A route whose write fails for want of space, on a disk that is `tight` or `full`, answers `507` with `{ "error": "...", "code": "disk_full" }`.
 - `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight, `claimedSessions`
   the conversations holding a run (the two should move together, apart from the script of a routine,
   which is a run in flight with no conversation), `desktopViewers` the open screen connections.
