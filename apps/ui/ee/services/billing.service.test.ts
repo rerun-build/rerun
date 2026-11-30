@@ -45,6 +45,7 @@ const m = vi.hoisted(() => ({
     getServerSession: vi.fn(),
     getAppOrigin: vi.fn(),
     affiliateReferralMetadata: vi.fn(),
+    attributionMetadata: vi.fn(),
     reconcileAgentActivation: vi.fn(),
     wakePlanLimitedAgents: vi.fn(),
     requestAgentActivationSync: vi.fn(),
@@ -71,6 +72,7 @@ vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: m.requireWorks
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: m.getServerSession, getSessionWorkspace: m.getServerSession }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: m.getAppOrigin }))
 vi.mock('@/ee/lib/billing/affiliate', () => ({ affiliateReferralMetadata: m.affiliateReferralMetadata }))
+vi.mock('@/ee/lib/billing/attribution', () => ({ attributionMetadata: m.attributionMetadata }))
 vi.mock('@/app/api/_services/agent-activation.service', () => ({ reconcileAgentActivation: m.reconcileAgentActivation, wakePlanLimitedAgents: m.wakePlanLimitedAgents }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: m.requestAgentActivationSync }))
 vi.mock('@/ee/lib/lifecycle/trial-receipt', () => ({ sendTrialStartedReceipt: m.sendTrialStartedReceipt }))
@@ -134,6 +136,7 @@ beforeEach(() => {
     m.getServerSession.mockResolvedValue({ session: { email: 'a@b.co' } })
     m.getAppOrigin.mockResolvedValue('https://app.test')
     m.affiliateReferralMetadata.mockResolvedValue({})
+    m.attributionMetadata.mockResolvedValue({})
     m.resolveEngineWaitlist.mockResolvedValue(false)
     m.wakePlanLimitedAgents.mockResolvedValue({ woken: [], active: [] })
     m.readMachine.mockResolvedValue(null)
@@ -623,6 +626,22 @@ describe('startCardlessTrial', () => {
             { idempotencyKey: `cardless-trial-ws-${cardlessId}` },
         )
         expect(db.updates()).toContainEqual(expect.objectContaining({ subscription_status: 'trialing', stripe_subscription_id: 'sub_1' }))
+    })
+
+    it('carries the UTMs the buyer arrived with on the subscription', async () => {
+        useDb({ row: freshWorkspace })
+        m.attributionMetadata.mockResolvedValue({ utm_source: 'meta', utm_campaign: 'self-serve-test', utm_content: 'meta-founders-v1' })
+
+        await expect(startCardlessTrial()).resolves.toBe(true)
+
+        expect(vi.mocked(stripe.subscriptions.create).mock.calls[0][0].metadata).toEqual({
+            utm_source: 'meta',
+            utm_campaign: 'self-serve-test',
+            utm_content: 'meta-founders-v1',
+            workspace_id: String(cardlessId),
+            plan: 'base',
+            origin: 'web',
+        })
     })
 })
 
@@ -1200,6 +1219,16 @@ describe('createPlanCheckoutSession', () => {
         expect(params.metadata).toMatchObject({ card_trial: '1', workspace_id: '7' })
         expect(params.subscription_data).toMatchObject({ trial_period_days: TRIAL_DAYS })
         expect(params.payment_method_types).toEqual(['card', 'link'])
+    })
+
+    it('carries the UTMs the buyer arrived with on the session and the subscription of a card trial', async () => {
+        useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: null, subscription_status: null } })
+        m.attributionMetadata.mockResolvedValue({ utm_source: 'meta', utm_content: 'meta-founders-v1' })
+        await createPlanCheckoutSession(BASE_SELECTION)
+
+        const params = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!
+        expect(params.metadata).toMatchObject({ utm_source: 'meta', utm_content: 'meta-founders-v1', workspace_id: '7' })
+        expect(params.subscription_data?.metadata).toMatchObject({ utm_source: 'meta', utm_content: 'meta-founders-v1', workspace_id: '7', plan: 'base' })
     })
 
     it('refuses a trial while every machine is taken', async () => {

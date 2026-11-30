@@ -243,7 +243,9 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
                 { email, is_internal: isAdminEmail(email) },
                 {
                     initial_utm_source: attribution.utm_source,
+                    initial_utm_medium: attribution.utm_medium,
                     initial_utm_campaign: attribution.utm_campaign,
+                    initial_utm_content: attribution.utm_content,
                     initial_referrer_domain: attribution.referrer_domain,
                 },
             )

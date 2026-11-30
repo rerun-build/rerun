@@ -1,6 +1,6 @@
 import posthog from 'posthog-js'
 import type { BeforeSendFn } from 'posthog-js'
-import { SIGNUP_INTENT_COOKIE, sharedCookieDomain as sharedCookieDomainFor, type AnalyticsEventMap, type Attribution, type EventName } from './index'
+import { ATTRIBUTION_COOKIE, SIGNUP_INTENT_COOKIE, sharedCookieDomain as sharedCookieDomainFor, type AnalyticsEventMap, type Attribution, type EventName } from './index'
 
 // Nothing in here is allowed to touch the browser storage before `startAnalytics` has been called,
 // which the apps do on load for everyone who has not refused: the consent model is opt-out, so
@@ -22,8 +22,6 @@ type AnalyticsMode = 'off' | 'replay' | 'full'
 
 let storageAllowed = false
 let mode: AnalyticsMode = 'off'
-
-const ATTRIBUTION_COOKIE = 'rr_attribution'
 
 // Every cookie this module writes, cleared when consent is withdrawn.
 const FUNNEL_COOKIES = [
@@ -158,11 +156,13 @@ export function rememberAttribution() {
     const params = new URLSearchParams(window.location.search)
     const attribution: Attribution = {
         utm_source: params.get('utm_source') ?? undefined,
+        utm_medium: params.get('utm_medium') ?? undefined,
         utm_campaign: params.get('utm_campaign') ?? undefined,
+        utm_content: params.get('utm_content') ?? undefined,
         referrer_domain: referrerDomain(),
     }
 
-    const hasSignal = attribution.utm_source || attribution.utm_campaign || attribution.referrer_domain
+    const hasSignal = Object.values(attribution).some(Boolean)
     if (!hasSignal) return
 
     pendingAttribution = attribution
@@ -330,7 +330,9 @@ export function readAttribution(): Attribution {
     }
     return {
         utm_source: (posthog.get_property('$initial_utm_source') as string | undefined) ?? undefined,
+        utm_medium: (posthog.get_property('$initial_utm_medium') as string | undefined) ?? undefined,
         utm_campaign: (posthog.get_property('$initial_utm_campaign') as string | undefined) ?? undefined,
+        utm_content: (posthog.get_property('$initial_utm_content') as string | undefined) ?? undefined,
         referrer_domain:
             (posthog.get_property('$initial_referring_domain') as string | undefined) ?? undefined,
     }

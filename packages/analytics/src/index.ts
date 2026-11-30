@@ -55,8 +55,13 @@ export type AgentRunProps = {
 export type Attribution = {
     referrer_domain?: string
     utm_source?: string
+    utm_medium?: string
     utm_campaign?: string
+    utm_content?: string
 }
+
+// First-touch attribution, written by the browser and read back by the server when a plan is bought.
+export const ATTRIBUTION_COOKIE = 'rr_attribution'
 
 // The shared payload of every server-side Stripe lifecycle event, so any of them can be joined
 // back to the workspace and the Stripe objects. `mrr` is in the currency it was billed in, not

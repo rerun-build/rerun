@@ -27,6 +27,7 @@ import {
     type WorkspaceLimitColumns,
 } from '@/ee/lib/billing/plans'
 import { affiliateReferralMetadata } from '@/ee/lib/billing/affiliate'
+import { attributionMetadata } from '@/ee/lib/billing/attribution'
 import {
     CANCEL_COMEBACK_METADATA_KEY,
     CANCEL_REASON_CHECK_METADATA_KEY,
@@ -195,19 +196,20 @@ async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCre
     const trialEligible = !workspace?.trial_ends_at && !isSubscriptionEntitled(workspace?.subscription_status)
 
     const referral = await affiliateReferralMetadata()
+    const attribution = await attributionMetadata()
     const params: Omit<Stripe.Checkout.SessionCreateParams, 'line_items'> = {
         mode: 'subscription',
         customer: customerId,
         // On the session because that is where Affonso looks, and on the subscription because that
         // is what bills every month after this one. The workspace id rides along so a session can be
         // read back and matched to its buyer without trusting the caller.
-        metadata: { ...referral, workspace_id: String(workspaceId) },
+        metadata: { ...attribution, ...referral, workspace_id: String(workspaceId) },
         // Passed explicitly, and it has to be: left out, Stripe picks the currency from the
         // buyer's IP, and the live prices still carry the euro `currency_options` from when Rerun
         // sold in two currencies, so a European buyer would be charged in euros.
         currency: PLAN_CURRENCY,
         subscription_data: {
-            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...referral },
+            metadata: { ...attribution, workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...referral },
             ...(trialEligible ? { trial_period_days: TRIAL_DAYS } : {}),
         },
         // Stripe's default in subscription mode, spelled out because it is the whole point: a trial
@@ -258,6 +260,7 @@ export async function startCardlessTrial(client: ForemanClient = 'web'): Promise
     await refuseSecondPlanSubscription(workspaceId, customerId)
 
     const referral = await affiliateReferralMetadata()
+    const attribution = await attributionMetadata()
     const subscription = await stripe.subscriptions.create(
         {
             customer: customerId,
@@ -267,7 +270,7 @@ export async function startCardlessTrial(client: ForemanClient = 'web'): Promise
             currency: PLAN_CURRENCY,
             trial_period_days: TRIAL_DAYS,
             trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
-            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...referral },
+            metadata: { ...attribution, workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...referral },
             // No address yet, so there is nothing to calculate: tax is switched back on when the card
             // is collected (applyCardSetupSession).
             automatic_tax: { enabled: false },
