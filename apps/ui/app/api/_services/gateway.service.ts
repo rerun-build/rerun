@@ -131,8 +131,9 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     const [engineStatuses, health] = engine ? await Promise.all([fetchEngineStatuses(engine.conn), getEngineHealth(engine.conn).catch(() => null)]) : [null, null]
     // An engine that answers nothing may be alive under a load it cannot get out of: its host knows.
     const saturated = engine !== null && engineStatuses === null && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
-    // The board knows its coworkers by their hub id: the heaviest are named in its terms.
-    const resources = health?.resources ? { ...health.resources, top: health.resources.top.map(consumer => ({ ...consumer, agentId: engineToSupabase.get(consumer.agentId) ?? consumer.agentId })) } : null
+    // The board knows its coworkers by their hub id: the heaviest are named in its terms, and one in a
+    // Box the caller does not reach is left out like everything else about it.
+    const resources = health?.resources ? { ...health.resources, top: health.resources.top.flatMap(consumer => (engineToSupabase.has(consumer.agentId) ? [{ ...consumer, agentId: engineToSupabase.get(consumer.agentId)! }] : [])) } : null
     const machine = { resources, saturated }
     const statuses: Record<string, AgentStatus | 'unconfigured'> = {}
 

@@ -36,13 +36,13 @@ describe('checkAllAgentsHealth', () => {
         await expect(checkAllAgentsHealth(member)).resolves.toEqual({ statuses: {}, links: [], spaceIds: ['open', 'managed'] })
     })
 
-    it('hands on what the machine has left, its heaviest coworkers named by their hub id', async () => {
+    it('hands on what the machine has left, its heaviest coworkers named by their hub id, without those of a Box the caller does not reach', async () => {
         mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine.test', apiKey: 'k' } })
         vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'idle' }] }))))
-        const resources = { sampledAt: '2026-11-30T12:00:00Z', isolated: true, memory: { state: 'full', usedMb: 6700, limitMb: 6912, availableMb: 300, pressure: 40, oomKills: 1 }, cpu: { state: 'ok', pressure: 5 }, disk: { state: 'ok', freeMb: 9000, totalMb: 19000 }, top: [{ agentId: 'e1', memoryMb: 3200, processes: 9, browserProcesses: 7 }] }
+        const resources = { sampledAt: '2026-11-30T12:00:00Z', isolated: true, memory: { state: 'full', usedMb: 6700, limitMb: 6912, availableMb: 300, pressure: 40, oomKills: 1 }, cpu: { state: 'ok', pressure: 5 }, disk: { state: 'ok', freeMb: 9000, totalMb: 19000 }, top: [{ agentId: 'e2', memoryMb: 4100, processes: 12, browserProcesses: 9 }, { agentId: 'e1', memoryMb: 3200, processes: 9, browserProcesses: 7 }] }
         mocks.getEngineHealth.mockResolvedValue({ status: 'ok', activeAgents: 1, capabilities: [], resources })
         const result = await checkAllAgentsHealth(member)
-        expect(result.machine).toEqual({ resources: { ...resources, top: [{ ...resources.top[0], agentId: 'seen' }] }, saturated: false })
+        expect(result.machine).toEqual({ resources: { ...resources, top: [{ ...resources.top[1], agentId: 'seen' }] }, saturated: false })
         expect(mocks.readMachinePressure).not.toHaveBeenCalled()
         vi.unstubAllGlobals()
     })
