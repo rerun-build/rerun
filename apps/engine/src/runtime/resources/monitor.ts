@@ -56,11 +56,21 @@ const readOrNull = (path: string): string | null => {
     }
 }
 
+// work/ hands its controllers on, so it holds no process itself: each one sits in one of its halves.
+export function workPids(read: ProcSource['read'], cgroup: WorkCgroup): number[] {
+    return [cgroup.interactive, cgroup.background].flatMap(half =>
+        (read(join(half, 'cgroup.procs')) ?? '')
+            .split('\n')
+            .map(Number)
+            .filter(pid => pid > 0),
+    )
+}
+
 export const procSource: ProcSource = {
     read: readOrNull,
     pids: cgroup =>
         cgroup
-            ? (readOrNull(join(cgroup.work, 'cgroup.procs')) ?? '').split('\n').map(Number).filter(pid => pid > 0)
+            ? workPids(readOrNull, cgroup)
             : readdirSync('/proc')
                   .filter(name => /^\d+$/.test(name))
                   .map(Number),

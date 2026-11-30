@@ -107,6 +107,18 @@ describe('topConsumers', () => {
     })
 })
 
+describe('workPids', () => {
+    it('reads the two halves of work/, which holds no process itself', () => {
+        const procs: Record<string, string> = {
+            [`${WORK.work}/cgroup.procs`]: '',
+            [`${WORK.interactive}/cgroup.procs`]: '10\n11\n',
+            [`${WORK.background}/cgroup.procs`]: '12\n',
+        }
+        expect(workPids(path => procs[path] ?? null, WORK)).toEqual([10, 11, 12])
+        expect(workPids(() => null, WORK)).toEqual([])
+    })
+})
+
 describe('memoryNoteForTurn', () => {
     const events = (kills: number) => source({ [`${WORK.work}/memory.events`]: `oom_kill ${kills}\n` })
 
