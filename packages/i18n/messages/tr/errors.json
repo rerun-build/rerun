@@ -561,6 +561,7 @@
     "coworkerCouldNotBeReached": "Coworker'a ulaşılamadı.",
     "templateSlugTaken": "\"{slug}\" slug'ına sahip bir şablon zaten var",
     "renameBoxFailedBecause": "Box yeniden adlandırılamadı: {message}",
+    "boxLookFailedBecause": "Box'ın rengi veya tabelası değiştirilemedi: {message}",
     "deleteBoxFailedBecause": "Box silinemedi: {message}",
     "cancelReasonRequired": "Neden ayrıldığınızı birkaç kelimeyle anlatın.",
     "cancelReasonTooLong": "En fazla 1.000 karakter olmalı.",

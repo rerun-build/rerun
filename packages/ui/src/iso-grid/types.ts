@@ -1,4 +1,4 @@
-import type { CoworkerLook } from '@rerun/contracts'
+import type { BoxSignSpot, CoworkerLook } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 import type { BadgeTone } from '../primitives/badge'
 import type { CanvasViewControlsPlacement } from '../CanvasViewControls'
@@ -180,6 +180,8 @@ export type Container = {
     row_start: number
     col_end: number
     row_end: number
+    sign?: CoworkerLook['sticker']
+    signAt?: BoxSignSpot
     variant?: ContainerVariant
     // Texte affiché au centre du variant 'placeholder' (copie métier fournie par l'hôte).
     placeholderLabel?: string

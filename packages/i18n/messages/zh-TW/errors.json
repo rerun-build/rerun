@@ -561,6 +561,7 @@
     "coworkerCouldNotBeReached": "無法連線至同事。",
     "templateSlugTaken": "網址代稱為「{slug}」的範本已存在",
     "renameBoxFailedBecause": "無法重新命名 Box：{message}",
+    "boxLookFailedBecause": "無法變更 Box 的顏色或標牌：{message}",
     "deleteBoxFailedBecause": "無法刪除 Box：{message}",
     "cancelReasonRequired": "請用幾句話告訴我們您離開的原因。",
     "cancelReasonTooLong": "請勿超過 1,000 個字元。",

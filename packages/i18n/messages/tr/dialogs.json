@@ -290,6 +290,24 @@
         "nameRequired": "Ad gerekli",
         "nameTooLong": "En fazla {max} karakter kullanın"
     },
+    "boxLook": {
+        "title": "{name} için renk ve tabela",
+        "description": "Boxes'larınızı bir bakışta ayırt edin. Çalışma alanındaki herkes değişikliği görür.",
+        "color": "Renk",
+        "noColor": "Renk yok",
+        "sign": "Tabela",
+        "spot": "Tabelanın yeri",
+        "spots": {
+            "top": "Arka köşe",
+            "right": "Sağ köşe",
+            "bottom": "Ön köşe",
+            "left": "Sol köşe",
+            "center": "Orta"
+        },
+        "spotHint": "Tabela seçtiğiniz köşenin tam üstünde ya da Box'ın ortasında durur.",
+        "spotNeedsSign": "Önce bir emoji veya görsel seçin.",
+        "done": "Tamam"
+    },
     "newAgent": {
         "title": "Yeni coworker",
         "description": "İşi tarif edin veya bir öneriden ya da şablondan başlayın.",

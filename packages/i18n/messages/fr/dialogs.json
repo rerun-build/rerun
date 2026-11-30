@@ -290,6 +290,24 @@
         "nameRequired": "Le nom est obligatoire",
         "nameTooLong": "{max} caractères maximum"
     },
+    "boxLook": {
+        "title": "Couleur et panneau de {name}",
+        "description": "Distinguez vos Boxes d'un coup d'œil. Tout l'espace de travail voit le changement.",
+        "color": "Couleur",
+        "noColor": "Sans couleur",
+        "sign": "Panneau",
+        "spot": "Emplacement du panneau",
+        "spots": {
+            "top": "Coin arrière",
+            "right": "Coin droit",
+            "bottom": "Coin avant",
+            "left": "Coin gauche",
+            "center": "Milieu"
+        },
+        "spotHint": "Le panneau se dresse pile sur le coin choisi, ou au milieu de la Box.",
+        "spotNeedsSign": "Choisissez d'abord un emoji ou une image.",
+        "done": "Terminé"
+    },
     "newAgent": {
         "title": "Nouveau coworker",
         "description": "Décrivez la mission, ou partez d’une suggestion ou d’un template.",

@@ -561,6 +561,7 @@
     "coworkerCouldNotBeReached": "Der Coworker war nicht erreichbar.",
     "templateSlugTaken": "Eine Vorlage mit dem Slug \"{slug}\" existiert bereits",
     "renameBoxFailedBecause": "Die Box konnte nicht umbenannt werden: {message}",
+    "boxLookFailedBecause": "Farbe oder Schild der Box konnte nicht geändert werden: {message}",
     "deleteBoxFailedBecause": "Die Box konnte nicht gelöscht werden: {message}",
     "cancelReasonRequired": "Sag uns in ein paar Worten, warum du gehst.",
     "cancelReasonTooLong": "Höchstens 1.000 Zeichen.",

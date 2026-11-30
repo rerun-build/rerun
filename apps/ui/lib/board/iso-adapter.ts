@@ -2,6 +2,7 @@
 // les types génériques de l'isogrid (Tile/Container/TileLink). Le package ne connaît que tiles &
 // containers ; toute la sémantique « agent » vit ici.
 
+import { parseBoxLook } from '@rerun/contracts'
 import { SPACE_COLOR, agentTileStyle, disabledAgentTileStyle, wearLook } from '@rerun/ui/iso-grid'
 import { englishKitTranslator, type KitTranslator } from '@rerun/ui/locale'
 import type { Container, Tile, TileCountdown, TileLink, TileResults, TileStyle } from '@rerun/ui/iso-grid'
@@ -45,10 +46,13 @@ export function tileFromAgent(a: IsoAgent, justPlaced = false, attentionCount = 
 
 export function containerFromSpace(s: SpacePublic, t: KitTranslator = englishKitTranslator): Container {
     const label = s.name || t('isoGrid.untitledBox')
+    const look = parseBoxLook(s.look)
     return {
         id: s.id,
         label,
-        color: SPACE_COLOR,
+        color: look?.color ?? SPACE_COLOR,
+        sign: look?.sign,
+        signAt: look?.signAt,
         col_start: s.col_start,
         row_start: s.row_start,
         col_end: s.col_end,

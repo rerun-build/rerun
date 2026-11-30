@@ -5,7 +5,7 @@ import { startKickoffAction } from '@/app/api/_actions/chat.actions'
 import type { KickoffResult } from '@/app/api/_services/kickoff.service'
 import { createAgentWithSetupAction } from '@/app/api/_actions/services.actions'
 import { findIdleSessionsAction } from '@/app/api/_actions/session.actions'
-import { claimSpaceAction, deleteSpaceAction, renameSpaceAction } from '@/app/api/_actions/space.actions'
+import { claimSpaceAction, deleteSpaceAction, renameSpaceAction, setSpaceLookAction } from '@/app/api/_actions/space.actions'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SpaceRect, SpaceSide } from '@/lib/board/space-layout'
 import { installSharedAgentAction } from '@/app/api/_actions/agent-share.actions'
@@ -18,8 +18,8 @@ import { toast } from 'sonner'
 import type { ReactNode } from 'react'
 import { refusalText, translated } from '@/lib/i18n/toast-text'
 import { RefusalError } from '@/hooks/useErrorText'
-import type { CoworkerLook } from '@rerun/contracts'
-import type { Database } from '@/app/api/database.types'
+import type { BoxLook, CoworkerLook } from '@rerun/contracts'
+import type { Database, Json } from '@/app/api/database.types'
 import { createClient } from '@/supabase/client'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { create } from 'zustand'
@@ -198,6 +198,7 @@ type BoardState = {
     _localUpdateSpace: (id: string, patch: Partial<Pick<SpacePublic, 'col_start' | 'row_start' | 'col_end' | 'row_end'>>) => void
     _setResizingSpaceId: (id: string | null) => void
     renameSpace: (id: string, name: string, viewer: BoxViewer) => void
+    setSpaceLook: (id: string, look: BoxLook | null, viewer: BoxViewer) => void
     deleteSpace: (id: string, viewer: BoxViewer) => void
     // The caller's own `space_members` rows (every row of the workspace for an admin, as RLS returns
     // them). Read with the board so the buttons know which Boxes the caller manages.
@@ -231,6 +232,7 @@ const kickoffsInFlight = new Map<string, Promise<KickoffResult>>()
 // once, the server gets the last one when the hand rests. A failure puts back the look from before.
 const LOOK_SAVE_DELAY_MS = 400
 const pendingLookSaves = new Map<string, { timer: ReturnType<typeof setTimeout>; previous: CoworkerLook | null }>()
+const pendingBoxLookSaves = new Map<string, { timer: ReturnType<typeof setTimeout>; previous: BoxLook | Json | null }>()
 
 function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
     const inFlight = kickoffsInFlight.get(pending.agentId)
@@ -364,7 +366,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     hydrate: async (workspaceId: number) => {
         const [agentsResult, spacesResult, grantsResult] = await Promise.all([
             selectMany(supabase, 'agents', ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const, { workspace_id: workspaceId, kind: 'coworker' }),
-            selectMany(supabase, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at', 'visibility', 'sidebar_order'] as const, { workspace_id: workspaceId }),
+            selectMany(supabase, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at', 'visibility', 'sidebar_order', 'look'] as const, { workspace_id: workspaceId }),
             selectMany(supabase, 'space_members', ['space_id', 'user_id', 'access'] as const, { workspace_id: workspaceId }),
         ])
 
@@ -970,6 +972,26 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             return
         }
         renameSpaceAction(id, name).catch(() => {})
+    },
+
+    setSpaceLook: (id, look, viewer) => {
+        if (!managesBoxes(get(), viewer, [id])) {
+            refuseUnmanagedBox()
+            return
+        }
+        const pending = pendingBoxLookSaves.get(id)
+        if (pending) clearTimeout(pending.timer)
+        const previous = pending ? pending.previous : (get().spaces.find(s => s.id === id)?.look ?? null)
+        const wear = (worn: BoxLook | Json | null) => set(state => ({ spaces: state.spaces.map(s => (s.id === id ? { ...s, look: worn as Json | null } : s)) }))
+        wear(look)
+        const timer = setTimeout(() => {
+            pendingBoxLookSaves.delete(id)
+            setSpaceLookAction(id, look).catch(() => {
+                wear(previous)
+                toast.error(translated('builder.boardToasts.boxLookFailed'))
+            })
+        }, LOOK_SAVE_DELAY_MS)
+        pendingBoxLookSaves.set(id, { timer, previous })
     },
 
     deleteSpace: (id, viewer) => {

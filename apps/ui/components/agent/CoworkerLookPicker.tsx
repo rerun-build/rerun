@@ -9,7 +9,7 @@ import { STICKER_EMOJI, StickerError, firstEmoji, imageFileToSticker } from '@/l
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
-import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook } from '@rerun/contracts'
+import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook, type CoworkerSticker } from '@rerun/contracts'
 import { AgentBuddy, BUDDY_FACE_CENTER, BUDDY_GEOMETRY, BuddyFace, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { BUDDY_STATE_COLOR } from '@rerun/ui/iso-grid/buddy-look'
 import { useTranslations } from 'next-intl'
@@ -34,7 +34,7 @@ const SWATCH_NAMES = {
     '#0e9f8e': 'teal',
     '#5d6778': 'graphite',
 } satisfies Record<(typeof COWORKER_PALETTE)[number], ColorName>
-const SWATCHES = Object.entries(SWATCH_NAMES).map(([color, name]) => ({ color, name }))
+export const SWATCHES = Object.entries(SWATCH_NAMES).map(([color, name]) => ({ color, name }))
 
 const PALETTE = new Set<string>(COWORKER_PALETTE)
 const RAINBOW = 'conic-gradient(from 180deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)'
@@ -184,17 +184,17 @@ function MouthChoices({ look, choose, disabled }: SectionProps) {
     )
 }
 
-function StickerChoices({ look, choose, disabled }: SectionProps) {
+export function StickerField({ sticker, onChange, disabled }: { sticker: CoworkerSticker | undefined; onChange: (sticker: CoworkerSticker | undefined) => void; disabled?: boolean }) {
     const t = useTranslations('agent.coworkerLook')
     const fileRef = useRef<HTMLInputElement>(null)
     const [typed, setTyped] = useState('')
-    const current = look.sticker
+    const current = sticker
     const chosenEmoji = current?.kind === 'emoji' ? current.emoji : null
 
     const upload = async (file: File | undefined) => {
         if (!file) return
         try {
-            choose({ sticker: await imageFileToSticker(file) })
+            onChange(await imageFileToSticker(file))
         } catch (error) {
             toast.error(error instanceof StickerError && error.reason === 'tooLarge' ? t('sticker.tooLarge') : t('sticker.unreadable'))
         }
@@ -213,7 +213,7 @@ function StickerChoices({ look, choose, disabled }: SectionProps) {
                             <UploadIcon className="size-3.5" />
                             {t('sticker.upload')}
                         </Button>
-                        <Button type="button" variant="ghost" size="sm" disabled={disabled || !current} onClick={() => choose({ sticker: undefined })}>
+                        <Button type="button" variant="ghost" size="sm" disabled={disabled || !current} onClick={() => onChange(undefined)}>
                             <XIcon className="size-3.5" />
                             {t('sticker.remove')}
                         </Button>
@@ -233,7 +233,7 @@ function StickerChoices({ look, choose, disabled }: SectionProps) {
             </div>
             <div className="grid grid-cols-8 gap-1.5">
                 {STICKER_EMOJI.map(emoji => (
-                    <Choice key={emoji} label={emoji} selected={chosenEmoji === emoji} disabled={disabled} onClick={() => choose({ sticker: { kind: 'emoji', emoji } })}>
+                    <Choice key={emoji} label={emoji} selected={chosenEmoji === emoji} disabled={disabled} onClick={() => onChange({ kind: 'emoji', emoji })}>
                         <span className="text-xl leading-none">{emoji}</span>
                     </Choice>
                 ))}
@@ -246,11 +246,15 @@ function StickerChoices({ look, choose, disabled }: SectionProps) {
                 onChange={event => {
                     setTyped(event.target.value)
                     const emoji = firstEmoji(event.target.value)
-                    if (emoji) choose({ sticker: { kind: 'emoji', emoji } })
+                    if (emoji) onChange({ kind: 'emoji', emoji })
                 }}
             />
         </div>
     )
+}
+
+function StickerChoices({ look, choose, disabled }: SectionProps) {
+    return <StickerField sticker={look.sticker} onChange={sticker => choose({ sticker })} disabled={disabled} />
 }
 
 type CoworkerLookPickerProps = {

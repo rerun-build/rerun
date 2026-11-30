@@ -290,6 +290,24 @@
         "nameRequired": "El nombre es obligatorio",
         "nameTooLong": "Máximo {max} caracteres"
     },
+    "boxLook": {
+        "title": "Color y letrero de {name}",
+        "description": "Distingue tus Boxes de un vistazo. Todo el espacio de trabajo ve el cambio.",
+        "color": "Color",
+        "noColor": "Sin color",
+        "sign": "Letrero",
+        "spot": "Dónde va el letrero",
+        "spots": {
+            "top": "Esquina trasera",
+            "right": "Esquina derecha",
+            "bottom": "Esquina delantera",
+            "left": "Esquina izquierda",
+            "center": "Centro"
+        },
+        "spotHint": "El letrero se coloca justo en la esquina que elijas, o en el centro de la Box.",
+        "spotNeedsSign": "Elige primero un emoji o una imagen.",
+        "done": "Listo"
+    },
     "newAgent": {
         "title": "Nuevo coworker",
         "description": "Describe el trabajo, o empieza desde una sugerencia o un template.",

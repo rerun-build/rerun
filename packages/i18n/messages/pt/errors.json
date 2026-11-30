@@ -561,6 +561,7 @@
     "coworkerCouldNotBeReached": "Não foi possível acessar o coworker.",
     "templateSlugTaken": "Já existe um template com o slug \"{slug}\"",
     "renameBoxFailedBecause": "Falha ao renomear a Box: {message}",
+    "boxLookFailedBecause": "Não foi possível mudar a cor ou a placa da Box: {message}",
     "deleteBoxFailedBecause": "Falha ao excluir a Box: {message}",
     "cancelReasonRequired": "Conte em poucas palavras por que você está saindo.",
     "cancelReasonTooLong": "Use menos de 1.000 caracteres.",

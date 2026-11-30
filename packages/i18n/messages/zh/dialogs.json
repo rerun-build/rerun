@@ -290,6 +290,24 @@
         "nameRequired": "名称为必填项",
         "nameTooLong": "请控制在 {max} 个字符以内"
     },
+    "boxLook": {
+        "title": "{name} 的颜色和标牌",
+        "description": "一眼区分你的 Boxes。工作区里的所有人都会看到更改。",
+        "color": "颜色",
+        "noColor": "无颜色",
+        "sign": "标牌",
+        "spot": "标牌位置",
+        "spots": {
+            "top": "后角",
+            "right": "右角",
+            "bottom": "前角",
+            "left": "左角",
+            "center": "中间"
+        },
+        "spotHint": "标牌立在你选的角上，或 Box 的中间。",
+        "spotNeedsSign": "请先选择一个表情或图片。",
+        "done": "完成"
+    },
     "newAgent": {
         "title": "新同事",
         "description": "描述这份工作，或从建议或模板开始。",
