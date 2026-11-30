@@ -23,7 +23,8 @@
         "template": "模板",
         "create": "创建",
         "search": "搜索",
-        "unplaced": "{count} 位未放置"
+        "unplaced": "{count} 位未放置",
+        "note": "便签"
     },
     "isoBoard": {
         "boxCta": "探索 {name} 模板",
@@ -135,5 +136,14 @@
         "shareLinkGone": "此分享链接已失效",
         "prepareBoxFailed": "无法准备您的 Box",
         "startCoworkerFailed": "无法启动您的同事"
+    },
+    "notes": {
+        "label": "便签",
+        "placeholder": "写一条便签…",
+        "drag": "拖动以移动",
+        "delete": "删除便签",
+        "addFailed": "无法添加此便签",
+        "saveFailed": "无法保存此便签",
+        "deleteFailed": "无法删除此便签"
     }
 }

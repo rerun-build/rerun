@@ -19,6 +19,8 @@ import { nameAgentFromPromptAction } from '@/app/api/_actions/onboarding.actions
 import { useSession } from '@/supabase/session/SessionProvider'
 import { BOX_FIRST_INTRO, ClaimSpaceDialog, type ClaimSpaceTarget } from '@/components/dialogs/ClaimSpaceDialog'
 import { CursorOverlay } from '@/components/layout/CursorOverlay'
+import { BoardNotes } from '@/components/builder/notes/BoardNotes'
+import { useBoardNotes } from '@/hooks/useBoardNotes'
 import { BoardContextMenu, type BoardContextTarget } from '@/components/builder/BoardContextMenu'
 import { isPlanPreviewId } from '@/lib/foreman/plan-scene'
 import { usePlanPreviewScene } from '@/components/builder/usePlanPreviewScene'
@@ -77,6 +79,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const { workspace } = useSession()
     const { access: workspaceAccess, needsMachineReason } = useWorkspaceAccess()
     const { cursors, onPointerWorldMove } = useTeamCursors(workspace?.id)
+    useBoardNotes(workspace?.id)
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const sessions = useBoardStore(s => s.sessions)
@@ -520,7 +523,12 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     onTileContextMenu={handleTileContextMenu}
                     onContainerContextMenu={showPlaceholder || previewing ? undefined : handleContainerContextMenu}
                     onPointerWorldMove={onPointerWorldMove}
-                    worldOverlay={zoom => <CursorOverlay cursors={cursors} zoom={zoom} />}
+                    worldOverlay={zoom => (
+                        <>
+                            <BoardNotes zoom={zoom} editable={!!workspace && !previewing} />
+                            <CursorOverlay cursors={cursors} zoom={zoom} />
+                        </>
+                    )}
                 />
             </BoardContextMenu>
 

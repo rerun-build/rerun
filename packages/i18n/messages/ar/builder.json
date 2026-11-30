@@ -23,7 +23,8 @@
         "template": "قالب",
         "create": "إنشاء",
         "search": "بحث",
-        "unplaced": "{count} غير موضوع"
+        "unplaced": "{count} غير موضوع",
+        "note": "ملاحظة"
     },
     "isoBoard": {
         "boxCta": "استكشف قوالب {name}",
@@ -135,5 +136,14 @@
         "shareLinkGone": "رابط المشاركة هذا لم يعد متاحًا",
         "prepareBoxFailed": "تعذّر تجهيز Box الخاص بك",
         "startCoworkerFailed": "تعذّر تشغيل زميلك"
+    },
+    "notes": {
+        "label": "ملاحظة لاصقة",
+        "placeholder": "اكتب ملاحظة…",
+        "drag": "اسحب للنقل",
+        "delete": "حذف الملاحظة",
+        "addFailed": "تعذّرت إضافة هذه الملاحظة",
+        "saveFailed": "تعذّر حفظ هذه الملاحظة",
+        "deleteFailed": "تعذّر حذف هذه الملاحظة"
     }
 }

@@ -23,7 +23,8 @@
         "template": "תבנית",
         "create": "ליצור",
         "search": "חיפוש",
-        "unplaced": "{count} לא ממוקמים"
+        "unplaced": "{count} לא ממוקמים",
+        "note": "פתק"
     },
     "isoBoard": {
         "boxCta": "לגלות תבניות של {name}",
@@ -135,5 +136,14 @@
         "shareLinkGone": "קישור השיתוף הזה כבר לא זמין",
         "prepareBoxFailed": "לא הצלחנו להכין את ה-Box שלך",
         "startCoworkerFailed": "לא הצלחנו להפעיל את העמית שלך"
+    },
+    "notes": {
+        "label": "פתק דביק",
+        "placeholder": "כתבו פתק…",
+        "drag": "גררו כדי להזיז",
+        "delete": "מחיקת הפתק",
+        "addFailed": "לא ניתן היה להוסיף את הפתק",
+        "saveFailed": "לא ניתן היה לשמור את הפתק",
+        "deleteFailed": "לא ניתן היה למחוק את הפתק"
     }
 }

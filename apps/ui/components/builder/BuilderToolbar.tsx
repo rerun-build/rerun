@@ -10,7 +10,8 @@ import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
-import { CirclePlusIcon, GridIcon, PlusIcon, SearchIcon } from '@/lib/icons'
+import { CirclePlusIcon, GridIcon, NotebookPen, PlusIcon, SearchIcon } from '@/lib/icons'
+import { useBoardNotesStore } from '@/stores/board-notes.store'
 import { useTranslations } from 'next-intl'
 
 export function BuilderToolbar() {
@@ -26,6 +27,7 @@ export function BuilderToolbar() {
     const openNewAgent = useBuilderDialogsStore(s => s.openNewAgent)
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const { needsMachineReason } = useWorkspaceAccess()
+    const requestNote = useBoardNotesStore(s => s.requestNote)
 
     const unplacedAgents = agents.filter(a => !isPlaced(a.position))
     const placingFromQueue = !!placement && !placement.installing
@@ -76,6 +78,8 @@ export function BuilderToolbar() {
                                         <ChromeButton icon={CirclePlusIcon} label={t('newCoworker')} disabledReason={needsMachineReason} onClick={openNewAgent} />
                                         <ChromeDivider />
                                         <ChromeButton icon={GridIcon} label={t('template')} disabledReason={needsMachineReason} onClick={() => openLibrary()} />
+                                        <ChromeDivider />
+                                        <ChromeButton icon={NotebookPen} label={t('note')} onClick={requestNote} />
                                     </div>
                                     {/* On a phone or a narrow board the two labels crowd the corner: one "+" opens both choices. */}
                                     <div className="hidden shrink-0 max-sm:flex @max-4xl/board:flex">
@@ -93,6 +97,10 @@ export function BuilderToolbar() {
                                                 <DropdownMenuItem onSelect={() => openLibrary()} className="gap-2 whitespace-nowrap">
                                                     <GridIcon className="size-4" />
                                                     {t('template')}
+                                                </DropdownMenuItem>
+                                                <DropdownMenuItem onSelect={requestNote} className="gap-2 whitespace-nowrap">
+                                                    <NotebookPen className="size-4" />
+                                                    {t('note')}
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>

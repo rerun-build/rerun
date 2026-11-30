@@ -23,7 +23,8 @@
         "template": "Şablon",
         "create": "Oluştur",
         "search": "Ara",
-        "unplaced": "{count} yerleştirilmedi"
+        "unplaced": "{count} yerleştirilmedi",
+        "note": "Not"
     },
     "isoBoard": {
         "boxCta": "{name} şablonlarını keşfedin",
@@ -135,5 +136,14 @@
         "shareLinkGone": "Bu paylaşım bağlantısı artık kullanılamıyor",
         "prepareBoxFailed": "Box'ınız hazırlanamadı",
         "startCoworkerFailed": "Coworker'ınız başlatılamadı"
+    },
+    "notes": {
+        "label": "Yapışkan not",
+        "placeholder": "Bir not yazın…",
+        "drag": "Taşımak için sürükleyin",
+        "delete": "Notu sil",
+        "addFailed": "Bu not eklenemedi",
+        "saveFailed": "Bu not kaydedilemedi",
+        "deleteFailed": "Bu not silinemedi"
     }
 }

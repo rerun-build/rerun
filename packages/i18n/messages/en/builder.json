@@ -22,7 +22,9 @@
         "discoveries.found": "Badge: how many facts were found about the company.",
         "discoveries.cards.brain.title": "Company Brain: the pages of knowledge about the company that coworkers read before working.",
         "discoveries.cards.registry.people": "Headcount from a public company registry. {headcount} is a number or a range like 11-50.",
-        "discoveries.cards.person.title": "{firstName} is the first name of the person found on LinkedIn."
+        "discoveries.cards.person.title": "{firstName} is the first name of the person found on LinkedIn.",
+        "toolbar.note": "Button of the board's bottom toolbar (noun): adds a sticky note in the middle of the board.",
+        "notes.label": "Accessible name of a sticky note: a small yellow paper note a person leaves on the board for the team."
     },
     "contextMenu": {
         "newCoworker": "New coworker",
@@ -48,7 +50,8 @@
         "template": "Template",
         "create": "Create",
         "search": "Search",
-        "unplaced": "{count} unplaced"
+        "unplaced": "{count} unplaced",
+        "note": "Note"
     },
     "isoBoard": {
         "boxCta": "Explore {name} templates",
@@ -142,5 +145,14 @@
         "shareLinkGone": "This share link is no longer available",
         "prepareBoxFailed": "Could not prepare your Box",
         "startCoworkerFailed": "Could not start your coworker"
+    },
+    "notes": {
+        "label": "Sticky note",
+        "placeholder": "Write a note…",
+        "drag": "Drag to move",
+        "delete": "Delete note",
+        "addFailed": "Could not add this note",
+        "saveFailed": "Could not save this note",
+        "deleteFailed": "Could not delete this note"
     }
 }
