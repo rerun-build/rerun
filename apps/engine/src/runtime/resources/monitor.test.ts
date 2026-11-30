@@ -42,6 +42,8 @@ describe('parsers', () => {
         expect(pressureAvg10('some avg10=42.17 avg60=30.00 avg300=12.00 total=123\nfull avg10=3.00 avg60=1.00 avg300=0.00 total=9\n')).toBe(42.17)
         expect(oomKills('low 0\nhigh 0\nmax 12\noom 3\noom_kill 2\noom_group_kill 0\n')).toBe(2)
         expect(pressureAvg10(null)).toBeNull()
+        expect(memoryStatBytes('anon 1024\nfile 4096\nfile_mapped 12\nshmem 512\n', 'file')).toBe(4096)
+        expect(memoryStatBytes('anon 1024\n', 'shmem')).toBeNull()
     })
 })
 
@@ -63,6 +65,16 @@ describe('sampleResources', () => {
             disk: { state: 'tight', freeMb: 1536, totalMb: 19456 },
             top: [],
         })
+    })
+
+    it('leaves out the page cache of the files the coworkers read and wrote, and keeps what sits in a tmpfs', () => {
+        const files = {
+            '/proc/meminfo': MEMINFO,
+            [`${WORK.work}/memory.current`]: String(6.5 * GIB),
+            [`${WORK.work}/memory.stat`]: `anon ${0.4 * GIB}\nfile ${6 * GIB}\nshmem ${1 * GIB}\n`,
+        }
+        const sample = sampleResources({ memory: 'ok', cpu: 'ok', disk: 'ok' }, source(files), WORK)
+        expect(sample.memory).toMatchObject({ state: 'ok', usedMb: 1536, limitMb: 6912 })
     })
 
     it('falls back on the whole machine without the split', () => {

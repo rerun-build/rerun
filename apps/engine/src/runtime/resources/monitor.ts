@@ -84,6 +84,23 @@ export function pressureAvg10(pressure: string | null): number | null {
     return match ? Number(match[1]) : null
 }
 
+export function memoryStatBytes(stat: string | null, key: string): number | null {
+    const match = stat?.match(new RegExp(`^${key} (\\d+)`, 'm'))
+    return match ? Number(match[1]) : null
+}
+
+// memory.current counts the page cache of every file the coworkers' processes read or wrote, which the
+// kernel gives back the moment they need the memory: a box that only copied files would read as full.
+// What is in use is what it cannot reclaim. `shmem` is part of `file` and stays counted: a tmpfs
+// (/tmp on a box) lives in memory.
+export function workMemoryUsed(source: ProcSource, cgroup: WorkCgroup): number | null {
+    const current = source.read(join(cgroup.work, 'memory.current'))
+    if (current === null || !Number.isFinite(Number(current))) return null
+    const stat = source.read(join(cgroup.work, 'memory.stat'))
+    const pageCache = Math.max(0, (memoryStatBytes(stat, 'file') ?? 0) - (memoryStatBytes(stat, 'shmem') ?? 0))
+    return Math.max(0, Number(current) - pageCache)
+}
+
 export function oomKills(events: string | null): number {
     return Number(events?.match(/^oom_kill (\d+)/m)?.[1] ?? 0)
 }
@@ -123,8 +140,8 @@ export function sampleResources(previous: Previous, source: ProcSource = procSou
     const meminfo = source.read('/proc/meminfo')
     const totalMb = Math.round((meminfoKb(meminfo, 'MemTotal') ?? 0) / 1024)
     const availableMb = Math.round((meminfoKb(meminfo, 'MemAvailable') ?? 0) / 1024)
-    const workUsed = cgroup ? Number(source.read(join(cgroup.work, 'memory.current'))) : NaN
-    const usedMb = Number.isFinite(workUsed) ? Math.round(workUsed / MIB) : Math.max(0, totalMb - availableMb)
+    const workUsed = cgroup ? workMemoryUsed(source, cgroup) : null
+    const usedMb = workUsed !== null ? Math.round(workUsed / MIB) : Math.max(0, totalMb - availableMb)
     const limitMb = cgroup ? Math.round(cgroup.memoryMax / MIB) : totalMb
     const memoryShare = limitMb > 0 ? usedMb / limitMb : 0
     const memoryPressure = pressureAvg10(source.read('/proc/pressure/memory'))
