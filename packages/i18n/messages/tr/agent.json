@@ -20,7 +20,7 @@
         "customizeMe": "Beni özelleştirin!",
         "customizeName": "Özelleştir: {name}",
         "lookTitle": "Görünüm: {name}",
-        "lookDescription": "Rengi, malzemesi ve yüzü"
+        "lookDescription": "Rengi, malzemesi, yüzü ve çıkartması"
     },
     "agentChatsList": {
         "title": "Konular",
@@ -945,6 +945,15 @@
         "shuffle": "Rastgele",
         "reset": "Varsayılan",
         "customColor": "Özel renk",
+        "sticker": {
+            "title": "Çıkartma",
+            "upload": "Görsel yükle",
+            "remove": "Kaldır",
+            "hint": "En iyi sonuç şeffaf bir PNG ile alınır. 64×64 boyutuna küçültülür.",
+            "anyEmoji": "Ya da herhangi bir emoji yazın",
+            "tooLarge": "Bu görsel çıkartma için fazla ayrıntılı. Daha sade bir PNG deneyin.",
+            "unreadable": "Bu dosya görsel olarak okunamadı"
+        },
         "materialOptions": {
             "classic": "Klasik",
             "fluffy": "Tüylü",

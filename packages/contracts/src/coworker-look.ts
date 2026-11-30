@@ -18,11 +18,21 @@ export const COWORKER_MATERIALS = ['classic', 'fluffy', 'plush', 'felt', 'knit',
 // Any colour, the palette's or one picked freely, as `#rrggbb`, kept in lower case.
 const coworkerColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/).toLowerCase()
 
+export const COWORKER_STICKER_SIZE = 64
+export const COWORKER_STICKER_MAX_CHARS = 24000
+
+export const coworkerStickerSchema = z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('emoji'), emoji: z.string().min(1).max(16).regex(/^\p{Extended_Pictographic}/u) }),
+    z.object({ kind: z.literal('image'), src: z.string().max(COWORKER_STICKER_MAX_CHARS).regex(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/) }),
+])
+export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
+
 export const coworkerLookSchema = z.object({
     eyes: z.enum(COWORKER_EYES),
     mouth: z.enum(COWORKER_MOUTHS),
     color: coworkerColorSchema,
     material: z.enum(COWORKER_MATERIALS).optional(),
+    sticker: coworkerStickerSchema.optional(),
 })
 export type CoworkerLook = z.infer<typeof coworkerLookSchema>
 

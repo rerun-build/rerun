@@ -34,6 +34,7 @@
         "agentPanelSettings.appearance": "Section title: how the coworker's character looks (its colour, eyes and mouth).",
         "coworkerLook.shuffle": "Button that dresses the coworker's character in a random look.",
         "coworkerLook.reset": "Button that gives the coworker's character back the look it was born with.",
+        "coworkerLook.sticker.title": "A small picture or emoji that stands on top of the coworker's character on the board, so many coworkers are easy to tell apart.",
         "coworkerLook.eyesOptions": "Accessible names of the eye shapes a coworker's character can wear, read by a screen reader and shown on hover.",
         "agentPanelSetup.intro": "Shown to the author of a coworker template, above the install instructions.",
         "agentPanelSkills.appBadge": "Badge on a skill provided by a connected app.",
@@ -118,7 +119,7 @@
         "customizeMe": "Customize me!",
         "customizeName": "Customize {name}",
         "lookTitle": "{name}’s look",
-        "lookDescription": "Its color, material and face"
+        "lookDescription": "Its color, material, face and sticker"
     },
     "agentChatsList": {
         "title": "Threads",
@@ -1043,6 +1044,15 @@
         "shuffle": "Shuffle",
         "reset": "Default",
         "customColor": "Custom color",
+        "sticker": {
+            "title": "Sticker",
+            "upload": "Upload image",
+            "remove": "Remove",
+            "hint": "A transparent PNG works best. It is shrunk to 64×64.",
+            "anyEmoji": "Or type any emoji",
+            "tooLarge": "This image is too detailed for a sticker. Try a simpler PNG.",
+            "unreadable": "This file could not be read as an image"
+        },
         "materialOptions": {
             "classic": "Classic",
             "fluffy": "Fluffy",

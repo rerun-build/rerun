@@ -20,7 +20,7 @@
         "customizeMe": "來幫我打扮吧！",
         "customizeName": "自訂 {name}",
         "lookTitle": "{name} 的外觀",
-        "lookDescription": "顏色、材質和臉部"
+        "lookDescription": "它的顏色、材質、臉和貼紙"
     },
     "agentChatsList": {
         "title": "討論串",
@@ -945,6 +945,15 @@
         "shuffle": "隨機",
         "reset": "預設",
         "customColor": "自訂顏色",
+        "sticker": {
+            "title": "貼紙",
+            "upload": "上傳圖片",
+            "remove": "移除",
+            "hint": "透明 PNG 效果最好，會縮小為 64×64。",
+            "anyEmoji": "或輸入任意表情符號",
+            "tooLarge": "這張圖片細節太多，不適合當貼紙。請換一張更簡單的 PNG。",
+            "unreadable": "無法將此檔案讀取為圖片"
+        },
         "materialOptions": {
             "classic": "經典",
             "fluffy": "毛茸茸",

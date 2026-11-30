@@ -20,7 +20,7 @@
         "customizeMe": "¡Personalízame!",
         "customizeName": "Personalizar a {name}",
         "lookTitle": "Apariencia de {name}",
-        "lookDescription": "Su color, material y cara"
+        "lookDescription": "Su color, material, cara y sticker"
     },
     "agentChatsList": {
         "title": "Hilos",
@@ -945,6 +945,15 @@
         "shuffle": "Al azar",
         "reset": "Por defecto",
         "customColor": "Color personalizado",
+        "sticker": {
+            "title": "Sticker",
+            "upload": "Subir imagen",
+            "remove": "Quitar",
+            "hint": "Un PNG transparente queda mejor. Se reduce a 64×64.",
+            "anyEmoji": "O escribe cualquier emoji",
+            "tooLarge": "Esta imagen tiene demasiado detalle para un sticker. Prueba con un PNG más simple.",
+            "unreadable": "No se pudo leer este archivo como imagen"
+        },
         "materialOptions": {
             "classic": "Clásico",
             "fluffy": "Esponjoso",

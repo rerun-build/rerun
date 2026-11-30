@@ -4,13 +4,16 @@ import { Button } from '@/components/ui/button'
 import { ColorPicker } from '@/components/ui/color-picker'
 import { Field } from '@/components/ui/field'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { HistoryIcon, PlusIcon, RefreshCwIcon } from '@/lib/icons'
+import { HistoryIcon, PlusIcon, RefreshCwIcon, UploadIcon, XIcon } from '@/lib/icons'
+import { STICKER_EMOJI, StickerError, firstEmoji, imageFileToSticker } from '@/lib/agents/sticker'
+import { Input } from '@/components/ui/input'
+import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook } from '@rerun/contracts'
 import { AgentBuddy, BUDDY_FACE_CENTER, BUDDY_GEOMETRY, BuddyFace, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { BUDDY_STATE_COLOR } from '@rerun/ui/iso-grid/buddy-look'
 import { useTranslations } from 'next-intl'
-import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 type ColorName = 'sky' | 'blue' | 'indigo' | 'violet' | 'purple' | 'pink' | 'rose' | 'orange' | 'brown' | 'lime' | 'green' | 'teal' | 'graphite'
 
@@ -181,6 +184,75 @@ function MouthChoices({ look, choose, disabled }: SectionProps) {
     )
 }
 
+function StickerChoices({ look, choose, disabled }: SectionProps) {
+    const t = useTranslations('agent.coworkerLook')
+    const fileRef = useRef<HTMLInputElement>(null)
+    const [typed, setTyped] = useState('')
+    const current = look.sticker
+    const chosenEmoji = current?.kind === 'emoji' ? current.emoji : null
+
+    const upload = async (file: File | undefined) => {
+        if (!file) return
+        try {
+            choose({ sticker: await imageFileToSticker(file) })
+        } catch (error) {
+            toast.error(error instanceof StickerError && error.reason === 'tooLarge' ? t('sticker.tooLarge') : t('sticker.unreadable'))
+        }
+    }
+
+    return (
+        <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-3">
+                <span className="flex size-16 shrink-0 items-center justify-center rounded-lg bg-muted/50" aria-hidden>
+                    {current?.kind === 'image' && <img src={current.src} alt="" className="size-16 object-contain" />}
+                    {current?.kind === 'emoji' && <span className="text-4xl leading-none">{current.emoji}</span>}
+                </span>
+                <div className="flex min-w-0 flex-col gap-1.5">
+                    <div className="flex flex-wrap gap-2">
+                        <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => fileRef.current?.click()}>
+                            <UploadIcon className="size-3.5" />
+                            {t('sticker.upload')}
+                        </Button>
+                        <Button type="button" variant="ghost" size="sm" disabled={disabled || !current} onClick={() => choose({ sticker: undefined })}>
+                            <XIcon className="size-3.5" />
+                            {t('sticker.remove')}
+                        </Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{t('sticker.hint')}</p>
+                </div>
+                <input
+                    ref={fileRef}
+                    type="file"
+                    accept="image/png,image/webp,image/gif,image/jpeg"
+                    className="hidden"
+                    onChange={event => {
+                        void upload(event.target.files?.[0])
+                        event.target.value = ''
+                    }}
+                />
+            </div>
+            <div className="grid grid-cols-8 gap-1.5">
+                {STICKER_EMOJI.map(emoji => (
+                    <Choice key={emoji} label={emoji} selected={chosenEmoji === emoji} disabled={disabled} onClick={() => choose({ sticker: { kind: 'emoji', emoji } })}>
+                        <span className="text-xl leading-none">{emoji}</span>
+                    </Choice>
+                ))}
+            </div>
+            <Input
+                value={typed}
+                disabled={disabled}
+                placeholder={t('sticker.anyEmoji')}
+                aria-label={t('sticker.anyEmoji')}
+                onChange={event => {
+                    setTyped(event.target.value)
+                    const emoji = firstEmoji(event.target.value)
+                    if (emoji) choose({ sticker: { kind: 'emoji', emoji } })
+                }}
+            />
+        </div>
+    )
+}
+
 type CoworkerLookPickerProps = {
     // The coworker: the look it wears while `look` is null is hashed from it.
     agentId: string
@@ -202,7 +274,7 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
     const section: SectionProps = { agentId, look: shown, choose: patch => onChange({ ...shown, ...patch }), disabled }
     const actions = (
         <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onChange({ eyes: pick(COWORKER_EYES), mouth: pick(COWORKER_MOUTHS), color: pick(COWORKER_PALETTE), material: pick(COWORKER_MATERIALS) })}>
+            <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onChange({ eyes: pick(COWORKER_EYES), mouth: pick(COWORKER_MOUTHS), color: pick(COWORKER_PALETTE), material: pick(COWORKER_MATERIALS), sticker: shown.sticker })}>
                 <RefreshCwIcon className="size-3.5" />
                 {t('shuffle')}
             </Button>
@@ -226,6 +298,9 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
                     <TabsTrigger value="face" className="flex-1">
                         {t('face')}
                     </TabsTrigger>
+                    <TabsTrigger value="sticker" className="flex-1">
+                        {t('sticker.title')}
+                    </TabsTrigger>
                 </TabsList>
                 <TabsContent value="color">
                     <ColorChoices {...section} />
@@ -236,6 +311,9 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
                 <TabsContent value="face" className="flex flex-col gap-3">
                     <EyesChoices {...section} />
                     <MouthChoices {...section} />
+                </TabsContent>
+                <TabsContent value="sticker">
+                    <StickerChoices {...section} />
                 </TabsContent>
                 {actions}
             </Tabs>
@@ -261,6 +339,9 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
             </Field>
             <Field label={t('mouth')}>
                 <MouthChoices {...section} />
+            </Field>
+            <Field label={t('sticker.title')}>
+                <StickerChoices {...section} />
             </Field>
         </div>
     )

@@ -20,7 +20,7 @@
         "customizeMe": "תעצב אותי!",
         "customizeName": "להתאים אישית את {name}",
         "lookTitle": "המראה של {name}",
-        "lookDescription": "הצבע, החומר והפנים"
+        "lookDescription": "הצבע, החומר, הפנים והמדבקה"
     },
     "agentChatsList": {
         "title": "שרשורים",
@@ -945,6 +945,15 @@
         "shuffle": "ערבוב",
         "reset": "ברירת מחדל",
         "customColor": "צבע מותאם אישית",
+        "sticker": {
+            "title": "מדבקה",
+            "upload": "העלאת תמונה",
+            "remove": "הסרה",
+            "hint": "PNG שקוף עובד הכי טוב. הוא מוקטן ל־64×64.",
+            "anyEmoji": "או הקלידו כל אימוג'י",
+            "tooLarge": "התמונה מפורטת מדי למדבקה. נסו PNG פשוט יותר.",
+            "unreadable": "לא ניתן היה לקרוא את הקובץ כתמונה"
+        },
         "materialOptions": {
             "classic": "קלאסי",
             "fluffy": "פרוותי",

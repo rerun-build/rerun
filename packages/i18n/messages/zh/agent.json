@@ -20,7 +20,7 @@
         "customizeMe": "来装扮我吧！",
         "customizeName": "自定义 {name}",
         "lookTitle": "{name} 的外观",
-        "lookDescription": "颜色、材质和面部"
+        "lookDescription": "它的颜色、材质、面孔和贴纸"
     },
     "agentChatsList": {
         "title": "对话",
@@ -945,6 +945,15 @@
         "shuffle": "随机",
         "reset": "默认",
         "customColor": "自定义颜色",
+        "sticker": {
+            "title": "贴纸",
+            "upload": "上传图片",
+            "remove": "移除",
+            "hint": "透明 PNG 效果最好，会缩小到 64×64。",
+            "anyEmoji": "或输入任意表情符号",
+            "tooLarge": "这张图片细节太多，不适合做贴纸。请换一张更简单的 PNG。",
+            "unreadable": "无法将此文件读取为图片"
+        },
         "materialOptions": {
             "classic": "经典",
             "fluffy": "蓬松",

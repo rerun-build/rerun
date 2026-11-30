@@ -20,7 +20,7 @@
         "customizeMe": "Pass mich an!",
         "customizeName": "{name} anpassen",
         "lookTitle": "Aussehen von {name}",
-        "lookDescription": "Farbe, Material und Gesicht"
+        "lookDescription": "Farbe, Material, Gesicht und Sticker"
     },
     "agentChatsList": {
         "title": "Threads",
@@ -945,6 +945,15 @@
         "shuffle": "Zufällig",
         "reset": "Standard",
         "customColor": "Eigene Farbe",
+        "sticker": {
+            "title": "Sticker",
+            "upload": "Bild hochladen",
+            "remove": "Entfernen",
+            "hint": "Ein transparentes PNG wirkt am besten. Es wird auf 64×64 verkleinert.",
+            "anyEmoji": "Oder ein beliebiges Emoji eingeben",
+            "tooLarge": "Dieses Bild ist zu detailreich für einen Sticker. Versuche ein einfacheres PNG.",
+            "unreadable": "Diese Datei konnte nicht als Bild gelesen werden"
+        },
         "materialOptions": {
             "classic": "Klassisch",
             "fluffy": "Flauschig",

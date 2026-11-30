@@ -20,7 +20,7 @@
         "customizeMe": "Personnalisez-moi !",
         "customizeName": "Personnaliser {name}",
         "lookTitle": "L’apparence de {name}",
-        "lookDescription": "Sa couleur, sa matière et son visage"
+        "lookDescription": "Sa couleur, sa matière, son visage et son sticker"
     },
     "agentChatsList": {
         "title": "Fils",
@@ -945,6 +945,15 @@
         "shuffle": "Au hasard",
         "reset": "Par défaut",
         "customColor": "Couleur personnalisée",
+        "sticker": {
+            "title": "Sticker",
+            "upload": "Importer une image",
+            "remove": "Retirer",
+            "hint": "Un PNG transparent rend le mieux. Il est réduit à 64×64.",
+            "anyEmoji": "Ou tapez un emoji",
+            "tooLarge": "Cette image est trop détaillée pour un sticker. Essayez un PNG plus simple.",
+            "unreadable": "Ce fichier n'a pas pu être lu comme une image"
+        },
         "materialOptions": {
             "classic": "Classique",
             "fluffy": "Duveteux",

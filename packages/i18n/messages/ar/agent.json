@@ -20,7 +20,7 @@
         "customizeMe": "خصّصني!",
         "customizeName": "تخصيص {name}",
         "lookTitle": "مظهر {name}",
-        "lookDescription": "لونه وخامته ووجهه"
+        "lookDescription": "لونه ومادته ووجهه وملصقه"
     },
     "agentChatsList": {
         "title": "المحادثات",
@@ -945,6 +945,15 @@
         "shuffle": "عشوائي",
         "reset": "افتراضي",
         "customColor": "لون مخصص",
+        "sticker": {
+            "title": "ملصق",
+            "upload": "رفع صورة",
+            "remove": "إزالة",
+            "hint": "أفضل خيار هو صورة PNG شفافة. يتم تصغيرها إلى 64×64.",
+            "anyEmoji": "أو اكتب أي رمز تعبيري",
+            "tooLarge": "هذه الصورة مفصّلة أكثر من اللازم لملصق. جرّب صورة PNG أبسط.",
+            "unreadable": "تعذّرت قراءة هذا الملف كصورة"
+        },
         "materialOptions": {
             "classic": "كلاسيكي",
             "fluffy": "زغبي",

@@ -20,7 +20,7 @@
         "customizeMe": "Me personalize!",
         "customizeName": "Personalizar {name}",
         "lookTitle": "Aparência de {name}",
-        "lookDescription": "A cor, o material e o rosto"
+        "lookDescription": "A cor, o material, o rosto e o adesivo"
     },
     "agentChatsList": {
         "title": "Tópicos",
@@ -945,6 +945,15 @@
         "shuffle": "Aleatório",
         "reset": "Padrão",
         "customColor": "Cor personalizada",
+        "sticker": {
+            "title": "Adesivo",
+            "upload": "Enviar imagem",
+            "remove": "Remover",
+            "hint": "Um PNG transparente fica melhor. Ele é reduzido para 64×64.",
+            "anyEmoji": "Ou digite qualquer emoji",
+            "tooLarge": "Esta imagem tem detalhes demais para um adesivo. Tente um PNG mais simples.",
+            "unreadable": "Não foi possível ler este arquivo como imagem"
+        },
         "materialOptions": {
             "classic": "Clássico",
             "fluffy": "Fofinho",

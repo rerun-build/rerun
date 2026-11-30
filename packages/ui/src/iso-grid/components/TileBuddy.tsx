@@ -5,6 +5,7 @@ import { HandIcon, TriangleAlertIcon } from '../../icons'
 import { useBuddyBlinks } from '../hooks/useBuddyBlinks'
 import { buddyFootprintShare, hashUnit } from '../iso'
 import type { TileStyle } from '../types'
+import type { CoworkerLook } from '@rerun/contracts'
 import { useKitTranslations } from '../../locale'
 import { tileStatusLabel } from '../status-label'
 import { BUDDY_GEOMETRY, BUDDY_VIEW, BuddyArt } from './buddy/BuddyArt'
@@ -61,6 +62,22 @@ type TileBuddyProps = {
     reducedMotion?: boolean
     paused?: boolean
     closesEyesAtRest?: boolean
+}
+
+const STICKER_SHARE = 0.46
+
+function BuddySticker({ sticker, width, size, bottom }: { sticker: NonNullable<CoworkerLook['sticker']>; width: number; size: number; bottom: number }) {
+    return (
+        <div className="absolute flex justify-center pointer-events-none select-none" style={{ left: 0, width, top: bottom - size, height: size, transition: 'top 200ms ease-out' }}>
+            {sticker.kind === 'image' ? (
+                <img src={sticker.src} alt="" draggable={false} className="h-full w-auto object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]" style={{ imageRendering: 'auto' }} />
+            ) : (
+                <span className="leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]" style={{ fontSize: size * 0.86 }}>
+                    {sticker.emoji}
+                </span>
+            )}
+        </div>
+    )
 }
 
 export function TileBuddy({ id, style, width, height, floorOffset, active, stretched, ghost, reducedMotion, paused, closesEyesAtRest }: TileBuddyProps) {
@@ -150,6 +167,8 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
                     <BuddyArt uid={uid} id={id} mood={mood} look={look} plain={plain} detail={unit * zoom} closesEyesAtRest={closesEyesAtRest} />
                 </svg>
             </div>
+
+            {look.sticker && !ghost && <BuddySticker sticker={look.sticker} width={width} size={blockWidth * unit * STICKER_SHARE} bottom={labelTop - blockWidth * unit * 0.08} />}
 
             {(style.label != null || statusRow) && (
                 <div className="absolute flex justify-center pointer-events-none select-none" style={{ left: 0, width, top: labelTop, transform: 'translateY(-50%)', transition: 'top 200ms ease-out' }}>
