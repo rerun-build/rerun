@@ -74,8 +74,7 @@ version the folder is at against the one this build takes it to.
     "isolated": true,
     "memory": { "state": "ok", "usedMb": 2310, "limitMb": 6912, "availableMb": 4980, "pressure": 0.4, "oomKills": 0 },
     "cpu": { "state": "tight", "pressure": 67.4 },
-    "disk": { "state": "ok", "freeMb": 12100, "totalMb": 19217 },
-    "top": [{ "agentId": "ada", "memoryMb": 1220, "processes": 9, "browserProcesses": 7 }]
+    "disk": { "state": "ok", "freeMb": 12100, "totalMb": 19217 }
   }
 }
 ```
@@ -89,8 +88,8 @@ version the folder is at against the one this build takes it to.
   avg10` of `/proc/pressure/cpu`): `tight` from 60, `full` from 90, back 15 under. Disk reads the free
   space of the data-dir: `tight` under 2 GiB, `full` under 500 MiB; `cleanedMb`, once present, is what
   the engine freed of the regenerable caches since it started. `oomKills` counts the commands the
-  kernel killed for memory in the coworkers' cgroup. `top` lists the coworkers whose processes hold
-  the most memory, from the `RERUN_AGENT_ID` the engine puts in their environment.
+  kernel killed for memory in the coworkers' cgroup. Who holds the memory is not said here, where no
+  key is asked: see [`GET /resources`](#get-resources).
 - A route whose write fails for want of space, on a disk that is `tight` or `full`, answers `507` with `{ "error": "...", "code": "disk_full" }`.
 - `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight, `claimedSessions`
   the conversations holding a run (the two should move together, apart from the script of a routine,
@@ -109,6 +108,26 @@ version the folder is at against the one this build takes it to.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
   `restarting`, `success` or `error`, with `error` then), `null` before the first one.
+
+### `GET /resources`
+
+The same sample as `resources` of `/health`, behind the API key, with `top`: up to 5 coworkers whose
+processes hold the most memory, heaviest first, from the `RERUN_AGENT_ID` the engine puts in their
+environment. `resources` is `null` until the first sample, or on a machine whose `/proc` the engine
+cannot read.
+
+```json
+{
+  "resources": {
+    "sampledAt": "2026-11-16T09:12:30.000Z",
+    "isolated": true,
+    "memory": { "state": "ok", "usedMb": 2310, "limitMb": 6912, "availableMb": 4980, "pressure": 0.4, "oomKills": 0 },
+    "cpu": { "state": "tight", "pressure": 67.4 },
+    "disk": { "state": "ok", "freeMb": 12100, "totalMb": 19217 },
+    "top": [{ "agentId": "ada", "memoryMb": 1220, "processes": 9, "browserProcesses": 7 }]
+  }
+}
+```
 
 ### `GET /doctor`
 

@@ -38,7 +38,7 @@ function MachineLoadAlert({ kind, resources }: { kind: Exclude<MachineAlertKind,
     // Busy processors slow the coworkers down without stopping them: a warning, as on the mobile app.
     const warning = kind === 'cpu'
 
-    const top = kind === 'memory' ? resources?.top[0] : undefined
+    const top = kind === 'memory' ? resources?.top?.[0] : undefined
     const topName = top ? agents.find(agent => agent.id === top.agentId)?.name : undefined
     const limitGb = resources ? formatNumber(resources.memory.limitMb / 1024, locale, { maximumFractionDigits: 1 }) : ''
 

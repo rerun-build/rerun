@@ -148,6 +148,7 @@ set. The full contract, with bodies and errors, is in [docs/API.md](./docs/API.m
 
 ```
 GET    /health                               liveness, capabilities, data-dir version
+GET    /resources                            what the machine has left, and the coworkers holding the most memory
 GET    /doctor                               read-only data-dir checks
 POST   /update                               self-update (git or prebuilt artifact)
 GET    /tools                                tool families and their tools
@@ -283,7 +284,8 @@ Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the e
 `coworker processes share the engine cgroup` once and runs as before.
 
 Every 5 s the engine samples what the machine has left (memory, processor pressure, the free space
-of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`). The memory
+of the data-dir) and `/health` answers from that sample (`resources`, see `docs/API.md`), without
+the coworkers that hold the most memory: `/health` asks for no key, so `GET /resources` names them. The memory
 in use is `memory.current` of `work/` less the page cache of the files its processes read and wrote
 (`file` minus `shmem` of `memory.stat`), which the kernel gives back when they need it. A shell
 command the kernel kills for memory tells the coworker so, a turn on a subscription CLI during which
