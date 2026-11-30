@@ -57,9 +57,11 @@ export function releaseReserve(path: string): boolean {
 }
 
 // The caches a coworker's installs leave in the home of the service user: they come back on the next
-// install. Never anything under the data-dir, where the coworkers' own files are.
-export const TIGHT_CACHES = ['.cache/pip', '.npm', '.cache/uv', '.cache/yarn'] as const
-export const FULL_CACHES = ['.cache/huggingface'] as const
+// install. Never anything under the data-dir, where the coworkers' own files are. A tight disk only
+// loses downloads nothing runs from. `~/.npm/_npx` and `~/.cache/uv` hold the code of what `npx` and
+// `uvx` started (an MCP server): they go only once the disk is full.
+export const TIGHT_CACHES = ['.cache/pip', '.npm/_cacache', '.cache/yarn'] as const
+export const FULL_CACHES = ['.npm', '.cache/uv', '.cache/huggingface'] as const
 
 export type CleanRunner = {
     remove: (path: string) => Promise<void>
@@ -76,8 +78,9 @@ export const cleanRunner = (freeBytes: () => number | null): CleanRunner => ({
     freeBytes,
 })
 
-// `tight`: pip, npm and apt. `full`: the Hugging Face models too, which can weigh gigabytes and take
-// long to download again. Returns what the disk gained, measured on its free space.
+// `tight`: the downloads of pip, npm, yarn and apt. `full`: what npx and uvx run from and the Hugging
+// Face models too, which can weigh gigabytes and take long to download again. Returns what the disk
+// gained, measured on its free space.
 export async function cleanRegenerableCaches(level: Exclude<ResourceState, 'ok'>, runner: CleanRunner, home: string = homedir()): Promise<number> {
     const before = runner.freeBytes()
     const caches = level === 'full' ? [...TIGHT_CACHES, ...FULL_CACHES] : [...TIGHT_CACHES]

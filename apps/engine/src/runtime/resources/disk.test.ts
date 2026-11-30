@@ -67,15 +67,15 @@ describe('the reserve', () => {
 })
 
 describe('cleanRegenerableCaches', () => {
-    it('clears pip, npm and apt when the disk gets tight, the Hugging Face models too when it is full, never the data-dir', async () => {
+    it('clears the downloads of pip, npm, yarn and apt when the disk gets tight, what npx and uvx run from and the models only when it is full, never the data-dir', async () => {
         const tight = runner([200 * MIB])
         expect(await cleanRegenerableCaches('tight', tight.fake, '/home/rerun')).toBe(200 * MIB)
-        expect(tight.removed).toEqual(['/home/rerun/.cache/pip', '/home/rerun/.npm', '/home/rerun/.cache/uv', '/home/rerun/.cache/yarn'])
+        expect(tight.removed).toEqual(['/home/rerun/.cache/pip', '/home/rerun/.npm/_cacache', '/home/rerun/.cache/yarn'])
         expect(tight.calls.apt).toBe(1)
 
         const full = runner()
         await cleanRegenerableCaches('full', full.fake, '/home/rerun')
-        expect(full.removed).toContain('/home/rerun/.cache/huggingface')
+        expect(full.removed).toEqual(['/home/rerun/.cache/pip', '/home/rerun/.npm/_cacache', '/home/rerun/.cache/yarn', '/home/rerun/.npm', '/home/rerun/.cache/uv', '/home/rerun/.cache/huggingface'])
         expect(full.removed.every(path => !path.includes('/rerun/agents'))).toBe(true)
     })
 })
