@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_STYLES, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
 import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
@@ -215,6 +215,8 @@ const AGENT_TOOL_DEFS = [
                             properties: { kind: { type: 'string', enum: ['icon', 'emoji', 'image'] }, icon: { type: 'string' }, emoji: { type: 'string' }, src: { type: 'string' } },
                             required: ['kind'],
                         },
+                        stickerStyle: { type: 'string', enum: [...COWORKER_STICKER_STYLES], description: 'flat (the default) prints the sticker on its top, standing stands it upright above its head.' },
+                        hideName: { type: 'boolean', description: 'true hides its name under it on the board; the label still shows while it waits for the user or hits an error.' },
                     },
                     required: ['eyes', 'mouth', 'color'],
                 },

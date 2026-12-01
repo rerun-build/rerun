@@ -1005,6 +1005,13 @@
             "error": "Parecida com a cor de um coworker com falha: vai ser mais difícil perceber quando ele falhar.",
             "waiting": "Parecida com a cor de um coworker esperando por você: vai ser mais difícil perceber quando ele estiver esperando."
         },
+        "stickerOptions": {
+            "style": "Estilo",
+            "flat": "Deitado",
+            "standing": "Em pé",
+            "showName": "Mostrar o nome",
+            "showNameHint": "Oculto, o rótulo ainda aparece quando ele espera por você ou encontra um erro."
+        },
         "stickerPicker": {
             "search": "Buscar adesivos",
             "searchIcons": "Buscar {count, number} ícones",

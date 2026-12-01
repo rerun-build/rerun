@@ -34,12 +34,17 @@ export const coworkerStickerSchema = z.discriminatedUnion('kind', [
 ])
 export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
 
+export const COWORKER_STICKER_STYLES = ['flat', 'standing'] as const
+export type CoworkerStickerStyle = (typeof COWORKER_STICKER_STYLES)[number]
+
 export const coworkerLookSchema = z.object({
     eyes: z.enum(COWORKER_EYES),
     mouth: z.enum(COWORKER_MOUTHS),
     color: coworkerColorSchema,
     material: z.enum(COWORKER_MATERIALS).optional(),
     sticker: coworkerStickerSchema.optional(),
+    stickerStyle: z.enum(COWORKER_STICKER_STYLES).optional(),
+    hideName: z.boolean().optional(),
 })
 export type CoworkerLook = z.infer<typeof coworkerLookSchema>
 

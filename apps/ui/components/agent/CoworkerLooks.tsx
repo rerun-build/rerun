@@ -16,7 +16,7 @@ function stickerKey(sticker: CoworkerSticker | undefined) {
 // The agents array changes with every status; the looks almost never. Selecting this string keeps
 // every buddy of the page from drawing again each time a coworker starts or ends a run.
 function looksSignature(agents: IsoAgent[]) {
-    return agents.flatMap(agent => (agent.look ? [`${agent.id} ${agent.look.eyes} ${agent.look.mouth} ${agent.look.color} ${agent.look.material ?? 'classic'} ${stickerKey(agent.look.sticker)}`] : [])).join('\n')
+    return agents.flatMap(agent => (agent.look ? [`${agent.id} ${agent.look.eyes} ${agent.look.mouth} ${agent.look.color} ${agent.look.material ?? 'classic'} ${stickerKey(agent.look.sticker)} ${agent.look.stickerStyle ?? 'flat'} ${agent.look.hideName ? 'nameless' : 'named'}`] : [])).join('\n')
 }
 
 function looksOf(agents: IsoAgent[]) {

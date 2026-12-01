@@ -1115,6 +1115,13 @@
             "error": "Close to the color of a coworker that broke down: it will be harder to tell when it does.",
             "waiting": "Close to the color of a coworker waiting for you: it will be harder to tell when it waits."
         },
+        "stickerOptions": {
+            "style": "Style",
+            "flat": "Flat",
+            "standing": "Standing",
+            "showName": "Show name",
+            "showNameHint": "When hidden, the label still shows while it waits for you or hits an error."
+        },
         "stickerPicker": {
             "search": "Search stickers",
             "searchIcons": "Search {count, number} icons",

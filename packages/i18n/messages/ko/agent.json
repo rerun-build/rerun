@@ -1005,6 +1005,13 @@
             "error": "고장 난 동료의 색과 비슷해서, 고장 났을 때 알아보기 어려워요.",
             "waiting": "나를 기다리는 동료의 색과 비슷해서, 기다릴 때 알아보기 어려워요."
         },
+        "stickerOptions": {
+            "style": "스타일",
+            "flat": "평평하게",
+            "standing": "세워서",
+            "showName": "이름 표시",
+            "showNameHint": "숨겨도 당신을 기다리거나 오류가 나면 라벨이 다시 보입니다."
+        },
         "stickerPicker": {
             "search": "스티커 검색",
             "searchIcons": "아이콘 {count, number}개 검색",

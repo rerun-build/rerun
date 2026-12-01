@@ -3,11 +3,13 @@
 import { Button } from '@/components/ui/button'
 import { ColorPicker } from '@/components/ui/color-picker'
 import { Field } from '@/components/ui/field'
+import { Segmented } from '@/components/ui/segmented'
+import { Switch } from '@/components/ui/switch'
 import { StickerPicker } from '@/components/agent/StickerPicker'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { HistoryIcon, PlusIcon, RefreshCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook, type CoworkerSticker } from '@rerun/contracts'
+import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook, type CoworkerSticker, type CoworkerStickerStyle } from '@rerun/contracts'
 import { AgentBuddy, BUDDY_FACE_CENTER, BUDDY_GEOMETRY, BuddyFace, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { BUDDY_STATE_COLOR } from '@rerun/ui/iso-grid/buddy-look'
 import { useTranslations } from 'next-intl'
@@ -195,6 +197,33 @@ type CoworkerLookPickerProps = {
     onTabChange?: (tab: CoworkerLookTab) => void
 }
 
+function StickerOptions({ look, choose, disabled }: SectionProps) {
+    const t = useTranslations('agent.coworkerLook.stickerOptions')
+    const style: CoworkerStickerStyle = look.stickerStyle ?? 'flat'
+    return (
+        <div className="flex flex-col gap-3">
+            <div className={cn('flex flex-wrap items-center justify-between gap-2', (disabled || !look.sticker) && 'pointer-events-none opacity-50')}>
+                <span className="text-sm">{t('style')}</span>
+                <Segmented<CoworkerStickerStyle>
+                    options={[
+                        { value: 'flat', label: t('flat') },
+                        { value: 'standing', label: t('standing') },
+                    ]}
+                    value={style}
+                    onChange={next => choose({ stickerStyle: next === 'flat' ? undefined : next })}
+                />
+            </div>
+            <label className="flex items-center justify-between gap-3">
+                <span className="flex flex-col">
+                    <span className="text-sm">{t('showName')}</span>
+                    <span className="text-xs text-muted-foreground">{t('showNameHint')}</span>
+                </span>
+                <Switch checked={!look.hideName} disabled={disabled} onCheckedChange={show => choose({ hideName: show ? undefined : true })} />
+            </label>
+        </div>
+    )
+}
+
 export type CoworkerLookTab = 'color' | 'material' | 'face' | 'sticker'
 const isLookTab = (value: string): value is CoworkerLookTab => value === 'color' || value === 'material' || value === 'face' || value === 'sticker'
 
@@ -207,13 +236,18 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
     const shown = look ?? hashedBuddyLook(agentId)
     const section: SectionProps = { agentId, look: shown, choose: patch => onChange({ ...shown, ...patch }), disabled }
     const setSticker = (sticker: CoworkerSticker | null) => {
-        const { eyes, mouth, color, material } = shown
-        onChange({ eyes, mouth, color, ...(material && { material }), ...(sticker && { sticker }) })
+        const { eyes, mouth, color, material, stickerStyle, hideName } = shown
+        onChange({ eyes, mouth, color, ...(material && { material }), ...(sticker && { sticker }), ...(stickerStyle && { stickerStyle }), ...(hideName && { hideName }) })
     }
-    const stickerPicker = <StickerPicker sticker={shown.sticker ?? null} onChange={setSticker} disabled={disabled} />
+    const stickerPicker = (
+        <div className="flex flex-col gap-3">
+            <StickerPicker sticker={shown.sticker ?? null} onChange={setSticker} disabled={disabled} />
+            <StickerOptions {...section} />
+        </div>
+    )
     const actions = (
         <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onChange({ eyes: pick(COWORKER_EYES), mouth: pick(COWORKER_MOUTHS), color: pick(COWORKER_PALETTE), material: pick(COWORKER_MATERIALS), ...(shown.sticker && { sticker: shown.sticker }) })}>
+            <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => onChange({ eyes: pick(COWORKER_EYES), mouth: pick(COWORKER_MOUTHS), color: pick(COWORKER_PALETTE), material: pick(COWORKER_MATERIALS), ...(shown.sticker && { sticker: shown.sticker }), ...(shown.stickerStyle && { stickerStyle: shown.stickerStyle }), ...(shown.hideName && { hideName: true }) })}>
                 <RefreshCwIcon className="size-3.5" />
                 {t('shuffle')}
             </Button>

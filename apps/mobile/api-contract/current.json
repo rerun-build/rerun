@@ -1519,6 +1519,9 @@
                                                         ],
                                                         "type": "string"
                                                     },
+                                                    "hideName": {
+                                                        "type": "boolean"
+                                                    },
                                                     "material": {
                                                         "enum": [
                                                             "classic",
@@ -1606,6 +1609,13 @@
                                                                 "type": "object"
                                                             }
                                                         ]
+                                                    },
+                                                    "stickerStyle": {
+                                                        "enum": [
+                                                            "flat",
+                                                            "standing"
+                                                        ],
+                                                        "type": "string"
                                                     }
                                                 },
                                                 "required": [
@@ -1711,6 +1721,9 @@
                                                 ],
                                                 "type": "string"
                                             },
+                                            "hideName": {
+                                                "type": "boolean"
+                                            },
                                             "material": {
                                                 "enum": [
                                                     "classic",
@@ -1798,6 +1811,13 @@
                                                         "type": "object"
                                                     }
                                                 ]
+                                            },
+                                            "stickerStyle": {
+                                                "enum": [
+                                                    "flat",
+                                                    "standing"
+                                                ],
+                                                "type": "string"
                                             }
                                         },
                                         "required": [
@@ -2141,6 +2161,9 @@
                                                             ],
                                                             "type": "string"
                                                         },
+                                                        "hideName": {
+                                                            "type": "boolean"
+                                                        },
                                                         "material": {
                                                             "enum": [
                                                                 "classic",
@@ -2228,6 +2251,13 @@
                                                                     "type": "object"
                                                                 }
                                                             ]
+                                                        },
+                                                        "stickerStyle": {
+                                                            "enum": [
+                                                                "flat",
+                                                                "standing"
+                                                            ],
+                                                            "type": "string"
                                                         }
                                                     },
                                                     "required": [
@@ -2717,6 +2747,9 @@
                                                 ],
                                                 "type": "string"
                                             },
+                                            "hideName": {
+                                                "type": "boolean"
+                                            },
                                             "material": {
                                                 "enum": [
                                                     "classic",
@@ -2804,6 +2837,13 @@
                                                         "type": "object"
                                                     }
                                                 ]
+                                            },
+                                            "stickerStyle": {
+                                                "enum": [
+                                                    "flat",
+                                                    "standing"
+                                                ],
+                                                "type": "string"
                                             }
                                         },
                                         "required": [

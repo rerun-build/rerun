@@ -1005,6 +1005,13 @@
             "error": "Ähnlich der Farbe eines ausgefallenen Coworkers: Du erkennst schwerer, wenn er ausfällt.",
             "waiting": "Ähnlich der Farbe eines Coworkers, der auf dich wartet: Du erkennst schwerer, wenn er wartet."
         },
+        "stickerOptions": {
+            "style": "Stil",
+            "flat": "Flach",
+            "standing": "Stehend",
+            "showName": "Namen zeigen",
+            "showNameHint": "Ausgeblendet erscheint das Etikett trotzdem, wenn er auf dich wartet oder einen Fehler hat."
+        },
         "stickerPicker": {
             "search": "Sticker suchen",
             "searchIcons": "{count, number} Symbole suchen",

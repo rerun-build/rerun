@@ -2,7 +2,7 @@
 
 import { loadStickerIcon, type StickerIconGlyph } from '@rerun/cloud/sticker-icons'
 import type { CoworkerSticker } from '@rerun/contracts'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { topPlane } from './BuddyMaterial'
 import type { BoxGeometry } from './RoundedBox'
 
@@ -20,7 +20,7 @@ const loadedIcons = new Map<string, StickerIconGlyph | null>()
 
 // The icon a sticker names, null while it loads or when the pack has none of that name. Each one is
 // fetched once for every buddy that wears it.
-function useStickerIcon(name: string | null): StickerIconGlyph | null {
+export function useStickerIcon(name: string | null): StickerIconGlyph | null {
     const [loaded, setLoaded] = useState<{ name: string; Icon: StickerIconGlyph | null } | null>(null)
     useEffect(() => {
         if (!name || loadedIcons.has(name)) return
@@ -78,5 +78,26 @@ export function BuddySticker({ uid, sticker, geometry }: { uid: string; sticker:
             )}
             <g transform={`translate(${centre} ${centre}) rotate(90)`}>{ink}</g>
         </g>
+    )
+}
+
+export function StandingSticker({ sticker, size, style }: { sticker: CoworkerSticker; size: number; style?: CSSProperties }) {
+    const Icon = useStickerIcon(sticker.kind === 'icon' ? sticker.icon : null)
+    let ink = null
+    if (sticker.kind === 'icon') {
+        if (Icon) ink = <Icon width={size * ICON_SHARE} height={size * ICON_SHARE} color="var(--iso-buddy-standing-icon, currentColor)" />
+    } else if (sticker.kind === 'emoji') {
+        ink = (
+            <span className="leading-none" style={{ fontSize: size * EMOJI_SHARE }}>
+                {sticker.emoji}
+            </span>
+        )
+    } else {
+        ink = <img src={sticker.src} alt="" draggable={false} className="h-full w-auto object-contain" />
+    }
+    return (
+        <div data-sticker-standing="" className="absolute flex items-center justify-center pointer-events-none select-none text-foreground drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]" style={{ height: size, ...style }}>
+            {ink}
+        </div>
     )
 }
