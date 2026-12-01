@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import type { BoxLook } from '@rerun/contracts'
 
 import { BOX_NOT_FOUND, assertSpaceAccess, isAdminActor, type Actor } from '@/app/api/_auth/access'
 import { ensureWorkspaceNamed, resolveBoxName } from '@/app/api/_services/naming.service'
@@ -159,6 +160,13 @@ export async function renameBox(actor: Actor, spaceId: string, newName: string):
     const supabase = createServiceRoleClient()
     const { error } = await supabase.from('spaces').update<Database['public']['Tables']['spaces']['Update']>({ name: newName }).eq('id', spaceId)
     if (error) throw new AppError('renameBoxFailedBecause', { message: error.message })
+}
+
+export async function setBoxLook(actor: Actor, spaceId: string, look: BoxLook | null): Promise<void> {
+    await assertSpaceAccess(spaceId, 'manage', actor)
+    const supabase = createServiceRoleClient()
+    const { error } = await supabase.from('spaces').update<Database['public']['Tables']['spaces']['Update']>({ look }).eq('id', spaceId)
+    if (error) throw new AppError('boxLookFailedBecause', { message: error.message })
 }
 
 const DETACH_BATCH = 2000

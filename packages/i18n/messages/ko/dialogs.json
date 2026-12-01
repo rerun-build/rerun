@@ -290,6 +290,24 @@
         "nameRequired": "이름을 입력하세요",
         "nameTooLong": "{max}자 이내로 입력하세요"
     },
+    "boxLook": {
+        "title": "{name}의 색상과 표지판",
+        "description": "Boxes를 한눈에 구분하세요. 워크스페이스의 모두가 변경을 봅니다.",
+        "color": "색상",
+        "noColor": "색상 없음",
+        "sign": "표지판",
+        "spot": "표지판 위치",
+        "spots": {
+            "top": "뒤쪽 모서리",
+            "right": "오른쪽 모서리",
+            "bottom": "앞쪽 모서리",
+            "left": "왼쪽 모서리",
+            "center": "가운데"
+        },
+        "spotHint": "표지판은 고른 모서리 바로 위나 Box의 가운데에 섭니다.",
+        "spotNeedsSign": "먼저 이모지나 이미지를 고르세요.",
+        "done": "완료"
+    },
     "newAgent": {
         "title": "새 동료",
         "description": "할 일을 설명하거나, 추천 또는 템플릿에서 시작하세요.",

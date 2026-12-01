@@ -290,6 +290,24 @@
         "nameRequired": "Name ist erforderlich",
         "nameTooLong": "Maximal {max} Zeichen"
     },
+    "boxLook": {
+        "title": "Farbe und Schild von {name}",
+        "description": "Unterscheide deine Boxes auf einen Blick. Alle im Workspace sehen die Änderung.",
+        "color": "Farbe",
+        "noColor": "Keine Farbe",
+        "sign": "Schild",
+        "spot": "Wo das Schild steht",
+        "spots": {
+            "top": "Hintere Ecke",
+            "right": "Rechte Ecke",
+            "bottom": "Vordere Ecke",
+            "left": "Linke Ecke",
+            "center": "Mitte"
+        },
+        "spotHint": "Das Schild steht genau auf der gewählten Ecke oder in der Mitte der Box.",
+        "spotNeedsSign": "Wähle zuerst ein Emoji oder ein Bild.",
+        "done": "Fertig"
+    },
     "newAgent": {
         "title": "Neuer Coworker",
         "description": "Beschreib die Aufgabe oder starte mit einem Vorschlag oder einer Vorlage.",

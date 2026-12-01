@@ -564,6 +564,7 @@
     "coworkerCouldNotBeReached": "无法联系到同事。",
     "templateSlugTaken": "slug 为“{slug}”的模板已存在",
     "renameBoxFailedBecause": "无法重命名 Box：{message}",
+    "boxLookFailedBecause": "无法更改 Box 的颜色或标牌：{message}",
     "deleteBoxFailedBecause": "无法删除 Box：{message}",
     "cancelReasonRequired": "请简单告诉我们您离开的原因。",
     "cancelReasonTooLong": "请少于 1,000 个字符。",

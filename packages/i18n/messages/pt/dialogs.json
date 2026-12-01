@@ -290,6 +290,24 @@
         "nameRequired": "O nome é obrigatório",
         "nameTooLong": "Use menos de {max} caracteres"
     },
+    "boxLook": {
+        "title": "Cor e placa de {name}",
+        "description": "Diferencie suas Boxes num relance. Todo o espaço de trabalho vê a mudança.",
+        "color": "Cor",
+        "noColor": "Sem cor",
+        "sign": "Placa",
+        "spot": "Onde a placa fica",
+        "spots": {
+            "top": "Canto de trás",
+            "right": "Canto direito",
+            "bottom": "Canto da frente",
+            "left": "Canto esquerdo",
+            "center": "Meio"
+        },
+        "spotHint": "A placa fica bem no canto que você escolher, ou no meio da Box.",
+        "spotNeedsSign": "Escolha primeiro um emoji ou uma imagem.",
+        "done": "Pronto"
+    },
     "newAgent": {
         "title": "Novo coworker",
         "description": "Descreva o trabalho, ou comece de uma sugestão ou de um template.",

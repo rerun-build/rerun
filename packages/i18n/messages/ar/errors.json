@@ -564,6 +564,7 @@
     "coworkerCouldNotBeReached": "تعذّر الوصول إلى الزميل.",
     "templateSlugTaken": "يوجد بالفعل قالب بالمعرّف \"{slug}\"",
     "renameBoxFailedBecause": "تعذّرت إعادة تسمية Box: {message}",
+    "boxLookFailedBecause": "تعذّر تغيير لون Box أو لافتته: {message}",
     "deleteBoxFailedBecause": "تعذّر حذف Box: {message}",
     "cancelReasonRequired": "أخبرنا ببضع كلمات لماذا تغادر.",
     "cancelReasonTooLong": "اجعله أقل من 1,000 حرف.",

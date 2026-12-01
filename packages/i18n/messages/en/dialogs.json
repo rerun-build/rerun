@@ -380,6 +380,24 @@
         "nameRequired": "Name is required",
         "nameTooLong": "Keep it under {max} characters"
     },
+    "boxLook": {
+        "title": "Color and sign of {name}",
+        "description": "Tell your Boxes apart at a glance. Everyone in the workspace sees the change.",
+        "color": "Color",
+        "noColor": "No color",
+        "sign": "Sign",
+        "spot": "Where the sign stands",
+        "spots": {
+            "top": "Back corner",
+            "right": "Right corner",
+            "bottom": "Front corner",
+            "left": "Left corner",
+            "center": "Middle"
+        },
+        "spotHint": "The sign stands right on the corner you pick, or in the middle of the Box.",
+        "spotNeedsSign": "Pick an emoji or an image first.",
+        "done": "Done"
+    },
     "newAgent": {
         "title": "New coworker",
         "description": "Describe the job, or start from a suggestion or a template.",

@@ -10,6 +10,7 @@ import { TileToastBubble } from './components/TileToastBubble'
 import { TileLinks } from './components/TileLinks'
 import { BeamRing } from './components/BeamRing'
 import { ContainerBlock } from './components/ContainerBlock'
+import { ContainerSign } from './components/ContainerSign'
 import { ContainerDrawPreview } from './components/ContainerDrawPreview'
 import { ContainerAddHandles } from './components/ContainerAddHandles'
 import { BuddyZoomProvider, detailZoom } from './components/buddy/buddy-zoom'
@@ -1341,6 +1342,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                         />
                     )
                 })}
+
+                {containers.map(container => (boxDrop?.source.id === container.id ? null : <ContainerSign key={`${container.id}:sign`} container={container} worldOffset={worldOffset} />))}
 
                 {resolvedShowLinks && <TileLinks tiles={placedTiles} liveLinks={liveLinks} containers={containers} worldOffset={worldOffset} svgHalfW={svgHalfW} svgHalfH={svgHalfH} reducedMotion={reducedMotion} />}
 

@@ -3242,6 +3242,7 @@ export type Database = {
           col_start: number
           created_at: string | null
           id: string
+          look: Json | null
           name: string | null
           row_end: number
           row_start: number
@@ -3254,6 +3255,7 @@ export type Database = {
           col_start: number
           created_at?: string | null
           id?: string
+          look?: Json | null
           name?: string | null
           row_end: number
           row_start: number
@@ -3266,6 +3268,7 @@ export type Database = {
           col_start?: number
           created_at?: string | null
           id?: string
+          look?: Json | null
           name?: string | null
           row_end?: number
           row_start?: number
