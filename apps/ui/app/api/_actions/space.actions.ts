@@ -4,7 +4,8 @@ import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error
 import { assertAdminUser } from '@/lib/auth/admin'
 import { actorFromContext, requireLightSessionActor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { createBox, deleteBox, renameBox } from '@/app/api/_services/box.service'
+import { createBox, deleteBox, renameBox, setBoxLook } from '@/app/api/_services/box.service'
+import { boxLookSchema, type BoxLook } from '@rerun/contracts'
 import { findWorkspaceEngine, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { restartManagedEngine } from '@rerun/cloud/engines'
 import type { SpaceSide } from '@/lib/board/space-layout'
@@ -28,6 +29,10 @@ export async function claimSpaceAction(params: { workspaceId: number; name?: str
 
 export async function renameSpaceAction(spaceId: string, newName: string): Promise<void> {
     await renameBox(await requireLightSessionActor(), spaceId, newName)
+}
+
+export async function setSpaceLookAction(spaceId: string, look: BoxLook | null): Promise<void> {
+    await setBoxLook(await requireLightSessionActor(), spaceId, boxLookSchema.nullable().parse(look))
 }
 
 export async function deleteSpaceAction(spaceId: string): Promise<ActionResult> {

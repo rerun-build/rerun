@@ -7,10 +7,11 @@ import { DeleteAgentDialog } from '@/components/dialogs/DeleteAgentDialog'
 import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
 import { RenameAgentDialog } from '@/components/dialogs/RenameAgentDialog'
 import { RenameBoxDialog } from '@/components/dialogs/RenameBoxDialog'
+import { BoxLookDialog } from '@/components/dialogs/BoxLookDialog'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useBoxViewer, useCanManageAgent, useCanManageSpace, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
-import { CirclePlusIcon, CopyPlusIcon, Link2, MessageCircle, PencilIcon, SettingsIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
+import { CirclePlusIcon, CopyPlusIcon, Link2, MessageCircle, PaintbrushIcon, PencilIcon, SettingsIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
@@ -49,6 +50,7 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const [shareAgentId, setShareAgentId] = useState<string | null>(null)
     const [deleteSpaceId, setDeleteSpaceId] = useState<string | null>(null)
     const [renameSpaceId, setRenameSpaceId] = useState<string | null>(null)
+    const [lookSpaceId, setLookSpaceId] = useState<string | null>(null)
     const [accessSpaceId, setAccessSpaceId] = useState<string | null>(null)
 
     const targetAgent = target?.kind === 'agent' ? agents.find(agent => agent.id === target.id) : undefined
@@ -154,6 +156,12 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                                 {t('rename')}
                             </ContextMenuItem>
                         </Forbidden>
+                        <Forbidden reason={spaceReason}>
+                            <ContextMenuItem disabled={!canManageSpace} className="w-full" onSelect={() => setLookSpaceId(targetSpace.id)}>
+                                <PaintbrushIcon className="size-4" />
+                                {t('colorAndSign')}
+                            </ContextMenuItem>
+                        </Forbidden>
                         <Forbidden reason={workspaceAdmin ? undefined : t('boxAccessAdminOnly')}>
                             <ContextMenuItem disabled={!workspaceAdmin} className="w-full" onSelect={() => setAccessSpaceId(targetSpace.id)}>
                                 <UsersIcon className="size-4" />
@@ -206,6 +214,14 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                 open={!!renameSpaceId}
                 onOpenChange={open => {
                     if (!open) setRenameSpaceId(null)
+                }}
+            />
+
+            <BoxLookDialog
+                space={lookSpaceId ? spaces.find(space => space.id === lookSpaceId) : undefined}
+                open={!!lookSpaceId}
+                onOpenChange={open => {
+                    if (!open) setLookSpaceId(null)
                 }}
             />
 

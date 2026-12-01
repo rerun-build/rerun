@@ -20,7 +20,7 @@ const loadedIcons = new Map<string, StickerIconGlyph | null>()
 
 // The icon a sticker names, null while it loads or when the pack has none of that name. Each one is
 // fetched once for every buddy that wears it.
-function useStickerIcon(name: string | null): StickerIconGlyph | null {
+export function useStickerIcon(name: string | null): StickerIconGlyph | null {
     const [loaded, setLoaded] = useState<{ name: string; Icon: StickerIconGlyph | null } | null>(null)
     useEffect(() => {
         if (!name || loadedIcons.has(name)) return

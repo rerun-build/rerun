@@ -290,6 +290,24 @@
         "nameRequired": "請輸入名稱",
         "nameTooLong": "請少於 {max} 個字元"
     },
+    "boxLook": {
+        "title": "{name} 的顏色和標牌",
+        "description": "一眼分辨你的 Boxes。工作區裡的所有人都會看到變更。",
+        "color": "顏色",
+        "noColor": "無顏色",
+        "sign": "標牌",
+        "spot": "標牌位置",
+        "spots": {
+            "top": "後角",
+            "right": "右角",
+            "bottom": "前角",
+            "left": "左角",
+            "center": "中間"
+        },
+        "spotHint": "標牌立在你選的角上，或 Box 的中間。",
+        "spotNeedsSign": "請先選擇一個表情符號或圖片。",
+        "done": "完成"
+    },
     "newAgent": {
         "title": "新同事",
         "description": "描述工作內容，或從建議或範本開始。",

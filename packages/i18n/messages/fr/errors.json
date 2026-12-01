@@ -564,6 +564,7 @@
     "coworkerCouldNotBeReached": "Impossible de joindre le coworker.",
     "templateSlugTaken": "Un template avec le slug \"{slug}\" existe déjà",
     "renameBoxFailedBecause": "Impossible de renommer la Box : {message}",
+    "boxLookFailedBecause": "Impossible de changer la couleur ou le panneau de la Box : {message}",
     "deleteBoxFailedBecause": "Impossible de supprimer la Box : {message}",
     "cancelReasonRequired": "Dites-nous en quelques mots pourquoi vous partez.",
     "cancelReasonTooLong": "Restez sous 1 000 caractères.",

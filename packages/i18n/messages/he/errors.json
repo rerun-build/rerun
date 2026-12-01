@@ -564,6 +564,7 @@
     "coworkerCouldNotBeReached": "לא ניתן היה להגיע לעמית.",
     "templateSlugTaken": "כבר קיימת תבנית עם המזהה \"{slug}\"",
     "renameBoxFailedBecause": "שינוי השם של ה-Box נכשל: {message}",
+    "boxLookFailedBecause": "לא ניתן היה לשנות את הצבע או השלט של ה־Box: {message}",
     "deleteBoxFailedBecause": "מחיקת ה-Box נכשלה: {message}",
     "cancelReasonRequired": "ספר לנו בכמה מילים למה אתה עוזב.",
     "cancelReasonTooLong": "עד 1,000 תווים.",

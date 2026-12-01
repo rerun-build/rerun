@@ -32,7 +32,7 @@ const SWATCH_NAMES = {
     '#0e9f8e': 'teal',
     '#5d6778': 'graphite',
 } satisfies Record<(typeof COWORKER_PALETTE)[number], ColorName>
-const SWATCHES = Object.entries(SWATCH_NAMES).map(([color, name]) => ({ color, name }))
+export const SWATCHES = Object.entries(SWATCH_NAMES).map(([color, name]) => ({ color, name }))
 
 const PALETTE = new Set<string>(COWORKER_PALETTE)
 const RAINBOW = 'conic-gradient(from 180deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)'

@@ -39,6 +39,7 @@ const LABEL_FONT_SIZE = 18;
 // `along` court le long de l'arête, `above` est une vraie hauteur écran (l'axe y du repère debout est
 // vertical), donc le mot décolle du sol de la même distance sur toute sa longueur.
 const LABEL_OFFSET = { along: 7, above: 10 };
+const LABEL_CLEAR_OF_SIGN = 34;
 
 function bracketPath(corner: Point, a: Point, b: Point) {
   const unit = (to: Point) => {
@@ -458,7 +459,7 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
           >
             <text
               className="iso-space-label"
-              x={LABEL_OFFSET.along}
+              x={LABEL_OFFSET.along + (container.sign && container.signAt === "left" ? LABEL_CLEAR_OF_SIGN : 0)}
               y={-LABEL_OFFSET.above}
               fontSize={LABEL_FONT_SIZE}
               fontWeight={700}

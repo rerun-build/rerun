@@ -564,6 +564,7 @@
     "coworkerCouldNotBeReached": "No se pudo contactar con el coworker.",
     "templateSlugTaken": "Ya existe una plantilla con el slug \"{slug}\"",
     "renameBoxFailedBecause": "No se pudo renombrar la Box: {message}",
+    "boxLookFailedBecause": "No se pudo cambiar el color o el letrero de la Box: {message}",
     "deleteBoxFailedBecause": "No se pudo eliminar la Box: {message}",
     "cancelReasonRequired": "Cuéntanos en pocas palabras por qué te vas.",
     "cancelReasonTooLong": "Usa menos de 1000 caracteres.",
