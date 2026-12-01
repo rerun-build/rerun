@@ -7,6 +7,7 @@ import { buddyFootprintShare, hashUnit } from '../iso'
 import type { TileStyle } from '../types'
 import { useKitTranslations } from '../../locale'
 import { tileStatusLabel } from '../status-label'
+import { StandingSticker } from './buddy/BuddySticker'
 import { BUDDY_GEOMETRY, BUDDY_VIEW, BuddyArt } from './buddy/BuddyArt'
 import { useBuddyZoom } from './buddy/buddy-zoom'
 import { BUDDY_STATE_COLOR, buddyColor, buddyLook, buddyMood, type BuddyMood } from './buddy/buddy-look'
@@ -33,6 +34,8 @@ const LABEL_ROW_HEIGHT = 14
 const LABEL_ROW = 'flex h-[14px] items-center justify-center px-1.5'
 const LABEL_PILL = 'iso-buddy-label overflow-hidden rounded-[5px] text-[7.5px] font-medium tracking-tight whitespace-nowrap'
 const LABEL_NAME_HOLD_MS = 3200
+const STANDING_SHARE = 0.46
+const STANDING_GAP = 0.2
 const LABEL_STATUS_HOLD_MS = 2200
 const LABEL_SLIDE = '380ms cubic-bezier(0.22, 1, 0.36, 1)'
 const STATE_MOODS: ReadonlySet<BuddyMood> = new Set(['working', 'error', 'waiting'])
@@ -104,6 +107,9 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
             {tileStatusLabel(pinned, t)}
         </span>
     ) : null
+    const standing = look.stickerStyle === 'standing'
+    const name = look.hideName ? null : (style.label ?? null)
+    const shownStatus = look.hideName && pinned?.icon !== 'hand' && pinned?.icon !== 'warning' ? null : statusRow
     return (
         <>
             <div
@@ -147,13 +153,15 @@ export function TileBuddy({ id, style, width, height, floorOffset, active, stret
                 }}
             >
                 <svg viewBox={`${BUDDY_VIEW.x} ${BUDDY_VIEW.y} ${BUDDY_VIEW.w} ${BUDDY_VIEW.h}`} width="100%" height="100%" style={{ overflow: 'visible' }}>
-                    <BuddyArt uid={uid} id={id} mood={mood} look={look} plain={plain} detail={unit * zoom} closesEyesAtRest={closesEyesAtRest} sticker={ghost ? undefined : look.sticker} />
+                    <BuddyArt uid={uid} id={id} mood={mood} look={look} plain={plain} detail={unit * zoom} closesEyesAtRest={closesEyesAtRest} sticker={ghost || standing ? undefined : look.sticker} />
                 </svg>
             </div>
 
-            {(style.label != null || statusRow) && (
+            {standing && look.sticker && !ghost && <StandingSticker sticker={look.sticker} size={blockWidth * unit * STANDING_SHARE} style={{ left: 0, width, top: labelTop - blockWidth * unit * (STANDING_SHARE + STANDING_GAP), transition: 'top 200ms ease-out' }} />}
+
+            {(name != null || shownStatus) && (
                 <div className="absolute flex justify-center pointer-events-none select-none" style={{ left: 0, width, top: labelTop, transform: 'translateY(-50%)', transition: 'top 200ms ease-out' }}>
-                    <BuddyLabel id={id} name={style.label ?? null} status={statusRow} maxWidth={width * 1.15} reducedMotion={reducedMotion} paused={paused} />
+                    <BuddyLabel id={id} name={name} status={shownStatus} maxWidth={width * 1.15} reducedMotion={reducedMotion} paused={paused} />
                 </div>
             )}
         </>

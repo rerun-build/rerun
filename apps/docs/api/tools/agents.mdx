@@ -248,13 +248,15 @@ Updates a coworker. Every field is optional and only what you pass changes.
 <ParamField body="setup" type="object" />
 
 <ParamField body="look" type="object | null">
-  How the coworker's character looks on the board and everywhere else it appears: `{ "eyes", "mouth", "color", "material", "sticker" }`, `material` and `sticker` optional and the other three required. Pass `null` to give it back the look drawn from its id.
+  How the coworker's character looks on the board and everywhere else it appears: `{ "eyes", "mouth", "color", "material", "sticker", "stickerStyle", "hideName" }`, the last four optional and the other three required. Pass `null` to give it back the look drawn from its id.
 
   - `eyes`: `pill`, `round`, `happy`, `googly`, `visor`, `sleepy`, `wink`, `pixel`, `star`, `heart`, `dot`, `brows`, `cyclops`, `shades`, `glasses`, `sparkle` or `line`
   - `mouth`: `none`, `smile`, `open`, `cat` or `flat`
   - `color`: any `#rrggbb`. The palette of the app offers `#0f52ff`, `#4fb800`, `#f0127f`, `#7a2cf5`, `#e935c1`, `#3b32e8`, `#00b862`, `#a81fe0`, `#ff6a13`, `#2b9bf4`, `#0e9f8e`, `#8d5a3b` and `#5d6778`
   - `material`: `classic` (the default, the plain block), `fluffy`, `plush`, `felt`, `knit`, `clay`, `rubber`, `glass` or `chrome`
   - `sticker`: printed on the top of the character on the board, one of `{ "kind": "icon", "icon": "Rocket" }` (an icon of the install's pack, by name; a name it does not know prints nothing), `{ "kind": "emoji", "emoji": "🦊" }` (a single emoji) or `{ "kind": "image", "src": "data:image/png;base64,…" }` (a 64×64 PNG, 24,000 characters at most). Leave it out to keep the sticker the coworker wears, and pass `null` to take it off. The `{ "kind": "image" }` that `list_agents` shows for a picture keeps it too.
+  - `stickerStyle`: `"flat"` (the default) prints the sticker on the top of the character, `"standing"` stands it upright above its head.
+  - `hideName`: `true` hides the name under the character on the board. Its label still shows while it waits for you or hits an error.
 
   Avoid amber, red and cyan: on the board the whole character takes them while it works, is in error or waits for you. An invalid look is refused before anything else in the call is written.
 </ParamField>

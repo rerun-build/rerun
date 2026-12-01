@@ -1005,6 +1005,13 @@
             "error": "Proche de la couleur d’un coworker en panne : vous verrez moins bien quand il tombe en panne.",
             "waiting": "Proche de la couleur d’un coworker qui vous attend : vous verrez moins bien quand il attend."
         },
+        "stickerOptions": {
+            "style": "Style",
+            "flat": "À plat",
+            "standing": "Debout",
+            "showName": "Afficher le nom",
+            "showNameHint": "Masqué, l'étiquette s'affiche encore quand il vous attend ou rencontre une erreur."
+        },
         "stickerPicker": {
             "search": "Rechercher des stickers",
             "searchIcons": "{count, number} icônes",

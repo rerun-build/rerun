@@ -1005,6 +1005,13 @@
             "error": "Parecido al color de un coworker averiado: te costará más notar cuando falle.",
             "waiting": "Parecido al color de un coworker que te espera: te costará más notar cuando espere."
         },
+        "stickerOptions": {
+            "style": "Estilo",
+            "flat": "Plano",
+            "standing": "De pie",
+            "showName": "Mostrar el nombre",
+            "showNameHint": "Oculto, la etiqueta aún aparece cuando te espera o tiene un error."
+        },
         "stickerPicker": {
             "search": "Buscar stickers",
             "searchIcons": "Buscar {count, number} iconos",

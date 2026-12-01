@@ -7,6 +7,7 @@ import { usePrefersReducedMotion } from '../../../motion'
 import { hashUnit } from '../../iso'
 import type { BuddyEyes, BuddyLook } from '../../types'
 import { BUDDY_GEOMETRY, BuddyArt } from './BuddyArt'
+import { StandingSticker } from './BuddySticker'
 import { buddyEyes, type BuddyMood } from './buddy-look'
 import { useBuddyLookOf } from './buddy-looks'
 import type { BoxGeometry } from './RoundedBox'
@@ -90,8 +91,9 @@ export function AgentBuddy({ agentId, look: shownLook, mood = 'idle', size, anim
             }
         >
             <svg viewBox={viewBox} width="100%" height="100%" style={{ overflow: 'visible', transform: facing === 'right' ? 'scaleX(-1)' : undefined }}>
-                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={showSticker && !small && facing === 'left' ? look.sticker : undefined} />
+                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={showSticker && !small && facing === 'left' && look.stickerStyle !== 'standing' ? look.sticker : undefined} />
             </svg>
+            {showSticker && !small && look.stickerStyle === 'standing' && look.sticker && <StandingSticker sticker={look.sticker} size={size * 0.36} style={{ left: 0, width: size, bottom: size * 0.6 }} />}
             {badge && <span className={cn('absolute -bottom-1 flex', facing === 'right' ? '-left-1' : '-right-1')}>{badge}</span>}
         </span>
     )

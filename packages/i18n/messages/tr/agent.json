@@ -1005,6 +1005,13 @@
             "error": "Arızalanan bir coworker'ın rengine yakın: arızalandığında fark etmek daha zor olacak.",
             "waiting": "Sizi bekleyen bir coworker'ın rengine yakın: beklediğinde fark etmek daha zor olacak."
         },
+        "stickerOptions": {
+            "style": "Stil",
+            "flat": "Düz",
+            "standing": "Ayakta",
+            "showName": "Adı göster",
+            "showNameHint": "Gizliyken etiket, sizi beklediğinde veya bir hata olduğunda yine görünür."
+        },
         "stickerPicker": {
             "search": "Çıkartma ara",
             "searchIcons": "{count, number} simgede ara",

@@ -1005,6 +1005,13 @@
             "error": "接近同事故障時的顏色：它故障時會比較難察覺。",
             "waiting": "接近同事等你回覆時的顏色：它在等待時會比較難察覺。"
         },
+        "stickerOptions": {
+            "style": "樣式",
+            "flat": "平貼",
+            "standing": "立起",
+            "showName": "顯示名稱",
+            "showNameHint": "隱藏後，在等你或出錯時標籤仍會顯示。"
+        },
         "stickerPicker": {
             "search": "搜尋貼紙",
             "searchIcons": "在 {count, number} 個圖示中搜尋",

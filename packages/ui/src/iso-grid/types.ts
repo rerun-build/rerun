@@ -83,6 +83,8 @@ export type BuddyLook = {
     color?: string
     // Printed on the top of its block, on the board only.
     sticker?: CoworkerLook['sticker']
+    stickerStyle?: CoworkerLook['stickerStyle']
+    hideName?: boolean
     // Pins the mood. Left out, it is read from the tile's effects: an agent that is switched off or
     // offline has no effect to read it from, so its preset says it sleeps.
     mood?: BuddyMood
