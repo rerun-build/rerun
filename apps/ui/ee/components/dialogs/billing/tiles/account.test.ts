@@ -5,7 +5,7 @@ import { daysLeft, LOW_CREDITS, planBadge, planBillCents, tilesAccountState, yea
 
 const ACTIVE = { status: 'active', cancelAtPeriodEnd: false, interval: 'monthly', pendingSwitch: null } as const
 const PLENTY = 1_000 * MICROS_PER_CREDIT
-const NO_ADDON_DISCOUNT = { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }
+const NO_ADDON_DISCOUNT = { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }
 
 describe('tilesAccountState', () => {
     it('puts a declined payment before everything else', () => {
@@ -38,12 +38,12 @@ describe('planBadge', () => {
     })
 
     it('shows a switch to monthly waiting for the renewal', () => {
-        expect(planBadge({ ...ACTIVE, interval: 'yearly', pendingSwitch: { selection: { quantities: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'small' }, at: '2027-01-01' } })).toEqual({ kind: 'monthlyFrom', tone: 'yellow' })
+        expect(planBadge({ ...ACTIVE, interval: 'yearly', pendingSwitch: { selection: { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'small' }, at: '2027-01-01' } })).toEqual({ kind: 'monthlyFrom', tone: 'yellow' })
     })
 })
 
 describe('planBillCents', () => {
-    const quantities = { linkedin_slot: 1, whatsapp_slot: 0, storage_pack: 0 }
+    const quantities = { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }
 
     it('bills the base plan plus its slots', () => {
         expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'small' }, quantities, 'monthly')).toBe(2900 + 900)
@@ -64,9 +64,9 @@ describe('planBillCents', () => {
     })
 
     it('drops a gifted slot discount with the slot (RER-705)', () => {
-        const gifted = { interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: { linkedin_slot: 900, whatsapp_slot: 900, storage_pack: 0 }, machineSize: 'small' } as const
-        expect(planBillCents(gifted, { linkedin_slot: 1, whatsapp_slot: 1, storage_pack: 0 }, 'monthly')).toBe(2900)
-        expect(planBillCents(gifted, { linkedin_slot: 0, whatsapp_slot: 1, storage_pack: 0 }, 'monthly')).toBe(2900)
+        const gifted = { interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: { linkedin_slot: 900, whatsapp_slot: 900, slack_slot: 0, storage_pack: 0 }, machineSize: 'small' } as const
+        expect(planBillCents(gifted, { linkedin_slot: 1, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, 'monthly')).toBe(2900)
+        expect(planBillCents(gifted, { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, 'monthly')).toBe(2900)
         expect(planBillCents(gifted, ZERO_QUANTITIES, 'monthly')).toBe(2900)
     })
 })

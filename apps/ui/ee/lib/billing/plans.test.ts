@@ -23,13 +23,13 @@ describe('baseLimitsToColumns', () => {
 
 describe('plan prices', () => {
     it('bills the base plus every add-on, monthly or yearly', () => {
-        expect(planPriceCents({ linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 }, 'monthly')).toBe(2900 + 2 * 900 + 900)
-        expect(planPriceCents({ linkedin_slot: 2, whatsapp_slot: 1, storage_pack: 0 }, 'yearly')).toBe(27600 + 2 * 10800 + 10800)
+        expect(planPriceCents({ linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, 'monthly')).toBe(2900 + 2 * 900 + 900)
+        expect(planPriceCents({ linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, 'yearly')).toBe(27600 + 2 * 10800 + 10800)
     })
 
     it('brings a yearly plan back to one month', () => {
-        expect(perMonthCents({ linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }, 'yearly')).toBe(2300)
-        expect(perMonthCents({ linkedin_slot: 1, whatsapp_slot: 0, storage_pack: 0 }, 'monthly')).toBe(3800)
+        expect(perMonthCents({ linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, 'yearly')).toBe(2300)
+        expect(perMonthCents({ linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, 'monthly')).toBe(3800)
     })
 
     it('rounds the yearly saving down to a whole percentage, never promising more than it gives', () => {
@@ -97,8 +97,8 @@ describe('isClaudePlanOffered', () => {
 })
 
 describe('planDiscountCents', () => {
-    const legacy = { interval: 'monthly' as const, monthlyDiscountCents: 2500, addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 } }
-    const linkedin = { linkedin_slot: 1, whatsapp_slot: 0, storage_pack: 0 }
+    const legacy = { interval: 'monthly' as const, monthlyDiscountCents: 2500, addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 } }
+    const linkedin = { linkedin_slot: 1, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }
 
     it('keeps a legacy base price or a permanent promo on the same interval', () => {
         expect(planDiscountCents(legacy, 'monthly', linkedin)).toBe(2500)
@@ -110,7 +110,7 @@ describe('planDiscountCents', () => {
     })
 
     it('keeps a promo on one add-on only while that add-on is kept (RER-705)', () => {
-        const gifted = { interval: 'monthly' as const, monthlyDiscountCents: 0, addonDiscountCents: { linkedin_slot: 900, whatsapp_slot: 0, storage_pack: 0 } }
+        const gifted = { interval: 'monthly' as const, monthlyDiscountCents: 0, addonDiscountCents: { linkedin_slot: 900, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 } }
         expect(planDiscountCents(gifted, 'monthly', linkedin)).toBe(900)
         expect(planDiscountCents(gifted, 'monthly', { ...linkedin, linkedin_slot: 2 })).toBe(900)
         expect(planDiscountCents(gifted, 'monthly', { ...linkedin, linkedin_slot: 0 })).toBe(0)
