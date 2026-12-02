@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { alwaysAllowFor, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView } from '@rerun/contracts'
+import { alwaysAllowFor, findScreenWindow, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted } from '../../remote/access.js'
 import { refusedCommand } from '../../remote/command-policy.js'
@@ -8,6 +8,8 @@ import { commandVerdict } from '../../remote/policy.js'
 import { listComputerViews, liveConnection } from '../../remote/registry.js'
 import { callFailure, findComputer, unavailable, unknownComputer } from './remote-common.js'
 import { remoteFileTools } from './remote-files.js'
+import { offersRemoteScreen, remoteScreenTools } from './remote-screen.js'
+import { RemoteCallError } from '../../remote/connection.js'
 import { jobContext } from '../../remote/job-wake.js'
 import { recordRemoteJob } from '../../db/repos/remote-jobs.js'
 import type { RemoteConnection } from '../../remote/connection.js'
@@ -82,8 +84,34 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         }
     }
 
+    // A window the coworker names for the screen, checked before the card: the person is asked about
+    // a window that is open, on a computer that can share it, or not at all. A string says why not.
+    async function screenCard(view: RemoteComputerView, wanted: { app: string; window?: string }): Promise<{ window: { id: string; app: string; title: string } } | string> {
+        const name = `#${view.handle}`
+        if (ctx.unattended) return `Not asked: nobody is in the chat to watch the screen of ${name}. Tell the user in your report.`
+        const busy = unavailable(view)
+        if (busy) return busy
+        const connection = liveConnection(view.id)
+        if (!connection) return unavailable({ ...view, online: false }) as string
+        if (!connection.offers('screen')) return `Not asked: ${name} does not let coworkers use its screen. Its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac. Tell the user; do not retry.`
+        try {
+            const { windows } = await connection.call('screen.windows', { author })
+            const window = findScreenWindow(windows, wanted.app, wanted.window)
+            if (window) return { window: { id: window.id, app: window.app, title: window.title } }
+            const open = [...new Set(windows.slice(0, 15).map(item => `${item.app}${item.title ? ` (${item.title})` : ''}`))].join(', ')
+            return `Not asked: no ${wanted.app}${wanted.window ? ` window "${wanted.window}"` : ' window'} is open on ${name}.${open ? ` Open windows: ${open}.` : ''} Ask again naming one of them, or tell the user to open it first.`
+        } catch (err) {
+            if (!(err instanceof RemoteCallError)) throw err
+            if (err.code === 'locked') return `Not asked: ${name} is locked. Tell the user to unlock it, then ask again; do not retry in a loop.`
+            if (err.code === 'asleep') return `Not asked: the screen of ${name} is asleep. Tell the user to wake it, then ask again; do not retry in a loop.`
+            if (err.code === 'permission') return `Not asked: ${err.message} The user turns it on in the ${productName()} desktop app on ${name} (account, Desktop app tab). Tell them; do not retry in a loop.`
+            return callFailure(view, err)
+        }
+    }
+
     return {
         ...remoteFileTools(ctx),
+        ...(offersRemoteScreen(ctx) ? remoteScreenTools(ctx) : {}),
 
         remote_job: tool({
             description: 'Look at the jobs you started on a linked computer, or stop one: "list" the jobs of that computer, "status" and "logs" (the last lines it printed) of one job, "stop" one with everything it started.',
@@ -168,7 +196,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         }),
 
         request_computer_access: tool({
-            description: `Ask the user's yes before you run commands, or reach files outside the allowed folders, on a linked computer. Name the computer by its #handle, list the exact commands you will run (each one is approved as written, in the cwd you give) or the paths you will read or write, and say in a short reason what for. The user sees a card; a yes covers those for this task. ${cardCallTiming(ctx.turnOrder)}`,
+            description: `Ask the user's yes before you run commands, reach files outside the allowed folders, or use a window of the screen, on a linked computer. Name the computer by its #handle, list the exact commands you will run (each one is approved as written, in the cwd you give) or the paths you will read or write, or for the screen the app and the title of the one window you need (their own apps are signed in there), and say in a short reason what for. The user sees a card; a yes covers those for this task, and for the screen one session, until you give it back with remote_screen done or they take it back. ${cardCallTiming(ctx.turnOrder)}`,
             inputSchema: z
                 .object({
                     computer: z.string().min(1).max(100).describe('The #handle of the computer'),
@@ -176,12 +204,28 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     commands: jsonTolerantArray(z.array(z.string().min(1).max(20_000)).max(10)).optional().describe('The exact commands you will run'),
                     cwd: z.string().max(4096).optional().describe('The folder the commands will run in, when it is not the working folder. The yes is for the commands in that folder: pass the same cwd to remote_exec'),
                     paths: jsonTolerantArray(z.array(z.string().min(1).max(4096)).max(20)).optional().describe('The files or folders you will read or write'),
+                    screen: z
+                        .object({
+                            app: z.string().min(1).max(200).describe('The app, as macOS names it: "Google Chrome", "Figma"'),
+                            window: z.string().max(200).optional().describe('A part of the window title, when the app has several windows: "ChatGPT"'),
+                        })
+                        .optional()
+                        .describe('The one window of the screen you will use, alone on its card: no commands nor paths with it'),
                 })
-                .refine(input => (input.commands?.length ?? 0) + (input.paths?.length ?? 0) > 0, 'Name the commands or the paths you ask for'),
+                .refine(input => (input.commands?.length ?? 0) + (input.paths?.length ?? 0) > 0 || !!input.screen, 'Name the commands, the paths or the window you ask for')
+                .refine(input => !input.screen || (input.commands?.length ?? 0) + (input.paths?.length ?? 0) === 0, 'Ask for the screen on a card of its own'),
             // The card reads what "Always allow" would keep from here: the program named the way this
             // computer's shell names it, or the folder, and only where the owner's rules are kept at all.
-            execute: async ({ computer, commands = [], paths = [] }) => {
-                const { view } = await findComputer(computer)
+            // The screen never offers it: each session is its own yes.
+            execute: async ({ computer, commands = [], paths = [], screen }) => {
+                const { view, known } = await findComputer(computer)
+                // Thrown, as every card that would be of no use: no card shows and the turn goes on.
+                if (screen) {
+                    if (!view) throw new Error(unknownComputer(computer, known))
+                    const checked = await screenCard(view, screen)
+                    if (typeof checked === 'string') throw new Error(checked)
+                    return { ...hitlAck(ctx.turnOrder), card: { computerId: view.id, always: null, window: checked.window } }
+                }
                 return { ...hitlAck(ctx.turnOrder), card: { computerId: view?.id ?? null, always: view ? alwaysOffer(view, commands, paths) : null } }
             },
         }),

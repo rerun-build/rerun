@@ -6,6 +6,8 @@ import { forgetComputer, listComputerViews, liveConnection, viewOf } from '../..
 import { RemoteCallError } from '../../remote/connection.js'
 import { HttpError } from '../../lib/errors.js'
 import { addComputerRule, upsertComputer } from '../../remote/store.js'
+import { screenCapture, stopScreenSessions } from '../../remote/screen-sessions.js'
+import { z } from 'zod'
 
 // What the hub reads and writes about the computers linked to the workspace. Online or not is
 // read from the socket each time, never from what the hub remembers.
@@ -73,4 +75,20 @@ remoteRoutes.post('/computers/:computerId/jobs/:jobId/stop', async c => {
     const connection = connectionOf(c.req.param('computerId'))
     const { job } = await relay(() => connection.call('job.stop', { jobId: c.req.param('jobId') }))
     return c.json({ job: shown(job) })
+})
+
+const conversationSchema = z.object({ agentId: z.string().min(1).max(100), sessionId: z.string().min(1).max(200) })
+
+// Stop in the chat: the coworker's hands come off every window it drives in that conversation.
+remoteRoutes.post('/screen/stop', async c => {
+    const { agentId, sessionId } = conversationSchema.parse(await c.req.json())
+    return c.json({ stopped: stopScreenSessions(agentId, sessionId) })
+})
+
+// The capture a step of the thread shows, while the engine still keeps it in memory.
+remoteRoutes.get('/screen/captures/:captureId', c => {
+    const { agentId, sessionId } = conversationSchema.parse({ agentId: c.req.query('agentId'), sessionId: c.req.query('sessionId') })
+    const image = screenCapture(c.req.param('captureId'), agentId, sessionId)
+    if (!image) throw notFound('capture')
+    return c.body(new Uint8Array(image), 200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600' })
 })

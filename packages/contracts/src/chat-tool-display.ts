@@ -23,7 +23,7 @@ const LABELLED_TOOLS = [
     'install_shared_agent', 'open_template_card', 'start_agent_setup', 'open_checkout', 'open_template_purchase', 'ask_choice', 'ask_either',
     'ask_input', 'show_templates', 'show_plan', 'show_starter_pack', 'contact_team', 'ask_user', 'request_approval', 'suggest_service',
     'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'notify_user', 'install_complete', 'remote_computers', 'remote_exec',
-    'request_computer_access', 'remote_job', 'remote_file_list', 'remote_file_read', 'remote_file_write', 'remote_transfer', 'request_feature',
+    'request_computer_access', 'remote_job', 'remote_file_list', 'remote_file_read', 'remote_file_write', 'remote_transfer', 'remote_screen', 'request_feature',
 ] as const
 
 // The tools that say what they are doing while they run (`activities.*`). A tool missing here falls
@@ -35,7 +35,7 @@ const ACTIVE_TOOLS = [
     'brain_search', 'brain_read', 'brain_propose', 'brain_write', 'vision_analyze', 'image_generation', 'delegate_tasks', 'call_agent', 'team_status', 'team_list_runs',
     'team_get_run', 'ai_status', 'skill_read', 'skill_read_file', 'skill_create', 'skill_edit', 'skill_update', 'mcp_search', 'tool_search', 'rerun_hub_service_search',
     'rerun_hub_service_install', 'list_agents', 'create_agent', 'update_agent', 'send_message', 'list_pending_cards', 'answer_card', 'build_team', 'search_docs', 'rerun_hub_search_docs', 'analyze_website', 'save_company_website',
-    'list_templates', 'propose_plan', 'install_template', 'remote_computers', 'remote_exec',
+    'list_templates', 'propose_plan', 'install_template', 'remote_computers', 'remote_exec', 'remote_screen',
 ] as const
 
 export type LabelledTool = (typeof LABELLED_TOOLS)[number]
@@ -45,16 +45,19 @@ export type ActiveTool = (typeof ACTIVE_TOOLS)[number]
 // program they ran.
 export type ToolCopy = (key: `labels.${LabelledTool}` | `activities.${ActiveTool}` | `paidData.${PaidDataCapability}`, values?: Record<string, string>) => string
 
-const REMOTE_TOOLS = new Set(['remote_exec', 'request_computer_access', 'remote_job', 'remote_file_list', 'remote_file_read', 'remote_file_write', 'remote_transfer'])
+const REMOTE_TOOLS = new Set(['remote_exec', 'request_computer_access', 'remote_job', 'remote_file_list', 'remote_file_read', 'remote_file_write', 'remote_transfer', 'remote_screen'])
 
-// `#studio-pc` and `ffmpeg` out of `{ computer: "#Studio-PC", command: "/usr/bin/ffmpeg -i …" }`, with
-// stand-ins while the call is still streaming its input.
-function remoteValues(input: unknown): Record<string, string> {
-    const { computer, command, commands } = (input ?? {}) as { computer?: unknown; command?: unknown; commands?: unknown }
+const SCREEN_ACTIONS = new Set(['look', 'click', 'double_click', 'right_click', 'move', 'drag', 'type', 'key', 'scroll', 'done'])
+
+// `#studio-pc` and `ffmpeg` out of `{ computer: "#Studio-PC", command: "/usr/bin/ffmpeg -i …" }`, and
+// the action of a step on its screen, with stand-ins while the call is still streaming its input.
+function remoteValues(toolName: string, input: unknown): Record<string, string> {
+    const { computer, command, commands, action } = (input ?? {}) as { computer?: unknown; command?: unknown; commands?: unknown; action?: unknown }
     const handle = typeof computer === 'string' ? computer.trim().replace(/^#/, '').toLowerCase() : ''
     const first = typeof command === 'string' ? command : Array.isArray(commands) && typeof commands[0] === 'string' ? commands[0] : ''
     const program = first.trim().split(/\s+/)[0]?.replace(/^["']|["']$/g, '').split(/[\\/]/).pop() ?? ''
-    return { computer: handle || 'computer', program: program || 'none' }
+    const values = { computer: handle || 'computer', program: program || 'none' }
+    return toolName === 'remote_screen' ? { ...values, action: typeof action === 'string' && SCREEN_ACTIONS.has(action) ? action : 'other' } : values
 }
 
 const labelledTools = new Set<string>(LABELLED_TOOLS)
@@ -67,7 +70,7 @@ export function toolActivityOf(toolName: string, input: unknown, t: ToolCopy): s
     const capability = toolName === PAID_DATA_TOOL ? capabilityOfCall(toolName, input) : null
     if (capability) return t(`paidData.${capability}`)
     if (!isActiveTool(toolName)) return undefined
-    return REMOTE_TOOLS.has(toolName) ? t(`activities.${toolName}`, remoteValues(input)) : t(`activities.${toolName}`)
+    return REMOTE_TOOLS.has(toolName) ? t(`activities.${toolName}`, remoteValues(toolName, input)) : t(`activities.${toolName}`)
 }
 
 export function isKnownTool(toolName: string): boolean {
@@ -85,7 +88,7 @@ export function formatToolName(name: string): string {
 export function toolLabelOf(toolName: string, input: unknown, t: ToolCopy): string {
     const capability = toolName === PAID_DATA_TOOL ? capabilityOfCall(toolName, input) : null
     if (capability) return t(`paidData.${capability}`)
-    if (isLabelledTool(toolName)) return REMOTE_TOOLS.has(toolName) ? t(`labels.${toolName}`, remoteValues(input)) : t(`labels.${toolName}`)
+    if (isLabelledTool(toolName)) return REMOTE_TOOLS.has(toolName) ? t(`labels.${toolName}`, remoteValues(toolName, input)) : t(`labels.${toolName}`)
     const name = ranToolName(toolName, input)
     if (name.startsWith('mcp_')) return formatToolName(name.replace(/^mcp__?/, '').replace(/__/g, ' '))
     return formatToolName(name)

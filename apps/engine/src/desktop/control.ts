@@ -99,6 +99,13 @@ export async function captureScreen(control: ScreenControl): Promise<Screenshot>
     return { image, mediaType: 'image/jpeg', width, height, view }
 }
 
+// The small grey picture the screen budget compares, for a capture taken elsewhere (a window of a
+// linked computer).
+export async function comparableView(image: Buffer): Promise<Buffer> {
+    const { default: sharp } = await import('sharp')
+    return sharp(image).resize(COMPARED_WIDTH, COMPARED_HEIGHT, { fit: 'fill' }).greyscale().raw().toBuffer()
+}
+
 function onScreen(control: ScreenControl, [x, y]: ViewPoint): [string, string] {
     const clamp = (value: number, size: number) => String(Math.min(size - 1, Math.max(0, Math.round(value * control.scale))))
     return [clamp(x, control.width), clamp(y, control.height)]

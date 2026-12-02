@@ -84,3 +84,15 @@ export function createScreenBudget(provider: Provider): ScreenBudget {
         stretch: () => stretch,
     }
 }
+
+// What the coworker reads when the budget refuses a screenshot.
+export function noScreenshotLeft(refusal: ScreenRefusal, { perRun, perStretch }: ScreenBudget): string {
+    switch (refusal) {
+        case 'spent':
+            return `This run has used its ${perRun} screenshots. Tell the user where you got to and end your turn.`
+        case 'stuck':
+            return `The screen showed almost nothing new over the last ${perStretch} screenshots: you are going in circles. Tell the user where you got to and what blocks you, and end your turn.`
+        case 'carry-on':
+            return `You have used the ${perStretch} screenshots of this stretch. End your turn now, with no other tool call: you carry on by yourself right after, on a fresh view of the same screen, without these screenshots. First write the note you will carry on from: what is done, what is left, where the screen is, and what you learned about working this page. It is for you, not the user: ask them nothing and do not tell them to relaunch you.`
+    }
+}

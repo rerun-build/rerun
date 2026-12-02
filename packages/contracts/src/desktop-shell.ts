@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -208,6 +208,20 @@ export type DesktopRemoteComputerState = {
     secureStorage: boolean
     runningJobs: number
     machine: { hostname: string; os: DesktopShellPlatform; arch: string; suggestedName: string }
+    // `remoteScreen` capability: whether coworkers may ask for a window of this screen, switched on only
+    // here, on the computer itself. Null where the app cannot drive the screen (anything but macOS).
+    screen?: DesktopRemoteScreenState | null
+}
+
+// What macOS lets the app do for screen control. `granted` false: the person has not turned Rerun on
+// in that list of System Settings yet.
+export type DesktopScreenPermission = 'screenRecording' | 'accessibility'
+
+export type DesktopRemoteScreenState = {
+    enabled: boolean
+    permissions: Record<DesktopScreenPermission, boolean>
+    // The coworker driving a window right now, for the tray and the banner.
+    session: { coworker: string; app: string } | null
 }
 
 export type DesktopRemoteLinkInput = { token: string; computer: { id: string; name: string; handle: string }; workspaceId: number; workspaceName: string }
@@ -360,6 +374,10 @@ export type DesktopShellApi = {
         setPaused(paused: boolean): Promise<DesktopRemoteComputerState>
         // Opens the system's folder picker; the state is unchanged when the person cancels.
         chooseWorkDir(): Promise<DesktopRemoteComputerState>
+        // `remoteScreen` capability, from here to the end. Switching it on asks macOS for both
+        // permissions the first time; the state reads them again each time it is asked for.
+        setScreen?(enabled: boolean): Promise<DesktopRemoteComputerState>
+        openScreenPermission?(permission: DesktopScreenPermission): Promise<void>
     }
 }
 

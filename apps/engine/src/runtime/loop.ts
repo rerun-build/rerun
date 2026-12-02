@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, providerSwitchEntry, type ContextOccupancy, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, screenAppName, providerSwitchEntry, type ContextOccupancy, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
 import { compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
@@ -179,7 +179,8 @@ function serviceSummary(input: Record<string, unknown> | undefined): string {
 }
 
 function computerAccessSummary(input: Record<string, unknown> | undefined): string {
-    const { computer, commands } = pendingComputerAccess(input ?? {})
+    const { computer, commands, window } = pendingComputerAccess(input ?? {})
+    if (window) return `Use ${screenAppName(window.app)} on #${computer}`
     const first = commands[0]
     if (!first) return `Wants to use #${computer}`
     const shown = first.length > 80 ? `${first.slice(0, 80)}…` : first

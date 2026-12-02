@@ -52,9 +52,12 @@ export type SpendRequest = { purpose: string; soFar?: string }
 export type SpendDecision = { purpose: string; decision: 'approved' | 'declined'; always?: boolean }
 
 // The coworker asking to do something on a computer linked to the workspace (`#studio-pc`): run
-// commands, reach paths outside the working folder, or use the screen. `cwd` is the folder the
-// commands run in, null for the computer's working folder: the yes is for the commands there.
-export type ComputerAccessRequest = { computer: string; reason: string; commands: string[]; cwd: string | null; paths: string[]; screen: boolean }
+// commands, reach paths outside the working folder, or use one window of its screen. `cwd` is the
+// folder the commands run in, null for the computer's working folder: the yes is for the commands
+// there. `window` is the window the coworker named for the screen, by its app and part of its title.
+export type ComputerAccessRequest = { computer: string; reason: string; commands: string[]; cwd: string | null; paths: string[]; screen: boolean; window: ScreenWindowName | null }
+
+export type ScreenWindowName = { app: string; title: string | null }
 
 // `always` is the rule the person kept with their yes, already written to the computer's settings.
 export type ComputerAccessDecision = { computer: string; decision: 'approved' | 'declined'; always?: string }
@@ -190,11 +193,16 @@ function questionsCarryOptionObjects(input: Record<string, unknown>): boolean {
 // that goes to the Vault has to look unknown to it.
 const SECRET_VAULT_VERSION = 2
 
+// A client that knows only version 1 of the computer card reads a request for a window of the screen
+// as one for files, and says yes to something else than what it shows.
+const COMPUTER_SCREEN_VERSION = 2
+
 export function withHitlVersion<T>(toolName: string | undefined, input: T): T {
     const kind = toolName ? hitlKindOf(toolName) : null
-    if (kind !== 'question' && kind !== 'secret') return input
+    if (kind !== 'question' && kind !== 'secret' && kind !== 'computer') return input
     if (!input || typeof input !== 'object' || Array.isArray(input)) return input
     const record = input as Record<string, unknown>
+    if (kind === 'computer') return hitlVersionOf(record) >= COMPUTER_SCREEN_VERSION || !screenWindowNameOf(record.screen) ? input : ({ ...record, v: COMPUTER_SCREEN_VERSION } as T)
     if (kind === 'secret') return hitlVersionOf(record) >= SECRET_VAULT_VERSION || !pendingSecretVault(record) ? input : ({ ...record, v: SECRET_VAULT_VERSION } as T)
     if (hitlVersionOf(record) >= QUESTION_OPTIONS_VERSION || !questionsCarryOptionObjects(record)) return input
     return { ...record, v: QUESTION_OPTIONS_VERSION } as T
@@ -535,29 +543,42 @@ const stringList = (value: unknown): string[] => {
 // A handle as the coworker wrote it, `#studio-pc` or `studio-pc`, the way the card and the reply name it.
 export const computerHandleOf = (value: unknown): string => (typeof value === 'string' ? value.trim().replace(/^#/, '').toLowerCase() : '')
 
+// `{ app: "Google Chrome", window: "ChatGPT" }`, as the coworker names the window it asks for.
+export function screenWindowNameOf(value: unknown): ScreenWindowName | null {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+    const { app, window } = value as { app?: unknown; window?: unknown }
+    if (typeof app !== 'string' || !app.trim()) return null
+    return { app: app.trim(), title: typeof window === 'string' && window.trim() ? window.trim() : null }
+}
+
 export function pendingComputerAccess(input: Record<string, unknown>): ComputerAccessRequest {
+    const window = screenWindowNameOf(input.screen)
     return {
         computer: computerHandleOf(input.computer) || 'computer',
         reason: typeof input.reason === 'string' ? input.reason : '',
         commands: stringList(input.commands),
         cwd: typeof input.cwd === 'string' && input.cwd.trim() ? input.cwd.trim() : null,
         paths: stringList(input.paths),
-        screen: input.screen === true,
+        screen: input.screen === true || window !== null,
+        window,
     }
 }
 
-// What the engine adds to the card it delivered: the computer it named, and what "Always allow"
-// would keep there: a program or a folder (null where the owner's rules are not kept, a command that
-// hides what it runs, or a place where secrets live).
+// What the engine adds to the card it delivered: the computer it named, what "Always allow" would
+// keep there: a program or a folder (null where the owner's rules are not kept, a command that hides
+// what it runs, or a place where secrets live), and for the screen the window it found open.
 export type ComputerAlways = { rule: 'program' | 'folder'; value: string; interpreter: boolean }
-export type ComputerCardFacts = { computerId: string | null; always: ComputerAlways | null }
+// `window.id` is the window the computer listed: the session opens on that one, not on whichever
+// window of the app is in front once the person said yes.
+export type ComputerCardFacts = { computerId: string | null; always: ComputerAlways | null; window: { id: string | null; app: string; title: string } | null }
 
 export function computerCardFacts(output: unknown): ComputerCardFacts {
-    const card = (output as { card?: { computerId?: unknown; always?: { rule?: unknown; value?: unknown; program?: unknown; interpreter?: unknown } | null } } | null)?.card
+    const card = (output as { card?: { computerId?: unknown; always?: { rule?: unknown; value?: unknown; program?: unknown; interpreter?: unknown } | null; window?: { id?: unknown; app?: unknown; title?: unknown } | null } } | null)?.card
     const always = card?.always
     const rule = always?.rule === 'folder' ? 'folder' : 'program'
     const value = typeof always?.value === 'string' && always.value ? always.value : null
-    return { computerId: typeof card?.computerId === 'string' ? card.computerId : null, always: value ? { rule, value, interpreter: always?.interpreter === true } : null }
+    const window = typeof card?.window?.app === 'string' && card.window.app ? { id: typeof card.window.id === 'string' && card.window.id ? card.window.id : null, app: card.window.app, title: typeof card.window.title === 'string' ? card.window.title : '' } : null
+    return { computerId: typeof card?.computerId === 'string' ? card.computerId : null, always: value ? { rule, value, interpreter: always?.interpreter === true } : null, window }
 }
 
 const COMPUTER_APPROVED_NEXT = 'Go on: run exactly what you asked for, nothing else, and ask again for anything new.'

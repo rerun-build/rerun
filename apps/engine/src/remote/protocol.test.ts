@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { REMOTE_MAX_TEXT_FRAME_BYTES, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
+import { REMOTE_MAX_TEXT_FRAME_BYTES, findScreenWindow, normalizeScreenCombo, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
 
 describe('the remote computer protocol', () => {
     it('agrees on the highest version both ends speak, and on none when their ranges do not meet', () => {
@@ -44,5 +44,51 @@ describe('the steps of a linked computer in the chat', () => {
     it('stands in while the call is still streaming', () => {
         expect(toolLabelOf('remote_exec', undefined, t)).toBe('labels.remote_exec {"computer":"computer","program":"none"}')
         expect(toolLabelOf('remote_computers', {}, t)).toBe('labels.remote_computers')
+    })
+})
+
+describe('one window of the screen', () => {
+    const windows = [
+        { id: '1', app: 'Google Chrome', title: 'YouTube Studio', bounds: { x: 0, y: 0, width: 100, height: 100 } },
+        { id: '2', app: 'Google Chrome', title: 'ChatGPT', bounds: { x: 0, y: 0, width: 100, height: 100 } },
+        { id: '3', app: 'Figma', title: 'Thumbnails · Q4', bounds: { x: 0, y: 0, width: 100, height: 100 } },
+    ]
+
+    it('finds the window a coworker names by its app and part of its title, front-most first', () => {
+        expect(findScreenWindow(windows, 'Chrome')?.id).toBe('1')
+        expect(findScreenWindow(windows, 'google chrome', 'chatgpt')?.id).toBe('2')
+        expect(findScreenWindow(windows, 'Figma', 'thumbnails')?.id).toBe('3')
+        expect(findScreenWindow(windows, 'Chrome', 'Gmail')).toBeNull()
+        expect(findScreenWindow(windows, 'Safari')).toBeNull()
+    })
+
+    it('refuses the keys that leave the window, however they are written', () => {
+        expect(normalizeScreenCombo('Shift+Command+Tab')).toBe('cmd+shift+tab')
+        expect(screenKeysLeavingTheWindow('Command+Tab')).toBe('Command+Tab')
+        expect(screenKeysLeavingTheWindow('Return cmd+q')).toBe('cmd+q')
+        expect(screenKeysLeavingTheWindow('ctrl+Right')).toBe('ctrl+Right')
+        expect(screenKeysLeavingTheWindow('cmd+a cmd+v Return')).toBeNull()
+    })
+
+    it('refuses those keys under every name the computer knows them by', () => {
+        expect(normalizeScreenCombo('Command+Option+Esc')).toBe('cmd+alt+escape')
+        expect(screenKeysLeavingTheWindow('cmd+alt+esc')).toBe('cmd+alt+esc')
+        expect(screenKeysLeavingTheWindow('ctrl+arrowup')).toBe('ctrl+arrowup')
+        expect(screenKeysLeavingTheWindow('ctrl+ArrowLeft')).toBe('ctrl+ArrowLeft')
+        expect(screenKeysLeavingTheWindow('Command+Option+Shift+Q')).toBe('Command+Option+Shift+Q')
+        expect(screenKeysLeavingTheWindow('cmd+shift+q')).toBe('cmd+shift+q')
+        expect(screenKeysLeavingTheWindow('ctrl+F2 ctrl+f3 F11')).toBe('ctrl+F2')
+        expect(screenKeysLeavingTheWindow('esc arrowdown page_down')).toBeNull()
+    })
+
+    it('reads a window as "Chrome · ChatGPT"', () => {
+        expect(screenWindowLabel({ app: 'Google Chrome', title: 'ChatGPT' })).toBe('Chrome · ChatGPT')
+        expect(screenWindowLabel({ app: 'Notes', title: 'Notes' })).toBe('Notes')
+    })
+
+    it('names the action of a step on the screen', () => {
+        const t = (key: string, values?: Record<string, string>) => `${key}${values ? ` ${JSON.stringify(values)}` : ''}`
+        expect(toolLabelOf('remote_screen', { computer: '#lea-mbp', action: 'click' }, t)).toBe('labels.remote_screen {"computer":"lea-mbp","program":"none","action":"click"}')
+        expect(toolActivityOf('remote_screen', { computer: '#lea-mbp' }, t)).toBe('activities.remote_screen {"computer":"lea-mbp","program":"none","action":"other"}')
     })
 })

@@ -19,6 +19,7 @@ import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
 import { visionTools } from './builtin/vision.js'
 import { computerTools, runOffersComputer } from './builtin/computer.js'
+import { endRunScreenSessions } from '../remote/screen-sessions.js'
 import { notifyTools } from './builtin/notify.js'
 import { foremanHubTools, hubTools } from './builtin/hub.js'
 import { paidDataTools } from './builtin/paid-data.js'
@@ -218,6 +219,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         // open: closing it here would break a run another agent still has in flight.
         close: async () => {
             computer?.release()
+            endRunScreenSessions(ctx)
             closeAgentDb(ctx.agent.id)
         },
     }

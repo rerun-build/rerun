@@ -16,7 +16,7 @@ import { holdBrowser, holdOpenBrowser } from '../../desktop/takeover.js'
 import { withKeyedLock } from '../../lib/lock.js'
 import type { RunContext } from '../../runtime/context.js'
 import { newId } from '../../lib/ids.js'
-import { createScreenBudget, type ScreenBudget, type ScreenRefusal } from '../../runtime/screen-budget.js'
+import { createScreenBudget, noScreenshotLeft } from '../../runtime/screen-budget.js'
 import { createScreenshotStore } from '../../runtime/screenshots.js'
 import { publicHttpUrl } from '../url.js'
 import { agentVariables } from '../../agents/process-env.js'
@@ -83,17 +83,6 @@ const screenWaiters = new Map<string, Set<() => void>>()
 const SCREEN_WAIT_MS = 5 * 60_000
 const SCREEN_TAKEN = 'Another run of this coworker is using the screen right now. Carry on without it, or tell the user to retry once that run is over.'
 const RUN_OVER = 'This run is over: its hands are off the screen.'
-
-function noScreenshotLeft(refusal: ScreenRefusal, { perRun, perStretch }: ScreenBudget): string {
-    switch (refusal) {
-        case 'spent':
-            return `This run has used its ${perRun} screenshots. Tell the user where you got to and end your turn.`
-        case 'stuck':
-            return `The screen showed almost nothing new over the last ${perStretch} screenshots: you are going in circles. Tell the user where you got to and what blocks you, and end your turn.`
-        case 'carry-on':
-            return `You have used the ${perStretch} screenshots of this stretch. End your turn now, with no other tool call: you carry on by yourself right after, on a fresh view of the same screen, without these screenshots. First write the note you will carry on from: what is done, what is left, where the screen is, and what you learned about working this page. It is for you, not the user: ask them nothing and do not tell them to relaunch you.`
-    }
-}
 
 function freeScreen(agentId: string): void {
     screenOwners.delete(agentId)

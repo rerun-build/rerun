@@ -9,7 +9,7 @@ process.env.RERUN_API_KEY = ''
 process.env.RERUN_REMOTE_COMPUTERS = 'on'
 
 const granted = vi.hoisted(() => ({ commands: new Set<string>() }))
-vi.mock('../../remote/access.js', () => ({ commandGranted: async (_ctx: unknown, computer: string, command: string) => granted.commands.has(`${computer}:${command}`) }))
+vi.mock('../../remote/access.js', () => ({ commandGranted: async (_ctx: unknown, computer: string, command: string) => granted.commands.has(`${computer}:${command}`), screenGranted: async () => null }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { WebSocketServer } = await import('ws')

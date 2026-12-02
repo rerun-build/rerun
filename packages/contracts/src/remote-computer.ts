@@ -104,7 +104,31 @@ export function negotiateRemoteProtocol(peer: { min: number; max: number }, own:
     return version >= Math.max(peer.min, own.min) ? version : null
 }
 
-export const REMOTE_ERROR_CODES = ['paused', 'capability_off', 'outside_workdir', 'sensitive_path', 'not_found', 'too_large', 'busy', 'invalid', 'timeout', 'cancelled', 'disconnected', 'unsupported', 'internal'] as const
+// The screen ones: `locked` and `asleep` are the computer's own state, `permission` a macOS permission
+// the app lacks (the message names it), `outside_window` a point past the chosen window, `taken_back`
+// the person moved the mouse or typed, `no_session` a screen session that ended or never began. An
+// engine older than a code reads it as `internal`.
+export const REMOTE_ERROR_CODES = [
+    'paused',
+    'capability_off',
+    'outside_workdir',
+    'sensitive_path',
+    'not_found',
+    'too_large',
+    'busy',
+    'invalid',
+    'timeout',
+    'cancelled',
+    'disconnected',
+    'unsupported',
+    'internal',
+    'locked',
+    'asleep',
+    'permission',
+    'outside_window',
+    'taken_back',
+    'no_session',
+] as const
 export const remoteErrorCodeSchema = z.enum(REMOTE_ERROR_CODES)
 export type RemoteErrorCode = z.infer<typeof remoteErrorCodeSchema>
 
@@ -149,15 +173,118 @@ const fileScope = { roots: z.array(path).max(250).nullable().default(null), sens
 // A file copied in pieces between the computer and the box, each request carrying one.
 export const REMOTE_TRANSFER_CHUNK_BYTES = 1024 * 1024
 
+// Coordinates are pixels of the latest capture of the window, from its top-left corner: the computer
+// maps them onto the screen and refuses any point past the window.
+const point = { x: z.number().int().nonnegative(), y: z.number().int().nonnegative() }
+
 export const remoteScreenActionSchema = z.discriminatedUnion('action', [
-    z.object({ action: z.literal('click'), x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), button: z.enum(['left', 'right', 'middle']).default('left'), double: z.boolean().default(false) }),
-    z.object({ action: z.literal('move'), x: z.number().int().nonnegative(), y: z.number().int().nonnegative() }),
-    z.object({ action: z.literal('drag'), x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), toX: z.number().int().nonnegative(), toY: z.number().int().nonnegative() }),
+    z.object({ action: z.literal('click'), ...point, button: z.enum(['left', 'right', 'middle']).default('left'), double: z.boolean().default(false) }),
+    z.object({ action: z.literal('move'), ...point }),
+    z.object({ action: z.literal('drag'), ...point, toX: z.number().int().nonnegative(), toY: z.number().int().nonnegative() }),
     z.object({ action: z.literal('type'), text: z.string().min(1).max(5000) }),
     z.object({ action: z.literal('key'), keys: z.string().min(1).max(100) }),
-    z.object({ action: z.literal('scroll'), x: z.number().int().nonnegative(), y: z.number().int().nonnegative(), direction: z.enum(['up', 'down', 'left', 'right']), amount: z.number().int().min(1).max(20).default(3) }),
+    z.object({ action: z.literal('scroll'), ...point, direction: z.enum(['up', 'down', 'left', 'right']), amount: z.number().int().min(1).max(20).default(3) }),
 ])
 export type RemoteScreenAction = z.infer<typeof remoteScreenActionSchema>
+
+// A window open on the computer, front to back, as its screen shows it (points, top-left origin).
+export const remoteScreenWindowSchema = z.object({
+    id: z.string().min(1).max(64),
+    app: z.string().max(200),
+    title: z.string().max(500),
+    bounds: z.object({ x: z.number(), y: z.number(), width: z.number().positive(), height: z.number().positive() }),
+})
+export type RemoteScreenWindow = z.infer<typeof remoteScreenWindowSchema>
+
+// What ended a screen session: the coworker was done, someone pressed Stop (on the computer or in the
+// chat), the person moved the mouse or typed, or the computer stopped being usable.
+export const REMOTE_SCREEN_END_REASONS = ['done', 'stopped', 'taken_back', 'locked', 'asleep', 'paused', 'window_closed', 'disconnected'] as const
+export const remoteScreenEndReasonSchema = z.enum(REMOTE_SCREEN_END_REASONS)
+export type RemoteScreenEndReason = z.infer<typeof remoteScreenEndReasonSchema>
+
+const MODIFIER_ALIASES: Record<string, 'cmd' | 'ctrl' | 'alt' | 'shift'> = { cmd: 'cmd', command: 'cmd', super: 'cmd', meta: 'cmd', win: 'cmd', ctrl: 'ctrl', control: 'ctrl', alt: 'alt', option: 'alt', opt: 'alt', shift: 'shift' }
+
+// Keys that leave the chosen window (switch app or Space, quit, hide, open Spotlight or the force
+// quit panel) are refused: the coworker may only act inside the window the person said yes to.
+const KEYS_LEAVING_THE_WINDOW = new Set([
+    'cmd+tab',
+    'cmd+shift+tab',
+    'cmd+q',
+    'cmd+h',
+    'cmd+alt+h',
+    'cmd+m',
+    'cmd+space',
+    'ctrl+space',
+    'cmd+alt+escape',
+    'cmd+alt+shift+escape',
+    'ctrl+left',
+    'ctrl+right',
+    'ctrl+up',
+    'ctrl+down',
+    'cmd+ctrl+q',
+    'cmd+shift+q',
+    'cmd+alt+shift+q',
+    'cmd+ctrl+f',
+    'cmd+`',
+    'cmd+shift+w',
+    'ctrl+f2',
+    'ctrl+f3',
+    'f11',
+])
+
+// The other names the computer's helper accepts for one key (`native/mac/screen-helper.swift`).
+const KEY_ALIASES: Record<string, string> = { esc: 'escape', arrowleft: 'left', arrowright: 'right', arrowup: 'up', arrowdown: 'down', page_up: 'pageup', page_down: 'pagedown', return: 'enter' }
+
+// The combo a key press names, modifiers first in one order: `Command+Shift+t` → `cmd+shift+t`.
+export function normalizeScreenCombo(combo: string): string {
+    const parts = combo.split('+').map(part => part.trim().toLowerCase()).filter(Boolean)
+    const modifiers = new Set<string>()
+    const keys: string[] = []
+    for (const part of parts) {
+        const modifier = MODIFIER_ALIASES[part]
+        if (modifier) modifiers.add(modifier)
+        else keys.push(KEY_ALIASES[part] ?? part)
+    }
+    return [...['cmd', 'ctrl', 'alt', 'shift'].filter(modifier => modifiers.has(modifier)), ...keys].join('+')
+}
+
+// The first combo of `keys` (space separated) that would leave the window, null when none does.
+export function screenKeysLeavingTheWindow(keys: string): string | null {
+    return (
+        keys
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .find(combo => KEYS_LEAVING_THE_WINDOW.has(normalizeScreenCombo(combo))) ?? null
+    )
+}
+
+const comparable = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
+const APP_SYNONYMS: Record<string, string> = { chrome: 'google chrome', 'google chrome': 'google chrome', vscode: 'code', 'vs code': 'code', 'visual studio code': 'code' }
+const appKey = (app: string) => {
+    const key = comparable(app)
+    return APP_SYNONYMS[key] ?? key
+}
+
+// The window a coworker named by its app and, when it gave one, a part of its title: the front-most
+// one that matches. Null when none is open.
+export function findScreenWindow(windows: RemoteScreenWindow[], app: string, title?: string | null): RemoteScreenWindow | null {
+    const wantedApp = appKey(app)
+    const wantedTitle = title ? comparable(title) : ''
+    const ofApp = windows.filter(window => appKey(window.app) === wantedApp || comparable(window.app).includes(comparable(app)))
+    if (!wantedTitle) return ofApp[0] ?? null
+    return ofApp.find(window => comparable(window.title).includes(wantedTitle)) ?? null
+}
+
+// An app as people name it: "Chrome" for "Google Chrome".
+export const screenAppName = (app: string): string => (app === 'Google Chrome' ? 'Chrome' : app)
+
+// How a window reads in a sentence: "Chrome · ChatGPT", the app alone when the title says nothing more.
+export function screenWindowLabel(window: { app: string; title: string }): string {
+    const app = screenAppName(window.app)
+    const title = window.title.trim()
+    return title && comparable(title) !== comparable(app) ? `${app} · ${title}` : app
+}
 
 // Every request the engine sends, its parameters and what the computer answers. A method the
 // computer does not know is answered `unsupported`; the engine only calls what the capabilities offer.
@@ -197,8 +324,20 @@ export const REMOTE_METHODS = {
         params: z.object({ path, offset: z.number().int().nonnegative(), data: z.string().max(2 * REMOTE_TRANSFER_CHUNK_BYTES), final: z.boolean(), sha256: z.string().max(64).optional(), overwrite: z.boolean().default(false), author, ...fileScope }),
         result: z.object({ path: z.string(), size: z.number().nonnegative(), done: z.boolean() }),
     },
-    'screen.capture': { params: z.object({ maxWidth: z.number().int().positive().max(4096).default(1440), author }), result: z.object({ jpegBase64: z.string(), width: z.number().int().positive(), height: z.number().int().positive(), scale: z.number().positive() }) },
-    'screen.act': { params: z.object({ action: remoteScreenActionSchema, author }), result: z.object({ done: z.boolean() }) },
+    // The screen: the open windows, then a session on one of them the person said yes to. The computer
+    // shows that a coworker drives (a banner with Stop), sees and clicks only that window, and ends the
+    // session the moment the person moves the mouse or types (`screen.ended`).
+    'screen.windows': { params: z.object({ author }), result: z.object({ windows: z.array(remoteScreenWindowSchema).max(200) }) },
+    'screen.begin': {
+        params: z.object({ windowId: z.string().min(1).max(64), coworker: z.object({ id: z.string().max(100), name: z.string().max(100) }), author }),
+        result: z.object({ session: z.string().max(64), window: remoteScreenWindowSchema }),
+    },
+    'screen.end': { params: z.object({ session: z.string().max(64), reason: z.enum(['done', 'stopped']) }), result: z.object({ ended: z.boolean() }) },
+    'screen.capture': {
+        params: z.object({ session: z.string().max(64), maxWidth: z.number().int().positive().max(4096).default(1280), author }),
+        result: z.object({ jpegBase64: z.string(), width: z.number().int().positive(), height: z.number().int().positive(), scale: z.number().positive() }),
+    },
+    'screen.act': { params: z.object({ session: z.string().max(64), action: remoteScreenActionSchema, author }), result: z.object({ done: z.boolean() }) },
 } as const
 
 export type RemoteMethod = keyof typeof REMOTE_METHODS
@@ -223,6 +362,9 @@ export const REMOTE_METHOD_CAPABILITY: Record<RemoteMethod, RemoteCapability | n
     'fs.write': 'files',
     'fs.pull': 'files',
     'fs.push': 'files',
+    'screen.windows': 'screen',
+    'screen.begin': 'screen',
+    'screen.end': 'screen',
     'screen.capture': 'screen',
     'screen.act': 'screen',
 }
@@ -237,9 +379,11 @@ export const remoteResponseFrameSchema = z.discriminatedUnion('ok', [
 export type RemoteResponseFrame = z.infer<typeof remoteResponseFrameSchema>
 
 // What the computer tells on its own: a job ended (sent again until the engine acknowledges it), the
-// person paused or resumed the computer.
+// person paused or resumed the computer, a screen session ended on the computer's side. An engine
+// only gets `screen.ended` for a session it began, so an older one never reads it.
 export const remoteEventFrameSchema = z.discriminatedUnion('event', [
     z.object({ type: z.literal('event'), event: z.literal('job.finished'), job: remoteJobSchema }),
+    z.object({ type: z.literal('event'), event: z.literal('screen.ended'), session: z.string().max(64), reason: remoteScreenEndReasonSchema }),
     z.object({ type: z.literal('event'), event: z.literal('status'), paused: z.boolean(), capabilities: z.array(remoteCapabilitySchema).max(REMOTE_CAPABILITIES.length).optional(), runningJobs: z.number().int().nonnegative().optional() }),
 ])
 export type RemoteEventFrame = z.infer<typeof remoteEventFrameSchema>
