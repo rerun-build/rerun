@@ -131,7 +131,6 @@
     "attachAccountFailed": "Dieses Konto konnte nicht zugeordnet werden",
     "detachAccountFailed": "Dieses Konto konnte nicht gelöst werden",
     "saveEventsFailed": "Die Ereignisse konnten nicht gespeichert werden",
-    "unknownIcon": "Unbekanntes Symbol",
     "imageUnreadable": "Dieses Bild konnte nicht gelesen werden.",
     "createWorkspaceFailed": "Workspace konnte nicht erstellt werden",
     "sandboxExpertOnly": "Die Sandbox ist Expertenkonten vorbehalten.",

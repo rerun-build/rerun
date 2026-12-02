@@ -131,7 +131,6 @@
     "attachAccountFailed": "Не вдалося привʼязати цей акаунт",
     "detachAccountFailed": "Не вдалося відвʼязати цей акаунт",
     "saveEventsFailed": "Не вдалося зберегти події",
-    "unknownIcon": "Невідома іконка",
     "imageUnreadable": "Не вдалося прочитати це зображення.",
     "createWorkspaceFailed": "Не вдалося створити робочий простір",
     "sandboxExpertOnly": "Пісочниця доступна лише акаунтам експертів.",

@@ -8,7 +8,6 @@ const mocks = vi.hoisted(() => ({ client: null as unknown, delivery: true, sendW
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
-vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.delivery }, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn() }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))

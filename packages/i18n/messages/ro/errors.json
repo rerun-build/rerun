@@ -131,7 +131,6 @@
     "attachAccountFailed": "Acest cont nu a putut fi atașat",
     "detachAccountFailed": "Acest cont nu a putut fi detașat",
     "saveEventsFailed": "Evenimentele nu au putut fi salvate",
-    "unknownIcon": "Pictogramă necunoscută",
     "imageUnreadable": "Imaginea nu a putut fi citită.",
     "createWorkspaceFailed": "Spațiul de lucru nu a putut fi creat",
     "sandboxExpertOnly": "Sandboxul este rezervat conturilor de expert.",

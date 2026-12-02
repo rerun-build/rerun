@@ -8,7 +8,6 @@ const mocks = vi.hoisted(() => ({ client: null as unknown, revokeMemberComputers
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
-vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: mocks.revokeMemberComputers }))
 
 const { leaveOrganizations, openOrganizationWorkspace, removeStaff, removeStaffFromWorkspace } = await import('./organization-staff.service')

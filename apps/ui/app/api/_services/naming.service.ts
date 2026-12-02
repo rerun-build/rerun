@@ -1,6 +1,5 @@
 import type { Database } from '@/app/api/database.types'
 import { workspaceFounderUserId } from '@/app/api/_auth/ownership'
-import { isBlobUrl } from '@/lib/blobs/catalog'
 import { accountFirstName } from '@/lib/naming/account-first-name'
 import { readFirstName } from '@/lib/naming/first-name'
 import { DEFAULT_WORKSPACE_NAME, workspaceNameFrom } from '@/lib/naming/workspace-name'
@@ -46,7 +45,7 @@ export async function resolveBoxName(params: { workspaceId: number; taken: strin
 // Google's favicon service answers a generic globe for a domain it has never seen, and answers it
 // with a 404 that only shows up once the redirect is followed. A browser paints that body regardless,
 // so the status is checked here: `icon_url` is rendered as a bare <img src> down to the anonymous
-// public site, and a grey globe there is strictly worse than the blob it replaced.
+// public site, and a grey globe there is strictly worse than the letter it replaced.
 async function faviconIfServed(domain: string): Promise<string | null> {
     const url = faviconUrl(domain)
     try {
@@ -83,7 +82,7 @@ export async function ensureWorkspaceNamed(params: { workspaceId: number; userId
         if (name === DEFAULT_WORKSPACE_NAME || name === workspace.name) return
 
         const domain = profile.companyName && profile.companyUrl ? siteDomain(profile.companyUrl) : null
-        const icon = domain && (!workspace.icon_url || isBlobUrl(workspace.icon_url)) ? await faviconIfServed(domain) : null
+        const icon = domain && !workspace.icon_url ? await faviconIfServed(domain) : null
 
         const { error } = await supabase
             .from('workspaces')

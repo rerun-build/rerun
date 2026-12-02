@@ -207,7 +207,6 @@
     "attachAccountFailed": "Could not attach this account",
     "detachAccountFailed": "Could not detach this account",
     "saveEventsFailed": "Could not save the events",
-    "unknownIcon": "Unknown icon",
     "imageUnreadable": "That image could not be read.",
     "createWorkspaceFailed": "Failed to create workspace",
     "sandboxExpertOnly": "The sandbox is reserved for expert accounts.",

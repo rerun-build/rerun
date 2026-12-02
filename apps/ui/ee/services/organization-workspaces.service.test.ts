@@ -29,7 +29,6 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     readOrganizationMachine: mocks.read,
     readOrganizationMachines: mocks.readMany,
 }))
-vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))

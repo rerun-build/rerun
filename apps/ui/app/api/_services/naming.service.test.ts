@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { blobUrl } from '@/lib/blobs/catalog'
 import { workspaceNameFrom } from '@/lib/naming/workspace-name'
 import { faviconUrl } from '@/lib/onboarding/site-favicon'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
@@ -67,14 +66,6 @@ describe('ensureWorkspaceNamed once the company is known', () => {
 describe('ensureWorkspaceNamed and the company favicon', () => {
     it('gives the favicon to a workspace with no icon', async () => {
         workspaceWithIcon(null)
-
-        await ensureWorkspaceNamed({ workspaceId: WORKSPACE_ID, userId: FOUNDER })
-
-        expect(iconWritten()).toBe(faviconUrl('acme.com'))
-    })
-
-    it('replaces an illustration nobody picked', async () => {
-        workspaceWithIcon(blobUrl('green-energy-blob.webp'))
 
         await ensureWorkspaceNamed({ workspaceId: WORKSPACE_ID, userId: FOUNDER })
 

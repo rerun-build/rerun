@@ -219,10 +219,10 @@ const LAB_INBOX: InboxItem[] = [
     { id: 'i-err', sessionId: 's4', sessionIds: ['s4'], agentId: 'agent-ledger', agentName: 'Ledger', status: 'error', title: 'Monthly close', message: 'The provider refused the request', updatedAt: LAB_AT, count: 1 },
     { id: 'i-done', sessionId: 's5', sessionIds: ['s5', 's6'], agentId: 'agent-recap', agentName: 'Recap', status: 'done', title: 'daily-digest', message: null, updatedAt: LAB_AT, count: 24 },
 ]
-const blobLogo = (file: string) => `${environment.supabaseUrl}/storage/v1/object/public/blob-illustrations/${file}`
+const letterLogo = (file: string) => `${environment.apiUrl}/workspace-letters/${file}`
 const LAB_WORKSPACES: WorkspaceSummary[] = [
-    { id: 1, name: 'Acme Growth', iconUrl: blobLogo('green-energy-blob.webp'), plan: 'team', subscribed: true, role: 'admin' },
-    { id: 2, name: 'Lemon & Joy', iconUrl: blobLogo('amber-torus-knot.webp'), plan: 'solo', subscribed: true, role: 'admin' },
+    { id: 1, name: 'Acme Growth', iconUrl: letterLogo('A-sky.webp'), plan: 'team', subscribed: true, role: 'admin' },
+    { id: 2, name: 'Lemon & Joy', iconUrl: letterLogo('L-yellow.webp'), plan: 'solo', subscribed: true, role: 'admin' },
     { id: 3, name: 'Northwind', iconUrl: null, plan: 'solo', subscribed: true, role: 'admin' },
     { id: 4, name: 'Broken logo', iconUrl: 'https://example.invalid/logo.png', plan: 'solo', subscribed: false, role: 'admin' },
 ]
@@ -263,7 +263,7 @@ function Voice({ scheme }: { scheme: ColorScheme }) {
                 <LabRecorderRow status="starting" />
                 <LabRecorderRow status="failed" error="silent" />
                 <VoiceUserMessage voice={LAB_VOICE_MESSAGE} owner={null} defaultTranscriptOpen />
-                <VoiceUserMessage voice={{ ...LAB_VOICE_MESSAGE, durationMs: 3_200, peaks: [], transcript: 'Perfect, send them.' }} owner={null} media={[{ url: blobLogo('green-energy-blob.webp'), name: 'Photo', image: true }]} />
+                <VoiceUserMessage voice={{ ...LAB_VOICE_MESSAGE, durationMs: 3_200, peaks: [], transcript: 'Perfect, send them.' }} owner={null} media={[{ url: letterLogo('A-sky.webp'), name: 'Photo', image: true }]} />
                 <VoiceUserMessage voice={{ ...LAB_VOICE_MESSAGE, src: 'chat-uploads/from-chrome-voice.webm', durationMs: 64_000, transcript: '' }} owner={null} />
                 <Composer value="" onChangeText={noop} onSend={noop} onStop={noop} running={false} placeholder="Message Pulse" voice={LAB_VOICE} />
             </View>

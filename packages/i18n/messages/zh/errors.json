@@ -131,7 +131,6 @@
     "attachAccountFailed": "无法绑定此账户",
     "detachAccountFailed": "无法解绑此账户",
     "saveEventsFailed": "无法保存事件",
-    "unknownIcon": "未知图标",
     "imageUnreadable": "无法读取该图片。",
     "createWorkspaceFailed": "无法创建工作区",
     "sandboxExpertOnly": "沙盒仅限专家账户使用。",

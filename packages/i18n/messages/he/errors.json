@@ -131,7 +131,6 @@
     "attachAccountFailed": "לא ניתן היה לצרף את החשבון הזה",
     "detachAccountFailed": "לא ניתן היה לנתק את החשבון הזה מהעמית",
     "saveEventsFailed": "לא ניתן היה לשמור את האירועים",
-    "unknownIcon": "סמל לא מוכר",
     "imageUnreadable": "לא ניתן היה לקרוא את התמונה הזו.",
     "createWorkspaceFailed": "יצירת סביבת העבודה נכשלה",
     "sandboxExpertOnly": "סביבת הניסוי שמורה לחשבונות מומחים.",

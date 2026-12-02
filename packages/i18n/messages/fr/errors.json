@@ -131,7 +131,6 @@
     "attachAccountFailed": "Impossible d'associer ce compte",
     "detachAccountFailed": "Impossible de dissocier ce compte",
     "saveEventsFailed": "Impossible d'enregistrer les événements",
-    "unknownIcon": "Icône inconnue",
     "imageUnreadable": "Impossible de lire cette image.",
     "createWorkspaceFailed": "Impossible de créer le workspace",
     "sandboxExpertOnly": "Le sandbox est réservé aux comptes experts.",

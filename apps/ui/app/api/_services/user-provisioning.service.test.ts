@@ -7,7 +7,6 @@ const payloads = (client: FakeSupabase) => client.writes('user_phones').map(writ
 
 const grantRerunTopup = vi.fn()
 vi.mock('@rerun/cloud/billing.server', () => ({ grantRerunTopup: (...args: unknown[]) => grantRerunTopup(...args) }))
-vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 
 let service = fakeSupabase()
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => service.client }))

@@ -60,7 +60,7 @@ export async function switchWorkspaceAction(workspaceId: number): Promise<Action
 // Renames the workspace, and swaps its logo when one was picked. The name rides on every invitation
 // email, so it is not a preference each member holds their own version of.
 //
-// The logo arrives as a catalogue file name, an uploaded file or a link, never as a URL to store:
+// The logo arrives as an uploaded file or a link, never as a URL to store:
 // `icon_url` is rendered as a bare <img>, down to anonymous pages, so a file or a link is fetched and
 // re-hosted in our bucket here, and only that address is written.
 export async function updateWorkspaceAction(formData: FormData): Promise<ActionResult> {

@@ -131,7 +131,6 @@
     "attachAccountFailed": "Bu hesap eklenemedi",
     "detachAccountFailed": "Bu hesap ayrılamadı",
     "saveEventsFailed": "Olaylar kaydedilemedi",
-    "unknownIcon": "Bilinmeyen simge",
     "imageUnreadable": "Bu görsel okunamadı.",
     "createWorkspaceFailed": "Çalışma alanı oluşturulamadı",
     "sandboxExpertOnly": "Sandbox uzman hesaplarına özeldir.",

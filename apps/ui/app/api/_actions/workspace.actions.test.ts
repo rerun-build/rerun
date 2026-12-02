@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { blobUrl } from '@/lib/blobs/catalog'
 import { faviconUrl } from '@/lib/onboarding/site-favicon'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
@@ -19,12 +18,6 @@ vi.mock('@/app/api/_services/agent-timezone.service', () => ({ applyAgentTimezon
 // The public build stubs `@rerun/cloud/billing` with no signup allowance, so the test pins one of its own.
 const SIGNUP_ALLOWANCE_MICROS = vi.hoisted(() => 5_000_000)
 vi.mock('@rerun/cloud/billing', async (importOriginal) => ({ ...(await importOriginal<typeof import('@rerun/cloud/billing')>()), SIGNUP_BUDGET_MICROS: SIGNUP_ALLOWANCE_MICROS }))
-vi.mock('@rerun/cloud/illustrations', () => ({
-    ILLUSTRATION_ENTRIES: [
-        { file: 'green-energy-blob.webp', desc: 'Green blob', color: 'green', form: 'blob' },
-        { file: 'blue-vortex-ring.webp', desc: 'Blue vortex', color: 'blue', form: 'vortex' },
-    ],
-}))
 
 const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { createWorkspaceAction, switchWorkspaceAction, updateWorkspaceAction } = await import('./workspace.actions')
@@ -107,20 +100,13 @@ describe('updateWorkspaceAction', () => {
         expect(db.writes('workspaces')).toHaveLength(0)
     })
 
-    it('refuses an icon that is not in the catalogue, so no URL from the browser reaches icon_url', async () => {
+    it('ignores an icon field, so no URL from the browser reaches icon_url', async () => {
         const db = memberDatabase()
 
-        await expect(updateWorkspaceAction(formOf({ name: 'Acme', iconFile: 'https://evil.test/x.svg' }))).resolves.toEqual({ ok: false, error: 'Unknown icon', code: 'unknownIcon' })
-        expect(db.writes('workspaces')).toHaveLength(0)
-    })
-
-    it('stores the catalogue URL of a picked icon', async () => {
-        const db = memberDatabase()
-
-        await expect(updateWorkspaceAction(formOf({ name: ' Acme ', iconFile: 'green-energy-blob.webp' }))).resolves.toEqual({ ok: true })
+        await expect(updateWorkspaceAction(formOf({ name: ' Acme ', iconFile: 'https://evil.test/x.svg' }))).resolves.toEqual({ ok: true })
 
         const [write] = db.writes('workspaces')
-        expect(write.payload).toEqual({ name: 'Acme', icon_url: blobUrl('green-energy-blob.webp') })
+        expect(write.payload).toEqual({ name: 'Acme' })
         expect(write.filters.map(call => call.args)).toEqual([['id', WORKSPACE_ID]])
     })
 

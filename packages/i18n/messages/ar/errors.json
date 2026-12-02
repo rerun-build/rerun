@@ -131,7 +131,6 @@
     "attachAccountFailed": "تعذّر إرفاق هذا الحساب",
     "detachAccountFailed": "تعذّر فك ارتباط هذا الحساب",
     "saveEventsFailed": "تعذّر حفظ الأحداث",
-    "unknownIcon": "أيقونة غير معروفة",
     "imageUnreadable": "تعذّرت قراءة هذه الصورة.",
     "createWorkspaceFailed": "تعذّر إنشاء مساحة العمل",
     "sandboxExpertOnly": "البيئة التجريبية مخصصة لحسابات الخبراء.",

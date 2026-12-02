@@ -131,7 +131,6 @@
     "attachAccountFailed": "無法附加此帳號",
     "detachAccountFailed": "無法卸離此帳號",
     "saveEventsFailed": "無法儲存事件",
-    "unknownIcon": "未知的圖示",
     "imageUnreadable": "無法讀取該圖片。",
     "createWorkspaceFailed": "無法建立工作區",
     "sandboxExpertOnly": "沙盒僅限專家帳號使用。",

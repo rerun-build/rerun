@@ -4,7 +4,6 @@ import { DEFAULT_ADMIN_EMAILS } from './admin'
 import { activeAgentLimitFor, BILLING_ENABLED, isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isWorkspaceApiEntitled } from './billing'
 import { RERUN_CLOUD } from './edition'
 import { DESKTOP_DIRECT } from './engines'
-import { ILLUSTRATION_ENTRIES } from './illustrations'
 import { MARKETPLACE_ENABLED } from './marketplace'
 import { PHONE_ENABLED } from './phone'
 import { DEFAULT_SENDERS, DEFAULT_WHATSAPP_FROM } from './senders'
@@ -36,11 +35,10 @@ describe('the self-hosted side of @rerun/cloud', () => {
         expect(DESKTOP_DIRECT).toBe(true)
     })
 
-    it('has no phone check, no support chat, no built-in admin and no illustration library', () => {
+    it('has no phone check, no support chat and no built-in admin', () => {
         expect(PHONE_ENABLED).toBe(false)
         expect(SUPPORT_CHAT_ENABLED).toBe(false)
         expect(DEFAULT_ADMIN_EMAILS).toEqual([])
-        expect(ILLUSTRATION_ENTRIES).toEqual([])
     })
 })
 

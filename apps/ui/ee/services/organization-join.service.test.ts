@@ -10,7 +10,6 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationBrandOfWorkspace: async () => null }))
 vi.mock('@rerun/cloud/billing.server', () => ({ grantRerunTopup: mocks.topup }))
-vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: false, sendWorkspaceInviteEmail: vi.fn() }))
 vi.mock('@/ee/services/referral-attach.service', () => ({ attachReferral: vi.fn() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn() }))
