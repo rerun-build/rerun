@@ -15,7 +15,22 @@
         "unlinkTitle": "Délier cet ordinateur ?",
         "unlinkBody": "Les coworkers de {workspace} ne lanceront plus rien ici. Vous pourrez le lier à nouveau plus tard.",
         "unlinkConfirm": "Délier",
-        "noKeychain": "Ce système n'a pas de trousseau : le lien est gardé dans un fichier que seul votre compte peut lire."
+        "noKeychain": "Ce système n'a pas de trousseau : le lien est gardé dans un fichier que seul votre compte peut lire.",
+        "screen": {
+            "label": "Contrôle de l'écran",
+            "hint": "Un coworker peut utiliser une fenêtre de votre choix, avec votre accord à chaque fois",
+            "allowed": "Autorisé",
+            "openSettings": "Ouvrir les Réglages Système",
+            "missing": "Activez {brand} dans la liste, puis revenez ici. Les coworkers sont refusés d'ici là.",
+            "screenRecording": {
+                "label": "Enregistrement de l'écran",
+                "why": "Pour voir la fenêtre que vous choisissez"
+            },
+            "accessibility": {
+                "label": "Accessibilité",
+                "why": "Pour y cliquer et y saisir du texte"
+            }
+        }
     },
     "linked": "Liés",
     "linkFromApp": "Liez un ordinateur depuis l'app de bureau.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Autoriser un interpréteur, c'est autoriser tout code qu'il exécute",
         "stopAllowing": "Ne plus autoriser {label}",
         "screen": "Écran",
-        "screenOn": "Activé. Les coworkers peuvent voir et utiliser l'écran, une conversation à la fois.",
+        "screenOn": "Activé. Un coworker peut utiliser une fenêtre de cet ordinateur, avec un accord à chaque fois.",
         "screenOff": "Désactivé. Il ne s'active que depuis l'app {brand} de cet ordinateur.",
         "machine": "Machine",
         "system": "Système",

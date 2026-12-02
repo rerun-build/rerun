@@ -15,7 +15,22 @@
         "unlinkTitle": "Bu bilgisayarın bağlantısı kaldırılsın mı?",
         "unlinkBody": "{workspace} çalışma alanının coworker'ları artık burada hiçbir şey çalıştırmayacak. Daha sonra yeniden bağlayabilirsiniz.",
         "unlinkConfirm": "Bağlantıyı kaldır",
-        "noKeychain": "Bu sistemde anahtar zinciri yok: bağlantı yalnızca hesabınızın okuyabildiği bir dosyada tutulur."
+        "noKeychain": "Bu sistemde anahtar zinciri yok: bağlantı yalnızca hesabınızın okuyabildiği bir dosyada tutulur.",
+        "screen": {
+            "label": "Ekran kontrolü",
+            "hint": "Bir coworker, seçtiğiniz tek bir pencereyi her seferinde sizin onayınızla kullanabilir",
+            "allowed": "İzin verildi",
+            "openSettings": "Sistem Ayarları'nı aç",
+            "missing": "Listede {brand} uygulamasını açın, sonra buraya dönün. O zamana kadar coworker'lar reddedilir.",
+            "screenRecording": {
+                "label": "Ekran Kaydı",
+                "why": "Seçtiğiniz pencereyi görmek için"
+            },
+            "accessibility": {
+                "label": "Erişilebilirlik",
+                "why": "İçinde tıklamak ve yazmak için"
+            }
+        }
     },
     "linked": "Bağlı",
     "linkFromApp": "Masaüstü uygulamasından bir bilgisayar bağlayın.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Bir yorumlayıcıya izin vermek, onun çalıştırdığı her koda izin verir",
         "stopAllowing": "İzni kaldır: {label}",
         "screen": "Ekran",
-        "screenOn": "Açık. Coworker'lar ekranı görebilir ve kullanabilir, her seferinde tek bir konuşma.",
+        "screenOn": "Açık. Bir coworker, her seferinde bir onayla, bilgisayarın tek bir penceresini kullanabilir.",
         "screenOff": "Kapalı. Yalnızca bu bilgisayardaki {brand} uygulamasından açılabilir.",
         "machine": "Makine",
         "system": "Sistem",

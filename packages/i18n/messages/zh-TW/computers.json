@@ -15,7 +15,22 @@
         "unlinkTitle": "要取消連結這台電腦嗎？",
         "unlinkBody": "{workspace} 的同事將不再於此執行任何工作。您之後可以再次連結。",
         "unlinkConfirm": "取消連結",
-        "noKeychain": "此系統沒有鑰匙圈：連結資訊會存放在只有您的帳號能讀取的檔案中。"
+        "noKeychain": "此系統沒有鑰匙圈：連結資訊會存放在只有您的帳號能讀取的檔案中。",
+        "screen": {
+            "label": "螢幕控制",
+            "hint": "同事可以使用您選擇的一個視窗，每次都需要您同意",
+            "allowed": "已允許",
+            "openSettings": "開啟系統設定",
+            "missing": "請在清單中開啟 {brand}，然後回到這裡。在此之前，同事會被拒絕。",
+            "screenRecording": {
+                "label": "螢幕錄製",
+                "why": "用於檢視您選擇的視窗"
+            },
+            "accessibility": {
+                "label": "輔助使用",
+                "why": "用於在其中點擊和輸入"
+            }
+        }
     },
     "linked": "已連結",
     "linkFromApp": "請從桌面版 App 連結電腦。",
@@ -66,7 +81,7 @@
         "interpreterWarning": "允許直譯器即等於允許它執行的任何程式碼",
         "stopAllowing": "停止允許 {label}",
         "screen": "螢幕",
-        "screenOn": "已開啟。同事可以檢視並操作螢幕，一次一個對話。",
+        "screenOn": "已開啟。同事可以使用其中一個視窗，每次都需要您同意。",
         "screenOff": "已關閉。只能從這台電腦上的 {brand} App 開啟。",
         "machine": "機器",
         "system": "系統",

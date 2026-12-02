@@ -15,7 +15,22 @@
         "unlinkTitle": "取消关联这台电脑？",
         "unlinkBody": "{workspace} 的同事将不再在这里运行任何内容。您之后可以重新关联。",
         "unlinkConfirm": "取消关联",
-        "noKeychain": "此系统没有钥匙串：关联信息保存在只有您的账户能读取的文件中。"
+        "noKeychain": "此系统没有钥匙串：关联信息保存在只有您的账户能读取的文件中。",
+        "screen": {
+            "label": "屏幕控制",
+            "hint": "同事可以使用您选择的一个窗口，每次都需要您同意",
+            "allowed": "已允许",
+            "openSettings": "打开系统设置",
+            "missing": "请在列表中开启 {brand}，然后回到这里。在此之前，同事会被拒绝。",
+            "screenRecording": {
+                "label": "屏幕录制",
+                "why": "用于查看您选择的窗口"
+            },
+            "accessibility": {
+                "label": "辅助功能",
+                "why": "用于在其中点击和输入"
+            }
+        }
     },
     "linked": "已关联",
     "linkFromApp": "请在桌面应用中关联电脑。",
@@ -66,7 +81,7 @@
         "interpreterWarning": "允许解释器即允许它运行的任何代码",
         "stopAllowing": "停止允许 {label}",
         "screen": "屏幕",
-        "screenOn": "已开启。同事可以查看和使用屏幕，每次一个对话。",
+        "screenOn": "已开启。同事可以使用其中一个窗口，每次都需要您同意。",
         "screenOff": "已关闭。只能在这台电脑的 {brand} 应用中开启。",
         "machine": "机器",
         "system": "系统",

@@ -15,7 +15,22 @@
         "unlinkTitle": "¿Desvincular esta computadora?",
         "unlinkBody": "Los coworkers de {workspace} ya no ejecutarán nada aquí. Puedes volver a vincularla más tarde.",
         "unlinkConfirm": "Desvincular",
-        "noKeychain": "Este sistema no tiene llavero: el vínculo se guarda en un archivo que solo tu cuenta puede leer."
+        "noKeychain": "Este sistema no tiene llavero: el vínculo se guarda en un archivo que solo tu cuenta puede leer.",
+        "screen": {
+            "label": "Control de pantalla",
+            "hint": "Un coworker puede usar una ventana que elijas, con tu aprobación cada vez",
+            "allowed": "Permitido",
+            "openSettings": "Abrir Ajustes del Sistema",
+            "missing": "Activa {brand} en la lista y vuelve aquí. Hasta entonces, los coworkers serán rechazados.",
+            "screenRecording": {
+                "label": "Grabación de pantalla",
+                "why": "Para ver la ventana que elijas"
+            },
+            "accessibility": {
+                "label": "Accesibilidad",
+                "why": "Para hacer clic y escribir en ella"
+            }
+        }
     },
     "linked": "Vinculadas",
     "linkFromApp": "Vincula una computadora desde la app de escritorio.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Permitir un intérprete permite cualquier código que ejecute",
         "stopAllowing": "Dejar de permitir {label}",
         "screen": "Pantalla",
-        "screenOn": "Activada. Los coworkers pueden ver y usar la pantalla, una conversación a la vez.",
+        "screenOn": "Activado. Un coworker puede usar una ventana de esta computadora, con tu aprobación cada vez.",
         "screenOff": "Desactivada. Solo se activa desde la app de {brand} de esta computadora.",
         "machine": "Máquina",
         "system": "Sistema",

@@ -15,7 +15,22 @@
         "unlinkTitle": "Deze computer ontkoppelen?",
         "unlinkBody": "Coworkers van {workspace} voeren hier niets meer uit. Je kunt hem later opnieuw koppelen.",
         "unlinkConfirm": "Ontkoppelen",
-        "noKeychain": "Dit systeem heeft geen sleutelhanger: de koppeling staat in een bestand dat alleen jouw account kan lezen."
+        "noKeychain": "Dit systeem heeft geen sleutelhanger: de koppeling staat in een bestand dat alleen jouw account kan lezen.",
+        "screen": {
+            "label": "Schermbesturing",
+            "hint": "Een coworker mag één venster gebruiken dat je kiest, telkens met jouw ja",
+            "allowed": "Toegestaan",
+            "openSettings": "Systeeminstellingen openen",
+            "missing": "Zet {brand} aan in de lijst en kom dan hier terug. Tot dan worden coworkers geweigerd.",
+            "screenRecording": {
+                "label": "Schermopname",
+                "why": "Om het gekozen venster te zien"
+            },
+            "accessibility": {
+                "label": "Toegankelijkheid",
+                "why": "Om erin te klikken en te typen"
+            }
+        }
     },
     "linked": "Gekoppeld",
     "linkFromApp": "Koppel een computer vanuit de desktop-app.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Een interpreter toestaan, staat alle code toe die hij uitvoert",
         "stopAllowing": "{label} niet meer toestaan",
         "screen": "Scherm",
-        "screenOn": "Aan. Coworkers kunnen het scherm zien en gebruiken, één gesprek tegelijk.",
+        "screenOn": "Aan. Een coworker mag één venster ervan gebruiken, telkens met een ja.",
         "screenOff": "Uit. Kan alleen worden aangezet vanuit de {brand}-app op deze computer.",
         "machine": "Machine",
         "system": "Systeem",

@@ -15,7 +15,22 @@
         "unlinkTitle": "Diesen Computer trennen?",
         "unlinkBody": "Die Coworker von {workspace} führen hier nichts mehr aus. Du kannst ihn später wieder verknüpfen.",
         "unlinkConfirm": "Trennen",
-        "noKeychain": "Dieses System hat keinen Schlüsselbund: Die Verknüpfung liegt in einer Datei, die nur dein Konto lesen kann."
+        "noKeychain": "Dieses System hat keinen Schlüsselbund: Die Verknüpfung liegt in einer Datei, die nur dein Konto lesen kann.",
+        "screen": {
+            "label": "Bildschirmsteuerung",
+            "hint": "Ein Coworker darf ein Fenster nutzen, das du wählst, jedes Mal mit deiner Freigabe",
+            "allowed": "Erlaubt",
+            "openSettings": "Systemeinstellungen öffnen",
+            "missing": "Aktiviere {brand} in der Liste und komm dann hierher zurück. Bis dahin werden Coworker abgelehnt.",
+            "screenRecording": {
+                "label": "Bildschirmaufnahme",
+                "why": "Um das gewählte Fenster zu sehen"
+            },
+            "accessibility": {
+                "label": "Bedienungshilfen",
+                "why": "Um darin zu klicken und zu tippen"
+            }
+        }
     },
     "linked": "Verknüpft",
     "linkFromApp": "Verknüpfe einen Computer über die Desktop-App.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Einen Interpreter zu erlauben erlaubt jeden Code, den er ausführt",
         "stopAllowing": "{label} nicht mehr erlauben",
         "screen": "Bildschirm",
-        "screenOn": "An. Coworker können den Bildschirm sehen und bedienen, jeweils in einer Unterhaltung.",
+        "screenOn": "An. Ein Coworker darf ein Fenster dieses Computers nutzen, jedes Mal mit einer Freigabe.",
         "screenOff": "Aus. Er lässt sich nur in der {brand}-App dieses Computers einschalten.",
         "machine": "Gerät",
         "system": "System",

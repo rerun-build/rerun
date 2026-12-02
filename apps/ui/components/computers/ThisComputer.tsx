@@ -2,7 +2,7 @@
 
 import { remoteHandleFromName, type DesktopRemoteComputerState, type DesktopRemoteLink } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
-import { PanelRow, Skeleton, Stripes } from '@rerun/ui/primitives'
+import { GlassCheck, PanelRow, Skeleton, Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -20,7 +20,7 @@ import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import type { ErrorCode } from '@/lib/i18n/action-error'
 import type { ComputerStatus } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { CheckIcon, FolderIcon, MonitorIcon, PlusIcon } from '@/lib/icons'
+import { CheckIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, PlusIcon } from '@/lib/icons'
 
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile } from './ComputerBits'
 
@@ -42,16 +42,72 @@ function desktopRefusal(err: unknown): Refusal {
     return { error: message, code: known ? DESKTOP_REFUSALS[known] : undefined }
 }
 
-// This very computer, as the desktop app sees it, followed as it changes.
+// This very computer, as the desktop app sees it, followed as it changes. Read again when the window
+// comes back: a permission turned on in System Settings changes nothing the app is told of.
 function useThisComputer(): DesktopRemoteComputerState | null {
     const [state, setState] = useState<DesktopRemoteComputerState | null>(null)
     useEffect(() => {
         const shell = remoteComputerShell()
         if (!shell) return
         void shell.getState().then(setState)
-        return shell.onState(setState)
+        const reread = () => void shell.getState().then(setState)
+        window.addEventListener('focus', reread)
+        const unsubscribe = shell.onState(setState)
+        return () => {
+            window.removeEventListener('focus', reread)
+            unsubscribe()
+        }
     }, [])
     return state
+}
+
+const SCREEN_PERMISSIONS = ['screenRecording', 'accessibility'] as const
+
+function PermissionRow({ permission, granted, onOpen }: { permission: (typeof SCREEN_PERMISSIONS)[number]; granted: boolean; onOpen: () => void }) {
+    const t = useTranslations('computers.thisComputer.screen')
+    return (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-md border bg-muted/20 px-3 py-2 text-xs">
+            <div className="min-w-40 flex-1">
+                <p className="font-medium text-foreground">{t(`${permission}.label`)}</p>
+                <p className="text-muted-foreground">{t(`${permission}.why`)}</p>
+            </div>
+            {granted ? (
+                <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <GlassCheck />
+                    {t('allowed')}
+                </span>
+            ) : (
+                <Button size="xs" variant="outline" onClick={onOpen}>
+                    {t('openSettings')}
+                    <ExternalLinkIcon className="size-3" />
+                </Button>
+            )}
+        </div>
+    )
+}
+
+// Screen control is switched on here only, on the computer itself, never from the web: macOS asks for
+// its two permissions, and coworkers are refused until both are on.
+function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+    const t = useTranslations('computers.thisComputer.screen')
+    const screen = state.screen
+    if (!screen || !shell.setScreen || !desktopShell('remoteScreen')) return null
+    const missing = SCREEN_PERMISSIONS.some(permission => !screen.permissions[permission])
+    return (
+        <div className="space-y-2">
+            <Field orientation="row" label={t('label')} helperText={t('hint')} htmlFor="computer-screen">
+                <Switch id="computer-screen" checked={screen.enabled} onCheckedChange={enabled => void shell.setScreen?.(enabled)} />
+            </Field>
+            {screen.enabled && (
+                <div className="space-y-1.5">
+                    {SCREEN_PERMISSIONS.map(permission => (
+                        <PermissionRow key={permission} permission={permission} granted={screen.permissions[permission]} onOpen={() => void shell.openScreenPermission?.(permission)} />
+                    ))}
+                    {missing && <p className="text-xs text-muted-foreground">{t('missing')}</p>}
+                </div>
+            )}
+        </div>
+    )
 }
 
 function statusOf(link: DesktopRemoteLink, state: DesktopRemoteComputerState): ComputerStatus {
@@ -164,6 +220,7 @@ export function ThisComputerSection() {
                     <Field orientation="row" label={t('pause')} helperText={t('pauseHint')} htmlFor="computer-pause">
                         <Switch id="computer-pause" checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} />
                     </Field>
+                    <ScreenControlSetting state={state} shell={shell} />
                     <Field orientation="row" label={t('folder')} helperText={state.workDir} htmlFor="computer-folder">
                         <Button id="computer-folder" size="sm" variant="outline" onClick={() => void shell.chooseWorkDir()}>
                             <FolderIcon className="size-3.5" />

@@ -22,7 +22,22 @@
         "unlinkTitle": "Unlink this computer?",
         "unlinkBody": "Coworkers of {workspace} will no longer run anything here. You can link it again later.",
         "unlinkConfirm": "Unlink",
-        "noKeychain": "This system has no keychain: the link is kept in a file only your account can read."
+        "noKeychain": "This system has no keychain: the link is kept in a file only your account can read.",
+        "screen": {
+            "label": "Screen control",
+            "hint": "A coworker may use one window you pick, with your yes each time",
+            "allowed": "Allowed",
+            "openSettings": "Open System Settings",
+            "missing": "Turn {brand} on in the list, then come back here. Coworkers are refused until then.",
+            "screenRecording": {
+                "label": "Screen Recording",
+                "why": "To see the window you pick"
+            },
+            "accessibility": {
+                "label": "Accessibility",
+                "why": "To click and type in it"
+            }
+        }
     },
     "linked": "Linked",
     "linkFromApp": "Link a computer from the desktop app.",
@@ -73,7 +88,7 @@
         "interpreterWarning": "Allowing an interpreter allows any code it runs",
         "stopAllowing": "Stop allowing {label}",
         "screen": "Screen",
-        "screenOn": "On. Coworkers can see and use the screen, one conversation at a time.",
+        "screenOn": "On. A coworker may use one window of it, with a yes each time.",
         "screenOff": "Off. It can only be turned on from the {brand} app on this computer.",
         "machine": "Machine",
         "system": "System",

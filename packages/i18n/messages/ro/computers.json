@@ -15,7 +15,22 @@
         "unlinkTitle": "Deconectați acest computer?",
         "unlinkBody": "Coworkerii din {workspace} nu vor mai rula nimic aici. Îl puteți conecta din nou mai târziu.",
         "unlinkConfirm": "Deconectați",
-        "noKeychain": "Acest sistem nu are un keychain: legătura este păstrată într-un fișier pe care doar contul dumneavoastră îl poate citi."
+        "noKeychain": "Acest sistem nu are un keychain: legătura este păstrată într-un fișier pe care doar contul dumneavoastră îl poate citi.",
+        "screen": {
+            "label": "Controlul ecranului",
+            "hint": "Un coworker poate folosi o fereastră aleasă de dumneavoastră, cu acordul dumneavoastră de fiecare dată",
+            "allowed": "Permis",
+            "openSettings": "Deschideți Setări de sistem",
+            "missing": "Activați {brand} în listă, apoi reveniți aici. Până atunci, coworkerii sunt refuzați.",
+            "screenRecording": {
+                "label": "Înregistrare ecran",
+                "why": "Ca să vadă fereastra aleasă"
+            },
+            "accessibility": {
+                "label": "Accesibilitate",
+                "why": "Ca să facă clic și să scrie în ea"
+            }
+        }
     },
     "linked": "Conectat",
     "linkFromApp": "Conectați un computer din aplicația desktop.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Dacă permiteți un interpretor, permiteți orice cod rulat de acesta",
         "stopAllowing": "Nu mai permiteți {label}",
         "screen": "Ecran",
-        "screenOn": "Activat. Coworkerii pot vedea și folosi ecranul, câte o conversație pe rând.",
+        "screenOn": "Activat. Un coworker poate folosi o fereastră a lui, cu acordul dumneavoastră de fiecare dată.",
         "screenOff": "Dezactivat. Poate fi activat doar din aplicația {brand} de pe acest computer.",
         "machine": "Mașină",
         "system": "Sistem",

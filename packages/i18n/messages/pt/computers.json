@@ -15,7 +15,22 @@
         "unlinkTitle": "Desvincular este computador?",
         "unlinkBody": "Os coworkers de {workspace} não vão mais executar nada aqui. Você pode vinculá-lo de novo depois.",
         "unlinkConfirm": "Desvincular",
-        "noKeychain": "Este sistema não tem chaveiro: o vínculo fica em um arquivo que só a sua conta pode ler."
+        "noKeychain": "Este sistema não tem chaveiro: o vínculo fica em um arquivo que só a sua conta pode ler.",
+        "screen": {
+            "label": "Controle da tela",
+            "hint": "Um coworker pode usar uma janela que você escolher, com o seu aval a cada vez",
+            "allowed": "Permitido",
+            "openSettings": "Abrir Ajustes do Sistema",
+            "missing": "Ative o {brand} na lista e volte aqui. Até lá, os coworkers são recusados.",
+            "screenRecording": {
+                "label": "Gravação de Tela",
+                "why": "Para ver a janela que você escolher"
+            },
+            "accessibility": {
+                "label": "Acessibilidade",
+                "why": "Para clicar e digitar nela"
+            }
+        }
     },
     "linked": "Vinculados",
     "linkFromApp": "Vincule um computador pelo app para desktop.",
@@ -66,7 +81,7 @@
         "interpreterWarning": "Permitir um interpretador permite qualquer código que ele execute",
         "stopAllowing": "Deixar de permitir {label}",
         "screen": "Tela",
-        "screenOn": "Ativada. Os coworkers podem ver e usar a tela, uma conversa por vez.",
+        "screenOn": "Ativado. Um coworker pode usar uma janela deste computador, com o seu aval a cada vez.",
         "screenOff": "Desativada. Só pode ser ativada pelo app do {brand} neste computador.",
         "machine": "Máquina",
         "system": "Sistema",
