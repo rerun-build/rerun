@@ -49,6 +49,7 @@ import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { ALTERNATIVE_THRESHOLD, MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
 import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledService, ResetConnectionResult, ServiceAlternative, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
+import { moveAgentOnBoard, readBoardOf } from './agent.service'
 import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
@@ -876,6 +877,11 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
         // public URL. No DB read: the caller already proved it owns this agent's engine.
         case 'trigger_url':
             return { url: await triggerWebhookUrl(agentId, workspaceId, requireString(args.slug, 'slug'), requireString(args.token, 'token')) }
+        // A coworker looks at its place on the board and moves itself, in its Box or to another one.
+        case 'board_look':
+            return readBoardOf(agentId, workspaceId)
+        case 'board_move':
+            return moveAgentOnBoard(agentId, workspaceId, { box: asString(args.box), col: typeof args.col === 'number' ? args.col : undefined, row: typeof args.row === 'number' ? args.row : undefined })
         case 'search_docs':
             return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId))
         default:

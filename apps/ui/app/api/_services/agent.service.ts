@@ -1,4 +1,4 @@
-import { BOX_MANAGE_ONLY, BOX_NOT_FOUND, COWORKER_NOT_FOUND, enforce, readSpaceAccess, type Actor } from '@/app/api/_auth/access'
+import { BOX_MANAGE_ONLY, BOX_NOT_FOUND, COWORKER_NOT_FOUND, enforce, readSpaceAccess, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import {
@@ -13,7 +13,7 @@ import {
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
-import type { GridPosition } from '@/lib/board/types'
+import { UNNAMED_BOX_LABEL, type GridPosition } from '@/lib/board/types'
 import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
@@ -67,17 +67,13 @@ export async function findFreeCellsInSpace(supabase: ReturnType<typeof createSer
     const { data: space } = await selectSingle(supabase, 'spaces', ['col_start', 'row_start', 'col_end', 'row_end'] as const, { id: spaceId })
     if (!space) return []
 
-    const colMin = Math.min(space.col_start, space.col_end)
-    const colMax = Math.max(space.col_start, space.col_end)
-    const rowMin = Math.min(space.row_start, space.row_end)
-    const rowMax = Math.max(space.row_start, space.row_end)
-
+    const { colMin, colMax, rowMin, rowMax } = anchorRange(space)
     const { data: occupants } = await selectMany(supabase, 'agents', ['col', 'row'] as const, { space_id: spaceId })
     const anchors = (occupants ?? []).filter(a => isPlaced(a)).map(a => ({ col: a.col, row: a.row }))
 
     const cells: GridPosition[] = []
-    for (let row = rowMin; row <= rowMax - (AGENT_SPAN - 1) && cells.length < count; row++) {
-        for (let col = colMin; col <= colMax - (AGENT_SPAN - 1) && cells.length < count; col++) {
+    for (let row = rowMin; row <= rowMax && cells.length < count; row++) {
+        for (let col = colMin; col <= colMax && cells.length < count; col++) {
             if (anchors.some(o => agentsOverlap({ col, row }, o))) continue
             cells.push({ col, row })
             anchors.push({ col, row })
@@ -85,6 +81,17 @@ export async function findFreeCellsInSpace(supabase: ReturnType<typeof createSer
     }
 
     return cells
+}
+
+// The cells a coworker's tile can be anchored on inside a Box: the Box's corners, less the room the
+// tile itself takes.
+function anchorRange(space: { col_start: number; row_start: number; col_end: number; row_end: number }) {
+    return {
+        colMin: Math.min(space.col_start, space.col_end),
+        colMax: Math.max(space.col_start, space.col_end) - (AGENT_SPAN - 1),
+        rowMin: Math.min(space.row_start, space.row_end),
+        rowMax: Math.max(space.row_start, space.row_end) - (AGENT_SPAN - 1),
+    }
 }
 
 // Moving an agent between two Boxes is three columns: a Box is a rectangle on the board, the whole
@@ -115,6 +122,67 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     // goes under this one.
     await syncCoworkerBoxes(actor.workspaceId)
     return { ok: true, position }
+}
+
+const boxLabel = (box: { name: string | null }) => box.name ?? UNNAMED_BOX_LABEL
+
+// What a coworker sees of the board, to answer "move to the corner" or "sit next to Sam": its cell,
+// the cells it can stand on in its Box, who stands where, and the Boxes it could sit in.
+export async function readBoardOf(agentId: string, workspaceId: number) {
+    const supabase = createServiceRoleClient()
+    const { data: agent } = await selectSingle(supabase, 'agents', ['space_id', 'workspace_id', 'col', 'row'] as const, { id: agentId })
+    if (!agent?.space_id || agent.workspace_id !== workspaceId) throw new Error('Coworker not found.')
+    const [{ data: space }, { data: neighbours }, { data: boxes }] = await Promise.all([
+        selectSingle(supabase, 'spaces', ['name', 'col_start', 'row_start', 'col_end', 'row_end'] as const, { id: agent.space_id }),
+        selectMany(supabase, 'agents', ['id', 'name', 'col', 'row'] as const, { space_id: agent.space_id }),
+        selectMany(supabase, 'spaces', ['name'] as const, { workspace_id: workspaceId }),
+    ])
+    if (!space) throw new Error('Box not found.')
+    const { colMin, colMax, rowMin, rowMax } = anchorRange(space)
+    return {
+        box: boxLabel(space),
+        you: { col: agent.col, row: agent.row },
+        cols: { min: colMin, max: colMax },
+        rows: { min: rowMin, max: rowMax },
+        tileSpan: AGENT_SPAN,
+        others: (neighbours ?? []).filter(a => a.id !== agentId && isPlaced(a)).map(({ name, col, row }) => ({ name, col, row })),
+        otherBoxes: (boxes ?? []).filter(b => b.name !== space.name).map(boxLabel),
+    }
+}
+
+// A coworker moves itself, never another one: to a cell of its own Box, or to another Box by name,
+// where it takes the first free spot. A Box with another visibility is out of reach: moving there
+// would change who sees its conversations.
+export async function moveAgentOnBoard(agentId: string, workspaceId: number, target: { box?: string; col?: number; row?: number }) {
+    const supabase = createServiceRoleClient()
+    const { data: agent } = await selectSingle(supabase, 'agents', ['space_id', 'workspace_id'] as const, { id: agentId })
+    if (!agent?.space_id || agent.workspace_id !== workspaceId) throw new Error('Coworker not found.')
+    const { data: here } = await selectSingle(supabase, 'spaces', ['name', 'visibility', 'col_start', 'row_start', 'col_end', 'row_end'] as const, { id: agent.space_id })
+    if (!here) throw new Error('Box not found.')
+
+    if (target.box !== undefined) {
+        const wanted = target.box.trim().toLowerCase()
+        const { data: boxes } = await selectMany(supabase, 'spaces', ['id', 'name', 'visibility'] as const, { workspace_id: workspaceId })
+        const matches = (boxes ?? []).filter(b => boxLabel(b).trim().toLowerCase() === wanted)
+        if (matches.length !== 1) throw new Error(matches.length ? `Several Boxes are called "${target.box}".` : `No Box is called "${target.box}". The Boxes are: ${(boxes ?? []).map(boxLabel).join(', ')}.`)
+        if (matches[0].visibility !== here.visibility) throw new Error('You can only sit in a Box that is open to the same people as yours.')
+        const moved = await moveAgentToBox(agentId, matches[0].id, workspaceActor(workspaceId))
+        if (!moved.ok) throw new Error(moved.error)
+        return { box: boxLabel(matches[0]), position: moved.position }
+    }
+
+    const { col, row } = target
+    if (col === undefined || row === undefined || !Number.isInteger(col) || !Number.isInteger(row)) throw new Error('Give a whole col and row, or the name of a Box.')
+    const { colMin, colMax, rowMin, rowMax } = anchorRange(here)
+    if (col < colMin || col > colMax || row < rowMin || row > rowMax) throw new Error(`That spot is outside your Box: col ${colMin} to ${colMax}, row ${rowMin} to ${rowMax}.`)
+    const spot = { col, row }
+    const { data: neighbours } = await selectMany(supabase, 'agents', ['id', 'name', 'col', 'row'] as const, { space_id: agent.space_id })
+    const blocker = (neighbours ?? []).find(a => a.id !== agentId && isPlaced(a) && agentsOverlap(spot, a))
+    if (blocker) throw new Error(`${blocker.name} is already standing there.`)
+
+    const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>(spot).eq('id', agentId)
+    if (error) throw new Error(`Failed to move: ${error.message}`)
+    return { box: boxLabel(here), position: spot }
 }
 
 async function assertCanCreateIn(actor: Actor, workspaceId: number, spaceId: string): Promise<void> {

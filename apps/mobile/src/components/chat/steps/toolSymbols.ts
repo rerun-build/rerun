@@ -93,6 +93,8 @@ const TOOL_SYMBOLS: Record<string, IconName> = {
     rerun_hub_service_install: 'link',
     rerun_hub_service_list_installed: 'list',
     rerun_hub_service_uninstall: 'trash',
+    rerun_hub_board_look: 'map-pin',
+    rerun_hub_board_move: 'map-pin',
     rerun_hub_publish_file: 'globe',
     rerun_hub_unpublish_file: 'trash',
     rerun_hub_list_published: 'list',

@@ -164,6 +164,8 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
     rerun_hub_service_install: LinkIcon,
     rerun_hub_service_list_installed: ListIcon,
     rerun_hub_service_uninstall: Trash2Icon,
+    rerun_hub_board_look: MapPinIcon,
+    rerun_hub_board_move: MapPinIcon,
     rerun_hub_publish_file: GlobeIcon,
     rerun_hub_unpublish_file: Trash2Icon,
     rerun_hub_list_published: ListIcon,

@@ -40,6 +40,20 @@ export function hubTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ slug: z.string() }),
             execute: ({ slug }) => call('service_uninstall', { slug }),
         }),
+        rerun_hub_board_look: tool({
+            description: 'See your place on the board: your Box, your cell (col, row), the cells you can stand on (min to max), who stands where, and the other Boxes. Look before you move.',
+            inputSchema: z.object({}),
+            execute: () => call('board_look', {}),
+        }),
+        rerun_hub_board_move: tool({
+            description: 'Move yourself when asked, never another coworker: to a col and row of your own Box (free, inside the Box), or to another Box by name, where you take the first free spot.',
+            inputSchema: z.object({
+                col: z.number().int().optional().describe('Column of the cell, in your Box.'),
+                row: z.number().int().optional().describe('Row of the cell, in your Box.'),
+                box: z.string().optional().describe('Name of another Box to sit in, instead of a col and row.'),
+            }),
+            execute: ({ col, row, box }) => call('board_move', { col, row, box }),
+        }),
         rerun_hub_publish_file: tool({
             description:
                 `Publish a file or folder from your workspace to a URL the user can open. Use it whenever the user needs to see, open or share something you produced (a page, site, report, chart, PDF, export) instead of saying it is in your workspace. Returns the URL and who can open it. Served as-is, so make it final. A page or site gets its own address${boxBrand().whiteLabel ? '' : ' (https://<slug>.rerun.site) with a "Made with Rerun" badge'}. For several pages, publish the FOLDER with an index.html at its root; never inline images as base64. Re-publishing a path keeps its URL and access. The url of a single file opens a viewer page: give fileUrl, the file itself, to a service that downloads it (an image Instagram fetches). A public link may wait for a person to approve it: say so when the result does. A page that shows or collects data from your database names its tables in \`tables\` and reads them live (how, in \`tables\`): never copy rows into the HTML.`,
@@ -94,6 +108,7 @@ export function hubTools(ctx: RunContext): ToolSet {
 // The foreman searches and installs from the catalog on itself, and publishes its files, like a
 // coworker. Its docs search is the search_docs of its brief.
 export function foremanHubTools(ctx: RunContext): ToolSet {
-    const { rerun_hub_search_docs: _searchDocs, ...coworkerTools } = hubTools(ctx)
+    // The Chief of Staff has no cell on the board to look at or move from.
+    const { rerun_hub_search_docs: _searchDocs, rerun_hub_board_look: _boardLook, rerun_hub_board_move: _boardMove, ...coworkerTools } = hubTools(ctx)
     return coworkerTools
 }

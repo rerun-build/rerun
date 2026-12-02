@@ -35,6 +35,9 @@ describe('hubTools', () => {
         ['rerun_hub_service_details', { slug: 'stripe' }, 'service_details', { slug: 'stripe' }],
         ['rerun_hub_service_install', { slug: 'stripe', values: { region: 'eu' } }, 'service_install', { slug: 'stripe', values: { region: 'eu' } }],
         ['rerun_hub_service_list_installed', {}, 'service_list_installed', {}],
+        ['rerun_hub_board_look', {}, 'board_look', {}],
+        ['rerun_hub_board_move', { col: 4, row: 2 }, 'board_move', { col: 4, row: 2, box: undefined }],
+        ['rerun_hub_board_move', { box: 'Kahaani AI' }, 'board_move', { col: undefined, row: undefined, box: 'Kahaani AI' }],
         ['rerun_hub_publish_file', { path: 'r.html', slug: 'report' }, 'publish_file', { path: 'r.html', slug: 'report', access: undefined, invite: undefined, password: undefined, tables: undefined }],
         [
             'rerun_hub_publish_file',
@@ -66,13 +69,15 @@ describe('hubTools', () => {
         expect(calls[0]).toMatchObject({ tool: 'service_uninstall', args: { slug: 'stripe' } })
     })
 
-    it('exposes exactly the catalog, publishing and documentation tools', () => {
+    it('exposes exactly the catalog, board, publishing and documentation tools', () => {
         expect(Object.keys(tools)).toEqual([
             'rerun_hub_service_search',
             'rerun_hub_service_details',
             'rerun_hub_service_install',
             'rerun_hub_service_list_installed',
             'rerun_hub_service_uninstall',
+            'rerun_hub_board_look',
+            'rerun_hub_board_move',
             'rerun_hub_publish_file',
             'rerun_hub_unpublish_file',
             'rerun_hub_list_published',
