@@ -102,10 +102,6 @@
                 "title": "为工作区命名",
                 "description": "工作区汇集您的 Boxes、同事和团队。您以后可以重命名。"
             },
-            "icon": {
-                "title": "选择图标",
-                "description": "为您的工作区选择一个插图。您以后可以更改。"
-            },
             "team": {
                 "title": "邀请您的团队",
                 "description": "添加队友，在此工作区中协作。"

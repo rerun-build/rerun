@@ -18,7 +18,7 @@ import { randomUuid } from '@/lib/random-uuid'
 import { cn } from '@/lib/utils'
 
 import { readCredits, wholeCredits } from './input'
-import { SquareLogo } from './SquareLogo'
+import { WorkspaceSquareLogo } from './SquareLogo'
 import { isOpenable, type ConsoleResult, type ConsoleWorkspace, type CreditTransfer } from './types'
 import { useHeldDialog, type Hold } from './useHeldDialog'
 
@@ -130,7 +130,7 @@ function CreditTransferForm({ direction, reserveMicros, workspaces, fixedWorkspa
 // Credit is given to a workspace that can spend it, and taken back from one that has some.
 function workspaceOption(workspace: ConsoleWorkspace, direction: TransferDirection, emptyHint: string | undefined, statusLabel: string) {
     const refusal = direction === 'allocate' ? (isOpenable(workspace.status) ? undefined : statusLabel) : emptyHint
-    return { value: String(workspace.id), keywords: [workspace.name], label: workspace.name, leading: <SquareLogo name={workspace.name} iconUrl={workspace.iconUrl} className="size-5 rounded-md text-[9px]" />, disabled: !!refusal, hint: refusal }
+    return { value: String(workspace.id), keywords: [workspace.name], label: workspace.name, leading: <WorkspaceSquareLogo name={workspace.name} iconUrl={workspace.iconUrl} className="size-5 rounded-md text-[9px]" />, disabled: !!refusal, hint: refusal }
 }
 
 function BalanceLine({ label, value }: { label: string; value: string }) {

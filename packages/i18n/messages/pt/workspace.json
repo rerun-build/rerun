@@ -17,11 +17,7 @@
         "name": "Nome",
         "namePlaceholder": "ex.: Acme Inc.",
         "logoLink": "Logo de um site ou link",
-        "noLogoFound": "Nenhum logo encontrado neste endereço",
-        "pickIllustration": "Ou escolha uma ilustração",
-        "showLess": "Mostrar menos",
-        "showAll": "Mostrar todas as {count}",
-        "illustrationOption": "Ilustração {number}"
+        "noLogoFound": "Nenhum logo encontrado neste endereço"
     },
     "access": {
         "paused": "Assine para restaurar seu workspace primeiro",

@@ -17,11 +17,7 @@
         "name": "שם",
         "namePlaceholder": "לדוגמה: Acme בע״מ",
         "logoLink": "לוגו מאתר או מקישור",
-        "noLogoFound": "לא נמצא לוגו בכתובת הזו",
-        "pickIllustration": "או לבחור איור",
-        "showLess": "להציג פחות",
-        "showAll": "להציג את כל ה-{count}",
-        "illustrationOption": "איור {number}"
+        "noLogoFound": "לא נמצא לוגו בכתובת הזו"
     },
     "access": {
         "paused": "צריך להירשם למינוי כדי לשחזר קודם את סביבת העבודה שלך",

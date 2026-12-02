@@ -1,9 +1,9 @@
 'use client'
 
 import { accountLabel } from '@/lib/auth/placeholder-email'
-import { getBlobByFile } from '@/lib/blobs/catalog'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { cn } from '@/lib/utils'
+import { workspaceLetterIcon } from '@/lib/workspace/letter-icon'
 import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
 
@@ -13,11 +13,10 @@ function initial(email: string): string {
     return email.trim().charAt(0).toUpperCase() || '?'
 }
 
-export function CreateWorkspacePreview({ name, iconFile, members }: { name: string; iconFile: string; members: string[] }) {
+export function CreateWorkspacePreview({ name, members }: { name: string; members: string[] }) {
     const t = useTranslations('dialogs.createWorkspace.preview')
     const { session } = useSession()
     const ownerEmail = accountLabel(session?.user?.email) ?? t('you')
-    const icon = getBlobByFile(iconFile)
 
     const roster: Member[] = [{ email: ownerEmail, owner: true }, ...members.map(email => ({ email }))]
 
@@ -27,13 +26,7 @@ export function CreateWorkspacePreview({ name, iconFile, members }: { name: stri
                 <BorderBeam pattern="arcs" tone="white" animated={false} glow angle={53} className="opacity-20" />
 
                 <div className="flex flex-col items-center text-center">
-                    <div className="size-20 overflow-hidden rounded-2xl bg-muted">
-                        {icon ? (
-                            <img src={icon.url} alt="" className="size-full object-cover transition-opacity duration-300" />
-                        ) : (
-                            <div className="size-full" />
-                        )}
-                    </div>
+                    <img src={workspaceLetterIcon(name)} alt="" className="size-20 rounded-2xl bg-muted object-cover" />
 
                     <p className={cn('mt-4 max-w-full truncate text-lg font-medium transition-colors', name ? 'text-foreground' : 'text-muted-foreground/50')}>
                         {name || t('namePlaceholder')}

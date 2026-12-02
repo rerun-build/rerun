@@ -15,7 +15,7 @@ import { wholeCredits } from './input'
 import { InviteDialog } from './InviteDialog'
 import { ClientBoard, Dot, Page, Section } from './parts'
 import { InvitationList, PeopleList, PeopleSkeleton } from './PeopleList'
-import { SquareLogo } from './SquareLogo'
+import { WorkspaceSquareLogo } from './SquareLogo'
 import { isBusy, isOpenable, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type CreditTransfer, type InviteAnswer, type WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import type { BuyCredit } from './BuyCreditDialog'
@@ -76,7 +76,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
         <Page>
             <div className="space-y-8">
                 <header className="flex flex-wrap items-center gap-4">
-                    <SquareLogo name={name} iconUrl={workspace.iconUrl} className="size-14 rounded-2xl" />
+                    <WorkspaceSquareLogo name={name} iconUrl={workspace.iconUrl} className="size-14 rounded-2xl" />
                     <h1 className="line-clamp-2 min-w-0 flex-1 basis-40 text-2xl font-medium tracking-tight text-balance break-words">{name}</h1>
                     <Actions {...props} blockReason={blockReason} unavailable={unavailable} onStartTakeBack={() => setTakingBack(true)} />
                 </header>
@@ -87,7 +87,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                         </div>
                     ) : fresh ? (
                         <div className="flex h-72 items-center justify-center bg-background lg:h-[22rem]">
-                            <SquareLogo name={name} iconUrl={workspace.iconUrl} className="size-20 rounded-3xl opacity-40 grayscale" />
+                            <WorkspaceSquareLogo name={name} iconUrl={workspace.iconUrl} className="size-20 rounded-3xl opacity-40 grayscale" />
                         </div>
                     ) : (
                         <ClientBoard workspace={workspace} maxZoom={1.4} className={cn('h-72 lg:h-[22rem]', isQuiet(workspace) && 'opacity-40 grayscale')} />

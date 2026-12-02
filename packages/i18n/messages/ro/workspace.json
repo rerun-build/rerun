@@ -17,11 +17,7 @@
         "name": "Nume",
         "namePlaceholder": "ex. Acme SRL",
         "logoLink": "Logo de pe un site sau dintr-un link",
-        "noLogoFound": "Niciun logo găsit la această adresă",
-        "pickIllustration": "Sau alegeți o ilustrație",
-        "showLess": "Afișați mai puțin",
-        "showAll": "Afișați toate cele {count}",
-        "illustrationOption": "Ilustrația {number}"
+        "noLogoFound": "Niciun logo găsit la această adresă"
     },
     "access": {
         "paused": "Abonați-vă mai întâi pentru a restabili spațiul de lucru",

@@ -17,11 +17,7 @@
         "name": "الاسم",
         "namePlaceholder": "مثال: Acme Inc.",
         "logoLink": "شعار من موقع ويب أو رابط",
-        "noLogoFound": "لم يُعثر على شعار في هذا العنوان",
-        "pickIllustration": "أو اختر رسمًا توضيحيًا",
-        "showLess": "عرض أقل",
-        "showAll": "عرض الكل ({count})",
-        "illustrationOption": "رسم توضيحي {number}"
+        "noLogoFound": "لم يُعثر على شعار في هذا العنوان"
     },
     "access": {
         "paused": "اشترك أولًا لاستعادة مساحة العمل",

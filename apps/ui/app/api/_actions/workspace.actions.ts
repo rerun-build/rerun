@@ -7,7 +7,6 @@ import { AuthorizationError, requireAdminContext, requireWorkspaceContext } from
 import { hasPendingCreatorTerms, isExpertAccount, requireSandboxWorkspaceId } from '@/app/api/_auth/expert'
 import { BASE_PLAN_SLUG, baseLimitsToColumns, SIGNUP_BUDGET_MICROS } from '@rerun/cloud/billing'
 import { grantRerunTopup } from '@rerun/cloud/billing.server'
-import { BLOB_ILLUSTRATIONS, randomBlob } from '@/lib/blobs/catalog'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { isRerunHost } from '@/lib/brand/request-site'
 import { opensOnHost } from '@/lib/workspace/host-workspace'
@@ -96,20 +95,17 @@ export async function updateWorkspaceAction(formData: FormData): Promise<ActionR
 
 // Creates a new workspace owned by the caller, adds the owner membership, and
 // makes it the active workspace.
-export async function createWorkspaceAction(name: string, iconUrl?: string): Promise<ActionResult<{ workspaceId: number }>> {
+export async function createWorkspaceAction(name: string): Promise<ActionResult<{ workspaceId: number }>> {
     const userId = await requireUserId()
     const { session, workspace: current } = await getServerSession()
     // The organization opens the workspaces of its clients.
     if (isManagedWorkspace(current) || !(await isRerunHost())) return failure('managedWorkspace')
-    const icon = iconUrl ? BLOB_ILLUSTRATIONS.find(blob => blob.url === iconUrl) : undefined
-    if (iconUrl && !icon) return failure('unknownIcon')
     const supabase = createServiceRoleClient()
 
     const { data: workspace, error: workspaceError } = await supabase
         .from('workspaces')
         .insert<Database['public']['Tables']['workspaces']['Insert']>({
             name: name.trim() || workspaceNameFrom({ firstName: await accountFirstName(session) }),
-            icon_url: icon?.url ?? randomBlob()?.url ?? null,
             plan: BASE_PLAN_SLUG,
             ...baseLimitsToColumns(),
             // No subscription behind this workspace yet, so no monthly budget either: the plan's

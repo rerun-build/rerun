@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 import { alertOf, byAttention, isQuiet, runwayDays, type WorkspaceAlert } from './console-alerts'
 import { wholeCredits } from './input'
 import { ClientBoard, Dot, Heading, Page, Search } from './parts'
-import { SquareLogo } from './SquareLogo'
+import { WorkspaceSquareLogo } from './SquareLogo'
 import { holdsPlace, type ConsoleWorkspace, type WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 
@@ -125,12 +125,12 @@ function BoardCard({ workspace, blockReason, creditReason, resending, onAddCredi
                     <ClientBoard workspace={workspace} className={cn('size-full', isQuiet(workspace) && 'opacity-40 grayscale')} />
                 ) : (
                     <div className="flex size-full items-center justify-center bg-background">
-                        <SquareLogo name={name} iconUrl={iconUrl} className={cn('size-16 rounded-2xl', isQuiet(workspace) && 'opacity-40 grayscale')} />
+                        <WorkspaceSquareLogo name={name} iconUrl={iconUrl} className={cn('size-16 rounded-2xl', isQuiet(workspace) && 'opacity-40 grayscale')} />
                     </div>
                 )}
             </div>
             <div className="flex items-center gap-3 pt-3">
-                <SquareLogo name={name} iconUrl={iconUrl} className="size-8" />
+                <WorkspaceSquareLogo name={name} iconUrl={iconUrl} className="size-8" />
                 <div className="min-w-0 flex-1">
                     <h2 className="truncate text-sm font-medium">
                         <Link href={href} className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50">

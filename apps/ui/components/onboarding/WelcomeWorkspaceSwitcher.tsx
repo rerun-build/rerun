@@ -1,7 +1,8 @@
 'use client'
 
-import { PRICING_ICONS, switchableWorkspaces, WorkspaceSwitchItems } from '@/components/layout/WorkspaceSwitchItems'
+import { WorkspaceSwitchItems } from '@/components/layout/WorkspaceSwitchItems'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { workspaceIconSrc, workspaceLetterIcon } from '@/lib/workspace/letter-icon'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { WorkspacePill } from '@rerun/ui/chrome'
 import { Skeleton } from '@rerun/ui/primitives'
@@ -15,13 +16,10 @@ export function WelcomeWorkspaceSwitcher() {
     const { workspace, workspaces } = useSession()
     if (!workspace || workspaces.length === 0) return <Skeleton className="h-(--chrome-size) w-40 rounded-full" />
 
-    const sorted = switchableWorkspaces(workspaces)
-    const activeIcon = PRICING_ICONS[Math.max(0, sorted.findIndex(w => w.id === workspace.id)) % PRICING_ICONS.length]
-
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <WorkspacePill className="max-w-full shrink" name={workspace.name || t('defaultName')} iconUrl={workspace.icon_url || activeIcon} fallbackIconUrl={activeIcon} />
+                <WorkspacePill className="max-w-full shrink" name={workspace.name || t('defaultName')} iconUrl={workspaceIconSrc(workspace)} fallbackIconUrl={workspaceLetterIcon(workspace.name)} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" side="bottom" className="w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto">
                 <WorkspaceSwitchItems />

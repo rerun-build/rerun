@@ -6,6 +6,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { CheckIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { workspaceIconSrc, workspaceLetterIcon } from '@/lib/workspace/letter-icon'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { WorkspaceLogoImage } from '@rerun/ui/chrome'
@@ -13,11 +14,9 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-export const PRICING_ICONS = ['/pricing/solo.png', '/pricing/team.png', '/pricing/scale.png']
-
 type SessionWorkspace = ReturnType<typeof useSession>['workspaces'][number]
 
-export function switchableWorkspaces(workspaces: SessionWorkspace[]): SessionWorkspace[] {
+function switchableWorkspaces(workspaces: SessionWorkspace[]): SessionWorkspace[] {
     return workspaces.filter(w => !w.is_sandbox).sort((a, b) => a.id - b.id)
 }
 
@@ -50,12 +49,11 @@ export function WorkspaceSwitchItems() {
     return (
         <>
             {email && <DropdownMenuLabel className="truncate ps-7.5 text-xs font-normal text-muted-foreground">{email}</DropdownMenuLabel>}
-            {switchableWorkspaces(workspaces).map((w, index) => {
+            {switchableWorkspaces(workspaces).map(w => {
                 const active = w.id === workspace?.id
-                const fallbackIcon = PRICING_ICONS[index % PRICING_ICONS.length]
                 return (
                     <DropdownMenuItem key={w.id} disabled={busy} onSelect={() => switchTo(w.id)} className={cn('gap-2', !active && 'text-muted-foreground')}>
-                        <WorkspaceLogoImage src={w.icon_url || fallbackIcon} fallbackSrc={fallbackIcon} className="size-5 shrink-0 rounded-full object-cover" />
+                        <WorkspaceLogoImage src={workspaceIconSrc(w)} fallbackSrc={workspaceLetterIcon(w.name)} className="size-5 shrink-0 rounded-full object-cover" />
                         <span className="flex-1 truncate">{w.name || t('defaultName')}</span>
                         {active && <CheckIcon className="size-4" />}
                     </DropdownMenuItem>

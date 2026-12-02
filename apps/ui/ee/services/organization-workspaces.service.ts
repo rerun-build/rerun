@@ -17,7 +17,6 @@ import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocated
 import { pendingInvitationUrl } from '@/ee/services/organization-members.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
 import { syncWorkspaceAppsSafely } from '@/lib/apps/lifecycle'
-import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { AppError } from '@/lib/i18n/action-error'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
@@ -189,7 +188,6 @@ export async function createOrganizationWorkspace(ctx: OrganizationContext, form
         .from('workspaces')
         .insert<WorkspaceInsert>({
             name,
-            icon_url: randomBlob()?.url ?? null,
             plan: ORGANIZATION_PLAN_SLUG,
             subscription_status: 'active',
             ...organizationLimitsToColumns(),

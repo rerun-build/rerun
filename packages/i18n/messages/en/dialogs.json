@@ -192,10 +192,6 @@
                 "title": "Name your workspace",
                 "description": "A workspace groups your Boxes, coworkers and team. You can rename it later."
             },
-            "icon": {
-                "title": "Pick an icon",
-                "description": "Choose an illustration for your workspace. You can change it later."
-            },
             "team": {
                 "title": "Invite your team",
                 "description": "Add teammates to collaborate in this workspace."

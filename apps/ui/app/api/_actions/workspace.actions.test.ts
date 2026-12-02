@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { BLOB_ILLUSTRATIONS, blobUrl } from '@/lib/blobs/catalog'
+import { blobUrl } from '@/lib/blobs/catalog'
 import { faviconUrl } from '@/lib/onboarding/site-favicon'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
@@ -262,37 +262,15 @@ describe('updateWorkspaceAction', () => {
 
 describe('createWorkspaceAction', () => {
     const NEW_WORKSPACE_ID = 42
-    const CATALOGUE_URLS = BLOB_ILLUSTRATIONS.map(blob => blob.url)
-
     function creatableDatabase(): FakeSupabase {
         return database((table, calls) => (table === 'workspaces' && writeMethodOf(calls) === 'insert' ? { data: { id: NEW_WORKSPACE_ID } } : undefined))
     }
 
-    it.each([
-        ['a catalogue file on another host', 'https://evil.test/storage/v1/object/public/blob-illustrations/green-energy-blob.webp'],
-        ['a catalogue url with something appended', `${blobUrl('green-energy-blob.webp')}?track=1`],
-        ['a file the catalogue does not hold', blobUrl('not-in-the-catalogue.webp')],
-        ['a script url', 'javascript:alert(1)'],
-    ])('refuses %s as the icon without creating anything', async (_label, iconUrl) => {
-        const db = creatableDatabase()
-
-        await expect(createWorkspaceAction('Acme', iconUrl)).resolves.toEqual({ ok: false, error: 'Unknown icon', code: 'unknownIcon' })
-        expect(db.chainsOn('workspaces')).toHaveLength(0)
-    })
-
-    it('keeps an icon picked from the catalogue', async () => {
-        const db = creatableDatabase()
-        const iconUrl = BLOB_ILLUSTRATIONS[1].url
-
-        await expect(createWorkspaceAction('Acme', iconUrl)).resolves.toEqual({ ok: true, workspaceId: NEW_WORKSPACE_ID })
-        expect(db.writes('workspaces')[0].payload).toMatchObject({ icon_url: iconUrl })
-    })
-
-    it('draws an icon from the catalogue when none is picked', async () => {
+    it('creates the workspace without an icon, so it shows its letter', async () => {
         const db = creatableDatabase()
 
         await expect(createWorkspaceAction('Acme')).resolves.toEqual({ ok: true, workspaceId: NEW_WORKSPACE_ID })
-        expect(CATALOGUE_URLS).toContain((db.writes('workspaces')[0].payload as { icon_url: string }).icon_url)
+        expect(db.writes('workspaces')[0].payload).not.toHaveProperty('icon_url')
     })
 
     it('starts the new workspace on the signup allowance rather than on zero credit', async () => {

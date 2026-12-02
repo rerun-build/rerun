@@ -17,11 +17,7 @@
         "name": "名称",
         "namePlaceholder": "例如：Acme 公司",
         "logoLink": "来自网站或链接的标志",
-        "noLogoFound": "此地址未找到标志",
-        "pickIllustration": "或选择一张插图",
-        "showLess": "收起",
-        "showAll": "显示全部 {count} 个",
-        "illustrationOption": "插图 {number}"
+        "noLogoFound": "此地址未找到标志"
     },
     "access": {
         "paused": "请先订阅以恢复您的工作区",

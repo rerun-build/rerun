@@ -32,7 +32,8 @@ import { HelpButton } from '@/components/layout/HelpButton'
 import { WhatsNewMenuItem } from '@/components/layout/ToolbarActions'
 import { WorkspacePowerDialog, WorkspacePowerMenuItems, type PowerAction } from '@/components/layout/WorkspacePowerControl'
 import { WorkspaceLogoImage, WorkspacePill } from '@rerun/ui/chrome'
-import { PRICING_ICONS, switchableWorkspaces, WorkspaceSwitchItems } from '@/components/layout/WorkspaceSwitchItems'
+import { WorkspaceSwitchItems } from '@/components/layout/WorkspaceSwitchItems'
+import { workspaceIconSrc, workspaceLetterIcon } from '@/lib/workspace/letter-icon'
 import { Badge, Stripes, useIsMobile } from '@rerun/ui/primitives'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
@@ -90,7 +91,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const tManaged = useTranslations('managed.paused')
     const t = useTranslations('layout.workspaceMenu')
     const errorText = useErrorText()
-    const { user, workspace, workspaces, signOut } = useSession()
+    const { user, workspace, signOut } = useSession()
     const openBilling = useBillingStore(s => s.openBilling)
     const paidApps = useEnabledPaidApps()
     const openApp = usePaidAppsStore(s => s.openApp)
@@ -154,9 +155,8 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const apiEntitled = isWorkspaceApiEntitled(workspace)
     const apiPaused = managed && !apiEntitled
     const needsPlanReason = manager ? tManaged('reason', { manager: manager.name }) : t('needsPlan')
-    const sorted = switchableWorkspaces(workspaces)
-    const activeIndex = Math.max(0, sorted.findIndex(w => w.id === workspace.id))
-    const activeIcon = PRICING_ICONS[activeIndex % PRICING_ICONS.length]
+    const iconSrc = workspaceIconSrc(workspace)
+    const letterIcon = workspaceLetterIcon(workspace.name)
 
     // Toujours par enterSandboxAction, jamais un simple switch même quand le sandbox existe déjà :
     // l'action est un get-or-create qui réattribue aussi un engine au sandbox qui n'en a pas. Si le
@@ -210,7 +210,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
 
     const identity = (
         <div className="flex min-w-0 flex-1 items-center gap-2.5 text-start">
-            <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-8 shrink-0 rounded-full object-cover" />
+            <WorkspaceLogoImage src={iconSrc} fallbackSrc={letterIcon} className="size-8 shrink-0 rounded-full object-cover" />
             <div className="min-w-0">
                 <div className="truncate text-sm font-medium text-foreground">{workspace.name || t('defaultName')}</div>
                 <div className="truncate text-xs text-muted-foreground">{workspaceSummary(workspace, t)}</div>
@@ -471,7 +471,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                         <button type="button" className="relative flex h-8 max-w-full min-w-0 items-center gap-2 rounded-md px-1.5 text-sm font-medium text-foreground transition-colors hover:bg-accent data-[state=open]:bg-accent">
                             {workspace.is_sandbox && <Stripes className="rounded-md" color="color-mix(in oklab, var(--foreground) 6%, transparent)" />}
                             <span className="relative shrink-0">
-                                <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-6 rounded-md object-cover" />
+                                <WorkspaceLogoImage src={iconSrc} fallbackSrc={letterIcon} className="size-6 rounded-md object-cover" />
                                 {brainProposals > 0 && <span className="pointer-events-none absolute -top-0.5 -end-0.5 size-2 rounded-full bg-red-500 ring-2 ring-sidebar" />}
                             </span>
                             <span dir="auto" className="relative truncate">{workspace.name || t('defaultName')}</span>
@@ -481,7 +481,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                 ) : (
                     <div className="relative min-w-0">
                         <DropdownMenuTrigger asChild>
-                            <WorkspacePill className="max-w-full shrink" name={workspace.name || t('defaultName')} iconUrl={workspace.icon_url || activeIcon} fallbackIconUrl={activeIcon} stripes={workspace.is_sandbox} />
+                            <WorkspacePill className="max-w-full shrink" name={workspace.name || t('defaultName')} iconUrl={iconSrc} fallbackIconUrl={letterIcon} stripes={workspace.is_sandbox} />
                         </DropdownMenuTrigger>
                         {brainProposals > 0 && <span className="pointer-events-none absolute top-0.5 end-0.5 size-2 rounded-full bg-red-500 ring-2 ring-card" />}
                     </div>
@@ -509,7 +509,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
 
             <AccountDialog />
             <CreateWorkspaceDialog open={createOpen} onOpenChange={setCreateOpen} />
-            <WorkspaceSettingsDialog open={panel === 'workspace'} onOpenChange={open => setPanel(open ? 'workspace' : null)} fallbackIconUrl={activeIcon} />
+            <WorkspaceSettingsDialog open={panel === 'workspace'} onOpenChange={open => setPanel(open ? 'workspace' : null)} />
             <WorkspaceMembersDialog
                 open={panel === 'members' || membersLinked}
                 onOpenChange={open => {

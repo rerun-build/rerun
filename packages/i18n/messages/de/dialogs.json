@@ -102,10 +102,6 @@
                 "title": "Benenne deinen Workspace",
                 "description": "Ein Workspace bündelt deine Boxes, Coworker und dein Team. Du kannst ihn später umbenennen."
             },
-            "icon": {
-                "title": "Wähle ein Symbol",
-                "description": "Wähle eine Illustration für deinen Workspace. Du kannst sie später ändern."
-            },
             "team": {
                 "title": "Lade dein Team ein",
                 "description": "Füge Teammitglieder hinzu, die hier mitarbeiten."

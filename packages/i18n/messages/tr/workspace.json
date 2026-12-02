@@ -17,11 +17,7 @@
         "name": "Ad",
         "namePlaceholder": "ör. Acme A.Ş.",
         "logoLink": "Siteden veya bağlantıdan logo",
-        "noLogoFound": "Bu adreste logo bulunamadı",
-        "pickIllustration": "Veya bir illüstrasyon seçin",
-        "showLess": "Daha az göster",
-        "showAll": "Tümünü göster ({count})",
-        "illustrationOption": "İllüstrasyon {number}"
+        "noLogoFound": "Bu adreste logo bulunamadı"
     },
     "access": {
         "paused": "Önce çalışma alanınızı geri yüklemek için abone olun",

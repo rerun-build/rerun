@@ -17,11 +17,7 @@
         "name": "名稱",
         "namePlaceholder": "例如：Acme 股份有限公司",
         "logoLink": "從網站或連結取得標誌",
-        "noLogoFound": "這個網址找不到標誌",
-        "pickIllustration": "或選擇一張插圖",
-        "showLess": "顯示較少",
-        "showAll": "顯示全部 {count} 張",
-        "illustrationOption": "插圖 {number}"
+        "noLogoFound": "這個網址找不到標誌"
     },
     "access": {
         "paused": "請先訂閱以恢復您的工作區",

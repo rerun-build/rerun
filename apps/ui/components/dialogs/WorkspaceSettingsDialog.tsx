@@ -18,10 +18,9 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { BLOB_ILLUSTRATIONS, getBlobByFile } from '@/lib/blobs/catalog'
-import { CheckIcon, GlobeIcon, Loader2Icon, UploadIcon, Settings2Icon } from '@/lib/icons'
+import { GlobeIcon, Loader2Icon, UploadIcon, Settings2Icon } from '@/lib/icons'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
-import { cn } from '@/lib/utils'
+import { workspaceLetterIcon } from '@/lib/workspace/letter-icon'
 import { LOGO_ACCEPT, logoLinkImageUrl, NO_LOGO_FOUND, readLogoLink, type LogoLink } from '@/lib/workspace/logo-input'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
 import { DEFAULT_LOCALE, isStableLocale, localeNativeName, stableLocales, type Locale } from '@rerun/i18n'
@@ -33,13 +32,11 @@ import { z } from 'zod'
 
 type FormValues = { name: string }
 
-// `current` keeps the icon the workspace already has, which can be a company favicon rather than
-// one of the illustrations. Sending no logo field for it is what stops a rename from replacing it.
-type LogoDraft = { kind: 'current' } | { kind: 'blob'; file: string } | { kind: 'link'; link: LogoLink } | { kind: 'upload'; file: File; previewUrl: string }
+// `current` keeps the icon the workspace already has. Sending no logo field for it is what stops a
+// rename from replacing it.
+type LogoDraft = { kind: 'current' } | { kind: 'link'; link: LogoLink } | { kind: 'upload'; file: File; previewUrl: string }
 
-const VISIBLE_ILLUSTRATIONS = 10
-
-export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }: { open: boolean; onOpenChange: (open: boolean) => void; fallbackIconUrl?: string }) {
+export function WorkspaceSettingsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
     const t = useTranslations('workspace.settings')
     const { workspace, refreshWorkspace } = useSession()
     const isAdmin = useIsWorkspaceAdmin()
@@ -69,7 +66,7 @@ export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }:
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="flex flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
-                {open && <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={() => onOpenChange(false)} extra={extra} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />}
+                {open && <WorkspaceSettingsForm workspace={workspace} onSave={save} onCancel={() => onOpenChange(false)} extra={extra} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />}
             </DialogContent>
         </Dialog>
     )
@@ -77,7 +74,6 @@ export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }:
 
 export function WorkspaceSettingsForm({
     workspace,
-    fallbackIconUrl,
     onSave,
     onCancel,
     extra,
@@ -85,7 +81,6 @@ export function WorkspaceSettingsForm({
     disabledReason,
 }: {
     workspace: { name: string | null; icon_url: string | null; locale?: string; timezone?: string | null }
-    fallbackIconUrl?: string
     onSave: (formData: FormData) => Promise<ActionResult>
     onCancel: () => void
     extra?: ReactNode
@@ -119,8 +114,7 @@ export function WorkspaceSettingsForm({
     const logoSrc = logoDraftSrc(logo, currentSrc)
     const linkBroken = logo.kind === 'link' && brokenSrc === logoSrc
     const previewSrc = linkBroken ? currentSrc : logoSrc
-    const shownPreviewSrc = previewSrc && brokenPreviewSrc !== previewSrc ? previewSrc : fallbackIconUrl
-    const selectedBlobUrl = logo.kind === 'blob' ? getBlobByFile(logo.file)?.url : logo.kind === 'current' ? currentSrc : undefined
+    const shownPreviewSrc = previewSrc && brokenPreviewSrc !== previewSrc ? previewSrc : workspaceLetterIcon(name)
 
     const changeLink = (value: string) => {
         setLinkInput(value)
@@ -134,16 +128,10 @@ export function WorkspaceSettingsForm({
         setLogo({ kind: 'upload', file, previewUrl: URL.createObjectURL(file) })
     }
 
-    const pickBlob = (file: string) => {
-        setLinkInput('')
-        setLogo({ kind: 'blob', file })
-    }
-
     const onSubmit = form.handleSubmit(async values => {
         if (disabledReason) return
         const formData = new FormData()
         formData.set('name', values.name)
-        if (logo.kind === 'blob') formData.set('iconFile', logo.file)
         if (logo.kind === 'link') formData.set('logoLink', linkInput)
         if (logo.kind === 'upload') formData.set('logoFile', logo.file)
         if (showLanguage) formData.set('locale', locale)
@@ -197,12 +185,6 @@ export function WorkspaceSettingsForm({
                                 <Input className="ps-10" placeholder="acme.com" inputMode="url" autoComplete="url" value={linkInput} onChange={e => changeLink(e.target.value)} />
                             </div>
                         </Field>
-
-                        {BLOB_ILLUSTRATIONS.length > 0 && (
-                            <Field label={t('pickIllustration')}>
-                                <IllustrationGrid selectedUrl={selectedBlobUrl} onPick={pickBlob} />
-                            </Field>
-                        )}
 
                         {showLanguage && <CoworkersLanguageField value={locale} onChange={setLocale} />}
 
@@ -264,40 +246,9 @@ function logoDraftSrc(logo: LogoDraft, currentSrc: string): string {
     switch (logo.kind) {
         case 'current':
             return currentSrc
-        case 'blob':
-            return getBlobByFile(logo.file)?.url ?? currentSrc
         case 'link':
             return logoLinkImageUrl(logo.link)
         case 'upload':
             return logo.previewUrl
     }
-}
-
-function IllustrationGrid({ selectedUrl, onPick }: { selectedUrl: string | undefined; onPick: (file: string) => void }) {
-    const t = useTranslations('workspace.settings')
-    const [expanded, setExpanded] = useState(false)
-    const blobs = expanded ? BLOB_ILLUSTRATIONS : BLOB_ILLUSTRATIONS.slice(0, VISIBLE_ILLUSTRATIONS)
-
-    return (
-        <div className="space-y-2">
-            <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
-                {blobs.map((blob, index) => {
-                    const selected = blob.url === selectedUrl
-                    return (
-                        <button key={blob.file} type="button" onClick={() => onPick(blob.file)} aria-pressed={selected} aria-label={t('illustrationOption', { number: index + 1 })} className={cn('relative aspect-square overflow-hidden rounded-lg border transition-colors', selected ? 'border-foreground ring-1 ring-foreground' : 'border-border hover:border-foreground/40')}>
-                            <img src={blob.url} alt="" className="size-full object-cover" />
-                            {selected && (
-                                <span className="absolute top-1 end-1 flex size-4 items-center justify-center rounded-full bg-foreground">
-                                    <CheckIcon className="size-2.5 text-background" />
-                                </span>
-                            )}
-                        </button>
-                    )
-                })}
-            </div>
-            <Button type="button" variant="ghost" size="sm" className="-ms-2 text-muted-foreground" onClick={() => setExpanded(value => !value)}>
-                {expanded ? t('showLess') : t('showAll', { count: BLOB_ILLUSTRATIONS.length })}
-            </Button>
-        </div>
-    )
 }

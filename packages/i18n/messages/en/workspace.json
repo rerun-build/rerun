@@ -4,10 +4,8 @@
         "settings.coworkersTimeZone": "Label of a setting: the default time zone AI coworkers give dates and hours in, and that new scheduled routines start in.",
         "settings.reduceMotion": "Label of a switch in the workspace settings that stops the animations of the app, for this person on this device only, not for the whole workspace.",
         "settings.fallbackName": "Shown in place of the workspace's name when it has none.",
-        "settings.showAll": "Button expanding the grid of illustrations. {count} is how many there are.",
         "access.paused": "Tooltip of a disabled control while the workspace is paused (its plan ended and its machine was archived).",
-        "access.sandboxNone": "Why a settings command is disabled in an expert's sandbox workspace: it has no settings, members or billing of its own.",
-        "settings.illustrationOption": "Screen reader label of one tile in a grid of abstract illustrations to pick as the workspace icon. {number} is its position in the grid."
+        "access.sandboxNone": "Why a settings command is disabled in an expert's sandbox workspace: it has no settings, members or billing of its own."
     },
     "settings": {
         "coworkersLanguage": "Coworkers' language",
@@ -27,11 +25,7 @@
         "name": "Name",
         "namePlaceholder": "e.g. Acme Inc.",
         "logoLink": "Logo from a website or link",
-        "noLogoFound": "No logo found at this address",
-        "pickIllustration": "Or pick an illustration",
-        "showLess": "Show less",
-        "showAll": "Show all {count}",
-        "illustrationOption": "Illustration {number}"
+        "noLogoFound": "No logo found at this address"
     },
     "access": {
         "paused": "Subscribe to restore your workspace first",

@@ -70,13 +70,14 @@ describe('provisionUser and the phone step', () => {
     })
 })
 
-describe('provisionUser on an install without the illustration library', () => {
-    it('creates the workspace with no icon rather than a link to a missing file', async () => {
+describe('provisionUser', () => {
+    it('creates the workspace with no icon, so it shows its letter', async () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
 
         await provisionUser(fakeSupabase().client, account, { phoneStep: false })
 
         const inserts = service.writes('workspaces').filter(write => write.method === 'insert').map(write => write.payload)
-        expect(inserts).toEqual([expect.objectContaining({ icon_url: null })])
+        expect(inserts).toHaveLength(1)
+        expect(inserts[0]).not.toHaveProperty('icon_url')
     })
 })

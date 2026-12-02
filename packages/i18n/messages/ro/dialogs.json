@@ -102,10 +102,6 @@
                 "title": "Denumiți spațiul de lucru",
                 "description": "Un spațiu de lucru reunește Boxes, coworkerii și echipa dumneavoastră. Îl puteți redenumi mai târziu."
             },
-            "icon": {
-                "title": "Alegeți o pictogramă",
-                "description": "Alegeți o ilustrație pentru spațiul de lucru. O puteți schimba mai târziu."
-            },
             "team": {
                 "title": "Invitați echipa",
                 "description": "Adăugați colegi pentru a colabora în acest spațiu de lucru."

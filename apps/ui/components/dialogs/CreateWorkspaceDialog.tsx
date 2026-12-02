@@ -14,31 +14,28 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Input } from '@/components/ui/input'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { StepTransition, useStepper } from '@rerun/ui/steps'
-import { BLOB_ILLUSTRATIONS, getBlobByFile, randomBlob } from '@/lib/blobs/catalog'
-import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CheckIcon, LayersIcon, Loader2Icon, XIcon } from '@/lib/icons'
+import { LayersIcon, Loader2Icon, XIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
-type Step = 'Name' | 'Icon' | 'Team'
+type Step = 'Name' | 'Team'
 
-const STEPS: readonly Step[] = BLOB_ILLUSTRATIONS.length > 0 ? ['Name', 'Icon', 'Team'] : ['Name', 'Team']
+const STEPS: readonly Step[] = ['Name', 'Team']
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-type FormValues = { name: string; iconFile: string; members: string[]; memberDraft: string }
+type FormValues = { name: string; members: string[]; memberDraft: string }
 
-const defaultValues: FormValues = { name: '', iconFile: '', members: [], memberDraft: '' }
+const defaultValues: FormValues = { name: '', members: [], memberDraft: '' }
 
 export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
     const t = useTranslations('dialogs.createWorkspace')
     const exampleDomain = exampleEmailDomain(useBrand())
     const tCommon = useTranslations('common')
-    const tSettings = useTranslations('workspace.settings')
     const errorText = useErrorText()
     const { index: step, direction, goForward, back, reset: resetStepper } = useStepper(STEPS.length)
     const current = STEPS[step]
@@ -46,21 +43,15 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
     // invitations that failed, and closing it can only lead into the new workspace.
     const [created, setCreated] = useState(false)
 
-    const schema = useMemo(() => z.object({ name: z.string().trim().min(1, t('nameRequired')), iconFile: z.string(), members: z.array(z.string()), memberDraft: z.string() }), [t])
+    const schema = useMemo(() => z.object({ name: z.string().trim().min(1, t('nameRequired')), members: z.array(z.string()), memberDraft: z.string() }), [t])
     const form = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues })
     const {
         formState: { isSubmitting },
     } = form
 
     const name = form.watch('name')
-    const iconFile = form.watch('iconFile')
     const members = form.watch('members')
     const memberDraft = form.watch('memberDraft')
-
-    useEffect(() => {
-        const blob = open && !iconFile ? randomBlob() : undefined
-        if (blob) form.setValue('iconFile', blob.file)
-    }, [open, iconFile, form])
 
     const handleOpenChange = (next: boolean) => {
         if (!next && created) return enterActiveWorkspace()
@@ -85,11 +76,10 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
         )
     }
 
-    const onSubmit = form.handleSubmit(async ({ name, iconFile, members }) => {
+    const onSubmit = form.handleSubmit(async ({ name, members }) => {
         if (created) return enterActiveWorkspace()
-        const iconUrl = getBlobByFile(iconFile)?.url
         beginWorkspaceSwitch({ loader: false })
-        const result = await createWorkspaceAction(name, iconUrl)
+        const result = await createWorkspaceAction(name)
         if (!result.ok) {
             abortWorkspaceSwitch()
             form.setError('root', { message: errorText(result) })
@@ -113,7 +103,7 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
 
     return (
         <Dialog open={open} onOpenChange={handleOpenChange}>
-            <SplitDialogContent aside={<CreateWorkspacePreview name={name} iconFile={iconFile} members={members} />}>
+            <SplitDialogContent aside={<CreateWorkspacePreview name={name} members={members} />}>
                 <Form {...form}>
                     <form onSubmit={onSubmit} className="flex min-h-0 flex-col">
                         <StepDialogHeader
@@ -121,8 +111,8 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
                             count={STEPS.length}
                             index={step}
                             direction={direction}
-                            title={{ Name: t('steps.name.title'), Icon: t('steps.icon.title'), Team: t('steps.team.title') }[current]}
-                            description={{ Name: t('steps.name.description'), Icon: t('steps.icon.description'), Team: t('steps.team.description') }[current]}
+                            title={{ Name: t('steps.name.title'), Team: t('steps.team.title') }[current]}
+                            description={{ Name: t('steps.name.description'), Team: t('steps.team.description') }[current]}
                         />
 
                         <ScrollFade className="min-h-0 flex-1 p-4">
@@ -141,30 +131,6 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
                                                 </FormItem>
                                             )}
                                         />
-                                    </div>
-                                )}
-
-                                {current === 'Icon' && (
-                                    <div className="grid grid-cols-5 gap-2">
-                                        {BLOB_ILLUSTRATIONS.map((blob, index) => (
-                                            <button
-                                                key={blob.file}
-                                                type="button"
-                                                onClick={() => form.setValue('iconFile', blob.file)}
-                                                aria-label={tSettings('illustrationOption', { number: index + 1 })}
-                                                className={cn(
-                                                    'relative aspect-square overflow-hidden rounded-lg border transition-colors',
-                                                    iconFile === blob.file ? 'border-foreground ring-1 ring-foreground' : 'border-border hover:border-foreground/40',
-                                                )}
-                                            >
-                                                <img src={blob.url} alt="" className="size-full object-cover" />
-                                                {iconFile === blob.file && (
-                                                    <span className="absolute end-1 top-1 flex size-4 items-center justify-center rounded-full bg-foreground">
-                                                        <CheckIcon className="size-2.5 text-background" />
-                                                    </span>
-                                                )}
-                                            </button>
-                                        ))}
                                     </div>
                                 )}
 
@@ -226,11 +192,6 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
                             )}
                             {!created && current === 'Name' && (
                                 <Button type="button" onClick={goForward} disabled={!name.trim()}>
-                                    {t('continue')}
-                                </Button>
-                            )}
-                            {!created && current === 'Icon' && (
-                                <Button type="button" onClick={goForward}>
                                     {t('continue')}
                                 </Button>
                             )}

@@ -2,7 +2,6 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database, Json } from '@/app/api/database.types'
 import { BASE_PLAN_SLUG, baseLimitsToColumns } from '@rerun/cloud/billing'
-import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { DEFAULT_WORKSPACE_NAME } from '@/lib/naming/workspace-name'
 import { mergeNotificationPrefs, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
@@ -18,7 +17,6 @@ export function insertDefaultWorkspace(supabase: Client, { locale }: { locale: L
         .from('workspaces')
         .insert<Database['public']['Tables']['workspaces']['Insert']>({
             name: DEFAULT_WORKSPACE_NAME,
-            icon_url: randomBlob()?.url ?? null,
             plan: BASE_PLAN_SLUG,
             ...baseLimitsToColumns(),
             rerun_budget_micros: 0,

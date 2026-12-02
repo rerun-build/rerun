@@ -23,7 +23,7 @@ import { byRunway, LOW_RUNWAY_DAYS, runwayDays } from './console-alerts'
 import { CreditTransferDialog } from './CreditTransferDialog'
 import { readCredits, wholeCredits } from './input'
 import { Heading, Page, Section } from './parts'
-import { SquareLogo } from './SquareLogo'
+import { WorkspaceSquareLogo } from './SquareLogo'
 import { isOpenable, type ConsoleRefusal, type ConsoleResult, type ConsoleWorkspace, type CreditMovement, type CreditTransfer, type WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import { useRunwayText } from './WorkspacesView'
@@ -228,7 +228,7 @@ function GiveRow({ workspace, credits, refusal, blockReason, disabled, onType }:
     return (
         <div className="flex items-center gap-4 border-b border-border py-2 sm:gap-6">
             <span className="flex min-w-0 flex-1 items-center gap-3">
-                <SquareLogo name={name} iconUrl={iconUrl} className="size-7 rounded-md" />
+                <WorkspaceSquareLogo name={name} iconUrl={iconUrl} className="size-7 rounded-md" />
                 <span className="min-w-0">
                     <span className="block truncate text-sm">{name}</span>
                     <span className="block truncate text-xs text-muted-foreground tabular-nums sm:hidden">{t('credit.hasAndLasts', { amount: formatCredits(creditMicros, locale), runway })}</span>

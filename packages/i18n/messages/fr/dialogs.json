@@ -102,10 +102,6 @@
                 "title": "Nommez votre workspace",
                 "description": "Un workspace regroupe vos Boxes, vos coworkers et votre équipe. Vous pourrez le renommer plus tard."
             },
-            "icon": {
-                "title": "Choisissez une icône",
-                "description": "Choisissez une illustration pour votre workspace. Vous pourrez la changer plus tard."
-            },
             "team": {
                 "title": "Invitez votre équipe",
                 "description": "Ajoutez des collègues pour travailler ensemble dans ce workspace."

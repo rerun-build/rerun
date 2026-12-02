@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 
 import type { ConsoleViewer } from './ConsoleProvider'
 import { Face } from './parts'
-import { SquareLogo } from './SquareLogo'
+import { SquareLogo, WorkspaceSquareLogo } from './SquareLogo'
 import type { ConsoleSection, ConsoleWorkspace, OrganizationIdentity } from './types'
 
 const SECTIONS: ConsoleSection[] = ['workspaces', 'credit', 'brand', 'domains', 'team', 'billing']
@@ -103,7 +103,7 @@ function WorkspaceSwitcher({ workspace, workspaces }: { workspace: ConsoleWorksp
                 {workspaces.map(({ id, name, iconUrl }) => (
                     <DropdownMenuItem key={id} asChild>
                         <Link href={consoleWorkspacePath(id)} aria-current={id === workspace.id ? 'page' : undefined}>
-                            <SquareLogo name={name} iconUrl={iconUrl} className="size-5 rounded-md text-[9px]" />
+                            <WorkspaceSquareLogo name={name} iconUrl={iconUrl} className="size-5 rounded-md text-[9px]" />
                             <span className={cn('truncate', id === workspace.id && 'font-medium')}>{name}</span>
                         </Link>
                     </DropdownMenuItem>

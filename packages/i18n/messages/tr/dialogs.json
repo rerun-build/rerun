@@ -102,10 +102,6 @@
                 "title": "Çalışma alanınıza ad verin",
                 "description": "Bir çalışma alanı Boxes, coworker'lar ve ekibinizi bir araya getirir. Adını sonra değiştirebilirsiniz."
             },
-            "icon": {
-                "title": "Bir simge seçin",
-                "description": "Çalışma alanınız için bir görsel seçin. Daha sonra değiştirebilirsiniz."
-            },
             "team": {
                 "title": "Ekibinizi davet edin",
                 "description": "Bu çalışma alanında birlikte çalışmak için ekip arkadaşlarınızı ekleyin."
