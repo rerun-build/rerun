@@ -1,7 +1,7 @@
 import { remoteComputersListSchema, remoteComputerViewSchema, remoteJobLogsSchema, remoteJobSchema, remoteJobsListSchema, type RemoteComputerRule, type RemoteComputerUpsert, type RemoteComputerView, type RemoteJob, type RemoteJobLogs } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { request } from './client'
+import { fetchEngineBytes, request } from './client'
 import type { EngineConnection } from './types'
 
 // The computers linked to the workspace, as its box knows them: online or not, what they said about
@@ -38,4 +38,15 @@ export async function getRemoteJobLogs(conn: EngineConnection, id: string, jobId
 
 export async function stopRemoteJob(conn: EngineConnection, id: string, jobId: string): Promise<RemoteJob> {
     return request(conn, `${computerPath(id)}/jobs/${encodeURIComponent(jobId)}/stop`, { method: 'POST' }, d => z.object({ job: remoteJobSchema }).parse(d).job)
+}
+
+// Stop in the chat: the coworker's hands come off every window it drives in that conversation.
+export async function stopRemoteScreen(conn: EngineConnection, agentId: string, sessionId: string): Promise<number> {
+    return request(conn, '/remote/screen/stop', { method: 'POST', body: JSON.stringify({ agentId, sessionId }) }, d => z.object({ stopped: z.number() }).parse(d).stopped)
+}
+
+// The capture a step of the thread shows, while the engine keeps it in memory; null once it is gone.
+export async function getRemoteScreenCapture(conn: EngineConnection, agentId: string, sessionId: string, captureId: string): Promise<ArrayBuffer | null> {
+    const query = new URLSearchParams({ agentId, sessionId })
+    return fetchEngineBytes(conn, `/remote/screen/captures/${encodeURIComponent(captureId)}?${query}`)
 }

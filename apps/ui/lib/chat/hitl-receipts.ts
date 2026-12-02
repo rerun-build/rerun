@@ -1,4 +1,4 @@
-import { billedMicrosOf, isPaidDataTool, toolNameOf } from '@rerun/contracts'
+import { billedMicrosOf, computerCardFacts, isPaidDataTool, pendingComputerAccess, screenWindowLabel, toolNameOf } from '@rerun/contracts'
 
 import { hitlKindOf, type HitlKind } from '@/lib/chat-hitl'
 
@@ -41,4 +41,31 @@ export function spentAfter(messages: readonly MessageLike[], index: number): num
 
 export function isLatestUserMessage(messages: readonly MessageLike[], index: number): boolean {
     return messages[index]?.role === 'user' && messages.slice(index + 1).every(message => message.role !== 'user')
+}
+
+// Where a session on a window of a linked computer stands, read from the thread after the yes:
+// still driving while the run it started streams, or over (given back, taken back, stopped, or the
+// computer could not go on).
+export type ScreenSessionEnd = 'done' | 'taken_back' | 'stopped' | 'other'
+export type ScreenSessionState = { window: string; running: boolean; ended: ScreenSessionEnd | null }
+
+const END_OF: Record<string, ScreenSessionEnd> = { taken_back: 'taken_back', stopped: 'stopped', done: 'done' }
+
+export function screenSessionAfter(messages: readonly MessageLike[], index: number, call: HitlCallPart | undefined, streaming: boolean): ScreenSessionState | null {
+    const request = pendingComputerAccess(hitlCallInput(call))
+    if (!request.window) return null
+    const found = computerCardFacts(call?.output).window
+    let window = screenWindowLabel(found ?? { app: request.window.app, title: request.window.title ?? '' })
+    let ended: ScreenSessionEnd | null = null
+    for (let i = index + 1; i < messages.length && messages[i].role !== 'user'; i++) {
+        for (const part of messages[i].parts as readonly HitlCallPart[]) {
+            if (toolNameOf(part) !== 'remote_screen') continue
+            const output = part.output as { status?: unknown; reason?: unknown; window?: { app?: unknown; title?: unknown } } | undefined
+            if (typeof output?.window?.app === 'string') window = screenWindowLabel({ app: output.window.app, title: typeof output.window.title === 'string' ? output.window.title : '' })
+            if (output?.status === 'gave_back') ended = 'done'
+            if (output?.status === 'ended') ended = END_OF[String(output.reason)] ?? 'other'
+        }
+    }
+    const running = !ended && streaming && isLatestUserMessage(messages, index)
+    return { window, running, ended: running ? null : (ended ?? 'done') }
 }

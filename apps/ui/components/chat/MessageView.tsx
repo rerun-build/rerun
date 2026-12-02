@@ -11,6 +11,7 @@ import { CopyAction } from '@/components/chat/CopyAction'
 import { MessageAttachments } from '@/components/chat/MessageAttachments'
 import { FileCard, type FileAccess } from '@/components/chat/FileCard'
 import { HitlReceipt } from '@/components/chat/HitlReceipt'
+import { ScreenStep, screenStepSummary } from '@/components/chat/computer/ScreenStep'
 import { NeedsAuthCard, NotificationCard, SetupCompleteCard } from '@/components/chat/SetupEventCards'
 import { McpServerCard } from '@/components/chat/McpServerCard'
 import { TableCard } from '@/components/chat/TableCard'
@@ -40,7 +41,7 @@ import { QuoteInBubble } from '@/components/chat/quote/QuoteCards'
 import { QuotableBubble } from '@/components/chat/quote/QuotableBubble'
 import { parseAttachments } from '@/lib/chat/attachments-marker'
 import { hitlKindOf, parseHitlReply } from '@/lib/chat-hitl'
-import type { HitlCallPart } from '@/lib/chat/hitl-receipts'
+import type { HitlCallPart, ScreenSessionState } from '@/lib/chat/hitl-receipts'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { parseInstallMessage } from '@/lib/chat/install-marker'
 import { mcpRegisterCardOf } from '@/lib/chat/mcp-register-card'
@@ -116,6 +117,10 @@ export type MessageViewProps = {
     // On a spend reply: what the run it started has billed so far, and whether it is still going.
     spentMicros?: number
     spendRunning?: boolean
+    // On a yes to a window of a linked computer: where its session stands, and how to stop it.
+    screenSession?: ScreenSessionState
+    onStopScreen?: () => Promise<boolean>
+    coworkerName?: string
     pendingAlertToolCallId?: string
     activeRunId?: string | null
     onStopTask?: (taskId: string) => void
@@ -168,7 +173,7 @@ export function UnderText({ children }: { children: ReactNode }) {
     return children
 }
 
-function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
+function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
     const t = useTranslations('chat')
     const tTools = useTranslations('tools')
     const toolDisplay = useToolDisplay(agentId)
@@ -341,6 +346,12 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 if (progress && status === 'running') {
                     return { kind: 'standalone', key, trace: true, node: <SubRunBlock toolName={toolName} agentId={agentId} state={state} output={toolPart.output} errorText={toolPart.errorText} progress={progress} onStopTask={onStopTask} /> }
                 }
+                // A step on a window of a linked computer: named after what it did there, or why it was refused.
+                if (toolName === 'remote_screen' && !progress && status !== 'error') {
+                    const running = status === 'running'
+                    const summary = screenStepSummary(toolPart.input, toolPart.output, running)
+                    return { kind: 'group-item', key, iconProps: summary.iconProps, node: <ScreenStep input={toolPart.input} output={toolPart.output} running={running} />, status: summary.status, runningLabel: toolActivityOf(toolName, toolPart.input, tTools) ?? t('activity.runningTool', { tool: toolName }) }
+                }
                 const node = progress ? (
                     <SubRunBlock toolName={toolName} agentId={agentId} state={state} output={toolPart.output} errorText={toolPart.errorText} progress={progress} onStopTask={onStopTask} dense />
                 ) : (
@@ -405,7 +416,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     if (jobEnd) return <JobEndBlock agentId={agentId} end={jobEnd} />
 
     // A setup block answered: what the user decided, not the reply written for the agent.
-    if (hitlReply) return <HitlReceipt reply={hitlReply} call={hitlCall} spentMicros={spentMicros} spendRunning={spendRunning} agentId={agentId} rawUrlFor={rawUrlFor} readFile={readFile} onSendMessage={onSendMessage} />
+    if (hitlReply) return <HitlReceipt reply={hitlReply} call={hitlCall} spentMicros={spentMicros} spendRunning={spendRunning} screenSession={screenSession} onStopScreen={onStopScreen} coworkerName={coworkerName} agentId={agentId} rawUrlFor={rawUrlFor} readFile={readFile} onSendMessage={onSendMessage} />
 
     const userText = attachments ? attachments.text : body
     const content = (

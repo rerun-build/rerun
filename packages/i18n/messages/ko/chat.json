@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "동료",
+        "people": "팀원",
+        "coworkersAndPeople": "동료와 팀원",
         "commands": "명령어",
         "skills": "스킬",
         "computers": "컴퓨터",
@@ -70,8 +72,6 @@
             "description": "연결된 컴퓨터에서 동료가 작업하게 하기",
             "empty": "아직 연결된 컴퓨터가 없어요"
         },
-        "people": "팀원",
-        "coworkersAndPeople": "동료와 팀원",
         "cantSee": "{box} 볼 수 없음",
         "cantSeeReason": "{name}님은 {box} Box를 볼 수 없어서 이 알림을 받지 못해요"
     },
@@ -587,6 +587,12 @@
                 "denied": "거부됨"
             },
             "screen": "화면, 마우스, 키보드"
+        },
+        "screen": {
+            "using": "{coworker} 동료가 {window} 사용 중",
+            "used": "{end, select, taken_back {{coworker} 동료가 {window} 사용, 직접 되찾음} stopped {{coworker} 동료가 {window} 사용, 채팅에서 중지함} done {{coworker} 동료가 {window} 사용 후 돌려줌} other {{coworker} 동료가 {window} 사용}}",
+            "stop": "중지",
+            "denied": "<computer></computer> 화면 거부함"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, other {<computer></computer>의 파일 #개 사용}}",
         "alwaysAllowFolder": "이 폴더 항상 허용",
         "folderNote": "“항상”을 누르면 {folder}의 모든 파일이 허용돼요",
-        "inFolder": "위치: {folder}"
+        "inFolder": "위치: {folder}",
+        "titleWindow": "{coworker, select, none {<computer></computer>에서 {app} 사용} other {{coworker} 동료가 <computer></computer>에서 {app} 사용을 요청해요}}",
+        "onlyThisWindow": "이 창만",
+        "screenNote": "작업이 끝날 때까지 마우스와 키보드를 사용해요. 마우스를 움직이면 다시 가져올 수 있어요."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "{brand} 팀에 보냄: <muted>{title}</muted>",
         "reviewIt": "검토하기",
         "sendFailed": "요청을 보낼 수 없어요. 다시 시도하세요."
+    },
+    "screenStep": {
+        "label": {
+            "look": "#{computer}의 {app} 확인함",
+            "click": "{app}에서 클릭함",
+            "clickOn": "{app}에서 “{target}” 클릭함",
+            "doubleClick": "{app}에서 더블 클릭함",
+            "rightClick": "{app}에서 오른쪽 클릭함",
+            "move": "{app}에서 포인터를 옮김",
+            "drag": "{app}에서 드래그함",
+            "type": "{app}에서 입력함",
+            "typing": "{app}에서 입력 중",
+            "key": "{app}에서 {keys} 누름",
+            "scroll": "{app}에서 {direction, select, up {위로} left {왼쪽으로} right {오른쪽으로} other {아래로}} 스크롤함",
+            "gaveBack": "화면을 돌려줌",
+            "takenBack": "화면을 되찾음",
+            "stopped": "화면 제어 중지됨",
+            "ended": "화면 제어 종료됨",
+            "needsYes": "#{computer} 화면 사용을 요청함",
+            "outsideWindow": "{app} 밖 클릭 거부됨",
+            "locked": "#{computer} 잠김",
+            "asleep": "#{computer} 잠자기 상태",
+            "paused": "#{computer} 일시 중지됨",
+            "offline": "#{computer} 오프라인",
+            "screenRecordingOff": "#{computer}의 화면 기록이 꺼져 있음",
+            "accessibilityOff": "#{computer}의 손쉬운 사용이 꺼져 있음",
+            "notShared": "#{computer} 화면을 공유하지 않음",
+            "refused": "#{computer}에서 거부됨",
+            "notDone": "{app}에서 단계를 수행하지 않음"
+        },
+        "why": {
+            "outsideWindow": "선택한 창만 가능: {title}",
+            "locked": "잠금을 해제한 뒤 다시 요청하세요",
+            "asleep": "깨운 뒤 다시 요청하세요",
+            "paused": "누군가 컴퓨터에서 일시 중지했어요",
+            "offline": "{brand} 앱이 실행 중이 아니에요",
+            "screenRecordingOff": "계정의 데스크톱 앱 탭에서 켜세요",
+            "notShared": "{brand} 데스크톱 앱에서 화면 제어를 켜세요",
+            "refused": "동료가 여기서 멈췄어요"
+        },
+        "captureGone": "캡처가 더 이상 보관되지 않아요",
+        "captureAlt": "동료가 본 창"
     }
 }

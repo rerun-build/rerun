@@ -173,6 +173,7 @@
         "remote_file_read": "Leu um arquivo em #{computer}",
         "remote_file_write": "Escreveu um arquivo em #{computer}",
         "remote_transfer": "Copiou um arquivo com #{computer}",
+        "remote_screen": "{action, select, look {Olhou #{computer}} click {Clicou em #{computer}} double_click {Clicou em #{computer}} right_click {Clicou em #{computer}} type {Digitou em #{computer}} key {Pressionou teclas em #{computer}} scroll {Rolou em #{computer}} done {Devolveu a tela de #{computer}} other {Usou a tela de #{computer}}}",
         "request_feature": "Escreveu uma solicitação para o time do {brand}"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "Escrevendo o plano",
         "install_template": "Instalando um template",
         "remote_computers": "Consultando os computadores vinculados",
-        "remote_exec": "{program, select, none {Executando um comando} other {Executando {program}}} em #{computer}"
+        "remote_exec": "{program, select, none {Executando um comando} other {Executando {program}}} em #{computer}",
+        "remote_screen": "{action, select, look {Olhando #{computer}} type {Digitando em #{computer}} done {Devolvendo a tela de #{computer}} other {Usando a tela de #{computer}}}"
     },
     "paidData": {
         "people": {

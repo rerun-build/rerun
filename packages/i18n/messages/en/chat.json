@@ -124,7 +124,9 @@
         "side.badge": "Short badge on a card holding the answer to a quick question asked on the side of a conversation (the /btw command).",
         "side.command": "Name of the /btw command in the menu of the message field: asks the coworker a quick question without interrupting it.",
         "mentions.cantSee": "Under the name of a teammate in the @ list: the Box (a group of coworkers, a product name) {box} is closed to them, so they cannot be mentioned.",
-        "message.notified": "Small grey line under a message the user sent: the teammates it mentioned got a notification. {names} is a list of first names (\"Bruno and Chloé\")."
+        "message.notified": "Small grey line under a message the user sent: the teammates it mentioned got a notification. {names} is a list of first names (\"Bruno and Chloé\").",
+        "screenStep": "Steps of an AI coworker using one window of a person's own computer (linked to the app) with their mouse and keyboard. #{computer} is the computer's handle, keep the #. {app} is an app such as Chrome.",
+        "receipt.screen": "A line in the chat after the person allowed or denied an AI coworker ({coworker}) to use one window ({window}, e.g. 'Chrome · ChatGPT') of their computer."
     },
     "actions": {
         "copy": "Copy",
@@ -714,6 +716,12 @@
                 "denied": "Denied"
             },
             "screen": "Screen, mouse and keyboard"
+        },
+        "screen": {
+            "using": "{coworker} is using {window}",
+            "used": "{end, select, taken_back {{coworker} used {window}, you took it back} stopped {{coworker} used {window}, stopped from the chat} done {{coworker} used {window}, then gave it back} other {{coworker} used {window}}}",
+            "stop": "Stop",
+            "denied": "Denied the screen of <computer></computer>"
         }
     },
     "agentChat": {
@@ -765,7 +773,10 @@
         "titleFiles": "{count, plural, one {Use a file on <computer></computer>} other {Use # files on <computer></computer>}}",
         "alwaysAllowFolder": "Always allow this folder",
         "folderNote": "“Always” allows every file in {folder}",
-        "inFolder": "In {folder}"
+        "inFolder": "In {folder}",
+        "titleWindow": "{coworker, select, none {Use {app} on <computer></computer>} other {{coworker} wants to use {app} on <computer></computer>}}",
+        "onlyThisWindow": "Only this window",
+        "screenNote": "It uses your mouse and keyboard until it is done. Move the mouse to take them back."
     },
     "computerJob": {
         "state": {
@@ -803,5 +814,47 @@
         "sent": "Sent to the {brand} team: <muted>{title}</muted>",
         "reviewIt": "Review it",
         "sendFailed": "The request could not be sent. Try again."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Looked at {app} on #{computer}",
+            "click": "Clicked in {app}",
+            "clickOn": "Clicked “{target}” in {app}",
+            "doubleClick": "Double-clicked in {app}",
+            "rightClick": "Right-clicked in {app}",
+            "move": "Pointed in {app}",
+            "drag": "Dragged in {app}",
+            "type": "Typed in {app}",
+            "typing": "Typing in {app}",
+            "key": "Pressed {keys} in {app}",
+            "scroll": "Scrolled {direction, select, up {up} left {left} right {right} other {down}} in {app}",
+            "gaveBack": "Gave the screen back",
+            "takenBack": "The screen was taken back",
+            "stopped": "Screen control stopped",
+            "ended": "Screen control ended",
+            "needsYes": "Asked for the screen of #{computer}",
+            "outsideWindow": "Click outside {app} refused",
+            "locked": "#{computer} is locked",
+            "asleep": "#{computer} is asleep",
+            "paused": "#{computer} is paused",
+            "offline": "#{computer} is offline",
+            "screenRecordingOff": "Screen Recording is off on #{computer}",
+            "accessibilityOff": "Accessibility is off on #{computer}",
+            "notShared": "#{computer} does not share its screen",
+            "refused": "Refused on #{computer}",
+            "notDone": "Step not done in {app}"
+        },
+        "why": {
+            "outsideWindow": "Only the chosen window: {title}",
+            "locked": "Unlock it, then ask again",
+            "asleep": "Wake it, then ask again",
+            "paused": "Someone paused it from the computer",
+            "offline": "The {brand} app is not running on it",
+            "screenRecordingOff": "Turn it on in your account, Desktop app tab",
+            "notShared": "Turn Screen control on in the {brand} desktop app",
+            "refused": "The coworker stopped there"
+        },
+        "captureGone": "The capture is no longer kept",
+        "captureAlt": "The window the coworker saw"
     }
 }

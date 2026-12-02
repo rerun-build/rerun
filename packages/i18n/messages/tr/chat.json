@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "Coworker'lar",
+        "people": "Kişiler",
+        "coworkersAndPeople": "Coworker'lar ve kişiler",
         "commands": "Komutlar",
         "skills": "Skill'ler",
         "computers": "Bilgisayarlar",
@@ -70,8 +72,6 @@
             "description": "Coworker'ınızın bağlı bir bilgisayarda çalışmasına izin verin",
             "empty": "Henüz bağlı bilgisayar yok"
         },
-        "people": "Kişiler",
-        "coworkersAndPeople": "Coworker'lar ve kişiler",
         "cantSee": "Erişimi yok: {box}",
         "cantSeeReason": "{name}, {box} Box'ına erişemiyor; bu bildirim ulaşmaz"
     },
@@ -587,6 +587,12 @@
                 "denied": "Reddedildi"
             },
             "screen": "Ekran, fare ve klavye"
+        },
+        "screen": {
+            "using": "{coworker}, {window} penceresini kullanıyor",
+            "used": "{end, select, taken_back {{coworker}, {window} penceresini kullandı, siz geri aldınız} stopped {{coworker}, {window} penceresini kullandı, sohbetten durduruldu} done {{coworker}, {window} penceresini kullandı, sonra geri verdi} other {{coworker}, {window} penceresini kullandı}}",
+            "stop": "Durdur",
+            "denied": "<computer></computer> ekranı reddedildi"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, one {<computer></computer> üzerinde bir dosya kullan} other {<computer></computer> üzerinde # dosya kullan}}",
         "alwaysAllowFolder": "Bu klasöre her zaman izin ver",
         "folderNote": "“Her zaman”, şu klasördeki her dosyaya izin verir: {folder}",
-        "inFolder": "Klasör: {folder}"
+        "inFolder": "Klasör: {folder}",
+        "titleWindow": "{coworker, select, none {<computer></computer> üzerinde {app} kullan} other {{coworker}, <computer></computer> üzerinde {app} kullanmak istiyor}}",
+        "onlyThisWindow": "Yalnızca bu pencere",
+        "screenNote": "Bitirene kadar farenizi ve klavyenizi kullanır. Geri almak için fareyi oynatın."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "{brand} ekibine gönderildi: <muted>{title}</muted>",
         "reviewIt": "Gözden geçir",
         "sendFailed": "Talep gönderilemedi. Tekrar deneyin."
+    },
+    "screenStep": {
+        "label": {
+            "look": "#{computer} üzerinde {app} uygulamasına bakıldı",
+            "click": "{app} içinde tıklandı",
+            "clickOn": "{app} içinde “{target}” öğesine tıklandı",
+            "doubleClick": "{app} içinde çift tıklandı",
+            "rightClick": "{app} içinde sağ tıklandı",
+            "move": "{app} içinde işaret edildi",
+            "drag": "{app} içinde sürüklendi",
+            "type": "{app} içinde yazıldı",
+            "typing": "{app} içinde yazılıyor",
+            "key": "{app} içinde {keys} tuşlarına basıldı",
+            "scroll": "{app} içinde {direction, select, up {yukarı} left {sola} right {sağa} other {aşağı}} kaydırıldı",
+            "gaveBack": "Ekran geri verildi",
+            "takenBack": "Ekran geri alındı",
+            "stopped": "Ekran kontrolü durduruldu",
+            "ended": "Ekran kontrolü sona erdi",
+            "needsYes": "#{computer} ekranı istendi",
+            "outsideWindow": "{app} dışına tıklama reddedildi",
+            "locked": "#{computer} kilitli",
+            "asleep": "#{computer} uykuda",
+            "paused": "#{computer} duraklatıldı",
+            "offline": "#{computer} çevrimdışı",
+            "screenRecordingOff": "#{computer} üzerinde Ekran Kaydı kapalı",
+            "accessibilityOff": "#{computer} üzerinde Erişilebilirlik kapalı",
+            "notShared": "#{computer} ekranını paylaşmıyor",
+            "refused": "#{computer} üzerinde reddedildi",
+            "notDone": "{app} içinde adım yapılmadı"
+        },
+        "why": {
+            "outsideWindow": "Yalnızca seçilen pencere: {title}",
+            "locked": "Kilidini açın, sonra yeniden isteyin",
+            "asleep": "Uyandırın, sonra yeniden isteyin",
+            "paused": "Biri bilgisayarın kendisinden duraklattı",
+            "offline": "{brand} uygulaması üzerinde çalışmıyor",
+            "screenRecordingOff": "Hesabınızda, Masaüstü uygulaması sekmesinde açın",
+            "notShared": "{brand} masaüstü uygulamasında Ekran kontrolünü açın",
+            "refused": "Coworker orada durdu"
+        },
+        "captureGone": "Ekran görüntüsü artık saklanmıyor",
+        "captureAlt": "Coworker'ın gördüğü pencere"
     }
 }

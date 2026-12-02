@@ -35,6 +35,7 @@ import {
     MailIcon,
     MapPinIcon,
     MonitorIcon,
+    MousePointer2Icon,
     LifeBuoyIcon,
     MegaphoneIcon,
     MessageCircleQuestionIcon,
@@ -255,6 +256,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
     remote_file_read: FileSearchIcon,
     remote_file_write: FilePlusIcon,
     remote_transfer: DownloadIcon,
+    remote_screen: MousePointer2Icon,
     notify_user: BellIcon,
     install_complete: CheckCircle2Icon,
 }

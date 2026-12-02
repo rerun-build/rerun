@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "עמיתים",
+        "people": "אנשי צוות",
+        "coworkersAndPeople": "עמיתים ואנשי צוות",
         "commands": "פקודות",
         "skills": "מיומנויות",
         "computers": "מחשבים",
@@ -70,8 +72,6 @@
             "description": "לאפשר לעמית שלך לעבוד על מחשב מקושר",
             "empty": "אין עדיין מחשב מקושר"
         },
-        "people": "אנשי צוות",
-        "coworkersAndPeople": "עמיתים ואנשי צוות",
         "cantSee": "ללא גישה: {box}",
         "cantSeeReason": "אין גישה ל-Box ‏{box} עבור {name}, ולכן זה לא יגיע"
     },
@@ -587,6 +587,12 @@
                 "denied": "נדחה"
             },
             "screen": "מסך, עכבר ומקלדת"
+        },
+        "screen": {
+            "using": "{coworker} משתמש ב-{window}",
+            "used": "{end, select, taken_back {{coworker} השתמש ב-{window}, ואתה לקחת את השליטה בחזרה} stopped {{coworker} השתמש ב-{window}, ונעצר מהצ'אט} done {{coworker} השתמש ב-{window} ואז החזיר את השליטה} other {{coworker} השתמש ב-{window}}}",
+            "stop": "לעצור",
+            "denied": "המסך של <computer></computer> נדחה"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, one {להשתמש בקובץ ב-<computer></computer>} two {להשתמש ב-# קבצים ב-<computer></computer>} other {להשתמש ב-# קבצים ב-<computer></computer>}}",
         "alwaysAllowFolder": "לאפשר תמיד את התיקייה הזו",
         "folderNote": "“תמיד” מאפשר כל קובץ ב-{folder}",
-        "inFolder": "ב-{folder}"
+        "inFolder": "ב-{folder}",
+        "titleWindow": "{coworker, select, none {להשתמש ב-{app} ב-<computer></computer>} other {{coworker} רוצה להשתמש ב-{app} ב-<computer></computer>}}",
+        "onlyThisWindow": "רק החלון הזה",
+        "screenNote": "הוא משתמש בעכבר ובמקלדת שלך עד שיסיים. הזיזו את העכבר כדי לקחת אותם בחזרה."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "נשלח לצוות {brand}: <muted>{title}</muted>",
         "reviewIt": "לבדוק",
         "sendFailed": "לא ניתן היה לשלוח את הבקשה. נסה שוב."
+    },
+    "screenStep": {
+        "label": {
+            "look": "הציץ ב-{app} ב-#{computer}",
+            "click": "לחץ ב-{app}",
+            "clickOn": "לחץ על “{target}” ב-{app}",
+            "doubleClick": "לחץ פעמיים ב-{app}",
+            "rightClick": "לחץ לחיצה ימנית ב-{app}",
+            "move": "הצביע ב-{app}",
+            "drag": "גרר ב-{app}",
+            "type": "הקליד ב-{app}",
+            "typing": "מקליד ב-{app}",
+            "key": "הקיש {keys} ב-{app}",
+            "scroll": "גלל {direction, select, up {למעלה} left {שמאלה} right {ימינה} other {למטה}} ב-{app}",
+            "gaveBack": "החזיר את המסך",
+            "takenBack": "המסך נלקח בחזרה",
+            "stopped": "השליטה במסך נעצרה",
+            "ended": "השליטה במסך הסתיימה",
+            "needsYes": "ביקש את המסך של #{computer}",
+            "outsideWindow": "לחיצה מחוץ ל-{app} נדחתה",
+            "locked": "#{computer} נעול",
+            "asleep": "#{computer} במצב שינה",
+            "paused": "#{computer} מושהה",
+            "offline": "#{computer} לא מחובר",
+            "screenRecordingOff": "הקלטת מסך כבויה ב-#{computer}",
+            "accessibilityOff": "נגישות כבויה ב-#{computer}",
+            "notShared": "#{computer} לא משתף את המסך שלו",
+            "refused": "נדחה ב-#{computer}",
+            "notDone": "השלב לא בוצע ב-{app}"
+        },
+        "why": {
+            "outsideWindow": "רק החלון שנבחר: {title}",
+            "locked": "יש לבטל את הנעילה ואז לבקש שוב",
+            "asleep": "יש להעיר אותו ואז לבקש שוב",
+            "paused": "מישהו השהה אותו מהמחשב עצמו",
+            "offline": "אפליקציית {brand} לא רצה עליו",
+            "screenRecordingOff": "הפעילו אותה בחשבון, בלשונית אפליקציית מחשב",
+            "notShared": "יש להפעיל שליטה במסך באפליקציית שולחן העבודה של {brand}",
+            "refused": "העמית נעצר שם"
+        },
+        "captureGone": "הצילום כבר לא נשמר",
+        "captureAlt": "החלון שהעמית ראה"
     }
 }

@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "同事",
+        "people": "团队成员",
+        "coworkersAndPeople": "同事和团队成员",
         "commands": "命令",
         "skills": "技能",
         "computers": "电脑",
@@ -70,8 +72,6 @@
             "description": "让您的同事在已关联的电脑上工作",
             "empty": "尚未关联电脑"
         },
-        "people": "团队成员",
-        "coworkersAndPeople": "同事和团队成员",
         "cantSee": "无法查看 {box}",
         "cantSeeReason": "{name} 无法查看 {box} Box，因此不会收到这条提及"
     },
@@ -587,6 +587,12 @@
                 "denied": "已拒绝"
             },
             "screen": "屏幕、鼠标和键盘"
+        },
+        "screen": {
+            "using": "{coworker} 正在使用 {window}",
+            "used": "{end, select, taken_back {{coworker} 使用了 {window}，您已收回} stopped {{coworker} 使用了 {window}，已在聊天中停止} done {{coworker} 使用了 {window}，然后交还了} other {{coworker} 使用了 {window}}}",
+            "stop": "停止",
+            "denied": "已拒绝使用 <computer></computer> 的屏幕"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, other {使用 <computer></computer> 上的 # 个文件}}",
         "alwaysAllowFolder": "始终允许此文件夹",
         "folderNote": "“始终”会允许 {folder} 中的所有文件",
-        "inFolder": "位于 {folder}"
+        "inFolder": "位于 {folder}",
+        "titleWindow": "{coworker, select, none {在 <computer></computer> 上使用 {app}} other {{coworker} 想在 <computer></computer> 上使用 {app}}}",
+        "onlyThisWindow": "仅限此窗口",
+        "screenNote": "它会使用您的鼠标和键盘，直到完成。移动鼠标即可收回控制。"
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "已发送给 {brand} 团队：<muted>{title}</muted>",
         "reviewIt": "审核一下",
         "sendFailed": "请求无法发送，请重试。"
+    },
+    "screenStep": {
+        "label": {
+            "look": "查看了 #{computer} 上的 {app}",
+            "click": "在 {app} 中点击了",
+            "clickOn": "在 {app} 中点击了“{target}”",
+            "doubleClick": "在 {app} 中双击了",
+            "rightClick": "在 {app} 中右键点击了",
+            "move": "在 {app} 中指向了",
+            "drag": "在 {app} 中拖动了",
+            "type": "在 {app} 中输入了",
+            "typing": "正在 {app} 中输入",
+            "key": "在 {app} 中按下了 {keys}",
+            "scroll": "在 {app} 中{direction, select, up {向上} left {向左} right {向右} other {向下}}滚动了",
+            "gaveBack": "交还了屏幕",
+            "takenBack": "屏幕已被收回",
+            "stopped": "屏幕控制已停止",
+            "ended": "屏幕控制已结束",
+            "needsYes": "请求使用 #{computer} 的屏幕",
+            "outsideWindow": "已拒绝在 {app} 之外点击",
+            "locked": "#{computer} 已锁定",
+            "asleep": "#{computer} 已休眠",
+            "paused": "#{computer} 已暂停",
+            "offline": "#{computer} 已离线",
+            "screenRecordingOff": "#{computer} 上的屏幕录制已关闭",
+            "accessibilityOff": "#{computer} 上的辅助功能已关闭",
+            "notShared": "#{computer} 未共享屏幕",
+            "refused": "#{computer} 已拒绝",
+            "notDone": "未在 {app} 中完成此步骤"
+        },
+        "why": {
+            "outsideWindow": "仅限所选窗口：{title}",
+            "locked": "请先解锁，然后再次请求",
+            "asleep": "请先唤醒，然后再次请求",
+            "paused": "有人在这台电脑上将其暂停",
+            "offline": "{brand} 应用未在其上运行",
+            "screenRecordingOff": "请在您的账号的“桌面应用”标签页中开启",
+            "notShared": "请在 {brand} 桌面应用中开启屏幕控制",
+            "refused": "同事在此处停止了"
+        },
+        "captureGone": "截图已不再保留",
+        "captureAlt": "同事看到的窗口"
     }
 }

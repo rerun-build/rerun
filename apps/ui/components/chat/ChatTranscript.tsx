@@ -4,6 +4,8 @@ import type { UIMessage } from 'ai'
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
+import { screenCaptureAction, stopScreenControlAction } from '@/app/api/_actions/remote-computers.actions'
+import { ScreenCaptureReader } from '@/components/chat/computer/ScreenStep'
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { AuthoredGroup } from '@/components/chat/AuthoredGroup'
 import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
@@ -12,7 +14,7 @@ import type { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
 import type { useSkillProposals } from '@/hooks/useSkillProposals'
 import type { ComposerMention } from '@/lib/chat/composer-links'
-import { hitlCallBefore, hitlCallKind, isLatestUserMessage, spentAfter } from '@/lib/chat/hitl-receipts'
+import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
 import { threadsByMessage } from '@/lib/chat/thread-rows'
@@ -135,9 +137,11 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
     const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
     const threadBranches = useCallback((rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />), [threadOwner, onOpenThread])
+    const stopScreen = useCallback(() => (sessionId ? stopScreenControlAction(sessionId) : Promise.resolve(false)), [sessionId])
+    const readCapture = useCallback((captureId: string) => (sessionId ? screenCaptureAction(sessionId, captureId) : Promise.resolve(null)), [sessionId])
 
     return (
-        <>
+        <ScreenCaptureReader.Provider value={readCapture}>
             {threadRows.leading.length > 0 && !historyAwaited && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
             {authorTurns.map(turn => {
                 const views = turn.items.map(({ message, index: mi }) => {
@@ -145,6 +149,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                     const isActive = isLast && streaming
                     const hitlCall = hitlCallBefore(messages, mi)
                     const spendReply = hitlCallKind(hitlCall) === 'spend'
+                    const screenSession = hitlCallKind(hitlCall) === 'computer' ? (screenSessionAfter(messages, mi, hitlCall, streaming) ?? undefined) : undefined
                     const branches = threadBranches(threadRows.after.get(mi))
                     const view = (
                         <TranscriptRow
@@ -160,6 +165,9 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             hitlCall={hitlCall}
                             spentMicros={spendReply ? spentAfter(messages, mi) : undefined}
                             spendRunning={spendReply && streaming && isLatestUserMessage(messages, mi)}
+                            screenSession={screenSession}
+                            onStopScreen={screenSession ? stopScreen : undefined}
+                            coworkerName={screenSession ? agentName : undefined}
                             pendingAlertToolCallId={pendingAlertToolCallId}
                             activeRunId={activeRunId}
                             onSendMessage={onSendMessage}
@@ -194,6 +202,6 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                     </Fragment>
                 )
             })}
-        </>
+        </ScreenCaptureReader.Provider>
     )
 })

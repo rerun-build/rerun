@@ -173,6 +173,7 @@
         "remote_file_read": "A citit un fișier de pe #{computer}",
         "remote_file_write": "A scris un fișier pe #{computer}",
         "remote_transfer": "A copiat un fișier cu #{computer}",
+        "remote_screen": "{action, select, look {S-a uitat la #{computer}} click {A făcut clic pe #{computer}} double_click {A făcut clic pe #{computer}} right_click {A făcut clic pe #{computer}} type {A scris pe #{computer}} key {A apăsat taste pe #{computer}} scroll {A derulat pe #{computer}} done {A returnat ecranul de pe #{computer}} other {A folosit ecranul de pe #{computer}}}",
         "request_feature": "A redactat o cerere pentru echipa {brand}"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "Redactează planul",
         "install_template": "Instalează un șablon",
         "remote_computers": "Consultă computerele conectate",
-        "remote_exec": "{program, select, none {Rulează o comandă} other {Rulează {program}}} pe #{computer}"
+        "remote_exec": "{program, select, none {Rulează o comandă} other {Rulează {program}}} pe #{computer}",
+        "remote_screen": "{action, select, look {Se uită la #{computer}} type {Scrie pe #{computer}} done {Returnează ecranul de pe #{computer}} other {Folosește ecranul de pe #{computer}}}"
     },
     "paidData": {
         "people": {

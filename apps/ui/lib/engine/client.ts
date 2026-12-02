@@ -991,6 +991,15 @@ export function skillFilesBase(agentId: string, slug: string): string {
     return `/agents/${encodeURIComponent(agentId)}/skills/${encodeURIComponent(slug)}/files`
 }
 
+// The bytes of a picture the engine keeps for a while (a capture of a linked computer's window), null
+// once it dropped it.
+export async function fetchEngineBytes(conn: EngineConnection, path: string): Promise<ArrayBuffer | null> {
+    const res = await fetchEngine(`${conn.baseUrl}${path}`, { method: 'GET', headers: buildHeaders(conn), signal: AbortSignal.timeout(8_000) })
+    if (res.status === 404) return null
+    if (!res.ok) throw new EngineRequestError(`rerun-engine GET ${path} failed: ${res.status}`, res.status)
+    return res.arrayBuffer()
+}
+
 export async function fetchSkillArchive(conn: EngineConnection, agentId: string, slug: string): Promise<ArrayBuffer> {
     const res = await fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/skills/${encodeURIComponent(slug)}/archive`, { method: 'GET', headers: buildHeaders(conn) })
     if (!res.ok) throw new Error(`Failed to download skill ${slug}: ${res.status}`)

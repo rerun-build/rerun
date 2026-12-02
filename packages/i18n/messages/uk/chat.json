@@ -587,6 +587,12 @@
                 "denied": "Відхилено"
             },
             "screen": "Екран, миша й клавіатура"
+        },
+        "screen": {
+            "using": "{coworker} використовує {window}",
+            "used": "{end, select, taken_back {{coworker}: використано {window}, ви забрали керування} stopped {{coworker}: використано {window}, зупинено в чаті} done {{coworker}: використано {window}, потім керування повернуто} other {{coworker}: використано {window}}}",
+            "stop": "Зупинити",
+            "denied": "Відхилено доступ до екрана <computer></computer>"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, one {Використати файл на <computer></computer>} few {Використати # файли на <computer></computer>} many {Використати # файлів на <computer></computer>} other {Використати # файлу на <computer></computer>}}",
         "alwaysAllowFolder": "Завжди дозволяти цю папку",
         "folderNote": "«Завжди» дозволяє кожен файл у {folder}",
-        "inFolder": "У {folder}"
+        "inFolder": "У {folder}",
+        "titleWindow": "{coworker, select, none {Використати {app} на <computer></computer>} other {{coworker} хоче використати {app} на <computer></computer>}}",
+        "onlyThisWindow": "Лише це вікно",
+        "screenNote": "Колега користуватиметься вашою мишею та клавіатурою, доки не завершить. Порухайте мишу, щоб забрати їх назад."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "Надіслано команді {brand}: <muted>{title}</muted>",
         "reviewIt": "Переглянути",
         "sendFailed": "Не вдалося надіслати запит. Спробуйте ще раз."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Переглянуто {app} на #{computer}",
+            "click": "Клацнуто в {app}",
+            "clickOn": "Клацнуто «{target}» в {app}",
+            "doubleClick": "Подвійно клацнуто в {app}",
+            "rightClick": "Клацнуто правою кнопкою в {app}",
+            "move": "Наведено вказівник в {app}",
+            "drag": "Перетягнуто в {app}",
+            "type": "Введено текст в {app}",
+            "typing": "Введення тексту в {app}",
+            "key": "Натиснуто {keys} в {app}",
+            "scroll": "Прокручено {direction, select, up {вгору} left {вліво} right {вправо} other {вниз}} в {app}",
+            "gaveBack": "Повернуто екран",
+            "takenBack": "Екран забрано назад",
+            "stopped": "Керування екраном зупинено",
+            "ended": "Керування екраном завершено",
+            "needsYes": "Запитано екран #{computer}",
+            "outsideWindow": "Клацання поза {app} відхилено",
+            "locked": "#{computer} заблоковано",
+            "asleep": "#{computer} у режимі сну",
+            "paused": "#{computer} призупинено",
+            "offline": "#{computer} офлайн",
+            "screenRecordingOff": "Запис екрана вимкнено на #{computer}",
+            "accessibilityOff": "Універсальний доступ вимкнено на #{computer}",
+            "notShared": "#{computer} не надає доступ до екрана",
+            "refused": "Відхилено на #{computer}",
+            "notDone": "Крок не виконано в {app}"
+        },
+        "why": {
+            "outsideWindow": "Лише вибране вікно: {title}",
+            "locked": "Розблокуйте його й запитайте ще раз",
+            "asleep": "Розбудіть його й запитайте ще раз",
+            "paused": "Хтось призупинив його на компʼютері",
+            "offline": "Застосунок {brand} на ньому не запущено",
+            "screenRecordingOff": "Увімкніть в акаунті, на вкладці «Застосунок для ПК»",
+            "notShared": "Увімкніть керування екраном у настільному застосунку {brand}",
+            "refused": "Колега зупинився тут"
+        },
+        "captureGone": "Знімок більше не зберігається",
+        "captureAlt": "Вікно, яке бачив колега"
     }
 }

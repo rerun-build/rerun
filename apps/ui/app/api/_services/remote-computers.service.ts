@@ -8,7 +8,8 @@ import { engineSocketUrl } from '@/app/api/_services/engine-socket.service'
 import { buildBaseUrl } from '@/lib/engine/base-url'
 import { getEngineHealth, supportsRemoteComputers } from '@/lib/engine/client'
 import { mintRemoteTicket } from '@/lib/engine/engine-ticket'
-import { addRemoteComputerRule, deleteRemoteComputer, getRemoteJobLogs, listRemoteComputers, listRemoteJobs, stopRemoteJob, upsertRemoteComputer } from '@/lib/engine/remote-client'
+import { addRemoteComputerRule, deleteRemoteComputer, getRemoteJobLogs, getRemoteScreenCapture, listRemoteComputers, listRemoteJobs, stopRemoteJob, stopRemoteScreen, upsertRemoteComputer } from '@/lib/engine/remote-client'
+import { getSessionEngineContext } from '@/app/api/_services/chat.service'
 import { EngineRequestError } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
@@ -281,4 +282,21 @@ export async function stopComputerJob(workspaceId: number, computerId: string, j
 
 export async function computerIdByHandle(workspaceId: number, handle: string): Promise<string> {
     return (await liveRowByHandle(workspaceId, handle)).id
+}
+
+// Stop in the chat, by anyone who can read the conversation: the screen a coworker drives in it is let
+// go, and a yes it has not used yet opens nothing.
+export async function stopScreenControl(sessionId: string): Promise<boolean> {
+    const ctx = await getSessionEngineContext(sessionId)
+    if (!ctx?.engineSessionId) return false
+    await stopRemoteScreen(ctx.conn, ctx.engineAgentId, ctx.engineSessionId)
+    return true
+}
+
+// A capture of the window a coworker drove, as a data URL, for whoever can read the conversation.
+export async function screenCaptureOf(sessionId: string, captureId: string): Promise<string | null> {
+    const ctx = await getSessionEngineContext(sessionId)
+    if (!ctx?.engineSessionId) return null
+    const bytes = await getRemoteScreenCapture(ctx.conn, ctx.engineAgentId, ctx.engineSessionId, captureId)
+    return bytes ? `data:image/jpeg;base64,${Buffer.from(bytes).toString('base64')}` : null
 }

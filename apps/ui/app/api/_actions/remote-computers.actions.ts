@@ -4,7 +4,7 @@ import { remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSc
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, renameComputer, revokeComputer, stopComputerJob, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, renameComputer, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
 import { assertComputersFor, canManageComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
@@ -146,4 +146,14 @@ export async function stopComputerJobAction(computer: { id?: string; handle?: st
     } catch (err) {
         return failureOf(err)
     }
+}
+
+// Stop on the receipt of a screen session: the coworker lets go of the window right away.
+export async function stopScreenControlAction(sessionId: string): Promise<boolean> {
+    return stopScreenControl(sessionId).catch(() => false)
+}
+
+// The capture a step of the thread opens on, while the coworker's machine keeps it; null after.
+export async function screenCaptureAction(sessionId: string, captureId: string): Promise<string | null> {
+    return screenCaptureOf(sessionId, captureId).catch(() => null)
 }

@@ -587,6 +587,12 @@
                 "denied": "Refuzat"
             },
             "screen": "Ecran, mouse și tastatură"
+        },
+        "screen": {
+            "using": "{coworker} folosește {window}",
+            "used": "{end, select, taken_back {{coworker} a folosit {window}, ați preluat înapoi controlul} stopped {{coworker} a folosit {window}, oprit din chat} done {{coworker} a folosit {window}, apoi l-a returnat} other {{coworker} a folosit {window}}}",
+            "stop": "Opriți",
+            "denied": "Ecranul de pe <computer></computer> a fost refuzat"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, one {Folosirea unui fișier de pe <computer></computer>} few {Folosirea a # fișiere de pe <computer></computer>} other {Folosirea a # de fișiere de pe <computer></computer>}}",
         "alwaysAllowFolder": "Permiteți mereu acest dosar",
         "folderNote": "„Mereu” permite toate fișierele din {folder}",
-        "inFolder": "În {folder}"
+        "inFolder": "În {folder}",
+        "titleWindow": "{coworker, select, none {Folosirea {app} pe <computer></computer>} other {{coworker} dorește să folosească {app} pe <computer></computer>}}",
+        "onlyThisWindow": "Doar această fereastră",
+        "screenNote": "Folosește mouse-ul și tastatura dumneavoastră până termină. Mișcați mouse-ul ca să le preluați înapoi."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "Trimis echipei {brand}: <muted>{title}</muted>",
         "reviewIt": "Revizuiți",
         "sendFailed": "Cererea nu a putut fi trimisă. Încercați din nou."
+    },
+    "screenStep": {
+        "label": {
+            "look": "S-a uitat la {app} pe #{computer}",
+            "click": "A făcut clic în {app}",
+            "clickOn": "A făcut clic pe „{target}” în {app}",
+            "doubleClick": "A făcut dublu clic în {app}",
+            "rightClick": "A făcut clic dreapta în {app}",
+            "move": "A indicat ceva în {app}",
+            "drag": "A tras ceva în {app}",
+            "type": "A scris în {app}",
+            "typing": "Scrie în {app}",
+            "key": "A apăsat {keys} în {app}",
+            "scroll": "A derulat {direction, select, up {în sus} left {la stânga} right {la dreapta} other {în jos}} în {app}",
+            "gaveBack": "A returnat ecranul",
+            "takenBack": "Ecranul a fost preluat înapoi",
+            "stopped": "Controlul ecranului a fost oprit",
+            "ended": "Controlul ecranului s-a încheiat",
+            "needsYes": "A cerut ecranul de pe #{computer}",
+            "outsideWindow": "Clic în afara {app} refuzat",
+            "locked": "#{computer} este blocat",
+            "asleep": "#{computer} este în repaus",
+            "paused": "#{computer} este în pauză",
+            "offline": "#{computer} este offline",
+            "screenRecordingOff": "Înregistrarea ecranului este oprită pe #{computer}",
+            "accessibilityOff": "Accesibilitatea este oprită pe #{computer}",
+            "notShared": "#{computer} nu își partajează ecranul",
+            "refused": "Refuzat pe #{computer}",
+            "notDone": "Pas neefectuat în {app}"
+        },
+        "why": {
+            "outsideWindow": "Doar fereastra aleasă: {title}",
+            "locked": "Deblocați-l, apoi cereți din nou",
+            "asleep": "Treziți-l, apoi cereți din nou",
+            "paused": "Cineva l-a pus în pauză de pe computer",
+            "offline": "Aplicația {brand} nu rulează pe el",
+            "screenRecordingOff": "Activați-o din cont, fila Aplicația desktop",
+            "notShared": "Activați Controlul ecranului în aplicația desktop {brand}",
+            "refused": "Coworkerul s-a oprit aici"
+        },
+        "captureGone": "Captura nu mai este păstrată",
+        "captureAlt": "Fereastra pe care a văzut-o coworkerul"
     }
 }

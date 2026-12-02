@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "Coworkers",
+        "people": "Personnes",
+        "coworkersAndPeople": "Coworkers et personnes",
         "commands": "Commandes",
         "skills": "Skills",
         "computers": "Ordinateurs",
@@ -70,8 +72,6 @@
             "description": "Laissez votre coworker travailler sur un ordinateur lié",
             "empty": "Aucun ordinateur lié pour l'instant"
         },
-        "people": "Personnes",
-        "coworkersAndPeople": "Coworkers et personnes",
         "cantSee": "Ne voit pas {box}",
         "cantSeeReason": "{name} ne voit pas la Box {box} : la mention ne lui parviendrait pas"
     },
@@ -587,6 +587,12 @@
                 "denied": "Refusé"
             },
             "screen": "Écran, souris et clavier"
+        },
+        "screen": {
+            "using": "{coworker} utilise {window}",
+            "used": "{end, select, taken_back {{coworker} a utilisé {window}, vous avez repris la main} stopped {{coworker} a utilisé {window}, arrêté depuis le chat} done {{coworker} a utilisé {window}, puis a rendu la main} other {{coworker} a utilisé {window}}}",
+            "stop": "Arrêter",
+            "denied": "Écran de <computer></computer> refusé"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, one {Utiliser un fichier sur <computer></computer>} other {Utiliser # fichiers sur <computer></computer>}}",
         "alwaysAllowFolder": "Toujours autoriser ce dossier",
         "folderNote": "« Toujours » autorise tous les fichiers de {folder}",
-        "inFolder": "Dans {folder}"
+        "inFolder": "Dans {folder}",
+        "titleWindow": "{coworker, select, none {Utiliser {app} sur <computer></computer>} other {{coworker} veut utiliser {app} sur <computer></computer>}}",
+        "onlyThisWindow": "Cette fenêtre seulement",
+        "screenNote": "Il utilise votre souris et votre clavier jusqu'à la fin. Bougez la souris pour les reprendre."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "Envoyé à l'équipe {brand} : <muted>{title}</muted>",
         "reviewIt": "La revoir",
         "sendFailed": "La demande n'a pas pu être envoyée. Réessayez."
+    },
+    "screenStep": {
+        "label": {
+            "look": "A regardé {app} sur #{computer}",
+            "click": "A cliqué dans {app}",
+            "clickOn": "A cliqué sur « {target} » dans {app}",
+            "doubleClick": "A double-cliqué dans {app}",
+            "rightClick": "A fait un clic droit dans {app}",
+            "move": "A pointé dans {app}",
+            "drag": "A fait glisser dans {app}",
+            "type": "A saisi du texte dans {app}",
+            "typing": "Saisit du texte dans {app}",
+            "key": "A appuyé sur {keys} dans {app}",
+            "scroll": "A défilé {direction, select, up {vers le haut} left {vers la gauche} right {vers la droite} other {vers le bas}} dans {app}",
+            "gaveBack": "A rendu l'écran",
+            "takenBack": "L'écran a été repris",
+            "stopped": "Contrôle de l'écran arrêté",
+            "ended": "Contrôle de l'écran terminé",
+            "needsYes": "A demandé l'écran de #{computer}",
+            "outsideWindow": "Clic hors de {app} refusé",
+            "locked": "#{computer} est verrouillé",
+            "asleep": "#{computer} est en veille",
+            "paused": "#{computer} est en pause",
+            "offline": "#{computer} est hors ligne",
+            "screenRecordingOff": "L'enregistrement de l'écran est désactivé sur #{computer}",
+            "accessibilityOff": "L'accessibilité est désactivée sur #{computer}",
+            "notShared": "#{computer} ne partage pas son écran",
+            "refused": "Refusé sur #{computer}",
+            "notDone": "Étape non faite dans {app}"
+        },
+        "why": {
+            "outsideWindow": "Seulement la fenêtre choisie : {title}",
+            "locked": "Déverrouillez-le, puis redemandez",
+            "asleep": "Réveillez-le, puis redemandez",
+            "paused": "Quelqu'un l'a mis en pause depuis l'ordinateur",
+            "offline": "L'app {brand} n'y est pas lancée",
+            "screenRecordingOff": "Activez-la dans votre compte, onglet App de bureau",
+            "notShared": "Activez le contrôle de l'écran dans l'app de bureau {brand}",
+            "refused": "Le coworker s'est arrêté là"
+        },
+        "captureGone": "La capture n'est plus conservée",
+        "captureAlt": "La fenêtre vue par le coworker"
     }
 }

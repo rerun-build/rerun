@@ -49,6 +49,8 @@
     },
     "mentions": {
         "coworkers": "الزملاء",
+        "people": "أعضاء الفريق",
+        "coworkersAndPeople": "الزملاء وأعضاء الفريق",
         "commands": "الأوامر",
         "skills": "المهارات",
         "computers": "أجهزة الكمبيوتر",
@@ -70,8 +72,6 @@
             "description": "دع زميلك يعمل على جهاز كمبيوتر مرتبط",
             "empty": "لا يوجد جهاز كمبيوتر مرتبط بعد"
         },
-        "people": "أعضاء الفريق",
-        "coworkersAndPeople": "الزملاء وأعضاء الفريق",
         "cantSee": "لا يرى {box}",
         "cantSeeReason": "لا يمكن لـ {name} رؤية Box ‏{box}، لذا لن يصله هذا"
     },
@@ -587,6 +587,12 @@
                 "denied": "مرفوض"
             },
             "screen": "الشاشة والفأرة ولوحة المفاتيح"
+        },
+        "screen": {
+            "using": "{coworker} يستخدم {window}",
+            "used": "{end, select, taken_back {استخدم {coworker} {window}، واستعدته أنت} stopped {استخدم {coworker} {window}، وتوقف من المحادثة} done {استخدم {coworker} {window} ثم أعاده} other {استخدم {coworker} {window}}}",
+            "stop": "إيقاف",
+            "denied": "تم رفض شاشة <computer></computer>"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, zero {استخدام ملفات على <computer></computer>} one {استخدام ملف على <computer></computer>} two {استخدام ملفين على <computer></computer>} few {استخدام # ملفات على <computer></computer>} many {استخدام # ملفًا على <computer></computer>} other {استخدام # ملف على <computer></computer>}}",
         "alwaysAllowFolder": "السماح دائمًا لهذا المجلد",
         "folderNote": "يسمح \"دائمًا\" بكل ملف في {folder}",
-        "inFolder": "في {folder}"
+        "inFolder": "في {folder}",
+        "titleWindow": "{coworker, select, none {استخدام {app} على <computer></computer>} other {يريد {coworker} استخدام {app} على <computer></computer>}}",
+        "onlyThisWindow": "هذه النافذة فقط",
+        "screenNote": "يستخدم الفأرة ولوحة المفاتيح إلى أن ينتهي. حرّك الفأرة لاستعادتهما."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "أُرسل إلى فريق {brand}: <muted>{title}</muted>",
         "reviewIt": "راجعه",
         "sendFailed": "تعذّر إرسال الطلب. حاول مجددًا."
+    },
+    "screenStep": {
+        "label": {
+            "look": "نظر إلى {app} على #{computer}",
+            "click": "نقر في {app}",
+            "clickOn": "نقر على “{target}” في {app}",
+            "doubleClick": "نقر نقرًا مزدوجًا في {app}",
+            "rightClick": "نقر بالزر الأيمن في {app}",
+            "move": "أشار في {app}",
+            "drag": "سحب في {app}",
+            "type": "كتب في {app}",
+            "typing": "يكتب في {app}",
+            "key": "ضغط على {keys} في {app}",
+            "scroll": "مرّر {direction, select, up {لأعلى} left {لليسار} right {لليمين} other {لأسفل}} في {app}",
+            "gaveBack": "أعاد الشاشة",
+            "takenBack": "تمت استعادة الشاشة",
+            "stopped": "توقف التحكم في الشاشة",
+            "ended": "انتهى التحكم في الشاشة",
+            "needsYes": "طلب شاشة #{computer}",
+            "outsideWindow": "تم رفض النقر خارج {app}",
+            "locked": "#{computer} مقفل",
+            "asleep": "#{computer} في وضع السكون",
+            "paused": "#{computer} متوقف مؤقتًا",
+            "offline": "#{computer} غير متصل",
+            "screenRecordingOff": "تسجيل الشاشة متوقف على #{computer}",
+            "accessibilityOff": "تسهيلات الاستخدام متوقفة على #{computer}",
+            "notShared": "#{computer} لا يشارك شاشته",
+            "refused": "تم الرفض على #{computer}",
+            "notDone": "لم تُنفَّذ الخطوة في {app}"
+        },
+        "why": {
+            "outsideWindow": "النافذة المختارة فقط: {title}",
+            "locked": "افتح القفل ثم اطلب مجددًا",
+            "asleep": "أيقظه ثم اطلب مجددًا",
+            "paused": "أوقفه أحدهم مؤقتًا من الكمبيوتر نفسه",
+            "offline": "تطبيق {brand} لا يعمل عليه",
+            "screenRecordingOff": "فعّلها من حسابك، في تبويب تطبيق سطح المكتب",
+            "notShared": "فعّل التحكم في الشاشة في تطبيق {brand} لسطح المكتب",
+            "refused": "توقف الزميل عند هذا الحد"
+        },
+        "captureGone": "لم تعد اللقطة محفوظة",
+        "captureAlt": "النافذة التي رآها الزميل"
     }
 }

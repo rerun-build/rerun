@@ -173,6 +173,7 @@
         "remote_file_read": "在 #{computer} 上讀取了檔案",
         "remote_file_write": "在 #{computer} 上寫入了檔案",
         "remote_transfer": "與 #{computer} 複製了檔案",
+        "remote_screen": "{action, select, look {查看了 #{computer}} click {點擊了 #{computer}} double_click {點擊了 #{computer}} right_click {點擊了 #{computer}} type {在 #{computer} 上輸入了} key {在 #{computer} 上按了按鍵} scroll {在 #{computer} 上捲動了} done {交還了 #{computer} 的螢幕} other {使用了 #{computer} 的螢幕}}",
         "request_feature": "為 {brand} 團隊草擬了需求"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "正在撰寫計畫",
         "install_template": "正在安裝範本",
         "remote_computers": "正在查看已連結的電腦",
-        "remote_exec": "{program, select, none {正在 #{computer} 上執行指令} other {正在 #{computer} 上執行 {program}}}"
+        "remote_exec": "{program, select, none {正在 #{computer} 上執行指令} other {正在 #{computer} 上執行 {program}}}",
+        "remote_screen": "{action, select, look {正在查看 #{computer}} type {正在 #{computer} 上輸入} done {正在交還 #{computer} 的螢幕} other {正在使用 #{computer} 的螢幕}}"
     },
     "paidData": {
         "people": {

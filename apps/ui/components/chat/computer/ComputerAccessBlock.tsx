@@ -8,15 +8,15 @@ import { computerCardFacts, pendingComputerAccess, serializeComputerAccessDecisi
 
 import { ComputerAccessCard } from './ComputerAccessCard'
 
-type ComputerAccessBlockProps = { input: Record<string, unknown>; output: unknown; onReply: (text: string) => void }
+type ComputerAccessBlockProps = { input: Record<string, unknown>; output: unknown; coworkerName?: string; onReply: (text: string) => void }
 
 // The card where it waits in the chat. "Always allow" is written to the computer before the reply
 // goes out, so the run the reply starts already follows it. A failed write still answers yes, once,
 // and the reply drops the "always": the coworker would otherwise read a rule the computer never got.
-export function ComputerAccessBlock({ input, output, onReply }: ComputerAccessBlockProps) {
+export function ComputerAccessBlock({ input, output, coworkerName, onReply }: ComputerAccessBlockProps) {
     const t = useTranslations('chat.computerAccess')
     const request = pendingComputerAccess(input)
-    const { computerId, always } = computerCardFacts(output)
+    const { computerId, always, window } = computerCardFacts(output)
 
     const submit = async (decision: Omit<ComputerAccessDecision, 'computer'>) => {
         let granted: ComputerAccessDecision = { computer: request.computer, ...decision }
@@ -33,6 +33,8 @@ export function ComputerAccessBlock({ input, output, onReply }: ComputerAccessBl
     return (
         <ComputerAccessCard
             request={request}
+            window={window}
+            coworkerName={coworkerName}
             always={
                 always && computerId
                     ? { rule: always.value, label: always.rule === 'folder' ? t('alwaysAllowFolder') : t('alwaysAllow', { program: always.value }), warning: always.interpreter ? t('interpreterWarning', { program: always.value }) : always.rule === 'folder' ? t('folderNote', { folder: always.value }) : undefined }

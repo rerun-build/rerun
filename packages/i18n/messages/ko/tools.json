@@ -173,6 +173,7 @@
         "remote_file_read": "#{computer}의 파일을 읽음",
         "remote_file_write": "#{computer}에 파일을 씀",
         "remote_transfer": "#{computer} 컴퓨터와 파일을 복사함",
+        "remote_screen": "{action, select, look {#{computer} 확인함} click {#{computer}에서 클릭함} double_click {#{computer}에서 클릭함} right_click {#{computer}에서 클릭함} type {#{computer}에서 입력함} key {#{computer}에서 키를 누름} scroll {#{computer}에서 스크롤함} done {#{computer} 화면을 돌려줌} other {#{computer} 화면 사용함}}",
         "request_feature": "{brand} 팀에 보낼 요청 초안을 작성함"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "계획 작성 중",
         "install_template": "템플릿 설치 중",
         "remote_computers": "연결된 컴퓨터 확인 중",
-        "remote_exec": "#{computer}에서 {program, select, none {명령 실행 중} other {{program} 실행 중}}"
+        "remote_exec": "#{computer}에서 {program, select, none {명령 실행 중} other {{program} 실행 중}}",
+        "remote_screen": "{action, select, look {#{computer} 확인 중} type {#{computer}에서 입력 중} done {#{computer} 화면을 돌려주는 중} other {#{computer} 화면 사용 중}}"
     },
     "paidData": {
         "people": {

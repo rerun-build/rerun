@@ -99,6 +99,14 @@ describe('withHitlVersion', () => {
         expect(withHitlVersion('ask_user', input)).toEqual({ ...input, v: 2 })
     })
 
+    // A build that knows only the first computer card would show a request for a window as one for files.
+    it('raises a card for a window of the screen past what older clients draw', () => {
+        const screen = { computer: '#lea-mbp', reason: 'Thumbnails', screen: { app: 'Google Chrome', window: 'ChatGPT' } }
+        expect(withHitlVersion('request_computer_access', screen)).toEqual({ ...screen, v: 2 })
+        const commands = { computer: '#lea-mbp', reason: 'Encode', commands: ['ffmpeg -version'] }
+        expect(withHitlVersion('request_computer_access', commands)).toBe(commands)
+    })
+
     it('leaves string options, other tools and an already versioned input untouched', () => {
         const strings = { questions: [{ question: 'Which?', header: 'Pick', options: ['A', 'B'] }] }
         expect(withHitlVersion('ask_user', strings)).toBe(strings)

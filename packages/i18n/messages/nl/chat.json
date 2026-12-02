@@ -587,6 +587,12 @@
                 "denied": "Geweigerd"
             },
             "screen": "Scherm, muis en toetsenbord"
+        },
+        "screen": {
+            "using": "{coworker} gebruikt {window}",
+            "used": "{end, select, taken_back {{coworker} gebruikte {window}, jij nam het terug} stopped {{coworker} gebruikte {window}, gestopt vanuit de chat} done {{coworker} gebruikte {window} en gaf het daarna terug} other {{coworker} gebruikte {window}}}",
+            "stop": "Stoppen",
+            "denied": "Het scherm van <computer></computer> geweigerd"
         }
     },
     "agentChat": {
@@ -638,7 +644,10 @@
         "titleFiles": "{count, plural, one {Een bestand gebruiken op <computer></computer>} other {# bestanden gebruiken op <computer></computer>}}",
         "alwaysAllowFolder": "Deze map altijd toestaan",
         "folderNote": "“Altijd” staat elk bestand in {folder} toe",
-        "inFolder": "In {folder}"
+        "inFolder": "In {folder}",
+        "titleWindow": "{coworker, select, none {{app} gebruiken op <computer></computer>} other {{coworker} wil {app} gebruiken op <computer></computer>}}",
+        "onlyThisWindow": "Alleen dit venster",
+        "screenNote": "Het gebruikt je muis en toetsenbord tot het klaar is. Beweeg de muis om ze terug te nemen."
     },
     "computerJob": {
         "state": {
@@ -676,5 +685,47 @@
         "sent": "Naar het {brand}-team gestuurd: <muted>{title}</muted>",
         "reviewIt": "Bekijken",
         "sendFailed": "Het verzoek kon niet worden verstuurd. Probeer het opnieuw."
+    },
+    "screenStep": {
+        "label": {
+            "look": "{app} bekeken op #{computer}",
+            "click": "Geklikt in {app}",
+            "clickOn": "Op “{target}” geklikt in {app}",
+            "doubleClick": "Dubbelgeklikt in {app}",
+            "rightClick": "Rechtsgeklikt in {app}",
+            "move": "Gewezen in {app}",
+            "drag": "Gesleept in {app}",
+            "type": "Getypt in {app}",
+            "typing": "Typt in {app}",
+            "key": "{keys} ingedrukt in {app}",
+            "scroll": "Gescrold {direction, select, up {omhoog} left {naar links} right {naar rechts} other {omlaag}} in {app}",
+            "gaveBack": "Het scherm teruggegeven",
+            "takenBack": "Het scherm is teruggenomen",
+            "stopped": "Schermbesturing gestopt",
+            "ended": "Schermbesturing beëindigd",
+            "needsYes": "Het scherm van #{computer} gevraagd",
+            "outsideWindow": "Klik buiten {app} geweigerd",
+            "locked": "#{computer} is vergrendeld",
+            "asleep": "#{computer} slaapt",
+            "paused": "#{computer} is gepauzeerd",
+            "offline": "#{computer} is offline",
+            "screenRecordingOff": "Schermopname staat uit op #{computer}",
+            "accessibilityOff": "Toegankelijkheid staat uit op #{computer}",
+            "notShared": "#{computer} deelt zijn scherm niet",
+            "refused": "Geweigerd op #{computer}",
+            "notDone": "Stap niet uitgevoerd in {app}"
+        },
+        "why": {
+            "outsideWindow": "Alleen het gekozen venster: {title}",
+            "locked": "Ontgrendel hem en vraag het opnieuw",
+            "asleep": "Maak hem wakker en vraag het opnieuw",
+            "paused": "Iemand heeft hem gepauzeerd vanaf de computer",
+            "offline": "De {brand}-app draait er niet op",
+            "screenRecordingOff": "Zet het aan in je account, tabblad Desktop-app",
+            "notShared": "Zet Schermbesturing aan in de {brand}-desktopapp",
+            "refused": "De coworker stopte daar"
+        },
+        "captureGone": "De opname wordt niet meer bewaard",
+        "captureAlt": "Het venster dat de coworker zag"
     }
 }

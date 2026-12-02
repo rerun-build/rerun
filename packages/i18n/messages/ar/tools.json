@@ -173,6 +173,7 @@
         "remote_file_read": "قرأ ملفًا على #{computer}",
         "remote_file_write": "كتب ملفًا على #{computer}",
         "remote_transfer": "نسخ ملفًا مع #{computer}",
+        "remote_screen": "{action, select, look {نظر إلى #{computer}} click {نقر على #{computer}} double_click {نقر على #{computer}} right_click {نقر على #{computer}} type {كتب على #{computer}} key {ضغط على مفاتيح في #{computer}} scroll {مرّر على #{computer}} done {أعاد شاشة #{computer}} other {استخدم شاشة #{computer}}}",
         "request_feature": "صاغ طلبًا لفريق {brand}"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "يكتب الخطة",
         "install_template": "يثبّت قالبًا",
         "remote_computers": "يطّلع على الأجهزة المرتبطة",
-        "remote_exec": "{program, select, none {ينفّذ أمرًا} other {يشغّل {program}}} على #{computer}"
+        "remote_exec": "{program, select, none {ينفّذ أمرًا} other {يشغّل {program}}} على #{computer}",
+        "remote_screen": "{action, select, look {ينظر إلى #{computer}} type {يكتب على #{computer}} done {يعيد شاشة #{computer}} other {يستخدم شاشة #{computer}}}"
     },
     "paidData": {
         "people": {

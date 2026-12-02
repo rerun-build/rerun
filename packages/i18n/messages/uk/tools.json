@@ -173,6 +173,7 @@
         "remote_file_read": "Прочитано файл на #{computer}",
         "remote_file_write": "Записано файл на #{computer}",
         "remote_transfer": "Скопійовано файл через #{computer}",
+        "remote_screen": "{action, select, look {Переглянуто #{computer}} click {Клацнуто на #{computer}} double_click {Клацнуто на #{computer}} right_click {Клацнуто на #{computer}} type {Введено текст на #{computer}} key {Натиснуто клавіші на #{computer}} scroll {Прокручено на #{computer}} done {Повернуто екран #{computer}} other {Використано екран #{computer}}}",
         "request_feature": "Складено запит для команди {brand}"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "Складає план",
         "install_template": "Встановлює шаблон",
         "remote_computers": "Переглядає привʼязані компʼютери",
-        "remote_exec": "{program, select, none {Виконує команду} other {Запускає {program}}} на #{computer}"
+        "remote_exec": "{program, select, none {Виконує команду} other {Запускає {program}}} на #{computer}",
+        "remote_screen": "{action, select, look {Переглядає #{computer}} type {Вводить текст на #{computer}} done {Повертає екран #{computer}} other {Використовує екран #{computer}}}"
     },
     "paidData": {
         "people": {

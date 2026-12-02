@@ -1,4 +1,4 @@
-import { pendingApprovals, pendingComputerAccess, pendingQuestions } from '@rerun/contracts'
+import { pendingApprovals, pendingComputerAccess, pendingQuestions, screenWindowLabel } from '@rerun/contracts'
 
 import { liveActivityLabel, type LiveActivityCopy } from '@/lib/agent-chat-loader'
 
@@ -67,6 +67,7 @@ export function foremanNudge(pending: PendingWidget, label: string): ForemanNudg
     // What it would run or open on the computer is the thing to judge, the reason comes under it.
     if (pending.toolName === 'request_computer_access') {
         const request = pendingComputerAccess(input)
+        if (request.window) return { id: pending.toolCallId, kind: 'approval', title: screenWindowLabel({ app: request.window.app, title: request.window.title ?? '' }), detail: request.reason || null, more: 0 }
         const items = [...request.commands, ...request.paths]
         return { id: pending.toolCallId, kind: 'approval', title: items[0] ?? request.reason, detail: items.length ? request.reason || null : null, more: Math.max(items.length - 1, 0) }
     }

@@ -1,13 +1,14 @@
 'use client'
 
 import { readSpendQuote, type ComputerAccessRequest } from '@rerun/contracts'
-import { Badge, PANEL_CARD, type BadgeTone } from '@rerun/ui/primitives'
+import { Badge, GlassCheck, PANEL_CARD, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { Children, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 
 import { getServiceAlternativesAction } from '@/app/api/_actions/services.actions'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import { MessageAttachments } from '@/components/chat/MessageAttachments'
+import { Button } from '@/components/ui/button'
 import { FeatureRequestSentRow, FeatureRequestSkippedRow } from '@/components/chat/feature-request/FeatureRequestReceipt'
 import { SpendReceipt } from '@/components/chat/spend/SpendReceipt'
 import { Icon } from '@/components/ui/icon'
@@ -15,9 +16,9 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useConnectorServices } from '@/hooks/useConnectorServices'
 import { pendingApprovals, pendingComputerAccess, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, type HitlReply, type QuestionAnswer, type ServiceSetupEntry, type ServiceSetupOutcome } from '@/lib/chat-hitl'
 import { humanizeToolSegment } from '@/lib/chat/connector-tools'
-import { hitlCallInput, type HitlCallPart } from '@/lib/chat/hitl-receipts'
+import { hitlCallInput, type HitlCallPart, type ScreenSessionState } from '@/lib/chat/hitl-receipts'
 import type { RawUrlFor } from '@/lib/files/raw-url'
-import { CheckIcon, FileIcon, KeyIcon, LinkIcon, MessageCircleQuestionIcon, MonitorIcon, MousePointer2Icon, PlugIcon, ShieldCheckIcon, TerminalIcon, XIcon } from '@/lib/icons'
+import { CheckIcon, FileIcon, KeyIcon, LinkIcon, MessageCircleQuestionIcon, MonitorIcon, MousePointer2Icon, PlugIcon, ShieldCheckIcon, SquareIcon, TerminalIcon, XIcon } from '@/lib/icons'
 import { ComputerHandle } from '@/components/computers/ComputerBits'
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
@@ -31,6 +32,10 @@ type HitlReceiptProps = {
     call?: HitlCallPart
     spentMicros?: number
     spendRunning?: boolean
+    // A yes to a window of a linked computer: where its session stands, and the Stop it keeps while it runs.
+    screenSession?: ScreenSessionState
+    onStopScreen?: () => Promise<boolean>
+    coworkerName?: string
     agentId?: string
     rawUrlFor?: RawUrlFor
     readFile?: ReadChatFile
@@ -39,7 +44,7 @@ type HitlReceiptProps = {
 }
 
 // What the user decided in a setup block, drawn in place of the reply written for the agent.
-export function HitlReceipt({ reply, call, spentMicros = 0, spendRunning = false, agentId, rawUrlFor, readFile, onSendMessage }: HitlReceiptProps) {
+export function HitlReceipt({ reply, call, spentMicros = 0, spendRunning = false, screenSession, onStopScreen, coworkerName, agentId, rawUrlFor, readFile, onSendMessage }: HitlReceiptProps) {
     const input = hitlCallInput(call)
     switch (reply.kind) {
         case 'service':
@@ -57,6 +62,7 @@ export function HitlReceipt({ reply, call, spentMicros = 0, spendRunning = false
         case 'spend':
             return <SpendReceipt decision={reply} totalMicros={readSpendQuote(call?.output)?.totalMicros ?? null} progress={{ spentMicros, running: spendRunning }} />
         case 'computer':
+            if (screenSession) return <ScreenSessionReceipt reply={reply} session={screenSession} coworker={coworkerName ?? ''} onStop={onStopScreen} />
             return <ComputerAccessReceipt reply={reply} request={call ? pendingComputerAccess(input) : null} />
         case 'feature':
             return <FeatureRequestSentRow request={reply.request} />
@@ -106,6 +112,41 @@ function ComputerAccessReceipt({ reply, request }: { reply: Extract<HitlReply, {
                 </code>
             ))}
         </ReceiptCard>
+    )
+}
+
+// A yes or a no to a window of a linked computer, as one line of the thread: who drives which window
+// while the run goes, with Stop, then how it ended.
+function ScreenSessionReceipt({ reply, session, coworker, onStop }: { reply: Extract<HitlReply, { kind: 'computer' }>; session: ScreenSessionState; coworker: string; onStop?: () => Promise<boolean> }) {
+    const t = useTranslations('chat.receipt.screen')
+    const [stopped, setStopped] = useState(false)
+    if (reply.decision !== 'approved') {
+        return (
+            <div className="flex items-center gap-2 px-1.5 text-xs text-muted-foreground">
+                <MonitorIcon className="size-3.5 shrink-0" />
+                <span className="min-w-0">{t.rich('denied', { computer: () => <ComputerHandle handle={reply.computer} /> })}</span>
+            </div>
+        )
+    }
+    const running = session.running && !stopped
+    const ended = stopped ? 'stopped' : session.ended
+    const stop = () => {
+        setStopped(true)
+        void onStop?.().then(done => {
+            if (!done) setStopped(false)
+        })
+    }
+    return (
+        <div className="flex flex-wrap items-center gap-2 px-1.5 text-xs text-muted-foreground">
+            <GlassCheck />
+            <span className="min-w-0 flex-1">{running ? t('using', { coworker, window: session.window }) : t('used', { coworker, window: session.window, end: ended ?? 'done' })}</span>
+            {running && onStop && (
+                <Button size="xs" variant="outline" onClick={stop}>
+                    <SquareIcon className="size-3" />
+                    {t('stop')}
+                </Button>
+            )}
+        </div>
     )
 }
 

@@ -173,6 +173,7 @@
         "remote_file_read": "Las een bestand op #{computer}",
         "remote_file_write": "Schreef een bestand op #{computer}",
         "remote_transfer": "Kopieerde een bestand met #{computer}",
+        "remote_screen": "{action, select, look {Keek naar #{computer}} click {Klikte op #{computer}} double_click {Klikte op #{computer}} right_click {Klikte op #{computer}} type {Typte op #{computer}} key {Drukte toetsen in op #{computer}} scroll {Scrolde op #{computer}} done {Gaf het scherm van #{computer} terug} other {Gebruikte het scherm van #{computer}}}",
         "request_feature": "Schreef een verzoek voor het {brand}-team"
     },
     "activities": {
@@ -238,7 +239,8 @@
         "propose_plan": "Schrijft het plan",
         "install_template": "Installeert een template",
         "remote_computers": "Bekijkt de gekoppelde computers",
-        "remote_exec": "{program, select, none {Voert een opdracht uit} other {Voert {program} uit}} op #{computer}"
+        "remote_exec": "{program, select, none {Voert een opdracht uit} other {Voert {program} uit}} op #{computer}",
+        "remote_screen": "{action, select, look {Kijkt naar #{computer}} type {Typt op #{computer}} done {Geeft het scherm van #{computer} terug} other {Gebruikt het scherm van #{computer}}}"
     },
     "paidData": {
         "people": {
