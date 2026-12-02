@@ -3,7 +3,7 @@ import { join, normalize, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { LOCAL_ORIGIN, LOCAL_SCHEME } from './url-policy'
 
-export type LocalPage = 'offline' | 'find' | 'server'
+export type LocalPage = 'offline' | 'find' | 'server' | 'screen-overlay'
 
 // The shell's own pages (offline, find bar, server picker) are served from `rerun-shell://app/`,
 // never from `file://`: a standard, secure origin of their own, with a strict CSP.

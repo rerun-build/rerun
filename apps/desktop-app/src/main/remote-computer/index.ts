@@ -1,7 +1,7 @@
 import { app, BrowserWindow, dialog, net, powerSaveBlocker, type MenuItemConstructorOptions } from 'electron'
 import { arch, homedir, hostname } from 'node:os'
 import { join } from 'node:path'
-import { REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type RemoteCapability } from '@rerun/contracts'
+import { REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
 import { IPC, IPC_EVENTS } from '../../shared/ipc-channels'
 import type { WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../../shared/remote-worker'
 import { shellPlatform } from '../identity'
@@ -11,12 +11,16 @@ import { t } from '../messages'
 import { readSettings, updateSettings } from '../settings'
 import { keychainAvailable, readLinks, removeLink, saveLink, tokenOf, workerLinks } from './links'
 import { WorkerHost } from './worker-host'
+import { ScreenFailure } from './screen/controller'
+import { askScreenPermissions, openScreenPermission, screenController, screenPermissions, screenSupported } from './screen'
 
 // This computer as a pair of hands for the coworkers of the workspaces it is linked to. The main
 // process keeps the tokens and the person's settings, the worker (`src/worker/`) the sockets and the
 // commands. Linked, the app stays alive with its windows closed, on every system.
 
 const LOCAL_CAPABILITIES: RemoteCapability[] = ['shell', 'files', 'jobs']
+
+const screenEnabled = (): boolean => screenSupported() && readSettings().remoteComputer?.screen === true
 
 let linkStates = new Map<string, WorkerLinkState>()
 let runningJobs = 0
@@ -25,7 +29,7 @@ const listeners = new Set<() => void>()
 
 function localSettings(): WorkerLocalSettings {
     const saved = readSettings().remoteComputer
-    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities: LOCAL_CAPABILITIES }
+    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities: screenEnabled() ? [...LOCAL_CAPABILITIES, 'screen'] : LOCAL_CAPABILITIES }
 }
 
 const host = new WorkerHost(
@@ -35,8 +39,28 @@ const host = new WorkerHost(
     () => join(app.getPath('userData'), 'computer', 'worker.log'),
 )
 
+const screen = () =>
+    screenController({
+        onEnded: (computerId, session, reason) => host.post({ type: 'screen.ended', computerId, session, reason }),
+        onChange: () => changed(),
+    })
+
+function answerScreen(id: string, computerId: string, method: string, params: Record<string, unknown>): void {
+    void screen()
+        .handle(computerId, method, params)
+        .then(result => host.post({ type: 'screen.answer', id, result }))
+        .catch((err: unknown) => {
+            const code: RemoteErrorCode = err instanceof ScreenFailure ? err.code : 'internal'
+            host.post({ type: 'screen.answer', id, error: { code, message: err instanceof Error ? err.message : String(err) } })
+        })
+}
+
 function receive(message: WorkerToMain): void {
-    if (message.type === 'state') linkStates = new Map(message.links.map(state => [state.computerId, state]))
+    if (message.type === 'screen.call') return answerScreen(message.id, message.computerId, message.method, message.params)
+    if (message.type === 'state') {
+        linkStates = new Map(message.links.map(state => [state.computerId, state]))
+        if (screenSupported()) for (const state of message.links) if (state.status !== 'online') screen().linkGone(state.computerId)
+    }
     if (message.type === 'revoked') forget(message.computerId)
     if (message.type === 'busy') setRunningJobs(message.runningJobs)
     changed()
@@ -85,6 +109,7 @@ export function remoteComputerState(): DesktopRemoteComputerState {
         secureStorage: links.length === 0 || (links.every(link => link.encrypted) && keychainAvailable()),
         runningJobs,
         machine: { hostname: hostname(), os: shellPlatform(), arch: arch(), suggestedName: suggestedName() },
+        screen: screenSupported() ? { enabled: screenEnabled(), permissions: screenPermissions(), session: screen().current } : null,
     }
 }
 
@@ -158,7 +183,7 @@ async function unlink(computerId: string): Promise<DesktopRemoteComputerState> {
     return remoteComputerState()
 }
 
-function setLocal(patch: { paused?: boolean; workDir?: string }): DesktopRemoteComputerState {
+function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean }): DesktopRemoteComputerState {
     const current = readSettings().remoteComputer ?? {}
     updateSettings({ remoteComputer: { ...current, ...patch } })
     host.post({ type: 'settings', settings: localSettings() })
@@ -167,8 +192,19 @@ function setLocal(patch: { paused?: boolean; workDir?: string }): DesktopRemoteC
 }
 
 export function setComputerPaused(paused: boolean): DesktopRemoteComputerState {
+    if (paused && screenSupported()) screen().end('paused')
     return setLocal({ paused })
 }
+
+// Switched on here only, on the computer itself. The first time, macOS asks for both permissions.
+function setScreen(enabled: boolean): DesktopRemoteComputerState {
+    if (!screenSupported()) return remoteComputerState()
+    if (enabled) askScreenPermissions()
+    else screen().end('stopped')
+    return setLocal({ screen: enabled })
+}
+
+const SCREEN_PERMISSIONS: DesktopScreenPermission[] = ['screenRecording', 'accessibility']
 
 async function chooseWorkDir(window: BrowserWindow | null): Promise<DesktopRemoteComputerState> {
     const options = { title: t('computer.chooseFolder'), defaultPath: localSettings().workDir, properties: ['openDirectory', 'createDirectory'] as ('openDirectory' | 'createDirectory')[] }
@@ -183,6 +219,9 @@ export function registerRemoteComputerHandlers(): void {
     handle(IPC.remoteComputerUnlink, ['app'], (_event, computerId: string) => unlink(String(computerId)))
     handle(IPC.remoteComputerSetPaused, ['app'], (_event, paused: boolean) => setComputerPaused(paused === true))
     handle(IPC.remoteComputerChooseWorkDir, ['app'], event => chooseWorkDir(BrowserWindow.fromWebContents(event.sender)))
+    handle(IPC.remoteComputerSetScreen, ['app'], (_event, enabled: boolean) => setScreen(enabled === true))
+    handle(IPC.remoteComputerOpenScreenPermission, ['app'], (_event, permission: DesktopScreenPermission) => (SCREEN_PERMISSIONS.includes(permission) ? openScreenPermission(permission) : undefined))
+    handle(IPC.localScreenStop, ['local'], () => screen().end('stopped'))
 }
 
 export function startRemoteComputer(): void {
@@ -218,9 +257,11 @@ export function remoteComputerTrayItems(): MenuItemConstructorOptions[] {
     const state = remoteComputerState()
     const online = state.links.some(link => link.status === 'online')
     const status = state.paused ? t('computer.trayPaused') : state.runningJobs > 0 ? t('computer.trayJobs', { count: state.runningJobs }) : online ? t('computer.trayOnline') : t('computer.trayOffline')
+    const driving = state.screen?.session
     return [
         { label: status, enabled: false },
+        ...(driving ? [{ label: t('computer.stopScreen'), accelerator: 'Control+Alt+Escape', click: () => screen().end('stopped') }] : []),
         { label: state.paused ? t('computer.resume') : t('computer.pause'), click: () => setComputerPaused(!state.paused) },
-        { type: 'separator' },
+        { type: 'separator' as const },
     ]
 }

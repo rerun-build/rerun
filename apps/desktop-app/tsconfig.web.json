@@ -14,7 +14,8 @@
         "forceConsistentCasingInFileNames": true,
         "types": ["vite/client"],
         "paths": {
-            "@rerun/cloud/ui-icons": ["../ui/cloud-oss/ui-icons.ts"]
+            "@rerun/cloud/ui-icons": ["../ui/cloud-oss/ui-icons.ts"],
+            "@rerun/cloud/sticker-icons": ["../ui/cloud-oss/sticker-icons.ts"]
         }
     },
     "include": ["src/env.d.ts", "src/renderer/**/*", "src/shared/**/*"]

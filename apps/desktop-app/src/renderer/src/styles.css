@@ -16,6 +16,12 @@ body,
     height: 100%;
 }
 
+/* The overlays of screen control draw over the person's screen: nothing of their own behind. */
+html.shell-transparent,
+html.shell-transparent body {
+    background: transparent;
+}
+
 body {
     margin: 0;
     font-family: var(--font-sans);

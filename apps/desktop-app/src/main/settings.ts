@@ -22,7 +22,8 @@ export type ShellSettings = {
     // The balloon that says so was shown once.
     explainedTray?: boolean
     // This computer, as the coworkers of the linked workspaces use it.
-    remoteComputer?: { paused?: boolean; workDir?: string }
+    // `screen`: coworkers may ask for a window of this screen (macOS), switched on here only.
+    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
 }

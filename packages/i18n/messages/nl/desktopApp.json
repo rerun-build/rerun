@@ -118,12 +118,20 @@
         "trayOffline": "Deze computer: offline",
         "trayPaused": "Deze computer: gepauzeerd",
         "trayJobs": "{count, plural, one {Deze computer: # taak bezig} other {Deze computer: # taken bezig}}",
+        "stopScreen": "Schermbesturing stoppen",
         "pause": "Pauzeer coworkers op deze computer",
         "resume": "Hervat coworkers op deze computer",
         "quitWithJobs": "{count, plural, one {Er draait een coworker-taak op deze computer} other {Er draaien # coworker-taken op deze computer}}",
         "quitWithJobsDetail": "Als je Rerun stopt, stopt de taak ook. Sluit liever het venster om hem door te laten lopen.",
         "quitAnyway": "Toch stoppen",
         "keepRunning": "Laten draaien"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> gebruikt {app}",
+        "stop": "Stoppen",
+        "takenBack": "Je nam het terug · {coworker} is gestopt",
+        "done": "{coworker} is klaar · het scherm is van jou",
+        "hint": "Beweeg de muis of druk op <keys></keys> om het terug te nemen"
     },
     "dock": {
         "collapse": "Inklappen",

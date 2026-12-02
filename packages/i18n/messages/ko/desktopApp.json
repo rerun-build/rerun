@@ -118,12 +118,20 @@
         "trayOffline": "이 컴퓨터: 오프라인",
         "trayPaused": "이 컴퓨터: 일시 중지됨",
         "trayJobs": "{count, plural, other {이 컴퓨터: 작업 #개 실행 중}}",
+        "stopScreen": "화면 제어 중지",
         "pause": "이 컴퓨터에서 동료 일시 중지",
         "resume": "이 컴퓨터에서 동료 재개",
         "quitWithJobs": "{count, plural, other {이 컴퓨터에서 동료 작업 #개가 실행 중이에요}}",
         "quitWithJobsDetail": "Rerun을 종료하면 작업이 멈춰요. 계속 실행하려면 대신 창을 닫으세요.",
         "quitAnyway": "그래도 종료",
         "keepRunning": "계속 실행"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> 동료가 {app} 사용 중",
+        "stop": "중지",
+        "takenBack": "직접 되찾음 · {coworker} 동료 중지됨",
+        "done": "{coworker} 동료 작업 끝 · 화면은 이제 내 것",
+        "hint": "마우스를 움직이거나 <keys></keys>을(를) 눌러 되찾기"
     },
     "dock": {
         "collapse": "접기",

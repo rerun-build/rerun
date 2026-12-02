@@ -118,12 +118,20 @@
         "trayOffline": "Bu bilgisayar: çevrimdışı",
         "trayPaused": "Bu bilgisayar: duraklatıldı",
         "trayJobs": "{count, plural, one {Bu bilgisayar: # iş çalışıyor} other {Bu bilgisayar: # iş çalışıyor}}",
+        "stopScreen": "Ekran Kontrolünü Durdur",
         "pause": "Bu Bilgisayarda Coworker'ları Duraklat",
         "resume": "Bu Bilgisayarda Coworker'ları Sürdür",
         "quitWithJobs": "{count, plural, one {Bu bilgisayarda bir coworker işi çalışıyor} other {Bu bilgisayarda # coworker işi çalışıyor}}",
         "quitWithJobsDetail": "Rerun'dan çıkmak işi durdurur. Çalışmaya devam etmesi için bunun yerine pencereyi kapatın.",
         "quitAnyway": "Yine de Çık",
         "keepRunning": "Çalışmaya Devam Et"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name>, {app} uygulamasını kullanıyor",
+        "stop": "Durdur",
+        "takenBack": "Geri aldınız · {coworker} durdu",
+        "done": "{coworker} bitirdi · ekran sizin",
+        "hint": "Geri almak için fareyi oynatın veya <keys></keys> tuşlarına basın"
     },
     "dock": {
         "collapse": "Daralt",

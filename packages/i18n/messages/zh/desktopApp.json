@@ -118,12 +118,20 @@
         "trayOffline": "这台电脑：离线",
         "trayPaused": "这台电脑：已暂停",
         "trayJobs": "{count, plural, other {这台电脑：# 个任务正在运行}}",
+        "stopScreen": "停止屏幕控制",
         "pause": "暂停同事使用这台电脑",
         "resume": "恢复同事使用这台电脑",
         "quitWithJobs": "{count, plural, other {这台电脑上有 # 个同事任务正在运行}}",
         "quitWithJobsDetail": "退出 Rerun 会停止它。若要继续运行，请改为关闭窗口。",
         "quitAnyway": "仍然退出",
         "keepRunning": "继续运行"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> 正在使用 {app}",
+        "stop": "停止",
+        "takenBack": "您已收回 · {coworker} 已停止",
+        "done": "{coworker} 已完成 · 屏幕归您",
+        "hint": "移动鼠标或按 <keys></keys> 即可收回"
     },
     "dock": {
         "collapse": "收起",

@@ -118,12 +118,20 @@
         "trayOffline": "Cet ordinateur : hors ligne",
         "trayPaused": "Cet ordinateur : en pause",
         "trayJobs": "{count, plural, one {Cet ordinateur : # tâche en cours} other {Cet ordinateur : # tâches en cours}}",
+        "stopScreen": "Arrêter le contrôle de l'écran",
         "pause": "Mettre les coworkers en pause sur cet ordinateur",
         "resume": "Reprendre les coworkers sur cet ordinateur",
         "quitWithJobs": "{count, plural, one {Une tâche d'un coworker tourne sur cet ordinateur} other {# tâches de coworkers tournent sur cet ordinateur}}",
         "quitWithJobsDetail": "Quitter Rerun l'arrête. Fermez plutôt la fenêtre pour le laisser tourner.",
         "quitAnyway": "Quitter quand même",
         "keepRunning": "Laisser tourner"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> utilise {app}",
+        "stop": "Arrêter",
+        "takenBack": "Vous avez repris la main · {coworker} s'est arrêté",
+        "done": "{coworker} a terminé · l'écran est à vous",
+        "hint": "Bougez la souris ou appuyez sur <keys></keys> pour reprendre la main"
     },
     "dock": {
         "collapse": "Replier",

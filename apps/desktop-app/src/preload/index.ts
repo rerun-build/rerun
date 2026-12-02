@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { QUICK_ASK_SHORTCUT } from '@rerun/contracts'
 import type { CoworkerDockView, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
-import { IPC, IPC_EVENTS, type FindRequest, type FindResult, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
+import { IPC, IPC_EVENTS, type FindRequest, type FindResult, type ScreenOverlayMessage, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
 
 // Runs before any script of the page, in an isolated world, in the main frame only. It asks the
 // main process who the page is: the configured server gets `window.rerunShell`, the shell's own
@@ -140,6 +140,8 @@ if (bootstrap?.audience === 'app') {
             unlink: (computerId) => ipcRenderer.invoke(IPC.remoteComputerUnlink, String(computerId)) as Promise<DesktopRemoteComputerState>,
             setPaused: (paused) => ipcRenderer.invoke(IPC.remoteComputerSetPaused, paused === true) as Promise<DesktopRemoteComputerState>,
             chooseWorkDir: () => ipcRenderer.invoke(IPC.remoteComputerChooseWorkDir) as Promise<DesktopRemoteComputerState>,
+            setScreen: (enabled) => ipcRenderer.invoke(IPC.remoteComputerSetScreen, enabled === true) as Promise<DesktopRemoteComputerState>,
+            openScreenPermission: (permission) => ipcRenderer.invoke(IPC.remoteComputerOpenScreenPermission, permission === 'accessibility' ? 'accessibility' : 'screenRecording') as Promise<void>,
         },
     }
     contextBridge.exposeInMainWorld('rerunShell', api)
@@ -161,5 +163,7 @@ if (bootstrap?.audience === 'local') {
         closeFind: () => void ipcRenderer.invoke(IPC.localFindClose),
         onFindResult: (callback: (result: FindResult) => void) => subscribe(IPC_EVENTS.findResult, callback),
         onFindFocus: (callback: () => void) => subscribe(IPC_EVENTS.findFocus, callback),
+        onScreenOverlay: (callback: (view: ScreenOverlayMessage) => void) => subscribe(IPC_EVENTS.screenOverlay, callback),
+        stopScreen: () => void ipcRenderer.invoke(IPC.localScreenStop),
     })
 }

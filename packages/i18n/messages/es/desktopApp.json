@@ -118,12 +118,20 @@
         "trayOffline": "Esta computadora: sin conexión",
         "trayPaused": "Esta computadora: en pausa",
         "trayJobs": "{count, plural, one {Esta computadora: # trabajo en curso} other {Esta computadora: # trabajos en curso}}",
+        "stopScreen": "Detener el control de pantalla",
         "pause": "Pausar los coworkers en esta computadora",
         "resume": "Reanudar los coworkers en esta computadora",
         "quitWithJobs": "{count, plural, one {Un trabajo de un coworker se está ejecutando en esta computadora} other {# trabajos de coworkers se están ejecutando en esta computadora}}",
         "quitWithJobsDetail": "Salir de Rerun lo detiene. Cierra la ventana para que siga.",
         "quitAnyway": "Salir de todos modos",
         "keepRunning": "Seguir ejecutando"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> está usando {app}",
+        "stop": "Detener",
+        "takenBack": "Lo recuperaste tú · {coworker} se detuvo",
+        "done": "{coworker} terminó · la pantalla es tuya",
+        "hint": "Mueve el ratón o pulsa <keys></keys> para recuperarla"
     },
     "dock": {
         "collapse": "Contraer",

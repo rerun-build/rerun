@@ -118,12 +118,20 @@
         "trayOffline": "Acest computer: offline",
         "trayPaused": "Acest computer: în pauză",
         "trayJobs": "{count, plural, one {Acest computer: # proces în curs} few {Acest computer: # procese în curs} other {Acest computer: # de procese în curs}}",
+        "stopScreen": "Opriți controlul ecranului",
         "pause": "Puneți pe pauză coworkerii pe acest computer",
         "resume": "Reluați coworkerii pe acest computer",
         "quitWithJobs": "{count, plural, one {Un proces al unui coworker rulează pe acest computer} few {# procese ale coworkerilor rulează pe acest computer} other {# de procese ale coworkerilor rulează pe acest computer}}",
         "quitWithJobsDetail": "Ieșirea din Rerun îl oprește. Închideți mai bine fereastra ca să continue.",
         "quitAnyway": "Ieșiți oricum",
         "keepRunning": "Lăsați să ruleze"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> folosește {app}",
+        "stop": "Opriți",
+        "takenBack": "Ați preluat înapoi controlul · {coworker} s-a oprit",
+        "done": "{coworker} a terminat · ecranul este al dumneavoastră",
+        "hint": "Mișcați mouse-ul sau apăsați <keys></keys> ca să preluați înapoi"
     },
     "dock": {
         "collapse": "Restrângeți",

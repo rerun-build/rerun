@@ -1,7 +1,7 @@
 import { mkdir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame } from '@rerun/contracts'
+import { REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
 import type { ActivityEntry, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
@@ -15,7 +15,7 @@ import { runCommand, shellFor, type ShellSpec } from './shell'
 
 // What this build of the worker can do. A capability the person switched off in the app is left out
 // of what the computer offers, and refused if the engine asks anyway.
-export const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs']
+export const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen']
 
 export type ComputerWorkerOptions = {
     dataDir: string
@@ -26,6 +26,8 @@ export type ComputerWorkerOptions = {
     env?: Promise<NodeJS.ProcessEnv>
     fetch?: typeof fetch
     pingIntervalMs?: number
+    // The main process, which drives the screen: it answers a `screen.*` request or throws a RemoteFailure.
+    callScreen?: (computerId: string, method: RemoteMethod, params: Record<string, unknown>) => Promise<unknown>
 }
 
 const summarize = (command: string) => (command.length > 300 ? `${command.slice(0, 300)}…` : command)
@@ -205,6 +207,7 @@ export class ComputerWorker {
         if (method === 'exec.run') return this.exec(params as { execId: string; command: string; cwd?: string; timeoutMs: number; author?: string }, link)
         if (method.startsWith('fs.')) return this.file(method, params, link)
         if (method.startsWith('job.')) return this.job(method, params, link)
+        if (method.startsWith('screen.')) return this.screen(method, params, link)
         throw new RemoteFailure('unsupported', `This computer does not run ${method} yet. Update Rerun on it.`)
     }
 
@@ -237,6 +240,27 @@ export class ComputerWorker {
             if (err instanceof RemoteFailure && (err.code === 'sensitive_path' || err.code === 'outside_workdir')) record(`${method} ${path}`, 'refused')
             throw err
         }
+    }
+
+    private async screen(method: RemoteMethod, params: Record<string, unknown>, link: WorkerLink): Promise<unknown> {
+        const call = this.options.callScreen
+        if (!call) throw new RemoteFailure('unsupported', 'This computer cannot share its screen.')
+        if (method !== 'screen.begin') return call(link.computerId, method, params)
+        const coworker = (params.coworker as { name?: string } | undefined)?.name ?? null
+        try {
+            const result = (await call(link.computerId, method, params)) as { window: { app: string; title: string } }
+            this.record({ computerId: link.computerId, author: coworker, kind: 'screen', summary: `Used ${result.window.app}${result.window.title ? ` · ${result.window.title}` : ''}`, outcome: 'ok' })
+            return result
+        } catch (err) {
+            this.record({ computerId: link.computerId, author: coworker, kind: 'screen', summary: 'Asked to use the screen', outcome: 'refused' })
+            throw err
+        }
+    }
+
+    // The session ended on this side (the person took the screen back, pressed Stop, locked the Mac):
+    // the engine of the link that began it hears why.
+    screenEnded(computerId: string, session: string, reason: RemoteScreenEndReason): void {
+        this.links.get(computerId)?.send({ type: 'event', event: 'screen.ended', session, reason })
     }
 
     private async job(method: RemoteMethod, params: Record<string, unknown>, link: WorkerLink): Promise<unknown> {

@@ -1,5 +1,5 @@
 import type { DesktopShellPlatform, DesktopUpdateState } from '@rerun/contracts'
-import type { FindRequest, FindResult, ServerConnectResult, ServerInfo } from '../../shared/ipc-channels'
+import type { FindRequest, FindResult, ScreenOverlayMessage, ServerConnectResult, ServerInfo } from '../../shared/ipc-channels'
 
 // What the preload hands the shell's own pages (see src/preload/index.ts).
 export type ShellLocalApi = {
@@ -17,6 +17,8 @@ export type ShellLocalApi = {
     closeFind(): void
     onFindResult(callback: (result: FindResult) => void): () => void
     onFindFocus(callback: () => void): () => void
+    onScreenOverlay(callback: (view: ScreenOverlayMessage) => void): () => void
+    stopScreen(): void
 }
 
 declare global {

@@ -79,8 +79,11 @@ const config: Configuration = {
         entitlementsInherit: 'resources/entitlements.mac.plist',
         notarize,
         ...(developerId ? {} : { identity: '-' }),
+        // The helper of screen control, out of the asar: it is a program the app starts, signed with it.
+        extraResources: [{ from: 'native/mac/build/rerun-screen-helper', to: 'rerun-screen-helper' }],
         extendInfo: {
             NSMicrophoneUsageDescription: 'Rerun uses the microphone for voice notes and push to talk.',
+            NSScreenCaptureUsageDescription: 'Rerun shows a coworker the one window you let it use, when you allow it.',
             // The window takes the system's appearance before the page loads.
             NSRequiresAquaSystemAppearance: false,
         },

@@ -38,6 +38,9 @@ export const IPC = {
     remoteComputerUnlink: 'rerun-shell:remote-computer:unlink',
     remoteComputerSetPaused: 'rerun-shell:remote-computer:set-paused',
     remoteComputerChooseWorkDir: 'rerun-shell:remote-computer:choose-work-dir',
+    remoteComputerSetScreen: 'rerun-shell:remote-computer:set-screen',
+    remoteComputerOpenScreenPermission: 'rerun-shell:remote-computer:open-screen-permission',
+    localScreenStop: 'rerun-shell:local:screen-stop',
     coworkerDockPublish: 'rerun-shell:coworker-dock:publish',
     coworkerDockGet: 'rerun-shell:coworker-dock:get',
     coworkerDockOpen: 'rerun-shell:coworker-dock:open',
@@ -67,6 +70,7 @@ export const IPC_EVENTS = {
     quickAskShortcut: 'rerun-shell:event:quick-ask-shortcut',
     quickAskHidden: 'rerun-shell:event:quick-ask-hidden',
     remoteComputerState: 'rerun-shell:event:remote-computer-state',
+    screenOverlay: 'rerun-shell:event:screen-overlay',
     coworkerDockView: 'rerun-shell:event:coworker-dock-view',
     coworkerDockOpen: 'rerun-shell:event:coworker-dock-open',
     coworkerDockCreate: 'rerun-shell:event:coworker-dock-create',
@@ -93,3 +97,19 @@ export type FindResult = { active: number; total: number }
 export type ServerInfo = { current: string | null; defaultServer: string | null; canCancel: boolean }
 
 export type ServerConnectResult = { ok: true } | { ok: false; reason: 'invalid' | 'unreachable' | 'notRerun' | 'tooOld'; version?: string }
+
+// What the overlay of screen control draws while a coworker drives a window of this Mac (main/remote-computer/screen).
+export type ScreenOverlayPhase = 'driving' | 'taken-back' | 'done'
+
+export type ScreenOverlayView = {
+    coworker: { id: string; name: string }
+    app: string
+    // The window on the screen, in points.
+    bounds: { x: number; y: number; width: number; height: number }
+    // Where the coworker last pointed, in points of the screen.
+    cursor: { x: number; y: number } | null
+    phase: ScreenOverlayPhase
+}
+
+// The view, with where the overlay window itself sits on the screen.
+export type ScreenOverlayMessage = ScreenOverlayView & { origin: { x: number; y: number } }
