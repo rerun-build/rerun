@@ -5,6 +5,7 @@
         "continueWithGoogle": "Google로 계속하기",
         "continueWithPhone": "전화번호로 계속하기",
         "continueWithEmail": "이메일로 계속하기",
+        "continueWithPasskey": "패스키로 계속",
         "or": "또는",
         "welcome": "Rerun에 오신 걸 환영해요",
         "ownServer": "내 서버 사용",
@@ -75,6 +76,10 @@
             "unavailable": "코드를 보내지 못했어요. 다시 시도하세요.",
             "rate_limited": "이 주소로 요청한 코드가 너무 많아요. 나중에 다시 시도하세요.",
             "wrong_code": "코드가 틀렸거나 만료됐어요."
+        },
+        "passkey": {
+            "refused": "이 패스키로는 여기서 로그인할 수 없어요. 다른 방법으로 로그인한 뒤 웹에서 패스키를 확인하세요.",
+            "too_many": "시도 횟수가 너무 많아요. 몇 분 후 다시 시도하세요."
         }
     },
     "consent": {

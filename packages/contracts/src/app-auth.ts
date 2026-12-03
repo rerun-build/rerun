@@ -55,6 +55,10 @@ export const passkeyAssertionSchema = z.object({
 })
 export const passkeySignInRequestSchema = z.object({ assertion: passkeyAssertionSchema, refreshToken: z.string().min(1) })
 
+// A sign-in by a passkey alone, with no session yet: the passkey names the account and counts as both
+// steps, so the hub opens the session at aal2 and hands it over. Its options name no account.
+export const passkeyAloneSignInRequestSchema = z.object({ assertion: passkeyAssertionSchema })
+
 export const emailCodeRequestSchema = z.object({ email: z.string().trim().email().max(320) })
 
 // `mailed` when the hub sent the code still good for this address again, or holds it back because it

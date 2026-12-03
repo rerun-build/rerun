@@ -109,3 +109,25 @@ export async function verifyWithPasskey(): Promise<PasskeyOutcome> {
         return error instanceof ApiError && error.status === 429 ? 'too_many' : 'refused'
     }
 }
+
+export type PasskeyAloneOutcome = 'ok' | 'cancelled' | 'refused' | 'too_many' | 'failed'
+
+// The whole sign-in by a passkey, with no session yet: the sheet offers every passkey this phone
+// holds for the hub, the one chosen names the account, and the hub hands back its session at aal2.
+export async function signInWithPasskeyAlone(): Promise<PasskeyAloneOutcome> {
+    const Passkeys = nativePasskeys()
+    if (!Passkeys || !passkeyDomain()) return 'failed'
+    const { options } = await hub(mobileApi.passkeyAloneOptions, {}).catch(() => ({ options: null }))
+    if (!options) return 'failed'
+    const assertion = await Passkeys.get(options).catch(() => null)
+    if (!assertion) return 'cancelled'
+    try {
+        const { session } = await hub(mobileApi.signInWithPasskeyAlone, { body: { assertion } })
+        const { error } = await supabase.auth.setSession({ access_token: session.accessToken, refresh_token: session.refreshToken })
+        return error ? 'failed' : 'ok'
+    } catch (error) {
+        if (error instanceof ApiError && error.status === 429) return 'too_many'
+        if (error instanceof ApiError && error.status === 400) return 'refused'
+        return 'failed'
+    }
+}

@@ -5,6 +5,7 @@
         "continueWithGoogle": "Continuar com Google",
         "continueWithPhone": "Continuar com telefone",
         "continueWithEmail": "Continuar com e-mail",
+        "continueWithPasskey": "Continuar com chave de acesso",
         "or": "Ou",
         "welcome": "Boas-vindas ao Rerun",
         "ownServer": "Usar seu próprio servidor",
@@ -75,6 +76,10 @@
             "unavailable": "Não conseguimos enviar seu código. Tente de novo.",
             "rate_limited": "Códigos demais pedidos para este endereço. Tente mais tarde.",
             "wrong_code": "Este código está errado ou expirou."
+        },
+        "passkey": {
+            "refused": "Esta chave de acesso não pode fazer seu login aqui. Entre de outra forma e depois confira suas chaves de acesso na web.",
+            "too_many": "Muitas tentativas. Aguarde alguns minutos e tente de novo."
         }
     },
     "consent": {

@@ -5,6 +5,7 @@
         "continueWithGoogle": "使用 Google 繼續",
         "continueWithPhone": "使用手機號碼繼續",
         "continueWithEmail": "使用電子郵件繼續",
+        "continueWithPasskey": "使用密碼金鑰繼續",
         "or": "或",
         "welcome": "歡迎使用 Rerun",
         "ownServer": "使用您自己的伺服器",
@@ -75,6 +76,10 @@
             "unavailable": "無法傳送您的驗證碼，請再試一次。",
             "rate_limited": "此地址要求的驗證碼過多，請稍後再試。",
             "wrong_code": "驗證碼錯誤或已過期。"
+        },
+        "passkey": {
+            "refused": "此密碼金鑰無法在這裡登入。請改用其他方式登入，然後在網頁版檢查您的密碼金鑰。",
+            "too_many": "嘗試次數過多。請稍候幾分鐘再試。"
         }
     },
     "consent": {

@@ -5,6 +5,7 @@
         "continueWithGoogle": "通过 Google 继续",
         "continueWithPhone": "通过手机号继续",
         "continueWithEmail": "通过邮箱继续",
+        "continueWithPasskey": "使用通行密钥继续",
         "or": "或",
         "welcome": "欢迎使用 Rerun",
         "ownServer": "使用您自己的服务器",
@@ -75,6 +76,10 @@
             "unavailable": "无法发送您的验证码，请重试。",
             "rate_limited": "此地址申请的验证码过多，请稍后重试。",
             "wrong_code": "验证码错误或已过期。"
+        },
+        "passkey": {
+            "refused": "此通行密钥无法在这里登录。请使用其他方式登录，然后在网页端检查您的通行密钥。",
+            "too_many": "尝试次数过多。请等待几分钟后再试。"
         }
     },
     "consent": {

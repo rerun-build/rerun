@@ -9,7 +9,7 @@ import { PhoneField } from '@/components/auth/PhoneField'
 import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { StepTitle } from '@/components/auth/steps/StepTitle'
 import { TextLink } from '@/components/auth/TextLink'
-import { useChannelLabel, useOAuthSignIn, usePhoneCode } from '@/components/auth/useSignInActions'
+import { useChannelLabel, useOAuthSignIn, usePasskeySignIn, usePhoneCode } from '@/components/auth/useSignInActions'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
@@ -33,6 +33,7 @@ function PhoneFirst() {
     const { country, phone, setPhone, goTo } = useSignInFlow()
     const { channels, send, sending, error, clearError } = usePhoneCode()
     const oauth = useOAuthSignIn()
+    const passkey = usePasskeySignIn()
     const t = useTranslations('mobileAuth')
     const channelLabel = useChannelLabel()
     const [lead, ...others] = channels
@@ -74,8 +75,9 @@ function PhoneFirst() {
                 <Button label={t('start.continueWithApple')} variant="outline" size="lg" iconOnly stretch icon={<AppleLogo />} loading={oauth.signingIn === 'apple'} onPress={() => oauth.continueWith('apple')} />
                 <Button label={t('start.continueWithGoogle')} variant="outline" size="lg" iconOnly stretch icon={<ProviderLogo provider="google" size={17} />} loading={oauth.signingIn === 'google'} onPress={() => oauth.continueWith('google')} />
                 <Button label={t('start.continueWithEmail')} variant="outline" size="lg" iconOnly stretch symbol="mail" onPress={() => goTo({ name: 'email' })} />
+                {passkey.offered && <Button label={t('start.continueWithPasskey')} variant="outline" size="lg" iconOnly stretch symbol="lock" loading={passkey.signingIn} onPress={passkey.signIn} />}
             </View>
-            <OAuthError message={oauth.error} />
+            <OAuthError message={oauth.error ?? passkey.error} />
             <AppText variant="caption" tone="muted" style={{ textAlign: 'center' }}>
                 {t('phone.consent')}
             </AppText>
@@ -87,6 +89,7 @@ function Choices() {
     const theme = useTheme()
     const { goTo } = useSignInFlow()
     const oauth = useOAuthSignIn()
+    const passkey = usePasskeySignIn()
     const t = useTranslations('mobileAuth')
 
     return (
@@ -101,7 +104,8 @@ function Choices() {
             <Button label={t('start.continueWithGoogle')} variant="outline" size="lg" icon={<ProviderLogo provider="google" size={17} />} loading={oauth.signingIn === 'google'} onPress={() => oauth.continueWith('google')} />
             <Button label={t('start.continueWithPhone')} variant="outline" size="lg" symbol="phone" onPress={() => goTo({ name: 'phone' })} />
             <Button label={t('start.continueWithEmail')} variant="outline" size="lg" symbol="mail" onPress={() => goTo({ name: 'email' })} />
-            <OAuthError message={oauth.error} />
+            {passkey.offered && <Button label={t('start.continueWithPasskey')} variant="outline" size="lg" symbol="lock" loading={passkey.signingIn} onPress={passkey.signIn} />}
+            <OAuthError message={oauth.error ?? passkey.error} />
         </View>
     )
 }

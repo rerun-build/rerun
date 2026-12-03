@@ -1,3 +1,4 @@
+import { authenticationResponseOf } from '@/app/api/v1/auth/_lib/passkey-assertion'
 import { apiRoute } from '@/app/api/v1/_lib/api-route'
 import { hasTwoStep } from '@/lib/auth/two-step/gate'
 import { signInWithPasskey } from '@/lib/auth/two-step/passkeys'
@@ -22,14 +23,7 @@ export const POST = apiRoute(mobileApi.signInWithPasskey, { auth: 'public' }, as
     if (error || !data.user || data.user.is_anonymous) return refused(401, 'notAuthenticated')
     if (!hasTwoStep(data.user.app_metadata)) return refused(400, 'passkeyRefused')
 
-    const { assertion } = body
-    const response = {
-        ...assertion,
-        response: { ...assertion.response, userHandle: assertion.response.userHandle ?? undefined },
-        clientExtensionResults: {},
-        authenticatorAttachment: assertion.authenticatorAttachment ?? undefined,
-    }
-    const result = await signInWithPasskey(client, data.user.id, response)
+    const result = await signInWithPasskey(client, data.user.id, authenticationResponseOf(body.assertion))
     if (!result.ok) return result.reason === 'too_many' ? refused(429, 'backupCodeTooManyTries') : refused(400, 'passkeyRefused')
     return { session: { accessToken: result.accessToken, refreshToken: result.refreshToken } }
 })

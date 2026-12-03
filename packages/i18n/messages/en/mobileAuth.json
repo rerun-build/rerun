@@ -5,6 +5,7 @@
         "continueWithGoogle": "Continue with Google",
         "continueWithPhone": "Continue with phone",
         "continueWithEmail": "Continue with email",
+        "continueWithPasskey": "Continue with a passkey",
         "or": "Or",
         "welcome": "Welcome to Rerun",
         "ownServer": "Use your own server",
@@ -75,6 +76,10 @@
             "unavailable": "We could not send your code. Try again.",
             "rate_limited": "Too many codes asked for this address. Try again later.",
             "wrong_code": "This code is wrong or has expired."
+        },
+        "passkey": {
+            "refused": "This passkey cannot sign you in here. Sign in another way, then check your passkeys on the web.",
+            "too_many": "Too many tries. Wait a few minutes, then try again."
         }
     },
     "consent": {

@@ -5,6 +5,7 @@
         "continueWithGoogle": "Continuer avec Google",
         "continueWithPhone": "Continuer avec un téléphone",
         "continueWithEmail": "Continuer avec un e-mail",
+        "continueWithPasskey": "Continuer avec une clé d'accès",
         "or": "Ou",
         "welcome": "Bienvenue sur Rerun",
         "ownServer": "Utiliser votre propre serveur",
@@ -75,6 +76,10 @@
             "unavailable": "Impossible d'envoyer votre code. Réessayez.",
             "rate_limited": "Trop de codes demandés pour cette adresse. Réessayez plus tard.",
             "wrong_code": "Ce code est erroné ou a expiré."
+        },
+        "passkey": {
+            "refused": "Cette clé d'accès ne peut pas vous connecter ici. Connectez-vous autrement, puis vérifiez vos clés d'accès sur le web.",
+            "too_many": "Trop de tentatives. Patientez quelques minutes, puis réessayez."
         }
     },
     "consent": {

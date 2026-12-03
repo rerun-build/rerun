@@ -5,6 +5,7 @@
         "continueWithGoogle": "Doorgaan met Google",
         "continueWithPhone": "Doorgaan met telefoon",
         "continueWithEmail": "Doorgaan met e-mail",
+        "continueWithPasskey": "Doorgaan met passkey",
         "or": "Of",
         "welcome": "Welkom bij Rerun",
         "ownServer": "Je eigen server gebruiken",
@@ -75,6 +76,10 @@
             "unavailable": "We konden je code niet sturen. Probeer het opnieuw.",
             "rate_limited": "Te veel codes aangevraagd voor dit adres. Probeer het later opnieuw.",
             "wrong_code": "Deze code is onjuist of verlopen."
+        },
+        "passkey": {
+            "refused": "Met deze passkey kun je hier niet inloggen. Log op een andere manier in en check daarna je passkeys op het web.",
+            "too_many": "Te veel pogingen. Wacht een paar minuten en probeer het dan opnieuw."
         }
     },
     "consent": {

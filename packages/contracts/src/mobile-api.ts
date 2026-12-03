@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
-import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
+import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } from './board.js'
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
@@ -160,6 +160,8 @@ export const mobileApi = {
     spendBackupCode: hubEndpoint({ method: 'POST', path: '/api/v1/auth/two-step/backup-code', body: backupCodeRequestSchema, response: raisedSessionSchema, errors: { 400: hubErrorSchema, 401: hubErrorSchema, 429: hubErrorSchema } }),
     passkeyOptions: hubEndpoint({ method: 'POST', path: '/api/v1/auth/two-step/passkey/options', response: passkeyOptionsSchema, errors: { 401: hubErrorSchema } }),
     signInWithPasskey: hubEndpoint({ method: 'POST', path: '/api/v1/auth/two-step/passkey', body: passkeySignInRequestSchema, response: raisedSessionSchema, errors: { 400: hubErrorSchema, 401: hubErrorSchema, 429: hubErrorSchema } }),
+    passkeyAloneOptions: hubEndpoint({ method: 'POST', path: '/api/v1/auth/passkey/options', response: passkeyOptionsSchema }),
+    signInWithPasskeyAlone: hubEndpoint({ method: 'POST', path: '/api/v1/auth/passkey/session', body: passkeyAloneSignInRequestSchema, response: raisedSessionSchema, errors: { 400: hubErrorSchema, 429: hubErrorSchema } }),
 
     getMe: hubEndpoint({ method: 'GET', path: '/api/v1/me', response: meSchema, errors: { 403: hubErrorSchema, 404: hubErrorSchema } }),
     listWorkspaces: hubEndpoint({ method: 'GET', path: '/api/v1/workspaces', response: z.array(workspaceSummarySchema) }),

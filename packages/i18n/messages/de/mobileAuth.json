@@ -5,6 +5,7 @@
         "continueWithGoogle": "Weiter mit Google",
         "continueWithPhone": "Weiter mit Telefon",
         "continueWithEmail": "Weiter mit E-Mail",
+        "continueWithPasskey": "Weiter mit Passkey",
         "or": "Oder",
         "welcome": "Willkommen bei Rerun",
         "ownServer": "Eigenen Server nutzen",
@@ -75,6 +76,10 @@
             "unavailable": "Dein Code konnte nicht gesendet werden. Versuch es erneut.",
             "rate_limited": "Zu viele Codes für diese Adresse angefordert. Versuch es später erneut.",
             "wrong_code": "Dieser Code ist falsch oder abgelaufen."
+        },
+        "passkey": {
+            "refused": "Mit diesem Passkey kannst du dich hier nicht anmelden. Melde dich anders an und prüf dann deine Passkeys im Web.",
+            "too_many": "Zu viele Versuche. Warte ein paar Minuten und versuch es dann erneut."
         }
     },
     "consent": {

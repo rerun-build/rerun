@@ -5,6 +5,7 @@
         "continueWithGoogle": "Continuați cu Google",
         "continueWithPhone": "Continuați cu telefonul",
         "continueWithEmail": "Continuați cu e-mailul",
+        "continueWithPasskey": "Continuați cu o cheie de acces",
         "or": "Sau",
         "welcome": "Bun venit în Rerun",
         "ownServer": "Folosiți propriul server",
@@ -75,6 +76,10 @@
             "unavailable": "Nu am putut trimite codul. Încercați din nou.",
             "rate_limited": "Prea multe coduri cerute pentru această adresă. Încercați mai târziu.",
             "wrong_code": "Acest cod este greșit sau a expirat."
+        },
+        "passkey": {
+            "refused": "Această cheie de acces nu vă poate conecta aici. Conectați-vă altfel, apoi verificați cheile de acces pe web.",
+            "too_many": "Prea multe încercări. Așteptați câteva minute, apoi încercați din nou."
         }
     },
     "consent": {

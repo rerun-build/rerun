@@ -4,6 +4,7 @@ import { useTranslations } from 'use-intl'
 
 import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { signInWithApple } from '@/auth/apple'
+import { passkeyDomain, signInWithPasskeyAlone } from '@/auth/second-step'
 import { signInWithGoogle } from '@/auth/google'
 import { sendEmailCode, sendPhoneCode, SignInError } from '@/auth/sign-in'
 import { track } from '@/lib/analytics'
@@ -118,4 +119,32 @@ export function useOAuthSignIn() {
     }
 
     return { continueWith, signingIn, error }
+}
+
+// A passkey alone opens an account with two-step verification, both steps at once. Offered only where
+// this build may use passkeys (Rerun Cloud's hubs, with the native module): elsewhere nothing shows.
+export function usePasskeySignIn() {
+    const { setThinking } = useSignInFlow()
+    const t = useTranslations('mobileAuth')
+    const [offered] = useState(() => passkeyDomain() !== null)
+    const [signingIn, setSigningIn] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+
+    const signIn = async () => {
+        if (signingIn) return
+        setSigningIn(true)
+        setThinking(true)
+        setError(null)
+        try {
+            const outcome = await signInWithPasskeyAlone()
+            if (outcome === 'refused') setError(t('errors.passkey.refused'))
+            else if (outcome === 'too_many') setError(t('errors.passkey.too_many'))
+            else if (outcome === 'failed') setError(t('errors.generic'))
+        } finally {
+            setSigningIn(false)
+            setThinking(false)
+        }
+    }
+
+    return { offered, signIn, signingIn, error }
 }

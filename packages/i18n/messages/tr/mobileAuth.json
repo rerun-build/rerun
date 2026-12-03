@@ -5,6 +5,7 @@
         "continueWithGoogle": "Google ile devam et",
         "continueWithPhone": "Telefonla devam et",
         "continueWithEmail": "E-postayla devam et",
+        "continueWithPasskey": "Geçiş anahtarıyla devam et",
         "or": "Veya",
         "welcome": "Rerun'a hoş geldiniz",
         "ownServer": "Kendi sunucunuzu kullanın",
@@ -75,6 +76,10 @@
             "unavailable": "Kodunuzu gönderemedik. Tekrar deneyin.",
             "rate_limited": "Bu adres için çok fazla kod istendi. Daha sonra tekrar deneyin.",
             "wrong_code": "Bu kod yanlış ya da süresi dolmuş."
+        },
+        "passkey": {
+            "refused": "Bu geçiş anahtarı burada oturum açamaz. Başka bir yöntemle giriş yapın, ardından geçiş anahtarlarınızı web'den kontrol edin.",
+            "too_many": "Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin."
         }
     },
     "consent": {
