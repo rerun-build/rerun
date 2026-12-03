@@ -64,6 +64,9 @@ un hôte déployé sans le jeton `BRAND_GATE_TOKEN` (`?key=<jeton>` une fois, pu
   est validé, et le build reprend ce même composant sans le réécrire ailleurs.
 - Sa page de lab (`cloud/apps/admin/app/render/lab/<sujet>/`) reste mince : elle importe ce composant
   et ne porte que des fixtures, les états (vide, texte long, erreur, désactivé…) et le toggle de thème.
+- Les variantes de la première version diffèrent vraiment (disposition, idée). Un retour sur un détail
+  (libellé, taille, icône, espacement, style d'une case) se tranche en un tour : la version suivante
+  montre 3 ou 4 options de ce détail côte à côte, numérotées, et la question les propose toutes.
 - La retouche d'un écran qui existe déjà (un dialog, un panneau, le chat) se fait dans l'écran
   lui-même, sans lab : `pnpm verify:ui` le capture dans le vrai shell, aux vraies largeurs.
 - Interdit : partir d'un lab existant (beaucoup figent un ancien design system), ou redessiner en

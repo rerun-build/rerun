@@ -38,6 +38,10 @@ relancer), sans poser « Où tester ? » et sans toucher à `remote prefer` : la
 `remote run --platform local --no-queue -- 'export ADMIN_PORT=$((CONDUCTOR_PORT + 2)); pnpm cloud env:local >/dev/null 2>&1; [ -f cloud/apps/admin/.env.local ] || cp apps/ui/.env cloud/apps/admin/.env.local; pnpm --dir cloud/apps/admin dev'`,
 puis vérifie avec curl que `http://localhost:<ADMIN_PORT>/render/lab/<sujet>` répond 200 avant de donner l'URL, et
 laisse-le tourner.
+Les 2 ou 3 variantes de la première version diffèrent vraiment (disposition, idée), pas seulement par un détail.
+Quand mon retour porte sur un détail (un libellé, une taille, une icône, un espacement, le style d'une case), la version
+suivante montre 3 ou 4 options de ce détail côte à côte dans le lab, numérotées, et la question les propose toutes :
+un seul tour par détail, au lieu d'une version par essai.
 Après chaque version, demande avec AskUserQuestion : « Validé, on planifie » ou « Encore une itération ». Ne termine
 jamais ton tour sans cette question, sauf quand je choisis « Validé, on planifie » : la fin de ton tour lance l'étape suivante.
 """
