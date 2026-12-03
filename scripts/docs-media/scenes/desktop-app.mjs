@@ -19,8 +19,10 @@ export default {
                 await openWorkspaceMenu(page, base)
                 await page.getByRole('menuitem', { name: 'Account', exact: true }).click()
                 await dialog({ page }).getByText('Desktop app', { exact: true }).click()
+                // The panel scrolls inside the dialog: brought down to its last settings, Open links included.
+                await dialog({ page }).getByText('Open links', { exact: true }).scrollIntoViewIfNeeded()
             },
-            ready: ({ page }) => dialog({ page }).getByText('Open at login', { exact: true }),
+            ready: ({ page }) => dialog({ page }).getByText('Open links', { exact: true }),
             frame: dialog,
             fit: true,
         },

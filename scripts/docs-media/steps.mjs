@@ -46,14 +46,14 @@ export async function asDesktopApp(page, { remote } = {}) {
     await page.addInitScript((remote) => {
         const noop = () => {}
         const unsubscribe = () => noop
-        let settings = { openAtLogin: true, closeToTray: true, quickAsk: true, quickAskShortcut: 'Shift+Command+Space', quickAskVoiceShortcut: 'Alt+Shift+Space', coworkerDock: true }
+        let settings = { openAtLogin: true, closeToTray: true, quickAsk: true, quickAskShortcut: 'Shift+Command+Space', quickAskVoiceShortcut: 'Alt+Shift+Space', coworkerDock: true, linkTarget: 'browser' }
         const remoteState = remote && { links: remote.links, paused: false, workDir: remote.workDir, secureStorage: true, runningJobs: 0, machine: remote.machine }
         window.rerunShell = {
             apiVersion: 1,
             version: '0.9.0',
             platform: 'mac',
             channel: 'stable',
-            capabilities: ['window', 'links', 'update', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', ...(remote ? ['remoteComputer'] : [])],
+            capabilities: ['window', 'links', 'update', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'browser', ...(remote ? ['remoteComputer'] : [])],
             window: { getState: async () => ({ focused: true, visible: true, fullscreen: false, maximized: false }), onState: unsubscribe, setChrome: noop },
             find: { open: noop },
             links: { openExternal: async () => true },
@@ -66,6 +66,7 @@ export async function asDesktopApp(page, { remote } = {}) {
             settings: { get: async () => settings, set: async (patch) => (settings = { ...settings, ...patch }) },
             locale: { set: noop },
             server: { openPicker: noop },
+            browser: { attach: noop, onOpen: unsubscribe, onState: unsubscribe, setBounds: noop, back: noop, forward: noop, reload: noop, openInSystem: noop, close: noop },
             quickAsk: {
                 shortcut: 'CommandOrControl+Shift+Space',
                 close: noop,
