@@ -109,7 +109,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const generalId = conversations.find(conversation => conversation.kind === 'general')?.id ?? null
     const { openIds, resume, select: pickChat, close: closeChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(FOREMAN_AGENT_ID, { openedOn: opensGeneral ? null : sessionId, activeId: activeId === GENERAL_PAGE_ID || (activeId && activeId === generalId) ? null : (activeId ?? undefined) })
     const generalThreads = useMemo(() => generalThreadsOf(conversations), [conversations])
-    const { models, shown: shownModel } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
+    const { models } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const signedIn = Boolean(accessToken)
@@ -294,7 +294,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                     }}
                 />
             )}
-            <ChatHeader coworker={foreman} tabs={surface === 'engine' ? tabs : []} activeId={shownId ?? undefined} progress={progress} allSessions={surface === 'engine' ? allTabs : []} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onArchiveSession={closableId ? () => threadArchive.archive(closableId) : undefined} onDeleteSession={closableId ? () => threadArchive.remove(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, conversations.find(conversation => conversation.id === closableId)?.title ?? null) : undefined} onOpenDetails={surface === 'engine' ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined} model={shownModel} onOpenModel={surface === 'engine' ? () => router.push({ pathname: '/model', params: { agent: FOREMAN_AGENT_ID } }) : undefined} />
+            <ChatHeader coworker={foreman} tabs={surface === 'engine' ? tabs : []} activeId={shownId ?? undefined} progress={progress} allSessions={surface === 'engine' ? allTabs : []} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onArchiveSession={closableId ? () => threadArchive.archive(closableId) : undefined} onDeleteSession={closableId ? () => threadArchive.remove(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, conversations.find(conversation => conversation.id === closableId)?.title ?? null) : undefined} onOpenDetails={surface === 'engine' ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined} />
         </View>
     )
 }

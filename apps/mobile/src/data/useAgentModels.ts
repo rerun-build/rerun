@@ -9,7 +9,7 @@ import { useHub } from '@/data/hub-store'
 import { coworkerScreenPart } from '@/data/local-cache'
 import type { Model } from '@/mocks/models'
 
-// The model as the chat's header and the details name it: null while on its way, undefined when the hub
+// The model as the coworker's details name it: null while on its way, undefined when the hub
 // names none or could not be read.
 export type ShownModel = Model | null | undefined
 

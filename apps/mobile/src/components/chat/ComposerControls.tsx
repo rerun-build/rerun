@@ -10,7 +10,7 @@ import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import type { Coworker } from '@/mocks/data'
 import type { Model } from '@/mocks/models'
 import { ctaRelief } from '@/theme/relief'
-import { useComposerChipShown, useModelConfirmation } from '@/data/model-confirmation'
+import { useModelConfirmation } from '@/data/model-confirmation'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
@@ -100,8 +100,7 @@ export function AttachMenu({ onPhotos, onCamera, onFiles, skills = [], onSkill, 
 export function ModelChip({ model, onPress, confirmation }: { model: Model; onPress: () => void; confirmation?: { agentId: string; name: string } }) {
     const t = useTranslations('mobileChat.composer')
     const doneLabel = t('defaultFor', { name: confirmation?.name ?? '' })
-    useComposerChipShown(confirmation?.agentId)
-    const confirming = useModelConfirmation(confirmation?.agentId, 'composer', doneLabel)
+    const confirming = useModelConfirmation(confirmation?.agentId, doneLabel)
     return (
         <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t('modelLabel', { model: model.label })} hitSlop={6} style={({ pressed }) => ({ height: CONTROL, justifyContent: 'center', flexShrink: 1, opacity: pressed ? 0.6 : 1 })}>
             <ConfirmingModelLabel confirmation={confirming} label={doneLabel} variant="callout" tinted style={{ height: 28, borderRadius: radius.sm, borderCurve: 'continuous', paddingHorizontal: spacing.sm }}>

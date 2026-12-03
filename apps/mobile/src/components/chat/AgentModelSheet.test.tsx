@@ -135,7 +135,7 @@ describe('the model sheet once a model is picked', () => {
 
     it('closes and has the chat confirm once the hub saved it', async () => {
         function Chat() {
-            return <Text testID="chat">{String(useModelConfirmation('scout', 'composer', 'Default for Scout').shown)}</Text>
+            return <Text testID="chat">{String(useModelConfirmation('scout', 'Default for Scout').shown)}</Text>
         }
         mocks.fetchAgentModels.mockResolvedValue(models(null))
         // One tree: a second render would take the chat off screen.
