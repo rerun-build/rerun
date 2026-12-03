@@ -1,6 +1,9 @@
+import { after } from 'next/server'
+
 import { FOREMAN_AGENT_ID, SERVICE_INSTANCE_ID_RE, serviceRegistryKey } from '@rerun/contracts'
 import { loadManifest } from '@/app/api/_services/services.service'
-import { authenticateEngineToken, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
+import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
+import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
 import { ComposioApiError, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile } from '@/lib/composio/client'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
 import { boxFileLocations, resolveFileArgs, withFilePaths, type BoxFileLocation, type ComposioFile } from '@/lib/composio/files'
@@ -91,7 +94,7 @@ async function lacksRequestedScopes(connectedAccountId: string, ctx: MissingPerm
     return (await missingRequestedScopes(account, ctx.authConfigId)).length > 0
 }
 
-type MissingPermissionContext = { workspaceId: number; engineAgentId: string; key: string; userId: string; toolkit: string; authConfigId: string; vaultItem: VaultItemSummary | null }
+type MissingPermissionContext = { workspaceId: number; isSandbox: boolean; engineAgentId: string; key: string; userId: string; toolkit: string; authConfigId: string; vaultItem: VaultItemSummary | null }
 
 // A connection made with a box left unticked on Google's consent screen, before the sign-in checked
 // what Google granted. The coworker's partial account is deleted, since a reconnect does not revoke
@@ -103,7 +106,10 @@ async function settleMissingPermission(ctx: MissingPermissionContext): Promise<b
         if (ctx.vaultItem) {
             const accountId = ctx.vaultItem.composio?.connectedAccountId
             if (!accountId || !(await lacksRequestedScopes(accountId, ctx))) return false
-            if (ctx.vaultItem.status === 'active') await patchVaultItem(conn, ctx.vaultItem.id, { status: 'needs_auth' })
+            if (ctx.vaultItem.status === 'active') {
+                await patchVaultItem(conn, ctx.vaultItem.id, { status: 'needs_auth' })
+                alertLost(ctx, ctx.vaultItem.id)
+            }
             return true
         }
         const entry = (await readRegistry(conn, ctx.engineAgentId)).services[ctx.key]
@@ -131,11 +137,23 @@ async function vaultEntryFor(workspaceId: number, itemId: string, engineAgentId:
     }
 }
 
+// The admins hear of an entry that stopped working once the answer has left, as when the box reports
+// a refresh it was refused. A sandbox is told nothing, as there.
+function alertLost({ workspaceId, isSandbox }: AuthenticatedWorkspace, itemId: string): void {
+    if (!isSandbox) after(() => alertLostVaultEntry(workspaceId, itemId))
+}
+
 // An entry that was connected and no longer answers goes back to needs_auth, for every coworker
 // using it: the Vault shows it to reconnect.
-async function vaultNotConnected(id: unknown, workspaceId: number, item: VaultItemSummary, slug: string, name: string): Promise<Response> {
+async function vaultNotConnected(id: unknown, workspace: AuthenticatedWorkspace, item: VaultItemSummary, slug: string, name: string): Promise<Response> {
     const lost = item.status === 'active'
-    if (lost) await patchVaultItem(await getWorkspaceConnection(workspaceId), item.id, { status: 'needs_auth' }).catch(() => {})
+    if (lost) {
+        const signedOut = await patchVaultItem(await getWorkspaceConnection(workspace.workspaceId), item.id, { status: 'needs_auth' }).then(
+            () => true,
+            () => false,
+        )
+        if (signedOut) alertLost(workspace, item.id)
+    }
     return toolError(id, notConnectedMessage(name, slug, lost ? 'lost' : 'never'))
 }
 
@@ -276,14 +294,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
         }
 
-        const missingPermission = { workspaceId: engine.workspaceId, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, authConfigId, vaultItem }
+        const missingPermission = { workspaceId: engine.workspaceId, isSandbox: engine.isSandbox, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, authConfigId, vaultItem }
         try {
             const out = await executeTool(name, userId, toolArgs)
             if (!out.successful) {
                 const message = out.error ?? 'Tool failed'
                 if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
                 if (isNotConnectedError(message)) {
-                    if (vaultItem) return vaultNotConnected(id, engine.workspaceId, vaultItem, slug, manifest.name)
+                    if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
                     return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
                 }
                 return toolError(id, message)
@@ -294,7 +312,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             // Order matters: Composio reports a missing connected account as a 404 too, so the
             // not-connected check must run before the 404 → unknown-tool mapping.
             if (isNotConnectedError(message)) {
-                if (vaultItem) return vaultNotConnected(id, engine.workspaceId, vaultItem, slug, manifest.name)
+                if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
                 return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
             }
             if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))

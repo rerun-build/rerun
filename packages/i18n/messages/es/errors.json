@@ -524,6 +524,8 @@
     "vaultPaidAppEveryone": "Una app de pago se conecta coworker por coworker",
     "vaultMethodUnsupported": "Esta app no se puede guardar en el Vault. Conéctala desde la pestaña Apps de un coworker.",
     "vaultRenameUnsupported": "La máquina de tu workspace todavía no puede cambiar el nombre de una cuenta. Podrá con su próxima actualización.",
+    "vaultTestUnsupported": "La máquina de tu workspace todavía no puede probar una conexión. Podrá con su próxima actualización.",
+    "vaultTestNothingToDial": "{name} se ejecuta en la máquina de tu workspace, así que no hay ningún servidor que probar desde aquí.",
     "vaultConflictEveryone": "Cada coworker ya recibe {name} de otra entrada del Vault compartida con todos",
     "vaultConflictSomeone": "Un coworker ya recibe {name} de otra entrada del Vault",
     "vaultMcpTarget": "Dale al servidor una dirección o un comando",

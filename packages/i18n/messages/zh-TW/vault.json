@@ -22,6 +22,56 @@
         "signInRequired": "需要登入",
         "needsConfig": "尚未設定"
     },
+    "health": {
+        "title": "連線",
+        "test": "測試連線",
+        "testAgain": "再次測試",
+        "testing": "測試中…",
+        "stage": {
+            "saved": "已儲存",
+            "authorized": "已授權",
+            "connected": "已連線",
+            "operational": "運作正常"
+        },
+        "running": {
+            "authorized": "正在檢查金鑰…",
+            "connected": "正在連接伺服器…",
+            "operational": "正在列出工具…"
+        },
+        "badge": {
+            "operational": "運作正常",
+            "connected": "已連線",
+            "noTools": "沒有工具",
+            "notTested": "未測試",
+            "noAnswer": "沒有回應",
+            "failing": "發生錯誤"
+        },
+        "key": "金鑰",
+        "tools": "{count, plural, other {# 個工具}}",
+        "coworkers": "{count, plural, =0 {沒有同事} other {# 位同事}}",
+        "block": {
+            "notSetUp": "尚未設定。",
+            "signedOut": "{when}已登出。在有人重新登入之前，同事都無法使用它。",
+            "neverTested": "從未測試。執行一次測試，看看同事能否使用它。",
+            "noTools": "其伺服器有回應，但沒有列出任何工具：同事沒有可呼叫的項目。",
+            "noCoworker": "運作正常，但還沒有同事使用它。"
+        },
+        "rawError": "伺服器回應",
+        "testedAgo": "{when}測試",
+        "passedAgo": "{when}通過",
+        "signIn": {
+            "rejected": {
+                "title": "{name} 拒絕了登入。",
+                "detail": "請重新連線以再次登入。"
+            },
+            "forbidden": {
+                "detail": "這個登入無法讀取您的 {name} 帳號。"
+            },
+            "outage": {
+                "detail": "已保留登入，請一分鐘後再試。"
+            }
+        }
+    },
     "detail": {
         "signedOut": "已登出：在有人重新登入之前，同事都無法使用 {name}。",
         "signInRequired": "登入 {name}，同事才能使用它。",

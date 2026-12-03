@@ -1,6 +1,6 @@
 'use server'
 
-import type { VaultItemSummary } from '@rerun/contracts'
+import type { VaultItemHealth, VaultItemSummary } from '@rerun/contracts'
 
 import { addTestedVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultMcpInput, type AddVaultSecretInput, type AddVaultServiceInput, type VaultAddResult, type VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
@@ -14,6 +14,7 @@ import {
     markVaultEntryAuthorized,
     renameVaultEntry,
     shareVaultEntry,
+    testVaultEntry,
     vaultEntryUsage,
     vaultSignedOutCount,
     coworkerVault,
@@ -68,6 +69,10 @@ export async function vaultEntryUsageAction(itemId: string): Promise<Result<{ co
 
 export async function deleteVaultEntryAction(itemId: string): Promise<Result<{ detached: VaultCoworker[] }>> {
     return attempt(() => deleteVaultEntry(itemId))
+}
+
+export async function testVaultEntryAction(itemId: string): Promise<Result<VaultItemHealth>> {
+    return attempt(() => testVaultEntry(itemId))
 }
 
 export async function markVaultEntryAuthorizedAction(itemId: string): Promise<Result<VaultItemSummary>> {

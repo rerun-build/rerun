@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} van {workspace} start weer zodra je hem bijwerkt.} other {{coworkers} van {workspace} starten weer zodra je hem bijwerkt.}}",
             "bodyUnnamed": "De coworkers van {workspace} die op {account} draaien, starten weer zodra je hem bijwerkt.",
             "button": "Sleutel bijwerken"
+        },
+        "app": {
+            "subject": "{account} werkt niet meer: {count, plural, one {# coworker kan het niet gebruiken} other {# coworkers kunnen het niet gebruiken}}",
+            "heading": "{account} werkt niet meer",
+            "body": "{count, plural, one {{coworkers} van {workspace} kan het niet gebruiken tot je het opnieuw verbindt in de Vault.} other {{coworkers} van {workspace} kunnen het niet gebruiken tot je het opnieuw verbindt in de Vault.}}",
+            "bodyUnnamed": "De coworkers van {workspace} die {account} gebruiken, kunnen dat niet tot je het opnieuw verbindt in de Vault.",
+            "button": "Vault openen"
         }
     },
     "agentIdle": {

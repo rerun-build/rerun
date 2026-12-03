@@ -15,6 +15,7 @@ import { syncWebPush } from '@/lib/notifications/web-push'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { openMention } from '@/lib/notifications/open-inbox-item'
+import { lostVaultEntryOf } from '@/lib/vault/alert'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { isScheduledSource, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { deliveryFor, recipientReason } from '@/lib/notifications/routing'
@@ -22,6 +23,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMentionsStore } from '@/stores/mentions.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
@@ -99,7 +101,9 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             if (kind === 'done' && isWatching(row.agent_id)) return
 
             const agent = row.agent_id && !fromForeman ? useBoardStore.getState().agents.find(a => a.id === row.agent_id) : undefined
-            const agentName = fromForeman ? (useForemanStore.getState().name ?? FOREMAN_DISPLAY_NAME) : (agent?.name ?? copyRef.current.t('coworker'))
+            // A connection of the Vault that stopped working is about the app, not a coworker.
+            const lostEntry = lostVaultEntryOf(row)
+            const agentName = lostEntry ? lostEntry.app : fromForeman ? (useForemanStore.getState().name ?? FOREMAN_DISPLAY_NAME) : (agent?.name ?? copyRef.current.t('coworker'))
             const scheduled = isScheduledSource(row.source)
             const title = scheduled ? copyRef.current.t('scheduledTask', { name: agentName }) : agentName
             const message = noticeText(row, copyRef.current.tNotices)
@@ -107,8 +111,11 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             const status = kind === 'done' ? FINISHED_STATUS : ANNOUNCED_STATUS[kind]
             const shown = normalizeNotificationPrefs(prefsRef.current).toast && !!status
             const scriptSlug = scriptRoutineSlugOf(row.metadata)
-            const openConversation =
-                row.agent_id || fromForeman ? () => openConversationFromNotification({ agentId: row.agent_id, engineAgentId: row.engine_agent_id, engineSessionId: row.engine_session_id, engineRunId: row.engine_run_id, scriptSlug }) : undefined
+            const openConversation = lostEntry
+                ? () => useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
+                : row.agent_id || fromForeman
+                  ? () => openConversationFromNotification({ agentId: row.agent_id, engineAgentId: row.engine_agent_id, engineSessionId: row.engine_session_id, engineRunId: row.engine_run_id, scriptSlug })
+                  : undefined
             if (shown && status) {
                 useNotificationsStore.getState().announce({
                     id: row.id,
@@ -120,6 +127,7 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
                     engineRunId: row.engine_run_id,
                     scriptSlug,
                     createdAt: row.created_at,
+                    ...(lostEntry ? { vaultEntry: lostEntry } : {}),
                 })
             }
 

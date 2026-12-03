@@ -5,6 +5,7 @@ import {
     type CreateVaultItemInput,
     type InstanceVaultItemInput,
     type UpdateVaultItemEnvInput,
+    type UpdateVaultItemHealthInput,
     type UpdateVaultItemInput,
     type VaultDeleteResult,
     type VaultItemSummary,
@@ -79,6 +80,17 @@ export async function getVaultItemMcpStatuses(conn: EngineConnection, id: string
     const query = new URLSearchParams(names.map(name => ['name', name])).toString()
     try {
         return await request(conn, `${itemPath(id)}/mcp-servers/status?${query}`, { method: 'GET', signal: AbortSignal.timeout(20_000) }, d => engineMcpServerStatusListSchema.parse(d).servers)
+    } catch (e) {
+        if (e instanceof EngineRequestError && e.status === 404) return null
+        throw e
+    }
+}
+
+// Records what a test of the item found. Null from an engine that predates the route: the result is
+// shown, not kept.
+export async function putVaultItemHealth(conn: EngineConnection, id: string, health: UpdateVaultItemHealthInput): Promise<VaultItemSummary | null> {
+    try {
+        return await request(conn, `${itemPath(id)}/health`, { method: 'PUT', body: JSON.stringify(health) }, d => vaultItemSummarySchema.parse(d))
     } catch (e) {
         if (e instanceof EngineRequestError && e.status === 404) return null
         throw e

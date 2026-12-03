@@ -15,6 +15,7 @@
         "inbox.markAll.confirmDescription": "{count} is how many requests still wait for an answer.",
         "inbox.detail.status.awaiting_ack": "Kind of a notification: something a coworker flagged that the user has not read yet.",
         "notices": "Notices the app sends the whole workspace (in-app and by email) about a paid app (LinkedIn Pro, WhatsApp Pro) or the credits. {provider} is LinkedIn or WhatsApp, {account} the name of the connected account. Settings → Apps names a screen of the app.",
+        "notices.vaultLost": "Sent to the admins when an app or MCP server of the Vault stops working: its sign-in was refused or a test found its server refusing it. {app} is its name.",
         "notices.trialEndsSoon": "{endsAt} is the day the free slot ends.",
         "toast.coworker": "Title of a notification from a coworker whose name is not known.",
         "toast.scheduledTask": "Title of a notification from a scheduled run. {name} is the coworker.",
@@ -219,6 +220,7 @@
         "budgetExhausted": "Your {brand} credits for this month are used up. Scheduled and triggered runs on {brand} models are paused, and coworkers cannot buy leads, SEO or social data, until they reset or you add credits.",
         "rerunCreditNotIncluded": "Your plan includes no {brand} credits, so coworkers cannot run on {brand} models nor buy leads, SEO or social data. Run them on your own AI in AI providers, or buy {brand} credits.",
         "managedCreditOut": "This workspace is out of credits. Contact {manager} to get more: until then, scheduled and triggered runs are paused, and coworkers cannot buy leads, SEO or social data.",
-        "managedCreditNotGiven": "{manager} gave this workspace no credits, so coworkers cannot run on {manager} models nor buy leads, SEO or social data. Run them on your own AI in AI providers."
+        "managedCreditNotGiven": "{manager} gave this workspace no credits, so coworkers cannot run on {manager} models nor buy leads, SEO or social data. Run them on your own AI in AI providers.",
+        "vaultLost": "{app} stopped working. Reconnect it in the Vault so your coworkers can use it again."
     }
 }

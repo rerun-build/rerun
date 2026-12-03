@@ -1,4 +1,4 @@
-import type { Database } from '@/app/api/database.types'
+import type { Database, Json } from '@/app/api/database.types'
 import type { StoredNotification } from '@/lib/notifications/inbound'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -6,6 +6,7 @@ import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerPortraitUrl } from '@/lib/og/coworker-portrait'
 import { warmImage } from '@/lib/og/warm'
+import { noticeText } from '@/lib/notifications/notice-copy'
 import { mentionPushCopyOf, pushCopyOf } from '@/lib/notifications/push-copy'
 import { pushButtonsOf } from '@/lib/notifications/push-buttons'
 import { pushAllowed, pushWindowStart } from '@/lib/notifications/push-limits'
@@ -104,9 +105,11 @@ async function pushToUser(supabase: SupabaseClient<Database>, userId: string, no
 
     const { notification } = context
     const [locale, brand] = await Promise.all([recipientLocale(supabase, userId, context.workspaceId), workspaceBrand(context.workspaceId)])
-    const [t, tErrors] = await Promise.all([translatorFor(locale, 'push', brand.name), translatorFor(locale, 'chatErrors', brand.name)])
+    const [t, tErrors, tNotices] = await Promise.all([translatorFor(locale, 'push', brand.name), translatorFor(locale, 'chatErrors', brand.name), translatorFor(locale, 'notifications.notices', brand.name)])
     const { mention } = context
-    const { title, subtitle, androidTitle, body, silent } = mention ? mentionPushCopyOf({ authorName: mention.authorName, agentName: context.agentName, message: notification.message, t }) : pushCopyOf({ agentName: context.agentName, notification, t, tErrors })
+    // A notice the hub wrote itself reads in the recipient's language.
+    const read = { ...notification, message: noticeText({ message: notification.message, metadata: (notification.metadata ?? null) as Json }, tNotices) }
+    const { title, subtitle, androidTitle, body, silent } = mention ? mentionPushCopyOf({ authorName: mention.authorName, agentName: context.agentName, message: notification.message, t }) : pushCopyOf({ agentName: context.agentName, notification: read, t, tErrors })
     const buttons = mention ? null : pushButtonsOf(notification, context.conversationId)
     const sender: PushSender | null = portrait && !mention ? { name: context.agentName, image: portrait, state: subtitle } : null
     const data: PushData = {

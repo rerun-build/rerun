@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} din {workspace} repornește imediat ce o actualizați.} few {{coworkers} din {workspace} repornesc imediat ce o actualizați.} other {{coworkers} din {workspace} repornesc imediat ce o actualizați.}}",
             "bodyUnnamed": "Coworkerii din {workspace} care rulează pe {account} repornesc imediat ce actualizați cheia.",
             "button": "Actualizați cheia"
+        },
+        "app": {
+            "subject": "{account} nu mai funcționează: {count, plural, one {# coworker nu îl poate folosi} few {# coworkeri nu îl pot folosi} other {# de coworkeri nu îl pot folosi}}",
+            "heading": "{account} nu mai funcționează",
+            "body": "{count, plural, one {{coworkers} din {workspace} nu îl poate folosi până când îl reconectați în Vault.} few {{coworkers} din {workspace} nu îl pot folosi până când îl reconectați în Vault.} other {{coworkers} din {workspace} nu îl pot folosi până când îl reconectați în Vault.}}",
+            "bodyUnnamed": "Coworkerii din {workspace} care folosesc {account} nu îl pot folosi până când îl reconectați în Vault.",
+            "button": "Deschideți Vault"
         }
     },
     "agentIdle": {

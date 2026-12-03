@@ -238,6 +238,22 @@ export const EMAIL_PREVIEWS: EmailPreview[] = [
     ),
   },
   {
+    id: "account-signed-out/app",
+    group: "AI account stopped",
+    label: "An app of the Vault stopped working",
+    element: (
+      <AccountSignedOut
+        kind="app"
+        account="HubSpot"
+        coworkers={["Lead Scout", "Weekly Report"]}
+        workspaceName="Acme"
+        reconnectUrl={`${APP_URL}/?vault=preview`}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  },
+  {
     id: "budget-exhausted",
     group: "Credits",
     label: "Monthly credit used up",

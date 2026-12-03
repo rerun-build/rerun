@@ -22,6 +22,56 @@
         "signInRequired": "Conectare necesară",
         "needsConfig": "Neconfigurat"
     },
+    "health": {
+        "title": "Conexiune",
+        "test": "Testați conexiunea",
+        "testAgain": "Testați din nou",
+        "testing": "Se testează…",
+        "stage": {
+            "saved": "Salvat",
+            "authorized": "Autorizat",
+            "connected": "Conectat",
+            "operational": "Operațional"
+        },
+        "running": {
+            "authorized": "Se verifică cheia…",
+            "connected": "Se contactează serverul…",
+            "operational": "Se listează instrumentele…"
+        },
+        "badge": {
+            "operational": "Operațional",
+            "connected": "Conectat",
+            "noTools": "Fără instrumente",
+            "notTested": "Netestat",
+            "noAnswer": "Fără răspuns",
+            "failing": "Cu erori"
+        },
+        "key": "Cheie",
+        "tools": "{count, plural, one {# instrument} few {# instrumente} other {# de instrumente}}",
+        "coworkers": "{count, plural, =0 {niciun coworker} one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "block": {
+            "notSetUp": "Încă neconfigurat.",
+            "signedOut": "Deconectat {when}. Coworkerii săi nu îl pot folosi până când cineva se conectează din nou.",
+            "neverTested": "Netestat niciodată. Rulați un test pentru a vedea dacă coworkerii săi îl pot folosi.",
+            "noTools": "Serverul său răspunde, dar nu listează niciun instrument: coworkerii nu au nimic de apelat.",
+            "noCoworker": "Funcționează, dar niciun coworker nu îl folosește încă."
+        },
+        "rawError": "Răspunsul serverului",
+        "testedAgo": "Testat {when}",
+        "passedAgo": "Reușit {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} a refuzat conectarea.",
+                "detail": "Reconectați-l pentru a vă conecta din nou."
+            },
+            "forbidden": {
+                "detail": "Această conectare nu poate citi contul dumneavoastră {name}."
+            },
+            "outage": {
+                "detail": "Conectarea a fost păstrată. Încercați din nou peste un minut."
+            }
+        }
+    },
     "detail": {
         "signedOut": "Deconectat: coworkerii săi nu pot folosi {name} până când cineva nu se conectează din nou.",
         "signInRequired": "Conectați-vă la {name} pentru ca coworkerii să aibă acces.",

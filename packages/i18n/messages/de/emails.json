@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} von {workspace} läuft wieder, sobald du ihn aktualisierst.} other {{coworkers} von {workspace} laufen wieder, sobald du ihn aktualisierst.}}",
             "bodyUnnamed": "Die Coworker von {workspace}, die {account} nutzen, laufen wieder, sobald du ihn aktualisierst.",
             "button": "Schlüssel aktualisieren"
+        },
+        "app": {
+            "subject": "{account} funktioniert nicht mehr: {count, plural, one {# Coworker kann es nicht nutzen} other {# Coworker können es nicht nutzen}}",
+            "heading": "{account} funktioniert nicht mehr",
+            "body": "{count, plural, one {{coworkers} von {workspace} kann es nicht nutzen, bis du es im Vault neu verbindest.} other {{coworkers} von {workspace} können es nicht nutzen, bis du es im Vault neu verbindest.}}",
+            "bodyUnnamed": "Die Coworker von {workspace}, die {account} nutzen, können es nicht, bis du es im Vault neu verbindest.",
+            "button": "Vault öffnen"
         }
     },
     "agentIdle": {

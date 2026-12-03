@@ -53,6 +53,7 @@ import { settleSlotsCheckoutAction } from '@/app/api/_actions/apps.actions'
 import { PAID_APP_PARAM, SLOTS_CHECKOUT_PARAM, isAppSlug } from '@/lib/apps/types'
 import { usePaidAppsStore } from '@rerun/cloud/apps.client'
 import { RECONNECT_PARAM } from '@/lib/engine/ai-sources'
+import { lostVaultEntryOf, VAULT_ENTRY_PARAM } from '@/lib/vault/alert'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { createClient } from '@/supabase/client'
@@ -149,6 +150,14 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         if (!machineSession) return useBillingStore.getState().openBilling(billing === 'storage' ? 'storage_pack' : undefined, 'email_link')
         void settleLifetimeMachineCheckoutAction(machineSession).finally(() => useBillingStore.getState().openBilling('machine', 'machine_checkout'))
     }, [searchParams, loading, workspace])
+
+    // The email about a connection of the Vault that stopped links here: the Vault opens on it.
+    useEffect(() => {
+        const entryId = searchParams.get(VAULT_ENTRY_PARAM)
+        if (!entryId || loading) return
+        useWorkspaceSettingsStore.getState().openVault(entryId)
+        clearSearchParams(VAULT_ENTRY_PARAM)
+    }, [searchParams, loading])
 
     // The email about an AI account that stopped links here: its sign-in opens straight away.
     useEffect(() => {
@@ -328,8 +337,10 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         if (!notificationId || notificationLinkOpened.current || !hydrated) return
         notificationLinkOpened.current = true
         clearSearchParams('notification')
-        void selectMaybeSingle(createClient(), 'notifications', ['agent_id', 'engine_agent_id', 'engine_session_id', 'engine_run_id', 'metadata'] as const, { id: notificationId }).then(({ data }) => {
+        void selectMaybeSingle(createClient(), 'notifications', ['event', 'agent_id', 'engine_agent_id', 'engine_session_id', 'engine_run_id', 'metadata'] as const, { id: notificationId }).then(({ data }) => {
             if (!data) return
+            const lostEntry = lostVaultEntryOf(data)
+            if (lostEntry) return useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
             void openConversationFromNotification({ agentId: data.agent_id, engineAgentId: data.engine_agent_id, engineSessionId: data.engine_session_id, engineRunId: data.engine_run_id, scriptSlug: scriptRoutineSlugOf(data.metadata) })
         })
     }, [searchParams, hydrated])

@@ -22,6 +22,56 @@
         "signInRequired": "Oturum açılması gerekiyor",
         "needsConfig": "Kurulmadı"
     },
+    "health": {
+        "title": "Bağlantı",
+        "test": "Bağlantıyı test et",
+        "testAgain": "Yeniden test et",
+        "testing": "Test ediliyor…",
+        "stage": {
+            "saved": "Kaydedildi",
+            "authorized": "Yetkilendirildi",
+            "connected": "Bağlı",
+            "operational": "Çalışıyor"
+        },
+        "running": {
+            "authorized": "Anahtar kontrol ediliyor…",
+            "connected": "Sunucuya ulaşılıyor…",
+            "operational": "Araçlar listeleniyor…"
+        },
+        "badge": {
+            "operational": "Çalışıyor",
+            "connected": "Bağlı",
+            "noTools": "Araç yok",
+            "notTested": "Test edilmedi",
+            "noAnswer": "Yanıt yok",
+            "failing": "Hatalı"
+        },
+        "key": "Anahtar",
+        "tools": "{count, plural, one {# araç} other {# araç}}",
+        "coworkers": "{count, plural, =0 {coworker yok} one {# coworker} other {# coworker}}",
+        "block": {
+            "notSetUp": "Henüz kurulmadı.",
+            "signedOut": "{when} oturumu kapandı. Biri yeniden oturum açana kadar coworker'ları bunu kullanamaz.",
+            "neverTested": "Hiç test edilmedi. Coworker'ların kullanıp kullanamadığını görmek için bir test çalıştırın.",
+            "noTools": "Sunucusu yanıt veriyor ama hiçbir araç listelemiyor: coworker'ların çağıracak bir şeyi yok.",
+            "noCoworker": "Çalışıyor, ama henüz hiçbir coworker kullanmıyor."
+        },
+        "rawError": "Sunucunun yanıtı",
+        "testedAgo": "{when} test edildi",
+        "passedAgo": "{when} başarılı oldu",
+        "signIn": {
+            "rejected": {
+                "title": "{name} oturum açmayı reddetti.",
+                "detail": "Yeniden oturum açmak için yeniden bağlayın."
+            },
+            "forbidden": {
+                "detail": "Bu oturum {name} hesabınızı okuyamıyor."
+            },
+            "outage": {
+                "detail": "Oturum saklandı. Bir dakika sonra tekrar deneyin."
+            }
+        }
+    },
     "detail": {
         "signedOut": "Oturum kapalı: biri yeniden oturum açana kadar coworker'lar {name} uygulamasını kullanamaz.",
         "signInRequired": "Coworker'ların {name} uygulamasını kullanabilmesi için oturum açın.",

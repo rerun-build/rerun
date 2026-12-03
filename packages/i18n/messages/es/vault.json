@@ -22,6 +22,56 @@
         "signInRequired": "Inicio de sesión necesario",
         "needsConfig": "Sin configurar"
     },
+    "health": {
+        "title": "Conexión",
+        "test": "Probar la conexión",
+        "testAgain": "Probar de nuevo",
+        "testing": "Probando…",
+        "stage": {
+            "saved": "Guardada",
+            "authorized": "Autorizada",
+            "connected": "Conectada",
+            "operational": "Operativa"
+        },
+        "running": {
+            "authorized": "Comprobando la clave…",
+            "connected": "Conectando con el servidor…",
+            "operational": "Listando las herramientas…"
+        },
+        "badge": {
+            "operational": "Operativa",
+            "connected": "Conectada",
+            "noTools": "Sin herramientas",
+            "notTested": "Sin probar",
+            "noAnswer": "Sin respuesta",
+            "failing": "Con fallos"
+        },
+        "key": "Clave",
+        "tools": "{count, plural, one {# herramienta} other {# herramientas}}",
+        "coworkers": "{count, plural, =0 {ningún coworker} one {# coworker} other {# coworkers}}",
+        "block": {
+            "notSetUp": "Aún sin configurar.",
+            "signedOut": "Desconectada {when}. Sus coworkers no pueden usarla hasta que alguien vuelva a iniciar sesión.",
+            "neverTested": "Nunca probada. Haz una prueba para ver si sus coworkers pueden usarla.",
+            "noTools": "Su servidor responde pero no lista ninguna herramienta: los coworkers no tienen nada que llamar.",
+            "noCoworker": "Funciona, pero ningún coworker la usa todavía."
+        },
+        "rawError": "Respuesta del servidor",
+        "testedAgo": "Probada {when}",
+        "passedAgo": "Superada {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} rechazó el inicio de sesión.",
+                "detail": "Vuelve a conectarlo para iniciar sesión de nuevo."
+            },
+            "forbidden": {
+                "detail": "Este inicio de sesión no puede leer tu cuenta de {name}."
+            },
+            "outage": {
+                "detail": "Inicio de sesión guardado. Vuelve a intentarlo en un minuto."
+            }
+        }
+    },
     "detail": {
         "signedOut": "Desconectada: sus coworkers no pueden usar {name} hasta que alguien vuelva a iniciar sesión.",
         "signInRequired": "Inicia sesión en {name} para que sus coworkers puedan usarlo.",

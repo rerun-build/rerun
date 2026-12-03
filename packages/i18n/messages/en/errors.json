@@ -605,6 +605,8 @@
     "vaultPaidAppEveryone": "A paid app is attached coworker by coworker",
     "vaultMethodUnsupported": "This app can't be kept in the Vault. Connect it from a coworker's Apps tab.",
     "vaultRenameUnsupported": "Your workspace's machine can't rename an account yet. It can with its next update.",
+    "vaultTestUnsupported": "Your workspace's machine can't test a connection yet. It can with its next update.",
+    "vaultTestNothingToDial": "{name} runs on your workspace's machine, so there is no server to test from here.",
     "vaultConflictEveryone": "Every coworker already gets {name} from another Vault entry shared with everyone",
     "vaultConflictSomeone": "A coworker already gets {name} from another Vault entry",
     "vaultMcpTarget": "Give the server either an address or a command",

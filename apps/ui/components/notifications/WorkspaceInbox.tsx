@@ -24,6 +24,7 @@ import { reasonSentence } from '@/lib/notifications/reason-copy'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { firstNameOf, FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 // Declared once, outside the inbox: a component reference the memoised rows can compare, where a render function would hand them a new element on every pass.
@@ -91,7 +92,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             ...(notification.mention && { actor: { name: notification.mention.authorName, avatarUrl: items.find(item => item.mention?.id === notification.mention?.id)?.actor?.avatarUrl ?? null } }),
             id: notification.id,
             agentId: notification.agentId ?? '',
-            agentName: agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
+            agentName: notification.vaultEntry?.app ?? agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
             status: notification.status,
             title: notification.mention ? tMentionCopy('title', { name: firstNameOf(notification.mention.authorName) }) : (rowOf(notification)?.title ?? ''),
             message: notification.headline,
@@ -111,6 +112,10 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         if (notification.mention) {
             show(null)
             return openMention(notification.mention)
+        }
+        if (notification.vaultEntry) {
+            show(null)
+            return useWorkspaceSettingsStore.getState().openVault(notification.vaultEntry.itemId)
         }
         if (notification.agentId && PEEK_STATUSES.has(notification.status)) {
             return show({ peek: { entry: entryOf(notification), target: { agentId: notification.agentId, sessionId: rowOf(notification)?.id ?? null, engineSessionId: notification.engineSessionId }, engineRunId: notification.engineRunId } })

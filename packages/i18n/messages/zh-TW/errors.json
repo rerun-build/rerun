@@ -524,6 +524,8 @@
     "vaultPaidAppEveryone": "付費 App 需逐一附加給每位同事",
     "vaultMethodUnsupported": "此 App 無法存放在 Vault 中。請從同事的「App」分頁連結。",
     "vaultRenameUnsupported": "您工作區的機器還無法重新命名帳號，下次更新後即可。",
+    "vaultTestUnsupported": "您工作區的機器還無法測試連線，下次更新後即可。",
+    "vaultTestNothingToDial": "{name} 執行於您工作區的機器上，因此無法從這裡測試伺服器。",
     "vaultConflictEveryone": "每位同事都已從另一個與所有人共用的 Vault 項目取得 {name}",
     "vaultConflictSomeone": "已有一位同事從另一個 Vault 項目取得 {name}",
     "vaultMcpTarget": "請為伺服器提供位址或指令其中之一",

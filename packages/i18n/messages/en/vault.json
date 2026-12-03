@@ -8,7 +8,11 @@
         "detail.namePlaceholder": "Shown in an empty field naming one account of an app, such as a second GitHub account.",
         "delete.loses": "{names} is a comma-separated list of coworker names.",
         "addSecret.variable": "The environment variable name a coworker reads the secret under, like STRIPE_API_KEY.",
-        "addMcp.header": "An HTTP header name, like Authorization."
+        "addMcp.header": "An HTTP header name, like Authorization.",
+        "health.block.signedOut": "{when} is a relative time such as \"2 hours ago\".",
+        "health.testedAgo": "{when} is a relative time such as \"2 hours ago\".",
+        "health.stage.operational": "A connection whose tools a coworker can call right now.",
+        "health.signIn": "Shown in the Connection group when a test of an app signed in through a browser (OAuth, Google) fails: the same reasons as a refused key, without speaking of a key. {name} is the app's name."
     },
     "title": "Vault",
     "description": "Sign in to an app once, then pick the coworkers that use it.",
@@ -32,6 +36,56 @@
         "needsAuth": "Signed out",
         "signInRequired": "Sign-in required",
         "needsConfig": "Not set up"
+    },
+    "health": {
+        "title": "Connection",
+        "test": "Test connection",
+        "testAgain": "Test again",
+        "testing": "Testing…",
+        "stage": {
+            "saved": "Saved",
+            "authorized": "Authorized",
+            "connected": "Connected",
+            "operational": "Operational"
+        },
+        "running": {
+            "authorized": "Checking key…",
+            "connected": "Reaching server…",
+            "operational": "Listing tools…"
+        },
+        "badge": {
+            "operational": "Operational",
+            "connected": "Connected",
+            "noTools": "No tools",
+            "notTested": "Not tested",
+            "noAnswer": "No answer",
+            "failing": "Failing"
+        },
+        "key": "Key",
+        "tools": "{count, plural, one {# tool} other {# tools}}",
+        "coworkers": "{count, plural, =0 {no coworker} one {# coworker} other {# coworkers}}",
+        "block": {
+            "notSetUp": "Not set up yet.",
+            "signedOut": "Signed out {when}. Its coworkers can't use it until someone signs in again.",
+            "neverTested": "Never tested. Run a test to see whether its coworkers can use it.",
+            "noTools": "Its server answers but lists no tool: coworkers have nothing to call.",
+            "noCoworker": "Working, but no coworker holds it yet."
+        },
+        "rawError": "Server said",
+        "testedAgo": "Tested {when}",
+        "passedAgo": "Passed {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} refused the sign-in.",
+                "detail": "Reconnect it to sign in again."
+            },
+            "forbidden": {
+                "detail": "This sign-in can't read your {name} account."
+            },
+            "outage": {
+                "detail": "Sign-in kept. Try again in a minute."
+            }
+        }
     },
     "detail": {
         "signedOut": "Signed out: its coworkers can't use {name} until someone signs in again.",

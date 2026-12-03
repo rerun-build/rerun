@@ -22,6 +22,56 @@
         "signInRequired": "로그인 필요",
         "needsConfig": "설정 안 됨"
     },
+    "health": {
+        "title": "연결",
+        "test": "연결 테스트",
+        "testAgain": "다시 테스트",
+        "testing": "테스트 중…",
+        "stage": {
+            "saved": "저장됨",
+            "authorized": "승인됨",
+            "connected": "연결됨",
+            "operational": "정상 작동"
+        },
+        "running": {
+            "authorized": "키 확인 중…",
+            "connected": "서버에 연결 중…",
+            "operational": "도구 목록 가져오는 중…"
+        },
+        "badge": {
+            "operational": "정상 작동",
+            "connected": "연결됨",
+            "noTools": "도구 없음",
+            "notTested": "테스트 안 함",
+            "noAnswer": "응답 없음",
+            "failing": "오류"
+        },
+        "key": "키",
+        "tools": "{count, plural, other {도구 #개}}",
+        "coworkers": "{count, plural, =0 {동료 없음} other {동료 #명}}",
+        "block": {
+            "notSetUp": "아직 설정되지 않았어요.",
+            "signedOut": "{when} 로그아웃됐어요. 누군가 다시 로그인할 때까지 동료가 사용할 수 없어요.",
+            "neverTested": "아직 테스트하지 않았어요. 테스트를 실행해 동료가 사용할 수 있는지 확인하세요.",
+            "noTools": "서버는 응답하지만 도구가 하나도 없어요. 동료가 호출할 것이 없어요.",
+            "noCoworker": "정상 작동하지만 아직 사용하는 동료가 없어요."
+        },
+        "rawError": "서버 응답",
+        "testedAgo": "{when} 테스트",
+        "passedAgo": "{when} 통과",
+        "signIn": {
+            "rejected": {
+                "title": "{name}에서 로그인을 거부했어요.",
+                "detail": "다시 연결해서 로그인하세요."
+            },
+            "forbidden": {
+                "detail": "이 로그인으로는 {name} 계정을 읽을 수 없어요."
+            },
+            "outage": {
+                "detail": "로그인은 유지해 두었어요. 1분 뒤 다시 시도하세요."
+            }
+        }
+    },
     "detail": {
         "signedOut": "로그아웃됨: 누군가 다시 로그인할 때까지 동료가 {name} 앱을 사용할 수 없어요.",
         "signInRequired": "동료가 사용할 수 있도록 {name}에 로그인하세요.",

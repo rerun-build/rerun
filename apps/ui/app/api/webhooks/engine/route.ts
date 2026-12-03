@@ -4,6 +4,7 @@ import { closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_s
 import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.service'
 import { followAuthorOfCreatedTask } from '@/app/api/_services/notification-audience.service'
 import { recordNotification } from '@/app/api/_services/notification.service'
+import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
 import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook } from '@/lib/webhooks/hub-events'
@@ -46,6 +47,9 @@ export async function POST(req: Request) {
         const { message, metadata } = signedOut.data
         const key = typeof metadata?.slug === 'string' ? metadata.slug : typeof metadata?.itemId === 'string' ? metadata.itemId : 'vault'
         after(() => emitConnectionEvent({ workspaceId: engine.workspaceId }, 'connection.expired', { kind: 'vault', key, label: message ?? null }))
+        const itemId = typeof metadata?.itemId === 'string' ? metadata.itemId : null
+        // After the response: it reads the entry on the machine that is waiting for it.
+        if (itemId && !engine.isSandbox) after(() => alertLostVaultEntry(engine.workspaceId, itemId))
         return Response.json({ ok: true }, { status: 202 })
     }
 

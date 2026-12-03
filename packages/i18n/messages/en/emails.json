@@ -15,6 +15,7 @@
         "trialStarted.perMonth": "{price} is an amount with its currency (\"$49\").",
         "runFailed": "Email sent when a coworker's run broke. The heading is both the subject and the title; the error follows in a bubble.",
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
+        "accountSignedOut.app": "The same email for an app of the Vault (HubSpot, a custom MCP server) whose sign-in was lost or whose server refused a test. {account} is the app's name.",
         "accountSignedOut.more": "Last item of the list of coworkers: \"Lead Scout, Blog Writer and 2 more\".",
         "paymentFailed": "{pausedAt} is a day and an hour in UTC (\"25 November, 16:00 UTC\"), {amount} an amount with its currency.",
         "organizationCreditOut.bodyNamed": "To the team of an agency: one of the workspaces it runs for a client has no AI credits left.",
@@ -178,6 +179,13 @@
             "body": "{count, plural, one {{coworkers} of {workspace} starts again as soon as you update it.} other {{coworkers} of {workspace} start again as soon as you update it.}}",
             "bodyUnnamed": "The coworkers of {workspace} that run on {account} start again as soon as you update it.",
             "button": "Update the key"
+        },
+        "app": {
+            "subject": "{account} stopped working: {count, plural, one {# coworker can't use it} other {# coworkers can't use it}}",
+            "heading": "{account} stopped working",
+            "body": "{count, plural, one {{coworkers} of {workspace} can't use it until you reconnect it in the Vault.} other {{coworkers} of {workspace} can't use it until you reconnect it in the Vault.}}",
+            "bodyUnnamed": "The coworkers of {workspace} that use {account} can't until you reconnect it in the Vault.",
+            "button": "Open the Vault"
         }
     },
     "agentIdle": {

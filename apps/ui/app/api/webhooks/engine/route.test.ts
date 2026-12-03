@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner } from '@/app/api/_services/workspace-owner.service'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
 import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
+import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { pushNotification, sendNotificationEmail } from '@rerun/cloud/email'
 import { loadPresence } from '@/app/api/_services/presence.service'
 import { captureServer } from '@rerun/analytics/server'
@@ -22,6 +23,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn() }
 vi.mock('@/app/api/_services/presence.service', () => ({ loadPresence: vi.fn().mockResolvedValue([]) }))
 vi.mock('@rerun/cloud/email', () => ({ sendNotificationEmail: vi.fn(), BANNER_WARM_INLINE_MS: 0, alertBanner: vi.fn(async () => undefined), emailPortrait: vi.fn(async () => undefined), buildUnsubscribeUrl: (userId: string) => `https://app.rerun.build/unsubscribe?u=${userId}`, pushNotification: vi.fn() }))
 vi.mock('@/lib/og/alert-crew', () => ({ coworkerAlertBoard: vi.fn(async () => null) }))
+vi.mock('@/app/api/_services/vault-alert.service', () => ({ alertLostVaultEntry: vi.fn() }))
 vi.mock('@/app/api/_services/ai-account-alert.service', () => ({ alertSignedOutAccounts: vi.fn(), closeReconnectedAccounts: vi.fn(), releaseSignedOutSessions: vi.fn() }))
 vi.mock('@rerun/cloud/engines', () => ({ claimPoolEngine: vi.fn() }))
 const afterTasks = vi.hoisted(() => [] as Promise<unknown>[])
@@ -194,6 +196,19 @@ describe('POST /api/webhooks/engine', () => {
 
             expect(response.status).toBe(202)
             expect(db.writes('notifications')).toEqual([])
+        })
+
+        it('tells the admins once the machine has its answer, never in a sandbox', async () => {
+            await POST(request({ event: 'box.vault.signed_out', kind: 'connector', agentId: null, message: 'Linear', metadata: { itemId: 'item-1' } }))
+            await afterResponse()
+            expect(alertLostVaultEntry).not.toHaveBeenCalled()
+
+            sandbox = false
+            forgetMachine(WORKSPACE_ID)
+            await POST(request({ event: 'box.vault.signed_out', kind: 'connector', agentId: null, message: 'Linear', metadata: { itemId: 'item-1' } }))
+            await afterResponse()
+
+            expect(alertLostVaultEntry).toHaveBeenCalledWith(WORKSPACE_ID, 'item-1')
         })
     })
 

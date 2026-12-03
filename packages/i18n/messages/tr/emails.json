@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{workspace} çalışma alanından {coworkers}, anahtarı güncellediğiniz anda yeniden çalışır.} other {{workspace} çalışma alanından {coworkers}, anahtarı güncellediğiniz anda yeniden çalışır.}}",
             "bodyUnnamed": "{workspace} çalışma alanında {account} ile çalışan coworker'lar, anahtarı güncellediğiniz anda yeniden çalışır.",
             "button": "Anahtarı güncelle"
+        },
+        "app": {
+            "subject": "{account} çalışmayı durdurdu: {count, plural, one {# coworker kullanamıyor} other {# coworker kullanamıyor}}",
+            "heading": "{account} çalışmayı durdurdu",
+            "body": "{count, plural, one {{workspace} çalışma alanından {coworkers}, siz Vault'ta yeniden bağlayana kadar bunu kullanamaz.} other {{workspace} çalışma alanından {coworkers}, siz Vault'ta yeniden bağlayana kadar bunu kullanamaz.}}",
+            "bodyUnnamed": "{workspace} çalışma alanında {account} kullanan coworker'lar, siz Vault'ta yeniden bağlayana kadar kullanamaz.",
+            "button": "Vault'u aç"
         }
     },
     "agentIdle": {

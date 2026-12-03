@@ -524,6 +524,8 @@
     "vaultPaidAppEveryone": "אפליקציה בתשלום מצורפת לכל עמית בנפרד",
     "vaultMethodUnsupported": "אי אפשר לשמור את האפליקציה הזו ב-Vault. אפשר לחבר אותה מהלשונית אפליקציות של עמית.",
     "vaultRenameUnsupported": "המכונה של סביבת העבודה שלך עדיין לא יכולה לשנות שם של חשבון. היא תוכל בעדכון הבא שלה.",
+    "vaultTestUnsupported": "המכונה של סביבת העבודה שלך עדיין לא יכולה לבדוק חיבור. היא תוכל אחרי העדכון הבא שלה.",
+    "vaultTestNothingToDial": "{name} רץ על המכונה של סביבת העבודה שלך, ולכן אין כאן שרת לבדוק.",
     "vaultConflictEveryone": "כל עמית כבר מקבל את {name} מפריט אחר ב-Vault שמשותף עם כולם",
     "vaultConflictSomeone": "עמית כבר מקבל את {name} מפריט אחר ב-Vault",
     "vaultMcpTarget": "יש לתת לשרת כתובת או פקודה",

@@ -155,6 +155,13 @@
             "body": "{count, plural, one {يعود {coworkers} في {workspace} إلى العمل فور تحديثه.} other {يعود {coworkers} في {workspace} إلى العمل فور تحديثه.}}",
             "bodyUnnamed": "يعود الزملاء الذين يعملون على {account} في {workspace} إلى العمل فور تحديثه.",
             "button": "حدّث المفتاح"
+        },
+        "app": {
+            "subject": "توقف {account} عن العمل: {count, plural, one {لا يستطيع زميل واحد استخدامه} two {لا يستطيع زميلان استخدامه} few {لا يستطيع # زملاء استخدامه} many {لا يستطيع # زميلًا استخدامه} other {لا يستطيع # زميل استخدامه}}",
+            "heading": "توقف {account} عن العمل",
+            "body": "{count, plural, one {لا يستطيع {coworkers} في {workspace} استخدامه حتى تعيد ربطه في Vault.} other {لا يستطيع {coworkers} في {workspace} استخدامه حتى تعيد ربطه في Vault.}}",
+            "bodyUnnamed": "لا يستطيع زملاء {workspace} الذين يستخدمون {account} ذلك حتى تعيد ربطه في Vault.",
+            "button": "افتح Vault"
         }
     },
     "agentIdle": {

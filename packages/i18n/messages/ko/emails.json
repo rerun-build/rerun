@@ -155,6 +155,13 @@
             "body": "{count, plural, other {키를 업데이트하면 {workspace}의 동료({coworkers})가 다시 시작돼요.}}",
             "bodyUnnamed": "키를 업데이트하면 {account}에서 돌아가는 {workspace}의 동료가 다시 시작돼요.",
             "button": "키 업데이트"
+        },
+        "app": {
+            "subject": "{account} 작동 중지: {count, plural, other {동료 #명 사용 불가}}",
+            "heading": "{account}이(가) 작동을 멈췄어요",
+            "body": "{count, plural, other {Vault에서 다시 연결하기 전까지 {workspace}의 동료({coworkers})가 사용할 수 없어요.}}",
+            "bodyUnnamed": "Vault에서 다시 연결하기 전까지 {account}을(를) 쓰는 {workspace}의 동료가 사용할 수 없어요.",
+            "button": "Vault 열기"
         }
     },
     "agentIdle": {

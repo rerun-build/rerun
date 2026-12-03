@@ -11,12 +11,15 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { POST } from './route'
 import { getVaultItem, patchVaultItem } from '@/lib/engine/vault-client'
+import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/app/api/_services/services.service', () => ({ loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn(), getWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(), upsertRegistryEntry: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), patchVaultItem: vi.fn(async () => ({})) }))
+vi.mock('@/app/api/_services/vault-alert.service', () => ({ alertLostVaultEntry: vi.fn(async () => {}) }))
+vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), executeTool: vi.fn(), listToolkitTools: vi.fn(), uploadComposioFile: vi.fn(), getConnectedAccount: vi.fn(), getAuthConfigScopes: vi.fn(), deleteConnectedAccount: vi.fn(async () => {}) }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), fetchRawFile: vi.fn() }))
 
@@ -299,6 +302,7 @@ describe('POST /api/mcp/composio/[slug]', () => {
 
             expect(text).toMatch(/^Gmail is connected without every permission it needs\./)
             expect(patchVaultItem).toHaveBeenCalledWith(conn, 'item-1', { status: 'needs_auth' })
+            expect(alertLostVaultEntry).toHaveBeenCalledWith(WORKSPACE_ID, 'item-1')
             expect(deleteConnectedAccount).not.toHaveBeenCalled()
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
         })
@@ -311,6 +315,7 @@ describe('POST /api/mcp/composio/[slug]', () => {
 
             expect(text).toMatch(/^Gmail is connected without every permission it needs\./)
             expect(patchVaultItem).not.toHaveBeenCalled()
+            expect(alertLostVaultEntry).not.toHaveBeenCalled()
             expect(deleteConnectedAccount).not.toHaveBeenCalled()
         })
 
@@ -410,7 +415,25 @@ describe('POST /api/mcp/composio/[slug]', () => {
             const body = await (await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())).json()
             expect(body.result.content[0].text).toMatch(/expired or was revoked/)
             expect(patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'item-1', { status: 'needs_auth' })
+            expect(alertLostVaultEntry).toHaveBeenCalledWith(WORKSPACE_ID, 'item-1')
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        })
+
+        it('tells the admins only once, and never from a sandbox nor when the box kept the entry signed in', async () => {
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: 'No connected account found' })
+            vi.mocked(getVaultItem).mockResolvedValue(entry({ status: 'needs_auth' }) as never)
+            await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())
+            expect(alertLostVaultEntry).not.toHaveBeenCalled()
+
+            vi.mocked(getVaultItem).mockResolvedValue(entry() as never)
+            vi.mocked(patchVaultItem).mockRejectedValueOnce(new Error('box unreachable'))
+            await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())
+            expect(alertLostVaultEntry).not.toHaveBeenCalled()
+
+            vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: WORKSPACE_ID, isSandbox: true })
+            await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())
+            expect(patchVaultItem).toHaveBeenLastCalledWith(expect.anything(), 'item-1', { status: 'needs_auth' })
+            expect(alertLostVaultEntry).not.toHaveBeenCalled()
         })
     })
 

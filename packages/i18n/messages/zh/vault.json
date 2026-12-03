@@ -22,6 +22,56 @@
         "signInRequired": "需要登录",
         "needsConfig": "未设置"
     },
+    "health": {
+        "title": "连接",
+        "test": "测试连接",
+        "testAgain": "再次测试",
+        "testing": "正在测试…",
+        "stage": {
+            "saved": "已保存",
+            "authorized": "已授权",
+            "connected": "已连接",
+            "operational": "运行正常"
+        },
+        "running": {
+            "authorized": "正在检查密钥…",
+            "connected": "正在连接服务器…",
+            "operational": "正在列出工具…"
+        },
+        "badge": {
+            "operational": "运行正常",
+            "connected": "已连接",
+            "noTools": "无工具",
+            "notTested": "未测试",
+            "noAnswer": "无响应",
+            "failing": "出错"
+        },
+        "key": "密钥",
+        "tools": "{count, plural, other {# 个工具}}",
+        "coworkers": "{count, plural, =0 {没有同事} other {# 位同事}}",
+        "block": {
+            "notSetUp": "尚未设置。",
+            "signedOut": "{when}已退出登录。在有人重新登录之前，同事无法使用它。",
+            "neverTested": "从未测试。运行一次测试，看看同事能否使用它。",
+            "noTools": "其服务器有响应，但没有列出任何工具：同事无可调用的内容。",
+            "noCoworker": "运行正常，但还没有同事使用它。"
+        },
+        "rawError": "服务器返回",
+        "testedAgo": "{when}测试",
+        "passedAgo": "{when}通过",
+        "signIn": {
+            "rejected": {
+                "title": "{name} 拒绝了登录。",
+                "detail": "请重新连接以再次登录。"
+            },
+            "forbidden": {
+                "detail": "此登录无法读取您的 {name} 账号。"
+            },
+            "outage": {
+                "detail": "登录已保留，请一分钟后重试。"
+            }
+        }
+    },
     "detail": {
         "signedOut": "已退出登录：在有人重新登录之前，同事无法使用 {name}。",
         "signInRequired": "登录 {name}，同事才能使用它。",

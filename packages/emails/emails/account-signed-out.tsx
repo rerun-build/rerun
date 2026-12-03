@@ -3,14 +3,15 @@ import type { Brand } from "@rerun/contracts";
 import { AlertMessage } from "../components/AlertMessage";
 import { emailTranslator, type EmailLocale, type EmailTranslator } from "../i18n";
 
-// A subscription is signed in to, a key is replaced: the same stop, not the same way out.
-export type AccountKind = "subscription" | "key";
+// A subscription is signed in to, a key is replaced: the same stop, not the same way out. An app of
+// the Vault is reconnected from its entry.
+export type AccountKind = "subscription" | "key" | "app";
 
 const NAMES_SHOWN = 4;
 
 export interface AccountSignedOutProps {
   kind: AccountKind;
-  /** What people call the account: "Claude", "ChatGPT", "OpenAI". */
+  /** What people call the account: "Claude", "ChatGPT", "OpenAI", or an app of the Vault: "HubSpot". */
   account: string;
   /** The coworkers it stopped. Empty when they could not be told. */
   coworkers: string[];

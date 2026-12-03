@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} מ-{workspace} יחזור לפעול ברגע שתעדכן אותו.} other {{coworkers} מ-{workspace} יחזרו לפעול ברגע שתעדכן אותו.}}",
             "bodyUnnamed": "העמיתים של {workspace} שפועלים על {account} יחזרו לפעול ברגע שתעדכן אותו.",
             "button": "לעדכן את המפתח"
+        },
+        "app": {
+            "subject": "{account} הפסיק לעבוד: {count, plural, one {עמית אחד לא יכול להשתמש בו} two {שני עמיתים לא יכולים להשתמש בו} other {# עמיתים לא יכולים להשתמש בו}}",
+            "heading": "{account} הפסיק לעבוד",
+            "body": "{count, plural, one {{coworkers} מ-{workspace} לא יכול להשתמש בו עד שתחבר אותו מחדש ב-Vault.} other {{coworkers} מ-{workspace} לא יכולים להשתמש בו עד שתחבר אותו מחדש ב-Vault.}}",
+            "bodyUnnamed": "העמיתים של {workspace} שמשתמשים ב-{account} לא יכולים עד שתחבר אותו מחדש ב-Vault.",
+            "button": "לפתוח את Vault"
         }
     },
     "agentIdle": {

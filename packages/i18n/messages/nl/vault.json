@@ -22,6 +22,56 @@
         "signInRequired": "Inloggen vereist",
         "needsConfig": "Niet ingesteld"
     },
+    "health": {
+        "title": "Verbinding",
+        "test": "Verbinding testen",
+        "testAgain": "Opnieuw testen",
+        "testing": "Testen…",
+        "stage": {
+            "saved": "Opgeslagen",
+            "authorized": "Geautoriseerd",
+            "connected": "Verbonden",
+            "operational": "Operationeel"
+        },
+        "running": {
+            "authorized": "Sleutel controleren…",
+            "connected": "Server bereiken…",
+            "operational": "Tools ophalen…"
+        },
+        "badge": {
+            "operational": "Operationeel",
+            "connected": "Verbonden",
+            "noTools": "Geen tools",
+            "notTested": "Niet getest",
+            "noAnswer": "Geen antwoord",
+            "failing": "Mislukt"
+        },
+        "key": "Sleutel",
+        "tools": "{count, plural, one {# tool} other {# tools}}",
+        "coworkers": "{count, plural, =0 {geen coworker} one {# coworker} other {# coworkers}}",
+        "block": {
+            "notSetUp": "Nog niet ingesteld.",
+            "signedOut": "Uitgelogd {when}. De coworkers kunnen het niet gebruiken tot iemand weer inlogt.",
+            "neverTested": "Nooit getest. Voer een test uit om te zien of de coworkers het kunnen gebruiken.",
+            "noTools": "De server antwoordt maar toont geen tool: de coworkers hebben niets om aan te roepen.",
+            "noCoworker": "Werkt, maar nog geen coworker gebruikt het."
+        },
+        "rawError": "Antwoord van de server",
+        "testedAgo": "Getest {when}",
+        "passedAgo": "Geslaagd {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} heeft de aanmelding geweigerd.",
+                "detail": "Verbind het opnieuw om weer in te loggen."
+            },
+            "forbidden": {
+                "detail": "Deze aanmelding kan je {name}-account niet lezen."
+            },
+            "outage": {
+                "detail": "Aanmelding bewaard. Probeer het over een minuut opnieuw."
+            }
+        }
+    },
     "detail": {
         "signedOut": "Uitgelogd: de coworkers kunnen {name} pas weer gebruiken als iemand opnieuw inlogt.",
         "signInRequired": "Log in bij {name} zodat de coworkers het kunnen gebruiken.",

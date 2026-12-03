@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} de {workspace} volta a rodar assim que você a atualizar.} other {{coworkers} de {workspace} voltam a rodar assim que você a atualizar.}}",
             "bodyUnnamed": "Os coworkers de {workspace} que rodam no {account} voltam a rodar assim que você a atualizar.",
             "button": "Atualizar a chave"
+        },
+        "app": {
+            "subject": "{account} parou de funcionar: {count, plural, one {# coworker não consegue usá-lo} other {# coworkers não conseguem usá-lo}}",
+            "heading": "{account} parou de funcionar",
+            "body": "{count, plural, one {{coworkers} de {workspace} não consegue usá-lo até você reconectá-lo no Vault.} other {{coworkers} de {workspace} não conseguem usá-lo até você reconectá-lo no Vault.}}",
+            "bodyUnnamed": "Os coworkers de {workspace} que usam o {account} não conseguem até você reconectá-lo no Vault.",
+            "button": "Abrir o Vault"
         }
     },
     "agentIdle": {

@@ -2,6 +2,7 @@
 
 import { vaultAccountLabel } from '@rerun/contracts'
 import { useMemo, useState } from 'react'
+import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
 
 import type { VaultEntryView, VaultListing } from '@/app/api/_services/vault.service'
@@ -15,6 +16,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
+import { useThrownText } from '@/hooks/useErrorText'
 import { KeyIcon, LockKeyholeIcon, PlusIcon, SearchIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { Badge, ScrollFade } from '@rerun/ui/primitives'
@@ -28,8 +30,10 @@ import { PaidAccountStatusBadge, VaultPaidAccountActions, VaultPaidAccountDetail
 import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import { VaultAppTile } from './VaultAppTile'
+import { VaultHealthBadge } from './VaultConnectionHealth'
+import { neverSignedIn, type VaultEntryHealth, type VaultTestStage } from '@/lib/vault/health'
 import { VaultCoworkerFaces, type VaultUsage } from './VaultCoworkerFaces'
-import { matchesVaultQuery, neverSignedIn, vaultGroupOf } from './vault-text'
+import { matchesVaultQuery, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
@@ -52,10 +56,49 @@ type Props = {
     loadPopularApps?: () => Promise<VaultCatalogApp[]>
     // An entry or a paid account to open on, as list_vault names it.
     initialEntryId?: string
+    // Tests an entry's connection on the box, and keeps what it found there.
+    testEntry?: (id: string) => Promise<VaultEntryHealth>
 }
 
-export function VaultPanel({ listing, paid = [], error, onChanged, loadPopularApps, initialEntryId }: Props) {
+const HEALTH_STEP_MS = 700
+const TEST_STEP: Record<VaultTestStage, number> = { authorized: 0, connected: 1, operational: 2 }
+
+export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadPopularApps, initialEntryId, testEntry }: Props) {
     const t = useTranslations('vault')
+    const thrownText = useThrownText()
+    // A test run here shows at once, until the Vault read again brings back what the box kept (`seen`:
+    // what it held when the test started). A box that keeps nothing goes on showing the test.
+    const [tested, setTested] = useState<Record<string, { health: VaultEntryHealth; seen: string }>>({})
+    const [running, setRunning] = useState<Record<string, VaultTestStage>>({})
+    const listing = useMemo(() => {
+        const shown = (entry: VaultEntryView) => {
+            const test = tested[entry.id]
+            return test && test.seen === JSON.stringify(entry.health ?? null) ? { ...entry, health: test.health } : entry
+        }
+        return loaded && { ...loaded, entries: loaded.entries.map(shown) }
+    }, [loaded, tested])
+    const runTest = async (id: string) => {
+        if (!testEntry) return
+        const seen = JSON.stringify(loaded?.entries.find(entry => entry.id === id)?.health ?? null)
+        setRunning(current => ({ ...current, [id]: 'authorized' }))
+        const timers = (['connected', 'operational'] as const).map((stage, index) => setTimeout(() => setRunning(current => (current[id] ? { ...current, [id]: stage } : current)), (index + 1) * HEALTH_STEP_MS))
+        try {
+            const health = await testEntry(id)
+            setTested(current => ({ ...current, [id]: { health, seen } }))
+            // A test can sign an entry out (a revoked Composio account): its status comes from the box.
+            await onChanged()
+        } catch (err) {
+            toast.error(thrownText(err, t('errors.changeFailed')))
+        } finally {
+            timers.forEach(clearTimeout)
+            setRunning(current => {
+                const next = { ...current }
+                delete next[id]
+                return next
+            })
+        }
+    }
+    const healthOf = (id: string) => (testEntry ? { running: running[id] ?? null, onTest: () => void runTest(id) } : undefined)
     const [page, setPage] = useState<VaultPage>(initialEntryId ? { kind: 'detail', id: initialEntryId } : { kind: 'list' })
     const [query, setQuery] = useState('')
     // Kept here rather than in the empty state, which unmounts on every trip to the Add page.
@@ -80,7 +123,8 @@ export function VaultPanel({ listing, paid = [], error, onChanged, loadPopularAp
     // is testing, the sign-in under way. Each belongs to the page it was started on.
     const [test, setTest] = useState<{ step: string; state: ConnectionTestState } | null>(null)
     const [signIn, setSignIn] = useState<{ step: string; attempt: SignInAttempt } | null>(null)
-    const testHere = test?.step === stepKey ? test.state : null
+    const selectedRun = page.kind === 'detail' ? running[page.id] : undefined
+    const testHere = test?.step === stepKey ? test.state : selectedRun ? { phase: 'testing' as const, step: TEST_STEP[selectedRun] } : null
     const signInHere = signIn?.step === stepKey ? signIn.attempt : null
     const reportTest = (state: ConnectionTestState | null) => setTest(state ? { step: stepKey, state } : null)
     const reportSignIn = (attempt: SignInAttempt | null) => setSignIn(attempt ? { step: stepKey, attempt } : null)
@@ -163,7 +207,7 @@ export function VaultPanel({ listing, paid = [], error, onChanged, loadPopularAp
                     ) : selectedPaid && listing ? (
                         <VaultPaidAccountDetail account={selectedPaid} listing={listing} onBack={back} onChanged={onChanged} />
                     ) : selected && listing ? (
-                        <VaultEntryDetail entry={selected} listing={listing} signIn={signInHere} onSignIn={reportSignIn} onTestChange={reportTest} onBack={back} onChanged={onChanged} />
+                        <VaultEntryDetail entry={selected} listing={listing} signIn={signInHere} onSignIn={reportSignIn} onTestChange={reportTest} onBack={back} onChanged={onChanged} health={healthOf(selected.id)} />
                     ) : !listing ? (
                         error ? <p className="p-4 text-sm text-muted-foreground">{error}</p> : <VaultSkeleton />
                     ) : empty ? (
@@ -179,7 +223,7 @@ export function VaultPanel({ listing, paid = [], error, onChanged, loadPopularAp
                                         <Input value={query} onChange={e => setQuery(e.target.value)} placeholder={t('search')} className="ps-8" aria-label={t('search')} />
                                     </div>
                                 )}
-                                <VaultGroups listing={listing} paid={paid} query={query} iconOf={iconOf} onOpen={id => setPage({ kind: 'detail', id })} onOpenPaid={connectionId => setPage({ kind: 'paid', connectionId })} />
+                                <VaultGroups listing={listing} paid={paid} query={query} iconOf={iconOf} onOpen={id => setPage({ kind: 'detail', id })} onOpenPaid={connectionId => setPage({ kind: 'paid', connectionId })} running={running} />
                             </div>
                         </ScrollFade>
                     )}
@@ -196,10 +240,11 @@ type VaultGroupsProps = {
     query: string
     iconOf: (entry: VaultEntryView, size?: 'sm' | 'md') => React.ReactNode
     onOpen: (id: string) => void
+    running: Record<string, VaultTestStage>
 }
 
 // The apps as tiles, recognised by their logo; the MCP servers and the secrets, which have none, as rows below.
-function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid }: VaultGroupsProps) {
+function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid, running }: VaultGroupsProps) {
     const t = useTranslations('vault')
     const shown = listing.entries.filter(entry => matchesVaultQuery(entry, query))
     const shownPaid = paid.filter(account => [account.name, account.label ?? ''].some(text => text.toLowerCase().includes(query.trim().toLowerCase())))
@@ -215,7 +260,7 @@ function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid }: Vault
                 <div className="@container">
                     <div className="grid grid-cols-2 gap-2 @md:grid-cols-3">
                         {apps.map(entry => (
-                            <VaultAppTile key={entry.id} icon={iconOf(entry, 'md')} name={entry.name} label={vaultAccountLabel(entry)} badges={<VaultStatusBadge entry={entry} />} usage={entry} onClick={() => onOpen(entry.id)} />
+                            <VaultAppTile key={entry.id} icon={iconOf(entry, 'md')} name={entry.name} label={vaultAccountLabel(entry)} badges={<VaultStatusBadge entry={entry} running={!!running[entry.id]} />} usage={entry} onClick={() => onOpen(entry.id)} />
                         ))}
                         {shownPaid.map(account => (
                             <VaultAppTile
@@ -242,7 +287,7 @@ function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid }: Vault
                             description={entry.kind === 'mcp' ? t('addPage.mcp') : t('addPage.secret')}
                             actions={
                                 <>
-                                    <VaultStatusBadge entry={entry} />
+                                    <VaultStatusBadge entry={entry} running={!!running[entry.id]} />
                                     <VaultCoworkerFaces usage={entry} />
                                 </>
                             }
@@ -264,9 +309,11 @@ function paidUsage(account: VaultPaidAccount, coworkerName: Map<string, string>)
     }
 }
 
-// A secret has no connection to report, so a working one carries no badge.
-export function VaultStatusBadge({ entry }: { entry: Pick<VaultEntryView, 'status' | 'kind' | 'oauth' | 'tokens'> }) {
+// A secret has no connection to report, so a working one carries no badge. A tested connection says
+// how far it goes.
+export function VaultStatusBadge({ entry, running }: { entry: VaultEntryView; running?: boolean }) {
     const t = useTranslations('vault')
+    if (entry.kind !== 'secret' && entry.status === 'active' && (entry.health?.testedAt || running)) return <VaultHealthBadge entry={entry} running={running} />
     if (entry.status === 'active')
         return entry.kind === 'secret' ? null : (
             <Badge size="xs" tone="green" glow={false}>

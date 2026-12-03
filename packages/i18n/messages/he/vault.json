@@ -22,6 +22,56 @@
         "signInRequired": "נדרשת התחברות",
         "needsConfig": "לא הוגדר"
     },
+    "health": {
+        "title": "חיבור",
+        "test": "בדיקת החיבור",
+        "testAgain": "לבדוק שוב",
+        "testing": "בודק…",
+        "stage": {
+            "saved": "נשמר",
+            "authorized": "אושר",
+            "connected": "מחובר",
+            "operational": "פעיל"
+        },
+        "running": {
+            "authorized": "בודק את המפתח…",
+            "connected": "פונה לשרת…",
+            "operational": "מפרט כלים…"
+        },
+        "badge": {
+            "operational": "פעיל",
+            "connected": "מחובר",
+            "noTools": "אין כלים",
+            "notTested": "לא נבדק",
+            "noAnswer": "אין מענה",
+            "failing": "תקול"
+        },
+        "key": "מפתח",
+        "tools": "{count, plural, one {כלי אחד} two {# כלים} other {# כלים}}",
+        "coworkers": "{count, plural, =0 {אין עמיתים} one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
+        "block": {
+            "notSetUp": "עדיין לא הוגדר.",
+            "signedOut": "התנתק {when}. העמיתים שלו לא יכולים להשתמש בו עד שמישהו יתחבר שוב.",
+            "neverTested": "מעולם לא נבדק. הרצת בדיקה תראה אם העמיתים שלו יכולים להשתמש בו.",
+            "noTools": "השרת שלו עונה אבל לא מציג אף כלי: אין לעמיתים מה להפעיל.",
+            "noCoworker": "עובד, אבל אין עדיין עמית שמשתמש בו."
+        },
+        "rawError": "השרת השיב",
+        "testedAgo": "נבדק {when}",
+        "passedAgo": "עבר {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} דחה את ההתחברות.",
+                "detail": "צריך להתחבר מחדש כדי להיכנס שוב."
+            },
+            "forbidden": {
+                "detail": "ההתחברות הזו לא יכולה לקרוא את החשבון שלך ב-{name}."
+            },
+            "outage": {
+                "detail": "ההתחברות נשמרה. אפשר לנסות שוב בעוד דקה."
+            }
+        }
+    },
     "detail": {
         "signedOut": "מנותק: העמיתים לא יכולים להשתמש ב-{name} עד שמישהו יתחבר שוב.",
         "signInRequired": "התחבר ל-{name} כדי שהעמיתים יוכלו להשתמש בו.",

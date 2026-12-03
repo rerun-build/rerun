@@ -190,6 +190,7 @@
         "budgetExhausted": "Je {brand}-tegoed voor deze maand is op. Geplande en getriggerde runs op {brand}-modellen zijn gepauzeerd, en coworkers kunnen geen leads, SEO- of social-data kopen, totdat het wordt gereset of je credits toevoegt.",
         "rerunCreditNotIncluded": "Je abonnement bevat geen {brand}-credits, dus coworkers kunnen niet op {brand}-modellen draaien en geen leads, SEO- of social-data kopen. Laat ze draaien op je eigen AI via AI-providers, of koop {brand}-credits.",
         "managedCreditOut": "Deze workspace heeft geen tegoed meer. Neem contact op met {manager} voor meer: tot dan zijn geplande en getriggerde runs gepauzeerd, en kunnen coworkers geen leads, SEO- of social-data kopen.",
-        "managedCreditNotGiven": "{manager} heeft deze workspace geen credits gegeven, dus coworkers kunnen niet op {manager}-modellen draaien en geen leads, SEO- of social-data kopen. Laat ze draaien op je eigen AI via AI-providers."
+        "managedCreditNotGiven": "{manager} heeft deze workspace geen credits gegeven, dus coworkers kunnen niet op {manager}-modellen draaien en geen leads, SEO- of social-data kopen. Laat ze draaien op je eigen AI via AI-providers.",
+        "vaultLost": "{app} werkt niet meer. Verbind het opnieuw in de Vault zodat je coworkers het weer kunnen gebruiken."
     }
 }

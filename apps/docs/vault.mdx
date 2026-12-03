@@ -30,16 +30,46 @@ Each entry says who uses it: **Every coworker**, the names of the coworkers, or 
 
 ### Statuses
 
-Each app and each MCP server shows its status, on its tile and in its entry. A secret shows none while it works. The status is the one the Vault last recorded, not a live test of the connection.
+Each app and each MCP server shows its status, on its tile and in its entry. A secret shows none while it works. The status is the one the Vault last recorded: run a [connection test](#test-a-connection) to check it now.
 
 | Badge | What it means |
 | --- | --- |
-| **Connected** | It works: its coworkers use it. A paid app's account shows it once it is ready |
+| **Connected** | It is signed in and has not been tested yet, or it passed its last test but no coworker uses it. A paid app's account shows it once it is ready |
+| **Operational** | It passed its last test: its server listed tools, and at least one coworker uses it |
+| **No tools** | Its server answered its last test but listed no tool: its coworkers have nothing to call |
+| **No answer** | Its server was down or too slow at its last test. The key is kept: test it again later |
+| **Failing** | Its server refused its last test. The entry says why, with the server's own answer |
 | **Signed out** | Its coworkers can't use the app until someone signs in again. Open the entry and click **Reconnect**: it is signed in again for all of them at once. For a paid app's account, **Reconnect** opens the app's window on that account |
 | **Sign-in required** | An MCP server that asks for a sign-in nobody has made yet. Its coworkers can't use it: open the entry and click **Connect** |
 | **Not set up** | The app is waiting for a credential. Open the entry and fill in its form |
 
 To sign in to a connected account again, open its entry and click **Reconnect** at the top right.
+
+### Test a connection
+
+Open an app or an MCP server and click **Test connection** in its **Connection** group. Rerun dials its server the way a coworker would, without running a coworker and without spending AI credits. The group climbs four steps:
+
+| Step | Reached when |
+| --- | --- |
+| **Saved** | The Vault holds the entry, since the date shown |
+| **Authorized** | It is signed in (since the time shown) or holds a key |
+| **Connected** | Its server answered the last test, from the address shown |
+| **Operational** | Its server listed tools and a coworker uses it: the number of tools and of coworkers shows |
+
+The step where it stops says why: signed out, never tested, a key the server refused (401), a key without the rights it needs (403), a server nobody answers at, the provider down, no tool listed, or no coworker using it yet. Under a refusal, **Server said** gives the server's raw answer. The bottom line says when it was last tested and when it last passed. Click **Test again** to test it once more.
+
+For an app connected through Composio (HubSpot, Google apps), the test also asks Composio whether the account is still active: one revoked or expired goes to **Signed out**.
+
+Only a member who may change the entry tests it (see [Who can do what](#who-can-do-what)). An app signed in through Rerun (Gmail, Google Calendar) lists the same tools whatever its account: its test proves the sign-in only when the token is due to be refreshed. A server your workspace's machine starts itself, by command, has nothing to dial: it shows no **Connection** group.
+
+### When a connection stops working
+
+When an app of the Vault is signed out because its sign-in can no longer be refreshed, when a coworker finds an app connected through Composio (HubSpot, Google apps) signed out while it uses it, or when a test finds its server refusing it after it worked, the admins of the workspace hear about it:
+
+- in the app and on their devices, where notifications are on, like **HubSpot stopped working**. Clicking it opens the Vault on the entry.
+- by email, for the admins who are not in the app at that moment, once per lost connection, with the coworkers that use it and a button that opens its entry.
+
+Signing in again, or a test that passes, closes the alert: the next time the connection stops, they hear about it again.
 
 ## Add to the Vault
 
@@ -156,7 +186,7 @@ The Vault follows the roles and the Box access of [Teams and workspaces](/teams)
 | Open the Vault | Every member |
 | Add an entry | A member who manages at least one Box (**Manage a Box to add to the Vault**) |
 | Switch an entry on or off for a coworker | A member who manages that coworker's Box (**You don't manage this coworker's Box**) |
-| Change an entry other coworkers use, rename an account | An admin, or a member who manages the Box of every coworker that uses it |
+| Change an entry other coworkers use, rename an account, test its connection | An admin, or a member who manages the Box of every coworker that uses it |
 | Switch on **Every coworker**, change or rename an entry shared with every coworker, delete an entry | An admin (**Only an admin can do this**) |
 | Reconnect or disconnect an account of a paid app | An admin (**Only an admin can do this**) |
 

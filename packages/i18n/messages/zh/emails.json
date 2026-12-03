@@ -155,6 +155,13 @@
             "body": "{count, plural, other {您更新密钥后，{workspace} 的 {coworkers} 会立即恢复运行。}}",
             "bodyUnnamed": "您更新密钥后，{workspace} 中使用 {account} 的同事会立即恢复运行。",
             "button": "更新密钥"
+        },
+        "app": {
+            "subject": "{account} 已停止运行：{count, plural, other {# 位同事无法使用}}",
+            "heading": "{account} 已停止运行",
+            "body": "{count, plural, other {您在 Vault 中重新连接之前，{workspace} 的 {coworkers} 无法使用它。}}",
+            "bodyUnnamed": "您在 Vault 中重新连接之前，{workspace} 中使用 {account} 的同事无法使用它。",
+            "button": "打开 Vault"
         }
     },
     "agentIdle": {

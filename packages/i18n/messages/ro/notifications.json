@@ -190,6 +190,7 @@
         "budgetExhausted": "Creditele {brand} din această lună sunt epuizate. Rulările programate și declanșate pe modelele {brand} sunt în pauză, iar coworkerii nu pot cumpăra leaduri, date SEO sau de social media până la reînnoire sau până adăugați credite.",
         "rerunCreditNotIncluded": "Abonamentul nu include credite {brand}, așa că coworkerii nu pot rula pe modelele {brand} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI sau cumpărați credite {brand}.",
         "managedCreditOut": "Acest spațiu de lucru nu mai are credite. Contactați {manager} ca să primiți mai multe: până atunci, rulările programate și declanșate sunt în pauză, iar coworkerii nu pot cumpăra leaduri, date SEO sau de social media.",
-        "managedCreditNotGiven": "{manager} nu a alocat credite acestui spațiu de lucru, așa că coworkerii nu pot rula pe modelele {manager} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI."
+        "managedCreditNotGiven": "{manager} nu a alocat credite acestui spațiu de lucru, așa că coworkerii nu pot rula pe modelele {manager} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI.",
+        "vaultLost": "{app} nu mai funcționează. Reconectați-l în Vault pentru ca coworkerii dumneavoastră să îl poată folosi din nou."
     }
 }

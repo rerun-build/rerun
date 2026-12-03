@@ -524,6 +524,8 @@
     "vaultPaidAppEveryone": "유료 앱은 동료마다 따로 연결해요",
     "vaultMethodUnsupported": "이 앱은 Vault에 보관할 수 없어요. 동료의 앱 탭에서 연결하세요.",
     "vaultRenameUnsupported": "워크스페이스의 머신은 아직 계정 이름을 바꿀 수 없어요. 다음 업데이트 후 가능해요.",
+    "vaultTestUnsupported": "워크스페이스의 머신은 아직 연결을 테스트할 수 없어요. 다음 업데이트 후 가능해요.",
+    "vaultTestNothingToDial": "{name}은(는) 워크스페이스의 머신에서 실행돼서 여기서는 서버를 테스트할 수 없어요.",
     "vaultConflictEveryone": "모든 동료가 이미 모두와 공유된 다른 Vault 항목에서 {name} 값을 받고 있어요",
     "vaultConflictSomeone": "한 동료가 이미 다른 Vault 항목에서 {name} 값을 받고 있어요",
     "vaultMcpTarget": "서버에 주소나 명령 중 하나를 지정하세요",

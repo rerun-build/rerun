@@ -1,12 +1,16 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, type VaultConflict, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
+import { after } from 'next/server'
+
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, vaultItemHealthSchema, type UpdateVaultItemHealthInput, type VaultConflict, type VaultItemHealth, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
 
 import { AccessDeniedError, assertAgentAccess, isAdminActor, manageableSpaceIds, requireLightSessionActor, visibleSpaceIds, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { EngineRequestError, supportsForemanCoworker, supportsVault, supportsVaultInstance, supportsVaultRename } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
-import { attachVaultItem, deleteVaultItem, detachVaultItem, getVaultItem, getVaultItemUsage, instanceVaultItem, listVaultItems, patchVaultItem } from '@/lib/engine/vault-client'
+import { attachVaultItem, deleteVaultItem, detachVaultItem, getVaultItem, getVaultItemMcpStatuses, getVaultItemUsage, instanceVaultItem, listVaultItems, patchVaultItem, putVaultItemHealth } from '@/lib/engine/vault-client'
+import { ComposioApiError, getConnectedAccount } from '@/lib/composio/client'
+import { judgeConnection, type ConnectionVerdict } from '@/lib/services/connection-test'
 import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { dropMigrationCopy } from '@/lib/vault/copies'
@@ -15,6 +19,7 @@ import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll } from '@/supabase/supabase-helpers'
 import { findWorkspaceEngine, NoEngineError } from './workspace-engine.service'
+import { alertLostVaultEntry, closeVaultAlert } from './vault-alert.service'
 import { sitsInABox } from '@/lib/agents/in-box'
 
 // The workspace's Vault, seen from the hub: who may do what (plan, section 4.5) and the box's ids of
@@ -363,7 +368,69 @@ export async function markVaultEntryAuthorized(itemId: string, actor?: Actor, ac
     if (item.oauth && !item.tokens.includes(item.oauth.serverName)) return item
     // A managed or Composio sign-in is recorded by what checked it, the callback or the claim.
     if (item.managed || item.composio) return item
-    return patchVaultItem(ctx.conn, itemId, { status: 'active', ...(account?.label ? { label: account.label } : {}) })
+    const signedIn = await patchVaultItem(ctx.conn, itemId, { status: 'active', ...(account?.label ? { label: account.label } : {}) })
+    await closeVaultAlert(ctx.actor.workspaceId, itemId)
+    return signedIn
+}
+
+// Dials an entry the way a coworker would, without an AI call: its Composio account first, which the
+// hub's proxy answers for whatever its state, then its servers. What it finds is kept on the box. A
+// connection that worked and is refused now was lost (`lostAt`), and the admins hear of it.
+export async function testVaultEntry(itemId: string, actor?: Actor): Promise<VaultItemHealth> {
+    const ctx = await vaultContext(actor)
+    const item = await readItem(ctx, itemId)
+    await assertCanChangeItem(ctx.actor, item, ctx)
+    const servers = item.mcpServers.filter(server => server.url)
+    if (item.kind === 'secret' || servers.length === 0) throw new AppError('vaultTestNothingToDial', { name: item.name })
+
+    const verdict = (await composioVerdict(item)) ?? (await serverVerdict(ctx, item, servers))
+    const now = new Date().toISOString()
+    const previous = item.health
+    // Lost: it passed a test since it was last signed in, or it was signed in and Composio no longer
+    // holds its account. One lost already keeps its date, and the admins heard of it then.
+    const worked = !!previous?.passedAt && (!previous.signedInAt || previous.passedAt > previous.signedInAt)
+    const lost = verdict.outcome === 'refused' && !previous?.lostAt && (worked || (!!item.composio && item.status === 'active'))
+    const findings: UpdateVaultItemHealthInput =
+        verdict.outcome === 'passed'
+            ? { testedAt: now, passedAt: now, toolCount: verdict.toolCount, problem: null, error: null, host: verdict.host, lostAt: null }
+            : {
+                  testedAt: now,
+                  problem: verdict.outcome === 'outage' ? 'outage' : verdict.problem,
+                  error: verdict.error ? verdict.error.slice(0, 500) : null,
+                  host: verdict.host,
+                  ...(lost ? { lostAt: now } : {}),
+              }
+    if (verdict.outcome === 'refused' && item.composio && item.status === 'active') await patchVaultItem(ctx.conn, itemId, { status: 'needs_auth' })
+    const saved = await putVaultItemHealth(ctx.conn, itemId, findings)
+    const { workspaceId } = ctx.actor
+    // After the answer: the alert reads the entry again on the machine and writes to the admins.
+    if (findings.lostAt) after(() => alertLostVaultEntry(workspaceId, itemId))
+    if (verdict.outcome === 'passed') after(() => closeVaultAlert(workspaceId, itemId))
+    return saved?.health ?? vaultItemHealthSchema.parse({ ...previous, ...findings, error: findings.error ?? undefined })
+}
+
+type TestVerdict = ConnectionVerdict & { error?: string }
+
+// The hub's Composio proxy lists an app's tools whatever its account: only Composio tells a revoked one.
+async function composioVerdict(item: VaultItemSummary): Promise<TestVerdict | null> {
+    const accountId = item.composio?.connectedAccountId
+    if (!accountId) return null
+    try {
+        const account = await getConnectedAccount(accountId)
+        if (account.status === 'ACTIVE') return null
+        return { outcome: 'refused', problem: 'rejected', host: null, error: `Composio account ${account.status}` }
+    } catch (err) {
+        if (err instanceof ComposioApiError && err.status === 404) return { outcome: 'refused', problem: 'rejected', host: null, error: 'Composio account not found' }
+        return { outcome: 'outage', host: null, error: err instanceof Error ? err.message : String(err) }
+    }
+}
+
+async function serverVerdict(ctx: VaultContext, item: VaultItemSummary, servers: VaultItemSummary['mcpServers']): Promise<TestVerdict> {
+    const probed = await getVaultItemMcpStatuses(ctx.conn, item.id, servers.map(server => server.name))
+    if (!probed || probed.length === 0) throw new AppError('vaultTestUnsupported')
+    const verdict = judgeConnection(probed, Object.fromEntries(servers.map(server => [server.name, server.url])), item.kind === 'mcp')
+    // A refusal carries the server's answer already; an outage keeps it too, for whoever has to wait it out.
+    return verdict.outcome === 'outage' ? { ...verdict, error: probed.find(server => server.status !== 'connected')?.error } : verdict
 }
 
 // How many entries wait on a sign-in, for the dot on the workspace menu. Nothing to say, rather

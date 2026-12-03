@@ -22,6 +22,56 @@
         "signInRequired": "Connexion requise",
         "needsConfig": "À configurer"
     },
+    "health": {
+        "title": "Connexion",
+        "test": "Tester la connexion",
+        "testAgain": "Tester à nouveau",
+        "testing": "Test en cours…",
+        "stage": {
+            "saved": "Enregistrée",
+            "authorized": "Autorisée",
+            "connected": "Connectée",
+            "operational": "Opérationnelle"
+        },
+        "running": {
+            "authorized": "Vérification de la clé…",
+            "connected": "Connexion au serveur…",
+            "operational": "Liste des outils…"
+        },
+        "badge": {
+            "operational": "Opérationnelle",
+            "connected": "Connectée",
+            "noTools": "Aucun outil",
+            "notTested": "Non testée",
+            "noAnswer": "Sans réponse",
+            "failing": "En échec"
+        },
+        "key": "Clé",
+        "tools": "{count, plural, one {# outil} other {# outils}}",
+        "coworkers": "{count, plural, =0 {aucun coworker} one {# coworker} other {# coworkers}}",
+        "block": {
+            "notSetUp": "Pas encore configurée.",
+            "signedOut": "Déconnectée {when}. Ses coworkers ne peuvent pas l'utiliser tant que quelqu'un ne s'est pas reconnecté.",
+            "neverTested": "Jamais testée. Lancez un test pour voir si ses coworkers peuvent l'utiliser.",
+            "noTools": "Son serveur répond mais n'expose aucun outil : les coworkers n'ont rien à appeler.",
+            "noCoworker": "Elle fonctionne, mais aucun coworker ne l'utilise encore."
+        },
+        "rawError": "Réponse du serveur",
+        "testedAgo": "Testée {when}",
+        "passedAgo": "Réussie {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} a refusé la connexion.",
+                "detail": "Reconnectez-le pour vous connecter à nouveau."
+            },
+            "forbidden": {
+                "detail": "Cette connexion ne peut pas lire votre compte {name}."
+            },
+            "outage": {
+                "detail": "Connexion conservée. Réessayez dans une minute."
+            }
+        }
+    },
     "detail": {
         "signedOut": "Déconnectée : ses coworkers ne peuvent plus utiliser {name} tant que personne ne se reconnecte.",
         "signInRequired": "Connectez-vous à {name} pour que ses coworkers puissent l'utiliser.",

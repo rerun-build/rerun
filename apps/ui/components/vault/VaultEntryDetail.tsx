@@ -26,13 +26,15 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { PencilIcon, Trash2Icon } from '@/lib/icons'
 import type { AuthMethodSummary } from '@/lib/services/types'
+import { cn } from '@/lib/utils'
+import { neverSignedIn } from '@/lib/vault/health'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
+import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } from './VaultConnectionHealth'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { vaultSetupDriver } from './vault-setup-driver'
-import { neverSignedIn } from './vault-text'
 
 // `signIn` and `onTestChange` are held by the panel, whose header shows the status and Reconnect.
 type Props = {
@@ -43,10 +45,11 @@ type Props = {
     onTestChange: (state: ConnectionTestState | null) => void
     onBack: () => void
     onChanged: () => Promise<void>
+    health?: VaultHealthRun
 }
 
 // One entry of the Vault: where its sign-in stands, who uses it, and the way out.
-export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChange, onBack, onChanged }: Props) {
+export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChange, onBack, onChanged, health }: Props) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
     const [busy, setBusy] = useState(false)
@@ -66,6 +69,8 @@ export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChang
         <div className="flex h-full flex-col">
             <PanelScroller className="space-y-6 p-4">
                 <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />
+
+                {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
 
                 <VaultCoworkersGroup
                     coworkers={listing.coworkers}
@@ -106,7 +111,8 @@ export function VaultEntryActions({ entry, listing, test, signIn, onSignIn }: { 
     const signInKind = signInKindOf(entry)
     return (
         <>
-            {test ? <ConnectionTestBadge state={test} /> : <VaultStatusBadge entry={entry} />}
+            {/* A narrow header has no room for both: the connection's state is on the page, in its ladder. */}
+            <span className={cn('contents', showsConnectionHealth(entry) && 'max-sm:hidden')}>{test ? <ConnectionTestBadge state={test} /> : <VaultStatusBadge entry={entry} />}</span>
             {signInKind && entry.status !== 'needs_auth' && !signIn && <ReconnectButton entry={entry} kind={signInKind} canAdd={listing.canAdd} onSignIn={onSignIn} />}
         </>
     )

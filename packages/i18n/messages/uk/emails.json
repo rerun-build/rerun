@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} з {workspace} знову запрацює, щойно ви його оновите.} few {{coworkers} з {workspace} знову запрацюють, щойно ви його оновите.} many {{coworkers} з {workspace} знову запрацюють, щойно ви його оновите.} other {{coworkers} з {workspace} знову запрацюють, щойно ви його оновите.}}",
             "bodyUnnamed": "Колеги з {workspace}, що працюють на {account}, знову запрацюють, щойно ви оновите ключ.",
             "button": "Оновити ключ"
+        },
+        "app": {
+            "subject": "{account} перестав працювати: {count, plural, one {# колега не може ним користуватися} few {# колеги не можуть ним користуватися} many {# колег не можуть ним користуватися} other {# колеги не можуть ним користуватися}}",
+            "heading": "{account} перестав працювати",
+            "body": "{count, plural, one {{coworkers} з {workspace} не може ним користуватися, поки ви не перепідключите його у Vault.} few {{coworkers} з {workspace} не можуть ним користуватися, поки ви не перепідключите його у Vault.} many {{coworkers} з {workspace} не можуть ним користуватися, поки ви не перепідключите його у Vault.} other {{coworkers} з {workspace} не можуть ним користуватися, поки ви не перепідключите його у Vault.}}",
+            "bodyUnnamed": "Колеги з {workspace}, що користуються {account}, не можуть цього робити, поки ви не перепідключите його у Vault.",
+            "button": "Відкрити Vault"
         }
     },
     "agentIdle": {

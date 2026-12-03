@@ -155,6 +155,13 @@
             "body": "{count, plural, one {{coworkers} de {workspace} reprend dès que vous la mettez à jour.} other {{coworkers} de {workspace} reprennent dès que vous la mettez à jour.}}",
             "bodyUnnamed": "Les coworkers de {workspace} qui tournent sur {account} reprennent dès que vous la mettez à jour.",
             "button": "Mettre à jour la clé"
+        },
+        "app": {
+            "subject": "{account} ne fonctionne plus : {count, plural, one {# coworker ne peut plus l'utiliser} other {# coworkers ne peuvent plus l'utiliser}}",
+            "heading": "{account} ne fonctionne plus",
+            "body": "{count, plural, one {{coworkers} de {workspace} ne peut plus l'utiliser tant que vous ne l'avez pas reconnectée dans le Vault.} other {{coworkers} de {workspace} ne peuvent plus l'utiliser tant que vous ne l'avez pas reconnectée dans le Vault.}}",
+            "bodyUnnamed": "Les coworkers de {workspace} qui utilisent {account} ne peuvent plus le faire tant que vous ne l'avez pas reconnectée dans le Vault.",
+            "button": "Ouvrir le Vault"
         }
     },
     "agentIdle": {
