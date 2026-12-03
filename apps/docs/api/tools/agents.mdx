@@ -59,7 +59,7 @@ Lists the coworkers of the Boxes the key reaches, newest first.
   Restrict the list to one Box.
 </ParamField>
 
-Each coworker carries `id`, `name` (the display name), `handle` (the mention and call key), `description`, `status`, `space_id`, `created_at` and `look` (see [`update_agent`](#update_agent), `null` when nobody chose one). A picture worn as a sticker shows as `{ "kind": "image" }`, without its `src`. The `id` is what every other tool takes as `agentId`.
+Each coworker carries `id`, `name` (the display name), `handle` (the mention and call key), `description`, `status`, `space_id`, `created_at` and `look` (see [`update_agent`](#update_agent), `null` when nobody chose one). A picture worn as a sticker shows as `{ "kind": "image" }`, without its `src`. The `id` is what every other tool takes as `agentId`. The id the coworker has on its machine, the name of its folder under `agents/`, is taken too.
 
 The answer also carries `chiefOfStaff`, with `agentId: "foreman"`: the [Chief of Staff](/chief-of-staff) belongs to no Box, and you talk to it with [`send_message`](/api/tools/runs#send_message). A key from before keys recorded who created them acts for the workspace rather than for a member, and gets no `chiefOfStaff`.
 

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { callableEngineAgentIds, workspaceActor, type Actor } from '@/app/api/_auth/access'
+import { agentRowIdOfAnyId, callableEngineAgentIds, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { ensureSessionRow, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { offersTeamRequests } from '@/lib/brand/connection'
@@ -110,7 +110,7 @@ async function start(actor: Actor, { agentId, message }: Handoff, fresh: boolean
 // setup starts with: the member behind a foreman turn, or, left out, the workspace itself.
 export async function startAgentSetup(ctx: Pick<WorkspaceContext, 'supabase'> & { workspace: Pick<WorkspaceContext['workspace'], 'id'>; actor?: Actor }, args: Record<string, unknown>, { fresh = new Set<string>() }: { fresh?: ReadonlySet<string> } = {}): Promise<unknown> {
     const actor = ctx.actor ?? workspaceActor(ctx.workspace.id)
-    const listed = Array.isArray(args.agents) ? args.agents.map(handoff) : []
+    const listed = Array.isArray(args.agents) ? await Promise.all(args.agents.map(handoff).map(async request => ({ ...request, agentId: await agentRowIdOfAnyId(request.agentId, ctx.workspace.id) }))) : []
     if (!listed.length) throw new Error('start_agent_setup needs at least one agent: its agentId and the message to hand it.')
 
     // The same agent twice would start two runs at once on it, and ask the user the same thing in

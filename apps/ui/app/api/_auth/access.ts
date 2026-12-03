@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, agentKindPolicy, type AgentKind } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, agentKindPolicy, isUuid, type AgentKind } from '@rerun/contracts'
 
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { ErrorCode } from '@/lib/i18n/action-error'
@@ -142,6 +142,15 @@ export async function assertSpaceAccess(spaceId: string, need: AccessLevel, acto
 // that name, its row differs from one workspace to the next.
 export async function agentRowIdOf(agentId: string, workspaceId: number): Promise<string> {
     return agentId === FOREMAN_AGENT_ID ? ensureForemanAgentRow(createServiceRoleClient(), workspaceId) : agentId
+}
+
+// A coworker is also named by its engine id: the Chief of Staff's roster and the paths of the machine
+// (agents/<id>/) use it, while the hub reads and writes a coworker by its row. An id that matches
+// nothing is handed back as it is, for the access check to refuse.
+export async function agentRowIdOfAnyId(agentId: string, workspaceId: number): Promise<string> {
+    if (agentId === FOREMAN_AGENT_ID || isUuid(agentId)) return agentId
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['id'] as const, { engine_agent_id: agentId, workspace_id: workspaceId })
+    return data?.id ?? agentId
 }
 
 // The Chief of Staff sits in no Box: every member uses it, and the one level that manages every Box,

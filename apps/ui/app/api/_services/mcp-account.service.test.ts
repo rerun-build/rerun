@@ -45,10 +45,10 @@ const FOREIGN_WORKSPACE_ID = 99
 const ACTOR = { kind: 'workspace', workspaceId: WORKSPACE_ID }
 
 const AGENTS: Record<string, Record<string, unknown>> = {
-    'agent-own': { workspace_id: WORKSPACE_ID, space_id: 'box-own' },
+    'agent-own': { id: 'agent-own', workspace_id: WORKSPACE_ID, kind: 'coworker', space_id: 'box-own', engine_agent_id: 'eng-own' },
     'agent-open': { id: 'agent-open', workspace_id: WORKSPACE_ID, kind: 'coworker', space_id: 'box-open' },
     'cos-row': { id: 'cos-row', workspace_id: WORKSPACE_ID, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' },
-    'agent-foreign': { workspace_id: FOREIGN_WORKSPACE_ID, space_id: 'box-foreign' },
+    'agent-foreign': { workspace_id: FOREIGN_WORKSPACE_ID, space_id: 'box-foreign', engine_agent_id: 'eng-foreign' },
 }
 
 const SPACES = [
@@ -72,6 +72,10 @@ function eqValue(calls: readonly SupabaseCall[], column: string): unknown {
 }
 
 function resolveRow(table: string, calls: readonly SupabaseCall[]) {
+    if (table === 'agents' && eqValue(calls, 'engine_agent_id') !== undefined) {
+        const match = Object.entries(AGENTS).find(([, agent]) => agent.engine_agent_id === eqValue(calls, 'engine_agent_id') && agent.workspace_id === eqValue(calls, 'workspace_id'))
+        return { data: match ? { id: match[0] } : null }
+    }
     if (table === 'agents') return { data: AGENTS[eqValue(calls, 'id') as string] ?? null }
     if (table === 'spaces' && eqValue(calls, 'id') !== undefined && eqValue(calls, 'workspace_id') === undefined) return { data: SPACES.find(space => space.id === eqValue(calls, 'id')) ?? null }
     if (table === 'spaces') return { data: SPACES.filter(space => space.workspace_id === eqValue(calls, 'workspace_id')) }
@@ -294,6 +298,46 @@ describe('dispatchAccountTool', () => {
             vi.mocked(ensureSessionRow).mockResolvedValue(null)
 
             await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'send_message', { agentId: 'agent-own', message: 'Hello' })).resolves.toMatchObject({ sessionId: 'enginesession123', conversationId: null })
+        })
+    })
+
+    // RER-662: the Chief of Staff and the paths of the machine name a coworker by its engine id.
+    describe('a coworker named by its engine id', () => {
+        const conn = { baseUrl: 'https://engine.test', apiKey: null }
+        const lookedUpByEngineId = () => db.chainsOn('agents').filter(chain => eqValue(chain, 'engine_agent_id') !== undefined)
+
+        beforeEach(() => {
+            vi.mocked(resolveAgentTarget).mockResolvedValue({ conn, engineAgentId: 'eng-own' } as never)
+            vi.mocked(engineChat).mockResolvedValue(new Response(null, { status: 200, headers: { 'x-run-id': 'run-1', 'x-session-id': 'enginesession123' } }))
+            vi.mocked(getRun).mockResolvedValue({ id: 'run-1', status: 'done', sessionId: 'enginesession123', output: 'Done.' } as never)
+            vi.mocked(listRuns).mockResolvedValue([] as never)
+        })
+
+        it('lists its runs', async () => {
+            await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'list_runs', { agentId: 'eng-own' })).resolves.toMatchObject({ runs: [] })
+            expect(resolveAgentTarget).toHaveBeenCalledWith('agent-own', 'use', expect.objectContaining({ workspaceId: WORKSPACE_ID }))
+        })
+
+        it('sends it a message, and records the conversation under its row', async () => {
+            vi.mocked(ensureSessionRow).mockResolvedValue('4dfbb571-8f9a-4ff2-810c-11e414cb8569')
+            await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'send_message', { agentId: 'eng-own', message: 'Hello' })).resolves.toMatchObject({ runId: 'run-1', sessionId: 'enginesession123' })
+            expect(ensureSessionRow).toHaveBeenCalledWith('agent-own', 'enginesession123', 'Hello', { source: 'api', status: 'working' })
+        })
+
+        it('hands its row to the families chained after, cancel_run among them', async () => {
+            await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'cancel_run', { agentId: 'eng-own', runId: 'run-1' })
+            expect(dispatchKnowledgeTool).toHaveBeenCalledWith(expect.anything(), 'cancel_run', { agentId: 'agent-own', runId: 'run-1' })
+        })
+
+        it('finds only the coworkers of the caller workspace', async () => {
+            await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'cancel_run', { agentId: 'eng-foreign', runId: 'run-1' })
+            expect(dispatchKnowledgeTool).toHaveBeenCalledWith(expect.anything(), 'cancel_run', { agentId: 'eng-foreign', runId: 'run-1' })
+        })
+
+        it('reads nothing more for a row id or the Chief of Staff', async () => {
+            await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'cancel_run', { agentId: '99be54c5-3ff6-4782-a933-8e5f706c4801', runId: 'run-1' })
+            await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'cancel_run', { agentId: 'foreman', runId: 'run-1' })
+            expect(lookedUpByEngineId()).toEqual([])
         })
     })
 
