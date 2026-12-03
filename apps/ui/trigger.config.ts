@@ -56,15 +56,17 @@ export default defineConfig({
         },
       }),
       // The tasks of the private cloud/ folder take their packages from the app, the same copies its
-      // own tasks load, whether or not the build ran the install of cloud/.
+      // own tasks load, whether or not the build ran the install of cloud/. A package only cloud/
+      // depends on (nucleo-ui-outline-18, behind @rerun/cloud/sticker-icons) comes from cloud/.
       esbuildPlugin({
         name: "rerun-cloud-packages-from-the-app",
         setup(build) {
-          build.onResolve({ filter: /^[^./]/ }, (args) => {
+          build.onResolve({ filter: /^[^./]/ }, async (args) => {
             if (!args.importer.startsWith(CLOUD_DIR) || args.pluginData?.fromApp) return undefined;
             if (/^(node:|@\/|@rerun\/(contracts|cloud)(\/|$))/.test(args.path)) return undefined;
             if (EXTERNAL_PACKAGES.some((name) => args.path === name || args.path.startsWith(`${name}/`))) return undefined;
-            return build.resolve(args.path, { kind: args.kind, resolveDir: APP_DIR, pluginData: { fromApp: true } });
+            const fromApp = await build.resolve(args.path, { kind: args.kind, resolveDir: APP_DIR, pluginData: { fromApp: true } });
+            return fromApp.errors.length > 0 ? undefined : fromApp;
           });
         },
       }),
