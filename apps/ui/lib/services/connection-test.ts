@@ -1,3 +1,5 @@
+import type { ConnectionProblem } from '@rerun/contracts'
+
 // What happens right after something is connected: the key is read, the server dialed and its tools
 // listed. Only a test that passes shows "Connected". Shared by the hub, which runs it, and the forms,
 // which draw its steps.
@@ -5,8 +7,7 @@
 export const CONNECTION_STEPS = ['key', 'server', 'tools'] as const
 export type ConnectionStep = (typeof CONNECTION_STEPS)[number]
 
-// `outage`: the provider is down or slow, which says nothing about the key; it is kept.
-export type ConnectionProblem = 'masked' | 'rejected' | 'forbidden' | 'unreachable' | 'outage' | 'failed'
+export type { ConnectionProblem }
 
 export type ConnectionTest = { outcome: 'passed'; host: string | null; toolCount: number } | { outcome: 'outage'; host: string | null }
 

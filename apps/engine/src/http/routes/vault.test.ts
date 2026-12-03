@@ -255,11 +255,67 @@ describe('vault items', () => {
         ['PUT', '/vault/ghost/tokens/linear', { accessToken: 't' }],
         ['DELETE', '/vault/ghost/tokens/linear', undefined],
         ['GET', '/vault/ghost/usage', undefined],
+        ['PUT', '/vault/ghost/health', { testedAt: '2026-12-01T00:00:00.000Z' }],
         ['DELETE', '/vault/ghost', undefined],
         ['GET', `/vault/${encodeURIComponent('..')}`, undefined],
     ])('%s %s answers 404 on an unknown item', async (method, path, body) => {
         const res = await send(method, path, body)
         expect(res.status).toBe(404)
+    })
+})
+
+type Health = { signedInAt: string | null; testedAt: string | null; passedAt: string | null; toolCount: number | null; problem: string | null; error?: string; host: string | null; lostAt: string | null }
+type WithHealth = Summary & { health?: Health; updatedAt: string }
+
+describe('the health of a connection', () => {
+    const service = { kind: 'mcp', name: 'Linear', mcpServers: [{ name: 'linear', url: 'https://mcp.linear.app/mcp' }] }
+
+    it('reads an item written before it had any', async () => {
+        const item = await createItem(service)
+        const raw = JSON.parse(await readFile(vaultItemPath(item.id), 'utf8')) as Record<string, unknown>
+        expect(raw.health).toBeUndefined()
+        expect((await json<WithHealth>(await send('GET', `/vault/${item.id}`))).health).toBeUndefined()
+    })
+
+    it('merges what a test found, without touching the item nor its date', async () => {
+        const item = await createItem(service)
+        const before = await json<WithHealth>(await send('GET', `/vault/${item.id}`))
+        const failed = await json<WithHealth>(await send('PUT', `/vault/${item.id}/health`, { testedAt: '2026-12-01T10:00:00.000Z', problem: 'rejected', error: 'HTTP 401', host: 'mcp.linear.app', toolCount: 0 }))
+        expect(failed.health).toEqual({ signedInAt: null, testedAt: '2026-12-01T10:00:00.000Z', passedAt: null, toolCount: 0, problem: 'rejected', error: 'HTTP 401', host: 'mcp.linear.app', lostAt: null })
+        expect(failed.updatedAt).toBe(before.updatedAt)
+
+        const passed = await json<WithHealth>(await send('PUT', `/vault/${item.id}/health`, { testedAt: '2026-12-01T11:00:00.000Z', passedAt: '2026-12-01T11:00:00.000Z', problem: null, error: null, toolCount: 12 }))
+        expect(passed.health).toEqual({ signedInAt: null, testedAt: '2026-12-01T11:00:00.000Z', passedAt: '2026-12-01T11:00:00.000Z', toolCount: 12, problem: null, host: 'mcp.linear.app', lostAt: null })
+        forgetVaultCache()
+        expect((await json<WithHealth>(await send('GET', `/vault/${item.id}`))).health?.toolCount).toBe(12)
+    })
+
+    it('refuses a problem it does not know and a date it cannot set', async () => {
+        const item = await createItem(service)
+        expect((await send('PUT', `/vault/${item.id}/health`, { problem: 'exploded' })).status).toBe(400)
+        const res = await json<WithHealth>(await send('PUT', `/vault/${item.id}/health`, { signedInAt: '2020-01-01T00:00:00.000Z', toolCount: 3 }))
+        expect(res.health?.signedInAt).toBeNull()
+    })
+
+    it('records when an item is lost and when it is signed in again, forgetting the last test', async () => {
+        const item = await createItem(service)
+        await send('PUT', `/vault/${item.id}/health`, { testedAt: '2026-12-01T10:00:00.000Z', passedAt: '2026-12-01T10:00:00.000Z', toolCount: 9, host: 'mcp.linear.app' })
+
+        const lost = await json<WithHealth>(await send('PATCH', `/vault/${item.id}`, { status: 'needs_auth' }))
+        expect(lost.health?.lostAt).toEqual(expect.any(String))
+        expect(lost.health?.passedAt).toBe('2026-12-01T10:00:00.000Z')
+
+        const again = await json<WithHealth>(await send('PATCH', `/vault/${item.id}`, { status: 'needs_auth' }))
+        expect(again.health?.lostAt).toBe(lost.health?.lostAt)
+
+        const back = await json<WithHealth>(await send('PATCH', `/vault/${item.id}`, { status: 'active' }))
+        expect(back.health).toMatchObject({ signedInAt: expect.any(String), testedAt: null, problem: null, lostAt: null, passedAt: '2026-12-01T10:00:00.000Z', toolCount: 9 })
+    })
+
+    it('leaves the health alone on a patch that does not change the sign-in', async () => {
+        const item = await createItem(service)
+        const renamed = await json<WithHealth>(await send('PATCH', `/vault/${item.id}`, { name: 'Linear (team)' }))
+        expect(renamed.health).toBeUndefined()
     })
 })
 

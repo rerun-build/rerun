@@ -46,6 +46,39 @@ export const vaultAppSchema = z.object({ appSlug: z.string(), serverName: z.stri
 
 export const VAULT_ACCOUNT_LABEL_MAX = 60
 
+// Why a connection test failed. `outage`: the provider is down or slow, which says nothing about the key.
+export const connectionProblemSchema = z.enum(['masked', 'rejected', 'forbidden', 'unreachable', 'outage', 'failed'])
+export type ConnectionProblem = z.infer<typeof connectionProblemSchema>
+
+// What the box last learned about an item's connection. The box itself records when it was signed in
+// and when a refresh was refused (`lostAt`); the hub writes what its last test found.
+export const vaultItemHealthSchema = z.object({
+    signedInAt: z.string().nullable().default(null),
+    testedAt: z.string().nullable().default(null),
+    passedAt: z.string().nullable().default(null),
+    toolCount: z.number().int().nonnegative().nullable().default(null),
+    problem: connectionProblemSchema.nullable().default(null),
+    error: z.string().max(500).optional(),
+    host: z.string().nullable().default(null),
+    // When a connection that worked stopped working; cleared by the next sign-in or test that passes.
+    lostAt: z.string().nullable().default(null),
+})
+export type VaultItemHealth = z.infer<typeof vaultItemHealthSchema>
+
+// A test's findings, merged into what the box holds: a field left out stays as it is, `error: null`
+// clears the last one. Without the defaults above, or every field left out would be cleared.
+const isoOrNull = z.string().nullable().optional()
+export const updateVaultItemHealthSchema = z.object({
+    testedAt: isoOrNull,
+    passedAt: isoOrNull,
+    toolCount: z.number().int().nonnegative().nullable().optional(),
+    problem: connectionProblemSchema.nullable().optional(),
+    error: z.string().max(500).nullable().optional(),
+    host: z.string().nullable().optional(),
+    lostAt: isoOrNull,
+})
+export type UpdateVaultItemHealthInput = z.infer<typeof updateVaultItemHealthSchema>
+
 const itemFields = {
     kind: vaultItemKindSchema,
     // The catalog app an item installs; null for a custom MCP server and a free secret.
@@ -87,6 +120,8 @@ export const vaultItemConfigSchema = z.object({
     createdBy: z.string().nullable().default(null),
     createdAt: z.string(),
     updatedAt: z.string(),
+    // Absent until the item is first signed in, tested or signed out.
+    health: vaultItemHealthSchema.optional(),
 })
 export type VaultItemConfig = z.infer<typeof vaultItemConfigSchema>
 

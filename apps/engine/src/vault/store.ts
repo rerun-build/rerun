@@ -9,13 +9,18 @@ import {
     type CreateVaultItemInput,
     type InstanceVaultItemInput,
     type UpdateVaultItemEnvInput,
+    type UpdateVaultItemHealthInput,
     type UpdateVaultItemInput,
     type VaultItemConfig,
+    type VaultItemHealth,
+    type VaultItemStatus,
     type VaultItemSummary,
     createVaultItemSchema,
     instanceVaultItemSchema,
     updateVaultItemEnvSchema,
+    updateVaultItemHealthSchema,
     updateVaultItemSchema,
+    vaultItemHealthSchema,
 } from '@rerun/contracts'
 import { vaultDir, vaultItemDir, vaultItemEnvPath, vaultItemPath, vaultMcpCredentialsDir, isPathSegment } from '../config/paths.js'
 import { parseEnvFile, serializeEnv, writeEnvFile } from '../lib/env-file.js'
@@ -199,13 +204,41 @@ export async function updateVaultItem(id: string, patch: UpdateVaultItemInput): 
             if (value === null && field !== 'slug') delete merged[field]
             else merged[field] = value
         }
-        const config = vaultItemConfigSchema.parse({ ...merged, updatedAt: nowIso() })
+        const now = nowIso()
+        const health = healthAfterStatus(current.config, parsed.status, now)
+        const config = vaultItemConfigSchema.parse({ ...merged, ...(health ? { health } : {}), updatedAt: now })
         assertServers(config)
         assertShareable(config)
         // A patch that leaves what the item puts on a coworker alone (its status, its label) cannot
         // create a clash, and must go through even next to one: a sign-out has to be recorded.
         if (parsed.mcpServers !== undefined || parsed.skills !== undefined || parsed.sharedWithAll !== undefined) await assertNoConflicts({ id, config, env: current.env })
         await writeItemConfig(id, config)
+        return reload(id)
+    })
+}
+
+// Every sign-in ends on a patch to `active`: the last test was about the account before it, so it is
+// forgotten, and the connection is no longer lost. A working item set to `needs_auth` was just lost.
+function healthAfterStatus(config: VaultItemConfig, status: VaultItemStatus | undefined, now: string): VaultItemHealth | null {
+    const health = vaultItemHealthSchema.parse(config.health ?? {})
+    if (status === 'active') return { ...health, signedInAt: now, testedAt: null, problem: null, error: undefined, lostAt: null }
+    if (status === 'needs_auth' && config.status === 'active') return { ...health, lostAt: now }
+    return null
+}
+
+// What a test found, written without touching `updatedAt` nor the coworkers holding the item: nothing
+// they draw on changes.
+export async function updateVaultItemHealth(id: string, patch: UpdateVaultItemHealthInput): Promise<LoadedVaultItem> {
+    const parsed = updateVaultItemHealthSchema.parse(patch)
+    return withVaultLock(async () => {
+        const current = await getVaultItem(id)
+        const merged: Record<string, unknown> = { ...vaultItemHealthSchema.parse(current.config.health ?? {}) }
+        for (const [field, value] of Object.entries(parsed)) {
+            if (value === undefined) continue
+            if (field === 'error' && value === null) delete merged.error
+            else merged[field] = value
+        }
+        await writeItemConfig(id, { ...current.config, health: vaultItemHealthSchema.parse(merged) })
         return reload(id)
     })
 }

@@ -12,6 +12,7 @@ import {
     toVaultSummary,
     updateVaultItem,
     updateVaultItemEnv,
+    updateVaultItemHealth,
     vaultItemExists,
     vaultItemUsage,
     isAttachedTo,
@@ -124,6 +125,13 @@ vaultRoutes.get('/:id/mcp-servers/status', async c => {
     const servers = item.config.mcpServers.filter(server => server.url && (!names || names.includes(server.name))).map(server => ({ ...server, vaultItemId: id }))
     const holder = (await vaultItemUsage(item))[0] ?? id
     return c.json({ servers: await probeMcpStatuses(holder, servers, item.env, { cwd: workspaceDir(holder), env: {} }) })
+})
+
+// What the hub's last test of the item found. Nothing a coworker draws on changes, so none is touched.
+vaultRoutes.put('/:id/health', async c => {
+    const id = c.req.param('id')
+    if (!vaultItemExists(id)) return c.json({ error: 'vault item not found' }, 404)
+    return c.json(await toVaultSummary(await updateVaultItemHealth(id, await c.req.json())))
 })
 
 // Who loses the item if it goes, for the UI to name them before the delete.
