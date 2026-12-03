@@ -35,6 +35,8 @@ describe('wakeDecision', () => {
     it('answers another Rerun coworker, and stops the exchange at the hop limit', () => {
         const fromMarc = (hops: number) => message({ type: 'app_mention', user: undefined, bot_id: 'B_MARC', bot_profile: { app_id: 'A_MARC' }, metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops } } })
         expect(wakeDecision(fromMarc(1), self, false)).toEqual({ wake: true, reason: 'mention', hops: 1 })
+        // What a tool post carries wakes it, and its answer, one hop further, wakes nobody.
+        expect(wakeDecision(fromMarc(MAX_COWORKER_HOPS - 2), self, false)).toMatchObject({ wake: true })
         expect(wakeDecision(fromMarc(MAX_COWORKER_HOPS - 1), self, false)).toMatchObject({ wake: false, why: 'bot' })
         expect(wakeDecision(message({ type: 'app_mention', bot_id: 'B_OTHER' }), self, false)).toMatchObject({ wake: false, why: 'bot' })
     })

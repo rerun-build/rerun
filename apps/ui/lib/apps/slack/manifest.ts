@@ -30,6 +30,8 @@ export const SLACK_BOT_SCOPES = [
     'files:read',
     'files:write',
     'team:read',
+    // The hop count another coworker's message carries: without it Slack leaves a message's metadata out.
+    'metadata.message:read',
 ] as const
 
 export const SLACK_BOT_EVENTS = ['app_mention', 'message.im', 'message.channels', 'message.groups', 'message.mpim', 'app_home_opened', 'app_uninstalled', 'tokens_revoked'] as const

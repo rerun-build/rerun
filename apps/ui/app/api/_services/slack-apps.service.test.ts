@@ -7,6 +7,7 @@ import { unbindConnection } from '@/lib/apps/bindings'
 import { SlackApiError, createApp, exchangeOAuthCode, revokeToken } from '@/lib/apps/slack/client'
 import { SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/lib/apps/slack/config-token'
 import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
+import { SLACK_BOT_SCOPES } from '@/lib/apps/slack/manifest'
 import { openOAuthState, sealOAuthState } from '@/lib/apps/slack/oauth-state'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, keeps, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
@@ -105,6 +106,20 @@ describe('connectSlackWorkspace', () => {
         await expect(connectSlackWorkspace('xoxe-1-other')).rejects.toMatchObject({ code: 'slackTokenOtherTeam', params: { team: 'Acme' } })
         expect(tables.workspace_apps[0].provider_credentials).toBe('old')
     })
+
+    it('forgets the name of the previous Slack once another one is connected', async () => {
+        workspace({ workspace_apps: [{ workspace_id: 7, app_slug: 'slack', provider_team_id: 'T1', provider_team_name: 'Acme', provider_credentials: 'old' }] })
+        vi.mocked(adoptConfigToken).mockResolvedValue({ teamId: 'T2', sealed: 'other' })
+        await connectSlackWorkspace('xoxe-1-other')
+        expect(tables.workspace_apps[0]).toMatchObject({ provider_team_id: 'T2', provider_team_name: null, provider_credentials: 'other' })
+    })
+
+    it('keeps the name of the Slack when its token is renewed', async () => {
+        workspace({ workspace_apps: [{ workspace_id: 7, app_slug: 'slack', provider_team_id: 'T1', provider_team_name: 'Acme', provider_credentials: 'old' }] })
+        vi.mocked(adoptConfigToken).mockResolvedValue({ teamId: 'T1', sealed: 'renewed' })
+        await connectSlackWorkspace('xoxe-1-renewed')
+        expect(tables.workspace_apps[0]).toMatchObject({ provider_team_name: 'Acme', provider_credentials: 'renewed' })
+    })
 })
 
 describe('addCoworkerToSlack', () => {
@@ -164,7 +179,10 @@ describe('addCoworkerToSlack', () => {
         workspace({ app_connections: [{ id: 'c1', workspace_id: 7, app_slug: 'slack', status: 'connecting', created_at: '2026-12-01', provider_credentials: sealAppSecrets({ clientId: '9.9', clientSecret: 's' }) }], app_connection_agents: [{ agent_id: 'agent-1', app_slug: 'slack', connection_id: 'c1' }] })
         const outcome = await addCoworkerToSlack('agent-1')
         expect(outcome.connectionId).toBe('c1')
-        expect(new URL(outcome.authorizeUrl).searchParams.get('client_id')).toBe('9.9')
+        const link = new URL(outcome.authorizeUrl).searchParams
+        expect(link.get('client_id')).toBe('9.9')
+        expect(link.get('scope')).toBe(SLACK_BOT_SCOPES.join(','))
+        expect(openOAuthState(link.get('state'))).toEqual({ connectionId: 'c1', workspaceId: 7, userId: 'user-1' })
         expect(createApp).not.toHaveBeenCalled()
     })
 })
@@ -184,7 +202,7 @@ describe('finishSlackAuthorization', () => {
         vi.mocked(allowanceOf).mockReturnValue('subscriber_trial')
         vi.mocked(claimSubscriberTrial).mockResolvedValue('2026-12-07T00:00:00.000Z')
 
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toEqual({ status: 'connected', agentName: 'Léa', trialEndsAt: '2026-12-07T00:00:00.000Z' })
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toEqual({ status: 'connected', agentName: 'Léa', trialEndsAt: '2026-12-07T00:00:00.000Z', workspaceId: 7 })
 
         expect(exchangeOAuthCode).toHaveBeenCalledWith('1.2', 's', 'code-1', 'https://app.rerun.test/api/apps/slack/oauth/callback')
         expect(claimSubscriberTrial).toHaveBeenCalledWith(db.client, 'slack', 7, 'T1')
@@ -205,14 +223,14 @@ describe('finishSlackAuthorization', () => {
 
     it('leaves the coworker waiting when the person refused', async () => {
         const state = allowing()
-        await expect(finishSlackAuthorization({ state, code: null, error: 'access_denied' })).resolves.toMatchObject({ status: 'refused', code: 'slackNotAllowed', agentName: 'Léa' })
+        await expect(finishSlackAuthorization({ state, code: null, error: 'access_denied' })).resolves.toMatchObject({ status: 'refused', code: 'slackNotAllowed', agentName: 'Léa', workspaceId: 7 })
         expect(exchangeOAuthCode).not.toHaveBeenCalled()
         expect(tables.app_connections[0].status).toBe('connecting')
     })
 
     it('refuses a forged state, or one for a coworker taken out since', async () => {
         allowing()
-        await expect(finishSlackAuthorization({ state: 'forged', code: 'code-1', error: null })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired' })
+        await expect(finishSlackAuthorization({ state: 'forged', code: 'code-1', error: null })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired', workspaceId: null })
         const state = allowing({ app_connections: [{ ...connecting(), status: 'deleted' }] })
         await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired' })
         expect(exchangeOAuthCode).not.toHaveBeenCalled()

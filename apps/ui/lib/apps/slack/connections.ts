@@ -3,7 +3,7 @@ import type { Database } from '@/app/api/database.types'
 import { openSecret, sealSecret } from '@/lib/auth/two-step/seal'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { SlackApiError, deleteApp, revokeToken } from './client'
+import { SlackApiError, deleteApp, isDeadToken, revokeToken } from './client'
 import { SLACK_APP_SLUG, freshConfigToken } from './config-token'
 
 type Client = SupabaseClient<Database>
@@ -23,11 +23,12 @@ export function openAppSecrets(sealed: string | null): SlackAppSecrets | null {
     return sealed ? (JSON.parse(openSecret(sealed)) as SlackAppSecrets) : null
 }
 
-// Slack's answers for an app or a token already gone: the deletion it asked for is done.
-const ALREADY_GONE = ['app_not_found', 'invalid_app_id', 'invalid_auth', 'account_inactive', 'token_revoked', 'not_authed']
+// Slack's answers for an app already gone: the deletion it asked for is done. A refused token is
+// not one of them: there it is the configuration token that died, and the app is still in Slack.
+const APP_GONE = ['app_not_found', 'invalid_app_id']
 
-function alreadyGone(err: unknown): boolean {
-    return err instanceof SlackApiError && ALREADY_GONE.includes(err.code)
+function appGone(err: unknown): boolean {
+    return err instanceof SlackApiError && APP_GONE.includes(err.code)
 }
 
 type AppRow = { id: string; workspace_id: number; provider_account_id: string | null; provider_credentials: string | null }
@@ -42,13 +43,13 @@ export async function removeSlackApp(supabase: Client, row: AppRow): Promise<voi
     const secrets = openAppSecrets(row.provider_credentials)
     if (secrets?.botToken) {
         await revokeToken(secrets.botToken).catch(err => {
-            if (!alreadyGone(err)) throw err
+            if (!isDeadToken(err)) throw err
         })
     }
     if (row.provider_account_id) {
         const token = await freshConfigToken(supabase, row.workspace_id)
         await deleteApp(token, row.provider_account_id).catch(err => {
-            if (!alreadyGone(err)) throw err
+            if (!appGone(err)) throw err
         })
     }
     const { error } = await supabase.from('app_connections').update<ConnectionUpdate>({ provider_credentials: null, updated_at: new Date().toISOString() }).eq('id', row.id)

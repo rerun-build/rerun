@@ -98,7 +98,7 @@ async function post(context: AppToolContext, params: Record<string, unknown>, ch
             unfurl_links: false,
             // A tool post may wake another coworker once, never start an exchange: the hop count it
             // carries leaves that coworker's answer at the limit.
-            metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops: MAX_COWORKER_HOPS - 1 } },
+            metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops: MAX_COWORKER_HOPS - 2 } },
         })
         const link = await slackApi<{ permalink: string }>('chat.getPermalink', botToken, { channel: posted.channel, message_ts: posted.ts }).catch(() => null)
         return { sent: true, channel: posted.channel, ts: posted.ts, ...(link ? { link: link.permalink } : {}) }

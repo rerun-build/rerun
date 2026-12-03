@@ -36,15 +36,33 @@ export async function slackRelayOf(supabase: Client, workspaceId: number, agentI
 }
 
 type ThreadMessage = SlackMessageEvent & { reactions?: { name: string; users?: string[] }[] }
+type MessagePage = { messages?: ThreadMessage[]; response_metadata?: { next_cursor?: string } }
+
+const THREAD_PAGE_SIZE = 200
+const THREAD_MAX_PAGES = 10
+
+// Slack hands a thread back oldest first, a page at a time: the message that woke the coworker is
+// at its end. Without `include_all_metadata` a message comes without the hop count it carries.
+async function threadMessages(botToken: string, channel: string, threadTs: string): Promise<ThreadMessage[]> {
+    const messages: ThreadMessage[] = []
+    let cursor: string | undefined
+    for (let page = 0; page < THREAD_MAX_PAGES; page++) {
+        const answer = await slackApi<MessagePage>('conversations.replies', botToken, { channel, ts: threadTs, limit: THREAD_PAGE_SIZE, include_all_metadata: true, cursor }).catch(() => null)
+        messages.push(...(answer?.messages ?? []))
+        cursor = answer?.response_metadata?.next_cursor || undefined
+        if (!cursor) break
+    }
+    return messages
+}
 
 // The last message someone else wrote where the coworker answers: the one that woke it, whose 👀
 // becomes ✅, and whose hop count the answer carries one further.
 async function lastIncoming(relay: SlackRelay): Promise<ThreadMessage | null> {
     const { botToken, address, threadTs, botUserId } = relay
-    const answer = threadTs
-        ? await slackApi<{ messages: ThreadMessage[] }>('conversations.replies', botToken, { channel: address.channel, ts: threadTs, limit: 100 }).catch(() => null)
-        : await slackApi<{ messages: ThreadMessage[] }>('conversations.history', botToken, { channel: address.channel, limit: 20 }).catch(() => null)
-    const messages = [...(answer?.messages ?? [])].sort((a, b) => Number(b.ts) - Number(a.ts))
+    const read = threadTs
+        ? await threadMessages(botToken, address.channel, threadTs)
+        : ((await slackApi<MessagePage>('conversations.history', botToken, { channel: address.channel, limit: 20, include_all_metadata: true }).catch(() => null))?.messages ?? [])
+    const messages = [...read].sort((a, b) => Number(b.ts) - Number(a.ts))
     return messages.find(message => message.user !== botUserId && message.reactions?.some(reaction => reaction.name === 'eyes' && (!botUserId || reaction.users?.includes(botUserId)))) ?? null
 }
 

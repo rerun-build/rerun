@@ -16,6 +16,11 @@ describe('markdownToMrkdwn', () => {
         expect(markdownToMrkdwn('a < b & c > d, not <!channel>')).toBe('a &lt; b &amp; c &gt; d, not &lt;!channel&gt;')
     })
 
+    it('keeps a person or a channel named the way Slack writes them', () => {
+        expect(markdownToMrkdwn('**Heads up** <@U0CPHTHM4V6>, see <#C0123ABCD|sales> and <#C0123ABCD>.')).toBe('*Heads up* <@U0CPHTHM4V6>, see <#C0123ABCD|sales> and <#C0123ABCD>.')
+        expect(markdownToMrkdwn('<@everyone> <script> <!subteam^S123>')).toBe('&lt;@everyone&gt; &lt;script&gt; &lt;!subteam^S123&gt;')
+    })
+
     it('leaves code alone', () => {
         expect(markdownToMrkdwn('Run `pnpm **build**` then:\n```ts\nconst a = 1 < 2\n```')).toBe('Run `pnpm **build**` then:\n```\nconst a = 1 &lt; 2\n```')
     })

@@ -40,6 +40,7 @@ type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update'
 export type SlackConnection = {
     id: string
     workspace_id: number
+    label: string | null
     status: string
     pause_reason: string | null
     provider_account_id: string | null
@@ -165,7 +166,7 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     if (event.type === 'app_uninstalled' || event.type === 'tokens_revoked') {
         // A removal of ours deletes the row first: its own uninstall event is no news.
         // A coworker paused for its slot stays paused: allowed again, it would come back unpaid.
-        if (connection.status === 'connected') await markNeedsReconnect(supabase, { ...connection, label: null }, 'slack', 'uninstalled')
+        if (connection.status === 'connected') await markNeedsReconnect(supabase, connection, 'slack', 'uninstalled')
         return
     }
 
@@ -175,30 +176,37 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     }
 
     const botToken = openAppSecrets(connection.provider_credentials)?.botToken
-    const teamId = envelope.team_id
-    if (!botToken || !teamId || !event.channel || !event.ts) return
+    if (!botToken || !event.channel || !event.ts) return
 
     const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: connection.id })
     if (!binding) return
     const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['id', 'name', 'kind', 'space_id', 'engine_agent_id', 'disabled_at'] as const, { id: binding.agent_id })
     if (!agent?.engine_agent_id || agentKindPolicy(agent.kind).conversations === 'per-member') return
 
+    const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['status', 'provider_team_id'] as const, { workspace_id: connection.workspace_id, app_slug: 'slack' })
+    // The Slack this workspace connected, not the envelope's team: in a shared channel the envelope
+    // may name the Slack of whoever wrote, who would then no longer read as someone from outside.
+    const teamId = app?.provider_team_id ?? envelope.team_id
+    if (!teamId) return
+
     const decision = wakeDecision(event, { botUserId: connection.provider_member_id, appId: connection.provider_account_id }, await threadHasConversation(supabase, agent.id, teamId, event))
     if (!decision.wake) return
     const replyThread = decision.reason === 'dm' ? undefined : (event.thread_ts ?? event.ts)
+    // In a thread it only follows, nobody wrote to it: it stays quiet rather than say under every
+    // message of the thread why it does not work.
+    const asked = decision.reason !== 'thread'
 
-    const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['status'] as const, { workspace_id: connection.workspace_id, app_slug: 'slack' })
     if (connection.status === 'paused' || app?.status !== 'active') {
-        await postInThread(botToken, event.channel, replyThread, PAUSED_ANSWER[connection.pause_reason ?? ''] ?? PAUSED_ANSWER.workspace_paused, decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, PAUSED_ANSWER[connection.pause_reason ?? ''] ?? PAUSED_ANSWER.workspace_paused, decision.hops + 1).catch(() => {})
         return
     }
     if (connection.status !== 'connected') return
     if (agent.disabled_at) {
-        await postInThread(botToken, event.channel, replyThread, 'I am switched off in Rerun right now. Ask an admin to turn me back on.', decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, 'I am switched off in Rerun right now. Ask an admin to turn me back on.', decision.hops + 1).catch(() => {})
         return
     }
     if (!(await claimQuota(supabase, connectionScope(connection.id), 'wake', [dayKey(now)], [DAILY_WAKE_LIMIT]))) {
-        await postInThread(botToken, event.channel, replyThread, 'I have reached my limit of requests for today. Try again tomorrow, or ask in Rerun.', decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, 'I have reached my limit of requests for today. Try again tomorrow, or ask in Rerun.', decision.hops + 1).catch(() => {})
         return
     }
 

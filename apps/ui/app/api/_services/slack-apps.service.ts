@@ -9,11 +9,11 @@ import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { syncAppConnector, unbindConnection } from '@/lib/apps/bindings'
 import { updateConnection } from '@/lib/apps/connections'
 import { SlackApiError, createApp, exchangeOAuthCode, revokeToken } from '@/lib/apps/slack/client'
-import { SLACK_APP_SLUG, SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/lib/apps/slack/config-token'
+import { SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/lib/apps/slack/config-token'
 import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
 import { requestSlackIcon } from '@/lib/apps/slack/icon-request'
-import { coworkerManifest, hubPublicUrl, slackPaths } from '@/lib/apps/slack/manifest'
-import { openOAuthState, sealOAuthState } from '@/lib/apps/slack/oauth-state'
+import { SLACK_BOT_SCOPES, coworkerManifest, hubPublicUrl, slackPaths } from '@/lib/apps/slack/manifest'
+import { openOAuthState, sealOAuthState, type SlackOAuthState } from '@/lib/apps/slack/oauth-state'
 import { addTrialSlot } from '@/lib/apps/stripe-slots'
 import { resumeLifetimeAddons } from '@/ee/services/lifetime-addons.service'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -70,7 +70,9 @@ export async function connectSlackWorkspace(refreshToken: string): Promise<{ tea
     const now = new Date().toISOString()
     const columns = { provider_team_id: adopted.teamId, provider_credentials: adopted.sealed, updated_at: now }
     if (existing) {
-        const { error } = await supabase.from('workspace_apps').update<WorkspaceAppUpdate>(columns).eq('workspace_id', workspace.id).eq('app_slug', SLUG)
+        // The name is the one of the Slack a coworker was last allowed in: another Slack has none yet.
+        const otherTeam = !!existing.provider_team_id && existing.provider_team_id !== adopted.teamId
+        const { error } = await supabase.from('workspace_apps').update<WorkspaceAppUpdate>(otherTeam ? { ...columns, provider_team_name: null } : columns).eq('workspace_id', workspace.id).eq('app_slug', SLUG)
         if (error) throw new Error(error.message)
     } else {
         const { error } = await supabase.from('workspace_apps').insert<WorkspaceAppInsert>({ workspace_id: workspace.id, app_slug: SLUG, status: 'active', ...columns })
@@ -174,14 +176,19 @@ export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOut
     return { connectionId, authorizeUrl: authorizeUrlOf(created.authorizeUrl, sealOAuthState({ connectionId, workspaceId: workspace.id, userId })) }
 }
 
-// Slack's own allow page for an app, the one apps.manifest.create answers.
+// Slack's own allow page for an app, the one apps.manifest.create answers: the app and what it asks for.
 function authorizeBaseUrl(clientId: string): string {
     const url = new URL('https://slack.com/oauth/v2/authorize')
     url.searchParams.set('client_id', clientId)
+    url.searchParams.set('scope', SLACK_BOT_SCOPES.join(','))
     return url.toString()
 }
 
-export type SlackAuthorization = { status: 'connected'; agentName: string; trialEndsAt: string | null } | { status: 'refused' | 'invalid'; code: 'slackNotAllowed' | 'slackLinkExpired' | 'slackAllowedInOtherSlack' | 'slackSlotsTaken' | 'appTrialUsed' | 'connectionFailedRetry'; agentName: string | null }
+type SlackAuthorizationOutcome = { status: 'connected'; agentName: string; trialEndsAt: string | null } | { status: 'refused' | 'invalid'; code: 'slackNotAllowed' | 'slackLinkExpired' | 'slackAllowedInOtherSlack' | 'slackSlotsTaken' | 'appTrialUsed' | 'connectionFailedRetry'; agentName: string | null }
+
+// `workspaceId` says which app the person goes back to, the workspace's own brand. Null when the
+// state names none.
+export type SlackAuthorization = SlackAuthorizationOutcome & { workspaceId: number | null }
 
 /**
  * Slack's answer once someone allowed (or refused) a coworker's app: the code is traded for the bot
@@ -191,7 +198,11 @@ export type SlackAuthorization = { status: 'connected'; agentName: string; trial
  */
 export async function finishSlackAuthorization({ state: sealedState, code, error: slackError }: { state: string | null; code: string | null; error: string | null }): Promise<SlackAuthorization> {
     const state = openOAuthState(sealedState)
-    if (!state) return { status: 'invalid', code: 'slackLinkExpired', agentName: null }
+    if (!state) return { status: 'invalid', code: 'slackLinkExpired', agentName: null, workspaceId: null }
+    return { ...(await settleSlackAuthorization(state, code, slackError)), workspaceId: state.workspaceId }
+}
+
+async function settleSlackAuthorization(state: SlackOAuthState, code: string | null, slackError: string | null): Promise<SlackAuthorizationOutcome> {
     const supabase = createServiceRoleClient()
     const { data: row } = await selectMaybeSingle(supabase, 'app_connections', ['id', 'status', 'label', 'provider_account_id', 'provider_credentials'] as const, { id: state.connectionId, workspace_id: state.workspaceId, app_slug: SLUG })
     if (!row || (row.status !== 'connecting' && row.status !== 'needs_reconnect')) return { status: 'invalid', code: 'slackLinkExpired', agentName: row?.label ?? null }

@@ -65,13 +65,13 @@ Besides answering in the thread, the coworker can:
 | `list_channels`, `read_channel` | Lists the channels it is in, and reads the latest messages of one |
 | `upload_file` | Sends a file of its folder to a channel, a thread or a person |
 
-It never calls out a whole channel (`@channel`, `@here`): such a mention goes out as plain words. Messages it posts elsewhere and files it sends count against a recommended daily pace, 200 messages and 50 files, which never blocks it.
+It mentions a person by their Slack id, which notifies them. It never calls out a whole channel (`@channel`, `@here`): such a mention goes out as plain words. Messages it posts elsewhere and files it sends count against a recommended daily pace, 200 messages and 50 files, which never blocks it.
 
 ## Limits
 
-- A coworker in Slack is woken 200 times a day at most. Past that, it says so in the thread.
+- A coworker in Slack is woken 200 times a day at most. Past that, it says so when you send it a DM or mention it.
 - It does not wake on its own messages, on edits or deletions, or on other bots. Another Rerun coworker that mentions it does, and an exchange between coworkers stops at its third message.
-- While the slot is not paid, or the workspace is paused, the coworker says so in Slack instead of working, and comes back once the slot is paid or the workspace is back.
+- While the slot is not paid, or the workspace is paused, the coworker says so when you send it a DM or mention it, instead of working, and comes back once the slot is paid or the workspace is back. In a thread it only follows, it stays quiet.
 - If someone uninstalls its app in Slack, the coworker reads **Sign in again** in **Slack Pro**: click **Reconnect**, then **Allow** in Slack.
 
 A self-hosted install does not offer Slack Pro. See [Open source and Cloud](/self-host/open-source-vs-cloud#linkedin-pro-whatsapp-pro-and-slack-pro).

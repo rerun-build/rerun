@@ -17,7 +17,10 @@ function escapeText(text: string): string {
     return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-// Everything but code: links, emphasis, headings, lists.
+// A person or a channel the coworker names the way Slack writes them: <@U123>, <#C123> or <#C123|sales>.
+const MENTION = /<(?:@[UW][A-Z0-9]+|#[CG][A-Z0-9]+(?:\|[^<>|]*)?)>/g
+
+// Everything but code: links, mentions, emphasis, headings, lists.
 function convertProse(line: string): string {
     const codeSpans: string[] = []
     let out = line.replace(/`[^`]+`/g, span => {
@@ -29,6 +32,11 @@ function convertProse(line: string): string {
         links.push(`<${url.replaceAll('&', '&amp;')}|${escapeText(label || url)}>`)
         return `\u0001${links.length - 1}\u0001`
     })
+    const mentions: string[] = []
+    out = out.replace(MENTION, mention => {
+        mentions.push(mention)
+        return `\u0003${mentions.length - 1}\u0003`
+    })
     out = escapeText(out)
     out = out.replace(/^#{1,6}\s+(.+?)\s*#*$/, '\u0002$1\u0002')
     out = out.replace(/^(\s*)[-*+]\s+/, '$1• ')
@@ -37,6 +45,7 @@ function convertProse(line: string): string {
     out = out.replace(/~~(?=\S)(.+?)(?<=\S)~~/g, '~$1~')
     out = out.replaceAll('\u0002', '*')
     out = out.replace(/\u0001(\d+)\u0001/g, (_whole, index: string) => links[Number(index)])
+    out = out.replace(/\u0003(\d+)\u0003/g, (_whole, index: string) => mentions[Number(index)])
     return out.replace(/\u0000(\d+)\u0000/g, (_whole, index: string) => codeSpans[Number(index)])
 }
 

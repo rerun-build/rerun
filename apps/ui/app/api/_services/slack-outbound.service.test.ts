@@ -45,13 +45,27 @@ describe('relayToSlack', () => {
         expect(calls('chat.postMessage')).toEqual([expect.objectContaining({ channel: 'C1', thread_ts: '1765000000.000100', text: '*Done.* 20 leads, see <https://acme.test/s|the sheet>.', metadata: { event_type: 'rerun_coworker', event_payload: { hops: 1 } } })])
         expect(calls('reactions.remove')).toEqual([{ channel: 'C1', timestamp: '1765000000.000100', name: 'eyes' }])
         expect(calls('reactions.add')).toEqual([{ channel: 'C1', timestamp: '1765000000.000100', name: 'white_check_mark' }])
+        expect(calls('conversations.replies')[0]).toMatchObject({ channel: 'C1', ts: '1765000000.000100', include_all_metadata: true })
+    })
+
+    it('finds the message that woke it at the end of a long thread', async () => {
+        vi.mocked(slackApi).mockImplementation(async (method, _token, params) => {
+            if (method !== 'conversations.replies') return { ts: '1765009999.000100' } as never
+            const firstPage = { messages: [{ ts: '1765000000.000100', user: 'U_PAUL' }], response_metadata: { next_cursor: 'page-2' } }
+            const lastPage = { messages: [{ ts: '1765000900.000100', user: 'U_PAUL', reactions: [{ name: 'eyes', users: ['U_LEA'] }] }], response_metadata: { next_cursor: '' } }
+            return (params?.cursor === 'page-2' ? lastPage : firstPage) as never
+        })
+        vi.mocked(getRun).mockResolvedValue({ output: 'ok' } as never)
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))
+        expect(calls('conversations.replies')).toHaveLength(2)
+        expect(calls('reactions.add')).toEqual([{ channel: 'C1', timestamp: '1765000900.000100', name: 'white_check_mark' }])
     })
 
     it('answers a DM flat, without a thread', async () => {
         vi.mocked(getRun).mockResolvedValue({ output: 'Sure.' } as never)
         await relayToSlack(workspace('slack:T1:D1:1765000000.000100'), input(done()))
         expect(calls('chat.postMessage')[0]).toMatchObject({ channel: 'D1', thread_ts: undefined, text: 'Sure.' })
-        expect(calls('conversations.history')).toHaveLength(1)
+        expect(calls('conversations.history')).toEqual([expect.objectContaining({ channel: 'D1', include_all_metadata: true })])
     })
 
     it('cuts a long answer into several messages', async () => {

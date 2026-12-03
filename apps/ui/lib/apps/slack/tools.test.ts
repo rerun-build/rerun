@@ -42,9 +42,14 @@ beforeEach(() => {
 describe('Slack tools', () => {
     it('posts in a channel named by its name, as mrkdwn, without calling out the whole channel', async () => {
         const result = await tool('post_message').run!(context, { channel: '#Sales', text: '**Heads up** @channel <!here> the deck is ready' })
-        expect(calls('chat.postMessage')[0]).toMatchObject({ channel: 'C_SALES', text: '*Heads up* channel here the deck is ready', metadata: { event_type: 'rerun_coworker', event_payload: { hops: 2 } } })
+        expect(calls('chat.postMessage')[0]).toMatchObject({ channel: 'C_SALES', text: '*Heads up* channel here the deck is ready', metadata: { event_type: 'rerun_coworker', event_payload: { hops: 1 } } })
         expect(vi.mocked(slackApi).mock.calls[0][1]).toBe('xoxb-lea')
         expect(result).toEqual({ sent: true, channel: 'C_SALES', ts: '1765000300.000100', link: 'https://acme.slack.com/archives/C_SALES/p1' })
+    })
+
+    it('mentions the person it names by their Slack id', async () => {
+        await tool('post_message').run!(context, { channel: '#sales', text: '<@U0CNP9YLBNW> your brief is ready' })
+        expect(calls('chat.postMessage')[0].text).toBe('<@U0CNP9YLBNW> your brief is ready')
     })
 
     it('says how to get into a channel it is not in', async () => {
