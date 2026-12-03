@@ -40,8 +40,10 @@ export async function getSessionIdentity(): Promise<SessionIdentity | null> {
     return (await openSession()).identity
 }
 
-function readStoredUser(supabase: SupabaseClient<Database>) {
-    return selectSingle(supabase, 'users', SESSION_USER_COLUMNS, {})
+// Filtered on the id even though RLS already keeps one row: the policy's bare `auth.uid()` cannot use
+// the primary key, so an empty filter scans every user. Without a verified token, RLS alone picks the row.
+function readStoredUser(supabase: SupabaseClient<Database>, userId: string | null) {
+    return selectSingle(supabase, 'users', SESSION_USER_COLUMNS, userId ? { id: userId } : {})
 }
 
 async function readMembership(supabase: SupabaseClient<Database>, userId: string, workspaceId: number) {
@@ -94,7 +96,7 @@ const sessionWorkspaceOf = cache(async (base: SessionBase) => {
     // need, so they leave together. Otherwise the membership waits for the row that names the
     // workspace. Either way both go through RLS, which only answers a JWT PostgREST accepted.
     const named = identity && requestedWorkspaceId !== null ? readMembership(supabase, identity.id, requestedWorkspaceId) : null
-    const { data: storedUser } = await readStoredUser(supabase)
+    const { data: storedUser } = await readStoredUser(supabase, identity?.id ?? null)
 
     // The workspace, named by the request or stored on the row, only stands once the caller's own
     // membership proves it: users.workspace_id was once client-writable, and a membership can be

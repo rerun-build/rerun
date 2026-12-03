@@ -125,6 +125,17 @@ describe('getServerSession', () => {
         expect(session.workspace?.id).toBe(2)
     })
 
+    it('reads the user row by the id of the verified token, so the primary key serves it', async () => {
+        await getServerSession()
+        expect(mocks.selectSingle.mock.calls.find(call => call[1] === 'users')?.[3]).toEqual({ id: 'u1' })
+    })
+
+    it('leaves the user row to RLS alone when the token cannot be verified here', async () => {
+        mocks.getClaims.mockResolvedValue({ data: null, error: null })
+        await getServerSession()
+        expect(mocks.selectSingle.mock.calls.find(call => call[1] === 'users')?.[3]).toEqual({})
+    })
+
     it('reads no workspace row for a caller without a user row', async () => {
         mocks.selectSingle.mockImplementation(async () => ({ data: null }))
         const session = await getServerSession()

@@ -182,6 +182,7 @@ describe('SessionProvider without it', () => {
         expect(seen.user).toBeNull()
         await releaseReads()
         expect(readTables().filter(table => table === 'users')).toHaveLength(1)
+        expect(mocks.reads.find(read => read.table === 'users')?.filters).toEqual({ id: 'u1' })
         expect(seen.user?.id).toBe('u1')
         expect(seen.workspace?.id).toBe(7)
         expect(seen.loading).toBe(false)

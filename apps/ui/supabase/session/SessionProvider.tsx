@@ -413,7 +413,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             setUserLoading(false)
             return
         }
-        const { data } = await selectSingle(supabase, 'users', SESSION_USER_COLUMNS, {})
+        const { data } = await selectSingle(supabase, 'users', SESSION_USER_COLUMNS, { id: sessionUserId.current })
         const tabUser = data && { ...data, workspace_id: await resolveTabWorkspace(data) }
         if (seq !== userReadSeq.current) return
         loadedUserIdRef.current = data?.id ?? null
