@@ -35,8 +35,11 @@ S'il faut un design, il s'écrit à sa place finale (« Un design s'écrit à sa
 Donne-moi l'URL et les captures.
 Le serveur du lab tourne toujours sur ce Mac, jamais sur deb1 ni Namespace (un tunnel qui se coupe oblige à tout
 relancer), sans poser « Où tester ? » et sans toucher à `remote prefer` : lance en arrière-plan
-`remote run --platform local --no-queue -- 'export ADMIN_PORT=$((CONDUCTOR_PORT + 2)); pnpm cloud env:local >/dev/null 2>&1; [ -f cloud/apps/admin/.env.local ] || cp apps/ui/.env cloud/apps/admin/.env.local; pnpm --dir cloud/apps/admin dev'`,
-puis vérifie avec curl que `http://localhost:<ADMIN_PORT>/render/lab/<sujet>` répond 200 avant de donner l'URL, et
+`remote run --platform local --no-queue -- pnpm cloud lab` (port `CONDUCTOR_PORT + 2`). Le lab n'a pas besoin de base
+locale : n'ajoute jamais `pnpm cloud env:local` à cette commande, il réserverait un Supabase de ce Mac pour rien.
+Seules les pages qui lisent une vraie base (`board-image`, `template-cards`, `whatsapp-trial`, `cancel-flow`,
+`/render/kit/templates`) en demandent une : voir `cloud/apps/admin/CLAUDE.md`.
+Vérifie ensuite avec curl que `http://localhost:<ADMIN_PORT>/render/lab/<sujet>` répond 200 avant de donner l'URL, et
 laisse-le tourner.
 Les 2 ou 3 variantes de la première version diffèrent vraiment (disposition, idée), pas seulement par un détail.
 Quand mon retour porte sur un détail (un libellé, une taille, une icône, un espacement, le style d'une case), la version

@@ -55,6 +55,9 @@ admin de Rerun Cloud (`cloud/apps/admin`, privée), qui tourne sur les sources d
 `globals.css` importe celui d'`apps/ui`, `@/*` pointe vers `apps/ui/*`) :
 `pnpm --dir cloud/apps/admin dev` (port `ADMIN_PORT`, 3052 par défaut). Les labs y répondent 404 sur
 un hôte déployé sans le jeton `BRAND_GATE_TOKEN` (`?key=<jeton>` une fois, puis le cookie).
+Un lab n'a pas besoin de base locale : `pnpm cloud lab` sert l'admin sur `CONDUCTOR_PORT + 2` avec des
+valeurs Supabase factices quand `.env.local` n'en a pas (`cloud/apps/admin/CLAUDE.md` liste les
+quelques pages qui lisent une vraie base).
 
 ### Un design s'écrit à sa place finale
 
