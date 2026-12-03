@@ -302,7 +302,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     if (!handover) {
         const starter = starterOf(trigger)
         await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err: String(err) }, 'run starter not recorded'))
-        void sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).catch(() => {})
+        // A check-in announces nothing of its own: it speaks through settleCheckin, or not at all.
+        if (trigger.source !== 'checkin') void sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).catch(() => {})
     }
     const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
     // Its own signal rather than the run's: a turn handed over to a backup goes on in the same run.

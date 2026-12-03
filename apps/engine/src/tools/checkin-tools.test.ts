@@ -66,6 +66,7 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'remote_file_read',
     'remote_file_write',
     'remote_job',
+    'remote_screen',
     'remote_transfer',
     'request_computer_access',
     'focus_agent',
