@@ -678,8 +678,18 @@
         "ownGroup": "Alleen {name}",
         "brainGroup": "Uit het Brain",
         "toBrain": "Naar het Brain",
-        "toBrainHint": "Verplaats hem naar het Brain, waar elke coworker hem kan gebruiken",
-        "sharedToBrain": "{name} staat in het Brain"
+        "toBrainHint": "Verplaats hem naar het Brain en kies wie hem verder nog gebruikt",
+        "fromBrain": "Uit het Brain",
+        "fromBrainSearch": "Zoek in de skills van het Brain",
+        "fromBrainHeading": "Nog niet gebruikt door {name}",
+        "fromBrainEmpty": "{name} gebruikt al elke skill van het Brain.",
+        "usedBySummary": "Gebruikt door {summary}",
+        "reasonWorkspace": "Workspace",
+        "remove": "Verwijderen",
+        "removeFromBox": "Hoort bij de Box {box}. Wijzig dit in het Brain.",
+        "removeFromWorkspace": "Gedeeld met de hele workspace. Wijzig dit in het Brain.",
+        "addedFromBrain": "{name} gebruikt nu {skill}",
+        "removedFromBrain": "{name} gebruikt {skill} niet meer"
     },
     "shareAgentDialog": {
         "titleLink": "Je deellink",

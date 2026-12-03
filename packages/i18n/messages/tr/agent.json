@@ -678,8 +678,18 @@
         "ownGroup": "Yalnızca {name}",
         "brainGroup": "Brain'den",
         "toBrain": "Brain'e taşı",
-        "toBrainHint": "Her coworker'ın kullanabileceği Brain'e taşıyın",
-        "sharedToBrain": "{name} artık Brain'de"
+        "toBrainHint": "Brain'e taşıyın ve onu başka kimlerin kullanacağını seçin",
+        "fromBrain": "Brain'den",
+        "fromBrainSearch": "Brain'in skill'lerinde ara",
+        "fromBrainHeading": "{name} henüz kullanmıyor",
+        "fromBrainEmpty": "{name} Brain'deki tüm skill'leri zaten kullanıyor.",
+        "usedBySummary": "Kullananlar: {summary}",
+        "reasonWorkspace": "Çalışma alanı",
+        "remove": "Kaldır",
+        "removeFromBox": "{box} Box'ı ile birlikte gelir. Brain'den değiştirin.",
+        "removeFromWorkspace": "Tüm çalışma alanıyla paylaşılıyor. Brain'den değiştirin.",
+        "addedFromBrain": "{name} artık {skill} skill'ini kullanıyor",
+        "removedFromBrain": "{name} artık {skill} skill'ini kullanmıyor"
     },
     "shareAgentDialog": {
         "titleLink": "Paylaşım bağlantınız",

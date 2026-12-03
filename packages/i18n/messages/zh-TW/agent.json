@@ -678,8 +678,18 @@
         "ownGroup": "僅限 {name}",
         "brainGroup": "來自 Brain",
         "toBrain": "移到 Brain",
-        "toBrainHint": "移到 Brain，讓每位同事都能使用",
-        "sharedToBrain": "{name} 已在 Brain 中"
+        "toBrainHint": "移到 Brain，並選擇還有誰使用",
+        "fromBrain": "來自 Brain",
+        "fromBrainSearch": "搜尋 Brain 的技能",
+        "fromBrainHeading": "{name} 尚未使用",
+        "fromBrainEmpty": "{name} 已在使用 Brain 的所有技能。",
+        "usedBySummary": "使用者：{summary}",
+        "reasonWorkspace": "工作區",
+        "remove": "移除",
+        "removeFromBox": "隨 Box {box} 一起提供。請在 Brain 中變更。",
+        "removeFromWorkspace": "與整個工作區共用。請在 Brain 中變更。",
+        "addedFromBrain": "{name} 現在使用 {skill}",
+        "removedFromBrain": "{name} 不再使用 {skill}"
     },
     "shareAgentDialog": {
         "titleLink": "您的分享連結",

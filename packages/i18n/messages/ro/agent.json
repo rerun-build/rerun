@@ -678,8 +678,18 @@
         "ownGroup": "Doar {name}",
         "brainGroup": "Din Brain",
         "toBrain": "În Brain",
-        "toBrainHint": "Mutați-l în Brain, unde îl pot folosi toți coworkerii",
-        "sharedToBrain": "{name} este în Brain"
+        "toBrainHint": "Mutați-l în Brain și alegeți cine îl mai folosește",
+        "fromBrain": "Din Brain",
+        "fromBrainSearch": "Căutați în skill-urile din Brain",
+        "fromBrainHeading": "Încă nefolosite de {name}",
+        "fromBrainEmpty": "{name} folosește deja toate skill-urile din Brain.",
+        "usedBySummary": "Folosit de {summary}",
+        "reasonWorkspace": "Spațiu de lucru",
+        "remove": "Eliminați",
+        "removeFromBox": "Vine cu Box-ul {box}. Modificați în Brain.",
+        "removeFromWorkspace": "Partajat cu tot spațiul de lucru. Modificați în Brain.",
+        "addedFromBrain": "{name} folosește acum {skill}",
+        "removedFromBrain": "{name} nu mai folosește {skill}"
     },
     "shareAgentDialog": {
         "titleLink": "Linkul de partajare",

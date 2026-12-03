@@ -678,8 +678,18 @@
         "ownGroup": "רק {name}",
         "brainGroup": "מה-Brain",
         "toBrain": "ל-Brain",
-        "toBrainHint": "להעביר אותה ל-Brain, שם כל עמית יכול להשתמש בה",
-        "sharedToBrain": "{name} נמצאת ב-Brain"
+        "toBrainHint": "להעביר אותה ל-Brain ולבחור מי עוד משתמש בה",
+        "fromBrain": "מה-Brain",
+        "fromBrainSearch": "לחפש במיומנויות של ה-Brain",
+        "fromBrainHeading": "{name} עדיין לא משתמש בהן",
+        "fromBrainEmpty": "{name} כבר משתמש בכל המיומנויות של ה-Brain.",
+        "usedBySummary": "בשימוש של {summary}",
+        "reasonWorkspace": "סביבת עבודה",
+        "remove": "הסרה",
+        "removeFromBox": "מגיעה עם ה-Box {box}. אפשר לשנות זאת ב-Brain.",
+        "removeFromWorkspace": "משותפת לכל סביבת העבודה. אפשר לשנות זאת ב-Brain.",
+        "addedFromBrain": "{name} משתמש עכשיו ב-{skill}",
+        "removedFromBrain": "{name} כבר לא משתמש ב-{skill}"
     },
     "shareAgentDialog": {
         "titleLink": "קישור השיתוף שלך",

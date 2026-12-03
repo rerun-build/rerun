@@ -678,8 +678,18 @@
         "ownGroup": "Nur {name}",
         "brainGroup": "Aus dem Brain",
         "toBrain": "Ins Brain",
-        "toBrainHint": "Ins Brain verschieben, wo jeder Coworker ihn nutzen kann",
-        "sharedToBrain": "{name} ist im Brain"
+        "toBrainHint": "Ins Brain verschieben und wählen, wer ihn sonst noch nutzt",
+        "fromBrain": "Aus dem Brain",
+        "fromBrainSearch": "Skills des Brain durchsuchen",
+        "fromBrainHeading": "Von {name} noch nicht genutzt",
+        "fromBrainEmpty": "{name} nutzt bereits alle Skills des Brain.",
+        "usedBySummary": "Genutzt von {summary}",
+        "reasonWorkspace": "Workspace",
+        "remove": "Entfernen",
+        "removeFromBox": "Kommt mit der Box {box}. Ändere es im Brain.",
+        "removeFromWorkspace": "Mit dem ganzen Workspace geteilt. Ändere es im Brain.",
+        "addedFromBrain": "{name} nutzt jetzt {skill}",
+        "removedFromBrain": "{name} nutzt {skill} nicht mehr"
     },
     "shareAgentDialog": {
         "titleLink": "Dein Freigabelink",

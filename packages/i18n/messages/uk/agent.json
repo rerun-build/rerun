@@ -678,8 +678,18 @@
         "ownGroup": "Лише {name}",
         "brainGroup": "З Brain",
         "toBrain": "До Brain",
-        "toBrainHint": "Перемістити до Brain, де нею зможе користуватися кожен колега",
-        "sharedToBrain": "{name} уже в Brain"
+        "toBrainHint": "Перемістіть її до Brain і оберіть, хто ще нею користуватиметься",
+        "fromBrain": "З Brain",
+        "fromBrainSearch": "Шукати серед навичок Brain",
+        "fromBrainHeading": "{name} ще не користується",
+        "fromBrainEmpty": "{name} уже користується всіма навичками Brain.",
+        "usedBySummary": "Хто використовує: {summary}",
+        "reasonWorkspace": "Робочий простір",
+        "remove": "Прибрати",
+        "removeFromBox": "Надходить разом із Box {box}. Змініть це в Brain.",
+        "removeFromWorkspace": "Доступна всьому робочому простору. Змініть це в Brain.",
+        "addedFromBrain": "{name} тепер користується навичкою {skill}",
+        "removedFromBrain": "{name} більше не користується навичкою {skill}"
     },
     "shareAgentDialog": {
         "titleLink": "Ваше посилання",

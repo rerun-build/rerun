@@ -678,8 +678,18 @@
         "ownGroup": "{name} 전용",
         "brainGroup": "브레인에서",
         "toBrain": "브레인으로",
-        "toBrainHint": "모든 동료가 쓸 수 있도록 브레인으로 옮기기",
-        "sharedToBrain": "{name} 스킬이 브레인에 있어요"
+        "toBrainHint": "브레인으로 옮기고 함께 쓸 대상 고르기",
+        "fromBrain": "브레인에서",
+        "fromBrainSearch": "브레인의 스킬 검색",
+        "fromBrainHeading": "{name}이(가) 아직 쓰지 않는 스킬",
+        "fromBrainEmpty": "{name}이(가) 브레인의 모든 스킬을 이미 쓰고 있어요.",
+        "usedBySummary": "사용: {summary}",
+        "reasonWorkspace": "워크스페이스",
+        "remove": "제거",
+        "removeFromBox": "Box {box}에 포함돼 있어요. 브레인에서 바꿀 수 있어요.",
+        "removeFromWorkspace": "워크스페이스 전체에 공유돼 있어요. 브레인에서 바꿀 수 있어요.",
+        "addedFromBrain": "{name}이(가) 이제 {skill}을(를) 사용해요",
+        "removedFromBrain": "{name}이(가) 더 이상 {skill}을(를) 사용하지 않아요"
     },
     "shareAgentDialog": {
         "titleLink": "공유 링크",

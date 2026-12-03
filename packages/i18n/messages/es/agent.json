@@ -678,8 +678,18 @@
         "ownGroup": "Solo {name}",
         "brainGroup": "Del Brain",
         "toBrain": "Al Brain",
-        "toBrainHint": "Muévela al Brain, donde todos los coworkers pueden usarla",
-        "sharedToBrain": "{name} está en el Brain"
+        "toBrainHint": "Muévela al Brain y elige quién más la usa",
+        "fromBrain": "Del Brain",
+        "fromBrainSearch": "Buscar en las skills del Brain",
+        "fromBrainHeading": "{name} aún no las usa",
+        "fromBrainEmpty": "{name} ya usa todas las skills del Brain.",
+        "usedBySummary": "Usada por {summary}",
+        "reasonWorkspace": "Workspace",
+        "remove": "Quitar",
+        "removeFromBox": "Viene con la Box {box}. Cámbialo en el Brain.",
+        "removeFromWorkspace": "Compartida con todo el workspace. Cámbialo en el Brain.",
+        "addedFromBrain": "{name} ahora usa {skill}",
+        "removedFromBrain": "{name} ya no usa {skill}"
     },
     "shareAgentDialog": {
         "titleLink": "Tu enlace para compartir",

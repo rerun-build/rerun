@@ -106,3 +106,42 @@ Deletes a skill and its reference files. A skill an app installed is refused: de
 <ParamField body="confirm" type="boolean" required>
   Must be `true`.
 </ParamField>
+
+## Skills of the Brain
+
+A skill of the [Brain](/brain#skills) is one shared copy, used by the whole workspace or by chosen Boxes and coworkers. A Box covers every coworker in it, the ones added later included. These tools need the machine of the workspace to be up to date.
+
+### list_brain_skills
+
+Lists the skills of the Brain with their `slug`, `name`, `description`, `author` and `audience`: `wholeWorkspace: true`, or the `boxes` and `coworkers` that use it, each with its `id` and `name`. Boxes and coworkers the key's member cannot open are left out.
+
+### share_skill_to_brain
+
+Moves a coworker's own skill into the Brain with its files. The coworker keeps using it, from the Brain. Without `boxes`, `coworkers` or `wholeWorkspace`, that coworker alone uses it. Needs the right to manage the coworker. A skill an app installed, or a slug the Brain already has, is refused.
+
+<ParamField body="agentId" type="string" required />
+<ParamField body="slug" type="string" required />
+<ParamField body="boxes" type="string[]">
+  Ids of Boxes (`list_spaces`) whose coworkers use it.
+</ParamField>
+<ParamField body="coworkers" type="string[]">
+  Ids of other coworkers (`list_agents`) who use it.
+</ParamField>
+<ParamField body="wholeWorkspace" type="boolean">
+  Every coworker of the workspace uses it.
+</ParamField>
+
+### set_brain_skill_audience
+
+Changes who uses a skill of the Brain. Boxes and coworkers the key's member cannot open keep their place.
+
+<ParamField body="slug" type="string" required />
+<ParamField body="add" type="object">
+  `{ "boxes": [...], "coworkers": [...] }` to add.
+</ParamField>
+<ParamField body="remove" type="object">
+  `{ "boxes": [...], "coworkers": [...] }` to take out. A coworker that gets the skill through its Box keeps it until that Box is taken out.
+</ParamField>
+<ParamField body="wholeWorkspace" type="boolean">
+  `true` gives it to every coworker. `false` keeps only the Boxes and coworkers listed, which is how a skill used by the whole workspace is narrowed: without it, `add` on such a skill changes nothing, since every coworker already uses it.
+</ParamField>

@@ -678,8 +678,18 @@
         "ownGroup": "{name} فقط",
         "brainGroup": "من Brain",
         "toBrain": "إلى Brain",
-        "toBrainHint": "انقلها إلى Brain، حيث يمكن لكل زميل استخدامها",
-        "sharedToBrain": "{name} موجودة في Brain"
+        "toBrainHint": "انقلها إلى Brain واختر من يستخدمها أيضًا",
+        "fromBrain": "من Brain",
+        "fromBrainSearch": "ابحث في مهارات Brain",
+        "fromBrainHeading": "لا يستخدمها {name} بعد",
+        "fromBrainEmpty": "{name} يستخدم بالفعل كل مهارات Brain.",
+        "usedBySummary": "يستخدمها {summary}",
+        "reasonWorkspace": "مساحة العمل",
+        "remove": "إزالة",
+        "removeFromBox": "تأتي مع الـ Box {box}. غيّر ذلك في Brain.",
+        "removeFromWorkspace": "مشتركة مع مساحة العمل كلها. غيّر ذلك في Brain.",
+        "addedFromBrain": "{name} يستخدم الآن {skill}",
+        "removedFromBrain": "{name} لم يعد يستخدم {skill}"
     },
     "shareAgentDialog": {
         "titleLink": "رابط المشاركة الخاص بك",
