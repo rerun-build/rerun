@@ -8,7 +8,7 @@ import { desktopAvailable } from '../../desktop/session.js'
 import { vaultServerNote } from '../../vault/runtime.js'
 import { publicHttpUrl } from '../url.js'
 
-export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_feature'] as const
+export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_computer_link', 'request_feature'] as const
 export type HitlToolName = (typeof HITL_TOOL_NAMES)[number]
 export const HITL_TOOL_SET = new Set<string>(HITL_TOOL_NAMES)
 
@@ -379,6 +379,21 @@ export function requestFeatureTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet 
                 title: z.string().min(1).max(120).describe('The request in a few words, as the team would title it: "Generate videos directly in the chat", "Export CSV does nothing on the Leads table". In the language the user writes in.'),
                 description: z.string().min(1).max(2000).describe('Two to four sentences the team can act on, in the language the user writes in: what the user wanted to do and why, or for a bug what they did, what happened and what they expected. No greeting, no mention of yourself.'),
                 workaround: nullTolerantOptional(z.string().max(300)).describe('What the user can already do today to get close, in one sentence, when there is a way. Leave the field out when there is none, never write that there is none.'),
+            }),
+        ),
+    }
+}
+
+export const REQUEST_COMPUTER_LINK_DESCRIPTION =
+    "Ask the user to link their own computer to the workspace, then END YOUR TURN. None is linked yet, so their files and programs are out of your reach. The card links the computer they read it on in one click from the Rerun desktop app, or offers to install the app. Only when the work truly needs their computer (files that live there, a program installed there), never for what your own tools already do, and never send them to the settings instead. Each new program still asks for their approval once linked. Offer it once per conversation: when they skip it, go on without it. When the reply says it is linked, go on with the work through your remote_ tools."
+
+export function requestComputerLinkTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet {
+    return {
+        request_computer_link: hitlTool(
+            ctx.turnOrder,
+            REQUEST_COMPUTER_LINK_DESCRIPTION,
+            z.object({
+                reason: z.string().min(1).max(300).describe('What you need their computer for, in one or two sentences in the language the user writes in: "I need your computer to read the project folder and run the build there." Shown on the card.'),
             }),
         ),
     }

@@ -25,7 +25,7 @@ import { foremanHubTools, hubTools } from './builtin/hub.js'
 import { paidDataTools } from './builtin/paid-data.js'
 import { paidDataOffered } from '../paid-data/price.js'
 import { cardTools } from './builtin/cards.js'
-import { askUserTool, isHitlToolName, offersTakeover, requestApprovalTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
+import { askUserTool, isHitlToolName, offersTakeover, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, suggestServiceTool } from './builtin/hitl.js'
 import { installTools } from './builtin/install.js'
 import { foremanToolGroups, foremanTools } from './builtin/foreman.js'
 import { memberInstructionsTools } from './builtin/member-instructions.js'
@@ -45,6 +45,7 @@ import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
 import { closeAgentDb } from '../db/agentDb.js'
 import type { RunContext } from '../runtime/context.js'
+import { noComputerLinked } from '../agents/remote-computers-note.js'
 import { agentMcpServers } from '../vault/runtime.js'
 import { remoteComputerTools } from './builtin/remote.js'
 import { remoteComputersEnabled } from '../config/env.js'
@@ -176,6 +177,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.suggestService) add('suggestService', suggestServiceTool(ctx))
     if (cfg.requestSecret) add('requestSecret', requestSecretTool(ctx))
     if (ctx.teamRequests) Object.assign(tools, requestFeatureTool(ctx))
+    // Not to a delegate either: nobody reads its session, so its run would end on a card nobody sees.
+    if (!ctx.unattended && !ctx.agent.config.ephemeral && (await noComputerLinked(cfg.remoteComputers))) Object.assign(tools, requestComputerLinkTool(ctx))
     // Only exists while there is an installation to close, so no other agent carries a tool it
     // could never legitimately call.
     if (hasPendingSetup(ctx.agent)) Object.assign(tools, installTools(ctx))

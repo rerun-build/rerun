@@ -1,4 +1,4 @@
-import { remoteComputersNote } from './remote-computers-note.js'
+import { noComputerLinked, remoteComputersNote } from './remote-computers-note.js'
 import { FOREMAN_AGENT_ID, contextTexts, validTimeZone, type MessageAuthor, type Provider, type Verbosity } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { buildSkillIndex } from '../skills/index.js'
@@ -23,7 +23,7 @@ import { agentVariables } from './process-env.js'
 import { attachedVaultItems } from '../vault/runtime.js'
 import { turnOrder, type TurnOrder } from './turn-order.js'
 import { SKILL_STYLE } from '../skills/style.js'
-import { offersTeamRequests, type RunTrigger } from '../runtime/context.js'
+import { offersTeamRequests, runsUnattended, type RunTrigger } from '../runtime/context.js'
 import { boxBrand, brandNote, productText } from '../brand/brand.js'
 import { listMembers, type Member } from '../db/repos/members.js'
 
@@ -328,7 +328,7 @@ function turnOrderNote(order: TurnOrder, { cards, skillPropose }: TurnClosers): 
     return `A turn ends in this order, your message first: ${numbered([message, ...calls])}. When the turn ends on one of these calls, make it in the same reply as your message, right after it: a reply that stops at the message never sends the card you meant to send. Nothing comes after the last of them: your message has already reached the user, and writing it again shows it twice.`
 }
 
-function turnClosers(agent: LoadedAgent, takeover: boolean, computersLinked: boolean, teamRequests: boolean): TurnClosers {
+function turnClosers(agent: LoadedAgent, takeover: boolean, computersLinked: boolean, computerLink: boolean, teamRequests: boolean): TurnClosers {
     const { tools, selfImprovement, paidDataAlwaysAllow } = agent.config
     const offered: Record<HitlToolName, boolean> = {
         ask_user: tools.askUser,
@@ -339,6 +339,7 @@ function turnClosers(agent: LoadedAgent, takeover: boolean, computersLinked: boo
         request_takeover: takeover,
         request_spend: tools.paidData && tools.requestApproval && !paidDataAlwaysAllow,
         request_computer_access: computersLinked,
+        request_computer_link: computerLink,
         request_feature: teamRequests,
     }
     return {
@@ -472,6 +473,7 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
     const takeover = offersTakeover(agent.config)
     const operating = [FOREMAN_OPERATING_NOTES, cfg.skills && learns ? SKILL_PROPOSAL_REMINDER : '', cfg.skills && cfg.memory ? WHERE_IT_BELONGS_NOTE : ''].filter(Boolean).join(' ')
     const foremanComputers = await remoteComputersNote(cfg.remoteComputers)
+    const foremanComputerLink = !runsUnattended(trigger) && (await noComputerLinked(cfg.remoteComputers))
     const stable = [
         section('identity', agent.brief?.instructions.trim() || productText(agent.soul.trim())),
         section('vocabulary', productText(FOREMAN_VOCABULARY_NOTE)),
@@ -489,7 +491,7 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
         section('asking_the_user', `${askingNote(cfg, computer)} ${showBeforeAskingNote(cfg.cards)}`),
         offersQuickReplies(agent.config) ? section('quick_replies', QUICK_REPLIES_NOTE) : '',
         offersTeamRequests(trigger) ? section('rerun_team_requests', TEAM_REQUESTS_NOTE) : '',
-        turnOrderSection(order, turnClosers(agent, takeover, foremanComputers !== null, offersTeamRequests(trigger))),
+        turnOrderSection(order, turnClosers(agent, takeover, foremanComputers !== null, foremanComputerLink, offersTeamRequests(trigger))),
         section('verbosity', verbosityNote(agent.config.verbosity, learns)),
         section('shared_conversation', SHARED_CONVERSATION_NOTE),
         unattendedSection(trigger, cfg),
@@ -531,6 +533,7 @@ export async function buildSystemPrompt(
 
     const computer = runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection)
     const computers = await remoteComputersNote(cfg.remoteComputers)
+    const computerLink = !runsUnattended(trigger) && (await noComputerLinked(cfg.remoteComputers))
     const takeover = offersTakeover(agent.config)
     const conversational = !agent.config.ephemeral
     const asks = cfg.askUser || cfg.requestApproval || cfg.suggestService || cfg.requestSecret
@@ -557,7 +560,7 @@ export async function buildSystemPrompt(
         asks ? section('asking_the_user', askingNote(cfg, computer)) : '',
         conversational && offersTeamRequests(trigger) ? section('rerun_team_requests', TEAM_REQUESTS_NOTE) : '',
         offersQuickReplies(agent.config) ? section('quick_replies', QUICK_REPLIES_NOTE) : '',
-        conversational ? turnOrderSection(order, turnClosers(agent, takeover, computers !== null, conversational && offersTeamRequests(trigger))) : '',
+        conversational ? turnOrderSection(order, turnClosers(agent, takeover, computers !== null, computerLink, conversational && offersTeamRequests(trigger))) : '',
         conversational ? section('language', languageNote(agent.config.language)) : '',
         section('verbosity', verbosityNote(agent.config.verbosity, agent.config.selfImprovement.enabled)),
         conversational ? section('shared_conversation', SHARED_CONVERSATION_NOTE) : section('sub_agent_rules', SUB_AGENT_RULES),

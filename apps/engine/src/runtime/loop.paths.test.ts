@@ -62,7 +62,7 @@ vi.mock('../tools/registry.js', async () => {
             if (prep.toolsGate) await prep.toolsGate
             if (prep.toolsError) throw prep.toolsError
             return {
-                tools: { ask_user: hitl(), request_approval: hitl(), suggest_service: hitl(), request_secret: hitl(), mcp__rerun__ask_user: hitl(), ...prep.mcp?.tools },
+                tools: { ask_user: hitl(), request_approval: hitl(), suggest_service: hitl(), request_secret: hitl(), request_computer_link: hitl(), mcp__rerun__ask_user: hitl(), ...prep.mcp?.tools },
                 heldBackMcp: prep.mcp?.heldBackMcp,
                 heldBackTools: prep.mcp?.heldBackTools,
                 close: async () => {},
@@ -651,6 +651,7 @@ describe('run loop paths', () => {
             ['suggest_service', {}, 'connector', 'Set up an app'],
             ['request_secret', { secrets: [{ key: 'API_KEY', label: 'Stripe key' }] }, 'connector', 'Needs Stripe key'],
             ['request_approval', { approvals: [{ action: 'Send the email' }] }, 'approval', 'Send the email'],
+            ['request_computer_link', { reason: 'Read the project folder.' }, 'approval', 'Link your computer: Read the project folder.'],
             ['mcp__rerun__ask_user', { question: 'Bridged?' }, 'question', 'Bridged?'],
         ])('%s with %j notifies a %s and sends no completion', async (toolName, input, kind, message) => {
             stream.parts = toolTurn(toolName, input)

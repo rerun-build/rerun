@@ -20,6 +20,7 @@ const ICONS: Record<HitlKind, { icon: LucideIcon; tone: string }> = {
     takeover: { icon: MonitorIcon, tone: NEUTRAL_TONE },
     spend: { icon: CoinsIcon, tone: DECISION_TONE },
     computer: { icon: ShieldAlertIcon, tone: DECISION_TONE },
+    computerLink: { icon: MonitorIcon, tone: NEUTRAL_TONE },
     feature: { icon: MegaphoneIcon, tone: NEUTRAL_TONE },
 }
 

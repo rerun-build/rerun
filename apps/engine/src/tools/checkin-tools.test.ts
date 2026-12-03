@@ -69,6 +69,7 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'remote_screen',
     'remote_transfer',
     'request_computer_access',
+    'request_computer_link',
     'focus_agent',
     'db_execute',
     'card_table',

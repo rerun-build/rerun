@@ -62,6 +62,12 @@ export type ScreenWindowName = { app: string; title: string | null }
 // `always` is the rule the person kept with their yes, already written to the computer's settings.
 export type ComputerAccessDecision = { computer: string; decision: 'approved' | 'declined'; always?: string }
 
+// The coworker asking the person to link their own computer, when the work needs it and none is
+// linked to the workspace yet. `handle` is the computer the reply says was linked.
+export type ComputerLinkRequest = { reason: string }
+
+export type ComputerLinked = { handle: string }
+
 // Something Rerun cannot do yet, or a bug of Rerun itself, drafted by the coworker for the Rerun
 // team. Nothing leaves before the person sends it, after editing it if they want.
 export type FeatureRequestKind = 'feature' | 'bug' | 'improvement'
@@ -85,7 +91,7 @@ export const featureRequestSendSchema = z.object({
 // `workaround`: what the person can already do today, when there is a way around the gap.
 export type FeatureRequestDraft = { kind: FeatureRequestKind; title: string; description: string; workaround?: string }
 
-export type HitlKind = 'question' | 'approval' | 'secret' | 'service' | 'mcp' | 'takeover' | 'spend' | 'computer' | 'feature'
+export type HitlKind = 'question' | 'approval' | 'secret' | 'service' | 'mcp' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature'
 
 export const HITL_TOOL_NAMES = {
     ask_user: 'question',
@@ -96,6 +102,7 @@ export const HITL_TOOL_NAMES = {
     request_takeover: 'takeover',
     request_spend: 'spend',
     request_computer_access: 'computer',
+    request_computer_link: 'computerLink',
     request_feature: 'feature',
 } as const satisfies Record<string, HitlKind>
 
@@ -112,6 +119,7 @@ export const HITL_CANCELLED = {
     mcp: '[User skipped signing in to the MCP server]',
     takeover: '[User declined to take over the browser]',
     feature: '[User chose not to send the request to the Rerun team]',
+    computerLink: '[User chose not to link a computer for now]',
 } as const
 
 function coerceJsonArray(value: unknown): unknown {
@@ -133,6 +141,7 @@ const HITL_INPUT_KEYS: Record<HitlKind, string[]> = {
     takeover: ['url'],
     spend: ['purpose', 'calls'],
     computer: ['computer'],
+    computerLink: ['reason'],
     feature: ['title'],
 }
 
@@ -604,6 +613,23 @@ export function parseComputerAccessDecision(text: string): ComputerAccessDecisio
     return always ? { computer, decision: 'approved', always } : { computer, decision: 'approved' }
 }
 
+export function pendingComputerLink(input: Record<string, unknown>): ComputerLinkRequest {
+    return { reason: typeof input.reason === 'string' ? input.reason.trim() : '' }
+}
+
+const COMPUTER_LINKED_NEXT = 'Go on with the work on it: its remote_ tools are yours now, and each new program still asks the person first.'
+
+export function serializeComputerLinked({ handle }: ComputerLinked): string {
+    return `Computer link: **LINKED** — #${computerHandleOf(handle)}\n\n${COMPUTER_LINKED_NEXT}`
+}
+
+const COMPUTER_LINKED_RESULT = /^Computer link: \*\*LINKED\*\* — #([a-z0-9-]+)\n\nGo on with the work on it/
+
+export function parseComputerLinked(text: string): ComputerLinked | null {
+    const match = COMPUTER_LINKED_RESULT.exec(text.trim())
+    return match ? { handle: match[1] } : null
+}
+
 const isFeatureRequestKind = (value: unknown): value is FeatureRequestKind => FEATURE_REQUEST_KINDS.includes(value as FeatureRequestKind)
 
 const oneLine = (value: string): string => value.replace(/\s*\n\s*/g, ' ').trim()
@@ -702,6 +728,7 @@ export type HitlReply =
     | { kind: 'takeover'; url: string | null }
     | ({ kind: 'spend' } & SpendDecision)
     | ({ kind: 'computer' } & ComputerAccessDecision)
+    | ({ kind: 'computerLink' } & ComputerLinked)
     | { kind: 'feature'; request: SentFeatureRequest }
     | { kind: 'cancelled'; of: keyof typeof HITL_CANCELLED }
 
@@ -725,6 +752,8 @@ export function parseHitlReply(text: string): HitlReply | null {
     if (spend) return { kind: 'spend', ...spend }
     const computer = parseComputerAccessDecision(trimmed)
     if (computer) return { kind: 'computer', ...computer }
+    const linked = parseComputerLinked(trimmed)
+    if (linked) return { kind: 'computerLink', ...linked }
     const request = parseFeatureRequestSent(trimmed)
     if (request) return { kind: 'feature', request }
     return null

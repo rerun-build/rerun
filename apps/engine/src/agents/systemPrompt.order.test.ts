@@ -137,7 +137,22 @@ describe('a sub-coworker', () => {
 describe('the cards that close a turn', () => {
     it('are all named in turn_order when the agent has them all', async () => {
         const note = sectionOf(await promptFor('rerun', 'full'), 'turn_order') ?? ''
-        for (const name of HITL_TOOL_NAMES) expect(note, name).toContain(name)
+        // The one card offered only while no computer is linked, which this data-dir has.
+        for (const name of HITL_TOOL_NAMES.filter(name => name !== 'request_computer_link')) expect(note, name).toContain(name)
+    })
+
+    it('offer to link a computer while none is, to someone in the chat', async () => {
+        const store = await import('../remote/store.js')
+        await store.removeComputer('c1')
+        const agent = agentFor('rerun', CONFIGS.full)
+        const inChat = sectionOf(systemPromptText(await buildSystemPrompt(agent, { source: 'chat' }, 'rerun')), 'turn_order') ?? ''
+        const scheduled = sectionOf(systemPromptText(await buildSystemPrompt(agent, { source: 'schedule', slug: 'daily', name: 'Daily' }, 'rerun')), 'turn_order') ?? ''
+        await store.upsertComputer({ id: 'c1', handle: 'studio-pc', name: 'Studio PC' })
+        const linked = sectionOf(systemPromptText(await buildSystemPrompt(agent, { source: 'chat' }, 'rerun')), 'turn_order') ?? ''
+        expect(inChat).toContain('request_computer_link')
+        expect(inChat).not.toContain('request_computer_access')
+        expect(scheduled).not.toContain('request_computer_link')
+        expect(linked).not.toContain('request_computer_link')
     })
 
     it('are only the ones the agent can call', async () => {

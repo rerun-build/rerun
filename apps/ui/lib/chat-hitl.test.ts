@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { findUnknownPendingCall, hitlVersionOf, withHitlVersion } from '@rerun/contracts'
-import { findPendingAlert, findPendingHitl, HITL_CANCELLED, hitlInputIsUsable, hitlKindOf, parseHitlReply, pendingApprovals, pendingFeatureRequest, serializeFeatureRequestSent, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, pendingSpend, pendingTakeover, serializeAnswers, serializeApprovalDecisions, serializeMcpSignInResult, serializeSecretResult, serializeServiceSetupResult, serializeSpendDecision, serializeTakeoverResult } from './chat-hitl'
+import { findPendingAlert, findPendingHitl, HITL_CANCELLED, hitlInputIsUsable, hitlKindOf, parseHitlReply, pendingApprovals, pendingComputerLink, serializeComputerLinked, pendingFeatureRequest, serializeFeatureRequestSent, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, pendingSpend, pendingTakeover, serializeAnswers, serializeApprovalDecisions, serializeMcpSignInResult, serializeSecretResult, serializeServiceSetupResult, serializeSpendDecision, serializeTakeoverResult } from './chat-hitl'
 import { parseAttachments } from './chat/attachments-marker'
 
 describe('pendingQuestions', () => {
@@ -577,5 +577,23 @@ describe('request_feature', () => {
     it('reads a skipped card as cancelled, and a typed lookalike as a plain message', () => {
         expect(parseHitlReply(HITL_CANCELLED.feature)).toEqual({ kind: 'cancelled', of: 'feature' })
         expect(parseHitlReply('Sent to the Rerun team (feature): **Videos**')).toBeNull()
+    })
+})
+
+describe('request_computer_link', () => {
+    it('needs the reason to draw the card', () => {
+        expect(hitlKindOf('request_computer_link')).toBe('computerLink')
+        expect(hitlKindOf('mcp__rerun__request_computer_link')).toBe('computerLink')
+        expect(hitlInputIsUsable('computerLink', { reason: 'Read the project folder.' })).toBe(true)
+        expect(hitlInputIsUsable('computerLink', {})).toBe(false)
+        expect(pendingComputerLink({ reason: ' Read the project folder. ' })).toEqual({ reason: 'Read the project folder.' })
+    })
+
+    it('reads back the computer it linked, or the skip', () => {
+        const reply = serializeComputerLinked({ handle: '#Leas-MacBook-Pro' })
+        expect(reply).toContain('Computer link: **LINKED** — #leas-macbook-pro')
+        expect(parseHitlReply(reply)).toEqual({ kind: 'computerLink', handle: 'leas-macbook-pro' })
+        expect(parseHitlReply(HITL_CANCELLED.computerLink)).toEqual({ kind: 'cancelled', of: 'computerLink' })
+        expect(parseHitlReply('Computer link: linked, I think')).toBeNull()
     })
 })

@@ -100,6 +100,7 @@ export function webhookEventOfReply(reply: HitlReply): WebhookEventType | null {
             return null
         case 'service':
         case 'mcp':
+        case 'computerLink':
         case 'feature':
             return null
     }

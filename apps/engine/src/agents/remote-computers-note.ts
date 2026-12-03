@@ -1,6 +1,8 @@
 import type { RemoteComputerView } from '@rerun/contracts'
 import { remoteComputersEnabled } from '../config/env.js'
 import { listComputerViews } from '../remote/registry.js'
+import { readComputers } from '../remote/store.js'
+import { boxBrand } from '../brand/brand.js'
 
 const OS_LABEL = { mac: 'macOS', win: 'Windows', linux: 'Linux' } as const
 
@@ -12,6 +14,14 @@ function line(view: RemoteComputerView): string {
     const rules = mode === 'full' ? 'runs without asking' : mode === 'ask' ? 'asks before every command' : allowedPrograms.length ? `always allows ${allowedPrograms.join(', ')}, asks for anything else` : 'asks before each new program'
     const screen = view.online && view.capabilities.includes('screen') ? '; offers one window of its screen' : ''
     return `- #${view.handle} (${view.name}): ${status}${machine}; ${rules}${unattended ? '' : '; only while someone is in the chat'}${screen}`
+}
+
+// The box takes computers and nobody linked one yet: a coworker whose work needs the person's own
+// computer can ask them to link it, from the chat. Not under an organization's brand: the card would
+// send its clients to the desktop app of Rerun, which the hub never offers them.
+export async function noComputerLinked(enabled: boolean): Promise<boolean> {
+    if (!enabled || !remoteComputersEnabled() || boxBrand().whiteLabel) return false
+    return (await readComputers().catch(() => [])).length === 0
 }
 
 // The computers people linked to the workspace, read each run: a computer comes and goes. Null when

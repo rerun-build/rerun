@@ -19,9 +19,10 @@ export function holdsARun({ metadata }: Pick<StoredNotification, 'metadata'>): b
 
 export const ALERT_STATE_OF_KIND: Record<IncidentKind, AlertState> = { question: 'question', approval: 'approval', connector: 'connector', error: 'failed' }
 
-// Taking over a browser is neither approved nor denied: the email only opens the conversation.
+// Taking over a browser, or linking a computer from the desktop app, is neither approved nor denied:
+// the email only opens the conversation.
 export function opensConversation({ metadata }: Pick<StoredNotification, 'metadata'>): boolean {
-    return metadata?.toolName === 'request_takeover'
+    return metadata?.toolName === 'request_takeover' || metadata?.toolName === 'request_computer_link'
 }
 
 export type AwaitedApp = { slug?: string; name?: string; reason?: string }

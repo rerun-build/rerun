@@ -24,6 +24,7 @@ const LABELLED_TOOLS = [
     'ask_input', 'show_templates', 'show_plan', 'show_starter_pack', 'contact_team', 'ask_user', 'request_approval', 'suggest_service',
     'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'notify_user', 'install_complete', 'remote_computers', 'remote_exec',
     'request_computer_access', 'remote_job', 'remote_file_list', 'remote_file_read', 'remote_file_write', 'remote_transfer', 'remote_screen', 'request_feature',
+    'request_computer_link',
 ] as const
 
 // The tools that say what they are doing while they run (`activities.*`). A tool missing here falls

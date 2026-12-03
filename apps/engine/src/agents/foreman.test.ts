@@ -187,6 +187,23 @@ describe('foreman', () => {
         await close()
         await forgetComputer('c1')
         expect(names).toEqual(expect.arrayContaining(['remote_exec', 'remote_file_read', 'request_computer_access']))
+        expect(names).not.toContain('request_computer_link')
+    })
+
+    it('asks the person to link a computer while none is', async () => {
+        const { tools, close } = await foremanToolSet()
+        const names = Object.keys(tools)
+        await close()
+        expect(names).toContain('request_computer_link')
+        expect(names).not.toContain('request_computer_access')
+    })
+
+    it('never asks for a computer from a delegate nobody reads', async () => {
+        const agent = await foremanWithBrief()
+        const { tools, close } = await buildTools({ agent: { ...agent, config: { ...agent.config, ephemeral: true } }, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max' })
+        const names = Object.keys(tools)
+        await close()
+        expect(names).not.toContain('request_computer_link')
     })
 
     // The CLI bridge only exposes a tool whose input schema is zod: a JSON Schema passed through as

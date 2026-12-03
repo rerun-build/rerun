@@ -38,5 +38,6 @@ it('tells what holds a run from what does not, and what is neither approved nor 
     expect(holdsARun(notification('approval', { toolName: 'skill_propose' }))).toBe(false)
     expect(holdsARun(notification('approval', { toolName: 'request_approval' }))).toBe(true)
     expect(opensConversation(notification('approval', { toolName: 'request_takeover' }))).toBe(true)
+    expect(opensConversation(notification('approval', { toolName: 'request_computer_link' }))).toBe(true)
     expect(opensConversation(notification('approval', { toolName: 'request_spend' }))).toBe(false)
 })

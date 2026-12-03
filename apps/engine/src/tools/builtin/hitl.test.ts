@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import type { ModelMessage } from 'ai'
-import { HITL_ACK, HITL_ACK_CALL_FIRST, approvalSummary, askUserTool, findPendingHitl, hitlAck, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, lastStepHasHitlCall, mcpSignInTool, requestApprovalTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, secretSummary, suggestServiceTool, takeoverSummary } from './hitl.js'
+import { HITL_ACK, HITL_ACK_CALL_FIRST, approvalSummary, askUserTool, findPendingHitl, hitlAck, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, lastStepHasHitlCall, mcpSignInTool, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, secretSummary, suggestServiceTool, takeoverSummary } from './hitl.js'
 
 function askUserCall(toolCallId: string, toolName = 'ask_user'): ModelMessage {
     return { role: 'assistant', content: [{ type: 'tool-call', toolCallId, toolName, input: { questions: [{ question: 'Which domain?' }] } }] } as unknown as ModelMessage
@@ -482,5 +482,27 @@ describe('request_feature', () => {
         expect(description).toContain('rerun_hub_search_docs')
         expect(description).toContain('nothing leaves before they click')
         expect(description).toContain('do not offer the same request again')
+    })
+})
+
+describe('request_computer_link', () => {
+    const linkTool = () => requestComputerLinkTool({ turnOrder: 'message-first' }).request_computer_link as any
+
+    it('takes the reason the card shows, and nothing else is required', () => {
+        expect(linkTool().inputSchema.safeParse({ reason: 'I need your computer to read the project folder.' }).success).toBe(true)
+        expect(linkTool().inputSchema.safeParse({ reason: '' }).success).toBe(false)
+        expect(linkTool().inputSchema.safeParse({}).success).toBe(false)
+    })
+
+    it('ends the turn like the other human-in-the-loop tools, under its bridged names too', () => {
+        expect(isHitlToolName('request_computer_link')).toBe(true)
+        expect(lastStepHasHitlCall([{ toolCalls: [{ toolName: 'mcp__rerun__request_computer_link' }] }])).toBe(true)
+    })
+
+    it('is offered once, and never instead of the settings', () => {
+        const description = linkTool().description as string
+        expect(description).toContain('Offer it once per conversation')
+        expect(description).toContain('never send them to the settings')
+        expect(description.length).toBeLessThanOrEqual(1_024)
     })
 })

@@ -355,6 +355,14 @@ always does, by a yes to a path that is itself one of those: a yes to the home f
 yes to a secret (`sensitiveOk`); the computer checks them on the real path, links followed. The prompt
 lists the linked computers in a `linked_computers` section.
 
+While no computer is linked (and the box takes them, `RERUN_REMOTE_COMPUTERS` not `off`, under the Rerun
+brand rather than a white label one), a coworker with the family on gets `request_computer_link` instead,
+in runs someone is in the chat for (never a delegate): a card
+(`{ reason }`) that asks the person to link their own computer from the desktop app. The reply is
+`Computer link: **LINKED** — #studio-pc`, read by `parseComputerLinked` of `@rerun/contracts`, or
+`[User chose not to link a computer for now]`; the hub syncs the new computer to the box before it sends
+the reply, so the run it starts already has the `remote_*` tools.
+
 ---
 
 ## Tools
@@ -1989,7 +1997,7 @@ An agent can notify its user out-of-band by calling the `notify_user` tool (the 
 conversation as needing an acknowledgement, and it stays flagged after the run completes until the
 user marks it as read or sends the next message. The human-in-the-loop tools send `question`
 (`ask_user`), `connector` (`suggest_service`, `request_secret`, `request_mcp_sign_in`) or `approval`
-(`request_approval`, `request_takeover`, `request_spend`, `request_computer_access`, `request_feature`, and a skill proposal), with the tool's
+(`request_approval`, `request_takeover`, `request_spend`, `request_computer_access`, `request_computer_link`, `request_feature`, and a skill proposal), with the tool's
 `toolCallId`, `toolName` and `input` in `metadata`. When the tool is called with nothing configured,
 it tells the agent the notification was not delivered.
 
