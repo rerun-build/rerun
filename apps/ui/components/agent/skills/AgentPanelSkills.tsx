@@ -2,21 +2,21 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { importSkillAction, listSkillsAction } from '@/app/api/_actions/agent.actions'
-import { listBrainSkillsAction, shareSkillToBrainAction } from '@/app/api/_actions/brain.actions'
+import { listBrainSkillsAction, setCoworkerUsesBrainSkillAction } from '@/app/api/_actions/brain.actions'
 import { invalidateAllAgentSkillSummaries, setAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { SkillEditor } from '@/components/agent/skills/SkillEditor'
-import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
+import { AddFromBrain, BrainSkillOrigin, RemoveFromBrainSkill } from '@/components/agent/skills/AgentBrainSkills'
+import { ShareSkillToBrainDialog, type SkillToShare } from '@/components/brain/ShareSkillToBrainDialog'
+import type { AudienceDirectory } from '@/components/brain/SkillAudiencePicker'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { EngineSkillWithSource } from '@/lib/engine/types'
-import { brainAuthorLabel } from '@/lib/brain/labels'
-import { coworkerOfAuthor, type BrainCoworker } from '@/lib/brain/items'
+import { usesSkill, type AudienceMember } from '@/lib/brain/skill-audience'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { BrainSkill } from '@rerun/contracts'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { BlocksIcon, BrainIcon, FileTextIcon, FolderUpIcon, Layers, Loader2Icon, PlusIcon, Share2Icon, UploadIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
@@ -36,22 +36,28 @@ type AgentPanelSkillsProps = {
     onFocusConsumed?: () => void
 }
 
+// A coworker outside every Box the person sees still reads its own id against the audience.
+function memberOf(agentId: string, coworkers: AudienceMember[]): AudienceMember {
+    return coworkers.find(coworker => coworker.id === agentId) ?? { id: agentId, spaceId: '' }
+}
+
 type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; slug: string; readOnly: boolean }
 
 export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsumed }: AgentPanelSkillsProps) {
     const t = useTranslations('agent.agentPanelSkills')
-    const tBrain = useTranslations('brain')
     const openBrainSkill = useWorkspaceSettingsStore(s => s.openBrainSkill)
     const errorText = useErrorText()
     const boxManageReason = useBoxManageReason(agentId)
     const [skills, setSkills] = useState<EngineSkillWithSource[]>([])
-    // The Brain's skills the coworker uses: one of its own under the same slug wins over it.
-    const [brainSkills, setBrainSkills] = useState<BrainSkill[]>([])
-    const [coworkers, setCoworkers] = useState<BrainCoworker[]>([])
+    // Every skill of the Brain: the coworker uses the ones its audience reaches, and one of its own under
+    // the same slug wins over it.
+    const [allBrainSkills, setAllBrainSkills] = useState<BrainSkill[]>([])
+    const [directory, setDirectory] = useState<AudienceDirectory>({ boxes: [], coworkers: [] })
     // False on a box from before the Brain's skills: there is nowhere to move one to.
     const [brainAvailable, setBrainAvailable] = useState(false)
-    const [confirmingShare, setConfirmingShare] = useState<EngineSkillWithSource | null>(null)
-    const [sharing, setSharing] = useState<string | null>(null)
+    const [audienceAvailable, setAudienceAvailable] = useState(false)
+    const [sharing, setSharing] = useState<SkillToShare | null>(null)
+    const [changing, setChanging] = useState<string | null>(null)
     const [loading, setLoading] = useState(true)
     const [view, setView] = useState<View>({ mode: 'list' })
     const [importing, setImporting] = useState(false)
@@ -74,11 +80,13 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
         setLoading(true)
         const [list, brain] = await Promise.all([listSkillsAction(agentId), listBrainSkillsAction()])
         const own = new Set(list.map(skill => skill.slug))
-        const fromBrain = (brain?.skills ?? []).filter(skill => !own.has(skill.slug))
+        const self = memberOf(agentId, brain?.coworkers ?? [])
+        const fromBrain = (brain?.skills ?? []).filter(skill => !own.has(skill.slug) && usesSkill(skill.audience, self))
         setSkills(list)
-        setBrainSkills(fromBrain)
-        setCoworkers(brain?.coworkers ?? [])
+        setAllBrainSkills(brain?.skills ?? [])
+        setDirectory({ boxes: brain?.boxes ?? [], coworkers: brain?.coworkers ?? [] })
         setBrainAvailable(brain?.available ?? false)
+        setAudienceAvailable(brain?.audienceAvailable ?? false)
         setAgentSkillSummaries(agentId, [...list, ...fromBrain])
         // Resolved here rather than in an effect: the row carries the readOnly flag, so the drill-in
         // has to wait for the list anyway.
@@ -146,35 +154,35 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
         }
     }, [agentId, load, t, errorText])
 
-    const shareToBrain = useCallback(
-        async (skill: EngineSkillWithSource) => {
-            setSharing(skill.slug)
-            const result = await shareSkillToBrainAction(agentId, skill.slug)
-            setSharing(null)
-            setConfirmingShare(null)
+    const self = memberOf(agentId, directory.coworkers)
+    const own = new Set(skills.map(skill => skill.slug))
+    const brainSkills = allBrainSkills.filter(skill => !own.has(skill.slug) && usesSkill(skill.audience, self))
+    const notUsedYet = allBrainSkills.filter(skill => !own.has(skill.slug) && !usesSkill(skill.audience, self))
+
+    const setUses = useCallback(
+        async (skill: BrainSkill, uses: boolean) => {
+            setChanging(skill.slug)
+            const result = await setCoworkerUsesBrainSkillAction(agentId, skill.slug, uses)
+            setChanging(null)
             if (!result.ok) {
                 toast.error(errorText(result))
                 return
             }
-            toast.success(t('sharedToBrain', { name: skill.name }))
+            toast.success(t(uses ? 'addedFromBrain' : 'removedFromBrain', { name: agentName, skill: skill.name }))
             invalidateAllAgentSkillSummaries()
             void load()
         },
-        [agentId, load, t, errorText],
+        [agentId, agentName, load, t, errorText],
     )
 
-    const authorBadge = (skill: BrainSkill) => {
-        if (!skill.author) return null
-        const coworker = coworkerOfAuthor(skill.author, coworkers)
-        return (
-            <Badge size="xs" tone="neutral" glow={false} className="max-w-32" leading={coworker ? <AgentBuddy agentId={coworker.id} size={12} animated={false} facing="right" /> : undefined}>
-                <span className="truncate">{coworker?.name ?? brainAuthorLabel(skill.author, tBrain)}</span>
-            </Badge>
-        )
-    }
+    const shared = useCallback(() => {
+        invalidateAllAgentSkillSummaries()
+        void load()
+    }, [load])
 
     const actionButtons = (
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+            {brainAvailable && audienceAvailable && <AddFromBrain agentName={agentName} skills={notUsedYet} directory={directory} disabledReason={manageReason} pending={changing !== null} onAdd={skill => void setUses(skill, true)} />}
             <DropdownMenu>
                 <TooltipDisabledReason reason={manageReason}>
                     <DropdownMenuTrigger asChild>
@@ -275,11 +283,10 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                                                         <Button
                                                             size="sm"
                                                             variant="ghost"
-                                                            disabled={!canManage || sharing !== null}
-                                                            loading={sharing === skill.slug}
+                                                            disabled={!canManage}
                                                             onClick={event => {
                                                                 event.stopPropagation()
-                                                                setConfirmingShare(skill)
+                                                                setSharing({ coworker: { id: agentId, name: agentName }, slug: skill.slug, name: skill.name })
                                                             }}
                                                             title={t('toBrainHint')}
                                                         >
@@ -300,7 +307,18 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                                 </h3>
                                 <PanelList>
                                     {brainSkills.map(skill => (
-                                        <PanelRow key={skill.slug} onClick={() => openBrainSkill(skill.slug)} title={skill.name} description={skill.description} meta={authorBadge(skill)} />
+                                        <PanelRow
+                                            key={skill.slug}
+                                            onClick={() => openBrainSkill(skill.slug)}
+                                            title={skill.name}
+                                            description={skill.description}
+                                            meta={<BrainSkillOrigin audience={skill.audience} coworker={self} directory={directory} />}
+                                            actions={
+                                                audienceAvailable && (
+                                                    <RemoveFromBrainSkill audience={skill.audience} coworker={self} directory={directory} manageReason={manageReason} pending={changing === skill.slug} onRemove={() => void setUses(skill, false)} />
+                                                )
+                                            }
+                                        />
                                     ))}
                                 </PanelList>
                             </section>
@@ -308,18 +326,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                     </PanelScroller>
                 )}
             </div>
-            <ConfirmDialog
-                open={confirmingShare !== null}
-                onOpenChange={open => !open && setConfirmingShare(null)}
-                pending={sharing !== null}
-                title={tBrain('skills.shareConfirmTitle', { name: confirmingShare?.name ?? '' })}
-                description={tBrain('skills.shareConfirmDescription', { coworker: agentName })}
-                confirmLabel={tBrain('skills.shareConfirm')}
-                confirmVariant="default"
-                onConfirm={() => {
-                    if (confirmingShare) void shareToBrain(confirmingShare)
-                }}
-            />
+            <ShareSkillToBrainDialog sharing={sharing} directory={directory} audienceAvailable={audienceAvailable} onClose={() => setSharing(null)} onShared={shared} />
         </PanelSteps>
     )
 }

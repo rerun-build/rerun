@@ -1,10 +1,12 @@
 'use client'
 
-import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsAction, shareSkillToBrainAction, updateBrainSkillAction, type ShareableSkills } from '@/app/api/_actions/brain.actions'
+import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsAction, setBrainSkillAudienceAction, updateBrainSkillAction, type ShareableSkills } from '@/app/api/_actions/brain.actions'
 import { BrainAddedBy } from '@/components/brain/BrainItemProperties'
 import { PageColumn, PageProperty } from '@/components/brain/BrainPageParts'
 import { BrainTopBar, type BrainCrumb } from '@/components/brain/BrainTopBar'
 import { Group } from '@/components/connections/AiProvidersPanel'
+import { ShareSkillToBrainDialog, type SkillToShare } from '@/components/brain/ShareSkillToBrainDialog'
+import { SkillUsedBy } from '@/components/brain/SkillAudiencePicker'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -16,6 +18,7 @@ import { SkeletonRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { coworkerOfAuthor, type BrainFiling } from '@/lib/brain/items'
+import type { SkillAudience } from '@/lib/brain/skill-audience'
 import { FileTextIcon, LayersIcon, PencilIcon, PlusIcon, Share2Icon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { shortRelativeTime } from '@rerun/i18n/format'
@@ -101,12 +104,13 @@ export function BrainSkillsList({ skills, filing, onOpen, onShare, onNew }: { sk
 type SkillPageProps = {
     skill: BrainSkill
     filing: BrainFiling
+    audienceAvailable: boolean
     onOpenList: () => void
     onSaved: (skill: BrainSkill) => void
     onDeleted: (slug: string) => void
 }
 
-export function BrainSkillPage({ skill, filing, onOpenList, onSaved, onDeleted }: SkillPageProps) {
+export function BrainSkillPage({ skill, filing, audienceAvailable, onOpenList, onSaved, onDeleted }: SkillPageProps) {
     const t = useTranslations('brain.skills')
     const locale = useLocale()
     const errorText = useErrorText()
@@ -134,6 +138,18 @@ export function BrainSkillPage({ skill, filing, onOpenList, onSaved, onDeleted }
         }
         onSaved(result.skill)
         setEditing(false)
+    }
+
+    // Shown at once: the badges follow the click, and go back if the machine refuses it.
+    const changeAudience = async (audience: SkillAudience) => {
+        onSaved({ ...skill, audience })
+        const result = await setBrainSkillAudienceAction(skill.slug, audience)
+        if (!result.ok) {
+            toast.error(errorText(result))
+            onSaved(skill)
+            return
+        }
+        onSaved(result.skill)
     }
 
     const remove = async () => {
@@ -167,9 +183,7 @@ export function BrainSkillPage({ skill, filing, onOpenList, onSaved, onDeleted }
                     {!editing && skill.description && <p className="mt-2 text-sm text-muted-foreground">{skill.description}</p>}
                     <div className="mt-6 space-y-1 border-y py-3">
                         <PageProperty label={t('usedBy')}>
-                            <Badge size="xs" tone="brand" glow={false}>
-                                {t('everyCoworker')}
-                            </Badge>
+                            <SkillUsedBy audience={skill.audience} directory={filing} editable={audienceAvailable} onChange={audience => void changeAudience(audience)} />
                         </PageProperty>
                         <PageProperty label={t('addedBy')}>
                             <BrainAddedBy author={skill.author} filing={filing} />
@@ -265,13 +279,11 @@ export function BrainNewSkill({ onOpenList, onCreated }: { onOpenList: () => voi
     )
 }
 
-export function BrainShareSkill({ skills, onOpenList, onShared }: { skills: BrainSkill[]; onOpenList: () => void; onShared: (skill: BrainSkill) => void }) {
+export function BrainShareSkill({ skills, filing, audienceAvailable, onOpenList, onShared }: { skills: BrainSkill[]; filing: BrainFiling; audienceAvailable: boolean; onOpenList: () => void; onShared: (skill: BrainSkill) => void }) {
     const t = useTranslations('brain.skills')
-    const errorText = useErrorText()
     const skillsCrumb = useSkillsCrumb(onOpenList)
     const [owners, setOwners] = useState<ShareableSkills[] | null>(null)
-    const [sharing, setSharing] = useState<string | null>(null)
-    const [confirming, setConfirming] = useState<{ owner: ShareableSkills; slug: string; name: string } | null>(null)
+    const [sharing, setSharing] = useState<SkillToShare | null>(null)
     const inBrain = new Set(skills.map(skill => skill.slug))
 
     useEffect(() => {
@@ -282,19 +294,9 @@ export function BrainShareSkill({ skills, onOpenList, onShared }: { skills: Brai
         }
     }, [])
 
-    const share = async (owner: ShareableSkills, slug: string) => {
-        const key = `${owner.coworker.id}:${slug}`
-        setSharing(key)
-        const result = await shareSkillToBrainAction(owner.coworker.id, slug)
-        setSharing(null)
-        setConfirming(null)
-        if (!result.ok) {
-            toast.error(errorText(result))
-            return
-        }
-        setOwners(current => (current ?? []).map(entry => (entry.coworker.id === owner.coworker.id ? { ...entry, skills: entry.skills.filter(own => own.slug !== slug) } : entry)).filter(entry => entry.skills.length > 0))
-        toast.success(t('sharedToast', { name: result.skill.name }))
-        onShared(result.skill)
+    const shared = (skill: BrainSkill, from: SkillToShare) => {
+        setOwners(current => (current ?? []).map(entry => (entry.coworker.id === from.coworker.id ? { ...entry, skills: entry.skills.filter(own => own.slug !== from.slug) } : entry)).filter(entry => entry.skills.length > 0))
+        onShared(skill)
     }
 
     return (
@@ -324,7 +326,7 @@ export function BrainShareSkill({ skills, onOpenList, onShared }: { skills: Brai
                                                     </Badge>
                                                 ) : (
                                                     <TooltipDisabledReason reason={owner.canShare ? undefined : t('shareLocked', { name: owner.coworker.name })}>
-                                                        <Button size="sm" variant="outline" disabled={!owner.canShare || sharing !== null} loading={sharing === `${owner.coworker.id}:${own.slug}`} onClick={() => setConfirming({ owner, slug: own.slug, name: own.name })}>
+                                                        <Button size="sm" variant="outline" disabled={!owner.canShare} onClick={() => setSharing({ coworker: owner.coworker, slug: own.slug, name: own.name })}>
                                                             <Share2Icon className="size-3.5" /> {t('shareAction')}
                                                         </Button>
                                                     </TooltipDisabledReason>
@@ -338,17 +340,12 @@ export function BrainShareSkill({ skills, onOpenList, onShared }: { skills: Brai
                     </div>
                 </PageColumn>
             </div>
-            <ConfirmDialog
-                open={confirming !== null}
-                onOpenChange={open => !open && setConfirming(null)}
-                pending={sharing !== null}
-                title={t('shareConfirmTitle', { name: confirming?.name ?? '' })}
-                description={t('shareConfirmDescription', { coworker: confirming?.owner.coworker.name ?? '' })}
-                confirmLabel={t('shareConfirm')}
-                confirmVariant="default"
-                onConfirm={() => {
-                    if (confirming) void share(confirming.owner, confirming.slug)
-                }}
+            <ShareSkillToBrainDialog
+                sharing={sharing}
+                directory={filing}
+                audienceAvailable={audienceAvailable}
+                onClose={() => setSharing(null)}
+                onShared={skill => sharing && shared(skill, sharing)}
             />
         </>
     )

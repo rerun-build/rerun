@@ -117,6 +117,7 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     const pages = useMemo(() => (overview?.available ? overview.pages : []), [overview])
     const skills = useMemo(() => (overview?.available ? overview.skills : []), [overview])
     const skillsAvailable = overview?.available ? overview.skillsAvailable : false
+    const audienceAvailable = overview?.available ? overview.audienceAvailable : false
     const titles = useMemo(() => new Map(pages.map(page => [page.slug, page.title])), [pages])
     const filing = useMemo<BrainFiling>(() => (overview?.available ? { boxes: overview.boxes, coworkers: overview.coworkers, files: overview.files } : EMPTY_FILING), [overview])
     const tagSuggestions = useMemo(() => allTags(pages, filing.files), [pages, filing.files])
@@ -556,12 +557,12 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             case 'skill': {
                 const skill = skills.find(item => item.slug === selection.slug)
                 if (!skill) return <BrainSkillMissing slug={selection.slug} onOpenList={openSkills} />
-                return <BrainSkillPage key={skill.slug} skill={skill} filing={filing} onOpenList={openSkills} onSaved={savedSkill} onDeleted={deletedSkill} />
+                return <BrainSkillPage key={skill.slug} skill={skill} filing={filing} audienceAvailable={audienceAvailable} onOpenList={openSkills} onSaved={savedSkill} onDeleted={deletedSkill} />
             }
             case 'new-skill':
                 return <BrainNewSkill onOpenList={openSkills} onCreated={createdSkill} />
             case 'share-skill':
-                return <BrainShareSkill skills={skills} onOpenList={openSkills} onShared={savedSkill} />
+                return <BrainShareSkill skills={skills} filing={filing} audienceAvailable={audienceAvailable} onOpenList={openSkills} onShared={savedSkill} />
             case 'database':
                 if (!tables || tables.length > 0) return <PageSkeleton />
                 return (
