@@ -178,6 +178,8 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     updateWorkspaceMember: async ({ ctx }, { params, body }) => {
         await requireOrganizationWorkspace(ctx, params.workspaceId)
+        // Refused before the role is written, so a refusal leaves the member as they were.
+        if (body.role === 'admin' && body.boxScope !== undefined) throw new AppError('adminsReachEveryBox')
         if (body.role !== undefined) settled(await setOrganizationWorkspaceMemberRole(ctx, params.workspaceId, params.userId, body.role))
         if (body.boxScope !== undefined) settled(await changeMemberBoxScope(ctx.supabase, params.workspaceId, params.userId, body.boxScope))
     },

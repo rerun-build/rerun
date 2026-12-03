@@ -128,8 +128,9 @@ function KeyRow({ apiKey, reason, onRevoke }: { apiKey: OrganizationApiKeyEntry;
                 <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
                     <span className="font-mono">{prefix}…</span>
                     {createdBy?.email && <span className="max-w-full truncate">{t('createdBy', { email: createdBy.email })}</span>}
-                    <span>{lastUsedAt ? t('lastUsed', { time: timeAgo(lastUsedAt, locale) }) : t('neverUsed')}</span>
-                    <span>{expiresAt ? t('expires', { date: longDate(expiresAt, locale) }) : t('noExpiry')}</span>
+                    {/* The visitor's own clock and time zone, which the server rendering this row cannot know. */}
+                    <span suppressHydrationWarning>{lastUsedAt ? t('lastUsed', { time: timeAgo(lastUsedAt, locale) }) : t('neverUsed')}</span>
+                    <span suppressHydrationWarning>{expiresAt ? t('expires', { date: longDate(expiresAt, locale) }) : t('noExpiry')}</span>
                 </p>
             </div>
             <TooltipDisabledReason reason={reason} side="left" className="shrink-0">

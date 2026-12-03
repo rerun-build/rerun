@@ -34,6 +34,9 @@ describe('apiFailureOf', () => {
         ['organizationSuspended', 403, 'organization_suspended'],
         ['organizationOwnerOnly', 403, 'forbidden'],
         ['externalIdTaken', 409, 'conflict'],
+        ['userNotMember', 404, 'not_found'],
+        ['invitationNotFound', 404, 'not_found'],
+        ['webhookNotFound', 404, 'not_found'],
     ] as const)('names what an integration has to do for %s', (code, status, apiCode) => {
         expect(apiFailureOf(new AppError(code, code === 'organizationWorkspaceLimit' ? { max: 3 } : undefined), 'x')).toMatchObject({ status, body: { error: { code: apiCode, reason: code } } })
     })

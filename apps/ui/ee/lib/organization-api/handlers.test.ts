@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { AGENCY_HOME, CLIENT, NORDLYS, organizationContext, organizationWorld, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
+import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationContext, organizationTables, organizationWorld, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { OrganizationApi, OrganizationOperationName } from '@rerun/contracts'
 import type { z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
@@ -112,6 +112,23 @@ describe('updateOrganizationBrand', () => {
         const view = await run('updateOrganizationBrand', { body: { color: '#112233', supportEmail: null } })
         expect(view.brand).toEqual({ name: 'Nordlys', color: '#112233', iconUrl: 'https://cdn.test/nordlys.webp', supportEmail: null, docsUrl: 'https://docs.nordlys.test', termsUrl: null, privacyUrl: null, billingUrl: null })
         expect(world.rows('organizations').find(row => row.id === NORDLYS)).toMatchObject({ color: '#112233', support_email: null, docs_url: 'https://docs.nordlys.test', name: 'Nordlys' })
+    })
+})
+
+describe('updateWorkspaceMember', () => {
+    const CLIENT_MEMBER = '00000000-0000-4000-8000-0000000a0099'
+    const memberOf = () => world.rows('workspace_members').find(row => row.user_id === CLIENT_MEMBER)
+
+    beforeEach(() => open({ workspace_members: [...(organizationTables().workspace_members ?? []), memberRow(CLIENT_MEMBER, CLIENT, { role: 'member' })] }))
+
+    it('narrows a member to some Boxes as it makes them a member', async () => {
+        await run('updateWorkspaceMember', { params: { workspaceId: String(CLIENT), userId: CLIENT_MEMBER }, body: { role: 'member', boxScope: 'assigned' } })
+        expect(memberOf()).toMatchObject({ role: 'member', box_scope: 'assigned' })
+    })
+
+    it('refuses an admin limited to some Boxes without writing the role', async () => {
+        await expect(run('updateWorkspaceMember', { params: { workspaceId: String(CLIENT), userId: CLIENT_MEMBER }, body: { role: 'admin', boxScope: 'assigned' } })).rejects.toMatchObject({ code: 'adminsReachEveryBox' })
+        expect(memberOf()).toMatchObject({ role: 'member', box_scope: 'all' })
     })
 })
 

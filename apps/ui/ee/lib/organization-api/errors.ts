@@ -24,6 +24,9 @@ const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: Organiz
     organizationSuspended: { status: 403, code: 'organization_suspended' },
     organizationOwnerOnly: { status: 403, code: 'forbidden' },
     externalIdTaken: { status: 409, code: 'conflict' },
+    userNotMember: { status: 404, code: 'not_found' },
+    invitationNotFound: { status: 404, code: 'not_found' },
+    webhookNotFound: { status: 404, code: 'not_found' },
 }
 
 export type ApiFailureAnswer = { status: number; body: OrganizationApiError }

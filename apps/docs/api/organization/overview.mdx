@@ -87,7 +87,7 @@ A failure answers a JSON body with a stable `code`, a `message` in English meant
 | `forbidden` | `403` | The operation is owner only and the key's author is not an owner, or the change is not allowed to your team |
 | `read_only_key` | `403` | A read key called an operation, or a workspace tool, that changes something |
 | `organization_suspended` | `403` | A change while your organization is suspended. Reads still answer |
-| `not_found` | `404` | No such operation, or what you named is not in your organization: a workspace, a Box, a coworker or a member of another organization reads as missing |
+| `not_found` | `404` | No such operation, or what you named is not in your organization: a workspace, a Box, a coworker, a member, an invitation or a webhook of another organization reads as missing |
 | `method_not_allowed` | `405` | The path exists, but not with this method. The `Allow` header lists the methods it takes |
 | `conflict` | `409` | Another workspace of your organization already has this `externalId` |
 | `workspace_limit_reached` | `409` | Creating or restoring a workspace past the number your organization pays for |
