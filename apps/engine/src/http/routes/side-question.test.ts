@@ -43,6 +43,7 @@ const { createSession } = await import('../../db/repos/sessions.js')
 const { appendMessage, listMessages } = await import('../../db/repos/messages.js')
 const { claimSession, registerRunAbort, sessionClaim, setRunProgress, unregisterRunAbort } = await import('../../runtime/run-control.js')
 const { newestWithin } = await import('../../runtime/side-question.js')
+const { appendVoiceMarker, buildVoiceMarker } = await import('@rerun/contracts')
 const { mkdir } = await import('node:fs/promises')
 const { agentDir } = await import('../../config/paths.js')
 
@@ -95,6 +96,19 @@ describe('POST /agents/:id/side-question', () => {
         expect(call.prompt).toContain('what did you find?')
         expect(call.system).toContain('You are Closer')
         unregisterRunAbort('run-reading')
+    })
+
+    it('reads a voice message as its transcript, as the run does', async () => {
+        const session = await createSession(id, 'voice')
+        const voice = appendVoiceMarker('These drafts are too technical.', buildVoiceMarker({ src: 'chat-uploads/v-voice.m4a', durationMs: 4200, levels: [0.4] }))
+        await appendMessage(id, session.id, { role: 'user', content: [{ type: 'text', text: voice }] })
+
+        await ask({ sessionId: session.id, question: 'what did I ask?' })
+
+        const call = model.calls.at(-1)!
+        expect(call.prompt).toContain('These drafts are too technical.')
+        expect(call.prompt).toContain('already its transcript')
+        expect(call.prompt).not.toContain('<voice')
     })
 
     it('names the coworker as the app shows it', async () => {

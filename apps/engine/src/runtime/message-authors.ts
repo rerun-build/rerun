@@ -17,13 +17,26 @@ export function signText(text: string, author: Pick<MessageAuthor, 'name'> | nul
     return author?.name ? `${senderTag(author.name)}\n${text}` : text
 }
 
-// The signature goes on the words the person typed, the first text part: the context the engine
-// appended after them is not theirs.
-export function signHistoryMessage(message: ModelMessage, row: AuthoredRow): ModelMessage {
-    if (row.role !== 'user' || message.role !== 'user' || !row.authorName) return message
-    const author = { name: row.authorName }
-    if (typeof message.content === 'string') return { ...message, content: signText(message.content, author) }
+// The words the person typed are the first text part: the context the engine appended after them
+// is not theirs. Every rewrite of a turn goes through here, so the turn sent and its replay are
+// rewritten in the same place.
+export function rewriteUserWords(message: ModelMessage, rewrite: (text: string) => string): ModelMessage {
+    if (message.role !== 'user') return message
+    if (typeof message.content === 'string') {
+        const text = rewrite(message.content)
+        return text === message.content ? message : { ...message, content: text }
+    }
     const first = message.content.findIndex(part => part.type === 'text')
     if (first < 0) return message
-    return { ...message, content: message.content.map((part, i) => (i === first && part.type === 'text' ? { ...part, text: signText(part.text, author) } : part)) }
+    const part = message.content[first]
+    if (part.type !== 'text') return message
+    const text = rewrite(part.text)
+    if (text === part.text) return message
+    return { ...message, content: message.content.map((p, i) => (i === first ? { ...part, text } : p)) }
+}
+
+export function signHistoryMessage(message: ModelMessage, row: AuthoredRow): ModelMessage {
+    if (row.role !== 'user' || !row.authorName) return message
+    const author = { name: row.authorName }
+    return rewriteUserWords(message, text => signText(text, author))
 }

@@ -36,6 +36,7 @@ import { appendMessage, deleteMessage, lastMessage, lastMessageId, lastProviderS
 import { getLatestCheckpoint } from '../db/repos/checkpoints.js'
 import type { MessageRow } from '../db/schema.js'
 import { isSharedConversation, signText } from './message-authors.js'
+import { voiceTextForModel } from './voice-turn.js'
 import { bumpRunStep, cancelRun, failRun, finishRun, setRunContext, setRunStarter, startRun } from '../db/repos/runs.js'
 import { insertRunStep, insertToolCall } from '../db/repos/telemetry.js'
 import { touchSession } from '../db/repos/sessions.js'
@@ -672,8 +673,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const resumeThreadId = provider === 'codex' ? codexThreadToResume(agent.id, sessionId, connection?.id ?? RERUN_CONNECTION_ID, await lastMessageId(agent.id, sessionId)) : undefined
 
         // The turn is stored as it is sent, its context part included: the history the next turn
-        // replays is then byte for byte the prompt the provider already cached. Only the signature
-        // stays out of the row, `signHistoryMessage` puts it back on a shared conversation.
+        // replays is then byte for byte the prompt the provider already cached. Two rewrites stay out
+        // of the row and are put back on replay: the signature of a shared conversation
+        // (`signHistoryMessage`) and the voice marker turned into prose (`voiceMessageForModel`).
         // A shared conversation already signs each turn with its sender.
         const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
         const context = suffix ? [contextTextPart(suffix)] : []
@@ -684,7 +686,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         }
         ctx.userTurnStored = appendP.catch(() => {})
 
-        const turnText = shared ? signText(userText, author) : userText
+        const spoken = voiceTextForModel(userText)
+        const turnText = shared ? signText(spoken, author) : spoken
         const turnMessages: ModelMessage[] = handover ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
 
         const cached = applyCaching(provider, { system, messages: turnMessages, sessionId, model })

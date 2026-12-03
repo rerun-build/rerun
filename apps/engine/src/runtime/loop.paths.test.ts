@@ -556,6 +556,30 @@ describe('run loop paths', () => {
         expect(sent.content.map(p => ({ type: p.type, text: p.text, providerOptions: p.providerOptions }))).toEqual(stored.map(p => ({ type: p.type, text: p.text, providerOptions: p.providerOptions })))
     })
 
+    // RER-708: the bare <voice> tag pointed at an audio file and nothing said the text was its
+    // transcript, so coworkers installed ffmpeg and whisper to listen to it again.
+    it('sends a voice message as its transcript, keeps its marker in the row and replays it the same way', async () => {
+        const voice = 'Okay, these drafts are too technical.\n\n<voice src="chat-uploads/mx4r7ps3-skmow4-voice.m4a" ms="22736" peaks="hiquusqpih">'
+        stream.parts = textTurn('Noted.')
+
+        const { sessionId } = await run(voice)
+
+        const stored = JSON.parse((await listMessages(id, sessionId))[0].contentJson) as Array<{ text: string }>
+        expect(stored[0].text).toBe(voice)
+
+        type Sent = Array<{ role: string; content: Array<{ type: string; text?: string }> }>
+        const firstSent = (stream.calls[0].prompt as Sent).at(-1)!
+        expect(firstSent.content[0].text).not.toContain('<voice')
+        expect(firstSent.content[0].text).toContain('Okay, these drafts are too technical.')
+        expect(firstSent.content[0].text).toContain('already its transcript')
+        expect(firstSent.content[0].text).toContain('chat-uploads/mx4r7ps3-skmow4-voice.m4a')
+
+        const agent = await getAgent(id)
+        await (await runAgent(agent, sessionId, 'thanks')).settled
+        const replayed = (stream.calls[1].prompt as Sent).filter(m => m.role === 'user')[0]
+        expect(replayed.content).toEqual(firstSent.content)
+    })
+
     it("names the user in the turn's context when they talk alone with the coworker", async () => {
         stream.parts = textTurn('Noted.')
 

@@ -15,6 +15,7 @@ import { newId, nowIso } from '../../lib/ids.js'
 import { deadlineSignal, raceAbort } from '../../lib/abort.js'
 import type { RunContext } from '../context.js'
 import { signHistoryMessage } from '../message-authors.js'
+import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
 import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_TOKENS_CEILING, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
@@ -204,7 +205,8 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     const live = rows.flatMap(r => {
         const message = withoutQuickRepliesCalls(withoutReasoning({ role: r.role, content: JSON.parse(r.contentJson) } as ModelMessage))
         if (!message || (Array.isArray(message.content) && message.content.length === 0)) return []
-        return [{ row: r, message: signSenders ? signHistoryMessage(message, r) : message }]
+        const spoken = voiceMessageForModel(message)
+        return [{ row: r, message: signSenders ? signHistoryMessage(spoken, r) : spoken }]
     })
     const liveMessages = live.map(entry => entry.message)
     const working = priorSummary ? [priorSummary, ...liveMessages] : liveMessages

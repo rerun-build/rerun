@@ -12,6 +12,7 @@ import { isRerunBudgetError } from './budget-latch.js'
 import { serializeForSummary } from './compaction/compact.js'
 import { classifyProviderError, RUN_ERROR_CODES } from './provider-errors.js'
 import { liveTurnOf } from './run-control.js'
+import { voiceMessageForModel } from './voice-turn.js'
 
 const SIDE_QUESTION_TIMEOUT_MS = 3 * 60 * 1000
 const SIDE_QUESTION_MAX_OUTPUT_TOKENS = 1_500
@@ -32,7 +33,7 @@ export function sideQuestionPrompt(transcript: string, question: string): string
 export async function conversationSoFar(agentId: string, sessionId: string): Promise<ModelMessage[]> {
     const checkpoint = await getLatestCheckpoint(agentId, sessionId)
     const rows = await listMessagesAfter(agentId, sessionId, checkpoint?.throughCreatedAt)
-    const stored = rows.map(row => ({ role: row.role, content: JSON.parse(row.contentJson) }) as ModelMessage)
+    const stored = rows.map(row => voiceMessageForModel({ role: row.role, content: JSON.parse(row.contentJson) } as ModelMessage))
     const summary = checkpoint ? [JSON.parse(checkpoint.summaryJson) as ModelMessage] : []
     return [...summary, ...stored, ...liveTurnOf(sessionId)]
 }
