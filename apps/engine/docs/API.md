@@ -1399,11 +1399,15 @@ Drops the table and its saved views. `204`.
 The whole table as a download (`csv` by default), with the same `sort`, `dir`, `q`, `where` and
 `columns` as the rows route.
 
-### `GET <base>/tables/:name/views` · `POST` · `PUT /views/:id` · `DELETE /views/:id`
+### `GET <base>/tables/:name/views` · `POST` · `PUT /views/:id` · `PATCH /views/:id/widths` · `DELETE /views/:id`
 
 Saved views of a table: a name (max 60 characters) and a layout (`table`, `list`, `gallery`,
 `board`) with what it shows. The list answers `{ "views": [...] }`, a save `{ "view": { ... } }`
 (`POST` creates, `400` when the name is taken; `PUT` updates by id), a delete `204`.
+
+`PATCH /views/:id/widths` sets the width of one column and leaves the rest of the view as stored.
+Body `{ "column": "id", "width": 64 }`, in pixels, kept between 56 and 800; `"width": null` gives the
+column back its own width. Answers `{ "view": { ... } }`, `400` on a column the table does not have.
 
 ### `POST <base>/sources`
 
