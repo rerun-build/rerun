@@ -38,7 +38,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({
         }
     },
 }))
-vi.mock('@/lib/engine/client', () => ({ cancelRun: vi.fn(), getRun: vi.fn(async (_conn: unknown, _agent: string, runId: string) => ({ id: runId, sessionId: runId === 'run-a' ? 'session' : 'another-members' })), reconnectRun: vi.fn(), supportsForemanVault: vi.fn().mockResolvedValue(false) }))
+vi.mock('@/lib/engine/client', () => ({ cancelRun: vi.fn(), getRun: vi.fn(async (_conn: unknown, _agent: string, runId: string) => ({ id: runId, sessionId: runId === 'run-a' ? 'session' : 'another-members' })), reconnectRun: vi.fn(), supportsForemanVault: vi.fn().mockResolvedValue(false), supportsBrainSkillAudience: vi.fn().mockResolvedValue(false) }))
 vi.mock('@/lib/foreman/conversation', () => ({
     cancelForemanSessionRuns: vi.fn(),
     engineSessionOf: vi.fn().mockResolvedValue(null),

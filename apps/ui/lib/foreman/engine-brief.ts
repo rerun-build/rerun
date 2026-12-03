@@ -5,7 +5,7 @@ import { brandTools } from '@/lib/brand/text'
 import { brandOf, isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
 import { foremanEngineInstructions } from './prompt'
-import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, withoutBillingPanel, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
+import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, withoutBillingPanel, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
 // POST /api/hub; the board gestures only reach the browser, as transient data parts, so nothing
@@ -55,16 +55,19 @@ function foremanVaultDef(def: ForemanToolDef): ForemanToolDef {
 
 const VAULT_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_VAULT_TOOL_NAMES.map(accountToolDef).map(foremanVaultDef), ...FOREMAN_VAULT_TOOL_DEFS]
 
-// What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT.
-export type ForemanBoxFeatures = { vault?: boolean }
+const BRAIN_SKILL_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_BRAIN_SKILL_TOOL_NAMES.map(accountToolDef)
 
-function hubToolDefs({ vault = false }: ForemanBoxFeatures): ForemanToolDef[] {
-    return vault ? [...HUB_TOOL_DEFS, ...VAULT_HUB_TOOL_DEFS] : HUB_TOOL_DEFS
+// What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
+// `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE.
+export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean }
+
+function hubToolDefs({ vault = false, brainSkills = false }: ForemanBoxFeatures): ForemanToolDef[] {
+    return [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? VAULT_HUB_TOOL_DEFS : [])]
 }
 
 // The tools the hub runs for a box, whatever it can take: a turn the box started on an older brief
 // still reaches them.
-export const FOREMAN_ENGINE_HUB_TOOL_NAMES: ReadonlySet<string> = new Set([...HUB_TOOL_DEFS, ...VAULT_HUB_TOOL_DEFS].map(def => def.name))
+export const FOREMAN_ENGINE_HUB_TOOL_NAMES: ReadonlySet<string> = new Set([...HUB_TOOL_DEFS, ...BRAIN_SKILL_HUB_TOOL_DEFS, ...VAULT_HUB_TOOL_DEFS].map(def => def.name))
 
 // What a check-in may call on the hub: reads, nothing that creates, changes, sends or runs anything.
 // Named one by one, so a tool added to the belt stays out of a check-in until someone puts it here.
@@ -77,6 +80,7 @@ export const FOREMAN_READ_TOOL_NAMES: ReadonlySet<string> = new Set([
     'list_skills',
     'get_skill',
     'read_skill_file',
+    'list_brain_skills',
     'list_schedules',
     'list_runs',
     'get_run',

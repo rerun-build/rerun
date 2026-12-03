@@ -148,4 +148,41 @@ export const KNOWLEDGE_TOOL_DEFS = [
             required: ['slug', 'confirm'],
         },
     },
+    {
+        name: 'list_brain_skills',
+        description:
+            'List the skills of the Brain: one shared copy each, kept in one place. `audience` says who uses it: `wholeWorkspace` true for every coworker, otherwise the Boxes (every coworker in them, the ones added later included) and the coworkers named, with their ids and names.',
+        inputSchema: { type: 'object', properties: {} },
+    },
+    {
+        name: 'share_skill_to_brain',
+        description:
+            "Move a coworker's own skill into the Brain, so other coworkers use the same copy instead of copies that drift apart. The coworker it comes from keeps using it. Without `boxes`, `coworkers` or `wholeWorkspace` it is used by that coworker alone; widen it here or later with set_brain_skill_audience. A skill an app installed cannot be shared.",
+        inputSchema: {
+            type: 'object',
+            properties: {
+                agentId: { type: 'string', description: 'The coworker that has the skill.' },
+                slug: { type: 'string', description: 'Its slug, from list_skills.' },
+                boxes: { type: 'array', items: { type: 'string' }, description: 'Ids of Boxes (list_spaces) whose coworkers use it.' },
+                coworkers: { type: 'array', items: { type: 'string' }, description: 'Ids of other coworkers (list_agents) who use it.' },
+                wholeWorkspace: { type: 'boolean', description: 'Every coworker of the workspace uses it.' },
+            },
+            required: ['agentId', 'slug'],
+        },
+    },
+    {
+        name: 'set_brain_skill_audience',
+        description:
+            'Change who uses a skill of the Brain (list_brain_skills). `add` and `remove` take Box ids and coworker ids; `wholeWorkspace` true gives it to every coworker, false keeps only the Boxes and coworkers listed; without false, `add` on a skill the whole workspace uses changes nothing. A coworker that gets it through a Box keeps it until that Box is removed.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                slug: { type: 'string' },
+                add: { type: 'object', properties: { boxes: { type: 'array', items: { type: 'string' } }, coworkers: { type: 'array', items: { type: 'string' } } } },
+                remove: { type: 'object', properties: { boxes: { type: 'array', items: { type: 'string' } }, coworkers: { type: 'array', items: { type: 'string' } } } },
+                wholeWorkspace: { type: 'boolean' },
+            },
+            required: ['slug'],
+        },
+    },
 ] as const

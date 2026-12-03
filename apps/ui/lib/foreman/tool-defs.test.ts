@@ -7,7 +7,7 @@ import { SETTINGS_PANELS, SETTINGS_PANEL_LABELS } from '@/lib/settings/panels'
 import { WrenchIcon } from '@/lib/icons'
 import { toolIconOf } from '@/lib/tool-meta'
 import { ACCOUNT_TOOL_NAMES } from '@/lib/mcp/account-tools'
-import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_CLIENT_TOOL_NAMES, FOREMAN_MCP_TOOL_NAMES, FOREMAN_VAULT_TOOL_NAMES } from './tool-defs'
+import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_CLIENT_TOOL_NAMES, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_MCP_TOOL_NAMES, FOREMAN_VAULT_TOOL_NAMES } from './tool-defs'
 
 // The belts are assembled from places that know nothing about each other: names borrowed from the
 // MCP server, Box tools dispatched onto server actions, and tools the browser resolves. A name that
@@ -22,7 +22,7 @@ const clientHandlerSource = readFileSync(path.resolve(import.meta.dirname, '../.
 
 describe('foreman tool defs', () => {
     it('only borrows names the MCP server really serves', () => {
-        expect([...FOREMAN_MCP_TOOL_NAMES, ...FOREMAN_VAULT_TOOL_NAMES].filter(name => !ACCOUNT_TOOL_NAMES.includes(name))).toEqual([])
+        expect([...FOREMAN_MCP_TOOL_NAMES, ...FOREMAN_BRAIN_SKILL_TOOL_NAMES, ...FOREMAN_VAULT_TOOL_NAMES].filter(name => !ACCOUNT_TOOL_NAMES.includes(name))).toEqual([])
     })
 
     // The engine belt shows them in the chat like any other tool: none falls back on the wrench.

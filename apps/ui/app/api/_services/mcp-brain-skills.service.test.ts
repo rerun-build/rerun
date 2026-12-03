@@ -1,0 +1,115 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { Actor } from '@/app/api/_auth/access'
+import type { BrainSkill } from '@rerun/contracts'
+
+const mocks = vi.hoisted(() => ({
+    resolveAgentTarget: vi.fn(),
+    getWorkspaceConnection: vi.fn(),
+    visibleSpaceIds: vi.fn(),
+    dispatchConversationTool: vi.fn(),
+    readBrainSkill: vi.fn(),
+    listBrainSkills: vi.fn(),
+    shareSkillToBrain: vi.fn(),
+    readAudienceDirectory: vi.fn(),
+    requireSkillAudience: vi.fn(),
+    saveSkillAudience: vi.fn(),
+}))
+
+class EngineRequestError extends Error {
+    constructor(
+        message: string,
+        readonly status: number,
+    ) {
+        super(message)
+    }
+}
+class NoEngineError extends Error {}
+
+vi.mock('@/lib/engine/client', () => ({ EngineRequestError, readBrainSkill: mocks.readBrainSkill, listBrainSkills: mocks.listBrainSkills, shareSkillToBrain: mocks.shareSkillToBrain }))
+vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
+vi.mock('./workspace-engine.service', () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, NoEngineError }))
+vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
+vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds }))
+vi.mock('./brain-skill-audience.service', async importOriginal => ({
+    ...(await importOriginal<typeof import('./brain-skill-audience.service')>()),
+    readAudienceDirectory: mocks.readAudienceDirectory,
+    requireSkillAudience: mocks.requireSkillAudience,
+    saveSkillAudience: mocks.saveSkillAudience,
+}))
+
+const { dispatchBrainSkillTool } = await import('./mcp-brain-skills.service')
+
+const conn = { baseUrl: 'https://engine.test', apiKey: null }
+const MEMBER: Actor = { kind: 'user', userId: 'u-ada', workspaceId: 7, role: 'member', boxScope: 'assigned' }
+
+const directory = {
+    boxes: [
+        { id: 'box-site', name: 'Site' },
+        { id: 'box-office', name: 'Office' },
+    ],
+    coworkers: [
+        { id: 'beck', name: 'Beck', handle: null, spaceId: 'box-site', engineAgentId: 'engine-beck' },
+        { id: 'assistant', name: 'Assistant', handle: null, spaceId: 'box-site', engineAgentId: 'engine-assistant' },
+        { id: 'ivy', name: 'Ivy', handle: null, spaceId: 'box-office', engineAgentId: 'engine-ivy' },
+    ],
+}
+
+const skill = (audience: BrainSkill['audience']): BrainSkill => ({ slug: 'planning-qc', name: 'Planning QC', description: 'Hold points', body: 'Check.', files: [], author: null, addedAt: '2026-12-01', updatedAt: '2026-12-01', audience })
+
+beforeEach(() => {
+    vi.clearAllMocks()
+    mocks.getWorkspaceConnection.mockResolvedValue(conn)
+    mocks.visibleSpaceIds.mockResolvedValue(new Set(['box-site']))
+    mocks.readAudienceDirectory.mockResolvedValue(directory)
+    mocks.requireSkillAudience.mockResolvedValue(undefined)
+    mocks.saveSkillAudience.mockImplementation(async ({ audience }) => skill(audience))
+    mocks.resolveAgentTarget.mockResolvedValue({ conn, engineAgentId: 'engine-beck' })
+})
+
+describe('set_brain_skill_audience', () => {
+    it('changes nothing when coworkers are added to a skill the whole workspace uses', async () => {
+        mocks.readBrainSkill.mockResolvedValue(skill(null))
+        const out = await dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', add: { coworkers: ['assistant'] } })
+        expect(out).toMatchObject({ unchanged: true, skill: { audience: { wholeWorkspace: true } } })
+        expect(mocks.saveSkillAudience).not.toHaveBeenCalled()
+    })
+
+    it('refuses to take someone out of a skill the whole workspace uses without wholeWorkspace false', async () => {
+        mocks.readBrainSkill.mockResolvedValue(skill(null))
+        await expect(dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', remove: { coworkers: ['beck'] } })).rejects.toThrow('wholeWorkspace false')
+        expect(mocks.saveSkillAudience).not.toHaveBeenCalled()
+    })
+
+    it('narrows a skill of the whole workspace to what is added when wholeWorkspace is false', async () => {
+        mocks.readBrainSkill.mockResolvedValue(skill(null))
+        await dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', wholeWorkspace: false, add: { coworkers: ['assistant'] } })
+        expect(mocks.saveSkillAudience).toHaveBeenCalledWith(expect.objectContaining({ audience: { boxes: [], coworkers: ['assistant'] } }))
+    })
+
+    it('adds to and takes out of a chosen audience', async () => {
+        mocks.readBrainSkill.mockResolvedValue(skill({ boxes: [], coworkers: ['engine-beck'] }))
+        await dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', add: { boxes: ['box-site'], coworkers: ['assistant'] }, remove: { coworkers: ['beck'] } })
+        expect(mocks.saveSkillAudience).toHaveBeenCalledWith(expect.objectContaining({ audience: { boxes: ['box-site'], coworkers: ['assistant'] } }))
+    })
+
+    it('refuses a Box or a coworker the member cannot see', async () => {
+        mocks.readBrainSkill.mockResolvedValue(skill({ boxes: [], coworkers: [] }))
+        await expect(dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', add: { coworkers: ['ivy'] } })).rejects.toThrow('Unknown coworker id: ivy')
+        await expect(dispatchBrainSkillTool(MEMBER, 'set_brain_skill_audience', { slug: 'planning-qc', add: { boxes: ['box-office'] } })).rejects.toThrow('Unknown Box id: box-office')
+        expect(mocks.saveSkillAudience).not.toHaveBeenCalled()
+    })
+})
+
+describe('share_skill_to_brain', () => {
+    it('keeps the coworker it comes from in the audience', async () => {
+        mocks.shareSkillToBrain.mockResolvedValue(skill({ boxes: [], coworkers: ['engine-beck', 'engine-assistant'] }))
+        await dispatchBrainSkillTool(MEMBER, 'share_skill_to_brain', { agentId: 'beck', slug: 'planning-qc', coworkers: ['assistant'] })
+        expect(mocks.shareSkillToBrain).toHaveBeenCalledWith(conn, 'engine-beck', 'planning-qc', 'agent:Beck', { boxes: [], coworkers: ['engine-beck', 'engine-assistant'] })
+    })
+
+    it('says the coworker has no such skill when the machine answers 404', async () => {
+        mocks.shareSkillToBrain.mockRejectedValue(new EngineRequestError('not found', 404))
+        await expect(dispatchBrainSkillTool(MEMBER, 'share_skill_to_brain', { agentId: 'beck', slug: 'nope' })).rejects.toThrow('Coworker "beck" has no skill of its own under "nope". list_skills gives its slugs.')
+    })
+})

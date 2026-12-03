@@ -37,6 +37,7 @@ import {
     ENGINE_CAPABILITY_DEEP_EFFORT,
     commonReasoningEffort,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
+    ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
     ENGINE_CAPABILITY_VAULT_RENAME,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
@@ -67,6 +68,7 @@ import {
     brainSkillSchema,
     brainSkillsListSchema,
     type BrainSkill,
+    type BrainSkillAudience,
     type BrainSkillCreate,
     type BrainSkillUpdate,
     brainProposalCountSchema,
@@ -865,6 +867,10 @@ export async function supportsBrainSearch(conn: EngineConnection): Promise<boole
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_BRAIN_SEARCH)
 }
 
+export async function supportsBrainSkillAudience(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE)
+}
+
 export async function supportsScriptRoutines(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SCRIPT_ROUTINES)
 }
@@ -1240,7 +1246,7 @@ export async function setBrainPageMeta(conn: EngineConnection, slug: string, pat
     return request(conn, `/brain/pages/${encodeURIComponent(slug)}/meta`, { method: 'PATCH', body: JSON.stringify(patch) }, d => brainPageResponseSchema.parse(d))
 }
 
-// The skills of the Brain, used by every coworker of the box. A box that predates them answers 404.
+// The skills of the Brain, each used by its audience. A box that predates them answers 404.
 export async function listBrainSkills(conn: EngineConnection): Promise<BrainSkill[]> {
     return request(conn, '/brain/skills', { method: 'GET' }, d => brainSkillsListSchema.parse(d).skills)
 }
@@ -1261,9 +1267,15 @@ export async function deleteBrainSkill(conn: EngineConnection, slug: string): Pr
     await request(conn, `/brain/skills/${encodeURIComponent(slug)}`, { method: 'DELETE' }, () => null)
 }
 
-// Moves the coworker's own skill into the Brain: it leaves the coworker's folder.
-export async function shareSkillToBrain(conn: EngineConnection, engineAgentId: string, slug: string, author: string): Promise<BrainSkill> {
-    return request(conn, '/brain/skills/share', { method: 'POST', body: JSON.stringify({ agentId: engineAgentId, slug, author }) }, d => brainSkillSchema.parse(d))
+// Moves the coworker's own skill into the Brain: it leaves the coworker's folder. Without an audience
+// it goes to the whole workspace; one is only sent to a box that has the capability.
+export async function shareSkillToBrain(conn: EngineConnection, engineAgentId: string, slug: string, author: string, audience?: BrainSkillAudience): Promise<BrainSkill> {
+    return request(conn, '/brain/skills/share', { method: 'POST', body: JSON.stringify({ agentId: engineAgentId, slug, author, audience }) }, d => brainSkillSchema.parse(d))
+}
+
+// Audience ids are the engine's: engine agent ids and space ids.
+export async function setBrainSkillAudience(conn: EngineConnection, slug: string, audience: BrainSkillAudience): Promise<BrainSkill> {
+    return request(conn, `/brain/skills/${encodeURIComponent(slug)}/audience`, { method: 'PUT', body: JSON.stringify({ audience }) }, d => brainSkillSchema.parse(d))
 }
 
 // How the Brain files the shared folder: tags, who added each file and its Box.

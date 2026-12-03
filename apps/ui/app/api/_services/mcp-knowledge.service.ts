@@ -12,19 +12,9 @@ import { MAX_BRAIN_PAGE_CHARS, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED, MAX_M
 import { memberBehindKey, memberEmailOf } from '@/lib/mcp/member'
 import { isTextSkillFile } from '@/lib/skills/folder-import'
 import { resolveAgentTarget } from './chat.service'
-import { dispatchConversationTool } from './mcp-conversations.service'
-import { getWorkspaceConnection, NoEngineError } from './workspace-engine.service'
+import { dispatchBrainSkillTool } from './mcp-brain-skills.service'
+import { workspaceMachine } from './mcp-machine'
 
-const NO_MACHINE = 'This workspace has no machine yet: it gets one with its first coworker. Create one with create_agent first.'
-
-async function workspaceMachine(workspaceId: number): Promise<EngineConnection> {
-    try {
-        return await getWorkspaceConnection(workspaceId)
-    } catch (err) {
-        if (err instanceof NoEngineError) throw new Error(NO_MACHINE)
-        throw err
-    }
-}
 
 // A box from before the Brain answers 404 on every /brain route.
 function brainError(err: unknown, slug?: string): Error {
@@ -226,8 +216,8 @@ async function deletePage(actor: Actor, args: Record<string, unknown>) {
     return { slug, deleted: true }
 }
 
-// Chained after the account tools: the conversations come next, then the published pages, the
-// template library and the Vault.
+// Chained after the account tools: the skills of the Brain come next, then the conversations, the
+// published pages, the template library and the Vault.
 export async function dispatchKnowledgeTool(actor: Actor, name: string, args: Record<string, unknown>): Promise<unknown> {
     switch (name) {
         case 'list_memories':
@@ -253,6 +243,6 @@ export async function dispatchKnowledgeTool(actor: Actor, name: string, args: Re
         case 'delete_brain_page':
             return deletePage(actor, args)
         default:
-            return await dispatchConversationTool(actor, name, args)
+            return await dispatchBrainSkillTool(actor, name, args)
     }
 }

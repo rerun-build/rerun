@@ -6,6 +6,8 @@ import { brainAuthorOf } from '@/app/api/_auth/signature'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
+import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience } from '@/app/api/_services/brain-skill-audience.service'
+import { reasonOf, toggleCoworker, type SkillAudience } from '@/lib/brain/skill-audience'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -30,7 +32,7 @@ async function authorContext() {
 // A workspace gets its machine when its first coworker is built: until then, an onboarding user who
 // opens the Brain reaches a workspace with nowhere to keep it.
 export type BrainOverview =
-    | { available: true; pages: BrainPageSummary[]; openProposals: number; boxes: BrainBox[]; coworkers: BrainCoworker[]; files: BrainFileMeta[]; skills: BrainSkill[]; skillsAvailable: boolean }
+    | { available: true; pages: BrainPageSummary[]; openProposals: number; boxes: BrainBox[]; coworkers: BrainCoworker[]; files: BrainFileMeta[]; skills: BrainSkill[]; skillsAvailable: boolean; audienceAvailable: boolean }
     | { available: false; reason: 'no_machine' | 'outdated' }
 
 // The Boxes the person can open, in the order of the sidebar, and the coworkers sitting in them: a
@@ -63,15 +65,21 @@ async function readFileMeta(conn: EngineConnection): Promise<BrainFileMeta[]> {
     }
 }
 
-// An engine from before the Brain's skills answers 404 here: null, so nothing offers to write one.
-async function readBrainSkills(conn: EngineConnection): Promise<BrainSkill[] | null> {
+// An engine from before the Brain's skills answers 404 here: null, so nothing offers to write one. Their
+// audience comes back in the hub's ids, `null` (the whole workspace) from an engine that predates it.
+async function readBrainSkills(conn: EngineConnection, workspaceId: number): Promise<BrainSkill[] | null> {
     try {
-        return await engine.listBrainSkills(conn)
+        const [skills, directory] = await Promise.all([engine.listBrainSkills(conn), readAudienceDirectory(workspaceId)])
+        return skills.map(skill => hubSkillOf(skill, directory))
     } catch (err) {
         if (isMissingRoute(err)) return null
         throw err
     }
 }
+
+const readAudienceAvailable = (conn: EngineConnection) => engine.supportsBrainSkillAudience(conn).catch(() => false)
+
+const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCoworker[] }) => ({ boxes: new Set(boxes.map(box => box.id)), coworkers: new Set(coworkers.map(coworker => coworker.id)) })
 
 // Read again as the files of an import land: they are filed before their bytes arrive.
 export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null> {
@@ -85,15 +93,17 @@ export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null>
 export async function loadBrainAction(): Promise<BrainOverview> {
     try {
         const conn = await requireWorkspaceConnection()
-        const [pages, openProposals, files, skills, { boxes, coworkers, workspaceId }] = await Promise.all([
+        const seen = readBoxes()
+        const [pages, openProposals, files, skills, audienceAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
             engine.listBrainPages(conn),
             engine.countBrainProposals(conn),
             readFileMeta(conn),
-            readBrainSkills(conn),
-            readBoxes(),
+            seen.then(({ workspaceId }) => readBrainSkills(conn, workspaceId)),
+            readAudienceAvailable(conn),
+            seen,
         ])
         await syncCoworkerBoxes(workspaceId)
-        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null }
+        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable }
     } catch (err) {
         if (err instanceof NoEngineError) return { available: false, reason: 'no_machine' }
         if (isMissingRoute(err)) return { available: false, reason: 'outdated' }
@@ -231,21 +241,55 @@ export async function decideBrainProposalAction(
 }
 
 // --- Skills of the Brain ---
-// Every coworker of the box uses them. Writing one takes what writing a page takes; sharing a
-// coworker's own skill takes managing that coworker, since the skill leaves its folder.
+// Each is used by its audience: the whole workspace, or chosen Boxes and coworkers. Writing one, or
+// choosing who uses it, takes what writing a page takes; sharing a coworker's own skill, or adding a
+// coworker to one from its Skills tab, takes managing that coworker.
 
 export type BrainSkillResult = { ok: true; skill: BrainSkill } | ActionFailure
 
 const isConflict = (err: unknown) => err instanceof engine.EngineRequestError && err.status === 409
 
-// For a coworker's Skills tab: the Brain's skills and the coworkers who put them there. `available`
-// is false on an engine from before them.
-export async function listBrainSkillsAction(): Promise<{ available: boolean; skills: BrainSkill[]; coworkers: BrainCoworker[] } | null> {
+// For a coworker's Skills tab: the Brain's skills, who uses them, and the Boxes and coworkers they
+// name. `available` is false on an engine from before them, `audienceAvailable` on one from before
+// their audience.
+export type BrainSkillsForTab = { available: boolean; audienceAvailable: boolean; skills: BrainSkill[]; coworkers: BrainCoworker[]; boxes: BrainBox[] }
+
+export async function listBrainSkillsAction(): Promise<BrainSkillsForTab | null> {
     try {
-        const [skills, { coworkers }] = await Promise.all([readBrainSkills(await requireWorkspaceConnection()), readBoxes()])
-        return { available: skills !== null, skills: skills ?? [], coworkers }
+        const conn = await requireWorkspaceConnection()
+        const { boxes, coworkers, workspaceId } = await readBoxes()
+        const [skills, audienceAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn)])
+        return { available: skills !== null, audienceAvailable, skills: skills ?? [], coworkers, boxes }
     } catch {
         return null
+    }
+}
+
+export async function setBrainSkillAudienceAction(slug: string, audience: SkillAudience): Promise<BrainSkillResult> {
+    try {
+        const conn = await requireWorkspaceConnection()
+        const seen = await readBoxes()
+        return { ok: true, skill: await saveSkillAudience({ conn, workspaceId: seen.workspaceId, slug, audience, visible: visibleOf(seen) }) }
+    } catch (err) {
+        return failureOf(err, 'saveBrainSkillAudienceFailed')
+    }
+}
+
+// From a coworker's Skills tab: it starts or stops using a skill of the Brain, named in its audience. A
+// coworker that gets the skill through its Box or the whole workspace is changed in the Brain instead.
+export async function setCoworkerUsesBrainSkillAction(agentId: string, slug: string, uses: boolean): Promise<BrainSkillResult> {
+    try {
+        const { conn } = await resolveAgentTarget(agentId, 'manage')
+        const seen = await readBoxes()
+        const coworker = seen.coworkers.find(item => item.id === agentId)
+        const skill = (await readBrainSkills(conn, seen.workspaceId))?.find(item => item.slug === slug)
+        if (!coworker || !skill) return failure('saveBrainSkillAudienceFailed')
+        const reason = reasonOf(skill.audience, coworker)
+        if (uses === (reason !== null)) return { ok: true, skill }
+        if (reason === 'box' || reason === 'everyone') return failure('brainSkillComesWithBox')
+        return { ok: true, skill: await saveSkillAudience({ conn, workspaceId: seen.workspaceId, slug, audience: toggleCoworker(skill.audience, agentId), visible: visibleOf(seen) }) }
+    } catch (err) {
+        return failureOf(err, 'saveBrainSkillAudienceFailed')
     }
 }
 
@@ -260,7 +304,9 @@ export async function createBrainSkillAction(input: { name: string; description:
 
 export async function updateBrainSkillAction(slug: string, patch: { description?: string; body?: string }): Promise<BrainSkillResult> {
     try {
-        return { ok: true, skill: await engine.updateBrainSkill(await requireWorkspaceConnection(), slug, patch) }
+        const ctx = await requireWorkspaceContext()
+        const [conn, directory] = await Promise.all([requireWorkspaceConnection(), readAudienceDirectory(ctx.workspace.id)])
+        return { ok: true, skill: hubSkillOf(await engine.updateBrainSkill(conn, slug, patch), directory) }
     } catch (err) {
         return failureOf(err, 'saveBrainSkillFailed')
     }
@@ -301,13 +347,17 @@ export async function listShareableSkillsAction(): Promise<ShareableSkills[]> {
     }
 }
 
-export async function shareSkillToBrainAction(agentId: string, slug: string): Promise<BrainSkillResult> {
+// `audience` in the hub's ids, `null` for the whole workspace; the coworker it comes from always keeps it.
+export async function shareSkillToBrainAction(agentId: string, slug: string, audience: SkillAudience = null): Promise<BrainSkillResult> {
     try {
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const { coworkers } = await readBoxes()
+        const { coworkers, workspaceId } = await readBoxes()
         const coworker = coworkers.find(item => item.id === agentId)
         const author = `agent:${coworker?.handle ?? coworker?.name ?? engineAgentId}`
-        return { ok: true, skill: await engine.shareSkillToBrain(conn, engineAgentId, slug, author) }
+        if (audience) await requireSkillAudience(conn)
+        const directory = await readAudienceDirectory(workspaceId)
+        const shared = await engine.shareSkillToBrain(conn, engineAgentId, slug, author, audience ? (engineAudienceOf(audience, directory) ?? undefined) : undefined)
+        return { ok: true, skill: hubSkillOf(shared, directory) }
     } catch (err) {
         return isConflict(err) ? failure('brainSkillShareTaken', { slug }) : failureOf(err, 'shareBrainSkillFailed')
     }
