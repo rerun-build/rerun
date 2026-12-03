@@ -1034,9 +1034,14 @@
                     "canceling": "恢复 Pro 后即可更改机器。"
                 },
                 "from": "{date} 起改为{size}",
-                "diskLabel": "已用磁盘",
-                "specs": "磁盘 {disk} GB · 内存 {memory} GB · {vcpus} vCPU",
-                "specsUsed": "磁盘 {used} / {disk} GB · 内存 {memory} GB · {vcpus} vCPU"
+                "usage": {
+                    "disk": "磁盘",
+                    "memory": "内存",
+                    "cpu": "CPU",
+                    "used": "{used} / {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "付费应用",

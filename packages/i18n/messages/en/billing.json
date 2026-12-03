@@ -1148,9 +1148,14 @@
                     "canceling": "Resume Pro to change the machine."
                 },
                 "from": "{size} from {date}",
-                "diskLabel": "Disk used",
-                "specs": "{disk} GB disk · {memory} GB memory · {vcpus} vCPU",
-                "specsUsed": "Disk {used} of {disk} GB · {memory} GB memory · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Disk",
+                    "memory": "Memory",
+                    "cpu": "CPU",
+                    "used": "{used} of {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Paid apps",

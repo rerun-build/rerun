@@ -61,7 +61,11 @@ export function machineDiskGib(size: MachineSize, storagePacks: number, giftedSt
 
 // What the machine of a workspace really has, read off the machine rather than the bill: a size
 // just bought shows here once the resize is done. `usedDiskGib` is null until the machine reported it.
-export type MachineReading = { size: MachineSize; diskGib: number; usedDiskGib: number | null }
+// `usage` is the memory and CPU of the last minute, null while the machine is stopped or its last sample is stale.
+// Its `memoryGib` is what the machine was given, a little more than its kernel reports.
+export type MachineUsage = { usedMemoryGib: number; memoryGib: number; cpuShare: number; vcpus: number }
+
+export type MachineReading = { size: MachineSize; diskGib: number; usedDiskGib: number | null; usage?: MachineUsage | null }
 
 // A smaller disk is only taken when what the machine holds today fills at most this share of it. The
 // move to a smaller machine copies everything across, and the restore onto the fresh one asks for the

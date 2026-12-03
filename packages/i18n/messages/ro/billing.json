@@ -1034,9 +1034,14 @@
                     "canceling": "Reluați Pro pentru a schimba mașina."
                 },
                 "from": "{size} de la {date}",
-                "diskLabel": "Disc folosit",
-                "specs": "Disc {disk} GB · memorie {memory} GB · {vcpus} vCPU",
-                "specsUsed": "Disc {used} din {disk} GB · memorie {memory} GB · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Disc",
+                    "memory": "Memorie",
+                    "cpu": "CPU",
+                    "used": "{used} din {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Aplicații plătite",

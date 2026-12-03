@@ -1034,9 +1034,14 @@
                     "canceling": "Hervat Pro om de machine te wijzigen."
                 },
                 "from": "{size} vanaf {date}",
-                "diskLabel": "Schijf gebruikt",
-                "specs": "{disk} GB schijf · {memory} GB geheugen · {vcpus} vCPU",
-                "specsUsed": "Schijf {used} van {disk} GB · {memory} GB geheugen · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Schijf",
+                    "memory": "Geheugen",
+                    "cpu": "CPU",
+                    "used": "{used} van {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Betaalde apps",

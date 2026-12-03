@@ -1034,9 +1034,14 @@
                     "canceling": "Makineyi değiştirmek için Pro'yu sürdürün."
                 },
                 "from": "{date} tarihinden itibaren {size}",
-                "diskLabel": "Kullanılan disk",
-                "specs": "{disk} GB disk · {memory} GB bellek · {vcpus} vCPU",
-                "specsUsed": "Disk {used} / {disk} GB · {memory} GB bellek · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Disk",
+                    "memory": "Bellek",
+                    "cpu": "CPU",
+                    "used": "{used} / {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Ücretli uygulamalar",

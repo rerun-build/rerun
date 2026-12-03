@@ -17,7 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { resumeSubscriptionAction } from '@/ee/actions/billing.actions'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
-import { MACHINE_SPECS, PLAN_PRICES_CENTS, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
+import { PLAN_PRICES_CENTS, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
@@ -32,6 +32,7 @@ import { CountFlow, usd } from '../parts'
 import { LOW_CREDITS, planBadge, planBillCents, tilesAccountState } from './account'
 import { billingDate, CardBrand, cardExpiry, TILE_FRAME } from './bits'
 import { creditsLeftOf, creditsPercent } from './CreditsPanels'
+import { MachineUsage } from './MachineUsage'
 import { InvoiceRows } from './PaymentPanels'
 import type { PanelProps, TilesData } from './views'
 
@@ -73,11 +74,8 @@ export function MachineTile({
 }) {
     const t = useTranslations('billing.tiles.home.machine')
     const tSize = useTranslations('billing.machine.sizes')
-    const locale = useLocale()
     const { machineSize, storagePacks } = held
-    const spec = MACHINE_SPECS[machineSize]
     const diskGib = machineDiskGib(machineSize, storagePacks, giftedStorageGib)
-    const used = machine?.usedDiskGib ?? null
 
     return (
         <Tile
@@ -102,12 +100,7 @@ export function MachineTile({
                     </Badge>
                 )}
             </div>
-            <Progress value={used === null ? 0 : Math.min(100, (used / diskGib) * 100)} size="sm" tone={used !== null && used / diskGib > 0.9 ? 'destructive' : 'brand'} label={t('diskLabel')} />
-            <p className="text-xs text-muted-foreground tabular-nums">
-                {used === null
-                    ? t('specs', { disk: diskGib, memory: spec.memoryGib, vcpus: spec.vcpus })
-                    : t('specsUsed', { used: formatNumber(Math.ceil(used), locale), disk: diskGib, memory: spec.memoryGib, vcpus: spec.vcpus })}
-            </p>
+            <MachineUsage size={machineSize} diskGib={diskGib} machine={machine} />
         </Tile>
     )
 }

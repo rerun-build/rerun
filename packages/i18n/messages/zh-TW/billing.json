@@ -1034,9 +1034,14 @@
                     "canceling": "恢復 Pro 後即可變更機器。"
                 },
                 "from": "{date} 起改為{size}",
-                "diskLabel": "已用磁碟",
-                "specs": "磁碟 {disk} GB · 記憶體 {memory} GB · {vcpus} vCPU",
-                "specsUsed": "磁碟 {used} / {disk} GB · 記憶體 {memory} GB · {vcpus} vCPU"
+                "usage": {
+                    "disk": "磁碟",
+                    "memory": "記憶體",
+                    "cpu": "CPU",
+                    "used": "{used} / {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "付費應用程式",

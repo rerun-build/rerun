@@ -1034,9 +1034,14 @@
                     "canceling": "יש לחדש את Pro כדי לשנות את המכונה."
                 },
                 "from": "מכונה {size} מ-{date}",
-                "diskLabel": "דיסק בשימוש",
-                "specs": "דיסק {disk} GB · זיכרון {memory} GB · {vcpus} vCPU",
-                "specsUsed": "דיסק {used} מתוך {disk} GB · זיכרון {memory} GB · {vcpus} vCPU"
+                "usage": {
+                    "disk": "דיסק",
+                    "memory": "זיכרון",
+                    "cpu": "מעבד",
+                    "used": "{used} מתוך {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "אפליקציות בתשלום",

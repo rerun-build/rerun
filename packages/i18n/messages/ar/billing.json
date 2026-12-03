@@ -1034,9 +1034,14 @@
                     "canceling": "استأنف Pro لتغيير الجهاز."
                 },
                 "from": "{size} بدءًا من {date}",
-                "diskLabel": "القرص المستخدم",
-                "specs": "قرص {disk} GB · ذاكرة {memory} GB · {vcpus} vCPU",
-                "specsUsed": "القرص {used} من {disk} GB · ذاكرة {memory} GB · {vcpus} vCPU"
+                "usage": {
+                    "disk": "القرص",
+                    "memory": "الذاكرة",
+                    "cpu": "المعالج",
+                    "used": "{used} من {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "التطبيقات المدفوعة",

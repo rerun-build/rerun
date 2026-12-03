@@ -1034,9 +1034,14 @@
                     "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
                 },
                 "from": "{date}부터 {size}",
-                "diskLabel": "사용한 디스크",
-                "specs": "디스크 {disk}GB · 메모리 {memory}GB · vCPU {vcpus}개",
-                "specsUsed": "디스크 {disk}GB 중 {used}GB · 메모리 {memory}GB · vCPU {vcpus}개"
+                "usage": {
+                    "disk": "디스크",
+                    "memory": "메모리",
+                    "cpu": "CPU",
+                    "used": "{total}GB 중 {used}GB",
+                    "total": "{total}GB",
+                    "vcpus": "vCPU {count}개"
+                }
             },
             "apps": {
                 "title": "유료 앱",

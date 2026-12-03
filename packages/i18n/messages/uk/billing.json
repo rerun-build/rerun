@@ -1034,9 +1034,14 @@
                     "canceling": "Відновіть Pro, щоб змінити машину."
                 },
                 "from": "«{size}» з {date}",
-                "diskLabel": "Використано диска",
-                "specs": "Диск {disk} ГБ · пам'ять {memory} ГБ · {vcpus} vCPU",
-                "specsUsed": "Диск {used} з {disk} ГБ · пам'ять {memory} ГБ · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Диск",
+                    "memory": "Пам'ять",
+                    "cpu": "CPU",
+                    "used": "{used} з {total} ГБ",
+                    "total": "{total} ГБ",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Платні застосунки",

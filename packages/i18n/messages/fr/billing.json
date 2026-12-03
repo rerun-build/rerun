@@ -1034,9 +1034,14 @@
                     "canceling": "Reprenez Pro pour changer de machine."
                 },
                 "from": "{size} dès le {date}",
-                "diskLabel": "Disque utilisé",
-                "specs": "{disk} Go de disque · {memory} Go de mémoire · {vcpus} vCPU",
-                "specsUsed": "Disque {used} sur {disk} Go · {memory} Go de mémoire · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Disque",
+                    "memory": "Mémoire",
+                    "cpu": "CPU",
+                    "used": "{used} sur {total} Go",
+                    "total": "{total} Go",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Apps payantes",

@@ -1034,9 +1034,14 @@
                     "canceling": "Setze Pro fort, um die Maschine zu ändern."
                 },
                 "from": "{size} ab {date}",
-                "diskLabel": "Festplatte belegt",
-                "specs": "{disk} GB Festplatte · {memory} GB Arbeitsspeicher · {vcpus} vCPU",
-                "specsUsed": "Festplatte {used} von {disk} GB · {memory} GB Arbeitsspeicher · {vcpus} vCPU"
+                "usage": {
+                    "disk": "Festplatte",
+                    "memory": "Arbeitsspeicher",
+                    "cpu": "CPU",
+                    "used": "{used} von {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
             },
             "apps": {
                 "title": "Kostenpflichtige Apps",
