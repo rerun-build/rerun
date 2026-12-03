@@ -15,6 +15,8 @@
 
 import { createHash, randomBytes } from 'node:crypto'
 
+import { AppError } from '@/lib/i18n/action-error'
+
 export const CLAUDE_OAUTH = {
     clientId: '9d1c250a-e61b-44d9-88ed-5944d1962f5e',
     // Authorize on claude.ai — the *subscription* (Pro/Max) surface that Claude Code uses
@@ -62,6 +64,14 @@ export function buildClaudeAuthorize(): ClaudeOAuthStart {
     return { authorizeUrl: `${CLAUDE_OAUTH.authorizeUrl}?${params.toString()}`, verifier, state }
 }
 
+function anthropicRefusal(body: string): { error?: unknown; error_description?: unknown } {
+    try {
+        return JSON.parse(body) as { error?: unknown; error_description?: unknown }
+    } catch {
+        return {}
+    }
+}
+
 export type ClaudeOAuthToken = {
     // The access token to store as CLAUDE_CODE_OAUTH_TOKEN.
     accessToken: string
@@ -97,6 +107,13 @@ export async function exchangeClaudeCode(rawCode: string, verifier: string, expe
     })
     if (!res.ok) {
         const detail = await res.text().catch(() => '')
+        // A code that expired, was already exchanged, or belongs to another sign-in. The screen shows
+        // our sentence; Anthropic's own reason stays in the logs.
+        const refusal = anthropicRefusal(detail)
+        if (refusal.error === 'invalid_grant') {
+            console.warn(`[claude-oauth] code refused (${res.status}): ${String(refusal.error_description ?? refusal.error)}`)
+            throw new AppError('claudeCodeRefused')
+        }
         throw new Error(`Token exchange failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
     }
     const json = (await res.json()) as { access_token?: string; refresh_token?: string; expires_in?: number }

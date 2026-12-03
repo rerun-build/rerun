@@ -663,6 +663,7 @@
     "grokSignInDenied": "Het inloggen is geweigerd bij xAI. Start het opnieuw om Grok te koppelen.",
     "grokSignInExpired": "De code verliep voordat hij werd goedgekeurd. Start het inloggen opnieuw.",
     "grokSignInNotStored": "xAI keurde het inloggen goed, maar het kon niet worden opgeslagen op de machine van deze workspace. Start het opnieuw.",
+    "claudeCodeRefused": "Claude heeft deze code geweigerd: hij is verlopen of al gebruikt. Klik op Claude opnieuw openen en plak de nieuwe code.",
     "organizationNotFound": "Organisatie niet gevonden",
     "organizationNameInvalid": "Gebruik 1 tot {max} tekens, zonder '{' '}' < > # of |.",
     "organizationSlugInvalid": "Gebruik 3 tot 40 kleine letters, cijfers en losse streepjes.",

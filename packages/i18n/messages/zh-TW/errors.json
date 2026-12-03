@@ -663,6 +663,7 @@
     "grokSignInDenied": "登入在 xAI 上遭到拒絕。請重新開始以連結 Grok。",
     "grokSignInExpired": "代碼在核准前已過期。請重新開始登入。",
     "grokSignInNotStored": "xAI 已核准登入，但無法儲存到此工作區的機器上。請重新開始。",
+    "claudeCodeRefused": "Claude 拒絕了這個代碼：它已過期或已被使用。請點選再次開啟 Claude，然後貼上新的代碼。",
     "organizationNotFound": "找不到組織",
     "organizationNameInvalid": "請使用 1 至 {max} 個字元，不可包含 '{' '}' < > # 或 |。",
     "organizationSlugInvalid": "請使用 3 至 40 個小寫字母、數字與單一連字號。",

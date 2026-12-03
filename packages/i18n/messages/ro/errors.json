@@ -663,6 +663,7 @@
     "grokSignInDenied": "Conectarea a fost refuzată pe xAI. Porniți-o din nou pentru a lega Grok.",
     "grokSignInExpired": "Codul a expirat înainte de a fi aprobat. Porniți din nou conectarea.",
     "grokSignInNotStored": "xAI a aprobat conectarea, dar aceasta nu a putut fi salvată pe mașina acestui spațiu de lucru. Porniți-o din nou.",
+    "claudeCodeRefused": "Claude a refuzat acest cod: a expirat sau a fost deja folosit. Faceți clic pe Deschideți Claude din nou și lipiți codul nou.",
     "organizationNotFound": "Organizație negăsită",
     "organizationNameInvalid": "Folosiți între 1 și {max} caractere, fără '{' '}' < > # sau |.",
     "organizationSlugInvalid": "Folosiți între 3 și 40 de litere mici, cifre și cratime simple.",

@@ -57,8 +57,11 @@ function CodeInput({ oauth }: { oauth: ClaudeOAuth }) {
     const busy = oauth.phase === 'checking'
     const linked = oauth.phase === 'connected'
 
+    // Emptied whatever the answer: a refused code left in the field would go out again on the next blur.
     const submit = async (text: string) => {
-        if (await oauth.submit(text)) setValue('')
+        if (!text.trim()) return
+        await oauth.submit(text)
+        setValue('')
     }
 
     const pasteIntoField = (event: ClipboardEvent<HTMLInputElement>) => {

@@ -663,6 +663,7 @@
     "grokSignInDenied": "Oturum açma xAI'de reddedildi. Grok'u bağlamak için yeniden başlatın.",
     "grokSignInExpired": "Kod onaylanmadan önce süresi doldu. Oturum açmayı yeniden başlatın.",
     "grokSignInNotStored": "xAI oturum açmayı onayladı, ancak bu çalışma alanının makinesine kaydedilemedi. Yeniden başlatın.",
+    "claudeCodeRefused": "Claude bu kodu reddetti: süresi dolmuş ya da daha önce kullanılmış. Claude'u yeniden aç'a tıklayın ve yeni kodu yapıştırın.",
     "organizationNotFound": "Kuruluş bulunamadı",
     "organizationNameInvalid": "1 ile {max} karakter arasında, '{' '}' < > # veya | olmadan yazın.",
     "organizationSlugInvalid": "3 ile 40 arasında küçük harf, rakam ve tek tireler kullanın.",

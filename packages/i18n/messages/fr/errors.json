@@ -663,6 +663,7 @@
     "grokSignInDenied": "La connexion a été refusée sur xAI. Recommencez pour connecter Grok.",
     "grokSignInExpired": "Le code a expiré avant d’être approuvé. Recommencez la connexion.",
     "grokSignInNotStored": "xAI a approuvé la connexion, mais elle n’a pas pu être enregistrée sur la machine de ce workspace. Recommencez.",
+    "claudeCodeRefused": "Claude a refusé ce code : il a expiré ou a déjà servi. Cliquez sur Rouvrir Claude et collez le nouveau code.",
     "organizationNotFound": "Organisation introuvable",
     "organizationNameInvalid": "Saisissez de 1 à {max} caractères, sans '{' '}' < > # ni |.",
     "organizationSlugInvalid": "Saisissez de 3 à 40 lettres minuscules, chiffres et tirets simples.",

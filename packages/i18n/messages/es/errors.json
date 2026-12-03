@@ -663,6 +663,7 @@
     "grokSignInDenied": "El inicio de sesión se rechazó en xAI. Vuelve a empezar para conectar Grok.",
     "grokSignInExpired": "El código caducó antes de ser aprobado. Vuelve a iniciar sesión.",
     "grokSignInNotStored": "xAI aprobó el inicio de sesión, pero no se pudo guardar en la máquina de este workspace. Vuelve a empezar.",
+    "claudeCodeRefused": "Claude rechazó este código: caducó o ya se usó. Haz clic en Abrir Claude de nuevo y pega el código nuevo.",
     "organizationNotFound": "Organización no encontrada",
     "organizationNameInvalid": "Usa de 1 a {max} caracteres, sin '{' '}' < > # ni |.",
     "organizationSlugInvalid": "Usa de 3 a 40 letras minúsculas, dígitos y guiones simples.",

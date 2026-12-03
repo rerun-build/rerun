@@ -748,6 +748,7 @@
     "grokSignInDenied": "The sign-in was declined on xAI. Start it again to connect Grok.",
     "grokSignInExpired": "The code expired before it was approved. Start the sign-in again.",
     "grokSignInNotStored": "xAI approved the sign-in, but it could not be saved on this workspace's machine. Start it again.",
+    "claudeCodeRefused": "Claude refused this code: it expired or was already used. Click Open Claude again and paste the new code.",
     "organizationNotFound": "Organization not found",
     "organizationNameInvalid": "Use 1 to {max} characters, without '{' '}' < > # or |.",
     "organizationSlugInvalid": "Use 3 to 40 lowercase letters, digits and single dashes.",
