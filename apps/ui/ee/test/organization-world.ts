@@ -67,6 +67,8 @@ export function workspaceRow(id: number, overrides: MemoryRow = {}): MemoryRow {
         rerun_used_micros: 0,
         rerun_topup_micros: 0,
         rerun_period_anchor: null,
+        external_id: null,
+        organization_setup: null,
         ...overrides,
     }
 }
@@ -88,6 +90,7 @@ export function organizationTables(overrides: MemoryTables = {}): MemoryTables {
         ],
         organization_invitations: [],
         organization_credit_movements: [],
+        organization_api_keys: [],
         workspaces: [workspaceRow(AGENCY_HOME, { organization_id: null, plan: 'base' }), workspaceRow(CLIENT, { name: 'Acme' }), workspaceRow(RIVAL_WORKSPACE, { name: 'Rival client', organization_id: HAVRE })],
         workspace_members: [memberRow(OWNER, AGENCY_HOME), memberRow(ADMIN, AGENCY_HOME, { role: 'member' }), memberRow(CLIENT_ADMIN, CLIENT), memberRow(RIVAL_CLIENT, RIVAL_WORKSPACE), memberRow(STRANGER, 99)],
         workspace_invitations: [],
@@ -119,6 +122,8 @@ export function organizationWorld(overrides: MemoryTables = {}, before?: (table:
             organizations: [['slug'], ['stripe_subscription_id']],
             organization_credit_movements: [['organization_id', 'seq'], ['request_id'], ['reversal_of']],
             organization_members: [['organization_id', 'user_id']],
+            organization_api_keys: [['key_hash']],
+            workspaces: [['organization_id', 'external_id']],
             workspace_members: [['user_id', 'workspace_id']],
             engine_pool: [['claimed_by_workspace_id']],
         },
@@ -128,6 +133,7 @@ export function organizationWorld(overrides: MemoryTables = {}, before?: (table:
             workspace_invitations: () => ({ status: 'pending', role: 'member', box_scope: 'all', created_at: created() }),
             organization_invitations: () => ({ status: 'pending', created_at: created(), accepted_at: null }),
             organization_members: () => ({ created_at: created() }),
+            organization_api_keys: () => ({ created_at: created(), expires_at: null, revoked_at: null, last_used_at: null }),
             organization_credit_movements: () => ({ applied_at: null, reversal_of: null, workspace_id: null, workspace_name: null, note: null, created_at: created() }),
         },
     })

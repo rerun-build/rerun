@@ -2113,6 +2113,63 @@ export type Database = {
           },
         ]
       }
+      organization_api_keys: {
+        Row: {
+          access: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          organization_id: string
+          revoked_at: string | null
+        }
+        Insert: {
+          access: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          organization_id: string
+          revoked_at?: string | null
+        }
+        Update: {
+          access?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          organization_id?: string
+          revoked_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_api_keys_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_api_keys_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_credit_movements: {
         Row: {
           actor_user_id: string | null
@@ -4038,9 +4095,10 @@ export type Database = {
           id: string
           name: string
           secret_sealed: string
+          organization_id: string | null
           updated_at: string
           url: string
-          workspace_id: number
+          workspace_id: number | null
         }
         Insert: {
           agent_ids?: string[] | null
@@ -4051,9 +4109,10 @@ export type Database = {
           id?: string
           name: string
           secret_sealed: string
+          organization_id?: string | null
           updated_at?: string
           url: string
-          workspace_id: number
+          workspace_id?: number | null
         }
         Update: {
           agent_ids?: string[] | null
@@ -4064,9 +4123,10 @@ export type Database = {
           id?: string
           name?: string
           secret_sealed?: string
+          organization_id?: string | null
           updated_at?: string
           url?: string
-          workspace_id?: number
+          workspace_id?: number | null
         }
         Relationships: [
           {
@@ -4701,6 +4761,7 @@ export type Database = {
           created_at: string
           current_period_end: string | null
           custom_integrations: boolean
+          external_id: string | null
           first_paid_at: string | null
           gifted_storage_gib: number
           icon_url: string | null
@@ -4717,6 +4778,7 @@ export type Database = {
           organization_archived_at: string | null
           organization_credit_alerted_at: string | null
           organization_id: string | null
+          organization_setup: Json | null
           payment_failed_at: string | null
           plan: string
           publish_policy: string | null
@@ -4747,6 +4809,7 @@ export type Database = {
           created_at?: string
           current_period_end?: string | null
           custom_integrations?: boolean
+          external_id?: string | null
           first_paid_at?: string | null
           gifted_storage_gib?: number
           icon_url?: string | null
@@ -4763,6 +4826,7 @@ export type Database = {
           organization_archived_at?: string | null
           organization_credit_alerted_at?: string | null
           organization_id?: string | null
+          organization_setup?: Json | null
           payment_failed_at?: string | null
           plan?: string
           publish_policy?: string | null
@@ -4793,6 +4857,7 @@ export type Database = {
           created_at?: string
           current_period_end?: string | null
           custom_integrations?: boolean
+          external_id?: string | null
           first_paid_at?: string | null
           gifted_storage_gib?: number
           icon_url?: string | null
@@ -4809,6 +4874,7 @@ export type Database = {
           organization_archived_at?: string | null
           organization_credit_alerted_at?: string | null
           organization_id?: string | null
+          organization_setup?: Json | null
           payment_failed_at?: string | null
           plan?: string
           publish_policy?: string | null

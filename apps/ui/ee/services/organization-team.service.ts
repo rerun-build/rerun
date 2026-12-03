@@ -4,6 +4,7 @@ import type { User } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { INVITE_TTL_MS, isEmailAddress, resolveMemberIdentities } from '@/app/api/_services/members.service'
 import { readOrganization, toOrganizationRole, type OrganizationContext, type OrganizationRole } from '@/ee/services/organization-context.service'
+import { revokeOrganizationApiKeysOf } from '@/ee/services/organization-api-keys.service'
 import { brandOfOrganization } from '@/ee/services/organization-brand.service'
 import { removeStaff } from '@/ee/services/organization-staff.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
@@ -145,6 +146,7 @@ export async function setTeamMemberRole(ctx: OrganizationContext, userId: string
 // Then off the team, and out once more of what they opened in between.
 export async function removeTeamMember(ctx: OrganizationContext, userId: string): Promise<void> {
     if ((await roleInTeam(ctx, userId)) === 'owner') await demoteKeepingAnOwner(ctx, userId)
+    await revokeOrganizationApiKeysOf(ctx.supabase, ctx.organization.id, userId)
     await removeStaff(ctx.supabase, ctx.organization.id, userId)
     const { error } = await ctx.supabase.from('organization_members').delete().eq('organization_id', ctx.organization.id).eq('user_id', userId)
     if (error) throw new Error(error.message)

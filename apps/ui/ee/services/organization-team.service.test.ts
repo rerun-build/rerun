@@ -170,6 +170,16 @@ describe('taking someone off the team', () => {
         expect(world.rows('workspace_members').some(row => row.user_id === ADMIN && row.organization_staff)).toBe(false)
     })
 
+    it('revokes the API keys they created, and no one else’s', async () => {
+        world.rows('organization_api_keys').push(
+            { id: 'k-admin', organization_id: NORDLYS, created_by: ADMIN, revoked_at: null },
+            { id: 'k-owner', organization_id: NORDLYS, created_by: OWNER, revoked_at: null },
+            { id: 'k-elsewhere', organization_id: HAVRE, created_by: ADMIN, revoked_at: null },
+        )
+        await removeTeamMember(owner(), ADMIN)
+        expect(Object.fromEntries(world.rows('organization_api_keys').map(key => [key.id, key.revoked_at !== null]))).toEqual({ 'k-admin': true, 'k-owner': false, 'k-elsewhere': false })
+    })
+
     it('leaves them on the team, to be removed again, when their way into a client’s workspace resists', async () => {
         let broken = true
         world = organizationWorld({}, (table, calls) => (broken && table === 'workspace_members' && writeMethodOf(calls) === 'delete' ? { data: null, error: { message: 'boom' } } : undefined))

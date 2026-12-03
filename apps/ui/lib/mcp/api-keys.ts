@@ -36,8 +36,8 @@ export type AuthenticatedApiKey = {
 }
 
 // Base64url over random bytes: URL-safe, header-safe, no ambiguity about encoding.
-export function generateApiKey(): string {
-    return KEY_PREFIX + randomBytes(KEY_BYTES).toString('base64url')
+export function generateApiKey(prefix = KEY_PREFIX): string {
+    return prefix + randomBytes(KEY_BYTES).toString('base64url')
 }
 
 // Only the hash is stored, so a database dump never yields a usable key.
