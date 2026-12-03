@@ -18,7 +18,12 @@ vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceCon
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}`, markNeedsReconnect: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), slackApi: vi.fn() }))
-vi.mock('@/lib/chat/start-chat', () => ({ QUEUED_RETRY_DELAYS_MS: [], startChat: vi.fn() }))
+vi.mock('@/app/api/_services/conversation.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
+vi.mock('@/lib/chat/start-chat', () => ({
+    QUEUED_RETRY_DELAYS_MS: [],
+    startChat: vi.fn(),
+    refusedAsArchived: async (res: Response) => res.status === 409 && ((await res.clone().json().catch(() => null)) as { code?: string } | null)?.code === 'archived',
+}))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })) }))
@@ -132,6 +137,40 @@ describe('handleSlackEvent', () => {
         expect(ensureSessionRow).not.toHaveBeenCalled()
     })
 
+    it('says a thread whose conversation was archived in Rerun is archived, without waking the coworker', async () => {
+        tables.sessions.push({ id: 'row-1', agent_id: 'agent-1', engine_session_id: 'eng-session-0', channel: 'slack:T1:C1:1765000000.000001', archived_at: '2026-12-01T10:00:00Z' })
+        const again = { ...mention, event: { ...mention.event, thread_ts: '1765000000.000001', ts: '1765000200.000001' } }
+        await handleSlackEvent(database(), connection(), again)
+        expect(startChat).not.toHaveBeenCalled()
+        expect(claimQuota).not.toHaveBeenCalled()
+        expect(calls('reactions.add')).toEqual([])
+        expect(calls('chat.postMessage')[0]).toMatchObject({ channel: 'C1', thread_ts: '1765000000.000001', text: expect.stringContaining('archived in Rerun') })
+    })
+
+    it('stays quiet in an archived thread it only follows', async () => {
+        tables.sessions.push({ id: 'row-1', agent_id: 'agent-1', engine_session_id: 'eng-session-0', channel: 'slack:T1:C1:1765000000.000001', archived_at: '2026-12-01T10:00:00Z' })
+        const reply = { ...mention, event: { ...mention.event, type: 'message', text: 'lunch at noon?', thread_ts: '1765000000.000001', ts: '1765000200.000001' } }
+        await handleSlackEvent(database(), connection(), reply)
+        expect(startChat).not.toHaveBeenCalled()
+        expect(calls('chat.postMessage')).toEqual([])
+    })
+
+    it('starts a new conversation in a DM whose last one was archived', async () => {
+        const now = new Date('2026-12-02T09:00:00Z')
+        tables.sessions.push({ id: 'row-1', agent_id: 'agent-1', engine_session_id: 'eng-session-0', channel: 'slack:T1:D1:1765000000.000001', updated_at: '2026-12-02T08:30:00Z', archived_at: '2026-12-02T08:40:00Z' })
+        const dm = { ...mention, event: { ...mention.event, type: 'message', channel: 'D1', channel_type: 'im', text: 'one more thing' } }
+        await handleSlackEvent(database(), connection(), dm, now)
+        expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ sessionId: undefined })
+        expect(ensureSessionRow).toHaveBeenCalled()
+    })
+
+    it('says a conversation the machine holds archived is archived, not that it is busy', async () => {
+        vi.mocked(startChat).mockResolvedValue(Response.json({ code: 'archived' }, { status: 409 }))
+        await handleSlackEvent(database(), connection(), mention)
+        expect(calls('reactions.add').map(call => call.name)).toEqual(['eyes'])
+        expect(calls('chat.postMessage')[0].text).toContain('archived in Rerun')
+    })
+
     it('records the run it started, the only one whose end goes back to Slack', async () => {
         tables.sessions.push({ id: 'row-new', agent_id: 'agent-1' })
         await handleSlackEvent(database(), connection(), mention)
@@ -230,6 +269,17 @@ describe('handleSlackInteraction', () => {
         expect(calls('chat.postEphemeral')[0].text).toContain('Only people of this Slack')
     })
 
+    it('lets nobody Slack could not describe approve', async () => {
+        withSession()
+        vi.mocked(slackApi).mockImplementation(async method => {
+            if (method === 'users.info') throw new Error('ratelimited')
+            return {} as never
+        })
+        await handleSlackInteraction(database(), clicking(), click('approval', 'approve'))
+        expect(replyAs).not.toHaveBeenCalled()
+        expect(calls('chat.postEphemeral')[0].text).toContain('Only people of this Slack')
+    })
+
     it('keeps a spend to the members of the workspace', async () => {
         withSession()
         vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', profile: { email: 'karim@client.test' } } } : {}) as never)
@@ -243,6 +293,14 @@ describe('handleSlackInteraction', () => {
         vi.mocked(replyAs).mockRejectedValueOnce(new ApiError(409, 'requestAlreadyAnswered'))
         await handleSlackInteraction(database(), clicking(), click('approval', 'deny'))
         expect(JSON.stringify(calls('chat.update')[0].blocks)).toContain('already')
+    })
+
+    it('says a card of an archived conversation is to be restored in Rerun', async () => {
+        withSession()
+        vi.mocked(replyAs).mockRejectedValueOnce(new ApiError(409, { error: 'This conversation is archived', code: 'conversationArchived' }))
+        await handleSlackInteraction(database(), clicking(), click('approval', 'approve'))
+        expect(calls('chat.update')).toEqual([])
+        expect(calls('chat.postEphemeral')[0].text).toContain('archived in Rerun')
     })
 
     it('ignores a button that names a conversation of another thread', async () => {

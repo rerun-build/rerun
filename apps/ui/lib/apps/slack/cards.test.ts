@@ -7,7 +7,7 @@ const blocks = (card: ReturnType<typeof slackCardOf>) => (card?.blocks ?? []) as
 const buttons = (card: ReturnType<typeof slackCardOf>) => blocks(card).find(block => block.type === 'actions')?.elements ?? []
 
 describe('slackCardOf', () => {
-    it('asks an approval with Approve and Deny, anyone of the thread may answer', () => {
+    it('asks an approval with Approve and Deny, anyone of the Slack may answer', () => {
         const card = slackCardOf({ ...base, toolName: 'request_approval', input: { approvals: [{ action: 'Send the email to **6 leads**', detail: 'Template: follow-up' }] } })
         expect(blocks(card)[0].text?.text).toContain('• Send the email to *6 leads*')
         expect(buttons(card).map(button => [button.text?.text, button.style])).toEqual([
@@ -15,6 +15,7 @@ describe('slackCardOf', () => {
             ['Deny', 'danger'],
         ])
         expect(decodeCardAction(buttons(card)[0].value)).toEqual({ conversationId: 'row-1', toolCallId: 'call-1', kind: 'approval', decision: 'approve' })
+        expect(JSON.stringify(card?.blocks)).toContain('Anyone of this Slack can answer')
     })
 
     it('keeps a spend to the workspace members', () => {

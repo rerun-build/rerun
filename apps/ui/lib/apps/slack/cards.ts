@@ -65,7 +65,7 @@ export function slackCardOf({ toolName, toolCallId, input, summary, conversation
         const base = { conversationId, toolCallId, kind: 'approval' as const }
         return {
             text: `I need an approval: ${summary}`,
-            blocks: [section(`*I need an approval*\n${lines.join('\n')}`), { type: 'actions', elements: [button('Approve', { ...base, decision: 'approve' }, 0, 'primary'), button('Deny', { ...base, decision: 'deny' }, 1, 'danger')] }, context(`Anyone here can answer. ${openInRerun}`)],
+            blocks: [section(`*I need an approval*\n${lines.join('\n')}`), { type: 'actions', elements: [button('Approve', { ...base, decision: 'approve' }, 0, 'primary'), button('Deny', { ...base, decision: 'deny' }, 1, 'danger')] }, context(`Anyone of this Slack can answer. ${openInRerun}`)],
         }
     }
 

@@ -61,25 +61,22 @@ async function channelId(botToken: string, value: unknown): Promise<string> {
 
 type SlackMessage = { ts?: string; user?: string; bot_id?: string; text?: string; thread_ts?: string; reply_count?: number; files?: { name?: string }[] }
 
-const userNames = new Map<string, string>()
-
-async function nameOf(botToken: string, userId: string | undefined): Promise<string | null> {
-    if (!userId) return null
-    const cached = userNames.get(userId)
-    if (cached) return cached
-    const name = await slackApi<{ user: { real_name?: string; name?: string; profile?: { real_name?: string } } }>('users.info', botToken, { user: userId }).then(
+function nameOf(botToken: string, userId: string): Promise<string> {
+    return slackApi<{ user: { real_name?: string; name?: string; profile?: { real_name?: string } } }>('users.info', botToken, { user: userId }).then(
         answer => answer.user.profile?.real_name || answer.user.real_name || answer.user.name || userId,
         () => userId,
     )
-    userNames.set(userId, name)
-    return name
 }
 
+// The names are read once per call: a Slack user id only names someone inside its own Slack, so
+// nothing of them is kept from one coworker's call to another's.
 async function readable(botToken: string, messages: SlackMessage[]) {
+    const names = new Map<string, Promise<string>>()
+    const named = (userId: string) => names.get(userId) ?? names.set(userId, nameOf(botToken, userId)).get(userId)!
     return Promise.all(
         messages.map(async message => ({
             ts: message.ts,
-            from: (await nameOf(botToken, message.user)) ?? (message.bot_id ? 'a bot' : 'someone'),
+            from: message.user ? await named(message.user) : message.bot_id ? 'a bot' : 'someone',
             text: message.text ?? '',
             ...(message.reply_count ? { replies: message.reply_count, thread_ts: message.ts } : {}),
             ...(message.files?.length ? { files: message.files.map(file => file.name ?? 'file') } : {}),

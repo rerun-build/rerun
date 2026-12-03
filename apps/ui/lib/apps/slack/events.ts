@@ -41,7 +41,9 @@ export function hopsOf(event: SlackMessageEvent): number {
 /**
  * Wakes on a DM, a mention, or a message in a thread the coworker already holds a conversation of.
  * In a channel a mention arrives twice (`app_mention` and `message.channels`): only the first wakes.
- * Never its own posts; another bot only when it is a Rerun coworker under the hop limit.
+ * Never its own posts; another bot only when it is a Rerun coworker under the hop limit, and only
+ * by a DM or a mention: in a thread two coworkers follow, the answer of one is not a request to
+ * the other.
  */
 export function wakeDecision(event: SlackMessageEvent, self: { botUserId: string | null; appId: string | null }, threadHasConversation: boolean): WakeDecision {
     if (event.type !== 'message' && event.type !== 'app_mention') return { wake: false, why: 'not a message' }
@@ -56,7 +58,7 @@ export function wakeDecision(event: SlackMessageEvent, self: { botUserId: string
     if (event.channel_type === 'im') return { wake: true, reason: 'dm', hops }
     const mentionsSelf = !!self.botUserId && (event.text ?? '').includes(`<@${self.botUserId}>`)
     if (mentionsSelf) return { wake: false, why: 'mention arrives as app_mention' }
-    if (event.thread_ts && threadHasConversation) return { wake: true, reason: 'thread', hops }
+    if (event.thread_ts && threadHasConversation && !fromBot) return { wake: true, reason: 'thread', hops }
     return { wake: false, why: 'not addressed' }
 }
 

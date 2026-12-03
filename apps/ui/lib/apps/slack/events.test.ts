@@ -41,6 +41,12 @@ describe('wakeDecision', () => {
         expect(wakeDecision(message({ type: 'app_mention', bot_id: 'B_OTHER' }), self, false)).toMatchObject({ wake: false, why: 'bot' })
     })
 
+    it('leaves the answer of another coworker alone in a thread both follow', () => {
+        const answer = message({ user: 'U_MARC', bot_id: 'B_MARC', bot_profile: { app_id: 'A_MARC' }, thread_ts: '1765000000.000001', metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops: 1 } } })
+        expect(wakeDecision(answer, self, true)).toMatchObject({ wake: false, why: 'not addressed' })
+        expect(wakeDecision({ ...answer, type: 'app_mention', text: '<@U_LEA> your turn' }, self, true)).toEqual({ wake: true, reason: 'mention', hops: 1 })
+    })
+
     it('wakes on a file shared with it', () => {
         expect(wakeDecision(message({ subtype: 'file_share', channel_type: 'im', files: [{ name: 'q4.pdf' }] }), self, false)).toMatchObject({ wake: true, reason: 'dm' })
     })

@@ -74,6 +74,14 @@ describe('Slack tools', () => {
         await expect(tool('read_thread').run!(context, { channel: 'CSALES123', thread_ts: '1' })).resolves.toEqual({ messages: [{ ts: '1', from: 'Paul Martin', text: 'Can you check?' }, { ts: '2', from: 'a bot', text: 'On it' }] })
     })
 
+    it('reads a name once per call, and again at the next call', async () => {
+        answers['conversations.replies'] = { messages: [{ ts: '1', user: 'U_PAUL', text: 'One' }, { ts: '2', user: 'U_PAUL', text: 'Two' }] }
+        await tool('read_thread').run!(context, { channel: 'CSALES123', thread_ts: '1' })
+        expect(calls('users.info')).toHaveLength(1)
+        answers['users.info'] = { user: { real_name: 'Paul Durand' } }
+        await expect(tool('read_thread').run!(context, { channel: 'CSALES123', thread_ts: '1' })).resolves.toMatchObject({ messages: [{ from: 'Paul Durand' }, { from: 'Paul Durand' }] })
+    })
+
     it('finds people by part of their name, never a bot or a deleted account', async () => {
         answers['users.list'] = { members: [{ id: 'U1', real_name: 'Paul Martin', tz: 'Europe/Paris', profile: { title: 'Sales' } }, { id: 'U2', real_name: 'Paula Bot', is_bot: true }, { id: 'U3', real_name: 'Paul Gone', deleted: true }, { id: 'U4', real_name: 'Ada' }] }
         await expect(tool('find_user').run!(context, { query: 'paul' })).resolves.toEqual({ people: [{ id: 'U1', name: 'Paul Martin', title: 'Sales', timezone: 'Europe/Paris' }] })

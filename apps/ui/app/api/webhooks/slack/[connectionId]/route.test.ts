@@ -75,6 +75,24 @@ describe('POST /api/webhooks/slack/[connectionId]', () => {
         expect(releaseDelivery).toHaveBeenCalledWith(expect.anything(), `slack:${CONNECTION_ID}:Ev1`)
     })
 
+    it('claims nothing for a message that could not wake the coworker', async () => {
+        row({ provider_member_id: 'U_LEA', provider_account_id: 'A_LEA' })
+        const delivery = (inner: object) => request({ type: 'event_callback', team_id: 'T1', event_id: 'Ev2', event: { type: 'message', user: 'U_PAUL', channel: 'C1', channel_type: 'channel', ts: '1765000000.000100', text: 'lunch?', ...inner } })
+        expect(await (await POST(delivery({}), params())).json()).toEqual({ ok: true })
+        expect(await (await POST(delivery({ user: 'U_LEA', channel_type: 'im' }), params())).json()).toEqual({ ok: true })
+        expect(claimDelivery).not.toHaveBeenCalled()
+        expect(after).not.toHaveBeenCalled()
+    })
+
+    it('still claims a DM, a reply in a thread and an uninstall', async () => {
+        row({ provider_member_id: 'U_LEA', provider_account_id: 'A_LEA' })
+        const delivery = (inner: object) => request({ type: 'event_callback', team_id: 'T1', event_id: 'Ev3', event: inner })
+        await POST(delivery({ type: 'message', user: 'U_PAUL', channel: 'D1', channel_type: 'im', ts: '1765000000.000100', text: 'hi' }), params())
+        await POST(delivery({ type: 'message', user: 'U_PAUL', channel: 'C1', channel_type: 'channel', ts: '1765000100.000100', thread_ts: '1765000000.000100', text: 'and then?' }), params())
+        await POST(delivery({ type: 'app_uninstalled' }), params())
+        expect(claimDelivery).toHaveBeenCalledTimes(3)
+    })
+
     it('ignores the events of a coworker taken out of Slack, and unknown connections', async () => {
         row({ status: 'deleted' })
         await POST(request(event), params())

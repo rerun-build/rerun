@@ -13,6 +13,8 @@ type Client = SupabaseClient<Database>
 
 // A coworker added to Slack whose app nobody allowed within a day is taken back out: it holds a slot.
 export const UNAUTHORIZED_GRACE_MS = 24 * 60 * 60_000
+// Slack redelivers an event for an hour at most: a claim older than a day guards nothing.
+const DELIVERY_RETENTION_MS = 24 * 60 * 60_000
 
 export const slackQueue = queue({ name: 'slack-pro', concurrencyLimit: 2 })
 
@@ -38,7 +40,14 @@ async function checkBots(supabase: Client): Promise<string[]> {
     const { data: connections } = await selectAll(supabase, 'app_connections', ['id', 'workspace_id', 'label', 'provider_credentials'] as const, { app_slug: SLACK_APP_SLUG, status: 'connected' })
     const signedOut: string[] = []
     for (const connection of connections ?? []) {
-        const botToken = openAppSecrets(connection.provider_credentials)?.botToken
+        let botToken: string | undefined
+        try {
+            botToken = openAppSecrets(connection.provider_credentials)?.botToken
+        } catch (err) {
+            // Secrets that do not open say nothing of the bot: the coworker is left as it is.
+            logger.warn('slack pro: the secrets of a coworker do not open', { connection: connection.id, error: err instanceof Error ? err.message : String(err) })
+            continue
+        }
         try {
             if (!botToken) throw new Error('no bot token')
             await authTest(botToken)
@@ -60,13 +69,22 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
         selectMany(supabase, 'app_connections', ['id', 'workspace_id', 'provider_account_id', 'provider_credentials', 'label'] as const, { app_slug: SLACK_APP_SLUG, status: 'connecting', created_at: { lt: cutoff } }),
     ])
     const report = { removed: [] as string[], failed: [] as string[] }
-    for (const row of [...(leftovers ?? []), ...(stale ?? [])]) {
+    // An addition nobody allowed gives its slot back first: its app leaves Slack below, or with the
+    // leftovers of a later run when no configuration token is there to delete it now.
+    const released: NonNullable<typeof stale> = []
+    for (const row of stale ?? []) {
+        try {
+            await unbindConnection(supabase, row.workspace_id, row.id, 'slack')
+            await updateConnection(supabase, row.id, { status: 'deleted', pause_reason: 'never_allowed' })
+            released.push(row)
+        } catch (err) {
+            report.failed.push(row.id)
+            logger.warn('slack pro: an addition nobody allowed keeps its slot', { connection: row.id, error: err instanceof Error ? err.message : String(err) })
+        }
+    }
+    for (const row of [...(leftovers ?? []), ...released]) {
         try {
             await removeSlackApp(supabase, row)
-            if ('label' in row) {
-                await unbindConnection(supabase, row.workspace_id, row.id, 'slack')
-                await updateConnection(supabase, row.id, { status: 'deleted', pause_reason: 'never_allowed' })
-            }
             report.removed.push(row.id)
         } catch (err) {
             report.failed.push(row.id)
@@ -76,17 +94,35 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
     return report
 }
 
+async function purgeDeliveries(supabase: Client, now: Date): Promise<number> {
+    const cutoff = new Date(now.getTime() - DELIVERY_RETENTION_MS).toISOString()
+    const { count, error } = await supabase.from('app_webhook_events').delete({ count: 'exact' }).eq('app_slug', SLACK_APP_SLUG).lt('received_at', cutoff)
+    if (error) throw new Error(error.message)
+    return count ?? 0
+}
+
 export const slackProDailySchedule = schedules.task({
     id: 'slack-pro-daily',
     cron: '41 3 * * *',
     queue: slackQueue,
     maxDuration: 900,
-    run: async () => {
+    run: async (_payload, { ctx }) => {
+        // A test slot runs on a copy of production: the tokens and the apps it reads there are the
+        // customers', and rotating a token here would end the pair production holds.
+        if (ctx.environment.type !== 'PRODUCTION') {
+            logger.log('slack pro daily: skipped, not production')
+            return null
+        }
         const supabase = createServiceRoleClient()
+        const now = new Date()
         const tokens = await rotateTokens(supabase)
         const signedOut = await checkBots(supabase)
-        const cleanup = await cleanUp(supabase, new Date())
-        const report = { tokens, signedOut, cleanup }
+        const cleanup = await cleanUp(supabase, now)
+        const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
+            logger.warn('slack pro: the old deliveries were not purged', { error: err instanceof Error ? err.message : String(err) })
+            return 0
+        })
+        const report = { tokens, signedOut, cleanup, purgedDeliveries }
         logger.log('slack pro daily', report)
         return report
     },

@@ -2,6 +2,7 @@ import { after } from 'next/server'
 import { handleSlackEvent, type SlackEnvelope } from '@/app/api/_services/slack-inbound.service'
 import { claimDelivery, claimNewDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/inbound'
 import { SLACK_APP_SLUG } from '@/lib/apps/slack/config-token'
+import { wakeDecision } from '@/lib/apps/slack/events'
 import { verifySlackSignature } from '@/lib/apps/slack/signature'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -34,6 +35,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ connect
     }
     if (payload.type === 'url_verification') return Response.json({ challenge: payload.challenge })
     if (payload.type !== 'event_callback' || !payload.event_id || connection.status === 'deleted') return Response.json({ ok: true })
+
+    // Slack sends every message of every channel the coworker sits in. One that could not wake it,
+    // even in a thread it follows, is answered without a row: only what may concern it is claimed.
+    const event = payload.event
+    if ((event?.type === 'message' || event?.type === 'app_mention') && !wakeDecision(event, { botUserId: connection.provider_member_id, appId: connection.provider_account_id }, true).wake) return Response.json({ ok: true })
 
     // Per connection: two coworkers in the same channel may receive the same event. A retry arrives
     // while the first delivery may still be handled after its answer: it is never run twice.
