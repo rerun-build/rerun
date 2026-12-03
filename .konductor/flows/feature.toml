@@ -53,8 +53,10 @@ jamais ton tour sans cette question, sauf quand je choisis « Validé, on planif
 id = "brief"
 title = "Brief"
 chat = "design"
+model = "sonnet-5-5-1m"
 prompt = """
 Supprime d'abord les variantes non retenues du composant et de sa page de lab.
+Écris à partir de ce que cette conversation a déjà (URL, captures, retours) : pas de nouvelle capture, pas de test.
 Écris {{run.dir}}/design.md : le besoin, le contexte du code et l'existant à réutiliser, puis le design validé (le
 composant et ses fichiers dans `apps/ui`, la page de lab s'il y en a une, URL, captures), mes retours et les décisions. Sans design, écris « Pas de design » avec la raison à la place.
 La conversation suivante ne verra que ce fichier. Réponds avec son chemin.
@@ -125,6 +127,7 @@ kind = "wait_merge"
 id = "close"
 title = "Close the card"
 chat = "summary"
+model = "sonnet-5-5-1m"
 linear_comment = true
 prompt = """
 La PR de {{issue.identifier}} est mergée. Passe la carte Linear en Done si elle n'y est pas déjà, puis écris sa mise à

@@ -86,6 +86,7 @@ kind = "wait_merge"
 id = "close"
 title = "Close the card"
 chat = "summary"
+model = "sonnet-5-5-1m"
 linear_comment = true
 prompt = """
 La PR de {{issue.identifier}} est mergée. Passe la carte Linear en Done avec le MCP Linear si elle n'y est pas déjà,
