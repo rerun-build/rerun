@@ -97,3 +97,15 @@ describe('the receipt of a computer access', () => {
         expect(lines()).toEqual([])
     })
 })
+
+describe('the receipt of a computer link', () => {
+    it('says which computer was linked and that the coworker picks up', () => {
+        act(() => root.render(createElement(HitlReceipt, { reply: { kind: 'computerLink', handle: 'leas-macbook-pro' }, coworkerName: 'Julia' })))
+        expect(text(container)).toBe('Linked as #leas-macbook-pro, Julia picks up')
+    })
+
+    it('says it stayed unlinked after Not now', () => {
+        act(() => root.render(createElement(HitlReceipt, { reply: { kind: 'cancelled', of: 'computerLink' } })))
+        expect(text(container)).toBe('Not linked for now')
+    })
+})

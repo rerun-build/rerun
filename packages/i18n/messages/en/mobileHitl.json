@@ -27,6 +27,7 @@
         "jumpTo": "{label}, go to it",
         "spend": "Spend to approve",
         "computer": "Approve a command on #{computer}",
+        "computerLink": "Link your computer",
         "feature": "Request to send to the Rerun team"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "You declined to share the keys",
             "mcp": "You skipped signing in",
             "takeover": "You left the browser to your coworker",
-            "feature": "Request not sent"
+            "feature": "Request not sent",
+            "computerLink": "Not linked for now"
         },
         "answer": "Answer",
         "answers": "Answers",
@@ -133,7 +135,8 @@
         "spend": "Paid data",
         "approvedOnce": "Approved once",
         "alwaysAllowed": "Always allowed",
-        "featureSent": "Sent to the Rerun team: {title}"
+        "featureSent": "Sent to the Rerun team: {title}",
+        "computerLinked": "Linked #{handle}"
     },
     "_context": {
         "actions.notNow": "Declines an ask of a coworker for now (an approval, a sign-in, an app to connect).",

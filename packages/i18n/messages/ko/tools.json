@@ -174,6 +174,7 @@
         "remote_computers": "연결된 컴퓨터를 확인함",
         "remote_exec": "#{computer}에서 {program, select, none {명령 실행함} other {{program} 실행함}}",
         "request_computer_access": "#{computer} 사용을 요청함",
+        "request_computer_link": "내 컴퓨터 연결을 요청함",
         "remote_job": "#{computer}의 작업을 확인함",
         "remote_file_list": "#{computer}의 파일 목록을 봄",
         "remote_file_read": "#{computer}의 파일을 읽음",

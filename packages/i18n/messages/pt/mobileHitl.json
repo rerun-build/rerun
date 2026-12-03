@@ -27,6 +27,7 @@
         "jumpTo": "{label}, ir até lá",
         "spend": "Gasto para aprovar",
         "computer": "Comando para aprovar em #{computer}",
+        "computerLink": "Vincule seu computador",
         "feature": "Solicitação para enviar ao time do Rerun"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Você recusou compartilhar as chaves",
             "mcp": "Você pulou o login",
             "takeover": "Você deixou o navegador para o seu coworker",
-            "feature": "Solicitação não enviada"
+            "feature": "Solicitação não enviada",
+            "computerLink": "Não vinculado por enquanto"
         },
         "answer": "Resposta",
         "answers": "Respostas",
@@ -133,7 +135,8 @@
         "spend": "Dados pagos",
         "approvedOnce": "Aprovado desta vez",
         "alwaysAllowed": "Sempre permitido",
-        "featureSent": "Enviado ao time do Rerun: {title}"
+        "featureSent": "Enviado ao time do Rerun: {title}",
+        "computerLinked": "#{handle} vinculado"
     },
     "spend": {
         "estimatedTotal": "Total estimado",

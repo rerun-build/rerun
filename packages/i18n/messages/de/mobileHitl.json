@@ -27,6 +27,7 @@
         "jumpTo": "{label}, hingehen",
         "spend": "Ausgabe freizugeben",
         "computer": "Befehl auf #{computer} freigeben",
+        "computerLink": "Deinen Computer verknüpfen",
         "feature": "Anfrage an das Rerun-Team zu senden"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Du hast die Schlüssel nicht geteilt",
             "mcp": "Du hast die Anmeldung übersprungen",
             "takeover": "Du hast den Browser deinem Coworker überlassen",
-            "feature": "Anfrage nicht gesendet"
+            "feature": "Anfrage nicht gesendet",
+            "computerLink": "Vorerst nicht verknüpft"
         },
         "answer": "Antwort",
         "answers": "Antworten",
@@ -133,7 +135,8 @@
         "spend": "Kostenpflichtige Daten",
         "approvedOnce": "Einmal freigegeben",
         "alwaysAllowed": "Immer erlaubt",
-        "featureSent": "An das Rerun-Team gesendet: {title}"
+        "featureSent": "An das Rerun-Team gesendet: {title}",
+        "computerLinked": "#{handle} verknüpft"
     },
     "spend": {
         "estimatedTotal": "Geschätzte Summe",

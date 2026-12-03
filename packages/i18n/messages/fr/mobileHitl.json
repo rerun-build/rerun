@@ -27,6 +27,7 @@
         "jumpTo": "{label}, y aller",
         "spend": "Dépense à valider",
         "computer": "Commande à approuver sur #{computer}",
+        "computerLink": "Liez votre ordinateur",
         "feature": "Demande à envoyer à l'équipe Rerun"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Vous avez refusé de partager les clés",
             "mcp": "Vous avez passé la connexion",
             "takeover": "Vous avez laissé le navigateur à votre coworker",
-            "feature": "Demande non envoyée"
+            "feature": "Demande non envoyée",
+            "computerLink": "Non lié pour l'instant"
         },
         "answer": "Réponse",
         "answers": "Réponses",
@@ -133,7 +135,8 @@
         "spend": "Données payantes",
         "approvedOnce": "Validé cette fois",
         "alwaysAllowed": "Toujours autorisé",
-        "featureSent": "Envoyé à l'équipe Rerun : {title}"
+        "featureSent": "Envoyé à l'équipe Rerun : {title}",
+        "computerLinked": "#{handle} lié"
     },
     "spend": {
         "estimatedTotal": "Total estimé",

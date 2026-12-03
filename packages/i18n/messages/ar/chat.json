@@ -188,6 +188,7 @@
         "takeover": "دورك على الشاشة",
         "spend": "إنفاق بانتظار الموافقة",
         "computer": "وافق على أمر على #{computer}",
+        "computerLink": "اربط جهازك",
         "feature": "طلب لإرساله إلى فريق {brand}"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {استخدام {app} على <computer></computer>} other {يريد {coworker} استخدام {app} على <computer></computer>}}",
         "onlyThisWindow": "هذه النافذة فقط",
         "screenNote": "يستخدم الفأرة ولوحة المفاتيح إلى أن ينتهي. حرّك الفأرة لاستعادتهما."
+    },
+    "computerLink": {
+        "title": "اربط جهازك",
+        "askedBy": "يحتاج {coworker} إلى جهازك",
+        "name": "الاسم",
+        "handle": "في المحادثة: <handle></handle>",
+        "guarded": "يطلب كل برنامج جديد موافقتك أولًا. يمكنك الإيقاف المؤقت أو إلغاء الربط في أي وقت.",
+        "webHint": "ثبّت تطبيق {brand} لسطح المكتب وافتح هذه المحادثة فيه: يتم الربط بنقرة واحدة.",
+        "link": "ربط هذا الجهاز",
+        "linking": "جارٍ الربط…",
+        "getApp": "تنزيل تطبيق سطح المكتب",
+        "notNow": "ليس الآن",
+        "linked": "{coworker, select, none {تم الربط باسم <handle></handle>} other {تم الربط باسم <handle></handle>، ويتابع {coworker}}}",
+        "skipped": "لم يتم الربط حاليًا"
     },
     "computerJob": {
         "state": {

@@ -1,6 +1,8 @@
 {
     "_context": {
         "messageActions.link": "Short label of a toolbar button that copies a link to a chat message.",
+        "computerLink.askedBy": "Title of a card in the chat when an AI coworker ({coworker}) needs the person's own computer and none is linked to Rerun yet.",
+        "computerLink.linked": "After the person linked their computer from the chat card. <handle></handle> renders as #handle (e.g. #studio-pc); keep the tag. {coworker} is the AI coworker's name.",
         "messageActions.editHint": "Under the field where the user edits a message they sent: sending it removes every message that came after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
         "messageActions.deleteReplyDescription": "{name} is the coworker's name. The message deleted is one of the coworker's replies.",
@@ -317,6 +319,7 @@
         "takeover": "Your turn on the screen",
         "spend": "Spend to approve",
         "computer": "Approve a command on #{computer}",
+        "computerLink": "Link your computer",
         "feature": "Request to send to the {brand} team"
     },
     "pendingHitl": {
@@ -777,6 +780,20 @@
         "titleWindow": "{coworker, select, none {Use {app} on <computer></computer>} other {{coworker} wants to use {app} on <computer></computer>}}",
         "onlyThisWindow": "Only this window",
         "screenNote": "It uses your mouse and keyboard until it is done. Move the mouse to take them back."
+    },
+    "computerLink": {
+        "title": "Link your computer",
+        "askedBy": "{coworker} needs your computer",
+        "name": "Name",
+        "handle": "In the chat: <handle></handle>",
+        "guarded": "Each new program asks for your approval first. Pause or unlink any time.",
+        "webHint": "Install the {brand} desktop app and open this chat there: it links in one click.",
+        "link": "Link this computer",
+        "linking": "Linking…",
+        "getApp": "Get the desktop app",
+        "notNow": "Not now",
+        "linked": "{coworker, select, none {Linked as <handle></handle>} other {Linked as <handle></handle>, {coworker} picks up}}",
+        "skipped": "Not linked for now"
     },
     "computerJob": {
         "state": {

@@ -188,6 +188,7 @@
         "takeover": "Ekranda sıra sizde",
         "spend": "Onaylanacak harcama",
         "computer": "#{computer} üzerinde bir komutu onaylayın",
+        "computerLink": "Bilgisayarınızı bağlayın",
         "feature": "{brand} ekibine gönderilecek talep"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {<computer></computer> üzerinde {app} kullan} other {{coworker}, <computer></computer> üzerinde {app} kullanmak istiyor}}",
         "onlyThisWindow": "Yalnızca bu pencere",
         "screenNote": "Bitirene kadar farenizi ve klavyenizi kullanır. Geri almak için fareyi oynatın."
+    },
+    "computerLink": {
+        "title": "Bilgisayarınızı bağlayın",
+        "askedBy": "{coworker} bilgisayarınıza ihtiyaç duyuyor",
+        "name": "Ad",
+        "handle": "Sohbette: <handle></handle>",
+        "guarded": "Her yeni program önce onayınızı ister. İstediğiniz zaman duraklatın veya bağlantıyı kaldırın.",
+        "webHint": "{brand} masaüstü uygulamasını yükleyin ve bu sohbeti orada açın: tek tıkla bağlanır.",
+        "link": "Bu bilgisayarı bağla",
+        "linking": "Bağlanıyor…",
+        "getApp": "Masaüstü uygulamasını edinin",
+        "notNow": "Şimdi değil",
+        "linked": "{coworker, select, none {<handle></handle> olarak bağlandı} other {<handle></handle> olarak bağlandı, {coworker} devam ediyor}}",
+        "skipped": "Şimdilik bağlanmadı"
     },
     "computerJob": {
         "state": {

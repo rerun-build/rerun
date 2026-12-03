@@ -254,6 +254,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
     request_takeover: MonitorIcon,
     request_spend: CoinsIcon,
     request_computer_access: ShieldAlertIcon,
+    request_computer_link: MonitorIcon,
     request_feature: MegaphoneIcon,
     remote_exec: TerminalIcon,
     remote_computers: MonitorIcon,

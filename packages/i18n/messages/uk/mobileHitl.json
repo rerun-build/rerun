@@ -27,6 +27,7 @@
         "jumpTo": "{label}, перейти",
         "spend": "Витрата на схвалення",
         "computer": "Схваліть команду на #{computer}",
+        "computerLink": "Підключіть свій компʼютер",
         "feature": "Запит для команди Rerun"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Ви відмовилися надати ключі",
             "mcp": "Ви пропустили вхід",
             "takeover": "Ви залишили браузер колезі",
-            "feature": "Запит не надіслано"
+            "feature": "Запит не надіслано",
+            "computerLink": "Поки не підключено"
         },
         "answer": "Відповідь",
         "answers": "Відповіді",
@@ -133,7 +135,8 @@
         "spend": "Платні дані",
         "approvedOnce": "Схвалено один раз",
         "alwaysAllowed": "Завжди дозволено",
-        "featureSent": "Надіслано команді Rerun: {title}"
+        "featureSent": "Надіслано команді Rerun: {title}",
+        "computerLinked": "Підключено #{handle}"
     },
     "spend": {
         "estimatedTotal": "Орієнтовна сума",

@@ -188,6 +188,7 @@
         "takeover": "화면 조작할 차례예요",
         "spend": "지출 승인 필요",
         "computer": "#{computer}에서 명령 승인",
+        "computerLink": "내 컴퓨터 연결",
         "feature": "{brand} 팀에 보낼 요청"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {<computer></computer>에서 {app} 사용} other {{coworker} 동료가 <computer></computer>에서 {app} 사용을 요청해요}}",
         "onlyThisWindow": "이 창만",
         "screenNote": "작업이 끝날 때까지 마우스와 키보드를 사용해요. 마우스를 움직이면 다시 가져올 수 있어요."
+    },
+    "computerLink": {
+        "title": "내 컴퓨터 연결",
+        "askedBy": "{coworker} 동료에게 내 컴퓨터가 필요해요",
+        "name": "이름",
+        "handle": "대화에서: <handle></handle>",
+        "guarded": "새 프로그램은 먼저 내 승인을 받아요. 언제든 일시 중지하거나 연결 해제할 수 있어요.",
+        "webHint": "{brand} 데스크톱 앱을 설치하고 거기서 이 대화를 열면 클릭 한 번으로 연결돼요.",
+        "link": "이 컴퓨터 연결",
+        "linking": "연결 중…",
+        "getApp": "데스크톱 앱 받기",
+        "notNow": "나중에",
+        "linked": "{coworker, select, none {연결됨: <handle></handle>} other {연결됨: <handle></handle>, {coworker} 동료가 이어서 진행해요}}",
+        "skipped": "지금은 연결하지 않음"
     },
     "computerJob": {
         "state": {

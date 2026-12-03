@@ -27,6 +27,7 @@
         "jumpTo": "{label}，前往查看",
         "spend": "待批准的支出",
         "computer": "批准在 #{computer} 上运行的命令",
+        "computerLink": "关联您的电脑",
         "feature": "待发送给 Rerun 团队的请求"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "您拒绝了分享密钥",
             "mcp": "您跳过了登录",
             "takeover": "您把浏览器交还给了同事",
-            "feature": "请求未发送"
+            "feature": "请求未发送",
+            "computerLink": "暂未关联"
         },
         "answer": "回答",
         "answers": "回答",
@@ -133,7 +135,8 @@
         "spend": "付费数据",
         "approvedOnce": "已批准一次",
         "alwaysAllowed": "始终允许",
-        "featureSent": "已发送给 Rerun 团队：{title}"
+        "featureSent": "已发送给 Rerun 团队：{title}",
+        "computerLinked": "已关联 #{handle}"
     },
     "spend": {
         "estimatedTotal": "预计总计",

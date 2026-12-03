@@ -27,6 +27,7 @@
         "jumpTo": "{label}, accesați",
         "spend": "Cheltuială de aprobat",
         "computer": "Aprobați o comandă pe #{computer}",
+        "computerLink": "Conectați-vă computerul",
         "feature": "Cerere de trimis echipei Rerun"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Ați refuzat să partajați cheile",
             "mcp": "Ați sărit conectarea",
             "takeover": "Ați lăsat browserul coworkerului",
-            "feature": "Cerere netrimisă"
+            "feature": "Cerere netrimisă",
+            "computerLink": "Neconectat deocamdată"
         },
         "answer": "Răspuns",
         "answers": "Răspunsuri",
@@ -133,7 +135,8 @@
         "spend": "Date plătite",
         "approvedOnce": "Aprobat o dată",
         "alwaysAllowed": "Permis mereu",
-        "featureSent": "Trimis echipei Rerun: {title}"
+        "featureSent": "Trimis echipei Rerun: {title}",
+        "computerLinked": "#{handle} conectat"
     },
     "spend": {
         "estimatedTotal": "Total estimat",

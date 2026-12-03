@@ -27,6 +27,7 @@
         "jumpTo": "{label}，前往",
         "spend": "有花費待核准",
         "computer": "核准在 #{computer} 上執行的指令",
+        "computerLink": "連結您的電腦",
         "feature": "要傳送給 Rerun 團隊的請求"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "您拒絕提供金鑰",
             "mcp": "您略過了登入",
             "takeover": "您把瀏覽器交還給同事",
-            "feature": "請求未傳送"
+            "feature": "請求未傳送",
+            "computerLink": "目前未連結"
         },
         "answer": "回答",
         "answers": "回答",
@@ -133,7 +135,8 @@
         "spend": "付費資料",
         "approvedOnce": "已核准一次",
         "alwaysAllowed": "一律允許",
-        "featureSent": "已傳送給 Rerun 團隊：{title}"
+        "featureSent": "已傳送給 Rerun 團隊：{title}",
+        "computerLinked": "已連結 #{handle}"
     },
     "spend": {
         "estimatedTotal": "預估總計",

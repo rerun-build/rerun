@@ -35,6 +35,7 @@ import { ServiceSuggestionBlock } from '@/components/services/ServiceSuggestionB
 import { SpendRequestBlock } from '@/components/chat/spend/SpendRequestBlock'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { ComputerAccessBlock } from '@/components/chat/computer/ComputerAccessBlock'
+import { ComputerLinkBlock } from '@/components/chat/computer/ComputerLinkBlock'
 import { FeatureRequestBlock } from '@/components/chat/feature-request/FeatureRequestBlock'
 import { FeatureRequestConversationProvider } from '@/components/chat/feature-request/FeatureRequestConversation'
 import { SkeletonChat } from '@/components/ui/skeleton'
@@ -1205,6 +1206,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         {pendingHitl.kind === 'approval' && <ActionApprovalBlock inline approvals={pendingApprovals(pendingHitl.input)} onSubmit={decisions => sendMessage({ text: serializeApprovalDecisions(decisions) })} />}
                                         {pendingHitl.kind === 'secret' && agentId && <SecretRequestBlock inline agentId={agentId} sessionId={sessionId ?? null} secrets={pendingSecrets(pendingHitl.input)} reason={typeof pendingHitl.input.reason === 'string' ? pendingHitl.input.reason : undefined} onDone={summary => sendMessage({ text: summary })} onSkip={() => sendMessage({ text: HITL_CANCELLED.secret })} onDismiss={() => dismissHitl(pendingHitl.toolCallId)} />}
                                         {pendingHitl.kind === 'computer' && <ComputerAccessBlock input={pendingHitl.input} output={pendingHitl.output} coworkerName={agentName} onReply={text => sendMessage({ text })} />}
+                                        {pendingHitl.kind === 'computerLink' && <ComputerLinkBlock input={pendingHitl.input} coworkerName={agentName} onReply={text => sendMessage({ text })} />}
                                         {pendingHitl.kind === 'feature' && <FeatureRequestBlock request={pendingFeatureRequest(pendingHitl.input)} toolCallId={pendingHitl.toolCallId} onSent={text => sendMessage({ text })} onSkip={() => sendMessage({ text: HITL_CANCELLED.feature })} />}
                                         {pendingHitl.kind === 'spend' && <SpendRequestBlock input={pendingHitl.input} output={pendingHitl.output} onSubmit={decision => void submitSpend(decision)} />}
                                         {pendingHitl.kind === 'mcp' && agentId && <McpSignInBlock inline agentId={agentId} {...pendingMcpSignIn(pendingHitl.input)} onDone={summary => sendMessage({ text: summary })} onSkip={() => sendMessage({ text: HITL_CANCELLED.mcp })} />}

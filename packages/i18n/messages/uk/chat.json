@@ -188,6 +188,7 @@
         "takeover": "Ваша черга на екрані",
         "spend": "Витрата на схвалення",
         "computer": "Схваліть команду на #{computer}",
+        "computerLink": "Підключіть свій компʼютер",
         "feature": "Запит для команди {brand}"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {Використати {app} на <computer></computer>} other {{coworker} хоче використати {app} на <computer></computer>}}",
         "onlyThisWindow": "Лише це вікно",
         "screenNote": "Колега користуватиметься вашою мишею та клавіатурою, доки не завершить. Порухайте мишу, щоб забрати їх назад."
+    },
+    "computerLink": {
+        "title": "Підключіть свій компʼютер",
+        "askedBy": "{coworker} потребує вашого компʼютера",
+        "name": "Назва",
+        "handle": "У чаті: <handle></handle>",
+        "guarded": "Кожна нова програма спершу просить вашого схвалення. Призупиніть або відключіть будь-коли.",
+        "webHint": "Установіть десктопний застосунок {brand} і відкрийте там цей чат: підключення в один клік.",
+        "link": "Підключити цей компʼютер",
+        "linking": "Підключення…",
+        "getApp": "Завантажити застосунок",
+        "notNow": "Не зараз",
+        "linked": "{coworker, select, none {Підключено як <handle></handle>} other {Підключено як <handle></handle>, {coworker} продовжує}}",
+        "skipped": "Поки не підключено"
     },
     "computerJob": {
         "state": {

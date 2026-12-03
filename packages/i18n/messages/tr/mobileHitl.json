@@ -27,6 +27,7 @@
         "jumpTo": "{label}, oraya git",
         "spend": "Onay bekleyen harcama",
         "computer": "#{computer} üzerinde bir komutu onaylayın",
+        "computerLink": "Bilgisayarınızı bağlayın",
         "feature": "Rerun ekibine gönderilecek talep"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Anahtarları paylaşmayı reddettiniz",
             "mcp": "Girişi atladınız",
             "takeover": "Tarayıcıyı coworker'ınıza bıraktınız",
-            "feature": "Talep gönderilmedi"
+            "feature": "Talep gönderilmedi",
+            "computerLink": "Şimdilik bağlanmadı"
         },
         "answer": "Yanıt",
         "answers": "Yanıtlar",
@@ -133,7 +135,8 @@
         "spend": "Ücretli veri",
         "approvedOnce": "Bir kez onaylandı",
         "alwaysAllowed": "Her zaman izinli",
-        "featureSent": "Rerun ekibine gönderildi: {title}"
+        "featureSent": "Rerun ekibine gönderildi: {title}",
+        "computerLinked": "#{handle} bağlandı"
     },
     "spend": {
         "estimatedTotal": "Tahmini toplam",

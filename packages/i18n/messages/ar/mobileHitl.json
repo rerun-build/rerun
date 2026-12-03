@@ -27,6 +27,7 @@
         "jumpTo": "{label}، انتقل إليه",
         "spend": "إنفاق بانتظار موافقتك",
         "computer": "وافق على أمر على #{computer}",
+        "computerLink": "اربط جهازك",
         "feature": "طلب لإرساله إلى فريق Rerun"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "رفضت مشاركة المفاتيح",
             "mcp": "تخطيت تسجيل الدخول",
             "takeover": "تركت المتصفح لزميلك",
-            "feature": "لم يُرسل الطلب"
+            "feature": "لم يُرسل الطلب",
+            "computerLink": "لم يتم الربط حاليًا"
         },
         "answer": "الإجابة",
         "answers": "الإجابات",
@@ -133,7 +135,8 @@
         "spend": "بيانات مدفوعة",
         "approvedOnce": "تمت الموافقة مرة واحدة",
         "alwaysAllowed": "مسموح دائمًا",
-        "featureSent": "أُرسل إلى فريق Rerun: {title}"
+        "featureSent": "أُرسل إلى فريق Rerun: {title}",
+        "computerLinked": "تم ربط #{handle}"
     },
     "spend": {
         "estimatedTotal": "الإجمالي التقديري",

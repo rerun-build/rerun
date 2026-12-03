@@ -188,6 +188,7 @@
         "takeover": "Tu turno en la pantalla",
         "spend": "Gasto por aprobar",
         "computer": "Comando por aprobar en #{computer}",
+        "computerLink": "Vincula tu computadora",
         "feature": "Solicitud para enviar al equipo de {brand}"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {Usar {app} en <computer></computer>} other {{coworker} quiere usar {app} en <computer></computer>}}",
         "onlyThisWindow": "Solo esta ventana",
         "screenNote": "Usa tu ratón y tu teclado hasta terminar. Mueve el ratón para recuperarlos."
+    },
+    "computerLink": {
+        "title": "Vincula tu computadora",
+        "askedBy": "{coworker} necesita tu computadora",
+        "name": "Nombre",
+        "handle": "En el chat: <handle></handle>",
+        "guarded": "Cada programa nuevo pide primero tu aprobación. Pausa o desvincula cuando quieras.",
+        "webHint": "Instala la app de escritorio de {brand} y abre este chat allí: se vincula con un clic.",
+        "link": "Vincular esta computadora",
+        "linking": "Vinculando…",
+        "getApp": "Descargar la app de escritorio",
+        "notNow": "Ahora no",
+        "linked": "{coworker, select, none {Vinculada como <handle></handle>} other {Vinculada como <handle></handle>, {coworker} continúa}}",
+        "skipped": "Sin vincular por ahora"
     },
     "computerJob": {
         "state": {

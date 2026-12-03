@@ -27,6 +27,7 @@
         "jumpTo": "{label}, ga erheen",
         "spend": "Uitgave goed te keuren",
         "computer": "Commando op #{computer} goedkeuren",
+        "computerLink": "Je computer koppelen",
         "feature": "Verzoek om naar het Rerun-team te sturen"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "Je hebt de sleutels niet gedeeld",
             "mcp": "Je hebt het inloggen overgeslagen",
             "takeover": "Je hebt de browser aan je coworker overgelaten",
-            "feature": "Verzoek niet verstuurd"
+            "feature": "Verzoek niet verstuurd",
+            "computerLink": "Voorlopig niet gekoppeld"
         },
         "answer": "Antwoord",
         "answers": "Antwoorden",
@@ -133,7 +135,8 @@
         "spend": "Betaalde data",
         "approvedOnce": "Eenmalig goedgekeurd",
         "alwaysAllowed": "Altijd toegestaan",
-        "featureSent": "Naar het Rerun-team gestuurd: {title}"
+        "featureSent": "Naar het Rerun-team gestuurd: {title}",
+        "computerLinked": "#{handle} gekoppeld"
     },
     "spend": {
         "estimatedTotal": "Geschat totaal",

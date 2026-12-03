@@ -188,6 +188,7 @@
         "takeover": "À vous de prendre l'écran",
         "spend": "Dépense à valider",
         "computer": "Commande à approuver sur #{computer}",
+        "computerLink": "Liez votre ordinateur",
         "feature": "Demande à envoyer à l'équipe {brand}"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {Utiliser {app} sur <computer></computer>} other {{coworker} veut utiliser {app} sur <computer></computer>}}",
         "onlyThisWindow": "Cette fenêtre seulement",
         "screenNote": "Il utilise votre souris et votre clavier jusqu'à la fin. Bougez la souris pour les reprendre."
+    },
+    "computerLink": {
+        "title": "Liez votre ordinateur",
+        "askedBy": "{coworker} a besoin de votre ordinateur",
+        "name": "Nom",
+        "handle": "Dans le chat : <handle></handle>",
+        "guarded": "Chaque nouveau programme demande d'abord votre accord. Mettez en pause ou déliez à tout moment.",
+        "webHint": "Installez l'app de bureau {brand} et ouvrez-y ce chat : la liaison se fait en un clic.",
+        "link": "Lier cet ordinateur",
+        "linking": "Liaison…",
+        "getApp": "Obtenir l'app de bureau",
+        "notNow": "Pas maintenant",
+        "linked": "{coworker, select, none {Lié en tant que <handle></handle>} other {Lié en tant que <handle></handle>, {coworker} reprend}}",
+        "skipped": "Non lié pour l'instant"
     },
     "computerJob": {
         "state": {

@@ -188,6 +188,7 @@
         "takeover": "Jouw beurt op het scherm",
         "spend": "Uitgave om goed te keuren",
         "computer": "Commando op #{computer} goedkeuren",
+        "computerLink": "Je computer koppelen",
         "feature": "Verzoek om naar het {brand}-team te sturen"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {{app} gebruiken op <computer></computer>} other {{coworker} wil {app} gebruiken op <computer></computer>}}",
         "onlyThisWindow": "Alleen dit venster",
         "screenNote": "Het gebruikt je muis en toetsenbord tot het klaar is. Beweeg de muis om ze terug te nemen."
+    },
+    "computerLink": {
+        "title": "Je computer koppelen",
+        "askedBy": "{coworker} heeft je computer nodig",
+        "name": "Naam",
+        "handle": "In de chat: <handle></handle>",
+        "guarded": "Elk nieuw programma vraagt eerst om jouw goedkeuring. Pauzeer of ontkoppel altijd.",
+        "webHint": "Installeer de desktop-app van {brand} en open deze chat daar: koppelen kost één klik.",
+        "link": "Deze computer koppelen",
+        "linking": "Koppelen…",
+        "getApp": "Desktop-app downloaden",
+        "notNow": "Niet nu",
+        "linked": "{coworker, select, none {Gekoppeld als <handle></handle>} other {Gekoppeld als <handle></handle>, {coworker} gaat verder}}",
+        "skipped": "Voorlopig niet gekoppeld"
     },
     "computerJob": {
         "state": {

@@ -188,6 +188,7 @@
         "takeover": "Du bist am Bildschirm dran",
         "spend": "Ausgabe freizugeben",
         "computer": "Befehl auf #{computer} freigeben",
+        "computerLink": "Deinen Computer verknüpfen",
         "feature": "Anfrage an das {brand}-Team zu senden"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {{app} auf <computer></computer> nutzen} other {{coworker} möchte {app} auf <computer></computer> nutzen}}",
         "onlyThisWindow": "Nur dieses Fenster",
         "screenNote": "Er nutzt deine Maus und Tastatur, bis er fertig ist. Beweg die Maus, um sie zurückzunehmen."
+    },
+    "computerLink": {
+        "title": "Deinen Computer verknüpfen",
+        "askedBy": "{coworker} braucht deinen Computer",
+        "name": "Name",
+        "handle": "Im Chat: <handle></handle>",
+        "guarded": "Jedes neue Programm fragt zuerst nach deiner Freigabe. Jederzeit pausieren oder trennen.",
+        "webHint": "Installiere die {brand}-Desktop-App und öffne diesen Chat dort: Die Verknüpfung braucht nur einen Klick.",
+        "link": "Diesen Computer verknüpfen",
+        "linking": "Wird verknüpft…",
+        "getApp": "Desktop-App holen",
+        "notNow": "Nicht jetzt",
+        "linked": "{coworker, select, none {Verknüpft als <handle></handle>} other {Verknüpft als <handle></handle>, {coworker} macht weiter}}",
+        "skipped": "Vorerst nicht verknüpft"
     },
     "computerJob": {
         "state": {

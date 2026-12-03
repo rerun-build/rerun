@@ -188,6 +188,7 @@
         "takeover": "輪到您操作螢幕",
         "spend": "有支出待核准",
         "computer": "核准在 #{computer} 上執行指令",
+        "computerLink": "連結您的電腦",
         "feature": "要傳送給 {brand} 團隊的請求"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {在 <computer></computer> 上使用 {app}} other {{coworker} 想在 <computer></computer> 上使用 {app}}}",
         "onlyThisWindow": "僅限此視窗",
         "screenNote": "它會使用您的滑鼠和鍵盤，直到完成。移動滑鼠即可收回控制。"
+    },
+    "computerLink": {
+        "title": "連結您的電腦",
+        "askedBy": "{coworker} 需要使用您的電腦",
+        "name": "名稱",
+        "handle": "在對話中：<handle></handle>",
+        "guarded": "每個新程式都會先請求您的核准。可隨時暫停或取消連結。",
+        "webHint": "安裝 {brand} 桌面版 App，並在其中開啟此對話：一鍵即可連結。",
+        "link": "連結這台電腦",
+        "linking": "連結中…",
+        "getApp": "下載桌面版 App",
+        "notNow": "先不要",
+        "linked": "{coworker, select, none {已連結為 <handle></handle>} other {已連結為 <handle></handle>，{coworker} 繼續工作}}",
+        "skipped": "目前未連結"
     },
     "computerJob": {
         "state": {

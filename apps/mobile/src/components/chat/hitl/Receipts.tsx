@@ -193,6 +193,20 @@ export function FeatureRequestReceipt({ request }: { request: SentFeatureRequest
     )
 }
 
+// The computer the user linked from the card, on the desktop app: the app has no card for it.
+export function ComputerLinkedReceipt({ handle }: { handle: string }) {
+    const t = useTranslations('mobileHitl.receipts')
+    const theme = useTheme()
+    return (
+        <View style={{ alignSelf: 'flex-end', flexDirection: 'row', alignItems: 'center', gap: spacing.xs, maxWidth: '86%' }}>
+            <Icon name="monitor" size={11} bold color={theme.mutedForeground} />
+            <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
+                {t('computerLinked', { handle })}
+            </AppText>
+        </View>
+    )
+}
+
 export function TakeoverReceipt({ url }: { url: string | null }) {
     const t = useTranslations('mobileHitl.receipts')
     const theme = useTheme()

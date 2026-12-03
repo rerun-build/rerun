@@ -188,6 +188,7 @@
         "takeover": "E rândul dumneavoastră pe ecran",
         "spend": "Cheltuială de aprobat",
         "computer": "Aprobați o comandă pe #{computer}",
+        "computerLink": "Conectați-vă computerul",
         "feature": "Cerere de trimis echipei {brand}"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {Folosirea {app} pe <computer></computer>} other {{coworker} dorește să folosească {app} pe <computer></computer>}}",
         "onlyThisWindow": "Doar această fereastră",
         "screenNote": "Folosește mouse-ul și tastatura dumneavoastră până termină. Mișcați mouse-ul ca să le preluați înapoi."
+    },
+    "computerLink": {
+        "title": "Conectați-vă computerul",
+        "askedBy": "{coworker} are nevoie de computerul dumneavoastră",
+        "name": "Nume",
+        "handle": "În chat: <handle></handle>",
+        "guarded": "Fiecare program nou vă cere mai întâi aprobarea. Puneți pe pauză sau deconectați oricând.",
+        "webHint": "Instalați aplicația desktop {brand} și deschideți acest chat acolo: conectarea se face dintr-un clic.",
+        "link": "Conectați acest computer",
+        "linking": "Se conectează…",
+        "getApp": "Descărcați aplicația desktop",
+        "notNow": "Nu acum",
+        "linked": "{coworker, select, none {Conectat ca <handle></handle>} other {Conectat ca <handle></handle>, {coworker} continuă}}",
+        "skipped": "Neconectat deocamdată"
     },
     "computerJob": {
         "state": {

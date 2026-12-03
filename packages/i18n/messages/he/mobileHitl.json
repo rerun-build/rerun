@@ -27,6 +27,7 @@
         "jumpTo": "{label}, לעבור אליו",
         "spend": "הוצאה לאישור",
         "computer": "לאשר פקודה ב-#{computer}",
+        "computerLink": "לקשר את המחשב שלך",
         "feature": "בקשה לשליחה לצוות Rerun"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "סירבת לשתף את המפתחות",
             "mcp": "דילגת על ההתחברות",
             "takeover": "השארת את הדפדפן לעמית שלך",
-            "feature": "הבקשה לא נשלחה"
+            "feature": "הבקשה לא נשלחה",
+            "computerLink": "לא מקושר בינתיים"
         },
         "answer": "תשובה",
         "answers": "תשובות",
@@ -133,7 +135,8 @@
         "spend": "נתונים בתשלום",
         "approvedOnce": "אושר פעם אחת",
         "alwaysAllowed": "מותר תמיד",
-        "featureSent": "נשלח לצוות Rerun: {title}"
+        "featureSent": "נשלח לצוות Rerun: {title}",
+        "computerLinked": "#{handle} מקושר"
     },
     "spend": {
         "estimatedTotal": "סך הכול משוער",

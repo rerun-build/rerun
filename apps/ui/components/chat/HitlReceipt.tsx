@@ -9,6 +9,7 @@ import { getServiceAlternativesAction } from '@/app/api/_actions/services.action
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import { MessageAttachments } from '@/components/chat/MessageAttachments'
 import { Button } from '@/components/ui/button'
+import { ComputerLinkReceipt } from '@/components/chat/computer/ComputerLinkCard'
 import { FeatureRequestSentRow, FeatureRequestSkippedRow } from '@/components/chat/feature-request/FeatureRequestReceipt'
 import { SpendReceipt } from '@/components/chat/spend/SpendReceipt'
 import { Icon } from '@/components/ui/icon'
@@ -64,9 +65,12 @@ export function HitlReceipt({ reply, call, spentMicros = 0, spendRunning = false
         case 'computer':
             if (screenSession) return <ScreenSessionReceipt reply={reply} session={screenSession} coworker={coworkerName ?? ''} onStop={onStopScreen} />
             return <ComputerAccessReceipt reply={reply} request={call ? pendingComputerAccess(input) : null} />
+        case 'computerLink':
+            return <ComputerLinkReceipt outcome={{ step: 'linked', handle: reply.handle }} coworkerName={coworkerName} className="ms-auto" />
         case 'feature':
             return <FeatureRequestSentRow request={reply.request} />
         case 'cancelled':
+            if (reply.of === 'computerLink') return <ComputerLinkReceipt outcome={{ step: 'skipped' }} className="ms-auto" />
             return reply.of === 'feature' ? <FeatureRequestSkippedRow call={call} onSendMessage={onSendMessage} /> : <DismissedLine of={reply.of} />
     }
 }
@@ -343,7 +347,7 @@ function TakeoverReceipt({ url }: { url: string | null }) {
     )
 }
 
-function DismissedLine({ of }: { of: Extract<HitlReply, { kind: 'cancelled' }>['of'] }) {
+function DismissedLine({ of }: { of: Exclude<Extract<HitlReply, { kind: 'cancelled' }>['of'], 'computerLink'> }) {
     const t = useTranslations('chat.receipt.dismissed')
     return (
         <p className="ms-auto flex items-center gap-1.5 text-xs text-muted-foreground">

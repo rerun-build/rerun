@@ -188,6 +188,7 @@
         "takeover": "轮到您操作屏幕",
         "spend": "有支出待审批",
         "computer": "审批在 #{computer} 上运行的命令",
+        "computerLink": "关联您的电脑",
         "feature": "有请求待发送给 {brand} 团队"
     },
     "pendingHitl": {
@@ -648,6 +649,20 @@
         "titleWindow": "{coworker, select, none {在 <computer></computer> 上使用 {app}} other {{coworker} 想在 <computer></computer> 上使用 {app}}}",
         "onlyThisWindow": "仅限此窗口",
         "screenNote": "它会使用您的鼠标和键盘，直到完成。移动鼠标即可收回控制。"
+    },
+    "computerLink": {
+        "title": "关联您的电脑",
+        "askedBy": "{coworker} 需要使用您的电脑",
+        "name": "名称",
+        "handle": "在聊天中：<handle></handle>",
+        "guarded": "每个新程序都会先请求您的批准。可随时暂停或取消关联。",
+        "webHint": "安装 {brand} 桌面应用，并在其中打开此聊天：一键即可关联。",
+        "link": "关联这台电脑",
+        "linking": "正在关联…",
+        "getApp": "获取桌面应用",
+        "notNow": "暂不",
+        "linked": "{coworker, select, none {已关联为 <handle></handle>} other {已关联为 <handle></handle>，{coworker} 继续工作}}",
+        "skipped": "暂未关联"
     },
     "computerJob": {
         "state": {

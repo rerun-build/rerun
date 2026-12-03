@@ -34,4 +34,20 @@ describe('HitlBlock', () => {
         expect(screen.getByLabelText('Send to the team')).toBeTruthy()
         expect(screen.queryByLabelText('Open on the web')).toBeNull()
     })
+
+    it('shows the request to link a computer as a card to answer elsewhere, with the reason', async () => {
+        await render(
+            <HitlBlock
+                pending={{ kind: 'computerLink', toolCallId: 'toolu_link', input: { reason: 'I need your computer to read the project folder.' }, output: { status: 'delivered' } }}
+                conversation={{ sessionId: 'conv-1', scope: 'agent' }}
+                agentId="julia"
+                coworkerName="Julia"
+                webUrl="https://app.test/c/1"
+                onAnswer={jest.fn()}
+                onDismiss={jest.fn()}
+            />,
+        )
+        expect(screen.getByText('Link your computer')).toBeTruthy()
+        expect(screen.getByText('I need your computer to read the project folder.')).toBeTruthy()
+    })
 })

@@ -174,6 +174,7 @@
         "remote_computers": "Consultou os computadores vinculados",
         "remote_exec": "{program, select, none {Executou um comando} other {Executou {program}}} em #{computer}",
         "request_computer_access": "Pediu para usar #{computer}",
+        "request_computer_link": "Pediu para vincular seu computador",
         "remote_job": "Verificou uma tarefa em #{computer}",
         "remote_file_list": "Listou arquivos em #{computer}",
         "remote_file_read": "Leu um arquivo em #{computer}",

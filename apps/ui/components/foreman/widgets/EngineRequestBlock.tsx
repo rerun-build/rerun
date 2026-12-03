@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { allowForemanPaidDataAction } from '@/app/api/_actions/agent.actions'
 import { ActionApprovalBlock } from '@/components/chat/ActionApprovalBlock'
 import { ComputerAccessBlock } from '@/components/chat/computer/ComputerAccessBlock'
+import { ComputerLinkBlock } from '@/components/chat/computer/ComputerLinkBlock'
 import { FeatureRequestBlock } from '@/components/chat/feature-request/FeatureRequestBlock'
 import { McpSignInBlock } from '@/components/chat/McpSignInBlock'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
@@ -55,6 +56,8 @@ export function EngineRequestBlock({ request, answerAttachments, onAnswer, onDis
             return <EngineQuestionWidget input={request.input} target={answerAttachments?.target ?? null} maxFileSize={answerAttachments?.maxFileSize} onAnswer={onAnswer} onDismiss={onDismiss} />
         case 'request_computer_access':
             return <ComputerAccessBlock input={input} output={request.output} onReply={onAnswer} />
+        case 'request_computer_link':
+            return <ComputerLinkBlock input={input} onReply={onAnswer} />
         case 'request_secret':
             return (
                 <SecretRequestBlock

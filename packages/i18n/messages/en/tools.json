@@ -182,6 +182,7 @@
         "remote_computers": "Looked at the linked computers",
         "remote_exec": "{program, select, none {Ran a command} other {Ran {program}}} on #{computer}",
         "request_computer_access": "Asked to use #{computer}",
+        "request_computer_link": "Asked to link your computer",
         "remote_job": "Checked a job on #{computer}",
         "remote_file_list": "Listed files on #{computer}",
         "remote_file_read": "Read a file on #{computer}",

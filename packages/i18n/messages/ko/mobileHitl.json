@@ -27,6 +27,7 @@
         "jumpTo": "{label}, 이동",
         "spend": "지출 승인 필요",
         "computer": "#{computer}에서 명령 승인",
+        "computerLink": "내 컴퓨터 연결",
         "feature": "Rerun 팀에 보낼 요청"
     },
     "alert": {
@@ -105,7 +106,8 @@
             "secret": "키 공유를 거절했어요",
             "mcp": "로그인을 건너뛰었어요",
             "takeover": "브라우저를 동료에게 맡겼어요",
-            "feature": "요청을 보내지 않음"
+            "feature": "요청을 보내지 않음",
+            "computerLink": "지금은 연결하지 않음"
         },
         "answer": "답변",
         "answers": "답변",
@@ -133,7 +135,8 @@
         "spend": "유료 데이터",
         "approvedOnce": "한 번 승인함",
         "alwaysAllowed": "항상 허용함",
-        "featureSent": "Rerun 팀에 보냄: {title}"
+        "featureSent": "Rerun 팀에 보냄: {title}",
+        "computerLinked": "연결됨: #{handle}"
     },
     "spend": {
         "estimatedTotal": "예상 합계",
