@@ -21,6 +21,7 @@ type FileListProps = {
     onRename: (name: string, next: string) => void
     onDelete: (name: string) => void
     onDownload: (name: string) => void
+    onDownloadFolder?: (name: string) => void
     onUpload: (entries: UploadEntry[]) => void
 }
 
@@ -83,7 +84,7 @@ function ListSkeleton() {
 
 // A folder of the shared folder as Notion lists a database: the folder name as the page title, one
 // line per entry, actions on hover, and the whole page as a drop zone.
-export function FileList({ title, entries, onOpen, onRename, onDelete, onDownload, onUpload }: FileListProps) {
+export function FileList({ title, entries, onOpen, onRename, onDelete, onDownload, onDownloadFolder, onUpload }: FileListProps) {
     const locale = useLocale()
     const t = useTranslations('files')
     const kindLabels = { folder: t('list.folder'), file: t('list.file') }
@@ -178,10 +179,15 @@ export function FileList({ title, entries, onOpen, onRename, onDelete, onDownloa
                                                 <EllipsisIcon />
                                             </Button>
                                         </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end" onClick={event => event.stopPropagation()}>
+                                        <DropdownMenuContent align="end" className="w-auto" onClick={event => event.stopPropagation()}>
                                             {entry.type !== 'dir' && (
                                                 <DropdownMenuItem onSelect={() => onDownload(entry.name)}>
                                                     <DownloadIcon /> {t('grid.download')}
+                                                </DropdownMenuItem>
+                                            )}
+                                            {entry.type === 'dir' && onDownloadFolder && (
+                                                <DropdownMenuItem onSelect={() => onDownloadFolder(entry.name)}>
+                                                    <DownloadIcon /> {t('grid.downloadZip')}
                                                 </DropdownMenuItem>
                                             )}
                                             <DropdownMenuItem onSelect={() => setRenaming(entry.name)}>

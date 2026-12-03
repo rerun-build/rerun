@@ -1,0 +1,45 @@
+import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
+import { resolveFilesBase } from '@/app/api/files/_lib/files-base'
+import * as engine from '@/lib/engine/client'
+import { withQueryWorkspace } from '@/lib/workspace/query-workspace'
+
+const RELAYED_REFUSALS = new Set([400, 404, 413])
+
+async function engineError(res: Response): Promise<string | null> {
+    const body = (await res.json().catch(() => null)) as { error?: unknown } | null
+    return typeof body?.error === 'string' ? body.error : null
+}
+
+async function zip(req: Request) {
+    try {
+        const target = await resolveFilesBase(new URL(req.url))
+        if (target instanceof Response) return target
+        const { conn, base, path } = target
+
+        // An engine without the route answers 404, which would read as a folder that is not there.
+        if (!(await engine.supportsFolderZip(conn))) {
+            return Response.json({ error: 'The machine of this workspace needs an update to download a folder.' }, { status: 409 })
+        }
+
+        const res = await engine.fetchFolderZip(conn, base, path, req.signal)
+        if (!res.ok || !res.body) {
+            const status = RELAYED_REFUSALS.has(res.status) ? res.status : 502
+            return Response.json({ error: (await engineError(res)) ?? 'Failed to zip the folder' }, { status })
+        }
+
+        return new Response(res.body, {
+            headers: {
+                'Content-Type': 'application/zip',
+                'Content-Disposition': res.headers.get('Content-Disposition') ?? 'attachment',
+                'Cache-Control': 'private, no-store',
+            },
+        })
+    } catch (err) {
+        if (err instanceof UnauthenticatedError) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+        if (err instanceof AuthorizationError) return Response.json({ error: 'Not found' }, { status: 404 })
+        console.error('[files/zip] failed', new URL(req.url).search, err)
+        return Response.json({ error: err instanceof Error ? err.message : 'Failed to zip the folder' }, { status: 500 })
+    }
+}
+
+export const GET = withQueryWorkspace(zip)

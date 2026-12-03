@@ -42,6 +42,8 @@ const MAX_SITE_DEPTH = 8
 const MAX_SITE_BYTES = 50 * 1024 * 1024
 const SITE_UPLOAD_CONCURRENCY = 8
 const SITE_ENTRY = 'index.html'
+// Past the limits, the person who wanted the file still gets it: the Files tab streams it whole.
+const DOWNLOAD_INSTEAD = 'To get it anyway, download it from the Files tab: right-click > Download, or Download as ZIP for a folder. Downloads have none of these limits.'
 const THUMBNAIL_URL_TTL_SECONDS = 60 * 60
 
 type ServiceClient = ReturnType<typeof createServiceRoleClient>
@@ -157,11 +159,11 @@ async function listSiteFiles(conn: EngineConnection, base: string, root: string)
                 await walk(entryRel, depth + 1)
                 continue
             }
-            if (entry.size > MAX_PUBLISH_BYTES) throw new Error(`File too large to publish: ${entryRel} (max ${MAX_PUBLISH_BYTES / 1024 / 1024} MB per file).`)
+            if (entry.size > MAX_PUBLISH_BYTES) throw new Error(`File too large to publish: ${entryRel} (max ${MAX_PUBLISH_BYTES / 1024 / 1024} MB per file). ${DOWNLOAD_INSTEAD}`)
             totalBytes += entry.size
             files.push(entryRel)
-            if (files.length > MAX_SITE_FILES) throw new Error(`Folder has too many files to publish (max ${MAX_SITE_FILES}).`)
-            if (totalBytes > MAX_SITE_BYTES) throw new Error(`Folder too large to publish (max ${MAX_SITE_BYTES / 1024 / 1024} MB in total).`)
+            if (files.length > MAX_SITE_FILES) throw new Error(`Folder has too many files to publish (max ${MAX_SITE_FILES}). ${DOWNLOAD_INSTEAD}`)
+            if (totalBytes > MAX_SITE_BYTES) throw new Error(`Folder too large to publish (max ${MAX_SITE_BYTES / 1024 / 1024} MB in total). ${DOWNLOAD_INSTEAD}`)
         }
     }
     await walk('', 0)
@@ -194,7 +196,7 @@ async function uploadFile(supabase: ServiceClient, conn: EngineConnection, base:
     const bytes = new Uint8Array(await res.arrayBuffer())
     if (bytes.byteLength === 0) throw new Error(`File is empty: ${path}`)
     if (bytes.byteLength > MAX_PUBLISH_BYTES) {
-        throw new Error(`File too large to publish (${(bytes.byteLength / 1024 / 1024).toFixed(1)} MB; max ${MAX_PUBLISH_BYTES / 1024 / 1024} MB).`)
+        throw new Error(`File too large to publish (${(bytes.byteLength / 1024 / 1024).toFixed(1)} MB; max ${MAX_PUBLISH_BYTES / 1024 / 1024} MB). ${DOWNLOAD_INSTEAD}`)
     }
     await uploadObject(supabase, storageKey, bytes, contentType)
     const title = decodedTitle(bytes, contentType, fileNameOf(path))

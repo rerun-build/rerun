@@ -1,5 +1,4 @@
-import { resolveRunTarget } from '@/app/api/_services/chat.service'
-import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
+import { resolveFilesBase } from '@/app/api/files/_lib/files-base'
 import * as engine from '@/lib/engine/client'
 import { rawFileHeaders } from '@/lib/files/content-type'
 import { withQueryWorkspace } from '@/lib/workspace/query-workspace'
@@ -15,28 +14,9 @@ function pickHeaders(res: Response, names: readonly string[]): Record<string, st
 
 async function read(req: Request) {
     try {
-        const url = new URL(req.url)
-        const path = url.searchParams.get('path')
-        const agentId = url.searchParams.get('agentId')
-        // `shared` is the whole workspace, so it carries no id: the session names the engine.
-        const shared = url.searchParams.get('scope') === 'shared'
-
-        if (!path) {
-            return Response.json({ error: 'Missing path' }, { status: 400 })
-        }
-
-        let conn
-        let base
-        if (agentId) {
-            const target = await resolveRunTarget(agentId)
-            conn = target.conn
-            base = `/agents/${target.engineAgentId}/files`
-        } else if (shared) {
-            conn = await requireWorkspaceConnection()
-            base = '/shared/files'
-        } else {
-            return Response.json({ error: 'Missing agentId or scope=shared' }, { status: 400 })
-        }
+        const target = await resolveFilesBase(new URL(req.url))
+        if (target instanceof Response) return target
+        const { conn, base, path } = target
 
         const res = await engine.fetchRawFile(conn, base, path, req.headers.get('range'))
         if (res.status === 416) {

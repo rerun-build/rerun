@@ -83,6 +83,7 @@
         "openFolder": "Open folder",
         "open": "Open",
         "download": "Download",
+        "downloadZip": "Download as ZIP",
         "rename": "Rename",
         "delete": "Delete",
         "published": "Published"

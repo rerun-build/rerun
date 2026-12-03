@@ -25,6 +25,7 @@ type FileGridProps = {
     onDelete: (name: string) => void
     onRename: (oldName: string, newName: string) => void
     onDownload: (name: string) => void
+    onDownloadFolder?: (name: string) => void
     // Publishing (agent files only): map of file or folder name (in the current dir) to its public
     // URL when published, plus publish/unpublish handlers. A published folder is served as a site.
     // Omitted for space/shared files.
@@ -47,6 +48,7 @@ export function FileGrid({
     onDelete,
     onRename,
     onDownload,
+    onDownloadFolder,
     publishedByName,
     onPublish,
     onUnpublish,
@@ -121,6 +123,12 @@ export function FileGrid({
                             <ContextMenuItem onSelect={() => onDownload(menuEntry.name)}>
                                 <DownloadIcon className="size-4" />
                                 {t('grid.download')}
+                            </ContextMenuItem>
+                        )}
+                        {menuEntry.type === 'dir' && onDownloadFolder && (
+                            <ContextMenuItem onSelect={() => onDownloadFolder(menuEntry.name)}>
+                                <DownloadIcon className="size-4" />
+                                {t('grid.downloadZip')}
                             </ContextMenuItem>
                         )}
                         <ContextMenuItem onSelect={() => setRenaming(menuEntry.name)}>

@@ -66,6 +66,7 @@
         "openFolder": "開啟資料夾",
         "open": "開啟",
         "download": "下載",
+        "downloadZip": "下載為 ZIP",
         "rename": "重新命名",
         "delete": "刪除",
         "published": "已發布"

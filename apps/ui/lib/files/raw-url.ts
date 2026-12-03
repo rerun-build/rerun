@@ -12,6 +12,26 @@ export function sharedFileRawUrl(path: string): string {
     return withTabWorkspace(`/api/files/raw?scope=shared&path=${encodeURIComponent(path)}`)
 }
 
+/** A folder of a coworker, zipped on the fly by the engine (app/api/files/zip). */
+export function agentFolderZipUrl(agentId: string, path: string): string {
+    return withTabWorkspace(`/api/files/zip?agentId=${encodeURIComponent(agentId)}&path=${encodeURIComponent(path)}`)
+}
+
+export function sharedFolderZipUrl(path: string): string {
+    return withTabWorkspace(`/api/files/zip?scope=shared&path=${encodeURIComponent(path)}`)
+}
+
+// Through an anchor rather than fetch: the browser writes the bytes to disk as they come, so a file
+// or a ZIP of any size never sits in the page's memory.
+export function downloadFromUrl(href: string, name: string): void {
+    const anchor = document.createElement('a')
+    anchor.href = href
+    anchor.download = name
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+}
+
 /** The foreman's own files, which live in a hub bucket rather than on a box. */
 export function foremanFileRawUrl(sessionId: string, path: string): string {
     return withTabWorkspace(`/api/foreman/files/raw?sessionId=${encodeURIComponent(sessionId)}&path=${encodeURIComponent(path)}`)

@@ -66,6 +66,7 @@
         "openFolder": "Abrir pasta",
         "open": "Abrir",
         "download": "Baixar",
+        "downloadZip": "Baixar como ZIP",
         "rename": "Renomear",
         "delete": "Excluir",
         "published": "Publicado"

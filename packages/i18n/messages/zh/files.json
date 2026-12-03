@@ -66,6 +66,7 @@
         "openFolder": "打开文件夹",
         "open": "打开",
         "download": "下载",
+        "downloadZip": "下载为 ZIP",
         "rename": "重命名",
         "delete": "删除",
         "published": "已发布"

@@ -66,6 +66,7 @@
         "openFolder": "폴더 열기",
         "open": "열기",
         "download": "다운로드",
+        "downloadZip": "ZIP으로 다운로드",
         "rename": "이름 바꾸기",
         "delete": "삭제",
         "published": "게시됨"

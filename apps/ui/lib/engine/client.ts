@@ -13,6 +13,7 @@ import {
     type DesktopStatus,
     type TakeoverResult,
     ENGINE_CAPABILITY_FILES_STREAM,
+    ENGINE_CAPABILITY_FILES_ZIP,
     ENGINE_CAPABILITY_FOREMAN_CHECKINS,
     ENGINE_CAPABILITY_FOREMAN_AGENT,
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
@@ -817,6 +818,10 @@ export async function supportsStreamedUploads(conn: EngineConnection): Promise<b
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_FILES_STREAM)
 }
 
+export async function supportsFolderZip(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_FILES_ZIP)
+}
+
 export async function supportsMessageEdit(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MESSAGE_EDIT)
 }
@@ -971,6 +976,13 @@ export async function fetchRawFile(conn: EngineConnection, base: string, path: s
     if (conn.apiKey) headers['Authorization'] = `Bearer ${conn.apiKey}`
     if (range) headers['Range'] = range
     return fetchEngine(`${conn.baseUrl}${base}/raw?path=${encodeURIComponent(path)}`, { method: 'GET', headers })
+}
+
+// A folder as one ZIP, streamed like a raw file: the archive is built while it is sent. The browser's
+// signal goes along, so a cancelled download stops the engine reading the disk.
+export async function fetchFolderZip(conn: EngineConnection, base: string, path: string, signal?: AbortSignal): Promise<Response> {
+    const headers: Record<string, string> = conn.apiKey ? { Authorization: `Bearer ${conn.apiKey}` } : {}
+    return fetchEngine(`${conn.baseUrl}${base}/zip?path=${encodeURIComponent(path)}`, { method: 'GET', headers, signal })
 }
 
 // --- Skills ---

@@ -12,7 +12,7 @@ import { joinPath, parentPath, type SharedFilesTree } from '@/components/brain/u
 import { FileDetail } from '@/components/files/FileDetail'
 import { FileList } from '@/components/files/FileList'
 import { useSiblingFiles } from '@/components/files/useSiblingFiles'
-import { sharedFileRawUrl } from '@/lib/files/raw-url'
+import { downloadFromUrl, sharedFileRawUrl, sharedFolderZipUrl } from '@/lib/files/raw-url'
 import type { UploadEntry } from '@/lib/files/upload'
 import { FileIcon, FolderIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -28,12 +28,11 @@ function folderCrumbs(path: string, rootLabel: string, onSelect: (selection: Bra
 }
 
 function download(path: string) {
-    const anchor = document.createElement('a')
-    anchor.href = sharedFileRawUrl(path)
-    anchor.download = path.split('/').pop() ?? path
-    document.body.appendChild(anchor)
-    anchor.click()
-    anchor.remove()
+    downloadFromUrl(sharedFileRawUrl(path), path.split('/').pop() ?? path)
+}
+
+function downloadFolder(path: string) {
+    downloadFromUrl(sharedFolderZipUrl(path), `${path.split('/').pop() ?? path}.zip`)
 }
 
 type FilingProps = { filing: BrainFiling; tagSuggestions: string[]; onFiled: (files: BrainFileMeta[]) => void }
@@ -104,6 +103,7 @@ export function BrainFolderView({ path, files, onSelect, onUpload, ...filingProp
                 onRename={(name, next) => void rename(name, next)}
                 onDelete={name => void remove(name)}
                 onDownload={name => download(joinPath(path, name))}
+                onDownloadFolder={name => downloadFolder(joinPath(path, name))}
                 onUpload={entries => onUpload(entries, path)}
             />
         </div>

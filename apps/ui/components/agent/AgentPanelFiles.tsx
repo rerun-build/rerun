@@ -4,7 +4,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { deleteFileAction, readFileAction, readFileHeadAction, renameFileAction, writeFileAction } from '@/app/api/_actions/file.actions'
 import { listPublishedAction, publishFileAction, unpublishFileAction } from '@/app/api/_actions/publish.actions'
-import { agentFileRawUrl } from '@/lib/files/raw-url'
+import { agentFileRawUrl, agentFolderZipUrl, downloadFromUrl } from '@/lib/files/raw-url'
 import { entriesFromDataTransfer } from '@/lib/files/upload'
 import type { PublishedFile } from '@/lib/services/types'
 import { ChevronRightIcon, EyeIcon, EyeOffIcon, HomeIcon, RefreshCwIcon } from '@/lib/icons'
@@ -117,13 +117,12 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
     const siblings = useSiblingFiles({ entries, openName: openFile?.name, onOpen: handleSelectFile })
 
     const handleDownload = useCallback((name: string) => {
-        const a = document.createElement('a')
-        a.href = rawUrlFor(currentPath ? `${currentPath}/${name}` : name)
-        a.download = name
-        document.body.appendChild(a)
-        a.click()
-        a.remove()
+        downloadFromUrl(rawUrlFor(currentPath ? `${currentPath}/${name}` : name), name)
     }, [currentPath, rawUrlFor])
+
+    const handleDownloadFolder = useCallback((name: string) => {
+        downloadFromUrl(agentFolderZipUrl(agentId, currentPath ? `${currentPath}/${name}` : name), `${name}.zip`)
+    }, [agentId, currentPath])
 
     const handleDelete = useCallback(async (name: string) => {
         const filePath = currentPath ? `${currentPath}/${name}` : name
@@ -255,6 +254,7 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
                                             onDelete={handleDelete}
                                             onRename={handleRename}
                                             onDownload={handleDownload}
+                                            onDownloadFolder={handleDownloadFolder}
                                             contentRevision={contentRevision}
                                             publishedByName={publishedByName}
                                             onPublish={handlePublish}
