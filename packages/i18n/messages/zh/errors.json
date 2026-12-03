@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "此工作区由您的组织管理。",
     "workspaceDeletionOnly": "这是您唯一的工作区。请改为删除您的账号。",
     "workspaceDeletionRenews": "它的订阅仍会续订。请先取消。",
-    "workspaceDeletionBusy": "仍有同事在运行。请在其停止后重试。"
+    "workspaceDeletionBusy": "仍有同事在运行。请在其停止后重试。",
+    "featureUnavailable": "此工作区不提供该功能。"
 }

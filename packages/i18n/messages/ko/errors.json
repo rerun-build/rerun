@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "조직에서 관리하는 워크스페이스예요.",
     "workspaceDeletionOnly": "유일한 워크스페이스예요. 대신 계정을 삭제하세요.",
     "workspaceDeletionRenews": "구독이 아직 갱신돼요. 먼저 해지하세요.",
-    "workspaceDeletionBusy": "동료가 아직 실행 중이에요. 멈춘 뒤 다시 시도하세요."
+    "workspaceDeletionBusy": "동료가 아직 실행 중이에요. 멈춘 뒤 다시 시도하세요.",
+    "featureUnavailable": "이 워크스페이스에서는 사용할 수 없어요."
 }

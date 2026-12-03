@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { HubMethod } from './hub-endpoint.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
+import { workspaceSettingsSchema } from './workspace-features.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
 // from an AI agent, on its clients' workspaces. Every operation is declared once here, and the hub
@@ -600,6 +601,39 @@ export const organizationApi = {
         description: 'Where the credit of one workspace went this month: by day, by model or paid data source, and by coworker.',
         params: workspacePath,
         response: workspaceUsageSchema,
+    }),
+
+    getAccessDefaults: operation({
+        method: 'GET',
+        path: '/access',
+        access: 'read',
+        description: 'Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). A workspace with no settings of its own follows these.',
+        response: z.object({ settings: workspaceSettingsSchema }),
+    }),
+    updateAccessDefaults: operation({
+        method: 'PUT',
+        path: '/access',
+        access: 'write',
+        description: 'Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.',
+        body: z.object({ settings: workspaceSettingsSchema }),
+        response: z.object({ settings: workspaceSettingsSchema }),
+    }),
+    getWorkspaceAccess: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/access',
+        access: 'read',
+        description: 'Read what the client of one workspace may do: `followsDefaults` is true while it has no settings of its own.',
+        params: workspacePath,
+        response: z.object({ followsDefaults: z.boolean(), settings: workspaceSettingsSchema }),
+    }),
+    updateWorkspaceAccess: operation({
+        method: 'PUT',
+        path: '/workspaces/{workspaceId}/access',
+        access: 'write',
+        description: 'Give one workspace settings of its own, or `settings: null` to put it back on your defaults.',
+        params: workspacePath,
+        body: z.object({ settings: workspaceSettingsSchema.nullable() }),
+        response: z.object({ followsDefaults: z.boolean(), settings: workspaceSettingsSchema }),
     }),
 
     listWebhooks: operation({

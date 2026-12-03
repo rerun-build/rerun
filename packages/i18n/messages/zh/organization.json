@@ -2,6 +2,7 @@
     "nav": {
         "label": "组织",
         "workspaces": "工作区",
+        "access": "访问权限",
         "credit": "积分",
         "team": "团队",
         "brand": "品牌",
@@ -700,6 +701,104 @@
             "title": "您的订阅已结束",
             "description": "您的客户工作区已归档，并将于 {date} 删除。",
             "action": "重新订阅"
+        }
+    },
+    "access": {
+        "title": "访问权限",
+        "hint": "您的客户可以在其工作区中做什么。除非您单独更改，每个工作区都沿用这些默认设置。",
+        "unsaved": "有未保存的更改",
+        "discard": "放弃",
+        "presets": {
+            "label": "起始方案",
+            "full": "完全访问",
+            "standard": "标准",
+            "useOnly": "仅使用"
+        },
+        "coworkerConfig": {
+            "title": "同事",
+            "label": "同事配置",
+            "description": "指令、技能、记忆和工具",
+            "edit": "编辑",
+            "view": "查看",
+            "hidden": "隐藏"
+        },
+        "groups": {
+            "workspace": "工作区",
+            "coworkers": "组建团队",
+            "sharing": "分享与开发者"
+        },
+        "features": {
+            "billing": {
+                "label": "账单",
+                "description": "账单链接和积分余量"
+            },
+            "aiProviders": {
+                "label": "AI 提供商",
+                "description": "自己的模型和订阅"
+            },
+            "modelPicker": {
+                "label": "模型选择",
+                "description": "为同事或对话选择模型"
+            },
+            "inviteMembers": {
+                "label": "邀请成员",
+                "description": "向工作区添加成员"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "公司知识和共享文件"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "同事共享的密钥和应用"
+            },
+            "usage": {
+                "label": "用量",
+                "description": "支出和活动"
+            },
+            "createCoworkers": {
+                "label": "创建同事",
+                "description": "添加、安装和删除同事及 Boxes"
+            },
+            "computer": {
+                "label": "电脑",
+                "description": "同事的屏幕、文件和终端"
+            },
+            "connectApps": {
+                "label": "应用",
+                "description": "连接应用、服务和 MCP 服务器"
+            },
+            "routines": {
+                "label": "例行任务",
+                "description": "定时任务和触发器"
+            },
+            "shareLinks": {
+                "label": "分享链接",
+                "description": "通过链接分享同事"
+            },
+            "publish": {
+                "label": "已发布页面",
+                "description": "将文件发布为网页"
+            },
+            "apiKeys": {
+                "label": "API 密钥",
+                "description": "API 密钥和 MCP 访问"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "description": "向其他工具发送事件"
+            }
+        },
+        "lockedByConfig": "同事配置隐藏时不可用",
+        "detail": {
+            "useDefaults": "使用您的默认设置",
+            "useDefaultsHint": "在<link>访问权限</link>页面设置"
+        },
+        "leave": {
+            "title": "不保存就离开？",
+            "description": "您对访问权限的更改将丢失。",
+            "confirm": "离开",
+            "stay": "留下"
         }
     }
 }

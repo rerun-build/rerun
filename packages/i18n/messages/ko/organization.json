@@ -2,6 +2,7 @@
     "nav": {
         "label": "조직",
         "workspaces": "워크스페이스",
+        "access": "접근 권한",
         "credit": "크레딧",
         "team": "팀",
         "brand": "브랜드",
@@ -700,6 +701,104 @@
             "title": "구독이 종료됐어요",
             "description": "고객 워크스페이스는 보관되며 {date}에 삭제돼요.",
             "action": "다시 구독"
+        }
+    },
+    "access": {
+        "title": "접근 권한",
+        "hint": "고객이 워크스페이스에서 할 수 있는 일이에요. 각 워크스페이스는 따로 변경하지 않으면 이 기본값을 따라요.",
+        "unsaved": "저장하지 않은 변경 사항",
+        "discard": "버리기",
+        "presets": {
+            "label": "시작 프리셋",
+            "full": "전체 접근",
+            "standard": "표준",
+            "useOnly": "사용만"
+        },
+        "coworkerConfig": {
+            "title": "동료",
+            "label": "동료 설정",
+            "description": "지침, 스킬, 메모리, 도구",
+            "edit": "편집",
+            "view": "보기",
+            "hidden": "숨김"
+        },
+        "groups": {
+            "workspace": "워크스페이스",
+            "coworkers": "팀 구성",
+            "sharing": "공유 및 개발자"
+        },
+        "features": {
+            "billing": {
+                "label": "결제",
+                "description": "결제 링크와 크레딧 게이지"
+            },
+            "aiProviders": {
+                "label": "AI 제공자",
+                "description": "자체 모델과 구독"
+            },
+            "modelPicker": {
+                "label": "모델 선택",
+                "description": "동료나 채팅의 모델 선택"
+            },
+            "inviteMembers": {
+                "label": "사람 초대",
+                "description": "워크스페이스에 멤버 추가"
+            },
+            "brain": {
+                "label": "브레인",
+                "description": "회사 지식과 공유 파일"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "동료가 함께 쓰는 키와 앱"
+            },
+            "usage": {
+                "label": "사용량",
+                "description": "지출과 활동"
+            },
+            "createCoworkers": {
+                "label": "동료 만들기",
+                "description": "동료와 Boxes 추가, 설치, 삭제"
+            },
+            "computer": {
+                "label": "컴퓨터",
+                "description": "동료의 화면, 파일, 터미널"
+            },
+            "connectApps": {
+                "label": "앱",
+                "description": "앱, 서비스, MCP 서버 연결"
+            },
+            "routines": {
+                "label": "루틴",
+                "description": "예약 작업과 트리거"
+            },
+            "shareLinks": {
+                "label": "공유 링크",
+                "description": "링크로 동료 공유"
+            },
+            "publish": {
+                "label": "게시된 페이지",
+                "description": "파일을 웹 페이지로 게시"
+            },
+            "apiKeys": {
+                "label": "API 키",
+                "description": "API 키와 MCP 접근"
+            },
+            "webhooks": {
+                "label": "웹훅",
+                "description": "다른 도구로 이벤트 전송"
+            }
+        },
+        "lockedByConfig": "동료 설정이 숨겨진 동안 꺼짐",
+        "detail": {
+            "useDefaults": "기본값 사용",
+            "useDefaultsHint": "<link>접근 권한</link> 페이지에서 설정해요"
+        },
+        "leave": {
+            "title": "저장하지 않고 나갈까요?",
+            "description": "접근 권한 변경 사항이 사라져요.",
+            "confirm": "나가기",
+            "stay": "머무르기"
         }
     }
 }

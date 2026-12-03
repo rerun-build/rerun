@@ -63,6 +63,381 @@
     },
     "openapi": "3.1.0",
     "paths": {
+        "/access": {
+            "get": {
+                "description": "Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). A workspace with no settings of its own follows these.",
+                "operationId": "getAccessDefaults",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "settings": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "features": {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "aiProviders": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "billing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "computer": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "connectApps": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "coworkerConfig": {
+                                                            "enum": [
+                                                                "edit",
+                                                                "view",
+                                                                "hidden"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "createCoworkers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "inviteMembers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "modelPicker": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "publish": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routines": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "shareLinks": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "usage": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "vault": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "webhooks": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "billing",
+                                                        "aiProviders",
+                                                        "modelPicker",
+                                                        "inviteMembers",
+                                                        "brain",
+                                                        "vault",
+                                                        "usage",
+                                                        "createCoworkers",
+                                                        "computer",
+                                                        "connectApps",
+                                                        "routines",
+                                                        "shareLinks",
+                                                        "publish",
+                                                        "apiKeys",
+                                                        "webhooks",
+                                                        "coworkerConfig"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "features"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`).",
+                "tags": [
+                    "access"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_access_defaults`.",
+                    "metadata": {
+                        "sidebarTitle": "Get access defaults",
+                        "title": "Get access defaults"
+                    }
+                }
+            },
+            "put": {
+                "description": "Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.",
+                "operationId": "updateAccessDefaults",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "settings": {
+                                        "properties": {
+                                            "features": {
+                                                "properties": {
+                                                    "aiProviders": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "apiKeys": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "billing": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "brain": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "computer": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "connectApps": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "coworkerConfig": {
+                                                        "enum": [
+                                                            "edit",
+                                                            "view",
+                                                            "hidden"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "createCoworkers": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "inviteMembers": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "modelPicker": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "publish": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "routines": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "shareLinks": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "usage": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "vault": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "webhooks": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "billing",
+                                                    "aiProviders",
+                                                    "modelPicker",
+                                                    "inviteMembers",
+                                                    "brain",
+                                                    "vault",
+                                                    "usage",
+                                                    "createCoworkers",
+                                                    "computer",
+                                                    "connectApps",
+                                                    "routines",
+                                                    "shareLinks",
+                                                    "publish",
+                                                    "apiKeys",
+                                                    "webhooks",
+                                                    "coworkerConfig"
+                                                ],
+                                                "type": "object"
+                                            }
+                                        },
+                                        "required": [
+                                            "features"
+                                        ],
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "settings"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "settings": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "features": {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "aiProviders": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "billing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "computer": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "connectApps": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "coworkerConfig": {
+                                                            "enum": [
+                                                                "edit",
+                                                                "view",
+                                                                "hidden"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "createCoworkers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "inviteMembers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "modelPicker": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "publish": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routines": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "shareLinks": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "usage": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "vault": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "webhooks": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "billing",
+                                                        "aiProviders",
+                                                        "modelPicker",
+                                                        "inviteMembers",
+                                                        "brain",
+                                                        "vault",
+                                                        "usage",
+                                                        "createCoworkers",
+                                                        "computer",
+                                                        "connectApps",
+                                                        "routines",
+                                                        "shareLinks",
+                                                        "publish",
+                                                        "apiKeys",
+                                                        "webhooks",
+                                                        "coworkerConfig"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "features"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Replace the default access of your clients: every workspace that follows the defaults takes the change at once.",
+                "tags": [
+                    "access"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `update_access_defaults`.",
+                    "metadata": {
+                        "sidebarTitle": "Update access defaults",
+                        "title": "Update access defaults"
+                    }
+                }
+            }
+        },
         "/credit": {
             "get": {
                 "description": "The credit left in the reserve of the organization and its movements, newest first: purchases, adjustments, credit given to a workspace and taken back.",
@@ -2429,6 +2804,418 @@
                     "metadata": {
                         "sidebarTitle": "Update workspace",
                         "title": "Update workspace"
+                    }
+                }
+            }
+        },
+        "/workspaces/{workspaceId}/access": {
+            "get": {
+                "description": "Read what the client of one workspace may do: `followsDefaults` is true while it has no settings of its own.",
+                "operationId": "getWorkspaceAccess",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "followsDefaults": {
+                                            "type": "boolean"
+                                        },
+                                        "settings": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "features": {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "aiProviders": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "billing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "computer": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "connectApps": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "coworkerConfig": {
+                                                            "enum": [
+                                                                "edit",
+                                                                "view",
+                                                                "hidden"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "createCoworkers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "inviteMembers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "modelPicker": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "publish": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routines": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "shareLinks": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "usage": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "vault": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "webhooks": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "billing",
+                                                        "aiProviders",
+                                                        "modelPicker",
+                                                        "inviteMembers",
+                                                        "brain",
+                                                        "vault",
+                                                        "usage",
+                                                        "createCoworkers",
+                                                        "computer",
+                                                        "connectApps",
+                                                        "routines",
+                                                        "shareLinks",
+                                                        "publish",
+                                                        "apiKeys",
+                                                        "webhooks",
+                                                        "coworkerConfig"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "features"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "followsDefaults",
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read what the client of one workspace may do: `followsDefaults` is true while it has no settings of its own.",
+                "tags": [
+                    "access"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_workspace_access`.",
+                    "metadata": {
+                        "sidebarTitle": "Get workspace access",
+                        "title": "Get workspace access"
+                    }
+                }
+            },
+            "put": {
+                "description": "Give one workspace settings of its own, or `settings: null` to put it back on your defaults.",
+                "operationId": "updateWorkspaceAccess",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "settings": {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "features": {
+                                                        "properties": {
+                                                            "aiProviders": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "apiKeys": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "billing": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "brain": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "computer": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "connectApps": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "coworkerConfig": {
+                                                                "enum": [
+                                                                    "edit",
+                                                                    "view",
+                                                                    "hidden"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "createCoworkers": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "inviteMembers": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "modelPicker": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "publish": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "routines": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "shareLinks": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "usage": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "vault": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "webhooks": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "billing",
+                                                            "aiProviders",
+                                                            "modelPicker",
+                                                            "inviteMembers",
+                                                            "brain",
+                                                            "vault",
+                                                            "usage",
+                                                            "createCoworkers",
+                                                            "computer",
+                                                            "connectApps",
+                                                            "routines",
+                                                            "shareLinks",
+                                                            "publish",
+                                                            "apiKeys",
+                                                            "webhooks",
+                                                            "coworkerConfig"
+                                                        ],
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "features"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "settings"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "followsDefaults": {
+                                            "type": "boolean"
+                                        },
+                                        "settings": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "features": {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "aiProviders": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "billing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "computer": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "connectApps": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "coworkerConfig": {
+                                                            "enum": [
+                                                                "edit",
+                                                                "view",
+                                                                "hidden"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "createCoworkers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "inviteMembers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "modelPicker": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "publish": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routines": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "shareLinks": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "usage": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "vault": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "webhooks": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "billing",
+                                                        "aiProviders",
+                                                        "modelPicker",
+                                                        "inviteMembers",
+                                                        "brain",
+                                                        "vault",
+                                                        "usage",
+                                                        "createCoworkers",
+                                                        "computer",
+                                                        "connectApps",
+                                                        "routines",
+                                                        "shareLinks",
+                                                        "publish",
+                                                        "apiKeys",
+                                                        "webhooks",
+                                                        "coworkerConfig"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "features"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "followsDefaults",
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Give one workspace settings of its own, or `settings: null` to put it back on your defaults.",
+                "tags": [
+                    "access"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `update_workspace_access`.",
+                    "metadata": {
+                        "sidebarTitle": "Update workspace access",
+                        "title": "Update workspace access"
                     }
                 }
             }
@@ -4917,6 +5704,11 @@
             "name": "workspaces",
             "description": "One workspace per client: create, read, rename, archive, restore and delete them.",
             "x-group": "Workspaces"
+        },
+        {
+            "name": "access",
+            "description": "What the clients of your workspaces may do: the defaults of the organization and the settings of each workspace.",
+            "x-group": "Access"
         },
         {
             "name": "members",

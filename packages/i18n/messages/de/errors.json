@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "Deine Organisation verwaltet diesen Workspace.",
     "workspaceDeletionOnly": "Das ist dein einziger Workspace. Lösche stattdessen dein Konto.",
     "workspaceDeletionRenews": "Sein Abo verlängert sich noch. Kündige es zuerst.",
-    "workspaceDeletionBusy": "Ein Coworker läuft noch. Versuch es erneut, sobald er fertig ist."
+    "workspaceDeletionBusy": "Ein Coworker läuft noch. Versuch es erneut, sobald er fertig ist.",
+    "featureUnavailable": "Das ist in diesem Workspace nicht verfügbar."
 }

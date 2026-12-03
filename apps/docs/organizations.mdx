@@ -196,6 +196,20 @@ Inside, the app, its emails and its coworkers carry your name, your icon and you
 
 What belongs to Rerun's own customers does not show in a workspace you run: plans and billing, the referral program, paid templates and paid apps, Rerun's support chat and changelog, the thumbs under an answer, and requests to the Rerun team.
 
+## Access
+
+**Access** sets what your clients can do in their workspaces. A feature you turn off disappears from their app, their menus and their command palette, and the server refuses it to them, from the web, the mobile app and their API keys. You and your team keep everything when you open one of their workspaces.
+
+Three shortcuts at the top fill the switches at once: **Full access**, **Standard** (no billing, AI providers, API keys or webhooks) and **Use only** (your clients talk to their coworkers and nothing else). Then turn each feature on or off:
+
+- **Workspace**: Billing, AI providers, Model choice, Invite people, Brain, Vault, Usage.
+- **Building**: Create coworkers, Computer (the screen, files and terminal of a coworker), Apps, Routines.
+- **Sharing and developers**: Share links, Published pages, API keys, Webhooks.
+
+**Coworker setup** decides how much of a coworker your clients reach, its instructions, skills, memory and tools: **Edit**, **View**, or **Hidden**. Hidden also turns off Computer, Share links and API keys, which would read them anyway, and asks each coworker never to reveal how it is set up. That last part is an instruction the coworker follows, not a lock: a determined user may still get some of it out of a conversation.
+
+What you set on **Access** is the default of every workspace. To give one workspace settings of its own, open it and turn off **Use your defaults** in its **Access** section; turn it back on to follow your defaults again. Members keep their roles inside what you leave open: a member still needs an admin's rights for what only admins do.
+
 ## Billing
 
 **Billing**, for owners, shows what your organization pays and when it renews.
@@ -233,7 +247,7 @@ An organization billed by the Rerun team reads **Billed by our team** and is nev
 
 ## API
 
-Most of what your team does in the console, your own code can do too: create the workspace of a new client with its people, its Boxes and its coworkers in one call, give it credit, follow what it spends, and hear what happens in it through webhooks. The API answers in REST and as an MCP server for AI agents. See [Organization API](/api/organization/overview) and [Provision a client in one call](/api/organization/provision).
+Most of what your team does in the console, your own code can do too: create the workspace of a new client with its people, its Boxes and its coworkers in one call, give it credit, set what its people may do, follow what it spends, and hear what happens in it through webhooks. The API answers in REST and as an MCP server for AI agents. See [Organization API](/api/organization/overview) and [Provision a client in one call](/api/organization/provision).
 
 **API** shows the addresses of the REST API and of the MCP server, a ready-to-run first request, and the keys of your organization. An owner clicks **Create key**, gives it a **Name**, picks its **Access**, **Read only** or **Read and write**, and when it **Expires**: **Never**, in 30, 90 or 365 days. A key starts with `rko_` and is shown once. It acts with the rights of the owner who created it, and stops working when they leave your team. Up to 20 keys at a time, revoked and expired ones aside.
 

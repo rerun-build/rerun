@@ -21,7 +21,7 @@ import { Face } from './parts'
 import { SquareLogo } from './SquareLogo'
 import type { ConsoleSection, ConsoleWorkspace, OrganizationIdentity } from './types'
 
-const SECTIONS: ConsoleSection[] = ['workspaces', 'credit', 'brand', 'domains', 'team', 'api', 'billing']
+const SECTIONS: ConsoleSection[] = ['workspaces', 'access', 'credit', 'brand', 'domains', 'team', 'api', 'billing']
 
 type OrganizationShellProps = {
     organization: OrganizationIdentity

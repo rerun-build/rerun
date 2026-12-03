@@ -2,6 +2,7 @@
     "nav": {
         "label": "Organisation",
         "workspaces": "Workspaces",
+        "access": "Zugriff",
         "credit": "Guthaben",
         "team": "Team",
         "brand": "Marke",
@@ -700,6 +701,104 @@
             "title": "Dein Abo ist beendet",
             "description": "Deine Kunden-Workspaces sind archiviert und werden am {date} gelöscht.",
             "action": "Erneut abonnieren"
+        }
+    },
+    "access": {
+        "title": "Zugriff",
+        "hint": "Was deine Kunden in ihren Workspaces tun können. Jeder Workspace folgt diesen Standards, außer du änderst seine eigenen.",
+        "unsaved": "Nicht gespeicherte Änderungen",
+        "discard": "Verwerfen",
+        "presets": {
+            "label": "Ausgehend von",
+            "full": "Voller Zugriff",
+            "standard": "Standard",
+            "useOnly": "Nur nutzen"
+        },
+        "coworkerConfig": {
+            "title": "Coworker",
+            "label": "Coworker-Einrichtung",
+            "description": "Anweisungen, Skills, Gedächtnis und Tools",
+            "edit": "Bearbeiten",
+            "view": "Ansehen",
+            "hidden": "Ausgeblendet"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "coworkers": "Aufbau",
+            "sharing": "Teilen und Entwickler"
+        },
+        "features": {
+            "billing": {
+                "label": "Abrechnung",
+                "description": "Abrechnungslink und Guthabenanzeige"
+            },
+            "aiProviders": {
+                "label": "KI-Anbieter",
+                "description": "Eigene Modelle und Abos"
+            },
+            "modelPicker": {
+                "label": "Modellwahl",
+                "description": "Das Modell eines Coworkers oder Chats wählen"
+            },
+            "inviteMembers": {
+                "label": "Personen einladen",
+                "description": "Mitglieder zum Workspace hinzufügen"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Firmenwissen und geteilte Dateien"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Schlüssel und Apps, die die Coworker teilen"
+            },
+            "usage": {
+                "label": "Verbrauch",
+                "description": "Ausgaben und Aktivität"
+            },
+            "createCoworkers": {
+                "label": "Coworker erstellen",
+                "description": "Coworker und Boxes hinzufügen, installieren und löschen"
+            },
+            "computer": {
+                "label": "Computer",
+                "description": "Bildschirm, Dateien und Terminal eines Coworkers"
+            },
+            "connectApps": {
+                "label": "Apps",
+                "description": "Apps, Dienste und MCP-Server verbinden"
+            },
+            "routines": {
+                "label": "Routinen",
+                "description": "Geplante Aufgaben und Trigger"
+            },
+            "shareLinks": {
+                "label": "Freigabelinks",
+                "description": "Einen Coworker per Link teilen"
+            },
+            "publish": {
+                "label": "Veröffentlichte Seiten",
+                "description": "Dateien als Webseiten veröffentlichen"
+            },
+            "apiKeys": {
+                "label": "API-Schlüssel",
+                "description": "API-Schlüssel und MCP-Zugriff"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "Ereignisse an andere Tools senden"
+            }
+        },
+        "lockedByConfig": "Aus, solange die Coworker-Einrichtung ausgeblendet ist",
+        "detail": {
+            "useDefaults": "Deine Standards verwenden",
+            "useDefaultsHint": "Festgelegt auf der Seite <link>Zugriff</link>"
+        },
+        "leave": {
+            "title": "Ohne Speichern verlassen?",
+            "description": "Deine Änderungen am Zugriff gehen verloren.",
+            "confirm": "Verlassen",
+            "stay": "Bleiben"
         }
     }
 }

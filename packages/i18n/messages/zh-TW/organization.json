@@ -2,6 +2,7 @@
     "nav": {
         "label": "組織",
         "workspaces": "工作區",
+        "access": "存取權",
         "credit": "點數",
         "team": "團隊",
         "brand": "品牌",
@@ -700,6 +701,104 @@
             "title": "您的訂閱已結束",
             "description": "您的客戶工作區已封存，並將於 {date} 刪除。",
             "action": "重新訂閱"
+        }
+    },
+    "access": {
+        "title": "存取權",
+        "hint": "您的客戶可以在其工作區中做哪些事。除非您另行變更，每個工作區都會沿用這些預設值。",
+        "unsaved": "有未儲存的變更",
+        "discard": "捨棄",
+        "presets": {
+            "label": "起始方案",
+            "full": "完整存取",
+            "standard": "標準",
+            "useOnly": "僅使用"
+        },
+        "coworkerConfig": {
+            "title": "同事",
+            "label": "同事設定",
+            "description": "指示、技能、記憶和工具",
+            "edit": "編輯",
+            "view": "檢視",
+            "hidden": "隱藏"
+        },
+        "groups": {
+            "workspace": "工作區",
+            "coworkers": "組建團隊",
+            "sharing": "分享與開發人員"
+        },
+        "features": {
+            "billing": {
+                "label": "帳單",
+                "description": "帳單連結和點數用量"
+            },
+            "aiProviders": {
+                "label": "AI 供應商",
+                "description": "自己的模型和訂閱"
+            },
+            "modelPicker": {
+                "label": "模型選擇",
+                "description": "為同事或對話選擇模型"
+            },
+            "inviteMembers": {
+                "label": "邀請成員",
+                "description": "將成員加入工作區"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "公司知識和共用檔案"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "同事共用的金鑰和應用程式"
+            },
+            "usage": {
+                "label": "用量",
+                "description": "支出和活動"
+            },
+            "createCoworkers": {
+                "label": "建立同事",
+                "description": "新增、安裝和刪除同事及 Boxes"
+            },
+            "computer": {
+                "label": "電腦",
+                "description": "同事的螢幕、檔案和終端機"
+            },
+            "connectApps": {
+                "label": "應用程式",
+                "description": "連結應用程式、服務和 MCP 伺服器"
+            },
+            "routines": {
+                "label": "例行工作",
+                "description": "排程任務和觸發條件"
+            },
+            "shareLinks": {
+                "label": "分享連結",
+                "description": "透過連結分享同事"
+            },
+            "publish": {
+                "label": "已發布頁面",
+                "description": "將檔案發布為網頁"
+            },
+            "apiKeys": {
+                "label": "API 金鑰",
+                "description": "API 金鑰和 MCP 存取"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "將事件傳送到其他工具"
+            }
+        },
+        "lockedByConfig": "同事設定隱藏時無法使用",
+        "detail": {
+            "useDefaults": "使用您的預設值",
+            "useDefaultsHint": "在<link>存取權</link>頁面設定"
+        },
+        "leave": {
+            "title": "要離開而不儲存嗎？",
+            "description": "您對存取權所做的變更將會遺失。",
+            "confirm": "離開",
+            "stay": "留下"
         }
     }
 }

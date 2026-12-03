@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "Bu çalışma alanını kuruluşunuz yönetiyor.",
     "workspaceDeletionOnly": "Bu, tek çalışma alanınız. Bunun yerine hesabınızı silin.",
     "workspaceDeletionRenews": "Aboneliği hâlâ yenileniyor. Önce iptal edin.",
-    "workspaceDeletionBusy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin."
+    "workspaceDeletionBusy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin.",
+    "featureUnavailable": "Bu özellik bu çalışma alanında kullanılamıyor."
 }

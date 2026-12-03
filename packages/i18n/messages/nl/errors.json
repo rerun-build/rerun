@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "Je organisatie beheert deze workspace.",
     "workspaceDeletionOnly": "Dit is je enige workspace. Verwijder in plaats daarvan je account.",
     "workspaceDeletionRenews": "Het abonnement wordt nog verlengd. Zeg het eerst op.",
-    "workspaceDeletionBusy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is."
+    "workspaceDeletionBusy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is.",
+    "featureUnavailable": "Dit is niet beschikbaar in deze workspace."
 }

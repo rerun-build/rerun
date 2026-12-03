@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "Sua organização gerencia este workspace.",
     "workspaceDeletionOnly": "Este é seu único workspace. Exclua sua conta em vez disso.",
     "workspaceDeletionRenews": "A assinatura dele ainda renova. Cancele-a primeiro.",
-    "workspaceDeletionBusy": "Um coworker ainda está em execução. Tente de novo quando ele terminar."
+    "workspaceDeletionBusy": "Um coworker ainda está em execução. Tente de novo quando ele terminar.",
+    "featureUnavailable": "Isso não está disponível neste workspace."
 }

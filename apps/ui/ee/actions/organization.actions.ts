@@ -1,6 +1,6 @@
 'use server'
 
-import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD } from '@rerun/contracts'
+import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, workspaceSettingsSchema, type WorkspaceSettings } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -14,6 +14,7 @@ import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains
 import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, readOrganizationWorkspaceInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { loadOrganizationOverview, type OrganizationOverview } from '@/ee/services/organization-overview.service'
+import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess, type WorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 import { brandReachedBy } from '@/ee/services/organization-reach.service'
 import { openOrganizationWorkspace } from '@/ee/services/organization-staff.service'
@@ -432,5 +433,40 @@ export async function revokeOrganizationApiKeyAction(keyId: string): Promise<Res
         return { ok: true }
     } catch (err) {
         return refused(err, 'revokeKeyFailed')
+    }
+}
+
+export async function loadOrganizationDefaultsAction(): Promise<Result<{ settings: WorkspaceSettings }>> {
+    try {
+        return { ok: true, settings: await loadOrganizationDefaults(await requireOrganizationContext()) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function saveOrganizationDefaultsAction(settings: WorkspaceSettings): Promise<Result<{ settings: WorkspaceSettings }>> {
+    try {
+        const ctx = await requireActiveOrganization()
+        return { ok: true, settings: await saveOrganizationDefaults(ctx, workspaceSettingsSchema.parse(settings)) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function loadWorkspaceAccessAction(workspaceId: number): Promise<Result<{ access: WorkspaceAccess }>> {
+    try {
+        return { ok: true, access: await loadWorkspaceAccess(await requireOrganizationContext(), workspaceIdSchema.parse(workspaceId)) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+// `null` puts the workspace back on the organization's defaults.
+export async function saveWorkspaceAccessAction(workspaceId: number, settings: WorkspaceSettings | null): Promise<Result<{ access: WorkspaceAccess }>> {
+    try {
+        const ctx = await requireActiveOrganization()
+        return { ok: true, access: await saveWorkspaceAccess(ctx, workspaceIdSchema.parse(workspaceId), workspaceSettingsSchema.nullable().parse(settings)) }
+    } catch (err) {
+        return refused(err)
     }
 }

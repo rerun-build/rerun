@@ -713,5 +713,6 @@
     "workspaceDeletionOrganization": "Organizația dumneavoastră gestionează acest spațiu de lucru.",
     "workspaceDeletionOnly": "Este singurul dumneavoastră spațiu de lucru. Ștergeți mai bine contul.",
     "workspaceDeletionRenews": "Abonamentul lui încă se reînnoiește. Anulați-l mai întâi.",
-    "workspaceDeletionBusy": "Un coworker încă rulează. Încercați din nou după ce se oprește."
+    "workspaceDeletionBusy": "Un coworker încă rulează. Încercați din nou după ce se oprește.",
+    "featureUnavailable": "Această funcție nu este disponibilă în acest spațiu de lucru."
 }

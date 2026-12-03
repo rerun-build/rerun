@@ -2,6 +2,7 @@
     "nav": {
         "label": "Organisatie",
         "workspaces": "Workspaces",
+        "access": "Toegang",
         "credit": "Tegoed",
         "team": "Team",
         "brand": "Merk",
@@ -700,6 +701,104 @@
             "title": "Je abonnement is beëindigd",
             "description": "Je klantworkspaces zijn gearchiveerd en worden verwijderd op {date}.",
             "action": "Opnieuw abonneren"
+        }
+    },
+    "access": {
+        "title": "Toegang",
+        "hint": "Wat je klanten in hun workspaces kunnen doen. Elke workspace volgt deze standaarden, tenzij je die van de workspace zelf aanpast.",
+        "unsaved": "Niet-opgeslagen wijzigingen",
+        "discard": "Verwerpen",
+        "presets": {
+            "label": "Begin met",
+            "full": "Volledige toegang",
+            "standard": "Standaard",
+            "useOnly": "Alleen gebruiken"
+        },
+        "coworkerConfig": {
+            "title": "Coworkers",
+            "label": "Coworker-instellingen",
+            "description": "Instructies, skills, geheugen en tools",
+            "edit": "Bewerken",
+            "view": "Bekijken",
+            "hidden": "Verborgen"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "coworkers": "Bouwen",
+            "sharing": "Delen en ontwikkelaars"
+        },
+        "features": {
+            "billing": {
+                "label": "Facturatie",
+                "description": "Facturatielink en tegoedmeter"
+            },
+            "aiProviders": {
+                "label": "AI-providers",
+                "description": "Eigen modellen en abonnementen"
+            },
+            "modelPicker": {
+                "label": "Modelkeuze",
+                "description": "Het model van een coworker of chat kiezen"
+            },
+            "inviteMembers": {
+                "label": "Mensen uitnodigen",
+                "description": "Leden aan de workspace toevoegen"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Bedrijfskennis en gedeelde bestanden"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Sleutels en apps die de coworkers delen"
+            },
+            "usage": {
+                "label": "Gebruik",
+                "description": "Uitgaven en activiteit"
+            },
+            "createCoworkers": {
+                "label": "Coworkers maken",
+                "description": "Coworkers en Boxes toevoegen, installeren en verwijderen"
+            },
+            "computer": {
+                "label": "Computer",
+                "description": "Scherm, bestanden en terminal van een coworker"
+            },
+            "connectApps": {
+                "label": "Apps",
+                "description": "Apps, diensten en MCP-servers koppelen"
+            },
+            "routines": {
+                "label": "Routines",
+                "description": "Geplande taken en triggers"
+            },
+            "shareLinks": {
+                "label": "Deellinks",
+                "description": "Een coworker delen via een link"
+            },
+            "publish": {
+                "label": "Gepubliceerde pagina's",
+                "description": "Bestanden publiceren als webpagina's"
+            },
+            "apiKeys": {
+                "label": "API-sleutels",
+                "description": "API-sleutels en MCP-toegang"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "Gebeurtenissen naar andere tools sturen"
+            }
+        },
+        "lockedByConfig": "Uit zolang de coworker-instellingen verborgen zijn",
+        "detail": {
+            "useDefaults": "Je standaarden gebruiken",
+            "useDefaultsHint": "Ingesteld op de pagina <link>Toegang</link>"
+        },
+        "leave": {
+            "title": "Verlaten zonder opslaan?",
+            "description": "Je wijzigingen aan de toegang gaan verloren.",
+            "confirm": "Verlaten",
+            "stay": "Blijven"
         }
     }
 }

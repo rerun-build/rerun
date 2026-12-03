@@ -2,6 +2,7 @@
     "nav": {
         "label": "ארגון",
         "workspaces": "סביבות עבודה",
+        "access": "גישה",
         "credit": "קרדיט",
         "team": "צוות",
         "brand": "מותג",
@@ -700,6 +701,104 @@
             "title": "המנוי שלך הסתיים",
             "description": "סביבות העבודה של הלקוחות שלך בארכיון, ויימחקו ב-{date}.",
             "action": "להירשם שוב"
+        }
+    },
+    "access": {
+        "title": "גישה",
+        "hint": "מה הלקוחות שלך יכולים לעשות בסביבות העבודה שלהם. כל סביבת עבודה פועלת לפי ברירות המחדל האלה, אלא אם משנים את ההגדרות שלה.",
+        "unsaved": "שינויים שלא נשמרו",
+        "discard": "לבטל",
+        "presets": {
+            "label": "נקודת התחלה",
+            "full": "גישה מלאה",
+            "standard": "רגיל",
+            "useOnly": "שימוש בלבד"
+        },
+        "coworkerConfig": {
+            "title": "עמיתים",
+            "label": "הגדרת עמיתים",
+            "description": "הנחיות, מיומנויות, זיכרון וכלים",
+            "edit": "עריכה",
+            "view": "צפייה",
+            "hidden": "מוסתר"
+        },
+        "groups": {
+            "workspace": "סביבת העבודה",
+            "coworkers": "בנייה",
+            "sharing": "שיתוף ומפתחים"
+        },
+        "features": {
+            "billing": {
+                "label": "חיוב",
+                "description": "קישור לחיוב ומד קרדיט"
+            },
+            "aiProviders": {
+                "label": "ספקי AI",
+                "description": "מודלים ומינויים משלהם"
+            },
+            "modelPicker": {
+                "label": "בחירת מודל",
+                "description": "בחירת המודל של עמית או של צ'אט"
+            },
+            "inviteMembers": {
+                "label": "הזמנת אנשים",
+                "description": "הוספת חברים לסביבת העבודה"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "ידע החברה וקבצים משותפים"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "מפתחות ואפליקציות שהעמיתים חולקים"
+            },
+            "usage": {
+                "label": "שימוש",
+                "description": "הוצאות ופעילות"
+            },
+            "createCoworkers": {
+                "label": "יצירת עמיתים",
+                "description": "הוספה, התקנה ומחיקה של עמיתים ו-Boxes"
+            },
+            "computer": {
+                "label": "מחשב",
+                "description": "המסך, הקבצים והטרמינל של עמית"
+            },
+            "connectApps": {
+                "label": "אפליקציות",
+                "description": "חיבור אפליקציות, שירותים ושרתי MCP"
+            },
+            "routines": {
+                "label": "שגרות",
+                "description": "משימות מתוזמנות וטריגרים"
+            },
+            "shareLinks": {
+                "label": "קישורי שיתוף",
+                "description": "שיתוף עמית באמצעות קישור"
+            },
+            "publish": {
+                "label": "דפים שפורסמו",
+                "description": "פרסום קבצים כדפי אינטרנט"
+            },
+            "apiKeys": {
+                "label": "מפתחות API",
+                "description": "מפתחות API וגישת MCP"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "שליחת אירועים לכלים אחרים"
+            }
+        },
+        "lockedByConfig": "כבוי כל עוד הגדרת העמיתים מוסתרת",
+        "detail": {
+            "useDefaults": "להשתמש בברירות המחדל שלך",
+            "useDefaultsHint": "נקבעות בדף <link>גישה</link>"
+        },
+        "leave": {
+            "title": "לעזוב בלי לשמור?",
+            "description": "השינויים בגישה יאבדו.",
+            "confirm": "לעזוב",
+            "stay": "להישאר"
         }
     }
 }

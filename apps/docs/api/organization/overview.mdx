@@ -136,6 +136,10 @@ Amounts the API answers end in `Micros`: millionths of a dollar, so 10,000 micro
 
 The API gives and takes back credit already in your reserve. To buy credit, use the console, see [Buy credit](/organizations#buy-credit).
 
+## Access of your clients
+
+`GET /access` and `PUT /access` read and replace what the clients of your workspaces may do by default: each feature on or off, and `coworkerConfig` (`edit`, `view` or `hidden`). `GET /workspaces/{workspaceId}/access` and `PUT /workspaces/{workspaceId}/access` do the same for one workspace; `settings: null` puts it back on your defaults. Your API key and your team are never held back. See [Access](/organizations#access) for what each feature covers.
+
 ## A suspended organization
 
 While your organization is suspended, the API still reads: your workspaces, their usage, your credit. Every change answers `403` with `organization_suspended`, until the organization subscribes again. See [When an organization is suspended](/organizations#when-an-organization-is-suspended).

@@ -2,6 +2,7 @@
     "nav": {
         "label": "المنظمة",
         "workspaces": "مساحات العمل",
+        "access": "الوصول",
         "credit": "الرصيد",
         "team": "الفريق",
         "brand": "العلامة التجارية",
@@ -700,6 +701,104 @@
             "title": "انتهى اشتراكك",
             "description": "مساحات عمل عملائك مؤرشفة، وتُحذف في {date}.",
             "action": "اشترك مجددًا"
+        }
+    },
+    "access": {
+        "title": "الوصول",
+        "hint": "ما يمكن لعملائك فعله في مساحات عملهم. تتبع كل مساحة عمل هذه الإعدادات الافتراضية ما لم تغيّر إعداداتها الخاصة.",
+        "unsaved": "تغييرات غير محفوظة",
+        "discard": "تجاهل",
+        "presets": {
+            "label": "البدء من",
+            "full": "وصول كامل",
+            "standard": "قياسي",
+            "useOnly": "الاستخدام فقط"
+        },
+        "coworkerConfig": {
+            "title": "الزملاء",
+            "label": "إعداد الزملاء",
+            "description": "التعليمات والمهارات والذاكرة والأدوات",
+            "edit": "تعديل",
+            "view": "عرض",
+            "hidden": "مخفي"
+        },
+        "groups": {
+            "workspace": "مساحة العمل",
+            "coworkers": "البناء",
+            "sharing": "المشاركة والمطورون"
+        },
+        "features": {
+            "billing": {
+                "label": "الفوترة",
+                "description": "رابط الفوترة ومؤشر الرصيد"
+            },
+            "aiProviders": {
+                "label": "مزوّدو الذكاء الاصطناعي",
+                "description": "نماذجهم واشتراكاتهم الخاصة"
+            },
+            "modelPicker": {
+                "label": "اختيار النموذج",
+                "description": "اختيار نموذج زميل أو محادثة"
+            },
+            "inviteMembers": {
+                "label": "دعوة أشخاص",
+                "description": "إضافة أعضاء إلى مساحة العمل"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "معرفة الشركة والملفات المشتركة"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "المفاتيح والتطبيقات التي يتشاركها الزملاء"
+            },
+            "usage": {
+                "label": "الاستخدام",
+                "description": "الإنفاق والنشاط"
+            },
+            "createCoworkers": {
+                "label": "إنشاء زملاء",
+                "description": "إضافة الزملاء وBoxes وتثبيتهم وحذفهم"
+            },
+            "computer": {
+                "label": "الحاسوب",
+                "description": "شاشة الزميل وملفاته وطرفيته"
+            },
+            "connectApps": {
+                "label": "التطبيقات",
+                "description": "ربط التطبيقات والخدمات وخوادم MCP"
+            },
+            "routines": {
+                "label": "المهام الدورية",
+                "description": "المهام المجدولة والمشغّلات"
+            },
+            "shareLinks": {
+                "label": "روابط المشاركة",
+                "description": "مشاركة زميل عبر رابط"
+            },
+            "publish": {
+                "label": "الصفحات المنشورة",
+                "description": "نشر الملفات كصفحات ويب"
+            },
+            "apiKeys": {
+                "label": "مفاتيح API",
+                "description": "مفاتيح API ووصول MCP"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "إرسال الأحداث إلى أدوات أخرى"
+            }
+        },
+        "lockedByConfig": "متوقف ما دام إعداد الزملاء مخفيًا",
+        "detail": {
+            "useDefaults": "استخدام إعداداتك الافتراضية",
+            "useDefaultsHint": "تُضبط في صفحة <link>الوصول</link>"
+        },
+        "leave": {
+            "title": "المغادرة دون حفظ؟",
+            "description": "ستضيع تغييراتك على الوصول.",
+            "confirm": "مغادرة",
+            "stay": "البقاء"
         }
     }
 }

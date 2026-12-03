@@ -2,6 +2,7 @@
     "nav": {
         "label": "Kuruluş",
         "workspaces": "Çalışma alanları",
+        "access": "Erişim",
         "credit": "Kredi",
         "team": "Ekip",
         "brand": "Marka",
@@ -700,6 +701,104 @@
             "title": "Aboneliğiniz sona erdi",
             "description": "Müşteri çalışma alanlarınız arşivlendi ve {date} tarihinde silinecek.",
             "action": "Yeniden abone ol"
+        }
+    },
+    "access": {
+        "title": "Erişim",
+        "hint": "Müşterilerinizin çalışma alanlarında yapabilecekleri. Her çalışma alanı, kendi ayarlarını değiştirmediğiniz sürece bu varsayılanları izler.",
+        "unsaved": "Kaydedilmemiş değişiklikler",
+        "discard": "Vazgeç",
+        "presets": {
+            "label": "Başlangıç",
+            "full": "Tam erişim",
+            "standard": "Standart",
+            "useOnly": "Yalnızca kullanım"
+        },
+        "coworkerConfig": {
+            "title": "Coworker'lar",
+            "label": "Coworker kurulumu",
+            "description": "Talimatlar, skill'ler, hafıza ve araçlar",
+            "edit": "Düzenle",
+            "view": "Görüntüle",
+            "hidden": "Gizli"
+        },
+        "groups": {
+            "workspace": "Çalışma alanı",
+            "coworkers": "Oluşturma",
+            "sharing": "Paylaşım ve geliştiriciler"
+        },
+        "features": {
+            "billing": {
+                "label": "Faturalandırma",
+                "description": "Faturalandırma bağlantısı ve kredi göstergesi"
+            },
+            "aiProviders": {
+                "label": "AI sağlayıcıları",
+                "description": "Kendi modelleri ve abonelikleri"
+            },
+            "modelPicker": {
+                "label": "Model seçimi",
+                "description": "Bir coworker'ın veya sohbetin modelini seçme"
+            },
+            "inviteMembers": {
+                "label": "Kişi davet etme",
+                "description": "Çalışma alanına üye ekleme"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Şirket bilgisi ve paylaşılan dosyalar"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Coworker'ların paylaştığı anahtarlar ve uygulamalar"
+            },
+            "usage": {
+                "label": "Kullanım",
+                "description": "Harcama ve etkinlik"
+            },
+            "createCoworkers": {
+                "label": "Coworker oluşturma",
+                "description": "Coworker ve Boxes ekleme, yükleme ve silme"
+            },
+            "computer": {
+                "label": "Bilgisayar",
+                "description": "Bir coworker'ın ekranı, dosyaları ve terminali"
+            },
+            "connectApps": {
+                "label": "Uygulamalar",
+                "description": "Uygulama, hizmet ve MCP sunucusu bağlama"
+            },
+            "routines": {
+                "label": "Rutinler",
+                "description": "Zamanlanmış görevler ve tetikleyiciler"
+            },
+            "shareLinks": {
+                "label": "Paylaşım bağlantıları",
+                "description": "Bir coworker'ı bağlantıyla paylaşma"
+            },
+            "publish": {
+                "label": "Yayınlanan sayfalar",
+                "description": "Dosyaları web sayfası olarak yayınlama"
+            },
+            "apiKeys": {
+                "label": "API anahtarları",
+                "description": "API anahtarları ve MCP erişimi"
+            },
+            "webhooks": {
+                "label": "Webhook'lar",
+                "description": "Olayları başka araçlara gönderme"
+            }
+        },
+        "lockedByConfig": "Coworker kurulumu gizliyken kapalı",
+        "detail": {
+            "useDefaults": "Varsayılanlarınızı kullanın",
+            "useDefaultsHint": "<link>Erişim</link> sayfasında ayarlanır"
+        },
+        "leave": {
+            "title": "Kaydetmeden çıkılsın mı?",
+            "description": "Erişimde yaptığınız değişiklikler kaybolur.",
+            "confirm": "Çık",
+            "stay": "Kal"
         }
     }
 }

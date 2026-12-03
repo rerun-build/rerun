@@ -37,6 +37,8 @@ type WorkspaceDetailViewProps = {
     reserveMicros: number
     machine: ConsoleMachine
     usage: ReactNode
+    // What its client may do, absent where the view is drawn without a server behind it.
+    access?: ReactNode
     // What is running right now, so its button waits and the others stay put.
     pending: DetailAction | null
     block: WriteBlock | null
@@ -58,7 +60,7 @@ type WorkspaceDetailViewProps = {
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
-    const { workspace, members, invitations, reserveMicros, machine, usage, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
+    const { workspace, members, invitations, reserveMicros, machine, usage, access, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
     const t = useTranslations('organization')
     const blockReason = useBlockReason(block)
     const [inviting, setInviting] = useState(false)
@@ -126,6 +128,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                         <InvitationList invitations={invitations} lockedReason={blockReason} onRevoke={onRevoke} />
                     </Section>
                 </div>
+                {access}
             </div>
 
             <InviteDialog

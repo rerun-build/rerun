@@ -2,6 +2,7 @@
     "nav": {
         "label": "Organização",
         "workspaces": "Workspaces",
+        "access": "Acesso",
         "credit": "Crédito",
         "team": "Equipe",
         "brand": "Marca",
@@ -700,6 +701,104 @@
             "title": "Sua assinatura terminou",
             "description": "Os workspaces dos seus clientes estão arquivados e serão apagados em {date}.",
             "action": "Assinar de novo"
+        }
+    },
+    "access": {
+        "title": "Acesso",
+        "hint": "O que seus clientes podem fazer nos workspaces deles. Cada workspace segue esses padrões, a menos que você altere os dele.",
+        "unsaved": "Alterações não salvas",
+        "discard": "Descartar",
+        "presets": {
+            "label": "Começar de",
+            "full": "Acesso total",
+            "standard": "Padrão",
+            "useOnly": "Só uso"
+        },
+        "coworkerConfig": {
+            "title": "Coworkers",
+            "label": "Configuração dos coworkers",
+            "description": "Instruções, skills, memória e ferramentas",
+            "edit": "Editar",
+            "view": "Ver",
+            "hidden": "Oculta"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "coworkers": "Criação",
+            "sharing": "Compartilhamento e desenvolvedores"
+        },
+        "features": {
+            "billing": {
+                "label": "Faturamento",
+                "description": "Link de faturamento e medidor de crédito"
+            },
+            "aiProviders": {
+                "label": "Provedores de IA",
+                "description": "Os próprios modelos e assinaturas"
+            },
+            "modelPicker": {
+                "label": "Escolha do modelo",
+                "description": "Escolher o modelo de um coworker ou de um chat"
+            },
+            "inviteMembers": {
+                "label": "Convidar pessoas",
+                "description": "Adicionar membros ao workspace"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Conhecimento da empresa e arquivos compartilhados"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Chaves e apps que os coworkers compartilham"
+            },
+            "usage": {
+                "label": "Consumo",
+                "description": "Gastos e atividade"
+            },
+            "createCoworkers": {
+                "label": "Criar coworkers",
+                "description": "Adicionar, instalar e excluir coworkers e Boxes"
+            },
+            "computer": {
+                "label": "Computador",
+                "description": "Tela, arquivos e terminal de um coworker"
+            },
+            "connectApps": {
+                "label": "Apps",
+                "description": "Conectar apps, serviços e servidores MCP"
+            },
+            "routines": {
+                "label": "Rotinas",
+                "description": "Tarefas agendadas e gatilhos"
+            },
+            "shareLinks": {
+                "label": "Links de compartilhamento",
+                "description": "Compartilhar um coworker por link"
+            },
+            "publish": {
+                "label": "Páginas publicadas",
+                "description": "Publicar arquivos como páginas web"
+            },
+            "apiKeys": {
+                "label": "Chaves de API",
+                "description": "Chaves de API e acesso MCP"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "Enviar eventos para outras ferramentas"
+            }
+        },
+        "lockedByConfig": "Desativado enquanto a configuração dos coworkers estiver oculta",
+        "detail": {
+            "useDefaults": "Usar seus padrões",
+            "useDefaultsHint": "Definidos na página <link>Acesso</link>"
+        },
+        "leave": {
+            "title": "Sair sem salvar?",
+            "description": "Suas alterações de acesso serão perdidas.",
+            "confirm": "Sair",
+            "stay": "Ficar"
         }
     }
 }

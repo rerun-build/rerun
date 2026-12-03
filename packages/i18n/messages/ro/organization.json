@@ -2,6 +2,7 @@
     "nav": {
         "label": "Organizație",
         "workspaces": "Spații de lucru",
+        "access": "Acces",
         "credit": "Credit",
         "team": "Echipă",
         "brand": "Brand",
@@ -700,6 +701,104 @@
             "title": "Abonamentul s-a încheiat",
             "description": "Spațiile de lucru ale clienților sunt arhivate și vor fi șterse pe {date}.",
             "action": "Abonați-vă din nou"
+        }
+    },
+    "access": {
+        "title": "Acces",
+        "hint": "Ce pot face clienții dumneavoastră în spațiile lor de lucru. Fiecare spațiu de lucru urmează aceste setări implicite, dacă nu le modificați pe ale lui.",
+        "unsaved": "Modificări nesalvate",
+        "discard": "Renunțați",
+        "presets": {
+            "label": "Porniți de la",
+            "full": "Acces complet",
+            "standard": "Standard",
+            "useOnly": "Doar utilizare"
+        },
+        "coworkerConfig": {
+            "title": "Coworkeri",
+            "label": "Configurarea coworkerilor",
+            "description": "Instrucțiuni, skill-uri, memorie și instrumente",
+            "edit": "Editare",
+            "view": "Vizualizare",
+            "hidden": "Ascunsă"
+        },
+        "groups": {
+            "workspace": "Spațiu de lucru",
+            "coworkers": "Construire",
+            "sharing": "Partajare și dezvoltatori"
+        },
+        "features": {
+            "billing": {
+                "label": "Facturare",
+                "description": "Link de facturare și indicator de credit"
+            },
+            "aiProviders": {
+                "label": "Furnizori AI",
+                "description": "Propriile modele și abonamente"
+            },
+            "modelPicker": {
+                "label": "Alegerea modelului",
+                "description": "Alegeți modelul unui coworker sau al unui chat"
+            },
+            "inviteMembers": {
+                "label": "Invitați persoane",
+                "description": "Adăugați membri în spațiul de lucru"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Cunoștințele companiei și fișiere partajate"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Chei și aplicații partajate de coworkeri"
+            },
+            "usage": {
+                "label": "Consum",
+                "description": "Cheltuieli și activitate"
+            },
+            "createCoworkers": {
+                "label": "Creați coworkeri",
+                "description": "Adăugați, instalați și ștergeți coworkeri și Boxes"
+            },
+            "computer": {
+                "label": "Computer",
+                "description": "Ecranul, fișierele și terminalul unui coworker"
+            },
+            "connectApps": {
+                "label": "Aplicații",
+                "description": "Conectați aplicații, servicii și servere MCP"
+            },
+            "routines": {
+                "label": "Rutine",
+                "description": "Sarcini programate și declanșatoare"
+            },
+            "shareLinks": {
+                "label": "Linkuri de partajare",
+                "description": "Partajați un coworker printr-un link"
+            },
+            "publish": {
+                "label": "Pagini publicate",
+                "description": "Publicați fișiere ca pagini web"
+            },
+            "apiKeys": {
+                "label": "Chei API",
+                "description": "Chei API și acces MCP"
+            },
+            "webhooks": {
+                "label": "Webhookuri",
+                "description": "Trimiteți evenimente către alte instrumente"
+            }
+        },
+        "lockedByConfig": "Dezactivat cât timp configurarea coworkerilor este ascunsă",
+        "detail": {
+            "useDefaults": "Folosiți setările implicite",
+            "useDefaultsHint": "Stabilite pe pagina <link>Acces</link>"
+        },
+        "leave": {
+            "title": "Ieșiți fără să salvați?",
+            "description": "Modificările aduse accesului se pierd.",
+            "confirm": "Ieșiți",
+            "stay": "Rămâneți"
         }
     }
 }

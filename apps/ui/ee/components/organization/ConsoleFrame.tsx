@@ -7,6 +7,7 @@ import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS, consoleSectionOf, consoleWorks
 import { routes } from '@/lib/routes'
 import { abortWorkspaceSwitch } from '@/lib/workspace/workspace-switch'
 
+import { AccessSkeleton } from './AccessView'
 import { ApiSkeleton } from './ApiView'
 import { BillingSkeleton } from './BillingView'
 import { BrandSkeleton } from './BrandView'
@@ -22,7 +23,7 @@ import type { ConsoleSection, OrganizationIdentity } from './types'
 import { WorkspaceDetailSkeleton } from './WorkspaceDetailView'
 import { WorkspacesSkeleton } from './WorkspacesView'
 
-const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, api: ApiSkeleton, billing: BillingSkeleton }
+const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, access: AccessSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, api: ApiSkeleton, billing: BillingSkeleton }
 
 // `hosted`: organizations have addresses of their own here, so there are domains to manage. Billing is
 // the owners' alone; while the role is read, nobody's.

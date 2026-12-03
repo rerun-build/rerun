@@ -56,11 +56,17 @@
         "api.connect.curl": "Label of a ready-to-run curl command that makes a first call to the API.",
         "api.keys.access.write": "A key that may also create, change and delete through the API.",
         "api.keys.lastUsed": "{time} is a relative time in words (5 minutes ago, yesterday) or a short date.",
-        "api.dialog.namePlaceholder": "Examples of what a key could be named after: the tool or service that will use it."
+        "api.dialog.namePlaceholder": "Examples of what a key could be named after: the tool or service that will use it.",
+        "access.hint": "Subtitle of the page where an agency (a white-label partner) chooses which features the clients of its workspaces can use.",
+        "access.coworkerConfig.description": "What makes up an AI coworker: its instructions, skills, memory and tools. Hidden means the client can talk to coworkers but not open them.",
+        "access.presets.useOnly": "A preset where the client can only talk to the coworkers, nothing else.",
+        "access.groups.coworkers": "Group of settings about building the team of AI coworkers.",
+        "access.features.computer.description": "Each AI coworker has its own computer, whose screen, files and terminal people can open."
     },
     "nav": {
         "label": "Organization",
         "workspaces": "Workspaces",
+        "access": "Access",
         "credit": "Credit",
         "team": "Team",
         "brand": "Brand",
@@ -759,6 +765,104 @@
             "title": "Your subscription ended",
             "description": "Your client workspaces are archived, and deleted on {date}.",
             "action": "Subscribe again"
+        }
+    },
+    "access": {
+        "title": "Access",
+        "hint": "What your clients can do in their workspaces. Each workspace follows these defaults unless you change its own.",
+        "unsaved": "Unsaved changes",
+        "discard": "Discard",
+        "presets": {
+            "label": "Start from",
+            "full": "Full access",
+            "standard": "Standard",
+            "useOnly": "Use only"
+        },
+        "coworkerConfig": {
+            "title": "Coworkers",
+            "label": "Coworker setup",
+            "description": "Instructions, skills, memory and tools",
+            "edit": "Edit",
+            "view": "View",
+            "hidden": "Hidden"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "coworkers": "Building",
+            "sharing": "Sharing and developers"
+        },
+        "features": {
+            "billing": {
+                "label": "Billing",
+                "description": "Billing link and credit gauge"
+            },
+            "aiProviders": {
+                "label": "AI providers",
+                "description": "Their own models and subscriptions"
+            },
+            "modelPicker": {
+                "label": "Model choice",
+                "description": "Pick the model of a coworker or a chat"
+            },
+            "inviteMembers": {
+                "label": "Invite people",
+                "description": "Add members to the workspace"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Company knowledge and shared files"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Keys and apps the coworkers share"
+            },
+            "usage": {
+                "label": "Usage",
+                "description": "Spending and activity"
+            },
+            "createCoworkers": {
+                "label": "Create coworkers",
+                "description": "Add, install and delete coworkers and Boxes"
+            },
+            "computer": {
+                "label": "Computer",
+                "description": "Screen, files and terminal of a coworker"
+            },
+            "connectApps": {
+                "label": "Apps",
+                "description": "Connect apps, services and MCP servers"
+            },
+            "routines": {
+                "label": "Routines",
+                "description": "Scheduled tasks and triggers"
+            },
+            "shareLinks": {
+                "label": "Share links",
+                "description": "Share a coworker by link"
+            },
+            "publish": {
+                "label": "Published pages",
+                "description": "Publish files as web pages"
+            },
+            "apiKeys": {
+                "label": "API keys",
+                "description": "API keys and MCP access"
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "description": "Send events to other tools"
+            }
+        },
+        "lockedByConfig": "Off while coworker setup is hidden",
+        "detail": {
+            "useDefaults": "Use your defaults",
+            "useDefaultsHint": "Set on the <link>Access</link> page"
+        },
+        "leave": {
+            "title": "Leave without saving?",
+            "description": "Your changes to access will be lost.",
+            "confirm": "Leave",
+            "stay": "Stay"
         }
     }
 }

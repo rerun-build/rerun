@@ -31,7 +31,9 @@ import { enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import { attempt } from './attempt'
 import { consoleMachineOf, consoleMembersOf, consoleWorkspaceOf, type WorkspacePeople } from './console-data'
 import { useConsole, useWriteBlock } from './ConsoleProvider'
-import { consoleStatusOf, isBusy, type CreditTransfer } from './types'
+import { useBlockReason } from './useBlockReason'
+import { WorkspaceAccess } from './WorkspaceAccess'
+import { consoleStatusOf, isBusy, type CreditTransfer, type WriteBlock } from './types'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 import { useTakeBackNotice } from './useTakeBackNotice'
@@ -117,6 +119,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage }: Workspa
             {...consoleMembersOf(people.data, userId)}
             reserveMicros={reserveMicros}
             machine={consoleMachineOf(workspace)}
+            access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
             usage={
                 <Suspense fallback={<WorkspaceUsage balance={null} usage={null} />}>
                     <SpentCredit usage={usage} usedMicros={workspace.usedMicros} leftMicros={workspace.leftMicros} />
@@ -156,4 +159,8 @@ function SpentCredit({ usage, usedMicros, leftMicros }: { usage: Promise<CreditU
     const spent = use(usage)
     if (!spent) return <p className="py-10 text-center text-sm text-muted-foreground">{tErrors('loadCreditUsageFailed')}</p>
     return <WorkspaceUsage balance={creditBalance({ budgetMicros: 0, usedMicros, topupMicros: leftMicros }, spent)} usage={spent} />
+}
+
+function AccessOfWorkspace({ workspaceId, block }: { workspaceId: number; block: WriteBlock | null }) {
+    return <WorkspaceAccess workspaceId={workspaceId} blockReason={useBlockReason(block)} />
 }
