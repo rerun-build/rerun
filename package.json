@@ -24,6 +24,7 @@
         "mobile:contract": "node scripts/mobile-contract.mjs generate",
         "mobile:contract:check": "node scripts/mobile-contract.mjs check",
         "mobile:contract:snapshot": "node scripts/mobile-contract.mjs snapshot",
+        "organization:openapi": "node scripts/organization-openapi.mjs",
         "i18n:check": "node scripts/i18n-check.mjs",
         "i18n:index": "node scripts/i18n-index.mjs",
         "i18n:translate": "node scripts/i18n-translate.mjs",

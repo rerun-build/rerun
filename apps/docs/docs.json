@@ -136,6 +136,18 @@
           {
             "group": "HTTP",
             "pages": ["api/webhooks", "api/outgoing-webhooks", "api/limits"]
+          },
+          {
+            "group": "Organization API",
+            "pages": ["api/organization/overview", "api/organization/provision", "api/organization/mcp"]
+          },
+          {
+            "group": "Organization API reference",
+            "openapi": {
+              "source": "/api/organization/openapi.json",
+              "directory": "api/organization/reference",
+              "slug": "operationId"
+            }
           }
         ]
       }
@@ -183,6 +195,10 @@
     {
       "source": "/self-host",
       "destination": "/self-host/overview"
+    },
+    {
+      "source": "/api/organization",
+      "destination": "/api/organization/overview"
     }
   ],
   "footer": {

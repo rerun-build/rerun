@@ -1,0 +1,167 @@
+---
+title: "Organization API"
+description: "Run the workspaces of your clients from your own code or an AI agent: a REST API and an MCP server, with a key of your organization."
+---
+
+The organization API is for an agency that runs Rerun for its clients under its own brand, see [Organizations](/organizations). It does from your code most of what your team does in the console: create a workspace for a new client, invite its people, set up its Boxes and coworkers, give it credit, follow what it spends, and hear what happens in it.
+
+Every operation is served twice, from one declaration:
+
+<CardGroup cols={2}>
+  <Card title="REST" icon="code" href="/api/organization/reference/workspaces/create-workspace">
+    `https://app.rerun.build/api/organization/v1`, for a script, your backend, Zapier, n8n or Make. Every route is in the [reference](#reference).
+  </Card>
+  <Card title="MCP server" icon="terminal" href="/api/organization/mcp">
+    `POST https://app.rerun.build/api/mcp/organization`, for Claude Code, Codex, Cursor or any agent that speaks the Model Context Protocol.
+  </Card>
+</CardGroup>
+
+<Note>
+  The organization API is part of Rerun Cloud, like organizations. A self-hosted install has none: see [Open source vs Rerun Cloud](/self-host/open-source-vs-cloud). The API of a single workspace, with a workspace key (`rk_`), is the [Rerun API](/api/introduction).
+</Note>
+
+## Base URL
+
+```
+https://app.rerun.build/api/organization/v1
+```
+
+The same paths also answer at the address of your organization (`<address>.rerun.work`) and at a domain of your own, such as `https://app.acme.com/api/organization/v1`. Prefer `app.rerun.build` in your code: while your organization is suspended, your own address answers every call with `403` and `{"error":"Unavailable"}`, where `app.rerun.build` still lets you read.
+
+The OpenAPI 3.1 document of the API is [`openapi.json`](https://github.com/rerun-build/rerun/blob/master/apps/docs/api/organization/openapi.json), generated from the code. Import it into Postman, Insomnia or a client generator.
+
+## Authentication
+
+Every call carries a key of your organization in the `Authorization` header:
+
+```bash
+curl https://app.rerun.build/api/organization/v1/organization \
+  -H "Authorization: Bearer rko_your_key"
+```
+
+A key of an organization starts with `rko_`. A workspace key (`rk_`) opens nothing here, and an organization key opens nothing on the MCP server of a workspace.
+
+On `app.rerun.build`, any key of any organization works. On the address of an organization, its `rerun.work` address or a domain of its own, only the keys of that organization do: any other key answers `401`.
+
+### Create a key
+
+An owner of the organization creates keys in the console: click the workspace pill, then **Organization**, **API** and **Create key**.
+
+- **Name**: what will use the key, such as `Zapier` or `backend`, up to 60 characters.
+- **Access**: **Read only** lists and reads. **Read and write** also creates, changes and deletes.
+- **Expires**: **Never**, or in 30, 90 or 365 days.
+
+The full key is shown once, with the command that adds the MCP server to Claude Code. Rerun keeps only a hash of it: if you lose it, revoke it and create another. An organization holds up to 20 keys that are neither revoked nor expired.
+
+### Whose rights a key carries
+
+A key acts as the owner who created it, with the rights they have at the moment of each call:
+
+- An operation marked **owner only** in the reference (the brand, the team) needs a key whose author is still an owner. If they become an admin, their keys do everything an admin does and nothing more.
+- When its author leaves your team, or is removed from it, every key they created stops working at once.
+- What a key does inside a client's workspace is done by your team, as the console does: your team never shows among its members, and its people see your brand.
+
+A **Read only** key calling an operation that changes something gets `403` with the code `read_only_key`.
+
+## Errors
+
+A failure answers a JSON body with a stable `code`, a `message` in English meant for a person, and sometimes more:
+
+```json
+{
+  "error": {
+    "code": "workspace_limit_reached",
+    "message": "You reached your limit of 10 workspaces.",
+    "reason": "organizationWorkspaceLimit"
+  }
+}
+```
+
+- `reason` is Rerun's own code for a refusal (`seatLimit`, `alreadyMember`, `externalIdTaken`…). It is stable enough to branch on.
+- `issues` lists what is wrong with the request when it does not match what the operation reads.
+
+| Code | Status | When |
+| --- | --- | --- |
+| `invalid_request` | `400` | The body is not JSON, a parameter or a field does not match the operation, or a `cursor` is not one the API gave |
+| `unauthorized` | `401` | The key is missing, unknown, revoked or expired, its author left the organization, or it belongs to another organization than the address you called. The answer carries `WWW-Authenticate: Bearer` |
+| `forbidden` | `403` | The operation is owner only and the key's author is not an owner, or the change is not allowed to your team |
+| `read_only_key` | `403` | A read key called an operation, or a workspace tool, that changes something |
+| `organization_suspended` | `403` | A change while your organization is suspended. Reads still answer |
+| `not_found` | `404` | No such operation, or what you named is not in your organization: a workspace, a Box, a coworker or a member of another organization reads as missing |
+| `method_not_allowed` | `405` | The path exists, but not with this method. The `Allow` header lists the methods it takes |
+| `conflict` | `409` | Another workspace of your organization already has this `externalId` |
+| `workspace_limit_reached` | `409` | Creating or restoring a workspace past the number your organization pays for |
+| `refused` | `422` | Any other refusal, with its `reason`: a Box that is not empty, a coworker still running, a language Rerun does not know, not enough credit in the reserve… |
+| `rate_limited` | `429` | Too many calls with this key. The answer carries `Retry-After`, in seconds |
+| `internal` | `500` | Something went wrong on Rerun's side. Try again in a moment |
+
+A success answers `200`, `201` when it created something, or `204` with no body.
+
+## Rate limit
+
+A key makes up to 120 calls a minute. Past that, the API answers `429` with `Retry-After`, the number of seconds until the minute ends. That is enough to provision your clients one after the other; spread a bulk import over a few minutes.
+
+## Pagination
+
+`GET /workspaces` answers a page at a time, oldest workspace first:
+
+- `limit`: from 1 to 100, 50 by default.
+- `cursor`: the `nextCursor` of the previous page.
+
+```json
+{ "data": [{ "id": 4211, "name": "Acme" }], "nextCursor": "4211" }
+```
+
+`nextCursor` is `null` on the last page. `GET /credit` pages the history of your reserve the same way, newest first, 50 movements a page, with `cursor` alone.
+
+## Retries without doubles
+
+A call that times out may have gone through. Two fields let you send it again safely:
+
+- **`externalId`** on `POST /workspaces`: your own id for the client, up to 200 characters, unique within your organization. Calling again with the same one answers the workspace already made, with `"replayed": true`, instead of a second one. Find a workspace by it with `GET /workspaces?externalId=…`.
+- **`requestId`** on `POST /workspaces/{workspaceId}/credit` and `.../credit/take-back`: a UUID you draw once per intent and send again on every retry of it. The same `requestId` never moves credit twice.
+
+## Workspaces you pay for
+
+`GET /organization` answers `workspaces.used` and `workspaces.max`: how many workspaces you run, and the number your organization pays for. Archived workspaces do not count.
+
+Creating a workspace, or restoring an archived one, past `workspaces.max` answers `409` with `workspace_limit_reached`. Archive a workspace to free its place, or have an owner raise the number in the console, under **Billing**: see [Change the number of workspaces](/organizations#change-the-number-of-workspaces). The API does not change your subscription.
+
+## Credit
+
+Amounts you send are whole credits: one credit is $0.01, so 10,000 credits are $100. A single call moves from 1 to 10,000,000 credits.
+
+Amounts the API answers end in `Micros`: millionths of a dollar, so 10,000 micros are one credit. `balanceMicros` is what is left in your reserve, `usedMicros` and `leftMicros` what a workspace spent since its month began and what it can still spend.
+
+The API gives and takes back credit already in your reserve. To buy credit, use the console, see [Buy credit](/organizations#buy-credit).
+
+## A suspended organization
+
+While your organization is suspended, the API still reads: your workspaces, their usage, your credit. Every change answers `403` with `organization_suspended`, until the organization subscribes again. See [When an organization is suspended](/organizations#when-an-organization-is-suspended).
+
+## Webhooks
+
+`POST /webhooks` has Rerun send events to a URL of yours. An organization's webhook hears every workspace you run: every event a workspace webhook can listen to, see [the catalog](/api/outgoing-webhooks#events), plus two of its own:
+
+| Event | When |
+| --- | --- |
+| `workspace.ready` | Every Box and coworker asked for when a workspace was created through the API is up |
+| `workspace.setup_failed` | That setup ended with at least one step failed |
+
+Events are delivered, retried and signed as for a workspace, with the secret `POST /webhooks` answers once: see [Check the signature](/api/outgoing-webhooks#check-the-signature). An organization holds up to 20 webhooks, each listening to 1 to 100 events. Its URL must be public, in `https` or `http`.
+
+## Reference
+
+| Group | Operations |
+| --- | --- |
+| Organization | [Get organization](/api/organization/reference/organization/get-organization), [Update organization brand](/api/organization/reference/organization/update-organization-brand) |
+| Workspaces | [List](/api/organization/reference/workspaces/list-workspaces), [create](/api/organization/reference/workspaces/create-workspace), [get](/api/organization/reference/workspaces/get-workspace), [update](/api/organization/reference/workspaces/update-workspace), [archive](/api/organization/reference/workspaces/archive-workspace), [restore](/api/organization/reference/workspaces/restore-workspace), [delete](/api/organization/reference/workspaces/delete-workspace) |
+| Members | [List](/api/organization/reference/members/list-workspace-members), [add](/api/organization/reference/members/add-workspace-member), [update](/api/organization/reference/members/update-workspace-member), [remove](/api/organization/reference/members/remove-workspace-member), [resend an invitation](/api/organization/reference/members/resend-workspace-invitation), [revoke an invitation](/api/organization/reference/members/revoke-workspace-invitation) |
+| Boxes | [List](/api/organization/reference/boxes/list-boxes), [create](/api/organization/reference/boxes/create-boxes), [rename](/api/organization/reference/boxes/rename-box), [delete](/api/organization/reference/boxes/delete-box), [list access](/api/organization/reference/boxes/list-box-members), [set access](/api/organization/reference/boxes/set-box-member-access) |
+| Coworkers | [List](/api/organization/reference/coworkers/list-coworkers), [get](/api/organization/reference/coworkers/get-coworker), [create](/api/organization/reference/coworkers/create-coworker), [update](/api/organization/reference/coworkers/update-coworker), [delete](/api/organization/reference/coworkers/delete-coworker) |
+| Workspace tools | [List](/api/organization/reference/workspace-tools/list-workspace-tools), [run](/api/organization/reference/workspace-tools/run-workspace-tool) |
+| Credit and usage | [Get credit](/api/organization/reference/credit/get-credit), [allocate](/api/organization/reference/credit/allocate-credit), [take back](/api/organization/reference/credit/take-back-credit), [usage](/api/organization/reference/credit/get-usage), [usage of a workspace](/api/organization/reference/credit/get-workspace-usage) |
+| Webhooks | [List](/api/organization/reference/webhooks/list-webhooks), [create](/api/organization/reference/webhooks/create-webhook), [delete](/api/organization/reference/webhooks/delete-webhook) |
+| Team | [List](/api/organization/reference/team/list-team), [invite](/api/organization/reference/team/invite-team-member), [revoke an invitation](/api/organization/reference/team/revoke-team-invitation), [remove](/api/organization/reference/team/remove-team-member) |
+
+`GET /workspaces/{workspaceId}/tools` lists every other tool of the [workspace MCP server](/api/introduction#tool-index) you can run in a client's workspace (skills, memory and files, the Brain, scheduled tasks, triggers, runs, conversations, databases, apps, the Vault, published pages, share links), and `POST /workspaces/{workspaceId}/tools/{tool}` runs one, its arguments as the body. A read key lists and runs the tools that read. The template tools are not part of it.

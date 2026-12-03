@@ -5,7 +5,7 @@ description: "One MCP endpoint to build and drive coworkers from anywhere, plus 
 
 import PaidPlanNote from '/snippets/paid-plan-note.mdx'
 
-Rerun exposes two programmatic surfaces, and only two.
+A workspace exposes two programmatic surfaces, and only two. An agency that runs workspaces for its clients also has the [Organization API](/api/organization/overview).
 
 <CardGroup cols={2}>
   <Card title="The MCP server" icon="plug" href="/api/protocol">
@@ -26,9 +26,11 @@ flowchart TB
 
 <PaidPlanNote />
 
-## There is no REST API
+## No REST API for a workspace
 
-Every capability is reached through the MCP server. There is no OpenAPI document, and the routes the Rerun web, desktop and mobile apps call take a signed-in session, never an API key. If you are writing a plain HTTP client rather than plugging in an AI coding assistant, you still call the MCP endpoint: it is ordinary JSON-RPC 2.0 over `POST`, so `curl` works fine. See [Protocol](/api/protocol).
+Every capability of a workspace is reached through the MCP server. The routes the Rerun web, desktop and mobile apps call take a signed-in session, never an API key. If you are writing a plain HTTP client rather than plugging in an AI coding assistant, you still call the MCP endpoint: it is ordinary JSON-RPC 2.0 over `POST`, so `curl` works fine. See [Protocol](/api/protocol).
+
+The [Organization API](/api/organization/overview) is the exception: an organization runs the workspaces of its clients over REST, with an [OpenAPI document](/api/organization/overview#base-url), or over an MCP server of its own, with an organization key (`rko_`).
 
 ## Who this is for
 
@@ -99,7 +101,7 @@ An API key belongs to one workspace and acts with the access of the member who c
 Some things are deliberately left to the app, mostly because they involve a secret or a decision that should not be automated. See [Limits and guarantees](/api/limits) for the full list. The short version:
 
 - No credential ever goes through the API. `attach_connector` and `add_vault_entry` declare an app, and the account owner finishes the sign-in in the app.
-- No billing, no plan change, no member management.
+- No billing, no plan change, no member management. An organization manages the members of its clients' workspaces through the [Organization API](/api/organization/overview).
 - No API key management. You cannot mint or revoke a key over MCP.
 - No template publication. You submit a draft, the Rerun team publishes it.
 

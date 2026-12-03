@@ -1,0 +1,110 @@
+---
+title: "Organization MCP server"
+description: "Give Claude Code, Codex, Cursor or your own agent the organization API as tools, and every tool of a workspace in each of your clients' workspaces."
+---
+
+The organization API is also an MCP server. An AI agent connected to it runs your organization the way your team does in the console: "create a workspace for Acme Bakery, invite Léa as its admin without an email, and give it a sales coworker".
+
+```
+https://app.rerun.build/api/mcp/organization
+```
+
+It speaks the same stateless JSON-RPC 2.0 over `POST` as the [workspace MCP server](/api/protocol): no SSE stream, no session, each request carries its key. It takes a key of your organization (`rko_`), see [Authentication](/api/organization/overview#authentication).
+
+<Info>
+  Replace `rko_your_key` with your key. The server takes a key in a header only: a client that can only sign in by OAuth, such as a custom connector of Claude Desktop, claude.ai or the ChatGPT app, cannot connect to it.
+</Info>
+
+## Claude Code
+
+```bash
+claude mcp add --transport http rerun-organization https://app.rerun.build/api/mcp/organization --header "Authorization: Bearer rko_your_key"
+```
+
+Then ask Claude Code what it can do for your organization. It calls `tools/list` on its own.
+
+## Codex
+
+```bash
+export RERUN_ORGANIZATION_KEY="rko_your_key"
+codex mcp add rerun-organization --url https://app.rerun.build/api/mcp/organization --bearer-token-env-var RERUN_ORGANIZATION_KEY
+```
+
+## Cursor
+
+```json ~/.cursor/mcp.json
+{
+  "mcpServers": {
+    "rerun-organization": {
+      "url": "https://app.rerun.build/api/mcp/organization",
+      "headers": {
+        "Authorization": "Bearer rko_your_key"
+      }
+    }
+  }
+}
+```
+
+## Any other client
+
+| Field | Value |
+| --- | --- |
+| Server URL | `https://app.rerun.build/api/mcp/organization` |
+| Transport | HTTP |
+| Header | `Authorization: Bearer rko_your_key` |
+
+```bash
+curl -s https://app.rerun.build/api/mcp/organization \
+  -H "Authorization: Bearer rko_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+## The tools
+
+`tools/list` answers two kinds of tools, filtered by the key:
+
+- **One tool per operation of the API**, named after it in snake case: [Create workspace](/api/organization/reference/workspaces/create-workspace) is `create_workspace`, [Allocate credit](/api/organization/reference/credit/allocate-credit) is `allocate_credit`. Its arguments are the path parameters, the query and the body of the operation, in one object. Each page of the [reference](/api/organization/overview#reference) names its tool. Only [List workspace tools](/api/organization/reference/workspace-tools/list-workspace-tools) and [Run workspace tool](/api/organization/reference/workspace-tools/run-workspace-tool) have none: here, each workspace tool is a tool of its own.
+- **Every tool of the [workspace MCP server](/api/introduction#tool-index)**, with one more required argument, `workspaceId`, the client's workspace it runs in, by its id from `list_workspaces`. The tools that create, read, change and delete Boxes and coworkers are listed once, as operations (`create_boxes`, `list_coworkers`, `create_coworker`…). The template tools are not part of it.
+
+The workspace tools it lists:
+
+| Group | Tools |
+| --- | --- |
+| Coworkers | `get_team_status` `list_ai_connections` `set_default_model` |
+| Skills | `list_skills` `get_skill` `read_skill_file` `upsert_skill` `delete_skill` `list_brain_skills` `share_skill_to_brain` `set_brain_skill_audience` |
+| Memory and files | `write_memory` `list_memories` `recall_memories` `update_memory` `delete_memory` `upload_workspace_file` `list_files` `read_file` |
+| Brain | `list_brain_pages` `search_brain` `get_brain_page` `write_brain_page` `delete_brain_page` |
+| Scheduled tasks | `list_schedules` `upsert_schedule` `run_schedule_now` `delete_schedule` |
+| Triggers | `list_triggers` `upsert_trigger` `test_trigger` `rotate_trigger_token` `delete_trigger` |
+| Messages and runs | `send_message` `list_runs` `get_run` `cancel_run` |
+| Conversations and cards | `list_conversations` `read_conversation` `search_conversations` `archive_conversation` `restore_conversation` `delete_conversation` `list_pending_cards` `answer_card` |
+| Databases | `list_tables` `db_query` `db_execute` `list_space_tables` `space_db_query` `space_db_execute` |
+| Apps | `search_connectors` `list_connectors` `list_agent_connectors` `attach_connector` `detach_connector` |
+| Vault | `list_vault` `add_vault_entry` `attach_vault_entry` `detach_vault_entry` `share_vault_entry` `rename_vault_entry` `delete_vault_entry` |
+| Published pages | `list_published_pages` `publish_file` `update_published_page` `unpublish_page` |
+| Share links | `plan_agent_share` `create_agent_share` `list_agent_shares` `revoke_agent_share` |
+
+Their arguments and answers are the ones of the [tool reference](/api/tools/agents), plus `workspaceId`. They run as your team, which never shows among the members of the workspace.
+
+What the key sees:
+
+- A read key lists only the tools that read, operations and workspace tools alike.
+- The owner-only operations (`update_organization_brand`, `invite_team_member`, `revoke_team_invitation`, `remove_team_member`) show only to a key whose author is an owner.
+
+## Errors
+
+A refusal comes back as a tool result with `isError: true`, its text the JSON body of the [REST errors](/api/organization/overview#errors), so the agent reads the reason and corrects its arguments:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [{ "type": "text", "text": "{\"error\":{\"code\":\"read_only_key\",\"message\":\"This API key is read only. Ask an owner of the organization for a key with write access.\"}}" }],
+    "isError": true
+  }
+}
+```
+
+A missing or revoked key answers `401 Unauthorized` in plain text, and past the [rate limit](/api/organization/overview#rate-limit) of 120 calls a minute, `429` with `Retry-After`. A tool call counts as one call, like a `tools/list`.

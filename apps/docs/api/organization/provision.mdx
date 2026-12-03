@@ -1,0 +1,171 @@
+---
+title: "Provision a client in one call"
+description: "Create a client's workspace with its people, its Boxes and its coworkers in one request, then know when it is ready."
+---
+
+One `POST /workspaces` creates the workspace of a new client, invites its people, gives it credit, and asks for its Boxes and coworkers. The workspace and the invitations exist when the call answers. The Boxes and coworkers come a little later, once the machine of the workspace is up: you follow them in `setup`, or a webhook tells you.
+
+```mermaid
+sequenceDiagram
+  participant Y as Your backend
+  participant R as Rerun
+  Y->>R: POST /workspaces (members, boxes, coworkers)
+  R-->>Y: 201, the workspace with setup: pending
+  Note over R: the machine starts, then the Boxes, then each coworker
+  R-->>Y: webhook workspace.ready (or workspace.setup_failed)
+  Y->>R: GET /workspaces/{workspaceId}
+  R-->>Y: setup: ready
+```
+
+You need a key with **Write** access, see [Authentication](/api/organization/overview#authentication).
+
+## 1. Create the workspace
+
+```bash
+curl https://app.rerun.build/api/organization/v1/workspaces \
+  -H "Authorization: Bearer rko_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Acme Bakery",
+    "externalId": "crm-4821",
+    "locale": "en",
+    "credits": 50000,
+    "members": [
+      { "email": "lea@acme-bakery.com", "role": "admin", "notify": false }
+    ],
+    "boxes": [{ "name": "Sales" }, { "name": "Support" }],
+    "coworkers": [
+      { "name": "Nora", "box": "Sales", "soul": "You follow up every quote Acme Bakery sends within two days." },
+      { "name": "Sam", "box": "Support", "soul": "You answer the support inbox of Acme Bakery." }
+    ]
+  }'
+```
+
+| Field | What it does |
+| --- | --- |
+| `name` | The name of the workspace, 1 to 60 characters. Required |
+| `externalId` | Your own id for this client, up to 200 characters. Send it again on a retry: the second call answers the workspace already made, with `"replayed": true`, instead of a new one |
+| `locale` | The language of the workspace: `en`, `fr`, `es`, `pt`, `de`, `tr`, `ar`, `zh`, `zh-TW`, `he`, `ko`, `ro`, `uk` or `nl`. English when you leave it out. Any other value is refused |
+| `credits` | Credit moved from your reserve to the workspace, in whole credits (1 credit = $0.01). Leave it out and the workspace runs on its people's own Claude or ChatGPT plan |
+| `members` | Up to 50 people to invite, see [Invite without an email](#invite-without-an-email) |
+| `boxes` | Up to 20 Boxes, by name, 1 to 60 characters each, in the order they read on the board |
+| `coworkers` | Up to 50 coworkers. Each one needs a `name` and the `box` it goes in, by the name of a Box of `boxes` or of one the workspace already has. `soul` (up to 50,000 characters) is who the coworker is. Every other argument of [`create_agent`](/api/tools/agents#create_agent) is accepted too |
+
+The call answers `201`:
+
+```json
+{
+  "workspace": {
+    "id": 4211,
+    "name": "Acme Bakery",
+    "externalId": "crm-4821",
+    "locale": "en",
+    "status": "active",
+    "machine": "none",
+    "memberCount": 0,
+    "coworkerCount": 0,
+    "credit": { "usedMicros": 0, "leftMicros": 500000000, "given": true },
+    "setup": {
+      "status": "pending",
+      "steps": [
+        { "name": "boxes", "status": "pending" },
+        { "name": "coworker:1:Nora", "status": "pending" },
+        { "name": "coworker:2:Sam", "status": "pending" }
+      ],
+      "updatedAt": "2026-12-03T10:12:00.000Z"
+    }
+  },
+  "members": [{ "email": "lea@acme-bakery.com", "inviteUrl": "https://your-agency.rerun.work/..." }],
+  "replayed": false,
+  "creditMoved": true
+}
+```
+
+- `creditMoved: false` means the workspace exists but the credit could not move, for example because your reserve is short. Give it again with [Allocate credit](/api/organization/reference/credit/allocate-credit).
+- A replayed call (`"replayed": true`) creates nothing, invites nobody and starts no setup: `members` is empty.
+- Past the number of workspaces your organization pays for, the call answers `409` with `workspace_limit_reached` and creates nothing. See [Workspaces you pay for](/api/organization/overview#workspaces-you-pay-for).
+
+## Invite without an email
+
+By default, Rerun emails each member an invitation from your brand, valid for 7 days. With `"notify": false`, Rerun sends nothing: you tell your client yourself, in your own onboarding email or inside your product. The person joins in either of two ways:
+
+- by signing in at your address with the email you invited, with the code Rerun sends to that email;
+- through `inviteUrl`, the link the answer gives for each member. Only the person invited can use it.
+
+Each member also takes a `role`, `admin` (runs the workspace) or `member` (uses it, the default), and a `boxScope`: `all` (every Box open to the workspace, the default) or `assigned` (only the Boxes you give them with [Set Box access](/api/organization/reference/boxes/set-box-member-access)).
+
+[Resend an invitation](/api/organization/reference/members/resend-workspace-invitation) extends it by 7 days from now. With `notify=false` it sends no email either and answers the link again.
+
+## 2. Follow the setup
+
+`setup` on the workspace says where the provisioning stands, step by step. Its `status`, and the `status` of each step, is `pending`, `running`, `ready` or `failed`:
+
+- `boxes` creates every Box of `boxes` at once. The first Box also claims the machine of the workspace, which takes a few seconds.
+- `coworker:<n>:<name>` creates one coworker in its Box, in the order you sent them.
+
+A failed step carries an `error` that says why, and the setup goes on with the next one. A coworker whose `box` names no Box of the workspace fails on its own, the others are still created. When every step is done, `setup.status` is `ready`, or `failed` if any step failed.
+
+Two ways to know it is done:
+
+<Tabs>
+  <Tab title="A webhook">
+    Create an organization webhook once, listening to `workspace.ready` and `workspace.setup_failed`:
+
+    ```bash
+    curl https://app.rerun.build/api/organization/v1/webhooks \
+      -H "Authorization: Bearer rko_your_key" \
+      -H "Content-Type: application/json" \
+      -d '{ "name": "Provisioning", "url": "https://example.com/rerun", "events": ["workspace.ready", "workspace.setup_failed"] }'
+    ```
+
+    Keep the `secret` it answers: it is shown once, and it signs every delivery. Each workspace sends one of the two events when its setup ends, with the final `setup`:
+
+    ```json
+    {
+      "id": "evt_Qm3Jt0wVb9cK2nRf",
+      "type": "workspace.ready",
+      "created_at": "2026-12-03T10:13:41.000Z",
+      "workspace": { "id": "4211", "name": "Acme Bakery" },
+      "coworker": null,
+      "setup": {
+        "status": "ready",
+        "steps": [
+          { "name": "boxes", "status": "ready" },
+          { "name": "coworker:1:Nora", "status": "ready" },
+          { "name": "coworker:2:Sam", "status": "ready" }
+        ],
+        "updatedAt": "2026-12-03T10:13:41.000Z"
+      }
+    }
+    ```
+
+    See [What Rerun sends](/api/outgoing-webhooks#what-rerun-sends) for the headers and [Check the signature](/api/outgoing-webhooks#check-the-signature) for the signature.
+  </Tab>
+  <Tab title="Polling">
+    Read the workspace until `setup.status` is `ready` or `failed`:
+
+    ```bash
+    curl https://app.rerun.build/api/organization/v1/workspaces/4211 \
+      -H "Authorization: Bearer rko_your_key"
+    ```
+
+    Every few seconds is plenty. Each read counts toward the [rate limit](/api/organization/overview#rate-limit) of your key.
+  </Tab>
+</Tabs>
+
+A workspace you created without `boxes` nor `coworkers` has `setup: null`: there is nothing to wait for.
+
+## 3. Fix a failed step
+
+A failed setup leaves what worked in place. Create what is missing yourself, with the same key:
+
+- the Boxes: [Create Boxes](/api/organization/reference/boxes/create-boxes);
+- a coworker: [Create coworker](/api/organization/reference/coworkers/create-coworker), with the `spaceId` of its Box from [List Boxes](/api/organization/reference/boxes/list-boxes).
+
+The setup runs with the rights of the person who created the key. If they leave your team before it ends, the steps not done yet fail with that reason.
+
+## Then
+
+- Give the workspace more credit with [Allocate credit](/api/organization/reference/credit/allocate-credit), with a `requestId` you keep for the retries.
+- Follow what it spends with [Get usage](/api/organization/reference/credit/get-usage).
+- Change its coworkers, skills, scheduled tasks and data with the [workspace tools](/api/organization/overview#reference).
