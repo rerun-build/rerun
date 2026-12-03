@@ -1,6 +1,7 @@
-import { isWhiteLabel, type Brand, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec } from '@rerun/contracts'
+import { FULL_ACCESS, isWhiteLabel, type Brand, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec, type WorkspaceFeatures } from '@rerun/contracts'
 
 import { brandTools } from '@/lib/brand/text'
+import { toolAllowed } from '@/lib/workspace/feature-tools'
 
 import { brandOf, isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
@@ -156,8 +157,11 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
     }
 }
 
-export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
+// `allowed`: what the organization that runs the workspace leaves its client; a tool it closed is
+// refused by the hub anyway, so the Chief of Staff is not handed it to offer.
+export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures } & ForemanBoxFeatures = {}): ForemanBrief {
     const brand = brandOf(state)
-    const tools = [...hubToolDefs(options).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
+    const allowed = options.allowed ?? FULL_ACCESS
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
     return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools) }
 }

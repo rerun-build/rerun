@@ -18,6 +18,7 @@ import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta
 import { failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { brainProposalPayload, emitCoworkerEvent } from '@/lib/webhooks/hub-events'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // A box that predates the brain answers 404 on every /brain route: the dialog shows an "update
 // your box" state rather than an error.
@@ -84,6 +85,7 @@ const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCo
 // Read again as the files of an import land: they are filed before their bytes arrive.
 export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null> {
     try {
+        await requireFeatureContext('brain')
         return await readFileMeta(await requireWorkspaceConnection())
     } catch {
         return null
@@ -92,6 +94,7 @@ export async function listBrainFileMetaAction(): Promise<BrainFileMeta[] | null>
 
 export async function loadBrainAction(): Promise<BrainOverview> {
     try {
+        await requireFeatureContext('brain')
         const conn = await requireWorkspaceConnection()
         const seen = readBoxes()
         const [pages, openProposals, files, skills, audienceAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
@@ -112,6 +115,7 @@ export async function loadBrainAction(): Promise<BrainOverview> {
 }
 
 export async function readBrainPageAction(slug: string): Promise<engine.BrainPageDetail | null> {
+    await requireFeatureContext('brain')
     const conn = await requireWorkspaceConnection()
     try {
         return await engine.readBrainPage(conn, slug)
@@ -130,6 +134,7 @@ export type BrainWriteResult = { ok: true; detail: engine.BrainPageDetail } | (A
 // leaves the page written, under Everyone, where its Box property moves it in one click.
 export async function saveBrainPageAction(slug: string, input: BrainPageInput, filing?: { spaceId: string }): Promise<BrainWriteResult> {
     try {
+        await requireFeatureContext('brain')
         const { conn, author } = await authorContext()
         const detail = await engine.writeBrainPage(conn, slug, { ...input, author })
         if (!filing) return { ok: true, detail }
@@ -148,6 +153,7 @@ export type BrainMetaResult<T> = { ok: true; value: T } | ActionFailure
 
 export async function setBrainPageMetaAction(slug: string, patch: BrainItemMetaPatch): Promise<BrainMetaResult<engine.BrainPageDetail>> {
     try {
+        await requireFeatureContext('brain')
         const conn = await requireWorkspaceConnection()
         return { ok: true, value: await engine.setBrainPageMeta(conn, slug, brainItemMetaPatchSchema.parse(patch)) }
     } catch (err) {
@@ -158,6 +164,7 @@ export async function setBrainPageMetaAction(slug: string, patch: BrainItemMetaP
 // Files the given paths of the shared folder; the person becomes the author of the ones not filed yet.
 export async function setBrainFilesMetaAction(input: { paths: string[] } & BrainItemMetaPatch): Promise<BrainMetaResult<BrainFileMeta[]>> {
     try {
+        await requireFeatureContext('brain')
         const { conn, author } = await authorContext()
         return { ok: true, value: await engine.setBrainFileMeta(conn, brainFilesMetaWriteSchema.parse({ ...input, author })) }
     } catch (err) {
@@ -167,6 +174,7 @@ export async function setBrainFilesMetaAction(input: { paths: string[] } & Brain
 
 export async function deleteBrainPageAction(slug: string): Promise<{ ok: boolean } & Partial<ActionRefusal>> {
     try {
+        await requireFeatureContext('brain')
         await engine.deleteBrainPage(await requireWorkspaceConnection(), slug)
         return { ok: true }
     } catch (err) {
@@ -176,6 +184,7 @@ export async function deleteBrainPageAction(slug: string): Promise<{ ok: boolean
 
 export async function readBrainRevisionAction(slug: string, revisionId: string): Promise<{ revision: BrainRevision; content: string } | null> {
     try {
+        await requireFeatureContext('brain')
         return await engine.readBrainRevision(await requireWorkspaceConnection(), slug, revisionId)
     } catch {
         return null
@@ -184,6 +193,7 @@ export async function readBrainRevisionAction(slug: string, revisionId: string):
 
 export async function revertBrainPageAction(slug: string, revisionId: string, expectedHash?: string): Promise<BrainWriteResult> {
     try {
+        await requireFeatureContext('brain')
         const { conn, author } = await authorContext()
         return { ok: true, detail: await engine.revertBrainPage(conn, slug, revisionId, author, expectedHash) }
     } catch (err) {
@@ -194,6 +204,7 @@ export async function revertBrainPageAction(slug: string, revisionId: string, ex
 
 export async function confirmBrainSectionsAction(slug: string, headings: string[] | null): Promise<BrainWriteResult> {
     try {
+        await requireFeatureContext('brain')
         return { ok: true, detail: await engine.confirmBrainSections(await requireWorkspaceConnection(), slug, headings) }
     } catch (err) {
         return { ok: false, conflict: false, ...refusalOf(err, 'confirmBrainPageFailed') }
@@ -202,6 +213,7 @@ export async function confirmBrainSectionsAction(slug: string, headings: string[
 
 export async function listBrainProposalsAction(): Promise<BrainProposal[]> {
     try {
+        await requireFeatureContext('brain')
         return await engine.listBrainProposals(await requireWorkspaceConnection(), 'proposed')
     } catch (err) {
         if (err instanceof NoEngineError || isMissingRoute(err)) return []
@@ -227,6 +239,7 @@ export async function decideBrainProposalAction(
     edits: BrainProposalEdits = {}
 ): Promise<{ ok: true; proposal: BrainProposal } | ActionFailure> {
     try {
+        await requireFeatureContext('brain')
         const { conn, author, workspaceId } = await authorContext()
         const proposal = await engine.decideBrainProposal(conn, proposalId, decision, decision === 'accept' ? { ...edits, decidedBy: author } : { decidedBy: author })
         const type = decision === 'accept' ? 'brain_proposal.accepted' : 'brain_proposal.dismissed'
@@ -267,6 +280,7 @@ export async function listBrainSkillsAction(): Promise<BrainSkillsForTab | null>
 
 export async function setBrainSkillAudienceAction(slug: string, audience: SkillAudience): Promise<BrainSkillResult> {
     try {
+        await requireFeatureContext('brain')
         const conn = await requireWorkspaceConnection()
         const seen = await readBoxes()
         return { ok: true, skill: await saveSkillAudience({ conn, workspaceId: seen.workspaceId, slug, audience, visible: visibleOf(seen) }) }
@@ -279,6 +293,7 @@ export async function setBrainSkillAudienceAction(slug: string, audience: SkillA
 // coworker that gets the skill through its Box or the whole workspace is changed in the Brain instead.
 export async function setCoworkerUsesBrainSkillAction(agentId: string, slug: string, uses: boolean): Promise<BrainSkillResult> {
     try {
+        await requireFeatureContext('brain')
         const { conn } = await resolveAgentTarget(agentId, 'manage')
         const seen = await readBoxes()
         const coworker = seen.coworkers.find(item => item.id === agentId)
@@ -295,6 +310,7 @@ export async function setCoworkerUsesBrainSkillAction(agentId: string, slug: str
 
 export async function createBrainSkillAction(input: { name: string; description: string; body: string }): Promise<BrainSkillResult> {
     try {
+        await requireFeatureContext('brain')
         const { conn, author } = await authorContext()
         return { ok: true, skill: await engine.createBrainSkill(conn, { ...input, author }) }
     } catch (err) {
@@ -304,6 +320,7 @@ export async function createBrainSkillAction(input: { name: string; description:
 
 export async function updateBrainSkillAction(slug: string, patch: { description?: string; body?: string }): Promise<BrainSkillResult> {
     try {
+        await requireFeatureContext('brain')
         const ctx = await requireWorkspaceContext()
         const [conn, directory] = await Promise.all([requireWorkspaceConnection(), readAudienceDirectory(ctx.workspace.id)])
         return { ok: true, skill: hubSkillOf(await engine.updateBrainSkill(conn, slug, patch), directory) }
@@ -314,6 +331,7 @@ export async function updateBrainSkillAction(slug: string, patch: { description?
 
 export async function deleteBrainSkillAction(slug: string): Promise<{ ok: boolean } & Partial<ActionRefusal>> {
     try {
+        await requireFeatureContext('brain')
         await engine.deleteBrainSkill(await requireWorkspaceConnection(), slug)
         return { ok: true }
     } catch (err) {
@@ -350,6 +368,7 @@ export async function listShareableSkillsAction(): Promise<ShareableSkills[]> {
 // `audience` in the hub's ids, `null` for the whole workspace; the coworker it comes from always keeps it.
 export async function shareSkillToBrainAction(agentId: string, slug: string, audience: SkillAudience = null): Promise<BrainSkillResult> {
     try {
+        await requireFeatureContext('brain')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const { coworkers, workspaceId } = await readBoxes()
         const coworker = coworkers.find(item => item.id === agentId)

@@ -14,6 +14,8 @@ import { scopeRefusal, scopedToolDefs, withoutCredentialUrls } from '@/lib/mcp/k
 import { resourceMetadataChallenge } from '@/lib/mcp/oauth-server'
 import { responseTooLarge, tooLargeMessage } from '@/lib/mcp/truncate'
 import { requestOrigin } from '@/lib/request-host'
+import { toolAllowed } from '@/lib/workspace/feature-tools'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 
 // The "Rerun" MCP server: it lets an external AI agent (Claude Code and friends) shape a
 // Rerun account — agents, their prompt, their skills, their scheduled tasks, their
@@ -66,6 +68,11 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         return new Response('Unauthorized', { status: 401, headers: challenge })
     }
 
+    // An organization that closed the keys of this workspace closes the server they open; an import key
+    // only ever creates a coworker.
+    const features = await workspaceFeaturesOf(key.workspaceId)
+    if (!features[isImportKey(key) ? 'createCoworkers' : 'apiKeys']) return new Response('Forbidden', { status: 403 })
+
     let rpc: { jsonrpc?: string; id?: unknown; method?: string; params?: Record<string, unknown> }
     try {
         rpc = await req.json()
@@ -90,7 +97,8 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
     }
 
     if (method === 'tools/list') {
-        const defs = isImportKey(key) ? importToolDefs(ACCOUNT_TOOL_DEFS) : scopedToolDefs(key, ACCOUNT_TOOL_DEFS)
+        const keyDefs = isImportKey(key) ? importToolDefs(ACCOUNT_TOOL_DEFS) : scopedToolDefs(key, ACCOUNT_TOOL_DEFS)
+        const defs = keyDefs.filter(def => toolAllowed(features, def.name))
         return rpcResult(id, { tools: brandTools(defs, await workspaceBrand(key.workspaceId)) })
     }
 

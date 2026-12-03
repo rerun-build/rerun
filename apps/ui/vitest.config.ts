@@ -28,7 +28,7 @@ export default defineConfig({
         ],
     },
     test: {
-        setupFiles: ['test/setup-env.ts', 'test/intl.ts'],
+        setupFiles: ['test/setup-env.ts', 'test/intl.ts', 'test/workspace-features.ts'],
         // The tests of Rerun Cloud's side run with the app's, against the same aliases and setup.
         include: ['**/*.test.?(c|m)[jt]s?(x)', `${I18N_SCRIPTS}/**/*.test.mjs`, `${MOBILE_CONTRACT_SCRIPTS}/**/*.test.mjs`, ...(HAS_CLOUD ? [`${CLOUD_SOURCE}/**/*.test.?(c|m)[jt]s?(x)`, `${ADMIN_APP}/{app,lib}/**/*.test.?(c|m)[jt]s?(x)`] : [])],
         coverage: {

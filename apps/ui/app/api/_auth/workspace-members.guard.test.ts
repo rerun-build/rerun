@@ -109,6 +109,7 @@ const NAMES_ALLOWED: Record<string, string> = {
     'ee/services/referral-attach.service.ts': 'the first name of who referred, on their own link',
     'ee/lib/organizations/console.server.ts': 'the caller reading their own name, in the console',
     'ee/services/organization-admin.service.ts': 'the console, read by the team alone',
+    'ee/services/organization-api-keys.service.ts': 'the console, read by the team alone',
     'ee/services/organization-credit.service.ts': 'the console, read by the team alone',
     'ee/services/organization-team.service.ts': 'the console, read by the team alone',
     'ee/services/organization-sign-in.service.ts': 'the address a code is asked for, compared and never shown',

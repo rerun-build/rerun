@@ -13,6 +13,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // Unlike a template capture, none of this is gated on the sandbox: a share is a transfer to one
 // person behind an unguessable, revocable token, not a page anyone installs from. What replaces
@@ -23,6 +24,7 @@ type ActionResult<T = unknown> = ({ ok: true } & T) | ActionFailure
 
 export async function planAgentShareAction(agentId: string): Promise<ActionResult<{ plan: AgentSharePlan }>> {
     try {
+        await requireFeatureContext('shareLinks')
         const id = z.string().uuid().parse(agentId)
         const { workspace_id } = await assertAgentInWorkspace(id, 'manage')
         return { ok: true, plan: await planAgentShare(createServiceRoleClient(), id, workspace_id) }
@@ -35,6 +37,7 @@ const createInputSchema = z.object({ agentId: z.string().uuid(), include: agentS
 
 export async function createAgentShareAction(input: unknown): Promise<ActionResult<{ url: string; warnings: string[]; reused: boolean }>> {
     try {
+        await requireFeatureContext('shareLinks')
         const { agentId, include } = createInputSchema.parse(input)
         const ctx = await requireWorkspaceContext()
         await assertAgentInWorkspace(agentId, 'manage', actorFromContext(ctx))
@@ -47,6 +50,7 @@ export async function createAgentShareAction(input: unknown): Promise<ActionResu
 
 export async function listAgentSharesAction(): Promise<ActionResult<{ shares: WorkspaceShare[] }>> {
     try {
+        await requireFeatureContext('shareLinks')
         const ctx = await requireWorkspaceContext()
         const [shares, manageable] = await Promise.all([listWorkspaceShares(ctx.supabase, ctx.workspace.id), shareManageableAgentIds(actorFromContext(ctx))])
         return { ok: true, shares: keepVisible(shares, manageable, share => share.sourceAgentId) }
@@ -57,6 +61,7 @@ export async function listAgentSharesAction(): Promise<ActionResult<{ shares: Wo
 
 export async function revokeAgentShareAction(shareId: string): Promise<ActionResult<object>> {
     try {
+        await requireFeatureContext('shareLinks')
         const id = z.string().uuid().parse(shareId)
         const ctx = await requireWorkspaceContext()
         await assertCanManageShare(ctx.supabase, id, actorFromContext(ctx))
@@ -92,6 +97,7 @@ export type InstallSharedAgentResult = ({ ok: true } & AgentShareInstallOutcome)
 // by hand is enough to skip it.
 export async function installSharedAgentAction(input: unknown): Promise<InstallSharedAgentResult> {
     try {
+        await requireFeatureContext('createCoworkers')
         const { token, spaceId, position } = installInputSchema.parse(input)
         const { actor } = await assertSpaceAccess(spaceId, 'manage')
         const workspace_id = actor.workspaceId

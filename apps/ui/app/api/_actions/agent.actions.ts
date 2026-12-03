@@ -92,8 +92,10 @@ import { nextRunAt } from '@/lib/schedules/cron'
 import { latestOutcomes, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
 
 export async function deleteAgentAction(id: string) {
+    await requireFeatureContext('createCoworkers')
     await assertAgentInWorkspace(id, 'manage')
     return deleteAgent(id)
 }
@@ -111,6 +113,7 @@ export type DuplicateAgentResult = { ok: true; agentId: string; agentName: strin
 // valid destination: they all run on the same engine, where the copy never leaves the machine.
 export async function duplicateAgentAction(input: unknown): Promise<DuplicateAgentResult> {
     try {
+        await requireFeatureContext('createCoworkers')
         const { agentId, spaceId, position } = duplicateInputSchema.parse(input)
         const actor = await requireLightSessionActor()
         const { agent, schedules, triggers } = await duplicateAgent({ actor, agentRowId: agentId, workspaceId: actor.workspaceId, spaceId, position })
@@ -161,6 +164,7 @@ export async function setAgentLookAction(agentId: string, look: CoworkerLook | n
 
 export async function getAgentDetailAction(agentId: string): Promise<EngineAgentDetail | null> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineGetAgent(conn, engineAgentId)
     } catch {
@@ -170,6 +174,7 @@ export async function getAgentDetailAction(agentId: string): Promise<EngineAgent
 
 export async function listAgentToolsAction(agentId: string): Promise<EngineToolFamily[]> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineListAgentTools(conn, engineAgentId)
     } catch {
@@ -221,6 +226,7 @@ export async function allowForemanPaidDataAction(): Promise<SuccessResult> {
 // footprint that no longer exists, so this path refuses to touch them.
 export async function patchAgentMcpServersAction(agentId: string, body: { upsert?: EngineMcpServer[]; remove?: string[] }): Promise<SuccessResult & { detail?: EngineAgentDetail }> {
     try {
+        await requireFeatureContext('connectApps')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const owned = connectorMcpServerNames(await readRegistry(conn, engineAgentId))
         const touched = [...(body.upsert ?? []).map(s => s.name), ...(body.remove ?? [])]
@@ -235,6 +241,7 @@ export async function patchAgentMcpServersAction(agentId: string, body: { upsert
 
 export async function getAgentKeysAction(agentId: string): Promise<{ keys: string[]; engineKeys: string[] }> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         return await engineGetAgentKeys(conn, engineAgentId)
     } catch {
@@ -291,6 +298,7 @@ export async function getAgentContextAction(agentId: string): Promise<AgentConte
 
 export async function updateAgentKeysAction(agentId: string, body: { set?: Record<string, string>; remove?: string[] }): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineUpdateAgentKeys(conn, engineAgentId, body)
         return { success: true }
@@ -415,6 +423,7 @@ export async function purgeAgentTableAction(agentId: string, table: string): Pro
 // separate actions its charts used to queue one after the other on every tick.
 export async function readAgentMonitoringAction(agentId: string, usageRange: UsageTimeRange, queries: StatsQuery[]): Promise<{ usage: EngineUsageBucket[] | null; stats: (EngineStatsPoint[] | null)[] }> {
     try {
+        await requireFeatureContext('usage')
         const parsed = queries.map(query => statsQuerySchema.parse(query))
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [usage, stats] = await Promise.all([
@@ -438,6 +447,7 @@ async function connectorSkillError(conn: EngineConnection, engineAgentId: string
 
 export async function listSkillsAction(agentId: string): Promise<EngineSkillWithSource[]> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [skills, registry] = await Promise.all([engineListSkills(conn, engineAgentId), readRegistry(conn, engineAgentId)])
         const fromConnector = connectorSkillSlugs(registry)
@@ -451,6 +461,7 @@ export async function listSkillsAction(agentId: string): Promise<EngineSkillWith
 // `null` when the engine could not answer, so the `/` menu does not claim the agent has no skill.
 export async function listSkillSummariesAction(agentId: string): Promise<EngineSkillSummary[] | null> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineListSkillSummaries(conn, engineAgentId)
     } catch {
@@ -460,6 +471,7 @@ export async function listSkillSummariesAction(agentId: string): Promise<EngineS
 
 export async function getSkillAction(agentId: string, slug: string): Promise<EngineSkill | null> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineGetSkill(conn, engineAgentId, slug)
     } catch {
@@ -469,6 +481,7 @@ export async function getSkillAction(agentId: string, slug: string): Promise<Eng
 
 export async function createSkillAction(agentId: string, params: { name: string; description: string; body: string }): Promise<SuccessResult & { skill?: EngineSkill }> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const skill = await engineCreateSkill(conn, engineAgentId, params)
         return { success: true, skill }
@@ -479,6 +492,7 @@ export async function createSkillAction(agentId: string, params: { name: string;
 
 export async function importSkillAction(agentId: string, content: string, files: EngineSkillFilePayload[] = []): Promise<SuccessResult & { skill?: EngineSkill }> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const skill = await engineImportSkill(conn, engineAgentId, content, files)
         return { success: true, skill }
@@ -489,6 +503,7 @@ export async function importSkillAction(agentId: string, content: string, files:
 
 export async function readSkillFileAction(agentId: string, slug: string, path: string): Promise<{ content: string; truncated: boolean } | null> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const page = await engineReadFileText(conn, skillFilesBase(engineAgentId, slug), path)
         return { content: page.content, truncated: page.truncated ?? page.content.length >= TEXT_FILE_PAGE_CHARS }
@@ -499,6 +514,7 @@ export async function readSkillFileAction(agentId: string, slug: string, path: s
 
 export async function writeSkillFileAction(agentId: string, slug: string, path: string, content: string): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
@@ -511,6 +527,7 @@ export async function writeSkillFileAction(agentId: string, slug: string, path: 
 
 export async function deleteSkillFileAction(agentId: string, slug: string, path: string): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
@@ -523,6 +540,7 @@ export async function deleteSkillFileAction(agentId: string, slug: string, path:
 
 export async function downloadSkillArchiveAction(agentId: string, slug: string): Promise<SuccessResult & { base64?: string }> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const buffer = await engineFetchSkillArchive(conn, engineAgentId, slug)
         return { success: true, base64: Buffer.from(buffer).toString('base64') }
@@ -533,6 +551,7 @@ export async function downloadSkillArchiveAction(agentId: string, slug: string):
 
 export async function updateSkillAction(agentId: string, slug: string, patch: { description?: string; body?: string }): Promise<SuccessResult & { skill?: EngineSkill }> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
@@ -545,6 +564,7 @@ export async function updateSkillAction(agentId: string, slug: string, patch: { 
 
 export async function deleteSkillAction(agentId: string, slug: string): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
@@ -559,6 +579,7 @@ export async function deleteSkillAction(agentId: string, slug: string): Promise<
 
 export async function listMemoriesAction(agentId: string): Promise<EngineMemory[]> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineListMemories(conn, engineAgentId)
     } catch {
@@ -568,6 +589,7 @@ export async function listMemoriesAction(agentId: string): Promise<EngineMemory[
 
 export async function createMemoryAction(agentId: string, params: { content: string; kind?: string; tags?: string[] }): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineCreateMemory(conn, engineAgentId, params)
         return { success: true }
@@ -578,6 +600,7 @@ export async function createMemoryAction(agentId: string, params: { content: str
 
 export async function recallMemoriesAction(agentId: string, query: string, limit = 5): Promise<EngineMemory[]> {
     try {
+        await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineRecallMemories(conn, engineAgentId, { query, limit })
     } catch {
@@ -587,6 +610,7 @@ export async function recallMemoriesAction(agentId: string, query: string, limit
 
 export async function deleteMemoryAction(agentId: string, memoryId: string): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineDeleteMemory(conn, engineAgentId, memoryId)
         return { success: true }
@@ -597,6 +621,7 @@ export async function deleteMemoryAction(agentId: string, memoryId: string): Pro
 
 export async function clearMemoriesAction(agentId: string): Promise<SuccessResult> {
     try {
+        await requireCoworkerConfigContext('edit')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineClearMemories(conn, engineAgentId)
         return { success: true }
@@ -654,6 +679,7 @@ export async function listWorkspaceRoutinesAction(): Promise<WorkspaceRoutines> 
 // read, which is not a coworker without any: the list on screen stays.
 export async function listAgentRoutinesAction(agentId: string): Promise<WorkspaceRoutines | null> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [routines, canRename] = await Promise.all([routinesOf(conn, agentId, engineAgentId, new Date()), supportsScheduleRename(conn)])
         return { routines: routines.sort(byNextRun), canRename }
@@ -699,6 +725,7 @@ function byNextRun(a: WorkspaceRoutine, b: WorkspaceRoutine): number {
 
 export async function getScheduleAction(agentId: string, slug: string): Promise<{ schedule: EngineSchedule; canRename: boolean } | null> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [schedule, canRename] = await Promise.all([engineGetSchedule(conn, engineAgentId, slug), supportsScheduleRename(conn)])
         return { schedule, canRename }
@@ -729,6 +756,7 @@ function namesEveryWeeks(params: { everyWeeks?: number | null }): boolean {
 
 export async function createScheduleAction(agentId: string, params: ScheduleCreateParams): Promise<SuccessResult & { schedule?: EngineSchedule }> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         if (params.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
         if (namesEveryWeeks(params) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
@@ -742,6 +770,7 @@ export async function createScheduleAction(agentId: string, params: ScheduleCrea
 
 export async function updateScheduleAction(agentId: string, slug: string, patch: ScheduleUpdateParams): Promise<SuccessResult & { schedule?: EngineSchedule }> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         if (patch.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
         if (namesEveryWeeks(patch) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
@@ -765,6 +794,7 @@ export async function parseScheduleAction(input: string, ctx: { nowIso: string; 
 
 export async function testScheduleAction(agentId: string, slug: string): Promise<SuccessResult & { runId?: string; sessionId?: string }> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const { runId, sessionId } = await engineRunScheduleNow(conn, engineAgentId, slug)
         return { success: true, runId, sessionId }
@@ -775,6 +805,7 @@ export async function testScheduleAction(agentId: string, slug: string): Promise
 
 export async function deleteScheduleAction(agentId: string, slug: string): Promise<SuccessResult> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineDeleteSchedule(conn, engineAgentId, slug)
         return { success: true }
@@ -789,6 +820,7 @@ export async function deleteScheduleAction(agentId: string, slug: string): Promi
 
 export async function listTriggersAction(agentId: string): Promise<EngineTrigger[]> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineListTriggers(conn, engineAgentId)
     } catch {
@@ -810,6 +842,7 @@ export async function listTaskOutcomesAction(agentId: string): Promise<Record<st
 
 export async function getTriggerAction(agentId: string, slug: string): Promise<EngineTrigger | null> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         return await engineGetTrigger(conn, engineAgentId, slug)
     } catch {
@@ -819,6 +852,7 @@ export async function getTriggerAction(agentId: string, slug: string): Promise<E
 
 export async function createTriggerAction(agentId: string, params: TriggerCreateParams): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const trigger = await engineCreateTrigger(conn, engineAgentId, params)
         await followAsCaller(agentId)
@@ -830,6 +864,7 @@ export async function createTriggerAction(agentId: string, params: TriggerCreate
 
 export async function updateTriggerAction(agentId: string, slug: string, patch: TriggerUpdateParams): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, patch)
         return { success: true, trigger }
@@ -840,6 +875,7 @@ export async function updateTriggerAction(agentId: string, slug: string, patch: 
 
 export async function rotateTriggerTokenAction(agentId: string, slug: string): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
         return { success: true, trigger }
@@ -850,6 +886,7 @@ export async function rotateTriggerTokenAction(agentId: string, slug: string): P
 
 export async function deleteTriggerAction(agentId: string, slug: string): Promise<SuccessResult> {
     try {
+        await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineDeleteTrigger(conn, engineAgentId, slug)
         return { success: true }

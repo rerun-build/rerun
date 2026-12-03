@@ -1,0 +1,59 @@
+import { mobileApi, type HubEndpoint } from '@rerun/contracts'
+
+import type { FeatureNeed } from '@/lib/workspace/feature-tools'
+
+type MobileCall = keyof typeof mobileApi
+
+const connectApps: FeatureNeed = { feature: 'connectApps' }
+const aiProviders: FeatureNeed = { feature: 'aiProviders' }
+
+// What a call of the mobile app needs of the features the organization running the workspace leaves
+// its client. The app shows what the hub answers: a closed feature is a 403 it already handles.
+const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
+    createAgent: { feature: 'createCoworkers' },
+    deleteAgent: { feature: 'createCoworkers' },
+    listAgentFiles: { feature: 'computer' },
+    openDesktop: { feature: 'computer' },
+    startTakeover: { feature: 'computer' },
+    finishTakeover: { feature: 'computer' },
+    listAgentServices: connectApps,
+    getService: connectApps,
+    installService: connectApps,
+    connectService: connectApps,
+    claimServiceSignIn: connectApps,
+    resolveServices: connectApps,
+    getMcpServer: connectApps,
+    connectMcpServer: connectApps,
+    claimMcpSignIn: connectApps,
+    listAgentRoutines: { feature: 'routines' },
+    setAgentRoutineEnabled: { feature: 'routines' },
+    listAgentSkills: { coworkerConfig: 'view' },
+    getAgentKeys: { coworkerConfig: 'view' },
+    updateAgentKeys: { coworkerConfig: 'edit' },
+    setAgentModel: { feature: 'modelPicker' },
+    setWorkspaceDefaultModel: { feature: 'modelPicker' },
+    listVaultAccounts: { feature: 'vault' },
+    lendVaultAccount: { feature: 'vault' },
+    getPublishedLink: { feature: 'publish' },
+    makePublishedLinkPublic: { feature: 'publish' },
+    dismissPublishedAccessRequest: { feature: 'publish' },
+    revertBrainPage: { feature: 'brain' },
+    createAiConnection: aiProviders,
+    updateAiConnection: aiProviders,
+    deleteAiConnection: aiProviders,
+    replaceAiConnectionKey: aiProviders,
+    getAiConnectionUsage: aiProviders,
+    startClaudeSignIn: aiProviders,
+    finishClaudeSignIn: aiProviders,
+    startCodexSignIn: aiProviders,
+    pollCodexSignIn: aiProviders,
+    startGrokSignIn: aiProviders,
+    pollGrokSignIn: aiProviders,
+}
+
+const NEEDS_BY_ENDPOINT = new Map<HubEndpoint, FeatureNeed>(Object.entries(CALL_NEEDS).map(([call, need]) => [mobileApi[call as MobileCall] as HubEndpoint, need]))
+
+export function featureNeedsOf(endpoint: HubEndpoint | undefined): FeatureNeed[] {
+    const need = endpoint && NEEDS_BY_ENDPOINT.get(endpoint)
+    return need ? [need] : []
+}

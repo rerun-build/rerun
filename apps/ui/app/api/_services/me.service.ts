@@ -6,6 +6,8 @@ import { ORGANIZATION_AUTHOR_ID, type Me, type MessageAuthor } from '@rerun/cont
 import { getAuthUser } from '@/supabase/session/getServerSession'
 import { supportChatTokenOf } from '@/app/api/_services/support-token.service'
 import type { User } from '@supabase/supabase-js'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
 
 export { displayNameOf, readProfile, type UserProfile } from '@/lib/auth/user-profile'
 
@@ -47,5 +49,6 @@ export function readMe(ctx: WorkspaceContext, locale: string | null = null): Me 
 export async function loadMe(ctx: WorkspaceContext): Promise<Me> {
     const [authUser, supportChatToken] = await Promise.all([readProfile(ctx.authUser).name ? ctx.authUser : getAuthUser().then(user => user ?? ctx.authUser), supportChatTokenOf(ctx.supabase, ctx.userId)])
     const me = readMe({ ...ctx, authUser }, ctx.userLocale)
-    return { ...me, user: { ...me.user, supportChatToken } }
+    const features = isManagedWorkspace(ctx.workspace) && !ctx.organizationStaff ? await workspaceFeaturesOf(ctx.workspace.id) : null
+    return { ...me, user: { ...me.user, supportChatToken }, workspace: { ...me.workspace, ...(features ? { features } : {}) } }
 }

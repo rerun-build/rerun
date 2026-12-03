@@ -8,6 +8,7 @@ import { DesktopUnavailableError, desktopSocketUrl, resolveWorkspaceDesktop, typ
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { finishTakeover, openDesktopApp, startDesktop, startTakeover } from '@/lib/engine/client'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // `denied` lets the v1 route answer the 403 or 404 a thrown refusal would have.
 type Failure = ActionFailure & { denied?: DeniedCode }
@@ -42,6 +43,7 @@ export type DesktopSocket = { ok: true; socketUrl: string; dock: boolean } | Fai
 // hands off a screen while someone clicks or types in it, so a view that only watches says so.
 export async function openDesktopAction(agentId: string, mode: DesktopViewMode, timeZone?: string): Promise<DesktopSocket> {
     try {
+        await requireFeatureContext('computer')
         const [desktop, engineId] = await Promise.all([memberDesktop(), engineAgentId(agentId)])
         const { screens } = await startDesktop(desktop.conn, engineId, timeZone)
         const dock = screens.find(screen => screen.agentId === engineId)?.dock ?? false
@@ -53,6 +55,7 @@ export async function openDesktopAction(agentId: string, mode: DesktopViewMode, 
 
 export async function launchDesktopAppAction(agentId: string, app: DesktopApp): Promise<{ ok: true } | Failure> {
     try {
+        await requireFeatureContext('computer')
         const [desktop, engineId] = await Promise.all([memberDesktop(), engineAgentId(agentId)])
         await openDesktopApp(desktop.conn, engineId, desktopAppSchema.parse(app))
         return { ok: true }
@@ -63,6 +66,7 @@ export async function launchDesktopAppAction(agentId: string, app: DesktopApp): 
 
 export async function startTakeoverAction(agentId: string, url?: string): Promise<{ ok: true } | Failure> {
     try {
+        await requireFeatureContext('computer')
         const [desktop, engineId] = await Promise.all([memberDesktop(), engineAgentId(agentId)])
         await startTakeover(desktop.conn, engineId, takeoverUrlSchema.optional().safeParse(url).data)
         return { ok: true }
@@ -73,6 +77,7 @@ export async function startTakeoverAction(agentId: string, url?: string): Promis
 
 export async function finishTakeoverAction(agentId: string, { keepOpen = false } = {}): Promise<({ ok: true } & TakeoverResult) | Failure> {
     try {
+        await requireFeatureContext('computer')
         const [desktop, engineId] = await Promise.all([memberDesktop(), engineAgentId(agentId)])
         const { url, open } = await finishTakeover(desktop.conn, engineId, { keepOpen })
         return { ok: true, url, open }

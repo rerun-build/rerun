@@ -17,6 +17,7 @@ import type { MemberProfile, MentionMember } from '@rerun/contracts'
 
 import { failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 export type WorkspaceMember = MemberEntry
 export type WorkspaceInviteRow = Omit<InviteEntry, 'role'>
@@ -47,6 +48,7 @@ export async function listWorkspaceMembersAction(): Promise<ActionResult<{ membe
 
 export async function inviteToWorkspaceAction(rawEmail: string, rawBoxScope: BoxScope = 'all'): Promise<ActionResult<{ inviteUrl?: string }>> {
     try {
+        await requireFeatureContext('inviteMembers')
         const { userId, userEmail, organizationStaff, workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
         const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: organizationStaff ? null : userEmail } }, rawEmail, rawBoxScope)
         if (result.ok) return result

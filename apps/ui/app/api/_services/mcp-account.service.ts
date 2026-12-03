@@ -1,4 +1,5 @@
 import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
+import { assertToolAllowed } from '@/lib/workspace/features.server'
 import { AccessDeniedError, agentRowIdOfAnyId, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
 import {
@@ -430,6 +431,7 @@ async function withAgentRowId(workspaceId: number, args: Record<string, unknown>
 
 export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: Record<string, unknown>, { actorUserId = null }: { actorUserId?: string | null } = {}): Promise<unknown> {
     const workspaceId = actor.workspaceId
+    await assertToolAllowed(actor, name, rawArgs)
     const args = await withAgentRowId(workspaceId, rawArgs)
     const followerId = actor.kind === 'user' && actor.organizationStaff ? null : actorUserId
     switch (name) {

@@ -9,6 +9,7 @@ import type { InstallResult, ResetConnectionResult, ServiceAlternative, ServiceC
 import { failureOf, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
 import { pinnedModelSchema, type PinnedModel } from '@rerun/contracts'
 import { emitConnectionEvent } from '@/lib/webhooks/hub-events'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // Install (or configure) a service on an agent. Used by both the chat config form and
 // the Services settings tab — the same compile path either way. Returns needs_config
@@ -22,6 +23,7 @@ export async function installServiceAction(
     opts?: { newInstance?: boolean },
 ): Promise<{ ok: true; result: InstallResult } | ActionFailure> {
     try {
+        await requireFeatureContext('connectApps')
         const { actor } = await assertAgentAccess(agentId, 'manage')
         const result = await installService(agentId, key, values, authMethodId, actor, opts)
         if (result.status === 'installed') void emitConnectionEvent({ agentId }, 'connection.connected', { kind: 'app', key: result.key, label: result.name })
@@ -84,6 +86,7 @@ export async function getServiceDetailsAction(agentId: string, key: string): Pro
 // Flip an OAuth service to active after the user finishes the sign-in popup.
 export async function markServiceAuthorizedAction(agentId: string, key: string): Promise<{ success: boolean }> {
     try {
+        await requireFeatureContext('connectApps')
         const { actor } = await assertAgentAccess(agentId, 'manage')
         await markServiceAuthorized(agentId, key, actor)
         void emitConnectionEvent({ agentId }, 'connection.connected', { kind: 'app', key })
@@ -97,6 +100,7 @@ export async function markServiceAuthorizedAction(agentId: string, key: string):
 // Non-destructive: nothing the install compiled is removed, only the stored token.
 export async function resetServiceConnectionAction(agentId: string, key: string): Promise<{ ok: true; result: ResetConnectionResult } | ActionFailure> {
     try {
+        await requireFeatureContext('connectApps')
         const { actor } = await assertAgentAccess(agentId, 'manage')
         return { ok: true, result: await resetServiceConnection(agentId, key, actor) }
     } catch (err) {
@@ -106,6 +110,7 @@ export async function resetServiceConnectionAction(agentId: string, key: string)
 
 export async function uninstallServiceAction(agentId: string, key: string): Promise<SuccessResult> {
     try {
+        await requireFeatureContext('connectApps')
         const { actor } = await assertAgentAccess(agentId, 'manage')
         await uninstallService(agentId, key, actor)
         return { success: true }
@@ -120,6 +125,7 @@ export async function uninstallServiceAction(agentId: string, key: string): Prom
 // need secrets come back in the checklist for the user to finish configuring.
 export async function createAgentWithSetupAction(params: { name: string; description?: string; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel }): Promise<{ ok: true; agentId: string; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
     try {
+        await requireFeatureContext('createCoworkers')
         const { actor } = await assertSpaceAccess(params.spaceId, 'manage')
         const model = params.model ? pinnedModelSchema.parse(params.model) : undefined
         const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model })

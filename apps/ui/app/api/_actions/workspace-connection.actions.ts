@@ -27,6 +27,7 @@ import { mintGrokSignIn, openGrokSignIn } from '@/lib/engine/sign-in-ticket'
 import type { BoxBackupModels, BoxConnection, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
 import { NO_BOX_BACKUPS, customProbeInputSchema, grokSignInPollInputSchema, type CustomProbeInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode } from '@/lib/i18n/action-error'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // The AI providers of the workspace, for the web dialog. The workspace of the session is the whole
 // scope, so these actions take no id at all; the logic is shared with the app in ai-connection.service.
@@ -77,6 +78,7 @@ export async function refreshAiConnectionsAction(): Promise<AiConnectionsList | 
 
 export async function probeCustomEndpointAction(input: CustomProbeInput): Promise<{ success: true; result: CustomProbeResult } | (Refusal & { reason?: 'no_plan' })> {
     try {
+        await requireFeatureContext('aiProviders')
         return { success: true, result: await probeCustomEndpoint(await requireWorkspaceId(), customProbeInputSchema.parse(input)) }
     } catch (err) {
         if (err instanceof NoPlanError) return refusedNoPlan(err, 'trialToConnectModel')
@@ -86,6 +88,7 @@ export async function probeCustomEndpointAction(input: CustomProbeInput): Promis
 
 export async function setDefaultModelAction(pick: BoxDefault | null): Promise<Result> {
     try {
+        await requireFeatureContext('modelPicker')
         await setWorkspaceDefaultModel(await requireProvidersAdminWorkspaceId(), pick)
         return { success: true }
     } catch (err) {
@@ -95,6 +98,7 @@ export async function setDefaultModelAction(pick: BoxDefault | null): Promise<Re
 
 export async function setBackupModelsAction(next: BoxBackupModels): Promise<Result> {
     try {
+        await requireFeatureContext('aiProviders')
         await setWorkspaceBackupModels(await requireProvidersAdminWorkspaceId(), next)
         return { success: true }
     } catch (err) {
@@ -104,6 +108,7 @@ export async function setBackupModelsAction(next: BoxBackupModels): Promise<Resu
 
 export async function createAiConnectionAction(params: CreateBoxConnectionInput): Promise<CreateResult> {
     try {
+        await requireFeatureContext('aiProviders')
         return { success: true, connection: await createAiConnection(await requireProvidersAdminWorkspaceId(), params) }
     } catch (err) {
         if (err instanceof NoPlanError) return refusedNoPlan(err, 'trialToConnectClaude')
@@ -113,6 +118,7 @@ export async function createAiConnectionAction(params: CreateBoxConnectionInput)
 
 export async function updateAiConnectionAction(id: string, patch: UpdateBoxConnectionInput): Promise<{ success: true; connection: BoxConnection } | Refusal> {
     try {
+        await requireFeatureContext('aiProviders')
         return { success: true, connection: await updateAiConnection(await requireProvidersAdminWorkspaceId(), id, patch) }
     } catch (err) {
         return refused(err, 'updateConnectionFailed')
@@ -121,6 +127,7 @@ export async function updateAiConnectionAction(id: string, patch: UpdateBoxConne
 
 export async function updateAiConnectionKeysAction(id: string, body: { set?: Record<string, string>; remove?: string[] }): Promise<Result> {
     try {
+        await requireFeatureContext('aiProviders')
         await updateAiConnectionKeys(await requireProvidersAdminWorkspaceId(), id, body)
         return { success: true }
     } catch (err) {
@@ -130,6 +137,7 @@ export async function updateAiConnectionKeysAction(id: string, body: { set?: Rec
 
 export async function getAiConnectionUsageAction(id: string): Promise<BoxConnectionUsage> {
     try {
+        await requireFeatureContext('aiProviders')
         return await getAiConnectionUsage(await requireWorkspaceId(), id)
     } catch {
         return { agents: [], automations: [], isBoxDefault: false }
@@ -138,6 +146,7 @@ export async function getAiConnectionUsageAction(id: string): Promise<BoxConnect
 
 export async function deleteAiConnectionAction(id: string): Promise<{ success: true; released: BoxConnectionUsage } | Refusal> {
     try {
+        await requireFeatureContext('aiProviders')
         return { success: true, released: await deleteAiConnection(await requireProvidersAdminWorkspaceId(), id) }
     } catch (err) {
         return refused(err, 'deleteConnectionFailed')
@@ -148,11 +157,13 @@ export async function deleteAiConnectionAction(id: string): Promise<{ success: t
 // connection with them or patches an existing one, and only it knows which.
 
 export async function startClaudeOAuthAction(): Promise<ClaudeOAuthStart> {
+    await requireFeatureContext('aiProviders')
     return startClaudeSignIn()
 }
 
 export async function exchangeClaudeSubscriptionAction(code: string, verifier: string, state: string): Promise<{ success: true; keys: Record<string, string> } | Refusal> {
     try {
+        await requireFeatureContext('aiProviders')
         return { success: true, keys: await claudeKeysFromCode(code, verifier, state) }
     } catch (err) {
         return refused(err, 'tokenExchangeFailed')
@@ -161,6 +172,7 @@ export async function exchangeClaudeSubscriptionAction(code: string, verifier: s
 
 export async function startCodexDeviceAuthAction(): Promise<({ ok: true } & CodexDeviceAuthStart) | ActionFailure> {
     try {
+        await requireFeatureContext('aiProviders')
         return { ok: true, ...(await startCodexSignIn()) }
     } catch (err) {
         return failureOf(err, 'couldNotStartConnection')
@@ -169,6 +181,7 @@ export async function startCodexDeviceAuthAction(): Promise<({ ok: true } & Code
 
 export async function pollCodexDeviceAuthAction(deviceAuthId: string, userCode: string): Promise<{ status: 'pending' } | { status: 'ok'; keys: Record<string, string> } | ({ status: 'error' } & ActionRefusal)> {
     try {
+        await requireFeatureContext('aiProviders')
         const keys = await codexKeysWhenApproved(deviceAuthId, userCode)
         return keys ? { status: 'ok', keys } : { status: 'pending' }
     } catch (err) {
@@ -181,6 +194,7 @@ export async function pollCodexDeviceAuthAction(deviceAuthId: string, userCode: 
 // every other change to the workspace's AI providers.
 export async function startGrokSignInAction(): Promise<({ ok: true } & GrokSignInStart) | ({ ok: false } & ActionRefusal & { reason?: 'no_plan' })> {
     try {
+        await requireFeatureContext('aiProviders')
         const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
         const start = await startGrokSignIn(workspace.id)
         return { ok: true, ticket: mintGrokSignIn(userId, workspace.id, start), userCode: start.userCode, verificationUrl: start.verificationUrl, pollIntervalMs: start.pollIntervalMs, expiresAt: start.expiresAt }
@@ -191,6 +205,7 @@ export async function startGrokSignInAction(): Promise<({ ok: true } & GrokSignI
 
 export async function pollGrokSignInAction(input: GrokSignInPollInput): Promise<GrokSignInPoll | ({ status: 'error' } & ActionRefusal & { reason?: 'no_plan' })> {
     try {
+        await requireFeatureContext('aiProviders')
         const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
         const { ticket, connectionId, name } = grokSignInPollInputSchema.parse(input)
         const answer = await grokKeysWhenApproved(openGrokSignIn(ticket, userId, workspace.id).deviceCode)

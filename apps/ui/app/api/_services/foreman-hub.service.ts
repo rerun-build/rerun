@@ -9,6 +9,7 @@ import { dispatchBoxTool } from '@/lib/foreman/box-tools'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
 import { FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES, accountToolNameOf } from '@/lib/foreman/engine-brief'
 import { dispatchWorkspaceOnboardingTool } from '@/lib/foreman/onboarding-tools'
+import { assertToolAllowed } from '@/lib/workspace/features.server'
 import { FOREMAN_NAME_MAX, sanitizeForemanName } from '@/lib/foreman/name'
 import { firstCoworkersOffer } from '@/lib/foreman/prompt'
 import { saveForemanName } from '@/lib/foreman/profile'
@@ -31,6 +32,7 @@ const INBOX_TOOL_NAMES = new Set<string>(FOREMAN_INBOX_TOOL_DEFS.map(def => def.
 export async function dispatchForemanHubTool(actor: Actor, tool: string, args: Record<string, unknown>): Promise<unknown> {
     const workspaceId = actor.workspaceId
     if (!FOREMAN_ENGINE_HUB_TOOL_NAMES.has(tool)) throw new Error(`Unknown foreman tool: ${tool}`)
+    await assertToolAllowed(actor, tool, args)
 
     if (tool === 'search_docs') return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId))
     if (tool === 'set_name') return setName(actor, args)

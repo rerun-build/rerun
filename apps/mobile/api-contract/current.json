@@ -8265,6 +8265,82 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "features": {
+                                                    "properties": {
+                                                        "aiProviders": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "billing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "computer": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "connectApps": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "coworkerConfig": {
+                                                            "enum": [
+                                                                "edit",
+                                                                "view",
+                                                                "hidden"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "createCoworkers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "inviteMembers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "modelPicker": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "publish": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routines": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "shareLinks": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "usage": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "vault": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "webhooks": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "billing",
+                                                        "aiProviders",
+                                                        "modelPicker",
+                                                        "inviteMembers",
+                                                        "brain",
+                                                        "vault",
+                                                        "usage",
+                                                        "createCoworkers",
+                                                        "computer",
+                                                        "connectApps",
+                                                        "routines",
+                                                        "shareLinks",
+                                                        "publish",
+                                                        "apiKeys",
+                                                        "webhooks",
+                                                        "coworkerConfig"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "iconUrl": {
                                                     "nullable": true,
                                                     "type": "string"
@@ -10905,6 +10981,82 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "features": {
+                                                    "properties": {
+                                                        "aiProviders": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "billing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "computer": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "connectApps": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "coworkerConfig": {
+                                                            "enum": [
+                                                                "edit",
+                                                                "view",
+                                                                "hidden"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "createCoworkers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "inviteMembers": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "modelPicker": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "publish": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routines": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "shareLinks": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "usage": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "vault": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "webhooks": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "billing",
+                                                        "aiProviders",
+                                                        "modelPicker",
+                                                        "inviteMembers",
+                                                        "brain",
+                                                        "vault",
+                                                        "usage",
+                                                        "createCoworkers",
+                                                        "computer",
+                                                        "connectApps",
+                                                        "routines",
+                                                        "shareLinks",
+                                                        "publish",
+                                                        "apiKeys",
+                                                        "webhooks",
+                                                        "coworkerConfig"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "iconUrl": {
                                                     "nullable": true,
                                                     "type": "string"
@@ -12298,6 +12450,82 @@
                                                     "assigned"
                                                 ],
                                                 "type": "string"
+                                            },
+                                            "features": {
+                                                "properties": {
+                                                    "aiProviders": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "apiKeys": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "billing": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "brain": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "computer": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "connectApps": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "coworkerConfig": {
+                                                        "enum": [
+                                                            "edit",
+                                                            "view",
+                                                            "hidden"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "createCoworkers": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "inviteMembers": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "modelPicker": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "publish": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "routines": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "shareLinks": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "usage": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "vault": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "webhooks": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "billing",
+                                                    "aiProviders",
+                                                    "modelPicker",
+                                                    "inviteMembers",
+                                                    "brain",
+                                                    "vault",
+                                                    "usage",
+                                                    "createCoworkers",
+                                                    "computer",
+                                                    "connectApps",
+                                                    "routines",
+                                                    "shareLinks",
+                                                    "publish",
+                                                    "apiKeys",
+                                                    "webhooks",
+                                                    "coworkerConfig"
+                                                ],
+                                                "type": "object"
                                             },
                                             "iconUrl": {
                                                 "nullable": true,

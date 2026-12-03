@@ -17,6 +17,7 @@ import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // The library is the app's recruiting surface, so everyone reads it: a visitor gets what is
 // published and flagged for the library, an author also gets their own work whatever its status,
@@ -109,6 +110,7 @@ export type InstallTemplateResult = ({ ok: true } & TemplateInstallOutcome) | Ac
 // since a shared link makes this reachable by anyone, not just the admin library.
 export async function installTemplateAction(input: { slug: string; spaceId: string; positions?: GridPosition[]; again?: boolean }): Promise<InstallTemplateResult> {
     try {
+        await requireFeatureContext('createCoworkers')
         const { slug, spaceId, positions, again } = installInputSchema.parse(input)
         const { actor } = await assertSpaceAccess(spaceId, 'manage')
         const workspace_id = actor.workspaceId

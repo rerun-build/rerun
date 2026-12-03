@@ -9,6 +9,8 @@ import { recordBuildDay } from '@/app/api/v1/_lib/build-days'
 import { readAccount, readSettledUser } from '@/lib/auth/two-step/gate'
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
+import { assertContextNeeds } from '@/lib/workspace/features.server'
+import { featureNeedsOf } from './feature-needs'
 
 // `public` is for what an app needs before anyone signs in (sign-in itself, the version gate). `user` only
 // proves who is calling, for the routes a caller reaches before it has a workspace. `admin` is a member
@@ -171,6 +173,7 @@ function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType 
 
         let res: Response
         try {
+            if (ctx && 'workspace' in ctx) await assertContextNeeds(ctx, featureNeedsOf(endpoint))
             const body = await readValidBody(req, options)
             const query = options.query ? options.query.parse(Object.fromEntries(new URL(req.url).searchParams)) : undefined
             const params = (await segment.params) ?? {}

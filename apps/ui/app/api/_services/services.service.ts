@@ -53,6 +53,7 @@ import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledSer
 import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
+import { assertToolAllowed } from '@/lib/workspace/features.server'
 
 // Recall floor for the vector retrieval. Kept low on purpose: pgvector only shortlists
 // candidates, and the Haiku re-rank (lib/services/rerank.ts) does the actual relevance
@@ -891,6 +892,7 @@ function asStringRecord(v: unknown): Record<string, string> {
 // registry read below fails authorization and the agent is told its live connectors are absent.
 // `actor` is the workspace for a coworker of the box, and the member a foreman's turn speaks for.
 export async function dispatchHubTool(agentId: string, name: string, args: Record<string, unknown>, workspaceId: number, actor: Actor = workspaceActor(workspaceId)): Promise<unknown> {
+    await assertToolAllowed(actor, name, args)
     switch (name) {
         case 'service_search': {
             const [{ results }, brand] = await Promise.all([searchServices(agentId, asString(args.query), asString(args.category), actor), workspaceBrand(workspaceId)])

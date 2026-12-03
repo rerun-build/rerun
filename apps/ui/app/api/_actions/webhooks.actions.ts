@@ -15,6 +15,7 @@ import { webhookSignatureHeader } from '@/lib/webhooks/signature'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import type { ActionResult } from './space.actions'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 type EndpointInsert = Database['public']['Tables']['webhook_endpoints']['Insert']
 type EndpointUpdate = Database['public']['Tables']['webhook_endpoints']['Update']
@@ -92,6 +93,7 @@ async function validAgents(ctx: WorkspaceContext, agentIds: string[] | null): Pr
 
 export async function listWebhooksAction(): Promise<ActionResult<{ webhooks: WebhookView[] }>> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         const { data: endpoints } = await selectMany(ctx.supabase, 'webhook_endpoints', ENDPOINT_COLUMNS, { workspace_id: ctx.workspace.id }, { column: 'created_at', ascending: true })
         const lastByEndpoint = await lastDeliveries(ctx, (endpoints ?? []).map(endpoint => endpoint.id))
@@ -114,6 +116,7 @@ async function lastDeliveries(ctx: WorkspaceContext, endpointIds: string[]): Pro
 
 export async function getWebhookAction(id: string): Promise<ActionResult<{ webhook: WebhookDetail }>> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         const endpoint = await ownedEndpoint(ctx, id)
         const secret = webhookSecretSealer.open(endpoint.secret_sealed)
@@ -167,6 +170,7 @@ function shortSignature(header: string): string {
 
 export async function createWebhookAction(input: WebhookInput): Promise<ActionResult<{ id: string }>> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         await requireEntitled(ctx)
         const { data: count } = await selectCount(ctx.supabase, 'webhook_endpoints', { workspace_id: ctx.workspace.id })
@@ -191,6 +195,7 @@ export async function createWebhookAction(input: WebhookInput): Promise<ActionRe
 
 export async function updateWebhookAction(id: string, input: Pick<WebhookInput, 'events' | 'agentIds'>): Promise<ActionResult> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         await requireEntitled(ctx)
         await ownedEndpoint(ctx, id)
@@ -207,6 +212,7 @@ export async function updateWebhookAction(id: string, input: Pick<WebhookInput, 
 
 export async function setWebhookEnabledAction(id: string, enabled: boolean): Promise<ActionResult> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         if (enabled) await requireEntitled(ctx)
         await ownedEndpoint(ctx, id)
@@ -220,6 +226,7 @@ export async function setWebhookEnabledAction(id: string, enabled: boolean): Pro
 
 export async function deleteWebhookAction(id: string): Promise<ActionResult> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         await ownedEndpoint(ctx, id)
         const { error } = await ctx.supabase.from('webhook_endpoints').delete().eq('id', id)
@@ -233,6 +240,7 @@ export async function deleteWebhookAction(id: string): Promise<ActionResult> {
 // The old secret stops on the spot: a receiver still checking with it refuses what comes next.
 export async function rotateWebhookSecretAction(id: string): Promise<ActionResult<{ secret: string }>> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         await ownedEndpoint(ctx, id)
         const secret = generateWebhookSecret()
@@ -247,6 +255,7 @@ export async function rotateWebhookSecretAction(id: string): Promise<ActionResul
 // Sent whatever the webhook listens to, paused or not: it is how one checks the receiving end.
 export async function sendTestWebhookAction(id: string): Promise<ActionResult> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         await requireEntitled(ctx)
         await ownedEndpoint(ctx, id)
@@ -268,6 +277,7 @@ export async function sendTestWebhookAction(id: string): Promise<ActionResult> {
 // it can tell.
 export async function redeliverWebhookAction(deliveryId: string): Promise<ActionResult> {
     try {
+        await requireFeatureContext('webhooks')
         const ctx = await requireAdminContext(ADMIN_ONLY)
         await requireEntitled(ctx)
         const { data: delivery } = await selectMaybeSingle(ctx.supabase, 'webhook_deliveries', ['endpoint_id', 'event_id'] as const, { id: deliveryId, workspace_id: ctx.workspace.id })

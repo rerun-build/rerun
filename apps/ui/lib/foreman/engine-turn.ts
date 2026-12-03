@@ -5,6 +5,7 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { AgentChatTarget } from '@/app/api/_services/chat.service'
 import type { ChatParams } from '@/lib/chat/start-chat'
 import { supportsBrainSkillAudience, supportsForemanVault } from '@/lib/engine/client'
+import { featuresForActor } from '@/lib/workspace/features.server'
 import { foremanEngineBrief } from './engine-brief'
 import { mintForemanHubToken } from './hub-token'
 import type { ForemanState } from './phase'
@@ -15,9 +16,11 @@ type ForemanTurnChoice = Pick<ChatParams, 'connectionId' | 'model' | 'effort' | 
 // instructions and the tools of where the workspace stands now, with a token that carries this
 // member's rights.
 export async function foremanTurnParams(ctx: WorkspaceContext, state: ForemanState, target: AgentChatTarget, { greeting = false, typed = false, ...choice }: ForemanTurnChoice): Promise<Omit<ChatParams, 'sessionId' | 'message' | 'author'>> {
+    const actor = actorFromContext(ctx)
+    const allowed = await featuresForActor(actor)
     return {
         ...choice,
-        foreman: { ...foremanEngineBrief(state, { greeting, typed, vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn) }), hubToken: mintForemanHubToken(ctx.workspace.id, ctx.userId) ?? undefined },
-        callableAgentIds: await callableEngineAgentIds(actorFromContext(ctx)),
+        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn) }), hubToken: mintForemanHubToken(ctx.workspace.id, ctx.userId) ?? undefined },
+        callableAgentIds: await callableEngineAgentIds(actor),
     }
 }

@@ -8,6 +8,7 @@ import { createBox, deleteBox, renameBox } from '@/app/api/_services/box.service
 import { findWorkspaceEngine, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { restartManagedEngine } from '@rerun/cloud/engines'
 import type { SpaceSide } from '@/lib/board/space-layout'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // Server Actions can't surface thrown error messages in production: Next.js
 // redacts them to a generic "an error occurred in the Server Components render"
@@ -18,6 +19,7 @@ export type ActionResult<T = unknown> = ({ ok: true } & T) | ActionFailure
 
 export async function claimSpaceAction(params: { workspaceId: number; name?: string | null; from?: { spaceId: string; side: SpaceSide } }): Promise<ActionResult<{ spaceId: string; colStart: number; rowStart: number }>> {
     try {
+        await requireFeatureContext('createCoworkers')
         // Trust the session for the workspace, not the client-supplied workspaceId.
         const ctx = await requireWorkspaceContext()
         return await createBox({ workspaceId: ctx.workspace.id, userId: ctx.userId, actor: actorFromContext(ctx), name: params.name, from: params.from })
@@ -27,11 +29,13 @@ export async function claimSpaceAction(params: { workspaceId: number; name?: str
 }
 
 export async function renameSpaceAction(spaceId: string, newName: string): Promise<void> {
+    await requireFeatureContext('createCoworkers')
     await renameBox(await requireLightSessionActor(), spaceId, newName)
 }
 
 export async function deleteSpaceAction(spaceId: string): Promise<ActionResult> {
     try {
+        await requireFeatureContext('createCoworkers')
         await deleteBox(await requireLightSessionActor(), spaceId)
         return { ok: true }
     } catch (err) {

@@ -1,0 +1,49 @@
+import { FULL_ACCESS, WORKSPACE_ACCESS_PRESETS } from '@rerun/contracts'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.unmock('@/lib/workspace/features.server')
+
+const rows = vi.hoisted(() => ({ workspaces: new Map<number, Record<string, unknown>>(), organizations: new Map<string, Record<string, unknown>>() }))
+
+vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
+vi.mock('@/supabase/supabase-helpers', () => ({
+    selectMaybeSingle: async (_client: unknown, table: 'workspaces' | 'organizations', _columns: unknown, filter: { id: number & string }) => ({ data: rows[table].get(filter.id) ?? null }),
+}))
+vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
+
+const { assertToolAllowed, featuresForActor, FeatureUnavailableError, workspaceFeaturesOf } = await import('./features.server')
+
+const MEMBER = { kind: 'user', userId: 'u1', workspaceId: 2, role: 'admin', boxScope: 'all' } as const
+const STAFF = { ...MEMBER, organizationStaff: true } as const
+
+beforeEach(() => {
+    rows.workspaces.clear()
+    rows.organizations.clear()
+    rows.workspaces.set(1, { organization_id: null, organization_settings: null })
+    rows.workspaces.set(2, { organization_id: 'org', organization_settings: null })
+    rows.workspaces.set(3, { organization_id: 'org', organization_settings: { features: { ...FULL_ACCESS, vault: false } } })
+    rows.organizations.set('org', { workspace_defaults: { features: WORKSPACE_ACCESS_PRESETS.useOnly } })
+})
+
+describe('workspaceFeaturesOf', () => {
+    it('opens everything where no organization runs the workspace', async () => {
+        expect(await workspaceFeaturesOf(1)).toEqual(FULL_ACCESS)
+    })
+
+    it('follows the organization defaults until the workspace has settings of its own', async () => {
+        expect(await workspaceFeaturesOf(2)).toEqual(WORKSPACE_ACCESS_PRESETS.useOnly)
+        expect(await workspaceFeaturesOf(3)).toEqual({ ...FULL_ACCESS, vault: false })
+    })
+})
+
+describe('the guards', () => {
+    it('refuses a closed tool to the client, never to the organization team', async () => {
+        await expect(assertToolAllowed(MEMBER, 'create_agent')).rejects.toBeInstanceOf(FeatureUnavailableError)
+        await expect(assertToolAllowed(STAFF, 'create_agent')).resolves.toBeUndefined()
+        expect(await featuresForActor(STAFF)).toEqual(FULL_ACCESS)
+    })
+
+    it('lets through what needs nothing', async () => {
+        await expect(assertToolAllowed(MEMBER, 'list_agents')).resolves.toBeUndefined()
+    })
+})

@@ -19,6 +19,7 @@ import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-he
 
 import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // A key acts as the whole workspace, so only an admin issues or revokes one; every member sees the
 // list. The subscription is gated too, trial included. A sandbox, which has no subscription at
@@ -57,6 +58,7 @@ async function assertKeyInWorkspace(ctx: WorkspaceContext, id: string): Promise<
 
 export async function listApiKeysAction(): Promise<ActionResult<{ keys: ApiKeyView[]; mcpUrl: string; entitled: boolean }>> {
     try {
+        await requireFeatureContext('apiKeys')
         const ctx = await requireWorkspaceContext()
         // A revoked key is dead and cannot come back, so it only adds noise here. The row stays in
         // the database for the admin view, which is where its history is still worth something.
@@ -90,6 +92,7 @@ export async function listApiKeysAction(): Promise<ActionResult<{ keys: ApiKeyVi
 
 export async function createApiKeyAction(rawName: string, access: ApiKeyAccess): Promise<ActionResult<{ key: string }>> {
     try {
+        await requireFeatureContext('apiKeys')
         const ctx = await requireAdminContext(API_KEYS_ADMIN_ONLY)
         if (!isWorkspaceApiEntitled(ctx.workspace)) {
             return failure(isManagedWorkspace(ctx.workspace) ? 'managedWorkspacePaused' : 'apiNeedsSubscription')
@@ -111,6 +114,7 @@ export async function createApiKeyAction(rawName: string, access: ApiKeyAccess):
 // member trying several sources should never be told to revoke a real key first.
 export async function createImportKeyAction(sourceId: ImportSourceId, requestedSpaceId: string | null = null): Promise<ActionResult<{ connectorUrl: string; prompt: string; expiresAt: string }>> {
     try {
+        await requireFeatureContext('createCoworkers')
         if (!isImportSourceId(sourceId)) return failure('unknownSource')
         const ctx = await requireWorkspaceContext()
         if (!isWorkspaceApiEntitled(ctx.workspace)) {
@@ -153,6 +157,7 @@ async function importDestination(ctx: WorkspaceContext, requested: string | null
 
 export async function revokeApiKeyAction(id: string): Promise<ActionResult> {
     try {
+        await requireFeatureContext('apiKeys')
         const ctx = await requireAdminContext(API_KEYS_ADMIN_ONLY)
         await assertKeyInWorkspace(ctx, id)
 
