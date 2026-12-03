@@ -23,6 +23,19 @@ export type WebhookEventType = (typeof WEBHOOK_EVENT_GROUPS)[number]['events'][n
 
 export const WEBHOOK_EVENT_TYPES: readonly WebhookEventType[] = WEBHOOK_EVENT_GROUPS.flatMap(group => group.events)
 
+// Told only to the webhooks of an organization, about the workspaces its API provisions: a workspace's
+// own endpoints never list them.
+export const ORGANIZATION_WEBHOOK_EVENTS = ['workspace.ready', 'workspace.setup_failed'] as const
+
+export type OrganizationWebhookEventType = (typeof ORGANIZATION_WEBHOOK_EVENTS)[number]
+
+export type AnyWebhookEventType = WebhookEventType | OrganizationWebhookEventType
+
+// What an organization's endpoint may listen to: its own events and every event of its workspaces.
+export function isOrganizationWebhookEventType(value: string): value is AnyWebhookEventType {
+    return isWebhookEventType(value) || (ORGANIZATION_WEBHOOK_EVENTS as readonly string[]).includes(value)
+}
+
 // Sent by "Send a test" whatever the endpoint listens to, so it stays out of the catalog.
 export const WEBHOOK_TEST_EVENT = 'webhook.test'
 
@@ -55,7 +68,7 @@ export type WebhookDeliveryStatus = 'pending' | 'retrying' | 'delivered' | 'fail
 // (`run`, `request`, `coworker`…) with the details of that event.
 export type WebhookEnvelope = {
     id: string
-    type: WebhookEventType | typeof WEBHOOK_TEST_EVENT
+    type: AnyWebhookEventType | typeof WEBHOOK_TEST_EVENT
     created_at: string
     workspace: { id: string; name: string }
     coworker: { id: string; name: string } | null

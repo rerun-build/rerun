@@ -1,0 +1,742 @@
+import { z } from 'zod'
+
+import type { HubMethod } from './hub-endpoint.js'
+import { CREDITS_PER_USD } from './credits.js'
+import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
+
+// The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
+// from an AI agent, on its clients' workspaces. Every operation is declared once here, and the hub
+// serves it twice from that declaration: as a REST route under ORGANIZATION_API_BASE and as a tool of
+// the organization's MCP server, both answering through the same handler.
+
+export const ORGANIZATION_API_BASE = '/api/organization/v1'
+
+export const ORGANIZATION_MCP_PATH = '/api/mcp/organization'
+
+// Told apart from a workspace key (`rk_`) at a glance, in a log or a leak report.
+export const ORGANIZATION_API_KEY_PREFIX = 'rko_'
+
+// A read key lists and reads; a write key also changes. The console creates both.
+export const ORGANIZATION_API_ACCESS = ['read', 'write'] as const
+export type OrganizationApiAccess = (typeof ORGANIZATION_API_ACCESS)[number]
+
+export const ORGANIZATION_API_ERROR_CODES = [
+    'unauthorized',
+    'forbidden',
+    'not_found',
+    'method_not_allowed',
+    'invalid_request',
+    'read_only_key',
+    'organization_suspended',
+    'workspace_limit_reached',
+    'rate_limited',
+    'conflict',
+    'refused',
+    'internal',
+] as const
+export type OrganizationApiErrorCode = (typeof ORGANIZATION_API_ERROR_CODES)[number]
+
+// The body of every failure. `reason` is the hub's own code for a refusal (`seatLimit`,
+// `alreadyMember`…), stable enough to branch on; `message` is English, meant for a person.
+export const organizationApiErrorSchema = z.object({
+    error: z.object({
+        code: z.enum(ORGANIZATION_API_ERROR_CODES),
+        message: z.string(),
+        reason: z.string().optional(),
+        issues: z.array(z.unknown()).optional(),
+    }),
+})
+export type OrganizationApiError = z.infer<typeof organizationApiErrorSchema>
+
+// Booleans and numbers reach a REST route as query strings and an MCP tool as JSON: both read.
+const queryBoolean = () => z.preprocess(value => (value === 'true' ? true : value === 'false' ? false : value), z.boolean())
+const confirmation = z.preprocess(value => (value === 'true' ? true : value), z.literal(true)).describe('Must be true: the change cannot be undone.')
+
+export const organizationWorkspaceIdSchema = z.coerce.number().int().positive().max(Number.MAX_SAFE_INTEGER)
+
+// The partner's own id for a client, unique within the organization: a second creation with the same
+// one answers the workspace already made instead of a new one.
+export const externalIdSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .regex(/^[^\p{C}]+$/u, 'No control characters')
+
+const emailSchema = z.string().trim().toLowerCase().max(320).email()
+const workspaceRoleSchema = z.enum(['admin', 'member'])
+const boxScopeSchema = z.enum(['all', 'assigned']).describe('`all`: every Box open to the workspace; `assigned`: only the Boxes the member is given.')
+const teamRoleSchema = z.enum(['owner', 'admin'])
+const creditsSchema = z.number().int().min(1).max(10_000_000).describe(`Whole credits: ${CREDITS_PER_USD} credits = $1.`)
+const requestIdSchema = z.guid().describe('Drawn once per intent and sent again on every retry of it: the same id never moves credit twice.')
+
+const pageQuery = z.object({
+    limit: z.coerce.number().int().min(1).max(100).default(50),
+    cursor: z.string().max(200).optional().describe('The `nextCursor` of the previous page.'),
+})
+
+function pageOf<T extends z.ZodType>(item: T) {
+    return z.object({ data: z.array(item), nextCursor: z.string().nullable() })
+}
+
+const workspacePath = { workspaceId: organizationWorkspaceIdSchema }
+
+export const organizationBrandSchema = z.object({
+    name: z.string(),
+    color: z.string().nullable(),
+    iconUrl: z.string().nullable(),
+    supportEmail: z.string().nullable(),
+    docsUrl: z.string().nullable(),
+    termsUrl: z.string().nullable(),
+    privacyUrl: z.string().nullable(),
+    billingUrl: z.string().nullable(),
+})
+
+export const organizationViewSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    slug: z.string(),
+    status: z.enum(['active', 'suspended']),
+    brand: organizationBrandSchema,
+    // `max` is the quantity paid for: creating past it answers `workspace_limit_reached`.
+    workspaces: z.object({ used: z.number().int(), max: z.number().int() }),
+    credit: z.object({ balanceMicros: z.number().int() }),
+})
+export type OrganizationView = z.infer<typeof organizationViewSchema>
+
+const httpsUrl = z.string().trim().max(500).url().startsWith('https://')
+
+export const updateOrganizationBrandSchema = z
+    .object({
+        name: z.string().trim().min(1).max(40),
+        color: z
+            .string()
+            .regex(/^#[0-9a-fA-F]{6}$/)
+            .nullable(),
+        supportEmail: emailSchema.nullable(),
+        docsUrl: httpsUrl.nullable(),
+        termsUrl: httpsUrl.nullable(),
+        privacyUrl: httpsUrl.nullable(),
+        billingUrl: httpsUrl.nullable(),
+    })
+    .partial()
+    .refine(input => Object.keys(input).length > 0, { message: 'Send at least one field' })
+
+export const WORKSPACE_SETUP_STATES = ['pending', 'running', 'ready', 'failed'] as const
+
+// Where the provisioning of a workspace created with Boxes or coworkers stands, step by step.
+export const workspaceSetupSchema = z.object({
+    status: z.enum(WORKSPACE_SETUP_STATES),
+    steps: z.array(z.object({ name: z.string(), status: z.enum(WORKSPACE_SETUP_STATES), error: z.string().optional() })),
+    updatedAt: z.string(),
+})
+export type WorkspaceSetup = z.infer<typeof workspaceSetupSchema>
+
+export const organizationWorkspaceSchema = z.object({
+    id: z.number().int(),
+    name: z.string().nullable(),
+    externalId: z.string().nullable(),
+    locale: z.string(),
+    // `suspended`: cut off with the whole organization, not put away on its own.
+    status: z.enum(['active', 'archived', 'suspended']),
+    // `none` until a first Box claims a machine for it.
+    machine: z.enum(['none', 'running', 'archiving', 'archived', 'restoring', 'error']),
+    createdAt: z.string(),
+    lastActiveAt: z.string().nullable(),
+    memberCount: z.number().int(),
+    coworkerCount: z.number().int(),
+    // Spent since its month began and what it can still spend, in millionths of a dollar.
+    credit: z.object({ usedMicros: z.number(), leftMicros: z.number(), given: z.boolean() }),
+    setup: workspaceSetupSchema.nullable(),
+})
+export type OrganizationWorkspace = z.infer<typeof organizationWorkspaceSchema>
+
+export const newWorkspaceMemberSchema = z.object({
+    email: emailSchema,
+    role: workspaceRoleSchema.default('member'),
+    boxScope: boxScopeSchema.default('all'),
+    notify: z
+        .boolean()
+        .default(true)
+        .describe('False: Rerun sends no email. The person joins by signing in with this address on your address, or with `inviteUrl`, which you pass on yourself.'),
+})
+
+const workspaceInvitationSchema = z.object({
+    id: z.string(),
+    email: z.string(),
+    role: workspaceRoleSchema,
+    boxScope: boxScopeSchema,
+    createdAt: z.string(),
+})
+
+const workspaceMemberSchema = z.object({
+    userId: z.string(),
+    email: z.string().nullable(),
+    name: z.string().nullable(),
+    role: workspaceRoleSchema,
+    boxScope: boxScopeSchema,
+})
+
+const invitedMemberSchema = z.object({ email: z.string(), inviteUrl: z.string().nullable() })
+
+export const newBoxSchema = z.object({ name: z.string().trim().min(1).max(60) })
+
+export const newCoworkerSchema = z
+    .looseObject({
+        name: z.string().trim().min(1).max(60),
+        box: z.string().trim().min(1).max(60).describe('The name of a Box of `boxes`, or of one the workspace already has.'),
+        soul: z.string().max(50_000).optional().describe('Who the coworker is: its system prompt.'),
+    })
+    .describe('Every other argument of the MCP tool create_agent is accepted too.')
+
+export const createOrganizationWorkspaceSchema = z.object({
+    name: z.string().trim().min(1).max(60),
+    locale: z.string().max(10).optional().describe('The language of the workspace, as a language code (`fr`, `es`, `zh-TW`…). Defaults to English.'),
+    externalId: externalIdSchema.optional(),
+    credits: creditsSchema.optional().describe('Credit moved from the organization to the new workspace.'),
+    members: z.array(newWorkspaceMemberSchema).max(50).default([]),
+    boxes: z.array(newBoxSchema).max(20).default([]).describe('Created once the machine of the workspace is up: follow `setup`.'),
+    coworkers: z.array(newCoworkerSchema).max(50).default([]).describe('Created in their Box once the Boxes are up: follow `setup`.'),
+})
+export type CreateOrganizationWorkspaceInput = z.infer<typeof createOrganizationWorkspaceSchema>
+
+export const createdOrganizationWorkspaceSchema = z.object({
+    workspace: organizationWorkspaceSchema,
+    members: z.array(invitedMemberSchema),
+    // True when `externalId` named a workspace made before: nothing was created.
+    replayed: z.boolean(),
+    // False when the starting credit could not move: give it again with allocateCredit.
+    creditMoved: z.boolean(),
+})
+
+export const updateOrganizationWorkspaceSchema = z
+    .object({
+        name: z.string().trim().min(1).max(60),
+        locale: z.string().max(10),
+        externalId: externalIdSchema.nullable(),
+    })
+    .partial()
+    .refine(input => Object.keys(input).length > 0, { message: 'Send at least one field' })
+
+export const workspaceListQuerySchema = pageQuery.extend({
+    externalId: externalIdSchema.optional(),
+    status: z.enum(['active', 'archived', 'suspended']).optional(),
+})
+
+export const teamMemberSchema = z.object({ userId: z.string(), email: z.string().nullable(), name: z.string().nullable(), role: teamRoleSchema })
+export const teamInvitationSchema = z.object({ id: z.string(), email: z.string(), role: teamRoleSchema, createdAt: z.string(), expiresAt: z.string() })
+
+export const creditMovementSchema = z.object({
+    id: z.string(),
+    kind: z.enum(['purchase', 'adjustment', 'allocation', 'take_back']),
+    micros: z.number(),
+    balanceAfterMicros: z.number(),
+    workspaceId: z.number().int().nullable(),
+    createdAt: z.string(),
+})
+
+const creditChangeSchema = z.object({ credits: creditsSchema, requestId: requestIdSchema })
+
+export const workspaceUsageSchema = z.object({
+    period: z.object({ start: z.string(), end: z.string() }),
+    days: z.array(z.object({ day: z.string(), aiMicros: z.number(), dataMicros: z.number() })),
+    bySource: z.array(z.object({ kind: z.enum(['ai', 'data']), source: z.string(), micros: z.number(), calls: z.number() })),
+    byCoworker: z.array(z.object({ coworker: z.object({ id: z.string(), name: z.string() }).nullable(), aiMicros: z.number(), dataMicros: z.number() })),
+})
+
+export const organizationUsageSchema = z.object({
+    workspaces: z.array(z.object({ workspaceId: z.number().int(), name: z.string().nullable(), usedMicros: z.number(), leftMicros: z.number(), spentPerDayMicros: z.number() })),
+})
+
+export const boxSummarySchema = z.object({ id: z.string(), name: z.string(), coworkerCount: z.number().int(), createdAt: z.string().nullable() })
+
+export const BOX_ACCESS_LEVELS = ['none', 'use', 'manage'] as const
+
+// What the account tools answer: the same objects as the MCP server of a workspace, documented with
+// each tool there.
+const toolResultSchema = z.looseObject({})
+const toolArgumentsSchema = z.looseObject({}).describe('The arguments of the tool, as its inputSchema lists them.')
+
+export const workspaceToolSchema = z.object({ name: z.string(), description: z.string(), access: z.enum(ORGANIZATION_API_ACCESS), inputSchema: z.looseObject({}) })
+
+export const organizationWebhookSchema = z.object({ id: z.string(), name: z.string(), url: z.string(), events: z.array(z.string()), enabled: z.boolean(), createdAt: z.string() })
+
+const coworkerPath = { ...workspacePath, coworkerId: z.guid() }
+const boxPath = { ...workspacePath, boxId: z.guid() }
+const memberPath = { ...workspacePath, userId: z.guid() }
+const invitationPath = { ...workspacePath, invitationId: z.guid() }
+
+type OperationInput = {
+    method: HubMethod
+    // Under ORGANIZATION_API_BASE, parameters in braces, each declared in `params`.
+    path: `/${string}`
+    access: OrganizationApiAccess
+    // The tool's description and the OpenAPI summary (its first sentence): the only documentation an
+    // AI agent reads, so what is surprising belongs here.
+    description: string
+    params?: z.ZodRawShape
+    query?: z.ZodObject
+    body?: z.ZodType
+    response: z.ZodType | 'none'
+    status?: number
+    // Only an owner of the organization may: the team, the brand.
+    ownerOnly?: true
+    // Runs this account tool in the workspace, its arguments the body: the same code as the workspace's
+    // own MCP server, acting as the organization's team.
+    accountTool?: string
+}
+
+// Also a HubEndpoint, so the hub checks what a route answers against it as it does for the app.
+function operation<const O extends OperationInput>(input: O) {
+    const { path, status, ...rest } = input
+    return {
+        ...rest,
+        route: path as O['path'],
+        path: `${ORGANIZATION_API_BASE}${path}` as `${typeof ORGANIZATION_API_BASE}${O['path']}`,
+        status: status ?? (input.response === 'none' ? 204 : 200),
+    }
+}
+
+export const organizationApi = {
+    getOrganization: operation({
+        method: 'GET',
+        path: '/organization',
+        access: 'read',
+        description: 'Read the organization: its name, brand and status, how many workspaces it holds against the quantity paid for (`workspaces.used` / `workspaces.max`), and the credit left in its reserve.',
+        response: organizationViewSchema,
+    }),
+    updateOrganizationBrand: operation({
+        method: 'PATCH',
+        path: '/organization/brand',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Change what the clients read under the brand: the name of the product, its colour, the support address and the links to the docs, terms, privacy and billing pages. Only the fields sent change; null clears one. Owner keys only.',
+        body: updateOrganizationBrandSchema,
+        response: organizationViewSchema,
+    }),
+
+    listWorkspaces: operation({
+        method: 'GET',
+        path: '/workspaces',
+        access: 'read',
+        description: 'List the workspaces of the organization, oldest first, a page at a time. Filter by `externalId` to find the workspace of one of your clients.',
+        query: workspaceListQuerySchema,
+        response: pageOf(organizationWorkspaceSchema),
+    }),
+    createWorkspace: operation({
+        method: 'POST',
+        path: '/workspaces',
+        access: 'write',
+        description:
+            'Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.',
+        body: createOrganizationWorkspaceSchema,
+        response: createdOrganizationWorkspaceSchema,
+        status: 201,
+    }),
+    getWorkspace: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}',
+        access: 'read',
+        description: 'Read one workspace: its status, its machine, its members and coworkers count, its credit and the state of its setup.',
+        params: workspacePath,
+        response: organizationWorkspaceSchema,
+    }),
+    updateWorkspace: operation({
+        method: 'PATCH',
+        path: '/workspaces/{workspaceId}',
+        access: 'write',
+        description: 'Rename a workspace, change its language or the external id it is found by. Only the fields sent change.',
+        params: workspacePath,
+        body: updateOrganizationWorkspaceSchema,
+        response: organizationWorkspaceSchema,
+    }),
+    archiveWorkspace: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/archive',
+        access: 'write',
+        description: 'Put a workspace away: its people lose access and its machine is archived, nothing is deleted. It stops counting against the quantity paid for.',
+        params: workspacePath,
+        response: organizationWorkspaceSchema,
+    }),
+    restoreWorkspace: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/restore',
+        access: 'write',
+        description: 'Bring an archived workspace back, while the quantity paid for leaves room for it.',
+        params: workspacePath,
+        response: organizationWorkspaceSchema,
+    }),
+    deleteWorkspace: operation({
+        method: 'DELETE',
+        path: '/workspaces/{workspaceId}',
+        access: 'write',
+        description: 'Delete a workspace and everything in it: its coworkers, their memory, its files and its machine. Its unspent credit goes back to the organization. Refused while a coworker is running. Requires confirm: true.',
+        params: workspacePath,
+        query: z.object({ confirm: confirmation }),
+        response: 'none',
+    }),
+
+    listWorkspaceMembers: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/members',
+        access: 'read',
+        description: 'List the people of a workspace and the invitations still pending. Your own team never shows in it.',
+        params: workspacePath,
+        response: z.object({ members: z.array(workspaceMemberSchema), invitations: z.array(workspaceInvitationSchema) }),
+    }),
+    addWorkspaceMember: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/members',
+        access: 'write',
+        description:
+            'Invite a person into a workspace. They join by signing in with this address on your address, or through `inviteUrl`. With `notify: false`, Rerun sends no email: you tell them yourself. Inviting an address already pending updates its role and scope.',
+        params: workspacePath,
+        body: newWorkspaceMemberSchema,
+        response: invitedMemberSchema,
+        status: 201,
+    }),
+    updateWorkspaceMember: operation({
+        method: 'PATCH',
+        path: '/workspaces/{workspaceId}/members/{userId}',
+        access: 'write',
+        description: 'Change the role of a member (`admin` runs the workspace, `member` uses it) or the Boxes they see (`boxScope`). A workspace always keeps one admin.',
+        params: memberPath,
+        body: z
+            .object({ role: workspaceRoleSchema, boxScope: boxScopeSchema })
+            .partial()
+            .refine(input => input.role !== undefined || input.boxScope !== undefined, { message: 'Send a role or a boxScope' }),
+        response: 'none',
+    }),
+    removeWorkspaceMember: operation({
+        method: 'DELETE',
+        path: '/workspaces/{workspaceId}/members/{userId}',
+        access: 'write',
+        description: 'Take a person out of a workspace. Their account stays: a workspace of their own is opened for them when they have none.',
+        params: memberPath,
+        response: 'none',
+    }),
+    resendWorkspaceInvitation: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/invitations/{invitationId}/resend',
+        access: 'write',
+        description: 'Send a pending invitation again, valid seven more days from now.',
+        params: invitationPath,
+        query: z.object({ notify: queryBoolean().default(true).describe('False: extend it without an email, and read the link in `inviteUrl`.') }),
+        response: invitedMemberSchema,
+    }),
+    revokeWorkspaceInvitation: operation({
+        method: 'DELETE',
+        path: '/workspaces/{workspaceId}/invitations/{invitationId}',
+        access: 'write',
+        description: 'Cancel a pending invitation: its link stops working.',
+        params: invitationPath,
+        response: 'none',
+    }),
+
+    listBoxes: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/boxes',
+        access: 'read',
+        description: 'List the Boxes of a workspace. A Box groups the coworkers of a team, a client or a project on the board; it holds no machine nor data of its own.',
+        params: workspacePath,
+        response: z.object({ boxes: z.array(boxSummarySchema) }),
+    }),
+    createBoxes: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/boxes',
+        access: 'write',
+        description: 'Create one Box per name, in the order they read on the board. The first Box of a workspace also claims its machine, which takes a few seconds.',
+        params: workspacePath,
+        body: z.object({ names: z.array(z.string().trim().min(1).max(60)).min(1).max(20) }),
+        response: toolResultSchema,
+        status: 201,
+        accountTool: 'create_boxes',
+    }),
+    renameBox: operation({
+        method: 'PATCH',
+        path: '/workspaces/{workspaceId}/boxes/{boxId}',
+        access: 'write',
+        description: 'Rename a Box.',
+        params: boxPath,
+        body: z.object({ name: z.string().trim().min(1).max(60) }),
+        response: toolResultSchema,
+        accountTool: 'rename_box',
+    }),
+    deleteBox: operation({
+        method: 'DELETE',
+        path: '/workspaces/{workspaceId}/boxes/{boxId}',
+        access: 'write',
+        description: 'Delete a Box. It has to be empty: move or delete its coworkers first. Requires confirm: true.',
+        params: boxPath,
+        query: z.object({ confirm: confirmation }),
+        response: toolResultSchema,
+        accountTool: 'delete_box',
+    }),
+    listBoxMembers: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/boxes/{boxId}/members',
+        access: 'read',
+        description: 'Who reaches a Box and how: `manage` changes its coworkers, `use` talks to them. Admins manage every Box; a member with `boxScope: all` uses every Box open to the workspace.',
+        params: boxPath,
+        response: z.object({ members: z.array(z.object({ userId: z.string(), access: z.enum(BOX_ACCESS_LEVELS) })) }),
+    }),
+    setBoxMemberAccess: operation({
+        method: 'PUT',
+        path: '/workspaces/{workspaceId}/boxes/{boxId}/members/{userId}',
+        access: 'write',
+        description: 'Give a member of the workspace `use` or `manage` on a Box, or take it back with `none`. Admins already manage every Box.',
+        params: { ...boxPath, userId: z.guid() },
+        body: z.object({ access: z.enum(BOX_ACCESS_LEVELS) }),
+        response: 'none',
+    }),
+
+    listCoworkers: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/coworkers',
+        access: 'read',
+        description: 'List the coworkers of a workspace: id, name, handle, description and Box.',
+        params: workspacePath,
+        query: z.object({ spaceId: z.guid().optional().describe('Only the coworkers of this Box.') }),
+        response: toolResultSchema,
+        accountTool: 'list_agents',
+    }),
+    getCoworker: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/coworkers/{coworkerId}',
+        access: 'read',
+        description: 'Read one coworker whole: its SOUL, what it runs on, its tools, skills, scheduled tasks and apps.',
+        params: coworkerPath,
+        response: toolResultSchema,
+        accountTool: 'get_agent',
+    }),
+    createCoworker: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/coworkers',
+        access: 'write',
+        description: 'Create a coworker in a Box (`spaceId`), with its name and SOUL. Takes every argument of the MCP tool create_agent.',
+        params: workspacePath,
+        body: toolArgumentsSchema,
+        response: toolResultSchema,
+        status: 201,
+        accountTool: 'create_agent',
+    }),
+    updateCoworker: operation({
+        method: 'PATCH',
+        path: '/workspaces/{workspaceId}/coworkers/{coworkerId}',
+        access: 'write',
+        description: 'Change a coworker: its name, SOUL, model, tools or Box. Takes every argument of the MCP tool update_agent.',
+        params: coworkerPath,
+        body: toolArgumentsSchema,
+        response: toolResultSchema,
+        accountTool: 'update_agent',
+    }),
+    deleteCoworker: operation({
+        method: 'DELETE',
+        path: '/workspaces/{workspaceId}/coworkers/{coworkerId}',
+        access: 'write',
+        description: 'Delete a coworker with its memory, skills and conversations. Requires confirm: true.',
+        params: coworkerPath,
+        query: z.object({ confirm: confirmation }),
+        response: toolResultSchema,
+        accountTool: 'delete_agent',
+    }),
+
+    listWorkspaceTools: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/tools',
+        access: 'read',
+        description: 'List the tools of the workspace MCP server that runWorkspaceTool reaches: skills, scheduled tasks, triggers, Vault, Brain, conversations, databases, published pages. A read key sees the read tools only.',
+        params: workspacePath,
+        response: z.object({ tools: z.array(workspaceToolSchema) }),
+    }),
+    runWorkspaceTool: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/tools/{tool}',
+        access: 'read',
+        description: 'Run one tool of the workspace MCP server in a workspace, as your team. Its arguments are the body; what it answers is the tool result. A read key runs the read tools only.',
+        params: { ...workspacePath, tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/) },
+        body: toolArgumentsSchema,
+        response: toolResultSchema,
+    }),
+
+    getCredit: operation({
+        method: 'GET',
+        path: '/credit',
+        access: 'read',
+        description: 'The credit left in the reserve of the organization and its movements, newest first: purchases, adjustments, credit given to a workspace and taken back.',
+        query: pageQuery.pick({ cursor: true }),
+        response: z.object({ balanceMicros: z.number(), movements: z.array(creditMovementSchema), nextCursor: z.string().nullable() }),
+    }),
+    allocateCredit: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/credit',
+        access: 'write',
+        description: 'Move credit from the reserve of the organization to a workspace.',
+        params: workspacePath,
+        body: creditChangeSchema,
+        response: z.object({ balanceMicros: z.number() }),
+    }),
+    takeBackCredit: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/credit/take-back',
+        access: 'write',
+        description: 'Take unspent credit back from a workspace into the reserve: at most what it was given and has not spent. Answers how much moved.',
+        params: workspacePath,
+        body: creditChangeSchema,
+        response: z.object({ micros: z.number(), balanceMicros: z.number() }),
+    }),
+
+    getUsage: operation({
+        method: 'GET',
+        path: '/usage',
+        access: 'read',
+        description: 'What each workspace spent of its credit since its month began, what it has left and its pace per day.',
+        response: organizationUsageSchema,
+    }),
+    getWorkspaceUsage: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/usage',
+        access: 'read',
+        description: 'Where the credit of one workspace went this month: by day, by model or paid data source, and by coworker.',
+        params: workspacePath,
+        response: workspaceUsageSchema,
+    }),
+
+    listWebhooks: operation({
+        method: 'GET',
+        path: '/webhooks',
+        access: 'read',
+        description: 'List the webhooks of the organization. Each hears the events of every workspace you run, plus `workspace.ready` and `workspace.setup_failed`.',
+        response: z.object({ webhooks: z.array(organizationWebhookSchema) }),
+    }),
+    createWebhook: operation({
+        method: 'POST',
+        path: '/webhooks',
+        access: 'write',
+        description: `Have Rerun POST events to your URL, signed with the secret it answers (header Rerun-Signature, as for a workspace's webhooks). Events are the types of the workspace webhooks plus workspace.ready and workspace.setup_failed. ${WEBHOOK_MAX_ENDPOINTS} webhooks at most.`,
+        body: z.object({ name: z.string().trim().min(1).max(80), url: z.string().trim().max(2048), events: z.array(z.string()).min(1).max(100) }),
+        response: organizationWebhookSchema.extend({ secret: z.string() }),
+        status: 201,
+    }),
+    deleteWebhook: operation({
+        method: 'DELETE',
+        path: '/webhooks/{webhookId}',
+        access: 'write',
+        description: 'Delete a webhook of the organization: nothing more is sent to it.',
+        params: { webhookId: z.guid() },
+        response: 'none',
+    }),
+
+    listTeam: operation({
+        method: 'GET',
+        path: '/team',
+        access: 'read',
+        description: 'List the people of your organization (owners and admins) and the invitations still pending.',
+        response: z.object({ members: z.array(teamMemberSchema), invitations: z.array(teamInvitationSchema) }),
+    }),
+    inviteTeamMember: operation({
+        method: 'POST',
+        path: '/team/invitations',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Invite someone into your organization: an `admin` runs the workspaces, an `owner` also the team, the brand, the domains and the API keys. Owner keys only.',
+        body: z.object({ email: emailSchema, role: teamRoleSchema }),
+        response: z.object({ inviteUrl: z.string().nullable() }),
+        status: 201,
+    }),
+    revokeTeamInvitation: operation({
+        method: 'DELETE',
+        path: '/team/invitations/{invitationId}',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Cancel a pending invitation into the organization. Owner keys only.',
+        params: { invitationId: z.guid() },
+        response: 'none',
+    }),
+    removeTeamMember: operation({
+        method: 'DELETE',
+        path: '/team/members/{userId}',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Take someone out of your organization and of every workspace they opened; the API keys they created stop working. The last owner cannot leave. Owner keys only.',
+        params: { userId: z.guid() },
+        response: 'none',
+    }),
+}
+
+export type OrganizationApi = typeof organizationApi
+export type OrganizationOperationName = keyof OrganizationApi
+export type OrganizationOperation = OrganizationApi[OrganizationOperationName]
+
+export const ORGANIZATION_OPERATION_NAMES = Object.keys(organizationApi) as OrganizationOperationName[]
+
+// The MCP tool of an operation: `createWorkspace` is `create_workspace`.
+export function organizationToolName(name: OrganizationOperationName): string {
+    return name.replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`)
+}
+
+const TOOL_OPERATIONS = new Map(ORGANIZATION_OPERATION_NAMES.map(name => [organizationToolName(name), name]))
+
+export function organizationOperationOfTool(tool: string): OrganizationOperationName | null {
+    return TOOL_OPERATIONS.get(tool) ?? null
+}
+
+export function operationParams(op: OrganizationOperation): z.ZodRawShape {
+    return 'params' in op && op.params ? op.params : {}
+}
+
+export function operationQuery(op: OrganizationOperation): z.ZodObject | null {
+    return 'query' in op && op.query ? op.query : null
+}
+
+export function operationBody(op: OrganizationOperation): z.ZodObject | null {
+    return 'body' in op && op.body instanceof z.ZodObject ? op.body : null
+}
+
+// The arguments of an operation's tool: its path parameters, query and body in one flat object. The
+// hub splits them back and checks each part with its own schema, refinements included.
+export function organizationToolInput(op: OrganizationOperation): z.ZodObject {
+    const query = operationQuery(op)
+    const body = operationBody(op)
+    const merged = z.object({ ...operationParams(op), ...(query?.shape ?? {}), ...(body?.shape ?? {}) })
+    return body && body._zod.def.catchall ? merged.loose() : merged
+}
+
+// The keys of a tool's arguments that are not its body.
+export function operationArgumentKeys(op: OrganizationOperation): Set<string> {
+    return new Set([...Object.keys(operationParams(op)), ...Object.keys(operationQuery(op)?.shape ?? {})])
+}
+
+type CompiledRoute = { name: OrganizationOperationName; method: HubMethod; pattern: RegExp; keys: string[] }
+
+const COMPILED_ROUTES: CompiledRoute[] = ORGANIZATION_OPERATION_NAMES.map(name => {
+    const op = organizationApi[name]
+    const keys: string[] = []
+    const source = op.route.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{(\w+)\\?\}/g, (_, key: string) => {
+        keys.push(key)
+        return '([^/]+)'
+    })
+    return { name, method: op.method, pattern: new RegExp(`^${source}/?$`), keys }
+})
+
+export type OrganizationRouteMatch = { name: OrganizationOperationName; params: Record<string, string> } | { name: null; allowed: HubMethod[] }
+
+// The operation a REST call names, its path relative to ORGANIZATION_API_BASE. A path that exists
+// under another method lists the ones it takes, for a 405.
+export function matchOrganizationRoute(method: string, route: string): OrganizationRouteMatch {
+    const allowed: HubMethod[] = []
+    for (const compiled of COMPILED_ROUTES) {
+        const found = compiled.pattern.exec(route)
+        if (!found) continue
+        if (compiled.method !== method) {
+            allowed.push(compiled.method)
+            continue
+        }
+        try {
+            return { name: compiled.name, params: Object.fromEntries(compiled.keys.map((key, index) => [key, decodeURIComponent(found[index + 1])])) }
+        } catch {
+            return { name: null, allowed: [] }
+        }
+    }
+    return { name: null, allowed }
+}
