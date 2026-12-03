@@ -32,6 +32,7 @@ import {
     runScheduleNow as engineRunScheduleNow,
     setBoxDefault as engineSetBoxDefault,
     supportsScriptRoutines,
+    supportsScheduleWeeks,
     updateSchedule as engineUpdateSchedule,
     updateTrigger as engineUpdateTrigger,
     uploadFile as engineUploadFile,
@@ -741,6 +742,9 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
             if (scriptInput && namesModelPin(args)) throw new Error('A script runs no model: leave model and connectionId out.')
             // An engine older than script routines would keep the command as an instruction for a model.
             if (scriptInput && !(await supportsScriptRoutines(conn))) throw new Error('This workspace runs an engine too old to run a command without a model: update it first.')
+            const everyWeeks = asNumber(args.everyWeeks)
+            // An engine older than routines every N weeks would drop the cadence and run it every week.
+            if ((everyWeeks ?? 1) > 1 && !(await supportsScheduleWeeks(conn))) throw new Error('This workspace runs an engine too old to run a routine every few weeks: update it first.')
             const checked = await checkedModelPin(conn, engineAgentId, args)
 
             const shared = {
@@ -750,6 +754,8 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
                 cron: asString(args.cron),
                 runAt: asString(args.runAt),
                 timezone: asString(args.timezone),
+                everyWeeks,
+                weeksFrom: asString(args.weeksFrom),
                 enabled: typeof args.enabled === 'boolean' ? args.enabled : undefined,
             }
 
@@ -772,6 +778,8 @@ export async function dispatchAccountTool(actor: Actor, name: string, args: Reco
                 cron,
                 runAt,
                 timezone: shared.timezone,
+                everyWeeks: shared.everyWeeks,
+                weeksFrom: shared.weeksFrom,
                 enabled: shared.enabled,
                 ...(scriptInput ? { kind: 'script' as const, script: scriptOf(scriptInput, null) } : {}),
             })

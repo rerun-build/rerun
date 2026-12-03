@@ -1,3 +1,4 @@
+import { everyWeeksOf, isValidWeeksFrom } from '@rerun/contracts'
 import { generateText } from 'ai'
 import cronstrue from 'cronstrue'
 
@@ -8,6 +9,9 @@ export type ParsedSchedule = {
     cron?: string
     runAt?: string
     timezone?: string
+    // The cron runs one week out of `everyWeeks`, from the week of `weeksFrom` (YYYY-MM-DD).
+    everyWeeks?: number
+    weeksFrom?: string
     label: string
 }
 
@@ -49,12 +53,14 @@ Decide the mode:
 
 Rules:
 - For "cron", produce a standard 5-field cron expression: "minute hour day-of-month month day-of-week". Example: weekdays at 8am = "0 8 * * 1-5".
+- A cron cannot skip weeks. For a schedule every N weeks ("every other Monday", "every 2 weeks on Friday", "toutes les deux semaines", "om de week"), write the weekly cron (e.g. "0 9 * * 1") and add "everyWeeks": N (2 for every other week). Never write a cron that runs every week and expect it to skip.
+- "weeksFrom" is optional, only with everyWeeks: a date (YYYY-MM-DD) in the first week it runs, ONLY if the user says when it starts ("starting December 14"); otherwise omit it.
 - For "runAt", produce an ISO 8601 instant (with timezone offset) for the next matching moment, resolved relative to the current time and user timezone.
 - "timezone" is optional: include an IANA timezone string ONLY if the user explicitly mentions one; otherwise omit it.
 - "label" is a short human-readable summary of the schedule, in the same language as the user description.
 
 Respond with ONLY a JSON object, no prose, no code fences:
-{ "mode": "cron" | "runAt", "cron": "...", "runAt": "...", "timezone": "...", "label": "..." }`
+{ "mode": "cron" | "runAt", "cron": "...", "everyWeeks": 2, "weeksFrom": "...", "runAt": "...", "timezone": "...", "label": "..." }`
 
     let text: string
     try {
@@ -76,7 +82,9 @@ Respond with ONLY a JSON object, no prose, no code fences:
     if (mode === 'cron') {
         const cron = typeof parsed.cron === 'string' ? parsed.cron.trim() : ''
         if (!cron || !isValidCron(cron)) return null
-        return { mode, cron, timezone, label: label || cron }
+        const everyWeeks = everyWeeksOf(parsed.everyWeeks) ?? undefined
+        const weeksFrom = everyWeeks && typeof parsed.weeksFrom === 'string' && isValidWeeksFrom(parsed.weeksFrom.trim()) ? parsed.weeksFrom.trim() : undefined
+        return { mode, cron, timezone, everyWeeks, weeksFrom, label: label || cron }
     }
 
     const runAt = typeof parsed.runAt === 'string' ? parsed.runAt.trim() : ''

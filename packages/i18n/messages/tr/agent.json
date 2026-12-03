@@ -1181,7 +1181,9 @@
         "everyDay": "Her gün saat {time}",
         "weekdays": "Hafta içi saat {time}",
         "everyWeekday": "Her {day} saat {time}",
-        "monthly": "Her ayın {day}. günü, saat {time}"
+        "monthly": "Her ayın {day}. günü, saat {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {İki haftada bir {day} saat {time}} other {# haftada bir {day} saat {time}}}",
+        "everyWeeks": "{count, plural, =2 {İki haftada bir} other {# haftada bir}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "JSON yapılandırması yapıştır",

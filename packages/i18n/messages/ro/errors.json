@@ -275,6 +275,7 @@
     "updateScheduleFailed": "Programarea nu a putut fi actualizată",
     "renameRoutineNeedsUpdate": "Actualizați acest coworker pentru a-i redenumi rutinele",
     "scriptRoutineNeedsUpdate": "Actualizați acest coworker pentru a rula comenzi programat",
+    "everyWeeksRoutineNeedsUpdate": "Actualizați acest coworker pentru a rula o rutină la câteva săptămâni",
     "describeSchedule": "Descrieți când ar trebui să ruleze sarcina",
     "scheduleNotUnderstood": "Programarea nu a putut fi înțeleasă. Încercați să o reformulați.",
     "runScheduleFailed": "Programarea nu a putut fi rulată",

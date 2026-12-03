@@ -10,8 +10,9 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { patchNotificationPrefs, readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { listFiles, listSchedules, listSkillSummaries, listTriggers, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerRuleOf } from '@/lib/notifications/prefs'
-import { humanCron } from '@/lib/schedules/cron'
+import { humanCron, routineFrequency } from '@/lib/schedules/cron'
 import type { CoworkerFile, CoworkerFiles, CoworkerNotifications, CoworkerNotifyMode, RoutineKind, RoutinesView, SkillSummariesView, UpdateCoworkerInput } from '@rerun/contracts'
 
 // Renaming and deleting reach a coworker the engine may not answer for (switched off, not set up),
@@ -40,6 +41,8 @@ export async function deleteCoworker(ctx: WorkspaceContext, agentId: string): Pr
 export async function listCoworkerRoutines(ctx: WorkspaceContext, agentId: string): Promise<RoutinesView> {
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
     const [schedules, triggers, locale] = await Promise.all([listSchedules(conn, engineAgentId), listTriggers(conn, engineAgentId), recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id)])
+    // cronstrue has no "every other week": only those routines are put in words by the app's own copy.
+    const t = schedules.some(schedule => schedule.everyWeeks) ? await translatorFor(locale, 'agent') : null
     return {
         routines: [
             ...schedules.map(schedule => ({
@@ -47,7 +50,7 @@ export async function listCoworkerRoutines(ctx: WorkspaceContext, agentId: strin
                 slug: schedule.slug,
                 name: schedule.name,
                 enabled: schedule.enabled,
-                cronLabel: schedule.cron ? (humanCron(schedule.cron, locale) ?? schedule.cron) : null,
+                cronLabel: !schedule.cron ? null : t && schedule.everyWeeks ? routineFrequency(schedule, t, locale) : (humanCron(schedule.cron, locale) ?? schedule.cron),
                 runAt: schedule.runAt,
                 timezone: schedule.timezone,
             })),

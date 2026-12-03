@@ -275,6 +275,7 @@
     "updateScheduleFailed": "Kan de planning niet bijwerken",
     "renameRoutineNeedsUpdate": "Werk deze coworker bij om de routines te hernoemen",
     "scriptRoutineNeedsUpdate": "Werk deze coworker bij om commando's volgens planning uit te voeren",
+    "everyWeeksRoutineNeedsUpdate": "Werk deze coworker bij om een routine om de paar weken uit te voeren",
     "describeSchedule": "Beschrijf wanneer de taak moet draaien",
     "scheduleNotUnderstood": "Kan die planning niet begrijpen. Probeer het anders te formuleren.",
     "runScheduleFailed": "Kan de planning niet uitvoeren",

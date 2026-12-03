@@ -1181,7 +1181,9 @@
         "everyDay": "每天 {time}",
         "weekdays": "工作日 {time}",
         "everyWeekday": "每{day} {time}",
-        "monthly": "每月 {day} 日 {time}"
+        "monthly": "每月 {day} 日 {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {每两周的{day} {time}} other {每 # 周的{day} {time}}}",
+        "everyWeeks": "{count, plural, =2 {每两周} other {每 # 周}}：{schedule}"
     },
     "mcpJsonPaste": {
         "link": "粘贴 JSON 配置",

@@ -49,6 +49,7 @@ import {
     supportsForemanCoworker,
     supportsScheduleRename,
     supportsScriptRoutines,
+    supportsScheduleWeeks,
     getSkill as engineGetSkill,
     listAgentTools as engineListAgentTools,
     agentDataBase,
@@ -607,7 +608,7 @@ export async function clearMemoriesAction(agentId: string): Promise<SuccessResul
 // history is read via the /runs endpoints (see listRunsAction /
 // listScheduleRunsAction below).
 
-export type WorkspaceRoutine = Pick<EngineSchedule, 'slug' | 'name' | 'cron' | 'runAt' | 'timezone' | 'enabled' | 'lastRunAt' | 'kind'> & {
+export type WorkspaceRoutine = Pick<EngineSchedule, 'slug' | 'name' | 'cron' | 'runAt' | 'timezone' | 'everyWeeks' | 'weeksFrom' | 'enabled' | 'lastRunAt' | 'kind'> & {
     // The linked computer a script routine runs on, null on the workspace machine or for an instruction.
     runsOn: string | null
     agentId: string
@@ -675,6 +676,8 @@ async function routinesOf(conn: EngineConnection, agentId: string, engineAgentId
         cron: schedule.cron,
         runAt: schedule.runAt,
         timezone: schedule.timezone,
+        everyWeeks: schedule.everyWeeks,
+        weeksFrom: schedule.weeksFrom,
         enabled: schedule.enabled,
         lastRunAt: schedule.lastRunAt,
         kind: schedule.kind,
@@ -717,10 +720,16 @@ async function followAsCaller(agentId: string): Promise<void> {
     if (user) await followCoworker(participantIdOf({ userId: user.id, organizationStaff: membership?.organization_staff }), agentId)
 }
 
+// An engine that predates routines every N weeks would drop the cadence and run the routine every week.
+function namesEveryWeeks(params: { everyWeeks?: number | null }): boolean {
+    return (params.everyWeeks ?? 1) > 1
+}
+
 export async function createScheduleAction(agentId: string, params: ScheduleCreateParams): Promise<SuccessResult & { schedule?: EngineSchedule }> {
     try {
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         if (params.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
+        if (namesEveryWeeks(params) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
         const schedule = await engineCreateSchedule(conn, engineAgentId, params)
         await followAsCaller(agentId)
         return { success: true, schedule }
@@ -733,6 +742,7 @@ export async function updateScheduleAction(agentId: string, slug: string, patch:
     try {
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         if (patch.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
+        if (namesEveryWeeks(patch) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
         const schedule = await engineUpdateSchedule(conn, engineAgentId, slug, patch)
         // A box that predates renaming drops the unknown field and still answers 200.
         if (patch.name !== undefined && schedule.name !== patch.name.trim()) return { success: false, ...refusal('renameRoutineNeedsUpdate') }

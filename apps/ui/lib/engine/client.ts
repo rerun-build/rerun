@@ -30,6 +30,7 @@ import {
     type ForemanCheckins,
     ENGINE_CAPABILITY_SCHEDULE_RENAME,
     ENGINE_CAPABILITY_SCRIPT_ROUTINES,
+    ENGINE_CAPABILITY_SCHEDULE_WEEKS,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
@@ -881,6 +882,10 @@ export async function supportsScriptRoutines(conn: EngineConnection): Promise<bo
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SCRIPT_ROUTINES)
 }
 
+export async function supportsScheduleWeeks(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SCHEDULE_WEEKS)
+}
+
 // The box writes a `${file:VAR}` of an MCP server to a file and hands the server its path.
 export async function supportsMcpFileSecrets(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MCP_FILE_SECRETS)
@@ -1042,8 +1047,8 @@ export async function decideSkillProposal(conn: EngineConnection, agentId: strin
 // A null model means "whatever the agent runs", which is itself the Box default when the agent
 // picked nothing. A routine only freezes a pair when someone chose one.
 // A script routine runs `body` as a shell command, with no model: `script` says where and how.
-export type ScheduleCreateParams = { name: string; description?: string; body: string; cron?: string; runAt?: string; timezone?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; kind?: ScheduleKind; script?: ScheduleScript | null }
-export type ScheduleUpdateParams = { name?: string; description?: string; body?: string; cron?: string; runAt?: string; timezone?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; kind?: ScheduleKind; script?: ScheduleScript | null }
+export type ScheduleCreateParams = { name: string; description?: string; body: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; kind?: ScheduleKind; script?: ScheduleScript | null }
+export type ScheduleUpdateParams = { name?: string; description?: string; body?: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; kind?: ScheduleKind; script?: ScheduleScript | null }
 
 export async function listSchedules(conn: EngineConnection, agentId: string, init: RequestInit = {}): Promise<EngineSchedule[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/schedules`, { ...init, method: 'GET' }, d => engineSchedulesListSchema.parse(d).schedules)

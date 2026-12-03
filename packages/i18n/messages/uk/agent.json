@@ -1181,7 +1181,9 @@
         "everyDay": "Щодня о {time}",
         "weekdays": "Щобудня о {time}",
         "everyWeekday": "Щотижня: {day} о {time}",
-        "monthly": "Щомісяця {day} числа о {time}"
+        "monthly": "Щомісяця {day} числа о {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Раз на два тижні: {day} о {time}} one {Кожен # тиждень: {day} о {time}} few {Кожні # тижні: {day} о {time}} many {Кожні # тижнів: {day} о {time}} other {Кожні # тижня: {day} о {time}}}",
+        "everyWeeks": "{count, plural, =2 {Раз на два тижні} one {Кожен # тиждень} few {Кожні # тижні} many {Кожні # тижнів} other {Кожні # тижня}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "Вставити конфігурацію JSON",

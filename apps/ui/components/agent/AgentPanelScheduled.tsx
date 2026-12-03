@@ -21,7 +21,7 @@ import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { EngineRun, EngineSchedule } from '@/lib/engine/types'
-import { humanCron } from '@/lib/schedules/cron'
+import { humanCron, routineFrequency } from '@/lib/schedules/cron'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { CalendarClockIcon, HistoryIcon, PencilIcon, PlusIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -210,10 +210,28 @@ function localInputToIso(local: string): string {
     return new Date(local).toISOString()
 }
 
-type ScheduleSelection = { mode: 'cron' | 'runAt'; cron?: string; runAtLocal?: string; timezone?: string }
+// `everyWeeks` null is every week; `weeksFrom` is only the date a person said it starts.
+type ScheduleWeeks = { everyWeeks: number | null; weeksFrom?: string }
+type ScheduleSelection = { mode: 'cron' | 'runAt'; cron?: string; runAtLocal?: string; timezone?: string; weeks?: ScheduleWeeks }
 
-function SchedulePicker({ mode, cron, runAtLocal, disabled, onChange }: { mode: 'cron' | 'runAt'; cron: string; runAtLocal: string; timezone: string; disabled?: boolean; onChange: (next: ScheduleSelection) => void }) {
+function SchedulePicker({
+    mode,
+    cron,
+    everyWeeks,
+    runAtLocal,
+    disabled,
+    onChange,
+}: {
+    mode: 'cron' | 'runAt'
+    cron: string
+    everyWeeks: number | null
+    runAtLocal: string
+    timezone: string
+    disabled?: boolean
+    onChange: (next: ScheduleSelection) => void
+}) {
     const t = useTranslations('agent.agentPanelScheduled.picker')
+    const tAgent = useTranslations('agent')
     const locale = useLocale()
     const [open, setOpen] = useState(false)
     const [input, setInput] = useState('')
@@ -221,7 +239,8 @@ function SchedulePicker({ mode, cron, runAtLocal, disabled, onChange }: { mode: 
     const [error, setError] = useState<string | null>(null)
     const errorText = useErrorText()
 
-    const summary = mode === 'cron' ? (cron.trim() ? (humanCron(cron, locale) ?? cron) : '') : runAtLocal ? formatDate(localInputToIso(runAtLocal), locale) : ''
+    const cronSummary = everyWeeks ? routineFrequency({ cron, runAt: null, everyWeeks }, tAgent, locale) : (humanCron(cron, locale) ?? cron)
+    const summary = mode === 'cron' ? (cron.trim() ? cronSummary : '') : runAtLocal ? formatDate(localInputToIso(runAtLocal), locale) : ''
 
     const handleGenerate = useCallback(async () => {
         if (!input.trim()) return
@@ -235,7 +254,11 @@ function SchedulePicker({ mode, cron, runAtLocal, disabled, onChange }: { mode: 
             return
         }
         const data = result.data
-        onChange(data.mode === 'cron' ? { mode: 'cron', cron: data.cron, timezone: data.timezone } : { mode: 'runAt', runAtLocal: isoToLocalInput(data.runAt), timezone: data.timezone })
+        onChange(
+            data.mode === 'cron'
+                ? { mode: 'cron', cron: data.cron, timezone: data.timezone, weeks: { everyWeeks: data.everyWeeks ?? null, weeksFrom: data.weeksFrom } }
+                : { mode: 'runAt', runAtLocal: isoToLocalInput(data.runAt), timezone: data.timezone },
+        )
         setInput('')
         setOpen(false)
     }, [input, onChange, errorText])
@@ -296,6 +319,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const [description, setDescription] = useState('')
     const [scheduleMode, setScheduleMode] = useState<'cron' | 'runAt'>('cron')
     const [cron, setCron] = useState('0 8 * * *')
+    const [weeks, setWeeks] = useState<ScheduleWeeks>({ everyWeeks: null })
     const [runAtLocal, setRunAtLocal] = useState('')
     // A new routine starts in the workspace's zone; an existing one is read back with its own below.
     const workspaceTimezone = useSession().workspace?.timezone ?? ''
@@ -341,6 +365,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                     } else {
                         setScheduleMode('cron')
                         setCron(s.cron ?? '')
+                        setWeeks({ everyWeeks: s.everyWeeks ?? null })
                     }
                     setTimezone(s.timezone ?? '')
                     setEnabled(s.enabled ?? true)
@@ -359,7 +384,11 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const handleSave = useCallback(async () => {
         setSaving(true)
         setError(null)
-        const scheduling = scheduleMode === 'cron' ? { cron: cron.trim(), runAt: undefined } : { runAt: runAtLocal ? localInputToIso(runAtLocal) : '', cron: undefined }
+        // Every week is sent as 1, so a routine described again as weekly drops its cadence.
+        const scheduling =
+            scheduleMode === 'cron'
+                ? { cron: cron.trim(), runAt: undefined, everyWeeks: weeks.everyWeeks ?? 1, weeksFrom: weeks.weeksFrom }
+                : { runAt: runAtLocal ? localInputToIso(runAtLocal) : '', cron: undefined }
         // A script runs no model: it carries its command and its settings instead.
         const run = kind === 'script' ? { kind, script, body: command, connectionId: null, provider: null, model: null } : { kind, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model }
         const result = isEdit
@@ -369,7 +398,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
         if (result.success) useBoardStore.getState().requestSchedulesRefresh()
         if (result.success) onDone()
         else setError(errorText(result, t('saveFailed')))
-    }, [agentId, slug, isEdit, canRename, name, description, scheduleMode, cron, runAtLocal, timezone, enabled, pick, body, command, kind, script, onDone, providerFor, t, errorText])
+    }, [agentId, slug, isEdit, canRename, name, description, scheduleMode, cron, weeks, runAtLocal, timezone, enabled, pick, body, command, kind, script, onDone, providerFor, t, errorText])
 
     const handleTest = useCallback(async () => {
         if (!slug) return
@@ -437,12 +466,14 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 <SchedulePicker
                     mode={scheduleMode}
                     cron={cron}
+                    everyWeeks={weeks.everyWeeks}
                     runAtLocal={runAtLocal}
                     timezone={timezone}
                     disabled={!canManage}
                     onChange={next => {
                         setScheduleMode(next.mode)
                         if (next.mode === 'cron' && next.cron !== undefined) setCron(next.cron)
+                        if (next.mode === 'cron' && next.weeks) setWeeks(next.weeks)
                         if (next.mode === 'runAt' && next.runAtLocal !== undefined) setRunAtLocal(next.runAtLocal)
                         if (next.timezone) setTimezone(next.timezone)
                     }}

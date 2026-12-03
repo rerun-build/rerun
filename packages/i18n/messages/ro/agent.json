@@ -1181,7 +1181,9 @@
         "everyDay": "Zilnic la {time}",
         "weekdays": "În zilele lucrătoare la {time}",
         "everyWeekday": "În fiecare {day} la {time}",
-        "monthly": "Lunar, în ziua {day}, la {time}"
+        "monthly": "Lunar, în ziua {day}, la {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {O dată la două săptămâni, {day} la {time}} few {O dată la # săptămâni, {day} la {time}} other {O dată la # de săptămâni, {day} la {time}}}",
+        "everyWeeks": "{count, plural, =2 {O dată la două săptămâni} few {O dată la # săptămâni} other {O dată la # de săptămâni}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "Lipiți o configurație JSON",

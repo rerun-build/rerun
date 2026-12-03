@@ -39,6 +39,14 @@ Creates a scheduled task, or updates it when `slug` is given.
   ISO date for a one-off run. The task deletes itself once its run succeeds; after a run that failed, was stopped or waits for an answer it stays, disabled.
 </ParamField>
 
+<ParamField body="everyWeeks" type="integer">
+  With a cron, runs it only one week out of this many, from 2 to 52: `2` with `0 9 * * 1` is every other Monday at 9. Weeks run Monday to Sunday in the task's timezone. `1` goes back to every week.
+</ParamField>
+
+<ParamField body="weeksFrom" type="string">
+  With `everyWeeks`, a date (`YYYY-MM-DD`) in the first week the task runs. Left out, the week of its next run.
+</ParamField>
+
 <ParamField body="timezone" type="string">
   IANA timezone, for example `Europe/Paris`. Without it, a new task takes the [time zone of your workspace](/teams#time-zone), and the cron is read in the timezone of your machine when the workspace has none.
 </ParamField>

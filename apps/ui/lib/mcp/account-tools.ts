@@ -384,6 +384,8 @@ const AGENT_TOOL_DEFS = [
                 cron: { type: 'string', description: 'e.g. "0 9 * * 1" for every Monday at 9.' },
                 runAt: { type: 'string', description: 'ISO date for a one-off run. Deleted once its run succeeds.' },
                 timezone: { type: 'string', description: 'IANA timezone, e.g. "Europe/Paris".' },
+                everyWeeks: { type: 'integer', description: 'With a cron: run it only one week out of this many, e.g. 2 for every other week. 1 goes back to every week.' },
+                weeksFrom: { type: 'string', description: 'With everyWeeks: a date (YYYY-MM-DD) in the first week it runs. Left out, the week of its next run.' },
                 enabled: { type: 'boolean' },
                 ...AUTOMATION_MODEL_PIN_PROPERTIES,
                 script: SCRIPT_PROPERTY,

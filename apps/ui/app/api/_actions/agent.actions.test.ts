@@ -63,6 +63,7 @@ vi.mock('@/lib/engine/client', () => ({
     fetchSkillArchive: vi.fn(async () => new Uint8Array([1, 2, 3]).buffer),
     supportsScheduleRename: vi.fn(async () => true),
     supportsScriptRoutines: vi.fn(async () => true),
+    supportsScheduleWeeks: vi.fn(async () => true),
     createSchedule: vi.fn(async () => ({ slug: 'sync', kind: 'script' })),
     updateSchedule: vi.fn(async () => ({ slug: 'sync', name: 'Sync', kind: 'script' })),
 }))
@@ -323,6 +324,21 @@ describe('the runs of a script routine', () => {
         await expect(actions.getScriptRunOutputAction(AGENT, 'r1')).resolves.toBe('Traceback')
         vi.mocked(engine.getRun).mockResolvedValueOnce({ id: 'r2', sessionId: 's2', output: 'An answer' } as never)
         await expect(actions.getScriptRunOutputAction(AGENT, 'r2')).resolves.toBeNull()
+    })
+})
+
+describe('a routine every N weeks on an engine that predates them', () => {
+    it('is refused before the engine is asked, so it never lands as a routine of every week', async () => {
+        vi.mocked(engine.supportsScheduleWeeks).mockResolvedValue(false)
+        await expect(actions.createScheduleAction(AGENT, { name: 'Fortnight', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2 })).resolves.toMatchObject({ success: false, code: 'everyWeeksRoutineNeedsUpdate' })
+        await expect(actions.updateScheduleAction(AGENT, 'fortnight', { cron: '0 9 * * 1', everyWeeks: 2 })).resolves.toMatchObject({ success: false, code: 'everyWeeksRoutineNeedsUpdate' })
+        expect(engine.createSchedule).not.toHaveBeenCalled()
+        expect(engine.updateSchedule).not.toHaveBeenCalled()
+    })
+
+    it('still saves a routine of every week', async () => {
+        vi.mocked(engine.supportsScheduleWeeks).mockResolvedValue(false)
+        await expect(actions.updateScheduleAction(AGENT, 'fortnight', { cron: '0 9 * * 1', everyWeeks: 1 })).resolves.toMatchObject({ success: true })
     })
 })
 

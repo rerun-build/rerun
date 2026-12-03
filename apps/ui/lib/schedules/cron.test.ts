@@ -93,3 +93,23 @@ describe('scheduleSummary', () => {
         expect(scheduleSummary({ cron: null, runAt: null, timezone: null }, english)).toBe('—')
     })
 })
+
+describe('a routine every N weeks', () => {
+    const FORTNIGHT = { ...RECURRING, cron: '0 9 * * 1', everyWeeks: 2, weeksFrom: '2026-10-19' }
+
+    it('reads the next run on one of its weeks, as the engine does', () => {
+        expect(nextRunAt(FORTNIGHT, NOW)).toBe('2026-10-19T07:00:00.000Z')
+        expect(nextRunAt(FORTNIGHT, new Date('2026-10-19T08:00:00.000Z'))).toBe('2026-11-02T08:00:00.000Z')
+    })
+
+    it('puts the cadence in words', () => {
+        expect(routineFrequency(FORTNIGHT, english)).toBe('Every other Monday at 9:00 AM')
+        expect(routineFrequency({ ...FORTNIGHT, everyWeeks: 3 }, english)).toBe('Every 3 weeks on Monday at 9:00 AM')
+        expect(routineFrequency({ ...FORTNIGHT, cron: '0 9 * * 1,4' }, english)).toMatch(/^Every other week: /)
+        expect(routineFrequency(FORTNIGHT, french, 'fr')).toMatch(/lundi/)
+    })
+
+    it('reads a routine of every week as before', () => {
+        expect(routineFrequency({ ...FORTNIGHT, everyWeeks: null }, english)).toBe('Every Monday at 9:00 AM')
+    })
+})

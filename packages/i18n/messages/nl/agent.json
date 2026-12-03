@@ -1181,7 +1181,9 @@
         "everyDay": "Elke dag om {time}",
         "weekdays": "Werkdagen om {time}",
         "everyWeekday": "Elke {day} om {time}",
-        "monthly": "Maandelijks op dag {day} om {time}"
+        "monthly": "Maandelijks op dag {day} om {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Om de week op {day} om {time}} other {Om de # weken op {day} om {time}}}",
+        "everyWeeks": "{count, plural, =2 {Om de week} other {Om de # weken}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "JSON-config plakken",

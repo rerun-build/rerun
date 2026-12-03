@@ -1181,7 +1181,9 @@
         "everyDay": "매일 {time}",
         "weekdays": "평일 {time}",
         "everyWeekday": "매주 {day} {time}",
-        "monthly": "매월 {day}일 {time}"
+        "monthly": "매월 {day}일 {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {격주 {day} {time}} other {#주마다 {day} {time}}}",
+        "everyWeeks": "{count, plural, =2 {격주} other {#주마다}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "JSON 구성 붙여넣기",

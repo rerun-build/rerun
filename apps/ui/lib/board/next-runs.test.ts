@@ -23,6 +23,12 @@ describe('nextRunsByAgent', () => {
         expect(runs.scout.at).toBe(Date.UTC(2026, 9, 9, 10, 30, 0))
     })
 
+    it('counts down to the next of its weeks for a routine every other week', () => {
+        // NOW is Friday 2026-10-09: the Monday of 2026-10-12 is a week off, the next run is on 2026-10-19.
+        const runs = nextRunsByAgent([schedule('scout', 'Fortnightly report', { cron: '0 9 * * 1', everyWeeks: 2, weeksFrom: '2026-10-05' })], NOW)
+        expect(runs.scout.at).toBe(Date.UTC(2026, 9, 19, 9, 0, 0))
+    })
+
     it('announces nothing for a paused schedule, a one-shot that ran, or one that is already due', () => {
         const runs = nextRunsByAgent(
             [schedule('scout', 'Paused', { cron: '0 * * * *', enabled: false }), schedule('scout', 'Ran', { runAt: iso(30), lastRunAt: iso(-1) }), schedule('scout', 'Due', { runAt: iso(-1) })],

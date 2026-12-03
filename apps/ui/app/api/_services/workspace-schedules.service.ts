@@ -26,7 +26,7 @@ export async function listWorkspaceSchedules(actor: Actor): Promise<AgentSchedul
     const perAgent = await Promise.allSettled(
         runnable.map(async agent => {
             const schedules = await listSchedules(engine.conn, agent.engine_agent_id as string)
-            return schedules.map(({ slug, name, cron, runAt, timezone, enabled, lastRunAt }): AgentSchedule => ({ agentId: agent.id, slug, name, cron, runAt, timezone, enabled, lastRunAt }))
+            return schedules.map(({ slug, name, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, lastRunAt }): AgentSchedule => ({ agentId: agent.id, slug, name, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, lastRunAt }))
         })
     )
     return perAgent.flatMap(result => (result.status === 'fulfilled' ? result.value : []))

@@ -1181,7 +1181,9 @@
         "everyDay": "כל יום ב-{time}",
         "weekdays": "בימי חול ב-{time}",
         "everyWeekday": "כל יום {day} ב-{time}",
-        "monthly": "כל חודש ביום {day} ב-{time}"
+        "monthly": "כל חודש ביום {day} ב-{time}",
+        "everyWeeksWeekday": "{count, plural, =2 {כל שבועיים ביום {day} ב-{time}} other {כל # שבועות ביום {day} ב-{time}}}",
+        "everyWeeks": "{count, plural, =2 {כל שבועיים} other {כל # שבועות}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "להדביק הגדרת JSON",

@@ -1,3 +1,4 @@
+import { everyWeeksOf, nextRunOnWeeks } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { Cron } from 'croner'
 import cronstrue from 'cronstrue'
@@ -17,10 +18,13 @@ import 'cronstrue/locales/zh_TW'
 
 import type { EngineSchedule } from '@/lib/engine/types'
 
-type ScheduleTiming = Pick<EngineSchedule, 'enabled' | 'cron' | 'runAt' | 'timezone' | 'lastRunAt'>
+type ScheduleTiming = Pick<EngineSchedule, 'enabled' | 'cron' | 'runAt' | 'timezone' | 'lastRunAt'> & Partial<Pick<EngineSchedule, 'everyWeeks' | 'weeksFrom'>>
 
 // The `agent` namespace, as far as a routine's timing reads it.
-export type ScheduleCopy = (key: `schedule.${'once' | 'onceOn' | 'everyMinutes' | 'everyDay' | 'weekdays' | 'everyWeekday' | 'monthly'}`, values?: Record<string, string>) => string
+export type ScheduleCopy = (
+    key: `schedule.${'once' | 'onceOn' | 'everyMinutes' | 'everyDay' | 'weekdays' | 'everyWeekday' | 'monthly' | 'everyWeeksWeekday' | 'everyWeeks'}`,
+    values?: Record<string, string | number>,
+) => string
 
 // Only the packs' languages are loaded: cronstrue/i18n would ship its 30 others to the browser.
 const CRONSTRUE_LOCALES: Record<string, string> = { fr: 'fr', es: 'es', pt: 'pt_BR', de: 'de', tr: 'tr', ar: 'ar', zh: 'zh_CN', 'zh-TW': 'zh_TW', he: 'he', ko: 'ko', ro: 'ro', uk: 'uk', nl: 'nl' }
@@ -59,11 +63,24 @@ function weekdayName(day: number, locale?: string): string {
 
 // "Every day at 8:15 AM" where cronstrue says "At 08:15 AM": covers the shapes coworkers write and
 // falls back to cronstrue for the rest. Times are the cron's own, read in the routine's timezone.
-export function routineFrequency(schedule: Pick<EngineSchedule, 'cron' | 'runAt'>, t: ScheduleCopy, locale?: string): string {
+export function routineFrequency(schedule: Pick<EngineSchedule, 'cron' | 'runAt'> & Partial<Pick<EngineSchedule, 'everyWeeks'>>, t: ScheduleCopy, locale?: string): string {
     if (schedule.runAt) return t('schedule.onceOn', { date: formatDate(schedule.runAt, locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) })
     if (!schedule.cron) return ''
+    const everyWeeks = everyWeeksOf(schedule.everyWeeks)
     const fields = schedule.cron.trim().split(/\s+/)
-    if (fields.length !== 5) return humanCron(schedule.cron, locale) ?? schedule.cron
+    const [minute, hour, dayOfMonth, month, dayOfWeek] = fields
+    const time = fields.length === 5 && /^\d+$/.test(minute) && Number(minute) < 60 ? clockTimes(hour, Number(minute), locale) : null
+    const singleWeekday = time && month === '*' && dayOfMonth === '*' && /^[0-6]$/.test(dayOfWeek)
+    if (everyWeeks) {
+        if (singleWeekday) return t('schedule.everyWeeksWeekday', { count: everyWeeks, day: weekdayName(Number(dayOfWeek), locale), time })
+        return t('schedule.everyWeeks', { count: everyWeeks, schedule: weeklyFrequency(schedule.cron, t, locale) })
+    }
+    return weeklyFrequency(schedule.cron, t, locale)
+}
+
+function weeklyFrequency(cron: string, t: ScheduleCopy, locale?: string): string {
+    const fields = cron.trim().split(/\s+/)
+    if (fields.length !== 5) return humanCron(cron, locale) ?? cron
     const [minute, hour, dayOfMonth, month, dayOfWeek] = fields
     const everyMinutes = minute.match(/^\*\/(\d+)$/)
     if (everyMinutes && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return t('schedule.everyMinutes', { count: everyMinutes[1] })
@@ -74,7 +91,7 @@ export function routineFrequency(schedule: Pick<EngineSchedule, 'cron' | 'runAt'
         if (dayOfMonth === '*' && /^[0-6]$/.test(dayOfWeek)) return t('schedule.everyWeekday', { day: weekdayName(Number(dayOfWeek), locale), time })
         if (/^\d+$/.test(dayOfMonth) && dayOfWeek === '*') return t('schedule.monthly', { day: dayOfMonth, time })
     }
-    return humanCron(schedule.cron, locale) ?? schedule.cron
+    return humanCron(cron, locale) ?? cron
 }
 
 // Mirrors nextRunAt in apps/engine/src/schedules/cron.ts: the engine never sends it over HTTP.
@@ -83,7 +100,8 @@ export function nextRunAt(schedule: ScheduleTiming, now: Date): string | null {
     if (schedule.runAt) return schedule.lastRunAt ? null : schedule.runAt
     if (!schedule.cron) return null
     try {
-        const next = new Cron(schedule.cron, schedule.timezone ? { timezone: schedule.timezone } : undefined).nextRun(now)
+        const cron = new Cron(schedule.cron, schedule.timezone ? { timezone: schedule.timezone } : undefined)
+        const next = nextRunOnWeeks(from => cron.nextRun(from), now, schedule)
         return next ? next.toISOString() : null
     } catch {
         return null

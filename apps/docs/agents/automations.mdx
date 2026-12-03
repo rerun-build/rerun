@@ -37,7 +37,9 @@ Click **New** on the **Scheduled** tab, or just ask the coworker to set it up.
 </ParamField>
 
 <ParamField path="When" type="schedule">
-  Click it and type in **Describe the schedule**, for example `every weekday at 8am` or `tomorrow at 3pm`, then **Update schedule**. Rerun turns it into a 5-field cron expression, or into a date for a one-off, in the timezone of your browser.
+  Click it and type in **Describe the schedule**, for example `every weekday at 8am`, `every other Monday at 9am` or `tomorrow at 3pm`, then **Update schedule**. Rerun turns it into a 5-field cron expression, or into a date for a one-off, in the timezone of your browser.
+
+  A task every few weeks (`every other Monday`, `every 3 weeks on Friday`) runs only on its weeks: the coworker is not woken up the weeks in between. It starts on the week of its next run, or the week you name (`every other Monday starting December 14`), and keeps its weeks when you change its day or its time.
 </ParamField>
 
 <ParamField path="Timezone" type="string">

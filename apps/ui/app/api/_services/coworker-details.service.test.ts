@@ -105,6 +105,14 @@ describe('coworker details', () => {
         expect((await listCoworkerRoutines(ctx, 'a1')).routines[0].cronLabel).toBe('À 09:00')
     })
 
+    it('puts a routine of every other week in words for the phone', async () => {
+        mocks.listSchedules.mockResolvedValue([{ slug: 'fortnight', name: 'Fortnight', enabled: true, cron: '0 9 * * 1', runAt: null, timezone: 'Europe/Paris', everyWeeks: 2, weeksFrom: '2026-12-07', body: '' }])
+        mocks.listTriggers.mockResolvedValue([])
+        mocks.recipientLocale.mockResolvedValueOnce('en')
+
+        expect((await listCoworkerRoutines(ctx, 'a1')).routines[0].cronLabel).toMatch(/^Every other Monday at 9:00\sAM$/)
+    })
+
     it('switches a schedule or a trigger with nothing but its enabled flag', async () => {
         await setCoworkerRoutineEnabled(ctx, 'a1', 'schedule', 'digest', false)
         await setCoworkerRoutineEnabled(ctx, 'a1', 'trigger', 'stripe', true)

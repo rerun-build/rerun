@@ -1181,7 +1181,9 @@
         "everyDay": "Tous les jours à {time}",
         "weekdays": "En semaine à {time}",
         "everyWeekday": "Chaque {day} à {time}",
-        "monthly": "Tous les mois le {day} à {time}"
+        "monthly": "Tous les mois le {day} à {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Un {day} sur deux à {time}} other {Toutes les # semaines, le {day} à {time}}}",
+        "everyWeeks": "{count, plural, =2 {Une semaine sur deux} other {Toutes les # semaines}} : {schedule}"
     },
     "mcpJsonPaste": {
         "link": "Coller une config JSON",

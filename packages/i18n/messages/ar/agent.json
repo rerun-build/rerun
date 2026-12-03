@@ -1181,7 +1181,9 @@
         "everyDay": "كل يوم الساعة {time}",
         "weekdays": "أيام العمل الساعة {time}",
         "everyWeekday": "كل {day} الساعة {time}",
-        "monthly": "شهريًا في اليوم {day} الساعة {time}"
+        "monthly": "شهريًا في اليوم {day} الساعة {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {كل أسبوعين يوم {day} الساعة {time}} few {كل # أسابيع يوم {day} الساعة {time}} many {كل # أسبوعًا يوم {day} الساعة {time}} other {كل # أسبوع يوم {day} الساعة {time}}}",
+        "everyWeeks": "{count, plural, =2 {كل أسبوعين} few {كل # أسابيع} many {كل # أسبوعًا} other {كل # أسبوع}}: {schedule}"
     },
     "mcpJsonPaste": {
         "link": "لصق إعداد JSON",

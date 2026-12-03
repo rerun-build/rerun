@@ -3,7 +3,7 @@ import type { TileCountdown } from '@rerun/ui/iso-grid'
 import type { EngineSchedule } from '@/lib/engine/types'
 import { nextRunAt } from '@/lib/schedules/cron'
 
-export type AgentSchedule = Pick<EngineSchedule, 'slug' | 'name' | 'cron' | 'runAt' | 'timezone' | 'enabled' | 'lastRunAt'> & { agentId: string }
+export type AgentSchedule = Pick<EngineSchedule, 'slug' | 'name' | 'cron' | 'runAt' | 'timezone' | 'everyWeeks' | 'weeksFrom' | 'enabled' | 'lastRunAt'> & { agentId: string }
 
 export type NextRuns = Record<string, TileCountdown>
 
