@@ -2464,6 +2464,7 @@ export type Database = {
           terms_url: string | null
           terms_version: string | null
           updated_at: string
+          workspace_defaults: Json | null
         }
         Insert: {
           billing?: string
@@ -2491,6 +2492,7 @@ export type Database = {
           terms_url?: string | null
           terms_version?: string | null
           updated_at?: string
+          workspace_defaults?: Json | null
         }
         Update: {
           billing?: string
@@ -2518,6 +2520,7 @@ export type Database = {
           terms_url?: string | null
           terms_version?: string | null
           updated_at?: string
+          workspace_defaults?: Json | null
         }
         Relationships: []
       }
@@ -4796,6 +4799,7 @@ export type Database = {
           organization_archived_at: string | null
           organization_credit_alerted_at: string | null
           organization_id: string | null
+          organization_settings: Json | null
           organization_setup: Json | null
           payment_failed_at: string | null
           plan: string
@@ -4844,6 +4848,7 @@ export type Database = {
           organization_archived_at?: string | null
           organization_credit_alerted_at?: string | null
           organization_id?: string | null
+          organization_settings?: Json | null
           organization_setup?: Json | null
           payment_failed_at?: string | null
           plan?: string
@@ -4892,6 +4897,7 @@ export type Database = {
           organization_archived_at?: string | null
           organization_credit_alerted_at?: string | null
           organization_id?: string | null
+          organization_settings?: Json | null
           organization_setup?: Json | null
           payment_failed_at?: string | null
           plan?: string
