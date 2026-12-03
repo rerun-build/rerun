@@ -148,6 +148,10 @@ describe('sqlite ladders', () => {
               13,
               "message-session-time-index",
             ],
+            [
+              14,
+              "audit-events",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
@@ -431,6 +435,21 @@ describe('system.db v12 to v13', () => {
         expect((await client.execute('SELECT id FROM messages')).rows.map(r => r.id)).toEqual(['m1'])
         const plan = await client.execute("EXPLAIN QUERY PLAN SELECT id FROM messages WHERE session_id = 's1' ORDER BY created_at DESC LIMIT 30")
         expect(plan.rows.map(r => String(r.detail)).join(' ')).toContain('messages_session_time_idx')
+    })
+})
+
+describe('system.db v13 to v14', () => {
+    it('adds the audit log of the workspace, keeps the members already there, and replays without harm', async () => {
+        const client = freshFile('v13-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 13), 'v13-system.db')
+        await client.execute("INSERT INTO members (id, name, first_seen_at, last_seen_at) VALUES ('u1', 'Ana', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v13-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await client.execute("INSERT INTO audit_events (id, at, action, actor_kind, actor_id, actor_name, actor_email, target, source) VALUES ('e1', '2026-12-03T00:00:00.000Z', 'roleChanged', 'member', 'u1', 'Ana', 'ana@acme.com', 'Ben', 'app')")
+        await SYSTEM_DB_MIGRATIONS[13].up(client)
+        expect(await columns(client, 'audit_events')).toEqual(['id', 'at', 'action', 'actor_kind', 'actor_id', 'actor_name', 'actor_email', 'target', 'before', 'after', 'box', 'source'])
+        expect((await client.execute('SELECT count(*) AS n FROM audit_events')).rows[0].n).toBe(1)
+        expect((await client.execute('SELECT count(*) AS n FROM members')).rows[0].n).toBe(1)
     })
 })
 

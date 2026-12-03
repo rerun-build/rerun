@@ -257,6 +257,26 @@ CREATE TABLE IF NOT EXISTS members (
 );
 `
 
+// The audit log of the workspace, kept in the Chief of Staff's file like the members: who changed a
+// role, approved an action, published a page, touched the Vault or a soul. Rows are only ever added.
+const AUDIT_EVENTS_DDL = `
+CREATE TABLE IF NOT EXISTS audit_events (
+    id TEXT PRIMARY KEY,
+    at TEXT NOT NULL,
+    action TEXT NOT NULL,
+    actor_kind TEXT NOT NULL,
+    actor_id TEXT,
+    actor_name TEXT,
+    actor_email TEXT,
+    target TEXT NOT NULL,
+    before TEXT,
+    after TEXT,
+    box TEXT,
+    source TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS audit_events_at_idx ON audit_events (at);
+`
+
 // What each member asked the Chief of Staff to keep in every one of their conversations.
 const MEMBER_INSTRUCTIONS_COLUMNS = ['instructions TEXT']
 
@@ -373,6 +393,13 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'message-session-time-index',
         up: async client => {
             await client.execute('CREATE INDEX IF NOT EXISTS messages_session_time_idx ON messages(session_id, created_at)')
+        },
+    },
+    {
+        version: 14,
+        id: 'audit-events',
+        up: async client => {
+            await client.executeMultiple(AUDIT_EVENTS_DDL)
         },
     },
 ]

@@ -37,7 +37,8 @@ function plainText(markdown: string): string {
     )
 }
 
-function clip(text: string, max: number = MESSAGE_PREVIEW_MAX): string {
+// At most `max` characters, cut on a word when one ends past the middle, with an ellipsis.
+export function clipOnWord(text: string, max: number = MESSAGE_PREVIEW_MAX): string {
     if (text.length <= max) return text
     const cut = text.slice(0, max - 1)
     const space = cut.lastIndexOf(' ')
@@ -46,7 +47,7 @@ function clip(text: string, max: number = MESSAGE_PREVIEW_MAX): string {
 
 // Markdown as one line of plain text of at most `max` characters, cut on a word.
 export function markdownExcerpt(markdown: string, max: number): string {
-    return clip(plainText(markdown.slice(0, PREVIEW_SOURCE_MAX)), max)
+    return clipOnWord(plainText(markdown.slice(0, PREVIEW_SOURCE_MAX)), max)
 }
 
 /**
@@ -61,7 +62,7 @@ export function messagePreview(text: string): string {
     const attached = parseAttachments(withoutVoice)
     const source = stripVoiceMarker(attached ? attached.text : withoutVoice)
     const body = plainText(source.slice(0, PREVIEW_SOURCE_MAX))
-    if (body) return clip(body)
-    if (attached) return clip(attached.paths.map(attachmentDisplayName).join(', '))
-    return quoted ? clip(plainText(quoted.quote.text.slice(0, PREVIEW_SOURCE_MAX))) : ''
+    if (body) return clipOnWord(body)
+    if (attached) return clipOnWord(attached.paths.map(attachmentDisplayName).join(', '))
+    return quoted ? clipOnWord(plainText(quoted.quote.text.slice(0, PREVIEW_SOURCE_MAX))) : ''
 }

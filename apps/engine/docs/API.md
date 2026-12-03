@@ -1964,6 +1964,31 @@ when nothing says it; `starterName` is the member's name for a `person`.
 { "runs": [ { "id": "r1", "agentId": "nova", "status": "done", "startedAt": "2026-11-25T10:00:00.000Z", "finishedAt": "2026-11-25T10:01:00.000Z", "provider": "rerun", "model": "anthropic/claude-sonnet-4.5", "inputTokens": 1200, "outputTokens": 80, "costMicros": 30000, "starterKind": "person", "starterId": "user-1", "starterName": "Noa Levi" } ], "truncated": false }
 ```
 
+### `POST /audit/events`
+
+Adds one line to the audit log of the workspace: who changed a role, invited or removed a member,
+changed the Boxes a member reaches, approved or denied a coworker's action, published or unpublished
+a page, added, removed or shared a Vault app, or edited a soul. The hub writes it where the action
+happens; a coworker that rewrites its own soul (`soul_update`) writes it from the engine. The log
+lives in the `audit_events` table of the Chief of Staff's `system.db` (system.db v14); a line is
+never edited nor deleted.
+
+Body: `action` (one of `AUDIT_ACTIONS` in `@rerun/contracts`), `actor` (`{ kind: "member", id, name,
+email }`, `{ kind: "coworker", id, name }` or `{ kind: "rerun" }`), `target`, optional `before`,
+`after` and `box`, and `source` (`app`, `api`, `mobile`, `run`). Names are copied as they are at the
+time, so a member who left still reads as they were. Answers `201 { "event": … }`, or
+`400 { "error": "invalid audit event" }`.
+
+### `GET /audit/events?from=&to=`
+
+The lines of the audit log between `from` and `to` (ISO datetimes, required), newest first. At most
+20,000 (`AUDIT_EVENTS_LIMIT`): `truncated` says when more matched. A window that ends before it
+starts answers `400`, an engine from before the log `404`.
+
+```json
+{ "events": [ { "id": "Vb3…", "at": "2026-12-03T16:00:00.000Z", "action": "roleChanged", "actor": { "kind": "member", "id": "user-1", "name": "Noa Levi", "email": "noa@acme.com" }, "target": "Ben Ade", "before": "Member", "after": "Admin", "box": null, "source": "app" } ], "truncated": false }
+```
+
 ### `GET /agents/:id/stats`
 
 A time series for a chart. `dataset` and `metric` are required, `groupBy` defaults to `none`,

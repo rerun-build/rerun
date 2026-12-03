@@ -25,6 +25,7 @@ import {
 } from '../mcp-auth.js'
 import type { RunContext } from '../../runtime/context.js'
 import { mcpSignInTool } from './hitl.js'
+import { recordAuditEvent } from '../../db/repos/audit.js'
 
 const run = promisify(execFile)
 
@@ -44,6 +45,10 @@ export function selfTools(ctx: RunContext): ToolSet {
             execute: async ({ soul, reason }) => {
                 await writeFile(soulPath(id), `${soul.trim()}\n`, 'utf8')
                 await reloadAgent(id)
+                const name = ctx.agent.config.displayName?.trim() || ctx.agent.config.name
+                await recordAuditEvent({ action: 'soulChanged', actor: { kind: 'coworker', id, name }, target: name, source: 'run' }).catch(err =>
+                    ctx.logger.warn({ err: String(err) }, 'soul change not written to the audit log')
+                )
                 return `Soul updated (${reason}). It takes effect from your next message onward.`
             },
         })
