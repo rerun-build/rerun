@@ -921,5 +921,89 @@
         "lifetime": "Su plan vitalicio se va con él. No puede pasar a otro workspace.",
         "type": "Escribe <strong></strong> para confirmar.",
         "confirm": "Eliminar workspace"
+    },
+    "auditLog": {
+        "title": "Registro de auditoría",
+        "description": "Quién cambió qué en este workspace, y cuándo.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Solo se muestran los {limit, number} eventos más recientes, aquí y en la exportación.",
+        "filters": {
+            "who": "Quién",
+            "type": "Tipo",
+            "box": "Box",
+            "noBox": "Todo el workspace",
+            "search": "Buscar eventos",
+            "export": "Exportar CSV",
+            "remove": "Quitar filtro",
+            "clearAll": "Borrar todo",
+            "shown": "{shown} de {total, plural, one {# evento} other {# eventos}}"
+        },
+        "categories": {
+            "access": "Acceso",
+            "approval": "Aprobaciones",
+            "publish": "Publicación",
+            "vault": "Vault",
+            "soul": "Soul"
+        },
+        "table": {
+            "title": "Eventos",
+            "when": "Cuándo",
+            "who": "Quién",
+            "what": "Qué",
+            "box": "Box",
+            "from": "Origen",
+            "more": "Mostrar {count} más",
+            "none": "Ningún evento coincide con estos filtros"
+        },
+        "sources": {
+            "app": "App de {brand}",
+            "api": "API",
+            "mobile": "App móvil",
+            "run": "Ejecución de un coworker"
+        },
+        "detail": {
+            "what": "Acción",
+            "who": "Por",
+            "when": "Fecha",
+            "change": "Cambio",
+            "box": "Box",
+            "source": "Origen",
+            "noBox": "Todo el workspace"
+        },
+        "empty": {
+            "title": "Aún no hay nada registrado",
+            "description": "Los cambios de rol, aprobaciones, publicaciones y cambios del Vault aparecen aquí."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Aún no hay máquina",
+                "description": "El registro de auditoría aparece cuando la máquina del workspace ejecuta su primer coworker."
+            },
+            "unreachable": {
+                "title": "El registro de auditoría no está disponible ahora",
+                "description": "La máquina del workspace no respondió. Ábrelo de nuevo en un momento."
+            },
+            "outdated": {
+                "title": "El registro de auditoría necesita una máquina más reciente",
+                "description": "La máquina del workspace usa una versión anterior. El registro empieza cuando se actualice."
+            }
+        },
+        "actions": {
+            "memberInvited": "Invitó a {target}",
+            "inviteRevoked": "Revocó la invitación de {target}",
+            "memberRemoved": "Quitó a {target} del workspace",
+            "roleChanged": "Cambió el rol de {target} de {before} a {after}",
+            "boxAccessChanged": "Cambió las Boxes a las que {target} tiene acceso",
+            "boxVisibilityChanged": "Cambió quién puede abrir la Box {target}",
+            "actionApproved": "Aprobó {target}",
+            "actionDenied": "Denegó {target}",
+            "pagePublished": "Publicó {target}",
+            "pageUnpublished": "Dejó de publicar {target}",
+            "vaultAppAdded": "Añadió {target} al Vault",
+            "vaultAppRemoved": "Quitó {target} del Vault",
+            "vaultAccessChanged": "Cambió quién puede usar {target}",
+            "soulChanged": "Editó el soul de {target}"
+        }
     }
 }

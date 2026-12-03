@@ -1,6 +1,7 @@
 import type { RunStarterKind } from '@rerun/contracts'
 import { startOfDay } from '@rerun/ui/foreman'
 import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
+import { csvCell } from '@/lib/csv'
 import { isSubscriptionProvider } from '@/lib/engine/subscription-providers'
 
 export const HOUR = 3_600_000
@@ -273,13 +274,6 @@ const SORT_VALUE: Record<SortKey, (row: UsageRow) => number> = {
 export function sortRows(rows: UsageRow[], key: SortKey, desc: boolean): UsageRow[] {
     const value = SORT_VALUE[key]
     return [...rows].sort((a, b) => (desc ? value(b) - value(a) : value(a) - value(b)))
-}
-
-// A cell a spreadsheet would run as a formula (a name starting with "=", "+", "-", "@") is read as text.
-function csvCell(value: string | number | null): string {
-    if (value === null) return ''
-    const text = typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : String(value)
-    return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
 export type CsvLabels = { coworker: (row: UsageRow) => string; starter: (row: UsageRow) => string; model: (row: UsageRow) => string }

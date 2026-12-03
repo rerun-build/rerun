@@ -1,0 +1,50 @@
+---
+title: "Audit log"
+description: "Who changed a role, approved an action, published a page, or touched the Vault or a soul, and when. Filtered and exported as CSV."
+---
+
+The **Audit log** keeps the sensitive changes made in the workspace, with who made each one, when, what it touched and where it came from. Open it from the workspace menu, under **Audit log**.
+
+Only the admins of the workspace open it. A member sees the entry greyed out, with the reason.
+
+## What it keeps
+
+| Type | Lines |
+| --- | --- |
+| **Access** | A member invited, an invitation revoked, a member removed, a role changed (from and to), the Boxes a member reaches changed, who can open a Box changed |
+| **Approvals** | An action of a coworker approved or denied, one line per action of the card |
+| **Publishing** | A page or a file published or unpublished, with its link |
+| **Vault** | An app, a secret or an MCP server added to or removed from the Vault, who may use it changed (an app connected to or removed from a coworker reads as a change of who may use it, with the coworkers before and after) |
+| **Soul** | The soul of a coworker edited, by a person or by the coworker itself |
+
+Each line names who did it:
+
+- **A member**, with their name and email as they were at the time: a member who left still reads as they were.
+- **A coworker**, during one of its runs (it published a page, rewrote its soul, connected an app).
+- **The organization** that runs the workspace, for a [white label](/organizations) workspace: its brand, never one of its people, from its console or through its [API and MCP server](/api/organization/overview).
+- **An API key** with no member behind it (a key from before keys recorded who created them), by the name it was given. A key a member created signs with that member's name.
+- **Rerun**, for a change made by the Rerun team.
+
+And where it came from: **Rerun app** (web or desktop), **Mobile app**, **API** (an [API key or an MCP client](/api/introduction)) or **Coworker run**.
+
+Rename an app of the Vault, test a connection, or chat with a coworker, and nothing is added: the log keeps changes to who can do what, not the work itself.
+
+## Filters
+
+- **The period**: Today, Last 7 days, Last 30 days, Last 90 days, Month to date, or a range picked on the calendar. The log reads the last 365 days.
+- **Who**, **Type** and **Box**, several values at once. **Whole workspace** keeps the lines that belong to no Box (a role, an invitation, an app shared with everyone).
+- **Search** looks through the lines shown.
+
+Over 20,000 events in the year, only the most recent are shown, and the dialog says so.
+
+The filters in effect show as chips under the bar, and **Clear all** removes them. A click on a line opens it: who, the full date, the action, the change (before and after), the Box and where it came from.
+
+## Export
+
+**Export CSV** downloads the lines the filters keep, one per event, with these columns: `date`, `actor`, `actor_type`, `actor_email`, `category`, `action`, `event`, `target`, `before`, `after`, `box`, `source`.
+
+## Where it is kept
+
+The log lives on the workspace's machine, beside its coworkers, and nothing is ever deleted from it. It goes with the machine's backups and archives. A machine that runs an older version shows **The audit log needs a newer machine** until it is updated. On a [self-hosted install](/self-host/install), it is the `audit_events` table of the Chief of Staff's `system.db`.
+
+A line is written on the machine as the change is made. A change made while the machine does not answer (stopped, archived, being updated, or on a version from before the log) is not kept, though the change itself goes through.

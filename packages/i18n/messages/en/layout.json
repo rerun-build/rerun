@@ -144,7 +144,8 @@
             "webhooks": "Only an admin can manage webhooks",
             "settings": "Only an admin can change the workspace settings",
             "servers": "Only an admin can manage servers",
-            "billing": "Only an admin can manage billing"
+            "billing": "Only an admin can manage billing",
+            "auditLog": "Only an admin can read the audit log"
         },
         "needsPlan": "Available once your free trial starts",
         "apiKeys": "API keys & MCP",
@@ -158,6 +159,7 @@
         "vaultSignedOut": "An app of the Vault is signed out",
         "computers": "Computers",
         "usage": "Usage",
+        "auditLog": "Audit log",
         "servers": "Servers",
         "billing": "Billing",
         "inviteFriends": "Invite friends",

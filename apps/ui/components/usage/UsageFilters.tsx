@@ -35,12 +35,12 @@ export type FiltersApi = ReturnType<typeof useUsageFilters>
 
 // A preset follows the clock, so a live run that starts now still falls inside "Today". So does a
 // range of the calendar that ends today: it stops at now, not at the hour it was picked.
-export function periodOf(filters: UsageFilters, now: number): Period {
+export function periodOf(filters: Pick<UsageFilters, 'preset' | 'custom'>, now: number): Period {
     if (filters.preset || !filters.custom) return presetPeriod(filters.preset ?? '30d', now)
     return { ...filters.custom, to: Math.min(filters.custom.to, now) }
 }
 
-function PeriodPicker({ period, now, earliest, format, onChange }: { period: Period; now: number; earliest: number; format: UsageFormat; onChange: (period: Period) => void }) {
+export function PeriodPicker({ period, now, earliest, format, onChange }: { period: Period; now: number; earliest: number; format: UsageFormat; onChange: (period: Period) => void }) {
     const t = useTranslations('usage.period')
     const [open, setOpen] = useState(false)
     const [draft, setDraft] = useState<{ from?: Date; to?: Date } | undefined>(undefined)
@@ -119,7 +119,7 @@ function PeriodPicker({ period, now, earliest, format, onChange }: { period: Per
     )
 }
 
-function Chip({ children, onRemove, removeLabel }: { children: ReactNode; onRemove: () => void; removeLabel: string }) {
+export function Chip({ children, onRemove, removeLabel }: { children: ReactNode; onRemove: () => void; removeLabel: string }) {
     return (
         <span className="flex h-7 items-center gap-1.5 rounded-full bg-muted py-0.5 ps-1 pe-1 text-xs">
             {children}

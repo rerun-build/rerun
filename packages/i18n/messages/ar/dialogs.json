@@ -921,5 +921,89 @@
         "lifetime": "تذهب خطتها مدى الحياة معها. لا يمكن نقلها إلى مساحة عمل أخرى.",
         "type": "اكتب <strong></strong> للتأكيد.",
         "confirm": "حذف مساحة العمل"
+    },
+    "auditLog": {
+        "title": "سجل التدقيق",
+        "description": "مَن غيّر ماذا في مساحة العمل هذه، ومتى.",
+        "rerun": "{brand}",
+        "coworker": "زميل",
+        "truncated": "تظهر أحدث {limit, number} حدث فقط، هنا وفي الملف المُصدَّر.",
+        "filters": {
+            "who": "مَن",
+            "type": "النوع",
+            "box": "Box",
+            "noBox": "مساحة العمل بالكامل",
+            "search": "ابحث في الأحداث",
+            "export": "تصدير CSV",
+            "remove": "إزالة الفلتر",
+            "clearAll": "مسح الكل",
+            "shown": "{shown} من {total, plural, zero {# حدث} one {حدث واحد} two {# حدثان} few {# أحداث} many {# حدثًا} other {# حدث}}"
+        },
+        "categories": {
+            "access": "الوصول",
+            "approval": "الموافقات",
+            "publish": "النشر",
+            "vault": "Vault",
+            "soul": "الروح"
+        },
+        "table": {
+            "title": "الأحداث",
+            "when": "التاريخ",
+            "who": "مَن",
+            "what": "ماذا",
+            "box": "Box",
+            "from": "المصدر",
+            "more": "عرض {count} إضافية",
+            "none": "لا يوجد حدث يطابق هذه الفلاتر"
+        },
+        "sources": {
+            "app": "تطبيق {brand}",
+            "api": "API",
+            "mobile": "تطبيق الجوال",
+            "run": "تشغيل زميل"
+        },
+        "detail": {
+            "what": "الإجراء",
+            "who": "بواسطة",
+            "when": "التاريخ",
+            "change": "التغيير",
+            "box": "Box",
+            "source": "المصدر",
+            "noBox": "مساحة العمل بالكامل"
+        },
+        "empty": {
+            "title": "لا شيء مسجّل بعد",
+            "description": "تظهر هنا تغييرات الأدوار والموافقات وعمليات النشر وتغييرات Vault."
+        },
+        "error": {
+            "noEngine": {
+                "title": "لا يوجد جهاز بعد",
+                "description": "يظهر سجل التدقيق بمجرد أن يشغّل جهاز مساحة العمل أول زميل له."
+            },
+            "unreachable": {
+                "title": "سجل التدقيق غير متاح حاليًا",
+                "description": "لم يستجب جهاز مساحة العمل. افتحه مرة أخرى بعد قليل."
+            },
+            "outdated": {
+                "title": "يحتاج سجل التدقيق إلى جهاز أحدث",
+                "description": "يعمل جهاز مساحة العمل بإصدار أقدم. يبدأ السجل بمجرد تحديثه."
+            }
+        },
+        "actions": {
+            "memberInvited": "دعا {target}",
+            "inviteRevoked": "ألغى دعوة {target}",
+            "memberRemoved": "أزال {target} من مساحة العمل",
+            "roleChanged": "غيّر دور {target} من {before} إلى {after}",
+            "boxAccessChanged": "غيّر Boxes التي يمكن لـ {target} الوصول إليها",
+            "boxVisibilityChanged": "غيّر مَن يمكنه فتح Box {target}",
+            "actionApproved": "وافق على {target}",
+            "actionDenied": "رفض {target}",
+            "pagePublished": "نشر {target}",
+            "pageUnpublished": "ألغى نشر {target}",
+            "vaultAppAdded": "أضاف {target} إلى Vault",
+            "vaultAppRemoved": "أزال {target} من Vault",
+            "vaultAccessChanged": "غيّر مَن يمكنه استخدام {target}",
+            "soulChanged": "عدّل روح {target}"
+        }
     }
 }

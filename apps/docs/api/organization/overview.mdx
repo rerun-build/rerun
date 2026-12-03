@@ -60,6 +60,7 @@ A key acts as the owner who created it, with the rights they have at the moment 
 - An operation marked **owner only** in the reference (the brand, the team) needs a key whose author is still an owner. If they become an admin, their keys do everything an admin does and nothing more.
 - When its author leaves your team, or is removed from it, every key they created stops working at once.
 - What a key does inside a client's workspace is done by your team, as the console does: your team never shows among its members, and its people see your brand.
+- A change it makes there (a member, a role, the Boxes someone reaches, a coworker's soul) is written to the workspace's [Audit log](/audit-log), signed by your brand, from **API**.
 
 A **Read only** key calling an operation that changes something gets `403` with the code `read_only_key`.
 

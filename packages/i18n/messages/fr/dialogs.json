@@ -921,5 +921,89 @@
         "lifetime": "Son plan à vie part avec lui. Il ne peut pas être transféré sur un autre workspace.",
         "type": "Tapez <strong></strong> pour confirmer.",
         "confirm": "Supprimer le workspace"
+    },
+    "auditLog": {
+        "title": "Journal d'audit",
+        "description": "Qui a changé quoi dans ce workspace, et quand.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Seuls les {limit, number} événements les plus récents sont affichés, ici et dans l’export.",
+        "filters": {
+            "who": "Qui",
+            "type": "Type",
+            "box": "Box",
+            "noBox": "Tout le workspace",
+            "search": "Rechercher un événement",
+            "export": "Exporter en CSV",
+            "remove": "Retirer le filtre",
+            "clearAll": "Tout effacer",
+            "shown": "{shown} sur {total, plural, one {# événement} other {# événements}}"
+        },
+        "categories": {
+            "access": "Accès",
+            "approval": "Validations",
+            "publish": "Publication",
+            "vault": "Vault",
+            "soul": "Soul"
+        },
+        "table": {
+            "title": "Événements",
+            "when": "Quand",
+            "who": "Qui",
+            "what": "Quoi",
+            "box": "Box",
+            "from": "Origine",
+            "more": "Afficher {count} de plus",
+            "none": "Aucun événement ne correspond à ces filtres"
+        },
+        "sources": {
+            "app": "App {brand}",
+            "api": "API",
+            "mobile": "App mobile",
+            "run": "Exécution d'un coworker"
+        },
+        "detail": {
+            "what": "Action",
+            "who": "Par",
+            "when": "Date",
+            "change": "Changement",
+            "box": "Box",
+            "source": "Origine",
+            "noBox": "Tout le workspace"
+        },
+        "empty": {
+            "title": "Rien d'enregistré pour l'instant",
+            "description": "Les changements de rôle, validations, publications et modifications du Vault apparaissent ici."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Pas encore de machine",
+                "description": "Le journal d'audit apparaît dès que la machine du workspace exécute son premier coworker."
+            },
+            "unreachable": {
+                "title": "Le journal d'audit est indisponible pour le moment",
+                "description": "La machine du workspace n'a pas répondu. Rouvrez-le dans un instant."
+            },
+            "outdated": {
+                "title": "Le journal d'audit demande une machine plus récente",
+                "description": "La machine du workspace utilise une version plus ancienne. Le journal démarre après sa mise à jour."
+            }
+        },
+        "actions": {
+            "memberInvited": "A invité {target}",
+            "inviteRevoked": "A révoqué l'invitation de {target}",
+            "memberRemoved": "A retiré {target} du workspace",
+            "roleChanged": "A changé le rôle de {target} de {before} à {after}",
+            "boxAccessChanged": "A modifié les Boxes accessibles à {target}",
+            "boxVisibilityChanged": "A modifié qui peut ouvrir la Box {target}",
+            "actionApproved": "A approuvé {target}",
+            "actionDenied": "A refusé {target}",
+            "pagePublished": "A publié {target}",
+            "pageUnpublished": "A dépublié {target}",
+            "vaultAppAdded": "A ajouté {target} au Vault",
+            "vaultAppRemoved": "A retiré {target} du Vault",
+            "vaultAccessChanged": "A modifié qui peut utiliser {target}",
+            "soulChanged": "A modifié le soul de {target}"
+        }
     }
 }

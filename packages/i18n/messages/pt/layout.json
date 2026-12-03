@@ -95,6 +95,7 @@
             "settings": "Só um admin pode alterar as configurações do workspace",
             "servers": "Só um admin pode gerenciar os servidores",
             "billing": "Só um admin pode gerenciar a cobrança",
+            "auditLog": "Só um admin pode ler o registro de auditoria",
             "webhooks": "Só um admin pode gerenciar os webhooks"
         },
         "needsPlan": "Disponível assim que seu teste grátis começar",
@@ -108,6 +109,7 @@
         "vaultSignedOut": "Um app do Vault está desconectado",
         "computers": "Computadores",
         "usage": "Consumo",
+        "auditLog": "Registro de auditoria",
         "servers": "Servidores",
         "billing": "Cobrança",
         "newWorkspace": "Novo workspace",

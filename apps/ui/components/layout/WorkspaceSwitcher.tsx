@@ -18,6 +18,7 @@ import { CreditMeter, UpgradePill } from '@rerun/cloud/billing.client'
 import { OrganizationMenuItem } from '@rerun/cloud/organizations.client'
 import { ExpertProfileDialog } from '@/components/dialogs/ExpertProfileDialog'
 import { KnowledgeBaseDialog } from '@/components/dialogs/KnowledgeBaseDialog'
+import { AuditLogDialog } from '@/components/audit/AuditLogPanel'
 import { UsageDialog } from '@/components/usage/UsageDialog'
 import { PaidAppDialogs, usePaidAppsStore, AppsMenuSection } from '@rerun/cloud/apps.client'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
@@ -50,7 +51,7 @@ import { useBrainStore } from '@/stores/brain.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
-import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, ExternalLinkIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, ExternalLinkIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ScrollTextIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import Link from 'next/link'
@@ -332,6 +333,12 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     {t('usage')}
                 </DropdownMenuItem>
             </DisabledWithReason>
+            <DisabledWithReason allowed={workspaceAdmin && !needsPlan} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.auditLog')}>
+                <DropdownMenuItem disabled={!workspaceAdmin || needsPlan} onSelect={() => openWorkspacePanel('audit_log')} className="gap-2 text-muted-foreground">
+                    <ScrollTextIcon className="size-4" />
+                    {t('auditLog')}
+                </DropdownMenuItem>
+            </DisabledWithReason>
             {apiKeysItem}
             {webhooksItem}
             {SERVERS_ENABLED && (
@@ -550,6 +557,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             />
             <ComputersDialog open={panel === 'computers'} onOpenChange={open => setPanel(open ? 'computers' : null)} />
             <UsageDialog open={panel === 'usage'} onOpenChange={open => setPanel(open ? 'usage' : null)} />
+            {workspaceAdmin && <AuditLogDialog open={panel === 'audit_log'} onOpenChange={open => setPanel(open ? 'audit_log' : null)} workspaceName={workspace.name || t('defaultName')} />}
             <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />
             <PaidAppDialogs apps={paidApps} />
             <WorkspacePowerDialog action={powerAction} onOpenChange={open => setPowerAction(open ? powerAction : null)} />

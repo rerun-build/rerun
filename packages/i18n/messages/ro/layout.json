@@ -95,6 +95,7 @@
             "settings": "Doar un administrator poate modifica setările spațiului de lucru",
             "servers": "Doar un administrator poate gestiona serverele",
             "billing": "Doar un administrator poate gestiona facturarea",
+            "auditLog": "Doar un administrator poate citi jurnalul de audit",
             "webhooks": "Doar un administrator poate gestiona webhook-urile"
         },
         "needsPlan": "Disponibil după începerea probei gratuite",
@@ -108,6 +109,7 @@
         "vaultSignedOut": "O aplicație din Vault este deconectată",
         "computers": "Calculatoare",
         "usage": "Consum",
+        "auditLog": "Jurnal de audit",
         "servers": "Servere",
         "billing": "Facturare",
         "inviteFriends": "Invitați prieteni",

@@ -921,5 +921,89 @@
         "lifetime": "Ömür boyu planı da onunla gider. Başka bir çalışma alanına taşınamaz.",
         "type": "Onaylamak için <strong></strong> yazın.",
         "confirm": "Çalışma alanını sil"
+    },
+    "auditLog": {
+        "title": "Denetim günlüğü",
+        "description": "Bu çalışma alanında kimin neyi ne zaman değiştirdiği.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Burada ve dışa aktarımda yalnızca en yeni {limit, number} olay gösterilir.",
+        "filters": {
+            "who": "Kim",
+            "type": "Tür",
+            "box": "Box",
+            "noBox": "Tüm çalışma alanı",
+            "search": "Olaylarda ara",
+            "export": "CSV dışa aktar",
+            "remove": "Filtreyi kaldır",
+            "clearAll": "Tümünü temizle",
+            "shown": "{shown} / {total, plural, one {# olay} other {# olay}}"
+        },
+        "categories": {
+            "access": "Erişim",
+            "approval": "Onaylar",
+            "publish": "Yayınlama",
+            "vault": "Vault",
+            "soul": "Soul"
+        },
+        "table": {
+            "title": "Olaylar",
+            "when": "Ne zaman",
+            "who": "Kim",
+            "what": "Ne",
+            "box": "Box",
+            "from": "Kaynak",
+            "more": "{count} tane daha göster",
+            "none": "Bu filtrelerle eşleşen olay yok"
+        },
+        "sources": {
+            "app": "{brand} uygulaması",
+            "api": "API",
+            "mobile": "Mobil uygulama",
+            "run": "Coworker çalıştırması"
+        },
+        "detail": {
+            "what": "İşlem",
+            "who": "Yapan",
+            "when": "Tarih",
+            "change": "Değişiklik",
+            "box": "Box",
+            "source": "Kaynak",
+            "noBox": "Tüm çalışma alanı"
+        },
+        "empty": {
+            "title": "Henüz kayıt yok",
+            "description": "Rol değişiklikleri, onaylar, yayınlar ve Vault değişiklikleri burada görünür."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Henüz makine yok",
+                "description": "Denetim günlüğü, çalışma alanının makinesi ilk coworker'ını çalıştırdığında görünür."
+            },
+            "unreachable": {
+                "title": "Denetim günlüğü şu an kullanılamıyor",
+                "description": "Çalışma alanının makinesi yanıt vermedi. Biraz sonra yeniden açın."
+            },
+            "outdated": {
+                "title": "Denetim günlüğü için daha yeni bir makine gerekiyor",
+                "description": "Çalışma alanının makinesi daha eski bir sürümde çalışıyor. Günlük, makine güncellendiğinde başlar."
+            }
+        },
+        "actions": {
+            "memberInvited": "{target} davet edildi",
+            "inviteRevoked": "{target} davetiyesi iptal edildi",
+            "memberRemoved": "{target} çalışma alanından çıkarıldı",
+            "roleChanged": "{target} rolü {before} yerine {after} olarak değiştirildi",
+            "boxAccessChanged": "{target} için erişilebilen Boxes değiştirildi",
+            "boxVisibilityChanged": "{target} Box'ını kimlerin açabileceği değiştirildi",
+            "actionApproved": "{target} onaylandı",
+            "actionDenied": "{target} reddedildi",
+            "pagePublished": "{target} yayınlandı",
+            "pageUnpublished": "{target} yayından kaldırıldı",
+            "vaultAppAdded": "{target} Vault'a eklendi",
+            "vaultAppRemoved": "{target} Vault'tan kaldırıldı",
+            "vaultAccessChanged": "{target} öğesini kimlerin kullanabileceği değiştirildi",
+            "soulChanged": "{target} için Soul düzenlendi"
+        }
     }
 }

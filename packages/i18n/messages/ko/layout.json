@@ -95,6 +95,7 @@
             "settings": "관리자만 워크스페이스 설정을 바꿀 수 있어요",
             "servers": "관리자만 서버를 관리할 수 있어요",
             "billing": "관리자만 결제를 관리할 수 있어요",
+            "auditLog": "관리자만 감사 로그를 볼 수 있어요",
             "webhooks": "관리자만 웹훅을 관리할 수 있어요"
         },
         "needsPlan": "무료 체험을 시작하면 사용할 수 있어요",
@@ -108,6 +109,7 @@
         "vaultSignedOut": "Vault의 앱 하나가 로그아웃되었어요",
         "computers": "컴퓨터",
         "usage": "사용량",
+        "auditLog": "감사 로그",
         "servers": "서버",
         "billing": "결제",
         "inviteFriends": "친구 초대",

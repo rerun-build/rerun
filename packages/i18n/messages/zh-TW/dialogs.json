@@ -921,5 +921,89 @@
         "lifetime": "它的終身方案會一併刪除，無法轉移到其他工作區。",
         "type": "輸入 <strong></strong> 以確認。",
         "confirm": "刪除工作區"
+    },
+    "auditLog": {
+        "title": "稽核記錄",
+        "description": "誰在何時變更了此工作區中的哪些內容。",
+        "rerun": "{brand}",
+        "coworker": "同事",
+        "truncated": "此處和匯出檔案中僅顯示最近的 {limit, number} 個事件。",
+        "filters": {
+            "who": "操作者",
+            "type": "類型",
+            "box": "Box",
+            "noBox": "整個工作區",
+            "search": "搜尋事件",
+            "export": "匯出 CSV",
+            "remove": "移除篩選條件",
+            "clearAll": "全部清除",
+            "shown": "{shown} / {total, plural, one {# 個事件} other {# 個事件}}"
+        },
+        "categories": {
+            "access": "存取",
+            "approval": "核准",
+            "publish": "發布",
+            "vault": "Vault",
+            "soul": "靈魂"
+        },
+        "table": {
+            "title": "事件",
+            "when": "時間",
+            "who": "操作者",
+            "what": "操作",
+            "box": "Box",
+            "from": "來源",
+            "more": "再顯示 {count} 筆",
+            "none": "沒有符合這些篩選條件的事件"
+        },
+        "sources": {
+            "app": "{brand} 應用程式",
+            "api": "API",
+            "mobile": "行動應用程式",
+            "run": "同事執行"
+        },
+        "detail": {
+            "what": "操作",
+            "who": "操作者",
+            "when": "日期",
+            "change": "變更",
+            "box": "Box",
+            "source": "來源",
+            "noBox": "整個工作區"
+        },
+        "empty": {
+            "title": "尚無記錄",
+            "description": "角色變更、核准、發布和 Vault 變更會顯示在這裡。"
+        },
+        "error": {
+            "noEngine": {
+                "title": "尚無機器",
+                "description": "工作區的機器執行第一位同事後，稽核記錄就會出現。"
+            },
+            "unreachable": {
+                "title": "稽核記錄暫時無法使用",
+                "description": "工作區的機器沒有回應。請稍後再開啟。"
+            },
+            "outdated": {
+                "title": "稽核記錄需要較新的機器",
+                "description": "工作區的機器執行的是舊版本。更新後才會開始記錄。"
+            }
+        },
+        "actions": {
+            "memberInvited": "邀請了 {target}",
+            "inviteRevoked": "撤銷了對 {target} 的邀請",
+            "memberRemoved": "將 {target} 移出了工作區",
+            "roleChanged": "將 {target} 的角色從 {before} 改為 {after}",
+            "boxAccessChanged": "變更了 {target} 可存取的 Boxes",
+            "boxVisibilityChanged": "變更了誰可以開啟 Box {target}",
+            "actionApproved": "核准了 {target}",
+            "actionDenied": "拒絕了 {target}",
+            "pagePublished": "發布了 {target}",
+            "pageUnpublished": "取消發布了 {target}",
+            "vaultAppAdded": "將 {target} 加入 Vault",
+            "vaultAppRemoved": "將 {target} 從 Vault 移除",
+            "vaultAccessChanged": "變更了誰可以使用 {target}",
+            "soulChanged": "編輯了 {target} 的靈魂"
+        }
     }
 }

@@ -1013,5 +1013,89 @@
         "lifetime": "Its lifetime plan goes with it. It cannot move to another workspace.",
         "type": "Type <strong></strong> to confirm.",
         "confirm": "Delete workspace"
+    },
+    "auditLog": {
+        "title": "Audit log",
+        "description": "Who changed what in this workspace, and when.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Only the {limit, number} most recent events are shown, here and in the export.",
+        "filters": {
+            "who": "Who",
+            "type": "Type",
+            "box": "Box",
+            "noBox": "Whole workspace",
+            "search": "Search events",
+            "export": "Export CSV",
+            "remove": "Remove filter",
+            "clearAll": "Clear all",
+            "shown": "{shown} of {total, plural, one {# event} other {# events}}"
+        },
+        "categories": {
+            "access": "Access",
+            "approval": "Approvals",
+            "publish": "Publishing",
+            "vault": "Vault",
+            "soul": "Soul"
+        },
+        "table": {
+            "title": "Events",
+            "when": "When",
+            "who": "Who",
+            "what": "What",
+            "box": "Box",
+            "from": "From",
+            "more": "Show {count} more",
+            "none": "No event matches these filters"
+        },
+        "sources": {
+            "app": "{brand} app",
+            "api": "API",
+            "mobile": "Mobile app",
+            "run": "Coworker run"
+        },
+        "detail": {
+            "what": "Action",
+            "who": "By",
+            "when": "Date",
+            "change": "Change",
+            "box": "Box",
+            "source": "From",
+            "noBox": "Whole workspace"
+        },
+        "empty": {
+            "title": "Nothing logged yet",
+            "description": "Role changes, approvals, publications and Vault changes show up here."
+        },
+        "error": {
+            "noEngine": {
+                "title": "No machine yet",
+                "description": "The audit log shows up once the workspace's machine runs its first coworker."
+            },
+            "unreachable": {
+                "title": "The audit log is not available right now",
+                "description": "The workspace's machine did not answer. Open it again in a moment."
+            },
+            "outdated": {
+                "title": "The audit log needs a newer machine",
+                "description": "The workspace's machine runs an older version. The log starts once it is updated."
+            }
+        },
+        "actions": {
+            "memberInvited": "Invited {target}",
+            "inviteRevoked": "Revoked the invitation of {target}",
+            "memberRemoved": "Removed {target} from the workspace",
+            "roleChanged": "Changed the role of {target} from {before} to {after}",
+            "boxAccessChanged": "Changed the Boxes {target} can reach",
+            "boxVisibilityChanged": "Changed who can open the Box {target}",
+            "actionApproved": "Approved {target}",
+            "actionDenied": "Denied {target}",
+            "pagePublished": "Published {target}",
+            "pageUnpublished": "Unpublished {target}",
+            "vaultAppAdded": "Added {target} to the Vault",
+            "vaultAppRemoved": "Removed {target} from the Vault",
+            "vaultAccessChanged": "Changed who can use {target}",
+            "soulChanged": "Edited the soul of {target}"
+        }
     }
 }

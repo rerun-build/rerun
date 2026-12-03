@@ -921,5 +921,89 @@
         "lifetime": "평생 플랜도 함께 사라져요. 다른 워크스페이스로 옮길 수 없어요.",
         "type": "확인하려면 다음을 입력하세요: <strong></strong>",
         "confirm": "워크스페이스 삭제"
+    },
+    "auditLog": {
+        "title": "감사 로그",
+        "description": "이 워크스페이스에서 누가 무엇을 언제 바꿨는지 보여 줘요.",
+        "rerun": "{brand}",
+        "coworker": "동료",
+        "truncated": "여기와 내보내기에는 최근 이벤트 {limit, number}개만 표시됩니다.",
+        "filters": {
+            "who": "작업자",
+            "type": "유형",
+            "box": "Box",
+            "noBox": "워크스페이스 전체",
+            "search": "이벤트 검색",
+            "export": "CSV 내보내기",
+            "remove": "필터 제거",
+            "clearAll": "모두 지우기",
+            "shown": "{total, plural, one {이벤트 #개} other {이벤트 #개}} 중 {shown}개"
+        },
+        "categories": {
+            "access": "접근",
+            "approval": "승인",
+            "publish": "게시",
+            "vault": "Vault",
+            "soul": "소울"
+        },
+        "table": {
+            "title": "이벤트",
+            "when": "시간",
+            "who": "작업자",
+            "what": "내용",
+            "box": "Box",
+            "from": "출처",
+            "more": "{count}개 더 보기",
+            "none": "이 필터에 맞는 이벤트가 없어요"
+        },
+        "sources": {
+            "app": "{brand} 앱",
+            "api": "API",
+            "mobile": "모바일 앱",
+            "run": "동료 실행"
+        },
+        "detail": {
+            "what": "작업",
+            "who": "작업자",
+            "when": "날짜",
+            "change": "변경",
+            "box": "Box",
+            "source": "출처",
+            "noBox": "워크스페이스 전체"
+        },
+        "empty": {
+            "title": "아직 기록이 없어요",
+            "description": "역할 변경, 승인, 게시, Vault 변경이 여기에 표시돼요."
+        },
+        "error": {
+            "noEngine": {
+                "title": "아직 머신이 없어요",
+                "description": "워크스페이스의 머신이 첫 동료를 실행하면 감사 로그가 나타나요."
+            },
+            "unreachable": {
+                "title": "지금은 감사 로그를 쓸 수 없어요",
+                "description": "워크스페이스의 머신이 응답하지 않았어요. 잠시 후 다시 열어 보세요."
+            },
+            "outdated": {
+                "title": "감사 로그에는 더 최신 머신이 필요해요",
+                "description": "워크스페이스의 머신이 이전 버전이에요. 업데이트하면 기록이 시작돼요."
+            }
+        },
+        "actions": {
+            "memberInvited": "{target} 초대",
+            "inviteRevoked": "{target} 초대 취소",
+            "memberRemoved": "워크스페이스에서 {target} 제거",
+            "roleChanged": "{target} 역할 변경: {before} → {after}",
+            "boxAccessChanged": "접근 가능한 Boxes 변경 (대상: {target})",
+            "boxVisibilityChanged": "Box 열람 권한 변경 (대상: {target})",
+            "actionApproved": "{target} 승인",
+            "actionDenied": "{target} 거부",
+            "pagePublished": "{target} 게시",
+            "pageUnpublished": "{target} 게시 취소",
+            "vaultAppAdded": "Vault에 {target} 추가",
+            "vaultAppRemoved": "Vault에서 {target} 제거",
+            "vaultAccessChanged": "사용 권한 변경 (대상: {target})",
+            "soulChanged": "소울 수정 (대상: {target})"
+        }
     }
 }

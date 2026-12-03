@@ -95,6 +95,7 @@
             "settings": "Çalışma alanı ayarlarını yalnızca bir yönetici değiştirebilir",
             "servers": "Sunucuları yalnızca bir yönetici yönetebilir",
             "billing": "Faturalandırmayı yalnızca bir yönetici yönetebilir",
+            "auditLog": "Denetim günlüğünü yalnızca bir yönetici okuyabilir",
             "webhooks": "Webhook'ları yalnızca bir yönetici yönetebilir"
         },
         "needsPlan": "Ücretsiz denemeniz başladığında kullanılabilir",
@@ -108,6 +109,7 @@
         "vaultSignedOut": "Vault'taki bir uygulamanın oturumu kapalı",
         "computers": "Bilgisayarlar",
         "usage": "Kullanım",
+        "auditLog": "Denetim günlüğü",
         "servers": "Sunucular",
         "billing": "Faturalandırma",
         "newWorkspace": "Yeni çalışma alanı",

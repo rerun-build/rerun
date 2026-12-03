@@ -921,5 +921,89 @@
         "lifetime": "Het lifetime-abonnement verdwijnt mee. Het kan niet naar een andere workspace.",
         "type": "Typ <strong></strong> om te bevestigen.",
         "confirm": "Workspace verwijderen"
+    },
+    "auditLog": {
+        "title": "Auditlog",
+        "description": "Wie wat heeft gewijzigd in deze workspace, en wanneer.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Alleen de {limit, number} meest recente gebeurtenissen worden getoond, hier en in de export.",
+        "filters": {
+            "who": "Wie",
+            "type": "Type",
+            "box": "Box",
+            "noBox": "Hele workspace",
+            "search": "Gebeurtenissen zoeken",
+            "export": "CSV exporteren",
+            "remove": "Filter verwijderen",
+            "clearAll": "Alles wissen",
+            "shown": "{shown} van {total, plural, one {# gebeurtenis} other {# gebeurtenissen}}"
+        },
+        "categories": {
+            "access": "Toegang",
+            "approval": "Goedkeuringen",
+            "publish": "Publicatie",
+            "vault": "Vault",
+            "soul": "Soul"
+        },
+        "table": {
+            "title": "Gebeurtenissen",
+            "when": "Wanneer",
+            "who": "Wie",
+            "what": "Wat",
+            "box": "Box",
+            "from": "Bron",
+            "more": "{count} meer tonen",
+            "none": "Geen gebeurtenis past bij deze filters"
+        },
+        "sources": {
+            "app": "{brand}-app",
+            "api": "API",
+            "mobile": "Mobiele app",
+            "run": "Coworker-run"
+        },
+        "detail": {
+            "what": "Actie",
+            "who": "Door",
+            "when": "Datum",
+            "change": "Wijziging",
+            "box": "Box",
+            "source": "Bron",
+            "noBox": "Hele workspace"
+        },
+        "empty": {
+            "title": "Nog niets vastgelegd",
+            "description": "Rolwijzigingen, goedkeuringen, publicaties en Vault-wijzigingen verschijnen hier."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Nog geen machine",
+                "description": "De auditlog verschijnt zodra de machine van de workspace zijn eerste coworker draait."
+            },
+            "unreachable": {
+                "title": "De auditlog is nu niet beschikbaar",
+                "description": "De machine van de workspace antwoordde niet. Open hem zo opnieuw."
+            },
+            "outdated": {
+                "title": "De auditlog heeft een nieuwere machine nodig",
+                "description": "De machine van de workspace draait een oudere versie. De log start na de update."
+            }
+        },
+        "actions": {
+            "memberInvited": "Heeft {target} uitgenodigd",
+            "inviteRevoked": "Heeft de uitnodiging van {target} ingetrokken",
+            "memberRemoved": "Heeft {target} uit de workspace verwijderd",
+            "roleChanged": "Heeft de rol van {target} gewijzigd van {before} naar {after}",
+            "boxAccessChanged": "Heeft gewijzigd tot welke Boxes {target} toegang heeft",
+            "boxVisibilityChanged": "Heeft gewijzigd wie de Box {target} kan openen",
+            "actionApproved": "Heeft {target} goedgekeurd",
+            "actionDenied": "Heeft {target} geweigerd",
+            "pagePublished": "Heeft {target} gepubliceerd",
+            "pageUnpublished": "Heeft de publicatie van {target} ingetrokken",
+            "vaultAppAdded": "Heeft {target} aan de Vault toegevoegd",
+            "vaultAppRemoved": "Heeft {target} uit de Vault verwijderd",
+            "vaultAccessChanged": "Heeft gewijzigd wie {target} kan gebruiken",
+            "soulChanged": "Heeft de soul van {target} bewerkt"
+        }
     }
 }

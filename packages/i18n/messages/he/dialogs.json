@@ -921,5 +921,89 @@
         "lifetime": "המינוי לכל החיים נמחק איתה. אי אפשר להעביר אותו לסביבת עבודה אחרת.",
         "type": "יש להקליד <strong></strong> כדי לאשר.",
         "confirm": "למחוק את סביבת העבודה"
+    },
+    "auditLog": {
+        "title": "יומן ביקורת",
+        "description": "מי שינה מה בסביבת העבודה הזו, ומתי.",
+        "rerun": "{brand}",
+        "coworker": "עמית",
+        "truncated": "מוצגים רק {limit, number} האירועים האחרונים, כאן ובקובץ הייצוא.",
+        "filters": {
+            "who": "מי",
+            "type": "סוג",
+            "box": "Box",
+            "noBox": "כל סביבת העבודה",
+            "search": "חיפוש אירועים",
+            "export": "ייצוא CSV",
+            "remove": "להסיר מסנן",
+            "clearAll": "לנקות הכול",
+            "shown": "{shown} מתוך {total, plural, one {אירוע אחד} two {# אירועים} other {# אירועים}}"
+        },
+        "categories": {
+            "access": "גישה",
+            "approval": "אישורים",
+            "publish": "פרסום",
+            "vault": "Vault",
+            "soul": "נשמה"
+        },
+        "table": {
+            "title": "אירועים",
+            "when": "מתי",
+            "who": "מי",
+            "what": "מה",
+            "box": "Box",
+            "from": "מקור",
+            "more": "להציג עוד {count}",
+            "none": "אין אירוע שמתאים למסננים האלה"
+        },
+        "sources": {
+            "app": "אפליקציית {brand}",
+            "api": "API",
+            "mobile": "אפליקציית מובייל",
+            "run": "הרצה של עמית"
+        },
+        "detail": {
+            "what": "פעולה",
+            "who": "בוצע על ידי",
+            "when": "תאריך",
+            "change": "שינוי",
+            "box": "Box",
+            "source": "מקור",
+            "noBox": "כל סביבת העבודה"
+        },
+        "empty": {
+            "title": "עדיין לא נרשם דבר",
+            "description": "שינויי תפקידים, אישורים, פרסומים ושינויים ב-Vault יופיעו כאן."
+        },
+        "error": {
+            "noEngine": {
+                "title": "עדיין אין מכונה",
+                "description": "יומן הביקורת יוצג ברגע שהמכונה של סביבת העבודה תריץ את העמית הראשון שלה."
+            },
+            "unreachable": {
+                "title": "יומן הביקורת לא זמין כרגע",
+                "description": "המכונה של סביבת העבודה לא הגיבה. אפשר לפתוח אותו שוב בעוד רגע."
+            },
+            "outdated": {
+                "title": "יומן הביקורת דורש מכונה עדכנית יותר",
+                "description": "המכונה של סביבת העבודה מריצה גרסה ישנה יותר. היומן יתחיל ברגע שהיא תתעדכן."
+            }
+        },
+        "actions": {
+            "memberInvited": "הזמין את {target}",
+            "inviteRevoked": "ביטל את ההזמנה של {target}",
+            "memberRemoved": "הסיר את {target} מסביבת העבודה",
+            "roleChanged": "שינה את התפקיד של {target} מ-{before} ל-{after}",
+            "boxAccessChanged": "שינה לאילו Boxes של {target} יש גישה",
+            "boxVisibilityChanged": "שינה מי יכול לפתוח את ה-Box {target}",
+            "actionApproved": "אישר את {target}",
+            "actionDenied": "דחה את {target}",
+            "pagePublished": "פרסם את {target}",
+            "pageUnpublished": "ביטל את הפרסום של {target}",
+            "vaultAppAdded": "הוסיף את {target} ל-Vault",
+            "vaultAppRemoved": "הסיר את {target} מה-Vault",
+            "vaultAccessChanged": "שינה מי יכול להשתמש ב-{target}",
+            "soulChanged": "ערך את הנשמה של {target}"
+        }
     }
 }

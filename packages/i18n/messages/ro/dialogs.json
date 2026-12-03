@@ -921,5 +921,89 @@
         "lifetime": "Planul pe viață dispare odată cu el. Nu poate fi mutat în alt spațiu de lucru.",
         "type": "Tastați <strong></strong> pentru confirmare.",
         "confirm": "Ștergeți spațiul de lucru"
+    },
+    "auditLog": {
+        "title": "Jurnal de audit",
+        "description": "Cine ce a schimbat în acest spațiu de lucru și când.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Sunt afișate doar cele mai recente {limit, number} evenimente, aici și în export.",
+        "filters": {
+            "who": "Cine",
+            "type": "Tip",
+            "box": "Box",
+            "noBox": "Tot spațiul de lucru",
+            "search": "Căutați evenimente",
+            "export": "Exportați CSV",
+            "remove": "Eliminați filtrul",
+            "clearAll": "Ștergeți tot",
+            "shown": "{shown} din {total, plural, one {# eveniment} few {# evenimente} other {# de evenimente}}"
+        },
+        "categories": {
+            "access": "Acces",
+            "approval": "Aprobări",
+            "publish": "Publicare",
+            "vault": "Vault",
+            "soul": "Suflet"
+        },
+        "table": {
+            "title": "Evenimente",
+            "when": "Când",
+            "who": "Cine",
+            "what": "Ce",
+            "box": "Box",
+            "from": "Din",
+            "more": "Afișați încă {count}",
+            "none": "Niciun eveniment nu corespunde acestor filtre"
+        },
+        "sources": {
+            "app": "Aplicația {brand}",
+            "api": "API",
+            "mobile": "Aplicația mobilă",
+            "run": "Rularea unui coworker"
+        },
+        "detail": {
+            "what": "Acțiune",
+            "who": "De către",
+            "when": "Data",
+            "change": "Modificare",
+            "box": "Box",
+            "source": "Sursă",
+            "noBox": "Tot spațiul de lucru"
+        },
+        "empty": {
+            "title": "Nimic înregistrat încă",
+            "description": "Schimbările de rol, aprobările, publicările și schimbările din Vault apar aici."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Nicio mașină încă",
+                "description": "Jurnalul de audit apare după ce mașina spațiului de lucru rulează primul coworker."
+            },
+            "unreachable": {
+                "title": "Jurnalul de audit nu este disponibil momentan",
+                "description": "Mașina spațiului de lucru nu a răspuns. Deschideți-l din nou peste puțin timp."
+            },
+            "outdated": {
+                "title": "Jurnalul de audit necesită o mașină mai nouă",
+                "description": "Mașina spațiului de lucru rulează o versiune mai veche. Jurnalul începe după actualizare."
+            }
+        },
+        "actions": {
+            "memberInvited": "L-a invitat pe {target}",
+            "inviteRevoked": "A revocat invitația pentru {target}",
+            "memberRemoved": "L-a eliminat pe {target} din spațiul de lucru",
+            "roleChanged": "A schimbat rolul pentru {target} din {before} în {after}",
+            "boxAccessChanged": "A schimbat Boxes la care are acces {target}",
+            "boxVisibilityChanged": "A schimbat cine poate deschide Box-ul {target}",
+            "actionApproved": "A aprobat {target}",
+            "actionDenied": "A respins {target}",
+            "pagePublished": "A publicat {target}",
+            "pageUnpublished": "A retras publicarea pentru {target}",
+            "vaultAppAdded": "A adăugat {target} în Vault",
+            "vaultAppRemoved": "A eliminat {target} din Vault",
+            "vaultAccessChanged": "A schimbat cine poate folosi {target}",
+            "soulChanged": "A editat sufletul pentru {target}"
+        }
     }
 }

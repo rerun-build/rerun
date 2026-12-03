@@ -95,7 +95,8 @@
             "webhooks": "Alleen een admin kan webhooks beheren",
             "settings": "Alleen een admin kan de workspace-instellingen wijzigen",
             "servers": "Alleen een admin kan servers beheren",
-            "billing": "Alleen een admin kan de facturering beheren"
+            "billing": "Alleen een admin kan de facturering beheren",
+            "auditLog": "Alleen een admin kan de auditlog lezen"
         },
         "needsPlan": "Beschikbaar zodra je gratis proefperiode begint",
         "apiKeys": "API-sleutels & MCP",
@@ -109,6 +110,7 @@
         "vaultSignedOut": "Een app in de Vault is uitgelogd",
         "computers": "Computers",
         "usage": "Gebruik",
+        "auditLog": "Auditlog",
         "servers": "Servers",
         "billing": "Facturatie",
         "inviteFriends": "Vrienden uitnodigen",

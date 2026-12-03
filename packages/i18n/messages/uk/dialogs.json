@@ -921,5 +921,89 @@
         "lifetime": "Довічний план зникне разом із ним. Його не можна перенести в інший робочий простір.",
         "type": "Введіть <strong></strong>, щоб підтвердити.",
         "confirm": "Видалити робочий простір"
+    },
+    "auditLog": {
+        "title": "Журнал аудиту",
+        "description": "Хто що змінив у цьому робочому просторі та коли.",
+        "rerun": "{brand}",
+        "coworker": "Колега",
+        "truncated": "Показано лише {limit, number} найновіших подій, тут і в експорті.",
+        "filters": {
+            "who": "Хто",
+            "type": "Тип",
+            "box": "Box",
+            "noBox": "Увесь робочий простір",
+            "search": "Пошук подій",
+            "export": "Експорт CSV",
+            "remove": "Прибрати фільтр",
+            "clearAll": "Очистити все",
+            "shown": "{shown} з {total, plural, one {# події} few {# подій} many {# подій} other {# події}}"
+        },
+        "categories": {
+            "access": "Доступ",
+            "approval": "Погодження",
+            "publish": "Публікація",
+            "vault": "Vault",
+            "soul": "Душа"
+        },
+        "table": {
+            "title": "Події",
+            "when": "Коли",
+            "who": "Хто",
+            "what": "Що",
+            "box": "Box",
+            "from": "Звідки",
+            "more": "Показати ще {count}",
+            "none": "Жодна подія не відповідає цим фільтрам"
+        },
+        "sources": {
+            "app": "Застосунок {brand}",
+            "api": "API",
+            "mobile": "Мобільний застосунок",
+            "run": "Запуск колеги"
+        },
+        "detail": {
+            "what": "Дія",
+            "who": "Виконав",
+            "when": "Дата",
+            "change": "Зміна",
+            "box": "Box",
+            "source": "Звідки",
+            "noBox": "Увесь робочий простір"
+        },
+        "empty": {
+            "title": "Поки нічого не записано",
+            "description": "Тут зʼявлятимуться зміни ролей, погодження, публікації та зміни у Vault."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Машини ще немає",
+                "description": "Журнал аудиту зʼявиться, щойно машина робочого простору запустить першого колегу."
+            },
+            "unreachable": {
+                "title": "Журнал аудиту зараз недоступний",
+                "description": "Машина робочого простору не відповіла. Відкрийте його ще раз за мить."
+            },
+            "outdated": {
+                "title": "Журналу аудиту потрібна новіша машина",
+                "description": "Машина робочого простору працює на старішій версії. Журнал почнеться після оновлення."
+            }
+        },
+        "actions": {
+            "memberInvited": "Запросили: {target}",
+            "inviteRevoked": "Скасували запрошення для: {target}",
+            "memberRemoved": "Вилучили з робочого простору: {target}",
+            "roleChanged": "Змінили роль для {target} з {before} на {after}",
+            "boxAccessChanged": "Змінили, до яких Boxes має доступ {target}",
+            "boxVisibilityChanged": "Змінили, хто може відкрити Box {target}",
+            "actionApproved": "Погодили: {target}",
+            "actionDenied": "Відхилили: {target}",
+            "pagePublished": "Опублікували: {target}",
+            "pageUnpublished": "Зняли з публікації: {target}",
+            "vaultAppAdded": "Додали до Vault: {target}",
+            "vaultAppRemoved": "Вилучили з Vault: {target}",
+            "vaultAccessChanged": "Змінили, хто може використовувати {target}",
+            "soulChanged": "Відредагували душу для: {target}"
+        }
     }
 }
