@@ -1,0 +1,71 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { AuthorizationError } from '@/app/api/_auth/errors'
+import { apiCall } from '@/ee/test/organization-api-call'
+import { AppError } from '@/lib/i18n/action-error'
+
+const mocks = vi.hoisted(() => ({ dispatch: vi.fn(), join: vi.fn() }))
+vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: mocks.dispatch }))
+vi.mock('@/ee/services/organization-staff.service', () => ({ joinOrganizationWorkspaceAsStaff: mocks.join }))
+
+const { runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } = await import('./workspace-tools')
+
+const owner = apiCall().ctx
+const suspended = apiCall({ status: 'suspended' }).ctx
+
+beforeEach(() => {
+    vi.clearAllMocks()
+    mocks.join.mockResolvedValue(undefined)
+    mocks.dispatch.mockResolvedValue({ ok: true })
+})
+
+describe('the workspace tools an organization reaches', () => {
+    it('leave the templates out', () => {
+        const names = WORKSPACE_TOOL_DEFS.map(def => def.name)
+        expect(names).toEqual(expect.arrayContaining(['list_skills', 'upsert_skill', 'create_agent', 'list_triggers']))
+        for (const template of ['list_templates', 'create_template', 'install_template', 'search_template_library']) expect(names).not.toContain(template)
+    })
+
+    it('are read or write as the workspace keys class them', () => {
+        expect(workspaceToolAccess('list_skills')).toBe('read')
+        expect(workspaceToolAccess('upsert_skill')).toBe('write')
+    })
+})
+
+describe('runAccountTool', () => {
+    it('knows no tool outside its list', async () => {
+        await expect(runAccountTool(owner, 'write', 4, 'list_templates', {})).rejects.toMatchObject({ status: 404, code: 'not_found' })
+        expect(mocks.dispatch).not.toHaveBeenCalled()
+    })
+
+    it('refuses a change to a read key', async () => {
+        await expect(runAccountTool(owner, 'read', 4, 'upsert_skill', {})).rejects.toMatchObject({ status: 403, code: 'read_only_key' })
+        expect(mocks.join).not.toHaveBeenCalled()
+    })
+
+    it('lets a suspended organization read and change nothing', async () => {
+        await expect(runAccountTool(suspended, 'write', 4, 'list_skills', {})).resolves.toEqual({ ok: true })
+        await expect(runAccountTool(suspended, 'write', 4, 'upsert_skill', {})).rejects.toMatchObject({ status: 403, code: 'organization_suspended' })
+    })
+
+    it('joins the workspace as staff first, and stops at a workspace outside the organization', async () => {
+        mocks.join.mockRejectedValue(new AuthorizationError('workspaceNotFound'))
+        await expect(runAccountTool(owner, 'write', 30, 'list_skills', {})).rejects.toBeInstanceOf(AuthorizationError)
+        expect(mocks.join).toHaveBeenCalledWith(owner, 30)
+        expect(mocks.dispatch).not.toHaveBeenCalled()
+    })
+
+    it('hands back the tool’s own words for its arguments as a refusal, and a refusal of the hub as it is', async () => {
+        mocks.dispatch.mockRejectedValueOnce(new Error('agentId is required'))
+        await expect(runAccountTool(owner, 'write', 4, 'get_agent', {})).rejects.toMatchObject({ status: 422, code: 'refused', message: 'agentId is required' })
+        const refusal = new AppError('boxNotFound')
+        mocks.dispatch.mockRejectedValueOnce(refusal)
+        await expect(runAccountTool(owner, 'write', 4, 'get_agent', {})).rejects.toBe(refusal)
+    })
+
+    it('reads the trigger URLs out for a read key, as for a read only key of the workspace', async () => {
+        mocks.dispatch.mockResolvedValue({ triggers: [{ id: 't1', url: 'https://app.test/t/secret' }] })
+        await expect(runAccountTool(owner, 'read', 4, 'list_triggers', {})).resolves.toEqual({ triggers: [{ id: 't1', url: null }] })
+        await expect(runAccountTool(owner, 'write', 4, 'list_triggers', {})).resolves.toEqual({ triggers: [{ id: 't1', url: 'https://app.test/t/secret' }] })
+    })
+})

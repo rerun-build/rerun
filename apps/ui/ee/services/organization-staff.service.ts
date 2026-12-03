@@ -21,8 +21,17 @@ function leaveWorkspaceAsStaff(supabase: Client, userId: string, workspaceId: nu
     return supabase.from('workspace_members').delete().eq('user_id', userId).eq('workspace_id', workspaceId).eq('organization_staff', true)
 }
 
-// Someone who already is an ordinary member stays one.
+// Makes it the caller's workspace. Someone who already is an ordinary member stays one.
 export async function openOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
+    await joinOrganizationWorkspaceAsStaff(ctx, workspaceId)
+    const { error: switchError } = await ctx.supabase.from('users').update<UserUpdate>({ workspace_id: workspaceId }).eq('id', ctx.userId)
+    if (switchError) throw new Error(switchError.message)
+}
+
+// A member of the workspace for what is done in their name (a Box they create, a message they send)
+// while the caller's own workspace stays the one they have open: what an API key of the organization
+// does there, it does as the person of the team who created it.
+export async function joinOrganizationWorkspaceAsStaff(ctx: OrganizationContext, workspaceId: number): Promise<void> {
     const { supabase, userId, organization } = ctx
     await requireOrganizationWorkspace(ctx, workspaceId)
 
@@ -41,9 +50,6 @@ export async function openOrganizationWorkspace(ctx: OrganizationContext, worksp
         await leaveWorkspaceAsStaff(supabase, userId, workspaceId)
         throw new AppError('notAuthorized')
     }
-
-    const { error: switchError } = await supabase.from('users').update<UserUpdate>({ workspace_id: workspaceId }).eq('id', userId)
-    if (switchError) throw new Error(switchError.message)
 }
 
 // Out of every workspace of the organization's clients. Run again without harm: before the person is
