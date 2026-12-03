@@ -7,7 +7,7 @@ import { Fragment, type ReactNode } from 'react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipLabeled } from '@/components/ui/tooltip'
-import { AlertTriangleIcon, LinkIcon, LockIcon, PencilIcon, PlusIcon, RefreshCwIcon, Trash2Icon } from '@/lib/icons'
+import { AlertTriangleIcon, LinkIcon, LockIcon, PencilIcon, PlusIcon, RefreshCwIcon, SettingsIcon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { type AppTile, type TileStatus, isBroken, worstStatus } from './apps-tab'
@@ -90,7 +90,7 @@ function TileActions({ tile, readOnly, handlers }: { tile: AppTile; readOnly: bo
                     </DropdownMenuItem>
                 ) : (
                     <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onReconnect(tile)}>
-                        <RefreshCwIcon />
+                        {tile.service.app ? <SettingsIcon /> : <RefreshCwIcon />}
                         {tile.service.app ? t('account') : t('reconnect')}
                     </DropdownMenuItem>
                 ))}
