@@ -19,9 +19,9 @@ export async function listOrganizationWorkspaceMembers(ctx: OrganizationContext,
 }
 
 // Invited in the brand's name: the client never reads who, in the team, sent it.
-export async function inviteOrganizationWorkspaceMember(ctx: OrganizationContext, workspaceId: number, email: string, role: WorkspaceRole, boxScope: BoxScope): Promise<InviteResult> {
+export async function inviteOrganizationWorkspaceMember(ctx: OrganizationContext, workspaceId: number, email: string, role: WorkspaceRole, boxScope: BoxScope, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    return inviteMember({ supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null } }, email, boxScope, role)
+    return inviteMember({ supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null } }, email, boxScope, role, { notify })
 }
 
 export async function revokeOrganizationWorkspaceInvitation(ctx: OrganizationContext, workspaceId: number, invitationId: string): Promise<Change> {
@@ -39,7 +39,7 @@ async function requirePendingInvitation({ supabase }: OrganizationContext, works
 }
 
 // The same invitation, its link and its role, for seven more days.
-export async function resendOrganizationWorkspaceInvitation(ctx: OrganizationContext, workspaceId: number, invitationId: string): Promise<InviteResult> {
+export async function resendOrganizationWorkspaceInvitation(ctx: OrganizationContext, workspaceId: number, invitationId: string, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
     const invitation = await requirePendingInvitation(ctx, workspaceId, invitationId)
     const { error } = await ctx.supabase
@@ -48,7 +48,7 @@ export async function resendOrganizationWorkspaceInvitation(ctx: OrganizationCon
         .eq('id', invitationId)
         .eq('status', 'pending')
     if (error) throw new Error(error.message)
-    return inviteMember({ supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null } }, invitation.email, toBoxScope(invitation.box_scope), invitation.role)
+    return inviteMember({ supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null } }, invitation.email, toBoxScope(invitation.box_scope), invitation.role, { notify })
 }
 
 const invitationUrl = async (workspaceId: number, token: string) => `${brandAppUrl(await workspaceBrand(workspaceId))}/invite/${token}`

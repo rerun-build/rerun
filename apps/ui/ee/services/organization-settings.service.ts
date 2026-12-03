@@ -18,7 +18,7 @@ const IMMUTABLE_CACHE_CONTROL = '31536000'
 
 export type OrganizationBrandSettings = { fields: BrandFields; iconUrl: string | null }
 
-function brandSettingsOf(organization: OrganizationRow): OrganizationBrandSettings {
+export function brandSettingsOf(organization: OrganizationRow): OrganizationBrandSettings {
     return {
         fields: {
             name: organization.name,
@@ -45,12 +45,16 @@ function fieldsOf(formData: FormData): BrandFields {
 }
 
 // The fields of the page, and `icon` when another one was picked.
-export async function updateOrganizationBrand({ supabase, organization }: OrganizationContext, formData: FormData): Promise<void> {
-    const fields = fieldsOf(formData)
+export async function updateOrganizationBrand(ctx: OrganizationContext, formData: FormData): Promise<void> {
+    const icon = formData.get('icon')
+    await saveOrganizationBrand(ctx, fieldsOf(formData), icon instanceof File ? icon : null)
+}
+
+// Every field, an empty one cleared: what the console's page and the API both write.
+export async function saveOrganizationBrand({ supabase, organization }: OrganizationContext, fields: BrandFields, icon: File | null = null): Promise<void> {
     if (Object.keys(brandProblems(fields)).length > 0) throw new AppError('brandInvalid')
 
-    const icon = formData.get('icon')
-    const iconUrl = icon instanceof File ? await hostIcon(supabase, organization.id, icon) : null
+    const iconUrl = icon ? await hostIcon(supabase, organization.id, icon) : null
     const { error } = await supabase
         .from('organizations')
         .update<OrganizationUpdate>({

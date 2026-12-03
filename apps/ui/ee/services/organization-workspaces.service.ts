@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { reconcileAgentActivation, wakePlanLimitedAgents } from '@/app/api/_services/agent-activation.service'
 import { inviteMember, isEmailAddress } from '@/app/api/_services/members.service'
+import type { BoxScope, WorkspaceRole } from '@/app/api/_auth/ownership'
 import { assertMachineIdle, removeWorkspaceRows, shutDownWorkspace } from '@/app/api/_services/workspace-deletion.service'
 import type { Database } from '@/app/api/database.types'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
@@ -20,11 +21,11 @@ import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { AppError } from '@/lib/i18n/action-error'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
-import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
 import { parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
-import { isStableLocale } from '@rerun/i18n'
+import { DEFAULT_LOCALE, isStableLocale } from '@rerun/i18n'
 
 type Client = SupabaseClient<Database>
 type WorkspaceInsert = Database['public']['Tables']['workspaces']['Insert']
@@ -77,7 +78,7 @@ async function workingAmong(supabase: Client, agentIds: string[]): Promise<Set<s
     return new Set(reads.flatMap(({ data }) => (data ?? []).map(session => session.agent_id)))
 }
 
-async function summarize(supabase: Client, organizationId: string, workspaces: OrganizationWorkspaceRow[]): Promise<OrganizationWorkspaceSummary[]> {
+export async function summarizeOrganizationWorkspaces(supabase: Client, organizationId: string, workspaces: OrganizationWorkspaceRow[]): Promise<OrganizationWorkspaceSummary[]> {
     const machinesRead = readOrganizationMachines(workspaces.map(workspace => workspace.id)).catch(err => {
         console.error('[organizations] could not read the machines', err)
         return new Map<number, OrganizationMachine>()
@@ -134,29 +135,28 @@ async function summarize(supabase: Client, organizationId: string, workspaces: O
 }
 
 export async function listOrganizationWorkspaces(ctx: OrganizationContext): Promise<OrganizationWorkspaceSummary[]> {
-    return summarize(ctx.supabase, ctx.organization.id, await readOrganizationWorkspaces(ctx))
+    return summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, await readOrganizationWorkspaces(ctx))
 }
 
 export type OrganizationWorkspaceDetail = OrganizationWorkspaceSummary & { locale: string; hardware: OrganizationMachine | null }
 
 export async function loadOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<OrganizationWorkspaceDetail> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    const [[summary], hardware] = await Promise.all([summarize(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId)])
+    const [[summary], hardware] = await Promise.all([summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId)])
     return { ...summary, locale: workspace.locale, hardware }
 }
 
-function workspaceName(formData: FormData): string {
-    const name = String(formData.get('name') ?? '').trim()
+function workspaceNameOf(raw: string): string {
+    const name = raw.trim()
     if (!name) throw new AppError('nameRequired')
     if (name.length > WORKSPACE_NAME_MAX) throw new AppError('nameTooLong', { max: WORKSPACE_NAME_MAX })
     return name
 }
 
-function workspaceLocaleOf(formData: FormData): string | undefined {
-    const locale = formData.get('locale')
-    if (locale === null || locale === '') return undefined
-    if (!isStableLocale(locale)) throw new AppError('unknownLanguage')
-    return locale
+function workspaceLocaleOf(raw: string | null | undefined): string | undefined {
+    if (raw === null || raw === undefined || raw === '') return undefined
+    if (!isStableLocale(raw)) throw new AppError('unknownLanguage')
+    return raw
 }
 
 // What the organization's maximum holds: a workspace it archived pays for nothing.
@@ -171,14 +171,67 @@ export const limitReached = (max: number) => new AppError('organizationWorkspace
 export type StartingCredit = { credits: number; requestId: string }
 export type CreatedWorkspace = { workspaceId: number; inviteUrl?: string; creditFailed?: true }
 
-// The workspace, the invitation of its first admin with the link to it, and the credit it starts with.
-// Credit that could not be moved leaves the workspace where it is: it is given from its page.
+export type NewWorkspaceMember = { email: string; role: WorkspaceRole; boxScope: BoxScope; notify: boolean }
+
+export type NewOrganizationWorkspace = {
+    name: string
+    locale?: string | null
+    // The partner's id for its client: a second creation with it answers the workspace already made.
+    externalId?: string | null
+    members: NewWorkspaceMember[]
+    // The console's form, for the logo it carries (iconFile, logoFile or logoLink).
+    logoForm?: FormData
+}
+
+export type CreatedOrganizationWorkspace = {
+    workspaceId: number
+    replayed: boolean
+    invited: string[]
+    creditFailed: boolean
+}
+
+const UNIQUE_VIOLATION = '23505'
+
+async function workspaceOfExternalId(supabase: Client, organizationId: string, externalId: string): Promise<number | null> {
+    const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['id'] as const, { organization_id: organizationId, external_id: externalId })
+    if (error) throw new Error(error.message)
+    return data?.id ?? null
+}
+
+// name, adminEmail, locale and the logo of a workspace form (iconFile, logoFile or logoLink): the
+// console's creation, its admin told by email.
 export async function createOrganizationWorkspace(ctx: OrganizationContext, formData: FormData, starting: StartingCredit | null = null): Promise<CreatedWorkspace> {
-    const { supabase, organization } = ctx
-    const name = workspaceName(formData)
-    const locale = workspaceLocaleOf(formData)
     const adminEmail = String(formData.get('adminEmail') ?? '').trim()
     if (!isEmailAddress(adminEmail)) throw new AppError('invalidEmailShort')
+    const created = await createOrganizationWorkspaceFor(
+        ctx,
+        {
+            name: String(formData.get('name') ?? ''),
+            locale: formData.get('locale') === null ? undefined : String(formData.get('locale')),
+            members: [{ email: adminEmail, role: 'admin', boxScope: 'all', notify: true }],
+            logoForm: formData,
+        },
+        starting,
+    )
+    const inviteUrl = await pendingInvitationUrl(ctx, created.workspaceId, adminEmail).catch(() => null)
+    return { workspaceId: created.workspaceId, ...(inviteUrl ? { inviteUrl } : {}), ...(created.creditFailed ? { creditFailed: true as const } : {}) }
+}
+
+// The workspace, the invitations of its first people, and the credit it starts with. A failure before
+// the credit takes the workspace back; credit that could not be moved leaves it where it is, to be
+// given again.
+export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, input: NewOrganizationWorkspace, starting: StartingCredit | null = null): Promise<CreatedOrganizationWorkspace> {
+    const { supabase, organization } = ctx
+    const name = workspaceNameOf(input.name)
+    const locale = workspaceLocaleOf(input.locale)
+    const externalId = input.externalId ?? null
+    for (const member of input.members) if (!isEmailAddress(member.email.trim())) throw new AppError('invalidEmailShort')
+
+    const replay = (workspaceId: number): CreatedOrganizationWorkspace => ({ workspaceId, replayed: true, invited: [], creditFailed: false })
+    if (externalId) {
+        const existing = await workspaceOfExternalId(supabase, organization.id, externalId)
+        if (existing !== null) return replay(existing)
+    }
     if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
 
     const { data: created, error } = await supabase
@@ -190,21 +243,34 @@ export async function createOrganizationWorkspace(ctx: OrganizationContext, form
             subscription_status: 'active',
             ...organizationLimitsToColumns(),
             organization_id: organization.id,
+            external_id: externalId,
             ...(locale ? { locale } : {}),
         })
         .select('id')
         .single()
+    // Two creations with the same external id at once: the one that lost answers the other's.
+    if (error?.code === UNIQUE_VIOLATION && externalId) {
+        const existing = await workspaceOfExternalId(supabase, organization.id, externalId)
+        if (existing !== null) return replay(existing)
+    }
     if (error || !created) throw new AppError('createWorkspaceFailed')
     const workspaceId = created.id
 
+    const invited: CreatedOrganizationWorkspace['invited'] = []
     try {
         await assertStillAllowed(supabase, organization.id)
-        const logo = await readWorkspaceLogo(formData, workspaceId)
-        if (!logo.ok) throw new AppError(logo.code ?? 'imageUnreadable', logo.params)
-        if (logo.iconUrl) await updateWorkspace(supabase, workspaceId, { icon_url: logo.iconUrl })
+        if (input.logoForm) {
+            const logo = await readWorkspaceLogo(input.logoForm, workspaceId)
+            if (!logo.ok) throw new AppError(logo.code ?? 'imageUnreadable', logo.params)
+            if (logo.iconUrl) await updateWorkspace(supabase, workspaceId, { icon_url: logo.iconUrl })
+        }
 
-        const invite = await inviteMember({ supabase, workspace: { id: workspaceId, name, max_seats: null }, invitedBy: { userId: ctx.userId, email: null } }, adminEmail, 'all', 'admin')
-        if (!invite.ok) throw 'code' in invite ? new AppError(invite.code) : new Error(invite.error)
+        const workspace = { id: workspaceId, name, max_seats: null }
+        for (const member of input.members) {
+            const invite = await inviteMember({ supabase, workspace, invitedBy: { userId: ctx.userId, email: null } }, member.email, member.boxScope, member.role, { notify: member.notify })
+            if (!invite.ok) throw 'code' in invite ? new AppError(invite.code) : new Error(invite.error)
+            invited.push(member.email.trim().toLowerCase())
+        }
 
         // Never blocks the workspace: a row missing here is written the first time it is needed.
         await ensureForemanAgentRow(supabase, workspaceId).catch(err => console.error('[organizations] failed to write the Chief of Staff', err))
@@ -214,8 +280,23 @@ export async function createOrganizationWorkspace(ctx: OrganizationContext, form
     }
 
     const creditFailed = starting !== null && !(await startsWith(ctx, workspaceId, starting))
-    const inviteUrl = await pendingInvitationUrl(ctx, workspaceId, adminEmail).catch(() => null)
-    return { workspaceId, ...(inviteUrl ? { inviteUrl } : {}), ...(creditFailed ? { creditFailed: true as const } : {}) }
+    return { workspaceId, replayed: false, invited, creditFailed }
+}
+
+export type WorkspaceDetailsChange = { name?: string; locale?: string; externalId?: string | null }
+
+// A name, a language or the partner's id, each only when it is sent.
+export async function updateOrganizationWorkspaceDetails(ctx: OrganizationContext, workspaceId: number, change: WorkspaceDetailsChange): Promise<void> {
+    await requireOrganizationWorkspace(ctx, workspaceId)
+    const update: WorkspaceUpdate = {
+        ...(change.name !== undefined ? { name: workspaceNameOf(change.name) } : {}),
+        ...(change.locale !== undefined ? { locale: workspaceLocaleOf(change.locale) ?? DEFAULT_LOCALE } : {}),
+        ...(change.externalId !== undefined ? { external_id: change.externalId } : {}),
+    }
+    if (Object.keys(update).length === 0) return
+    const { error } = await ctx.supabase.from('workspaces').update<WorkspaceUpdate>(update).eq('id', workspaceId).eq('organization_id', ctx.organization.id)
+    if (error?.code === UNIQUE_VIOLATION) throw new AppError('externalIdTaken')
+    if (error) throw new Error(error.message)
 }
 
 async function startsWith(ctx: OrganizationContext, workspaceId: number, starting: StartingCredit): Promise<boolean> {

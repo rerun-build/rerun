@@ -1,0 +1,307 @@
+import 'server-only'
+import { workspaceSetupSchema, type OrganizationApi, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import type { z } from 'zod'
+
+import { workspaceActor } from '@/app/api/_auth/access'
+import { AuthorizationError } from '@/app/api/_auth/errors'
+import { changeMemberBoxScope } from '@/app/api/_services/members.service'
+import { grantSpaceAccess, listSpaceGrants, revokeSpaceAccess } from '@/app/api/_services/space-access.service'
+import { getCreditUsage } from '@/ee/services/credit-usage.service'
+import type { OrganizationApiKey } from '@/ee/services/organization-api-keys.service'
+import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
+import { allocateOrganizationCredit, loadOrganizationCredit, reserveBalanceMicros, takeBackOrganizationCredit } from '@/ee/services/organization-credit.service'
+import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pendingInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
+import { brandSettingsOf, saveOrganizationBrand } from '@/ee/services/organization-settings.service'
+import { createOrganizationWebhook, deleteOrganizationWebhook, listOrganizationWebhooks } from '@/ee/services/organization-webhooks.service'
+import { inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation } from '@/ee/services/organization-team.service'
+import {
+    archiveOrganizationWorkspace,
+    countActiveWorkspaces,
+    createOrganizationWorkspaceFor,
+    deleteOrganizationWorkspace,
+    restoreOrganizationWorkspace,
+    summarizeOrganizationWorkspaces,
+    updateOrganizationWorkspaceDetails,
+    type OrganizationWorkspaceSummary,
+} from '@/ee/services/organization-workspaces.service'
+import { organizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
+import { AppError, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
+import { keyAllows } from '@/lib/mcp/key-access'
+import { randomUuid } from '@/lib/random-uuid'
+import { selectAll } from '@/supabase/supabase-helpers'
+import { OrganizationApiFailure } from './errors'
+import { startWorkspaceSetup } from './setup'
+import { keyReachOf, runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } from './workspace-tools'
+
+export type OrganizationApiCall = { ctx: OrganizationContext; key: OrganizationApiKey }
+
+type Op<N extends OrganizationOperationName> = OrganizationApi[N]
+type ParamsOf<O> = O extends { params: infer P extends z.ZodRawShape } ? z.output<z.ZodObject<P>> : Record<string, never>
+type QueryOf<O> = O extends { query: infer Q extends z.ZodType } ? z.output<Q> : Record<string, never>
+type BodyOf<O> = O extends { body: infer B extends z.ZodType } ? z.output<B> : undefined
+type ResultOf<O> = O extends { response: infer R extends z.ZodType } ? z.input<R> : void
+
+export type OperationInput<N extends OrganizationOperationName> = { params: ParamsOf<Op<N>>; query: QueryOf<Op<N>>; body: BodyOf<Op<N>> }
+
+type Handler<N extends OrganizationOperationName> = (call: OrganizationApiCall, input: OperationInput<N>) => Promise<ResultOf<Op<N>>>
+
+// A refusal a service folds into its result, thrown the way every other one is.
+function settled(change: { ok: true } | ActionFailure | { ok: false; code: ErrorCode } | { ok: false; error: string }): void {
+    if (change.ok) return
+    if ('code' in change && change.code) throw new AppError(change.code, 'params' in change ? change.params : undefined)
+    throw new Error('error' in change ? change.error : 'The change failed')
+}
+
+async function organizationView(ctx: OrganizationContext): Promise<OrganizationView> {
+    const { organization } = ctx
+    const [used, balanceMicros] = await Promise.all([countActiveWorkspaces(ctx.supabase, organization.id), reserveBalanceMicros(ctx.supabase, organization.id)])
+    return {
+        id: organization.id,
+        name: organization.name,
+        slug: organization.slug,
+        status: organization.status === 'active' ? 'active' : 'suspended',
+        brand: {
+            name: organization.name,
+            color: organization.color,
+            iconUrl: organization.icon_url,
+            supportEmail: organization.support_email,
+            docsUrl: organization.docs_url,
+            termsUrl: organization.terms_url,
+            privacyUrl: organization.privacy_url,
+            billingUrl: organization.billing_url,
+        },
+        workspaces: { used, max: organization.max_workspaces },
+        credit: { balanceMicros },
+    }
+}
+
+function setupOf(value: unknown): WorkspaceSetup | null {
+    const parsed = workspaceSetupSchema.safeParse(value)
+    return parsed.success ? parsed.data : null
+}
+
+function workspaceView(row: OrganizationWorkspaceRow, summary: OrganizationWorkspaceSummary): OrganizationWorkspace {
+    return {
+        id: row.id,
+        name: row.name,
+        externalId: row.external_id,
+        locale: row.locale,
+        status: summary.status,
+        machine: summary.machine,
+        createdAt: row.created_at,
+        lastActiveAt: row.last_active_at,
+        memberCount: summary.memberCount,
+        coworkerCount: summary.coworkerCount,
+        credit: { usedMicros: summary.usedMicros, leftMicros: summary.leftMicros, given: summary.creditGiven },
+        setup: setupOf(row.organization_setup),
+    }
+}
+
+async function readWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<OrganizationWorkspace> {
+    const row = await requireOrganizationWorkspace(ctx, workspaceId)
+    const [summary] = await summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, [row])
+    return workspaceView(row, summary)
+}
+
+async function invitationUrl(ctx: OrganizationContext, workspaceId: number, email: string): Promise<string | null> {
+    return pendingInvitationUrl(ctx, workspaceId, email).catch(() => null)
+}
+
+const coworkerTool = (call: OrganizationApiCall, workspaceId: number, name: string, args: Record<string, unknown>) => runAccountTool(call.ctx, call.key.access, workspaceId, name, args) as Promise<Record<string, unknown>>
+
+export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<N> } = {
+    getOrganization: async ({ ctx }) => organizationView(ctx),
+
+    updateOrganizationBrand: async ({ ctx }, { body }) => {
+        const fields = brandSettingsOf(ctx.organization).fields
+        const changed = { ...fields, ...Object.fromEntries(Object.entries(body).map(([field, value]) => [field, value ?? ''])) }
+        await saveOrganizationBrand(ctx, changed)
+        const { data: organization, error } = await readOrganization(ctx.supabase, ctx.organization.id)
+        if (error || !organization) throw new Error(error?.message ?? 'The organization could not be read')
+        return organizationView({ ...ctx, organization })
+    },
+
+    listWorkspaces: async ({ ctx }, { query }) => {
+        const rows = (await readOrganizationWorkspaces(ctx)).filter(row => (query.externalId === undefined || row.external_id === query.externalId) && (query.status === undefined || organizationWorkspaceStatus(row) === query.status))
+        let start = 0
+        if (query.cursor !== undefined) {
+            const after = rows.findIndex(row => String(row.id) === query.cursor)
+            if (after < 0) throw new OrganizationApiFailure(400, 'invalid_request', 'This cursor does not name a workspace of the list: start again without it.')
+            start = after + 1
+        }
+        const page = rows.slice(start, start + query.limit)
+        const summaries = await summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, page)
+        const more = start + query.limit < rows.length
+        return { data: page.map((row, index) => workspaceView(row, summaries[index])), nextCursor: more && page.length > 0 ? String(page[page.length - 1].id) : null }
+    },
+
+    createWorkspace: async ({ ctx }, { body }) => {
+        const created = await createOrganizationWorkspaceFor(ctx, { name: body.name, locale: body.locale, externalId: body.externalId ?? null, members: body.members }, body.credits ? { credits: body.credits, requestId: randomUuid() } : null)
+        if (!created.replayed && (body.boxes.length > 0 || body.coworkers.length > 0)) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: body.boxes, coworkers: body.coworkers })
+        const members = await Promise.all(created.invited.map(async email => ({ email, inviteUrl: await invitationUrl(ctx, created.workspaceId, email) })))
+        return { workspace: await readWorkspace(ctx, created.workspaceId), members, replayed: created.replayed, creditMoved: !created.creditFailed }
+    },
+
+    getWorkspace: async ({ ctx }, { params }) => readWorkspace(ctx, params.workspaceId),
+
+    updateWorkspace: async ({ ctx }, { params, body }) => {
+        await updateOrganizationWorkspaceDetails(ctx, params.workspaceId, body)
+        return readWorkspace(ctx, params.workspaceId)
+    },
+
+    archiveWorkspace: async ({ ctx }, { params }) => {
+        await archiveOrganizationWorkspace(ctx, params.workspaceId)
+        return readWorkspace(ctx, params.workspaceId)
+    },
+
+    restoreWorkspace: async ({ ctx }, { params }) => {
+        await restoreOrganizationWorkspace(ctx, params.workspaceId)
+        return readWorkspace(ctx, params.workspaceId)
+    },
+
+    deleteWorkspace: async ({ ctx }, { params }) => {
+        await deleteOrganizationWorkspace(ctx, params.workspaceId)
+    },
+
+    listWorkspaceMembers: async ({ ctx }, { params }) => {
+        const { members, invites } = await listOrganizationWorkspaceMembers(ctx, params.workspaceId)
+        return {
+            members: members.map(({ userId, email, name, role, boxScope }) => ({ userId, email, name, role, boxScope })),
+            invitations: invites.map(({ id, email, role, boxScope, createdAt }) => ({ id, email, role, boxScope, createdAt })),
+        }
+    },
+
+    addWorkspaceMember: async ({ ctx }, { params, body }) => {
+        settled(await inviteOrganizationWorkspaceMember(ctx, params.workspaceId, body.email, body.role, body.boxScope, { notify: body.notify }))
+        return { email: body.email, inviteUrl: await invitationUrl(ctx, params.workspaceId, body.email) }
+    },
+
+    updateWorkspaceMember: async ({ ctx }, { params, body }) => {
+        await requireOrganizationWorkspace(ctx, params.workspaceId)
+        if (body.role !== undefined) settled(await setOrganizationWorkspaceMemberRole(ctx, params.workspaceId, params.userId, body.role))
+        if (body.boxScope !== undefined) settled(await changeMemberBoxScope(ctx.supabase, params.workspaceId, params.userId, body.boxScope))
+    },
+
+    removeWorkspaceMember: async ({ ctx }, { params }) => {
+        settled(await removeOrganizationWorkspaceMember(ctx, params.workspaceId, params.userId))
+    },
+
+    resendWorkspaceInvitation: async ({ ctx }, { params, query }) => {
+        const result = await resendOrganizationWorkspaceInvitation(ctx, params.workspaceId, params.invitationId, { notify: query.notify })
+        settled(result)
+        const { invites } = await listOrganizationWorkspaceMembers(ctx, params.workspaceId)
+        const email = invites.find(invite => invite.id === params.invitationId)?.email ?? ''
+        return { email, inviteUrl: result.ok && result.inviteUrl ? result.inviteUrl : await invitationUrl(ctx, params.workspaceId, email) }
+    },
+
+    revokeWorkspaceInvitation: async ({ ctx }, { params }) => {
+        settled(await revokeOrganizationWorkspaceInvitation(ctx, params.workspaceId, params.invitationId))
+    },
+
+    listBoxes: async ({ ctx }, { params }) => {
+        await requireOrganizationWorkspace(ctx, params.workspaceId)
+        const [{ data: spaces, error }, { data: agents, error: agentsError }] = await Promise.all([
+            selectAll(ctx.supabase, 'spaces', ['id', 'name', 'created_at'] as const, { workspace_id: params.workspaceId }, { column: 'created_at', ascending: true }),
+            selectAll(ctx.supabase, 'agents', ['space_id'] as const, { workspace_id: params.workspaceId, kind: 'coworker' }),
+        ])
+        if (error ?? agentsError) throw new Error((error ?? agentsError)?.message)
+        const counts = Map.groupBy(agents ?? [], agent => agent.space_id)
+        return { boxes: (spaces ?? []).map(space => ({ id: space.id, name: space.name ?? 'Box', coworkerCount: counts.get(space.id)?.length ?? 0, createdAt: space.created_at })) }
+    },
+
+    createBoxes: async (call, { params, body }) => coworkerTool(call, params.workspaceId, 'create_boxes', { names: body.names }),
+    renameBox: async (call, { params, body }) => coworkerTool(call, params.workspaceId, 'rename_box', { spaceId: params.boxId, name: body.name }),
+    deleteBox: async (call, { params }) => coworkerTool(call, params.workspaceId, 'delete_box', { spaceId: params.boxId, confirm: true }),
+
+    listBoxMembers: async ({ ctx }, { params }) => {
+        await requireOrganizationWorkspace(ctx, params.workspaceId)
+        const grants = await listSpaceGrants(ctx.supabase, params.workspaceId, params.boxId)
+        if (!grants) throw new AuthorizationError('boxNotFound')
+        return { members: grants }
+    },
+
+    setBoxMemberAccess: async ({ ctx }, { params, body }) => {
+        await requireOrganizationWorkspace(ctx, params.workspaceId)
+        if (body.access === 'none') settled(await revokeSpaceAccess(ctx.supabase, params.workspaceId, params.boxId, params.userId))
+        else settled(await grantSpaceAccess(ctx.supabase, { workspaceId: params.workspaceId, spaceId: params.boxId, grantor: ctx.userId }, [params.userId], body.access))
+    },
+
+    listCoworkers: async (call, { params, query }) => coworkerTool(call, params.workspaceId, 'list_agents', query.spaceId ? { spaceId: query.spaceId } : {}),
+    getCoworker: async (call, { params }) => coworkerTool(call, params.workspaceId, 'get_agent', { agentId: params.coworkerId }),
+    createCoworker: async (call, { params, body }) => coworkerTool(call, params.workspaceId, 'create_agent', body),
+    updateCoworker: async (call, { params, body }) => coworkerTool(call, params.workspaceId, 'update_agent', { ...body, agentId: params.coworkerId }),
+    deleteCoworker: async (call, { params }) => coworkerTool(call, params.workspaceId, 'delete_agent', { agentId: params.coworkerId, confirm: true }),
+
+    listWorkspaceTools: async ({ ctx, key }, { params }) => {
+        await requireOrganizationWorkspace(ctx, params.workspaceId)
+        const reach = keyReachOf(key.access)
+        return { tools: WORKSPACE_TOOL_DEFS.filter(def => keyAllows(reach, def.name)).map(def => ({ name: def.name, description: def.description, access: workspaceToolAccess(def.name), inputSchema: { ...def.inputSchema } })) }
+    },
+
+    runWorkspaceTool: async (call, { params, body }) => {
+        await requireOrganizationWorkspace(call.ctx, params.workspaceId)
+        return coworkerTool(call, params.workspaceId, params.tool, body)
+    },
+
+    getCredit: async ({ ctx }, { query }) => {
+        const before = query.cursor === undefined ? undefined : Number(query.cursor)
+        if (before !== undefined && !(Number.isInteger(before) && before > 0)) throw new OrganizationApiFailure(400, 'invalid_request', 'This cursor is not one the API gave: start again without it.')
+        const credit = await loadOrganizationCredit(ctx, before)
+        return {
+            balanceMicros: credit.balanceMicros,
+            movements: credit.movements.map(movement => ({ id: movement.id, kind: movement.kind, micros: movement.micros, balanceAfterMicros: movement.balanceAfter, workspaceId: movement.workspaceId, createdAt: movement.createdAt })),
+            nextCursor: credit.nextBeforeSeq === null ? null : String(credit.nextBeforeSeq),
+        }
+    },
+
+    allocateCredit: async ({ ctx }, { params, body }) => {
+        await allocateOrganizationCredit(ctx, { workspaceId: params.workspaceId, ...body })
+        return { balanceMicros: await reserveBalanceMicros(ctx.supabase, ctx.organization.id) }
+    },
+
+    takeBackCredit: async ({ ctx }, { params, body }) => {
+        const micros = await takeBackOrganizationCredit(ctx, { workspaceId: params.workspaceId, ...body })
+        return { micros, balanceMicros: await reserveBalanceMicros(ctx.supabase, ctx.organization.id) }
+    },
+
+    getUsage: async ({ ctx }) => {
+        const rows = await readOrganizationWorkspaces(ctx)
+        const summaries = await summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, rows)
+        return { workspaces: summaries.map(summary => ({ workspaceId: summary.id, name: summary.name, usedMicros: summary.usedMicros, leftMicros: summary.leftMicros, spentPerDayMicros: summary.spentPerDayMicros })) }
+    },
+
+    getWorkspaceUsage: async ({ ctx }, { params }) => {
+        await requireOrganizationWorkspace(ctx, params.workspaceId)
+        const usage = await getCreditUsage(ctx.supabase, workspaceActor(params.workspaceId))
+        return {
+            period: usage.period,
+            days: usage.days,
+            bySource: usage.bySource.map(({ source, micros, calls }) => ({ kind: source.kind, source: source.kind === 'ai' ? source.tier : source.capability, micros, calls })),
+            byCoworker: usage.byCoworker,
+        }
+    },
+
+    listWebhooks: async ({ ctx }) => ({ webhooks: await listOrganizationWebhooks(ctx) }),
+    createWebhook: async ({ ctx }, { body }) => createOrganizationWebhook(ctx, body),
+    deleteWebhook: async ({ ctx }, { params }) => {
+        await deleteOrganizationWebhook(ctx, params.webhookId)
+    },
+
+    listTeam: async ({ ctx }) => {
+        const team = await listOrganizationTeam(ctx)
+        return { members: team.members.map(({ userId, email, name, role }) => ({ userId, email, name, role })), invitations: team.invitations }
+    },
+
+    inviteTeamMember: async ({ ctx }, { body }) => {
+        const { inviteUrl } = await inviteTeamMember(ctx, body.email, body.role)
+        return { inviteUrl: inviteUrl ?? null }
+    },
+
+    revokeTeamInvitation: async ({ ctx }, { params }) => {
+        await revokeTeamInvitation(ctx, params.invitationId)
+    },
+
+    removeTeamMember: async ({ ctx }, { params }) => {
+        await removeTeamMember(ctx, params.userId)
+    },
+}

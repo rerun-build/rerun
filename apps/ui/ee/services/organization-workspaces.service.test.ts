@@ -42,6 +42,7 @@ vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: 
 const {
     archiveOrganizationWorkspace,
     createOrganizationWorkspace,
+    createOrganizationWorkspaceFor,
     deleteOrganizationWorkspace,
     listOrganizationWorkspaces,
     loadOrganizationWorkspace,
@@ -49,6 +50,7 @@ const {
     restoreOrganizationWorkspace,
     resumeOrganization,
     suspendOrganization,
+    updateOrganizationWorkspaceDetails,
 } = await import('./organization-workspaces.service')
 
 let world: OrganizationWorld
@@ -415,5 +417,86 @@ describe('suspending an organization', () => {
         await suspendOrganization(world.client, NORDLYS)
         await suspendOrganization(world.client, NORDLYS)
         expect(mocks.archive).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('creating a workspace through the API', () => {
+    const member = (email: string, overrides: Partial<{ role: 'admin' | 'member'; boxScope: 'all' | 'assigned'; notify: boolean }> = {}) => ({ email, role: 'member' as const, boxScope: 'all' as const, notify: true, ...overrides })
+
+    it('invites each of its people with their role and Boxes, emailing only those to be told', async () => {
+        const created = await createOrganizationWorkspaceFor(ctx(), { name: 'Globex', externalId: 'crm-42', members: [member('Hank@Globex.test', { role: 'admin', notify: false }), member('ann@globex.test', { boxScope: 'assigned' })] })
+        expect(created).toEqual({ workspaceId: expect.any(Number), replayed: false, invited: ['hank@globex.test', 'ann@globex.test'], creditFailed: false })
+        expect(workspace(created.workspaceId)).toMatchObject({ name: 'Globex', external_id: 'crm-42', organization_id: NORDLYS })
+        expect(world.rows('workspace_invitations')).toEqual([
+            expect.objectContaining({ workspace_id: created.workspaceId, email: 'hank@globex.test', role: 'admin', box_scope: 'all' }),
+            expect.objectContaining({ workspace_id: created.workspaceId, email: 'ann@globex.test', role: 'member', box_scope: 'assigned' }),
+        ])
+        await vi.waitFor(() => expect(mocks.sendWorkspaceInviteEmail).toHaveBeenCalledTimes(1))
+        expect(mocks.sendWorkspaceInviteEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ann@globex.test' }))
+    })
+
+    it('answers the workspace made before for an external id it already knows, without creating or inviting', async () => {
+        open({ workspaces: [workspaceRow(CLIENT, { external_id: 'crm-42' })] })
+        world.rows('organizations')[0].max_workspaces = 1
+        await expect(createOrganizationWorkspaceFor(ctx(), { name: 'Globex', externalId: 'crm-42', members: [member('hank@globex.test')] })).resolves.toEqual({ workspaceId: CLIENT, replayed: true, invited: [], creditFailed: false })
+        expect(world.writes('workspaces')).toEqual([])
+        expect(world.rows('workspace_invitations')).toEqual([])
+    })
+
+    it('never answers the workspace of another organization for the same external id', async () => {
+        open({ workspaces: [workspaceRow(CLIENT), workspaceRow(RIVAL_WORKSPACE, { organization_id: '00000000-0000-4000-8000-0000000e0002', external_id: 'crm-42' })] })
+        const created = await createOrganizationWorkspaceFor(ctx(), { name: 'Globex', externalId: 'crm-42', members: [] })
+        expect(created).toMatchObject({ replayed: false })
+        expect(created.workspaceId).not.toBe(RIVAL_WORKSPACE)
+    })
+
+    it('answers the other one when two creations with the same external id cross', async () => {
+        let crossed = false
+        open({}, (table, calls) => {
+            if (crossed || table !== 'workspaces' || writeMethodOf(calls) !== 'insert') return
+            crossed = true
+            world.rows('workspaces').push(workspaceRow(77, { external_id: 'crm-42' }))
+        })
+        await expect(createOrganizationWorkspaceFor(ctx(), { name: 'Globex', externalId: 'crm-42', members: [member('hank@globex.test')] })).resolves.toEqual({ workspaceId: 77, replayed: true, invited: [], creditFailed: false })
+        expect(world.rows('workspaces').filter(row => row.external_id === 'crm-42').map(row => row.id)).toEqual([77])
+        expect(world.rows('workspace_invitations')).toEqual([])
+    })
+
+    it('refuses past the limit, and before writing anything', async () => {
+        world.rows('organizations')[0].max_workspaces = 1
+        await expect(createOrganizationWorkspaceFor(ctx(), { name: 'Globex', externalId: 'crm-new', members: [] })).rejects.toMatchObject({ code: 'organizationWorkspaceLimit' })
+        await expect(createOrganizationWorkspaceFor(ctx(), { name: 'Globex', members: [member('not an email')] })).rejects.toMatchObject({ code: 'invalidEmailShort' })
+        expect(world.writes('workspaces')).toEqual([])
+    })
+
+    it('takes the workspace back when one of its people could not be invited', async () => {
+        let invitations = 0
+        open({}, (table, calls) => {
+            if (table === 'workspace_invitations' && writeMethodOf(calls) === 'insert' && ++invitations === 2) return { error: { message: 'down' } }
+        })
+        await expect(createOrganizationWorkspaceFor(ctx(), { name: 'Globex', externalId: 'crm-42', members: [member('hank@globex.test'), member('ann@globex.test')] })).rejects.toThrow('down')
+        expect(world.rows('workspaces').filter(row => row.organization_id === NORDLYS).map(row => row.id)).toEqual([CLIENT])
+    })
+})
+
+describe('changing the details of a workspace', () => {
+    it('changes only what is sent, and clears the external id with null', async () => {
+        workspace(CLIENT)!.external_id = 'crm-1'
+        await updateOrganizationWorkspaceDetails(ctx(), CLIENT, { locale: 'fr' })
+        expect(workspace(CLIENT)).toMatchObject({ name: 'Acme', locale: 'fr', external_id: 'crm-1' })
+        await updateOrganizationWorkspaceDetails(ctx(), CLIENT, { name: ' Acme Corp ', externalId: null })
+        expect(workspace(CLIENT)).toMatchObject({ name: 'Acme Corp', external_id: null })
+    })
+
+    it('refuses an external id another workspace of the organization has', async () => {
+        open({ workspaces: [workspaceRow(CLIENT), workspaceRow(21, { external_id: 'crm-1' })] }, (table, calls) =>
+            table === 'workspaces' && writeMethodOf(calls) === 'update' ? { error: { code: '23505', message: 'duplicate key value violates unique constraint' } } : undefined,
+        )
+        await expect(updateOrganizationWorkspaceDetails(ctx(), CLIENT, { externalId: 'crm-1' })).rejects.toMatchObject({ code: 'externalIdTaken' })
+    })
+
+    it('touches no workspace outside the organization', async () => {
+        await expect(updateOrganizationWorkspaceDetails(ctx(), RIVAL_WORKSPACE, { name: 'Mine' })).rejects.toBeDefined()
+        expect(workspace(RIVAL_WORKSPACE)!.name).toBe('Rival client')
     })
 })

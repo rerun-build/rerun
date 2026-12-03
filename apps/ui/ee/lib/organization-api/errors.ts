@@ -1,0 +1,51 @@
+import type { OrganizationApiError, OrganizationApiErrorCode } from '@rerun/contracts'
+import { z } from 'zod'
+
+import { AccessDeniedError } from '@/app/api/_auth/access'
+import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
+import { AppError, type ErrorCode } from '@/lib/i18n/action-error'
+
+// A refusal of the organization API, with the status of its REST answer.
+export class OrganizationApiFailure extends Error {
+    constructor(
+        readonly status: number,
+        readonly code: OrganizationApiErrorCode,
+        message: string,
+        readonly reason?: string,
+    ) {
+        super(message)
+        this.name = 'OrganizationApiFailure'
+    }
+}
+
+// The refusals that name what an integration has to do differently, before the generic ones.
+const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: OrganizationApiErrorCode }>> = {
+    organizationWorkspaceLimit: { status: 409, code: 'workspace_limit_reached' },
+    organizationSuspended: { status: 403, code: 'organization_suspended' },
+    organizationOwnerOnly: { status: 403, code: 'forbidden' },
+    externalIdTaken: { status: 409, code: 'conflict' },
+}
+
+export type ApiFailureAnswer = { status: number; body: OrganizationApiError }
+
+function answer(status: number, code: OrganizationApiErrorCode, message: string, extra: { reason?: string; issues?: unknown[] } = {}): ApiFailureAnswer {
+    return { status, body: { error: { code, message, ...extra } } }
+}
+
+// What a caller reads of any failure: a refusal says why in English with the hub's own code, anything
+// unexpected stays in the logs.
+export function apiFailureOf(err: unknown, where: string): ApiFailureAnswer {
+    if (err instanceof OrganizationApiFailure) return answer(err.status, err.code, err.message, err.reason ? { reason: err.reason } : {})
+    if (err instanceof z.ZodError) return answer(400, 'invalid_request', 'The request does not match what this operation reads.', { issues: err.issues })
+    if (err instanceof UnauthenticatedError) return answer(401, 'unauthorized', 'Missing or invalid API key.')
+    if (err instanceof AppError) {
+        const mapped = REASON_FAILURES[err.code]
+        if (mapped) return answer(mapped.status, mapped.code, err.message, { reason: err.code })
+        if (err instanceof AccessDeniedError) return answer(403, 'forbidden', err.message, { reason: err.code })
+        // Past authentication, what is outside the organization reads as missing.
+        if (err instanceof AuthorizationError) return answer(404, 'not_found', err.message, { reason: err.code })
+        return answer(422, 'refused', err.message, { reason: err.code })
+    }
+    console.error(`[organization-api] ${where} failed`, err)
+    return answer(500, 'internal', 'Something went wrong on our side. Try again in a moment.')
+}

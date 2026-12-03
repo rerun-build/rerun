@@ -1,11 +1,11 @@
 'use server'
 
 import { refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
-import { requireAdminContext, requireWorkspaceContext, toBoxScope, type BoxScope, type WorkspaceRole } from '@/app/api/_auth/ownership'
+import { requireAdminContext, requireWorkspaceContext, type BoxScope, type WorkspaceRole } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { INVITATION_COLUMNS, takeInvitation } from '@/app/api/_services/invitation.service'
 import { listMentionMembers } from '@/app/api/_services/mention.service'
-import { changeMemberRole, inviteMember, listMemberProfiles, listMembersAndInvites, removeMember, revokeInvitation, type InviteEntry, type MemberEntry } from '@/app/api/_services/members.service'
+import { changeMemberBoxScope, changeMemberRole, inviteMember, listMemberProfiles, listMembersAndInvites, removeMember, revokeInvitation, type InviteEntry, type MemberEntry } from '@/app/api/_services/members.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { workspaceAppUrl } from '@/lib/brand/workspace'
@@ -94,18 +94,7 @@ export async function setMemberBoxScopeAction(targetUserId: string, boxScope: Bo
         const { workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
         if (boxScope !== 'all' && boxScope !== 'assigned') return failure('unknownScope')
 
-        const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope'] as const, { user_id: targetUserId, workspace_id: workspace.id, organization_staff: false })
-        if (!target) return failure('userNotMember')
-        if (target.role === 'admin') return failure('adminsReachEveryBox')
-        if (toBoxScope(target.box_scope) === boxScope) return { ok: true }
-
-        const { error } = await supabase
-            .from('workspace_members')
-            .update<Database['public']['Tables']['workspace_members']['Update']>({ box_scope: boxScope })
-            .eq('user_id', targetUserId)
-            .eq('workspace_id', workspace.id)
-        if (error) return { ok: false, error: error.message }
-        return { ok: true }
+        return await changeMemberBoxScope(supabase, workspace.id, targetUserId, boxScope)
     } catch (err) {
         return failureOf(err, 'changeMemberBoxesFailed')
     }

@@ -158,6 +158,18 @@ export async function changeMemberRole(supabase: SupabaseClient<Database>, works
     return error === LAST_ADMIN ? failure('needsAdmin') : { ok: false, error }
 }
 
+// Whether a member uses every Box open to the workspace or only the ones named to them. An admin
+// reaches every Box whatever the scope, so theirs is not changed.
+export async function changeMemberBoxScope(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, boxScope: BoxScope): Promise<MemberChange> {
+    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
+    if (!target) return failure('userNotMember')
+    if (target.role === 'admin') return failure('adminsReachEveryBox')
+    if (toBoxScope(target.box_scope) === boxScope) return { ok: true }
+
+    const { error } = await supabase.from('workspace_members').update<Database['public']['Tables']['workspace_members']['Update']>({ box_scope: boxScope }).eq('user_id', targetUserId).eq('workspace_id', workspaceId)
+    return error ? { ok: false, error: error.message } : { ok: true }
+}
+
 // Who invites, into which workspace: the dialog's admin, or the Chief of Staff speaking for one.
 export type InviteScope = { supabase: SupabaseClient<Database>; workspace: { id: number; name: string | null; max_seats: number | null }; invitedBy: { userId: string; email: string | null } }
 
@@ -166,8 +178,9 @@ export type InviteResult = { ok: true; inviteUrl?: string } | { ok: false; code:
 
 // One invitation, or the pending one for that address with its new scope. `boxScope` and the role are
 // copied onto the membership when the invitation is accepted. Without a role named, a new invitation
-// is a member's and a pending one keeps its own.
-export async function inviteMember({ supabase, workspace, invitedBy }: InviteScope, rawEmail: string, rawBoxScope: BoxScope = 'all', role?: WorkspaceRole): Promise<InviteResult> {
+// is a member's and a pending one keeps its own. `notify: false` sends no email and answers the link
+// instead, for an organization that tells its client itself.
+export async function inviteMember({ supabase, workspace, invitedBy }: InviteScope, rawEmail: string, rawBoxScope: BoxScope = 'all', role?: WorkspaceRole, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
     const boxScope = toBoxScope(rawBoxScope)
     const email = rawEmail.trim().toLowerCase()
     if (!isEmailAddress(email)) return { ok: false, code: 'invalidEmailShort' }
@@ -212,6 +225,7 @@ export async function inviteMember({ supabase, workspace, invitedBy }: InviteSco
     // capture without holding the caller.
     const brand = await workspaceBrand(workspace.id)
     const inviteUrl = `${brandAppUrl(brand)}/invite/${token}`
+    if (!notify) return { ok: true, inviteUrl }
     after(async () => {
         const serviceRole = createServiceRoleClient()
         const boardUrl = await emailBoardBanner(serviceRole, workspace.id, 'working', BANNER_WARM_BACKGROUND_MS, brand)

@@ -62,6 +62,18 @@ export async function requireOrganizationContext(min: OrganizationRole = 'admin'
     return { organization, role, userId: identity.id, userEmail: realEmail(identity.email), supabase }
 }
 
+// The organization as one person of its team acts on it, out of any request: a background task
+// working for them. Null once they left the team.
+export async function organizationContextFor(organizationId: string, userId: string): Promise<OrganizationContext | null> {
+    const supabase = createServiceRoleClient()
+    const [{ data: membership }, { data: organization }] = await Promise.all([
+        selectMaybeSingle(supabase, 'organization_members', ['role'] as const, { organization_id: organizationId, user_id: userId }),
+        readOrganization(supabase, organizationId),
+    ])
+    if (!membership || !organization) return null
+    return { organization, role: toOrganizationRole(membership.role), userId, userEmail: null, supabase }
+}
+
 // For anything that changes something: a suspended organization reads its console and no more.
 export async function requireActiveOrganization(min: OrganizationRole = 'admin'): Promise<OrganizationContext> {
     const ctx = await requireOrganizationContext(min)
@@ -69,7 +81,7 @@ export async function requireActiveOrganization(min: OrganizationRole = 'admin')
     return ctx
 }
 
-const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup'] as const
 
 export type OrganizationWorkspaceRow = Pick<Database['public']['Tables']['workspaces']['Row'], (typeof WORKSPACE_COLUMNS)[number]>
 
