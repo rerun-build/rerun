@@ -21,6 +21,7 @@ import {
     largerMachineSize,
     parseMachineSize,
     planPriceCents,
+    type AddonKey,
     type AddonQuantities,
     type BillingInterval,
     type MachineSize,
@@ -552,6 +553,8 @@ export type SubscriptionState = {
     // Flat amount taken off the list price on every invoice of the current interval, for a workspace
     // grandfathered on a legacy base price or holding a permanent promo on the whole subscription.
     monthlyDiscountCents: number
+    // Flat amount a promo limited to one add-on takes off each invoice, as long as that add-on is kept.
+    addonDiscountCents: Record<AddonKey, number>
     // Columns that are currently higher than what the live subscription pays for: a
     // downgrade landing at the next renewal.
     pendingDowngrade: Partial<Pick<WorkspaceLimitColumns, 'rerun_budget_micros'> & { machine_size: MachineSize; storage_packs: number }>
@@ -586,11 +589,32 @@ function permanentCouponCents(coupon: Stripe.Coupon | null): number {
     return coupon.amount_off ?? 0
 }
 
-function permanentDiscountCents(subscription: Stripe.Subscription): number {
-    return (subscription.discounts ?? []).reduce((sum, discount) => {
+// A coupon limited to products is applied by Stripe to the items of those products only: none on the
+// subscription (a slot offered, then removed) and it takes $0 off, only the items of one add-on and it
+// lasts as long as that add-on is kept.
+function couponTarget(coupon: Stripe.Coupon, items: Stripe.SubscriptionItem[]): 'plan' | AddonKey | null {
+    const products = coupon.applies_to?.products
+    if (!products) return 'plan'
+    const covered = items.filter(item => {
+        const product = item.price?.product
+        return !!product && products.includes(typeof product === 'string' ? product : product.id)
+    })
+    if (covered.length === 0) return null
+    const addons = new Set(covered.map(item => addonForPriceId(item.price?.id)))
+    const [addon] = addons
+    return addons.size === 1 && addon ? addon : 'plan'
+}
+
+function permanentDiscounts(subscription: Stripe.Subscription): Pick<SubscriptionState, 'monthlyDiscountCents' | 'addonDiscountCents'> {
+    const discounts = { monthlyDiscountCents: 0, addonDiscountCents: { ...ZERO_QUANTITIES } }
+    for (const discount of subscription.discounts ?? []) {
         const coupon = typeof discount === 'string' ? null : discount.source?.coupon
-        return sum + permanentCouponCents(!coupon || typeof coupon === 'string' ? null : coupon)
-    }, 0)
+        if (!coupon || typeof coupon === 'string') continue
+        const target = couponTarget(coupon, subscription.items.data)
+        if (target === 'plan') discounts.monthlyDiscountCents += permanentCouponCents(coupon)
+        else if (target) discounts.addonDiscountCents[target] += permanentCouponCents(coupon)
+    }
+    return discounts
 }
 
 // Live subscription state for the billing dialog: current paid quantities plus any
@@ -607,7 +631,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
     if (!workspace?.stripe_subscription_id) return null
 
     const subscription = await stripe.subscriptions.retrieve(workspace.stripe_subscription_id, {
-        expand: ['discounts.source.coupon', 'customer.invoice_settings.default_payment_method', 'customer.tax_ids', 'default_payment_method'],
+        expand: ['discounts.source.coupon.applies_to', 'customer.invoice_settings.default_payment_method', 'customer.tax_ids', 'default_payment_method'],
     })
     const { hasBase, quantities } = quantitiesFromItems(subscription.items.data)
     if (!hasBase) return null
@@ -623,6 +647,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
     if (compareMachineSizes(parseMachineSize(workspace.machine_size), machineSize) > 0) pendingDowngrade.machine_size = machineSize
     if (workspace.storage_packs > quantities.storage_pack) pendingDowngrade.storage_packs = quantities.storage_pack
 
+    const { monthlyDiscountCents, addonDiscountCents } = permanentDiscounts(subscription)
     const [pendingSwitch, nextInvoice, openInvoice, machine] = await Promise.all([
         readPendingSwitch(subscription),
         subscription.cancel_at_period_end ? null : readNextInvoice(subscription),
@@ -640,7 +665,8 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
         heldMachine: { machineSize: largerMachineSize(parseMachineSize(workspace.machine_size), machineSize), storagePacks: Math.max(workspace.storage_packs, quantities.storage_pack) },
         giftedStorageGib: workspace.gifted_storage_gib,
         pendingSwitch,
-        monthlyDiscountCents: permanentDiscountCents(subscription) + legacyBaseDiscountCents(subscription.items.data),
+        monthlyDiscountCents: monthlyDiscountCents + legacyBaseDiscountCents(subscription.items.data),
+        addonDiscountCents,
         pendingDowngrade,
         periodEnd: workspace.current_period_end,
         card: savedCard(paymentMethod),

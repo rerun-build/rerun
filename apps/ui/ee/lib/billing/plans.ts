@@ -10,7 +10,7 @@
 // applySubscriptionToWorkspace); after that snapshot the columns are freely editable per workspace,
 // independent of the subscription.
 
-import { BASE_PLAN, TRIAL_CREDIT_USD, type BillingInterval } from '@rerun/contracts'
+import { ADDON_KEYS, BASE_PLAN, PLAN_PRICES_CENTS, TRIAL_CREDIT_USD, type AddonKey, type AddonQuantities, type BillingInterval } from '@rerun/contracts'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 
 export {
@@ -173,12 +173,14 @@ export function isModelAccess(value?: string | null): value is ModelAccess {
     return !!value && (MODEL_ACCESS_VALUES as readonly string[]).includes(value)
 }
 
-export type PlanDiscounts = { interval: BillingInterval; monthlyDiscountCents: number }
+export type PlanDiscounts = { interval: BillingInterval; monthlyDiscountCents: number; addonDiscountCents: Record<AddonKey, number> }
 
-// What still comes off each invoice once the plan is billed `interval`. A change of add-ons keeps
-// the legacy base price and the subscription's promo. A change of interval moves the base item onto
-// the list price, so nothing is promised past it.
-export function planDiscountCents(discounts: PlanDiscounts, interval: BillingInterval): number {
+// What still comes off each invoice once the plan is billed `interval` with `quantities`. A change of
+// add-ons keeps the legacy base price and the subscription's promo, and a promo on one add-on only
+// while that add-on is kept. A change of interval moves the base item onto the list price, so nothing
+// is promised past it.
+export function planDiscountCents(discounts: PlanDiscounts, interval: BillingInterval, quantities: AddonQuantities): number {
     if (interval !== discounts.interval) return 0
-    return discounts.monthlyDiscountCents
+    const prices = PLAN_PRICES_CENTS[interval]
+    return ADDON_KEYS.reduce((sum, key) => sum + Math.min(discounts.addonDiscountCents[key], quantities[key] * prices[key]), discounts.monthlyDiscountCents)
 }

@@ -32,14 +32,14 @@ export function planBadge(state: Pick<SubscriptionState, 'status' | 'cancelAtPer
 
 // What the plan bills each interval at `quantities` and the machine size it pays for, with the legacy
 // price and the promos it keeps.
-export function planBillCents(state: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents' | 'machineSize'>, quantities: AddonQuantities, interval: BillingInterval): number {
-    return Math.max(0, planPriceCents(quantities, interval, state.machineSize) - planDiscountCents(state, interval))
+export function planBillCents(state: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents' | 'addonDiscountCents' | 'machineSize'>, quantities: AddonQuantities, interval: BillingInterval): number {
+    return Math.max(0, planPriceCents(quantities, interval, state.machineSize) - planDiscountCents(state, interval, quantities))
 }
 
 // What a year billed yearly saves on twelve months of the base plan as this workspace is billed it: a
 // legacy monthly price moves to the list price with the switch.
-export function yearlySavingsCents(state: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents'>): number {
-    const base: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents' | 'machineSize'> = { ...state, machineSize: INCLUDED_MACHINE_SIZE }
+export function yearlySavingsCents(state: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents' | 'addonDiscountCents'>): number {
+    const base: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents' | 'addonDiscountCents' | 'machineSize'> = { ...state, machineSize: INCLUDED_MACHINE_SIZE }
     return Math.max(0, planBillCents(base, ZERO_QUANTITIES, 'monthly') * 12 - planBillCents(base, ZERO_QUANTITIES, 'yearly'))
 }
 

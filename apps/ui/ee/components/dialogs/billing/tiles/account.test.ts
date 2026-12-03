@@ -1,10 +1,11 @@
-import { MICROS_PER_CREDIT } from '@rerun/contracts'
+import { MICROS_PER_CREDIT, ZERO_QUANTITIES } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 import { daysLeft, LOW_CREDITS, planBadge, planBillCents, tilesAccountState, yearlySavingsCents } from './account'
 
 const ACTIVE = { status: 'active', cancelAtPeriodEnd: false, interval: 'monthly', pendingSwitch: null } as const
 const PLENTY = 1_000 * MICROS_PER_CREDIT
+const NO_ADDON_DISCOUNT = { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 }
 
 describe('tilesAccountState', () => {
     it('puts a declined payment before everything else', () => {
@@ -45,35 +46,42 @@ describe('planBillCents', () => {
     const quantities = { linkedin_slot: 1, whatsapp_slot: 0, storage_pack: 0 }
 
     it('bills the base plan plus its slots', () => {
-        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 0, machineSize: 'small' }, quantities, 'monthly')).toBe(2900 + 900)
+        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'small' }, quantities, 'monthly')).toBe(2900 + 900)
     })
 
     it('brings a workspace still on $49 back up to what it is billed', () => {
-        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: -2000, machineSize: 'small' }, quantities, 'monthly')).toBe(4900 + 900)
+        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: -2000, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'small' }, quantities, 'monthly')).toBe(4900 + 900)
     })
 
     it('adds the machine size the plan pays for', () => {
-        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 0, machineSize: 'medium' }, quantities, 'monthly')).toBe(2900 + 900 + 2000)
-        expect(planBillCents({ interval: 'yearly', monthlyDiscountCents: 0, machineSize: 'large' }, quantities, 'yearly')).toBe(27600 + 10800 + 67200)
+        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'medium' }, quantities, 'monthly')).toBe(2900 + 900 + 2000)
+        expect(planBillCents({ interval: 'yearly', monthlyDiscountCents: 0, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'large' }, quantities, 'yearly')).toBe(27600 + 10800 + 67200)
     })
 
     it('keeps a discount only on the interval it was given on', () => {
-        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 500, machineSize: 'small' }, quantities, 'monthly')).toBe(3300)
-        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 500, machineSize: 'small' }, quantities, 'yearly')).toBe(27600 + 10800)
+        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 500, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'small' }, quantities, 'monthly')).toBe(3300)
+        expect(planBillCents({ interval: 'monthly', monthlyDiscountCents: 500, addonDiscountCents: NO_ADDON_DISCOUNT, machineSize: 'small' }, quantities, 'yearly')).toBe(27600 + 10800)
+    })
+
+    it('drops a gifted slot discount with the slot (RER-705)', () => {
+        const gifted = { interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: { linkedin_slot: 900, whatsapp_slot: 900, storage_pack: 0 }, machineSize: 'small' } as const
+        expect(planBillCents(gifted, { linkedin_slot: 1, whatsapp_slot: 1, storage_pack: 0 }, 'monthly')).toBe(2900)
+        expect(planBillCents(gifted, { linkedin_slot: 0, whatsapp_slot: 1, storage_pack: 0 }, 'monthly')).toBe(2900)
+        expect(planBillCents(gifted, ZERO_QUANTITIES, 'monthly')).toBe(2900)
     })
 })
 
 describe('yearlySavingsCents', () => {
     it('is twelve months of the base plan less a year of it', () => {
-        expect(yearlySavingsCents({ interval: 'monthly', monthlyDiscountCents: 0 })).toBe(7200)
+        expect(yearlySavingsCents({ interval: 'monthly', monthlyDiscountCents: 0, addonDiscountCents: NO_ADDON_DISCOUNT })).toBe(7200)
     })
 
     it('counts what a workspace still on $49 really pays each month', () => {
-        expect(yearlySavingsCents({ interval: 'monthly', monthlyDiscountCents: -2000 })).toBe(31200)
+        expect(yearlySavingsCents({ interval: 'monthly', monthlyDiscountCents: -2000, addonDiscountCents: NO_ADDON_DISCOUNT })).toBe(31200)
     })
 
     it('promises nothing to a workspace a year would cost more', () => {
-        expect(yearlySavingsCents({ interval: 'monthly', monthlyDiscountCents: 1000 })).toBe(0)
+        expect(yearlySavingsCents({ interval: 'monthly', monthlyDiscountCents: 1000, addonDiscountCents: NO_ADDON_DISCOUNT })).toBe(0)
     })
 })
 

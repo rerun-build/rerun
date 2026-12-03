@@ -952,6 +952,7 @@ describe('getSubscriptionState', () => {
             giftedStorageGib: 0,
             pendingSwitch: null,
             monthlyDiscountCents: 300 + 500,
+            addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 },
             pendingDowngrade: { rerun_budget_micros: 5 * MICROS_PER_USD },
             periodEnd: '2030-01-01T00:00:00+00:00',
             card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
@@ -963,6 +964,42 @@ describe('getSubscriptionState', () => {
             retentionOffer: null,
             business: { name: null, country: null, taxId: null },
         })
+    })
+
+    it('counts a coupon limited to products only when the subscription holds one of them (RER-705)', async () => {
+        useDb({ row })
+        const subscription = sub({
+            discounts: [
+                { source: { coupon: { duration: 'forever', currency: 'usd', amount_off: 900, applies_to: { products: ['prod_linkedin_slot'] } } } },
+                { source: { coupon: { duration: 'forever', currency: 'usd', amount_off: 900, applies_to: { products: ['prod_whatsapp_slot'] } } } },
+                { source: { coupon: { duration: 'forever', currency: 'usd', amount_off: 500, applies_to: { products: ['prod_base'] } } } },
+                { source: { coupon: { duration: 'forever', currency: 'usd', amount_off: 300 } } },
+            ],
+        }) as unknown as { items: { data: { price: { product: string } }[] } }
+        subscription.items.data[0].price.product = 'prod_base'
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription as never)
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 2520, period_end: PERIOD_END } as never)
+
+        const state = await getSubscriptionState()
+        expect(state?.monthlyDiscountCents).toBe(500 + 300)
+        expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 0, whatsapp_slot: 0, storage_pack: 0 })
+        expect(stripe.subscriptions.retrieve).toHaveBeenCalledWith('sub_1', expect.objectContaining({ expand: expect.arrayContaining(['discounts.source.coupon.applies_to']) }))
+    })
+
+    it('keeps a coupon limited to a slot the subscription holds apart, for as long as the slot is kept (RER-705)', async () => {
+        useDb({ row })
+        const subscription = sub({
+            items: [{ price: 'price_base', quantity: 1 }, { price: 'price_linkedin_slot', quantity: 1 }],
+            discounts: [{ source: { coupon: { duration: 'forever', currency: 'usd', amount_off: 900, applies_to: { products: ['prod_linkedin_slot'] } } } }],
+        }) as unknown as { items: { data: { price: { product: string } }[] } }
+        subscription.items.data[0].price.product = 'prod_base'
+        subscription.items.data[1].price.product = 'prod_linkedin_slot'
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription as never)
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 2900, period_end: PERIOD_END } as never)
+
+        const state = await getSubscriptionState()
+        expect(state?.monthlyDiscountCents).toBe(0)
+        expect(state?.addonDiscountCents).toEqual({ linkedin_slot: 900, whatsapp_slot: 0, storage_pack: 0 })
     })
 
     it('reads the business name, the billing country and the tax ID off the customer', async () => {
