@@ -38,7 +38,7 @@ describe('GET /og/coworker/[look]', () => {
     })
 
     it('refuses a look nobody can wear without starting a browser', async () => {
-        expect((await get('pill-smile-ffffff-classic')).status).toBe(404)
+        expect((await get('pill-smile-0f52ff-marble')).status).toBe(404)
         expect(capturePage).not.toHaveBeenCalled()
     })
 

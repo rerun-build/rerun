@@ -1,5 +1,5 @@
 import { agentDetailSchema, agentModelsSchema, agentViewSchema, connectionsListSchema, mobileApi } from '@rerun/contracts'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -227,6 +227,9 @@ describe('a coworker in the mobile app', () => {
     })
 
     describe('its creation', () => {
+        // The route's first import is cold and slow: alone, the file would spend it inside the first test's 5 s.
+        beforeAll(() => import('@/app/api/v1/agents/route'), 30_000)
+
         it('creates it in a Box and sends it its first message', async () => {
             const { POST } = await import('@/app/api/v1/agents/route')
             const res = await callRoute(POST, mobileApi.createAgent, { body: { name: 'Relance Devis', description: 'Follow up on the quotes nobody answered', spaceId: SPACE } })
@@ -322,10 +325,10 @@ describe('a coworker in the mobile app', () => {
             expect(res.ok).toBe(false)
         })
 
-        it('refuses a body that changes nothing, a colour that means a state, or a material it does not know', async () => {
+        it('refuses a body that changes nothing, a colour that is not a hex, or a material it does not know', async () => {
             const { PATCH } = await import('@/app/api/v1/agents/[id]/route')
             await expectContract(mobileApi.renameAgent, await callRoute(PATCH, mobileApi.renameAgent, { params: { id: SCOUT }, body: {} }), 400)
-            await expectContract(mobileApi.renameAgent, await callRoute(PATCH, mobileApi.renameAgent, { params: { id: SCOUT }, body: { look: { eyes: 'heart', mouth: 'cat', color: '#f59e0b' as '#00b862' } } }), 400)
+            await expectContract(mobileApi.renameAgent, await callRoute(PATCH, mobileApi.renameAgent, { params: { id: SCOUT }, body: { look: { eyes: 'heart', mouth: 'cat', color: 'orange' as '#00b862' } } }), 400)
             await expectContract(mobileApi.renameAgent, await callRoute(PATCH, mobileApi.renameAgent, { params: { id: SCOUT }, body: { look: { eyes: 'heart', mouth: 'cat', color: '#00b862', material: 'velvet' as 'fluffy' } } }), 400)
             expect(state.db?.writes('agents')).toEqual([])
         })
