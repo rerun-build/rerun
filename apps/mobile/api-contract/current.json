@@ -2258,6 +2258,12 @@
                                                             "default": false,
                                                             "type": "boolean"
                                                         },
+                                                        "pinnedDisplay": {
+                                                            "default": null,
+                                                            "nullable": true,
+                                                            "pattern": "^:\\d+$",
+                                                            "type": "string"
+                                                        },
                                                         "proactive": {
                                                             "default": {},
                                                             "properties": {

@@ -23,12 +23,20 @@ vi.mock('../../db/repos/agents.js', () => ({
     listAgentIndex: async () => state.index,
     deleteAgentIndex: async (id: string) => void state.events.push(['deleteAgentIndex', id]),
 }))
-vi.mock('../../agents/loader.js', () => ({ agentExists: (id: string) => state.existing.has(id) }))
+vi.mock('../../agents/loader.js', async () => {
+    const { readFile } = await import('node:fs/promises')
+    const { agentConfigSchema } = await import('@rerun/contracts')
+    const { configPath } = await import('../../config/paths.js')
+    return {
+        agentExists: (id: string) => state.existing.has(id),
+        readAgentConfig: async (id: string) => agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8'))),
+    }
+})
 vi.mock('../../agents/registry.js', () => ({ unloadAgent: (id: string) => void state.events.push(['unloadAgent', id]) }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { existsSync } = await import('node:fs')
-const { mkdir, writeFile } = await import('node:fs/promises')
+const { mkdir, readFile, writeFile } = await import('node:fs/promises')
 const { agentDir } = await import('../../config/paths.js')
 const { agentCommand } = await import('./agent.js')
 
@@ -134,9 +142,51 @@ describe('rerun agent delete', () => {
     })
 })
 
+describe('rerun agent display', () => {
+    async function agentOnDisk(id: string, config: Record<string, unknown> = {}) {
+        state.existing.add(id)
+        await mkdir(agentDir(id), { recursive: true })
+        await writeFile(resolve(agentDir(id), 'config.json'), JSON.stringify({ name: id, ...config }))
+    }
+
+    async function pinnedDisplayOnDisk(id: string) {
+        return JSON.parse(await readFile(resolve(agentDir(id), 'config.json'), 'utf8')).pinnedDisplay
+    }
+
+    it('pins an agent to a display and keeps the rest of its config', async () => {
+        await agentOnDisk('scout', { description: 'Finds leads' })
+        await agentCommand(['display', 'scout', ':0'])
+        expect(await pinnedDisplayOnDisk('scout')).toBe(':0')
+        expect(JSON.parse(await readFile(resolve(agentDir('scout'), 'config.json'), 'utf8')).description).toBe('Finds leads')
+        expect(out).toBe('Pinned scout to :0. A screen it already has open keeps its display until it stops.\n')
+    })
+
+    it('unpins it with none', async () => {
+        await agentOnDisk('scout', { pinnedDisplay: ':7' })
+        await agentCommand(['display', 'scout', 'none'])
+        expect(await pinnedDisplayOnDisk('scout')).toBeNull()
+    })
+
+    it('prints the pinned display without a value', async () => {
+        await agentOnDisk('scout', { pinnedDisplay: ':7' })
+        await agentCommand(['display', 'scout'])
+        await agentOnDisk('writer')
+        await agentCommand(['display', 'writer'])
+        expect(out).toBe(':7\nnone\n')
+    })
+
+    it('refuses a value that is not a display, and an unknown agent', async () => {
+        await agentOnDisk('scout')
+        await expect(agentCommand(['display', 'scout', '0'])).rejects.toThrow('a display is written :N, like :0')
+        await expect(agentCommand(['display', 'scout', 'localhost:0'])).rejects.toThrow('a display is written :N, like :0')
+        await expect(agentCommand(['display', 'ghost', ':0'])).rejects.toThrow('Usage: rerun agent display <id>')
+        expect(await pinnedDisplayOnDisk('scout')).toBeUndefined()
+    })
+})
+
 describe('rerun agent', () => {
     it('prints the usage for an unknown or missing subcommand', async () => {
-        await expect(agentCommand([])).rejects.toThrow('Usage: rerun agent <create|list|delete>')
-        await expect(agentCommand(['rename'])).rejects.toThrow('Usage: rerun agent <create|list|delete>')
+        await expect(agentCommand([])).rejects.toThrow('Usage: rerun agent <create|list|delete|display>')
+        await expect(agentCommand(['rename'])).rejects.toThrow('Usage: rerun agent <create|list|delete|display>')
     })
 })

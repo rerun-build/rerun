@@ -1,9 +1,10 @@
-import { agentKindOfEngineId, agentKindPolicy } from '@rerun/contracts'
+import { agentKindOfEngineId, agentKindPolicy, PINNED_DISPLAY_PATTERN } from '@rerun/contracts'
 import { rm } from 'node:fs/promises'
 import { prepareDataDir } from '../../datadir/ladder.js'
 import { createAgent } from '../../agents/factory.js'
 import { listAgentIndex, deleteAgentIndex } from '../../db/repos/agents.js'
-import { agentExists } from '../../agents/loader.js'
+import { agentExists, readAgentConfig } from '../../agents/loader.js'
+import { writeAgentConfig } from '../../agents/config-write.js'
 import { agentDir } from '../../config/paths.js'
 import { unloadAgent } from '../../agents/registry.js'
 import { openSecretsForCommand } from '../secrets.js'
@@ -54,5 +55,22 @@ export async function agentCommand(args: string[]): Promise<void> {
         return
     }
 
-    throw new Error('Usage: rerun agent <create|list|delete>')
+    if (sub === 'display') {
+        const [id, value] = args.slice(1)
+        const usage = 'Usage: rerun agent display <id> [:N|none]'
+        if (!id || !agentExists(id)) throw new Error(usage)
+        const config = await readAgentConfig(id)
+        if (value === undefined) {
+            process.stdout.write(`${config.pinnedDisplay ?? 'none'}\n`)
+            return
+        }
+        if (value !== 'none' && !PINNED_DISPLAY_PATTERN.test(value)) throw new Error(`${usage}: a display is written :N, like :0`)
+        const pinnedDisplay = value === 'none' ? null : value
+        await writeAgentConfig(id, { ...config, pinnedDisplay })
+        const done = pinnedDisplay ? `Pinned ${id} to ${pinnedDisplay}` : `Unpinned ${id}`
+        process.stdout.write(`${done}. A screen it already has open keeps its display until it stops.\n`)
+        return
+    }
+
+    throw new Error('Usage: rerun agent <create|list|delete|display>')
 }

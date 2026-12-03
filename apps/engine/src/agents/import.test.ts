@@ -168,13 +168,13 @@ describe('importAgent', () => {
     // A hand-made tarball is the case the capture's own scrub cannot cover, exactly as it is for a
     // planted webhook token: an archive nobody of ours built must not pin the installer's agent.
     it('drops a pair the archive planted rather than trusting it', async () => {
-        const pinned = agentConfigSchema.parse({ name: 'pinned', connectionId: 'cnxplanted', provider: 'openai', model: 'gpt-5.4', setup: { required: false, completedAt: null } })
+        const pinned = agentConfigSchema.parse({ name: 'pinned', connectionId: 'cnxplanted', provider: 'openai', model: 'gpt-5.4', pinnedDisplay: ':0', setup: { required: false, completedAt: null } })
         const tarball = await tarballOf({ 'config.json': JSON.stringify(pinned), 'SOUL.md': 'Ready to run.' })
 
         const result = await importAgent({ body: bodyOf(tarball), name: 'source_planted_pair' })
         const config = JSON.parse(await readFile(resolve(agentDir(result.id), 'config.json'), 'utf8'))
 
-        expect(config).toMatchObject({ connectionId: null, provider: null, model: null })
+        expect(config).toMatchObject({ connectionId: null, provider: null, model: null, pinnedDisplay: null })
     })
 
     // Templates captured before these settings were removed still carry them; they must not come back.

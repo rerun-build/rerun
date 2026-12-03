@@ -154,8 +154,9 @@ async function readConfig(staging: string, id: string, name: string, displayName
     // what `followBoxDefault` writes when someone asks for the box default by hand, and it leaves a
     // copy exactly where an agent created from scratch starts.
     // Spending credit without asking is the source owner's choice for their own workspace: the
-    // copy asks its new owner first, whatever an archive made before the scrub says.
-    return rebindAgentId({ ...parsed, kind: 'user', name, displayName: displayName || parsed.displayName, setup, connectionId: null, provider: null, model: null, effort: null, paidDataAlwaysAllow: false }, id)
+    // copy asks its new owner first, whatever an archive made before the scrub says. A pinned
+    // display names a screen of the author's machine.
+    return rebindAgentId({ ...parsed, kind: 'user', name, displayName: displayName || parsed.displayName, setup, connectionId: null, provider: null, model: null, effort: null, paidDataAlwaysAllow: false, pinnedDisplay: null }, id)
 }
 
 async function readManifestMcpAuth(id: string): Promise<AgentArchiveMcpAuth[] | null> {

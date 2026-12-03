@@ -201,7 +201,18 @@ app runs as the engine's user.
 The display is an Xvfb at 1920x1080 on the first free number (`-displayfd`), shared by the agent's
 Chromium and its desktop, and stopped a minute after nothing holds it. Display `:N` is served by
 x11vnc on `127.0.0.1:5900+N`. An engine started with `DISPLAY` set starts no Xvfb: every agent then
-shares that display. `shell_exec` does not get the agent's display, so a program with a window
+shares that display.
+
+An agent whose `config.pinnedDisplay` is set (`":0"`, `":N"`) always uses that display, whatever
+`DISPLAY` says, while the other agents keep theirs. When an X server already serves it (a socket in
+`/tmp/.X11-unix`, like the machine's own screen on `:0`), the agent draws there and the engine never
+stops it; otherwise the engine starts an Xvfb on that very number, shared by every agent pinned to
+it and stopped like any other. A number Xvfb already gave another agent's own display is never
+shared: the pinned agent gets no display until it is free. The desktop of a display the engine did
+not start (the engine's `DISPLAY`, a pinned session) only runs x11vnc on it: no wallpaper, window
+manager nor dock. Set it with `PATCH /agents/:id` or `rerun agent display <id> <:N>`;
+a display already held keeps going until it is released. A duplicate, an export and an import all
+drop it. `shell_exec` does not get the agent's display, so a program with a window
 started from it shows on no screen; the terminal of the desktop does.
 
 Every agent's processes run as that one user in one process namespace, so a command that stops
@@ -703,7 +714,7 @@ The `resolved*` fields are what the engine would actually run this agent on once
 
 ### `PATCH /agents/:id`
 
-Partially update `config.json` and hot-reload the agent. Body = any subset of `config` fields, plus `soul` and `install`. The nested `tools`, `selfImprovement` and `setup` objects are deep-merged, so you can toggle a single flag without resetting the others. `mcpServers` is refused here (`400`): use `PATCH /agents/:id/mcp-servers`. A `timezone` Intl cannot read is refused (`400`).
+Partially update `config.json` and hot-reload the agent. Body = any subset of `config` fields, plus `soul` and `install`. The nested `tools`, `selfImprovement` and `setup` objects are deep-merged, so you can toggle a single flag without resetting the others. `mcpServers` is refused here (`400`): use `PATCH /agents/:id/mcp-servers`. A `timezone` Intl cannot read is refused (`400`). A `pinnedDisplay` that is not `:N` (or null) is refused (`400`).
 
 ```json
 { "model": "claude-opus-4-8", "tools": { "shell": false } }

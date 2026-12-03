@@ -63,8 +63,28 @@ Under the hood, the engine starts an Xvfb display for each coworker the first ti
 Only the screens are separate. Every coworker runs as the engine's user (`rerun` in the Docker image), in the same container: its programs, its ports and its installed packages are visible to the other coworkers. A skill that stops programs by name stops them for every coworker. See [What is its own, what is shared](/agents/configure#what-is-its-own-what-is-shared).
 
 <Warning>
-  An engine started with `DISPLAY` set, from a desktop session for instance, starts no Xvfb: every coworker draws on that one screen. Unset `DISPLAY` before starting the engine to give each coworker its own.
+  An engine started with `DISPLAY` set, from a desktop session for instance, starts no Xvfb: every coworker draws on that one screen. Unset `DISPLAY` before starting the engine to give each coworker its own, and pin the one coworker you want on your screen instead.
 </Warning>
+
+### Pin a coworker to a screen
+
+On a server with a screen of its own, you can keep one coworker on it and leave the others on their own Xvfb. Pin it from the engine's machine:
+
+```bash
+rerun agent list                  # find the coworker's id
+rerun agent display <id> :0       # draw on the machine's own screen
+rerun agent display <id> :5       # or always on display :5
+rerun agent display <id> none     # back to a screen of its own
+```
+
+The same setting is the `pinnedDisplay` field of `PATCH /agents/:id` on the engine's API. It lasts until you change it, restarts included, and it holds whatever `DISPLAY` the engine was started with.
+
+- When an X server already serves that display, like your desktop session on `:0`, the coworker draws there and the engine never stops it. The engine's user needs access to it: start the engine from that session, or allow its user (`xhost +SI:localuser:rerun`).
+- When nothing serves it, the engine starts an Xvfb on that number, so the coworker keeps the same display from one start to the next. Coworkers pinned to the same number share it. Pick a number well above the other coworkers' screens, which take the first free ones (`:1`, `:2`…), like `:50`: a number already given to another coworker's screen is never shared, and the pinned coworker's browser runs without a screen until it is free.
+- Its desktop is served on port `5900` plus the display number, `5900` for `:0`. If a VNC server of the machine already listens there, the coworker's **Desktop** does not open; its browser still runs on the screen.
+- On a screen the engine did not start, like your session on `:0`, the **Desktop** shows the screen as it is: your wallpaper, your window manager and your panels, without the coworker's dock.
+- A screen already open keeps its display until it stops, a minute after nothing uses it.
+- A duplicate of the coworker, or a template made from it, is not pinned.
 
 ## Its tools
 

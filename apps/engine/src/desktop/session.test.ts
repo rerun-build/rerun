@@ -7,6 +7,7 @@ const state = vi.hoisted(() => ({
     spawns: [] as Array<{ command: string; args: string[]; env: Record<string, string> }>,
     children: [] as unknown[],
     displays: {} as Record<string, string | null>,
+    foreignDisplays: new Set<string>(),
     displayHolds: 0,
     binaries: true,
     panels: false,
@@ -62,8 +63,10 @@ vi.mock('node:net', () => ({
 vi.mock('../tools/virtual-display.js', () => ({
     holdDisplay: async (agentId: string) => {
         state.displayHolds++
+        const display = agentId in state.displays ? state.displays[agentId] : ':42'
         return {
-            display: agentId in state.displays ? state.displays[agentId] : ':42',
+            display,
+            startedByEngine: display !== null && !state.foreignDisplays.has(display),
             release: () => {
                 state.displayHolds--
             },
@@ -99,6 +102,7 @@ beforeEach(() => {
     state.spawns.length = 0
     state.children.length = 0
     state.displays = { a1: ':42', a2: ':43' }
+    state.foreignDisplays = new Set()
     state.displayHolds = 0
     state.binaries = true
     state.panels = false
@@ -353,6 +357,21 @@ describe('desktop session', () => {
         expect(killed()).toEqual([false, false, false, false, false])
         await session.stopDesktop('a1')
         expect(killed()).toEqual([false, true, true, true, true])
+    })
+
+    // A desktop session on :0 runs its own window manager: a second one exits at once and the screen went with it.
+    it('only serves a screen it did not start, leaving its wallpaper, window manager and panels alone', async () => {
+        state.panels = true
+        state.displays = { a1: ':0' }
+        state.foreignDisplays = new Set([':0'])
+        const session = await freshModule()
+        expect(await session.ensureDesktop('a1')).toEqual({ display: ':0', vncPort: 5900 })
+        expect(state.spawns.map(s => s.command)).toEqual(['x11vnc'])
+        expect(session.runningDesktops()).toEqual([{ agentId: 'a1', viewers: 0, dock: false }])
+
+        for (const listener of state.brandListeners) listener({ ...state.brand, name: 'Northwind', whiteLabel: true })
+        await vi.advanceTimersByTimeAsync(0)
+        expect(state.spawns.map(s => s.command)).toEqual(['x11vnc'])
     })
 
     it('counts the viewers of one screen', async () => {

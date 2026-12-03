@@ -154,6 +154,8 @@ export const proactiveSchema = z.object({
 })
 export type Proactive = z.infer<typeof proactiveSchema>
 
+export const PINNED_DISPLAY_PATTERN = /^:\d+$/
+
 export const agentConfigSchema = z.object({
     name: z.string(),
     // `foreman` is the one built-in agent each engine writes for itself at boot. Never settable
@@ -198,6 +200,10 @@ export const agentConfigSchema = z.object({
     // again, which is what lets a delegate spend credit with nobody watching.
     paidDataAlwaysAllow: z.boolean().default(false),
     proactive: proactiveSchema.prefault({}),
+    // A self-hosted setting: the X display this agent always draws on (":0", the machine's own
+    // screen, or a fixed ":N" the engine starts an Xvfb on). Null takes the engine's DISPLAY, or an
+    // Xvfb on the first free number. It names this machine, so a copy never carries it.
+    pinnedDisplay: z.string().regex(PINNED_DISPLAY_PATTERN).nullable().default(null),
 })
 export type AgentConfig = z.infer<typeof agentConfigSchema>
 

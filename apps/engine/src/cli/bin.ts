@@ -21,6 +21,7 @@ Usage:
   rerun agent create --name <n>   Create an agent
   rerun agent list                List agents
   rerun agent delete <id>         Delete an agent
+  rerun agent display <id> <:N>   Pin an agent to an X display (none unpins it)
   rerun skill list <agentId>      List an agent's skills
   rerun schedule list <agentId>   List an agent's scheduled tasks
   rerun mcp login <id> <server>   Sign in to an OAuth MCP server

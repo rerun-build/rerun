@@ -82,8 +82,9 @@ async function readStagedConfig(staging: string, id: string, sourceId: string, i
     // and a copy that reopened the install gate would ask them to do it a second time on their own
     // agent. The pinned connection and model are kept for the same reason the import clears them —
     // they name this box, and this is the box. Only the conversation an install runs in stays
-    // behind: it is the source's, and the copy has not started anything yet.
-    return rebindAgentId({ ...parsed, name: input.name, displayName: input.displayName || parsed.displayName, setup: { ...parsed.setup, sessionId: null } }, sourceId, id)
+    // behind: it is the source's, and the copy has not started anything yet. So does a pinned
+    // display: the owner pinned that one coworker to the screen, not every copy of it.
+    return rebindAgentId({ ...parsed, name: input.name, displayName: input.displayName || parsed.displayName, setup: { ...parsed.setup, sessionId: null }, pinnedDisplay: null }, sourceId, id)
 }
 
 // Opened like the source's own `.env`, since it is a copy of it. A copy whose keys cannot be opened yet

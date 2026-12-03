@@ -33,7 +33,7 @@ const KILL_GRACE_MS = 2_000
 const PORT_FREE_TIMEOUT_MS = KILL_GRACE_MS + 500
 
 export type Desktop = { display: string; vncPort: number }
-type RunningDesktop = Desktop & { children: ChildProcess[]; releaseDisplay: () => void; dockPanel: ChildProcess | null }
+type RunningDesktop = Desktop & { children: ChildProcess[]; releaseDisplay: () => void; dockPanel: ChildProcess | null; dressed: boolean }
 type Screen = { desktop: Promise<RunningDesktop> | null; viewers: number; drivers: number; lastDriverInput: number; holds: number; idleTimer: NodeJS.Timeout | null; dock: boolean }
 export type DesktopOptions = { timeZone?: string }
 
@@ -158,7 +158,7 @@ async function wearBrand(brand: EngineBrand): Promise<void> {
     let dockConfigWritten = false
     for (const screen of screens.values()) {
         const running = await screen.desktop?.catch(() => null)
-        if (!running) continue
+        if (!running?.dressed) continue
         paintWallpaper(running.display, look)
         if (!running.dockPanel || hasExited(running.dockPanel)) continue
         if (!dockConfigWritten) writeDockConfig(look)
@@ -192,7 +192,7 @@ async function startPanels(agentId: string, display: string, look: DesktopLook, 
 
 async function start(agentId: string, { timeZone }: DesktopOptions): Promise<RunningDesktop> {
     followBrand()
-    const [{ display, release: releaseDisplay }, look] = await Promise.all([holdDisplay(agentId), lookOfTheBrand()])
+    const [{ display, startedByEngine, release: releaseDisplay }, look] = await Promise.all([holdDisplay(agentId), lookOfTheBrand()])
     if (!display) {
         releaseDisplay()
         throw new HttpError(503, 'This box has no display.')
@@ -206,9 +206,12 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
     }
     const options = { stdio: 'ignore' as const, env: desktopEnv(display) }
     const themed = { ...options, env: { ...options.env, XDG_DATA_DIRS: `${DESKTOP_ASSETS_DIR}:${process.env.XDG_DATA_DIRS || DEFAULT_DATA_DIRS}` } }
-    paintWallpaper(display, look)
+    // A screen someone else runs (a desktop session on :0) keeps its own wallpaper, window manager
+    // and panels: a second window manager would exit at once and take the desktop down with it.
+    const dressed = startedByEngine
+    if (dressed) paintWallpaper(display, look)
     const children = [
-        spawn('openbox', ['--config-file', writeConfig('openbox.xml', openboxConfig())], themed),
+        ...(dressed ? [spawn('openbox', ['--config-file', writeConfig('openbox.xml', openboxConfig())], themed)] : []),
         // -noprimary: only a copy reaches the viewer's clipboard, not every selection made on the screen.
         spawn('x11vnc', ['-display', display, '-localhost', '-rfbport', String(vncPort), '-forever', '-shared', '-nopw', '-quiet', '-noprimary'], options),
     ]
@@ -220,7 +223,7 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
         })
         liveChildren.add(child)
     }
-    const panels = PANEL_BINARIES.every(onPath) ? await startPanels(agentId, display, look, timeZone) : []
+    const panels = dressed && PANEL_BINARIES.every(onPath) ? await startPanels(agentId, display, look, timeZone) : []
     for (const panel of panels) {
         panel.once('error', err => logger.warn({ err: String(err), agentId }, 'desktop panel failed'))
         // A screen that lost its dock stays up: the app goes back to drawing the launcher.
@@ -242,7 +245,7 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
         throw err
     }
     logger.info({ agentId, display, vncPort }, 'desktop started')
-    return { display, vncPort, children, releaseDisplay, dockPanel: panels[0] ?? null }
+    return { display, vncPort, children, releaseDisplay, dockPanel: panels[0] ?? null, dressed }
 }
 
 function armIdleStop(agentId: string): void {

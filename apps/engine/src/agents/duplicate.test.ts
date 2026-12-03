@@ -38,6 +38,7 @@ const config = agentConfigSchema.parse({
     provider: 'anthropic',
     model: SOURCE_MODEL,
     setup: { required: true, completedAt: '2026-01-01T00:00:00.000Z', sessionId: 'source-install' },
+    pinnedDisplay: ':0',
     mcpServers: [srv('fal', { FAL_KEY: '${RERUN_SVC_FAL_FAL_KEY}' }, { 'x-rerun-agent': SOURCE_ID })],
 })
 
@@ -112,6 +113,8 @@ describe('duplicateAgent', () => {
 
         expect(copied).toMatchObject({ connectionId: SOURCE_CONNECTION_ID, provider: 'anthropic', model: SOURCE_MODEL })
         expect(copied.setup).toMatchObject({ required: true, completedAt: '2026-01-01T00:00:00.000Z', sessionId: null })
+        // Pinned to the machine's screen is a choice for that one coworker, not for its copies.
+        expect(copied.pinnedDisplay).toBeNull()
 
         const schedule = await readFile(resolve(agentDir(result.id), 'schedules/daily.md'), 'utf8')
         expect(schedule).toContain(`connection: ${SOURCE_CONNECTION_ID}`)

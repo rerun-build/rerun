@@ -167,6 +167,11 @@ describe('scrubConfig', () => {
         expect(scrubbed.connectionId).toBeNull()
         expect(scrubbed.provider).toBe('anthropic')
     })
+
+    it('drops the display the agent was pinned to on this machine', () => {
+        const { config: scrubbed } = scrubConfig(agentConfigSchema.parse({ ...config, pinnedDisplay: ':0' }), AGENT_ID)
+        expect(scrubbed.pinnedDisplay).toBeNull()
+    })
 })
 
 describe('planArchive', () => {

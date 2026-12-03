@@ -163,6 +163,7 @@ rerun restore-finalize          Migrate a restored data-dir and skip the schedul
 rerun agent create --name X     Create an agent (--provider, --model, --key KEY=VALUE)
 rerun agent list                List agents
 rerun agent delete <id>         Delete an agent
+rerun agent display <id> <:N>   Pin an agent to an X display (none unpins it, no value prints it)
 rerun skill list <agentId>      List an agent's skills
 rerun schedule list <agentId>   List an agent's scheduled tasks
 rerun mcp login <id> <server>   Sign in to an OAuth MCP server of an agent
