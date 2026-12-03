@@ -72,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // The workspace last picked in this session: a read of the account sent before the pick (a refresh
     // as the app comes back to the foreground on a tapped push) must not take the person back.
     const picked = useRef<number | null>(null)
+    const signingOut = useRef(false)
     const accepts = useCallback((next: Me) => picked.current === null || next.workspace.id === picked.current, [])
     const applyMe = useCallback(
         (next: Me) => {
@@ -88,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setSessionRead(true)
         })
         const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
+            if (next && signingOut.current) return
             setRawSession(next)
             if (!next) {
                 setLevel(null)
@@ -184,10 +186,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // The screen leaves first: the hub call, supabase-js's lock or the auth event must never hold the
     // person on a home they asked to leave. A local sign-out still tells Supabase to revoke this
-    // session's refresh token, and leaves the person's other devices signed in; the device is
-    // unregistered behind, while the access token is still good.
+    // session's refresh token, and leaves the person's other devices signed in. The device is
+    // unregistered before that, while the hub still accepts the session, with a token read again: the
+    // one on screen may have expired in the background. Reading it may refresh it, and the refreshed
+    // session must not bring the person back to the home.
     const signOut = useCallback(async () => {
-        const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+        signingOut.current = true
         setRawSession(null)
         setLevel(null)
         setMe(null)
@@ -195,12 +199,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearLocalCache()
         clearWidgets().catch(error => console.warn('[widgets] not cleared', error))
         clearPushPortraits().catch(error => console.warn('[push] portraits not cleared', error))
-        if (caller) unregisterDevice(caller).catch(() => {})
-        await SecureStore.deleteItemAsync(WORKSPACE_KEY).catch(() => {})
-        await supabase.auth.signOut({ scope: 'local' }).catch(error => console.warn('[auth] signing out failed', error))
+        try {
+            const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }))
+            if (data.session) await unregisterDevice({ accessToken: data.session.access_token }).catch(error => console.warn('[push] unregistering the device failed', error))
+            await SecureStore.deleteItemAsync(WORKSPACE_KEY).catch(() => {})
+            await supabase.auth.signOut({ scope: 'local' }).catch(error => console.warn('[auth] signing out failed', error))
+        } finally {
+            signingOut.current = false
+        }
         forgetGoogleAccount()
         forgetPerson().catch(() => {})
-    }, [session, me])
+    }, [])
 
     return <AuthContext.Provider value={{ ready, session, secondStep, me, switchWorkspace, refreshMe, signOut }}>{children}</AuthContext.Provider>
 }

@@ -18,16 +18,27 @@ function deferred<T>(): Deferred<T> {
 const meOf = (workspaceId: number, role = 'admin') => ({ workspace: { id: workspaceId, role, subscribed: true } }) as unknown as Me
 
 const mockSession = { user: { id: 'user-1', email: 'person@example.com' }, access_token: 'jwt' }
+// What supabase-js hands back when asked: a refreshed session once the one on screen has expired.
+let mockStoredSession: typeof mockSession = mockSession
+// supabase-js tells its listeners about a refresh before `getSession` answers with it.
+let mockRefreshOnRead = false
+const mockSignOutSteps: string[] = []
 let mockAuthListener: (event: string, session: unknown) => void = () => {}
 jest.mock('@/auth/supabase', () => ({
     supabase: {
         auth: {
-            getSession: async () => ({ data: { session: mockSession } }),
+            getSession: async () => {
+                if (mockRefreshOnRead) mockAuthListener('TOKEN_REFRESHED', mockStoredSession)
+                return { data: { session: mockStoredSession } }
+            },
             onAuthStateChange: (listener: (event: string, session: unknown) => void) => {
                 mockAuthListener = listener
                 return { data: { subscription: { unsubscribe: () => {} } } }
             },
-            signOut: async () => ({}),
+            signOut: async () => {
+                mockSignOutSteps.push('session closed')
+                return {}
+            },
         },
     },
 }))
@@ -70,7 +81,7 @@ jest.mock('expo-secure-store', () => ({
 }))
 jest.mock('@/auth/google', () => ({ forgetGoogleAccount: () => {} }))
 jest.mock('@/lib/analytics', () => ({ identifyPerson: () => {}, registerWorkspace: () => {}, forgetPerson: async () => {} }))
-jest.mock('@/notifications/push', () => ({ registerDevice: async () => {}, unregisterDevice: async () => {} }))
+jest.mock('@/notifications/push', () => ({ registerDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device registered with ${accessToken}`), unregisterDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device unregistered with ${accessToken}`) }))
 const mockClearWidgets = jest.fn(async () => {})
 jest.mock('@/widgets/refresh', () => ({ clearWidgets: () => mockClearWidgets() }))
 
@@ -281,6 +292,11 @@ describe('the active workspace', () => {
 })
 
 describe('signing out', () => {
+    afterEach(() => {
+        mockStoredSession = mockSession
+        mockRefreshOnRead = false
+    })
+
     it('empties the widgets and the lock screen of the crew it showed', async () => {
         mockClearWidgets.mockClear()
         mockBootstrap.mockResolvedValue(meOf(B))
@@ -290,5 +306,34 @@ describe('signing out', () => {
 
         expect(auth.me).toBeNull()
         expect(mockClearWidgets).toHaveBeenCalledTimes(1)
+    })
+
+    // RER-675: the phone kept ringing for nobody, and its next account got no push for a month.
+    it('unregisters the phone with a fresh token before the session closes, even before the account has loaded', async () => {
+        mockSignOutSteps.length = 0
+        mockBootstrap.mockReturnValue(deferred<Me>().promise)
+        await renderSignedIn()
+        expect(auth.me).toBeNull()
+        mockStoredSession = { ...mockSession, access_token: 'jwt-refreshed' }
+
+        await act(() => auth.signOut())
+
+        expect(mockSignOutSteps).toEqual(['device unregistered with jwt-refreshed', 'session closed'])
+    })
+
+    it('keeps the person signed out when reading the token refreshes it on the way', async () => {
+        mockBootstrap.mockResolvedValue(meOf(B))
+        await renderSignedIn()
+        expect(auth.me?.workspace.id).toBe(B)
+        mockSignOutSteps.length = 0
+        mockStoredSession = { ...mockSession, access_token: 'jwt-refreshed' }
+        mockRefreshOnRead = true
+
+        await act(() => auth.signOut())
+        await act(async () => {})
+
+        expect(auth.session).toBeNull()
+        expect(auth.me).toBeNull()
+        expect(mockSignOutSteps).toEqual(['device unregistered with jwt-refreshed', 'session closed'])
     })
 })

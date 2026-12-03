@@ -92,6 +92,7 @@ beforeEach(() => {
     mockAuth.workspaceId = 18259
 })
 afterEach(() => {
+    jest.useRealTimers()
     view?.unmount()
     view = null
 })
@@ -176,8 +177,31 @@ describe('push registration', () => {
 
     it('drops the token on sign-out', async () => {
         await registerDevice(caller)
-        await unregisterDevice(caller)
-        expect(mockApi).toHaveBeenLastCalledWith('/api/v1/me/devices', { ...caller, method: 'DELETE', body: { token: 'ExponentPushToken[abc]', platform: Platform.OS } })
+        await unregisterDevice({ accessToken: 'jwt' })
+        expect(mockApi).toHaveBeenLastCalledWith('/api/v1/me/devices', expect.objectContaining({ accessToken: 'jwt', method: 'DELETE', body: { token: 'ExponentPushToken[abc]', platform: Platform.OS } }))
+    })
+
+    // RER-675: a launch whose registration failed or never ran left the token to the account signing
+    // out, and the phone's next account never got a push.
+    it('drops the token on sign-out even when this launch never registered it', async () => {
+        await unregisterDevice({ accessToken: 'jwt' })
+        expect(mockApi).toHaveBeenCalledTimes(1)
+        expect(mockApi).toHaveBeenCalledWith('/api/v1/me/devices', expect.objectContaining({ accessToken: 'jwt', method: 'DELETE', body: { token: 'ExponentPushToken[abc]', platform: Platform.OS } }))
+    })
+
+    it('asks nothing of the hub on sign-out from a phone that never allowed pushes', async () => {
+        mockPermissions.status = 'denied'
+        await unregisterDevice({ accessToken: 'jwt' })
+        expect(mockApi).not.toHaveBeenCalled()
+    })
+
+    it('gives up on a token Expo never hands back, so the sign-out still ends', async () => {
+        jest.useFakeTimers()
+        mockPushToken.mockReturnValueOnce(new Promise(() => {}))
+        const unregistering = unregisterDevice({ accessToken: 'jwt' })
+        await jest.advanceTimersByTimeAsync(5_000)
+        await expect(unregistering).resolves.toBeUndefined()
+        expect(mockApi).not.toHaveBeenCalled()
     })
 })
 
