@@ -196,6 +196,27 @@ describe('PATCH a schedule', () => {
     })
 })
 
+describe('a schedule every N weeks', () => {
+    it('creates one, then goes back to every week', async () => {
+        const created = await create({ name: 'Fortnight', body: 'Report.', cron: '0 9 * * 1', timezone: 'Europe/Paris', everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(created).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(await patch('fortnight', { everyWeeks: 1 })).toMatchObject({ everyWeeks: null, weeksFrom: null })
+    })
+
+    it('refuses a cadence it cannot keep', async () => {
+        for (const body of [
+            { name: 'Bad zero', body: 'x', cron: '0 9 * * 1', everyWeeks: 0 },
+            { name: 'Bad many', body: 'x', cron: '0 9 * * 1', everyWeeks: 53 },
+            { name: 'Bad date', body: 'x', cron: '0 9 * * 1', everyWeeks: 2, weeksFrom: '2026-02-30' },
+            { name: 'Bad once', body: 'x', runAt: '2026-12-20T09:00:00.000Z', everyWeeks: 2 },
+        ]) {
+            expect((await send('POST', '', body)).status).toBe(400)
+        }
+        await create({ name: 'Once more', body: 'x', runAt: '2026-12-20T09:00:00.000Z' })
+        expect((await send('PATCH', '/once-more', { everyWeeks: 2 })).status).toBe(400)
+    })
+})
+
 describe('a script on a linked computer', () => {
     const script = (runsOn: string) => ({ runsOn, folder: '', timeoutSec: 300, notify: 'failures' })
 

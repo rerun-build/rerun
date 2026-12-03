@@ -15,7 +15,7 @@ const { scheduleCommand } = await import('./schedule.js')
 let out = ''
 
 function schedule(fields: Record<string, unknown>) {
-    return { slug: 's', name: 's', enabled: true, cron: null, runAt: null, timezone: null, lastRunAt: null, createdAt: '', ...fields }
+    return { slug: 's', name: 's', enabled: true, cron: null, runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, createdAt: '', ...fields }
 }
 
 beforeEach(() => {

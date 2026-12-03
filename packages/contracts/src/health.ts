@@ -76,6 +76,10 @@ export const ENGINE_CAPABILITY_SCHEDULE_RENAME = 'schedules.rename'
 // An engine without it drops `kind` and would keep the command as an instruction for the model.
 export const ENGINE_CAPABILITY_SCRIPT_ROUTINES = 'schedules.script'
 
+// A schedule's cron can run one week out of N (`everyWeeks`, `weeksFrom`). An engine without it drops
+// both and would run the routine every week.
+export const ENGINE_CAPABILITY_SCHEDULE_WEEKS = 'schedules.weeks'
+
 // `POST /update` takes a prebuilt artifact (`{ artifact: { url, sha256, commit } }`) instead of pulling and building.
 export const ENGINE_CAPABILITY_ARTIFACT_UPDATE = 'update.artifact'
 

@@ -35,6 +35,9 @@ export const scheduleSchema = z.object({
     cron: z.string().nullable(),
     runAt: z.string().nullable(),
     timezone: z.string().nullable(),
+    // An engine older than routines every N weeks sends neither: the cron runs every week.
+    everyWeeks: z.number().int().nullish(),
+    weeksFrom: z.string().nullish(),
     lastRunAt: z.string().nullable(),
     connectionId: z.string().nullable(),
     provider: providerSchema.nullable(),

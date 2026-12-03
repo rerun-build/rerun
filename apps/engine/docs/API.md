@@ -63,7 +63,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "schedules.weeks", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -106,7 +106,7 @@ version the folder is at against the one this build takes it to.
   the conversations holding a run (the two should move together, apart from the script of a routine,
   which is a run in flight with no conversation), `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `foreman.files` (the Chief of Staff's file
-  routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `update.artifact` (`POST /update`
+  routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.grok`, `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
@@ -1629,7 +1629,7 @@ Scheduled tasks are markdown files (`agents/<id>/schedules/<slug>.md`) scanned f
 ### `GET /agents/:id/schedules`
 
 ```json
-{ "schedules": [ { "slug": "daily-digest", "name": "Daily digest", "description": "...", "enabled": true, "cron": "0 8 * * *", "runAt": null, "timezone": "Europe/Paris", "lastRunAt": null, "connectionId": "abc...", "provider": "openrouter", "model": "...", "body": "Summarize yesterday's notes.", "createdAt": "..." } ] }
+{ "schedules": [ { "slug": "daily-digest", "name": "Daily digest", "description": "...", "enabled": true, "cron": "0 8 * * *", "runAt": null, "timezone": "Europe/Paris", "everyWeeks": null, "weeksFrom": null, "lastRunAt": null, "connectionId": "abc...", "provider": "openrouter", "model": "...", "body": "Summarize yesterday's notes.", "createdAt": "..." } ] }
 ```
 
 ### `POST /agents/:id/schedules`
@@ -1646,7 +1646,17 @@ One-shot:
 { "name": "Reminder", "body": "Ping me about the meeting.", "runAt": "2026-06-03T15:00:00Z" }
 ```
 
-Without `timezone`, a new schedule takes the agent's `config.timezone` (the workspace's time zone), or none (UTC) when it has none; a schedule written again under the same name keeps its own. Returns the created schedule `201`. `400` for an invalid cron, `runAt` or time zone.
+Without `timezone`, a new schedule takes the agent's `config.timezone` (the workspace's time zone), or none (UTC) when it has none; a schedule written again under the same name keeps its own. Returns the created schedule `201`. `400` for an invalid cron, `runAt`, time zone, `everyWeeks` or `weeksFrom`.
+
+#### Every N weeks
+
+A cron can't skip weeks, so a schedule takes `everyWeeks` (a whole number from 2 to 52): the cron runs as written, but only one week out of `everyWeeks`. Weeks run Monday to Sunday on the calendar of the schedule's `timezone`, so a change of clock never moves a run to another week.
+
+```json
+{ "name": "Fortnightly report", "body": "Write the report.", "cron": "0 9 * * 1", "timezone": "Europe/Paris", "everyWeeks": 2 }
+```
+
+`weeksFrom` (`YYYY-MM-DD`, a day of the first week it runs) is the week it starts; left out, it is the week of the cron's next run, and it stays the same when the cron or the time zone changes. A new `everyWeeks` without `weeksFrom` starts again from the next run. `everyWeeks: 1` or `null` goes back to every week, and a one-shot takes neither (`400`). Both are written into the schedule file only when set.
 
 A one-shot is disabled when it fires and deleted once its run ends `done`; after a failed or cancelled run, or one that ended on a human-in-the-loop card, it stays, disabled. Its runs stay in the `runs` table either way.
 
@@ -1677,7 +1687,7 @@ Return one schedule. `404` if unknown.
 
 ### `PATCH /agents/:id/schedules/:slug`
 
-Update a schedule. Body: any subset of `{ "name"?, "description"?, "body"?, "cron"?, "runAt"?, "timezone"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "kind"?, "script"? }`. Set `"enabled": false` to pause it without deleting. A new `name` (max 120 characters) is written into the file; the slug does not change.
+Update a schedule. Body: any subset of `{ "name"?, "description"?, "body"?, "cron"?, "runAt"?, "timezone"?, "everyWeeks"?, "weeksFrom"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "kind"?, "script"? }`. Set `"enabled": false` to pause it without deleting. A new `name` (max 120 characters) is written into the file; the slug does not change.
 
 `model: null` means "whatever the agent runs", which is itself the engine default when the agent picked nothing: the routine follows instead of freezing today's pair. It is what a schedule created without a model gets.
 

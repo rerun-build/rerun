@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { z } from 'zod'
 import { providerSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
-import { isValidCron, isValidTimezone } from '../../schedules/cron.js'
+import { isValidCron, isValidTimezone, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
 import { fireSchedule } from '../../runtime/scheduler.js'
@@ -27,6 +27,9 @@ async function withComputerId(script: ScheduleScript, kept: string | null = null
 
 const UNKNOWN_COMPUTER = 'no linked computer has this handle, name or id'
 
+// Null or 1 is every week.
+const everyWeeksField = z.number().int().nullable().optional()
+
 const createSchema = z
     .object({
         name: z.string().min(1),
@@ -35,6 +38,8 @@ const createSchema = z
         cron: z.string().optional(),
         runAt: z.string().optional(),
         timezone: z.string().optional(),
+        everyWeeks: everyWeeksField,
+        weeksFrom: z.string().optional(),
         enabled: z.boolean().optional(),
         connectionId: z.string().nullable().optional(),
         // Null on both means "whatever the agent runs", which is itself the box default when the
@@ -60,6 +65,8 @@ scheduleRoutes.get('/', async c => {
 scheduleRoutes.post('/', async c => {
     const agentId = c.req.param('id')!
     const body = createSchema.parse(await c.req.json())
+    const weeksError = weeksRefusal(body, Boolean(body.cron))
+    if (weeksError) return c.json({ error: weeksError }, 400)
     const script = body.script ? await withComputerId(body.script) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
     // Only a new routine takes the workspace's zone: one written again under its name keeps its own.
@@ -87,6 +94,8 @@ scheduleRoutes.patch('/:slug', async c => {
             cron: z.string().optional(),
             runAt: z.string().optional(),
             timezone: z.string().optional(),
+            everyWeeks: everyWeeksField,
+            weeksFrom: z.string().optional(),
             enabled: z.boolean().optional(),
             connectionId: z.string().nullable().optional(),
             provider: providerSchema.nullable().optional(),
@@ -99,7 +108,10 @@ scheduleRoutes.patch('/:slug', async c => {
     if (body.cron && !isValidCron(body.cron)) return c.json({ error: 'invalid cron expression' }, 400)
     if (body.runAt && Number.isNaN(new Date(body.runAt).getTime())) return c.json({ error: 'invalid runAt timestamp' }, 400)
     if (body.timezone && !isValidTimezone(body.timezone)) return c.json({ error: 'invalid timezone' }, 400)
-    const script = body.script ? await withComputerId(body.script, (await readSchedule(agentId, slug)).script?.runsOn) : body.script
+    const current = await readSchedule(agentId, slug)
+    const weeksError = weeksRefusal(body, body.runAt ? false : Boolean(body.cron ?? current.cron))
+    if (weeksError) return c.json({ error: weeksError }, 400)
+    const script = body.script ? await withComputerId(body.script, current.script?.runsOn) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
     const schedule = await updateScheduleAt(agentId, slug, { ...body, script })
     return c.json(schedule)

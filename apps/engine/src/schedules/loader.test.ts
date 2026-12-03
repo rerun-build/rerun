@@ -44,6 +44,8 @@ describe('reading a schedule file', () => {
             cron: '0 9 * * *',
             runAt: null,
             timezone: null,
+            everyWeeks: null,
+            weeksFrom: null,
             lastRunAt: null,
             connectionId: null,
             provider: null,
@@ -314,5 +316,64 @@ describe('a script routine', () => {
         const next = await updateScheduleAt(id, 'sync', { kind: 'instruction', body: 'List the files.' })
         expect(next).toMatchObject({ kind: 'instruction', script: null, body: 'List the files.' })
         expect(await readFile(scheduleFile(id, 'sync'), 'utf8')).not.toContain('kind:')
+    })
+})
+
+describe('a routine every N weeks', () => {
+    it('writes the cadence only when it has one, and reads it back', async () => {
+        await writeSchedule(id, { name: 'Weekly', body: 'Report.', cron: '0 9 * * 1', timezone: 'Europe/Paris' })
+        expect(await readFile(scheduleFile(id, 'weekly'), 'utf8')).not.toMatch(/everyWeeks|weeksFrom/)
+
+        const created = await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 9 * * 1', timezone: 'Europe/Paris', everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(created).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(await readSchedule(id, 'fortnightly')).toEqual({ ...created, body: 'Report.' })
+    })
+
+    it('starts on the week of its next run when no first week is given', async () => {
+        const created = await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 9 * * 1', timezone: 'Europe/Paris', everyWeeks: 2 })
+        expect(created.weeksFrom).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+        expect(new Date(`${created.weeksFrom}T12:00:00Z`).getUTCDay()).toBe(1)
+    })
+
+    it('keeps its first week when the day or the time changes, and takes a new one with a new cadence', async () => {
+        await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(await updateScheduleAt(id, 'fortnightly', { cron: '0 17 * * 5' })).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 8 * * 2' })).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect((await updateScheduleAt(id, 'fortnightly', { everyWeeks: 3 })).weeksFrom).not.toBe('2026-12-14')
+        expect(await updateScheduleAt(id, 'fortnightly', { everyWeeks: 3, weeksFrom: '2027-01-04' })).toMatchObject({ everyWeeks: 3, weeksFrom: '2027-01-04' })
+    })
+
+    it('goes back to every week on 1 or null, and a one-off keeps no cadence', async () => {
+        await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2 })
+        expect(await updateScheduleAt(id, 'fortnightly', { everyWeeks: 1 })).toMatchObject({ everyWeeks: null, weeksFrom: null })
+        expect(await readFile(scheduleFile(id, 'fortnightly'), 'utf8')).not.toMatch(/everyWeeks/)
+        await updateScheduleAt(id, 'fortnightly', { everyWeeks: 2 })
+        expect(await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', everyWeeks: null })).toMatchObject({ everyWeeks: null, weeksFrom: null })
+
+        expect(await writeSchedule(id, { name: 'Once', body: 'Do it.', runAt: '2026-12-20T09:00:00.000Z', everyWeeks: 2 })).toMatchObject({ everyWeeks: null, weeksFrom: null })
+    })
+
+    it('reads a cadence edited by hand only when it is a whole number of weeks', async () => {
+        await rawSchedule('odd', "cron: '0 9 * * 1'\neveryWeeks: 'two'\nweeksFrom: '2026-12-14'")
+        await rawSchedule('one', "cron: '0 9 * * 1'\neveryWeeks: 1")
+        await rawSchedule('two', "cron: '0 9 * * 1'\neveryWeeks: 2\nweeksFrom: '2026-12-14'")
+        expect(await readSchedule(id, 'odd')).toMatchObject({ everyWeeks: null, weeksFrom: null })
+        expect(await readSchedule(id, 'one')).toMatchObject({ everyWeeks: null, weeksFrom: null })
+        expect(await readSchedule(id, 'two')).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14' })
+    })
+
+    it('reads an unquoted first week as its date, and a cadence with no first week as every week', async () => {
+        await rawSchedule('unquoted', "cron: '0 9 * * 1'\neveryWeeks: 2\nweeksFrom: 2026-12-14")
+        await rawSchedule('unanchored', "cron: '0 9 * * 1'\neveryWeeks: 2")
+        await rawSchedule('bad-date', "cron: '0 9 * * 1'\neveryWeeks: 2\nweeksFrom: 'next monday'")
+        expect(await readSchedule(id, 'unquoted')).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14' })
+        expect(await readSchedule(id, 'unanchored')).toMatchObject({ everyWeeks: null, weeksFrom: null })
+        expect(await readSchedule(id, 'bad-date')).toMatchObject({ everyWeeks: null, weeksFrom: null })
+    })
+
+    it('keeps the cadence when the scheduler marks it fired', async () => {
+        await writeSchedule(id, { name: 'Fortnightly', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2, weeksFrom: '2026-12-14' })
+        await markFired(id, 'fortnightly', '2026-12-14T08:00:05.000Z')
+        expect(await readSchedule(id, 'fortnightly')).toMatchObject({ everyWeeks: 2, weeksFrom: '2026-12-14', lastRunAt: '2026-12-14T08:00:05.000Z' })
     })
 })

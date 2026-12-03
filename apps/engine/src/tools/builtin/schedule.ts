@@ -2,7 +2,7 @@ import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { agentScriptInputSchema, providerSchema, scriptOfInput, scriptRunsOnRef, validTimeZone, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
-import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleZoneText } from '../../schedules/cron.js'
+import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
 import { computerSettingsRefusal, scriptComputer } from '../../schedules/script-remote.js'
 import { remoteComputersEnabled } from '../../config/env.js'
@@ -15,7 +15,14 @@ import { PROVIDER_WITHOUT_MODEL, pinnedModel } from './automation-model.js'
 import { unknownComputer } from './remote-common.js'
 
 const SCHEDULE_CREATE_DESCRIPTION =
-    'Schedule a task to run without a user message: cron to recur, runAt (ISO 8601) for a one-shot. Something to do once ("at 7pm") is runAt, never a cron. A one-shot deletes itself once it succeeds. The body is what you run when it fires. With script, the body is a shell command run as it is, with no model and no credit: use it for a fixed command that needs no judgement (run a script, a backup, a sync). Each run keeps its exit code and output, and the team hears of a failure.'
+    'Schedule a task to run without a user message: cron to recur, runAt (ISO 8601) for a one-shot. Something to do once ("at 7pm") is runAt, never a cron. Every few weeks ("every other Monday") is a weekly cron with everyWeeks, never a weekly run that checks the date. A one-shot deletes itself once it succeeds. The body is what you run when it fires. With script, the body is a shell command run as it is, with no model and no credit: use it for a fixed command that needs no judgement (run a script, a backup, a sync). Each run keeps its exit code and output, and the team hears of a failure.'
+
+const EVERY_WEEKS_INPUT = z
+    .number()
+    .int()
+    .optional()
+    .describe("With a cron: run it only one week out of this many, e.g. 2 for every other week (the cron says the days and the time, in the routine's timezone). 1 goes back to every week.")
+const WEEKS_FROM_INPUT = z.string().optional().describe('With everyWeeks: a date (YYYY-MM-DD) in the first week it runs. Left out, the week of its next run.')
 
 const createInput = z.object({
     name: z.string(),
@@ -24,6 +31,8 @@ const createInput = z.object({
     cron: z.string().optional().describe("Cron expression, e.g. '0 8 * * *'"),
     runAt: z.string().optional().describe('ISO 8601 timestamp for a one-shot task'),
     timezone: z.string().optional().describe("IANA timezone, e.g. 'Europe/Paris'. Leave it out to use the workspace's time zone."),
+    everyWeeks: EVERY_WEEKS_INPUT,
+    weeksFrom: WEEKS_FROM_INPUT,
     provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
     model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one: left out, the task follows your model."),
     script: agentScriptInputSchema.optional().describe('Run the body as a shell command, with no model. Ignored next to provider, model or checkIn.'),
@@ -76,10 +85,12 @@ export function scheduleTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const foreman = ctx.agent.config.kind === 'foreman'
     const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
-    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, provider, model, checkIn, script }: z.infer<typeof foremanCreateInput>) => {
+    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script }: z.infer<typeof foremanCreateInput>) => {
         if (!cron && !runAt) return 'Provide either cron (recurring) or runAt (one-shot).'
         if (cron && runAt) return 'Provide only one of cron or runAt, not both.'
         if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
+        const weeksError = weeksRefusal({ everyWeeks, weeksFrom }, Boolean(cron))
+        if (weeksError) return weeksError
         if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
         if (givenTimezone && !isValidTimezone(givenTimezone)) return `Invalid timezone: ${givenTimezone}. Use an IANA name, e.g. 'Europe/Paris' or 'America/New_York'.`
         const slug = slugify(name)
@@ -95,12 +106,12 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         if (scriptInput) {
             const settled = await settledScript(ctx, body, scriptInput, existing?.script ?? null)
             if ('refusal' in settled) return settled.refusal
-            const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, kind: 'script', script: settled.script }, ctx.author)
+            const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, kind: 'script', script: settled.script }, ctx.author)
             return savedScript('Created', `${schedule.slug}: a script, its body runs as a shell command with no model`, settled.warning)
         }
         const pin = await pinnedModel(ctx, provider, model)
         if ('refusal' in pin) return pin.refusal
-        const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, ...pin, ...(foreman && checkIn ? { checkIn: true } : {}) }, ctx.author)
+        const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, ...pin, ...(foreman && checkIn ? { checkIn: true } : {}) }, ctx.author)
         const notes = [schedule.checkIn ? 'it wakes you in a check-in' : '', script ? 'an instruction run by a model, the script block was ignored since a script runs no model' : ''].filter(Boolean)
         return notes.length ? `Created schedule ${schedule.slug}: ${notes.join('; ')}` : `Created schedule ${schedule.slug}`
     }
@@ -132,6 +143,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                     schedule.description ? `Description: ${schedule.description}` : '',
                     schedule.cron ? `Cron: ${schedule.cron}` : `Runs once at: ${schedule.runAt}`,
                     schedule.cron ? `Timezone: ${scheduleZoneText(schedule)}` : schedule.timezone ? `Timezone: ${schedule.timezone}` : '',
+                    schedule.everyWeeks ? `Runs ${scheduleWeeksText(schedule)}` : '',
                     `Enabled: ${schedule.enabled}`,
                     schedule.enabled ? `Next run: ${nextRunAt(schedule, new Date()) ?? 'never'}` : '',
                     schedule.lastRunAt ? `Last run: ${schedule.lastRunAt}` : '',
@@ -149,7 +161,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         schedule_create: foreman ? tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: foremanCreateInput, execute: create }) : tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: createInput, execute: create }),
         schedule_update: tool({
             description:
-                'Update an existing scheduled task (description, cron, runAt, timezone, provider, model, script settings, or enable/disable it). An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
+                'Update an existing scheduled task (description, cron, runAt, timezone, everyWeeks, provider, model, script settings, or enable/disable it). An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
             inputSchema: z.object({
                 slug: z.string(),
                 description: z.string().optional(),
@@ -157,12 +169,14 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                 cron: z.string().optional(),
                 runAt: z.string().optional(),
                 timezone: z.string().optional(),
+                everyWeeks: EVERY_WEEKS_INPUT,
+                weeksFrom: WEEKS_FROM_INPUT,
                 enabled: z.boolean().optional(),
                 provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
                 model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one."),
                 script: agentScriptInputSchema.optional().describe('Change where and how a script runs. Only on a script.'),
             }),
-            execute: async ({ slug, description, body, cron, runAt, timezone, enabled, provider, model, script }) => {
+            execute: async ({ slug, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
                 if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
                 if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
@@ -171,6 +185,8 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                 const pin = model ? await pinnedModel(ctx, provider, model) : {}
                 if ('refusal' in pin) return pin.refusal
                 const current = await readSchedule(id, slug)
+                const weeksError = weeksRefusal({ everyWeeks, weeksFrom }, runAt ? false : Boolean(cron ?? current.cron))
+                if (weeksError) return weeksError
                 if (current.kind === 'script' && (model !== undefined || provider !== undefined)) return 'A script runs no model: leave provider and model out. Nothing changed.'
                 if (current.kind !== 'script' && script) return `${slug} is an instruction: to run a command instead, delete it and create a script. Nothing changed.`
                 let warning: string | null = null
@@ -181,7 +197,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                     warning = settled.warning
                     nextScript = settled.script
                 }
-                await updateScheduleAt(id, slug, { description, body, cron, runAt, timezone, enabled, ...pin, ...(nextScript ? { script: nextScript } : {}) })
+                await updateScheduleAt(id, slug, { description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, ...pin, ...(nextScript ? { script: nextScript } : {}) })
                 if (warning) return savedScript('Updated', slug, warning)
                 if (body !== undefined && body !== current.body) return `Updated schedule ${slug} (body replaced: ${current.body.length} → ${body.length} chars)`
                 return `Updated schedule ${slug}`

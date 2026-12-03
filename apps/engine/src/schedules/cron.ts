@@ -1,7 +1,10 @@
+import { EVERY_WEEKS_MAX, isValidWeeksFrom, localIsoDate, nextRunOnWeeks } from '@rerun/contracts'
 import { Cron } from 'croner'
 import type { Schedule } from './loader.js'
 
-function cronFor(schedule: Schedule): Cron {
+type CronTiming = Pick<Schedule, 'cron' | 'timezone' | 'everyWeeks' | 'weeksFrom'>
+
+function cronFor(schedule: CronTiming): Cron {
     return new Cron(schedule.cron as string, schedule.timezone ? { timezone: schedule.timezone } : undefined)
 }
 
@@ -33,9 +36,20 @@ export function isValidTimezone(timezone: string): boolean {
  * the file by hand, or written before both were checked. Such a schedule never fires, and the
  * scheduler's tick goes on to the others instead of throwing.
  */
-function nextCronRun(schedule: Schedule, from: Date): Date | null {
+function nextCronRun(schedule: CronTiming, from: Date): Date | null {
     try {
-        return cronFor(schedule).nextRun(from)
+        const cron = cronFor(schedule)
+        return nextRunOnWeeks(start => cron.nextRun(start), from, schedule)
+    } catch {
+        return null
+    }
+}
+
+// The date that opens the routine's weeks when nobody gave one: the day of the cron's next run.
+export function firstWeekOf(schedule: CronTiming, now: Date): string | null {
+    try {
+        const next = cronFor(schedule).nextRun(now)
+        return next ? localIsoDate(next, schedule.timezone) : null
     } catch {
         return null
     }
@@ -67,6 +81,21 @@ export function scheduleZoneText(schedule: Pick<Schedule, 'timezone'>): string {
     return schedule.timezone ?? `${Intl.DateTimeFormat().resolvedOptions().timeZone} (the machine's zone, as the routine names none)`
 }
 
-export function scheduleTimingText(schedule: Pick<Schedule, 'cron' | 'runAt' | 'timezone'>): string {
-    return schedule.cron ? `cron ${schedule.cron} in ${scheduleZoneText(schedule)}` : `once ${schedule.runAt}`
+// Why a cadence in weeks can't be saved as given, or null. `hasCron` is the routine's once saved.
+export function weeksRefusal(input: { everyWeeks?: number | null; weeksFrom?: string | null }, hasCron: boolean): string | null {
+    const { everyWeeks, weeksFrom } = input
+    if (everyWeeks != null && (!Number.isInteger(everyWeeks) || everyWeeks < 1 || everyWeeks > EVERY_WEEKS_MAX)) return `everyWeeks must be a whole number from 1 to ${EVERY_WEEKS_MAX}`
+    if (weeksFrom && !isValidWeeksFrom(weeksFrom)) return `Invalid weeksFrom: ${weeksFrom}. Use a date, YYYY-MM-DD.`
+    if ((everyWeeks ?? 1) > 1 && !hasCron) return 'everyWeeks goes with a cron: a one-shot runs once.'
+    return null
+}
+
+export function scheduleWeeksText(schedule: Pick<Schedule, 'everyWeeks' | 'weeksFrom'>): string {
+    return schedule.everyWeeks ? `every ${schedule.everyWeeks} weeks, from the week of ${schedule.weeksFrom}` : ''
+}
+
+export function scheduleTimingText(schedule: Pick<Schedule, 'cron' | 'runAt' | 'timezone' | 'everyWeeks' | 'weeksFrom'>): string {
+    if (!schedule.cron) return `once ${schedule.runAt}`
+    const weeks = scheduleWeeksText(schedule)
+    return `cron ${schedule.cron} in ${scheduleZoneText(schedule)}${weeks ? `, ${weeks}` : ''}`
 }

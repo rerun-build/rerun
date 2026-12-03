@@ -449,13 +449,15 @@ enabled: true
 cron: '0 8 * * *'          # recurring  (OR runAt for a one-shot)
 runAt: null                # e.g. '2026-06-03T15:00:00Z'
 timezone: Europe/Paris
+everyWeeks: 2              # optional, with a cron: one week out of N (left out: every week)
+weeksFrom: '2026-12-14'    # with everyWeeks: a day of the first week it runs, quoted
 lastRunAt: null            # written back by the scheduler after each fire
 createdAt: '2026-06-02T...'
 ---
 Summarize yesterday's notes and email me a digest.
 ```
 
-The markdown **body is the prompt** the agent runs when the task fires. A task is either **recurring** (`cron`, standard 5-field expression) or **one-shot** (`runAt`, an ISO 8601 instant).
+The markdown **body is the prompt** the agent runs when the task fires. A task is either **recurring** (`cron`, standard 5-field expression) or **one-shot** (`runAt`, an ISO 8601 instant). A recurring task with `everyWeeks` runs its cron only one week out of `everyWeeks`, counted from the week of `weeksFrom`; weeks run Monday to Sunday in the task's `timezone`. An `everyWeeks` without a valid `weeksFrom` runs every week. See [Every N weeks](API.md#every-n-weeks).
 
 How it works (`src/runtime/scheduler.ts`):
 
