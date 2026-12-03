@@ -83,6 +83,9 @@ agents/<id>/
 A script reaches the two SQL databases through `RERUN_AGENT_DB` and `RERUN_SHARED_DB`, and the
 workspace through `RERUN_WORKSPACE`.
 
+At start, a coworker whose `system.db` cannot be read is logged and left out, without stopping the
+others.
+
 ## Sealed credentials
 
 The credentials the engine reads itself can be sealed on disk (AES-256-GCM): the `.env` of each
