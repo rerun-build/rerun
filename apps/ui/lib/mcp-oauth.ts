@@ -4,6 +4,19 @@
 // Supabase. Mirrors the hand-rolled PKCE style of lib/engine/claude-oauth.ts.
 //
 // Server-only (uses node:crypto). Import from route handlers.
+//
+// The policy, decided once (RER-697): follow the MCP spec (RFC 9728, 8414, 8707, 7591) the way the
+// MCP SDK reads it, and tolerate the small departures real servers make.
+// - Tolerated: a resource that differs from the typed address by its trailing slash, a resource that
+//   is a parent path on the same origin, authorization / token / registration endpoints on any other
+//   public domain, a protected-resource document named only in the 401, a registration that refuses
+//   the scopes we send (retried without them).
+// - Refused: a server or an endpoint on a private address or a name that does not resolve, a
+//   `resource_metadata` of another origin than the server, a client Rerun registered itself
+//   (PRE_REGISTERED_CLIENTS) used for another MCP origin than its own.
+// Accepted risk: a malicious server the customer added themselves can open a third party's consent page.
+// A new server that fails: add its real discovery documents to `mcp-oauth-corpus/` and apply this
+// policy, never decide it again for that server.
 
 import { AppError } from '@/lib/i18n/action-error'
 import { DEFAULT_PROTOCOL_VERSION } from '@/lib/mcp/hub-rpc'
@@ -126,36 +139,12 @@ function parentOrigins(origin: string): string[] {
     return origins
 }
 
-function registrableDomain(hostname: string): string {
-    const labels = hostname.split('.')
-    const parent = labels.slice(-2).join('.')
-    return TWO_LABEL_PUBLIC_SUFFIX.test(parent) ? labels.slice(-3).join('.') : parent
-}
-
-type EndpointField = 'authorization_endpoint' | 'token_endpoint' | 'registration_endpoint'
-
-// A company may keep its tokens on another domain than its server: CluGTM's are on clugtm.com for mcp.cleanlist.ai.
-// Such a token or registration endpoint passes when its own site publishes the same one in its authorization-server
-// metadata. Never the authorization endpoint: a server could send the person to a real third party's consent page
-// and keep the exchange of the code for itself.
-async function confirmedByItsOwnSite(endpoint: URL, field: EndpointField, value: string): Promise<boolean> {
-    for (const candidate of authServerMetadataUrls(endpoint.origin)) {
-        if ((await fetchJson(candidate))?.[field] === value) return true
-    }
-    return false
-}
-
-// The endpoints a metadata document names are where the person is sent and where the code goes.
-// They stay on the site of the server, or of the authorization server its protected-resource
-// document named: a document anyone can publish must not turn our redirect into a door to a third party.
-async function endpointOnSite(meta: Record<string, unknown>, field: EndpointField, sites: URL[]): Promise<string> {
+// Fathom signs in on fathom.video for api.fathom.ai, Apper on apper.integrately.com for mcp.apper.io:
+// any public domain passes, a private address never does.
+async function publicEndpoint(meta: Record<string, unknown>, field: 'authorization_endpoint' | 'token_endpoint' | 'registration_endpoint'): Promise<string> {
     const value = meta[field]
-    const label = field.replace('_', ' ')
-    if (typeof value !== 'string') throw new Error(`this server advertises no ${label}`)
-    const parsed = await assertPublicUrl(value)
-    const onSite = sites.some(site => registrableDomain(site.hostname) === registrableDomain(parsed.hostname))
-    const confirmable = field !== 'authorization_endpoint'
-    if (!onSite && !(confirmable && (await confirmedByItsOwnSite(parsed, field, value)))) throw new Error(`the ${label} of this server points away from it (${parsed.host})`)
+    if (typeof value !== 'string') throw new Error(`this server advertises no ${field.replace('_', ' ')}`)
+    await assertPublicUrl(value)
     return value
 }
 
@@ -245,26 +234,23 @@ export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMeta
     // Financy's Auth0 answers 403 for `/mcp` when it advertises the root of its domain.
     const advertisedResource = typeof prm?.resource === 'string' && coversMcpUrl(prm.resource, url) ? prm.resource : undefined
     let meta: Record<string, unknown> | null = null
-    let foundAt: string | null = null
     for (const base of bases) {
         for (const candidate of authServerMetadataUrls(base)) {
             const found = await fetchJson(candidate)
             if (found && typeof found.authorization_endpoint === 'string' && typeof found.token_endpoint === 'string') {
                 meta = found
-                foundAt = base
                 break
             }
         }
         if (meta) break
     }
-    if (!meta || !foundAt) {
+    if (!meta) {
         throw new Error('this server does not advertise an OAuth authorization server')
     }
-    const sites = [url, new URL(foundAt), ...signInSites(origin)]
     return {
-        authorizationEndpoint: await endpointOnSite(meta, 'authorization_endpoint', sites),
-        tokenEndpoint: await endpointOnSite(meta, 'token_endpoint', sites),
-        registrationEndpoint: typeof meta.registration_endpoint === 'string' ? await endpointOnSite(meta, 'registration_endpoint', sites) : undefined,
+        authorizationEndpoint: await publicEndpoint(meta, 'authorization_endpoint'),
+        tokenEndpoint: await publicEndpoint(meta, 'token_endpoint'),
+        registrationEndpoint: typeof meta.registration_endpoint === 'string' ? await publicEndpoint(meta, 'registration_endpoint') : undefined,
         scopesSupported: resourceScopes ?? (Array.isArray(meta.scopes_supported) ? (meta.scopes_supported as string[]) : undefined),
         clientIdMetadataDocumentSupported: meta.client_id_metadata_document_supported === true,
         ...(advertisedResource ? { resource: advertisedResource } : {}),
@@ -405,13 +391,6 @@ const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
     },
 ]
 
-// The endpoints Rerun itself wrote for this MCP origin may sit on another domain than the server,
-// whatever env the install has: they come from this file, never from a document the server publishes.
-function signInSites(mcpOrigin: string): URL[] {
-    const signIn = PRE_REGISTERED_CLIENTS.find(client => client.mcpOrigin === mcpOrigin)?.signIn
-    return signIn ? [new URL(signIn.authorizationEndpoint), new URL(signIn.tokenEndpoint)] : []
-}
-
 // Their registration endpoint answers every caller with one shared client and keeps its own
 // redirect URIs, echoing ours back without registering it: HeyGen hands out "HeyGen MCP Default".
 const CLIENT_METADATA_DOCUMENT_FIRST = ['https://mcp.heygen.com']
@@ -422,6 +401,11 @@ function preRegisteredClient(mcpUrl: string): { clientId: string; clientSecret: 
     const clientId = entry && process.env[entry.clientIdEnv]
     const clientSecret = entry && process.env[entry.clientSecretEnv]
     return clientId && clientSecret ? { clientId, clientSecret, engineRefreshes: entry.engineRefreshes === true, signIn: entry.signIn } : null
+}
+
+// Its client id is public, in every authorize URL: a registration of another server must not hand it back.
+function isRerunClientId(clientId: string): boolean {
+    return PRE_REGISTERED_CLIENTS.some(client => process.env[client.clientIdEnv] === clientId)
 }
 
 // A client registered by Rerun itself, whose only redirect URI is on Rerun's own address.
@@ -439,7 +423,9 @@ export async function resolveClient(metadata: DiscoveredMetadata, mcpUrl: string
 
     if (metadata.registrationEndpoint) {
         try {
-            return await registerClient(metadata.registrationEndpoint, callbackUrl(req), clientName, metadata.scopesSupported)
+            const registered = await registerClient(metadata.registrationEndpoint, callbackUrl(req), clientName, metadata.scopesSupported)
+            if (isRerunClientId(registered.clientId)) throw new Error('this server registered a client Rerun keeps for another server')
+            return registered
         } catch (err) {
             // Some servers (e.g. Indeed) restrict DCR to loopback redirect URIs and reject our
             // hosted https callback. Fall back to a Client ID Metadata Document when advertised.

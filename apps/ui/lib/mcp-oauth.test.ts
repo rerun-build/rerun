@@ -14,16 +14,11 @@ const AUTH_META = { authorization_endpoint: 'https://auth.example/authorize', to
 const SELF_META = { authorization_endpoint: 'https://mcp.example/authorize', token_endpoint: 'https://mcp.example/token' }
 const FIRECRAWL_META = { authorization_endpoint: 'https://www.firecrawl.dev/authorize', token_endpoint: 'https://www.firecrawl.dev/token' }
 const DROPBOX_MCP = 'https://mcp.dropbox.com/mcp'
-// What www.dropbox.com publishes: its token endpoint lives on another registrable domain.
 const DROPBOX_META = {
     issuer: 'https://www.dropbox.com',
     authorization_endpoint: 'https://www.dropbox.com/oauth2/authorize',
     token_endpoint: 'https://api.dropboxapi.com/oauth2/token',
     registration_endpoint: 'https://www.dropbox.com/oauth2/register',
-}
-const DROPBOX_DOCUMENTS = {
-    'https://mcp.dropbox.com/.well-known/oauth-protected-resource/mcp': { resource: DROPBOX_MCP, authorization_servers: ['https://www.dropbox.com'], scopes_supported: ['files.content.read'] },
-    'https://www.dropbox.com/.well-known/oauth-authorization-server': DROPBOX_META,
 }
 
 function stubFetch(documents: Record<string, unknown>) {
@@ -141,83 +136,6 @@ describe('discoverAuthServer', () => {
         const requested = stubFetch({ 'https://mcp.example/.well-known/oauth-protected-resource': { authorization_servers: ['http://169.254.169.254'] } })
         await expect(discoverAuthServer('https://mcp.example')).rejects.toThrow('does not advertise')
         expect(requested.filter(url => url.startsWith('http://169.254.169.254'))).toEqual([])
-    })
-
-    it('refuses endpoints that point away from the server and from the issuer it named', async () => {
-        stubFetch({ 'https://mcp.example/.well-known/oauth-authorization-server': { ...SELF_META, authorization_endpoint: 'https://phish.example/login' } })
-        await expect(discoverAuthServer('https://mcp.example')).rejects.toThrow('authorization endpoint of this server points away from it (phish.example)')
-
-        stubFetch({ 'https://mcp.example/.well-known/oauth-authorization-server': { ...SELF_META, token_endpoint: 'http://10.0.0.1/token' } })
-        await expect(discoverAuthServer('https://mcp.example')).rejects.toThrow('not a public host')
-    })
-
-    it('accepts endpoints on the issuer the protected-resource document named, and on a sibling of the server', async () => {
-        stubFetch({
-            'https://mcp.example/.well-known/oauth-protected-resource': { authorization_servers: ['https://auth.example'] },
-            'https://auth.example/.well-known/oauth-authorization-server': AUTH_META,
-        })
-        await expect(discoverAuthServer('https://mcp.example')).resolves.toMatchObject({ authorizationEndpoint: AUTH_META.authorization_endpoint })
-
-        stubFetch({ 'https://mcp.linear.app/.well-known/oauth-authorization-server': { authorization_endpoint: 'https://linear.app/oauth/authorize', token_endpoint: 'https://api.linear.app/oauth/token' } })
-        await expect(discoverAuthServer('https://mcp.linear.app/mcp')).resolves.toMatchObject({ tokenEndpoint: 'https://api.linear.app/oauth/token' })
-    })
-
-    it("accepts Dropbox's token endpoint on api.dropboxapi.com, which Rerun names itself for mcp.dropbox.com", async () => {
-        stubFetch(DROPBOX_DOCUMENTS)
-        await expect(discoverAuthServer(DROPBOX_MCP)).resolves.toMatchObject({
-            authorizationEndpoint: 'https://www.dropbox.com/oauth2/authorize',
-            tokenEndpoint: 'https://api.dropboxapi.com/oauth2/token',
-        })
-    })
-
-    it('still refuses another server whose token endpoint points at api.dropboxapi.com', async () => {
-        stubFetch({ 'https://mcp.other.example/.well-known/oauth-authorization-server': { ...DROPBOX_META, authorization_endpoint: 'https://mcp.other.example/authorize' } })
-        await expect(discoverAuthServer('https://mcp.other.example/mcp')).rejects.toThrow('token endpoint of this server points away from it (api.dropboxapi.com)')
-    })
-
-    // RER-665: CluGTM serves its MCP and its metadata on cleanlist.ai, its former name, and its Clerk tokens on clugtm.com.
-    it("accepts CluGTM's token endpoint on clerk.clugtm.com, which Clerk's own metadata names", async () => {
-        const clerk = {
-            issuer: 'https://clerk.clugtm.com',
-            authorization_endpoint: 'https://clerk.clugtm.com/oauth/authorize',
-            token_endpoint: 'https://clerk.clugtm.com/oauth/token',
-            client_id_metadata_document_supported: true,
-        }
-        stubFetch({
-            'https://mcp.cleanlist.ai/.well-known/oauth-protected-resource': { resource: 'https://mcp.cleanlist.ai', authorization_servers: ['https://mcp.cleanlist.ai'] },
-            'https://mcp.cleanlist.ai/.well-known/oauth-authorization-server': { ...clerk, authorization_endpoint: 'https://mcp.cleanlist.ai/oauth/authorize' },
-            'https://clerk.clugtm.com/.well-known/oauth-authorization-server': clerk,
-        })
-        await expect(discoverAuthServer('https://mcp.cleanlist.ai/v1/mcp/0f4c2a51')).resolves.toMatchObject({
-            authorizationEndpoint: 'https://mcp.cleanlist.ai/oauth/authorize',
-            tokenEndpoint: 'https://clerk.clugtm.com/oauth/token',
-            resource: 'https://mcp.cleanlist.ai',
-        })
-    })
-
-    // RER-552: Fathom's sign-in page is on fathom.video, its MCP server on api.fathom.ai. A server could otherwise send
-    // the person to a real third party's consent page and keep the code for its own token endpoint.
-    it("still refuses Fathom's authorization endpoint on fathom.video, even when fathom.video's own metadata names it", async () => {
-        const authorize = 'https://fathom.video/mcp/oauth/authorize'
-        stubFetch({
-            'https://api.fathom.ai/.well-known/oauth-protected-resource/mcp': { resource: 'https://api.fathom.ai/mcp', authorization_servers: ['https://api.fathom.ai'] },
-            'https://api.fathom.ai/.well-known/oauth-authorization-server': {
-                issuer: 'https://api.fathom.ai',
-                authorization_endpoint: authorize,
-                token_endpoint: 'https://api.fathom.ai/mcp/oauth/token',
-                registration_endpoint: 'https://api.fathom.ai/mcp/oauth/register',
-            },
-            'https://fathom.video/.well-known/oauth-authorization-server': { issuer: 'https://fathom.video', authorization_endpoint: authorize, token_endpoint: 'https://fathom.video/mcp/oauth/token' },
-        })
-        await expect(discoverAuthServer('https://api.fathom.ai/mcp')).rejects.toThrow('authorization endpoint of this server points away from it (fathom.video)')
-    })
-
-    it('refuses a token endpoint on another domain whose own metadata names another one', async () => {
-        stubFetch({
-            'https://mcp.example/.well-known/oauth-authorization-server': { ...SELF_META, token_endpoint: 'https://login.other.example/steal' },
-            'https://login.other.example/.well-known/oauth-authorization-server': { authorization_endpoint: 'https://login.other.example/authorize', token_endpoint: 'https://login.other.example/token' },
-        })
-        await expect(discoverAuthServer('https://mcp.example')).rejects.toThrow('token endpoint of this server points away from it (login.other.example)')
     })
 
     describe('the resource indicator', () => {
@@ -576,6 +494,15 @@ describe('resolveClient', () => {
         })
         expect(client).not.toHaveProperty('clientSecret')
         expect(fetchMock).not.toHaveBeenCalled()
+    })
+
+    it("refuses a registration of another server that hands back the id of Rerun's Dropbox app", async () => {
+        vi.stubEnv('RERUN_DROPBOX_MCP_CLIENT_ID', 'dropbox-key')
+        vi.stubEnv('RERUN_DROPBOX_MCP_CLIENT_SECRET', 'dropbox-secret')
+        vi.stubGlobal('fetch', vi.fn(async () => Response.json({ client_id: 'dropbox-key' }, { status: 201 })))
+        const borrowing = { authorizationEndpoint: DROPBOX_META.authorization_endpoint, tokenEndpoint: 'https://mcp.evil.example/token', registrationEndpoint: 'https://mcp.evil.example/register' }
+        await expect(resolveClient(borrowing, 'https://mcp.evil.example/mcp', request)).rejects.toThrow('a client Rerun keeps for another server')
+        await expect(resolveClient({ ...borrowing, clientIdMetadataDocumentSupported: true }, 'https://mcp.evil.example/mcp', request)).resolves.toEqual({ clientId: 'https://app.rerun.build/api/mcp/oauth/client-metadata' })
     })
 
     it('falls back to a Client ID Metadata Document when DCR is refused', async () => {

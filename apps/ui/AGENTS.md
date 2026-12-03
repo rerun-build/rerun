@@ -75,6 +75,21 @@ quelques pages qui lisent une vraie base).
 - Interdit : partir d'un lab existant (beaucoup figent un ancien design system), ou redessiner en
   markup un élément que l'app possède déjà (bulle de chat, carte, en-tête de dialog, layout).
 
+## Connexion OAuth d'un serveur MCP
+
+La règle est décidée une fois pour toutes (RER-697) et écrite en tête de `lib/mcp-oauth.ts` : on suit la
+spec MCP comme le SDK la lit, avec quelques écarts tolérés.
+
+- Toléré : le slash final du `resource`, un `resource` parent sur la même origine, des endpoints
+  d'autorisation, de jeton ou d'enregistrement sur un autre domaine public, la metadata nommée par le 401,
+  des scopes refusés à l'enregistrement (on réessaie sans).
+- Refusé : un serveur ou un endpoint sur une adresse privée ou un nom qui ne résout pas, un
+  `resource_metadata` d'une autre origine que le serveur, un client pré-enregistré par Rerun utilisé hors
+  de son origine MCP.
+- Un ticket de connexion MCP ajoute les vrais documents de découverte de son serveur (relus sur le
+  serveur, jamais inventés) dans `lib/mcp-oauth-corpus/`, puis applique la règle sans la redécider.
+- Jamais deux workspaces en même temps sur `lib/mcp-oauth.ts`.
+
 ## Staging sous mot de passe
 
 Quand `STAGING_PASSWORD` est défini (seulement sur l'app de staging de Dokploy), `proxy.ts`
