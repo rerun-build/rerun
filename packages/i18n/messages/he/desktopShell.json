@@ -68,7 +68,21 @@
         "quickAskVoice": "שאלה מהירה בקול",
         "quickAskVoiceOn": "לדבר עם ה-Chief of Staff שלך מכל אפליקציה.",
         "coworkerDock": "מעגן העמיתים",
-        "coworkerDockHint": "העמיתים שלך בקצה המסך, מעל כל האפליקציות."
+        "coworkerDockHint": "העמיתים שלך בקצה המסך, מעל כל האפליקציות.",
+        "links": "פתיחת קישורים",
+        "linksHint": "היכן נפתח קישור מצ׳אט. התחברות לאפליקציה תמיד עוברת דרך הדפדפן שלך.",
+        "linksInApp": "ב־Rerun",
+        "linksInBrowser": "בדפדפן שלך"
+    },
+    "browser": {
+        "back": "הקודם",
+        "forward": "הבא",
+        "reload": "טעינה מחדש",
+        "copyLink": "העתקת קישור",
+        "openInBrowser": "פתיחה בדפדפן",
+        "close": "סגירה",
+        "secure": "חיבור מאובטח",
+        "notSecure": "לא מאובטח"
     },
     "openInApp": {
         "title": "לפתוח את הדף הזה ב-{app}?",

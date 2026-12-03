@@ -68,7 +68,21 @@
         "quickAskVoice": "Sesli hızlı soru",
         "quickAskVoiceOn": "Herhangi bir uygulamadan Chief of Staff'ınızla konuşun.",
         "coworkerDock": "Coworker dock'u",
-        "coworkerDockHint": "Coworker'larınız ekranın kenarında, tüm uygulamaların üstünde."
+        "coworkerDockHint": "Coworker'larınız ekranın kenarında, tüm uygulamaların üstünde.",
+        "links": "Bağlantıları aç",
+        "linksHint": "Bir sohbetteki bağlantının açıldığı yer. Bir uygulamaya giriş her zaman tarayıcınızda yapılır.",
+        "linksInApp": "Rerun içinde",
+        "linksInBrowser": "Tarayıcınızda"
+    },
+    "browser": {
+        "back": "Geri",
+        "forward": "İleri",
+        "reload": "Yeniden yükle",
+        "copyLink": "Bağlantıyı kopyala",
+        "openInBrowser": "Tarayıcıda aç",
+        "close": "Kapat",
+        "secure": "Güvenli bağlantı",
+        "notSecure": "Güvenli değil"
     },
     "openInApp": {
         "title": "Bu sayfa {app} uygulamasında açılsın mı?",

@@ -1,0 +1,192 @@
+// Rerun's own browser (RER-597): a link opens in the system's browser by default, in a dialog of the
+// app once **Open links** says In Rerun, with the page laid over the dialog by the shell:
+//   pnpm verify:desktop --onboarded --scenario apps/desktop-app/e2e/in-app-browser.mjs
+
+function check(condition, message) {
+    if (!condition) throw new Error(`Check failed: ${message}`)
+    console.log(`[e2e] ok: ${message}`)
+}
+
+async function waitUntil(read, predicate, message, timeoutMs = 20_000) {
+    const deadline = Date.now() + timeoutMs
+    let value
+    while (Date.now() < deadline) {
+        value = await read()
+        if (predicate(value)) return value
+        await new Promise((done) => setTimeout(done, 250))
+    }
+    throw new Error(`Timed out: ${message} (last value: ${JSON.stringify(value)})`)
+}
+
+const PAGE = 'https://example.com/'
+
+// A link as the chat renders one: an anchor that opens a new tab.
+const clickLink = (page, href) =>
+    page.evaluate((url) => {
+        const link = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: 'link' })
+        document.body.append(link)
+        link.click()
+        link.remove()
+    }, href)
+
+// The page of Rerun's browser, as the main process holds it: any view of the main window that shows
+// neither the app nor one of the shell's own pages.
+const browserView = (app, base) =>
+    app.evaluate(({ BrowserWindow }, origin) => {
+        const window = BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0]
+        const view = window.contentView.children.find((child) => child.webContents && !child.webContents.getURL().startsWith(origin) && !child.webContents.getURL().startsWith('rerun-shell:'))
+        if (!view) return null
+        return { url: view.webContents.getURL(), bounds: view.getBounds(), visible: view.getVisible(), canGoBack: view.webContents.navigationHistory.canGoBack() }
+    }, base)
+
+const dialogOpen = (page) => page.locator('[role="dialog"]').isVisible().catch(() => false)
+
+// Playwright sees the app's page only: the shell's capture of the browser is laid where the view
+// sits, for the screenshot of the step, then taken away.
+async function stepWithPage(app, page, base, step, name) {
+    const image = await app.evaluate(async ({ BrowserWindow }, origin) => {
+        const window = BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0]
+        const view = window.contentView.children.find((child) => child.webContents && !child.webContents.getURL().startsWith(origin) && !child.webContents.getURL().startsWith('rerun-shell:'))
+        if (!view) return null
+        const capture = await view.webContents.capturePage()
+        const zoom = window.webContents.getZoomFactor()
+        const bounds = view.getBounds()
+        return { data: capture.toDataURL(), x: bounds.x / zoom, y: bounds.y / zoom, width: bounds.width / zoom, height: bounds.height / zoom }
+    }, base)
+    if (image) {
+        await page.evaluate((shot) => {
+            const img = Object.assign(document.createElement('img'), { src: shot.data, id: '__browser-capture' })
+            Object.assign(img.style, { position: 'fixed', left: `${shot.x}px`, top: `${shot.y}px`, width: `${shot.width}px`, height: `${shot.height}px`, zIndex: '2147483647', pointerEvents: 'none' })
+            document.body.append(img)
+        }, image)
+        await page.waitForTimeout(200)
+    }
+    await step(name)
+    await page.evaluate(() => document.getElementById('__browser-capture')?.remove())
+}
+
+export default async function inAppBrowserScenario({ app, page, step, base, shell }) {
+    await shell.resize(1440, 900)
+    await shell.setSystemTheme('light')
+    await page.goto(base)
+    await page.evaluate(() => localStorage.setItem('theme', 'light'))
+    await page.reload()
+    await page.waitForSelector('[data-foreman-split]', { timeout: 60_000 })
+    await app.evaluate(({ shell: electronShell }) => {
+        globalThis.__opened = []
+        electronShell.openExternal = async (url) => void globalThis.__opened.push(url)
+    })
+    const opened = () => app.evaluate(() => globalThis.__opened)
+
+    // 1. By default a link leaves for the system's browser, as before.
+    check((await page.evaluate(() => window.rerunShell.settings.get()))?.linkTarget === 'browser', 'links open in the browser by default')
+    await clickLink(page, PAGE)
+    await waitUntil(opened, (list) => list.includes(PAGE), 'a link opens in the system browser by default')
+    check(!(await dialogOpen(page)) && !(await browserView(app, base)), 'and no browser opens in Rerun')
+
+    // 2. The setting, in Account > Desktop app: the workspace menu is the first menu of the sidebar.
+    await page.locator('button[aria-haspopup="menu"]').first().click()
+    await page.getByRole('menuitem', { name: 'Account', exact: true }).click()
+    const account = page.locator('[role="dialog"]')
+    await account.getByText('Desktop app', { exact: true }).click()
+    await account.getByText('Open links', { exact: true }).waitFor({ timeout: 15_000 })
+    await step('setting, In your browser by default')
+    await account.getByRole('radio', { name: 'In Rerun', exact: true }).click()
+    await waitUntil(() => page.evaluate(() => window.rerunShell.settings.get()), (settings) => settings.linkTarget === 'app', 'In Rerun is kept')
+    await step('setting, In Rerun')
+    await page.keyboard.press('Escape')
+    await waitUntil(() => dialogOpen(page), (open) => !open, 'the account dialog closes')
+
+    // 3. The same link opens in Rerun's browser, the page laid over the dialog's box.
+    await clickLink(page, PAGE)
+    await waitUntil(() => dialogOpen(page), Boolean, 'the browser dialog opens')
+    await waitUntil(() => browserView(app, base), (value) => value?.visible && value.url.startsWith(PAGE), 'the page shows in Rerun')
+    check(!(await opened()).filter((url) => url === PAGE).slice(1).length, 'the link did not also leave for the browser')
+    await page.locator('[role="dialog"]').locator('span').getByText('example.com', { exact: true }).waitFor({ timeout: 15_000 })
+    await waitUntil(() => page.evaluate(() => !document.querySelector('[role="dialog"] .progress-indeterminate')), Boolean, 'the page finished loading')
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    const view = await browserView(app, base)
+    const box = await page.evaluate(() => {
+        const dialog = document.querySelector('[role="dialog"]')
+        const zone = [...dialog.querySelectorAll('div')].find((element) => element.className.includes('bg-white'))
+        const rect = zone.getBoundingClientRect()
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
+    })
+    const near = (a, b) => Math.abs(a - b) <= 2
+    check(near(view.bounds.x, box.x) && near(view.bounds.y, box.y) && near(view.bounds.width, box.width) && near(view.bounds.height, box.height), `the page covers the white box exactly (${JSON.stringify(view.bounds)} vs ${JSON.stringify(box)})`)
+    await stepWithPage(app, page, base, step, 'in-app browser, light, 1440')
+
+    // 4. History: a link inside the page, then Back.
+    await app.evaluate(({ BrowserWindow }, origin) => {
+        const window = BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0]
+        const view = window.contentView.children.find((child) => child.webContents && !child.webContents.getURL().startsWith(origin) && !child.webContents.getURL().startsWith('rerun-shell:'))
+        const loaded = view.webContents.isLoading() ? new Promise((resolve) => view.webContents.once('did-stop-loading', resolve)) : Promise.resolve()
+        return loaded.then(() => new Promise((resolve) => setTimeout(resolve, 1000))).then(() => view.webContents.executeJavaScript(`location.href = 'https://www.iana.org/help/example-domains'`, true).catch(() => {}))
+    }, base)
+    await waitUntil(() => browserView(app, base), (value) => value?.url.includes('iana.org') && value.canGoBack, 'a link inside the page stays in Rerun')
+    await page.locator('[role="dialog"]').getByText('iana.org', { exact: true }).waitFor({ timeout: 15_000 })
+    const back = page.locator('[role="dialog"]').getByRole('button', { name: 'Back', exact: true })
+    check(await back.isEnabled(), 'Back is enabled after a link')
+    await back.click()
+    await waitUntil(() => browserView(app, base), (value) => value?.url.startsWith(PAGE), 'Back returns to the first page')
+
+    // 5. Copy link.
+    await page.locator('[role="dialog"]').getByRole('button', { name: 'Copy link', exact: true }).click()
+    await waitUntil(() => app.evaluate(({ clipboard }) => clipboard.readText()), (text) => text.startsWith(PAGE), 'Copy link copies the address')
+
+    // 6. Escape in the page (it has the keys) closes the browser.
+    await app.evaluate(({ BrowserWindow }, origin) => {
+        const window = BrowserWindow.getAllWindows().sort((a, b) => a.id - b.id)[0]
+        const view = window.contentView.children.find((child) => child.webContents && !child.webContents.getURL().startsWith(origin) && !child.webContents.getURL().startsWith('rerun-shell:'))
+        view.webContents.focus()
+        view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Escape' })
+    }, base)
+    await waitUntil(() => dialogOpen(page), (open) => !open, 'Escape in the page closes the dialog')
+    await waitUntil(() => browserView(app, base), (value) => value === null, 'and the page goes')
+    await step('closed, back on the app')
+
+    // 7. Open in browser hands the page over and closes.
+    await clickLink(page, PAGE)
+    await waitUntil(() => browserView(app, base), (value) => value?.visible, 'the browser opens again')
+    const before = (await opened()).length
+    await page.locator('[role="dialog"]').getByRole('button', { name: 'Open in browser', exact: true }).click()
+    await waitUntil(opened, (list) => list.length === before + 1 && list.at(-1).startsWith(PAGE), 'Open in browser opens the page in the system browser')
+    await waitUntil(() => dialogOpen(page), (open) => !open, 'and closes the dialog')
+
+    // 8. Sign-ins and mail keep the system's browser, whatever the setting.
+    await page.evaluate(() => window.rerunShell.links.openExternal('https://accounts.google.com/o/oauth2/auth?client_id=e2e'))
+    await waitUntil(opened, (list) => list.includes('https://accounts.google.com/o/oauth2/auth?client_id=e2e'), 'a service sign-in still opens in the system browser')
+    await clickLink(page, 'mailto:hey@example.com')
+    await waitUntil(opened, (list) => list.includes('mailto:hey@example.com'), 'mail opens in the system')
+    check(!(await dialogOpen(page)), 'and opens no browser in Rerun')
+
+    // 9. The cross closes it; a narrow window and the dark theme.
+    await clickLink(page, PAGE)
+    await waitUntil(() => browserView(app, base), (value) => value?.visible, 'the browser opens a third time')
+    await page.locator('[role="dialog"]').getByRole('button', { name: 'Close', exact: true }).click()
+    await waitUntil(() => browserView(app, base), (value) => value === null, 'the cross closes the page')
+
+    await shell.setSystemTheme('dark')
+    await page.evaluate(() => localStorage.setItem('theme', 'dark'))
+    await page.reload()
+    await page.waitForSelector('[data-foreman-split]', { timeout: 60_000 })
+    await clickLink(page, PAGE)
+    await waitUntil(() => browserView(app, base), (value) => value?.visible, 'the browser opens after a reload')
+    await page.waitForTimeout(800)
+    await stepWithPage(app, page, base, step, 'in-app browser, dark, 1440')
+
+    await shell.resize(820, 640)
+    await page.waitForTimeout(800)
+    const narrow = await browserView(app, base)
+    check(narrow.bounds.width <= 820, 'the page follows a smaller window')
+    await stepWithPage(app, page, base, step, 'in-app browser, dark, 820')
+
+    await shell.resize(400, 760)
+    await page.waitForTimeout(1000)
+    await stepWithPage(app, page, base, step, 'in-app browser, dark, 400 (bottom sheet)')
+    await page.keyboard.press('Escape')
+
+    await page.evaluate(() => window.rerunShell.settings.set({ linkTarget: 'browser' }))
+    await shell.setSystemTheme('light')
+    await page.evaluate(() => localStorage.setItem('theme', 'light'))
+}

@@ -68,7 +68,21 @@
         "quickAskVoice": "Snelle vraag met stem",
         "quickAskVoiceOn": "Praat vanuit elke app met je Chief of Staff.",
         "coworkerDock": "Coworker-dock",
-        "coworkerDockHint": "Je coworkers aan de rand van het scherm, boven elke app."
+        "coworkerDockHint": "Je coworkers aan de rand van het scherm, boven elke app.",
+        "links": "Links openen",
+        "linksHint": "Waar een link uit een chat opent. Inloggen bij een app gaat altijd via je browser.",
+        "linksInApp": "In Rerun",
+        "linksInBrowser": "In je browser"
+    },
+    "browser": {
+        "back": "Terug",
+        "forward": "Vooruit",
+        "reload": "Opnieuw laden",
+        "copyLink": "Link kopiëren",
+        "openInBrowser": "Openen in browser",
+        "close": "Sluiten",
+        "secure": "Beveiligde verbinding",
+        "notSecure": "Niet beveiligd"
     },
     "openInApp": {
         "title": "Deze pagina openen in {app}?",

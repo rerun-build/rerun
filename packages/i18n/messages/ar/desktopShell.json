@@ -68,7 +68,21 @@
         "quickAskVoice": "سؤال سريع بالصوت",
         "quickAskVoiceOn": "تحدّث إلى Chief of Staff من أي تطبيق.",
         "coworkerDock": "شريط الزملاء",
-        "coworkerDockHint": "زملاؤك على حافة الشاشة، فوق كل التطبيقات."
+        "coworkerDockHint": "زملاؤك على حافة الشاشة، فوق كل التطبيقات.",
+        "links": "فتح الروابط",
+        "linksHint": "مكان فتح رابط من محادثة. تسجيل الدخول إلى تطبيق يتم دائمًا عبر متصفحك.",
+        "linksInApp": "في Rerun",
+        "linksInBrowser": "في متصفحك"
+    },
+    "browser": {
+        "back": "رجوع",
+        "forward": "تقدّم",
+        "reload": "إعادة التحميل",
+        "copyLink": "نسخ الرابط",
+        "openInBrowser": "فتح في المتصفح",
+        "close": "إغلاق",
+        "secure": "اتصال آمن",
+        "notSecure": "غير آمن"
     },
     "openInApp": {
         "title": "فتح هذه الصفحة في {app}؟",

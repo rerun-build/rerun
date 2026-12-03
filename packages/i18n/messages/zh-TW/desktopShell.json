@@ -68,7 +68,21 @@
         "quickAskVoice": "語音快速提問",
         "quickAskVoiceOn": "在任何 App 中與您的 Chief of Staff 對話。",
         "coworkerDock": "同事 Dock",
-        "coworkerDockHint": "您的同事會顯示在螢幕邊緣，位於所有 App 上方。"
+        "coworkerDockHint": "您的同事會顯示在螢幕邊緣，位於所有 App 上方。",
+        "links": "開啟連結",
+        "linksHint": "聊天中的連結在哪裡開啟。登入 App 一律使用您的瀏覽器。",
+        "linksInApp": "在 Rerun 中",
+        "linksInBrowser": "在您的瀏覽器中"
+    },
+    "browser": {
+        "back": "上一頁",
+        "forward": "下一頁",
+        "reload": "重新載入",
+        "copyLink": "複製連結",
+        "openInBrowser": "在瀏覽器中開啟",
+        "close": "關閉",
+        "secure": "安全連線",
+        "notSecure": "不安全"
     },
     "openInApp": {
         "title": "要在 {app} 中開啟這個頁面嗎？",

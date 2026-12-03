@@ -68,7 +68,21 @@
         "quickAskVoice": "语音快速提问",
         "quickAskVoiceOn": "在任何应用中与您的 Chief of Staff 对话。",
         "coworkerDock": "同事栏",
-        "coworkerDockHint": "您的同事显示在屏幕边缘，位于所有应用之上。"
+        "coworkerDockHint": "您的同事显示在屏幕边缘，位于所有应用之上。",
+        "links": "打开链接",
+        "linksHint": "聊天中的链接在哪里打开。登录应用始终使用您的浏览器。",
+        "linksInApp": "在 Rerun 中",
+        "linksInBrowser": "在您的浏览器中"
+    },
+    "browser": {
+        "back": "后退",
+        "forward": "前进",
+        "reload": "重新加载",
+        "copyLink": "复制链接",
+        "openInBrowser": "在浏览器中打开",
+        "close": "关闭",
+        "secure": "安全连接",
+        "notSecure": "不安全"
     },
     "openInApp": {
         "title": "在 {app} 中打开此页面？",

@@ -68,7 +68,21 @@
         "quickAskVoice": "음성 빠른 질문",
         "quickAskVoiceOn": "어떤 앱에서든 Chief of Staff에게 말로 물어보세요.",
         "coworkerDock": "동료 독",
-        "coworkerDockHint": "화면 가장자리, 모든 앱 위에 동료가 표시돼요."
+        "coworkerDockHint": "화면 가장자리, 모든 앱 위에 동료가 표시돼요.",
+        "links": "링크 열기",
+        "linksHint": "채팅의 링크가 열리는 곳입니다. 앱 로그인은 항상 브라우저에서 진행됩니다.",
+        "linksInApp": "Rerun에서",
+        "linksInBrowser": "브라우저에서"
+    },
+    "browser": {
+        "back": "뒤로",
+        "forward": "앞으로",
+        "reload": "새로고침",
+        "copyLink": "링크 복사",
+        "openInBrowser": "브라우저에서 열기",
+        "close": "닫기",
+        "secure": "보안 연결",
+        "notSecure": "안전하지 않음"
     },
     "openInApp": {
         "title": "이 페이지를 {app}에서 열까요?",

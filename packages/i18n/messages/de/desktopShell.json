@@ -68,7 +68,21 @@
         "quickAskVoice": "Schnellfrage per Sprache",
         "quickAskVoiceOn": "Sprich aus jeder App mit deinem Chief of Staff.",
         "coworkerDock": "Coworker-Dock",
-        "coworkerDockHint": "Deine Coworker am Bildschirmrand, über allen Apps."
+        "coworkerDockHint": "Deine Coworker am Bildschirmrand, über allen Apps.",
+        "links": "Links öffnen",
+        "linksHint": "Wo sich ein Link aus einem Chat öffnet. Die Anmeldung bei einer App läuft immer über deinen Browser.",
+        "linksInApp": "In Rerun",
+        "linksInBrowser": "In deinem Browser"
+    },
+    "browser": {
+        "back": "Zurück",
+        "forward": "Vorwärts",
+        "reload": "Neu laden",
+        "copyLink": "Link kopieren",
+        "openInBrowser": "Im Browser öffnen",
+        "close": "Schließen",
+        "secure": "Sichere Verbindung",
+        "notSecure": "Nicht sicher"
     },
     "openInApp": {
         "title": "Diese Seite in {app} öffnen?",

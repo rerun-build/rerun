@@ -68,7 +68,21 @@
         "quickAskVoice": "Question rapide vocale",
         "quickAskVoiceOn": "Parlez à votre Chief of Staff depuis n’importe quelle app.",
         "coworkerDock": "Dock des coworkers",
-        "coworkerDockHint": "Vos coworkers au bord de l’écran, au-dessus de toutes les apps."
+        "coworkerDockHint": "Vos coworkers au bord de l’écran, au-dessus de toutes les apps.",
+        "links": "Ouvrir les liens",
+        "linksHint": "Où s’ouvre un lien d’un chat. La connexion à une app passe toujours par votre navigateur.",
+        "linksInApp": "Dans Rerun",
+        "linksInBrowser": "Dans votre navigateur"
+    },
+    "browser": {
+        "back": "Précédent",
+        "forward": "Suivant",
+        "reload": "Recharger",
+        "copyLink": "Copier le lien",
+        "openInBrowser": "Ouvrir dans le navigateur",
+        "close": "Fermer",
+        "secure": "Connexion sécurisée",
+        "notSecure": "Non sécurisé"
     },
     "openInApp": {
         "title": "Ouvrir cette page dans {app} ?",

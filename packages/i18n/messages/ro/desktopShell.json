@@ -68,7 +68,21 @@
         "quickAskVoice": "Întrebare rapidă vocală",
         "quickAskVoiceOn": "Vorbiți cu Chief of Staff din orice aplicație.",
         "coworkerDock": "Bara de coworkeri",
-        "coworkerDockHint": "Coworkerii dumneavoastră pe marginea ecranului, deasupra oricărei aplicații."
+        "coworkerDockHint": "Coworkerii dumneavoastră pe marginea ecranului, deasupra oricărei aplicații.",
+        "links": "Deschide linkurile",
+        "linksHint": "Unde se deschide un link dintr-un chat. Conectarea la o aplicație folosește mereu browserul dumneavoastră.",
+        "linksInApp": "În Rerun",
+        "linksInBrowser": "În browserul dumneavoastră"
+    },
+    "browser": {
+        "back": "Înapoi",
+        "forward": "Înainte",
+        "reload": "Reîncarcă",
+        "copyLink": "Copiază linkul",
+        "openInBrowser": "Deschide în browser",
+        "close": "Închide",
+        "secure": "Conexiune securizată",
+        "notSecure": "Nesigur"
     },
     "openInApp": {
         "title": "Deschideți această pagină în {app}?",
