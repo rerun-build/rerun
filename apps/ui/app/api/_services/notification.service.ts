@@ -31,7 +31,7 @@ import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
 import { ensureSessionRow } from './chat.service'
 import { recordAgentReply } from './session-preview.service'
-import { writeNotificationPrefs } from './notification-audience.service'
+import { participantIdOf, recordSessionParticipant, writeNotificationPrefs } from './notification-audience.service'
 import { loadPresence } from './presence.service'
 import { authenticateEngineToken } from './workspace-engine.service'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
@@ -191,7 +191,11 @@ async function mirrorSession(supabase: ServiceRoleClient, workspaceId: number, a
     if (!payload.sessionId) return
     try {
         const { data: origin } = payload.originAgentId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, engine_agent_id: payload.originAgentId }) : { data: null }
-        await ensureSessionRow(agentId, payload.sessionId, payload.title ?? 'Scheduled run', { status: 'working', source: (payload.source ?? 'schedule') as SessionSource, originAgentId: origin?.id ?? null })
+        const rowId = await ensureSessionRow(agentId, payload.sessionId, payload.title ?? 'Scheduled run', { status: 'working', source: (payload.source ?? 'schedule') as SessionSource, originAgentId: origin?.id ?? null })
+        // A coworker called on a member's behalf works for them: what it stops on reaches them, followed or not.
+        const authorId = typeof payload.metadata?.authorId === 'string' ? payload.metadata.authorId : null
+        const author = rowId && authorId ? await memberActor(workspaceId, authorId) : null
+        if (author) await recordSessionParticipant(rowId, participantIdOf(author))
     } catch (err) {
         console.error('[notification] failed to create session', err)
     }
@@ -297,8 +301,11 @@ async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number,
         memberIds.size ? selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: [...memberIds] }) : Promise.resolve({ data: [] }),
     ])
 
-    const participantIds = (participants ?? []).map(p => p.user_id).filter(id => memberIds.has(id))
     const claimed = notification.metadata?.authorId
+    // The member a coworker was called for hears of it where it stops on them. The end of a run nobody
+    // wrote is the news of whoever follows the coworker, as it was before the call made them a participant.
+    const calledRunEnd = session?.source === 'agent' && isRunCompletion(notification.event) && typeof claimed !== 'string'
+    const participantIds = calledRunEnd ? [] : (participants ?? []).map(p => p.user_id).filter(id => memberIds.has(id))
     // A question or a heads-up names nobody on older engines: the last one to write is who is waiting,
     // and in a conversation one member holds, that member.
     const owner = session?.owner_user_id && memberIds.has(session.owner_user_id) ? session.owner_user_id : null

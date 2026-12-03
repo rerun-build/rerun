@@ -7,11 +7,13 @@ process.env.RERUN_API_KEY = ''
 
 const { beforeEach, describe, expect, it, vi } = await import('vitest')
 
-type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean }
+type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean; memberId?: string }
 type Started = { calleeId: string; trigger: { calledBy: CalledBy } }
+type Sent = { event: string; metadata?: Record<string, unknown> }
 
 const state = vi.hoisted(() => ({
     started: [] as Started[],
+    sent: [] as Sent[],
     sessions: 0,
     deleted: new Set<string>(),
     deleteOnSession: null as string | null,
@@ -19,7 +21,10 @@ const state = vi.hoisted(() => ({
 
 vi.mock('../../runtime/notify.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../../runtime/notify.js')>()),
-    sendNotification: async () => ({ delivered: true }),
+    sendNotification: async (input: Sent) => {
+        state.sent.push(input)
+        return { delivered: true }
+    },
 }))
 
 vi.mock('../../db/repos/sessions.js', () => ({
@@ -47,8 +52,8 @@ const { callAgentTools, CALL_CHAIN_MAX_COWORKERS } = await import('./call-agent.
 
 const roster = ['a', 'b', 'c', 'd', 'e', 'f'].map(id => ({ id, name: id.toUpperCase() }))
 
-async function call(from: string, to: string, calledBy?: CalledBy, abortSignal?: AbortSignal): Promise<string> {
-    const ctx = { agent: { id: from, config: { name: from.toUpperCase() } }, sessionId: `s-${from}`, callTargets: roster.filter(t => t.id !== from), calledBy, abortSignal, writer: { write: () => {} } }
+async function call(from: string, to: string, calledBy?: CalledBy, abortSignal?: AbortSignal, author?: { id: string; name: string }): Promise<string> {
+    const ctx = { agent: { id: from, config: { name: from.toUpperCase() } }, sessionId: `s-${from}`, callTargets: roster.filter(t => t.id !== from), calledBy, abortSignal, author, writer: { write: () => {} } }
     const tool = callAgentTools(ctx as never).call_agent as unknown as { execute: (input: unknown, options: unknown) => Promise<string> }
     return tool.execute({ agent: to.toUpperCase(), message: 'ping', wait: false }, { toolCallId: 'tc' })
 }
@@ -57,6 +62,7 @@ const lastCalledBy = () => state.started.at(-1)!.trigger.calledBy
 
 beforeEach(() => {
     state.started = []
+    state.sent = []
     state.sessions = 0
     state.deleted = new Set()
     state.deleteOnSession = null
@@ -69,6 +75,27 @@ describe('call_agent chain of calls (RER-409)', () => {
 
         await call('b', 'c', lastCalledBy())
         expect(lastCalledBy()).toMatchObject({ id: 'b', chain: ['a', 'b'], reply: false })
+    })
+
+    // RER-704: what a coworker called further down stops on reaches the member the chain works for.
+    it('carries the member behind the first call down the chain', async () => {
+        const opened = () => state.sent.filter(sent => sent.event === 'agent.session.created').at(-1)
+
+        await call('a', 'b', undefined, undefined, { id: 'user-1', name: 'Ada' })
+        expect(opened()?.metadata).toEqual({ authorId: 'user-1' })
+        expect(lastCalledBy()).toMatchObject({ id: 'a', memberId: 'user-1' })
+
+        await call('b', 'c', lastCalledBy())
+        expect(opened()?.metadata).toEqual({ authorId: 'user-1' })
+        expect(lastCalledBy()).toMatchObject({ id: 'b', chain: ['a', 'b'], memberId: 'user-1' })
+    })
+
+    it('names no member for a chain nobody started from a message', async () => {
+        await call('a', 'b')
+        await call('b', 'c', lastCalledBy())
+
+        expect(state.sent.filter(sent => sent.event === 'agent.session.created').map(sent => sent.metadata)).toEqual([undefined, undefined])
+        expect(lastCalledBy().memberId).toBeUndefined()
     })
 
     it('lets a callee answer the coworker that called it once, then refuses the ping-pong', async () => {

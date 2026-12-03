@@ -254,6 +254,53 @@ describe('POST /api/webhooks/engine', () => {
             expect(ensureSessionRow).toHaveBeenCalledWith('agent-own', 'engine-session', 'Scheduled run', expect.objectContaining({ originAgentId: null }))
         })
 
+        // RER-704: the Chief of Staff calls a coworker for a member who does not follow it.
+        it('makes the member behind a call a participant of the conversation it opens', async () => {
+            vi.mocked(ensureSessionRow).mockResolvedValueOnce('session-row-1')
+
+            await POST(request(notification({ event: 'agent.session.created', source: 'agent', metadata: { authorId: 'user-1' } })))
+
+            expect(db.writes('session_participants')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ session_id: 'session-row-1', user_id: 'user-1' }) })])
+        })
+
+        it('makes nobody outside the workspace a participant of a conversation a call opens', async () => {
+            vi.mocked(ensureSessionRow).mockResolvedValueOnce('session-row-1')
+
+            await POST(request(notification({ event: 'agent.session.created', source: 'agent', metadata: { authorId: 'stranger' } })))
+
+            expect(db.writes('session_participants')).toEqual([])
+        })
+
+        it('routes the approval of a called coworker to the member behind the call', async () => {
+            vi.mocked(ensureSessionRow).mockResolvedValueOnce('session-row-1')
+            await POST(request(notification({ event: 'agent.session.created', source: 'agent', metadata: { authorId: 'user-1' } })))
+            session = { id: 'session-row-1', source: 'agent' }
+            participants = db.writes('session_participants').map(write => (write.payload as { user_id: string }).user_id)
+
+            await POST(request(notification({ kind: 'approval', message: 'Wants to use #thinkcentre', metadata: { toolName: 'request_computer_access' } })))
+
+            expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ source: 'agent', recipients: { 'user-1': 'mine' } }) })])
+        })
+
+        it.each(['done', 'error'])('leaves the end (%s) of a called run to whoever follows the coworker, not the member behind the call', async kind => {
+            session = { id: 'session-row-1', source: 'agent' }
+            participants = ['user-1']
+            prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
+
+            await POST(request(notification({ event: 'agent.message.completed', kind, message: 'Message completed', metadata: { source: 'chat', status: kind } })))
+
+            expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ recipients: { 'user-2': 'followed' } }) })])
+        })
+
+        it('gives the member the end of the run their answer started in a called conversation', async () => {
+            session = { id: 'session-row-1', source: 'agent' }
+            participants = ['user-1']
+
+            await POST(request(notification({ event: 'agent.message.completed', kind: 'done', message: 'Message completed', metadata: { source: 'chat', status: 'done', authorId: 'user-1' } })))
+
+            expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ recipients: { 'user-1': 'mine' } }) })])
+        })
+
         // A workspace of several members used to credit every run to its owner.
         it('credits a finished chat run to the member who sent the message', async () => {
             sandbox = false

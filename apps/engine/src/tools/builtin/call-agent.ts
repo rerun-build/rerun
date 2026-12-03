@@ -103,8 +103,10 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                 // Mirrored on the hub before the run starts: a HITL call stops the run without any
                 // completion event, so its `awaiting_*` status has nowhere to land if the session
                 // row only appears later, when someone opens the conversation.
-                // The member behind the calling run, when one is: a conversation of the Chief of Staff is
-                // the thread of one member, and the hub opens it for them.
+                // The member behind the calling run, or behind the chain it was called in, when one is: a
+                // conversation of the Chief of Staff is the thread of one member, and the hub opens it for
+                // them, and what a called coworker stops on reaches them.
+                const memberId = ctx.author?.id ?? ctx.calledBy?.memberId
                 await sendNotification({
                     event: 'agent.session.created',
                     kind: 'info',
@@ -115,7 +117,7 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     title: session.title,
                     source: 'agent',
                     originAgentId: ctx.agent.id,
-                    ...(ctx.author?.id ? { metadata: { authorId: ctx.author.id } } : {}),
+                    ...(memberId ? { metadata: { authorId: memberId } } : {}),
                 })
 
                 // The round trip to the hub leaves time for a deletion: the coworker called may be gone, and
@@ -134,7 +136,7 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     if (ctx.abortSignal?.aborted) throw new Error('the call was stopped before it started')
                     // `fullStream` tees, so following the run for the caller's progress block and
                     // publishing it to the run hub can happen side by side.
-                    run = await startHeadlessRun(callee, session.id, prompt, undefined, { source: 'chat', callableAgentIds: ctx.callableAgentIds, calledBy: { id: ctx.agent.id, name: ctx.agent.config.name, waiting: wait, chain: link.chain, reply: link.reply } })
+                    run = await startHeadlessRun(callee, session.id, prompt, undefined, { source: 'chat', callableAgentIds: ctx.callableAgentIds, calledBy: { id: ctx.agent.id, name: ctx.agent.config.name, waiting: wait, chain: link.chain, reply: link.reply, ...(memberId ? { memberId } : {}) } })
                 } catch (err) {
                     // A run that never started emits no completion event of its own, so the session
                     // just mirrored on the hub would stay `working` forever.

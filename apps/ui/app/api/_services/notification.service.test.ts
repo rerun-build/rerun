@@ -9,7 +9,7 @@ vi.mock('@rerun/analytics/server', () => ({ captureServer: vi.fn(), deterministi
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle, selectMany: mocks.selectMany }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn() }))
-vi.mock('./notification-audience.service', () => ({ writeNotificationPrefs: vi.fn() }))
+vi.mock('./notification-audience.service', () => ({ participantIdOf: vi.fn(), recordSessionParticipant: vi.fn(), writeNotificationPrefs: vi.fn() }))
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: mocks.authenticateEngineToken }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: mocks.ensureForemanAgentRow }))
