@@ -111,6 +111,20 @@ With it, the app emails invitations to a workspace and the access codes of pages
 
 Sign-in codes go out through Supabase unless you set up that hook. See [Set up Supabase](/self-host/install#2-set-up-supabase).
 
+## Browser notifications
+
+With a VAPID key pair, the app subscribes each browser where someone allows notifications, and a question, an approval or an error shows as a system notification even with every Rerun tab closed. It follows the same settings and limits as the phone app's push notifications. Without the pair, notifications only appear while a Rerun tab is open.
+
+Generate the pair once with `npx web-push generate-vapid-keys`. Never change it afterwards: every browser subscribed under the old pair stops receiving anything until its owner opens Rerun again.
+
+| Variable | Required | Default | What it does |
+| --- | --- | --- | --- |
+| `WEB_PUSH_VAPID_PUBLIC_KEY` | Optional | empty | The public key of the pair. Turns browser notifications on, with the private key. |
+| `WEB_PUSH_VAPID_PRIVATE_KEY` | With the public key | empty | The private key of the pair. Never in the browser. |
+| `WEB_PUSH_VAPID_SUBJECT` | Optional | `NEXT_PUBLIC_APP_URL` when it is https, `https://rerun.build` otherwise | Who a push service contacts about your server: an `https:` URL or a `mailto:` address. |
+
+Browsers only allow notifications on an `https` address, or on `localhost`.
+
 ## Sign-in
 
 | Variable | Required | Default | What it does |
