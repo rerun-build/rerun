@@ -26,6 +26,8 @@ export type ShellSettings = {
     remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
+    // Where a link to another site opens; unset, the system's browser.
+    linkTarget?: 'app' | 'browser'
 }
 
 // `arrangements`: the order and the hidden coworkers of each server and workspace (coworker-dock-arrangement).

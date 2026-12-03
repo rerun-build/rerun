@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decideNavigation, decideWindowOpen, isInsecureServer, isPaymentPage, normalizeServerUrl } from '../src/main/url-policy'
+import { decideBrowserNavigation, decideNavigation, decideWindowOpen, isInsecureServer, isPaymentPage, isWebUrl, normalizeServerUrl } from '../src/main/url-policy'
 
 const SERVER = 'https://app.rerun.build'
 
@@ -74,5 +74,33 @@ describe('isPaymentPage', () => {
         expect(isPaymentPage('http://checkout.stripe.com/c/pay')).toBe(false)
         expect(isPaymentPage('https://checkout.stripe.com.evil.com/c/pay')).toBe(false)
         expect(isPaymentPage('https://dashboard.stripe.com/')).toBe(false)
+    })
+})
+
+describe('decideBrowserNavigation', () => {
+    it('keeps the web in Rerun’s browser', () => {
+        expect(decideBrowserNavigation('https://stripe.com/pricing', SERVER)).toBe('stay')
+        expect(decideBrowserNavigation('http://intranet.example.com/q4', SERVER)).toBe('stay')
+        expect(decideBrowserNavigation('https://stripe.com/pricing', null)).toBe('stay')
+    })
+
+    it('sends a page of the server back to the app’s window', () => {
+        expect(decideBrowserNavigation(`${SERVER}/agents/1`, SERVER)).toBe('app')
+    })
+
+    it('sends mail to the system and drops every other scheme', () => {
+        expect(decideBrowserNavigation('mailto:hey@example.com', SERVER)).toBe('system')
+        for (const target of ['javascript:alert(1)', 'file:///etc/passwd', 'rerun-shell://app/find', 'slack://open', 'not a url']) {
+            expect(decideBrowserNavigation(target, SERVER)).toBe('deny')
+        }
+    })
+})
+
+describe('isWebUrl', () => {
+    it('accepts http and https only', () => {
+        expect(isWebUrl('https://example.com')).toBe(true)
+        expect(isWebUrl('http://example.com')).toBe(true)
+        expect(isWebUrl('mailto:hey@example.com')).toBe(false)
+        expect(isWebUrl('javascript:alert(1)')).toBe(false)
     })
 })

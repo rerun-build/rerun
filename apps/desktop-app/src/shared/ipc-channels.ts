@@ -56,6 +56,13 @@ export const IPC = {
     coworkerDockSetRegions: 'rerun-shell:coworker-dock:set-regions',
     coworkerDockSetFocusable: 'rerun-shell:coworker-dock:set-focusable',
     coworkerDockOpenChat: 'rerun-shell:coworker-dock:open-chat',
+    browserAttach: 'rerun-shell:browser:attach',
+    browserSetBounds: 'rerun-shell:browser:set-bounds',
+    browserBack: 'rerun-shell:browser:back',
+    browserForward: 'rerun-shell:browser:forward',
+    browserReload: 'rerun-shell:browser:reload',
+    browserOpenInSystem: 'rerun-shell:browser:open-in-system',
+    browserClose: 'rerun-shell:browser:close',
 } as const
 
 export const IPC_EVENTS = {
@@ -77,6 +84,8 @@ export const IPC_EVENTS = {
     coworkerDockOpenNote: 'rerun-shell:event:coworker-dock-open-note',
     coworkerDockMarkRead: 'rerun-shell:event:coworker-dock-mark-read',
     coworkerDockOpenChat: 'rerun-shell:event:coworker-dock-open-chat',
+    browserOpen: 'rerun-shell:event:browser-open',
+    browserState: 'rerun-shell:event:browser-state',
 } as const
 
 export type AppBootstrap = {

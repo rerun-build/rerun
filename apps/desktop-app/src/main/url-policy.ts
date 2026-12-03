@@ -83,3 +83,22 @@ export function decideWindowOpen(target: string, serverOrigin: string): WindowOp
     if (isExternalUrl(target)) return 'external'
     return 'deny'
 }
+
+export type BrowserNavigationDecision = 'stay' | 'app' | 'system' | 'deny'
+
+// A navigation of Rerun's own browser, `window.open` included (one page at a time, no tabs): the web
+// stays in it, a page of the server goes back to the app's window (the browser shares no session
+// with it), mail goes to the system, and any other scheme goes nowhere.
+export function decideBrowserNavigation(target: string, serverOrigin: string | null): BrowserNavigationDecision {
+    const url = parseUrl(target)
+    if (!url) return 'deny'
+    if (serverOrigin && originOf(url) === serverOrigin) return 'app'
+    if (url.protocol === 'https:' || url.protocol === 'http:') return 'stay'
+    if (url.protocol === 'mailto:') return 'system'
+    return 'deny'
+}
+
+export function isWebUrl(raw: string): boolean {
+    const url = parseUrl(raw)
+    return !!url && (url.protocol === 'https:' || url.protocol === 'http:')
+}

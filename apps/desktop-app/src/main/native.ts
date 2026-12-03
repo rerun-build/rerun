@@ -1,4 +1,4 @@
-import { app, clipboard, Menu, nativeImage, Notification, shell, Tray, type MenuItemConstructorOptions, type WebContents } from 'electron'
+import { app, clipboard, Menu, nativeImage, Notification, Tray, type MenuItemConstructorOptions, type WebContents } from 'electron'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -11,7 +11,7 @@ import { IPC_EVENTS } from '../shared/ipc-channels'
 import { setCoworkerDockEnabled } from './coworker-dock'
 import { storedDockPlacement } from './coworker-dock-placement'
 import { PRODUCT_NAME, shellPlatform } from './identity'
-import { getMainWindow, showMainWindow } from './main-window'
+import { getMainWindow, openLink, showMainWindow } from './main-window'
 import { t } from './messages'
 import { readSettings, updateSettings } from './settings'
 import { quickAskShortcut, setQuickAskShortcut, toggleQuickAsk, voiceQuickAsk } from './quick-ask'
@@ -96,6 +96,7 @@ export function desktopSettings(): DesktopSettings {
         quickAskShortcut: shortcut,
         quickAskVoiceShortcut: storedQuickAskVoiceShortcut(settings),
         coworkerDock: storedDockPlacement(settings.coworkerDock).enabled,
+        linkTarget: settings.linkTarget === 'app' ? 'app' : 'browser',
     }
 }
 
@@ -106,11 +107,12 @@ export function changeDesktopSettings(patch: Partial<DesktopSettings>): DesktopS
         applyOpenAtLogin(next.openAtLogin)
     }
     if (typeof patch.closeToTray === 'boolean') next.closeToTray = patch.closeToTray
+    if (patch.linkTarget === 'app' || patch.linkTarget === 'browser') next.linkTarget = patch.linkTarget
     if (typeof patch.coworkerDock === 'boolean' && patch.coworkerDock !== next.coworkerDock) {
         next.coworkerDock = patch.coworkerDock
         setCoworkerDockEnabled(patch.coworkerDock)
     }
-    updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray })
+    updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray, linkTarget: next.linkTarget })
     // The switch of the web apps that predate the recorder: off clears the shortcut, on restores the default.
     if (typeof patch.quickAsk === 'boolean' && patch.quickAsk !== next.quickAsk) return changeQuickAskShortcut('text', patch.quickAsk ? defaultQuickAskAccelerator(shellPlatform()) : null).settings
     refreshTray()
@@ -208,7 +210,7 @@ export function attachContextMenu(contents: WebContents): void {
             items.push({ type: 'separator' })
         }
         if (params.linkURL && isExternalUrl(params.linkURL)) {
-            items.push({ label: t('context.openLink'), click: () => void shell.openExternal(params.linkURL) })
+            items.push({ label: t('context.openLink'), click: () => void openLink(params.linkURL, contents) })
             items.push({ label: t('context.copyLink'), click: () => clipboard.writeText(params.linkURL) })
             items.push({ type: 'separator' })
         }

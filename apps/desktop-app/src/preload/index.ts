@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { QUICK_ASK_SHORTCUT } from '@rerun/contracts'
-import type { CoworkerDockView, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
+import type { CoworkerDockView, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
 import { IPC, IPC_EVENTS, type FindRequest, type FindResult, type ScreenOverlayMessage, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
 
 // Runs before any script of the page, in an isolated world, in the main frame only. It asks the
@@ -61,7 +61,7 @@ if (bootstrap?.audience === 'app') {
         },
         settings: {
             get: () => ipcRenderer.invoke(IPC.settingsGet) as Promise<DesktopSettings>,
-            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock }) as Promise<DesktopSettings>,
+            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, linkTarget: patch.linkTarget }) as Promise<DesktopSettings>,
         },
         locale: {
             set: (locale) => void ipcRenderer.invoke(IPC.localeSet, String(locale)),
@@ -126,6 +126,18 @@ if (bootstrap?.audience === 'app') {
             setFocusable: (focusable) => void ipcRenderer.invoke(IPC.coworkerDockSetFocusable, focusable === true),
             onOpenChat: (callback) => subscribe<{ agentId: string; sessionId: string }>(IPC_EVENTS.coworkerDockOpenChat, ({ agentId, sessionId }) => callback(agentId, sessionId)),
             openChat: (agentId, sessionId) => void ipcRenderer.invoke(IPC.coworkerDockOpenChat, String(agentId), String(sessionId)),
+        },
+        browser: {
+            attach: () => void ipcRenderer.invoke(IPC.browserAttach),
+            onOpen: (callback) => subscribe<string>(IPC_EVENTS.browserOpen, callback),
+            onState: (callback) => subscribe<DesktopBrowserState>(IPC_EVENTS.browserState, callback),
+            setBounds: (bounds) =>
+                void ipcRenderer.invoke(IPC.browserSetBounds, bounds ? { x: Number(bounds.x), y: Number(bounds.y), width: Number(bounds.width), height: Number(bounds.height) } : null),
+            back: () => void ipcRenderer.invoke(IPC.browserBack),
+            forward: () => void ipcRenderer.invoke(IPC.browserForward),
+            reload: () => void ipcRenderer.invoke(IPC.browserReload),
+            openInSystem: () => void ipcRenderer.invoke(IPC.browserOpenInSystem),
+            close: () => void ipcRenderer.invoke(IPC.browserClose),
         },
         remoteComputer: {
             getState: () => ipcRenderer.invoke(IPC.remoteComputerGetState) as Promise<DesktopRemoteComputerState>,

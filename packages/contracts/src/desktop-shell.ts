@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -117,7 +117,20 @@ export type DesktopSettings = {
     quickAskVoiceShortcut?: string | null
     // The coworker dock on the edge of the screen. `coworkerDock` capability.
     coworkerDock?: boolean
+    // Where a link to another site opens. `browser` capability.
+    linkTarget?: DesktopLinkTarget
 }
+
+// `app`: Rerun's own browser, over the window. `browser`: the system's browser, where the person is
+// signed in to their services (the default, as on the phone).
+export type DesktopLinkTarget = 'app' | 'browser'
+
+// The page Rerun's browser shows, sent again on every change. `open` false: it closed on its own
+// (Escape in the page, the page heading back to Rerun).
+export type DesktopBrowserState = { open: boolean; url: string; title?: string; favicon?: string; loading: boolean; canGoBack: boolean; canGoForward: boolean }
+
+// Where the page sits, in CSS pixels of the window's page.
+export type DesktopBrowserBounds = { x: number; y: number; width: number; height: number }
 
 // `taken`: the system or another app holds the keys, the previous shortcut stays. `invalid`: not a
 // shortcut the shell accepts (see `quickAskAccelerator`).
@@ -362,6 +375,23 @@ export type DesktopShellApi = {
         onOpenChat?(callback: (agentId: string, sessionId: string) => void): Unsubscribe
         // Dock window.
         openChat?(agentId: string, sessionId: string): void
+    }
+    // Only with the `browser` capability, in the main window. The shell draws the page itself over the
+    // box the web app gives it: nothing of the web app shows above it.
+    browser?: {
+        // The page hosts the browser: until then, every link opens in the system's browser.
+        attach(): void
+        // A link to show, when the person keeps links in Rerun.
+        onOpen(callback: (url: string) => void): Unsubscribe
+        onState(callback: (state: DesktopBrowserState) => void): Unsubscribe
+        // Null hides the page (the dialog is closing) without leaving it.
+        setBounds(bounds: DesktopBrowserBounds | null): void
+        back(): void
+        forward(): void
+        reload(): void
+        // The page shown, in the system's browser. The browser closes.
+        openInSystem(): void
+        close(): void
     }
     // Only with the `remoteComputer` capability.
     remoteComputer?: {

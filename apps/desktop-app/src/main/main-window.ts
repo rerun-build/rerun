@@ -7,10 +7,11 @@ import { localPageUrl } from './local-pages'
 import { t } from './messages'
 import { partitionFor } from './server'
 import { prepareSession } from './session'
-import { decideNavigation, decideWindowOpen, isExternalUrl, isPaymentPage, isSameOrigin, parseUrl } from './url-policy'
+import { decideNavigation, decideWindowOpen, isExternalUrl, isPaymentPage, isSameOrigin, isWebUrl, parseUrl } from './url-policy'
 import { restoredBounds, trackBounds } from './window-state'
 import { attachContextMenu, desktopSettings, explainBackgroundOnce, hasTray } from './native'
 import { attachPageZoom } from './page-zoom'
+import { showInAppBrowser } from './in-app-browser'
 
 export const PRELOAD_PATH = join(import.meta.dirname, '../preload/index.cjs')
 
@@ -66,10 +67,18 @@ export function showMainWindow(): void {
     window.focus()
 }
 
+// Always the system's browser: sign-ins (Rerun's, a service's) need the person's own sessions there.
 export async function openExternal(url: string): Promise<boolean> {
     if (!isExternalUrl(url)) return false
     await shell.openExternal(url)
     return true
+}
+
+// A link the person clicked: in Rerun's browser over the page it was clicked in, when they keep links
+// in Rerun and that page hosts the browser, in the system's browser otherwise.
+export async function openLink(url: string, from?: WebContents): Promise<boolean> {
+    if (from && !from.isDestroyed() && isWebUrl(url) && desktopSettings().linkTarget === 'app' && showInAppBrowser(from, url)) return true
+    return openExternal(url)
 }
 
 // A page of the server opened in a new window (the hop to a published page, a data export) lives in
@@ -126,13 +135,13 @@ function guardNavigation(window: BrowserWindow, origin: string): void {
         if (decision === 'stay') return
         event.preventDefault()
         if (isPaymentPage(url)) openPaymentWindow(url, origin)
-        else if (decision === 'external') void openExternal(url)
+        else if (decision === 'external') void openLink(url, contents)
     }
     contents.on('will-navigate', away)
     contents.on('will-redirect', away)
     contents.setWindowOpenHandler(({ url }) => {
         const decision = decideWindowOpen(url, origin)
-        if (decision === 'external') void openExternal(url)
+        if (decision === 'external') void openLink(url, contents)
         if (decision !== 'child') return { action: 'deny' }
         return {
             action: 'allow',

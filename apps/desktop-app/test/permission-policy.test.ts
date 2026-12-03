@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decidePermission } from '../src/main/permission-policy'
+import { decideBrowserPermission, decidePermission } from '../src/main/permission-policy'
 
 const SERVER = 'https://app.rerun.build'
 
@@ -29,5 +29,14 @@ describe('decidePermission', () => {
         expect(decidePermission({ permission: 'notifications', requestingOrigin: 'https://js.stripe.com' }, SERVER)).toBe(false)
         expect(decidePermission({ permission: 'clipboard-read', requestingOrigin: '' }, SERVER)).toBe(false)
         expect(decidePermission({ permission: 'notifications', requestingOrigin: SERVER }, null)).toBe(false)
+    })
+})
+
+describe('decideBrowserPermission', () => {
+    it('lets a site of Rerun’s browser copy, and nothing else', () => {
+        expect(decideBrowserPermission('clipboard-sanitized-write')).toBe(true)
+        for (const permission of ['media', 'notifications', 'geolocation', 'clipboard-read', 'display-capture', 'fullscreen', 'openExternal']) {
+            expect(decideBrowserPermission(permission)).toBe(false)
+        }
     })
 })

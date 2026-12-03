@@ -4,7 +4,7 @@ import { t } from './messages'
 import { quickAskShortcut } from './quick-ask'
 
 export type MenuActions = {
-    openExternal: (url: string) => void
+    openLink: (url: string) => void
     openFind: () => void
     checkForUpdates: () => void
     changeServer: () => void
@@ -96,7 +96,7 @@ export function buildMenu(actions: MenuActions): Menu {
         label: t('menu.help.title'),
         role: 'help',
         submenu: [
-            { label: t('menu.help.docs'), click: () => actions.openExternal(DOCS_URL) },
+            { label: t('menu.help.docs'), click: () => actions.openLink(DOCS_URL) },
         ],
     }
     return Menu.buildFromTemplate([...(mac ? [appMenu] : []), fileMenu, editMenu, viewMenu, windowMenu, helpMenu])

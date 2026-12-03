@@ -17,7 +17,7 @@ export const PRODUCT_NAME = CHANNEL_IDENTITIES[CHANNEL].productName
 
 export const APP_ID = CHANNEL_IDENTITIES[CHANNEL].appId
 
-export const BASE_CAPABILITIES: readonly DesktopShellCapability[] = ['window', 'find', 'links', 'downloads', 'auth', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen']
+export const BASE_CAPABILITIES: readonly DesktopShellCapability[] = ['window', 'find', 'links', 'downloads', 'auth', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser']
 
 export function shellPlatform(): DesktopShellPlatform {
     if (process.platform === 'darwin') return 'mac'
@@ -37,12 +37,18 @@ export function bootstrapPayload(extra: readonly DesktopShellCapability[]) {
 // and Electron: dropped, so sites the app opens in a child window (a sign-in popup, a captcha) see
 // the Chrome they support, and the Rerun server sees the token it renders the desktop chrome for.
 export function shellUserAgent(defaultUserAgent: string): string {
-    const chrome = defaultUserAgent
-        .replace(/ RerunDesktop\/\S+ \([^)]*\)/g, '')
-        .replace(/ Electron\/\S+/, '')
-        // Electron puts the app's own name and version between Gecko and Chrome.
-        .replace(/\(KHTML, like Gecko\) (?:\S+\/\S+ )+Chrome\//, '(KHTML, like Gecko) Chrome/')
-    return `${chrome} ${desktopShellUserAgentToken(shellIdentity())}`
+    return `${chromeUserAgent(defaultUserAgent)} ${desktopShellUserAgentToken(shellIdentity())}`
+}
+
+// Rerun's own browser shows other sites: plain Chrome, without the token.
+export function chromeUserAgent(defaultUserAgent: string): string {
+    return (
+        defaultUserAgent
+            .replace(/ RerunDesktop\/\S+ \([^)]*\)/g, '')
+            .replace(/ Electron\/\S+/, '')
+            // Electron puts the app's own name and version between Gecko and Chrome.
+            .replace(/\(KHTML, like Gecko\) (?:\S+\/\S+ )+Chrome\//, '(KHTML, like Gecko) Chrome/')
+    )
 }
 
 // Developer tools are a menu item of the development and staging apps only.

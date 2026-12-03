@@ -5,6 +5,7 @@ import { completeFromPastedCode, startBrowserSignIn } from './browser-sign-in'
 import { coworkerDockHandlers, resetCoworkerDock } from './coworker-dock'
 import { showDownload } from './downloads'
 import { closeFindBar, find, openFindBar } from './find-bar'
+import { attachBrowserHost, browserNavigate, closeBrowserFor, openBrowserPageInSystem, setBrowserBounds } from './in-app-browser'
 import { bootstrapPayload, shellPlatform } from './identity'
 import { audienceOf, handle } from './ipc'
 import { currentServer, getMainWindow, openExternal, reloadApp, replaceMainWindow, showServerPicker, setTitleBarColors, windowState } from './main-window'
@@ -52,7 +53,16 @@ export function registerIpcHandlers(): void {
     )
     handle(IPC.badgeSet, ['app'], (_event, count: number) => setBadge(Number(count)))
     handle(IPC.settingsGet, ['app'], () => desktopSettings())
-    handle(IPC.settingsSet, ['app'], (_event, patch: Partial<DesktopSettings>) => changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock }))
+    handle(IPC.settingsSet, ['app'], (_event, patch: Partial<DesktopSettings>) =>
+        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, linkTarget: patch?.linkTarget }),
+    )
+    handle(IPC.browserAttach, ['app'], (event) => attachBrowserHost(event.sender))
+    handle(IPC.browserSetBounds, ['app'], (event, bounds: unknown) => setBrowserBounds(event.sender, bounds))
+    handle(IPC.browserBack, ['app'], (event) => browserNavigate(event.sender, 'back'))
+    handle(IPC.browserForward, ['app'], (event) => browserNavigate(event.sender, 'forward'))
+    handle(IPC.browserReload, ['app'], (event) => browserNavigate(event.sender, 'reload'))
+    handle(IPC.browserOpenInSystem, ['app'], (event) => openBrowserPageInSystem(event.sender))
+    handle(IPC.browserClose, ['app'], (event) => closeBrowserFor(event.sender))
     handle(IPC.serverOpenPicker, ['app'], () => showServerPicker())
     handle(IPC.quickAskClose, ['app'], () => hideQuickAsk())
     handle(IPC.quickAskSent, ['app'], (_event, path: string) => {
