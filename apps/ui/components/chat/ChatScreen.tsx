@@ -13,6 +13,7 @@ import { FloatingScreen } from '@/components/desktop/FloatingScreen'
 import { ScreenCard } from '@/components/desktop/ScreenCard'
 import { ScreenFace } from '@/components/desktop/ScreenFace'
 import { ScreenMirror } from '@/components/desktop/ScreenMirror'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useAgentScreen } from '@/hooks/useAgentScreen'
 import { useSeenInThread } from '@/hooks/useSeenInThread'
 import { type TakeoverAskInput, useTakeoverRequest } from '@/hooks/useTakeoverRequest'
@@ -40,7 +41,8 @@ export function ChatScreen({ agentId, active, takeoverAsk, onTakeoverDone, onTak
     const takeover = useTakeoverRequest(agentId, takeoverAsk, onTakeoverDone, onTakeoverSkip)
     // The Chief of Staff's thread is in its column, never in a coworker's sheet of the board.
     const selected = useBoardStore(s => s.selectedAgentId === agentId) || agentId === FOREMAN_AGENT_ID
-    if (!active || !selected) return block.fallback
+    const computer = useWorkspaceFeature('computer')
+    if (!active || !selected || !computer) return block.fallback
     return <ScreenBlock agentId={agentId} takeover={takeover} {...block} />
 }
 

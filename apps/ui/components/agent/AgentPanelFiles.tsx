@@ -20,6 +20,7 @@ import { FileGrid } from '@/components/files/FileGrid'
 import { FilesEmptyState } from '@/components/files/FilesEmptyState'
 import { useSiblingFiles } from '@/components/files/useSiblingFiles'
 import { ShareDialog } from '@/components/published/ShareDialog'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { openPublishedHref } from '@/lib/published/links'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
@@ -33,6 +34,7 @@ type AgentPanelFilesProps = {
 export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPanelFilesProps) {
     const t = useTranslations('agent.agentPanelFiles')
     const errorText = useErrorText()
+    const publish = useWorkspaceFeature('publish')
     const [openFile, setOpenFile] = useState<{ path: string; name: string } | null>(null)
     const [dragOver, setDragOver] = useState(false)
     const [published, setPublished] = useState<PublishedFile[]>([])
@@ -187,8 +189,8 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
                         writeFile={writeFile}
                         onSaved={handleSaved}
                         publicUrl={publishedByName[openFile.name]}
-                        onPublish={() => void handlePublish(openFile.name)}
-                        onUnpublish={() => void handleUnpublish(openFile.name)}
+                        onPublish={publish ? () => void handlePublish(openFile.name) : undefined}
+                        onUnpublish={publish ? () => void handleUnpublish(openFile.name) : undefined}
                         onShareSettings={publishedFileByName[openFile.name] ? () => setSharingSlug(publishedFileByName[openFile.name].slug) : undefined}
                         openUrl={publishedFileByName[openFile.name] ? openPublishedHref(publishedFileByName[openFile.name].slug) : undefined}
                     />
@@ -257,8 +259,8 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
                                             onDownloadFolder={handleDownloadFolder}
                                             contentRevision={contentRevision}
                                             publishedByName={publishedByName}
-                                            onPublish={handlePublish}
-                                            onUnpublish={handleUnpublish}
+                                            onPublish={publish ? handlePublish : undefined}
+                                            onUnpublish={publish ? handleUnpublish : undefined}
                                         />
                                     </div>
                                 )}

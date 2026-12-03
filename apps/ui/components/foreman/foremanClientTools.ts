@@ -1,10 +1,13 @@
 'use client'
 
+import { FULL_ACCESS, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
+
 import { readAgentPicks } from '@/components/foreman/widgets/agent-picks'
 import { openAgentPick } from '@/components/foreman/widgets/AgentPickerCard'
 import { AGENT_TAB_LABELS, resolveTab } from '@/lib/board/types'
 import { isForemanClientTool, type ForemanClientToolName } from '@/lib/foreman/tool-defs'
-import { SETTINGS_PANEL_LABELS } from '@/lib/settings/panels'
+import { SETTINGS_PANEL_LABELS, type SettingsPanel } from '@/lib/settings/panels'
+import { agentTabAllowed } from '@/lib/workspace/feature-tools'
 import { useAccountStore } from '@/stores/account.store'
 import { useBillingStore } from '@/stores/billing.store'
 import { useBoardStore } from '@/stores/board.store'
@@ -23,7 +26,17 @@ type ToolOutput = { ok: true; note?: string } | { ok: false; error: string }
 // session lives in a React context, so the caller reads it and hands it over.
 // `vaultOpen`: the workspace menu opens the Vault only on an active plan or trial.
 // `managed`: an organization runs the workspace and handles its plan.
-export type ForemanClientGates = { apiEntitled: boolean; isSandbox: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean }
+// `features`: what that organization leaves its client, all of it when left out.
+export type ForemanClientGates = { apiEntitled: boolean; isSandbox: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures }
+
+const PANEL_FEATURES: Partial<Record<SettingsPanel, WorkspaceFeature>> = {
+    billing: 'billing',
+    ai_providers: 'aiProviders',
+    api_keys: 'apiKeys',
+    knowledge_base: 'brain',
+}
+
+const CLOSED_BY_ORGANIZATION = 'is switched off in this workspace by the team that runs it. Say so in one line, without offering a way around it.'
 
 function unknownTab(requested: string, labels: Record<string, string>, noun = 'tab'): string {
     const choices = Object.entries(labels).map(([id, label]) => `${id} ("${label}")`)
@@ -41,6 +54,7 @@ function asString(input: unknown, key: string): string | null {
 
 export function runForemanClientTool(name: ForemanClientToolName, input: unknown, gates: ForemanClientGates): ToolOutput {
     const board = useBoardStore.getState()
+    const features = gates.features ?? FULL_ACCESS
 
     switch (name) {
         case 'focus_agent': {
@@ -49,6 +63,7 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             if (!agentId) return { ok: false, error: 'focus_agent needs agentId.' }
             const tab = resolveTab(requested, AGENT_TAB_LABELS)
             if (!tab) return { ok: false, error: unknownTab(requested, AGENT_TAB_LABELS) }
+            if (!agentTabAllowed(features, tab)) return { ok: false, error: `The ${AGENT_TAB_LABELS[tab]} tab ${CLOSED_BY_ORGANIZATION}` }
             openAgentPick({ agentId, tab, conversationId: asString(input, 'conversationId'), runId: asString(input, 'runId') })
             return { ok: true }
         }
@@ -67,6 +82,8 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             if (!requested) return { ok: false, error: 'open_settings needs panel.' }
             const panel = resolveTab(requested, SETTINGS_PANEL_LABELS)
             if (!panel) return { ok: false, error: unknownTab(requested, SETTINGS_PANEL_LABELS, 'panel') }
+            const panelFeature = PANEL_FEATURES[panel]
+            if (panelFeature && !features[panelFeature]) return { ok: false, error: `The ${SETTINGS_PANEL_LABELS[panel]} panel ${CLOSED_BY_ORGANIZATION}` }
             if ((panel === 'workspace' || panel === 'api_keys') && !gates.isAdmin) {
                 return { ok: false, error: `Only an admin of the workspace can open the ${SETTINGS_PANEL_LABELS[panel]} panel, and this user is a member. Say so, and suggest they ask an admin.` }
             }
@@ -107,6 +124,7 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
         }
 
         case 'open_brain_page': {
+            if (!features.brain) return { ok: false, error: `The Brain ${CLOSED_BY_ORGANIZATION}` }
             const settings = useWorkspaceSettingsStore.getState()
             const slug = asString(input, 'slug')
             if (arg(input, 'proposals') === true) settings.openKnowledgeBase('proposals')
@@ -119,10 +137,12 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             const agentId = asString(input, 'agentId')
             const slug = asString(input, 'slug')
             if (!agentId || !slug) return { ok: false, error: 'open_connector_setup needs agentId and slug.' }
+            if (!features.connectApps) return { ok: false, error: `Connecting apps ${CLOSED_BY_ORGANIZATION}` }
             return { ok: true, note: `A row leading to the Apps tab is under your message. Tell them to connect ${slug} from there, and do not ask for the credential yourself.` }
         }
 
         case 'open_vault': {
+            if (!features.vault) return { ok: false, error: `The Vault ${CLOSED_BY_ORGANIZATION}` }
             if (!gates.vaultOpen) return { ok: false, error: 'The Vault opens on an active plan or trial, and this workspace has none. Say so, and offer to open the billing panel instead.' }
             const entryId = asString(input, 'entryId')
             useWorkspaceSettingsStore.getState().openVault(entryId ?? undefined)

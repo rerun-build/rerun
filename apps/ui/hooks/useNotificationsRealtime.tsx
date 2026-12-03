@@ -8,6 +8,7 @@ import { errorHeadline } from '@/lib/notifications/attention-details'
 import { noticeText } from '@/lib/notifications/notice-copy'
 import { ANNOUNCED_STATUS, FINISHED_STATUS } from '@/lib/notifications/announcement'
 import { useBrand } from '@/components/brand/BrandProvider'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { appIconUrl } from '@/lib/brand/icons'
 import { notificationUrl } from '@/lib/app-url'
 import { answerPushesOf, playNotificationSoundOnce, showBrowserNotification } from '@/lib/notifications/browser'
@@ -51,6 +52,11 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
     useEffect(() => {
         userIdRef.current = user?.id
     }, [user?.id])
+    const vault = useWorkspaceFeature('vault')
+    const vaultRef = useRef(vault)
+    useEffect(() => {
+        vaultRef.current = vault
+    }, [vault])
     const tErrors = useTranslations('chatErrors')
     const tErrorsRef = useRef(tErrors)
     useEffect(() => {
@@ -112,7 +118,9 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             const shown = normalizeNotificationPrefs(prefsRef.current).toast && !!status
             const scriptSlug = scriptRoutineSlugOf(row.metadata)
             const openConversation = lostEntry
-                ? () => useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
+                ? vaultRef.current
+                    ? () => useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
+                    : undefined
                 : row.agent_id || fromForeman
                   ? () => openConversationFromNotification({ agentId: row.agent_id, engineAgentId: row.engine_agent_id, engineSessionId: row.engine_session_id, engineRunId: row.engine_run_id, scriptSlug })
                   : undefined

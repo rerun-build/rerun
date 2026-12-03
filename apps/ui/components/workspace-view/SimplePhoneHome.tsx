@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { CoworkerTile, type CoworkerTileActions } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { useBoxViewer } from '@/hooks/useBoxAccess'
@@ -52,6 +53,7 @@ export function SimplePhoneHome() {
     const covered = useBoardCoverStore(s => s.covers > 0)
     const viewer = useBoxViewer()
     const { needsMachineReason } = useWorkspaceAccess()
+    const createCoworkers = useWorkspaceFeature('createCoworkers')
     const [pins, setPins] = useState<string[]>([])
     const [grouping, setGrouping] = useState<ListGrouping>('recent')
     const [collapsed, setCollapsed] = useState<string[]>([])
@@ -105,25 +107,27 @@ export function SimplePhoneHome() {
                 <span className="flex-1" />
                 <HelpButton />
                 <UpgradePill />
-                <DropdownMenu>
-                    <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="rounded-full">
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="outline" size="icon" aria-label={tBuilder('create')} disabled={!!needsMachineReason} className="size-11 rounded-full">
-                                <PlusIcon className="size-5" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                    </TooltipDisabledReason>
-                    <DropdownMenuContent align="end" className="w-auto">
-                        <DropdownMenuItem onSelect={() => useBuilderDialogsStore.getState().openNewAgent()} className="gap-2 whitespace-nowrap">
-                            <CirclePlusIcon className="size-4" />
-                            {tBuilder('newCoworker')}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onSelect={() => useBuilderDialogsStore.getState().openLibrary()} className="gap-2 whitespace-nowrap">
-                            <GridIcon className="size-4" />
-                            {tBuilder('template')}
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                {createCoworkers && (
+                    <DropdownMenu>
+                        <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="rounded-full">
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="outline" size="icon" aria-label={tBuilder('create')} disabled={!!needsMachineReason} className="size-11 rounded-full">
+                                    <PlusIcon className="size-5" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                        </TooltipDisabledReason>
+                        <DropdownMenuContent align="end" className="w-auto">
+                            <DropdownMenuItem onSelect={() => useBuilderDialogsStore.getState().openNewAgent()} className="gap-2 whitespace-nowrap">
+                                <CirclePlusIcon className="size-4" />
+                                {tBuilder('newCoworker')}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onSelect={() => useBuilderDialogsStore.getState().openLibrary()} className="gap-2 whitespace-nowrap">
+                                <GridIcon className="size-4" />
+                                {tBuilder('template')}
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                )}
             </header>
 
             <div className="min-h-0 flex-1 overflow-y-auto pb-28">

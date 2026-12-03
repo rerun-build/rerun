@@ -1,6 +1,6 @@
 'use client'
 
-import { AGENT_TABS } from '@/components/agent/agent-tabs'
+import { AGENT_TABS, useAgentTabAllowed } from '@/components/agent/agent-tabs'
 import { AgentViewBody } from '@/components/agent/sheet/AgentViewBody'
 import { SidePanelTabSwitcher } from '@/components/layout/SidePanelTabSwitcher'
 import { Button } from '@/components/ui/button'
@@ -57,7 +57,8 @@ export function AgentView({ agent, tab, onTabChange, onBack, onClose, onOpenSess
     const mood = useAgentBuddyMood(agent.id)
     const servicesNeedConfig = useConnectorServices(agent.id).needsConfig
     // The install editor is the template author's: anyone else sent there lands on the screen's first tab.
-    const hidden = (id: AgentViewTab) => (id === 'setup' && !isTemplateAuthor) || !!withoutTabs?.includes(id)
+    const allowed = useAgentTabAllowed()
+    const hidden = (id: AgentViewTab) => (id === 'setup' && !isTemplateAuthor) || !!withoutTabs?.includes(id) || !allowed(id)
     const siblings: readonly AgentViewTab[] = AGENT_SHEET_VIEWS[agentSheetViewOf(tab)]
     const shown: AgentViewTab = hidden(tab) ? (siblings.find(id => !hidden(id)) ?? siblings[0]) : tab
     const view = agentSheetViewOf(shown)
@@ -71,7 +72,7 @@ export function AgentView({ agent, tab, onTabChange, onBack, onClose, onOpenSess
             <SidePanelTabSwitcher tabs={switcherTabs} value={shown} onChange={onTabChange} />
             <div className="relative min-h-0 flex-1 overflow-hidden">
                 <div className="absolute inset-0 flex flex-col">
-                    <AgentViewBody agent={agent} tab={shown} onOpenSession={onOpenSession} />
+                    {!hidden(shown) && <AgentViewBody agent={agent} tab={shown} onOpenSession={onOpenSession} />}
                 </div>
                 {overlay && <div className="absolute inset-0 z-10 flex flex-col bg-background">{overlay}</div>}
             </div>

@@ -9,6 +9,7 @@ import { readAgentJobAction } from '@/app/api/_actions/onboarding.actions'
 import { NewAgentForm } from '@/components/dialogs/new-agent/NewAgentForm'
 import { NewAgentModelPicker } from '@/components/dialogs/new-agent/NewAgentModelPicker'
 import { SplitDialogContent } from '@/components/dialogs/SplitDialogContent'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { useCanManageSpace } from '@/hooks/useBoxAccess'
 import { useConnectorCatalog } from '@/lib/new-agent/useConnectorCatalog'
@@ -54,5 +55,6 @@ export function NewAgentDialog({ open, onOpenChange, onBrowseTemplates, spaceId 
 // cross, Create, Browse templates): the next coworker starts again on the workspace default.
 function NewAgentFormWithModel({ onCreate, ...form }: Omit<ComponentProps<typeof NewAgentForm>, 'read' | 'onCreate' | 'modelSlot'> & { onCreate: (agent: NewAgentRequest, model: PinnedModel | null) => void }) {
     const [model, setModel] = useState<PinnedModel | null>(null)
-    return <NewAgentForm {...form} read={readAgentJobAction} onCreate={agent => onCreate(agent, model)} modelSlot={<NewAgentModelPicker value={model} onChange={setModel} />} />
+    const modelPicker = useWorkspaceFeature('modelPicker')
+    return <NewAgentForm {...form} read={readAgentJobAction} onCreate={agent => onCreate(agent, model)} modelSlot={modelPicker && <NewAgentModelPicker value={model} onChange={setModel} />} />
 }

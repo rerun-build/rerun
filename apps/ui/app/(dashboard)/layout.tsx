@@ -23,6 +23,8 @@ import { NoHostAccess } from '@/components/brand/NoHostAccess'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import { WorkspaceBrandProvider } from '@/components/brand/WorkspaceBrandProvider'
+import { WorkspaceFeaturesProvider, type InitialWorkspaceFeatures } from '@/components/workspace/WorkspaceFeaturesProvider'
+import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isWhiteLabel } from '@rerun/contracts'
 import { getTranslations } from 'next-intl/server'
@@ -41,10 +43,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
     // The team on a customer's account must not open that customer's conversation. On Rerun's address the
     // key is there whatever the workspace: going from a managed one to another reloads nothing.
     const opensAccountChat = !isWhiteLabel(hostBrand) && !isTeamSession(cookieStore.get(TEAM_SESSION_COOKIE)?.value, session.user?.id)
-    const [brand, supportChatToken] = await Promise.all([
-        !isWhiteLabel(hostBrand) && session.workspace && isManagedWorkspace(session.workspace) ? workspaceBrand(session.workspace.id) : hostBrand,
+    const managedWorkspace = session.workspace && isManagedWorkspace(session.workspace) ? session.workspace : null
+    const [brand, supportChatToken, features] = await Promise.all([
+        !isWhiteLabel(hostBrand) && managedWorkspace ? workspaceBrand(managedWorkspace.id) : hostBrand,
         session.user && opensAccountChat ? supportChatTokenOf(createServiceRoleClient(), session.user.id) : null,
+        managedWorkspace && !session.membership?.organization_staff ? workspaceFeaturesOf(managedWorkspace.id) : null,
     ])
+    const initialFeatures: InitialWorkspaceFeatures = managedWorkspace && features ? { workspaceId: managedWorkspace.id, features } : null
     // The session this request already verified, so the browser does not read it again before the board.
     const initialSession: InitialSession | null = session.user && session.workspace && session.membership ? { user: session.user, workspace: session.workspace, role: session.membership.role, boxScope: session.membership.box_scope, organizationStaff: session.membership.organization_staff } : null
     // Les miroirs des préférences de la colonne, ouverture et placement, pour la rendre déjà à sa place.
@@ -55,18 +60,20 @@ export default async function DashboardLayout({ children }: { children: React.Re
     return (
         <SessionProvider initial={initialSession} hostScope={hostScope}>
             <WorkspaceBrandProvider initial={brand}>
-                <FeatureFlagsProvider apps={apps}>
-                    <WorkspaceViewProvider initialView={workspaceView}>
-                        <CoworkerLooks>
-                            <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
-                        </CoworkerLooks>
-                        <RerunOnly>
-                            <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
-                        </RerunOnly>
-                        <WorkspaceSwitchLoader />
-                        <QuickAskReceiver />
-                    </WorkspaceViewProvider>
-                </FeatureFlagsProvider>
+                <WorkspaceFeaturesProvider initial={initialFeatures}>
+                    <FeatureFlagsProvider apps={apps}>
+                        <WorkspaceViewProvider initialView={workspaceView}>
+                            <CoworkerLooks>
+                                <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                            </CoworkerLooks>
+                            <RerunOnly>
+                                <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
+                            </RerunOnly>
+                            <WorkspaceSwitchLoader />
+                            <QuickAskReceiver />
+                        </WorkspaceViewProvider>
+                    </FeatureFlagsProvider>
+                </WorkspaceFeaturesProvider>
             </WorkspaceBrandProvider>
         </SessionProvider>
     )

@@ -1,4 +1,5 @@
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
+import { FULL_ACCESS, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
 
 export const CONTROL_COMMAND_IDS = [
     'new_agent',
@@ -49,6 +50,21 @@ export type ControlGates = {
     hasChangelog: boolean
     darkTheme: boolean
     supportAvailable: boolean
+    // What the organization that runs the workspace leaves its client; all of it elsewhere.
+    features?: WorkspaceFeatures
+}
+
+// A command whose feature is closed is not offered at all.
+const COMMAND_FEATURES: Partial<Record<ControlCommandId, WorkspaceFeature>> = {
+    new_agent: 'createCoworkers',
+    browse_templates: 'createCoworkers',
+    new_box: 'createCoworkers',
+    billing: 'billing',
+    ai_providers: 'aiProviders',
+    api_keys: 'apiKeys',
+    webhooks: 'webhooks',
+    company_brain: 'brain',
+    shared_files: 'brain',
 }
 
 // Why a command is disabled, in the reader's language. The English is for the tests and the labs.
@@ -85,7 +101,8 @@ export function buildControlCommands(gates: ControlGates, reasons: ControlReason
         gates.hasChangelog && command('whats_new', 'settings', "What's new", ['changelog', 'updates', 'release']),
     ]
 
-    return commands.filter((entry): entry is ControlCommand => entry !== false)
+    const features = gates.features ?? FULL_ACCESS
+    return commands.filter((entry): entry is ControlCommand => entry !== false && (!COMMAND_FEATURES[entry.id] || features[COMMAND_FEATURES[entry.id]!]))
 }
 
 const MAX_RECENT_AGENTS = 5

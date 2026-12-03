@@ -17,6 +17,7 @@ import { detectMobileOs } from '@/lib/in-app-browser'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { useSyncExternalStore } from 'react'
 import { useBrand } from '@/components/brand/BrandProvider'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { brandDocsUrl } from '@/lib/brand/links'
 import { landingUrl } from '@/lib/site'
 import { isWhiteLabel } from '@rerun/contracts'
@@ -108,9 +109,10 @@ export function HelpMenuItems({ onOpenGettingStarted }: { onOpenGettingStarted: 
 }
 
 export function ToolbarDialogs() {
+    const billing = useWorkspaceFeature('billing')
     return (
         <>
-            <BillingDialog />
+            {billing && <BillingDialog />}
             <NotificationsDialog />
             <NotificationPermissionDialog />
             <SubscriptionOfferDialog />

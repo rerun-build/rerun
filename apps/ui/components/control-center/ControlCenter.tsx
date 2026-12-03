@@ -10,6 +10,7 @@ import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { AgentStatus, IsoAgent } from '@/lib/board/types'
 import { buildControlCommands, type ControlCommand, type ControlCommandId } from '@/lib/control-center/commands'
 import { useSupport } from '@/components/brand/useSupport'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { parseQuery, searchItems } from '@/lib/control-center/search'
 import { MACHINE_SOURCES, SEARCH_FILTERS, splitPath, stillSearching, type SearchFilter, type SearchSource } from '@/lib/control-center/global-search'
 import { BellIcon, BoxIcon, BrainIcon, CirclePlusIcon, CreditCardIcon, FileTextIcon, FocusCenterIcon, FolderIcon, GridIcon, HeadsetIcon, KeyboardIcon, KeyIcon, LayersIcon, LockKeyholeIcon, MegaphoneIcon, MessageCircle, MessageCircleQuestionIcon, MonitorIcon, MoonIcon, SettingsIcon, SunIcon, TableIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
@@ -98,6 +99,7 @@ export function ControlCenter() {
     const foremanLabel = useTranslations('workspaceView.foreman')('name', foremanName)
     const tReasons = useTranslations('workspace.access')
     const agentTabs = useAgentTabs()
+    const features = useWorkspaceFeatures()
     const open = useControlCenterStore(s => s.open)
     const setOpen = useControlCenterStore(s => s.setOpen)
     const recentAgentIds = useControlCenterStore(s => s.recentAgentIds)
@@ -282,7 +284,8 @@ export function ControlCenter() {
         )
         // A soul usually names its coworker: typing the name opens the coworker, never its soul.
         const matchedIds = new Set(matched.map(({ agent }) => agent.id))
-        const soulHits = fresh.filter(hit => hit.kind === 'coworker').filter(hit => !matchedIds.has(hit.agentId))
+        const configShown = features.coworkerConfig !== 'hidden'
+        const soulHits = configShown ? fresh.filter(hit => hit.kind === 'coworker').filter(hit => !matchedIds.has(hit.agentId)) : []
 
         const coworkers: HitRow[] = [
             ...matched.map(({ agent }): HitRow => ({ ...agentRow(agent, 'hits'), badge: undefined, source: 'coworker', snippet: agent.description ?? undefined })),
@@ -296,10 +299,13 @@ export function ControlCenter() {
         const machineRows = fresh.flatMap((hit, index): HitRow[] => {
             const id = `hits-${hit.kind}-${index}`
             if (hit.kind === 'coworker') return []
-            if (hit.kind === 'brain') return [{ id, label: hit.title, leading: { kind: 'icon', icon: BrainIcon }, source: 'brain', snippet: hit.snippet, onSelect: run(() => useWorkspaceSettingsStore.getState().openBrainPage(hit.slug)) }]
+            if (hit.kind === 'brain') return features.brain ? [{ id, label: hit.title, leading: { kind: 'icon', icon: BrainIcon }, source: 'brain', snippet: hit.snippet, onSelect: run(() => useWorkspaceSettingsStore.getState().openBrainPage(hit.slug)) }] : []
             const owner = ownerOf(hit.agentId)
             if (owner === undefined) return []
             const agentId = hit.agentId
+            if (!agentId && !features.brain) return []
+            if (agentId && hit.kind === 'skill' && !configShown) return []
+            if (agentId && hit.kind === 'file' && !features.computer) return []
             if (hit.kind === 'skill') {
                 return [{ id, label: hit.name, detail: agentId ? t('hit.skill', { owner }) : t('hit.brainSkill'), leading: { kind: 'icon', icon: LayersIcon }, source: 'skill', snippet: hit.snippet, onSelect: run(() => (agentId ? useBoardStore.getState().openAgentSkill(agentId, hit.slug) : useWorkspaceSettingsStore.getState().openBrainSkill(hit.slug))) }]
             }
@@ -340,7 +346,7 @@ export function ControlCenter() {
     }
 
     function rootSections(): ControlSection[] {
-        const commands = buildControlCommands({ isSandbox: workspace?.is_sandbox ?? false, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { sandbox: tReasons('sandboxNone'), admin: tReasons('adminsOnly'), singleBox: tReasons('sandboxSingleBox') }).map(command => ({
+        const commands = buildControlCommands({ features, isSandbox: workspace?.is_sandbox ?? false, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { sandbox: tReasons('sandboxNone'), admin: tReasons('adminsOnly'), singleBox: tReasons('sandboxSingleBox') }).map(command => ({
             ...command,
             label: command.id === 'toggle_theme' ? t(darkTheme ? 'commands.toggle_theme_light' : 'commands.toggle_theme_dark') : t(`commands.${command.id}`, foremanName),
         }))
@@ -414,18 +420,20 @@ export function ControlCenter() {
         const tabRows = searchItems(tabs, text).map((tab): ControlRow => ({ id: `tab-${tab.id}`, label: tab.label, detail: tab.description, leading: { kind: 'icon', icon: tab.icon }, onSelect: run(() => board.focusAgentOnBoard(agent.id, tab.id)) }))
 
         const actions: (ControlRow & { keywords?: string[] })[] = []
-        actions.push({
-            id: 'agent-desktop',
-            label: t('agent.desktop'),
-            detail: t('agent.desktopDetail'),
-            keywords: ['screen', 'browser', 'computer'],
-            leading: { kind: 'icon', icon: MonitorIcon },
-            disabledReason: needsMachineReason,
-            onSelect: run(() => {
-                board.focusAgentOnBoard(agent.id)
-                useDesktopStore.getState().openDesktop(agent.id)
-            }),
-        })
+        if (features.computer) {
+            actions.push({
+                id: 'agent-desktop',
+                label: t('agent.desktop'),
+                detail: t('agent.desktopDetail'),
+                keywords: ['screen', 'browser', 'computer'],
+                leading: { kind: 'icon', icon: MonitorIcon },
+                disabledReason: needsMachineReason,
+                onSelect: run(() => {
+                    board.focusAgentOnBoard(agent.id)
+                    useDesktopStore.getState().openDesktop(agent.id)
+                }),
+            })
+        }
         if (spaces.length > 1) {
             const enter = drill({ kind: 'move', agentId: agent.id })
             actions.push({ id: 'agent-move', label: t('agent.move'), detail: boxName(agent.spaceId), keywords: ['box', 'team'], leading: { kind: 'icon', icon: BoxIcon }, onSelect: enter, onDrill: enter })

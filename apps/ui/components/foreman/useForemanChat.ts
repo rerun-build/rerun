@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { OrbActivity } from '@/components/foreman/Orb'
 import { isForemanClientTool, runForemanClientTool, type ForemanClientGates } from '@/components/foreman/foremanClientTools'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { refreshForemanSurface } from '@/components/foreman/useForemanSurface'
 import { getRunAction } from '@/app/api/_actions/agent.actions'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
@@ -63,14 +64,15 @@ export function useForemanChat() {
     const engaged = useForemanStore(state => state.engaged)
     const { workspace, refreshPhoneStep } = useSession()
     const isAdmin = useIsWorkspaceAdmin()
+    const features = useWorkspaceFeatures()
 
     // A client tool that opens a locked panel has to know it is locked, and the session is a React
     // context. Kept in a ref rather than read in the closure below: useChat holds on to the options
     // it was given, and a workspace read there would be the one of the first render forever.
-    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isSandbox: false, isAdmin: false, vaultOpen: false })
+    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isSandbox: false, isAdmin: false, vaultOpen: false, features })
     useEffect(() => {
-        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isSandbox: !!workspace?.is_sandbox, isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace) }
-    }, [workspace, isAdmin])
+        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isSandbox: !!workspace?.is_sandbox, isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features }
+    }, [workspace, isAdmin, features])
 
     // The run the engine is streaming, so Stop can end it there and not only close the stream, and a
     // stream that drops can be picked up again. Kept in the store: the transport reads it when it

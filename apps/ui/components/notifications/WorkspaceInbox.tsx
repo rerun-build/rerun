@@ -10,6 +10,7 @@ import { InboxClearAllDialog, InboxMarkAllMenu } from '@/components/notification
 import { InboxPeekCard } from '@/components/notifications/InboxPeekCard'
 import { InboxQuickReply } from '@/components/notifications/InboxQuickReply'
 import { InboxRowMenu } from '@/components/notifications/InboxRowMenu'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useInboxAnnouncer } from '@/hooks/useInboxAnnouncer'
 import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
 import { useInboxPeek, type InboxPeekTarget } from '@/hooks/useInboxPeek'
@@ -44,6 +45,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     const onEngine = useForemanStore(state => state.surface === 'engine')
     const agents = useBoardStore(s => s.agents)
     const hydrated = useBoardStore(s => s.hydrated)
+    const vault = useWorkspaceFeature('vault')
     const { items, sessions } = useInboxItems()
     // Until its notification is read, a row may well be someone else's: it waits rather than flashes.
     const reasonsLoaded = sessions.every(s => s.reason !== undefined)
@@ -113,7 +115,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             show(null)
             return openMention(notification.mention)
         }
-        if (notification.vaultEntry) {
+        if (notification.vaultEntry && vault) {
             show(null)
             return useWorkspaceSettingsStore.getState().openVault(notification.vaultEntry.itemId)
         }
@@ -121,7 +123,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             return show({ peek: { entry: entryOf(notification), target: { agentId: notification.agentId, sessionId: rowOf(notification)?.id ?? null, engineSessionId: notification.engineSessionId }, engineRunId: notification.engineRunId } })
         }
         show({ notification })
-    }, [current, show, entryOf, rowOf])
+    }, [current, show, entryOf, rowOf, vault])
 
     const openItem = useCallback((item: InboxItem) => {
         if (PEEK_STATUSES.has(item.status) && !item.sessionIds) {

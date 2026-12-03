@@ -4,7 +4,9 @@ import { useTranslations } from 'next-intl'
 import { type ComponentType, type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { agentKindPolicy } from '@rerun/contracts'
 
+import { useAgentTabAllowed } from '@/components/agent/agent-tabs'
 import { AgentComputerThumbnail } from '@/components/agent/sheet/AgentComputerThumbnail'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { BuddyCustomizer } from '@/components/agent/sheet/BuddyCustomizer'
 import { CoworkerNotificationBell } from '@/components/agent/sheet/CoworkerNotificationBell'
 import { Button } from '@/components/ui/button'
@@ -81,10 +83,12 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
     const policy = agentKindPolicy(agent.kind ?? 'coworker')
     const canManage = useCanManageAgent(agent.id)
     const manageDisabledReason = needsMachineReason ?? (canManage ? null : boxManageReason)
-    const shown = (tab: CardDestination) => !withoutDestinations?.includes(tab)
+    const allowed = useAgentTabAllowed()
+    const features = useWorkspaceFeatures()
+    const shown = (tab: CardDestination) => !withoutDestinations?.includes(tab) && allowed(tab)
     const footer = FOOTER.filter(shown)
-    const deletable = policy.deletable && onDelete
-    const actions = <CardActions agent={agent} onShare={policy.shareable ? onShare : undefined} shareDisabledReason={manageDisabledReason} />
+    const deletable = policy.deletable && features.createCoworkers && onDelete
+    const actions = <CardActions agent={agent} onShare={policy.shareable && features.shareLinks ? onShare : undefined} shareDisabledReason={manageDisabledReason} />
     const close = (
         <Button aria-label={t('close')} variant="ghost" size="icon-sm" onClick={onClose}>
             <XIcon className="size-4" />
@@ -111,7 +115,7 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
                     ))}
                     {extraRows}
                 </div>
-                <AgentComputerThumbnail key={`${agent.id}:${needsMachineReason}`} agentId={agent.id} working={working} disabledReason={needsMachineReason} onOpen={onOpenComputer} />
+                {features.computer && <AgentComputerThumbnail key={`${agent.id}:${needsMachineReason}`} agentId={agent.id} working={working} disabledReason={needsMachineReason} onOpen={onOpenComputer} />}
             </div>
             {(footer.length > 0 || deletable) && (
                 <div className="shrink-0 space-y-2 border-t border-border p-3">

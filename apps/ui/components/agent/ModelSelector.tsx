@@ -10,6 +10,7 @@ import { ModelPillTrigger, type PillConfirmation } from '@/components/agent/Mode
 import { PlanLimitDetail, PlanLimitHint, RerunCreditHint, usePlanWindowsSummary, useRerunCreditDetail } from '@/components/agent/PlanLimitHint'
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { useClaudePlanOffered } from '@/components/connections/NoPlanNotice'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { IntelligenceLevel } from '@/components/ui/intelligence-level'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { patchAgentModel } from '@/hooks/useAgentContext'
@@ -184,6 +185,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     const errorText = useErrorText()
     // Someone who only uses the coworker's Box sees the rows greyed.
     const canSetDefault = useCanPickAgentModel(agentId)
+    const features = useWorkspaceFeatures()
     const rerunCredit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
     const addAiProvider = useWorkspaceSettingsStore(state => state.addAiProvider)
@@ -234,8 +236,8 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
         if (hasAvailable) {
             openedOnRequestRef.current = true
             setOpen(true)
-        } else openAiProviders()
-    }, [pickerRequestedFor, pickerKey, loading, hasAvailable, consumePickerRequest, openAiProviders])
+        } else if (features.aiProviders) openAiProviders()
+    }, [pickerRequestedFor, pickerKey, loading, hasAvailable, consumePickerRequest, openAiProviders, features.aiProviders])
 
     const close = useCallback(() => {
         openedOnRequestRef.current = false
@@ -346,6 +348,8 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
         </PopoverTrigger>
     )
 
+    if (!features.modelPicker) return null
+
     if (loading) {
         return (
             <div className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground">
@@ -357,6 +361,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     }
 
     if (!hasAvailable) {
+        if (!features.aiProviders) return null
         return (
             <button
                 type="button"
@@ -430,6 +435,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
     const connectedProviders = useMemo(() => new Set(groups.map(group => group.provider)), [groups])
     const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok'))
     const hasOwnConnection = groups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
+    const aiProviders = useWorkspaceFeatures().aiProviders
 
     const connectSubscription = (provider: SubscriptionProvider) => {
         track('connection_cta_clicked', { source: 'model_picker' })
@@ -507,12 +513,16 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                         })}
                     </CommandGroup>
                 ))}
-                {missingSubscriptions.length > 0 &&
+                {aiProviders && missingSubscriptions.length > 0 &&
                     (hasOwnConnection ? <SubscriptionNudge providers={missingSubscriptions} onConnect={connectSubscription} /> : <SubscriptionPitch providers={missingSubscriptions} onConnect={connectSubscription} />)}
-                <CommandSeparator />
-                <CommandGroup>
-                    <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} onConnect={onAddProvider} onManage={onManage} />
-                </CommandGroup>
+                {aiProviders && (
+                    <>
+                        <CommandSeparator />
+                        <CommandGroup>
+                            <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} onConnect={onAddProvider} onManage={onManage} />
+                        </CommandGroup>
+                    </>
+                )}
             </CommandList>
         </Command>
     )

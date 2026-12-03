@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanManageAgent, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent } from '@/lib/board/types'
@@ -128,10 +129,11 @@ function TileItems({ agent, actions, kit: { Item, Separator, Sub, SubTrigger, Su
     const otherBoxes = spaces.filter(space => space.id !== agent.spaceId && manageable.has(space.id))
     const reason = canManage ? undefined : manageReason
     const policy = agentKindPolicy(agent.kind ?? 'coworker')
-    const duplicable = policy.duplicable && !!actions.onDuplicate
+    const createCoworkers = useWorkspaceFeature('createCoworkers')
+    const duplicable = policy.duplicable && createCoworkers && !!actions.onDuplicate
     const onMoveToBox = policy.onBoard ? actions.onMoveToBox : undefined
     const movable = !!onMoveToBox
-    const deletable = policy.deletable && !!actions.onDelete
+    const deletable = policy.deletable && createCoworkers && !!actions.onDelete
     return (
         <>
             {actions.onNewConversation && (

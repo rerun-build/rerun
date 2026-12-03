@@ -9,6 +9,7 @@ import { readFirstName } from '@/lib/naming/first-name'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 
 // Null until the board is hydrated: an empty agent list before that would flash the "no coworkers
 // yet" screen at someone who has a team.
@@ -38,5 +39,11 @@ export function useForemanTeamEmptyState(): { model: TeamEmptyStateModel; now: n
         [t, foremanName],
     )
 
-    return useMemo(() => (hydrated ? { model: teamEmptyStateOf({ agents, schedules, firstName, now, copy }), now } : null), [hydrated, agents, schedules, firstName, now, copy])
+    const createCoworkers = useWorkspaceFeature('createCoworkers')
+    return useMemo(() => {
+        if (!hydrated) return null
+        const model = teamEmptyStateOf({ agents, schedules, firstName, now, copy })
+        // Where the organization keeps coworkers for itself to create, nothing offers to build one.
+        return { model: createCoworkers ? model : { ...model, subtitle: agents.length ? model.subtitle : null, rows: model.rows.filter(row => row.leading !== 'build' && row.leading !== 'template') }, now }
+    }, [hydrated, agents, schedules, firstName, now, copy, createCoworkers])
 }

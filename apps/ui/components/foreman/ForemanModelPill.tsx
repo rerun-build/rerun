@@ -4,6 +4,7 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
 import { ModelSelector } from '@/components/agent/ModelSelector'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useForemanStore } from '@/stores/foreman.store'
 
@@ -12,5 +13,6 @@ import { useForemanStore } from '@/stores/foreman.store'
 export function ForemanModelPill() {
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
     const open = useForemanStore(state => state.open)
-    return open === true ? <ModelSelector agentId={FOREMAN_AGENT_ID} agentName={foremanName} /> : null
+    const modelPicker = useWorkspaceFeature('modelPicker')
+    return open === true && modelPicker ? <ModelSelector agentId={FOREMAN_AGENT_ID} agentName={foremanName} /> : null
 }

@@ -14,6 +14,7 @@ import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { SERVERS_ENABLED } from '@rerun/cloud/servers'
 import { CreateWorkspaceDialog } from '@/components/dialogs/CreateWorkspaceDialog'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { CreditMeter, UpgradePill } from '@rerun/cloud/billing.client'
 import { OrganizationMenuItem } from '@rerun/cloud/organizations.client'
 import { ExpertProfileDialog } from '@/components/dialogs/ExpertProfileDialog'
@@ -89,6 +90,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const whiteLabel = isWhiteLabel(useBrand())
     const manager = useWorkspaceManager()
     const managed = manager !== null
+    const features = useWorkspaceFeatures()
     const tManaged = useTranslations('managed.paused')
     const t = useTranslations('layout.workspaceMenu')
     const errorText = useErrorText()
@@ -178,9 +180,9 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const trialing = workspace.subscription_status === 'trialing'
     // Refer a friend lives in the plan dialog, which only a paying Stripe subscriber gets.
     const canRefer = !whiteLabel && !managed && BILLING_ENABLED && !workspace.is_sandbox && workspace.subscription_status === 'active' && !!workspace.stripe_customer_id && !isLifetimePlan(workspace)
-    const showCredit = !workspace.is_sandbox && !credit.none && (credit.budgetMicros > 0 || managed) && workspace.subscription_status !== 'past_due'
+    const showCredit = features.billing && !workspace.is_sandbox && !credit.none && (credit.budgetMicros > 0 || managed) && workspace.subscription_status !== 'past_due'
 
-    const apiKeysItem = (
+    const apiKeysItem = features.apiKeys && (
         <DisabledWithReason allowed={workspaceAdmin && !apiPaused} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.apiKeys')}>
             <DropdownMenuItem
                 disabled={!workspaceAdmin || apiPaused}
@@ -198,7 +200,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
         </DisabledWithReason>
     )
 
-    const webhooksItem = (
+    const webhooksItem = features.webhooks && (
         <DisabledWithReason allowed={workspaceAdmin && !apiPaused} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.webhooks')}>
             <DropdownMenuItem
                 disabled={!workspaceAdmin || apiPaused}
@@ -295,30 +297,36 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
 
     const workspaceItemsSection = (
         <>
-            <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('knowledge_base')} className="gap-2 text-muted-foreground">
-                    <BrainIcon className="size-4" />
-                    {t('brain')}
-                    {brainProposals > 0 && (
-                        <span className="ms-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] text-white tabular-nums" aria-label={t('brainProposals', { count: brainProposals })}>
-                            {brainProposals}
-                        </span>
-                    )}
-                </DropdownMenuItem>
-            </DisabledWithReason>
-            <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('ai_providers')} className="gap-2 text-muted-foreground">
-                    <LockKeyholeIcon className="size-4" />
-                    {t('aiProviders')}
-                </DropdownMenuItem>
-            </DisabledWithReason>
-            <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('vault')} className="gap-2 text-muted-foreground">
-                    <LockIcon className="size-4" />
-                    {t('vault')}
-                    {vaultSignedOut > 0 && <span className="ms-auto size-2 rounded-full bg-attention" aria-label={t('vaultSignedOut')} />}
-                </DropdownMenuItem>
-            </DisabledWithReason>
+            {features.brain && (
+                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
+                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('knowledge_base')} className="gap-2 text-muted-foreground">
+                        <BrainIcon className="size-4" />
+                        {t('brain')}
+                        {brainProposals > 0 && (
+                            <span className="ms-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] text-white tabular-nums" aria-label={t('brainProposals', { count: brainProposals })}>
+                                {brainProposals}
+                            </span>
+                        )}
+                    </DropdownMenuItem>
+                </DisabledWithReason>
+            )}
+            {features.aiProviders && (
+                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
+                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('ai_providers')} className="gap-2 text-muted-foreground">
+                        <LockKeyholeIcon className="size-4" />
+                        {t('aiProviders')}
+                    </DropdownMenuItem>
+                </DisabledWithReason>
+            )}
+            {features.vault && (
+                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
+                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('vault')} className="gap-2 text-muted-foreground">
+                        <LockIcon className="size-4" />
+                        {t('vault')}
+                        {vaultSignedOut > 0 && <span className="ms-auto size-2 rounded-full bg-attention" aria-label={t('vaultSignedOut')} />}
+                    </DropdownMenuItem>
+                </DisabledWithReason>
+            )}
             {!whiteLabel && (
                 <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
                     <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('computers')} className="gap-2 text-muted-foreground">
@@ -327,12 +335,14 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     </DropdownMenuItem>
                 </DisabledWithReason>
             )}
-            <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('usage')} className="gap-2 text-muted-foreground">
-                    <BarChart3Icon className="size-4" />
-                    {t('usage')}
-                </DropdownMenuItem>
-            </DisabledWithReason>
+            {features.usage && (
+                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
+                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('usage')} className="gap-2 text-muted-foreground">
+                        <BarChart3Icon className="size-4" />
+                        {t('usage')}
+                    </DropdownMenuItem>
+                </DisabledWithReason>
+            )}
             <DisabledWithReason allowed={workspaceAdmin && !needsPlan} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.auditLog')}>
                 <DropdownMenuItem disabled={!workspaceAdmin || needsPlan} onSelect={() => openWorkspacePanel('audit_log')} className="gap-2 text-muted-foreground">
                     <ScrollTextIcon className="size-4" />
@@ -357,7 +367,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     </DropdownMenuItem>
                 </DisabledWithReason>
             )}
-            {manager?.billingUrl && (
+            {features.billing && manager?.billingUrl && (
                 <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.billing')}>
                     <DropdownMenuItem asChild disabled={!workspaceAdmin} className="w-full gap-2 text-muted-foreground">
                         <a href={workspaceAdmin ? manager.billingUrl : undefined} target="_blank" rel="noopener noreferrer">
@@ -544,21 +554,23 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     if (!open && membersLinked) router.replace(pathname, { scroll: false })
                 }}
             />
-            <ApiKeysDialog open={panel === 'api_keys'} onOpenChange={open => setPanel(open ? 'api_keys' : null)} />
-            <WebhooksDialog open={panel === 'webhooks'} onOpenChange={open => setPanel(open ? 'webhooks' : null)} />
+            {features.apiKeys && <ApiKeysDialog open={panel === 'api_keys'} onOpenChange={open => setPanel(open ? 'api_keys' : null)} />}
+            {features.webhooks && <WebhooksDialog open={panel === 'webhooks'} onOpenChange={open => setPanel(open ? 'webhooks' : null)} />}
             {SERVERS_ENABLED && <ServersDialog open={serversOpen} onOpenChange={setServersOpen} />}
-            <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />
-            <VaultDialog
-                open={panel === 'vault'}
-                onOpenChange={open => {
-                    setPanel(open ? 'vault' : null)
-                    if (!open) refreshVaultSignedOut()
-                }}
-            />
+            {features.aiProviders && <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />}
+            {features.vault && (
+                <VaultDialog
+                    open={panel === 'vault'}
+                    onOpenChange={open => {
+                        setPanel(open ? 'vault' : null)
+                        if (!open) refreshVaultSignedOut()
+                    }}
+                />
+            )}
             <ComputersDialog open={panel === 'computers'} onOpenChange={open => setPanel(open ? 'computers' : null)} />
-            <UsageDialog open={panel === 'usage'} onOpenChange={open => setPanel(open ? 'usage' : null)} />
+            {features.usage && <UsageDialog open={panel === 'usage'} onOpenChange={open => setPanel(open ? 'usage' : null)} />}
             {workspaceAdmin && <AuditLogDialog open={panel === 'audit_log'} onOpenChange={open => setPanel(open ? 'audit_log' : null)} workspaceName={workspace.name || t('defaultName')} />}
-            <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />
+            {features.brain && <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
             <PaidAppDialogs apps={paidApps} />
             <WorkspacePowerDialog action={powerAction} onOpenChange={open => setPowerAction(open ? powerAction : null)} />
             {isExpert && <ExpertProfileDialog open={profileOpen} onOpenChange={setProfileOpen} />}

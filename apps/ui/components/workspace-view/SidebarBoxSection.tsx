@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanManageSpace } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent, SpacePublic } from '@/lib/board/types'
@@ -94,28 +95,35 @@ function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string
     const canManage = useCanManageSpace(boxId)
     const manageReason = useBoxManageReason()
     const workspaceAdmin = useIsWorkspaceAdmin()
+    const createCoworkers = useWorkspaceFeature('createCoworkers')
     const reason = canManage ? undefined : manageReason
     return (
         <>
-            <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                <Item disabled={!canManage} onSelect={() => onDialog('rename')} className="w-full gap-2 whitespace-nowrap">
-                    <PencilIcon className="size-4" />
-                    {tMenu('rename')}
-                </Item>
-            </TooltipDisabledReason>
+            {createCoworkers && (
+                <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
+                    <Item disabled={!canManage} onSelect={() => onDialog('rename')} className="w-full gap-2 whitespace-nowrap">
+                        <PencilIcon className="size-4" />
+                        {tMenu('rename')}
+                    </Item>
+                </TooltipDisabledReason>
+            )}
             <TooltipDisabledReason reason={workspaceAdmin ? undefined : tMenu('boxAccessAdminOnly')} side="right" className="flex w-full">
                 <Item disabled={!workspaceAdmin} onSelect={() => onDialog('access')} className="w-full gap-2 whitespace-nowrap">
                     <UsersIcon className="size-4" />
                     {tMenu('manageAccess')}
                 </Item>
             </TooltipDisabledReason>
-            <Separator />
-            <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                <Item variant="destructive" disabled={!canManage} onSelect={() => onDialog('delete')} className="w-full gap-2 whitespace-nowrap">
-                    <Trash2Icon className="size-4" />
-                    {tMenu('delete')}
-                </Item>
-            </TooltipDisabledReason>
+            {createCoworkers && (
+                <>
+                    <Separator />
+                    <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
+                        <Item variant="destructive" disabled={!canManage} onSelect={() => onDialog('delete')} className="w-full gap-2 whitespace-nowrap">
+                            <Trash2Icon className="size-4" />
+                            {tMenu('delete')}
+                        </Item>
+                    </TooltipDisabledReason>
+                </>
+            )}
         </>
     )
 }

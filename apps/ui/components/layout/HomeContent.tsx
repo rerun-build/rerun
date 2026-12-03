@@ -9,6 +9,7 @@ import { AgentPanel } from '@/components/agent/AgentPanel'
 import { SimplePhoneHome } from '@/components/workspace-view/SimplePhoneHome'
 import { SimpleWorkspace } from '@/components/workspace-view/SimpleWorkspace'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { useResolvedIsMobile } from '@rerun/ui/primitives'
 import { ForemanDock } from '@/components/foreman/ForemanDock'
@@ -81,6 +82,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const foremanFunnel = useForemanStore(state => state.funnel)
     const foremanWaitlisted = useForemanStore(state => state.waitlisted)
     const searchParams = useSearchParams()
+    const features = useWorkspaceFeatures()
     const [postPaymentOpen, setPostPaymentOpen] = useState(false)
     const phoneWallOpen = phoneStep === 'pending'
     const templateLinkSlug = useTemplateFlowStore(s => s.linkSlug)
@@ -154,18 +156,18 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     // The email about a connection of the Vault that stopped links here: the Vault opens on it.
     useEffect(() => {
         const entryId = searchParams.get(VAULT_ENTRY_PARAM)
-        if (!entryId || loading) return
+        if (!entryId || loading || !features.vault) return
         useWorkspaceSettingsStore.getState().openVault(entryId)
         clearSearchParams(VAULT_ENTRY_PARAM)
-    }, [searchParams, loading])
+    }, [searchParams, loading, features.vault])
 
     // The email about an AI account that stopped links here: its sign-in opens straight away.
     useEffect(() => {
         const connectionId = searchParams.get(RECONNECT_PARAM)
-        if (!connectionId || loading) return
+        if (!connectionId || loading || !features.aiProviders) return
         useWorkspaceSettingsStore.getState().reconnectAiProvider(connectionId)
         clearSearchParams(RECONNECT_PARAM)
-    }, [searchParams, loading])
+    }, [searchParams, loading, features.aiProviders])
 
     // Connecting a provider from the account settings leaves the app and comes back here: the
     // settings reopen where they were left, with the reason when the connection was refused.
@@ -336,14 +338,15 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         const notificationId = searchParams.get('notification')
         if (!notificationId || notificationLinkOpened.current || !hydrated) return
         notificationLinkOpened.current = true
+        const vault = features.vault
         clearSearchParams('notification')
         void selectMaybeSingle(createClient(), 'notifications', ['event', 'agent_id', 'engine_agent_id', 'engine_session_id', 'engine_run_id', 'metadata'] as const, { id: notificationId }).then(({ data }) => {
             if (!data) return
             const lostEntry = lostVaultEntryOf(data)
-            if (lostEntry) return useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
+            if (lostEntry) return vault ? useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId) : undefined
             void openConversationFromNotification({ agentId: data.agent_id, engineAgentId: data.engine_agent_id, engineSessionId: data.engine_session_id, engineRunId: data.engine_run_id, scriptSlug: scriptRoutineSlugOf(data.metadata) })
         })
-    }, [searchParams, hydrated])
+    }, [searchParams, hydrated, features.vault])
 
     // Le lien est consommé : le param ne doit plus rien porter, sinon un refresh (après un import
     // réussi comme après une annulation) redemande l'import. Un seul nettoyage ne suffit pas, le

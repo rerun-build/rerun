@@ -5,6 +5,7 @@ import { Field } from '@/components/ui/field'
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableModels'
 import { modelName } from '@/lib/engine/ai-sources'
 import { modelLabel } from '@/lib/engine/models'
@@ -66,6 +67,7 @@ type RunModelFieldProps = {
 export function RunModelField({ id, value, onChange, availableGroups, helperText, agentModel, disabled }: RunModelFieldProps) {
     const t = useTranslations('agent.runModelField')
     const { name: brandName } = useBrand()
+    const modelPicker = useWorkspaceFeature('modelPicker')
     // Keep a pair that is no longer available (connection deleted, model switched off) selectable,
     // so the routine stays editable instead of silently losing it.
     const orphan = useMemo(
@@ -78,6 +80,8 @@ export function RunModelField({ id, value, onChange, availableGroups, helperText
     const triggerLabel = value.model ? modelName(value.connectionId ?? '', value.model, brandName) : agentDefaultLabel
 
     const pick = (encoded: string) => onChange(decode(encoded))
+
+    if (!modelPicker) return null
 
     return (
         <Field label={t('label')} htmlFor={id} helperText={helperText}>

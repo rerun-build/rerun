@@ -1,6 +1,7 @@
 'use client'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@/components/ui/context-menu'
+import { useAgentTabAllowed } from '@/components/agent/agent-tabs'
 import { ShareAgentDialog } from '@/components/agent/share/ShareAgentDialog'
 import { BoxAccessDialog } from '@/components/dialogs/BoxAccessDialog'
 import { DeleteAgentDialog } from '@/components/dialogs/DeleteAgentDialog'
@@ -8,6 +9,7 @@ import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
 import { RenameAgentDialog } from '@/components/dialogs/RenameAgentDialog'
 import { RenameBoxDialog } from '@/components/dialogs/RenameBoxDialog'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useBoxViewer, useCanManageAgent, useCanManageSpace, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { CirclePlusIcon, CopyPlusIcon, Link2, MessageCircle, PencilIcon, SettingsIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
@@ -66,6 +68,8 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const manageableSpaceIds = useManageableSpaceIds()
     const viewer = useBoxViewer()
     const { needsMachineReason } = useWorkspaceAccess()
+    const features = useWorkspaceFeatures()
+    const tabAllowed = useAgentTabAllowed()
     const agentReason = canManageAgent ? undefined : t('manageReason')
     const spaceReason = canManageSpace ? undefined : t('manageReason')
     const otherBoxes = targetAgent ? spaces.filter(space => space.id !== targetAgent.spaceId && manageableSpaceIds.has(space.id)) : []
@@ -94,22 +98,28 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                                 {t('rename')}
                             </ContextMenuItem>
                         </Forbidden>
-                        <ContextMenuItem onSelect={() => openAgentSettings(targetAgent.id)}>
-                            <SettingsIcon className="size-4" />
-                            {t('settings')}
-                        </ContextMenuItem>
-                        <Forbidden reason={agentReason}>
-                            <ContextMenuItem disabled={!canManageAgent} className="w-full" onSelect={() => setShareAgentId(targetAgent.id)}>
-                                <Link2 className="size-4" />
-                                {t('share')}
+                        {tabAllowed('settings') && (
+                            <ContextMenuItem onSelect={() => openAgentSettings(targetAgent.id)}>
+                                <SettingsIcon className="size-4" />
+                                {t('settings')}
                             </ContextMenuItem>
-                        </Forbidden>
-                        <Forbidden reason={agentReason}>
-                            <ContextMenuItem disabled={!canManageAgent} className="w-full" onSelect={() => requestCreation({ kind: 'duplicate', agentId: targetAgent.id, agentName: targetAgent.name }, viewer)}>
-                                <CopyPlusIcon className="size-4" />
-                                {t('duplicate')}
-                            </ContextMenuItem>
-                        </Forbidden>
+                        )}
+                        {features.shareLinks && (
+                            <Forbidden reason={agentReason}>
+                                <ContextMenuItem disabled={!canManageAgent} className="w-full" onSelect={() => setShareAgentId(targetAgent.id)}>
+                                    <Link2 className="size-4" />
+                                    {t('share')}
+                                </ContextMenuItem>
+                            </Forbidden>
+                        )}
+                        {features.createCoworkers && (
+                            <Forbidden reason={agentReason}>
+                                <ContextMenuItem disabled={!canManageAgent} className="w-full" onSelect={() => requestCreation({ kind: 'duplicate', agentId: targetAgent.id, agentName: targetAgent.name }, viewer)}>
+                                    <CopyPlusIcon className="size-4" />
+                                    {t('duplicate')}
+                                </ContextMenuItem>
+                            </Forbidden>
+                        )}
                         <ContextMenuSub>
                             <Forbidden reason={agentReason}>
                                 <ContextMenuSubTrigger disabled={!canManageAgent} className="w-full ps-7">
@@ -128,45 +138,57 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                                 )}
                             </ContextMenuSubContent>
                         </ContextMenuSub>
-                        <ContextMenuSeparator />
-                        <Forbidden reason={agentReason}>
-                            <ContextMenuItem variant="destructive" disabled={!canManageAgent} className="w-full" onSelect={() => setDeleteAgentId(targetAgent.id)}>
-                                <Trash2Icon className="size-4" />
-                                {t('delete')}
-                            </ContextMenuItem>
-                        </Forbidden>
+                        {features.createCoworkers && (
+                            <>
+                                <ContextMenuSeparator />
+                                <Forbidden reason={agentReason}>
+                                    <ContextMenuItem variant="destructive" disabled={!canManageAgent} className="w-full" onSelect={() => setDeleteAgentId(targetAgent.id)}>
+                                        <Trash2Icon className="size-4" />
+                                        {t('delete')}
+                                    </ContextMenuItem>
+                                </Forbidden>
+                            </>
+                        )}
                     </ContextMenuContent>
                 )}
                 {targetSpace && (
                     <ContextMenuContent>
                         <ContextMenuLabel className="max-w-56 truncate ps-7">{targetSpace.name || t('untitledBox')}</ContextMenuLabel>
                         <ContextMenuSeparator />
-                        <Forbidden reason={spaceReason ?? needsMachineReason ?? undefined}>
-                            <ContextMenuItem disabled={!canManageSpace || !!needsMachineReason} className="w-full" onSelect={() => onNewCoworker(targetSpace.id)}>
-                                <CirclePlusIcon className="size-4" />
-                                {t('newCoworker')}
-                            </ContextMenuItem>
-                        </Forbidden>
-                        <ContextMenuSeparator />
-                        <Forbidden reason={spaceReason}>
-                            <ContextMenuItem disabled={!canManageSpace} className="w-full" onSelect={() => setRenameSpaceId(targetSpace.id)}>
-                                <PencilIcon className="size-4" />
-                                {t('rename')}
-                            </ContextMenuItem>
-                        </Forbidden>
+                        {features.createCoworkers && (
+                            <>
+                                <Forbidden reason={spaceReason ?? needsMachineReason ?? undefined}>
+                                    <ContextMenuItem disabled={!canManageSpace || !!needsMachineReason} className="w-full" onSelect={() => onNewCoworker(targetSpace.id)}>
+                                        <CirclePlusIcon className="size-4" />
+                                        {t('newCoworker')}
+                                    </ContextMenuItem>
+                                </Forbidden>
+                                <ContextMenuSeparator />
+                                <Forbidden reason={spaceReason}>
+                                    <ContextMenuItem disabled={!canManageSpace} className="w-full" onSelect={() => setRenameSpaceId(targetSpace.id)}>
+                                        <PencilIcon className="size-4" />
+                                        {t('rename')}
+                                    </ContextMenuItem>
+                                </Forbidden>
+                            </>
+                        )}
                         <Forbidden reason={workspaceAdmin ? undefined : t('boxAccessAdminOnly')}>
                             <ContextMenuItem disabled={!workspaceAdmin} className="w-full" onSelect={() => setAccessSpaceId(targetSpace.id)}>
                                 <UsersIcon className="size-4" />
                                 {t('manageAccess')}
                             </ContextMenuItem>
                         </Forbidden>
-                        <ContextMenuSeparator />
-                        <Forbidden reason={spaceReason}>
-                            <ContextMenuItem variant="destructive" disabled={!canManageSpace} className="w-full" onSelect={() => setDeleteSpaceId(targetSpace.id)}>
-                                <Trash2Icon className="size-4" />
-                                {t('delete')}
-                            </ContextMenuItem>
-                        </Forbidden>
+                        {features.createCoworkers && (
+                            <>
+                                <ContextMenuSeparator />
+                                <Forbidden reason={spaceReason}>
+                                    <ContextMenuItem variant="destructive" disabled={!canManageSpace} className="w-full" onSelect={() => setDeleteSpaceId(targetSpace.id)}>
+                                        <Trash2Icon className="size-4" />
+                                        {t('delete')}
+                                    </ContextMenuItem>
+                                </Forbidden>
+                            </>
+                        )}
                     </ContextMenuContent>
                 )}
             </ContextMenu>

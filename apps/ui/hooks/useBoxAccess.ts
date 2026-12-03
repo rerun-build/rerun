@@ -2,6 +2,7 @@
 
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { boxAccessFor, type BoxAccess, type BoxViewer } from '@/lib/board/box-access'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -42,7 +43,8 @@ export function useCanManageAgent(agentId: string | null | undefined): boolean {
 export function useCanPickAgentModel(agentId: string): boolean {
     const canManage = useCanManageAgent(agentId)
     const onBoard = useBoardStore(state => state.agents.some(agent => agent.id === agentId))
-    return canManage || !onBoard
+    const modelPicker = useWorkspaceFeature('modelPicker')
+    return modelPicker && (canManage || !onBoard)
 }
 
 export function useCanManageSpace(spaceId: string | null | undefined): boolean {
