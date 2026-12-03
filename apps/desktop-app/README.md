@@ -50,6 +50,12 @@ The window shows remote content, so: sandboxed renderer, context isolation, no N
 preload that exposes a fixed API and never `ipcRenderer`. Every IPC handler checks the sending frame
 (main frame, the server's origin or the shell's pages). Only the server navigates in the window; the
 rest of the web opens in the browser, Stripe's hosted pages in a window of the app's session.
+With **Open links** set to In Rerun (`linkTarget`, `browser` capability), a link opens instead in
+Rerun's own browser (`src/main/in-app-browser.ts`): one page at a time, a `WebContentsView` laid over
+the dialog the web app draws, in a partition of its own (`persist:rerun-browser`, never the app's
+cookies), with every permission refused but clipboard writes. A page of the server goes back to the
+window, mail to the system; sign-ins (Rerun's, a service's, a model provider's) always use the system
+browser.
 Permissions are refused unless the server asks for one its features use (notifications, clipboard,
 microphone, screen capture, full screen). Fuses: no `RunAsNode`, no `NODE_OPTIONS`, no inspector
 flags, cookies encrypted with the system keychain, the app loaded from its integrity-checked asar.
@@ -147,6 +153,7 @@ pnpm verify:desktop --signed-out --scenario apps/desktop-app/e2e/sign-in.mjs
 pnpm verify:desktop --scenario apps/desktop-app/e2e/links.mjs
 pnpm verify:desktop --scenario apps/desktop-app/e2e/native.mjs
 pnpm verify:desktop --scenario apps/desktop-app/e2e/open-links.mjs
+pnpm verify:desktop --onboarded --scenario apps/desktop-app/e2e/in-app-browser.mjs
 pnpm verify:desktop --onboarded --engine --scenario apps/desktop-app/e2e/quick-ask.mjs
 pnpm verify:desktop --onboarded --engine --scenario apps/desktop-app/e2e/coworker-dock.mjs
 pnpm verify:desktop --signed-out --scenario apps/desktop-app/e2e/self-hosted.mjs

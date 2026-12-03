@@ -13,6 +13,14 @@ export type DesktopServiceSignIn = { ok: true } | ({ ok: false; error: string } 
 // The provider's own screens can take a while (a password manager, a second factor), not forever.
 const RETURN_TIMEOUT_MS = 10 * 60_000
 
+// The sign-in page of a model provider (Claude, ChatGPT, Grok): in the desktop app, the system
+// browser where the person is signed in, whatever they chose for links; a new tab elsewhere.
+export function openSignInPage(url: string): void {
+    const shell = desktopShell('links')
+    if (shell) void shell.links.openExternal(url)
+    else window.open(url, '_blank', 'noopener,noreferrer')
+}
+
 export function desktopServiceSignInAvailable(): boolean {
     return desktopShell('oauth') !== null
 }

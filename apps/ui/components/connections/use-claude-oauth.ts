@@ -2,6 +2,7 @@
 
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { exchangeClaudeSubscriptionAction, startClaudeOAuthAction } from '@/app/api/_actions/workspace-connection.actions'
+import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
 import { trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { AiConnectionSurface } from '@rerun/analytics'
 import { claudeTokenIssue } from '@rerun/contracts'
@@ -52,7 +53,7 @@ export function useClaudeOAuth(onKeys: KeysHandler, surface: AiConnectionSurface
         try {
             const { authorizeUrl, verifier, state } = await startClaudeOAuthAction()
             setPkce({ verifier, state })
-            window.open(authorizeUrl, '_blank', 'noopener,noreferrer')
+            openSignInPage(authorizeUrl)
         } catch {
             setError(t('startFailed'))
             trackAiConnectionFailed('claude', 'oauth', surface, 'start_failed')

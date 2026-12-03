@@ -2,6 +2,7 @@
 
 import { pollGrokSignInAction, startGrokSignInAction } from '@/app/api/_actions/workspace-connection.actions'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
+import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
 import { trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { AiConnectionSurface } from '@rerun/analytics'
 import { GROK_SLOW_DOWN_STEP_MS, type GrokSignInStart } from '@rerun/contracts'
@@ -75,7 +76,7 @@ export function useGrokDeviceAuth(onConnected: ConnectedHandler, surface: AiConn
             }
             const { ok: _ok, ...started } = next
             setPending(started)
-            window.open(started.verificationUrl, '_blank', 'noopener,noreferrer')
+            openSignInPage(started.verificationUrl)
         } catch {
             setError(t('startFailed'))
             trackAiConnectionFailed('grok', 'oauth', surface, 'start_failed', 'Could not start the connection')

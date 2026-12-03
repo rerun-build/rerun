@@ -21,7 +21,6 @@ type Browser = {
     shown: boolean
     title?: string
     favicon?: string
-    fullscreen: boolean
     detach: () => void
 }
 
@@ -37,27 +36,34 @@ function browserSession(): Electron.Session {
     sessionReady = true
     session.setUserAgent(chromeUserAgent(session.getUserAgent()))
     trackDownloads(session)
+    // A link that is a file: it downloads like any other, and the browser, with no page to show, goes.
+    session.on('will-download', (_event, _item, contents) => {
+        if (browser?.view.webContents === contents && contents.getURL() === '') closeBrowser({ notify: true })
+    })
     session.setPermissionRequestHandler((_contents, permission, callback) => callback(decideBrowserPermission(permission)))
     session.setPermissionCheckHandler((_contents, permission) => decideBrowserPermission(permission))
     return session
+}
+
+export function hostsBrowser(contents: WebContents): boolean {
+    return hosts.has(contents.id)
 }
 
 export function attachBrowserHost(host: WebContents): void {
     if (hosts.has(host.id)) return
     hosts.add(host.id)
     const id = host.id
-    // A page that reloads or leaves the server hosts nothing until it asks again.
-    const onNavigation = (_event: Electron.Event, _url: string, isInPlace: boolean, isMainFrame: boolean) => {
-        if (!isMainFrame || isInPlace) return
+    // A page that reloads or leaves the server hosts nothing until it asks again. Only a navigation
+    // that commits counts: `did-start-navigation` also fires for one the shell then cancels (a mail
+    // link, a site sent elsewhere), where the page stays as it was.
+    const detach = () => {
         hosts.delete(id)
-        host.off('did-start-navigation', onNavigation)
+        host.off('did-navigate', detach)
+        host.off('destroyed', detach)
         if (browser?.host === host) closeBrowser()
     }
-    host.on('did-start-navigation', onNavigation)
-    host.once('destroyed', () => {
-        hosts.delete(id)
-        if (browser?.host === host) closeBrowser()
-    })
+    host.on('did-navigate', detach)
+    host.on('destroyed', detach)
 }
 
 function stateOf(current: Browser): DesktopBrowserState {
@@ -95,7 +101,7 @@ function follow(current: Browser, url: string): 'stay' | 'handled' {
 function createBrowser(host: WebContents, window: BrowserWindow, url: string): Browser {
     const view = new WebContentsView({ webPreferences: { session: browserSession(), sandbox: true, contextIsolation: true, nodeIntegration: false, webSecurity: true } })
     view.setBackgroundColor('#ffffff')
-    const current: Browser = { view, host, window, shown: false, fullscreen: false, detach: () => {} }
+    const current: Browser = { view, host, window, shown: false, detach: () => {} }
     const contents = view.webContents
     const update = () => publish(current)
     const away = (event: Electron.Event, target: string) => {
@@ -125,12 +131,9 @@ function createBrowser(host: WebContents, window: BrowserWindow, url: string): B
         current.favicon = favicons.find((icon) => /^https?:/i.test(icon))
         update()
     })
-    contents.on('enter-html-full-screen', () => (current.fullscreen = true))
-    contents.on('leave-html-full-screen', () => (current.fullscreen = false))
-    // The page has the keys, the dialog never sees Escape: the shell closes it. A video in full
-    // screen keeps Escape to leave it.
+    // The page has the keys, the dialog never sees Escape: the shell closes it.
     contents.on('before-input-event', (event, input) => {
-        if (input.type !== 'keyDown' || input.key !== 'Escape' || current.fullscreen) return
+        if (input.type !== 'keyDown' || input.key !== 'Escape') return
         event.preventDefault()
         closeBrowser({ notify: true })
     })
@@ -147,12 +150,16 @@ function createBrowser(host: WebContents, window: BrowserWindow, url: string): B
 // False when `from` hosts no browser: the link then opens in the system's browser.
 export function showInAppBrowser(from: WebContents, url: string): boolean {
     if (browser && (browser.view.webContents === from || browser.host === from)) {
-        void browser.view.webContents.loadURL(url)
+        if (follow(browser, url) === 'stay') void browser.view.webContents.loadURL(url)
         return true
     }
     if (!hosts.has(from.id)) return false
     const window = BrowserWindow.fromWebContents(from)
     if (!window) return false
+    // From the menu, the window may be hidden or behind another one.
+    if (window.isMinimized()) window.restore()
+    window.show()
+    window.focus()
     closeBrowser({ notify: true })
     browser = createBrowser(from, window, url)
     from.send(IPC_EVENTS.browserOpen, url)

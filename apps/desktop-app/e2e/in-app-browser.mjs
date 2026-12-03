@@ -2,6 +2,10 @@
 // app once **Open links** says In Rerun, with the page laid over the dialog by the shell:
 //   pnpm verify:desktop --onboarded --scenario apps/desktop-app/e2e/in-app-browser.mjs
 
+import { existsSync, rmSync, statSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { join } from 'node:path'
+
 function check(condition, message) {
     if (!condition) throw new Error(`Check failed: ${message}`)
     console.log(`[e2e] ok: ${message}`)
@@ -38,6 +42,15 @@ const browserView = (app, base) =>
         if (!view) return null
         return { url: view.webContents.getURL(), bounds: view.getBounds(), visible: view.getVisible(), canGoBack: view.webContents.navigationHistory.canGoBack() }
     }, base)
+
+// A link the page follows in place, as a mail link or a link without a target does.
+const followLink = (page, href) =>
+    page.evaluate((url) => {
+        const link = Object.assign(document.createElement('a'), { href: url, textContent: 'link' })
+        document.body.append(link)
+        link.click()
+        link.remove()
+    }, href)
 
 const dialogOpen = (page) => page.locator('[role="dialog"]').isVisible().catch(() => false)
 
@@ -97,7 +110,12 @@ export default async function inAppBrowserScenario({ app, page, step, base, shel
     await page.keyboard.press('Escape')
     await waitUntil(() => dialogOpen(page), (open) => !open, 'the account dialog closes')
 
-    // 3. The same link opens in Rerun's browser, the page laid over the dialog's box.
+    // 3. A mail link followed in place leaves the page where it is, and it still hosts the browser.
+    await followLink(page, 'mailto:in-place@example.com')
+    await waitUntil(opened, (list) => list.includes('mailto:in-place@example.com'), 'a mail link followed in place opens in the system')
+    check(!(await dialogOpen(page)), 'and opens no browser in Rerun')
+
+    // The same link opens in Rerun's browser, the page laid over the dialog's box.
     await clickLink(page, PAGE)
     await waitUntil(() => dialogOpen(page), Boolean, 'the browser dialog opens')
     await waitUntil(() => browserView(app, base), (value) => value?.visible && value.url.startsWith(PAGE), 'the page shows in Rerun')
@@ -165,6 +183,29 @@ export default async function inAppBrowserScenario({ app, page, step, base, shel
     await waitUntil(() => browserView(app, base), (value) => value?.visible, 'the browser opens a third time')
     await page.locator('[role="dialog"]').getByRole('button', { name: 'Close', exact: true }).click()
     await waitUntil(() => browserView(app, base), (value) => value === null, 'the cross closes the page')
+
+    // 10. A link that is a file: it lands in Downloads, the browser goes, the window stays.
+    const server = createServer((_request, response) => {
+        response.writeHead(200, { 'Content-Type': 'text/csv', 'Content-Disposition': 'attachment; filename="rer-597-e2e.csv"' })
+        response.end('a,b\n1,2\n')
+    })
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const downloads = await app.evaluate(({ app: electronApp }) => electronApp.getPath('downloads'))
+    const file = join(downloads, 'rer-597-e2e.csv')
+    rmSync(file, { force: true })
+    await clickLink(page, `http://127.0.0.1:${server.address().port}/export.csv`)
+    await waitUntil(() => existsSync(file) && statSync(file).size > 0, Boolean, 'the file lands in Downloads')
+    await waitUntil(() => dialogOpen(page), (open) => !open, 'the browser closes, with no page to show')
+    check((await browserView(app, base)) === null, 'and its page goes')
+    check(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().some((window) => !window.isDestroyed() && window.isVisible())), 'the window stays')
+    rmSync(file, { force: true })
+    server.close()
+
+    // 11. A link followed in place, after all that, still opens in Rerun.
+    await followLink(page, PAGE)
+    await waitUntil(() => browserView(app, base), (value) => value?.visible && value.url.startsWith(PAGE), 'a link followed in place opens in Rerun')
+    await page.locator('[role="dialog"]').getByRole('button', { name: 'Close', exact: true }).click()
+    await waitUntil(() => browserView(app, base), (value) => value === null, 'and closes')
 
     await shell.setSystemTheme('dark')
     await page.evaluate(() => localStorage.setItem('theme', 'dark'))

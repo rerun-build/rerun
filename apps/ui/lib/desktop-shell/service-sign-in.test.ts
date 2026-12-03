@@ -1,7 +1,7 @@
 import type { DesktopOAuthReturn } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { desktopShell } from './client'
-import { signInThroughBrowser } from './service-sign-in'
+import { openSignInPage, signInThroughBrowser } from './service-sign-in'
 
 vi.mock('./client', () => ({ desktopShell: vi.fn() }))
 
@@ -47,5 +47,27 @@ describe('signInThroughBrowser', () => {
         await signInThroughBrowser({ agentId: 'agent-1', server: 'notion' }, 'failed')
 
         expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/v1/agents/agent-1/mcp/notion/connect', { method: 'POST' })
+    })
+})
+
+describe('openSignInPage', () => {
+    it('sends a provider sign-in to the system browser in the desktop app, even when links stay in Rerun', () => {
+        const open = vi.fn()
+        vi.stubGlobal('window', { open })
+        openSignInPage('https://claude.ai/oauth/authorize?state=1')
+
+        expect(desktopShell).toHaveBeenCalledWith('links')
+        expect(openExternal).toHaveBeenCalledWith('https://claude.ai/oauth/authorize?state=1')
+        expect(open).not.toHaveBeenCalled()
+    })
+
+    it('opens a new tab outside the desktop app', () => {
+        vi.mocked(desktopShell).mockReturnValue(null)
+        const open = vi.fn()
+        vi.stubGlobal('window', { open })
+        openSignInPage('https://auth.openai.com/codex/device')
+
+        expect(open).toHaveBeenCalledWith('https://auth.openai.com/codex/device', '_blank', 'noopener,noreferrer')
+        expect(openExternal).not.toHaveBeenCalled()
     })
 })

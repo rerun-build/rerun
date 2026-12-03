@@ -1,4 +1,4 @@
-import { app, globalShortcut, session as electronSession } from 'electron'
+import { app, BrowserWindow, globalShortcut, session as electronSession } from 'electron'
 import { join, resolve } from 'node:path'
 import { completeFromLink } from './browser-sign-in'
 import { deepLinkInArgv, parseDeepLink } from './deep-links'
@@ -8,6 +8,7 @@ import { registerIpcHandlers } from './ipc-handlers'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { registerLocalScheme } from './local-pages'
 import { closeFindBar, openFindBar } from './find-bar'
+import { hostsBrowser } from './in-app-browser'
 import { createMainWindow, getMainWindow, loadAppPath, openLink, openNewWindow, reloadApp, showIncompatiblePage, showMainWindow, showServerPicker } from './main-window'
 import { installMenu } from './menu'
 import { onLocaleChange } from './messages'
@@ -106,7 +107,11 @@ app.on('window-all-closed', () => {
 
 function menu(): void {
     installMenu({
-        openLink: (url) => void openLink(url, getMainWindow()?.webContents),
+        // The window in front when it hosts Rerun's browser (a second window), the main one otherwise.
+        openLink: (url) => {
+            const focused = BrowserWindow.getFocusedWindow()?.webContents
+            void openLink(url, focused && hostsBrowser(focused) ? focused : getMainWindow()?.webContents)
+        },
         openFind: () => {
             const window = getMainWindow()
             if (window) openFindBar(window)
