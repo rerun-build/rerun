@@ -78,5 +78,8 @@ export const agentViewSchema = z.object({
     // Always false since template content is no longer sealed; kept because shipped mobile builds
     // parse it as a required field.
     locked: z.boolean(),
+    // Why its latest conversation in error failed, in the provider's own words, null when none is.
+    // Optional: a server older than the field sends none.
+    lastError: z.object({ message: z.string(), conversationId: z.string() }).nullable().optional(),
 })
 export type AgentView = z.infer<typeof agentViewSchema>

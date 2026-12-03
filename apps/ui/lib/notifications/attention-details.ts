@@ -42,7 +42,12 @@ export function attentionDetailsOf(sessions: AttentionSessionRow[], notification
 // The message of a failed run is `Schedule "<name>" failed: <provider error>`: every error row would open on the
 // same words. The row says what went wrong instead, in the chat's own words when it has some.
 export function errorHeadline(notification: { message: string; metadata: Json | null }, tErrors: ChatErrorCopy): string {
-    const metadata = notification.metadata as { error?: unknown } | null
-    const error = typeof metadata?.error === 'string' ? metadata.error : notification.message
+    const error = errorMessageOf(notification)
     return chatErrorTitle(classifyChatError(error), error, tErrors) ?? stripErrorPrefix(error)
+}
+
+// The provider's own error, which the chat's notices classify, rather than the line the notification opens on.
+export function errorMessageOf(notification: { message: string; metadata: Json | null }): string {
+    const metadata = notification.metadata as { error?: unknown } | null
+    return typeof metadata?.error === 'string' ? metadata.error : notification.message
 }

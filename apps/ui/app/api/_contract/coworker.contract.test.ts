@@ -260,6 +260,19 @@ describe('a coworker in the mobile app', () => {
             const view = (await expectContract(mobileApi.getAgent, await callRoute(GET, mobileApi.getAgent, { params: { id: SCOUT }, client: CURRENT_IOS }))) as z.infer<typeof agentViewSchema>
             expect(view.agent).toMatchObject({ id: SCOUT, access: 'manage', disabledAt: null })
             expect(view.detail?.config).toMatchObject({ provider: 'opencode', model: 'go/glm-5.3' })
+            expect(view.lastError).toBeNull()
+        })
+
+        it('says why it is in error, from the failed run of its latest conversation in error', async () => {
+            const failed = { id: '3d4e5f6a-7b8c-4d9e-8f0a-1b2c3d4e5f6a', agent_id: SCOUT, engine_session_id: 'eng-failed', title: 'Weekly report', status: 'error', source: 'dashboard', kind: 'thread', origin_agent_id: null, automation_name: null, outcome: null, first_message: 'Write the weekly report', created_at: '2026-11-18T10:00:00.000Z', updated_at: '2026-11-18T10:05:00.000Z' } satisfies Rows<'sessions'>[number]
+            state.rows.sessions.push(failed)
+            state.rows.notifications = [
+                ...notifications,
+                { id: '4e5f6a7b-8c9d-4e0f-9a1b-2c3d4e5f6a7b', workspace_id: 7, agent_id: SCOUT, engine_agent_id: 'scout', engine_session_id: 'eng-failed', event: 'agent.message.completed', kind: 'error', message: 'Message failed: 401 Unauthorized', metadata: { error: 'Claude: 401 Unauthorized, invalid x-api-key' }, recipients: null, created_at: '2026-11-18T10:05:00.000Z' },
+            ]
+            const { GET } = await import('@/app/api/v1/agents/[id]/route')
+            const view = (await expectContract(mobileApi.getAgent, await callRoute(GET, mobileApi.getAgent, { params: { id: SCOUT } }))) as z.infer<typeof agentViewSchema>
+            expect(view.lastError).toEqual({ message: 'Claude: 401 Unauthorized, invalid x-api-key', conversationId: failed.id })
         })
 
         it('leaves out a provider an older iOS build does not know, so that build still reads it', async () => {

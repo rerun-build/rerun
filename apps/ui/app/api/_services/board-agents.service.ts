@@ -1,9 +1,11 @@
 import { actorFromContext, assertAgentAccess, isAdminActor, spaceAccessMap, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { findIdleSessions, resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/conversation.service'
 import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
 import { agentFromRow, computeAgentStatus } from '@/lib/board/types'
 import { getAgent as engineGetAgent } from '@/lib/engine/client'
+import { errorMessageOf } from '@/lib/notifications/attention-details'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { AgentView, BoardAgent } from '@rerun/contracts'
 import { sitsInABox } from '@/lib/agents/in-box'
@@ -43,13 +45,30 @@ export async function listBoardAgents(ctx: WorkspaceContext): Promise<BoardAgent
 
 export async function readAgentView(ctx: WorkspaceContext, agentId: string): Promise<AgentView> {
     const actor = actorFromContext(ctx)
-    const [{ data: row, error }, { access }] = await Promise.all([selectMaybeSingle(ctx.supabase, 'agents', AGENT_COLUMNS, { id: agentId }), assertAgentAccess(agentId, 'use', actor)])
+    const [{ data: row, error }, { access, agent: accessed, actor: caller }] = await Promise.all([selectMaybeSingle(ctx.supabase, 'agents', AGENT_COLUMNS, { id: agentId }), assertAgentAccess(agentId, 'use', actor)])
     if (error) throw error
     if (!row || !sitsInABox(row) || row.workspace_id !== ctx.workspace.id || access === 'none') throw new AuthorizationError('coworkerNotFound')
 
     const agent: BoardAgent = { ...boardAgentFromRow(row), access }
-    if (agent.disabledAt) return { agent, detail: null, locked: false }
+    if (agent.disabledAt) return { agent, detail: null, locked: false, lastError: null }
 
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
-    return { agent, detail: await engineGetAgent(conn, engineAgentId), locked: false }
+    const [detail, lastError] = await Promise.all([engineGetAgent(conn, engineAgentId), readLastError(ctx, accessed.id, ownerFilterOf(accessed, caller))])
+    return { agent, detail, locked: false, lastError }
+}
+
+// Why the coworker shows in error: its latest conversation in error the caller reads, and the error of the run that
+// put it there. The session row keeps no cause, the notification of the failed run does.
+async function readLastError(ctx: WorkspaceContext, agentId: string, owner: ReturnType<typeof ownerFilterOf>): Promise<AgentView['lastError']> {
+    if (!owner) return null
+    const { data: sessions, error } = await selectMany(ctx.supabase, 'sessions', ['id', 'engine_session_id'] as const, { agent_id: agentId, ...owner.filter, status: 'error', ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }, 1)
+    if (error) throw error
+    const session = sessions?.[0]
+    if (!session?.engine_session_id) return null
+
+    const { data: notifications, error: notificationError } = await selectMany(ctx.supabase, 'notifications', ['message', 'metadata'] as const, { agent_id: agentId, engine_session_id: session.engine_session_id, kind: 'error' }, { column: 'created_at', ascending: false }, 1)
+    if (notificationError) throw notificationError
+    const notification = notifications?.[0]
+    const message = notification ? errorMessageOf(notification).trim() : ''
+    return message ? { message, conversationId: session.id } : null
 }
