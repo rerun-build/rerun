@@ -406,6 +406,21 @@ describe('OpenCode account refusals', () => {
         expect(friendlyError(training)).toBe('Your OpenCode account turns away models that train on what they are sent. Allow them under Privacy in the OpenCode console, or pick another model.')
     })
 
+    // OpenCode rewords its refusals, never the link to the setting (RER-699, Beam Contributor on 03/12).
+    it('still names the setting once OpenCode words the refusal differently', () => {
+        const reworded = 'ProviderRefusedError: Provider returned error: Every provider serving this model trains on request data. Turn on "Allow paid endpoints that train on request data" at https://opencode.ai/console/org_X/settings/privacy#training to use it.'
+        const freeModels = 'ProviderRefusedError: Provider returned error: Free models may train on request data. Turn on "Allow free endpoints that train on request data" at https://opencode.ai/console/org_X/settings/privacy#training to use them.'
+        const linkOnly = 'ProviderRefusedError: Provider returned error: Not available with your settings. See https://opencode.ai/console/org_X/settings/privacy#regions to use it.'
+        const otherHost = 'ProviderRefusedError: Provider returned error: Not available with your settings. See https://example.com/settings/privacy#training to use it.'
+        expect(chatErrorTitle('provider_error', reworded)).toBe('Blocked by your OpenCode settings')
+        expect(friendlyError(reworded)).toBe('Your OpenCode account turns away models that train on what they are sent. Allow them under Privacy in the OpenCode console, or pick another model.')
+        expect(chatErrorTitle('provider_error', freeModels)).toBe('Blocked by your OpenCode settings')
+        expect(friendlyError(freeModels)).toBe('Your OpenCode account turns away models that train on what they are sent. Allow them under Privacy in the OpenCode console, or pick another model.')
+        expect(chatErrorTitle('provider_error', linkOnly)).toBe('Blocked by your OpenCode settings')
+        expect(friendlyError(linkOnly)).toBe('Your OpenCode account only allows models hosted in Europe and the United States. Select Global under Privacy in the OpenCode console, or pick another model.')
+        expect(chatErrorTitle('provider_error', otherHost)).toBe('The model could not answer')
+    })
+
     it('reads a key without Go as a plan that does not include the model, not as a retry', () => {
         expect(classifyChatError(noGo)).toBe('usage_limit')
         expect(describeSubscriptionLimit(noGo)).toEqual({ plan: 'opencode', scope: 'not_in_plan' })

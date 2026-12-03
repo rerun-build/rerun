@@ -102,8 +102,9 @@ export const MODEL_NOT_IN_PLAN = /not supported when using codex with a chatgpt 
 
 // OpenCode turns a Go model away when the account's privacy settings exclude it: served outside
 // Europe and the United States, or by an endpoint that trains on what it is sent. Only the account
-// owner can change that, in the OpenCode console, so the chat names the setting.
-export const OPENCODE_PRIVACY_REFUSAL = /this opencode go model (?:is hosted outside|trains on request data)/i
+// owner can change that, in the OpenCode console, so the chat names the setting. OpenCode rewords
+// the sentence (RER-699) but keeps the link to the setting, so the link to opencode.ai alone is enough.
+export const OPENCODE_PRIVACY_REFUSAL = /(?:this opencode go model|every provider serving this model) (?:is hosted outside|trains on request data)|opencode\.ai\/\S*\/settings\/privacy#(?:training|regions)\b/i
 
 // Claude Code reports a dead OAuth token as "Failed to authenticate. API Error: 401 Invalid bearer
 // token", OpenRouter as "No auth credentials found".

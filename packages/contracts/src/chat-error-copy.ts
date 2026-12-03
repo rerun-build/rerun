@@ -214,7 +214,7 @@ export function friendlyError(message: string, t: ChatErrorCopy): string {
     if (kind === 'usage_limit') return subscriptionLimitMessage(describeSubscriptionLimit(message), t)
     if (isModelAtCapacity(kind, message)) return t('modelAtCapacity.message')
     if (isAnthropicKeyNotScoped(kind, message)) return t('anthropicKeyNotScoped.message')
-    if (isOpencodePrivacyRefusal(kind, message)) return /trains on request data/i.test(message) ? t('opencodePrivacy.training') : t('opencodePrivacy.region')
+    if (isOpencodePrivacyRefusal(kind, message)) return /trains on request data|privacy#training\b/i.test(message) ? t('opencodePrivacy.training') : t('opencodePrivacy.region')
     if (isExplainedKind(kind)) return t(`messages.${kind}`)
     return stripErrorPrefix(message) || t('generic')
 }
