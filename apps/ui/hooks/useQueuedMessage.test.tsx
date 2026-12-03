@@ -100,3 +100,51 @@ describe('useQueuedMessage', () => {
         expect(wait).toBeLessThanOrEqual(5_000)
     })
 })
+
+// RER-654: the Chief of Staff keeps one queue per conversation. The messages waiting in the thread just
+// left must never be handed to the thread taking the screen, not even for the render the switch takes
+// before the queue of the new one is read: that render is enough for them to be sent there.
+describe('useQueuedMessage across the conversations of one chat', () => {
+    function Switching({ uid, onRender }: { uid: string; onRender: (uid: string, seen: ReturnType<typeof useQueuedMessage>) => void }) {
+        onRender(uid, useQueuedMessage(uid))
+        return null
+    }
+
+    async function show(uid: string, renders: { uid: string; texts: string[] }[] = []) {
+        await act(async () =>
+            root.render(
+                createElement(Switching, {
+                    uid,
+                    onRender: (rendered, seen) => {
+                        queue = seen
+                        renders.push({ uid: rendered, texts: seen.queue.map(item => item.text) })
+                    },
+                })
+            )
+        )
+        return renders
+    }
+
+    it('never hands the messages waiting in one conversation to the next one', async () => {
+        await show('foreman:youtube')
+        await act(async () => queue.enqueue('Set up a monthly routine', 'run-1'))
+        expect(texts()).toEqual(['Set up a monthly routine'])
+
+        const renders = await show('foreman:trustpilot')
+
+        expect(renders.flatMap(render => render.texts)).not.toContain('Set up a monthly routine')
+        expect(texts()).toEqual([])
+    })
+
+    it('finds them again on coming back, as found waiting', async () => {
+        await show('foreman:youtube')
+        await act(async () => queue.enqueue('Set up a monthly routine', 'run-1'))
+        const id = queue.queue[0].id
+
+        await show('foreman:trustpilot')
+        await show('foreman:youtube')
+
+        expect(texts()).toEqual(['Set up a monthly routine'])
+        expect(queue.restoredIds).toEqual([id])
+    })
+})

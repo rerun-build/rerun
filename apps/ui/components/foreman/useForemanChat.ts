@@ -66,6 +66,10 @@ export function useForemanChat() {
     const activeRunId = useForemanStore(state => state.engineRunId)
     const holdRun = useForemanStore(state => state.setEngineRunId)
     const completedRef = useRef(false)
+    // The last run a send of this tab started, with the conversation it started in: a message queued
+    // behind it follows it, as in a coworker's chat.
+    const [sentRunOf, setSentRunOf] = useState<{ sessionId: string; runId: string } | null>(null)
+    const sentRunId = sentRunOf?.sessionId === sessionId ? sentRunOf.runId : null
     const engineTransport = useMemo(
         () =>
             new DefaultChatTransport<UIMessage>({
@@ -83,7 +87,9 @@ export function useForemanChat() {
                     // on screen now would stop or chase a run that is not its own.
                     const store = useForemanStore.getState()
                     if (init?.method !== 'POST' || store.sessionId !== sessionId) return res
-                    holdRun(res.headers.get('X-Run-Id'))
+                    const runId = res.headers.get('X-Run-Id')
+                    holdRun(runId)
+                    if (runId) setSentRunOf({ sessionId, runId })
                     // Another tab opened General first: the message went to that one, and the column
                     // follows it there, picking up the run it started.
                     const landed = res.headers.get('X-Session-Id')
@@ -271,6 +277,8 @@ export function useForemanChat() {
         readFor.current = sessionId
         const store = useForemanStore.getState()
         if (store.draftId === sessionId) return
+        // Read again on each arrival: what the last visit read says nothing of the run holding it now.
+        setReadDoneFor(null)
         const general = sessionId === store.generalId
         const url = general ? ENGINE_ROUTE : `${ENGINE_ROUTE}?sessionId=${encodeURIComponent(sessionId)}`
         void fetch(url)
@@ -312,6 +320,8 @@ export function useForemanChat() {
         async (conversationId: string, runId: string) => {
             const run = await getRunAction(FOREMAN_AGENT_ID, runId).catch(() => null)
             if (!mounted.current) return
+            // Over before the chat could attach: the thread holds no run anymore, and a message queued behind it can leave.
+            if (run && run.status !== 'running') holdRun(null)
             if (run?.status === 'error' && run.error) setRunError(run.error)
             if (!run || run.status === 'running') await resumeEngineStream().catch(() => {})
             for (let i = 0; i < 5 && mounted.current; i++) {
@@ -327,7 +337,7 @@ export function useForemanChat() {
                 await sleep(600)
             }
         },
-        [resumeEngineStream, setEngineMessages, setRunError]
+        [resumeEngineStream, setEngineMessages, setRunError, holdRun]
     )
 
     useEffect(() => {
@@ -364,5 +374,5 @@ export function useForemanChat() {
     // A stream being chased is not a failure yet: the error only shows once the chase gave up.
     const error = reconnecting ? undefined : chat.error
 
-    return { ...chat, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId }
+    return { ...chat, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
 }

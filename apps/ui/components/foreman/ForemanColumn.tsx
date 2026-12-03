@@ -40,7 +40,7 @@ import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
 import { classifyChatError, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
-import { mergeQueued, shouldFlush } from '@/lib/chat/queued-message'
+import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
 import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
@@ -68,7 +68,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // In the Simple view's middle the routines are in the panel beside the chat, not in a tab over it.
     const onRoutines = useForemanStore(state => state.tab === 'routines') && !pinned
     const hasCard = useForemanStore(state => state.hasCard)
-    const { messages, sendMessage, status, error, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId } = useForemanChat()
+    const { messages, sendMessage, status, error, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId } = useForemanChat()
     const busy = status === 'submitted' || status === 'streaming' || reconnecting
     // As on a coworker's chat: a conversation on screen reads its results, a run that finishes there too.
     const chatOnScreen = (open === true || pinned) && !onRoutines
@@ -111,13 +111,30 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const transcriptProposals = useMemo(() => (hasCard ? { proposals, pinnedIds, pendingId: decidingProposalId, decide: decideProposal, onOpenSkill: openCardSkill } : undefined), [hasCard, proposals, pinnedIds, decidingProposalId, decideProposal, openCardSkill])
     useHoldAppBoot(open !== false && !restoreDone)
 
-    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, clear: clearQueued, claimFlush } = useQueuedMessage('foreman')
+    // One queue and one draft per conversation: what is typed in one thread stays in that thread, never
+    // in the one the person moves to (RER-654). General keeps `foreman` whatever id it gets from the
+    // server, which swaps the one it opened on once its first read is back.
+    const inThread = useForemanStore(selectForemanInThread)
+    const composerUid = inThread ? `foreman:${sessionId}` : 'foreman'
+    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, rebind: rebindQueue, clear: clearQueued, claimFlush } = useQueuedMessage(composerUid)
     const queued = queuedItems[0] ?? null
-    // What was already waiting when the column opened never leaves on its own (see below), unless
+    // The queue waits behind each run a send of this tab starts while that run holds the thread, as in a
+    // coworker's chat: what was queued before the run had an id, and what waited behind the one before.
+    const queueLength = queuedItems.length
+    useEffect(() => {
+        if (sentRunId && sentRunId === activeRunId && queueLength > 0) rebindQueue(sentRunId)
+    }, [sentRunId, activeRunId, queueLength, rebindQueue])
+    // What was already waiting when the conversation came on screen is judged once (see below), unless
     // the user sends it now: `releasedRef` then names that queue.
     const restoredQueue = queuedItems.some(item => restoredQueuedIds.includes(item.id))
     const restoredKey = restoredQueuedIds.join(' ')
     const releasedRef = useRef<string | null>(null)
+    const restoredJudgedRef = useRef<{ key: string; kept: boolean } | null>(null)
+    // Each arrival judges again: switching forgets the run the thread held until it is read anew.
+    useEffect(() => {
+        restoredJudgedRef.current = null
+        releasedRef.current = null
+    }, [composerUid])
     const composerRef = useRef<ChatComposerHandle | null>(null)
     const draftId = useForemanStore(state => state.draftId)
     const threadOpenRequest = useForemanStore(state => state.threadOpenRequest)
@@ -131,7 +148,6 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // General carries its threads as branches; a thread slides over it, and the crumb brings it back.
     const tThreads = useTranslations('foreman.threads')
     const surface = useForemanStore(state => state.surface)
-    const inThread = useForemanStore(selectForemanInThread)
     const hasThreads = surface === 'engine'
     const { threads, entries: threadEntries, archived: archivedThreadEntries, refresh: refreshThreads } = useForemanThreads(open === true && hasThreads)
     const threadWaiting = useMemo(() => threads.some(thread => threadStateOf(thread.status) === 'needs'), [threads])
@@ -257,7 +273,12 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const [flushRetry, setFlushRetry] = useState(0)
     useEffect(() => {
         if (!canFlush || !queued || flushingRef.current) return
-        if (restoredQueue && releasedRef.current !== restoredKey) return
+        // A queue found waiting leaves only once kept behind the run still holding its thread, when that
+        // run is over: a chat just back on a thread reads as free before it knows that run.
+        if (restoredQueue && releasedRef.current !== restoredKey) {
+            const kept = restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept
+            if (!kept || !restoreDone || activeRunId !== null) return
+        }
         // Another tab holds the hand: asked again once its hold runs out, in case that tab is gone.
         const wait = claimFlush()
         if (wait > 0) {
@@ -268,7 +289,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         flushingRef.current = queued.id
         lastSent.current = { text: queued.text, queued: true }
         removeQueued(queued.id)
-    }, [canFlush, queued, restoredQueue, restoredKey, claimFlush, removeQueued, sendMessage, flushRetry])
+    }, [canFlush, queued, restoredQueue, restoredKey, restoreDone, activeRunId, claimFlush, removeQueued, sendMessage, flushRetry])
 
     // The engine refused the send because the conversation still holds a run. A queued message goes
     // back to waiting, it left on its own and will leave on its own again; a typed one goes back to
@@ -282,14 +303,20 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         else composerRef.current?.restore(sent.text)
     }, [error, enqueueMessage])
 
-    // A queue found waiting when the column opened never leaves on its own: the turn it waited behind
-    // died with the stream, so it goes back to the composer as one draft rather than surfacing days
-    // later.
+    // A queue found waiting stays waiting while the run it was queued behind still holds its thread, as
+    // in a coworker's chat. Otherwise that run is over: it goes back to the composer as one draft rather
+    // than surfacing days later. Judged once the thread is read, when the chat knows its run.
     useEffect(() => {
-        if (!open || !restoredQueue || releasedRef.current === restoredKey || busy || flushingRef.current || stopping) return
+        if (!open || !restoredQueue || restoredJudgedRef.current?.key === restoredKey || releasedRef.current === restoredKey || flushingRef.current || stopping || !restoreDone) return
+        if (activeRunId === null && busy) return
+        if (shouldKeepQueue(queuedItems, activeRunId)) {
+            restoredJudgedRef.current = { key: restoredKey, kept: true }
+            return
+        }
         if (!composerRef.current?.restore(mergeQueued(queuedItems))) return
+        restoredJudgedRef.current = { key: restoredKey, kept: false }
         clearQueued()
-    }, [open, queuedItems, restoredQueue, restoredKey, busy, stopping, clearQueued])
+    }, [open, queuedItems, restoredQueue, restoredKey, busy, stopping, restoreDone, activeRunId, clearQueued])
 
     const sendQueuedNow = useCallback(
         async (id: string) => {
@@ -306,12 +333,12 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         () => ({
             items: queuedItems,
             pending: stopping,
-            enqueue: (text: string) => enqueueMessage(text, null),
+            enqueue: (text: string) => enqueueMessage(text, activeRunId),
             onSendNow: (id: string) => void sendQueuedNow(id),
             onRemove: removeQueued,
             onClear: clearQueued,
         }),
-        [queuedItems, stopping, enqueueMessage, sendQueuedNow, removeQueued, clearQueued]
+        [queuedItems, stopping, activeRunId, enqueueMessage, sendQueuedNow, removeQueued, clearQueued]
     )
 
     // Les fichiers du Foreman ne vivent pas sur une Box : les vignettes, la lightbox et la lecture
@@ -520,6 +547,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             aside={!!pendingWidget && !keepsComposer(pendingWidget)}
                             composerRef={composerRef}
                             sessionId={sessionId}
+                            uid={composerUid}
                             status={status}
                             busy={busy}
                             queue={queue}

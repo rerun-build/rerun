@@ -30,7 +30,11 @@ function write(uid: string, queue: QueuedMessage[]) {
 
 // `restoredIds` names what was already waiting when the chat opened, as opposed to what the user
 // just queued: only the former has to prove the run it was queued behind is still the one running.
-type QueueState = { queue: QueuedMessage[]; restoredIds: string[] }
+// `uid` is the queue the state was read from: a chat that moves to another conversation renders once
+// before its queue is read, and that render must not hand it the messages of the one it left (RER-654).
+type QueueState = { uid: string | null; queue: QueuedMessage[]; restoredIds: string[] }
+
+const NOTHING_QUEUED: QueueState = { uid: null, queue: [], restoredIds: [] }
 
 /**
  * The messages waiting behind the run in flight, in the order they leave. Stored next to the
@@ -38,11 +42,11 @@ type QueueState = { queue: QueuedMessage[]; restoredIds: string[] }
  * second tab on the same conversation follows every message this one adds, sends or discards.
  */
 export function useQueuedMessage(uid: string) {
-    const [{ queue, restoredIds }, setState] = useState<QueueState>({ queue: [], restoredIds: [] })
+    const [state, setState] = useState<QueueState>(NOTHING_QUEUED)
 
     useEffect(() => {
         const found = read(uid)
-        setState({ queue: found, restoredIds: found.map(item => item.id) })
+        setState({ uid, queue: found, restoredIds: found.map(item => item.id) })
     }, [uid])
 
     // The storage event only fires in the other tabs, which is exactly who needs telling.
@@ -50,7 +54,7 @@ export function useQueuedMessage(uid: string) {
         const key = getStorageKey(uid)
         const onStorage = (event: StorageEvent) => {
             if (event.key !== null && event.key !== key) return
-            setState(prev => ({ ...prev, queue: read(uid) }))
+            setState(prev => (prev.uid === uid ? { ...prev, queue: read(uid) } : prev))
         }
         window.addEventListener('storage', onStorage)
         return () => window.removeEventListener('storage', onStorage)
@@ -62,7 +66,7 @@ export function useQueuedMessage(uid: string) {
         (change: (queue: QueuedMessage[]) => QueuedMessage[]) => {
             const next = change(read(uid))
             write(uid, next)
-            setState(prev => ({ ...prev, queue: next }))
+            setState(prev => ({ uid, queue: next, restoredIds: prev.uid === uid ? prev.restoredIds : [] }))
         },
         [uid]
     )
@@ -111,5 +115,6 @@ export function useQueuedMessage(uid: string) {
         return 0
     }, [uid])
 
+    const { queue, restoredIds } = state.uid === uid ? state : NOTHING_QUEUED
     return { queue, restoredIds, enqueue, remove, promote, rebind, clear, claimFlush }
 }

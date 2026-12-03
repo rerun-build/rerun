@@ -11,6 +11,8 @@ import type { ContextStats } from '@/lib/chat/context-stats'
 import { modelContextWindow } from '@/lib/engine/models'
 
 export type ForemanComposerProps = {
+    /** Where the draft is kept: one per conversation, so what is typed in one thread never shows in another (RER-654). */
+    uid?: string
     status: ChatStatus
     busy: boolean
     queue: ComposerQueue
@@ -30,12 +32,12 @@ export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatCompose
 // the message names.
 const UPLOAD_TARGET = { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const
 
-export function ForemanComposer({ status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
+export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
 
     return (
         <ChatComposer
             ref={composerRef}
-            uid="foreman"
+            uid={uid}
             uploadTarget={UPLOAD_TARGET}
             maxFileSize={MAX_UPLOAD_FILE_BYTES}
             status={status}

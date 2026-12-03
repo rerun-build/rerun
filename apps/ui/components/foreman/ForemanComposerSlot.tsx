@@ -96,7 +96,8 @@ export function ForemanComposerSlot({ aside, sessionId, framed = false, above, r
             <AnimatePresence initial={false} mode="popLayout">
                 {composerShown && (
                     <motion.div key="composer" {...SLOT_MOTION} className="overflow-hidden pb-px">
-                        <ForemanComposer {...composer} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={side} />
+                        {/* Keyed on the conversation: the field reads the draft of the one taking the screen. */}
+                        <ForemanComposer key={composer.uid} {...composer} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={side} />
                     </motion.div>
                 )}
             </AnimatePresence>
