@@ -114,14 +114,12 @@ export function saveToStorage(agentId: string, state: SessionTabsState) {
 
 const freshState = (agentId: string): SessionTabsState => ({ tabs: [generalTab(agentId)], activeIndex: 0 })
 
-// `opensOnGeneral`: the chat always opens on General, whatever tab was on screen last.
-function initialState(agentId: string, opensOnGeneral: boolean): SessionTabsState {
-    const state = loadFromStorage(agentId) ?? freshState(agentId)
-    return opensOnGeneral ? { ...state, activeIndex: 0 } : state
+function initialState(agentId: string): SessionTabsState {
+    return loadFromStorage(agentId) ?? freshState(agentId)
 }
 
-export function useSessionTabs(agentId: string, { opensOnGeneral = false }: { opensOnGeneral?: boolean } = {}) {
-    const [state, setState] = useState<SessionTabsState>(() => initialState(agentId, opensOnGeneral))
+export function useSessionTabs(agentId: string) {
+    const [state, setState] = useState<SessionTabsState>(() => initialState(agentId))
 
     const stateRef = useRef(state)
     stateRef.current = state
@@ -131,8 +129,8 @@ export function useSessionTabs(agentId: string, { opensOnGeneral = false }: { op
         if (loadedFor.current === agentId) return
         loadedFor.current = agentId
         // The General id resolved so far belongs to the previous coworker: the new one resolves its own.
-        setState(prev => ({ ...initialState(agentId, opensOnGeneral), hubRevision: (prev.hubRevision ?? 0) + 1 }))
-    }, [agentId, opensOnGeneral])
+        setState(prev => ({ ...initialState(agentId), hubRevision: (prev.hubRevision ?? 0) + 1 }))
+    }, [agentId])
 
     useEffect(() => {
         saveToStorage(agentId, state)

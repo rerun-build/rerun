@@ -9,7 +9,8 @@ import type { useForemanStore as ForemanStore } from '@/stores/foreman.store'
 
 import type { ForemanTabs } from './useForemanTabs'
 
-vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: 'ada' }, workspace: { id: 7 } }) }))
+const session = vi.hoisted(() => ({ workspace: { id: 7 } as { id: number } | null }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: 'ada' }, workspace: session.workspace }) }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ selectAgent: vi.fn(), selectSpace: vi.fn() }) } }))
 vi.mock('@/lib/foreman-open', () => ({ rememberForemanOpen: vi.fn() }))
 vi.mock('@/lib/foreman-layout', () => ({ rememberForemanPlacement: vi.fn() }))
@@ -62,6 +63,7 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         vi.resetModules()
         vi.useFakeTimers()
         vi.stubGlobal('fetch', hub)
+        session.workspace = { id: 7 }
         localStorage.clear()
         localStorage.setItem('rerun-chat-device', COMPUTER)
         localStorage.setItem(MEMO_KEY, JSON.stringify({ pending: [], merged: true, dismissedAt: null }))
@@ -80,7 +82,8 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
             const draftId = useForemanStore(state => state.draftId)
             const threadOpenRequest = useForemanStore(state => state.threadOpenRequest)
             const inThread = useForemanStore(selectForemanInThread)
-            conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft: draftId === sessionId, threadOpenRequest, threads, untitled: 'New conversation', onScreen, onShowGeneral: showGeneral, onOpenThread: openThread })
+            const hasThreads = useForemanStore(state => state.surface === 'engine')
+            conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft: draftId === sessionId, threadOpenRequest, threads, untitled: 'New conversation', hasThreads, onScreen, onShowGeneral: showGeneral, onOpenThread: openThread })
             return null
         }
         root = createRoot(document.createElement('div'))
@@ -144,6 +147,85 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         await wait(1000)
         expect(bodies).toEqual([])
         expect(threadIds()).toEqual([...full, screenId()])
+    })
+
+    // RER-679: an update reloads the page, and the conversation the person was in has to be on screen again.
+    // The page starts before it knows which Chief of Staff it talks to: the surface comes after the first render.
+    describe('after a reload', () => {
+        const KEPT_TABS = 'session-tabs-foreman:7'
+        const surfaceKnown = () => act(async () => store.getState().setSurface('engine'))
+
+        beforeEach(() => {
+            localStorage.setItem(KEPT_TABS, JSON.stringify({ tabs: [{ uid: 'kept', id: KEPT, title: 'Kept' }], activeIndex: 1, pinned: 'general' }))
+            store.setState({ surface: 'unknown' })
+        })
+
+        it('comes back on the thread left on this device, and tells the hub nothing', async () => {
+            onHub = { chats: [{ id: KEPT, title: 'Kept' }], last: { activeId: KEPT, deviceId: COMPUTER, deviceKind: 'computer', changedAt: '2026-11-24T10:00:00.000Z' } }
+            await show({ onScreen: false })
+            await surfaceKnown()
+            await show({ onScreen: true, threads: [rowOf(KEPT)] })
+            await wait(1000)
+            expect(screenId()).toBe(KEPT)
+            expect(conversations.activeIndex).toBe(1)
+            expect(conversations.resume).toBeNull()
+            expect(selected()).toEqual([])
+        })
+
+        it('offers from General a thread picked since on the phone', async () => {
+            onHub = { chats: [{ id: KEPT, title: 'Kept' }, { id: ON_PHONE, title: 'On the phone' }], last: { activeId: ON_PHONE, deviceId: PHONE, deviceKind: 'phone', changedAt: '2026-11-24T11:00:00.000Z' } }
+            await show({ onScreen: false })
+            await surfaceKnown()
+            await show({ onScreen: true, threads: [rowOf(KEPT), rowOf(ON_PHONE)] })
+            await wait(1000)
+            expect(screenId()).toBe('general')
+            expect(conversations.resume?.sessionId).toBe(ON_PHONE)
+            expect(selected()).toEqual([])
+        })
+
+        it('gives way to General when the thread was closed on another device, and leaves it closed', async () => {
+            onHub = { chats: [], last: null }
+            await show({ onScreen: false })
+            await surfaceKnown()
+            await show({ onScreen: true })
+            await wait(1000)
+            expect(screenId()).toBe('general')
+            expect(selected()).toEqual([])
+            expect(onHub.chats).toEqual([])
+        })
+
+        it('is on the thread before its column opens, and tells the hub nothing', async () => {
+            onHub = { chats: [{ id: KEPT, title: 'Kept' }], last: { activeId: KEPT, deviceId: COMPUTER, deviceKind: 'computer', changedAt: '2026-11-24T10:00:00.000Z' } }
+            await show({ onScreen: false })
+            await surfaceKnown()
+            expect(screenId()).toBe(KEPT)
+            await show({ onScreen: true, threads: [rowOf(KEPT)] })
+            await wait(1000)
+            expect(screenId()).toBe(KEPT)
+            expect(selected()).toEqual([])
+        })
+
+        it('keeps the thread left for the next reload while the surface never comes', async () => {
+            await show({ onScreen: false })
+            await wait(10_000)
+            expect(screenId()).toBe('general')
+            expect(JSON.parse(localStorage.getItem(KEPT_TABS) ?? 'null')?.activeIndex).toBe(1)
+            expect(bodies).toEqual([])
+        })
+
+        it('comes back on it when the workspace is only known after the first render', async () => {
+            onHub = { chats: [{ id: KEPT, title: 'Kept' }], last: { activeId: KEPT, deviceId: COMPUTER, deviceKind: 'computer', changedAt: '2026-11-24T10:00:00.000Z' } }
+            session.workspace = null
+            await show({ onScreen: false })
+            session.workspace = { id: 7 }
+            await show({ onScreen: false })
+            await surfaceKnown()
+            await show({ onScreen: true, threads: [rowOf(KEPT)] })
+            await wait(1000)
+            expect(screenId()).toBe(KEPT)
+            expect(threadIds()).toEqual([KEPT])
+            expect(selected()).toEqual([])
+        })
     })
 
     it('keeps a new conversation to itself until the hub has written it down', async () => {

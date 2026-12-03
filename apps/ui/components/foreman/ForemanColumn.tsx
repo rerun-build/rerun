@@ -154,7 +154,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const [historyOpen, setHistoryOpen] = useState(false)
     const openThread = useCallback((id: string) => useForemanStore.getState().openThread(id), [])
     const leaveThread = useCallback(() => useForemanStore.getState().showGeneral(), [])
-    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, untitled: tThreads('untitled'), onScreen: open === true && hasThreads && !onRoutines, onShowGeneral: leaveThread, onOpenThread: openThread })
+    const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest, threads, untitled: tThreads('untitled'), hasThreads, onScreen: open === true && hasThreads && !onRoutines, onShowGeneral: leaveThread, onOpenThread: openThread })
     const { showGeneral: backToGeneral, resume, dismissResume } = conversations
     const threadGone = useCallback(
         (id: string) => {
