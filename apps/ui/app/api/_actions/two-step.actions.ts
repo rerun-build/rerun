@@ -8,6 +8,7 @@ import { signInWithBackupCode } from '@/lib/auth/two-step/backup-sign-in'
 import { describeUserAgent, type SessionDevice } from '@/lib/auth/two-step/devices'
 import { methodCount, ownMethods } from '@/lib/auth/two-step/factors'
 import { asksSecondStep, hasTwoStep, sessionLevel } from '@/lib/auth/two-step/gate'
+import { passkeyAloneOptions, signInWithPasskeyAlone } from '@/lib/auth/two-step/passkey-sign-in'
 import { cleanPasskeyName, passkeyRegistrationOptions, passkeySignInOptions, signInWithPasskey, verifyPasskeyRegistration } from '@/lib/auth/two-step/passkeys'
 import { getBrand } from '@/lib/brand/server'
 import { isWhiteLabel, TWO_STEP_RECOVERY_FACTOR_NAME } from '@rerun/contracts'
@@ -365,6 +366,30 @@ export async function finishPasskeySignInAction(params: { response: Authenticati
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'passkeyRefused')
+    }
+}
+
+// From the sign-in page, a passkey alone: no account yet, the passkey chosen names it. Passkeys belong
+// to the hub's own address, never to an organization's.
+export async function startPasskeyAloneSignInAction(): Promise<ActionResult<{ options: PublicKeyCredentialRequestOptionsJSON }>> {
+    try {
+        if (isWhiteLabel(await getBrand())) return failure('passkeyRefused')
+        return { ok: true, options: await passkeyAloneOptions() }
+    } catch (err) {
+        return failureOf(err, 'passkeyRefused')
+    }
+}
+
+// The session opens straight at aal2, its cookies set by the request's own client.
+export async function finishPasskeyAloneSignInAction(params: { response: AuthenticationResponseJSON }): Promise<ActionResult> {
+    try {
+        if (isWhiteLabel(await getBrand())) return failure('passkeySignInRefused')
+        const result = await signInWithPasskeyAlone(await createClient(), params.response)
+        if (!result.ok) return failure(result.reason === 'too_many' ? 'backupCodeTooManyTries' : 'passkeySignInRefused')
+        return { ok: true }
+    } catch (err) {
+        console.warn('[two-step] passkey sign-in failed', err)
+        return failure('passkeyRefused')
     }
 }
 

@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "El nombre debe tener menos de {max} caracteres.",
     "passkeySaveFailed": "No se pudo guardar este nombre.",
     "passkeyRefused": "La llave de acceso no respondió. Inténtalo de nuevo o usa otro método.",
+    "passkeySignInRefused": "Esta llave de acceso no puede iniciar tu sesión aquí. Inicia sesión con tu email y luego revisa tus llaves de acceso en los ajustes de seguridad.",
     "passkeyLimit": "Puedes añadir hasta {max} llaves de acceso. Quita una primero.",
     "signOutSessionFailed": "No se pudo cerrar esta sesión.",
     "notMember": "No eres miembro de este workspace",

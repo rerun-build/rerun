@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "名稱請勿超過 {max} 個字元。",
     "passkeySaveFailed": "無法儲存這個名稱。",
     "passkeyRefused": "密碼金鑰沒有回應。請再試一次，或改用其他方式。",
+    "passkeySignInRefused": "此密碼金鑰無法在這裡登入。請使用電子郵件登入，然後在安全性設定中檢查您的密碼金鑰。",
     "passkeyLimit": "最多可以新增 {max} 個密碼金鑰。請先移除一個。",
     "signOutSessionFailed": "無法登出這個工作階段。",
     "notMember": "您不是此工作區的成員",

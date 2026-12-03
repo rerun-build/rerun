@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "Houd de naam onder {max} tekens.",
     "passkeySaveFailed": "Kan deze naam niet opslaan.",
     "passkeyRefused": "De passkey reageerde niet. Probeer het opnieuw of gebruik een andere methode.",
+    "passkeySignInRefused": "Met deze passkey kun je hier niet inloggen. Log in met je e-mail en check daarna je passkeys in je beveiligingsinstellingen.",
     "passkeyLimit": "Je kunt maximaal {max} passkeys toevoegen. Verwijder er eerst een.",
     "signOutSessionFailed": "Kan deze sessie niet uitloggen.",
     "notMember": "Je bent geen lid van deze workspace",

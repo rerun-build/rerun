@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "名称请少于 {max} 个字符。",
     "passkeySaveFailed": "无法保存此名称。",
     "passkeyRefused": "通行密钥没有响应。请重试，或使用其他方式。",
+    "passkeySignInRefused": "此通行密钥无法在这里登录。请使用邮箱登录，然后在安全设置中检查您的通行密钥。",
     "passkeyLimit": "最多可以添加 {max} 个通行密钥。请先移除一个。",
     "signOutSessionFailed": "无法让此会话退出登录。",
     "notMember": "您不是此工作区的成员",

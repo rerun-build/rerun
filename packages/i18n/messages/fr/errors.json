@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "Le nom doit faire moins de {max} caractères.",
     "passkeySaveFailed": "Impossible d'enregistrer ce nom.",
     "passkeyRefused": "La clé d'accès n'a pas répondu. Réessayez, ou utilisez une autre méthode.",
+    "passkeySignInRefused": "Cette clé d'accès ne peut pas vous connecter ici. Connectez-vous avec votre e-mail, puis vérifiez vos clés d'accès dans vos paramètres de sécurité.",
     "passkeyLimit": "Vous pouvez ajouter jusqu'à {max} clés d'accès. Retirez-en une d'abord.",
     "signOutSessionFailed": "Impossible de déconnecter cette session.",
     "notMember": "Vous n'êtes pas membre de ce workspace",

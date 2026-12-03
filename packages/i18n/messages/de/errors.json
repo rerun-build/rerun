@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "Der Name darf höchstens {max} Zeichen lang sein.",
     "passkeySaveFailed": "Dieser Name konnte nicht gespeichert werden.",
     "passkeyRefused": "Der Passkey hat nicht geantwortet. Versuch es erneut oder nutze eine andere Methode.",
+    "passkeySignInRefused": "Mit diesem Passkey kannst du dich hier nicht anmelden. Melde dich mit deiner E-Mail an und prüf dann deine Passkeys in den Sicherheitseinstellungen.",
     "passkeyLimit": "Du kannst bis zu {max} Passkeys hinzufügen. Entferne zuerst einen.",
     "signOutSessionFailed": "Diese Sitzung konnte nicht abgemeldet werden.",
     "notMember": "Du bist kein Mitglied dieses Workspace",

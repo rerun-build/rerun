@@ -1,5 +1,6 @@
 import 'server-only'
 import type { Database } from '@/app/api/database.types'
+import { openSessionFor } from '@/lib/auth/open-session'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { DESKTOP_AUTH_CODE_TTL_SECONDS } from '@rerun/contracts'
@@ -87,23 +88,7 @@ export async function redeemDesktopAuthCode(code: string, verifier: string): Pro
 }
 
 // A session for the account, opened by the request's own client so its cookies land on the desktop
-// app's window: a magic link minted for the account's address and spent here, nothing mailed. The
-// session is the app's own; signing out of the browser leaves it alone.
+// app's window. The session is the app's own; signing out of the browser leaves it alone.
 export async function openDesktopSession(session: SupabaseClient<Database>, userId: string): Promise<boolean> {
-    const admin = createServiceRoleClient()
-    const { data: account } = await admin.auth.admin.getUserById(userId)
-    const email = account.user?.email
-    if (!email) return false
-    const { data: link, error: linkError } = await admin.auth.admin.generateLink({ type: 'magiclink', email })
-    const tokenHash = link.properties?.hashed_token
-    if (linkError || !tokenHash) {
-        console.error('[desktop-auth] token failed', linkError?.message)
-        return false
-    }
-    const { data, error } = await session.auth.verifyOtp({ token_hash: tokenHash, type: 'magiclink' })
-    if (error || !data.session) {
-        console.error('[desktop-auth] session failed', error?.message)
-        return false
-    }
-    return true
+    return (await openSessionFor(session, userId, 'desktop-auth')) !== null
 }

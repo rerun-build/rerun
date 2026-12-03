@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "Ad en fazla {max} karakter olabilir.",
     "passkeySaveFailed": "Bu ad kaydedilemedi.",
     "passkeyRefused": "Geçiş anahtarı yanıt vermedi. Tekrar deneyin ya da başka bir yöntem kullanın.",
+    "passkeySignInRefused": "Bu geçiş anahtarı burada oturum açamaz. E-postanızla giriş yapın, ardından güvenlik ayarlarınızdan geçiş anahtarlarınızı kontrol edin.",
     "passkeyLimit": "En fazla {max} geçiş anahtarı ekleyebilirsiniz. Önce birini kaldırın.",
     "signOutSessionFailed": "Bu oturum kapatılamadı.",
     "notMember": "Bu çalışma alanının üyesi değilsiniz",

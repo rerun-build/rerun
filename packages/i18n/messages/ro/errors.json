@@ -14,6 +14,7 @@
     "passkeyNameTooLong": "Folosiți mai puțin de {max} caractere pentru nume.",
     "passkeySaveFailed": "Acest nume nu a putut fi salvat.",
     "passkeyRefused": "Cheia de acces nu a răspuns. Încercați din nou sau folosiți altă metodă.",
+    "passkeySignInRefused": "Această cheie de acces nu vă poate conecta aici. Conectați-vă cu e-mailul, apoi verificați cheile de acces în setările de securitate.",
     "passkeyLimit": "Puteți adăuga cel mult {max} chei de acces. Eliminați mai întâi una.",
     "signOutSessionFailed": "Această sesiune nu a putut fi deconectată.",
     "notMember": "Nu sunteți membru al acestui spațiu de lucru",

@@ -95,6 +95,7 @@
     "passkeyNameTooLong": "Keep the name under {max} characters.",
     "passkeySaveFailed": "Could not save this name.",
     "passkeyRefused": "The passkey did not answer. Try again, or use another method.",
+    "passkeySignInRefused": "This passkey cannot sign you in here. Sign in with your email, then check your passkeys in your security settings.",
     "passkeyLimit": "You can add up to {max} passkeys. Remove one first.",
     "signOutSessionFailed": "Could not sign this session out.",
     "notMember": "You are not a member of this workspace",
