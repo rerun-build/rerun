@@ -6,6 +6,7 @@
         "team": "團隊",
         "brand": "品牌",
         "domains": "網域",
+        "api": "API",
         "back": "返回應用程式",
         "reserve": "{amount} <hint>儲備中</hint>",
         "account": "您的帳號",
@@ -392,6 +393,71 @@
                 "invalid": "請輸入網域，例如 mail.acme.com",
                 "apex": "請使用子網域，例如 mail.{hostname}",
                 "submit": "新增網域"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "用程式管理您客戶的工作區",
+        "reference": "API 參考文件",
+        "connect": {
+            "title": "連線",
+            "rest": "REST API",
+            "mcp": "MCP 伺服器",
+            "claudeCode": "Claude Code",
+            "curl": "第一個請求",
+            "copyRest": "複製 REST API 網址",
+            "copyMcp": "複製 MCP 伺服器網址",
+            "copyClaudeCode": "複製 Claude Code 指令",
+            "copyCurl": "複製 curl 指令"
+        },
+        "keys": {
+            "title": "金鑰",
+            "create": "建立金鑰",
+            "empty": "尚無金鑰。建立一個即可呼叫 API。",
+            "access": {
+                "read": "唯讀",
+                "write": "讀寫"
+            },
+            "createdBy": "建立者：{email}",
+            "lastUsed": "使用於 {time}",
+            "neverUsed": "從未使用",
+            "expires": "{date} 到期",
+            "noExpiry": "永不到期",
+            "revoke": "撤銷 {name}",
+            "revokeConfirm": {
+                "title": "要撤銷 {name} 嗎？",
+                "description": "所有使用此金鑰呼叫 API 的程式都會立即停止運作。",
+                "confirm": "撤銷"
+            }
+        },
+        "dialog": {
+            "title": "建立金鑰",
+            "description": "用於指令碼、整合或 AI 代理",
+            "name": "名稱",
+            "namePlaceholder": "Zapier、後端、Claude…",
+            "access": "權限",
+            "read": {
+                "label": "唯讀",
+                "summary": "列出與讀取"
+            },
+            "write": {
+                "label": "讀寫",
+                "summary": "也能建立、變更與刪除"
+            },
+            "expiry": "到期",
+            "never": "永不",
+            "days": "{days, plural, other {# 天後}}",
+            "submit": "建立金鑰",
+            "created": {
+                "title": "複製您的金鑰",
+                "description": "之後將不會再顯示",
+                "warning": "請立即將它存放在安全的地方。關閉此視窗後，任何人都無法再讀取。",
+                "key": "金鑰",
+                "copyKey": "複製金鑰",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "複製 Claude Code 指令",
+                "done": "完成"
             }
         }
     },

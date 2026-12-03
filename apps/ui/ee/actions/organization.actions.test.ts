@@ -87,13 +87,16 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     setOrganizationEmailDomainAction: { args: () => ['mail.acme.com'], min: 'owner', workspace: false },
     checkOrganizationEmailDomainAction: { args: () => [], min: 'owner', workspace: false },
     removeOrganizationEmailDomainAction: { args: () => [], min: 'owner', workspace: false },
+    listOrganizationApiKeysAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    createOrganizationApiKeyAction: { args: () => [{ name: 'CI', access: 'write', expiresInDays: null }], min: 'owner', workspace: false },
+    revokeOrganizationApiKeyAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
 }
 // Open to whoever holds the link, and to the person it was sent to.
 const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationInvitationAction']
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')
@@ -154,7 +157,7 @@ describe('another organization', () => {
         const before = snapshot()
         const answer = await run(name, CONSOLE[name].args(CLIENT, RIVAL, TEAM_INVITE))
         expect(answer.ok).toBe(false)
-        expect(['teamMemberNotFound', 'invitationNotFound', 'domainNotFound']).toContain(answer.code)
+        expect(['teamMemberNotFound', 'invitationNotFound', 'domainNotFound', 'keyNotFound']).toContain(answer.code)
         expect(snapshot()).toBe(before)
     })
 

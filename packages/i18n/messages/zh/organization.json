@@ -6,6 +6,7 @@
         "team": "团队",
         "brand": "品牌",
         "domains": "域名",
+        "api": "API",
         "back": "返回应用",
         "reserve": "{amount} <hint>储备积分</hint>",
         "account": "您的账号",
@@ -392,6 +393,71 @@
                 "invalid": "请输入域名，例如 mail.acme.com",
                 "apex": "请使用子域名，例如 mail.{hostname}",
                 "submit": "添加域名"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "通过代码管理您客户的工作区",
+        "reference": "API 参考",
+        "connect": {
+            "title": "连接",
+            "rest": "REST API",
+            "mcp": "MCP 服务器",
+            "claudeCode": "Claude Code",
+            "curl": "第一个请求",
+            "copyRest": "复制 REST API 地址",
+            "copyMcp": "复制 MCP 服务器地址",
+            "copyClaudeCode": "复制 Claude Code 命令",
+            "copyCurl": "复制 curl 命令"
+        },
+        "keys": {
+            "title": "密钥",
+            "create": "创建密钥",
+            "empty": "还没有密钥。创建一个即可调用 API。",
+            "access": {
+                "read": "只读",
+                "write": "读写"
+            },
+            "createdBy": "创建者：{email}",
+            "lastUsed": "使用于 {time}",
+            "neverUsed": "从未使用",
+            "expires": "{date} 到期",
+            "noExpiry": "永不过期",
+            "revoke": "撤销 {name}",
+            "revokeConfirm": {
+                "title": "撤销 {name}？",
+                "description": "所有使用此密钥调用 API 的程序都会立即停止工作。",
+                "confirm": "撤销"
+            }
+        },
+        "dialog": {
+            "title": "创建密钥",
+            "description": "用于脚本、集成或 AI 智能体",
+            "name": "名称",
+            "namePlaceholder": "Zapier、后端、Claude…",
+            "access": "权限",
+            "read": {
+                "label": "只读",
+                "summary": "列出和读取"
+            },
+            "write": {
+                "label": "读写",
+                "summary": "还可以创建、修改和删除"
+            },
+            "expiry": "到期",
+            "never": "永不",
+            "days": "{days, plural, other {# 天后}}",
+            "submit": "创建密钥",
+            "created": {
+                "title": "复制您的密钥",
+                "description": "它不会再次显示",
+                "warning": "请立即将其保存到安全的地方。关闭此窗口后，任何人都无法再读取它。",
+                "key": "密钥",
+                "copyKey": "复制密钥",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "复制 Claude Code 命令",
+                "done": "完成"
             }
         }
     },

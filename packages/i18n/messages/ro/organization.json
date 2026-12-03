@@ -6,6 +6,7 @@
         "team": "Echipă",
         "brand": "Brand",
         "domains": "Domenii",
+        "api": "API",
         "back": "Înapoi la aplicație",
         "reserve": "{amount} <hint>în rezervă</hint>",
         "account": "Contul dumneavoastră",
@@ -392,6 +393,71 @@
                 "invalid": "Introduceți un domeniu, de exemplu mail.acme.com",
                 "apex": "Folosiți un subdomeniu, de exemplu mail.{hostname}",
                 "submit": "Adăugați domeniul"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Gestionați din cod spațiile de lucru ale clienților",
+        "reference": "Referința API",
+        "connect": {
+            "title": "Conectare",
+            "rest": "API REST",
+            "mcp": "Server MCP",
+            "claudeCode": "Claude Code",
+            "curl": "Prima cerere",
+            "copyRest": "Copiați adresa API-ului REST",
+            "copyMcp": "Copiați adresa serverului MCP",
+            "copyClaudeCode": "Copiați comanda Claude Code",
+            "copyCurl": "Copiați comanda curl"
+        },
+        "keys": {
+            "title": "Chei",
+            "create": "Creați o cheie",
+            "empty": "Nicio cheie încă. Creați una pentru a apela API-ul.",
+            "access": {
+                "read": "Doar citire",
+                "write": "Citire și scriere"
+            },
+            "createdBy": "Creată de {email}",
+            "lastUsed": "Folosită {time}",
+            "neverUsed": "Nefolosită niciodată",
+            "expires": "Expiră pe {date}",
+            "noExpiry": "Fără expirare",
+            "revoke": "Revocați {name}",
+            "revokeConfirm": {
+                "title": "Revocați {name}?",
+                "description": "Tot ce apelează API-ul cu această cheie încetează imediat să funcționeze.",
+                "confirm": "Revocați"
+            }
+        },
+        "dialog": {
+            "title": "Creați o cheie",
+            "description": "Pentru un script, o integrare sau un agent AI",
+            "name": "Nume",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Acces",
+            "read": {
+                "label": "Doar citire",
+                "summary": "Listează și citește"
+            },
+            "write": {
+                "label": "Citire și scriere",
+                "summary": "Și creează, modifică și șterge"
+            },
+            "expiry": "Expiră",
+            "never": "Niciodată",
+            "days": "{days, plural, one {Peste # zi} few {Peste # zile} other {Peste # de zile}}",
+            "submit": "Creați cheia",
+            "created": {
+                "title": "Copiați cheia",
+                "description": "Nu va mai fi afișată",
+                "warning": "Păstrați-o acum într-un loc sigur. După ce închideți această fereastră, nimeni nu o mai poate citi.",
+                "key": "Cheie",
+                "copyKey": "Copiați cheia",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Copiați comanda Claude Code",
+                "done": "Gata"
             }
         }
     },

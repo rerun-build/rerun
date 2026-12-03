@@ -1,10 +1,11 @@
 'use server'
 
-import { ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD } from '@rerun/contracts'
+import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { InviteEntry, MemberEntry } from '@/app/api/_services/members.service'
+import { createOrganizationApiKey, listOrganizationApiKeys, revokeOrganizationApiKey, type OrganizationApiKeyEntry } from '@/ee/services/organization-api-keys.service'
 import { brandOfOrganization } from '@/ee/services/organization-brand.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { confirmOrganizationCreditCheckout, createOrganizationCreditCheckout } from '@/ee/services/organization-credit-purchase.service'
@@ -47,6 +48,7 @@ const hostnameSchema = z.string().max(300)
 const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATION_CREDIT_MIN_USD).max(ORGANIZATION_CREDIT_MAX_USD), workspaceId: workspaceIdSchema.optional() })
 const stripeIdSchema = z.string().trim().min(1).max(200)
 const seqSchema = z.number().int().positive().optional()
+const newApiKeySchema = z.object({ name: z.string().max(1_000), access: z.enum(ORGANIZATION_API_ACCESS), expiresInDays: z.number().int().positive().nullable() })
 
 // What a person in an agency reads is one of ours: a database or a machine error stays in the logs.
 function refused(err: unknown, fallback: ErrorCode = 'generic'): ActionFailure {
@@ -402,5 +404,33 @@ export async function removeOrganizationEmailDomainAction(): Promise<Result> {
         return { ok: true }
     } catch (err) {
         return refused(err)
+    }
+}
+
+export async function listOrganizationApiKeysAction(): Promise<Result<{ keys: OrganizationApiKeyEntry[] }>> {
+    try {
+        return { ok: true, keys: await listOrganizationApiKeys(await requireOrganizationContext()) }
+    } catch (err) {
+        return refused(err, 'loadApiKeysFailed')
+    }
+}
+
+// The whole key comes back here once, and is never read again.
+export async function createOrganizationApiKeyAction(input: { name: string; access: 'read' | 'write'; expiresInDays: number | null }): Promise<Result<{ key: string; id: string }>> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        return { ok: true, ...(await createOrganizationApiKey(ctx, newApiKeySchema.parse(input))) }
+    } catch (err) {
+        return refused(err, 'createKeyFailed')
+    }
+}
+
+export async function revokeOrganizationApiKeyAction(keyId: string): Promise<Result> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        await revokeOrganizationApiKey(ctx, uuidSchema.parse(keyId))
+        return { ok: true }
+    } catch (err) {
+        return refused(err, 'revokeKeyFailed')
     }
 }

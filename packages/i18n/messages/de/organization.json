@@ -6,6 +6,7 @@
         "team": "Team",
         "brand": "Marke",
         "domains": "Domains",
+        "api": "API",
         "back": "Zurück zur App",
         "reserve": "{amount} <hint>in Reserve</hint>",
         "account": "Dein Konto",
@@ -392,6 +393,71 @@
                 "invalid": "Gib eine Domain ein, etwa mail.acme.com",
                 "apex": "Nimm eine Subdomain, etwa mail.{hostname}",
                 "submit": "Domain hinzufügen"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Steuere die Workspaces deiner Kunden per Code",
+        "reference": "API-Referenz",
+        "connect": {
+            "title": "Verbinden",
+            "rest": "REST-API",
+            "mcp": "MCP-Server",
+            "claudeCode": "Claude Code",
+            "curl": "Erste Anfrage",
+            "copyRest": "Adresse der REST-API kopieren",
+            "copyMcp": "Adresse des MCP-Servers kopieren",
+            "copyClaudeCode": "Claude-Code-Befehl kopieren",
+            "copyCurl": "curl-Befehl kopieren"
+        },
+        "keys": {
+            "title": "Schlüssel",
+            "create": "Schlüssel erstellen",
+            "empty": "Noch kein Schlüssel. Erstelle einen, um die API aufzurufen.",
+            "access": {
+                "read": "Nur lesen",
+                "write": "Lesen und schreiben"
+            },
+            "createdBy": "Erstellt von {email}",
+            "lastUsed": "Genutzt {time}",
+            "neverUsed": "Nie genutzt",
+            "expires": "Gültig bis {date}",
+            "noExpiry": "Ohne Ablauf",
+            "revoke": "{name} widerrufen",
+            "revokeConfirm": {
+                "title": "{name} widerrufen?",
+                "description": "Alles, was die API mit diesem Schlüssel aufruft, funktioniert sofort nicht mehr.",
+                "confirm": "Widerrufen"
+            }
+        },
+        "dialog": {
+            "title": "Schlüssel erstellen",
+            "description": "Für ein Skript, eine Integration oder einen KI-Agenten",
+            "name": "Name",
+            "namePlaceholder": "Zapier, Backend, Claude…",
+            "access": "Zugriff",
+            "read": {
+                "label": "Nur lesen",
+                "summary": "Listet und liest"
+            },
+            "write": {
+                "label": "Lesen und schreiben",
+                "summary": "Erstellt, ändert und löscht auch"
+            },
+            "expiry": "Läuft ab",
+            "never": "Nie",
+            "days": "{days, plural, one {In # Tag} other {In # Tagen}}",
+            "submit": "Schlüssel erstellen",
+            "created": {
+                "title": "Kopiere deinen Schlüssel",
+                "description": "Er wird nicht noch einmal angezeigt",
+                "warning": "Bewahre ihn jetzt sicher auf. Sobald dieses Fenster geschlossen ist, kann ihn niemand mehr lesen.",
+                "key": "Schlüssel",
+                "copyKey": "Schlüssel kopieren",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Claude-Code-Befehl kopieren",
+                "done": "Fertig"
             }
         }
     },

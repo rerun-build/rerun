@@ -6,6 +6,7 @@
         "team": "צוות",
         "brand": "מותג",
         "domains": "דומיינים",
+        "api": "API",
         "back": "חזרה לאפליקציה",
         "reserve": "{amount} <hint>במאגר</hint>",
         "account": "החשבון שלך",
@@ -392,6 +393,71 @@
                 "invalid": "יש להזין דומיין, כמו mail.acme.com",
                 "apex": "יש להשתמש בתת-דומיין, כמו mail.{hostname}",
                 "submit": "הוספת דומיין"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "לנהל את סביבות העבודה של הלקוחות שלך מהקוד",
+        "reference": "תיעוד ה-API",
+        "connect": {
+            "title": "חיבור",
+            "rest": "REST API",
+            "mcp": "שרת MCP",
+            "claudeCode": "Claude Code",
+            "curl": "בקשה ראשונה",
+            "copyRest": "להעתיק את הכתובת של ה-REST API",
+            "copyMcp": "להעתיק את הכתובת של שרת ה-MCP",
+            "copyClaudeCode": "להעתיק את הפקודה של Claude Code",
+            "copyCurl": "להעתיק את פקודת ה-curl"
+        },
+        "keys": {
+            "title": "מפתחות",
+            "create": "ליצור מפתח",
+            "empty": "עדיין אין מפתח. אפשר ליצור אחד כדי לקרוא ל-API.",
+            "access": {
+                "read": "קריאה בלבד",
+                "write": "קריאה וכתיבה"
+            },
+            "createdBy": "נוצר על ידי {email}",
+            "lastUsed": "שימוש אחרון {time}",
+            "neverUsed": "לא היה בשימוש",
+            "expires": "בתוקף עד {date}",
+            "noExpiry": "ללא תפוגה",
+            "revoke": "לבטל את {name}",
+            "revokeConfirm": {
+                "title": "לבטל את {name}?",
+                "description": "כל מה שקורא ל-API עם המפתח הזה יפסיק לעבוד מיד.",
+                "confirm": "לבטל"
+            }
+        },
+        "dialog": {
+            "title": "יצירת מפתח",
+            "description": "לסקריפט, לאינטגרציה או לסוכן AI",
+            "name": "שם",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "גישה",
+            "read": {
+                "label": "קריאה בלבד",
+                "summary": "הצגת רשימות וקריאה"
+            },
+            "write": {
+                "label": "קריאה וכתיבה",
+                "summary": "גם יצירה, שינוי ומחיקה"
+            },
+            "expiry": "תפוגה",
+            "never": "אף פעם",
+            "days": "{days, plural, one {בעוד יום אחד} two {בעוד יומיים} other {בעוד # ימים}}",
+            "submit": "ליצור מפתח",
+            "created": {
+                "title": "יש להעתיק את המפתח",
+                "description": "הוא לא יוצג שוב",
+                "warning": "יש לשמור אותו עכשיו במקום בטוח. אחרי שהחלון הזה ייסגר, אף אחד לא יוכל לקרוא אותו שוב.",
+                "key": "מפתח",
+                "copyKey": "להעתיק את המפתח",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "להעתיק את הפקודה של Claude Code",
+                "done": "סיום"
             }
         }
     },

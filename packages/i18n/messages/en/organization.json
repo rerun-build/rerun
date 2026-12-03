@@ -51,7 +51,12 @@
         "runway.ownAi": "Shown instead of how long a workspace's credit lasts, for a workspace that runs on its own AI and was given no credit.",
         "domains.email.shared": "Shown next to the address the emails leave from, when it is the address every organization shares (not their own domain).",
         "domains.email.own": "Shown next to the address the emails leave from, when it is on the organization’s own domain.",
-        "domains.record.priority": "The priority number of an MX DNS record, shown under its type, as DNS providers ask for it."
+        "domains.record.priority": "The priority number of an MX DNS record, shown under its type, as DNS providers ask for it.",
+        "api.hint": "Subtitle of the page where an agency creates the keys its own code and AI agents call the organization API with.",
+        "api.connect.curl": "Label of a ready-to-run curl command that makes a first call to the API.",
+        "api.keys.access.write": "A key that may also create, change and delete through the API.",
+        "api.keys.lastUsed": "{time} is a relative time in words (5 minutes ago, yesterday) or a short date.",
+        "api.dialog.namePlaceholder": "Examples of what a key could be named after: the tool or service that will use it."
     },
     "nav": {
         "label": "Organization",
@@ -60,6 +65,7 @@
         "team": "Team",
         "brand": "Brand",
         "domains": "Domains",
+        "api": "API",
         "back": "Back to the app",
         "reserve": "{amount} <hint>in reserve</hint>",
         "account": "Your account",
@@ -446,6 +452,71 @@
                 "invalid": "Enter a domain, like mail.acme.com",
                 "apex": "Use a subdomain, like mail.{hostname}",
                 "submit": "Add domain"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Run your clients' workspaces from code",
+        "reference": "API reference",
+        "connect": {
+            "title": "Connect",
+            "rest": "REST API",
+            "mcp": "MCP server",
+            "claudeCode": "Claude Code",
+            "curl": "First request",
+            "copyRest": "Copy the REST API address",
+            "copyMcp": "Copy the MCP server address",
+            "copyClaudeCode": "Copy the Claude Code command",
+            "copyCurl": "Copy the curl command"
+        },
+        "keys": {
+            "title": "Keys",
+            "create": "Create key",
+            "empty": "No key yet. Create one to call the API.",
+            "access": {
+                "read": "Read only",
+                "write": "Read and write"
+            },
+            "createdBy": "Created by {email}",
+            "lastUsed": "Used {time}",
+            "neverUsed": "Never used",
+            "expires": "Expires {date}",
+            "noExpiry": "No expiry",
+            "revoke": "Revoke {name}",
+            "revokeConfirm": {
+                "title": "Revoke {name}?",
+                "description": "Whatever calls the API with this key stops working at once.",
+                "confirm": "Revoke"
+            }
+        },
+        "dialog": {
+            "title": "Create a key",
+            "description": "For a script, an integration or an AI agent",
+            "name": "Name",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Access",
+            "read": {
+                "label": "Read only",
+                "summary": "Lists and reads"
+            },
+            "write": {
+                "label": "Read and write",
+                "summary": "Also creates, changes and deletes"
+            },
+            "expiry": "Expires",
+            "never": "Never",
+            "days": "{days, plural, one {In # day} other {In # days}}",
+            "submit": "Create key",
+            "created": {
+                "title": "Copy your key",
+                "description": "It will not be shown again",
+                "warning": "Store it somewhere safe now. Once this window is closed, nobody can read it again.",
+                "key": "Key",
+                "copyKey": "Copy the key",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Copy the Claude Code command",
+                "done": "Done"
             }
         }
     },

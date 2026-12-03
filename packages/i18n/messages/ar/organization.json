@@ -6,6 +6,7 @@
         "team": "الفريق",
         "brand": "العلامة التجارية",
         "domains": "النطاقات",
+        "api": "API",
         "back": "العودة إلى التطبيق",
         "reserve": "{amount} <hint>في الاحتياطي</hint>",
         "account": "حسابك",
@@ -392,6 +393,71 @@
                 "invalid": "أدخل نطاقًا، مثل mail.acme.com",
                 "apex": "استخدم نطاقًا فرعيًا، مثل mail.{hostname}",
                 "submit": "إضافة النطاق"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "أدِر مساحات عمل عملائك من خلال الكود",
+        "reference": "مرجع API",
+        "connect": {
+            "title": "الاتصال",
+            "rest": "REST API",
+            "mcp": "خادم MCP",
+            "claudeCode": "Claude Code",
+            "curl": "الطلب الأول",
+            "copyRest": "نسخ عنوان REST API",
+            "copyMcp": "نسخ عنوان خادم MCP",
+            "copyClaudeCode": "نسخ أمر Claude Code",
+            "copyCurl": "نسخ أمر curl"
+        },
+        "keys": {
+            "title": "المفاتيح",
+            "create": "إنشاء مفتاح",
+            "empty": "لا يوجد مفتاح بعد. أنشئ مفتاحًا لاستدعاء API.",
+            "access": {
+                "read": "قراءة فقط",
+                "write": "قراءة وكتابة"
+            },
+            "createdBy": "أنشأه {email}",
+            "lastUsed": "استُخدم {time}",
+            "neverUsed": "لم يُستخدم قط",
+            "expires": "ينتهي في {date}",
+            "noExpiry": "بلا انتهاء صلاحية",
+            "revoke": "إبطال {name}",
+            "revokeConfirm": {
+                "title": "إبطال {name}؟",
+                "description": "كل ما يستدعي API بهذا المفتاح يتوقف عن العمل فورًا.",
+                "confirm": "إبطال"
+            }
+        },
+        "dialog": {
+            "title": "إنشاء مفتاح",
+            "description": "لسكربت أو تكامل أو وكيل ذكاء اصطناعي",
+            "name": "الاسم",
+            "namePlaceholder": "Zapier، backend، Claude…",
+            "access": "الوصول",
+            "read": {
+                "label": "قراءة فقط",
+                "summary": "يعرض القوائم ويقرأ"
+            },
+            "write": {
+                "label": "قراءة وكتابة",
+                "summary": "ويُنشئ ويعدّل ويحذف أيضًا"
+            },
+            "expiry": "ينتهي",
+            "never": "أبدًا",
+            "days": "{days, plural, zero {خلال # يوم} one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يومًا} other {خلال # يوم}}",
+            "submit": "إنشاء مفتاح",
+            "created": {
+                "title": "انسخ مفتاحك",
+                "description": "لن يظهر مرة أخرى",
+                "warning": "احفظه في مكان آمن الآن. بعد إغلاق هذه النافذة، لن يتمكن أحد من قراءته مجددًا.",
+                "key": "المفتاح",
+                "copyKey": "نسخ المفتاح",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "نسخ أمر Claude Code",
+                "done": "تم"
             }
         }
     },

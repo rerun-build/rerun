@@ -6,6 +6,7 @@
         "team": "Équipe",
         "brand": "Marque",
         "domains": "Domaines",
+        "api": "API",
         "back": "Retour à l’app",
         "reserve": "{amount} <hint>en réserve</hint>",
         "account": "Votre compte",
@@ -392,6 +393,71 @@
                 "invalid": "Saisissez un domaine, comme mail.acme.com",
                 "apex": "Utilisez un sous-domaine, comme mail.{hostname}",
                 "submit": "Ajouter le domaine"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Pilotez les workspaces de vos clients depuis votre code",
+        "reference": "Référence de l’API",
+        "connect": {
+            "title": "Connexion",
+            "rest": "API REST",
+            "mcp": "Serveur MCP",
+            "claudeCode": "Claude Code",
+            "curl": "Première requête",
+            "copyRest": "Copier l’adresse de l’API REST",
+            "copyMcp": "Copier l’adresse du serveur MCP",
+            "copyClaudeCode": "Copier la commande Claude Code",
+            "copyCurl": "Copier la commande curl"
+        },
+        "keys": {
+            "title": "Clés",
+            "create": "Créer une clé",
+            "empty": "Aucune clé pour l’instant. Créez-en une pour appeler l’API.",
+            "access": {
+                "read": "Lecture seule",
+                "write": "Lecture et écriture"
+            },
+            "createdBy": "Créée par {email}",
+            "lastUsed": "Utilisée {time}",
+            "neverUsed": "Jamais utilisée",
+            "expires": "Expire le {date}",
+            "noExpiry": "Sans expiration",
+            "revoke": "Révoquer {name}",
+            "revokeConfirm": {
+                "title": "Révoquer {name} ?",
+                "description": "Tout ce qui appelle l’API avec cette clé cesse aussitôt de fonctionner.",
+                "confirm": "Révoquer"
+            }
+        },
+        "dialog": {
+            "title": "Créer une clé",
+            "description": "Pour un script, une intégration ou un agent IA",
+            "name": "Nom",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Accès",
+            "read": {
+                "label": "Lecture seule",
+                "summary": "Liste et lit"
+            },
+            "write": {
+                "label": "Lecture et écriture",
+                "summary": "Crée, modifie et supprime aussi"
+            },
+            "expiry": "Expiration",
+            "never": "Jamais",
+            "days": "{days, plural, one {Dans # jour} other {Dans # jours}}",
+            "submit": "Créer la clé",
+            "created": {
+                "title": "Copiez votre clé",
+                "description": "Elle ne sera plus affichée",
+                "warning": "Conservez-la en lieu sûr dès maintenant. Une fois cette fenêtre fermée, personne ne pourra plus la lire.",
+                "key": "Clé",
+                "copyKey": "Copier la clé",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Copier la commande Claude Code",
+                "done": "Terminé"
             }
         }
     },

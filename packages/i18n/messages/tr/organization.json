@@ -6,6 +6,7 @@
         "team": "Ekip",
         "brand": "Marka",
         "domains": "Alan adları",
+        "api": "API",
         "back": "Uygulamaya dön",
         "reserve": "{amount} <hint>rezervde</hint>",
         "account": "Hesabınız",
@@ -392,6 +393,71 @@
                 "invalid": "mail.acme.com gibi bir alan adı girin",
                 "apex": "Bir alt alan adı kullanın, örneğin mail.{hostname}",
                 "submit": "Alan adı ekle"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Müşterilerinizin çalışma alanlarını koddan yönetin",
+        "reference": "API referansı",
+        "connect": {
+            "title": "Bağlan",
+            "rest": "REST API",
+            "mcp": "MCP sunucusu",
+            "claudeCode": "Claude Code",
+            "curl": "İlk istek",
+            "copyRest": "REST API adresini kopyala",
+            "copyMcp": "MCP sunucusu adresini kopyala",
+            "copyClaudeCode": "Claude Code komutunu kopyala",
+            "copyCurl": "curl komutunu kopyala"
+        },
+        "keys": {
+            "title": "Anahtarlar",
+            "create": "Anahtar oluştur",
+            "empty": "Henüz anahtar yok. API'yi çağırmak için bir tane oluşturun.",
+            "access": {
+                "read": "Salt okunur",
+                "write": "Okuma ve yazma"
+            },
+            "createdBy": "Oluşturan: {email}",
+            "lastUsed": "{time} kullanıldı",
+            "neverUsed": "Hiç kullanılmadı",
+            "expires": "Son kullanma: {date}",
+            "noExpiry": "Süresiz",
+            "revoke": "İptal et: {name}",
+            "revokeConfirm": {
+                "title": "{name} iptal edilsin mi?",
+                "description": "Bu anahtarla API'yi çağıran her şey hemen çalışmayı durdurur.",
+                "confirm": "İptal et"
+            }
+        },
+        "dialog": {
+            "title": "Anahtar oluştur",
+            "description": "Bir betik, bir entegrasyon veya bir yapay zeka ajanı için",
+            "name": "Ad",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Erişim",
+            "read": {
+                "label": "Salt okunur",
+                "summary": "Listeler ve okur"
+            },
+            "write": {
+                "label": "Okuma ve yazma",
+                "summary": "Ayrıca oluşturur, değiştirir ve siler"
+            },
+            "expiry": "Son kullanma",
+            "never": "Hiçbir zaman",
+            "days": "{days, plural, one {# gün içinde} other {# gün içinde}}",
+            "submit": "Anahtar oluştur",
+            "created": {
+                "title": "Anahtarınızı kopyalayın",
+                "description": "Bir daha gösterilmeyecek",
+                "warning": "Şimdi güvenli bir yere kaydedin. Bu pencere kapandıktan sonra kimse onu yeniden okuyamaz.",
+                "key": "Anahtar",
+                "copyKey": "Anahtarı kopyala",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Claude Code komutunu kopyala",
+                "done": "Bitti"
             }
         }
     },

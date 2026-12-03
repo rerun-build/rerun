@@ -6,6 +6,7 @@
         "team": "Team",
         "brand": "Merk",
         "domains": "Domeinen",
+        "api": "API",
         "back": "Terug naar de app",
         "reserve": "{amount} <hint>in reserve</hint>",
         "account": "Je account",
@@ -392,6 +393,71 @@
                 "invalid": "Vul een domein in, zoals mail.acme.com",
                 "apex": "Gebruik een subdomein, zoals mail.{hostname}",
                 "submit": "Domein toevoegen"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Beheer de workspaces van je klanten vanuit code",
+        "reference": "API-referentie",
+        "connect": {
+            "title": "Verbinden",
+            "rest": "REST API",
+            "mcp": "MCP-server",
+            "claudeCode": "Claude Code",
+            "curl": "Eerste verzoek",
+            "copyRest": "Adres van de REST API kopiëren",
+            "copyMcp": "Adres van de MCP-server kopiëren",
+            "copyClaudeCode": "Claude Code-opdracht kopiëren",
+            "copyCurl": "curl-opdracht kopiëren"
+        },
+        "keys": {
+            "title": "Sleutels",
+            "create": "Sleutel aanmaken",
+            "empty": "Nog geen sleutel. Maak er een aan om de API aan te roepen.",
+            "access": {
+                "read": "Alleen lezen",
+                "write": "Lezen en schrijven"
+            },
+            "createdBy": "Aangemaakt door {email}",
+            "lastUsed": "Gebruikt {time}",
+            "neverUsed": "Nooit gebruikt",
+            "expires": "Verloopt {date}",
+            "noExpiry": "Verloopt niet",
+            "revoke": "{name} intrekken",
+            "revokeConfirm": {
+                "title": "{name} intrekken?",
+                "description": "Alles wat de API met deze sleutel aanroept, werkt meteen niet meer.",
+                "confirm": "Intrekken"
+            }
+        },
+        "dialog": {
+            "title": "Sleutel aanmaken",
+            "description": "Voor een script, een integratie of een AI-agent",
+            "name": "Naam",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Toegang",
+            "read": {
+                "label": "Alleen lezen",
+                "summary": "Toont lijsten en leest"
+            },
+            "write": {
+                "label": "Lezen en schrijven",
+                "summary": "Maakt ook aan, wijzigt en verwijdert"
+            },
+            "expiry": "Verloopt",
+            "never": "Nooit",
+            "days": "{days, plural, one {Over # dag} other {Over # dagen}}",
+            "submit": "Sleutel aanmaken",
+            "created": {
+                "title": "Kopieer je sleutel",
+                "description": "Hij wordt niet opnieuw getoond",
+                "warning": "Bewaar hem nu op een veilige plek. Zodra dit venster dicht is, kan niemand hem meer lezen.",
+                "key": "Sleutel",
+                "copyKey": "Sleutel kopiëren",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Claude Code-opdracht kopiëren",
+                "done": "Klaar"
             }
         }
     },

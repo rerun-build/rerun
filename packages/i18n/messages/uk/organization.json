@@ -6,6 +6,7 @@
         "team": "Команда",
         "brand": "Бренд",
         "domains": "Домени",
+        "api": "API",
         "back": "Назад до застосунку",
         "reserve": "{amount} <hint>у резерві</hint>",
         "account": "Ваш акаунт",
@@ -392,6 +393,71 @@
                 "invalid": "Введіть домен, наприклад mail.acme.com",
                 "apex": "Використайте піддомен, наприклад mail.{hostname}",
                 "submit": "Додати домен"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Керуйте робочими просторами клієнтів із коду",
+        "reference": "Довідник API",
+        "connect": {
+            "title": "Підключення",
+            "rest": "REST API",
+            "mcp": "Сервер MCP",
+            "claudeCode": "Claude Code",
+            "curl": "Перший запит",
+            "copyRest": "Копіювати адресу REST API",
+            "copyMcp": "Копіювати адресу сервера MCP",
+            "copyClaudeCode": "Копіювати команду Claude Code",
+            "copyCurl": "Копіювати команду curl"
+        },
+        "keys": {
+            "title": "Ключі",
+            "create": "Створити ключ",
+            "empty": "Ключів ще немає. Створіть ключ, щоб викликати API.",
+            "access": {
+                "read": "Лише читання",
+                "write": "Читання і запис"
+            },
+            "createdBy": "Автор: {email}",
+            "lastUsed": "Використано {time}",
+            "neverUsed": "Не використовувався",
+            "expires": "Дійсний до {date}",
+            "noExpiry": "Безстроковий",
+            "revoke": "Відкликати {name}",
+            "revokeConfirm": {
+                "title": "Відкликати {name}?",
+                "description": "Усе, що викликає API з цим ключем, одразу перестане працювати.",
+                "confirm": "Відкликати"
+            }
+        },
+        "dialog": {
+            "title": "Створити ключ",
+            "description": "Для скрипта, інтеграції або ШІ-агента",
+            "name": "Назва",
+            "namePlaceholder": "Zapier, бекенд, Claude…",
+            "access": "Доступ",
+            "read": {
+                "label": "Лише читання",
+                "summary": "Переглядає списки й читає"
+            },
+            "write": {
+                "label": "Читання і запис",
+                "summary": "Також створює, змінює й видаляє"
+            },
+            "expiry": "Термін дії",
+            "never": "Безстроково",
+            "days": "{days, plural, one {Через # день} few {Через # дні} many {Через # днів} other {Через # дня}}",
+            "submit": "Створити ключ",
+            "created": {
+                "title": "Скопіюйте ключ",
+                "description": "Його більше не буде показано",
+                "warning": "Збережіть його в надійному місці зараз. Після закриття цього вікна ніхто не зможе прочитати його знову.",
+                "key": "Ключ",
+                "copyKey": "Копіювати ключ",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Копіювати команду Claude Code",
+                "done": "Готово"
             }
         }
     },

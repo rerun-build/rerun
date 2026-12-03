@@ -1,9 +1,8 @@
 'use client'
 
+import { ChoiceCards } from '@/components/ui/choice-cards'
 import { Segmented } from '@/components/ui/segmented'
-import { TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess, type ToolLevel } from '@/lib/mcp/key-access'
-import { cn } from '@/lib/utils'
-import { BorderBeam } from '@rerun/ui'
+import { TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess } from '@/lib/mcp/key-access'
 import { useTranslations } from 'next-intl'
 
 export type KeyAccessType = ApiKeyAccess['type']
@@ -28,27 +27,9 @@ export function KeyAccessPicker({ type, onTypeChange, levels, onLevelsChange }: 
     const tLevel = useTranslations('dialogs.apiKeys.levels')
     return (
         <div className="space-y-4">
-            <div role="radiogroup" aria-label={t('newKey.type')} className="space-y-2">
+            <div className="space-y-2">
                 <span className="block px-1 text-sm font-medium">{t('newKey.type')}</span>
-                <div className="grid grid-cols-3 gap-2 max-sm:grid-cols-1">
-                    {KEY_TYPES.map(option => {
-                        const selected = type === option
-                        return (
-                            <button
-                                key={option}
-                                type="button"
-                                role="radio"
-                                aria-checked={selected}
-                                onClick={() => onTypeChange(option)}
-                                className={cn('relative flex flex-col justify-start rounded-lg px-3 py-2.5 text-start ring-1 ring-border transition-colors', selected ? 'bg-brand/5' : 'hover:ring-foreground/20')}
-                            >
-                                {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
-                                <span className="block text-sm font-medium">{t(`types.${option}.label`)}</span>
-                                <span className="block text-xs text-muted-foreground">{t(`types.${option}.summary`)}</span>
-                            </button>
-                        )
-                    })}
-                </div>
+                <ChoiceCards label={t('newKey.type')} value={type} onChange={onTypeChange} options={KEY_TYPES.map(option => ({ value: option, label: t(`types.${option}.label`), summary: t(`types.${option}.summary`) }))} />
             </div>
 
             {type === 'custom' && (

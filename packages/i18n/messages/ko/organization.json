@@ -6,6 +6,7 @@
         "team": "팀",
         "brand": "브랜드",
         "domains": "도메인",
+        "api": "API",
         "back": "앱으로 돌아가기",
         "reserve": "{amount} <hint>보유</hint>",
         "account": "내 계정",
@@ -392,6 +393,71 @@
                 "invalid": "mail.acme.com 같은 도메인을 입력하세요",
                 "apex": "mail.{hostname} 같은 하위 도메인을 사용하세요",
                 "submit": "도메인 추가"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "코드로 고객의 워크스페이스를 운영하세요",
+        "reference": "API 레퍼런스",
+        "connect": {
+            "title": "연결",
+            "rest": "REST API",
+            "mcp": "MCP 서버",
+            "claudeCode": "Claude Code",
+            "curl": "첫 요청",
+            "copyRest": "REST API 주소 복사",
+            "copyMcp": "MCP 서버 주소 복사",
+            "copyClaudeCode": "Claude Code 명령어 복사",
+            "copyCurl": "curl 명령어 복사"
+        },
+        "keys": {
+            "title": "키",
+            "create": "키 만들기",
+            "empty": "아직 키가 없어요. API를 호출하려면 키를 만드세요.",
+            "access": {
+                "read": "읽기 전용",
+                "write": "읽기 및 쓰기"
+            },
+            "createdBy": "만든 사람: {email}",
+            "lastUsed": "{time} 사용",
+            "neverUsed": "사용한 적 없음",
+            "expires": "만료 {date}",
+            "noExpiry": "만료 없음",
+            "revoke": "{name} 해지",
+            "revokeConfirm": {
+                "title": "'{name}' 키를 해지할까요?",
+                "description": "이 키로 API를 호출하는 모든 것이 즉시 작동을 멈춰요.",
+                "confirm": "해지"
+            }
+        },
+        "dialog": {
+            "title": "키 만들기",
+            "description": "스크립트, 연동 또는 AI 에이전트용",
+            "name": "이름",
+            "namePlaceholder": "Zapier, 백엔드, Claude…",
+            "access": "권한",
+            "read": {
+                "label": "읽기 전용",
+                "summary": "목록 보기 및 읽기"
+            },
+            "write": {
+                "label": "읽기 및 쓰기",
+                "summary": "만들기, 수정, 삭제도 가능"
+            },
+            "expiry": "만료",
+            "never": "없음",
+            "days": "{days, plural, other {#일 후}}",
+            "submit": "키 만들기",
+            "created": {
+                "title": "키를 복사하세요",
+                "description": "다시 표시되지 않아요",
+                "warning": "지금 안전한 곳에 보관하세요. 이 창을 닫으면 아무도 다시 읽을 수 없어요.",
+                "key": "키",
+                "copyKey": "키 복사",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Claude Code 명령어 복사",
+                "done": "완료"
             }
         }
     },
