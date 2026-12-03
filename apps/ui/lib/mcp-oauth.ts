@@ -291,19 +291,27 @@ async function registrationRefusal(res: Response, registrationEndpoint: string, 
     return new AppError('clientRegistrationRefused', { server, reason })
 }
 
-// Dynamic Client Registration (RFC 7591) as a public PKCE client.
-export async function registerClient(registrationEndpoint: string, redirectUri: string, clientName: string = RERUN_BRAND.name): Promise<ClientInfo> {
-    const res = await fetchPublic(registrationEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-            client_name: clientName,
-            redirect_uris: [redirectUri],
-            grant_types: ['authorization_code', 'refresh_token'],
-            response_types: ['code'],
-            token_endpoint_auth_method: 'none',
-        }),
-    })
+// Dynamic Client Registration (RFC 7591) as a public PKCE client. The scopes the authorize step will
+// ask for go along: Fiskl grants a client registered without them five read scopes only, and then
+// answers invalid_scope at /authorize. A server that refuses them at registration gets a second try
+// without them.
+export async function registerClient(registrationEndpoint: string, redirectUri: string, clientName: string = RERUN_BRAND.name, scopes?: string[]): Promise<ClientInfo> {
+    const register = (scope?: string) =>
+        fetchPublic(registrationEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+                client_name: clientName,
+                redirect_uris: [redirectUri],
+                grant_types: ['authorization_code', 'refresh_token'],
+                response_types: ['code'],
+                token_endpoint_auth_method: 'none',
+                ...(scope ? { scope } : {}),
+            }),
+        })
+    const scope = scopes?.join(' ')
+    let res = await register(scope)
+    if (!res.ok && scope) res = await register()
     if (!res.ok) throw await registrationRefusal(res, registrationEndpoint, clientName)
     const data = (await res.json()) as { client_id?: string; client_secret?: string }
     if (!data.client_id) throw new Error('client registration returned no client_id')
@@ -414,7 +422,7 @@ export async function resolveClient(metadata: DiscoveredMetadata, mcpUrl: string
 
     if (metadata.registrationEndpoint) {
         try {
-            return await registerClient(metadata.registrationEndpoint, callbackUrl(req), clientName)
+            return await registerClient(metadata.registrationEndpoint, callbackUrl(req), clientName, metadata.scopesSupported)
         } catch (err) {
             // Some servers (e.g. Indeed) restrict DCR to loopback redirect URIs and reject our
             // hosted https callback. Fall back to a Client ID Metadata Document when advertised.

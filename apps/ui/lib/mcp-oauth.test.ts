@@ -425,6 +425,31 @@ describe('registerClient', () => {
         await expect(registerClient('https://auth/register', CTX.redirectUri)).resolves.toEqual({ clientId: 'c', clientSecret: 's' })
     })
 
+    it('registers the scopes the authorize step asks for, as Fiskl grants a client registered without them five read scopes only', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(Response.json({ client_id: 'c' }))
+        vi.stubGlobal('fetch', fetchMock)
+        await registerClient('https://my.fiskl.com/connect/register', CTX.redirectUri, 'Rerun', ['accounting:read', 'invoicing:read'])
+        expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ scope: 'accounting:read invoicing:read' })
+    })
+
+    it('registers again without the scopes when a server refuses them', async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValueOnce(Response.json({ error: 'invalid_client_metadata', error_description: 'scope is not allowed' }, { status: 400 }))
+            .mockResolvedValueOnce(Response.json({ client_id: 'c' }))
+        vi.stubGlobal('fetch', fetchMock)
+        await expect(registerClient('https://auth.example/register', CTX.redirectUri, 'Rerun', ['read'])).resolves.toEqual({ clientId: 'c', clientSecret: undefined })
+        expect(JSON.parse(fetchMock.mock.calls[1][1].body)).not.toHaveProperty('scope')
+    })
+
+    it('sends no scope when the server advertises none', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(Response.json({ client_id: 'c' }))
+        vi.stubGlobal('fetch', fetchMock)
+        await registerClient('https://auth.example/register', CTX.redirectUri)
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+        expect(JSON.parse(fetchMock.mock.calls[0][1].body)).not.toHaveProperty('scope')
+    })
+
     it('throws on a missing client id', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({})))
         await expect(registerClient('https://auth/register', CTX.redirectUri)).rejects.toThrow('no client_id')
