@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
+import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
 
@@ -25,7 +26,12 @@ export function BoardCornerActions() {
     return (
         // The Foreman's orb sits right of the row, on the same level: once the inbox opens into a card, the
         // card goes over it, or the orb hides the buttons at the end of its footer on a phone.
-        <div ref={rowRef} className="absolute bottom-[calc(1rem+var(--chrome-bottom-inset))] start-4 z-40 flex items-center gap-2 has-[[data-inbox-card]]:z-[41]">
+        <div ref={rowRef} className="group/corner absolute bottom-[calc(1rem+var(--chrome-bottom-inset))] start-4 z-40 flex items-center gap-2 has-[[data-inbox-card]]:z-[41]">
+            {/* Perched where the inbox announces an arrival: it gives way while the inbox speaks. No room
+                for it on a phone, where the menu keeps the updates. */}
+            <div className="absolute bottom-full start-0 pb-2 empty:hidden max-sm:hidden group-has-[[data-inbox-card]]/corner:hidden group-has-[[data-inbox-announcement]]/corner:hidden">
+                <WhatsNewCornerCard />
+            </div>
             <WorkspaceInbox />
             <GettingStartedPill />
         </div>

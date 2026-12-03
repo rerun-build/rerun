@@ -542,6 +542,7 @@ export function InboxSurface<T extends InboxEntry>({
                         <motion.button
                             key={announcement.key}
                             type="button"
+                            data-inbox-announcement
                             onClick={onAnnouncementClick}
                             onPointerEnter={() => onAnnouncementHoldChange?.(true)}
                             onPointerLeave={() => onAnnouncementHoldChange?.(false)}

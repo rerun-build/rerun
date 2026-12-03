@@ -3,5 +3,8 @@
     "seeAll": "Alle Neuigkeiten",
     "back": "Zurück",
     "next": "Weiter",
-    "done": "Fertig"
+    "done": "Fertig",
+    "corner": {
+        "dismiss": "Ausblenden"
+    }
 }

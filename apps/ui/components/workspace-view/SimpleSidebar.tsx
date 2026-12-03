@@ -9,6 +9,7 @@ import { memo, useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
+import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
@@ -201,6 +202,9 @@ function SidebarFoot() {
 
     return (
         <div className="border-t border-border px-3 py-2">
+            <div className="pb-2 empty:hidden max-sm:hidden">
+                <WhatsNewCornerCard className="w-full" />
+            </div>
             {/* Empty once both have nothing to show, and then it takes no room. */}
             <div className="flex flex-wrap items-center gap-2 empty:hidden has-[>*]:pb-2">
                 <GettingStartedPill />

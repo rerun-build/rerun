@@ -3,5 +3,8 @@
     "seeAll": "Alle updates bekijken",
     "back": "Terug",
     "next": "Volgende",
-    "done": "Klaar"
+    "done": "Klaar",
+    "corner": {
+        "dismiss": "Sluiten"
+    }
 }

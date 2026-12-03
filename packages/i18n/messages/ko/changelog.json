@@ -3,5 +3,8 @@
     "seeAll": "모든 업데이트 보기",
     "back": "뒤로",
     "next": "다음",
-    "done": "완료"
+    "done": "완료",
+    "corner": {
+        "dismiss": "닫기"
+    }
 }

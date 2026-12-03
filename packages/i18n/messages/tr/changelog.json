@@ -3,5 +3,8 @@
     "seeAll": "Tüm güncellemeleri görün",
     "back": "Geri",
     "next": "İleri",
-    "done": "Bitti"
+    "done": "Bitti",
+    "corner": {
+        "dismiss": "Kapat"
+    }
 }

@@ -7,5 +7,8 @@
     "seeAll": "See all updates",
     "back": "Back",
     "next": "Next",
-    "done": "Done"
+    "done": "Done",
+    "corner": {
+        "dismiss": "Dismiss"
+    }
 }

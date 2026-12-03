@@ -17,6 +17,9 @@ export type ChangelogEntryView = {
     imageDarkUrl: string | null
     imageAlt: string | null
     imageFill: boolean
+    /** The 16:9 banner alone, for the corner card: the dialog visual above is a 5:6 portrait. */
+    bannerUrl: string | null
+    bannerDarkUrl: string | null
     publishedAt: string
     unread: boolean
 }
@@ -63,6 +66,8 @@ export async function listChangelogAction(): Promise<ChangelogFeed> {
                       imageDarkUrl: entry.dialog_image_url ? entry.dialog_image_dark_url : entry.image_dark_url,
                       imageAlt: entry.image_alt,
                       imageFill: entry.dialog_image_url !== null,
+                      bannerUrl: entry.image_url,
+                      bannerDarkUrl: entry.image_dark_url,
                       publishedAt: entry.published_at,
                       unread: Date.parse(entry.published_at) > seen,
                   },

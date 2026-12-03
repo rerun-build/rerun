@@ -61,7 +61,7 @@ export function toRow(input: ChangelogEntryInput): Database['public']['Tables'][
 // c'est maintenant ; dépublier remet à null.
 //
 // `backdated` est l'exception voulue : une entrée rétroactive, écrite pour la page publique, porte
-// la date où la nouveauté est sortie, justement pour n'ouvrir la popup de personne.
+// la date où la nouveauté est sortie, justement pour n'apparaître en vignette chez personne.
 export function publishedAtFor(publish: boolean, existing: string | null, backdated?: string): string | null {
     if (!publish) return null
     if (backdated) return new Date(backdated).toISOString()

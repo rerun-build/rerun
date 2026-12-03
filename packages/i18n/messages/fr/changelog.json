@@ -3,5 +3,8 @@
     "seeAll": "Voir toutes les mises à jour",
     "back": "Retour",
     "next": "Suivant",
-    "done": "Terminé"
+    "done": "Terminé",
+    "corner": {
+        "dismiss": "Fermer"
+    }
 }

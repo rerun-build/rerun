@@ -23,7 +23,7 @@ import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { ChangelogDialog } from '@/components/changelog/ChangelogDialog'
 import { ControlCenter } from '@/components/control-center/ControlCenter'
 import { CoworkerDockPublisher } from '@/components/desktop-shell/CoworkerDockPublisher'
-import { useChangelogLauncher } from '@/components/changelog/useChangelogLauncher'
+import { useChangelogFeed } from '@/components/changelog/useChangelogFeed'
 import { useEnsureSandboxSpace } from '@/lib/sandbox/useEnsureSandboxSpace'
 import { useAgentHealthSync } from '@/hooks/useAgentHealthSync'
 import { useAgentSchedulesSync } from '@/hooks/useAgentSchedulesSync'
@@ -366,11 +366,12 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         return () => window.removeEventListener('beforeunload', handleBeforeUnload)
     }, [selectedAgentWorking])
 
-    // Le changelog ne s'ouvre jamais par-dessus un parcours qui tient déjà l'écran (mur du téléphone,
-    // onboarding, deep link de template ou de partage). Il raconte Rerun : une organisation n'en a pas.
+    // Le fil du changelog attend qu'aucun parcours ne tienne l'écran (mur du téléphone, onboarding, deep
+    // link de template ou de partage) : sa vignette n'arrive pas par-dessus. Il raconte Rerun : une
+    // organisation n'en a pas.
     const whiteLabel = isWhiteLabel(useBrand())
     const changelogReady = !whiteLabel && hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken && !purchase
-    useChangelogLauncher(user?.id, changelogReady)
+    useChangelogFeed(user?.id, changelogReady)
 
     useEnsureSandboxSpace()
     useAgentHealthSync(hydrated ? workspace?.id : undefined)

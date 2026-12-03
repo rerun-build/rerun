@@ -3,5 +3,8 @@
     "seeAll": "Vedeți toate noutățile",
     "back": "Înapoi",
     "next": "Următorul",
-    "done": "Gata"
+    "done": "Gata",
+    "corner": {
+        "dismiss": "Închideți"
+    }
 }
