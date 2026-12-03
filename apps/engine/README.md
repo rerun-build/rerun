@@ -316,7 +316,8 @@ other is paired from Servers, in the workspace menu (see https://docs.rerun.buil
 ### The engine and what its coworkers start
 
 Under systemd (the release layout, `rerun install-layout`), the unit carries `Delegate=cpu memory
-pids` and the engine splits its cgroup in two at boot: `engine/` holds the engine alone
+pids` and `DelegateSubgroup=engine` (systemd 254 and later), and the engine splits its cgroup in two
+at boot: `engine/` holds the engine alone
 (`cpu.weight` 1000), `work/` everything its coworkers start: CLIs, shell commands, browsers, MCP
 servers. A sweep every second moves each new process from `engine/` to
 `work/`, and its children follow. `work/` gets `memory.max` = the machine's RAM minus 1.25 GiB,
@@ -336,6 +337,12 @@ person's run or for someone watching, and the sweep reads it; a process without 
 When the machine saturates, a person who writes keeps the hand and the routines slow down without
 stopping; at the memory ceiling the kernel kills Chromium's tabs first (300 and more), then the
 commands of the routines, then those of a person's run. No run waits nor is refused.
+
+Once the controllers are handed down, the service's own cgroup can hold no process. That is why
+systemd starts the engine straight in `engine/` (`DelegateSubgroup=engine`): after a crash, the
+engine starts again even when its coworkers still had processes running. Without that line, each
+restart fails with `Failed to spawn executor: Device or resource busy` and the service ends up
+`failed`.
 
 Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the engine logs
 `coworker processes share the engine cgroup` once and runs as before.

@@ -6,13 +6,16 @@ const FS = '/cg'
 const SERVICE = '/cg/system.slice/rerun.service'
 
 // A cgroup tree in memory: writing a pid to cgroup.procs moves it, as the kernel does.
-function fakeTree({ delegated = true, controllers = 'cpuset cpu io memory pids', pids = [100, 101], refuse = [] as string[] } = {}) {
+function fakeTree({ delegated = true, controllers = 'cpuset cpu io memory pids', pids = [100, 101], bornIn = SERVICE, refuse = [] as string[] } = {}) {
     const files = new Map<string, string>([
         [`${FS}/cgroup.controllers`, 'cpuset cpu io memory pids'],
         [`${SERVICE}/cgroup.controllers`, controllers],
         [`${SERVICE}/cgroup.subtree_control`, ''],
     ])
-    const procs = new Map<string, Set<number>>([[SERVICE, new Set(pids)]])
+    const procs = new Map<string, Set<number>>([
+        [SERVICE, new Set()],
+        [bornIn, new Set(pids)],
+    ])
     const writes: string[] = []
     const environs = new Map<number, string>()
     const io: CgroupIo = {
@@ -88,6 +91,18 @@ describe('setupWorkCgroup', () => {
         expect(tree.files.get(`${SERVICE}/work/background/cpu.weight`)).toBe('20')
         // The processes leave the service before its controllers are enabled, or the kernel refuses.
         expect(tree.writes.indexOf('engine/cgroup.procs=101')).toBeLessThan(tree.writes.indexOf('cgroup.subtree_control=+cpu +memory +pids'))
+    })
+
+    it('splits the same way when systemd starts the engine in engine/ (DelegateSubgroup=engine)', () => {
+        const tree = fakeTree({ bornIn: `${SERVICE}/engine` })
+        const setup = setupWorkCgroup({ io: tree.io, fs: FS, selfCgroup: '0::/system.slice/rerun.service/engine', totalMemory: 8 * GIB })
+
+        expect(setup).toMatchObject({ ok: true, cgroup: { service: SERVICE, engine: `${SERVICE}/engine`, work: `${SERVICE}/work` }, skipped: [] })
+        expect(tree.writes.filter(write => write.includes('cgroup.procs'))).toEqual([])
+        expect([...tree.procs.get(SERVICE)!]).toEqual([])
+        expect([...tree.procs.get(`${SERVICE}/engine`)!]).toEqual([100, 101])
+        expect(tree.files.get(`${SERVICE}/cgroup.subtree_control`)).toBe('+cpu +memory +pids')
+        expect(tree.files.get(`${SERVICE}/work/memory.max`)).toBe(String(8 * GIB - 1.25 * GIB))
     })
 
     it('follows the size of the machine: Medium and Large give the coworkers more', () => {

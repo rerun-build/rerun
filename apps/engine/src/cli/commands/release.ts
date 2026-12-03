@@ -270,6 +270,9 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 'OOMPolicy=continue',
                 // The engine splits its cgroup in two: itself, and what its coworkers start (runtime/resources/cgroups.ts).
                 'Delegate=cpu memory pids',
+                // Once the engine hands the controllers down, the service's own cgroup can hold no process: a
+                // restart after a crash with coworker processes alive would be refused there (EBUSY, RER-686).
+                'DelegateSubgroup=engine',
                 'Restart=always',
                 // Otherwise systemd 254+ runs OnFailure on every crash, not only once the start limit is reached.
                 'RestartMode=direct',

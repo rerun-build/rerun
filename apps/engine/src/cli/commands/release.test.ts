@@ -337,7 +337,7 @@ describe('layoutFiles and installLayout', () => {
         expect(unit.content).toContain('OnFailure=rerun-rollback.service\n')
         expect(unit.content).toContain('StartLimitBurst=5\n')
         expect(unit.content).toContain('OOMPolicy=continue\n')
-        expect(unit.content).toContain('Delegate=cpu memory pids\n')
+        expect(unit.content).toContain('Delegate=cpu memory pids\nDelegateSubgroup=engine\n')
         expect(unit.content).toContain('RestartMode=direct\n')
         expect(unit.content).toContain('RuntimeDirectory=rerun\nRuntimeDirectoryMode=0700\n')
         expect(rollback.content).toContain('ROOT="/opt/rerun"')
