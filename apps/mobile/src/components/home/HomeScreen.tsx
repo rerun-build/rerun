@@ -10,7 +10,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { BuddyClock } from '@/components/buddy/motion'
 import { coworkerEndpoints } from '@/chat/endpoints'
 import { preloadGenerals } from '@/chat/preload'
-import { foremanOnBoard, lineOf, minutesSince, moodStatus, recentCoworkers, type HomeCoworker } from '@/components/home/board'
+import { foremanOnBoard, lineOf, minutesSince, moodStatus, recentCoworkers, suggestedGroup, type HomeCoworker } from '@/components/home/board'
 import { SkeletonFade, useBootFill } from '@/components/home/BootFill'
 import { generalHref } from '@/components/chat/conversation-pages'
 import { LAST_CONVERSATION } from '@/components/chat/ForemanChat'
@@ -55,7 +55,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
     const { session, me } = useAuth()
     const board = useBoard()
     const inbox = useInbox()
-    const [group] = useGroupMode()
+    const [group] = useGroupMode(board.state === 'ready' ? suggestedGroup(board.coworkers, board.boxes) : undefined)
     const [collapsed, setCollapsed] = useState<string[]>([])
     const fill = useBootFill(board.state === 'ready')
     const t = useTranslations('mobileHome')
