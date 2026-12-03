@@ -48,8 +48,16 @@ describe('chunkPage', () => {
         expect(chunks.every(c => c.heading === 'People')).toBe(true)
     })
 
-    it('returns nothing for an empty page', () => {
-        expect(chunkPage({ title: 'Empty', type: 'note', content: '   ' })).toEqual([])
+    it('gives an empty page one chunk carrying its title, so a search finds it', () => {
+        const chunks = chunkPage({ title: 'Wk 50 Marketing brief:', type: 'note', content: '   ' })
+        expect(chunks).toHaveLength(1)
+        expect(chunks[0]).toMatchObject({ heading: 'Overview', ordinal: 0, content: '', text: 'Wk 50 Marketing brief: (note) > Overview\n\n' })
+    })
+
+    it('drops the title-only chunk once the page has a body', () => {
+        const chunks = chunkPage({ title: 'Wk 50 Marketing brief:', type: 'note', content: para('angle', 300) })
+        expect(chunks).toHaveLength(1)
+        expect(chunks[0].content.startsWith('angle')).toBe(true)
     })
 })
 

@@ -35,6 +35,8 @@ const isUnconfirmed = (heading: string, unconfirmed: Set<string>) => heading.spl
 
 const tagList = (tags: string[]) => tags.map(tag => `#${tag}`).join(' ')
 
+export const EMPTY_PAGE = '(no text in this page yet)'
+
 // Where a page is filed, as the coworker reading it sees it: its own Box, another one, or everyone.
 function filedUnder(pageSpaceId: string | null, ownSpaceId: string | null): string {
     if (pageSpaceId === null) return 'everyone'
@@ -68,7 +70,7 @@ function readTools(ownBox: OwnBox): ToolSet {
                 const files = await Promise.all(hits.map(hit => readPageFile(hit.slug)))
                 const blocks = hits.map((hit, i) => {
                     const unconfirmed = new Set(files[i]?.unconfirmed ?? [])
-                    const passages = hit.passages.map(p => `  > ${p.heading}${isUnconfirmed(p.heading, unconfirmed) ? ' (unconfirmed)' : ''}: ${excerpt(p.content)}`)
+                    const passages = hit.passages.map(p => (p.content ? `  > ${p.heading}${isUnconfirmed(p.heading, unconfirmed) ? ' (unconfirmed)' : ''}: ${excerpt(p.content)}` : `  > ${EMPTY_PAGE}`))
                     const filing = [hit.tags.length ? tagList(hit.tags) : '', ownSpaceId && hit.spaceId === ownSpaceId ? 'your Box' : ''].filter(Boolean).join(' · ')
                     return [`[[${hit.slug}]] ${hit.title} (${hit.type})${filing ? ` ${filing}` : ''}`, ...passages].join('\n')
                 })

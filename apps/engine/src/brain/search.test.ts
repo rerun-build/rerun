@@ -141,3 +141,28 @@ describe('searchBrain by meaning within a filter', () => {
         expect(hits.map(hit => hit.slug)).toEqual(['billing-terms'])
     })
 })
+
+describe('searchBrain on a page not written yet', () => {
+    it('finds it by its title, then by its body once written, without the empty passage', async () => {
+        const created = await writePage('wk-50-marketing-brief', { title: 'Wk 50 Marketing brief:', type: 'note', content: '', sources: [], baseHash: null, author: 'user:steve', spaceId: 'box-a' })
+        embed.down = true
+        try {
+            const empty = await searchBrain('wk 50', { limit: 3, onlySpaceId: 'box-a' })
+            expect(empty.hits[0]).toMatchObject({ slug: 'wk-50-marketing-brief', passages: [{ heading: 'Overview', content: '' }] })
+
+            await writePage('wk-50-marketing-brief', { title: 'Wk 50 Marketing brief:', type: 'note', content: filler('whatsapp answers customers'), sources: [], baseHash: created.hash, author: 'user:steve' })
+            const written = await searchBrain('wk 50', { limit: 3, onlySpaceId: 'box-a' })
+            expect(written.hits[0].slug).toBe('wk-50-marketing-brief')
+            expect(written.hits[0].passages.every(passage => passage.content.length > 0)).toBe(true)
+        } finally {
+            embed.down = false
+        }
+    })
+
+    it('finds it by meaning, without a word in common with its title', async () => {
+        await writePage('pricing-draft', { title: 'Pricing draft', type: 'note', content: '', sources: [], baseHash: null, author: 'user:steve', spaceId: 'box-d' })
+        await embedPendingChunks()
+        const { hits } = await searchBrain('how much do we charge', { limit: 3, onlySpaceId: 'box-d' })
+        expect(hits).toMatchObject([{ slug: 'pricing-draft', passages: [{ heading: 'Overview', content: '' }] }])
+    })
+})

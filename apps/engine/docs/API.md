@@ -1451,7 +1451,8 @@ creates is filed under that coworker's Box, as the app last sent it (`PUT /brain
 The search a coworker runs with `brain_search`, by meaning (when the app's `/api/embed` is
 reachable) and by keyword: `?q=<words>`, `limit` 5 by default (1 to 10), `tags` comma-separated
 (a page carrying any of them), `spaceId` for the pages filed under one Box. Each page found brings
-its two best passages, and `related` lists the pages linked to them.
+its two best passages, and `related` lists the pages linked to them. A page created but not written
+yet is found by its title: it comes with a single passage whose `content` is empty.
 
 ```json
 {

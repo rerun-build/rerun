@@ -6,9 +6,9 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-brain-tool-'))
 process.env.RERUN_API_KEY = ''
 
 const { describe, expect, it } = await import('vitest')
-const { brainTools, foremanBrainTools, FOREMAN_BRAIN_AUTHOR } = await import('./brain.js')
+const { brainTools, foremanBrainTools, FOREMAN_BRAIN_AUTHOR, EMPTY_PAGE } = await import('./brain.js')
 const { sharedTools } = await import('./shared.js')
-const { writePage, readPageFile, listRevisions, revertPage } = await import('../../brain/pages.js')
+const { writePage, readPageFile, listRevisions, revertPage, deletePage } = await import('../../brain/pages.js')
 const { acceptProposal, dismissProposal, listProposals, countOpenProposals, getProposal } = await import('../../brain/proposals.js')
 const { setAgentBoxes } = await import('../../brain/boxes.js')
 const { listFileMeta } = await import('../../brain/files.js')
@@ -63,6 +63,13 @@ describe('brain_read and brain_search', () => {
         const out = await call(tools, 'brain_search', { query: 'founded', limit: 1 })
         expect(out).toContain('...')
         expect(out).not.toContain('Linked pages')
+    })
+
+    it('finds a page not written yet by its title and says it is empty', async () => {
+        await writePage('wk-50-brief', { title: 'Wk 50 brief', type: 'note', content: '', sources: [], baseHash: null, author: 'seed' })
+        const out = await call(tools, 'brain_search', { query: 'wk 50', limit: 5 })
+        await deletePage('wk-50-brief')
+        expect(out).toContain(`[[wk-50-brief]] Wk 50 brief (note)\n  > ${EMPTY_PAGE}`)
     })
 })
 

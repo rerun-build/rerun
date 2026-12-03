@@ -242,6 +242,19 @@ describe('maintenance', () => {
         expect((await pages.listPages()).map(p => p.slug)).toContain('loose-note')
     })
 
+    it('gives an empty page indexed without any chunk its title chunk, once', async () => {
+        await pages.writePage('wk-50', { title: 'Wk 50 brief', type: 'note', content: '', sources: [], baseHash: null, author: 'user:steve' })
+        const client = await getBrainDb()
+        const chunksOf = async () => Number((await client.execute({ sql: 'SELECT COUNT(*) AS n FROM brain_chunks WHERE slug = ?', args: ['wk-50'] })).rows[0].n)
+        expect(await chunksOf()).toBe(1)
+
+        await client.execute({ sql: 'DELETE FROM brain_chunks WHERE slug = ?', args: ['wk-50'] })
+        expect((await syncBrainIndex()).reindexed).toBe(1)
+        expect(await chunksOf()).toBe(1)
+        expect((await syncBrainIndex()).reindexed).toBe(0)
+        await settle()
+    })
+
     it('leaves chunks without a vector while the hub is down, then fills them', async () => {
         embed.fail = true
         await pages.writePage('pricing', { title: 'Pricing', type: 'offering', content: `${long('a')}\n\n## B\n${long('b')}\n\n## C\n${long('c')}\n\n## D\n${long('d')}`, sources: [], baseHash: null, author: 'seed' })

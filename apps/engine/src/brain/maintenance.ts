@@ -11,11 +11,17 @@ let lastRunAt = 0
 // hand (or restored from an archive) is folded back into the index here.
 export async function syncBrainIndex(): Promise<{ reindexed: number; removed: number }> {
     const client = await getBrainDb()
-    const [files, rs] = await Promise.all([listPageFiles(), client.execute('SELECT slug, hash FROM brain_pages')])
+    const [files, rs, unchunked] = await Promise.all([
+        listPageFiles(),
+        client.execute('SELECT slug, hash FROM brain_pages'),
+        client.execute('SELECT slug FROM brain_pages WHERE slug NOT IN (SELECT slug FROM brain_chunks)'),
+    ])
     const indexed = new Map(rs.rows.map(r => [String(r.slug), String(r.hash)]))
+    // An empty page indexed before it got a chunk of its own keeps its hash, so only this finds it.
+    const withoutChunks = new Set(unchunked.rows.map(r => String(r.slug)))
     let reindexed = 0
     for (const file of files) {
-        if (indexed.get(file.slug) !== file.hash) {
+        if (indexed.get(file.slug) !== file.hash || withoutChunks.has(file.slug)) {
             await indexPage(file)
             reindexed++
         }

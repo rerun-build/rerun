@@ -75,11 +75,14 @@ export const textHash = (text: string) => createHash('sha256').update(text).dige
 // pricing it is, and the search has to rank it against every other page's sections.
 export function chunkPage(page: { title: string; type: string; content: string }): Chunk[] {
     const chunks: Chunk[] = []
-    for (const section of mergeShort(pageSections(page.content))) {
-        for (const content of splitLong(section.body)) {
-            const text = chunkText(page.title, page.type, section.heading, content)
-            chunks.push({ heading: section.heading, ordinal: chunks.length, content, text, textHash: textHash(text) })
-        }
+    const push = (heading: string, content: string) => {
+        const text = chunkText(page.title, page.type, heading, content)
+        chunks.push({ heading, ordinal: chunks.length, content, text, textHash: textHash(text) })
     }
+    for (const section of mergeShort(pageSections(page.content))) {
+        for (const content of splitLong(section.body)) push(section.heading, content)
+    }
+    // A page just created and not written yet is still found by its title.
+    if (chunks.length === 0) push('Overview', '')
     return chunks
 }
