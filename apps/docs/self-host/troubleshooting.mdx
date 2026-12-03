@@ -241,6 +241,11 @@ later), so that it comes back after a crash while coworker processes were still 
 that line, `journalctl -u rerun` shows `Failed to spawn executor: Device or resource busy` after
 the crash, and the service stays `failed`.
 
+An engine that fails 5 starts within 5 minutes goes back once to the previous release. With no
+previous release, systemd starts the same one again 5 minutes later, and keeps trying every 5
+minutes: `journalctl -u rerun-rollback` says `starting rerun again in 300 s`. To keep it stopped, run
+`systemctl stop rerun`: it also cancels the next start.
+
 Each update writes the unit of the release it installs. An engine from before December 2026 writes
 its own, older one, and the new unit only arrives with the update after it: its log gives `cgroup
 not delegated` as the reason. To get the unit at once, run `rerun install-layout` as root with

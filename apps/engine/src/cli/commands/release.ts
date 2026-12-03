@@ -235,10 +235,16 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 '[ "${MONITOR_SERVICE_RESULT:-}" != timeout ] || exit 0',
                 `ROOT="${root}"`,
                 `SERVICE="${options.service}"`,
-                '[ -L "$ROOT/previous" ] || exit 0',
-                'PREVIOUS=$(readlink "$ROOT/previous")',
+                'PREVIOUS=$(readlink "$ROOT/previous" 2>/dev/null || true)',
                 'CURRENT=$(readlink "$ROOT/current" 2>/dev/null || true)',
-                '[ "$PREVIOUS" != "$CURRENT" ] || exit 0',
+                // Nothing to go back to: the same release tries again once the window has passed, instead of
+                // staying down until someone notices (RER-686). A stop of the service cancels it: a backup or a
+                // restore that stopped the engine keeps it stopped.
+                'if [ -z "$PREVIOUS" ] || [ "$PREVIOUS" = "$CURRENT" ]; then',
+                `    systemd-run --on-active=${ROLLBACK_WINDOW_SECONDS} --collect --unit="$SERVICE-revive" --timer-property=PartOf="$SERVICE.service" sh -c 'systemctl reset-failed "$1"; systemctl start "$1"' sh "$SERVICE" || true`,
+                `    echo "starting $SERVICE again in ${ROLLBACK_WINDOW_SECONDS} s"`,
+                '    exit 0',
+                'fi',
                 'ln -sfn "$PREVIOUS" "$ROOT/current.tmp"',
                 'mv -Tf "$ROOT/current.tmp" "$ROOT/current"',
                 // Gone on purpose: a second failure must not swap back and forth forever.

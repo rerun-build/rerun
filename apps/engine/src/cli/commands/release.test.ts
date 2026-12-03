@@ -31,6 +31,7 @@ const {
     previousLink,
     pruneReleases,
     requireFreeSpace,
+    ROLLBACK_WINDOW_SECONDS,
     rollbackRelease,
     ROOT_CACHE_DIRS,
     sweepLegacyCheckout,
@@ -346,32 +347,40 @@ describe('layoutFiles and installLayout', () => {
         expect(rollbackUnit.content).toContain('ExecStart=/usr/local/bin/rerun-rollback\n')
     })
 
-    function runRollback(result?: string): { current: string | null; previous: string | null; systemctl: string[] } {
+    function runRollback(result?: string, previous: 'good' | 'none' | 'same' = 'good'): { current: string | null; previous: string | null; commands: string[] } {
         const dir = root()
         release(dir, 'good')
         release(dir, 'new')
         symlinkSync('releases/new', currentLink(dir))
-        symlinkSync('releases/good', previousLink(dir))
+        if (previous !== 'none') symlinkSync(previous === 'same' ? 'releases/new' : 'releases/good', previousLink(dir))
         const bin = resolve(dir, 'bin')
-        const log = resolve(dir, 'systemctl.log')
+        const log = resolve(dir, 'commands.log')
         mkdirSync(bin)
-        writeFileSync(resolve(bin, 'systemctl'), `#!/bin/sh\necho "$@" >> "${log}"\n`, { mode: 0o755 })
+        for (const command of ['systemctl', 'systemd-run']) writeFileSync(resolve(bin, command), `#!/bin/sh\necho "${command} $*" >> "${log}"\n`, { mode: 0o755 })
         const script = layoutFiles(dir, options)[1].content
         execFileSync('sh', ['-c', script], { env: { PATH: `${bin}:${process.env.PATH}`, MONITOR_SERVICE_RESULT: result }, stdio: 'ignore' })
-        const systemctl = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : []
-        return { current: link(currentLink(dir)), previous: link(previousLink(dir)), systemctl }
+        const commands = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : []
+        return { current: link(currentLink(dir)), previous: link(previousLink(dir)), commands }
     }
 
+    const revive = `systemd-run --on-active=${ROLLBACK_WINDOW_SECONDS} --collect --unit=rerun-revive --timer-property=PartOf=rerun.service sh -c systemctl reset-failed "$1"; systemctl start "$1" sh rerun`
+
     it('keeps the release and leaves the engine stopped when a stop took too long', () => {
-        expect(runRollback('timeout')).toEqual({ current: 'releases/new', previous: 'releases/good', systemctl: [] })
+        expect(runRollback('timeout')).toEqual({ current: 'releases/new', previous: 'releases/good', commands: [] })
+        expect(runRollback('timeout', 'none')).toEqual({ current: 'releases/new', previous: null, commands: [] })
     })
 
     it.skipIf(process.platform !== 'linux')('puts the previous release back once when the engine keeps crashing', () => {
-        expect(runRollback('exit-code')).toEqual({ current: 'releases/good', previous: null, systemctl: ['reset-failed rerun', 'start rerun'] })
+        expect(runRollback('exit-code')).toEqual({ current: 'releases/good', previous: null, commands: ['systemctl reset-failed rerun', 'systemctl start rerun'] })
     })
 
     it.skipIf(process.platform !== 'linux')('puts the previous release back on a systemd that does not say why it stopped', () => {
-        expect(runRollback()).toEqual({ current: 'releases/good', previous: null, systemctl: ['reset-failed rerun', 'start rerun'] })
+        expect(runRollback()).toEqual({ current: 'releases/good', previous: null, commands: ['systemctl reset-failed rerun', 'systemctl start rerun'] })
+    })
+
+    it.skipIf(process.platform !== 'linux')('starts the same release again after the window when there is nothing to go back to', () => {
+        expect(runRollback('exit-code', 'none')).toEqual({ current: 'releases/new', previous: null, commands: [revive] })
+        expect(runRollback('resources', 'same')).toEqual({ current: 'releases/new', previous: 'releases/new', commands: [revive] })
     })
 
     it('names the service everywhere when it is not the default', () => {

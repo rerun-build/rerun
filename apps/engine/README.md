@@ -344,6 +344,11 @@ engine starts again even when its coworkers still had processes running. Without
 restart fails with `Failed to spawn executor: Device or resource busy` and the service ends up
 `failed`.
 
+An engine that fails 5 starts within 5 minutes goes back once to the previous release
+(`rerun-rollback`). With no previous release to go back to, the same release starts again 5 minutes
+later (a transient `rerun-revive` timer), so it never stays down until someone restarts it. A
+`systemctl stop rerun` cancels that start as well.
+
 Without a delegated cgroup v2 (Docker, macOS, systemd older than the unit) the engine logs
 `coworker processes share the engine cgroup` once and runs as before.
 
