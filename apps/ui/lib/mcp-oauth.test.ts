@@ -175,6 +175,51 @@ describe('discoverAuthServer', () => {
         await expect(discoverAuthServer('https://mcp.other.example/mcp')).rejects.toThrow('token endpoint of this server points away from it (api.dropboxapi.com)')
     })
 
+    // RER-665: CluGTM serves its MCP and its metadata on cleanlist.ai, its former name, and its Clerk tokens on clugtm.com.
+    it("accepts CluGTM's token endpoint on clerk.clugtm.com, which Clerk's own metadata names", async () => {
+        const clerk = {
+            issuer: 'https://clerk.clugtm.com',
+            authorization_endpoint: 'https://clerk.clugtm.com/oauth/authorize',
+            token_endpoint: 'https://clerk.clugtm.com/oauth/token',
+            client_id_metadata_document_supported: true,
+        }
+        stubFetch({
+            'https://mcp.cleanlist.ai/.well-known/oauth-protected-resource': { resource: 'https://mcp.cleanlist.ai', authorization_servers: ['https://mcp.cleanlist.ai'] },
+            'https://mcp.cleanlist.ai/.well-known/oauth-authorization-server': { ...clerk, authorization_endpoint: 'https://mcp.cleanlist.ai/oauth/authorize' },
+            'https://clerk.clugtm.com/.well-known/oauth-authorization-server': clerk,
+        })
+        await expect(discoverAuthServer('https://mcp.cleanlist.ai/v1/mcp/0f4c2a51')).resolves.toMatchObject({
+            authorizationEndpoint: 'https://mcp.cleanlist.ai/oauth/authorize',
+            tokenEndpoint: 'https://clerk.clugtm.com/oauth/token',
+            resource: 'https://mcp.cleanlist.ai',
+        })
+    })
+
+    // RER-552: Fathom's sign-in page is on fathom.video, its MCP server on api.fathom.ai. A server could otherwise send
+    // the person to a real third party's consent page and keep the code for its own token endpoint.
+    it("still refuses Fathom's authorization endpoint on fathom.video, even when fathom.video's own metadata names it", async () => {
+        const authorize = 'https://fathom.video/mcp/oauth/authorize'
+        stubFetch({
+            'https://api.fathom.ai/.well-known/oauth-protected-resource/mcp': { resource: 'https://api.fathom.ai/mcp', authorization_servers: ['https://api.fathom.ai'] },
+            'https://api.fathom.ai/.well-known/oauth-authorization-server': {
+                issuer: 'https://api.fathom.ai',
+                authorization_endpoint: authorize,
+                token_endpoint: 'https://api.fathom.ai/mcp/oauth/token',
+                registration_endpoint: 'https://api.fathom.ai/mcp/oauth/register',
+            },
+            'https://fathom.video/.well-known/oauth-authorization-server': { issuer: 'https://fathom.video', authorization_endpoint: authorize, token_endpoint: 'https://fathom.video/mcp/oauth/token' },
+        })
+        await expect(discoverAuthServer('https://api.fathom.ai/mcp')).rejects.toThrow('authorization endpoint of this server points away from it (fathom.video)')
+    })
+
+    it('refuses a token endpoint on another domain whose own metadata names another one', async () => {
+        stubFetch({
+            'https://mcp.example/.well-known/oauth-authorization-server': { ...SELF_META, token_endpoint: 'https://login.other.example/steal' },
+            'https://login.other.example/.well-known/oauth-authorization-server': { authorization_endpoint: 'https://login.other.example/authorize', token_endpoint: 'https://login.other.example/token' },
+        })
+        await expect(discoverAuthServer('https://mcp.example')).rejects.toThrow('token endpoint of this server points away from it (login.other.example)')
+    })
+
     describe('the resource indicator', () => {
         const BROWSERACT_MCP = 'https://mcp.browseract.com/mcp/'
         const PRM = 'https://mcp.browseract.com/.well-known/oauth-protected-resource/mcp'

@@ -132,13 +132,30 @@ function registrableDomain(hostname: string): string {
     return TWO_LABEL_PUBLIC_SUFFIX.test(parent) ? labels.slice(-3).join('.') : parent
 }
 
+type EndpointField = 'authorization_endpoint' | 'token_endpoint' | 'registration_endpoint'
+
+// A company may keep its tokens on another domain than its server: CluGTM's are on clugtm.com for mcp.cleanlist.ai.
+// Such a token or registration endpoint passes when its own site publishes the same one in its authorization-server
+// metadata. Never the authorization endpoint: a server could send the person to a real third party's consent page
+// and keep the exchange of the code for itself.
+async function confirmedByItsOwnSite(endpoint: URL, field: EndpointField, value: string): Promise<boolean> {
+    for (const candidate of authServerMetadataUrls(endpoint.origin)) {
+        if ((await fetchJson(candidate))?.[field] === value) return true
+    }
+    return false
+}
+
 // The endpoints a metadata document names are where the person is sent and where the code goes.
 // They stay on the site of the server, or of the authorization server its protected-resource
 // document named: a document anyone can publish must not turn our redirect into a door to a third party.
-async function endpointOnSite(value: unknown, label: string, sites: URL[]): Promise<string> {
+async function endpointOnSite(meta: Record<string, unknown>, field: EndpointField, sites: URL[]): Promise<string> {
+    const value = meta[field]
+    const label = field.replace('_', ' ')
     if (typeof value !== 'string') throw new Error(`this server advertises no ${label}`)
     const parsed = await assertPublicUrl(value)
-    if (!sites.some(site => registrableDomain(site.hostname) === registrableDomain(parsed.hostname))) throw new Error(`the ${label} of this server points away from it (${parsed.host})`)
+    const onSite = sites.some(site => registrableDomain(site.hostname) === registrableDomain(parsed.hostname))
+    const confirmable = field !== 'authorization_endpoint'
+    if (!onSite && !(confirmable && (await confirmedByItsOwnSite(parsed, field, value)))) throw new Error(`the ${label} of this server points away from it (${parsed.host})`)
     return value
 }
 
@@ -245,9 +262,9 @@ export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMeta
     }
     const sites = [url, new URL(foundAt), ...signInSites(origin)]
     return {
-        authorizationEndpoint: await endpointOnSite(meta.authorization_endpoint, 'authorization endpoint', sites),
-        tokenEndpoint: await endpointOnSite(meta.token_endpoint, 'token endpoint', sites),
-        registrationEndpoint: typeof meta.registration_endpoint === 'string' ? await endpointOnSite(meta.registration_endpoint, 'registration endpoint', sites) : undefined,
+        authorizationEndpoint: await endpointOnSite(meta, 'authorization_endpoint', sites),
+        tokenEndpoint: await endpointOnSite(meta, 'token_endpoint', sites),
+        registrationEndpoint: typeof meta.registration_endpoint === 'string' ? await endpointOnSite(meta, 'registration_endpoint', sites) : undefined,
         scopesSupported: resourceScopes ?? (Array.isArray(meta.scopes_supported) ? (meta.scopes_supported as string[]) : undefined),
         clientIdMetadataDocumentSupported: meta.client_id_metadata_document_supported === true,
         ...(advertisedResource ? { resource: advertisedResource } : {}),
