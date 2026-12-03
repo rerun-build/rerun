@@ -1,4 +1,4 @@
-import type { WebhookEventType } from '@rerun/contracts'
+import type { AnyWebhookEventType } from '@rerun/contracts'
 
 import type { Database, Json } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -12,7 +12,7 @@ type EventInsert = Database['public']['Tables']['webhook_events']['Insert']
 type DeliveryInsert = Database['public']['Tables']['webhook_deliveries']['Insert']
 
 export type WebhookEmit = {
-    type: WebhookEventType
+    type: AnyWebhookEventType
     // The same moment reported twice is one event: the engine replays a run's end after a restart.
     dedupKey: string
     // The coworker the event is about, by its row id; null for a workspace-wide event (a member, the
@@ -26,23 +26,34 @@ export type WebhookEmit = {
 
 const UNIQUE_VIOLATION = '23505'
 
+// The endpoints that hear a workspace: its own, and those of the organization that runs it. Read each
+// time: a workspace taken out of an organization stops telling it anything at once.
+async function listeningFilters(workspaceId: number): Promise<({ workspace_id: number } | { organization_id: string })[]> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['organization_id'] as const, { id: workspaceId })
+    return data?.organization_id ? [{ workspace_id: workspaceId }, { organization_id: data.organization_id }] : [{ workspace_id: workspaceId }]
+}
+
+async function countListening(workspaceId: number, type?: AnyWebhookEventType): Promise<number> {
+    const supabase = createServiceRoleClient()
+    const counts = await Promise.all((await listeningFilters(workspaceId)).map(owner => selectCount(supabase, 'webhook_endpoints', { ...owner, enabled: true, ...(type ? { events: { contains: [type] } } : {}) })))
+    return counts.reduce((total, { data }) => total + (data ?? 0), 0)
+}
+
 // Asked first where one call of the hub can stand for several events (a run's end, its reply, its
-// schedule): a workspace without a webhook pays this one read.
+// schedule): a workspace without a webhook pays these reads.
 export async function workspaceHasWebhooks(workspaceId: number): Promise<boolean> {
-    const { data } = await selectCount(createServiceRoleClient(), 'webhook_endpoints', { workspace_id: workspaceId, enabled: true })
-    return (data ?? 0) > 0
+    return (await countListening(workspaceId)) > 0
 }
 
 // For an event that costs something to work out: asked first, so a workspace with no endpoint for it
-// pays one read.
-export async function workspaceListensTo(workspaceId: number, type: WebhookEventType): Promise<boolean> {
-    const { data } = await selectCount(createServiceRoleClient(), 'webhook_endpoints', { workspace_id: workspaceId, enabled: true, events: { contains: [type] } })
-    return (data ?? 0) > 0
+// pays these reads.
+export async function workspaceListensTo(workspaceId: number, type: AnyWebhookEventType): Promise<boolean> {
+    return (await countListening(workspaceId, type)) > 0
 }
 
 // A state that lasts (an account signed out, a disk full) is told once, then again only after the
 // opposite event: its events share `state:<subject>:` in their key, and the last one says where it stands.
-export function stateDedupKey(stateKey: string, type: WebhookEventType): string {
+export function stateDedupKey(stateKey: string, type: AnyWebhookEventType): string {
     return `state:${stateKey}:${type}:${Date.now()}`
 }
 
@@ -57,8 +68,8 @@ export async function lastStateEvent(workspaceId: number, stateKey: string): Pro
 export async function emitWebhookEvent(workspaceId: number, emit: WebhookEmit, { waitForFirstAttempt = false }: { waitForFirstAttempt?: boolean } = {}): Promise<void> {
     try {
         const supabase = createServiceRoleClient()
-        const { data: listening } = await selectMany(supabase, 'webhook_endpoints', ['id', 'agent_ids'] as const, { workspace_id: workspaceId, enabled: true, events: { contains: [emit.type] } })
-        const endpoints = (listening ?? []).filter(endpoint => !emit.agentId || !endpoint.agent_ids || endpoint.agent_ids.includes(emit.agentId))
+        const reads = await Promise.all((await listeningFilters(workspaceId)).map(owner => selectMany(supabase, 'webhook_endpoints', ['id', 'agent_ids'] as const, { ...owner, enabled: true, events: { contains: [emit.type] } })))
+        const endpoints = reads.flatMap(({ data }) => data ?? []).filter(endpoint => !emit.agentId || !endpoint.agent_ids || endpoint.agent_ids.includes(emit.agentId))
         if (endpoints.length === 0) return
 
         const [{ data: workspace }, { data: agent }] = await Promise.all([

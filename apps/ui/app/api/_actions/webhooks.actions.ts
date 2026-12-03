@@ -6,11 +6,10 @@ import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { requireAdminContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database, Json } from '@/app/api/database.types'
 import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
-import { resolvesToPublicAddresses } from '@/lib/net/public-fetch'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { queueDeliveries } from '@/lib/webhooks/emit'
 import { buildEnvelope } from '@/lib/webhooks/payload'
-import { allowsPrivateWebhookUrls } from '@/lib/webhooks/private-urls'
+import { validWebhookEvents, validWebhookName, validWebhookUrl } from '@/lib/webhooks/endpoint-input'
 import { generateWebhookSecret, webhookId, webhookSecretSealer } from '@/lib/webhooks/secret'
 import { webhookSignatureHeader } from '@/lib/webhooks/signature'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -28,7 +27,6 @@ const ADMIN_ONLY = 'adminOnlyWebhooks' satisfies ErrorCode
 const ENDPOINT_COLUMNS = ['id', 'workspace_id', 'name', 'url', 'events', 'agent_ids', 'enabled', 'created_at'] as const
 
 const RECENT_DELIVERIES = 20
-const NAME_MAX = 80
 
 export type WebhookHealth = 'ok' | 'failing' | 'never'
 
@@ -83,24 +81,6 @@ async function ownedEndpoint(ctx: WorkspaceContext, id: string) {
     return data
 }
 
-async function validUrl(raw: string): Promise<string> {
-    let url: URL
-    try {
-        url = new URL(raw.trim())
-    } catch {
-        throw new AppError('webhookUrlInvalid')
-    }
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new AppError('webhookUrlInvalid')
-    if (!allowsPrivateWebhookUrls() && !(await resolvesToPublicAddresses(url.hostname))) throw new AppError('webhookUrlNotPublic')
-    return url.toString()
-}
-
-function validEvents(events: string[]): string[] {
-    const known = [...new Set(events)].filter(isWebhookEventType)
-    if (known.length === 0) throw new AppError('webhookNeedsEvents')
-    return known
-}
-
 async function validAgents(ctx: WorkspaceContext, agentIds: string[] | null): Promise<string[] | null> {
     if (!agentIds || agentIds.length === 0) return null
     const { data } = await selectMany(ctx.supabase, 'agents', ['id'] as const, { workspace_id: ctx.workspace.id, id: [...new Set(agentIds)] })
@@ -108,13 +88,6 @@ async function validAgents(ctx: WorkspaceContext, agentIds: string[] | null): Pr
     const ids = (data ?? []).map(agent => agent.id)
     if (ids.length === 0) throw new AppError('webhookUnknownCoworker')
     return ids
-}
-
-function validName(raw: string): string {
-    const name = raw.trim()
-    if (!name) throw new AppError('webhookNameRequired')
-    if (name.length > NAME_MAX) throw new AppError('nameTooLongDot', { max: NAME_MAX })
-    return name
 }
 
 export async function listWebhooksAction(): Promise<ActionResult<{ webhooks: WebhookView[] }>> {
@@ -201,9 +174,9 @@ export async function createWebhookAction(input: WebhookInput): Promise<ActionRe
 
         const row: EndpointInsert = {
             workspace_id: ctx.workspace.id,
-            name: validName(input.name),
-            url: await validUrl(input.url),
-            events: validEvents(input.events),
+            name: validWebhookName(input.name),
+            url: await validWebhookUrl(input.url),
+            events: validWebhookEvents(input.events, isWebhookEventType),
             agent_ids: await validAgents(ctx, input.agentIds),
             secret_sealed: webhookSecretSealer.seal(generateWebhookSecret()),
             created_by: ctx.userId,
@@ -223,7 +196,7 @@ export async function updateWebhookAction(id: string, input: Pick<WebhookInput, 
         await ownedEndpoint(ctx, id)
         const { error } = await ctx.supabase
             .from('webhook_endpoints')
-            .update<EndpointUpdate>({ events: validEvents(input.events), agent_ids: await validAgents(ctx, input.agentIds), updated_at: new Date().toISOString() })
+            .update<EndpointUpdate>({ events: validWebhookEvents(input.events, isWebhookEventType), agent_ids: await validAgents(ctx, input.agentIds), updated_at: new Date().toISOString() })
             .eq('id', id)
         if (error) return failure('saveWebhookFailed')
         return { ok: true }
