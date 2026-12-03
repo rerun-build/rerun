@@ -5,16 +5,14 @@ import { requireAdminContext, requireWorkspaceContext, toBoxScope, type BoxScope
 import type { Database } from '@/app/api/database.types'
 import { resolveMemberIdentities } from '@/app/api/_services/members.service'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
-import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import type { SupabaseClient } from '@supabase/supabase-js'
+import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { grantSpaceAccess, revokeSpaceAccess, spaceOfWorkspace } from '@/app/api/_services/space-access.service'
 
 import { failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
 import { sitsInABox } from '@/lib/agents/in-box'
 
 const BOX_ACCESS_ADMIN_ONLY = 'adminOnlyBoxAccess' satisfies ErrorCode
-
-type ServiceClient = SupabaseClient<Database>
 
 export type SpaceAccessPerson = { userId: string; access: AccessLevel; grantedBy: string | null; createdBox: boolean }
 export type SpaceAccessMember = { userId: string; email: string | null; role: WorkspaceRole }
@@ -26,11 +24,6 @@ export type SpaceAccessView = { spaceId: string; name: string | null; visibility
 export type MemberBoxSource = 'admin' | 'assigned' | 'workspace' | 'none'
 export type MemberBoxAccess = { spaceId: string; name: string | null; agentCount: number; visibility: SpaceVisibility; access: BoxAccess; source: MemberBoxSource }
 export type MemberAccessView = { userId: string; role: WorkspaceRole; boxScope: BoxScope; boxes: MemberBoxAccess[] }
-
-async function spaceOfWorkspace(supabase: ServiceClient, workspaceId: number, spaceId: string) {
-    const { data: space } = await selectMaybeSingle(supabase, 'spaces', ['id', 'workspace_id', 'name', 'visibility'] as const, { id: spaceId })
-    return space && space.workspace_id === workspaceId ? space : null
-}
 
 export async function getSpaceAccessAction(spaceId: string): Promise<ActionResult<SpaceAccessView>> {
     try {
@@ -83,31 +76,7 @@ export async function setSpaceVisibilityAction(spaceId: string, visibility: Spac
 export async function grantSpaceAccessAction(spaceId: string, userIds: string[], access: AccessLevel): Promise<ActionResult> {
     try {
         const { userId: grantor, workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
-        if (access !== 'use' && access !== 'manage') return failure('unknownAccessLevel')
-        const targets = [...new Set(userIds)]
-        if (targets.length === 0) return { ok: true }
-        if (!(await spaceOfWorkspace(supabase, workspace.id, spaceId))) return failure('boxNotFound')
-
-        const [{ data: memberRows }, { data: existingRows }] = await Promise.all([
-            selectWorkspaceMembers(supabase, ['user_id', 'role'] as const, { workspace_id: workspace.id, user_id: targets }),
-            selectMany(supabase, 'space_members', ['user_id', 'granted_by'] as const, { space_id: spaceId, user_id: targets }),
-        ])
-        const roleOf = new Map((memberRows ?? []).map(m => [m.user_id, m.role]))
-        if (targets.some(id => !roleOf.has(id))) return failure('userNotMember')
-        if (targets.some(id => roleOf.get(id) === 'admin')) return failure('adminsAlwaysReachBoxes')
-
-        // A level changed on an existing row keeps who granted it, so the creator of the Box stays known.
-        const grantedBy = new Map((existingRows ?? []).map(row => [row.user_id, row.granted_by]))
-        const rows: Database['public']['Tables']['space_members']['Insert'][] = targets.map(id => ({
-            space_id: spaceId,
-            user_id: id,
-            workspace_id: workspace.id,
-            access,
-            granted_by: grantedBy.has(id) ? grantedBy.get(id) : grantor,
-        }))
-        const { error } = await supabase.from('space_members').upsert<Database['public']['Tables']['space_members']['Insert']>(rows, { onConflict: 'space_id,user_id' })
-        if (error) return { ok: false, error: error.message }
-        return { ok: true }
+        return await grantSpaceAccess(supabase, { workspaceId: workspace.id, spaceId, grantor }, userIds, access)
     } catch (err) {
         return failureOf(err, 'grantBoxAccessFailed')
     }
@@ -116,11 +85,7 @@ export async function grantSpaceAccessAction(spaceId: string, userIds: string[],
 export async function revokeSpaceAccessAction(spaceId: string, userId: string): Promise<ActionResult> {
     try {
         const { workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
-        if (!(await spaceOfWorkspace(supabase, workspace.id, spaceId))) return failure('boxNotFound')
-
-        const { error } = await supabase.from('space_members').delete().eq('space_id', spaceId).eq('user_id', userId).eq('workspace_id', workspace.id)
-        if (error) return { ok: false, error: error.message }
-        return { ok: true }
+        return await revokeSpaceAccess(supabase, workspace.id, spaceId, userId)
     } catch (err) {
         return failureOf(err, 'revokeBoxAccessFailed')
     }
