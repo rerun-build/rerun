@@ -51,6 +51,7 @@ triggerRoutes.patch('/:slug', async c => {
         connectionId: body.connectionId !== undefined ? body.connectionId : current.connectionId,
         provider: body.provider !== undefined ? body.provider : current.provider,
         model: body.model !== undefined ? body.model : current.model,
+        effort: body.effort !== undefined ? body.effort : current.effort,
     })
     return c.json(trigger)
 })

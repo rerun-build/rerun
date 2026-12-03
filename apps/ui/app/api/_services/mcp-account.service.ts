@@ -1,4 +1,4 @@
-import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
+import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
 import { AccessDeniedError, agentRowIdOfAnyId, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
 import {
@@ -31,6 +31,7 @@ import {
     rotateTriggerToken as engineRotateTriggerToken,
     runScheduleNow as engineRunScheduleNow,
     setBoxDefault as engineSetBoxDefault,
+    supportsAutomationEffort,
     supportsScriptRoutines,
     supportsScheduleWeeks,
     updateSchedule as engineUpdateSchedule,
@@ -51,7 +52,7 @@ import { asBooleanRecord, asNumber, asString, asStringArray, clamp, requireConfi
 import { memberBehindKey } from '@/lib/mcp/member'
 import { dispatchBoxTool } from '@/lib/foreman/box-tools'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
-import { connectionModels, readModelPin, type ModelPin } from '@/lib/mcp/model-pin'
+import { checkEffort, connectionModels, parseEffort, readEffort, readModelPin, type EffortTarget, type ModelPin } from '@/lib/mcp/model-pin'
 import { projectRun } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { describeSkillFiles, normalizeSkillFilePath, planSkillFileRemovals, readSkillReferenceFile, removeSkillFiles } from '@/lib/skills/reference-files'
@@ -168,16 +169,24 @@ async function engineListConnections(conn: EngineConnection) {
     return brandConnections(list, brand)
 }
 
-async function newAgentModelPin(workspaceId: number, args: Record<string, unknown>): Promise<ModelPin | undefined> {
+async function newAgentModelPin(workspaceId: number, args: Record<string, unknown>): Promise<{ pin: ModelPin; verified: boolean } | undefined> {
     if (!namesModelPin(args)) return undefined
     let conn: EngineConnection
     try {
         conn = await getWorkspaceConnection(workspaceId)
     } catch (err) {
-        if (err instanceof NoEngineError) return unverifiedModelPin(args)
+        if (err instanceof NoEngineError) return { pin: unverifiedModelPin(args), verified: false }
         throw err
     }
-    return readModelPin(args, (await engineListConnections(conn)).connections)
+    const pin = readModelPin(args, (await engineListConnections(conn)).connections)
+    return pin ? { pin, verified: true } : undefined
+}
+
+// With no machine to check the pair against, the effort is written as asked: a run brings it down to
+// what its model takes.
+function newAgentEffort(args: Record<string, unknown>, named: { pin: ModelPin; verified: boolean } | undefined): ReasoningEffort | null | undefined {
+    if (named && !named.verified) return parseEffort(args.effort)
+    return readEffort(args, named?.pin, { provider: named?.pin.provider ?? null, model: named?.pin.model ?? null }, null)
 }
 
 type CheckedModelPin = { pin: ModelPin; connections: BoxConnection[] }
@@ -185,25 +194,53 @@ type CheckedModelPin = { pin: ModelPin; connections: BoxConnection[] }
 // The pin of an existing coworker, or of one of its automations. The connection the coworker runs
 // on today is only read when the call names a model and nothing else, which is the one case where
 // it decides the answer.
-async function checkedModelPin(conn: EngineConnection, engineAgentId: string, args: Record<string, unknown>): Promise<CheckedModelPin | undefined> {
+async function checkedModelPin(conn: EngineConnection, engineAgentId: string, args: Record<string, unknown>, agent?: EngineAgentDetail | null): Promise<CheckedModelPin | undefined> {
     if (!namesModelPin(args)) return undefined
     const { connections } = await engineListConnections(conn)
     const modelAlone = typeof args.model === 'string' && typeof args.connectionId !== 'string' && typeof args.provider !== 'string'
-    const current = modelAlone ? (await engineGetAgent(conn, engineAgentId)).resolvedConnectionId : null
+    const current = modelAlone ? (agent ?? (await engineGetAgent(conn, engineAgentId))).resolvedConnectionId : null
     const pin = readModelPin(args, connections, current)
     return pin ? { pin, connections } : undefined
 }
 
 // What the coworker runs on once the box has resolved its config, which is the only honest answer
 // to "did the change take": a pin can be written and still lose to something else.
+// `effort` is the level a conversation that picks none runs at, worked out as the engine's `runEffort`
+// does: the saved one goes only with the model it was saved for.
 function projectRunsOn(detail: EngineAgentDetail, connections: BoxConnection[]) {
+    const provider = detail.resolvedProvider ?? detail.config.provider
+    const model = detail.resolvedModel ?? detail.config.model
     return {
         connectionId: detail.resolvedConnectionId,
         connectionName: connections.find(connection => connection.id === detail.resolvedConnectionId)?.name ?? null,
-        provider: detail.resolvedProvider ?? detail.config.provider,
-        model: detail.resolvedModel ?? detail.config.model,
+        provider,
+        model,
+        effort: effortFor(provider, model, model === detail.config.model ? detail.config.effort : null),
         followsWorkspaceDefault: detail.config.model === null,
     }
+}
+
+// The effort a scheduled task or a trigger keeps, checked against the model it will run: the one the
+// call pins, else the one it already has, else its coworker's. Left out, the engine keeps what it had.
+async function automationEffort(conn: EngineConnection, engineAgentId: string, args: Record<string, unknown>, pin: ModelPin | undefined, current: () => Promise<EffortTarget | null>): Promise<ReasoningEffort | null | undefined> {
+    const effort = parseEffort(args.effort)
+    if (!effort) return effort
+    if (!(await supportsAutomationEffort(conn))) throw new Error('This workspace runs an engine too old to keep an effort on a scheduled task or a trigger: update it first.')
+    const own = pin ?? (await current())
+    if (own?.model) {
+        checkEffort(effort, own)
+    } else {
+        const agent = await engineGetAgent(conn, engineAgentId)
+        checkEffort(effort, { provider: agent.resolvedProvider, model: agent.resolvedModel })
+    }
+    return effort
+}
+
+// The model a coworker's effort is checked against: the one the call pins, else the one it pinned
+// before. One that follows the workspace default has none, and takes no effort of its own.
+function coworkerEffortTarget(pin: ModelPin | undefined, agent: EngineAgentDetail): EffortTarget {
+    if (pin) return { provider: pin.provider, model: pin.model }
+    return { provider: agent.config.provider ?? agent.resolvedProvider, model: agent.config.model }
 }
 
 // The guided-setup answer, written exactly the way the app writes it (lib/templates/capture.ts and
@@ -263,6 +300,7 @@ async function projectTrigger(agentId: string, workspaceId: number, trigger: Eng
         enabled: trigger.enabled,
         connectionId: trigger.connectionId,
         model: trigger.model,
+        effort: trigger.effort,
         lastFiredAt: trigger.lastFiredAt,
         fireCount: trigger.fireCount,
         url: trigger.token ? await triggerWebhookUrl(agentId, workspaceId, trigger.slug, trigger.token) : null,
@@ -496,7 +534,8 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             await Promise.all(slugs.map(assertCatalogService))
 
             const setup = readSetup(args)
-            const pin = await newAgentModelPin(workspaceId, args)
+            const named = await newAgentModelPin(workspaceId, args)
+            const effort = newAgentEffort(args, named)
             const agent = await createAgent({
                 name: requireString(args.name, 'name'),
                 description: asString(args.description),
@@ -505,7 +544,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
                 workspaceId,
                 spaceId,
                 actor,
-                config: { ...readConfigPatch(args, pin), ...(setup ? { setup: setup.setup } : {}) },
+                config: { ...readConfigPatch(args, named?.pin), ...(effort !== undefined ? { effort } : {}), ...(setup ? { setup: setup.setup } : {}) },
             })
 
             if (slugs.length > 0) await installServiceSlugs(agent.id, slugs, actor)
@@ -536,9 +575,13 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             if (soul !== undefined && !soul.trim()) throw new Error('soul cannot be empty. Pass the full new system prompt, or leave soul out to keep the current one.')
 
             // Checked before the rename and the move below: a refused pin or look must leave nothing done.
-            const checked = await checkedModelPin(conn, engineAgentId, args)
+            const namesEffort = args.effort !== undefined
+            const current = namesModelPin(args) || namesEffort ? await engineGetAgent(conn, engineAgentId) : null
+            const checked = await checkedModelPin(conn, engineAgentId, args, current)
+            const effort = current ? readEffort(args, checked?.pin, coworkerEffortTarget(checked?.pin, current), current.config.model ? current.config.effort : null) : undefined
             const look = 'look' in args ? readLook(args.look) : undefined
             const patch: EngineAgentConfigPatch & { soul?: string; install?: string } = readConfigPatch(args, checked?.pin)
+            if (effort !== undefined) patch.effort = effort
             const description = asString(args.description)
             const setup = readSetup(args)
             if (description !== undefined) patch.description = description
@@ -577,7 +620,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
                 updated: [...identityUpdated, ...Object.keys(patch), ...(moved ? ['spaceId'] : []), ...(look !== undefined ? ['look'] : [])],
                 ...(moved?.ok ? { spaceId: requestedSpaceId, position: moved.position } : {}),
                 ...(identity ? { name: identity.name, handle: identity.handle } : {}),
-                ...(patched && checked ? { runsOn: projectRunsOn(patched, checked.connections) } : {}),
+                ...(patched && current ? { runsOn: projectRunsOn(patched, checked?.connections ?? (await engineListConnections(conn)).connections) } : {}),
             }
         }
 
@@ -746,16 +789,23 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
             const slug = asString(args.slug)
             const scriptInput = readScriptInput(args.script)
-            if (scriptInput && namesModelPin(args)) throw new Error('A script runs no model: leave model and connectionId out.')
+            if (scriptInput && (namesModelPin(args) || args.effort !== undefined)) throw new Error('A script runs no model: leave model, connectionId and effort out.')
             // An engine older than script routines would keep the command as an instruction for a model.
             if (scriptInput && !(await supportsScriptRoutines(conn))) throw new Error('This workspace runs an engine too old to run a command without a model: update it first.')
             const everyWeeks = asNumber(args.everyWeeks)
             // An engine older than routines every N weeks would drop the cadence and run it every week.
             if ((everyWeeks ?? 1) > 1 && !(await supportsScheduleWeeks(conn))) throw new Error('This workspace runs an engine too old to run a routine every few weeks: update it first.')
             const checked = await checkedModelPin(conn, engineAgentId, args)
+            const effort = await automationEffort(conn, engineAgentId, args, checked?.pin, async () => {
+                if (!slug) return null
+                const current = await engineGetSchedule(conn, engineAgentId, slug)
+                if (current.kind === 'script') throw new Error(`${slug} is a script, which runs no model: leave model, connectionId and effort out.`)
+                return current
+            })
 
             const shared = {
                 ...checked?.pin,
+                ...(effort !== undefined ? { effort } : {}),
                 description: asString(args.description),
                 body: typeof args.body === 'string' ? args.body : undefined,
                 cron: asString(args.cron),
@@ -779,6 +829,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
 
             const schedule = await engineCreateSchedule(conn, engineAgentId, {
                 ...checked?.pin,
+                ...(effort !== undefined ? { effort } : {}),
                 name: requireString(args.name, 'name'),
                 description: shared.description,
                 body: requireString(args.body, 'body'),
@@ -819,9 +870,11 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
             const slug = asString(args.slug)
             const checked = await checkedModelPin(conn, engineAgentId, args)
+            const effort = await automationEffort(conn, engineAgentId, args, checked?.pin, async () => (slug ? await engineGetTrigger(conn, engineAgentId, slug) : null))
 
             const shared = {
                 ...checked?.pin,
+                ...(effort !== undefined ? { effort } : {}),
                 description: asString(args.description),
                 body: typeof args.body === 'string' ? args.body : undefined,
                 methods: asTriggerMethods(args.methods),
@@ -834,6 +887,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
 
             const trigger = await engineCreateTrigger(conn, engineAgentId, {
                 ...checked?.pin,
+                ...(effort !== undefined ? { effort } : {}),
                 name: requireString(args.name, 'name'),
                 description: shared.description,
                 body: requireString(args.body, 'body'),

@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { providerSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
+import { providerSchema, reasoningEffortSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
@@ -46,12 +46,13 @@ const createSchema = z
         // agent picked nothing. A routine only freezes a pair when someone chose one.
         provider: providerSchema.nullable().default(null),
         model: z.string().nullable().default(null),
+        effort: reasoningEffortSchema.nullable().optional(),
         // A script runs `body` as a shell command, with no model.
         kind: scheduleKindSchema.default('instruction'),
         script: scheduleScriptSchema.nullable().optional(),
     })
     .refine(d => Boolean(d.cron) !== Boolean(d.runAt), { message: 'Provide exactly one of cron or runAt' })
-    .refine(d => d.kind !== 'script' || (!d.provider && !d.model && !d.connectionId), { message: 'A script runs no model' })
+    .refine(d => d.kind !== 'script' || (!d.provider && !d.model && !d.connectionId && !d.effort), { message: 'A script runs no model' })
     .refine(d => !d.script || validScriptFolder(d.script), { message: 'The folder must be inside shared/ or workspace/' })
     .refine(d => !d.cron || isValidCron(d.cron), { message: 'Invalid cron expression' })
     .refine(d => !d.runAt || !Number.isNaN(new Date(d.runAt).getTime()), { message: 'Invalid runAt timestamp' })
@@ -100,6 +101,7 @@ scheduleRoutes.patch('/:slug', async c => {
             connectionId: z.string().nullable().optional(),
             provider: providerSchema.nullable().optional(),
             model: z.string().nullable().optional(),
+            effort: reasoningEffortSchema.nullable().optional(),
             kind: scheduleKindSchema.optional(),
             script: scheduleScriptSchema.nullable().optional(),
         })
@@ -109,6 +111,7 @@ scheduleRoutes.patch('/:slug', async c => {
     if (body.runAt && Number.isNaN(new Date(body.runAt).getTime())) return c.json({ error: 'invalid runAt timestamp' }, 400)
     if (body.timezone && !isValidTimezone(body.timezone)) return c.json({ error: 'invalid timezone' }, 400)
     const current = await readSchedule(agentId, slug)
+    if (body.effort && body.kind !== 'instruction' && current.kind === 'script') return c.json({ error: 'a script runs no model' }, 400)
     const weeksError = weeksRefusal(body, body.runAt ? false : Boolean(body.cron ?? current.cron))
     if (weeksError) return c.json({ error: weeksError }, 400)
     const script = body.script ? await withComputerId(body.script, current.script?.runsOn) : body.script

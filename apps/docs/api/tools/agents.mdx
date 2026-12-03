@@ -117,7 +117,7 @@ The full picture of one coworker in a single call. Read this before changing any
 
 <ParamField body="agentId" type="string" required />
 
-Returns the coworker identity (`id`, `handle`, `name`, `description`), its `soul` (the system prompt), its model settings (`provider`, `model`, `verbosity`, and `runsOn`: the connection it resolves to and whether it follows the workspace default), its enabled `tools` families, its `selfImprovement` flags, its `setup` answer with the install instructions behind it, its custom `mcpServers`, and summaries of its `skills`, `schedules`, `triggers` and `connectors` (the apps it declares).
+Returns the coworker identity (`id`, `handle`, `name`, `description`), its `soul` (the system prompt), its model settings (`provider`, `model`, `verbosity`, and `runsOn`: the connection it resolves to, the reasoning `effort` its conversations run at when they pick none (`null` for the provider's default), and whether it follows the workspace default), its enabled `tools` families, its `selfImprovement` flags, its `setup` answer with the install instructions behind it, its custom `mcpServers`, and summaries of its `skills`, `schedules`, `triggers` and `connectors` (the apps it declares).
 
 Skills and scheduled tasks are summarised here. Use [`get_skill`](/api/tools/skills) and [`list_schedules`](/api/tools/schedules) for their full text.
 
@@ -161,6 +161,10 @@ Creates a coworker and places it on the board. It is visible in the app immediat
 
 <ParamField body="model" type="string | null">
   A model the connection serves. Omit it and the coworker runs the workspace default model, following it whenever that default changes.
+</ParamField>
+
+<ParamField body="effort" type="string | null">
+  How long the model thinks before it answers: `low`, `medium`, `high`, `xhigh`, `max` or `ultra`, set with `model`. Each model takes its own levels (see [Reasoning effort](/agents/configure#reasoning-effort)); one it does not take is refused with the ones it does. `null`, or leaving it out, keeps the provider's default.
 </ParamField>
 
 <ParamField body="verbosity" type="string">
@@ -235,6 +239,10 @@ Updates a coworker. Every field is optional and only what you pass changes.
   A model the connection serves. Pass `null` to put the coworker back on the workspace default, which also drops its pinned connection.
 </ParamField>
 
+<ParamField body="effort" type="string | null">
+  How long the model thinks before it answers: `low`, `medium`, `high`, `xhigh`, `max` or `ultra`, or `null` for the provider's default. It goes with a model of the coworker's own: on a coworker that follows the workspace default, pass `model` with it. A level the model does not take is refused with the ones it does. Changing `model` without `effort` keeps the level already saved, brought down to the deepest one the new model takes.
+</ParamField>
+
 <ParamField body="verbosity" type="string">
   How long its answers to the user are: `minimal`, `concise`, `normal` (the default) or `detailed`. It shapes the prose only, never how much work the coworker does.
 </ParamField>
@@ -263,7 +271,7 @@ Renaming moves the handle. It is re-derived from the new `name`, and every `@old
 
 The response lists the fields that were actually written in `updated`. A rename also returns the new `name` and `handle`, and a move returns the `spaceId` and the `position` the coworker landed on.
 
-When the call changed what the coworker runs on, the response also carries `runsOn`: the connection, provider and model it now resolves to, and whether it follows the workspace default. Report that rather than what you asked for.
+When the call changed what the coworker runs on or its effort, the response also carries `runsOn`: the connection, provider, model and `effort` it now resolves to, and whether it follows the workspace default. Report that rather than what you asked for.
 
 ## list_ai_connections
 

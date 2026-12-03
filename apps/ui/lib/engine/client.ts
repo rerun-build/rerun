@@ -37,6 +37,7 @@ import {
     ENGINE_CAPABILITY_MEMORY_UPDATE,
     ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
     ENGINE_CAPABILITY_DEEP_EFFORT,
+    ENGINE_CAPABILITY_AUTOMATION_EFFORT,
     commonReasoningEffort,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
@@ -891,6 +892,10 @@ export async function supportsScheduleWeeks(conn: EngineConnection): Promise<boo
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SCHEDULE_WEEKS)
 }
 
+export async function supportsAutomationEffort(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_AUTOMATION_EFFORT)
+}
+
 // The box writes a `${file:VAR}` of an MCP server to a file and hands the server its path.
 export async function supportsMcpFileSecrets(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MCP_FILE_SECRETS)
@@ -1059,8 +1064,8 @@ export async function decideSkillProposal(conn: EngineConnection, agentId: strin
 // A null model means "whatever the agent runs", which is itself the Box default when the agent
 // picked nothing. A routine only freezes a pair when someone chose one.
 // A script routine runs `body` as a shell command, with no model: `script` says where and how.
-export type ScheduleCreateParams = { name: string; description?: string; body: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; kind?: ScheduleKind; script?: ScheduleScript | null }
-export type ScheduleUpdateParams = { name?: string; description?: string; body?: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; kind?: ScheduleKind; script?: ScheduleScript | null }
+export type ScheduleCreateParams = { name: string; description?: string; body: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; kind?: ScheduleKind; script?: ScheduleScript | null }
+export type ScheduleUpdateParams = { name?: string; description?: string; body?: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; kind?: ScheduleKind; script?: ScheduleScript | null }
 
 export async function listSchedules(conn: EngineConnection, agentId: string, init: RequestInit = {}): Promise<EngineSchedule[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/schedules`, { ...init, method: 'GET' }, d => engineSchedulesListSchema.parse(d).schedules)
@@ -1092,8 +1097,8 @@ export async function deleteSchedule(conn: EngineConnection, agentId: string, sl
 
 // --- Triggers (public webhook URLs) ---
 
-export type TriggerCreateParams = { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null }
-export type TriggerUpdateParams = { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null }
+export type TriggerCreateParams = { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
+export type TriggerUpdateParams = { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
 export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number }
 // `held`: the screening read the payload as orders planted for the coworker, and nothing was run.
 export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[]; held?: boolean; sessionId?: string }

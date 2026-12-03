@@ -1,4 +1,4 @@
-import { canonicalModelId, providerSchema, type Provider } from '@rerun/contracts'
+import { canonicalModelId, effortFor, providerSchema, reasoningEffortSchema, reasoningEffortsOf, type Provider, type ReasoningEffort } from '@rerun/contracts'
 
 import type { BoxConnection } from '@/lib/engine/types'
 
@@ -78,4 +78,31 @@ export function readModelPin(args: Record<string, unknown>, connections: BoxConn
     const model = servedModel(connection, args.model)
     if (!model) throw new Error(`Connection "${connection.name}" does not serve "${args.model}". It serves: ${offered.join(', ') || 'nothing'}.`)
     return { connectionId: connection.id, provider: connection.provider, model }
+}
+
+// The model a reasoning effort is checked against: the one the pin names, or the one already running.
+export type EffortTarget = { provider: Provider | null; model: string | null }
+
+// Undefined when the call names no effort, null for the provider's own default.
+export function parseEffort(value: unknown): ReasoningEffort | null | undefined {
+    if (value === undefined || value === null) return value
+    const parsed = reasoningEffortSchema.safeParse(value)
+    if (!parsed.success) throw new Error(`Unknown effort "${String(value)}". Expected one of: ${reasoningEffortSchema.options.join(', ')}, or null for the provider's default.`)
+    return parsed.data
+}
+
+export function checkEffort(effort: ReasoningEffort, target: EffortTarget): void {
+    if (!target.model) throw new Error('An effort goes with a model of its own: pass connectionId and model with it.')
+    const levels = reasoningEffortsOf(target.provider, target.model)
+    if (levels.length === 0) throw new Error(`${target.model} takes no reasoning effort: leave effort out, or pass null.`)
+    if (!levels.includes(effort)) throw new Error(`${target.model} does not take effort "${effort}". It takes: ${levels.join(', ')}.`)
+}
+
+// The effort written on a coworker. A new model named without an effort keeps the one it had, brought
+// down to the deepest level the new model takes: left out, the engine would reset it to the default.
+export function readEffort(args: Record<string, unknown>, pin: ModelPin | undefined, target: EffortTarget, current: ReasoningEffort | null): ReasoningEffort | null | undefined {
+    const effort = parseEffort(args.effort)
+    if (effort === undefined) return pin?.model ? effortFor(pin.provider, pin.model, current) : undefined
+    if (effort !== null) checkEffort(effort, target)
+    return effort
 }

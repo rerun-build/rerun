@@ -8,6 +8,12 @@ export const REASONING_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max', 'ultr
 export const reasoningEffortSchema = z.enum(REASONING_EFFORTS)
 export type ReasoningEffort = z.infer<typeof reasoningEffortSchema>
 
+// A level read back from a file anyone may have edited: anything else is no level at all.
+export function asReasoningEffort(value: unknown): ReasoningEffort | null {
+    const parsed = reasoningEffortSchema.safeParse(value)
+    return parsed.success ? parsed.data : null
+}
+
 // The message key of each level: the web picker and the app's model sheet name them the same in
 // their own namespaces.
 export const REASONING_EFFORT_KEY = {

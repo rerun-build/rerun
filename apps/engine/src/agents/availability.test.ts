@@ -19,7 +19,8 @@ const { getConnection } = await import('../connections/registry.js')
 const { clearAgentCache } = await import('./registry.js')
 const { clearBoxDefault, readBoxDefault, writeBoxDefault } = await import('../connections/default.js')
 const { forgetCliModels, recordCliModels, recordRefusedModel } = await import('../connections/cli-models.js')
-const { boxDefaultModel, defaultModelOf, isUsable, repairBoxDefault, resolveAutomationModel, resolveConfiguredModel, resolveRunModel } = await import('./availability.js')
+const { automationModel, boxDefaultModel, defaultModelOf, isUsable, repairBoxDefault, resolveAutomationModel, resolveConfiguredModel, resolveRunModel } = await import('./availability.js')
+const { runEffort } = await import('./reasoning.js')
 
 let seq = 0
 
@@ -209,6 +210,25 @@ describe('resolveAutomationModel over a box-default agent', () => {
         const anthropic = await connect('anthropic', { ANTHROPIC_API_KEY: 'k' })
         await writeBoxDefault({ connectionId: anthropic.id, model: 'claude-opus-4-8' })
         expect(await resolveAutomationModel(await boxDefaultAgent(), undefined)).toEqual({ connectionId: anthropic.id, provider: 'anthropic', model: 'claude-opus-4-8' })
+    })
+})
+
+describe('the effort of an automation', () => {
+    it('rides along with the model it runs, and comes down to what that model takes', async () => {
+        const anthropic = await connect('anthropic', { ANTHROPIC_API_KEY: 'k' })
+        const agent = await makeAgent(anthropic.id, 'anthropic', 'claude-opus-4-8')
+        const override = await automationModel(agent, { slug: 'brief', connectionId: anthropic.id, model: 'claude-sonnet-4-6', effort: 'xhigh' }, 'schedule')
+        expect(override).toEqual({ connectionId: anthropic.id, provider: 'anthropic', model: 'claude-sonnet-4-6', effort: 'xhigh' })
+        expect(runEffort(agent, override, 'anthropic', 'claude-sonnet-4-6')).toBe('high')
+    })
+
+    it('leaves the agent its own effort when the automation names none', async () => {
+        const anthropic = await connect('anthropic', { ANTHROPIC_API_KEY: 'k' })
+        const agent = await makeAgent(anthropic.id, 'anthropic', 'claude-opus-4-8')
+        agent.config.effort = 'medium'
+        const override = await automationModel(agent, { slug: 'brief', connectionId: null, model: null, effort: null }, 'schedule')
+        expect(override).not.toHaveProperty('effort')
+        expect(runEffort(agent, override, 'anthropic', 'claude-opus-4-8')).toBe('medium')
     })
 })
 

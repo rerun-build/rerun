@@ -155,6 +155,23 @@ describe('PATCH a schedule', () => {
         expect(await (await send('GET', '/unpin-me')).json()).toMatchObject({ connectionId: null, provider: null, model: null })
     })
 
+    it('sets an effort of its own, keeps it when it is left out, and clears it with null', async () => {
+        await create({ name: 'Think hard', body: 'x', cron: '0 9 * * *', connectionId: 'cnx', provider: 'anthropic', model: 'claude-opus-4-8', effort: 'high' })
+        expect(await patch('think-hard', { body: 'y' })).toMatchObject({ effort: 'high', body: 'y' })
+        expect(await patch('think-hard', { effort: null })).toMatchObject({ effort: null })
+    })
+
+    it('refuses an effort on a script, and a level nobody offers', async () => {
+        expect((await send('POST', '', { name: 'Script effort', body: 'ls', cron: '0 9 * * *', kind: 'script', effort: 'high' })).status).toBe(400)
+        expect((await send('POST', '', { name: 'Odd effort', body: 'x', cron: '0 9 * * *', effort: 'enormous' })).status).toBe(400)
+    })
+
+    it('refuses an effort on a script it already has, and still takes null', async () => {
+        await create({ name: 'Nightly ls', body: 'ls', cron: '0 2 * * *', kind: 'script' })
+        expect((await send('PATCH', '/nightly-ls', { effort: 'high' })).status).toBe(400)
+        expect(await patch('nightly-ls', { effort: null })).toMatchObject({ effort: null })
+    })
+
     it('swaps the cron and the body', async () => {
         await create({ name: 'Retime me', body: 'old', cron: '0 9 * * *' })
         expect(await patch('retime-me', { cron: '30 18 * * 1-5', body: 'new' })).toMatchObject({ cron: '30 18 * * 1-5', body: 'new' })

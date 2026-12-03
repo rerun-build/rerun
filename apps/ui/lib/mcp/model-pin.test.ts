@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { BoxConnection } from '@/lib/engine/types'
 
-import { readModelPin } from './model-pin'
+import { readEffort, readModelPin } from './model-pin'
 
 function connection(id: string, name: string, provider: BoxConnection['provider'], models: string[], connected = true): BoxConnection {
     return { id, name, provider, models, extraModels: [], createdAt: '2026-01-01T00:00:00.000Z', connected, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null }
@@ -65,5 +65,35 @@ describe('readModelPin', () => {
     it('writes a renamed model under the spelling the connection still lists', () => {
         const legacy = connection('rerun', 'Rerun', 'rerun', ['qwen/qwen3.7-max'])
         expect(readModelPin({ connectionId: 'rerun', model: 'rerun-max' }, [legacy])).toMatchObject({ model: 'qwen/qwen3.7-max' })
+    })
+})
+
+describe('readEffort', () => {
+    const OPUS = { connectionId: 'claude-rerun', provider: 'claude' as const, model: 'claude-opus-5-5' }
+
+    it('writes nothing when the call names neither an effort nor a model', () => {
+        expect(readEffort({ soul: 'x' }, undefined, { provider: 'claude', model: 'claude-opus-5-5' }, 'high')).toBeUndefined()
+    })
+
+    it('keeps the saved effort on a new model, brought down to the deepest level it takes', () => {
+        expect(readEffort({ model: 'claude-opus-5-5' }, OPUS, OPUS, 'ultra')).toBe('max')
+        expect(readEffort({ model: 'claude-opus-5-5' }, OPUS, OPUS, 'medium')).toBe('medium')
+        expect(readEffort({ model: 'claude-opus-5-5' }, OPUS, OPUS, null)).toBeNull()
+    })
+
+    it('leaves the effort to the engine when the coworker goes back to the workspace default', () => {
+        expect(readEffort({ model: null }, { connectionId: null, provider: null, model: null }, { provider: null, model: null }, 'high')).toBeUndefined()
+    })
+
+    it('takes a level the model takes, and null for the provider default', () => {
+        expect(readEffort({ effort: 'xhigh' }, OPUS, OPUS, null)).toBe('xhigh')
+        expect(readEffort({ effort: null }, undefined, { provider: null, model: null }, 'high')).toBeNull()
+    })
+
+    it('refuses a level the model does not take, an unknown one, and one with no model', () => {
+        expect(() => readEffort({ effort: 'ultra' }, OPUS, OPUS, null)).toThrow(/does not take effort "ultra"\. It takes: low, medium, high, xhigh, max/)
+        expect(() => readEffort({ effort: 'huge' }, OPUS, OPUS, null)).toThrow(/Unknown effort "huge"/)
+        expect(() => readEffort({ effort: 'high' }, undefined, { provider: 'claude', model: null }, null)).toThrow(/goes with a model of its own/)
+        expect(() => readEffort({ effort: 'low' }, undefined, { provider: 'claude', model: 'claude-haiku-4-5' }, null)).toThrow(/takes no reasoning effort/)
     })
 })

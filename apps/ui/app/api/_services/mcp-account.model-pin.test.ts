@@ -1,14 +1,17 @@
+import type { ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, getAgent, getSchedule, listConnections, patchAgent, setBoxDefault, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxDefault, supportsAutomationEffort, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
+import { listInstalledServices } from './services.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), agentRowIdOfAnyId: async (agentId: string) => agentId }))
 vi.mock('@/lib/engine/client')
 vi.mock('@/lib/triggers/webhook', () => ({ MAX_TRIGGER_BODY_BYTES: 1, triggerWebhookUrl: vi.fn(async () => 'https://hook') }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
@@ -29,8 +32,12 @@ function connection(id: string, name: string, provider: BoxConnection['provider'
 
 const CONNECTIONS = [connection('codex-clem', 'Codex Clem', 'codex', ['gpt-6-sol']), connection('claude-clem', 'Claude Clem', 'claude', ['claude-opus-5-5']), connection('claude-rerun', 'Rerun (person@example.com)', 'claude', ['claude-opus-5-5'])]
 
-function detail(resolvedConnectionId: string, model: string | null): EngineAgentDetail {
-    return { config: { model, provider: 'claude' }, resolvedConnectionId, resolvedProvider: 'claude', resolvedModel: 'claude-opus-5-5' } as EngineAgentDetail
+function detail(resolvedConnectionId: string, model: string | null, effort: ReasoningEffort | null = null): EngineAgentDetail {
+    return { config: { model, provider: 'claude', effort }, resolvedConnectionId, resolvedProvider: 'claude', resolvedModel: 'claude-opus-5-5' } as EngineAgentDetail
+}
+
+function onCodex(effort: ReasoningEffort | null): EngineAgentDetail {
+    return { config: { model: 'gpt-6-sol', provider: 'codex', effort }, resolvedConnectionId: 'codex-clem', resolvedProvider: 'codex', resolvedModel: 'gpt-6-sol' } as EngineAgentDetail
 }
 
 describe('dispatchAccountTool, what a coworker runs on', () => {
@@ -39,6 +46,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-agent' })
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
         vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: { connectionId: 'claude-rerun', model: 'claude-opus-5-5' }, backups: { backups: [], rerunCreditLastResort: false } })
+        vi.mocked(getAgent).mockResolvedValue(onCodex(null))
     })
 
     it('lists the connections with the one that holds the default', async () => {
@@ -56,10 +64,59 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         vi.mocked(patchAgent).mockResolvedValue(detail('claude-rerun', 'claude-opus-5-5'))
 
         await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', connectionId: 'claude-rerun', model: 'claude-opus-5-5' })).resolves.toMatchObject({
-            runsOn: { connectionId: 'claude-rerun', connectionName: 'Rerun (person@example.com)', provider: 'claude', model: 'claude-opus-5-5', followsWorkspaceDefault: false },
+            runsOn: { connectionId: 'claude-rerun', connectionName: 'Rerun (person@example.com)', provider: 'claude', model: 'claude-opus-5-5', effort: null, followsWorkspaceDefault: false },
         })
 
-        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { connectionId: 'claude-rerun', provider: 'claude', model: 'claude-opus-5-5' })
+        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { connectionId: 'claude-rerun', provider: 'claude', model: 'claude-opus-5-5', effort: null })
+    })
+
+    it('keeps the saved effort across a change of model, brought down to what the new model takes', async () => {
+        vi.mocked(getAgent).mockResolvedValue(onCodex('ultra'))
+        vi.mocked(patchAgent).mockResolvedValue(detail('claude-rerun', 'claude-opus-5-5', 'max'))
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', connectionId: 'claude-rerun', model: 'claude-opus-5-5' })).resolves.toMatchObject({ runsOn: { model: 'claude-opus-5-5', effort: 'max' } })
+
+        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { connectionId: 'claude-rerun', provider: 'claude', model: 'claude-opus-5-5', effort: 'max' })
+    })
+
+    it('sets the model and its effort in one call', async () => {
+        vi.mocked(patchAgent).mockResolvedValue(detail('claude-rerun', 'claude-opus-5-5', 'medium'))
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', connectionId: 'claude-rerun', model: 'claude-opus-5-5', effort: 'medium' })).resolves.toMatchObject({ runsOn: { effort: 'medium' } })
+
+        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { connectionId: 'claude-rerun', provider: 'claude', model: 'claude-opus-5-5', effort: 'medium' })
+    })
+
+    it('changes the effort alone of a coworker pinned to a model, and reports it', async () => {
+        vi.mocked(getAgent).mockResolvedValue(detail('claude-rerun', 'claude-opus-5-5', 'low'))
+        vi.mocked(patchAgent).mockResolvedValue(detail('claude-rerun', 'claude-opus-5-5', 'high'))
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', effort: 'high' })).resolves.toMatchObject({ runsOn: { connectionName: 'Rerun (person@example.com)', effort: 'high' } })
+
+        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { effort: 'high' })
+    })
+
+    it('refuses an effort the model does not take, and writes nothing', async () => {
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', name: 'Renamed', connectionId: 'claude-rerun', model: 'claude-opus-5-5', effort: 'ultra' })).rejects.toThrow(/does not take effort "ultra".*low, medium, high, xhigh, max/)
+
+        expect(patchAgent).not.toHaveBeenCalled()
+    })
+
+    it('refuses an effort on a coworker that follows the workspace default', async () => {
+        vi.mocked(getAgent).mockResolvedValue(detail('claude-rerun', null))
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', effort: 'high' })).rejects.toThrow(/goes with a model of its own/)
+
+        expect(patchAgent).not.toHaveBeenCalled()
+    })
+
+    it('reports the provider default for a coworker whose saved effort belongs to another model', async () => {
+        const pinned = detail('claude-rerun', 'claude-opus-5-5', 'high')
+        vi.mocked(getAgent).mockResolvedValue({ ...pinned, config: { ...pinned.config, setup: { required: null, completedAt: null, sessionId: null }, mcpServers: [] }, resolvedModel: 'claude-sonnet-5-5', soul: '', install: '' } as EngineAgentDetail)
+        for (const list of [listSkills, listSchedules, listTriggers]) vi.mocked(list).mockResolvedValue([] as never)
+        vi.mocked(listInstalledServices).mockResolvedValue({ services: [] } as never)
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'get_agent', { agentId: 'agent-own' })).resolves.toMatchObject({ runsOn: { model: 'claude-sonnet-5-5', effort: null } })
     })
 
     it('writes nothing when the provider alone could mean two accounts', async () => {
@@ -116,6 +173,60 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         expect(updateSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', 'daily', expect.objectContaining({ connectionId: null, provider: null, model: null }))
     })
 
+    it('gives a scheduled task its model and its effort in one call', async () => {
+        vi.mocked(supportsAutomationEffort).mockResolvedValue(true)
+
+        await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', name: 'Daily', body: 'Go', cron: '0 9 * * *', connectionId: 'claude-rerun', model: 'claude-opus-5-5', effort: 'high' })
+
+        expect(createSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', expect.objectContaining({ model: 'claude-opus-5-5', effort: 'high' }))
+    })
+
+    it('checks the effort of a scheduled task that follows its coworker against the coworker\'s model', async () => {
+        vi.mocked(supportsAutomationEffort).mockResolvedValue(true)
+        vi.mocked(getSchedule).mockResolvedValue({ slug: 'daily', provider: null, model: null } as never)
+
+        await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', effort: 'ultra' })
+        expect(updateSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', 'daily', expect.objectContaining({ effort: 'ultra' }))
+
+        vi.mocked(getAgent).mockResolvedValue(detail('claude-rerun', null))
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', effort: 'ultra' })).rejects.toThrow(/claude-opus-5-5 does not take effort "ultra"/)
+    })
+
+    it('refuses an effort on a scheduled script, and writes nothing', async () => {
+        vi.mocked(supportsAutomationEffort).mockResolvedValue(true)
+        vi.mocked(getSchedule).mockResolvedValueOnce({ slug: 'nightly', kind: 'script', provider: null, model: null } as never)
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'nightly', effort: 'high' })).rejects.toThrow(/nightly is a script, which runs no model/)
+
+        expect(updateSchedule).not.toHaveBeenCalled()
+    })
+
+    it('leaves the effort of a scheduled task alone when the call names none', async () => {
+        await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', connectionId: 'codex-clem', model: 'gpt-6-sol' })
+
+        expect(updateSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', 'daily', expect.not.objectContaining({ effort: expect.anything() }))
+        expect(supportsAutomationEffort).not.toHaveBeenCalled()
+    })
+
+    it('refuses an effort on an engine that would drop it, and writes nothing', async () => {
+        vi.mocked(supportsAutomationEffort).mockResolvedValue(false)
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_trigger', { agentId: 'agent-own', slug: 'hook', effort: 'medium' })).rejects.toThrow(/too old to keep an effort/)
+
+        expect(updateTrigger).not.toHaveBeenCalled()
+    })
+
+    it('gives a trigger an effort the model it pins takes', async () => {
+        vi.mocked(supportsAutomationEffort).mockResolvedValue(true)
+        vi.mocked(updateTrigger).mockResolvedValue({ slug: 'hook', token: 't', effort: 'max' } as never)
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_trigger', { agentId: 'agent-own', slug: 'hook', connectionId: 'claude-rerun', model: 'claude-opus-5-5', effort: 'ultra' })).rejects.toThrow(/does not take effort "ultra"/)
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_trigger', { agentId: 'agent-own', slug: 'hook', connectionId: 'claude-rerun', model: 'claude-opus-5-5', effort: 'max' })).resolves.toMatchObject({ effort: 'max' })
+
+        expect(updateTrigger).toHaveBeenCalledTimes(1)
+        expect(updateTrigger).toHaveBeenCalledWith(CONN, 'engine-agent', 'hook', expect.objectContaining({ model: 'claude-opus-5-5', effort: 'max' }))
+    })
+
     it('gives a trigger a model of its own', async () => {
         vi.mocked(updateTrigger).mockResolvedValue({ slug: 'hook', token: 't' } as never)
 
@@ -154,6 +265,7 @@ describe('dispatchAccountTool, a scheduled script', () => {
 
     it('refuses a model, a limit it does not offer, an instruction turned into a script and an engine too old', async () => {
         await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'X', body: 'x', cron: '0 2 * * *', model: 'claude-opus-5-5', script: {} })).rejects.toThrow(/A script runs no model/)
+        await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'X', body: 'x', cron: '0 2 * * *', effort: 'high', script: {} })).rejects.toThrow(/leave model, connectionId and effort out/)
         await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', name: 'X', body: 'x', cron: '0 2 * * *', script: { timeoutMinutes: 7 } })).rejects.toThrow(/timeoutMinutes must be one of 1, 5, 15, 60/)
         vi.mocked(getSchedule).mockResolvedValue({ kind: 'instruction', script: null } as never)
         await expect(dispatchAccountTool(actor, 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', script: {} })).rejects.toThrow(/daily is an instruction/)

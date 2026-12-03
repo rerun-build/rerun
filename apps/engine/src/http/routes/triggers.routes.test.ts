@@ -85,6 +85,18 @@ describe('trigger routes', () => {
         expect(await res.json()).toMatchObject({ name: 'Merge Hook', description: 'second', enabled: false, body: 'Original.', methods: ['POST', 'PUT'], token: created.token, connectionId: 'cnx', provider: 'anthropic', model: 'claude-sonnet-4-6' })
     })
 
+    it('keeps the effort of a trigger written again under its name without one', async () => {
+        await create({ name: 'Rewrite Hook', body: 'x', effort: 'medium' })
+        const res = await send('POST', '', { name: 'Rewrite Hook', body: 'y' })
+        expect(await res.json()).toMatchObject({ effort: 'medium', body: 'y' })
+    })
+
+    it('keeps the effort a patch leaves out, and clears it with null', async () => {
+        await create({ name: 'Effort Hook', body: 'x', effort: 'medium' })
+        expect(await (await send('PATCH', '/effort-hook', { body: 'y' })).json()).toMatchObject({ effort: 'medium', body: 'y' })
+        expect(await (await send('PATCH', '/effort-hook', { effort: null })).json()).toMatchObject({ effort: null })
+    })
+
     it('clears the model pin with null', async () => {
         await create({ name: 'Unpin Hook', body: 'x', connectionId: 'cnx', provider: 'anthropic', model: 'claude-sonnet-4-6' })
         const res = await send('PATCH', '/unpin-hook', { connectionId: null, provider: null, model: null, methods: ['GET'] })

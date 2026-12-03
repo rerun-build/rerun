@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { providerSchema } from './agent.js'
+import { reasoningEffortSchema } from './reasoning-effort.js'
 
 export const triggerMethodSchema = z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'])
 export type TriggerMethod = z.infer<typeof triggerMethodSchema>
@@ -16,6 +17,8 @@ export const triggerSchema = z.object({
     connectionId: z.string().nullable(),
     provider: providerSchema.nullable(),
     model: z.string().nullable(),
+    // As on a routine: null follows the coworker, and an engine older than the field sends none.
+    effort: reasoningEffortSchema.nullable().default(null),
     body: z.string().default(''),
     createdAt: z.string(),
 })
@@ -34,6 +37,8 @@ export const createTriggerSchema = z.object({
     // nothing. A routine that names no model follows its agent instead of freezing a pair.
     provider: providerSchema.nullable().default(null),
     model: z.string().nullable().default(null),
+    // Left out, a trigger written again under its name keeps the effort it had.
+    effort: reasoningEffortSchema.nullable().optional(),
 })
 
 // The slug is derived from the name and the public URL is built from the slug, so renaming
@@ -46,6 +51,7 @@ export const updateTriggerSchema = z.object({
     connectionId: z.string().nullable().optional(),
     provider: providerSchema.nullable().optional(),
     model: z.string().nullable().optional(),
+    effort: reasoningEffortSchema.nullable().optional(),
 })
 
 // What the UI forwards to the engine when the public URL is called. The caller's headers are

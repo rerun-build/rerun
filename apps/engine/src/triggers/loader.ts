@@ -1,7 +1,7 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { providerSchema, triggerMethodSchema, type MessageAuthor, type Provider, type TriggerMethod } from '@rerun/contracts'
+import { asReasoningEffort, providerSchema, triggerMethodSchema, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod } from '@rerun/contracts'
 import { triggerFile, triggersDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { newId, nowIso, slugify } from '../lib/ids.js'
@@ -20,6 +20,8 @@ export type Trigger = {
     connectionId: string | null
     provider: Provider | null
     model: string | null
+    // How long the model thinks on this trigger's runs; null follows the agent.
+    effort: ReasoningEffort | null
     body: string
     createdAt: string
 }
@@ -33,6 +35,7 @@ export type TriggerInput = {
     connectionId?: string | null
     provider?: Provider | null
     model?: string | null
+    effort?: ReasoningEffort | null
 }
 
 const PROVIDERS: Provider[] = providerSchema.options
@@ -80,6 +83,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         connectionId: str(data.connection),
         provider: toProvider(data.provider),
         model: str(data.model),
+        effort: asReasoningEffort(data.effort),
         body: parsed.content.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     }
@@ -97,6 +101,8 @@ function serialize(trigger: Trigger): string {
         connection: trigger.connectionId,
         provider: trigger.provider,
         model: trigger.model,
+        // Written only when set, so every other trigger keeps the file it had.
+        ...(trigger.effort ? { effort: trigger.effort } : {}),
         createdAt: trigger.createdAt,
     })
 }
@@ -167,6 +173,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             connectionId: input.connectionId !== undefined ? input.connectionId : (existing?.connectionId ?? null),
             provider: input.provider !== undefined ? input.provider : (existing?.provider ?? null),
             model: input.model !== undefined ? input.model : (existing?.model ?? null),
+            effort: input.effort !== undefined ? input.effort : (existing?.effort ?? null),
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         }

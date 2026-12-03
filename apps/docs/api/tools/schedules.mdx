@@ -7,7 +7,7 @@ A scheduled task runs a coworker with no user message. Its body is the instructi
 
 ## list_schedules
 
-Lists a coworker scheduled tasks in full: `slug`, `name`, `body`, `cron` or `runAt`, `timezone`, the connection and model of its own when it has one, enabled state and last run.
+Lists a coworker scheduled tasks in full: `slug`, `name`, `body`, `cron` or `runAt`, `timezone`, the connection, model and `effort` of its own when it has them, enabled state and last run.
 
 <ParamField body="agentId" type="string" required />
 
@@ -63,8 +63,12 @@ Creates a scheduled task, or updates it when `slug` is given.
   Run this one on a model of its own. Omit it and it runs whatever its coworker runs. Pass `null` to go back to that.
 </ParamField>
 
+<ParamField body="effort" type="string | null">
+  How long the model thinks on this one's runs: `low`, `medium`, `high`, `xhigh`, `max` or `ultra`, checked against the model it runs (its own, else its coworker's) and refused with the levels that model takes. Left out, it keeps the one it has, a change of model included. `null` takes it off: the runs then think as long as the coworker does on its own model, or at the provider's default on another one. The response carries the `effort` saved.
+</ParamField>
+
 <ParamField body="script" type="object">
-  Run `body` as a shell command, with no model and no credit, for a fixed job that needs no judgement. Never with `model` or `connectionId`. A task stays an instruction or a script: delete and recreate it to change that. On an update, what you leave out stays as it was.
+  Run `body` as a shell command, with no model and no credit, for a fixed job that needs no judgement. Never with `model`, `connectionId` or `effort`. A task stays an instruction or a script: delete and recreate it to change that. On an update, what you leave out stays as it was.
 
   - `runsOn`: the `#handle` of a [linked computer](/computers), or `workspace` for the workspace machine (the default)
   - `folder`: where it starts. On the workspace machine, `shared/` (the default) or `workspace/` and a folder under them. On a linked computer, a folder of that computer, its working folder when left out

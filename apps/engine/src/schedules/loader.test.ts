@@ -50,6 +50,7 @@ describe('reading a schedule file', () => {
             connectionId: null,
             provider: null,
             model: null,
+            effort: null,
             checkIn: false,
             kind: 'instruction',
             script: null,
@@ -135,6 +136,24 @@ describe('writeSchedule', () => {
         const cleared = await writeSchedule(id, { name: 'Daily', body: 'v3', connectionId: null, provider: null, model: null })
         expect(cleared).toMatchObject({ connectionId: null, provider: null, model: null })
         expect(await readSchedule(id, 'daily')).toMatchObject({ connectionId: null, provider: null, model: null })
+    })
+
+    it('keeps an effort of its own across an update that names none, and writes none it was not given', async () => {
+        await writeSchedule(id, { name: 'Brief', body: 'v1', cron: '0 8 * * *' })
+        expect(await readFile(scheduleFile(id, 'brief'), 'utf8')).not.toContain('effort')
+
+        await updateScheduleAt(id, 'brief', { effort: 'high', model: 'claude-opus-5-5', connectionId: 'cnx1' })
+        await updateScheduleAt(id, 'brief', { body: 'v2', model: 'gpt-6-sol', connectionId: 'cnx2' })
+        expect(await readSchedule(id, 'brief')).toMatchObject({ effort: 'high', model: 'gpt-6-sol', body: 'v2' })
+
+        await updateScheduleAt(id, 'brief', { effort: null })
+        expect(await readSchedule(id, 'brief')).toMatchObject({ effort: null })
+        expect(await readFile(scheduleFile(id, 'brief'), 'utf8')).not.toContain('effort')
+    })
+
+    it('reads a level it does not know as none', async () => {
+        await rawSchedule('odd', 'cron: 0 9 * * *\neffort: enormous')
+        expect((await readSchedule(id, 'odd')).effort).toBeNull()
     })
 
     // Looks wrong: cron/runAt coalesce, so a one-off switched to a cron keeps its runAt, which wins in isDue.
@@ -281,7 +300,7 @@ describe('concurrent writes', () => {
 
 describe('a script routine', () => {
     it('keeps its command and settings across a write and a read, and runs no model', async () => {
-        await writeSchedule(id, { name: 'Sync prices', body: 'python3 scripts/sync_prices.py', cron: '0 */6 * * *', kind: 'script', script: { runsOn: null, folder: 'shared/scripts', timeoutSec: 900, notify: 'always' }, provider: 'anthropic', model: 'claude-opus-4-8' })
+        await writeSchedule(id, { name: 'Sync prices', body: 'python3 scripts/sync_prices.py', cron: '0 */6 * * *', kind: 'script', script: { runsOn: null, folder: 'shared/scripts', timeoutSec: 900, notify: 'always' }, provider: 'anthropic', model: 'claude-opus-4-8', effort: 'high' })
         const raw = await readFile(scheduleFile(id, 'sync-prices'), 'utf8')
         expect(raw).toContain('kind: script')
         expect(raw).toContain('timeoutSec: 900')
@@ -292,6 +311,7 @@ describe('a script routine', () => {
             provider: null,
             model: null,
             connectionId: null,
+            effort: null,
         })
     })
 

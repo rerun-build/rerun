@@ -314,8 +314,12 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const readOnly = runsReadOnly(trigger)
     const tried = handover?.tried ?? new Set<string>()
 
+    // An effort picked for the turn (a routine's, a trigger's, a chat pick) follows it to a backup,
+    // where `runEffort` brings it down to what that model takes.
+    const onBackup = (to: RunModel): ModelOverride => ({ ...toOverride(to), effort: override?.effort })
+
     let agent = baseAgent
-    let runOverride = handover ? toOverride(handover.to) : override
+    let runOverride = handover ? onBackup(handover.to) : override
     let { connection, provider, model } = handover?.to ?? baseAgent.resolved
     let providerSwitch: ProviderSwitch | undefined = handover?.change
     const unstoredSwitches = [...(handover?.unstored ?? []), ...(handover ? [handover.change] : [])]
@@ -555,7 +559,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     // once; a turn served again by the subscription it had left says it is back.
     const servedOpening = async (): Promise<RunModel> => {
         const { served, asked, askedOut } = await servedRunModel(baseAgent, override)
-        if (served !== asked) runOverride = toOverride(served)
+        if (served !== asked) runOverride = onBackup(served)
         if (served !== asked || (await hasBackups())) {
             const last = await lastProviderSwitch(baseAgent.id, sessionId).catch(() => null)
             providerSwitch = switchOpeningTurn(asked, served, last, askedOut)

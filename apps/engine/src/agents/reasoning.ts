@@ -42,9 +42,10 @@ export function mergeProviderOptions(base: ProviderOptions | undefined, extra: P
     return merged
 }
 
-// The effort a run asks for. The conversation's pick wins; without one, the agent's own effort goes
-// with the model it was picked for, so a backup, a handover or a routine pinned to another model runs
-// on that model's default. A level the model does not take comes down to the deepest it does.
+// The effort a run asks for. The turn's pick (a conversation's, a routine's) wins, on a backup too;
+// without one, the agent's own effort goes with the model it was picked for, so a backup, a handover
+// or a routine pinned to another model runs on that model's default. A level the model does not take
+// comes down to the deepest it does.
 export function runEffort(agent: Pick<LoadedAgent, 'config'>, override: ModelOverride | undefined, provider: Provider, model: string): ReasoningEffort | null {
     const effort = override?.effort !== undefined ? override.effort : model === agent.config.model ? agent.config.effort : null
     return effortFor(provider, model, effort)

@@ -40,6 +40,18 @@ describe('trigger files', () => {
         expect(read.enabled).toBe(true)
     })
 
+    it('keeps an effort of its own across an update that names none, and writes none it was not given', async () => {
+        await writeTrigger(agentId, { name: 'Stripe refund', body: 'Refund.' })
+        expect(await readFile(triggerFile(agentId, 'stripe-refund'), 'utf8')).not.toContain('effort')
+
+        await writeTrigger(agentId, { name: 'Stripe refund', body: 'Refund.', effort: 'medium' })
+        const kept = await writeTrigger(agentId, { name: 'Stripe refund', body: 'Refund it.' })
+        expect(kept.effort).toBe('medium')
+        expect(await readTrigger(agentId, 'stripe-refund')).toMatchObject({ effort: 'medium', body: 'Refund it.' })
+
+        expect((await writeTrigger(agentId, { name: 'Stripe refund', body: 'Refund it.', effort: null })).effort).toBeNull()
+    })
+
     it('defaults to POST only', async () => {
         const created = await writeTrigger(agentId, { name: 'Default methods', body: 'Run.' })
         expect(created.methods).toEqual(['POST'])

@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, REASONING_EFFORTS } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
 import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
@@ -35,8 +35,8 @@ const SETUP_PROPERTY = {
     required: ['required'],
 } as const
 
-// Which AI connection and model a coworker runs on, the same three fields at creation and on an
-// update. `connectionId` is the one that names a subscription: two Claude accounts are both
+// Which AI connection and model a coworker runs on, and how long that model thinks, the same fields at
+// creation and on an update. `connectionId` is the one that names a subscription: two Claude accounts are both
 // `claude`, and only the id tells them apart.
 const MODEL_PIN_PROPERTIES = {
     connectionId: {
@@ -54,12 +54,21 @@ const MODEL_PIN_PROPERTIES = {
         description:
             'A model the connection serves, as list_ai_connections spells it. Omit it at creation and the coworker runs the workspace default model, following it whenever that default changes. Pass null to go back to that after pinning one: it also drops the pinned connection. On the `rerun` provider: rerun-max. On `opencode` the id carries its catalog: `go/…` is paid by the Go plan, `console/…` by the account credits.',
     },
+    effort: {
+        type: ['string', 'null'],
+        description:
+            `How long the model thinks before it answers: ${REASONING_EFFORTS.join(' | ')}, set with the model it goes with. A coworker that follows the workspace default takes none, so pass \`model\` with it. Each model takes its own slice of these levels; one it does not take is refused with the ones it does. Pass null for the provider's own default. Changing \`model\` without \`effort\` keeps the level already saved, brought down to the deepest the new model takes. The response's \`runsOn.effort\` is the level really saved: report that one.`,
+    },
 } as const
 
 // The same pin on a scheduled task or a trigger, where picking nothing means following the coworker.
 const AUTOMATION_MODEL_PIN_PROPERTIES = {
     connectionId: { type: 'string', description: 'Run this one on a given AI connection, by its id from list_ai_connections, instead of the one its coworker runs on. Goes with `model`.' },
     model: { type: ['string', 'null'], description: 'Run this one on a model of its own. Omit it and it runs whatever its coworker runs, following it when that changes. Pass null to go back to that.' },
+    effort: {
+        type: ['string', 'null'],
+        description: `How long the model thinks on this one's runs: ${REASONING_EFFORTS.join(' | ')}, checked against the model it runs (its own, else its coworker's) and refused with the levels that model takes. Left out, it keeps the one it has, a change of model included; null takes it off, and the runs then think as long as the coworker does on its own model, or the provider's default on another one. The response carries the \`effort\` saved: report that one.`,
+    },
 } as const
 
 const { type: scriptType, properties: scriptProperties, additionalProperties: scriptAdditional } = z.toJSONSchema(agentScriptInputSchema, { io: 'input' })
@@ -69,7 +78,7 @@ const SCRIPT_PROPERTY = {
     properties: scriptProperties,
     additionalProperties: scriptAdditional,
     description:
-        'Run `body` as a shell command, as it is, with no model and no credit: for a fixed command that needs no judgement (a Python script, a backup, a sync). Never with `model` or `connectionId`. Each run keeps its exit code and its output, and the team hears of a failure. On the workspace machine it runs with the coworker\'s rights; on a linked computer, only what its owner lets through without anyone in a chat. On an update, it changes where and how a script runs: a task stays an instruction or a script, delete and recreate to change that.',
+        'Run `body` as a shell command, as it is, with no model and no credit: for a fixed command that needs no judgement (a Python script, a backup, a sync). Never with `model`, `connectionId` or `effort`. Each run keeps its exit code and its output, and the team hears of a failure. On the workspace machine it runs with the coworker\'s rights; on a linked computer, only what its owner lets through without anyone in a chat. On an update, it changes where and how a script runs: a task stays an instruction or a script, delete and recreate to change that.',
 }
 
 // The Chief of Staff holds apps too, under its fixed id.
@@ -135,7 +144,7 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'get_agent',
         description:
-            'Full picture of one coworker in a single call: its SOUL (the system prompt that defines who it is), what it runs on (`runsOn`: the AI connection, provider and model it resolves to, and whether it follows the workspace default), enabled tool families, custom MCP servers, its guided-setup answer with the install instructions behind it, plus the list of its skills, scheduled tasks and apps. Skills and scheduled tasks are summarised here — use get_skill and list_schedules for their full text. A part the Box could not read comes back empty (`runsOn` keeps its provider and model but loses `connectionName`) and is named in `unavailable` (e.g. ["schedules"]): only a list absent from it is really empty. Read this before changing anything.',
+            'Full picture of one coworker in a single call: its SOUL (the system prompt that defines who it is), what it runs on (`runsOn`: the AI connection, provider and model it resolves to, the reasoning effort its conversations run at when they pick none, null for the default of the provider, and whether it follows the workspace default), enabled tool families, custom MCP servers, its guided-setup answer with the install instructions behind it, plus the list of its skills, scheduled tasks and apps. Skills and scheduled tasks are summarised here — use get_skill and list_schedules for their full text. A part the Box could not read comes back empty (`runsOn` keeps its provider and model but loses `connectionName`) and is named in `unavailable` (e.g. ["schedules"]): only a list absent from it is really empty. Read this before changing anything.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' } },
@@ -145,7 +154,7 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'create_agent',
         description:
-            'Create a coworker. `soul` is its system prompt in markdown — who it is, what it owns, how it works — and it is the single most important field, so write it properly rather than leaving it empty. Its model can be set here, in the same call. Leave `tools` and `selfImprovement` out: a new coworker gets every capability, including improving its own prompt and installing its own tools, and that is what the user expects. Pass them only to switch off what the user explicitly asked to switch off, and then switch it off there rather than forbidding it in the soul. The coworker is placed on the account board and is immediately visible in the app.',
+            'Create a coworker. `soul` is its system prompt in markdown — who it is, what it owns, how it works — and it is the single most important field, so write it properly rather than leaving it empty. Its model and its reasoning effort can be set here, in the same call. Leave `tools` and `selfImprovement` out: a new coworker gets every capability, including improving its own prompt and installing its own tools, and that is what the user expects. Pass them only to switch off what the user explicitly asked to switch off, and then switch it off there rather than forbidding it in the soul. The coworker is placed on the account board and is immediately visible in the app.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -174,7 +183,7 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'update_agent',
         description:
-            'Update a coworker. Every field is optional and only what you pass is changed. Use `soul` to rewrite its prompt. Never change `tools` or `selfImprovement` unless the user explicitly asked for that change. To change what it runs on, read list_ai_connections first and pass `connectionId` with `model`; the response then carries `runsOn`, the connection and model it really resolves to, which is what to report. Renaming moves the handle too: it is re-derived from the new `name`, and every @oldhandle written into the other coworkers (souls, skills, scheduled tasks, memories) is rewritten to the new one. Pass `handle` only to set a call key that differs from the name. Pass `spaceId` to move the coworker to another Box.',
+            'Update a coworker. Every field is optional and only what you pass is changed. Use `soul` to rewrite its prompt. Never change `tools` or `selfImprovement` unless the user explicitly asked for that change. To change what it runs on, read list_ai_connections first and pass `connectionId` with `model`, and `effort` for how long it thinks; the response then carries `runsOn`, the connection, model and effort it really resolves to, which is what to report. Renaming moves the handle too: it is re-derived from the new `name`, and every @oldhandle written into the other coworkers (souls, skills, scheduled tasks, memories) is rewritten to the new one. Pass `handle` only to set a call key that differs from the name. Pass `spaceId` to move the coworker to another Box.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -362,7 +371,7 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'list_schedules',
         description:
-            'List a coworker scheduled tasks in full: slug, name, `body` (the instruction the coworker receives when it fires), cron or one-off date, timezone, the connection and model of its own when it has one (null means it follows its coworker), enabled state and last run. This is the way to audit what an existing scheduled task actually does.',
+            'List a coworker scheduled tasks in full: slug, name, `body` (the instruction the coworker receives when it fires), cron or one-off date, timezone, the connection, model and reasoning effort of its own when it has them (null means it follows its coworker), enabled state and last run. This is the way to audit what an existing scheduled task actually does.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' } },
@@ -416,7 +425,7 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'list_triggers',
         description:
-            'List a coworker webhook triggers in full: slug, name, `body` (the instruction the coworker receives when the URL is called), accepted HTTP methods, enabled state, the connection and model of its own when it has one (null means it follows its coworker), how many times it fired, and `url`, the public webhook address to paste into the other service. That URL carries the secret, so treat every one of them as a credential.',
+            'List a coworker webhook triggers in full: slug, name, `body` (the instruction the coworker receives when the URL is called), accepted HTTP methods, enabled state, the connection, model and reasoning effort of its own when it has them (null means it follows its coworker), how many times it fired, and `url`, the public webhook address to paste into the other service. That URL carries the secret, so treat every one of them as a credential.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' } },

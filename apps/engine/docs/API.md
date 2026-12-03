@@ -63,7 +63,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "schedules.weeks", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "schedules.weeks", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "automations.effort", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -115,7 +115,9 @@ version the folder is at against the one this build takes it to.
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
   (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
   and the Chief of Staff's `save_instructions`, see [Member instructions](#member-instructions)),
-  `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`), and `desktop`
+  `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
+  `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
+  [`POST /agents/:id/schedules`](#post-agentsidschedules)), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -1640,7 +1642,7 @@ Scheduled tasks are markdown files (`agents/<id>/schedules/<slug>.md`) scanned f
 ### `GET /agents/:id/schedules`
 
 ```json
-{ "schedules": [ { "slug": "daily-digest", "name": "Daily digest", "description": "...", "enabled": true, "cron": "0 8 * * *", "runAt": null, "timezone": "Europe/Paris", "everyWeeks": null, "weeksFrom": null, "lastRunAt": null, "connectionId": "abc...", "provider": "openrouter", "model": "...", "body": "Summarize yesterday's notes.", "createdAt": "..." } ] }
+{ "schedules": [ { "slug": "daily-digest", "name": "Daily digest", "description": "...", "enabled": true, "cron": "0 8 * * *", "runAt": null, "timezone": "Europe/Paris", "everyWeeks": null, "weeksFrom": null, "lastRunAt": null, "connectionId": "abc...", "provider": "openrouter", "model": "...", "effort": null, "body": "Summarize yesterday's notes.", "createdAt": "..." } ] }
 ```
 
 ### `POST /agents/:id/schedules`
@@ -1656,6 +1658,8 @@ One-shot:
 ```json
 { "name": "Reminder", "body": "Ping me about the meeting.", "runAt": "2026-06-03T15:00:00Z" }
 ```
+
+`effort` (`low` … `ultra`, or `null`) is how long the model thinks on this schedule's runs. A run brings it down to the deepest level the model it lands on takes, after a fallback or on a backup too. Without one (`null`, the default) the run takes the agent's own `effort` when it runs the agent's model, and the provider's default otherwise. A `PATCH` that leaves it out keeps it, a model change included; it is written in the file only when set. A script takes none (`400`).
 
 Without `timezone`, a new schedule takes the agent's `config.timezone` (the workspace's time zone), or none (UTC) when it has none; a schedule written again under the same name keeps its own. Returns the created schedule `201`. `400` for an invalid cron, `runAt`, time zone, `everyWeeks` or `weeksFrom`.
 
@@ -1698,7 +1702,7 @@ Return one schedule. `404` if unknown.
 
 ### `PATCH /agents/:id/schedules/:slug`
 
-Update a schedule. Body: any subset of `{ "name"?, "description"?, "body"?, "cron"?, "runAt"?, "timezone"?, "everyWeeks"?, "weeksFrom"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "kind"?, "script"? }`. Set `"enabled": false` to pause it without deleting. A new `name` (max 120 characters) is written into the file; the slug does not change.
+Update a schedule. Body: any subset of `{ "name"?, "description"?, "body"?, "cron"?, "runAt"?, "timezone"?, "everyWeeks"?, "weeksFrom"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "kind"?, "script"? }`. Set `"enabled": false` to pause it without deleting. A new `name` (max 120 characters) is written into the file; the slug does not change.
 
 `model: null` means "whatever the agent runs", which is itself the engine default when the agent picked nothing: the routine follows instead of freezing today's pair. It is what a schedule created without a model gets.
 
@@ -1738,7 +1742,7 @@ An agent archive carries its triggers with an empty token, and the engine that i
 ### `GET /agents/:id/triggers`
 
 ```json
-{ "triggers": [ { "slug": "github-push", "name": "GitHub push", "description": "...", "enabled": true, "token": "...", "methods": ["POST"], "lastFiredAt": null, "fireCount": 0, "connectionId": "abc...", "provider": "openrouter", "model": "...", "body": "Review the incoming commit.", "createdAt": "..." } ] }
+{ "triggers": [ { "slug": "github-push", "name": "GitHub push", "description": "...", "enabled": true, "token": "...", "methods": ["POST"], "lastFiredAt": null, "fireCount": 0, "connectionId": "abc...", "provider": "openrouter", "model": "...", "effort": null, "body": "Review the incoming commit.", "createdAt": "..." } ] }
 ```
 
 ### `POST /agents/:id/triggers`
@@ -1753,7 +1757,7 @@ Returns the created trigger `201`, token included.
 
 ### `GET /agents/:id/triggers/:slug` · `PATCH` · `DELETE`
 
-Same shape as schedules, including the connection fallback. `PATCH` takes any subset of `{ "description"?, "body"?, "methods"?, "enabled"?, "connectionId"?, "provider"?, "model"? }`, never the name.
+Same shape as schedules, including the connection fallback. `PATCH` takes any subset of `{ "description"?, "body"?, "methods"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"? }`, never the name. `effort` works as on a schedule.
 
 ### `POST /agents/:id/triggers/:slug/rotate`
 

@@ -48,6 +48,8 @@ Click **New** on the **Scheduled** tab, or just ask the coworker to set it up.
 
 <ParamField path="Model" type="string">
   **Coworker default**, or a model of its own. Useful when a nightly job should run on something cheaper than your daily driver.
+
+  A routine runs at the coworker's [reasoning effort](/agents/configure#reasoning-effort) while it runs the coworker's model. A routine or a webhook trigger can also keep a level of its own, set through the [API and the MCP tools](/api/tools/schedules#upsert_schedule) (`effort`); this form does not show it yet.
 </ParamField>
 
 <ParamField path="Task prompt" type="string">

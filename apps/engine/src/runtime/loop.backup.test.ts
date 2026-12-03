@@ -6,8 +6,9 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-backup-'))
 
 // Each connection answers its own way: the test says which one is out of its subscription.
-const { sent, answers, prompts, signals } = vi.hoisted(() => ({
+const { sent, answers, prompts, signals, efforts } = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
+    efforts: [] as Array<{ connectionId: string; effort: unknown }>,
     answers: new Map<string, 'limit' | 'limit-after-text' | 'limit-after-tools' | 'workspace-credits' | 'not-in-plan' | 'ok'>(),
     prompts: [] as Array<{ connectionId: string; prompt: string }>,
     signals: [] as AbortSignal[],
@@ -38,8 +39,9 @@ vi.mock('../agents/providers.js', async importOriginal => {
     const { MockLanguageModelV3 } = await import('ai/test')
     return {
         ...actual,
-        resolveModel: (agent: { resolved: { connection: { id: string } | null; model: string } }) => {
+        resolveModel: (agent: { resolved: { connection: { id: string } | null; model: string } }, _override: unknown, _tools: unknown, _mcp: unknown, options: { effort?: unknown } = {}) => {
             const connectionId = agent.resolved.connection?.id ?? ''
+            efforts.push({ connectionId, effort: options.effort })
             const answer = answers.get(connectionId) ?? 'ok'
             const parts: unknown[] = [{ type: 'stream-start', warnings: [] }]
             if (answer === 'limit-after-text') parts.push({ type: 'text-start', id: '0' }, { type: 'text-delta', id: '0', delta: 'Pulling the deals.' }, { type: 'text-end', id: '0' })
@@ -106,9 +108,9 @@ async function connect(name: string): Promise<string> {
     return connection.id
 }
 
-async function send(message: string, sessionId?: string) {
+async function send(message: string, sessionId?: string, override?: Parameters<typeof runAgent>[3]) {
     const session = sessionId ?? (await createSession(id, message)).id
-    const run = await runAgent(await getAgent(id), session, message, undefined, undefined, undefined, { source: 'chat' })
+    const run = await runAgent(await getAgent(id), session, message, override, undefined, undefined, { source: 'chat' })
     return { run, sessionId: session, outcome: await run.settled }
 }
 
@@ -149,6 +151,7 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         sent.length = 0
         prompts.length = 0
         signals.length = 0
+        efforts.length = 0
         answers.clear()
         for (const connection of [primary, backup, second]) {
             clearPlanLimitLatch(connection)
@@ -315,6 +318,21 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         const { outcome } = await send('draft the report')
 
         expect(outcome.kind).toBe('error')
+    })
+
+    it('keeps the effort the turn picked on the backup, whether the limit hits mid-turn or before it', async () => {
+        answers.set(primary, 'limit')
+        await chain((await send('draft the report', undefined, { effort: 'high' })).run)
+        expect(efforts).toEqual([
+            { connectionId: primary, effort: 'high' },
+            { connectionId: backup, effort: 'high' },
+        ])
+
+        efforts.length = 0
+        answers.clear()
+        armPlanLimitLatch(primary)
+        await send('and the forecast', undefined, { effort: 'high' })
+        expect(efforts).toEqual([{ connectionId: backup, effort: 'high' }])
     })
 
     it('goes straight to the backup while the subscription is out, says it once, then says it is back', async () => {
