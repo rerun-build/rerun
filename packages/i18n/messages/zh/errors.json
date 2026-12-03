@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "这是您唯一的工作区。请改为删除您的账号。",
     "workspaceDeletionRenews": "它的订阅仍会续订。请先取消。",
     "workspaceDeletionBusy": "仍有同事在运行。请在其停止后重试。",
-    "featureUnavailable": "此工作区不提供该功能。"
+    "featureUnavailable": "此工作区不提供该功能。",
+    "organizationModelKeyRefused": "OpenRouter 未接受此密钥。请检查后重试。",
+    "organizationModelKeyMissing": "请先添加 OpenRouter 密钥再使用。"
 }

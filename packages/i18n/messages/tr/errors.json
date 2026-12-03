@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "Bu, tek çalışma alanınız. Bunun yerine hesabınızı silin.",
     "workspaceDeletionRenews": "Aboneliği hâlâ yenileniyor. Önce iptal edin.",
     "workspaceDeletionBusy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin.",
-    "featureUnavailable": "Bu özellik bu çalışma alanında kullanılamıyor."
+    "featureUnavailable": "Bu özellik bu çalışma alanında kullanılamıyor.",
+    "organizationModelKeyRefused": "OpenRouter bu anahtarı kabul etmedi. Kontrol edip tekrar deneyin.",
+    "organizationModelKeyMissing": "Kullanmadan önce bir OpenRouter anahtarı ekleyin."
 }

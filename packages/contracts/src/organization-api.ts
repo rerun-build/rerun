@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { HubMethod } from './hub-endpoint.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
+import { organizationModelsSchema, updateOrganizationModelsSchema } from './organization-models.js'
 import { workspaceSettingsSchema } from './workspace-features.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
@@ -634,6 +635,23 @@ export const organizationApi = {
         params: workspacePath,
         body: z.object({ settings: workspaceSettingsSchema.nullable() }),
         response: z.object({ followsDefaults: z.boolean(), settings: workspaceSettingsSchema }),
+    }),
+
+    getModels: operation({
+        method: 'GET',
+        path: '/models',
+        access: 'read',
+        description: 'Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, the OpenRouter model behind each tier and the monthly cap of each workspace in dollars.',
+        response: organizationModelsSchema,
+    }),
+    updateModels: operation({
+        method: 'PATCH',
+        path: '/models',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Change where your clients\' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace back on the credit. `tiers` names the OpenRouter model behind `fast`, `balanced` and `smart` (null keeps Rerun\'s). `monthlyCapUsd` stops a workspace for the rest of the calendar month once it spent that much of your key. Owner keys only.',
+        body: updateOrganizationModelsSchema,
+        response: organizationModelsSchema,
     }),
 
     listWebhooks: operation({

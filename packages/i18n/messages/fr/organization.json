@@ -3,6 +3,7 @@
         "label": "Organisation",
         "workspaces": "Workspaces",
         "access": "Accès",
+        "models": "Modèles",
         "credit": "Crédit",
         "team": "Équipe",
         "brand": "Marque",
@@ -799,6 +800,48 @@
             "description": "Vos modifications des accès seront perdues.",
             "confirm": "Quitter",
             "stay": "Rester"
+        }
+    },
+    "models": {
+        "title": "Modèles",
+        "hint": "D’où les coworkers de vos workspaces tirent leurs modèles.",
+        "source": {
+            "title": "Payé par",
+            "rerunCredit": {
+                "label": "Votre crédit",
+                "summary": "Le crédit que vous distribuez paie tous les modèles"
+            },
+            "ownKey": {
+                "label": "Votre clé OpenRouter",
+                "summary": "Votre clé paie les modèles, votre crédit seulement les données payantes"
+            }
+        },
+        "key": {
+            "title": "Clé OpenRouter",
+            "label": "Clé",
+            "replace": "Nouvelle clé",
+            "current": "Clé se terminant par {hint}",
+            "helper": "Vérifiée auprès d’OpenRouter, puis conservée chiffrée. Elle n’arrive jamais jusqu’à vos clients.",
+            "save": "Enregistrer la clé",
+            "remove": "Supprimer la clé"
+        },
+        "keyError": {
+            "refused": "OpenRouter a refusé votre clé : les coworkers de vos clients sont à l’arrêt. Collez-en une nouvelle.",
+            "outOfFunds": "Votre clé OpenRouter n’a plus de fonds : les coworkers de vos clients sont à l’arrêt jusqu’à ce que vous en ajoutiez."
+        },
+        "tiers": {
+            "title": "Modèles",
+            "hint": "Le modèle OpenRouter derrière chaque niveau que choisissent vos clients. Laissé vide, le modèle par défaut reste.",
+            "fast": "Rapide",
+            "balanced": "Équilibré",
+            "smart": "Intelligent"
+        },
+        "cap": {
+            "title": "Plafond mensuel",
+            "label": "Par workspace, en dollars",
+            "helper": "Un workspace qui dépense ce montant sur votre clé au cours d’un mois civil s’arrête jusqu’au mois suivant.",
+            "none": "Aucun plafond",
+            "invalid": "Saisissez un montant supérieur à 0"
         }
     }
 }

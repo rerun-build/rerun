@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "זו סביבת העבודה היחידה שלך. במקום זאת יש למחוק את החשבון.",
     "workspaceDeletionRenews": "המינוי שלה עדיין מתחדש. יש לבטל אותו קודם.",
     "workspaceDeletionBusy": "עמית עדיין פועל. אפשר לנסות שוב כשיסיים.",
-    "featureUnavailable": "האפשרות הזו לא זמינה בסביבת העבודה הזו."
+    "featureUnavailable": "האפשרות הזו לא זמינה בסביבת העבודה הזו.",
+    "organizationModelKeyRefused": "OpenRouter לא קיבל את המפתח הזה. כדאי לבדוק אותו ולנסות שוב.",
+    "organizationModelKeyMissing": "יש להוסיף מפתח OpenRouter לפני השימוש בו."
 }

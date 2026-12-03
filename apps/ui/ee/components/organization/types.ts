@@ -3,7 +3,7 @@ import type { OrganizationCoworker } from '@/ee/services/organization-workspaces
 import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services/organization-credit.service'
 import type { Refusal } from '@/hooks/useErrorText'
 
-export type ConsoleSection = 'workspaces' | 'access' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing'
+export type ConsoleSection = 'workspaces' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing'
 
 export type OrganizationRole = 'owner' | 'admin'
 

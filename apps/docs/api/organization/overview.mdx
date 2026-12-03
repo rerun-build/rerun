@@ -140,6 +140,10 @@ The API gives and takes back credit already in your reserve. To buy credit, use 
 
 `GET /access` and `PUT /access` read and replace what the clients of your workspaces may do by default: each feature on or off, and `coworkerConfig` (`edit`, `view` or `hidden`). `GET /workspaces/{workspaceId}/access` and `PUT /workspaces/{workspaceId}/access` do the same for one workspace; `settings: null` puts it back on your defaults. Your API key and your team are never held back. See [Access](/organizations#access) for what each feature covers.
 
+## Models of your clients
+
+`GET /models` reads who pays for your clients' models: `rerun_credit` or `own_key`, with the last 4 characters of your OpenRouter key, the model behind each level and the monthly cap per workspace. `PATCH /models` changes them; an owner key can send a new `key`, which Rerun checks with OpenRouter and never returns. See [Models](/organizations#models).
+
 ## A suspended organization
 
 While your organization is suspended, the API still reads: your workspaces, their usage, your credit. Every change answers `403` with `organization_suspended`, until the organization subscribes again. See [When an organization is suspended](/organizations#when-an-organization-is-suspended).

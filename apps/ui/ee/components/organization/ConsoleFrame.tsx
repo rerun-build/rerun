@@ -16,6 +16,7 @@ import { CreditCheckoutReturn } from './CreditCheckoutReturn'
 import { useConsole } from './ConsoleProvider'
 import { CreditSkeleton } from './CreditView'
 import { DomainsSkeleton } from './DomainsView'
+import { ModelsSkeleton } from './ModelsView'
 import { NewWorkspaceSkeleton } from './NewWorkspaceView'
 import { OrganizationShell } from './OrganizationShell'
 import { TeamSkeleton } from './TeamView'
@@ -23,7 +24,7 @@ import type { ConsoleSection, OrganizationIdentity } from './types'
 import { WorkspaceDetailSkeleton } from './WorkspaceDetailView'
 import { WorkspacesSkeleton } from './WorkspacesView'
 
-const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, access: AccessSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, api: ApiSkeleton, billing: BillingSkeleton }
+const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, access: AccessSkeleton, models: ModelsSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, api: ApiSkeleton, billing: BillingSkeleton }
 
 // `hosted`: organizations have addresses of their own here, so there are domains to manage. Billing is
 // the owners' alone; while the role is read, nobody's.

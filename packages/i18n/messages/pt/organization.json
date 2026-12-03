@@ -3,6 +3,7 @@
         "label": "Organização",
         "workspaces": "Workspaces",
         "access": "Acesso",
+        "models": "Modelos",
         "credit": "Crédito",
         "team": "Equipe",
         "brand": "Marca",
@@ -799,6 +800,48 @@
             "description": "Suas alterações de acesso serão perdidas.",
             "confirm": "Sair",
             "stay": "Ficar"
+        }
+    },
+    "models": {
+        "title": "Modelos",
+        "hint": "De onde os coworkers dos seus workspaces tiram os modelos.",
+        "source": {
+            "title": "Pago com",
+            "rerunCredit": {
+                "label": "Seu crédito",
+                "summary": "O crédito que você distribui paga todos os modelos"
+            },
+            "ownKey": {
+                "label": "Sua chave do OpenRouter",
+                "summary": "Sua chave paga os modelos, seu crédito só os dados pagos"
+            }
+        },
+        "key": {
+            "title": "Chave do OpenRouter",
+            "label": "Chave",
+            "replace": "Nova chave",
+            "current": "Chave terminada em {hint}",
+            "helper": "Verificada com o OpenRouter e guardada criptografada. Nunca chega aos seus clientes.",
+            "save": "Salvar chave",
+            "remove": "Remover chave"
+        },
+        "keyError": {
+            "refused": "O OpenRouter recusou sua chave: os coworkers dos seus clientes estão parados. Cole uma nova.",
+            "outOfFunds": "Sua chave do OpenRouter ficou sem saldo: os coworkers dos seus clientes ficam parados até você adicionar mais."
+        },
+        "tiers": {
+            "title": "Modelos",
+            "hint": "O modelo do OpenRouter por trás de cada nível que seus clientes escolhem. Se ficar vazio, o modelo padrão continua.",
+            "fast": "Rápido",
+            "balanced": "Equilibrado",
+            "smart": "Inteligente"
+        },
+        "cap": {
+            "title": "Limite mensal",
+            "label": "Por workspace, em dólares",
+            "helper": "Um workspace que gastar esse valor da sua chave em um mês do calendário fica parado até o próximo.",
+            "none": "Sem limite",
+            "invalid": "Insira um valor maior que 0"
         }
     }
 }

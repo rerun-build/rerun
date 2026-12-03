@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "Es tu único workspace. Mejor elimina tu cuenta.",
     "workspaceDeletionRenews": "Su suscripción aún se renueva. Cancélala primero.",
     "workspaceDeletionBusy": "Un coworker sigue en ejecución. Vuelve a intentarlo cuando termine.",
-    "featureUnavailable": "Esto no está disponible en este workspace."
+    "featureUnavailable": "Esto no está disponible en este workspace.",
+    "organizationModelKeyRefused": "OpenRouter no aceptó esta clave. Revísala e inténtalo de nuevo.",
+    "organizationModelKeyMissing": "Añade una clave de OpenRouter antes de usarla."
 }

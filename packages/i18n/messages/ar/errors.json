@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "هذه مساحة عملك الوحيدة. احذف حسابك بدلًا من ذلك.",
     "workspaceDeletionRenews": "لا يزال اشتراكها يتجدد. ألغه أولًا.",
     "workspaceDeletionBusy": "لا يزال أحد الزملاء يعمل. حاول مجددًا بعد أن يتوقف.",
-    "featureUnavailable": "هذه الميزة غير متاحة في مساحة العمل هذه."
+    "featureUnavailable": "هذه الميزة غير متاحة في مساحة العمل هذه.",
+    "organizationModelKeyRefused": "لم يقبل OpenRouter هذا المفتاح. تحقق منه وحاول مرة أخرى.",
+    "organizationModelKeyMissing": "أضف مفتاح OpenRouter قبل استخدامه."
 }

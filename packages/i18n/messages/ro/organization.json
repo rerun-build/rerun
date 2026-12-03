@@ -3,6 +3,7 @@
         "label": "Organizație",
         "workspaces": "Spații de lucru",
         "access": "Acces",
+        "models": "Modele",
         "credit": "Credit",
         "team": "Echipă",
         "brand": "Brand",
@@ -799,6 +800,48 @@
             "description": "Modificările aduse accesului se pierd.",
             "confirm": "Ieșiți",
             "stay": "Rămâneți"
+        }
+    },
+    "models": {
+        "title": "Modele",
+        "hint": "De unde își iau modelele coworkerii din spațiile dumneavoastră de lucru.",
+        "source": {
+            "title": "Plătit din",
+            "rerunCredit": {
+                "label": "Creditul dumneavoastră",
+                "summary": "Creditul pe care îl distribuiți plătește toate modelele"
+            },
+            "ownKey": {
+                "label": "Cheia dumneavoastră OpenRouter",
+                "summary": "Cheia plătește modelele, creditul doar datele plătite"
+            }
+        },
+        "key": {
+            "title": "Cheie OpenRouter",
+            "label": "Cheie",
+            "replace": "Cheie nouă",
+            "current": "Cheie care se termină în {hint}",
+            "helper": "Verificată la OpenRouter, apoi păstrată criptat. Nu ajunge niciodată la clienții dumneavoastră.",
+            "save": "Salvați cheia",
+            "remove": "Eliminați cheia"
+        },
+        "keyError": {
+            "refused": "OpenRouter a refuzat cheia dumneavoastră: coworkerii clienților sunt opriți. Lipiți una nouă.",
+            "outOfFunds": "Cheia dumneavoastră OpenRouter nu mai are fonduri: coworkerii clienților sunt opriți până când adăugați fonduri."
+        },
+        "tiers": {
+            "title": "Modele",
+            "hint": "Modelul OpenRouter din spatele fiecărui nivel ales de clienți. Lăsat gol, rămâne modelul implicit.",
+            "fast": "Rapid",
+            "balanced": "Echilibrat",
+            "smart": "Inteligent"
+        },
+        "cap": {
+            "title": "Plafon lunar",
+            "label": "Per spațiu de lucru, în dolari",
+            "helper": "Un spațiu de lucru care cheltuie această sumă din cheia dumneavoastră într-o lună calendaristică se oprește până luna următoare.",
+            "none": "Fără plafon",
+            "invalid": "Introduceți o sumă mai mare de 0"
         }
     }
 }

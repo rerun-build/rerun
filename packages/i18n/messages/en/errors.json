@@ -82,7 +82,8 @@
         "memberInstructionsTooLong": "The person's own instructions to the Chief of Staff (an AI assistant). {max} is a number of characters.",
         "slackTokenNeeded": "The configuration token is the one an admin generates on api.slack.com/apps, under Your App Configuration Tokens.",
         "slackLinkExpired": "Shown when someone opens the Slack allow link after it expired or after the coworker was removed.",
-        "featureUnavailable": "Refusal of a feature the organization (an agency) that runs the workspace has switched off for its client. The client never learns the agency's settings: say it is not available here."
+        "featureUnavailable": "Refusal of a feature the organization (an agency) that runs the workspace has switched off for its client. The client never learns the agency's settings: say it is not available here.",
+        "organizationModelKeyRefused": "An agency pasted an OpenRouter API key that OpenRouter's check refused."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -799,5 +800,7 @@
     "webhookNeedsEvents": "Pick at least one event.",
     "webhookUnknownCoworker": "One of the coworkers is not in this workspace.",
     "tooManyWebhooks": "This workspace already has {max} webhooks. Delete one to create another.",
-    "featureUnavailable": "This isn't available in this workspace."
+    "featureUnavailable": "This isn't available in this workspace.",
+    "organizationModelKeyRefused": "OpenRouter did not accept this key. Check it and try again.",
+    "organizationModelKeyMissing": "Add an OpenRouter key before using it."
 }

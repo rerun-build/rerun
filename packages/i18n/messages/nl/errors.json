@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "Dit is je enige workspace. Verwijder in plaats daarvan je account.",
     "workspaceDeletionRenews": "Het abonnement wordt nog verlengd. Zeg het eerst op.",
     "workspaceDeletionBusy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is.",
-    "featureUnavailable": "Dit is niet beschikbaar in deze workspace."
+    "featureUnavailable": "Dit is niet beschikbaar in deze workspace.",
+    "organizationModelKeyRefused": "OpenRouter heeft deze sleutel niet geaccepteerd. Controleer hem en probeer het opnieuw.",
+    "organizationModelKeyMissing": "Voeg een OpenRouter-sleutel toe voordat je die gebruikt."
 }

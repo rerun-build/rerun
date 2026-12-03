@@ -2451,6 +2451,12 @@ export type Database = {
           icon_url: string | null
           id: string
           max_workspaces: number
+          model_key_error: string | null
+          model_key_hint: string | null
+          model_key_sealed: string | null
+          model_monthly_cap_micros: number | null
+          model_source: string
+          model_tiers: Json | null
           name: string
           privacy_url: string | null
           slug: string
@@ -2479,6 +2485,12 @@ export type Database = {
           icon_url?: string | null
           id?: string
           max_workspaces?: number
+          model_key_error?: string | null
+          model_key_hint?: string | null
+          model_key_sealed?: string | null
+          model_monthly_cap_micros?: number | null
+          model_source?: string
+          model_tiers?: Json | null
           name: string
           privacy_url?: string | null
           slug: string
@@ -2507,6 +2519,12 @@ export type Database = {
           icon_url?: string | null
           id?: string
           max_workspaces?: number
+          model_key_error?: string | null
+          model_key_hint?: string | null
+          model_key_sealed?: string | null
+          model_monthly_cap_micros?: number | null
+          model_source?: string
+          model_tiers?: Json | null
           name?: string
           privacy_url?: string | null
           slug?: string
@@ -2972,6 +2990,7 @@ export type Database = {
           input_tokens: number
           model: string
           output_tokens: number
+          paid_by: string
           space_id: string | null
           tier: string | null
           workspace_id: number
@@ -2985,6 +3004,7 @@ export type Database = {
           input_tokens?: number
           model: string
           output_tokens?: number
+          paid_by?: string
           space_id?: string | null
           tier?: string | null
           workspace_id: number
@@ -2998,6 +3018,7 @@ export type Database = {
           input_tokens?: number
           model?: string
           output_tokens?: number
+          paid_by?: string
           space_id?: string | null
           tier?: string | null
           workspace_id?: number

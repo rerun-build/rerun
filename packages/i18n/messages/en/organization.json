@@ -61,12 +61,15 @@
         "access.coworkerConfig.description": "What makes up an AI coworker: its instructions, skills, memory and tools. Hidden means the client can talk to coworkers but not open them.",
         "access.presets.useOnly": "A preset where the client can only talk to the coworkers, nothing else.",
         "access.groups.coworkers": "Group of settings about building the team of AI coworkers.",
-        "access.features.computer.description": "Each AI coworker has its own computer, whose screen, files and terminal people can open."
+        "access.features.computer.description": "Each AI coworker has its own computer, whose screen, files and terminal people can open.",
+        "models.hint": "Subtitle of the page where an agency (a white-label partner) chooses who pays for the AI models of its clients' workspaces: Rerun credit or its own OpenRouter API key.",
+        "models.tiers.fast": "Name of a speed/quality level of AI model the clients pick from (Fast, Balanced, Smart). Keep it short."
     },
     "nav": {
         "label": "Organization",
         "workspaces": "Workspaces",
         "access": "Access",
+        "models": "Models",
         "credit": "Credit",
         "team": "Team",
         "brand": "Brand",
@@ -863,6 +866,48 @@
             "description": "Your changes to access will be lost.",
             "confirm": "Leave",
             "stay": "Stay"
+        }
+    },
+    "models": {
+        "title": "Models",
+        "hint": "Where the coworkers of your workspaces get their models.",
+        "source": {
+            "title": "Paid by",
+            "rerunCredit": {
+                "label": "Your credit",
+                "summary": "The credit you hand out pays for every model"
+            },
+            "ownKey": {
+                "label": "Your OpenRouter key",
+                "summary": "Your key pays for the models, your credit only for paid data"
+            }
+        },
+        "key": {
+            "title": "OpenRouter key",
+            "label": "Key",
+            "replace": "New key",
+            "current": "Key ending in {hint}",
+            "helper": "Checked with OpenRouter, then kept encrypted. It never reaches your clients.",
+            "save": "Save key",
+            "remove": "Remove key"
+        },
+        "keyError": {
+            "refused": "OpenRouter refused your key: your clients' coworkers are stopped. Paste a new one.",
+            "outOfFunds": "Your OpenRouter key is out of funds: your clients' coworkers are stopped until you add some."
+        },
+        "tiers": {
+            "title": "Models",
+            "hint": "The OpenRouter model behind each level your clients pick. Left empty, the default model stays.",
+            "fast": "Fast",
+            "balanced": "Balanced",
+            "smart": "Smart"
+        },
+        "cap": {
+            "title": "Monthly cap",
+            "label": "Per workspace, in dollars",
+            "helper": "A workspace that spends this much of your key in a calendar month stops until the next one.",
+            "none": "No cap",
+            "invalid": "Enter an amount above 0"
         }
     }
 }

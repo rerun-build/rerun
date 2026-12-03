@@ -3,6 +3,7 @@
         "label": "Organización",
         "workspaces": "Workspaces",
         "access": "Acceso",
+        "models": "Modelos",
         "credit": "Crédito",
         "team": "Equipo",
         "brand": "Marca",
@@ -799,6 +800,48 @@
             "description": "Se perderán tus cambios de acceso.",
             "confirm": "Salir",
             "stay": "Quedarse"
+        }
+    },
+    "models": {
+        "title": "Modelos",
+        "hint": "De dónde sacan sus modelos los coworkers de tus workspaces.",
+        "source": {
+            "title": "Pagado con",
+            "rerunCredit": {
+                "label": "Tu crédito",
+                "summary": "El crédito que repartes paga todos los modelos"
+            },
+            "ownKey": {
+                "label": "Tu clave de OpenRouter",
+                "summary": "Tu clave paga los modelos, tu crédito solo los datos de pago"
+            }
+        },
+        "key": {
+            "title": "Clave de OpenRouter",
+            "label": "Clave",
+            "replace": "Nueva clave",
+            "current": "Clave que termina en {hint}",
+            "helper": "Verificada con OpenRouter y guardada cifrada. Nunca llega a tus clientes.",
+            "save": "Guardar clave",
+            "remove": "Eliminar clave"
+        },
+        "keyError": {
+            "refused": "OpenRouter rechazó tu clave: los coworkers de tus clientes están detenidos. Pega una nueva.",
+            "outOfFunds": "Tu clave de OpenRouter se quedó sin fondos: los coworkers de tus clientes están detenidos hasta que añadas más."
+        },
+        "tiers": {
+            "title": "Modelos",
+            "hint": "El modelo de OpenRouter detrás de cada nivel que eligen tus clientes. Si lo dejas vacío, se mantiene el modelo predeterminado.",
+            "fast": "Rápido",
+            "balanced": "Equilibrado",
+            "smart": "Inteligente"
+        },
+        "cap": {
+            "title": "Límite mensual",
+            "label": "Por workspace, en dólares",
+            "helper": "Un workspace que gasta este importe de tu clave en un mes natural se detiene hasta el siguiente.",
+            "none": "Sin límite",
+            "invalid": "Introduce un importe mayor que 0"
         }
     }
 }

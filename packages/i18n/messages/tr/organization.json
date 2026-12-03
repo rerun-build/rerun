@@ -3,6 +3,7 @@
         "label": "Kuruluş",
         "workspaces": "Çalışma alanları",
         "access": "Erişim",
+        "models": "Modeller",
         "credit": "Kredi",
         "team": "Ekip",
         "brand": "Marka",
@@ -799,6 +800,48 @@
             "description": "Erişimde yaptığınız değişiklikler kaybolur.",
             "confirm": "Çık",
             "stay": "Kal"
+        }
+    },
+    "models": {
+        "title": "Modeller",
+        "hint": "Çalışma alanlarınızdaki coworker'ların modelleri nereden aldığı.",
+        "source": {
+            "title": "Ödeme kaynağı",
+            "rerunCredit": {
+                "label": "Krediniz",
+                "summary": "Dağıttığınız kredi tüm modellerin ücretini öder"
+            },
+            "ownKey": {
+                "label": "OpenRouter anahtarınız",
+                "summary": "Anahtarınız modelleri öder, krediniz yalnızca ücretli verileri"
+            }
+        },
+        "key": {
+            "title": "OpenRouter anahtarı",
+            "label": "Anahtar",
+            "replace": "Yeni anahtar",
+            "current": "Sonu {hint} ile biten anahtar",
+            "helper": "OpenRouter ile doğrulanır, ardından şifreli saklanır. Müşterilerinize asla ulaşmaz.",
+            "save": "Anahtarı kaydet",
+            "remove": "Anahtarı kaldır"
+        },
+        "keyError": {
+            "refused": "OpenRouter anahtarınızı reddetti: müşterilerinizin coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",
+            "outOfFunds": "OpenRouter anahtarınızın bakiyesi bitti: bakiye ekleyene kadar müşterilerinizin coworker'ları durduruldu."
+        },
+        "tiers": {
+            "title": "Modeller",
+            "hint": "Müşterilerinizin seçtiği her seviyenin arkasındaki OpenRouter modeli. Boş bırakılırsa varsayılan model kalır.",
+            "fast": "Hızlı",
+            "balanced": "Dengeli",
+            "smart": "Akıllı"
+        },
+        "cap": {
+            "title": "Aylık limit",
+            "label": "Çalışma alanı başına, dolar cinsinden",
+            "helper": "Bir takvim ayında anahtarınızdan bu kadar harcayan çalışma alanı, sonraki aya kadar durur.",
+            "none": "Limit yok",
+            "invalid": "0'dan büyük bir tutar girin"
         }
     }
 }

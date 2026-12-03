@@ -3,6 +3,7 @@
         "label": "Organisation",
         "workspaces": "Workspaces",
         "access": "Zugriff",
+        "models": "Modelle",
         "credit": "Guthaben",
         "team": "Team",
         "brand": "Marke",
@@ -799,6 +800,48 @@
             "description": "Deine Änderungen am Zugriff gehen verloren.",
             "confirm": "Verlassen",
             "stay": "Bleiben"
+        }
+    },
+    "models": {
+        "title": "Modelle",
+        "hint": "Woher die Coworker deiner Workspaces ihre Modelle beziehen.",
+        "source": {
+            "title": "Bezahlt mit",
+            "rerunCredit": {
+                "label": "Dein Guthaben",
+                "summary": "Das Guthaben, das du verteilst, bezahlt alle Modelle"
+            },
+            "ownKey": {
+                "label": "Dein OpenRouter-Schlüssel",
+                "summary": "Dein Schlüssel bezahlt die Modelle, dein Guthaben nur kostenpflichtige Daten"
+            }
+        },
+        "key": {
+            "title": "OpenRouter-Schlüssel",
+            "label": "Schlüssel",
+            "replace": "Neuer Schlüssel",
+            "current": "Schlüssel endet auf {hint}",
+            "helper": "Bei OpenRouter geprüft, dann verschlüsselt gespeichert. Er erreicht deine Kunden nie.",
+            "save": "Schlüssel speichern",
+            "remove": "Schlüssel entfernen"
+        },
+        "keyError": {
+            "refused": "OpenRouter hat deinen Schlüssel abgelehnt: Die Coworker deiner Kunden sind gestoppt. Füge einen neuen ein.",
+            "outOfFunds": "Dein OpenRouter-Schlüssel hat kein Guthaben mehr: Die Coworker deiner Kunden sind gestoppt, bis du es auflädst."
+        },
+        "tiers": {
+            "title": "Modelle",
+            "hint": "Das OpenRouter-Modell hinter jeder Stufe, die deine Kunden wählen. Bleibt das Feld leer, gilt das Standardmodell.",
+            "fast": "Schnell",
+            "balanced": "Ausgewogen",
+            "smart": "Intelligent"
+        },
+        "cap": {
+            "title": "Monatliches Limit",
+            "label": "Pro Workspace, in Dollar",
+            "helper": "Ein Workspace, der in einem Kalendermonat so viel über deinen Schlüssel ausgibt, stoppt bis zum nächsten.",
+            "none": "Kein Limit",
+            "invalid": "Gib einen Betrag über 0 ein"
         }
     }
 }

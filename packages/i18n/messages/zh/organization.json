@@ -3,6 +3,7 @@
         "label": "组织",
         "workspaces": "工作区",
         "access": "访问权限",
+        "models": "模型",
         "credit": "积分",
         "team": "团队",
         "brand": "品牌",
@@ -799,6 +800,48 @@
             "description": "您对访问权限的更改将丢失。",
             "confirm": "离开",
             "stay": "留下"
+        }
+    },
+    "models": {
+        "title": "模型",
+        "hint": "您各工作区的同事从哪里获取模型。",
+        "source": {
+            "title": "付费方式",
+            "rerunCredit": {
+                "label": "您的积分",
+                "summary": "您分配的积分支付所有模型费用"
+            },
+            "ownKey": {
+                "label": "您的 OpenRouter 密钥",
+                "summary": "您的密钥支付模型费用，积分仅用于付费数据"
+            }
+        },
+        "key": {
+            "title": "OpenRouter 密钥",
+            "label": "密钥",
+            "replace": "新密钥",
+            "current": "密钥尾号 {hint}",
+            "helper": "经 OpenRouter 验证后加密保存，绝不会传给您的客户。",
+            "save": "保存密钥",
+            "remove": "删除密钥"
+        },
+        "keyError": {
+            "refused": "OpenRouter 拒绝了您的密钥：您客户的同事已停止工作。请粘贴新的密钥。",
+            "outOfFunds": "您的 OpenRouter 密钥余额已用完：在您充值之前，您客户的同事将停止工作。"
+        },
+        "tiers": {
+            "title": "模型",
+            "hint": "客户所选各档位背后的 OpenRouter 模型。留空则沿用默认模型。",
+            "fast": "快速",
+            "balanced": "均衡",
+            "smart": "智能"
+        },
+        "cap": {
+            "title": "每月上限",
+            "label": "每个工作区，以美元计",
+            "helper": "工作区在一个自然月内用您的密钥花费达到此金额后，将停止工作至下个月。",
+            "none": "无上限",
+            "invalid": "请输入大于 0 的金额"
         }
     }
 }

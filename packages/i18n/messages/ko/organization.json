@@ -3,6 +3,7 @@
         "label": "조직",
         "workspaces": "워크스페이스",
         "access": "접근 권한",
+        "models": "모델",
         "credit": "크레딧",
         "team": "팀",
         "brand": "브랜드",
@@ -799,6 +800,48 @@
             "description": "접근 권한 변경 사항이 사라져요.",
             "confirm": "나가기",
             "stay": "머무르기"
+        }
+    },
+    "models": {
+        "title": "모델",
+        "hint": "워크스페이스의 동료가 모델을 가져오는 곳이에요.",
+        "source": {
+            "title": "결제 수단",
+            "rerunCredit": {
+                "label": "내 크레딧",
+                "summary": "나눠 준 크레딧으로 모든 모델 비용을 내요"
+            },
+            "ownKey": {
+                "label": "내 OpenRouter 키",
+                "summary": "키로 모델 비용을 내고, 크레딧은 유료 데이터에만 써요"
+            }
+        },
+        "key": {
+            "title": "OpenRouter 키",
+            "label": "키",
+            "replace": "새 키",
+            "current": "키 끝자리: {hint}",
+            "helper": "OpenRouter에서 확인한 뒤 암호화해 보관해요. 고객에게는 절대 전달되지 않아요.",
+            "save": "키 저장",
+            "remove": "키 삭제"
+        },
+        "keyError": {
+            "refused": "OpenRouter가 키를 거부했어요. 고객의 동료가 멈췄어요. 새 키를 붙여 넣으세요.",
+            "outOfFunds": "OpenRouter 키의 잔액이 바닥났어요. 잔액을 충전할 때까지 고객의 동료가 멈춰 있어요."
+        },
+        "tiers": {
+            "title": "모델",
+            "hint": "고객이 고르는 각 단계에 쓰이는 OpenRouter 모델이에요. 비워 두면 기본 모델이 그대로 쓰여요.",
+            "fast": "빠름",
+            "balanced": "균형",
+            "smart": "스마트"
+        },
+        "cap": {
+            "title": "월 한도",
+            "label": "워크스페이스당, 달러 기준",
+            "helper": "한 달(달력 기준) 동안 키로 이 금액을 쓴 워크스페이스는 다음 달까지 멈춰요.",
+            "none": "한도 없음",
+            "invalid": "0보다 큰 금액을 입력하세요"
         }
     }
 }

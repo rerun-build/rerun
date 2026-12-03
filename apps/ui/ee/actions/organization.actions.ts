@@ -1,6 +1,6 @@
 'use server'
 
-import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, workspaceSettingsSchema, type WorkspaceSettings } from '@rerun/contracts'
+import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, updateOrganizationModelsSchema, workspaceSettingsSchema, type OrganizationModels, type UpdateOrganizationModels, type WorkspaceSettings } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -14,6 +14,7 @@ import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains
 import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, readOrganizationWorkspaceInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { loadOrganizationOverview, type OrganizationOverview } from '@/ee/services/organization-overview.service'
+import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess, type WorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 import { brandReachedBy } from '@/ee/services/organization-reach.service'
@@ -466,6 +467,23 @@ export async function saveWorkspaceAccessAction(workspaceId: number, settings: W
     try {
         const ctx = await requireActiveOrganization()
         return { ok: true, access: await saveWorkspaceAccess(ctx, workspaceIdSchema.parse(workspaceId), workspaceSettingsSchema.nullable().parse(settings)) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function loadOrganizationModelsAction(): Promise<Result<{ models: OrganizationModels }>> {
+    try {
+        return { ok: true, models: await loadOrganizationModels(await requireOrganizationContext()) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function saveOrganizationModelsAction(change: UpdateOrganizationModels): Promise<Result<{ models: OrganizationModels }>> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        return { ok: true, models: await saveOrganizationModels(ctx, updateOrganizationModelsSchema.parse(change)) }
     } catch (err) {
         return refused(err)
     }

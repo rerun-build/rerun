@@ -3,6 +3,7 @@
         "label": "Organisatie",
         "workspaces": "Workspaces",
         "access": "Toegang",
+        "models": "Modellen",
         "credit": "Tegoed",
         "team": "Team",
         "brand": "Merk",
@@ -799,6 +800,48 @@
             "description": "Je wijzigingen aan de toegang gaan verloren.",
             "confirm": "Verlaten",
             "stay": "Blijven"
+        }
+    },
+    "models": {
+        "title": "Modellen",
+        "hint": "Waar de coworkers van je workspaces hun modellen vandaan halen.",
+        "source": {
+            "title": "Betaald met",
+            "rerunCredit": {
+                "label": "Je tegoed",
+                "summary": "Het tegoed dat je uitdeelt betaalt elk model"
+            },
+            "ownKey": {
+                "label": "Je OpenRouter-sleutel",
+                "summary": "Je sleutel betaalt de modellen, je tegoed alleen betaalde data"
+            }
+        },
+        "key": {
+            "title": "OpenRouter-sleutel",
+            "label": "Sleutel",
+            "replace": "Nieuwe sleutel",
+            "current": "Sleutel eindigend op {hint}",
+            "helper": "Gecontroleerd bij OpenRouter en daarna versleuteld bewaard. Hij komt nooit bij je klanten.",
+            "save": "Sleutel opslaan",
+            "remove": "Sleutel verwijderen"
+        },
+        "keyError": {
+            "refused": "OpenRouter heeft je sleutel geweigerd: de coworkers van je klanten zijn gestopt. Plak een nieuwe.",
+            "outOfFunds": "Je OpenRouter-sleutel heeft geen tegoed meer: de coworkers van je klanten staan stil tot je het aanvult."
+        },
+        "tiers": {
+            "title": "Modellen",
+            "hint": "Het OpenRouter-model achter elk niveau dat je klanten kiezen. Leeg gelaten blijft het standaardmodel.",
+            "fast": "Snel",
+            "balanced": "Gebalanceerd",
+            "smart": "Slim"
+        },
+        "cap": {
+            "title": "Maandlimiet",
+            "label": "Per workspace, in dollars",
+            "helper": "Een workspace die in een kalendermaand zoveel van je sleutel uitgeeft, stopt tot de volgende.",
+            "none": "Geen limiet",
+            "invalid": "Vul een bedrag boven 0 in"
         }
     }
 }

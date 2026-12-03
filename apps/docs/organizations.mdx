@@ -210,6 +210,19 @@ Three shortcuts at the top fill the switches at once: **Full access**, **Standar
 
 What you set on **Access** is the default of every workspace. To give one workspace settings of its own, open it and turn off **Use your defaults** in its **Access** section; turn it back on to follow your defaults again. Members keep their roles inside what you leave open: a member still needs an admin's rights for what only admins do.
 
+## Models
+
+**Models** sets who pays for the AI models of your clients' coworkers. It is for owners.
+
+- **Your credit**, the default: the models spend the [credit](#credit) you hand out to each workspace.
+- **Your OpenRouter key**: Rerun calls the models with your own [OpenRouter](https://openrouter.ai) key, for every workspace you run. Your credit then only pays for paid data, and a workspace runs even if you never gave it credit.
+
+Paste your key under **OpenRouter key** and click **Save key**: Rerun checks it with OpenRouter, keeps it encrypted, and only ever shows its last 4 characters. It never reaches your clients' machines. **Remove key** puts every workspace back on your credit.
+
+Under **Models**, name the OpenRouter model behind each level your clients pick, **Fast**, **Balanced** and **Smart**, for example `anthropic/claude-sonnet-4.5`. A level left empty keeps Rerun's model. Your clients see the levels, never the key. To keep them on one level only, turn off **Model choice** on [Access](#access).
+
+**Monthly cap**, in dollars, stops a workspace for the rest of the calendar month once it has spent that much of your key; its people read that they are out of credit. If OpenRouter refuses your key (revoked, out of funds), the coworkers stop and **Models** says why until a call goes through again.
+
 ## Billing
 
 **Billing**, for owners, shows what your organization pays and when it renews.

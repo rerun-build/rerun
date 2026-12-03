@@ -563,6 +563,349 @@
                 }
             }
         },
+        "/models": {
+            "get": {
+                "description": "Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, the OpenRouter model behind each tier and the monthly cap of each workspace in dollars.",
+                "operationId": "getModels",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "keyError": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "keyHint": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "monthlyCapUsd": {
+                                            "anyOf": [
+                                                {
+                                                    "exclusiveMinimum": 0,
+                                                    "maximum": 100000,
+                                                    "type": "number"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "source": {
+                                            "enum": [
+                                                "rerun_credit",
+                                                "own_key"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "tiers": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "balanced": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "fast": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "smart": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "source",
+                                        "keyHint",
+                                        "keyError",
+                                        "tiers",
+                                        "monthlyCapUsd"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, the OpenRouter model behind each tier and the monthly cap of each workspace in dollars.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_models`.",
+                    "metadata": {
+                        "sidebarTitle": "Get models",
+                        "title": "Get models"
+                    }
+                }
+            },
+            "patch": {
+                "description": "Change where your clients' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace back on the credit. `tiers` names the OpenRouter model behind `fast`, `balanced` and `smart` (null keeps Rerun's). `monthlyCapUsd` stops a workspace for the rest of the calendar month once it spent that much of your key. Owner keys only.",
+                "operationId": "updateModels",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "key": {
+                                        "anyOf": [
+                                            {
+                                                "maxLength": 300,
+                                                "minLength": 10,
+                                                "type": "string"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "monthlyCapUsd": {
+                                        "anyOf": [
+                                            {
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 100000,
+                                                "type": "number"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "source": {
+                                        "enum": [
+                                            "rerun_credit",
+                                            "own_key"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "tiers": {
+                                        "properties": {
+                                            "balanced": {
+                                                "anyOf": [
+                                                    {
+                                                        "maxLength": 120,
+                                                        "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            },
+                                            "fast": {
+                                                "anyOf": [
+                                                    {
+                                                        "maxLength": 120,
+                                                        "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            },
+                                            "smart": {
+                                                "anyOf": [
+                                                    {
+                                                        "maxLength": 120,
+                                                        "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "keyError": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "keyHint": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "monthlyCapUsd": {
+                                            "anyOf": [
+                                                {
+                                                    "exclusiveMinimum": 0,
+                                                    "maximum": 100000,
+                                                    "type": "number"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "source": {
+                                            "enum": [
+                                                "rerun_credit",
+                                                "own_key"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "tiers": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "balanced": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "fast": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "smart": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "source",
+                                        "keyHint",
+                                        "keyError",
+                                        "tiers",
+                                        "monthlyCapUsd"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Change where your clients' models come from.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `update_models`.",
+                    "metadata": {
+                        "sidebarTitle": "Update models",
+                        "title": "Update models"
+                    }
+                }
+            }
+        },
         "/organization": {
             "get": {
                 "description": "Read the organization: its name, brand and status, how many workspaces it holds against the quantity paid for (`workspaces.used` / `workspaces.max`), and the credit left in its reserve.",
@@ -5709,6 +6052,11 @@
             "name": "access",
             "description": "What the clients of your workspaces may do: the defaults of the organization and the settings of each workspace.",
             "x-group": "Access"
+        },
+        {
+            "name": "models",
+            "description": "Where the coworkers of your workspaces get their models: the Rerun credit or your own OpenRouter key.",
+            "x-group": "Models"
         },
         {
             "name": "members",

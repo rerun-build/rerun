@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RERUN_MODEL, RERUN_MODELS } from '@rerun/contracts'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
-import { getWorkspaceBudgetByEngineKey, recordRerunUsage } from '@/ee/services/rerunBudget.service'
+import { getWorkspaceBudgetByEngineKey, hasRemainingBudget, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
+import { markOrganizationModelKey, organizationKeySpentThisMonth, organizationModelKeyOf } from '@/ee/services/organization-models.service'
 import { POST } from './rerun-chat'
 
 vi.mock('next/server', () => ({ after: (fn: () => void) => fn() }))
@@ -12,7 +13,14 @@ vi.mock('@/ee/services/rerunBudget.service', () => ({
     getWorkspaceBudgetByEngineKey: vi.fn(),
     hasRemainingBudget: vi.fn(() => true),
     recordRerunUsage: vi.fn(),
+    recordOrganizationKeyUsage: vi.fn(async () => {}),
     RERUN_CREDIT_PAUSED_ERROR: 'rerun_credit_paused',
+}))
+vi.mock('@/ee/services/organization-models.service', () => ({
+    organizationModelKeyOf: vi.fn(async () => null),
+    organizationModelOf: (key: { tiers: Record<string, string | null | undefined> }, tier: string, rerunModel: string) => key.tiers[tier] ?? rerunModel,
+    organizationKeySpentThisMonth: vi.fn(async () => 0),
+    markOrganizationModelKey: vi.fn(async () => {}),
 }))
 
 const originalMaxKey = process.env.RERUN_MAX_API_KEY
@@ -193,4 +201,57 @@ describe('POST /api/llm/chat/completions', () => {
         expect(res.status).toBe(503)
         expect(fetchMock).not.toHaveBeenCalled()
     })
+
+    describe('a workspace whose organization pays with its own key', () => {
+        const KEY = { organizationId: 'org', key: 'sk-or-agency', tiers: { smart: 'openai/gpt-agency' }, monthlyCapMicros: 5_000_000 }
+
+        beforeEach(() => {
+            vi.mocked(organizationModelKeyOf).mockResolvedValue(KEY)
+            vi.mocked(organizationKeySpentThisMonth).mockResolvedValue(0)
+        })
+
+        afterEach(() => vi.mocked(organizationModelKeyOf).mockResolvedValue(null))
+
+        it('calls its model with its key, records the call against it and takes no credit', async () => {
+            vi.mocked(hasRemainingBudget).mockReturnValue(false)
+            vi.mocked(recordRerunUsage).mockClear()
+            const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.002, prompt_tokens: 10, completion_tokens: 5 } }))
+
+            const response = await POST(request(RERUN_MODELS.smart))
+            await response.text()
+
+            expect(response.status).toBe(200)
+            const init = fetchMock.mock.calls[0]?.[1] as RequestInit
+            expect((init.headers as Record<string, string>).Authorization).toBe('Bearer sk-or-agency')
+            expect(JSON.parse(init.body as string).model).toBe('openai/gpt-agency')
+            expect(recordOrganizationKeyUsage).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: 1, model: 'openai/gpt-agency', tier: 'smart', costMicros: 2000 }))
+            expect(recordRerunUsage).not.toHaveBeenCalled()
+            vi.mocked(hasRemainingBudget).mockReturnValue(true)
+        })
+
+        it("keeps Rerun's model on a tier it left empty", async () => {
+            expect(await upstreamModelFor(RERUN_MODELS.fast)).toBe(RERUN_UPSTREAM_MODELS.fast)
+        })
+
+        it('stops a workspace that spent its monthly cap, without calling the model', async () => {
+            vi.mocked(organizationKeySpentThisMonth).mockResolvedValue(5_000_000)
+            const fetchMock = vi.spyOn(globalThis, 'fetch')
+
+            const response = await POST(request())
+
+            expect(response.status).toBe(402)
+            expect(await response.json()).toEqual({ error: 'rerun_budget_exhausted' })
+            expect(fetchMock).not.toHaveBeenCalled()
+        })
+
+        it('tells the organization its key was refused', async () => {
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ error: { message: 'Insufficient credits' } }, { status: 402 }))
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+
+            await (await POST(request())).text()
+
+            expect(markOrganizationModelKey).toHaveBeenCalledWith('org', 'out_of_funds')
+        })
+    })
 })
+

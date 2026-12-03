@@ -714,5 +714,7 @@
     "workspaceDeletionOnly": "Este singurul dumneavoastră spațiu de lucru. Ștergeți mai bine contul.",
     "workspaceDeletionRenews": "Abonamentul lui încă se reînnoiește. Anulați-l mai întâi.",
     "workspaceDeletionBusy": "Un coworker încă rulează. Încercați din nou după ce se oprește.",
-    "featureUnavailable": "Această funcție nu este disponibilă în acest spațiu de lucru."
+    "featureUnavailable": "Această funcție nu este disponibilă în acest spațiu de lucru.",
+    "organizationModelKeyRefused": "OpenRouter nu a acceptat această cheie. Verificați-o și încercați din nou.",
+    "organizationModelKeyMissing": "Adăugați o cheie OpenRouter înainte de a o folosi."
 }
