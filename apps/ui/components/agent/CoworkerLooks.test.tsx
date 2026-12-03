@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { IsoAgent } from '@/lib/board/types'
 
 const board = vi.hoisted(() => ({ agents: [] as Partial<IsoAgent>[] }))
-vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: typeof board) => unknown) => select(board) }))
+vi.mock('@/stores/board.store', () => ({ useBoardStore: Object.assign((select: (state: typeof board) => unknown) => select(board), { getState: () => board }) }))
 
 const { AgentBuddy } = await import('@rerun/ui/iso-grid')
 const { CoworkerLooks } = await import('./CoworkerLooks')

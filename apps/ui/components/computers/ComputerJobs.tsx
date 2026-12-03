@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import { computerJobsAction, stopComputerJobAction } from '@/app/api/_actions/remote-computers.actions'
 import { Button } from '@/components/ui/button'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useNow } from '@/hooks/useNow'
 import { SquareIcon, TerminalIcon } from '@/lib/icons'
 
 // The jobs a computer runs or ran for the coworkers, newest first, read from the computer itself.
@@ -34,6 +35,8 @@ export function ComputerJobs({ computerId, online }: { computerId: string; onlin
         return () => clearInterval(timer)
     }, [online, read])
 
+    const now = useNow(jobs.some(job => job.state === 'running') ? 1_000 : 60_000)
+
     if (!online || jobs.length === 0) return null
 
     const stop = async (jobId: string) => {
@@ -49,7 +52,7 @@ export function ComputerJobs({ computerId, online }: { computerId: string; onlin
             <h3 className="text-sm font-medium text-muted-foreground">{t('jobs')}</h3>
             <div className="space-y-1.5">
                 {jobs.slice(0, 10).map(job => {
-                    const elapsed = formatDuration((job.endedAt ? Date.parse(job.endedAt) : Date.now()) - Date.parse(job.startedAt), locale)
+                    const elapsed = formatDuration((job.endedAt ? Date.parse(job.endedAt) : now) - Date.parse(job.startedAt), locale)
                     return (
                         <PanelRow
                             key={job.id}

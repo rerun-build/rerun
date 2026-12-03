@@ -13,6 +13,7 @@ import { ComputerHandle } from '@/components/computers/ComputerBits'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useNow } from '@/hooks/useNow'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { SquareIcon, TerminalIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -70,6 +71,7 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
         return read()
     }, [read, running, every])
     useVisibleInterval(poll, POLL_MS)
+    const now = useNow(running ? 1_000 : 60_000)
 
     const stop = async () => {
         setStopping(true)
@@ -81,7 +83,7 @@ export function ComputerJobCard({ computer, jobId, command, label }: { computer:
 
     const state: CardState = view?.gone ? 'gone' : view?.offline ? 'offline' : (view?.job?.state ?? 'running')
     const job = view?.job
-    const elapsed = job ? formatDuration((job.endedAt ? Date.parse(job.endedAt) : Date.now()) - Date.parse(job.startedAt), locale) : null
+    const elapsed = job ? formatDuration((job.endedAt ? Date.parse(job.endedAt) : now) - Date.parse(job.startedAt), locale) : null
     const lines = (view?.output ?? '').trimEnd().split('\n').slice(-4).join('\n')
 
     return (

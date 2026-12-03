@@ -264,10 +264,10 @@ describe("ModelSelector picks the coworker's model", REIMPORT_TIMEOUT, () => {
         await openPicker()
         await pickModel('Opus 5.5')
         expect(announced()).toBe('Default for Ava')
-        expect(pill().className).toContain('bg-brand/10')
+        expect(pill().className).toContain('badge-beam--brand')
         await act(async () => new Promise(resolve => setTimeout(resolve, 2700)))
         expect(announced()).toBe('')
-        expect(pill().className).not.toContain('bg-brand/10')
+        expect(pill().className).not.toContain('badge-beam--brand')
     })
 
     it('restarts the confirmation on a burst of picks instead of stacking one per pick', async () => {

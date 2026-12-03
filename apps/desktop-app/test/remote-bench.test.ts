@@ -13,10 +13,11 @@ import { ComputerWorker } from '../src/worker/computer-worker'
 // does on /api/remote-computers/connect: it signs a one-minute ticket naming the computer with the box
 // key. What it proves is that both ends speak the same protocol, over a real socket, through a
 // restart of the engine. Needs the engine's dependencies: a checkout that installed only the shell skips it.
+// So does Windows: its tsx is a .cmd shim spawn cannot run, and it has no process group to kill.
 
 const ENGINE = resolve(import.meta.dirname, '../../engine')
 const TSX = resolve(ENGINE, 'node_modules/.bin/tsx')
-const available = existsSync(TSX)
+const available = process.platform !== 'win32' && existsSync(TSX)
 const KEY = randomBytes(24).toString('hex')
 const computer = { id: 'bench-computer', handle: 'bench-pc', name: 'Bench PC' }
 

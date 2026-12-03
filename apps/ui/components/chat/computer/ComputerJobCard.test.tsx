@@ -32,6 +32,7 @@ const failed: JobAnswer = { ok: false, code: 'unknown' } as never
 
 describe('ComputerJobCard', () => {
     let root: Root
+    let container: HTMLDivElement
     let answer: JobAnswer
 
     const reads = () => actions.computerJobAction.mock.calls.length
@@ -43,7 +44,8 @@ describe('ComputerJobCard', () => {
         attention.value = 'focused'
         answer = running
         actions.computerJobAction.mockReset().mockImplementation(async () => answer)
-        root = createRoot(document.createElement('div'))
+        container = document.createElement('div')
+        root = createRoot(container)
         await act(async () => root.render(createElement(ComputerJobCard, { computer: 'studio', jobId: 'job-1', command: 'render.sh' })))
     })
 
@@ -90,6 +92,15 @@ describe('ComputerJobCard', () => {
         const ended = reads()
         await wait(5 * 60 * SECOND)
         expect(reads()).toBe(ended)
+    })
+
+    it('counts the time of a running job between two reads', async () => {
+        const elapsed = () => container.querySelector('.tabular-nums')?.textContent
+        await wait(1 * SECOND)
+        const before = elapsed()
+        await wait(2 * SECOND)
+        expect(reads()).toBe(1)
+        expect(elapsed()).not.toBe(before)
     })
 
     it('reads nothing while the page is hidden', async () => {

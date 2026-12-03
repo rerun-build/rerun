@@ -262,13 +262,13 @@ describe('assertSessionInWorkspace', () => {
         mocks.selectMaybeSingleWithJoins.mockReset()
     })
 
-    const row = (workspaceId: number | null, owner: string | null = null) => ({ id: 'se1', agent_id: 'a1', engine_session_id: 'es1', owner_user_id: owner, agent: workspaceId === null ? null : { workspace_id: workspaceId, kind: 'coworker', space_id: 'box-1', engine_agent_id: 'e1' } })
+    const row = (workspaceId: number | null, owner: string | null = null) => ({ id: 'se1', agent_id: 'a1', engine_session_id: 'es1', updated_at: '2026-12-02T10:00:00Z', owner_user_id: owner, agent: workspaceId === null ? null : { workspace_id: workspaceId, kind: 'coworker', space_id: 'box-1', engine_agent_id: 'e1' } })
     const foremanRow = (owner: string) => ({ id: 'se2', agent_id: 'cos-1', engine_session_id: 'es2', owner_user_id: owner, agent: { workspace_id: 1, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
 
     it('returns a session whose agent sits in a Box the caller reaches, from one read joined to its agent', async () => {
         mocks.selectMaybeSingleWithJoins.mockResolvedValueOnce({ data: row(1), error: null })
         readsAnswering({ spaces: { id: 'box-1', ...openBox } })
-        await expect(assertSessionInWorkspace('se1', member('all'))).resolves.toEqual({ id: 'se1', agent_id: 'a1', engine_session_id: 'es1', engine_agent_id: 'e1', owner_user_id: null })
+        await expect(assertSessionInWorkspace('se1', member('all'))).resolves.toEqual({ id: 'se1', agent_id: 'a1', engine_session_id: 'es1', engine_agent_id: 'e1', updated_at: '2026-12-02T10:00:00Z', owner_user_id: null, archived_at: null })
         const [, table, , joins, filters] = mocks.selectMaybeSingleWithJoins.mock.calls[0]
         expect(table).toBe('sessions')
         expect(joins.agent.foreignKey).toBe('agents!sessions_agent_id_fkey')

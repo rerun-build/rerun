@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { testScheduleAction, updateScheduleAction, type WorkspaceRoutine, type WorkspaceRoutines } from '@/app/api/_actions/agent.actions'
 import { adoptRunSession } from '@/components/agent/AgentRunHistory'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useNow } from '@/hooks/useNow'
 import { nextRunAt, routineFrequency } from '@/lib/schedules/cron'
 import { useBoardStore } from '@/stores/board.store'
 import { routineKey } from '@rerun/ui/foreman'
@@ -14,15 +15,6 @@ import { routineKey } from '@rerun/ui/foreman'
 // The engine writes a run's trigger slug a beat after the session row lands, so an immediate
 // refetch on a new working session would still see the routine as idle.
 const RUN_SETTLE_MS = 1500
-
-function useNow(intervalMs: number): number {
-    const [now, setNow] = useState(() => Date.now())
-    useEffect(() => {
-        const id = setInterval(() => setNow(Date.now()), intervalMs)
-        return () => clearInterval(id)
-    }, [intervalMs])
-    return now
-}
 
 type UseRoutinesOptions = {
     // Stable: a new function reloads the list. Null when it could not be read: the list on screen stays.

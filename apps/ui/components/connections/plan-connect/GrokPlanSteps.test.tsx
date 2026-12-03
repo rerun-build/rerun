@@ -14,7 +14,7 @@ vi.mock('motion/react', async () => {
     const { createElement: h, forwardRef } = await import('react')
     const strip = ({ initial: _initial, animate: _animate, exit: _exit, transition: _transition, layout: _layout, layoutId: _layoutId, ...rest }: Record<string, unknown>) => rest
     const element = (tag: string) => forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => h(tag, { ...strip(props), ref }))
-    return { LayoutGroup: ({ children }: { children: unknown }) => children, AnimatePresence: ({ children }: { children: unknown }) => children, motion: new Proxy({}, { get: (_target, tag: string) => element(tag) }) }
+    return { useReducedMotion: () => true, LayoutGroup: ({ children }: { children: unknown }) => children, AnimatePresence: ({ children }: { children: unknown }) => children, motion: new Proxy({}, { get: (_target, tag: string) => element(tag) }) }
 })
 
 const { PlanConnect } = await import('./PlanConnect')

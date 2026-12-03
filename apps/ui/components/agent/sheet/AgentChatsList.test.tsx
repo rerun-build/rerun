@@ -42,6 +42,9 @@ class FakeIntersectionObserver {
 }
 
 const { AgentChatsList } = await import('./AgentChatsList')
+// happy-dom cancels the Web Animations motion starts, and vitest reports each cancel as an error.
+const { MotionGlobalConfig } = await import('motion')
+MotionGlobalConfig.skipAnimations = true
 
 const minutesAgo = (minutes: number) => new Date(Date.parse('2026-11-23T12:00:00Z') - minutes * 60_000).toISOString()
 

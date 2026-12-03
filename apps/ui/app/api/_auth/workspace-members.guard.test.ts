@@ -72,9 +72,11 @@ const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
     'app/api/_auth/workspace-members.ts': { reads: 4, why: 'the helper itself' },
     'app/api/_services/account-deletion.service.ts': { reads: 1, why: 'the workspaces of the account being deleted, the ones it only runs for an organization left out' },
     'app/api/_services/default-workspace.service.ts': { reads: 1, why: 'where one account is moved to, its own workspaces first' },
+    'app/api/_services/workspace-deletion.service.ts': { reads: 1, why: 'where the person deleting it lands, their own workspaces first' },
     'app/api/_services/sandbox.service.ts': { reads: 1, why: "the caller's own sandbox, which no organization holds" },
     'app/api/_services/workspace.service.ts': { reads: 1, why: "the caller's own switcher, with the client workspaces they opened" },
     'app/(authflow)/(onboarding)/welcome/page.tsx': { reads: 1, why: "the caller's own switcher" },
+    'app/(authflow)/(onboarding)/auth/mcp/page.tsx': { reads: 1, why: "the caller's own admin workspaces, to pick the one a key is issued for" },
     'supabase/session/getServerSession.ts': { reads: 1, why: "the caller's own workspaces, to pick one the host opens" },
     'supabase/session/SessionProvider.tsx': { reads: 2, why: "the caller's own rows, all that RLS answers" },
     'ee/services/organization-brand.service.ts': { reads: 1, why: 'the workspaces one account works in, the ones it only runs left out, for the brand of its sign-in email' },
@@ -89,6 +91,7 @@ const NAMES_ALLOWED: Record<string, string> = {
     'app/api/_services/members.service.ts': 'resolves staff to the brand for anything shown',
     'app/api/_services/me.service.ts': 'the caller reading their own profile, and messageAuthorOf, which signs staff with the brand',
     'app/api/_actions/space-access.actions.ts': 'the members the helper lists',
+    'app/api/_services/mention.service.ts': 'the members the helper lists, and the author of a mention as messageAuthorOf signed it',
     'app/api/_services/workspace-owner.service.ts': 'the owner and the author for analytics, staff left out',
     'app/api/_services/sign-in-code.service.ts': 'the account signing in',
     'app/api/_services/phone-delivery.service.ts': 'the account behind a phone number',
@@ -114,7 +117,7 @@ const NAMES_ALLOWED: Record<string, string> = {
 const READS_A_NAME = new Set(['getUserById', 'listUsers', 'resolveMemberIdentities', 'displayNameOf'])
 
 // Build an actor only to compute what someone reaches: it signs nothing.
-const UNSIGNED_ACTORS = new Set(['app/api/_actions/space-access.actions.ts', 'app/api/_services/notification.service.ts'])
+const UNSIGNED_ACTORS = new Set(['app/api/_actions/space-access.actions.ts', 'app/api/_auth/box-reach.ts'])
 
 describe('the source', () => {
     it('is really read', () => {

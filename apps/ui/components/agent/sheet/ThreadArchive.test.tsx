@@ -40,14 +40,17 @@ const entry = (id: string, archivedAt: string | null = null): SessionHistoryEntr
 
 type Hook = ReturnType<typeof useThreadArchive>
 let hook: Hook
-function Harness({ live, archived }: { live: SessionHistoryEntry[]; archived: SessionHistoryEntry[] }) {
-    hook = useThreadArchive({ live, archived, archivedTotal: archived.length })
+const capture = (drawn: Hook) => {
+    hook = drawn
+}
+function Harness({ live, archived, onDraw }: { live: SessionHistoryEntry[]; archived: SessionHistoryEntry[]; onDraw: (drawn: Hook) => void }) {
+    onDraw(useThreadArchive({ live, archived, archivedTotal: archived.length }))
     return null
 }
 
 let container: HTMLDivElement
 let root: Root
-const draw = (live: SessionHistoryEntry[], archived: SessionHistoryEntry[]) => act(async () => root.render(createElement(Harness, { live, archived })))
+const draw = (live: SessionHistoryEntry[], archived: SessionHistoryEntry[]) => act(async () => root.render(createElement(Harness, { live, archived, onDraw: capture })))
 const ids = (entries: SessionHistoryEntry[]) => entries.map(item => item.id)
 
 beforeEach(() => {
