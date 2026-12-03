@@ -1,0 +1,13 @@
+{
+    "ticket": "RER-697",
+    "note": "Made up: a public server whose authorization endpoint is the cloud metadata address.",
+    "mcpUrl": "https://mcp.example.com/mcp",
+    "documents": {
+        "https://mcp.example.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://mcp.example.com",
+            "authorization_endpoint": "http://169.254.169.254/authorize",
+            "token_endpoint": "https://mcp.example.com/token"
+        }
+    },
+    "expected": { "error": "169.254.169.254 is not a public host" }
+}

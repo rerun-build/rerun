@@ -1,0 +1,57 @@
+{
+    "ticket": "RER-361",
+    "note": "Typed with a trailing slash, advertised without it.",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://mcp.browseract.com/mcp/",
+    "challenge": "Bearer resource_metadata=\"https://mcp.browseract.com/.well-known/oauth-protected-resource/mcp\"",
+    "documents": {
+        "https://mcp.browseract.com/.well-known/oauth-protected-resource/mcp": {
+            "resource": "https://mcp.browseract.com/mcp",
+            "authorization_servers": [
+                "https://mcp.browseract.com"
+            ],
+            "scopes_supported": [
+                "mcp",
+                "offline_access"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "resource_name": "BrowserAct MCP"
+        },
+        "https://mcp.browseract.com/.well-known/oauth-authorization-server": {
+            "authorization_endpoint": "https://mcp.browseract.com/oauth2/auth",
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "response_types_supported": [
+                "code"
+            ],
+            "client_id_metadata_document_supported": true,
+            "token_endpoint": "https://mcp.browseract.com/oauth2/token",
+            "authorization_response_iss_parameter_supported": true,
+            "issuer": "https://mcp.browseract.com",
+            "token_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "scopes_supported": [
+                "mcp",
+                "offline_access"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://mcp.browseract.com/oauth2/auth",
+        "tokenEndpoint": "https://mcp.browseract.com/oauth2/token",
+        "scopesSupported": [
+            "mcp",
+            "offline_access"
+        ],
+        "clientIdMetadataDocumentSupported": true,
+        "resource": "https://mcp.browseract.com/mcp"
+    }
+}

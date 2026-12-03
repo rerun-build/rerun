@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, createPkce, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
 
@@ -292,6 +294,38 @@ describe('discoverAuthServer', () => {
             await expect(discoverAuthServer('https://mcp.example/mcp')).resolves.toMatchObject({ tokenEndpoint: AUTH_META.token_endpoint })
             expect(calls.filter(call => call.method === 'POST')).toEqual([])
         })
+    })
+})
+
+// What real servers publish, read on the servers themselves: one file per server met in a ticket, replayed
+// on the policy written at the top of mcp-oauth.ts. A new MCP sign-in ticket adds its server here.
+type CorpusEntry = {
+    ticket: string
+    mcpUrl: string
+    challenge?: string
+    documents: Record<string, unknown>
+    expected: Record<string, unknown> & { error?: string }
+}
+
+const CORPUS = join(__dirname, 'mcp-oauth-corpus')
+const corpus = readdirSync(CORPUS)
+    .filter(file => file.endsWith('.json'))
+    .sort()
+    .map(file => [file.replace(/\.json$/, ''), JSON.parse(readFileSync(join(CORPUS, file), 'utf8')) as CorpusEntry] as const)
+
+describe('the corpus of real servers', () => {
+    it.each(corpus)('%s', async (_name, { mcpUrl, challenge, documents, expected }) => {
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async (input: string | URL, init?: RequestInit) => {
+                if (init?.method === 'POST') return new Response('{"error":"unauthorized"}', { status: 401, headers: challenge ? { 'WWW-Authenticate': challenge } : {} })
+                const doc = documents[String(input)]
+                return doc ? new Response(JSON.stringify(doc), { status: 200 }) : new Response('not found', { status: 404 })
+            }),
+        )
+        const { error } = expected
+        if (error) await expect(discoverAuthServer(mcpUrl)).rejects.toSatisfy((err: Error & { code?: string }) => err.code === error || err.message.includes(error))
+        else expect(await discoverAuthServer(mcpUrl)).toEqual(expected)
     })
 })
 

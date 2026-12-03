@@ -1,0 +1,115 @@
+{
+    "ticket": "RER-477",
+    "note": "Authorization on login.xero.com, token on identity.xero.com. Signs in with the client Rerun registered (PRE_REGISTERED_CLIENTS).",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://api.xero.com/mcp/v1",
+    "challenge": "Bearer resource_metadata=\"https://api.xero.com/.well-known/oauth-protected-resource/mcp/v1\"",
+    "documents": {
+        "https://api.xero.com/.well-known/oauth-protected-resource/mcp/v1": {
+            "resource": "https://api.xero.com/mcp/v1",
+            "authorization_servers": [
+                "https://identity.xero.com"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "scopes_supported": [
+                "openid",
+                "profile",
+                "email",
+                "offline_access",
+                "accounting.invoices",
+                "accounting.invoices.read",
+                "accounting.banktransactions",
+                "accounting.banktransactions.read",
+                "accounting.contacts",
+                "accounting.contacts.read",
+                "accounting.reports.profitandloss.read",
+                "accounting.reports.trialbalance.read",
+                "accounting.reports.balancesheet.read",
+                "accounting.reports.aged.read",
+                "accounting.settings",
+                "accounting.settings.read",
+                "accounting.payments",
+                "accounting.payments.read",
+                "accounting.manualjournals",
+                "accounting.manualjournals.read"
+            ]
+        },
+        "https://identity.xero.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://identity.xero.com",
+            "jwks_uri": "https://identity.xero.com/.well-known/openid-configuration/jwks",
+            "authorization_endpoint": "https://login.xero.com/identity/connect/authorize",
+            "token_endpoint": "https://identity.xero.com/connect/token",
+            "userinfo_endpoint": "https://identity.xero.com/connect/userinfo",
+            "end_session_endpoint": "https://login.xero.com/identity/connect/endsession",
+            "check_session_iframe": "https://login.xero.com/identity/connect/checksession",
+            "revocation_endpoint": "https://identity.xero.com/connect/revocation",
+            "introspection_endpoint": "https://identity.xero.com/connect/introspect",
+            "frontchannel_logout_supported": true,
+            "frontchannel_logout_session_supported": true,
+            "backchannel_logout_supported": true,
+            "backchannel_logout_session_supported": true,
+            "grant_types_supported": [
+                "authorization_code",
+                "client_credentials",
+                "refresh_token"
+            ],
+            "response_types_supported": [
+                "code",
+                "token",
+                "id_token",
+                "id_token token",
+                "code id_token",
+                "code token",
+                "code id_token token"
+            ],
+            "response_modes_supported": [
+                "form_post",
+                "query",
+                "fragment"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post"
+            ],
+            "id_token_signing_alg_values_supported": [
+                "RS256"
+            ],
+            "subject_types_supported": [
+                "public"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://login.xero.com/identity/connect/authorize",
+        "tokenEndpoint": "https://identity.xero.com/connect/token",
+        "scopesSupported": [
+            "openid",
+            "profile",
+            "email",
+            "offline_access",
+            "accounting.invoices",
+            "accounting.invoices.read",
+            "accounting.banktransactions",
+            "accounting.banktransactions.read",
+            "accounting.contacts",
+            "accounting.contacts.read",
+            "accounting.reports.profitandloss.read",
+            "accounting.reports.trialbalance.read",
+            "accounting.reports.balancesheet.read",
+            "accounting.reports.aged.read",
+            "accounting.settings",
+            "accounting.settings.read",
+            "accounting.payments",
+            "accounting.payments.read",
+            "accounting.manualjournals",
+            "accounting.manualjournals.read"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://api.xero.com/mcp/v1"
+    }
+}

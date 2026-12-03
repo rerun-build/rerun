@@ -1,0 +1,27 @@
+{
+    "ticket": "RER-298",
+    "note": "Made up: a Supabase edge function, which owns nothing at the root of its domain and names its protected-resource document only in its 401.",
+    "mcpUrl": "https://ref.supabase.co/functions/v1/mcp",
+    "challenge": "Bearer realm=\"mcp\", resource_metadata=\"https://ref.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource\"",
+    "documents": {
+        "https://ref.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource": {
+            "resource": "https://ref.supabase.co/functions/v1/mcp",
+            "authorization_servers": ["https://ref.supabase.co/auth/v1"]
+        },
+        "https://ref.supabase.co/.well-known/oauth-authorization-server/auth/v1": {
+            "issuer": "https://ref.supabase.co/auth/v1",
+            "authorization_endpoint": "https://ref.supabase.co/auth/v1/oauth/authorize",
+            "token_endpoint": "https://ref.supabase.co/auth/v1/oauth/token",
+            "registration_endpoint": "https://ref.supabase.co/auth/v1/oauth/clients/register",
+            "scopes_supported": ["openid", "email"]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://ref.supabase.co/auth/v1/oauth/authorize",
+        "tokenEndpoint": "https://ref.supabase.co/auth/v1/oauth/token",
+        "registrationEndpoint": "https://ref.supabase.co/auth/v1/oauth/clients/register",
+        "scopesSupported": ["openid", "email"],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://ref.supabase.co/functions/v1/mcp"
+    }
+}

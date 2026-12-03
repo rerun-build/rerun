@@ -1,0 +1,155 @@
+{
+    "ticket": "RER-495",
+    "note": "The protected resource lists the scopes it accepts.",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://my.fiskl.com/mcp",
+    "challenge": "Bearer resource_metadata=\"https://my.fiskl.com/.well-known/oauth-protected-resource/mcp\"",
+    "documents": {
+        "https://my.fiskl.com/.well-known/oauth-protected-resource/mcp": {
+            "authorization_servers": [
+                "https://my.fiskl.com"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "resource": "https://my.fiskl.com/mcp",
+            "scopes_supported": [
+                "contacts:write",
+                "bills:write",
+                "accounting:read",
+                "company:read",
+                "reports:read",
+                "products:read",
+                "accounting:write",
+                "transactions:write",
+                "payments:write",
+                "company:write",
+                "contacts:read",
+                "webhooks:read",
+                "payments:read",
+                "webhooks:write",
+                "invoicing:send",
+                "products:write",
+                "purchasing:read",
+                "inventory:read",
+                "banking:read",
+                "audit:read",
+                "banking:write",
+                "taxes:read",
+                "invoicing:read",
+                "bills:read",
+                "invoicing:write"
+            ]
+        },
+        "https://my.fiskl.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://my.fiskl.com",
+            "authorization_endpoint": "https://my.fiskl.com/oauth2/authorize",
+            "device_authorization_endpoint": "https://my.fiskl.com/oauth2/device_authorization",
+            "token_endpoint": "https://my.fiskl.com/oauth2/token",
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "client_secret_jwt",
+                "private_key_jwt",
+                "tls_client_auth",
+                "self_signed_tls_client_auth",
+                "none"
+            ],
+            "jwks_uri": "https://my.fiskl.com/oauth2/jwks",
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "client_credentials",
+                "refresh_token",
+                "urn:ietf:params:oauth:grant-type:device_code",
+                "urn:ietf:params:oauth:grant-type:token-exchange"
+            ],
+            "revocation_endpoint": "https://my.fiskl.com/oauth2/revoke",
+            "revocation_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "client_secret_jwt",
+                "private_key_jwt",
+                "tls_client_auth",
+                "self_signed_tls_client_auth"
+            ],
+            "introspection_endpoint": "https://my.fiskl.com/oauth2/introspect",
+            "introspection_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "client_secret_jwt",
+                "private_key_jwt",
+                "tls_client_auth",
+                "self_signed_tls_client_auth"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "tls_client_certificate_bound_access_tokens": true,
+            "scopes_supported": [
+                "contacts:write",
+                "bills:write",
+                "accounting:read",
+                "company:read",
+                "reports:read",
+                "products:read",
+                "accounting:write",
+                "transactions:write",
+                "payments:write",
+                "company:write",
+                "contacts:read",
+                "webhooks:read",
+                "payments:read",
+                "webhooks:write",
+                "invoicing:send",
+                "products:write",
+                "purchasing:read",
+                "inventory:read",
+                "banking:read",
+                "audit:read",
+                "banking:write",
+                "taxes:read",
+                "invoicing:read",
+                "bills:read",
+                "invoicing:write"
+            ],
+            "registration_endpoint": "https://my.fiskl.com/connect/register"
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://my.fiskl.com/oauth2/authorize",
+        "tokenEndpoint": "https://my.fiskl.com/oauth2/token",
+        "registrationEndpoint": "https://my.fiskl.com/connect/register",
+        "scopesSupported": [
+            "contacts:write",
+            "bills:write",
+            "accounting:read",
+            "company:read",
+            "reports:read",
+            "products:read",
+            "accounting:write",
+            "transactions:write",
+            "payments:write",
+            "company:write",
+            "contacts:read",
+            "webhooks:read",
+            "payments:read",
+            "webhooks:write",
+            "invoicing:send",
+            "products:write",
+            "purchasing:read",
+            "inventory:read",
+            "banking:read",
+            "audit:read",
+            "banking:write",
+            "taxes:read",
+            "invoicing:read",
+            "bills:read",
+            "invoicing:write"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://my.fiskl.com/mcp"
+    }
+}

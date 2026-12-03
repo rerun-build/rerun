@@ -1,0 +1,159 @@
+{
+    "ticket": "RER-329",
+    "note": "The 401 names its protected-resource document with a query parameter. Signs in with the client Rerun registered (PRE_REGISTERED_CLIENTS).",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+    "challenge": "Bearer resource_metadata=\"https://public-api.wordpress.com/.well-known/oauth-protected-resource?resource=wpcom/v2/mcp/v1\"",
+    "documents": {
+        "https://public-api.wordpress.com/.well-known/oauth-protected-resource/wpcom/v2/mcp/v1": {
+            "resource": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+            "authorization_servers": [
+                "https://public-api.wordpress.com"
+            ],
+            "scopes_supported": [
+                "global",
+                "auth",
+                "openid",
+                "profile",
+                "email",
+                "users",
+                "sites",
+                "posts",
+                "comments",
+                "taxonomy",
+                "follow",
+                "sharing",
+                "freshly-pressed",
+                "notifications",
+                "insights",
+                "read",
+                "stats",
+                "media",
+                "menus",
+                "batch",
+                "videos"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "resource_documentation": "https://developer.wordpress.com/docs/api/",
+            "resource_owner_documentation": "https://developer.wordpress.com/docs/api/oauth2/",
+            "resource_owner_registration_endpoint": "https://developer.wordpress.com/apps/new/",
+            "introspection_endpoint": "https://public-api.wordpress.com/oauth2-1/token-info"
+        },
+        "https://public-api.wordpress.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://public-api.wordpress.com",
+            "authorization_endpoint": "https://public-api.wordpress.com/oauth2-1/authorize",
+            "token_endpoint": "https://public-api.wordpress.com/oauth2-1/token",
+            "revocation_endpoint": "https://public-api.wordpress.com/oauth2-1/revoke",
+            "introspection_endpoint": "https://public-api.wordpress.com/oauth2-1/token-info",
+            "registration_endpoint": "https://public-api.wordpress.com/oauth2-1/register",
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token",
+                "client_credentials"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "resource_indicators_supported": true,
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "none"
+            ],
+            "revocation_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "none"
+            ],
+            "introspection_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+                "none"
+            ],
+            "registration_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "scopes_supported": [
+                "global",
+                "auth",
+                "openid",
+                "profile",
+                "email",
+                "users",
+                "sites",
+                "posts",
+                "comments",
+                "taxonomy",
+                "follow",
+                "sharing",
+                "freshly-pressed",
+                "notifications",
+                "insights",
+                "read",
+                "stats",
+                "media",
+                "menus",
+                "batch",
+                "videos"
+            ],
+            "userinfo_endpoint": "https://public-api.wordpress.com/oauth2-1/userinfo",
+            "jwks_uri": "https://public-api.wordpress.com/.well-known/jwks.json",
+            "subject_types_supported": [
+                "public"
+            ],
+            "id_token_signing_alg_values_supported": [
+                "RS256"
+            ],
+            "claims_supported": [
+                "sub",
+                "iss",
+                "aud",
+                "exp",
+                "iat",
+                "auth_time",
+                "nonce",
+                "name",
+                "preferred_username",
+                "picture",
+                "email",
+                "email_verified",
+                "updated_at"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://public-api.wordpress.com/oauth2-1/authorize",
+        "tokenEndpoint": "https://public-api.wordpress.com/oauth2-1/token",
+        "registrationEndpoint": "https://public-api.wordpress.com/oauth2-1/register",
+        "scopesSupported": [
+            "global",
+            "auth",
+            "openid",
+            "profile",
+            "email",
+            "users",
+            "sites",
+            "posts",
+            "comments",
+            "taxonomy",
+            "follow",
+            "sharing",
+            "freshly-pressed",
+            "notifications",
+            "insights",
+            "read",
+            "stats",
+            "media",
+            "menus",
+            "batch",
+            "videos"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://public-api.wordpress.com/wpcom/v2/mcp/v1"
+    }
+}

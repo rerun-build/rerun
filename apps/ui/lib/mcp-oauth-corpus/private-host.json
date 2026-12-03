@@ -1,0 +1,7 @@
+{
+    "ticket": "RER-437",
+    "note": "Made up: a server on a tailnet address, refused before anything is fetched.",
+    "mcpUrl": "https://100.81.146.3/mcp",
+    "documents": {},
+    "expected": { "error": "signInHostPrivate" }
+}

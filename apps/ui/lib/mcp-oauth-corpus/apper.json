@@ -1,0 +1,54 @@
+{
+    "ticket": "RER-676",
+    "note": "Authorization and token endpoints on apper.integrately.com, another domain than mcp.apper.io.",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://mcp.apper.io/v1.1/connect",
+    "challenge": "Bearer realm=\"Apper MCP\", resource_metadata=\"https://mcp.apper.io/.well-known/oauth-protected-resource/v1.1/connect\"",
+    "documents": {
+        "https://mcp.apper.io/.well-known/oauth-protected-resource/v1.1/connect": {
+            "resource": "https://mcp.apper.io/v1.1/connect",
+            "authorization_servers": [
+                "https://mcp.apper.io"
+            ],
+            "scopes_supported": [
+                "app:manage"
+            ]
+        },
+        "https://mcp.apper.io/.well-known/oauth-authorization-server": {
+            "issuer": "https://mcp.apper.io",
+            "authorization_endpoint": "https://apper.integrately.com/oauth/authorize",
+            "token_endpoint": "https://apper.integrately.com/oauth/token",
+            "revocation_endpoint": "https://apper.integrately.com/oauth/revoke",
+            "revocation_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "registration_endpoint": "https://mcp.apper.io/oauth/register",
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "scopes_supported": [
+                "app:manage"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://apper.integrately.com/oauth/authorize",
+        "tokenEndpoint": "https://apper.integrately.com/oauth/token",
+        "registrationEndpoint": "https://mcp.apper.io/oauth/register",
+        "scopesSupported": [
+            "app:manage"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://mcp.apper.io/v1.1/connect"
+    }
+}

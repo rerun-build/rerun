@@ -1,0 +1,101 @@
+{
+    "ticket": "RER-665",
+    "note": "Token endpoint on clerk.clugtm.com for mcp.cleanlist.ai; the resource is the root of the server. The organisation id of the path is made up.",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://mcp.cleanlist.ai/v1/mcp/0f4c2a51",
+    "documents": {
+        "https://mcp.cleanlist.ai/.well-known/oauth-protected-resource": {
+            "resource": "https://mcp.cleanlist.ai",
+            "authorization_servers": [
+                "https://mcp.cleanlist.ai"
+            ],
+            "scopes_supported": [
+                "openid",
+                "profile",
+                "email",
+                "public_metadata",
+                "user:org:read",
+                "offline_access"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "resource_documentation": "https://docs.cleanlist.ai/mcp"
+        },
+        "https://mcp.cleanlist.ai/.well-known/oauth-authorization-server": {
+            "issuer": "https://clerk.clugtm.com",
+            "authorization_endpoint": "https://mcp.cleanlist.ai/oauth/authorize",
+            "token_endpoint": "https://clerk.clugtm.com/oauth/token",
+            "revocation_endpoint": "https://clerk.clugtm.com/oauth/token/revoke",
+            "device_authorization_endpoint": "https://clerk.clugtm.com/oauth/device_authorization",
+            "jwks_uri": "https://clerk.clugtm.com/.well-known/jwks.json",
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token",
+                "urn:ietf:params:oauth:grant-type:device_code"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "none",
+                "client_secret_post"
+            ],
+            "scopes_supported": [
+                "openid",
+                "profile",
+                "email",
+                "public_metadata",
+                "private_metadata",
+                "offline_access",
+                "user:org:read"
+            ],
+            "subject_types_supported": [
+                "public"
+            ],
+            "id_token_signing_alg_values_supported": [
+                "RS256"
+            ],
+            "claims_supported": [
+                "aud",
+                "email",
+                "email_verified",
+                "exp",
+                "family_name",
+                "given_name",
+                "iat",
+                "iss",
+                "name",
+                "picture",
+                "preferred_username",
+                "sub",
+                "org_id"
+            ],
+            "service_documentation": "https://clerk.com/docs/oauth/scoped-access",
+            "ui_locales_supported": [
+                "en"
+            ],
+            "op_tos_uri": "https://clerk.com/legal/standard-terms",
+            "code_challenge_methods_supported": [
+                "S256"
+            ],
+            "client_id_metadata_document_supported": true,
+            "authorization_response_iss_parameter_supported": true
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://mcp.cleanlist.ai/oauth/authorize",
+        "tokenEndpoint": "https://clerk.clugtm.com/oauth/token",
+        "scopesSupported": [
+            "openid",
+            "profile",
+            "email",
+            "public_metadata",
+            "user:org:read",
+            "offline_access"
+        ],
+        "clientIdMetadataDocumentSupported": true,
+        "resource": "https://mcp.cleanlist.ai"
+    }
+}

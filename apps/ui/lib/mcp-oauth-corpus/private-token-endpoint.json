@@ -1,0 +1,13 @@
+{
+    "ticket": "RER-697",
+    "note": "Made up: a public server whose token endpoint is on a private network.",
+    "mcpUrl": "https://mcp.example.com/mcp",
+    "documents": {
+        "https://mcp.example.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://mcp.example.com",
+            "authorization_endpoint": "https://mcp.example.com/authorize",
+            "token_endpoint": "http://10.0.0.1/token"
+        }
+    },
+    "expected": { "error": "10.0.0.1 is not a public host" }
+}

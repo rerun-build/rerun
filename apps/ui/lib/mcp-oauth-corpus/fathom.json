@@ -1,0 +1,50 @@
+{
+    "ticket": "RER-552",
+    "note": "Authorization endpoint on fathom.video, another domain than api.fathom.ai.",
+    "readOn": "2026-12-03",
+    "mcpUrl": "https://api.fathom.ai/mcp",
+    "challenge": "Bearer resource_metadata=\"https://api.fathom.ai/.well-known/oauth-protected-resource/mcp\"",
+    "documents": {
+        "https://api.fathom.ai/.well-known/oauth-protected-resource/mcp": {
+            "resource": "https://api.fathom.ai/mcp",
+            "authorization_servers": [
+                "https://api.fathom.ai"
+            ],
+            "scopes_supported": [
+                "mcp"
+            ]
+        },
+        "https://api.fathom.ai/.well-known/oauth-authorization-server": {
+            "issuer": "https://api.fathom.ai",
+            "authorization_endpoint": "https://fathom.video/mcp/oauth/authorize",
+            "token_endpoint": "https://api.fathom.ai/mcp/oauth/token",
+            "registration_endpoint": "https://api.fathom.ai/mcp/oauth/register",
+            "scopes_supported": [
+                "mcp"
+            ],
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "none"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://fathom.video/mcp/oauth/authorize",
+        "tokenEndpoint": "https://api.fathom.ai/mcp/oauth/token",
+        "registrationEndpoint": "https://api.fathom.ai/mcp/oauth/register",
+        "scopesSupported": [
+            "mcp"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://api.fathom.ai/mcp"
+    }
+}
