@@ -191,6 +191,16 @@ describe('adding and editing a row', () => {
         expect((await send('PATCH', 'clients/rows/99', { values: { email: 'x' } })).status).toBe(400)
     })
 
+    it('sets the width of one column of a saved view', async () => {
+        const created = await app.request(`${base}/tables/clients/views`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Grid', layout: 'table', formats: { email: 'email' } }) })
+        expect(created.status, await created.clone().text()).toBe(200)
+        const { view } = (await created.json()) as { view: { id: string } }
+        const res = await send('PATCH', `clients/views/${view.id}/widths`, { column: 'name', width: 2000 })
+        expect(res.status, await res.clone().text()).toBe(200)
+        expect(((await res.json()) as { view: Record<string, unknown> }).view).toMatchObject({ widths: { name: 800 }, formats: { email: 'email' } })
+        expect((await send('PATCH', `clients/views/${view.id}/widths`, { column: 'nope', width: 80 })).status).toBe(400)
+    })
+
     it('counts the rows of each table only when asked', async () => {
         const listed = async (query: string) => ((await (await app.request(`${base}/tables${query}`)).json()) as { tables: { name: string; rows?: number }[] }).tables
         expect((await listed('?counts=1')).find(table => table.name === 'clients')?.rows).toBe(2)

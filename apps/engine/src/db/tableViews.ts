@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Client } from '@libsql/client'
-import { CARD_FIELD_ROLES, CARD_FORMATS, isCardFormat, tableViewConfigSchema, type TableView, type TableViewConfig, type TableViewInput } from '@rerun/contracts'
+import { CARD_FIELD_ROLES, CARD_FORMATS, clampColumnWidth, isCardFormat, tableViewConfigSchema, type TableView, type TableViewConfig, type TableViewInput } from '@rerun/contracts'
 import { tableColumns, withBusyRetry } from './sqlStore.js'
 
 export const VIEWS_TABLE = '_rerun_views'
@@ -11,7 +11,7 @@ const VIEWS_DDL = `CREATE TABLE IF NOT EXISTS ${VIEWS_TABLE} (id TEXT PRIMARY KE
 
 const MISSING_TABLE = /no such table/i
 
-type ViewColumns = Pick<TableViewConfig, 'layout' | 'columns' | 'fields' | 'formats' | 'groupBy' | 'sort' | 'where'>
+type ViewColumns = Pick<TableViewConfig, 'layout' | 'columns' | 'widths' | 'fields' | 'formats' | 'groupBy' | 'sort' | 'where'>
 
 /** Throws on the first column a view or a card names that the table does not have, listing the real ones. */
 export function checkViewColumns(table: string, allColumns: string[], view: ViewColumns): void {
@@ -24,6 +24,7 @@ export function checkViewColumns(table: string, allColumns: string[], view: View
         if (!isCardFormat(format)) throw new Error(`Unknown format "${format}" for ${column}. Use one of ${CARD_FORMATS.join(', ')}, or currency:XXX with an ISO code.`)
     }
     for (const column of view.columns ?? []) requireColumn(column, 'columns')
+    for (const column of Object.keys(view.widths ?? {})) requireColumn(column, 'widths')
     for (const filter of view.where ?? []) requireColumn(filter.column, 'where')
     if (view.sort) requireColumn(view.sort.column, 'sort')
     if (view.groupBy) requireColumn(view.groupBy, 'groupBy')
@@ -43,6 +44,7 @@ function sanitize(config: TableViewConfig, allColumns: string[]): TableViewConfi
         ...config,
         layout: broken ? 'table' : config.layout,
         columns: config.columns?.filter(known),
+        widths: config.widths && Object.fromEntries(Object.entries(config.widths).filter(([column]) => known(column))),
         fields,
         formats,
         groupBy,
@@ -147,6 +149,26 @@ export async function saveView(client: Client, table: string, input: TableViewIn
     }
 
     const saved = (await listViews(client, table, hidden)).find(view => view.id === viewId)
+    if (!saved) throw new Error('View not found.')
+    return saved
+}
+
+/**
+ * Sets or clears the width of one column of a saved view, leaving the rest of its config as stored:
+ * a drag on a header must not write back a copy of the view that another tab, a member or the agent
+ * changed since, nor the fallback `sanitize` drew for a column that went away.
+ */
+export async function setViewWidth(client: Client, table: string, id: string, column: string, width: number | null, hidden: string[] = []): Promise<TableView> {
+    const allColumns = (await tableColumns(client, table, hidden)).map(c => c.name)
+    if (!allColumns.includes(column)) throw new Error(`Unknown column "${column}" in widths. Columns of ${table}: ${allColumns.join(', ')}`)
+    const [row] = await readRows(client, `SELECT id, table_name, name, position, config FROM ${VIEWS_TABLE} WHERE id = ? AND table_name = ?`, [id, table])
+    if (!row) throw new Error('View not found.')
+    const stored = tableViewConfigSchema.parse(JSON.parse(row.config))
+    const widths = Object.fromEntries(Object.entries(stored.widths ?? {}).filter(([name]) => name !== column))
+    if (width !== null) widths[column] = clampColumnWidth(width)
+    const config = { ...stored, widths: Object.keys(widths).length ? widths : undefined }
+    await withBusyRetry(() => client.execute({ sql: `UPDATE ${VIEWS_TABLE} SET config = ?, updated_at = ? WHERE id = ?`, args: [JSON.stringify(config), new Date().toISOString(), id] }))
+    const saved = (await listViews(client, table, hidden)).find(view => view.id === id)
     if (!saved) throw new Error('View not found.')
     return saved
 }

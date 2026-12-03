@@ -11,12 +11,27 @@ export type RowFilter = z.infer<typeof rowFilterSchema>
 
 export const viewSortSchema = z.object({ column: z.string(), dir: z.enum(['asc', 'desc']) })
 
+/** Bounds of a column width saved in a table view, in pixels. */
+export const TABLE_VIEW_COLUMN_WIDTH = { min: 56, max: 800 } as const
+
+export function clampColumnWidth(width: number): number {
+    return Math.round(Math.min(TABLE_VIEW_COLUMN_WIDTH.max, Math.max(TABLE_VIEW_COLUMN_WIDTH.min, width)))
+}
+
+const columnWidthSchema = z.number().transform(clampColumnWidth)
+
+/** One column's width set on a saved view, or given back to the column with null. */
+export const viewColumnWidthSchema = z.object({ column: z.string(), width: columnWidthSchema.nullable() })
+export type ViewColumnWidth = z.infer<typeof viewColumnWidthSchema>
+
 // The same display vocabulary as a chat card, so a view the agent saved and a card it sends draw
 // the same way. Stored as JSON the agent can also write by hand, hence the forgiving catches.
 export const tableViewConfigSchema = z.object({
     layout: z.enum(CARD_LAYOUTS).catch('table'),
     /** table layout only: which columns to show, in this order. */
     columns: z.array(z.string()).optional().catch(undefined),
+    /** table layout only: column name to width in pixels; an unlisted column sizes itself. */
+    widths: z.record(z.string(), columnWidthSchema).optional().catch(undefined),
     fields: cardFieldsSchema.optional().catch(undefined),
     formats: z.record(z.string(), z.string()).optional().catch(undefined),
     tones: cardTonesSchema.optional().catch(undefined),

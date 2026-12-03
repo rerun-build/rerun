@@ -13,6 +13,7 @@ import {
     CARD_MAX_MEDIA_CHARS,
     CARD_MAX_ROWS,
     CARD_TONES,
+    TABLE_VIEW_COLUMN_WIDTH,
     type CardLayout,
     type TableCard,
     type TableCardGroup,
@@ -35,6 +36,12 @@ export const tableDisplayInput = {
         .optional()
         .describe("'table' (default) to compare values across columns; 'list' for rows read by a name (people, companies); 'gallery' for rows recognised by a picture (needs fields.image); 'board' for rows moving through statuses (needs groupBy)."),
     columns: z.array(z.string()).optional().describe(`table layout only: the columns to show, in this order. Defaults to the first ${CARD_MAX_COLUMNS}.`),
+    widths: z
+        .record(z.string(), z.number())
+        .optional()
+        .describe(
+            `table layout only: column name to width in pixels, ${TABLE_VIEW_COLUMN_WIDTH.min} to ${TABLE_VIEW_COLUMN_WIDTH.max}, e.g. { id: 64, score: 80 }. Give short columns (ids, numbers, flags) a narrow width so the wide ones fit on screen; an unlisted column sizes itself.`
+        ),
     sort: z
         .object({ column: z.string(), dir: z.enum(['asc', 'desc']).default('asc') })
         .optional()

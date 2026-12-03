@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-table-views-')
 const { beforeAll, describe, expect, it } = await import('vitest')
 const { AGENT_HIDDEN_TABLES, getAgentDb, readAgentDbSchema } = await import('./agentDb.js')
 const { exportTableRows, listTables, updateTableRow } = await import('./sqlStore.js')
-const { deleteTableViews, deleteView, listViews, saveView, VIEWS_TABLE } = await import('./tableViews.js')
+const { deleteTableViews, deleteView, listViews, saveView, setViewWidth, VIEWS_TABLE } = await import('./tableViews.js')
 const { cardTools } = await import('../tools/builtin/cards.js')
 const { tableCardSchema } = await import('@rerun/contracts')
 
@@ -64,6 +64,43 @@ describe('table views', () => {
         expect(await listViews(client, 'temp_deals')).toEqual([])
     })
 
+    it('keeps column widths within bounds, refuses an unknown column and forgets a dropped one', async () => {
+        await client.execute('CREATE TABLE scores (id INTEGER, label TEXT, extra TEXT)')
+        await expect(saveView(client, 'scores', { name: 'x', layout: 'table', widths: { nope: 80 } })).rejects.toThrow('Unknown column "nope" in widths')
+        const saved = await saveView(client, 'scores', { name: 'Narrow', layout: 'table', widths: { id: 10, label: 5000, extra: 120.4 } })
+        expect(saved.widths).toEqual({ id: 56, label: 800, extra: 120 })
+        await client.execute('ALTER TABLE scores DROP COLUMN extra')
+        const [view] = await listViews(client, 'scores')
+        expect(view.widths).toEqual({ id: 56, label: 800 })
+        await deleteTableViews(client, 'scores')
+        await client.execute('DROP TABLE scores')
+    })
+
+    it('sets one column width and keeps what was saved since the view was read', async () => {
+        await client.execute('CREATE TABLE widths_check (id INTEGER, label TEXT, stage TEXT)')
+        const read = await saveView(client, 'widths_check', { name: 'Grid', layout: 'table', widths: { label: 300 } })
+        await saveView(client, 'widths_check', { name: 'Grid', layout: 'table', widths: { label: 300 }, formats: { id: 'number' }, sort: { column: 'id', dir: 'desc' } }, { id: read.id })
+        const narrowed = await setViewWidth(client, 'widths_check', read.id, 'id', 10)
+        expect(narrowed.widths).toEqual({ label: 300, id: 56 })
+        expect(narrowed.formats).toEqual({ id: 'number' })
+        expect(narrowed.sort).toEqual({ column: 'id', dir: 'desc' })
+        expect((await setViewWidth(client, 'widths_check', read.id, 'label', null)).widths).toEqual({ id: 56 })
+        expect((await setViewWidth(client, 'widths_check', read.id, 'id', null)).widths).toBeUndefined()
+        await expect(setViewWidth(client, 'widths_check', read.id, 'nope', 80)).rejects.toThrow('Unknown column "nope" in widths')
+        await expect(setViewWidth(client, 'widths_check', 'missing', 'id', 80)).rejects.toThrow('View not found.')
+        await deleteTableViews(client, 'widths_check')
+    })
+
+    it('leaves a view drawn as a fallback as it was stored when a width is set', async () => {
+        const board = await saveView(client, 'widths_check', { name: 'Board', layout: 'board', groupBy: 'stage', fields: { title: 'label' } })
+        await client.execute('ALTER TABLE widths_check DROP COLUMN stage')
+        expect((await setViewWidth(client, 'widths_check', board.id, 'id', 64)).layout).toBe('table')
+        const stored = await client.execute({ sql: `SELECT config FROM ${VIEWS_TABLE} WHERE id = ?`, args: [board.id] })
+        expect(JSON.parse(String(stored.rows[0].config))).toMatchObject({ layout: 'board', groupBy: 'stage', widths: { id: 64 } })
+        await deleteTableViews(client, 'widths_check')
+        await client.execute('DROP TABLE widths_check')
+    })
+
     it('keeps its own table out of every listing and names the views in the schema', async () => {
         expect((await listTables(client, AGENT_HIDDEN_TABLES)).map(t => t.name)).not.toContain(VIEWS_TABLE)
         expect(await readAgentDbSchema(AGENT)).toContain('views: Stages (board), Names (list)')
@@ -89,6 +126,11 @@ describe('the agent tools', () => {
         expect(card.layout).toBe('list')
         expect(card.view).toBe('Top')
         expect(card.rows).toEqual([{ name: 'B' }])
+    })
+
+    it('saves the column widths it is given', async () => {
+        expect(await run('table_view_save', { scope: 'agent', table: 'deals', name: 'Top', layout: 'list', fields: { title: 'name' }, sort: { column: 'amount', dir: 'desc' }, widths: { amount: 72 } })).toContain('Saved')
+        expect((await listViews(client, 'deals')).find(view => view.name === 'Top')?.widths).toEqual({ amount: 72 })
     })
 
     it('names the existing views when the one asked for is missing', async () => {

@@ -2,9 +2,9 @@ import { Hono } from 'hono'
 import type { Context } from 'hono'
 import type { Client } from '@libsql/client'
 import { z } from 'zod'
-import { dbExecuteSchema, dbQuerySchema, rowFilterSchema, rowInsertSchema, rowUpdateSchema, tableSourcesRequestSchema, tableSourcesResultSchema, tableViewInputSchema } from '@rerun/contracts'
+import { dbExecuteSchema, dbQuerySchema, rowFilterSchema, rowInsertSchema, rowUpdateSchema, tableSourcesRequestSchema, tableSourcesResultSchema, tableViewInputSchema, viewColumnWidthSchema } from '@rerun/contracts'
 import { deleteTableRows, dropTable, executeStore, exportTableRows, groupTableRows, insertTableRow, listTables, listTablesWithRowCounts, purgeTable, queryStore, readTableRows, updateTableRow } from '../../db/sqlStore.js'
-import { deleteTableViews, deleteView, listViews, saveView } from '../../db/tableViews.js'
+import { deleteTableViews, deleteView, listViews, saveView, setViewWidth } from '../../db/tableViews.js'
 import { lookupPaidSources } from '../../db/repos/paid-sources.js'
 
 const MAX_GROUPS = 50
@@ -147,6 +147,17 @@ export function createDataRouter(getClient: (c: Context) => Promise<Client>, hid
         const input = tableViewInputSchema.parse(await c.req.json())
         try {
             return c.json({ view: await saveView(client, c.req.param('name')!, input, { id: c.req.param('id')!, hidden }) })
+        } catch (err) {
+            return failure(c, err, 'Could not save the view')
+        }
+    })
+
+    // `:id` is the agent's own id where this router is mounted under /agents/:id/data.
+    routes.patch('/tables/:name/views/:viewId/widths', async c => {
+        const client = await getClient(c)
+        const { column, width } = viewColumnWidthSchema.parse(await c.req.json())
+        try {
+            return c.json({ view: await setViewWidth(client, c.req.param('name')!, c.req.param('viewId')!, column, width, hidden) })
         } catch (err) {
             return failure(c, err, 'Could not save the view')
         }
