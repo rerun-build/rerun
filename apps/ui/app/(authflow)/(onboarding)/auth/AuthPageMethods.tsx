@@ -2,6 +2,7 @@
 
 import { AuthMethods } from '@/components/auth/AuthMethods'
 import { OAuthSignInButton } from '@/components/auth/OAuthSignInButton'
+import { PasskeySignInButton, usePasskeySignInOffered } from '@/components/auth/PasskeySignInButton'
 import { PasswordSignInForm } from '@/components/auth/PasswordSignInForm'
 import { PHONE_ENABLED } from '@rerun/cloud/phone'
 import { PhoneSignIn } from '@rerun/cloud/phone.client'
@@ -50,6 +51,9 @@ export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invi
     const passwordOnly = !invitedOnly && searchParams.get('method') === 'password'
     const funnel = useSignupFunnel({ surface: 'auth_page', active: !passwordOnly, initialStep: initialMethod })
     const waitingForBrowser = useDesktopSignInWaiting()
+    const google = showGoogle && ENABLED_OAUTH_PROVIDERS.includes('google')
+    const apple = ENABLED_OAUTH_PROVIDERS.includes('apple')
+    const passkey = usePasskeySignInOffered()
 
     // Google and Apple come back through /auth/callback, which only knows where to go from this cookie.
     const leaveForProvider = () => {
@@ -61,6 +65,12 @@ export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invi
         funnel.markConverted()
         router.refresh()
         router.push(next)
+    }
+
+    // A full load, so the proxy reads the session the hub raised from its cookies.
+    const enterAtOnce = () => {
+        funnel.markConverted()
+        window.location.assign(next)
     }
 
     if (passwordOnly) return <PasswordSignInForm onSignedIn={enter} />
@@ -80,10 +90,11 @@ export function AuthPageMethods({ phoneLeadsAlone, showGoogle, skipCaptcha, invi
                 onMethodChange={method => funnel.setStep(signupStep(method))}
                 oauth={
                     !invitedOnly &&
-                    ENABLED_OAUTH_PROVIDERS.length > 0 && (
+                    (google || apple || passkey) && (
                         <>
-                            {showGoogle && ENABLED_OAUTH_PROVIDERS.includes('google') && <OAuthSignInButton provider="google" verb="Sign in with" onLeave={leaveForProvider} />}
-                            {ENABLED_OAUTH_PROVIDERS.includes('apple') && <OAuthSignInButton provider="apple" verb="Sign in with" onLeave={leaveForProvider} />}
+                            {google && <OAuthSignInButton provider="google" verb="Sign in with" onLeave={leaveForProvider} />}
+                            {apple && <OAuthSignInButton provider="apple" verb="Sign in with" onLeave={leaveForProvider} />}
+                            {passkey && <PasskeySignInButton onSignedIn={enterAtOnce} />}
                         </>
                     )
                 }

@@ -36,6 +36,17 @@ The iPhone and Android app asks for the second step from version 1.0.4. An older
 
 The desktop app signs in through your browser: the second step happens there, and the app opens already through it.
 
+### Sign in with a passkey alone
+
+A passkey counts as both steps: it lives on your device, and the device checks it is you with Face ID, Touch ID, Windows Hello or its PIN. So once you have added one, you can skip the email code:
+
+- On the sign-in page, click **Continue with a passkey** and pick your passkey in your device's window. You land in your workspace, with no code and no second step.
+- Your browser may also offer your passkey right in the email field: pick it there, it does the same.
+- A passkey that was removed from your account, or one that belongs to no account with two-step verification, is refused. Sign in with your email, Google, Apple or phone instead, then check your passkeys in the **Security** tab.
+- Each try counts with your backup codes: after 10 tries in 15 minutes, wait a few minutes before the next one.
+
+A security key that cannot store passkeys of its own (some older YubiKeys) does not show up in that window: sign in with your email, then use it as your second step.
+
 Passkeys work on app.rerun.build. On an organization's own address, sign in with your authenticator app or a backup code: the passkey options are not offered there.
 
 ## Where you're signed in

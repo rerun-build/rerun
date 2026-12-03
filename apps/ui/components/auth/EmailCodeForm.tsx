@@ -165,7 +165,7 @@ export function EmailCodeForm({
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormControl>
-                                            <Input type="email" label={t('label')} placeholder={`you@${exampleDomain}`} autoComplete="email" {...field} />
+                                            <Input type="email" label={t('label')} placeholder={`you@${exampleDomain}`} autoComplete="email webauthn" {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
