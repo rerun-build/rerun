@@ -1,13 +1,12 @@
 import { after } from 'next/server'
-import { agentAddress, agentKindOfEngineId, agentKindPolicy, FOREMAN_AGENT_ID, isWhiteLabel, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_CONNECTION_ID, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
+import { agentAddress, agentKindOfEngineId, agentKindPolicy, FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_CONNECTION_ID, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
 
 import { memberActor } from '@/app/api/_auth/access'
 import { membersReachingBox } from '@/app/api/_auth/box-reach'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { BANNER_WARM_INLINE_MS, alertBanner, buildUnsubscribeUrl, emailPortrait, pushNotification, sendNotificationEmail } from '@rerun/cloud/email'
-import { notificationUrl } from '@/lib/app-url'
-import { brandAppUrl } from '@/lib/brand/urls'
+import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import type { NotificationPayload } from '@/lib/engine/types'
@@ -27,7 +26,6 @@ import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { copyToShippedForemanRow, openForemanRoutineThread } from '@/lib/foreman/conversation'
 import { isCheckinAnnouncement, openCheckinThread } from '@/lib/foreman/checkin-thread'
 import { generateRunTitle } from '@/lib/ai/generate-run-title'
-import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
@@ -135,7 +133,7 @@ export async function recordNotification(token: string, payload: NotificationPay
     if (!engine.isSandbox && notification.kind === 'done' && isRunCompletion(notification.event) && provider && provider !== RERUN_CONNECTION_ID) after(() => closeReconnectedAccounts(engine.workspaceId, provider))
     if (!engine.isSandbox && !isSilentRoutineEnd(notification)) {
         const sourceKey = incidentKeyFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId })
-        await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients, members: audience.members })
+        await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients, members: audience.members, notificationIds: Object.fromEntries(Object.keys(recipients).map(userId => [userId, stored.id])) })
     }
 
     return { ok: true }
@@ -406,7 +404,7 @@ async function emailIncident(supabase: ServiceRoleClient, context: IncidentConte
             reason: emailReasonSentence(reason, context.agentName, emailTranslator(locale, brand.name)),
             portraitUrl,
             boardUrl,
-            conversationUrl: notificationLink(context, brand),
+            conversationUrl: brandNotificationUrl(context.notificationId, context.workspaceId, brand),
             unsubscribeUrl: buildUnsubscribeUrl(userId, appUrl, 'runs'),
             locale,
             brand,
@@ -418,11 +416,6 @@ async function emailIncident(supabase: ServiceRoleClient, context: IncidentConte
 
 // A person of an organization may have several of its workspaces: the one the notification is in goes
 // with the link.
-function notificationLink({ notificationId, workspaceId }: Pick<IncidentContext, 'notificationId' | 'workspaceId'>, brand: Brand): string {
-    const url = notificationUrl(notificationId, brandAppUrl(brand))
-    return isWhiteLabel(brand) ? `${url}&${WORKSPACE_PARAM}=${workspaceId}` : url
-}
-
 function attempted(send: () => Promise<boolean>): Promise<boolean> {
     return send().catch((err: unknown) => {
         console.error('[notification] failed to send the incident', err)

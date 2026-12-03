@@ -157,25 +157,30 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
     const fresh = mentioned.filter(member => !unread.has(member.id))
     if (fresh.length === 0) return
 
-    const { error } = await supabase.from('notifications').insert<NotificationInsert>(
-        fresh.map(member => ({
-            workspace_id: agent.workspace_id,
-            space_id: agent.space_id,
-            agent_id: agent.id,
-            engine_agent_id: sent.target.engineAgentId,
-            engine_session_id: engineSessionId,
-            event: MEMBER_MENTIONED_EVENT,
-            kind: 'info',
-            message,
-            metadata: metadata as unknown as NotificationInsert['metadata'],
-            recipients: { [member.id]: 'mentioned' } as unknown as NotificationInsert['recipients'],
-            notified_at: now,
-        })),
-    )
+    const { data: stored, error } = await supabase
+        .from('notifications')
+        .insert<NotificationInsert>(
+            fresh.map(member => ({
+                workspace_id: agent.workspace_id,
+                space_id: agent.space_id,
+                agent_id: agent.id,
+                engine_agent_id: sent.target.engineAgentId,
+                engine_session_id: engineSessionId,
+                event: MEMBER_MENTIONED_EVENT,
+                kind: 'info',
+                message,
+                metadata: metadata as unknown as NotificationInsert['metadata'],
+                recipients: { [member.id]: 'mentioned' } as unknown as NotificationInsert['recipients'],
+                notified_at: now,
+            })),
+        )
+        .select('id, recipients')
     if (error) {
         console.error('[mention] failed to store the notifications', error)
         return
     }
+    // One row per member, each naming its one recipient: the tag their tab rings with.
+    const notificationIds = Object.fromEntries((stored ?? []).flatMap(row => Object.keys((row.recipients ?? {}) as Record<string, unknown>).map(userId => [userId, row.id])))
 
     const recipients: NotificationRecipients = Object.fromEntries(fresh.map(member => [member.id, 'mentioned']))
     await pushNotification(supabase, {
@@ -188,6 +193,7 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
         recipients,
         members: (users ?? []).map(user => ({ id: user.id, prefs: user.email_notification_prefs })),
         mention: { authorName, messageId },
+        notificationIds,
     })
 }
 

@@ -73,7 +73,7 @@ describe('notifyMentions', () => {
         expect(state.db?.writes('notifications')).toEqual([
             {
                 method: 'insert',
-                filters: [],
+                filters: [{ table: 'notifications', method: 'select', args: ['id, recipients'] }],
                 payload: [
                     expect.objectContaining({
                         agent_id: 'agent-closer',

@@ -764,6 +764,8 @@ export type Database = {
           revoked_at: string | null
           token: string
           user_id: string
+          web_push_auth: string | null
+          web_push_p256dh: string | null
         }
         Insert: {
           app_version?: string | null
@@ -774,6 +776,8 @@ export type Database = {
           revoked_at?: string | null
           token: string
           user_id: string
+          web_push_auth?: string | null
+          web_push_p256dh?: string | null
         }
         Update: {
           app_version?: string | null
@@ -784,6 +788,8 @@ export type Database = {
           revoked_at?: string | null
           token?: string
           user_id?: string
+          web_push_auth?: string | null
+          web_push_p256dh?: string | null
         }
         Relationships: []
       }
