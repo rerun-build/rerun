@@ -482,13 +482,12 @@ describe('signing in from the mobile app and its account', () => {
             expect(state.db?.writes('device_tokens')[0]).toMatchObject({ method: 'upsert', payload: { user_id: 'user-ada', token: PUSH_TOKEN, platform: 'ios', app_version: '1.0.2 (38)', revoked_at: null } })
         })
 
-        it('leaves a token another account still uses to that account', async () => {
+        // RER-675: a phone switched to another account while the previous one never revoked its token.
+        it('hands a token another account still holds to the account signed in on the phone', async () => {
             state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-grace', revoked_at: null, last_seen_at: minutesFromNow(-60) }] satisfies Rows<'device_tokens'>
             const { POST } = await import('@/app/api/v1/me/devices/route')
-            const res = await callRoute(POST, mobileApi.registerDevice, { body: { token: PUSH_TOKEN, platform: 'ios' } })
-            expect(res.status).toBe(409)
-            await expectContract(mobileApi.registerDevice, res, 409)
-            expect(state.db?.writes('device_tokens')).toEqual([])
+            await expectContract(mobileApi.registerDevice, await callRoute(POST, mobileApi.registerDevice, { body: { token: PUSH_TOKEN, platform: 'ios' } }))
+            expect(state.db?.writes('device_tokens')).toEqual([expect.objectContaining({ method: 'upsert', payload: expect.objectContaining({ user_id: 'user-ada', token: PUSH_TOKEN, revoked_at: null }) })])
         })
 
         it('revokes the caller\'s own token on sign-out', async () => {
