@@ -47,8 +47,10 @@ type DataBrowserProps = {
 }
 
 type ViewDialog = { open: boolean; view?: TableView; layout?: CardLayout }
+type ColumnWidths = Record<string, number>
 
 const NO_ROWS: DbRow[] = []
+const NO_WIDTHS: ColumnWidths = {}
 
 export function DataBrowser({ source, initial, onInitialConsumed, onExpand, table: pinnedTable, onTableDropped }: DataBrowserProps) {
     const locale = useLocale()
@@ -86,6 +88,11 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
     // column does not change looks from one page to the next.
     const [kindSample, setKindSample] = useState<{ key: string; rows: DbRow[] } | null>(null)
     const [openRow, setOpenRow] = useState<DbRow | null>(null)
+    // Widths being dragged, or being saved, for one table and view; once saved, the view holds them.
+    const [draftWidths, setDraftWidths] = useState<{ key: string; widths: ColumnWidths } | null>(null)
+    // All rows is no saved view, and a source may not save widths: there, by table and view, they last
+    // until another table opens or the panel closes.
+    const [sessionWidths, setSessionWidths] = useState<Record<string, ColumnWidths>>({})
 
     // Kept out of loadTables' deps: callers pass this callback inline, and a fresh identity on every
     // render would make the effect below refetch forever.
@@ -163,6 +170,10 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
 
     const activeView = activeId && activeId !== ALL_ROWS ? views.find(view => view.id === activeId) : undefined
     const boardView = activeView?.layout === 'board' && activeView.groupBy ? (activeView as TableView & { groupBy: string }) : undefined
+    const widthsKey = `${selected}\u0000${activeId}`
+    const savesWidths = activeView !== undefined && source.setViewWidth !== undefined
+    const columnWidths =
+        draftWidths?.key === widthsKey ? draftWidths.widths : ((savesWidths ? activeView.widths : (sessionWidths[widthsKey] ?? activeView?.widths)) ?? NO_WIDTHS)
 
     // A view brings its own order; a click on a header overrides it until the view changes.
     useEffect(() => {
@@ -399,6 +410,29 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
         onViewSaved(result.view)
     }
 
+    const withWidth = (column: string, width: number | undefined): ColumnWidths => {
+        const { [column]: _previous, ...others } = columnWidths
+        return width === undefined ? others : { ...others, [column]: width }
+    }
+
+    const resizeColumn = (column: string, width: number) => setDraftWidths({ key: widthsKey, widths: withWidth(column, width) })
+
+    const saveColumnWidth = async (column: string, width: number | undefined) => {
+        if (!selected) return
+        const widths = withWidth(column, width)
+        const key = widthsKey
+        if (!activeView || !source.setViewWidth) {
+            setSessionWidths(current => ({ ...current, [key]: widths }))
+            setDraftWidths(null)
+            return
+        }
+        setDraftWidths({ key, widths })
+        const result = await source.setViewWidth(selected, activeView.id, column, width ?? null)
+        if (result.success) setViews(current => current.map(view => (view.id === result.view.id ? result.view : view)))
+        else toast.error(t('saveWidthFailed'), { description: errorText(result) })
+        setDraftWidths(current => (current?.key === key && current.widths === widths ? null : current))
+    }
+
     const deleteView = async (view: TableView) => {
         if (!selected) return
         const result = await source.deleteView(selected, view.id)
@@ -522,6 +556,9 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
                         sourcesOf={sourcesOf}
                         showSources={showSources}
                         onOpenSources={setOpenRow}
+                        widths={columnWidths}
+                        onResize={resizeColumn}
+                        onResizeEnd={saveColumnWidth}
                     />
                 )}
             </div>

@@ -45,6 +45,15 @@ export async function saveTableViewAction(scope: DataScope, table: string, input
     }
 }
 
+export async function setTableViewWidthAction(scope: DataScope, table: string, id: string, column: string, width: number | null): Promise<ActionResult<{ view: TableView }>> {
+    try {
+        const { conn, base } = await resolve(scope)
+        return { success: true, view: await engine.setTableViewWidth(conn, base, table, id, { column, width }) }
+    } catch (err) {
+        return { success: false, ...describe(err, 'saveViewFailed') }
+    }
+}
+
 export async function deleteTableViewAction(scope: DataScope, table: string, id: string): Promise<ActionResult> {
     try {
         const { conn, base } = await resolve(scope)

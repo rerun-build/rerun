@@ -7,6 +7,7 @@
         "purgeTableFailed": "Tabelle konnte nicht geleert werden",
         "addViewFailed": "Diese Ansicht konnte nicht hinzugefügt werden",
         "deleteViewFailed": "Diese Ansicht konnte nicht gelöscht werden",
+        "saveWidthFailed": "Die Spaltenbreite konnte nicht gespeichert werden",
         "unavailable": "Datenbank nicht verfügbar",
         "tryAgain": "Erneut versuchen",
         "rowCount": "{count, plural, one {{total} Zeile} other {{total} Zeilen}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Alle Zeilen dieser Seite auswählen",
         "selectRow": "Zeile auswählen",
-        "sources": "Quellen"
+        "sources": "Quellen",
+        "resizeColumn": "Größe von {column} ändern"
     },
     "cell": {
         "yes": "Ja",

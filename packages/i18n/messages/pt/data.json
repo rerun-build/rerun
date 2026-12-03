@@ -7,6 +7,7 @@
         "purgeTableFailed": "Falha ao esvaziar a tabela",
         "addViewFailed": "Não foi possível adicionar esta visualização",
         "deleteViewFailed": "Não foi possível excluir esta visualização",
+        "saveWidthFailed": "Não foi possível salvar a largura desta coluna",
         "unavailable": "Banco de dados indisponível",
         "tryAgain": "Tentar de novo",
         "rowCount": "{count, plural, one {{total} linha} other {{total} linhas}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Selecionar todas as linhas desta página",
         "selectRow": "Selecionar linha",
-        "sources": "Fontes"
+        "sources": "Fontes",
+        "resizeColumn": "Redimensionar {column}"
     },
     "cell": {
         "yes": "Sim",

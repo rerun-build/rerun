@@ -7,6 +7,7 @@
         "purgeTableFailed": "테이블을 비우지 못했어요",
         "addViewFailed": "이 보기를 추가하지 못했어요",
         "deleteViewFailed": "이 보기를 삭제하지 못했어요",
+        "saveWidthFailed": "이 열의 너비를 저장할 수 없습니다",
         "unavailable": "데이터베이스를 사용할 수 없어요",
         "tryAgain": "다시 시도",
         "rowCount": "{count, plural, other {{total}개 행}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "이 페이지의 모든 행 선택",
         "selectRow": "행 선택",
-        "sources": "출처"
+        "sources": "출처",
+        "resizeColumn": "{column} 크기 조정"
     },
     "cell": {
         "yes": "예",

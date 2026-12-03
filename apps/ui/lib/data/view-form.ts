@@ -77,17 +77,20 @@ export function toneColumn(values: Pick<ViewFormValues, 'layout' | 'fields' | 'g
     return unpick(values.fields.badge)
 }
 
-// `where` has no editor yet: a filter the agent saved survives an edit made in the app.
+// `where` and `widths` have no editor: a filter the agent saved, and the widths dragged on the table,
+// survive an edit made in the app.
 export function formValuesToInput(values: ViewFormValues, base?: TableView): TableViewInput {
     const used = new Set(columnsInUse(values))
     const roles = values.layout === 'table' ? [] : CARD_FIELD_ROLES.filter(role => values.layout === 'list' || role !== 'date')
     const fields: CardFields = Object.fromEntries(roles.flatMap(role => (unpick(values.fields[role]) ? [[role, values.fields[role]]] : [])))
     const formats = Object.fromEntries(Object.entries(values.formats).filter(([column, format]) => used.has(column) && format !== NONE))
     const tones = Object.fromEntries(Object.entries(values.tones).filter(([, tone]) => tone !== NONE)) as Record<string, CardTone>
+    const widths = values.layout === 'table' ? Object.fromEntries(Object.entries(base?.widths ?? {}).filter(([column]) => used.has(column))) : {}
     return {
         name: values.name.trim(),
         layout: values.layout,
         ...(values.layout === 'table' ? { columns: values.columns } : { fields }),
+        ...(Object.keys(widths).length ? { widths } : {}),
         ...(Object.keys(formats).length ? { formats } : {}),
         ...(Object.keys(tones).length && toneColumn(values) ? { tones } : {}),
         ...(values.layout === 'board' ? { groupBy: unpick(values.groupBy) } : {}),

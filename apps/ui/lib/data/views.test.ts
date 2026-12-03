@@ -50,6 +50,12 @@ describe('view form', () => {
         expect(formValuesToInput(values)).toEqual({ name: 'All', layout: 'table', columns: ['name'] })
     })
 
+    it('keeps the column widths of the columns still shown', () => {
+        const view = { id: 'v', table: 't', name: 'Narrow', position: 0, layout: 'table' as const, columns: ['id', 'name', 'note'], widths: { id: 64, note: 300 } }
+        const values = { ...viewToFormValues(view, ['id', 'name', 'note']), columns: ['id', 'name'] }
+        expect(formValuesToInput(values, view)).toEqual({ name: 'Narrow', layout: 'table', columns: ['id', 'name'], widths: { id: 64 } })
+    })
+
     it('previews a board from the rows on screen', () => {
         const card = previewCard(
             { name: 'x', layout: 'board', groupBy: 'stage', fields: { title: 'name' } },

@@ -7,6 +7,7 @@
         "purgeTableFailed": "Tabel leegmaken mislukt",
         "addViewFailed": "Kan deze weergave niet toevoegen",
         "deleteViewFailed": "Kan deze weergave niet verwijderen",
+        "saveWidthFailed": "Kan de breedte van deze kolom niet opslaan",
         "unavailable": "Database niet beschikbaar",
         "tryAgain": "Opnieuw proberen",
         "rowCount": "{count, plural, one {{total} rij} other {{total} rijen}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Alle rijen op deze pagina selecteren",
         "selectRow": "Rij selecteren",
-        "sources": "Bronnen"
+        "sources": "Bronnen",
+        "resizeColumn": "Formaat van {column} wijzigen"
     },
     "cell": {
         "yes": "Ja",

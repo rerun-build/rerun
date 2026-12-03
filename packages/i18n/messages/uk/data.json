@@ -7,6 +7,7 @@
         "purgeTableFailed": "Не вдалося очистити таблицю",
         "addViewFailed": "Не вдалося додати це подання",
         "deleteViewFailed": "Не вдалося видалити це подання",
+        "saveWidthFailed": "Не вдалося зберегти ширину цього стовпця",
         "unavailable": "База даних недоступна",
         "tryAgain": "Спробувати ще раз",
         "rowCount": "{count, plural, one {{total} рядок} few {{total} рядки} many {{total} рядків} other {{total} рядка}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Вибрати всі рядки на цій сторінці",
         "selectRow": "Вибрати рядок",
-        "sources": "Джерела"
+        "sources": "Джерела",
+        "resizeColumn": "Змінити ширину {column}"
     },
     "cell": {
         "yes": "Так",

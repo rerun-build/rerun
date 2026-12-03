@@ -7,6 +7,7 @@
         "purgeTableFailed": "清空表格失败",
         "addViewFailed": "无法添加此视图",
         "deleteViewFailed": "无法删除此视图",
+        "saveWidthFailed": "无法保存此列的宽度",
         "unavailable": "数据库不可用",
         "tryAgain": "重试",
         "rowCount": "{count, plural, other {{total} 行}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "选择本页所有行",
         "selectRow": "选择行",
-        "sources": "来源"
+        "sources": "来源",
+        "resizeColumn": "调整 {column} 的宽度"
     },
     "cell": {
         "yes": "是",

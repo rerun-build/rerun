@@ -1,4 +1,4 @@
-import { deleteTableViewAction, listTableViewsAction, readTableGroupsAction, readTableSourcesAction, saveTableViewAction, updateTableRowAction } from '@/app/api/_actions/data-views.actions'
+import { deleteTableViewAction, listTableViewsAction, readTableGroupsAction, readTableSourcesAction, saveTableViewAction, setTableViewWidthAction, updateTableRowAction } from '@/app/api/_actions/data-views.actions'
 import type { EngineDbRows, EngineDbTable } from '@/lib/engine/types'
 import type { ActionRefusal } from '@/lib/i18n/action-error'
 import type { EngineDbGroup, RowFilter, TableSourcesRequest, TableSourcesResult, TableView, TableViewInput } from '@rerun/contracts'
@@ -41,6 +41,8 @@ export type DataSource = {
     exportUrl: (table: string, params: DataExportParams) => string
     listViews: (table: string) => Promise<Result<{ views: TableView[] }>>
     saveView: (table: string, input: TableViewInput, id?: string) => Promise<Result<{ view: TableView }>>
+    /** Sets one column's width on a saved view, or gives it back to the column with null. Absent: widths last as long as the browser stays on the table. */
+    setViewWidth?: (table: string, id: string, column: string, width: number | null) => Promise<Result<{ view: TableView }>>
     deleteView: (table: string, id: string) => Promise<Result>
     readGroups: (table: string, params: DataGroupParams) => Promise<Result<{ groups: EngineDbGroup[] }>>
     updateRow: (table: string, rowid: number | string, values: Record<string, SqlValue>) => Promise<Result<{ row: Record<string, unknown> }>>
@@ -53,10 +55,11 @@ export type DataSource = {
     emptyDescription: string
 }
 
-export function viewActions(scope: DataScope): Pick<DataSource, 'listViews' | 'saveView' | 'deleteView' | 'readGroups' | 'updateRow' | 'readSources'> {
+export function viewActions(scope: DataScope): Pick<DataSource, 'listViews' | 'saveView' | 'setViewWidth' | 'deleteView' | 'readGroups' | 'updateRow' | 'readSources'> {
     return {
         listViews: table => listTableViewsAction(scope, table),
         saveView: (table, input, id) => saveTableViewAction(scope, table, input, id),
+        setViewWidth: (table, id, column, width) => setTableViewWidthAction(scope, table, id, column, width),
         deleteView: (table, id) => deleteTableViewAction(scope, table, id),
         readGroups: (table, params) => readTableGroupsAction(scope, table, params),
         updateRow: (table, rowid, values) => updateTableRowAction(scope, table, rowid, values),

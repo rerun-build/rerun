@@ -7,6 +7,7 @@
         "purgeTableFailed": "Échec du vidage de la table",
         "addViewFailed": "Impossible d'ajouter cette vue",
         "deleteViewFailed": "Impossible de supprimer cette vue",
+        "saveWidthFailed": "Impossible d'enregistrer la largeur de cette colonne",
         "unavailable": "Base de données indisponible",
         "tryAgain": "Réessayer",
         "rowCount": "{count, plural, one {{total} ligne} other {{total} lignes}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Sélectionner toutes les lignes de cette page",
         "selectRow": "Sélectionner la ligne",
-        "sources": "Sources"
+        "sources": "Sources",
+        "resizeColumn": "Redimensionner {column}"
     },
     "cell": {
         "yes": "Oui",

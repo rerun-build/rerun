@@ -7,6 +7,7 @@
         "purgeTableFailed": "No se pudo vaciar la tabla",
         "addViewFailed": "No se pudo añadir esta vista",
         "deleteViewFailed": "No se pudo eliminar esta vista",
+        "saveWidthFailed": "No se pudo guardar el ancho de esta columna",
         "unavailable": "Base de datos no disponible",
         "tryAgain": "Reintentar",
         "rowCount": "{count, plural, one {{total} fila} other {{total} filas}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Seleccionar todas las filas de esta página",
         "selectRow": "Seleccionar fila",
-        "sources": "Fuentes"
+        "sources": "Fuentes",
+        "resizeColumn": "Cambiar el tamaño de {column}"
     },
     "cell": {
         "yes": "Sí",

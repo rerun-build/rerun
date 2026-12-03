@@ -23,6 +23,7 @@
         "purgeTableFailed": "Failed to purge table",
         "addViewFailed": "Could not add this view",
         "deleteViewFailed": "Could not delete this view",
+        "saveWidthFailed": "Could not save this column width",
         "unavailable": "Database unavailable",
         "tryAgain": "Try again",
         "rowCount": "{count, plural, one {{total} row} other {{total} rows}}",
@@ -77,7 +78,8 @@
     "table": {
         "selectAllRows": "Select all rows on this page",
         "selectRow": "Select row",
-        "sources": "Sources"
+        "sources": "Sources",
+        "resizeColumn": "Resize {column}"
     },
     "cell": {
         "yes": "Yes",

@@ -7,6 +7,7 @@
         "purgeTableFailed": "تعذّر إفراغ الجدول",
         "addViewFailed": "تعذّرت إضافة هذا العرض",
         "deleteViewFailed": "تعذّر حذف هذا العرض",
+        "saveWidthFailed": "تعذّر حفظ عرض هذا العمود",
         "unavailable": "قاعدة البيانات غير متاحة",
         "tryAgain": "حاول مجددًا",
         "rowCount": "{count, plural, zero {{total} صف} one {صف واحد} two {صفّان} few {{total} صفوف} many {{total} صفًا} other {{total} صف}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "تحديد كل الصفوف في هذه الصفحة",
         "selectRow": "تحديد الصف",
-        "sources": "المصادر"
+        "sources": "المصادر",
+        "resizeColumn": "تغيير حجم {column}"
     },
     "cell": {
         "yes": "نعم",

@@ -7,6 +7,7 @@
         "purgeTableFailed": "無法清空資料表",
         "addViewFailed": "無法新增這個檢視",
         "deleteViewFailed": "無法刪除這個檢視",
+        "saveWidthFailed": "無法儲存此欄的寬度",
         "unavailable": "資料庫無法使用",
         "tryAgain": "再試一次",
         "rowCount": "{count, plural, other {{total} 列}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "選取此頁所有資料列",
         "selectRow": "選取資料列",
-        "sources": "來源"
+        "sources": "來源",
+        "resizeColumn": "調整 {column} 的寬度"
     },
     "cell": {
         "yes": "是",

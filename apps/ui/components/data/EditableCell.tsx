@@ -18,9 +18,11 @@ type EditableCellProps = {
     onCommit?: (text: string) => Promise<boolean>
     /** Shown after the value, outside its truncation, e.g. the check of an email. */
     adornment?: ReactNode
+    /** The column was given a width: the value fills it instead of stopping at the cap of a text cell. */
+    fillsWidth?: boolean
 }
 
-export function EditableCell({ value, column, format, context, currency, onCommit, adornment }: EditableCellProps) {
+export function EditableCell({ value, column, format, context, currency, onCommit, adornment, fillsWidth = false }: EditableCellProps) {
     const [draft, setDraft] = useState<string | null>(null)
     const [saving, setSaving] = useState(false)
 
@@ -62,7 +64,7 @@ export function EditableCell({ value, column, format, context, currency, onCommi
             title={cellInputText(value)}
             className={cn('flex min-h-5 min-w-0 items-center truncate', isNumericKind(column.kind) && !format && 'justify-end', adornment && 'gap-2', onCommit && 'cursor-text')}
         >
-            {format ? formatCell(value, format, context) : <FriendlyCell value={value} column={column} currency={currency} tones={context.tones} />}
+            {format ? formatCell(value, format, context) : <FriendlyCell value={value} column={column} currency={currency} tones={context.tones} className={fillsWidth ? 'max-w-none' : undefined} />}
             {adornment}
         </div>
     )

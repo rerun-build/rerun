@@ -7,6 +7,7 @@
         "purgeTableFailed": "Tabelul nu a putut fi golit",
         "addViewFailed": "Această vizualizare nu a putut fi adăugată",
         "deleteViewFailed": "Această vizualizare nu a putut fi ștearsă",
+        "saveWidthFailed": "Lățimea acestei coloane nu a putut fi salvată",
         "unavailable": "Bază de date indisponibilă",
         "tryAgain": "Încercați din nou",
         "rowCount": "{count, plural, one {{total} rând} few {{total} rânduri} other {{total} de rânduri}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Selectați toate rândurile de pe această pagină",
         "selectRow": "Selectați rândul",
-        "sources": "Surse"
+        "sources": "Surse",
+        "resizeColumn": "Redimensionează {column}"
     },
     "cell": {
         "yes": "Da",

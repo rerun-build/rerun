@@ -7,6 +7,7 @@
         "purgeTableFailed": "Tablo boşaltılamadı",
         "addViewFailed": "Bu görünüm eklenemedi",
         "deleteViewFailed": "Bu görünüm silinemedi",
+        "saveWidthFailed": "Bu sütunun genişliği kaydedilemedi",
         "unavailable": "Veritabanı kullanılamıyor",
         "tryAgain": "Tekrar deneyin",
         "rowCount": "{count, plural, one {{total} satır} other {{total} satır}}",
@@ -61,7 +62,8 @@
     "table": {
         "selectAllRows": "Bu sayfadaki tüm satırları seç",
         "selectRow": "Satırı seç",
-        "sources": "Kaynaklar"
+        "sources": "Kaynaklar",
+        "resizeColumn": "{column} boyutunu değiştir"
     },
     "cell": {
         "yes": "Evet",

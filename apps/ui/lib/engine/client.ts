@@ -53,6 +53,7 @@ import {
     type RowFilter,
     type TableView,
     type TableViewInput,
+    type ViewColumnWidth,
     agentArchivePlanSchema,
     agentDuplicateResultSchema,
     agentImportResultSchema,
@@ -503,6 +504,11 @@ export async function listTableViews(conn: EngineConnection, base: string, table
 export async function saveTableView(conn: EngineConnection, base: string, table: string, input: TableViewInput, id?: string): Promise<TableView> {
     const path = `${base}/tables/${encodeURIComponent(table)}/views${id ? `/${encodeURIComponent(id)}` : ''}`
     return request(conn, path, { method: id ? 'PUT' : 'POST', body: JSON.stringify(input) }, d => engineTableViewSchema.parse(d).view)
+}
+
+export async function setTableViewWidth(conn: EngineConnection, base: string, table: string, id: string, body: ViewColumnWidth): Promise<TableView> {
+    const path = `${base}/tables/${encodeURIComponent(table)}/views/${encodeURIComponent(id)}/widths`
+    return request(conn, path, { method: 'PATCH', body: JSON.stringify(body) }, d => engineTableViewSchema.parse(d).view)
 }
 
 export async function deleteTableView(conn: EngineConnection, base: string, table: string, id: string): Promise<void> {
