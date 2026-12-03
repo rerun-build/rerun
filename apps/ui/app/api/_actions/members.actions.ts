@@ -58,8 +58,8 @@ export async function inviteToWorkspaceAction(rawEmail: string, rawBoxScope: Box
 
 export async function revokeInvitationAction(invitationId: string): Promise<ActionResult> {
     try {
-        const { workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
-        return await revokeInvitation(supabase, workspace.id, invitationId)
+        const { userId, workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
+        return await revokeInvitation(supabase, workspace.id, invitationId, { kind: 'member', userId })
     } catch (err) {
         return failureOf(err, 'revokeInvitationFailed')
     }
@@ -72,7 +72,7 @@ export async function removeMemberAction(targetUserId: string): Promise<ActionRe
         // console, where one of their own is opened for them.
         refuseManagedWorkspace(workspace)
         if (targetUserId === userId) return failure('cannotRemoveSelf')
-        return await removeMember(supabase, workspace.id, targetUserId, { openOne: false })
+        return await removeMember(supabase, workspace.id, targetUserId, { openOne: false, by: { kind: 'member', userId } })
     } catch (err) {
         return failureOf(err, 'removeMemberFailed')
     }
@@ -80,8 +80,8 @@ export async function removeMemberAction(targetUserId: string): Promise<ActionRe
 
 export async function setMemberRoleAction(targetUserId: string, role: WorkspaceRole): Promise<ActionResult> {
     try {
-        const { workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
-        return await changeMemberRole(supabase, workspace.id, targetUserId, role)
+        const { userId, workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
+        return await changeMemberRole(supabase, workspace.id, targetUserId, role, { kind: 'member', userId })
     } catch (err) {
         return failureOf(err, 'changeRoleFailed')
     }
@@ -91,10 +91,10 @@ export async function setMemberRoleAction(targetUserId: string, role: WorkspaceR
 // reaches every Box whatever the scope, so theirs is not changed.
 export async function setMemberBoxScopeAction(targetUserId: string, boxScope: BoxScope): Promise<ActionResult> {
     try {
-        const { workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
+        const { userId, workspace, supabase } = await requireAdminContext(MEMBERS_ADMIN_ONLY)
         if (boxScope !== 'all' && boxScope !== 'assigned') return failure('unknownScope')
 
-        return await changeMemberBoxScope(supabase, workspace.id, targetUserId, boxScope)
+        return await changeMemberBoxScope(supabase, workspace.id, targetUserId, boxScope, { kind: 'member', userId })
     } catch (err) {
         return failureOf(err, 'changeMemberBoxesFailed')
     }

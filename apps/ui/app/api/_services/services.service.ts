@@ -2,6 +2,7 @@ import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type Vaul
 
 import { requireLightSessionActor, signerIdOf, workspaceActor, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
+import { auditByOf, auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncAppConnector, unbindAgent } from '@rerun/cloud/apps.server'
 import { isAppSlug } from '@rerun/cloud/apps'
@@ -14,7 +15,7 @@ import { deleteConnectorToken } from '@/lib/vault/tokens'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { decompileMigrationCopy } from '@/lib/vault/copies'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
-import { assertCanChangeItem, canChangeItem, lendVaultEntry, rethrowConflict, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
+import { assertCanChangeItem, canChangeItem, lendVaultEntry, readItem, recordVaultAccess, recordVaultAdded, rethrowConflict, vaultContext, type VaultContext } from '@/app/api/_services/vault.service'
 import { AccessDeniedError } from '@/app/api/_auth/access'
 import { getMcpServerStatuses, supportsVault } from '@/lib/engine/client'
 import type { ConnectionTest } from '@/lib/services/connection-test'
@@ -480,6 +481,7 @@ export async function installService(
     const vault = await vaultInstallTarget(agentId, key, method, values, Boolean(opts?.ownEntry), actor)
     if (vault?.lend) {
         const item = await lendVaultEntry(vault.ctx, vault.lend, vault.engineAgentId)
+        recordVaultAccess(vault.ctx, vault.lend, item, { engineAgentId: vault.engineAgentId }, auditByOfCaller(actor, { agentId }))
         return { status: 'installed', key, slug: manifest.slug, name: manifest.name, toolNames: item.mcpServers.map(server => server.name), message: `${manifest.name} installed. Its tools become available on your next turn.` }
     }
     if (missing.length > 0 || opts?.pending) {
@@ -517,6 +519,8 @@ export async function installService(
             return { status: 'needs_auth', key, slug: manifest.slug, name: manifest.name, app, message: `${manifest.name} needs the user to pick the account you act with. A picker has been shown to them.` }
         }
     }
+    // A paid app is logged when an account is picked for the coworker (`attachAgentToConnection`).
+    if (!app) recordInstalled(agentId, manifest.name, actor, vault, intoVault?.item ?? null)
     if (test?.outcome === 'outage') {
         return { status: 'installed', key, slug: manifest.slug, name: manifest.name, toolNames, test, message: `${manifest.name} installed with the key the user typed, but ${manifest.name} did not answer the connection test (down or slow). The key is kept: tell the user to try again in a minute if its tools fail.` }
     }
@@ -646,7 +650,9 @@ async function installTarget(agentId: string, manifest: ServiceManifest, slugOrK
 export async function markServiceAuthorized(agentId: string, key: string, actor?: Actor): Promise<void> {
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
     const entry = (await readRegistry(conn, engineAgentId)).services[key]
-    if (entry) await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active' })
+    if (!entry) return
+    await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active' })
+    if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
 }
 
 // Flip a managed service to active and record the connected account label, after the managed
@@ -657,6 +663,7 @@ export async function markManagedAuthorized(agentId: string, key: string, accoun
     if (!entry) return
     const managed = { provider: entry.managed?.provider ?? '', serverName: entry.managed?.serverName ?? '', ...(accountEmail ? { accountEmail } : {}) }
     await upsertRegistryEntry(conn, engineAgentId, key, { ...entry, status: 'active', managed, ...(accountEmail ? { label: accountEmail } : {}) })
+    if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
 }
 
 // Flip a Composio service to active once its connected account is verified ACTIVE. The
@@ -671,6 +678,7 @@ export async function markComposioAuthorized(agentId: string, key: string, conne
     await upsertRegistryEntry(conn, engineAgentId, key, { ...(stale ? unlabelled : entry), status: 'active', composio, ...(accountLabel ? { label: accountLabel } : {}) })
     // A lent entry is patched through vaultPatchOf, which never clears a label.
     if (stale && entry.vaultItemId) await patchVaultItem(conn, entry.vaultItemId, { label: null })
+    if (entry.status !== 'active') void recordSignedIn(agentId, key, entry.vaultItemId, actor)
 }
 
 // Send a connected service back to its sign-in step without tearing down what the install
@@ -798,11 +806,50 @@ export async function uninstallService(agentId: string, key: string, actor?: Act
     if (entry) await decompileService(conn, engineAgentId, entry, { keepSkills: sharedSkillSlugs(reg, key) })
     // An account the coworker connected itself under the entry's key is no copy: it keeps its place in
     // the coworker's registry, and only the entry leaves.
-    if (entry?.vaultItemId && !(await decompileMigrationCopy(conn, engineAgentId, key, entry, reg))) await detachVaultItem(conn, entry.vaultItemId, engineAgentId)
-    else await removeRegistryEntry(conn, engineAgentId, key)
+    const lentFrom = entry?.vaultItemId && !(await decompileMigrationCopy(conn, engineAgentId, key, entry, reg)) ? entry.vaultItemId : null
+    const detached = lentFrom ? await detachVaultItem(conn, lentFrom, engineAgentId) : null
+    if (!lentFrom) await removeRegistryEntry(conn, engineAgentId, key)
     if (entry?.app && isAppSlug(entry.app.appSlug)) {
         const agent = await appHolderOf(agentId, actor)
         if (agent) await unbindAgent(createServiceRoleClient(), agent.workspace_id, agent.id, entry.app.appSlug)
+    }
+    if (entry && conn.workspaceId) void recordUninstalled(conn.workspaceId, agentId, engineAgentId, key, detached, actor).catch(err => console.error('[audit] app removal not written to the audit log', err))
+}
+
+const appNameOf = async (key: string) => (await loadManifest(parseServiceRegistryKey(key).slug).catch(() => null))?.name ?? key
+
+// An app taken from a coworker leaves the Vault as it was for the others: who may use it changed.
+async function recordUninstalled(workspaceId: number, agentId: string, engineAgentId: string, key: string, detached: VaultItemSummary | null, actor: Actor | undefined) {
+    const by = auditByOfCaller(actor, { agentId })
+    const ctx = await vaultContext(actor).catch(() => null)
+    if (ctx && detached) return recordVaultAccess(ctx, { ...detached, agentIds: [...detached.agentIds, engineAgentId] }, detached, { engineAgentId }, by)
+    const coworker = ctx?.byEngineId.get(engineAgentId)?.name ?? null
+    void recordAudit(workspaceId, by, { action: 'vaultAccessChanged', target: await appNameOf(key), before: coworker, after: 'No coworker', about: { agentId } })
+}
+
+// An app a coworker can use from now on, connected from its panel, the API or its own run: a new
+// entry of the Vault, or one of the Vault it joins.
+function recordInstalled(agentId: string, app: string, actor: Actor | undefined, vault: VaultInstallTarget | null, item: VaultItemSummary | null) {
+    const by = auditByOfCaller(actor, { agentId })
+    if (vault && item) {
+        if (vault.joining) return recordVaultAccess(vault.ctx, { ...item, agentIds: item.agentIds.filter(id => id !== vault.engineAgentId) }, item, { engineAgentId: vault.engineAgentId }, by)
+        return recordVaultAdded(vault.ctx, item, by)
+    }
+    void resolveAgentTarget(agentId, 'use', actor)
+        .then(({ conn }) => {
+            if (conn.workspaceId) void recordAudit(conn.workspaceId, by, { action: 'vaultAppAdded', target: app, about: { agentId } })
+        })
+        .catch(err => console.error('[audit] app install not written to the audit log', err))
+}
+
+// The first sign-in of an app connected from a coworker's panel: the coworker can use it from now on.
+async function recordSignedIn(agentId: string, key: string, vaultItemId: string | undefined, actor: Actor | undefined) {
+    try {
+        if (!vaultItemId) return recordInstalled(agentId, await appNameOf(key), actor, null, null)
+        const ctx = await vaultContext(actor)
+        recordVaultAdded(ctx, await readItem(ctx, vaultItemId), auditByOfCaller(actor, { agentId }))
+    } catch (err) {
+        console.error('[audit] app sign-in not written to the audit log', err)
     }
 }
 
@@ -867,9 +914,10 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
                 invite: asStringArray(args.invite),
                 password: asString(args.password),
                 tables: pageTableRequests(args.tables),
+                audit: auditByOf(actor, { agentId }),
             })
         case 'unpublish_file':
-            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asString(args.path), slug: asString(args.slug) })
+            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asString(args.path), slug: asString(args.slug) }, auditByOf(actor, { agentId }))
         case 'list_published':
             return listPublished(await agentRowIdOf(agentId, workspaceId))
         // The engine addresses agents by its own local ids, so only the hub can build a trigger's

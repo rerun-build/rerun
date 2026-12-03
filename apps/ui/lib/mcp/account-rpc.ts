@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
+import { withAuditCall } from '@/app/api/_services/audit.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { brandText, brandTools } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -102,7 +103,7 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         if (refusal) return rpcError(id, OUT_OF_SCOPE, brandText(refusal, await workspaceBrand(key.workspaceId)))
         try {
             if (isImportKey(key)) assertImportCall(key, name, args)
-            const out = withoutCredentialUrls(key, name, await dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId }))
+            const out = withoutCredentialUrls(key, name, await withAuditCall({ source: 'api', ...(key.createdByUserId ? {} : { by: { kind: 'apiKey', keyId: key.keyId, name: key.name } }) }, () => dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId })))
             if (isImportKey(key) && name === 'create_agent') await bindCreatedAgent(key, out)
             const text = JSON.stringify(out)
             // Backstop under the per-field limits the handlers apply. A tool result stays in the

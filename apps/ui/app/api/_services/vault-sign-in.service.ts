@@ -16,7 +16,7 @@ import type { ManagedOAuthConfig } from '@/lib/managed/types'
 import type { AuthMethod, ServiceManifest } from '@/lib/services/manifest'
 import { composioVaultUserId, revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { loadManifest } from './services.service'
-import { assertCanAdd, readItem, vaultContext, type VaultContext } from './vault.service'
+import { assertCanAdd, readItem, recordVaultAdded, vaultContext, type VaultContext } from './vault.service'
 import { closeVaultAlert } from './vault-alert.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
@@ -95,8 +95,9 @@ export async function connectVaultComposio(ctx: VaultContext, itemId: string, co
     const { toolkit, serverName, userId, connectedAccountId: previous } = item.composio
     const accountLabel = await connectedAccountEmail(account)
     const label = accountLabel ?? (staleAccountLabel(item, accountLabel) ? null : undefined)
-    await patchVaultItem(ctx.conn, item.id, { status: 'active', composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}), ...(accountLabel ? { accountLabel } : {}) }, ...(label === undefined ? {} : { label }) })
+    const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', composio: { toolkit, serverName, connectedAccountId, ...(userId ? { userId } : {}), ...(accountLabel ? { accountLabel } : {}) }, ...(label === undefined ? {} : { label }) })
     await closeVaultAlert(ctx.actor.workspaceId, item.id)
+    if (item.status !== 'active') recordVaultAdded(ctx, connected)
     if (previous && previous !== connectedAccountId) {
         await revokeVaultComposioAccount(ctx.actor.workspaceId, item).catch(err => console.warn(`[vault] former Composio account of entry ${item.id} left connected:`, err instanceof Error ? err.message : err))
     }
@@ -125,6 +126,7 @@ export async function connectVaultManaged(ctx: VaultContext, itemId: string, pro
     if (!provider || item.managed?.provider !== providerId) throw new AppError('providerMismatch')
     const { serverName } = item.managed
     await putVaultToken(ctx.conn, item.id, serverName, managedTokenBundle(provider, token))
-    await patchVaultItem(ctx.conn, item.id, { status: 'active', managed: { provider: providerId, serverName, ...(email ? { accountEmail: email } : {}) }, ...(email ? { label: email } : {}) })
+    const connected = await patchVaultItem(ctx.conn, item.id, { status: 'active', managed: { provider: providerId, serverName, ...(email ? { accountEmail: email } : {}) }, ...(email ? { label: email } : {}) })
     await closeVaultAlert(ctx.actor.workspaceId, item.id)
+    if (item.status !== 'active') recordVaultAdded(ctx, connected)
 }

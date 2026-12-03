@@ -31,7 +31,9 @@ import { randomUuid } from '@/lib/random-uuid'
 import { selectAll } from '@/supabase/supabase-helpers'
 import { OrganizationApiFailure } from './errors'
 import { startWorkspaceSetup } from './setup'
-import { keyReachOf, runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } from './workspace-tools'
+import { keyReachOf, ORGANIZATION_AUDIT_CALL, runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } from './workspace-tools'
+
+const BY_ORGANIZATION = ORGANIZATION_AUDIT_CALL.by
 
 export type OrganizationApiCall = { ctx: OrganizationContext; key: OrganizationApiKey }
 
@@ -181,7 +183,7 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
         // Refused before the role is written, so a refusal leaves the member as they were.
         if (body.role === 'admin' && body.boxScope !== undefined) throw new AppError('adminsReachEveryBox')
         if (body.role !== undefined) settled(await setOrganizationWorkspaceMemberRole(ctx, params.workspaceId, params.userId, body.role))
-        if (body.boxScope !== undefined) settled(await changeMemberBoxScope(ctx.supabase, params.workspaceId, params.userId, body.boxScope))
+        if (body.boxScope !== undefined) settled(await changeMemberBoxScope(ctx.supabase, params.workspaceId, params.userId, body.boxScope, BY_ORGANIZATION))
     },
 
     removeWorkspaceMember: async ({ ctx }, { params }) => {
@@ -224,8 +226,8 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     setBoxMemberAccess: async ({ ctx }, { params, body }) => {
         await requireOrganizationWorkspace(ctx, params.workspaceId)
-        if (body.access === 'none') settled(await revokeSpaceAccess(ctx.supabase, params.workspaceId, params.boxId, params.userId))
-        else settled(await grantSpaceAccess(ctx.supabase, { workspaceId: params.workspaceId, spaceId: params.boxId, grantor: ctx.userId }, [params.userId], body.access))
+        if (body.access === 'none') settled(await revokeSpaceAccess(ctx.supabase, params.workspaceId, params.boxId, params.userId, BY_ORGANIZATION))
+        else settled(await grantSpaceAccess(ctx.supabase, { workspaceId: params.workspaceId, spaceId: params.boxId, grantor: ctx.userId, by: BY_ORGANIZATION }, [params.userId], body.access))
     },
 
     listCoworkers: async (call, { params, query }) => coworkerTool(call, params.workspaceId, 'list_agents', query.spaceId ? { spaceId: query.spaceId } : {}),

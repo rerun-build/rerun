@@ -61,7 +61,7 @@ it('publishes a file of a coworker it may use, as Publish in its Files tab', asy
     mocks.publishWithThumbnail.mockResolvedValue({ slug: 'q1-k3m9', url: 'https://q1-k3m9.rerun.site', fileUrl: null, kind: 'site', title: 'Q1', access: 'workspace', message: 'Only the members…' })
     await expect(dispatchPublishTool(MEMBER, 'publish_file', { agentId: 'agent-lea', path: 'site' })).resolves.toMatchObject({ slug: 'q1-k3m9', access: 'workspace' })
     expect(mocks.assertAgentInWorkspace).toHaveBeenCalledWith('agent-lea', 'use', MEMBER)
-    expect(mocks.publishWithThumbnail).toHaveBeenCalledWith('agent-lea', 'site')
+    expect(mocks.publishWithThumbnail).toHaveBeenCalledWith('agent-lea', 'site', undefined, { audit: { kind: 'member', userId: 'u-ada' } })
 })
 
 describe('update_published_page', () => {
@@ -132,7 +132,7 @@ describe('update_published_page', () => {
 it('takes a link down once confirmed', async () => {
     await expect(dispatchPublishTool(MEMBER, 'unpublish_page', { slug: 'q1-k3m9' })).rejects.toThrow('confirm: true')
     await expect(dispatchPublishTool(MEMBER, 'unpublish_page', { slug: 'q1-k3m9', confirm: true })).resolves.toEqual({ slug: 'q1-k3m9', unpublished: true })
-    expect(mocks.unpublishInWorkspace).toHaveBeenCalledWith(7, 'q1-k3m9')
+    expect(mocks.unpublishInWorkspace).toHaveBeenCalledWith(7, 'q1-k3m9', { kind: 'member', userId: 'u-ada' })
 })
 
 it('hands any other name to the template library', async () => {

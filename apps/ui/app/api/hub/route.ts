@@ -2,6 +2,7 @@ import { memberActor, workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
 
 import { isAiStatusHubTool, readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
+import { withAuditCall } from '@/app/api/_services/audit.service'
 import { dispatchForemanHubTool } from '@/app/api/_services/foreman-hub.service'
 import { dispatchHubTool } from '@/app/api/_services/services.service'
 import { dispatchTeamHubTool, isTeamHubTool } from '@/app/api/_services/team-hub.service'
@@ -85,16 +86,18 @@ export async function POST(req: Request): Promise<Response> {
     const callerAgentId = agent?.id ?? FOREMAN_AGENT_ID
 
     try {
-        const out =
+        // What the call changes without a member behind it is the calling coworker's doing.
+        const out = await withAuditCall({ by: { kind: 'coworker', engineAgentId } }, async () =>
             isForeman && !asCoworker
-                ? await dispatchForemanHubTool(actor, tool, args)
+                ? dispatchForemanHubTool(actor, tool, args)
                 : isTeamHubTool(tool)
-                  ? await dispatchTeamHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
+                  ? dispatchTeamHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
                   : isThreadHubTool(tool)
-                    ? await dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args)
+                    ? dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args)
                     : isAiStatusHubTool(tool)
-                      ? await readRerunCredit(engine.workspaceId)
-                      : await dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor)
+                      ? readRerunCredit(engine.workspaceId)
+                      : dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor),
+        )
         return Response.json(out)
     } catch (err) {
         const message = err instanceof Error ? err.message : 'Hub tool failed'

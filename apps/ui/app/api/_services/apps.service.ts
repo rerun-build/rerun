@@ -5,11 +5,12 @@ import { PLAN_PRICES_CENTS, TRIAL_DAYS } from '@rerun/contracts'
 import { assertAgentAccess, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
+import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { dropWakeTrigger, syncAppConnector, unbindAccount, unbindConnection } from '@/lib/apps/bindings'
 import { claimQuota, updateConnection, workspaceScope } from '@/lib/apps/connections'
-import { isWakeEventOf } from '@/lib/apps/catalog'
+import { appInfo, isWakeEventOf } from '@/lib/apps/catalog'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { loginLinkedin, type LinkedinCredentials } from '@/lib/apps/linkedin/connect'
 import { loginWhatsapp } from '@/lib/apps/whatsapp/connect'
@@ -520,6 +521,7 @@ export async function attachAgentToConnection(slug: AppSlug, agentId: string, co
     const { error } = await supabase.from('app_connection_agents').upsert<BindingInsert>({ agent_id: agent.id, app_slug: slug, connection_id: connectionId }, { onConflict: 'agent_id,connection_id', ignoreDuplicates: true })
     if (error) throw new Error(error.message)
     await syncAppConnector(supabase, agent.id, slug)
+    void recordAccountHolders(resolved, slug, connectionId, agent.id, 'given')
 }
 
 export async function detachAgentFromConnection(slug: AppSlug, agentId: string, connectionId: string, actor?: Actor): Promise<void> {
@@ -527,6 +529,32 @@ export async function detachAgentFromConnection(slug: AppSlug, agentId: string, 
     const supabase = createServiceRoleClient()
     await unbindAccount(supabase, resolved.workspaceId, agent.id, connectionId, slug)
     await syncAppConnector(supabase, agent.id, slug)
+    void recordAccountHolders(resolved, slug, connectionId, agent.id, 'taken')
+}
+
+// Who acts with a paid account of the workspace, before and after one coworker was given it or lost
+// it: the line the Vault writes for one of its own entries.
+async function recordAccountHolders(actor: Actor, slug: AppSlug, connectionId: string, agentId: string, change: 'given' | 'taken'): Promise<void> {
+    try {
+        const supabase = createServiceRoleClient()
+        const [{ data: connection }, { data: bindings }] = await Promise.all([
+            selectMaybeSingle(supabase, 'app_connections', ['label'] as const, { id: connectionId, workspace_id: actor.workspaceId }),
+            selectMany(supabase, 'app_connection_agents', ['agent_id'] as const, { connection_id: connectionId }),
+        ])
+        const holders = new Set((bindings ?? []).map(binding => binding.agent_id))
+        const was = new Set(holders)
+        if (change === 'given') was.delete(agentId)
+        else was.add(agentId)
+        const ids = [...new Set([...holders, ...was])]
+        const { data: agents } = ids.length ? await selectMany(supabase, 'agents', ['id', 'name'] as const, { id: ids, workspace_id: actor.workspaceId }) : { data: [] }
+        const nameOf = new Map((agents ?? []).map(agent => [agent.id, agent.name]))
+        const names = (holding: Set<string>) => [...holding].map(id => nameOf.get(id) ?? id).join(', ') || 'No coworker'
+        if (names(was) === names(holders)) return
+        const target = [appInfo(slug).name, connection?.label].filter(Boolean).join(' · ')
+        void recordAudit(actor.workspaceId, auditByOfCaller(actor, { agentId }), { action: 'vaultAccessChanged', target, before: names(was), after: names(holders), about: { agentId } })
+    } catch (err) {
+        console.error('[audit] paid account access not written to the audit log', err)
+    }
 }
 
 // The hub creates the trigger on the engine, and only it knows its token: the webhook fires it as

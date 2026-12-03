@@ -8,7 +8,7 @@ import { attachVaultItem, createVaultItem, detachVaultItem, getVaultItem, listVa
 import { deleteConnectorToken } from '@/lib/vault/tokens'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
-import { assertCanChangeItem, canChangeItem, lendVaultEntry, vaultContext } from './vault.service'
+import { assertCanChangeItem, canChangeItem, lendVaultEntry, recordVaultAccess, recordVaultAdded, vaultContext } from './vault.service'
 import { supportsVault } from '@/lib/engine/client'
 import { installService, resetServiceConnection, uninstallService } from './services.service'
 
@@ -40,6 +40,9 @@ vi.mock('./vault.service', async () => ({
     assertCanChangeItem: vi.fn(async () => {}),
     canChangeItem: vi.fn(async () => true),
     lendVaultEntry: vi.fn(async (_ctx: unknown, item: VaultItemSummary, engineAgentId: string) => ({ ...item, agentIds: [...item.agentIds, engineAgentId] })),
+    recordVaultAccess: vi.fn(),
+    recordVaultAdded: vi.fn(),
+    readItem: vi.fn(),
 }))
 vi.mock('@/lib/services/registry', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/services/registry')>()),
@@ -172,6 +175,19 @@ describe('installService on an app the Vault already holds (RER-438)', () => {
         expect(lendVaultEntry).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: 'shared' }), 'engine-agent')
         expect(compileIntoVault).not.toHaveBeenCalled()
         expect(createVaultItem).not.toHaveBeenCalled()
+        // A loan changes who may use the entry: the Vault had it already.
+        expect(recordVaultAccess).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ agentIds: ['other-agent'] }), expect.objectContaining({ agentIds: ['other-agent', 'engine-agent'] }), { engineAgentId: 'engine-agent' }, expect.anything())
+        expect(recordVaultAdded).not.toHaveBeenCalled()
+    })
+
+    it('logs a new account typed for the coworker as added to the Vault, and an entry still waiting for its sign-in as nothing yet', async () => {
+        vi.mocked(compileIntoVault).mockResolvedValueOnce({ toolNames: ['linear'], oauth: null, managed: null, composio: null, app: null, item: { id: 'item-1' } } as never)
+        await installService('agent-1', 'linear', { TOKEN: 'secret' }, 'key')
+        expect(recordVaultAdded).toHaveBeenCalledWith(expect.anything(), { id: 'item-1' }, expect.anything())
+        vi.mocked(recordVaultAdded).mockClear()
+        await installService('agent-1', 'linear', {}, 'oauth')
+        expect(recordVaultAdded).not.toHaveBeenCalled()
+        expect(recordVaultAccess).not.toHaveBeenCalled()
     })
 
     it('lends a connected account even when the install had nothing typed yet', async () => {
@@ -379,6 +395,18 @@ describe('uninstalling and resetting an entry the Vault lends', () => {
         await uninstallService('agent-1', 'linear')
         expect(detachVaultItem).toHaveBeenCalledWith(expect.anything(), 'item-1', 'engine-agent')
         expect(removeRegistryEntry).not.toHaveBeenCalled()
+    })
+
+    it('logs a detached entry as a change of who may use it, never as an app gone from the Vault', async () => {
+        const { resolveAgentTarget } = await import('@/app/api/_services/chat.service')
+        vi.mocked(resolveAgentTarget).mockResolvedValueOnce({ conn: { baseUrl: 'https://engine.test', workspaceId: 7 }, engineAgentId: 'engine-agent' } as Awaited<ReturnType<typeof resolveAgentTarget>>)
+        vi.mocked(readRegistry).mockResolvedValue({ services: { linear: entry({ vaultItemId: 'item-1' }) } })
+        vi.mocked(readOwnRegistry).mockResolvedValue({ services: {} })
+        vi.mocked(detachVaultItem).mockResolvedValueOnce(vaultItem({ id: 'item-1', agentIds: ['other-agent'] }))
+        await uninstallService('agent-1', 'linear')
+        await vi.waitFor(() =>
+            expect(recordVaultAccess).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ agentIds: ['other-agent', 'engine-agent'] }), expect.objectContaining({ agentIds: ['other-agent'] }), { engineAgentId: 'engine-agent' }, expect.anything()),
+        )
     })
 
     it('drops the token of the entry, wherever it is kept', async () => {

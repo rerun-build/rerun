@@ -1,4 +1,5 @@
 import { assertAgentInWorkspace, isAdminActor, keepVisible, type Actor } from '@/app/api/_auth/access'
+import { recordAudit, type AuditAuthor } from '@/app/api/_services/audit.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
 import { fetchRawFile, listFiles } from '@/lib/engine/client'
@@ -259,7 +260,7 @@ async function accessFields(next: AccessResolution, input: AccessInput, existing
     return { access: next.access, requested_access: next.requestedAccess, invited, password_hash: passwordHash, access_version: version }
 }
 
-export type PublishOptions = AccessInput & { access?: PublishedAccess; tables?: readonly PageTableRequest[] }
+export type PublishOptions = AccessInput & { access?: PublishedAccess; tables?: readonly PageTableRequest[]; audit?: AuditAuthor }
 
 // Publish a workspace file, or a folder with an index.html served as a site. Re-publishing the same
 // path upserts in place and keeps the existing slug/URL (unless a new slug is given), and the access
@@ -320,6 +321,8 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         .upsert<Database['public']['Tables']['published_files']['Insert']>(row, { onConflict: 'agent_id,source_path' })
     if (rowErr) throw new Error(`Failed to record published file: ${rowErr.message}`)
 
+    if (options.audit) void recordAudit(workspaceId, options.audit, { action: 'pagePublished', target: uploaded.title || cleanPath, after: url, about: { agentId } })
+
     // A republish keeps its link: only the first one is news.
     if (!existing)
         void emitCoworkerEvent(agentId, {
@@ -353,18 +356,21 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     }
 }
 
-async function removePublished(supabase: ServiceClient, row: PublishedObjects & { id: string }): Promise<void> {
+type RemovalRow = PublishedObjects & { id: string; workspace_id: number; agent_id: string; slug: string; source_path: string; title: string | null; public_url: string | null }
+
+async function removePublished(supabase: ServiceClient, row: RemovalRow, by: AuditAuthor): Promise<void> {
     await supabase.storage.from(PUBLISHED_BUCKET).remove(storageKeysOf(row)).catch(() => {})
     const { error } = await supabase.from('published_files').delete().eq('id', row.id)
     if (error) throw new Error(`Failed to unpublish: ${error.message}`)
+    void recordAudit(row.workspace_id, by, { action: 'pageUnpublished', target: row.title || row.source_path, before: row.public_url, about: { agentId: row.agent_id } })
 }
 
-const REMOVAL_COLUMNS = ['id', 'slug', 'source_path', 'kind', 'storage_key', 'files', 'thumbnail_key'] as const
+const REMOVAL_COLUMNS = ['id', 'workspace_id', 'agent_id', 'slug', 'source_path', 'title', 'public_url', 'kind', 'storage_key', 'files', 'thumbnail_key'] as const
 
 // Remove a published file: delete the Storage objects first (tolerate already-gone), then the
 // row — so the link stops working immediately afterwards. Scoped to the agent: an agent can
 // only unpublish its own files.
-export async function unpublishFile(agentId: string, ident: { path?: string; slug?: string }): Promise<{ status: 'unpublished'; slug: string; path: string }> {
+export async function unpublishFile(agentId: string, ident: { path?: string; slug?: string }, by: AuditAuthor): Promise<{ status: 'unpublished'; slug: string; path: string }> {
     const path = ident.path?.trim()
     const slug = ident.slug?.trim()
     if (!path && !slug) throw new Error('Provide either path or slug to unpublish')
@@ -374,7 +380,7 @@ export async function unpublishFile(agentId: string, ident: { path?: string; slu
     const { data: rowData } = await selectMaybeSingle(supabase, 'published_files', REMOVAL_COLUMNS, filters)
     if (!rowData) throw slug ? new AppError('publishedSlugNotFound', { slug }) : new AppError('publishedPathNotFound', { path: path as string })
 
-    await removePublished(supabase, rowData)
+    await removePublished(supabase, rowData, by)
     return { status: 'unpublished', slug: rowData.slug, path: rowData.source_path }
 }
 
@@ -387,11 +393,11 @@ export async function assertPublishedLinkInReach(actor: Actor, slug: string): Pr
 }
 
 // A person may take down any link of their workspace, whichever coworker published it.
-export async function unpublishInWorkspace(workspaceId: number, slug: string): Promise<void> {
+export async function unpublishInWorkspace(workspaceId: number, slug: string, by: AuditAuthor): Promise<void> {
     const supabase = createServiceRoleClient()
     const { data: rowData } = await selectMaybeSingle(supabase, 'published_files', REMOVAL_COLUMNS, { workspace_id: workspaceId, slug })
     if (!rowData) throw new AppError('publishedLinkGone')
-    await removePublished(supabase, rowData)
+    await removePublished(supabase, rowData, by)
 }
 
 export type AccessChange = AccessInput & { access: PublishedAccess }

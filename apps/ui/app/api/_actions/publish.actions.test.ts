@@ -17,6 +17,7 @@ vi.mock('@/app/api/_auth/access', () => ({
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true }))
 vi.mock('@/lib/services/publish-thumbnail', () => ({ publishWithThumbnail: vi.fn() }))
+vi.mock('@/app/api/_services/audit.service', () => ({ auditByOfCaller: () => AUDIT_AUTHOR }))
 vi.mock('@/lib/services/publish', async importOriginal => ({
     assertPublishedLinkInReach: (await importOriginal<typeof import('@/lib/services/publish')>()).assertPublishedLinkInReach,
     listPublished: vi.fn(),
@@ -26,6 +27,7 @@ vi.mock('@/lib/services/publish', async importOriginal => ({
     updatePublishedAccess: vi.fn(),
 }))
 
+const AUDIT_AUTHOR = { kind: 'member', userId: 'signed-in' }
 const ADMIN: Actor = { kind: 'user', userId: 'user-1', workspaceId: 1, role: 'admin', boxScope: 'all' }
 const MEMBER: Actor = { kind: 'user', userId: 'user-2', workspaceId: 1, role: 'member', boxScope: 'assigned' }
 
@@ -60,7 +62,7 @@ describe('publishFileAction', () => {
         expect(assertAgentInWorkspace).toHaveBeenCalledWith('agent')
         expect(vi.mocked(assertAgentInWorkspace).mock.calls[0]).toHaveLength(1)
         // Under the row the access check read, which the alias of the Chief of Staff resolves to.
-        expect(publishWithThumbnail).toHaveBeenCalledWith('agent-1', 'report.pdf')
+        expect(publishWithThumbnail).toHaveBeenCalledWith('agent-1', 'report.pdf', undefined, { audit: AUDIT_AUTHOR })
     })
 
     it('still refuses publishing when ownership verification fails', async () => {
@@ -121,7 +123,7 @@ describe('links reached by their slug', () => {
         vi.mocked(assertAgentInWorkspace).mockResolvedValue({ id: 'agent-1', workspace_id: 1, kind: 'coworker', space_id: 'space', engine_agent_id: 'engine-agent' })
 
         await expect(unpublishLinkAction('report')).resolves.toEqual({ ok: true })
-        expect(unpublishInWorkspace).toHaveBeenCalledWith(1, 'report')
+        expect(unpublishInWorkspace).toHaveBeenCalledWith(1, 'report', AUDIT_AUTHOR)
     })
 
     it('lets an admin through without reading the coworker', async () => {
@@ -129,6 +131,6 @@ describe('links reached by their slug', () => {
 
         await expect(unpublishLinkAction('report')).resolves.toEqual({ ok: true })
         expect(assertAgentInWorkspace).not.toHaveBeenCalled()
-        expect(unpublishInWorkspace).toHaveBeenCalledWith(1, 'report')
+        expect(unpublishInWorkspace).toHaveBeenCalledWith(1, 'report', AUDIT_AUTHOR)
     })
 })

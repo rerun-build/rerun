@@ -100,6 +100,9 @@ import {
     type WorkspaceSearchResult,
     usageRunsResponseSchema,
     type UsageRunsQuery,
+    auditEventsResponseSchema,
+    type AuditEventInput,
+    type AuditEventsResponse,
     type UsageRunsResponse,
     type ScheduleKind,
     type ScheduleScript,
@@ -1248,6 +1251,15 @@ export async function getAgentUsage(conn: EngineConnection, agentId: string, ran
 export async function listUsageRuns(conn: EngineConnection, query: UsageRunsQuery, engineAgentIds?: string[]): Promise<UsageRunsResponse> {
     const qs = new URLSearchParams({ from: query.from, to: query.to, ...(query.since ? { since: query.since } : {}), ...(engineAgentIds ? { agents: engineAgentIds.join(',') } : {}) })
     return request(conn, `/usage/runs?${qs}`, { method: 'GET' }, d => usageRunsResponseSchema.parse(d))
+}
+
+// One line of the workspace's audit log, written where the action happened.
+export async function recordAuditEvent(conn: EngineConnection, event: AuditEventInput): Promise<void> {
+    await request(conn, '/audit/events', { method: 'POST', body: JSON.stringify(event) }, () => undefined)
+}
+
+export async function listAuditEvents(conn: EngineConnection, range: { from: string; to: string }): Promise<AuditEventsResponse> {
+    return request(conn, `/audit/events?${new URLSearchParams(range)}`, { method: 'GET' }, d => auditEventsResponseSchema.parse(d))
 }
 
 export async function getAgentStats(conn: EngineConnection, agentId: string, query: EngineStatsQuery): Promise<EngineStatsPoint[]> {

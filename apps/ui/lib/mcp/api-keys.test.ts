@@ -9,14 +9,14 @@ const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { authenticateApiKey, bindImportKey, generateApiKey, hashApiKey } = await import('./api-keys')
 const { forgetStamps } = await import('@/lib/server/stamp-memory')
 
-const LIVE = { keyId: 'k1', workspaceId: 5, createdByUserId: 'u1', scope: 'account', boundAgentId: null, toolAccess: null }
+const LIVE = { keyId: 'k1', name: 'Zapier', workspaceId: 5, createdByUserId: 'u1', scope: 'account', boundAgentId: null, toolAccess: null }
 
 let db: FakeSupabase
 let keyRow: unknown
 let workspaceRow: unknown
 
 beforeEach(() => {
-    keyRow = { id: 'k1', workspace_id: 5, revoked_at: null, created_by_user_id: 'u1', expires_at: null, scope: 'account', bound_agent_id: null }
+    keyRow = { id: 'k1', name: 'Zapier', workspace_id: 5, revoked_at: null, created_by_user_id: 'u1', expires_at: null, scope: 'account', bound_agent_id: null }
     workspaceRow = { subscription_status: 'active', is_sandbox: false }
     db = fakeSupabase((table, calls) => {
         if (writeMethodOf(calls)) return undefined

@@ -8,6 +8,7 @@ import { asString, asStringArray, requireConfirmation, requireString } from '@/l
 import { isPublishedAccess } from '@/lib/published/access'
 import { parseDataGrants, type DataGrant } from '@/lib/published/data-grants'
 import { assertPublishedLinkInReach, getPublishedInWorkspace, listWorkspacePublished, unpublishInWorkspace, updatePublishedAccess, type AccessChange } from '@/lib/services/publish'
+import { auditByOf } from '@/app/api/_services/audit.service'
 import { publishWithThumbnail } from '@/lib/services/publish-thumbnail'
 import { getPageData, updatePageData } from '@/lib/services/published-data'
 import type { PublishedFile } from '@/lib/services/types'
@@ -41,7 +42,7 @@ async function listLinks(actor: Actor, args: Record<string, unknown>) {
 // new link.
 async function publish(actor: Actor, args: Record<string, unknown>) {
     const agent = await assertAgentInWorkspace(requireString(args.agentId, 'agentId'), 'use', actor)
-    const result = await publishWithThumbnail(agent.id, requireString(args.path, 'path'))
+    const result = await publishWithThumbnail(agent.id, requireString(args.path, 'path'), undefined, { audit: auditByOf(actor) })
     return { slug: result.slug, url: result.url, ...(result.fileUrl ? { fileUrl: result.fileUrl } : {}), kind: result.kind, title: result.title, access: result.access, message: result.message }
 }
 
@@ -93,7 +94,7 @@ async function unpublish(actor: Actor, args: Record<string, unknown>) {
     requireConfirmation(args, 'the published link, whose address stops answering')
     const slug = requireString(args.slug, 'slug')
     await assertPublishedLinkInReach(actor, slug)
-    await unpublishInWorkspace(actor.workspaceId, slug)
+    await unpublishInWorkspace(actor.workspaceId, slug, auditByOf(actor))
     return { slug, unpublished: true }
 }
 

@@ -8,6 +8,7 @@ import { serviceManifestSchema } from '@/lib/services/manifest'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { findWorkspaceEngine } from './workspace-engine.service'
+import { recordAudit } from './audit.service'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { dropMigrationCopy } from '@/lib/vault/copies'
 import { loadManifest } from './services.service'
@@ -30,6 +31,7 @@ import {
 
 vi.mock('server-only', () => ({}))
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
+vi.mock('./audit.service', () => ({ auditByOf: () => ({ kind: 'rerun' }), recordAudit: vi.fn(async () => {}) }))
 vi.mock('./vault-alert.service', () => ({ alertLostVaultEntry: vi.fn(async () => {}), closeVaultAlert: vi.fn(async () => {}) }))
 vi.mock('@/lib/vault/copies', () => ({ dropMigrationCopy: vi.fn(async () => {}) }))
 vi.mock('@/lib/vault/composio', () => ({ revokeVaultComposioAccount: vi.fn(async () => {}) }))
@@ -174,6 +176,19 @@ describe('attaching', () => {
     it('attaches a coworker of a Box the caller manages', async () => {
         await attachVaultEntry('item-1', 'alice', managerOfA)
         expect(attachVaultItem).toHaveBeenCalledWith(conn, 'item-1', 'e-alice')
+    })
+
+    it('logs who may use the entry, before and after, and nothing when it changed nothing', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue(item({ agentIds: [] }) as never)
+        vi.mocked(attachVaultItem).mockResolvedValueOnce(item({ agentIds: ['e-alice'] }) as never)
+        await attachVaultEntry('item-1', 'alice', managerOfA)
+        expect(recordAudit).toHaveBeenCalledExactlyOnceWith(WORKSPACE, expect.anything(), expect.objectContaining({ action: 'vaultAccessChanged', target: 'Gmail', before: 'No coworker', after: 'Alice' }))
+
+        vi.mocked(recordAudit).mockClear()
+        vi.mocked(getVaultItem).mockResolvedValue(item() as never)
+        vi.mocked(attachVaultItem).mockResolvedValueOnce(item() as never)
+        await attachVaultEntry('item-1', 'alice', managerOfA)
+        expect(recordAudit).not.toHaveBeenCalled()
     })
 
     // The Chief of Staff's own tools (call_agent, its coworker databases) name coworkers by their engine id.
@@ -450,6 +465,7 @@ describe('admin-only changes', () => {
 
         vi.mocked(deleteVaultItem).mockResolvedValue({ deleted: 'item-1', detached: ['e-alice', 'e-gone'] })
         expect(await deleteVaultEntry('item-1', admin)).toEqual({ detached: [{ id: 'alice', engineAgentId: 'e-alice', name: 'Alice', spaceId: 'box-a' }] })
+        expect(recordAudit).toHaveBeenCalledWith(WORKSPACE, expect.anything(), expect.objectContaining({ action: 'vaultAppRemoved', target: 'Gmail', before: 'Alice' }))
         await shareVaultEntry('item-1', true, admin)
         expect(patchVaultItem).toHaveBeenCalledWith(conn, 'item-1', { sharedWithAll: true })
     })

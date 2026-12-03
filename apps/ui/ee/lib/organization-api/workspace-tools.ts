@@ -2,6 +2,7 @@ import 'server-only'
 import { ORGANIZATION_OPERATION_NAMES, organizationApi, type OrganizationApiAccess } from '@rerun/contracts'
 
 import type { UserActor } from '@/app/api/_auth/access'
+import { withAuditCall, type AuditBy } from '@/app/api/_services/audit.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { joinOrganizationWorkspaceAsStaff } from '@/ee/services/organization-staff.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
@@ -16,6 +17,10 @@ import { OrganizationApiFailure } from './errors'
 const TEMPLATE_TOOLS = new Set<string>([...TEMPLATE_TOOL_DEFS, ...LIBRARY_TOOL_DEFS].map(def => def.name))
 
 type AccountToolDef = (typeof ACCOUNT_TOOL_DEFS)[number]
+
+// The audit log of a client's workspace signs what the organization's keys do with its brand, as
+// done through the API.
+export const ORGANIZATION_AUDIT_CALL = { source: 'api', by: { kind: 'organization' } satisfies AuditBy } as const
 
 export const WORKSPACE_TOOL_DEFS: readonly AccountToolDef[] = ACCOUNT_TOOL_DEFS.filter(def => !TEMPLATE_TOOLS.has(def.name) && TOOL_ACCESS[def.name])
 
@@ -54,7 +59,7 @@ export async function runAccountTool(ctx: OrganizationContext, access: Organizat
     await joinOrganizationWorkspaceAsStaff(ctx, workspaceId)
     let out: unknown
     try {
-        out = await dispatchAccountTool(staffActor(ctx, workspaceId), name, args, { actorUserId: ctx.userId })
+        out = await withAuditCall(ORGANIZATION_AUDIT_CALL, () => dispatchAccountTool(staffActor(ctx, workspaceId), name, args, { actorUserId: ctx.userId }))
     } catch (err) {
         // The tool's own words for what is wrong with the arguments, as the workspace's MCP server says them.
         if (err instanceof Error && err.constructor === Error) throw new OrganizationApiFailure(422, 'refused', err.message)

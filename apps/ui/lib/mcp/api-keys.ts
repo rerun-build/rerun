@@ -15,7 +15,7 @@ const DISPLAY_PREFIX_LENGTH = 12
 const ACTIVITY_STAMP_INTERVAL_MS = 60 * 60_000
 const LAST_USED_STAMP_INTERVAL_MS = 5 * 60_000
 
-const API_KEY_AUTH_COLUMNS = ['id', 'workspace_id', 'revoked_at', 'created_by_user_id', 'expires_at', 'scope', 'bound_agent_id', 'tool_access'] as const
+const API_KEY_AUTH_COLUMNS = ['id', 'name', 'workspace_id', 'revoked_at', 'created_by_user_id', 'expires_at', 'scope', 'bound_agent_id', 'tool_access'] as const
 
 export type ApiKeyScope = 'account' | 'agent_import' | 'read_only' | 'custom'
 
@@ -26,8 +26,10 @@ const API_KEY_SCOPES: readonly ApiKeyScope[] = ['account', 'agent_import', 'read
 // from before it was recorded, or one the back-office created: that key acts as the workspace.
 // `boundAgentId` is the coworker an import key has created, and the only one it may touch after.
 // `toolAccess` is the level of each tool group of a custom key, null for every other scope.
+// `name` is the one the key was given, which the audit log signs with when no member is behind it.
 export type AuthenticatedApiKey = {
     keyId: string
+    name: string
     workspaceId: number
     createdByUserId: string | null
     scope: ApiKeyScope
@@ -99,6 +101,7 @@ export async function authenticateApiKey(token: string): Promise<AuthenticatedAp
 
     return {
         keyId: data.id,
+        name: data.name,
         workspaceId: data.workspace_id,
         createdByUserId: data.created_by_user_id,
         scope,

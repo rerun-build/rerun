@@ -3,6 +3,7 @@
 import { boxAccessOf, toAccessLevel, toVisibility, type AccessLevel, type BoxAccess, type SpaceVisibility } from '@/app/api/_auth/access'
 import { requireAdminContext, requireWorkspaceContext, toBoxScope, type BoxScope, type WorkspaceRole } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
+import { recordAudit } from '@/app/api/_services/audit.service'
 import { resolveMemberIdentities } from '@/app/api/_services/members.service'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -13,6 +14,9 @@ import type { ActionResult } from './space.actions'
 import { sitsInABox } from '@/lib/agents/in-box'
 
 const BOX_ACCESS_ADMIN_ONLY = 'adminOnlyBoxAccess' satisfies ErrorCode
+
+// As the audit log keeps them, in English like everything the database keeps.
+const VISIBILITY_LABELS: Record<SpaceVisibility, string> = { workspace: 'Whole workspace', restricted: 'Invited people only' }
 
 export type SpaceAccessPerson = { userId: string; access: AccessLevel; grantedBy: string | null; createdBox: boolean }
 export type SpaceAccessMember = { userId: string; email: string | null; role: WorkspaceRole }
@@ -61,12 +65,15 @@ export async function getSpaceAccessAction(spaceId: string): Promise<ActionResul
 
 export async function setSpaceVisibilityAction(spaceId: string, visibility: SpaceVisibility): Promise<ActionResult> {
     try {
-        const { workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
+        const { userId, workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
         if (visibility !== 'workspace' && visibility !== 'restricted') return failure('unknownVisibility')
-        if (!(await spaceOfWorkspace(supabase, workspace.id, spaceId))) return failure('boxNotFound')
+        const space = await spaceOfWorkspace(supabase, workspace.id, spaceId)
+        if (!space) return failure('boxNotFound')
 
         const { error } = await supabase.from('spaces').update<Database['public']['Tables']['spaces']['Update']>({ visibility }).eq('id', spaceId).eq('workspace_id', workspace.id)
         if (error) return { ok: false, error: error.message }
+        const before = toVisibility(space.visibility)
+        if (before !== visibility) void recordAudit(workspace.id, { kind: 'member', userId }, { action: 'boxVisibilityChanged', target: space.name ?? '', box: space.name, before: VISIBILITY_LABELS[before], after: VISIBILITY_LABELS[visibility] })
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'changeBoxAccessFailed')
@@ -76,7 +83,7 @@ export async function setSpaceVisibilityAction(spaceId: string, visibility: Spac
 export async function grantSpaceAccessAction(spaceId: string, userIds: string[], access: AccessLevel): Promise<ActionResult> {
     try {
         const { userId: grantor, workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
-        return await grantSpaceAccess(supabase, { workspaceId: workspace.id, spaceId, grantor }, userIds, access)
+        return await grantSpaceAccess(supabase, { workspaceId: workspace.id, spaceId, grantor, by: { kind: 'member', userId: grantor } }, userIds, access)
     } catch (err) {
         return failureOf(err, 'grantBoxAccessFailed')
     }
@@ -84,8 +91,8 @@ export async function grantSpaceAccessAction(spaceId: string, userIds: string[],
 
 export async function revokeSpaceAccessAction(spaceId: string, userId: string): Promise<ActionResult> {
     try {
-        const { workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
-        return await revokeSpaceAccess(supabase, workspace.id, spaceId, userId)
+        const { userId: revoker, workspace, supabase } = await requireAdminContext(BOX_ACCESS_ADMIN_ONLY)
+        return await revokeSpaceAccess(supabase, workspace.id, spaceId, userId, { kind: 'member', userId: revoker })
     } catch (err) {
         return failureOf(err, 'revokeBoxAccessFailed')
     }

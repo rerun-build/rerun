@@ -171,7 +171,7 @@ describe('what counts people leaves them out', () => {
         const { isLastAdmin, changeMemberRole } = await import('@/app/api/_services/members.service')
         expect(await isLastAdmin(db.client, WORKSPACE, MEMBER)).toBe(true)
         expect(await isLastAdmin(db.client, WORKSPACE, STAFF)).toBe(false)
-        expect(await changeMemberRole(db.client, WORKSPACE, MEMBER, 'member')).toMatchObject({ ok: false, code: 'needsAdmin' })
+        expect(await changeMemberRole(db.client, WORKSPACE, MEMBER, 'member', { kind: 'member', userId: STAFF })).toMatchObject({ ok: false, code: 'needsAdmin' })
     })
 })
 

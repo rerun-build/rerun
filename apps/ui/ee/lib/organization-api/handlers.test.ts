@@ -5,7 +5,7 @@ import type { OrganizationApi, OrganizationOperationName } from '@rerun/contract
 import type { z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, startSetup: vi.fn(async () => {}) }))
+const mocks = vi.hoisted(() => ({ client: null as unknown, startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[] }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
@@ -29,6 +29,13 @@ vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: async () => null 
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
 vi.mock('./setup', () => ({ startWorkspaceSetup: mocks.startSetup }))
+vi.mock('@/app/api/_services/audit.service', () => ({
+    recordAudit: mocks.recordAudit,
+    withAuditCall: (call: unknown, run: () => Promise<unknown>) => {
+        mocks.auditCalls.push(call)
+        return run()
+    },
+}))
 
 const { runOrganizationOperation } = await import('./dispatch')
 
@@ -46,6 +53,7 @@ const run = <N extends OrganizationOperationName>(name: N, parts: { params?: Rec
 
 beforeEach(() => {
     vi.clearAllMocks()
+    mocks.auditCalls.length = 0
     open()
 })
 
@@ -124,6 +132,12 @@ describe('updateWorkspaceMember', () => {
     it('narrows a member to some Boxes as it makes them a member', async () => {
         await run('updateWorkspaceMember', { params: { workspaceId: String(CLIENT), userId: CLIENT_MEMBER }, body: { role: 'member', boxScope: 'assigned' } })
         expect(memberOf()).toMatchObject({ role: 'member', box_scope: 'assigned' })
+    })
+
+    it("logs the Box scope it changes in the client's audit log, signed by the organization, through the API", async () => {
+        await run('updateWorkspaceMember', { params: { workspaceId: String(CLIENT), userId: CLIENT_MEMBER }, body: { boxScope: 'assigned' } })
+        expect(mocks.auditCalls).toEqual([{ source: 'api', by: { kind: 'organization' } }])
+        await vi.waitFor(() => expect(mocks.recordAudit).toHaveBeenCalledExactlyOnceWith(CLIENT, { kind: 'organization' }, expect.objectContaining({ action: 'boxAccessChanged', before: 'Every Box', after: 'Assigned Boxes' })))
     })
 
     it('refuses an admin limited to some Boxes without writing the role', async () => {

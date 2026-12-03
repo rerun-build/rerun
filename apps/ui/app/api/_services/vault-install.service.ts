@@ -19,7 +19,7 @@ import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import type { AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
-import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
+import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
 import { loadManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
@@ -112,6 +112,7 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
             })
     }
     for (const coworker of coworkers) item = await rethrowConflict(ctx, () => attachVaultItem(ctx.conn, item.id, coworker.engineAgentId))
+    recordVaultAdded(ctx, item)
     return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
@@ -198,7 +199,7 @@ async function addVaultSecrets(input: { name: string; env: Record<string, string
     if (input.sharedWithAll) requireAdmin(ctx.actor)
     const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
     const createdBy = signerIdOf(ctx.actor)
-    return rethrowConflict(ctx, () =>
+    const item = await rethrowConflict(ctx, () =>
         createVaultItem(ctx.conn, {
             kind: 'secret',
             name: input.name,
@@ -208,6 +209,8 @@ async function addVaultSecrets(input: { name: string; env: Record<string, string
             createdBy,
         }),
     )
+    recordVaultAdded(ctx, item)
+    return item
 }
 
 // The model never reads the names of an entry's variables, so a key it asks to replace is matched by
@@ -316,9 +319,10 @@ export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor):
             createdBy,
         }),
     )
-    if (!url || signInFirst) return { item, test: null }
-    const test = await testVaultEntry(ctx.conn, input.name, item, true, async () => {
+    // A server the test turns away is taken back and throws: only one kept is logged.
+    const test = !url || signInFirst ? null : await testVaultEntry(ctx.conn, input.name, item, true, async () => {
         await deleteVaultItem(ctx.conn, item.id)
     })
+    recordVaultAdded(ctx, item)
     return { item, test }
 }

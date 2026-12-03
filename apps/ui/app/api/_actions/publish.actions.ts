@@ -18,6 +18,7 @@ import {
     updatePublishedAccess,
     type AccessChange,
 } from '@/lib/services/publish'
+import { auditByOfCaller } from '@/app/api/_services/audit.service'
 import { publishWithThumbnail } from '@/lib/services/publish-thumbnail'
 import { getPageData, updatePageData, type PageData } from '@/lib/services/published-data'
 import type { DataGrant } from '@/lib/published/data-grants'
@@ -71,7 +72,7 @@ export async function getPublishedAction(slug: string): Promise<PublishedFile | 
 export async function publishFileAction(agentId: string, path: string): Promise<{ success: boolean; url?: string; slug?: string } & Partial<ActionRefusal>> {
     try {
         const agent = await assertAgentInWorkspace(agentId)
-        const result = await publishWithThumbnail(agent.id, path)
+        const result = await publishWithThumbnail(agent.id, path, undefined, { audit: auditByOfCaller(undefined) })
         return { success: true, url: result.url, slug: result.slug }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'publishFailed') }
@@ -82,7 +83,7 @@ export async function publishFileAction(agentId: string, path: string): Promise<
 export async function unpublishFileAction(agentId: string, slug: string): Promise<{ success: boolean } & Partial<ActionRefusal>> {
     try {
         const agent = await assertAgentInWorkspace(agentId)
-        await unpublishFile(agent.id, { slug })
+        await unpublishFile(agent.id, { slug }, auditByOfCaller(undefined))
         return { success: true }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'unpublishFailed') }
@@ -91,7 +92,7 @@ export async function unpublishFileAction(agentId: string, slug: string): Promis
 
 export async function unpublishLinkAction(slug: string): Promise<ActionResult> {
     try {
-        await unpublishInWorkspace(await reachablePublishedWorkspaceId(slug), slug)
+        await unpublishInWorkspace(await reachablePublishedWorkspaceId(slug), slug, auditByOfCaller(undefined))
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'unpublishFailed')

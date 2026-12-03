@@ -28,6 +28,7 @@ vi.mock('./vault.service', async () => ({
     assertCanChangeItem: vi.fn(async () => {}),
     assertManagesCoworker: vi.fn(async (ctx: { coworkers: { id: string }[] }, id: string) => ctx.coworkers.find(c => c.id === id)),
     shareVaultEntry: vi.fn(async (id: string) => ({ id, sharedWithAll: true })),
+    recordVaultAdded: vi.fn(),
 }))
 
 beforeEach(() => {

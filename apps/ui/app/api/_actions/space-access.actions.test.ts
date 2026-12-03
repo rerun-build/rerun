@@ -3,10 +3,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { sessionWithMembership } from '@/test/session-membership'
 
-const mocks = vi.hoisted(() => ({ getServerSession: vi.fn() }))
+const mocks = vi.hoisted(() => ({ getServerSession: vi.fn(), recordMemberBoxAccess: vi.fn(async () => {}) }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/app/api/_services/members.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/members.service')>()), recordMemberBoxAccess: mocks.recordMemberBoxAccess }))
 
 const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { getSpaceAccessAction, grantSpaceAccessAction, listMemberAccessAction, revokeSpaceAccessAction, setSpaceVisibilityAction } = await import('./space-access.actions')
@@ -163,6 +164,7 @@ describe('grantSpaceAccessAction', () => {
         await expect(grantSpaceAccessAction('box-1', ['user-2'], 'use')).resolves.toEqual({ ok: true })
 
         expect(db.writes('space_members')[0].payload).toEqual([{ space_id: 'box-1', user_id: 'user-2', workspace_id: WORKSPACE_ID, access: 'use', granted_by: 'user-2' }])
+        expect(mocks.recordMemberBoxAccess).toHaveBeenCalledExactlyOnceWith(WORKSPACE_ID, { kind: 'member', userId: ME }, 'user-2', expect.objectContaining({ before: 'Can manage', after: 'Can use' }))
     })
 
     it('refuses an admin, who already reaches every Box', async () => {
@@ -200,6 +202,7 @@ describe('revokeSpaceAccessAction', () => {
             ['space_id', 'box-1'],
             ['user_id', 'user-2'],
             ['workspace_id', WORKSPACE_ID],
+            ['access'],
         ])
     })
 

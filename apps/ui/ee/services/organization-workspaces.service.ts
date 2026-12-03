@@ -267,7 +267,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
 
         const workspace = { id: workspaceId, name, max_seats: null }
         for (const member of input.members) {
-            const invite = await inviteMember({ supabase, workspace, invitedBy: { userId: ctx.userId, email: null } }, member.email, member.boxScope, member.role, { notify: member.notify })
+            const invite = await inviteMember({ supabase, workspace, invitedBy: { userId: ctx.userId, email: null }, auditBy: { kind: 'organization' } }, member.email, member.boxScope, member.role, { notify: member.notify })
             if (!invite.ok) throw 'code' in invite ? new AppError(invite.code) : new Error(invite.error)
             invited.push(member.email.trim().toLowerCase())
         }

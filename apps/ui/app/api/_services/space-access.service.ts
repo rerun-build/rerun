@@ -4,6 +4,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { toAccessLevel, type AccessLevel } from '@/app/api/_auth/access'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
+import type { AuditBy } from '@/app/api/_services/audit.service'
+import { recordMemberBoxAccess } from '@/app/api/_services/members.service'
 import { failure, type ActionFailure } from '@/lib/i18n/action-error'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -11,6 +13,9 @@ type Client = SupabaseClient<Database>
 type SpaceMemberInsert = Database['public']['Tables']['space_members']['Insert']
 
 type Change = { ok: true } | ActionFailure
+
+// As the audit log keeps them, in English like everything the database keeps.
+const ACCESS_LABELS: Record<AccessLevel, string> = { use: 'Can use', manage: 'Can manage' }
 
 export async function spaceOfWorkspace(supabase: Client, workspaceId: number, spaceId: string) {
     const { data: space } = await selectMaybeSingle(supabase, 'spaces', ['id', 'workspace_id', 'name', 'visibility'] as const, { id: spaceId })
@@ -33,15 +38,16 @@ export async function listSpaceGrants(supabase: Client, workspaceId: number, spa
 }
 
 // A level changed on an existing row keeps who granted it, so the creator of the Box stays known.
-export async function grantSpaceAccess(supabase: Client, { workspaceId, spaceId, grantor }: { workspaceId: number; spaceId: string; grantor: string }, userIds: string[], access: AccessLevel): Promise<Change> {
+export async function grantSpaceAccess(supabase: Client, { workspaceId, spaceId, grantor, by }: { workspaceId: number; spaceId: string; grantor: string; by: AuditBy }, userIds: string[], access: AccessLevel): Promise<Change> {
     if (access !== 'use' && access !== 'manage') return failure('unknownAccessLevel')
     const targets = [...new Set(userIds)]
     if (targets.length === 0) return { ok: true }
-    if (!(await spaceOfWorkspace(supabase, workspaceId, spaceId))) return failure('boxNotFound')
+    const space = await spaceOfWorkspace(supabase, workspaceId, spaceId)
+    if (!space) return failure('boxNotFound')
 
     const [{ data: memberRows }, { data: existingRows }] = await Promise.all([
         selectWorkspaceMembers(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId, user_id: targets }),
-        selectMany(supabase, 'space_members', ['user_id', 'granted_by'] as const, { space_id: spaceId, user_id: targets }),
+        selectMany(supabase, 'space_members', ['user_id', 'granted_by', 'access'] as const, { space_id: spaceId, user_id: targets }),
     ])
     const roleOf = new Map((memberRows ?? []).map(m => [m.user_id, m.role]))
     if (targets.some(id => !roleOf.has(id))) return failure('userNotMember')
@@ -50,11 +56,21 @@ export async function grantSpaceAccess(supabase: Client, { workspaceId, spaceId,
     const grantedBy = new Map((existingRows ?? []).map(row => [row.user_id, row.granted_by]))
     const rows: SpaceMemberInsert[] = targets.map(id => ({ space_id: spaceId, user_id: id, workspace_id: workspaceId, access, granted_by: grantedBy.has(id) ? grantedBy.get(id) : grantor }))
     const { error } = await supabase.from('space_members').upsert<SpaceMemberInsert>(rows, { onConflict: 'space_id,user_id' })
-    return error ? { ok: false, error: error.message } : { ok: true }
+    if (error) return { ok: false, error: error.message }
+    const had = new Map((existingRows ?? []).map(row => [row.user_id, toAccessLevel(row.access)]))
+    for (const id of targets) {
+        const before = had.get(id) ?? null
+        if (before !== access) void recordMemberBoxAccess(workspaceId, by, id, { before: before ? ACCESS_LABELS[before] : null, after: ACCESS_LABELS[access], box: space.name })
+    }
+    return { ok: true }
 }
 
-export async function revokeSpaceAccess(supabase: Client, workspaceId: number, spaceId: string, userId: string): Promise<Change> {
-    if (!(await spaceOfWorkspace(supabase, workspaceId, spaceId))) return failure('boxNotFound')
-    const { error } = await supabase.from('space_members').delete().eq('space_id', spaceId).eq('user_id', userId).eq('workspace_id', workspaceId)
-    return error ? { ok: false, error: error.message } : { ok: true }
+export async function revokeSpaceAccess(supabase: Client, workspaceId: number, spaceId: string, userId: string, by: AuditBy): Promise<Change> {
+    const space = await spaceOfWorkspace(supabase, workspaceId, spaceId)
+    if (!space) return failure('boxNotFound')
+    const { data: removed, error } = await supabase.from('space_members').delete().eq('space_id', spaceId).eq('user_id', userId).eq('workspace_id', workspaceId).select('access')
+    if (error) return { ok: false, error: error.message }
+    const before = toAccessLevel(removed?.[0]?.access)
+    if (before) void recordMemberBoxAccess(workspaceId, by, userId, { before: ACCESS_LABELS[before], after: 'No access', box: space.name })
+    return { ok: true }
 }

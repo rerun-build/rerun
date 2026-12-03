@@ -13,13 +13,13 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { loadManifest } from './services.service'
 import { assertVaultComposioAccount, beginVaultComposio, beginVaultManaged, connectVaultComposio, connectVaultManaged, discardVaultComposioAccount, vaultSignInContext } from './vault-sign-in.service'
-import { assertCanAdd, vaultContext } from './vault.service'
+import { assertCanAdd, recordVaultAdded, vaultContext } from './vault.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), requireWorkspaceActor: vi.fn() }))
 vi.mock('./services.service', () => ({ loadManifest: vi.fn() }))
-vi.mock('./vault.service', async importOriginal => ({ ...(await importOriginal<typeof import('./vault.service')>()), vaultContext: vi.fn(), assertCanAdd: vi.fn() }))
+vi.mock('./vault.service', async importOriginal => ({ ...(await importOriginal<typeof import('./vault.service')>()), vaultContext: vi.fn(), assertCanAdd: vi.fn(), recordVaultAdded: vi.fn() }))
 vi.mock('./workspace-engine.service', async importOriginal => ({ ...(await importOriginal<typeof import('./workspace-engine.service')>()), findWorkspaceEngine: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn(), patchVaultItem: vi.fn(), putVaultToken: vi.fn() }))
 vi.mock('@/lib/managed/registry', () => ({ getManagedProvider: vi.fn() }))
@@ -129,6 +129,16 @@ describe('vaultSignInContext', () => {
 })
 
 describe('connectVaultComposio', () => {
+    it('logs the entry as added to the Vault on its first sign-in, and a reconnection as nothing', async () => {
+        vi.mocked(patchVaultItem).mockResolvedValue({ id: 'item-1', status: 'active' } as never)
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+        expect(recordVaultAdded).toHaveBeenCalledExactlyOnceWith(CTX, { id: 'item-1', status: 'active' })
+        vi.mocked(recordVaultAdded).mockClear()
+        vi.mocked(getVaultItem).mockResolvedValue({ ...(gmailItem({ connectedAccountId: 'ca_old' }) as object), status: 'active' } as never)
+        await connectVaultComposio(CTX, 'item-1', 'ca_new')
+        expect(recordVaultAdded).not.toHaveBeenCalled()
+    })
+
     it('turns the entry active on the checked account', async () => {
         await connectVaultComposio(CTX, 'item-1', 'ca_new')
         expect(patchVaultItem).toHaveBeenCalledWith(CONN, 'item-1', { status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_new' } })

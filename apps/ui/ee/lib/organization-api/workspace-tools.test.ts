@@ -4,9 +4,15 @@ import { AuthorizationError } from '@/app/api/_auth/errors'
 import { apiCall } from '@/ee/test/organization-api-call'
 import { AppError } from '@/lib/i18n/action-error'
 
-const mocks = vi.hoisted(() => ({ dispatch: vi.fn(), join: vi.fn() }))
+const mocks = vi.hoisted(() => ({ dispatch: vi.fn(), join: vi.fn(), auditCalls: [] as unknown[] }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: mocks.dispatch }))
 vi.mock('@/ee/services/organization-staff.service', () => ({ joinOrganizationWorkspaceAsStaff: mocks.join }))
+vi.mock('@/app/api/_services/audit.service', () => ({
+    withAuditCall: (call: unknown, run: () => Promise<unknown>) => {
+        mocks.auditCalls.push(call)
+        return run()
+    },
+}))
 
 const { runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } = await import('./workspace-tools')
 
@@ -15,6 +21,7 @@ const suspended = apiCall({ status: 'suspended' }).ctx
 
 beforeEach(() => {
     vi.clearAllMocks()
+    mocks.auditCalls.length = 0
     mocks.join.mockResolvedValue(undefined)
     mocks.dispatch.mockResolvedValue({ ok: true })
 })
@@ -46,6 +53,11 @@ describe('runAccountTool', () => {
     it('lets a suspended organization read and change nothing', async () => {
         await expect(runAccountTool(suspended, 'write', 4, 'list_skills', {})).resolves.toEqual({ ok: true })
         await expect(runAccountTool(suspended, 'write', 4, 'upsert_skill', {})).rejects.toMatchObject({ status: 403, code: 'organization_suspended' })
+    })
+
+    it('runs a tool as the API for the audit log, which the organization signs', async () => {
+        await runAccountTool(owner, 'write', 4, 'update_agent', { agentId: 'a1', soul: 'Careful.' })
+        expect(mocks.auditCalls).toEqual([{ source: 'api', by: { kind: 'organization' } }])
     })
 
     it('joins the workspace as staff first, and stops at a workspace outside the organization', async () => {

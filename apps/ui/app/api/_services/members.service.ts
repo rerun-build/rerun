@@ -5,6 +5,7 @@ import { after } from 'next/server'
 import { toBoxScope, type BoxScope, type WorkspaceContext, type WorkspaceRole } from '@/app/api/_auth/ownership'
 import { countWorkspaceMembers, organizationStaffAmong, selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
+import { recordAudit, type AuditBy } from '@/app/api/_services/audit.service'
 import { moveToOtherWorkspace } from '@/app/api/_services/default-workspace.service'
 import { displayNameOf, readProfile } from '@/app/api/_services/me.service'
 import { revokeMemberComputers } from '@/app/api/_services/remote-computers.service'
@@ -21,6 +22,10 @@ import { emailTranslator } from '@rerun/emails/i18n'
 import { emitMemberEvent } from '@/lib/webhooks/hub-events'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Stored in the audit log as a person reads it, in English like everything the database keeps.
+const roleLabel = (role: WorkspaceRole) => (role === 'admin' ? 'Admin' : 'Member')
+export const BOX_SCOPE_LABELS: Record<BoxScope, string> = { all: 'Every Box', assigned: 'Assigned Boxes' }
 export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 export function isEmailAddress(value: string): boolean {
@@ -116,12 +121,14 @@ export async function listMembersAndInvites(supabase: SupabaseClient<Database>, 
 
 type MemberChange = { ok: true } | ActionFailure
 
-export async function revokeInvitation(supabase: SupabaseClient<Database>, workspaceId: number, invitationId: string): Promise<MemberChange> {
-    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['workspace_id'] as const, { id: invitationId })
+export async function revokeInvitation(supabase: SupabaseClient<Database>, workspaceId: number, invitationId: string, by: AuditBy): Promise<MemberChange> {
+    const { data: invite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['workspace_id', 'email'] as const, { id: invitationId })
     if (!invite || invite.workspace_id !== workspaceId) return failure('invitationNotFound')
 
     const { error } = await supabase.from('workspace_invitations').update<Database['public']['Tables']['workspace_invitations']['Update']>({ status: 'revoked' }).eq('id', invitationId)
-    return error ? { ok: false, error: error.message } : { ok: true }
+    if (error) return { ok: false, error: error.message }
+    void recordAudit(workspaceId, by, { action: 'inviteRevoked', target: invite.email })
+    return { ok: true }
 }
 
 // Told to the workspace's webhooks once an invitation became a membership: an ordinary member, whom
@@ -131,9 +138,15 @@ export async function announceMemberJoined(supabase: SupabaseClient<Database>, w
     await emitMemberEvent(workspaceId, 'member.joined', { id: userId, email: identity?.email, name: identity?.name, role })
 }
 
+// A change to the Boxes a member reaches: their scope, or their access to one Box (`box`).
+export async function recordMemberBoxAccess(workspaceId: number, by: AuditBy, targetUserId: string, change: { before?: string | null; after?: string | null; box?: string | null }): Promise<void> {
+    const identity = (await resolveMemberIdentities(createServiceRoleClient(), [targetUserId]).catch(() => null))?.get(targetUserId)
+    await recordAudit(workspaceId, by, { action: 'boxAccessChanged', target: identity?.name ?? identity?.email ?? targetUserId, ...change, box: change.box ?? null })
+}
+
 // `openOne`: someone whose only workspace is this one gets a new one of their own, rather than being
 // kept in it.
-export async function removeMember(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, { openOne }: { openOne: boolean }): Promise<MemberChange> {
+export async function removeMember(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, { openOne, by }: { openOne: boolean; by: AuditBy }): Promise<MemberChange> {
     const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['user_id'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
     if (!target) return failure('userNotMember')
     if (await isLastAdmin(supabase, workspaceId, targetUserId)) return failure('needsAdmin')
@@ -143,35 +156,41 @@ export async function removeMember(supabase: SupabaseClient<Database>, workspace
     const { error } = await supabase.from('workspace_members').delete().eq('user_id', targetUserId).eq('workspace_id', workspaceId)
     if (error) return { ok: false, error: error.message }
     void emitMemberEvent(workspaceId, 'member.removed', { id: targetUserId, email: identity?.email, name: identity?.name })
+    void recordAudit(workspaceId, by, { action: 'memberRemoved', target: identity?.name ?? identity?.email ?? targetUserId })
     await revokeMemberComputers(workspaceId, targetUserId).catch(err => console.warn('[members] computers of a removed member left linked until they reconnect', err))
     return { ok: true }
 }
 
-export async function changeMemberRole(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, role: WorkspaceRole): Promise<MemberChange> {
+export async function changeMemberRole(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, role: WorkspaceRole, by: AuditBy): Promise<MemberChange> {
     const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
     if (!target) return failure('userNotMember')
     if (target.role === role) return { ok: true }
     if (role === 'member' && (await isLastAdmin(supabase, workspaceId, targetUserId))) return failure('needsAdmin')
 
     const { error } = role === 'member' ? await demoteKeepingAnAdmin(supabase, workspaceId, targetUserId) : await setMemberRole(supabase, workspaceId, targetUserId, role)
-    if (!error) return { ok: true }
-    return error === LAST_ADMIN ? failure('needsAdmin') : { ok: false, error }
+    if (error) return error === LAST_ADMIN ? failure('needsAdmin') : { ok: false, error }
+    const identity = (await resolveMemberIdentities(supabase, [targetUserId]).catch(() => null))?.get(targetUserId)
+    void recordAudit(workspaceId, by, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? targetUserId, before: roleLabel(target.role), after: roleLabel(role) })
+    return { ok: true }
 }
 
 // Whether a member uses every Box open to the workspace or only the ones named to them. An admin
 // reaches every Box whatever the scope, so theirs is not changed.
-export async function changeMemberBoxScope(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, boxScope: BoxScope): Promise<MemberChange> {
+export async function changeMemberBoxScope(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, boxScope: BoxScope, by: AuditBy): Promise<MemberChange> {
     const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
     if (!target) return failure('userNotMember')
     if (target.role === 'admin') return failure('adminsReachEveryBox')
     if (toBoxScope(target.box_scope) === boxScope) return { ok: true }
 
     const { error } = await supabase.from('workspace_members').update<Database['public']['Tables']['workspace_members']['Update']>({ box_scope: boxScope }).eq('user_id', targetUserId).eq('workspace_id', workspaceId)
-    return error ? { ok: false, error: error.message } : { ok: true }
+    if (error) return { ok: false, error: error.message }
+    void recordMemberBoxAccess(workspaceId, by, targetUserId, { before: BOX_SCOPE_LABELS[toBoxScope(target.box_scope)], after: BOX_SCOPE_LABELS[boxScope] })
+    return { ok: true }
 }
 
 // Who invites, into which workspace: the dialog's admin, or the Chief of Staff speaking for one.
-export type InviteScope = { supabase: SupabaseClient<Database>; workspace: { id: number; name: string | null; max_seats: number | null }; invitedBy: { userId: string; email: string | null } }
+// `auditBy`: who the audit log names when it is not the person inviting (the brand of an organization).
+export type InviteScope = { supabase: SupabaseClient<Database>; workspace: { id: number; name: string | null; max_seats: number | null }; invitedBy: { userId: string; email: string | null }; auditBy?: AuditBy }
 
 // `inviteUrl` comes back where no email leaves, for the person inviting to pass on.
 export type InviteResult = { ok: true; inviteUrl?: string } | { ok: false; code: ErrorCode } | { ok: false; error: string }
@@ -180,7 +199,7 @@ export type InviteResult = { ok: true; inviteUrl?: string } | { ok: false; code:
 // copied onto the membership when the invitation is accepted. Without a role named, a new invitation
 // is a member's and a pending one keeps its own. `notify: false` sends no email and answers the link
 // instead, for an organization that tells its client itself.
-export async function inviteMember({ supabase, workspace, invitedBy }: InviteScope, rawEmail: string, rawBoxScope: BoxScope = 'all', role?: WorkspaceRole, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
+export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: InviteScope, rawEmail: string, rawBoxScope: BoxScope = 'all', role?: WorkspaceRole, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
     const boxScope = toBoxScope(rawBoxScope)
     const email = rawEmail.trim().toLowerCase()
     if (!isEmailAddress(email)) return { ok: false, code: 'invalidEmailShort' }
@@ -223,6 +242,7 @@ export async function inviteMember({ supabase, workspace, invitedBy }: InviteSco
 
     // After the response: the invitation is saved, and the board the email opens on can take a cold
     // capture without holding the caller.
+    void recordAudit(workspace.id, auditBy ?? { kind: 'member', userId: invitedBy.userId }, { action: 'memberInvited', target: email, after: roleLabel(role ?? existingInvite?.role ?? 'member') })
     const brand = await workspaceBrand(workspace.id)
     const inviteUrl = `${brandAppUrl(brand)}/invite/${token}`
     if (!notify) return { ok: true, inviteUrl }

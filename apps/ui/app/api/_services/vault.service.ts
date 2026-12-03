@@ -21,6 +21,7 @@ import { selectAll } from '@/supabase/supabase-helpers'
 import { findWorkspaceEngine, NoEngineError } from './workspace-engine.service'
 import { alertLostVaultEntry, closeVaultAlert } from './vault-alert.service'
 import { sitsInABox } from '@/lib/agents/in-box'
+import { auditByOf, recordAudit, type AuditAuthor } from './audit.service'
 
 // The workspace's Vault, seen from the hub: who may do what (plan, section 4.5) and the box's ids of
 // coworkers turned into the hub's. Every value stays on the box; nothing here reads one.
@@ -205,17 +206,44 @@ export async function listVault(actor?: Actor): Promise<VaultListing> {
     }
 }
 
+// What the audit log names: the app and the account, `Gmail · sarah@acme.com`.
+const vaultAuditTarget = (item: Pick<VaultItemSummary, 'name' | 'label' | 'customLabel'>) => [item.name, item.customLabel ?? item.label].filter(Boolean).join(' · ')
+
+const holdersOf = (ctx: Pick<VaultContext, 'byEngineId'>, item: VaultItemSummary) =>
+    item.sharedWithAll ? 'All coworkers' : item.agentIds.map(id => ctx.byEngineId.get(id)?.name ?? id).join(', ') || 'No coworker'
+
+// `by`: who added it when the context's actor names only the workspace (a coworker's own install).
+export function recordVaultAdded(ctx: VaultContext, item: VaultItemSummary, by: AuditAuthor = auditByOf(ctx.actor)) {
+    try {
+        void recordAudit(ctx.actor.workspaceId, by, { action: 'vaultAppAdded', target: vaultAuditTarget(item), after: holdersOf(ctx, item), box: null })
+    } catch (err) {
+        console.error('[audit] Vault addition not written to the audit log', err)
+    }
+}
+
+// Who may use an entry, before and after a person changed it. Like every line of the log, it never
+// fails the change it records.
+export function recordVaultAccess(ctx: VaultContext, before: VaultItemSummary, after: VaultItemSummary, coworker?: Pick<VaultCoworker, 'engineAgentId'>, by: AuditAuthor = auditByOf(ctx.actor)) {
+    try {
+        const [was, is] = [holdersOf(ctx, before), holdersOf(ctx, after)]
+        if (was === is) return
+        void recordAudit(ctx.actor.workspaceId, by, { action: 'vaultAccessChanged', target: vaultAuditTarget(after), before: was, after: is, ...(coworker ? { about: { engineAgentId: coworker.engineAgentId } } : { box: null }) })
+    } catch (err) {
+        console.error('[audit] Vault access change not written to the audit log', err)
+    }
+}
+
 export async function attachVaultEntry(itemId: string, agentId: string, actor?: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
     const coworker = await assertManagesCoworker(ctx, agentId)
     const item = await readItem(ctx, itemId)
-    try {
-        return await lendVaultEntry(ctx, item, coworker.engineAgentId)
-    } catch (err) {
+    const attached = await lendVaultEntry(ctx, item, coworker.engineAgentId).catch(async err => {
         const renamed = err instanceof VaultConflictError ? await withOwnInstance(ctx, item, err.conflicts) : null
         if (!renamed) throw err
         return lendVaultEntry(ctx, renamed, coworker.engineAgentId)
-    }
+    })
+    recordVaultAccess(ctx, item, attached, coworker)
+    return attached
 }
 
 export async function lendVaultEntry(ctx: VaultContext, item: VaultItemSummary, engineAgentId: string): Promise<VaultItemSummary> {
@@ -308,6 +336,7 @@ export async function detachVaultEntry(itemId: string, agentId: string, actor?: 
     const item = await readItem(ctx, itemId)
     const detached = await detachVaultItem(ctx.conn, itemId, coworker.engineAgentId)
     if (isRegistryItem(item) && !detached.sharedWithAll) await dropMigrationCopy(ctx.conn, coworker.engineAgentId, vaultRegistryKey(item), item)
+    recordVaultAccess(ctx, item, detached, coworker)
     return detached
 }
 
@@ -316,7 +345,9 @@ export async function shareVaultEntry(itemId: string, sharedWithAll: boolean, ac
     requireAdmin(ctx.actor)
     const item = await readItem(ctx, itemId)
     if (sharedWithAll && item.app) throw new AccessDeniedError('vaultPaidAppEveryone')
-    return rethrowConflict(ctx, () => patchVaultItem(ctx.conn, itemId, { sharedWithAll }))
+    const shared = await rethrowConflict(ctx, () => patchVaultItem(ctx.conn, itemId, { sharedWithAll }))
+    recordVaultAccess(ctx, item, shared)
+    return shared
 }
 
 // The name a person gives an account, kept apart from the label its sign-ins write. An empty name
@@ -356,6 +387,7 @@ export async function deleteVaultEntry(itemId: string, actor?: Actor): Promise<{
     const { detached } = await deleteVaultItem(ctx.conn, itemId)
     await revokeVaultComposioAccount(ctx.actor.workspaceId, item).catch(err => console.warn(`[vault] Composio account of entry ${itemId} left connected:`, err instanceof Error ? err.message : err))
     if (isRegistryItem(item)) for (const engineAgentId of detached) await dropMigrationCopy(ctx.conn, engineAgentId, vaultRegistryKey(item), item).catch(err => console.warn(`[vault] copy of ${engineAgentId} left in place:`, err instanceof Error ? err.message : err))
+    void recordAudit(ctx.actor.workspaceId, auditByOf(ctx.actor), { action: 'vaultAppRemoved', target: vaultAuditTarget(item), before: holdersOf(ctx, item), box: null })
     return { detached: detached.flatMap(id => ctx.byEngineId.get(id) ?? []) }
 }
 
@@ -370,6 +402,7 @@ export async function markVaultEntryAuthorized(itemId: string, actor?: Actor, ac
     if (item.managed || item.composio) return item
     const signedIn = await patchVaultItem(ctx.conn, itemId, { status: 'active', ...(account?.label ? { label: account.label } : {}) })
     await closeVaultAlert(ctx.actor.workspaceId, itemId)
+    if (item.status !== 'active') recordVaultAdded(ctx, signedIn)
     return signedIn
 }
 

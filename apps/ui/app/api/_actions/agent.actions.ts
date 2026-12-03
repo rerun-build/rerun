@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunInReach, assertSessionInWorkspace, keepVisible, requireLightSessionActor, runSessionsInReach, visibleAgentIds } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { activateAgent } from '@/app/api/_services/agent-activation.service'
+import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget, resolveRunTarget, sessionRowOf } from '@/app/api/_services/chat.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { followCoworker, participantIdOf } from '@/app/api/_services/notification-audience.service'
@@ -196,6 +197,7 @@ export async function updateAgentConfigAction(agentId: string, patch: EngineAgen
         const { conn, engineAgentId } = onlyTheModel ? await resolveRunTarget(agentId, 'manage') : await resolveAgentTarget(agentId, 'manage')
         await enginePatchAgent(conn, engineAgentId, patch)
         void emitCoworkerChange(agentId, 'coworker.updated', { fields: Object.keys(patch) })
+        if (patch.soul !== undefined && conn.workspaceId) void recordAudit(conn.workspaceId, auditByOfCaller(undefined), { action: 'soulChanged', about: { engineAgentId } })
         return { success: true }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'updateCoworkerFailed') }

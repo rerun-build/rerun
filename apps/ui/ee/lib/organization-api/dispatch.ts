@@ -2,11 +2,13 @@ import 'server-only'
 import { operationParams, operationQuery, organizationApi, type OrganizationOperationName } from '@rerun/contracts'
 import { z } from 'zod'
 
+import { withAuditCall } from '@/app/api/_services/audit.service'
 import { authenticateOrganizationApiKey } from '@/ee/services/organization-api-keys.service'
 import { hostOrganizationId } from '@/lib/brand/request-site'
 import { OrganizationApiFailure } from './errors'
 import { ORGANIZATION_HANDLERS, type OrganizationApiCall, type OperationInput } from './handlers'
 import { retryAfterSeconds } from './rate-limit'
+import { ORGANIZATION_AUDIT_CALL } from './workspace-tools'
 
 export type OperationParts = { params: Record<string, unknown>; query: Record<string, unknown>; body: unknown }
 
@@ -46,7 +48,7 @@ export async function runOrganizationOperation(call: OrganizationApiCall, name: 
     const query = (operationQuery(op) ?? z.object({})).parse(parts.query)
     const body = 'body' in op && op.body ? op.body.parse(parts.body ?? {}) : undefined
     const handler = ORGANIZATION_HANDLERS[name] as (call: OrganizationApiCall, input: OperationInput<OrganizationOperationName>) => Promise<unknown>
-    const out = await handler(call, { params, query, body } as OperationInput<OrganizationOperationName>)
+    const out = await withAuditCall(ORGANIZATION_AUDIT_CALL, () => handler(call, { params, query, body } as OperationInput<OrganizationOperationName>))
 
     if (CHECK_CONTRACT && op.response !== 'none') {
         const checked = op.response.safeParse(out)
