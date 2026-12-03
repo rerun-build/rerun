@@ -336,6 +336,7 @@
             "trial": "Teste",
             "back": "Voltar"
         },
+        "pastInvoices": "Faturas anteriores",
         "success": {
             "plan": "Plano",
             "planValue": "Pro · Coworkers ilimitados",

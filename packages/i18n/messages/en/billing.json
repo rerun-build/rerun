@@ -57,6 +57,7 @@
         "layout.pill.underADayLeft": "Very short: less than one day left in the trial. The quotes escape the '<' sign.",
         "parts.backToPlan": "Back link to the plan pane of the billing dialog.",
         "parts.features.trial.credit": "{monthly} is the number of credits Pro gives every month.",
+        "checkout.pastInvoices": "Link shown to a workspace whose plan is over, opening the list of the invoices it was charged before.",
         "parts.interval.perMonth": "<amount></amount> is replaced by the animated price in dollars.",
         "parts.interval.perYear": "<amount></amount> is replaced by the animated price in dollars.",
         "parts.plan.billedYearly": "<amount></amount> is replaced by the yearly price in dollars.",
@@ -449,6 +450,7 @@
             "trial": "Trial",
             "back": "Back"
         },
+        "pastInvoices": "Past invoices",
         "success": {
             "plan": "Plan",
             "planValue": "Pro · Unlimited coworkers",

@@ -336,6 +336,7 @@
             "trial": "Proefperiode",
             "back": "Terug"
         },
+        "pastInvoices": "Eerdere facturen",
         "success": {
             "plan": "Abonnement",
             "planValue": "Pro · Onbeperkt coworkers",

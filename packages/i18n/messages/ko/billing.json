@@ -336,6 +336,7 @@
             "trial": "체험",
             "back": "뒤로"
         },
+        "pastInvoices": "이전 청구서",
         "success": {
             "plan": "요금제",
             "planValue": "Pro · 동료 무제한",

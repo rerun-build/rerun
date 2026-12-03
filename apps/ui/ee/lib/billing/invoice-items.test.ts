@@ -1,7 +1,18 @@
 import type Stripe from 'stripe'
 import { describe, expect, it } from 'vitest'
 
-import { CREDIT_PURCHASE_KIND, invoiceItemsOf } from './invoice-items'
+import { CREDIT_PURCHASE_KIND, invoiceItemsOf, isChargedInvoice } from './invoice-items'
+
+describe('isChargedInvoice', () => {
+    it('keeps an invoice that charged something', () => {
+        expect(isChargedInvoice({ amountCents: 5733, items: [{ kind: 'plan' }] })).toBe(true)
+        expect(isChargedInvoice({ amountCents: 0, items: [{ kind: 'plan' }] })).toBe(true)
+    })
+
+    it('drops the $0 invoice Stripe issues when a trial starts', () => {
+        expect(isChargedInvoice({ amountCents: 0, items: [] })).toBe(false)
+    })
+})
 
 const prices = {
     isBasePriceId: (priceId: string) => priceId === 'price_base',

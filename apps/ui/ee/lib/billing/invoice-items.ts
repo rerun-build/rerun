@@ -17,6 +17,11 @@ export type InvoiceItem =
 
 export type InvoiceItems = { items: InvoiceItem[]; prorated: boolean }
 
+// The $0 invoice Stripe issues when a trial starts charges for nothing.
+export function isChargedInvoice(invoice: { amountCents: number; items: InvoiceItem[] }): boolean {
+    return invoice.amountCents > 0 || invoice.items.length > 0
+}
+
 type PriceReaders = {
     isBasePriceId: (priceId: string) => boolean
     addonForPriceId: (priceId: string) => AddonKey | undefined

@@ -336,6 +336,7 @@
             "trial": "Testphase",
             "back": "Zurück"
         },
+        "pastInvoices": "Frühere Rechnungen",
         "success": {
             "plan": "Tarif",
             "planValue": "Pro · Unbegrenzte Coworker",

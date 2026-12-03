@@ -336,6 +336,7 @@
             "trial": "Deneme",
             "back": "Geri"
         },
+        "pastInvoices": "Önceki faturalar",
         "success": {
             "plan": "Plan",
             "planValue": "Pro · Sınırsız coworker",

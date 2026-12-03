@@ -20,6 +20,7 @@ import type { CheckoutRoute } from '@/ee/lib/billing/checkout-variant'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { BASE_PLAN_CREDITS, INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, ZERO_QUANTITIES, planPriceCents, trialEndDate, type BillingInterval } from '@/ee/lib/billing/plans'
 import { TRIAL_ENDING_LEAD_MS } from '@/ee/lib/lifecycle/sequences'
+import { FileTextIcon } from '@/lib/icons'
 import { useStartPending } from '@/lib/onboarding/useStartPending'
 import { AGENT_LIMIT_TRIGGER, useBillingStore, type BillingUpgrade } from '@/stores/billing.store'
 import { hasPendingStart, useOnboardingStore } from '@/stores/onboarding.store'
@@ -68,6 +69,7 @@ export function CheckoutDialog({
     onCancelTrial,
     onChanged,
     onTrialRefused,
+    onOpenInvoices,
 }: {
     route: CheckoutRoute
     state: SubscriptionState | null
@@ -75,6 +77,7 @@ export function CheckoutDialog({
     onCancelTrial: () => void
     onChanged: () => void
     onTrialRefused: () => void
+    onOpenInvoices?: () => void
 }) {
     const t = useTranslations('billing')
     const locale = useLocale()
@@ -137,7 +140,17 @@ export function CheckoutDialog({
     }
 
     // Once paid, the trial badge would count down days of a trial that just ended.
-    const intro = <Headline badge={done === 'paid' ? undefined : copy.badge} title={copy.title} subtitle={copy.subtitle} />
+    const intro = (
+        <>
+            <Headline badge={done === 'paid' ? undefined : copy.badge} title={copy.title} subtitle={copy.subtitle} />
+            {onOpenInvoices && !done && (
+                <Button variant="link" size="xs" className="mt-2 h-auto gap-1.5 p-0 text-muted-foreground" onClick={onOpenInvoices}>
+                    <FileTextIcon />
+                    {t('checkout.pastInvoices')}
+                </Button>
+            )}
+        </>
+    )
     const left = (
         <>
             <Timeline steps={copy.timeline} />

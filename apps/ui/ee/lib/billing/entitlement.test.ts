@@ -1,5 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { canEndTrialNow, isApiEntitled, isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialLapsed, isWorkspaceApiEntitled } from './entitlement'
+import { canEndTrialNow, isApiEntitled, isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialLapsed, isWorkspaceApiEntitled, offersPastInvoices } from './entitlement'
+
+describe('offersPastInvoices', () => {
+    // RER-653: a customer who paid, then cancelled, only got the checkout and no way to its invoices.
+    it('offers the invoices of a cancelled workspace that has a Stripe customer', () => {
+        expect(offersPastInvoices({ plan: 'base', subscription_status: 'canceled', stripe_customer_id: 'cus_1' })).toBe(true)
+        for (const status of ['unpaid', 'incomplete_expired', null]) expect(offersPastInvoices({ plan: 'base', subscription_status: status, stripe_customer_id: 'cus_1' })).toBe(true)
+    })
+
+    it('leaves a running plan to its own billing pages', () => {
+        for (const status of ['active', 'trialing', 'past_due']) expect(offersPastInvoices({ plan: 'base', subscription_status: status, stripe_customer_id: 'cus_1' })).toBe(false)
+        expect(offersPastInvoices({ plan: 'lifetime', subscription_status: 'canceled', stripe_customer_id: 'cus_1' })).toBe(false)
+    })
+
+    it('offers nothing to a workspace Stripe never billed', () => {
+        expect(offersPastInvoices({ plan: 'base', subscription_status: 'canceled', stripe_customer_id: null })).toBe(false)
+        expect(offersPastInvoices(null)).toBe(false)
+    })
+})
 
 describe('isSubscriptionEntitled', () => {
     it('keeps a trial and a late payment entitled', () => {

@@ -14,8 +14,9 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { checkoutRouteFor, trialOffer, type CheckoutRoute } from '@/ee/lib/billing/checkout-variant'
-import { CreditCardIcon, RefreshCwIcon } from '@/lib/icons'
-import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
+import { CreditCardIcon, FileTextIcon, RefreshCwIcon } from '@/lib/icons'
+import { isSubscriptionEntitled, offersPastInvoices } from '@/ee/lib/billing/entitlement'
+import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
 import { useCreditCheckoutReturn } from '@/ee/lib/billing/useCreditCheckoutReturn'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { AGENT_LIMIT_TRIGGER, useBillingStore, type BillingHighlight } from '@/stores/billing.store'
@@ -26,10 +27,13 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { BillingDialogShell } from './billing/BillingDialogShell'
 import { CheckoutDialog } from './billing/CheckoutDialog'
 import { CreditPane, type CreditPurchased } from './billing/CreditPane'
+import { useInvoices } from './billing/InvoicesPane'
 import { ManagedCreditDialog } from './billing/ManagedCreditDialog'
 import { SuccessPanel } from './billing/parts'
 import { BillingTilesDialog, BillingTilesSkeleton } from './billing/tiles/BillingTilesDialog'
 import { LifetimeTilesDialog } from './billing/tiles/LifetimeTilesDialog'
+import { InvoicesPanel } from './billing/tiles/PaymentPanels'
+import { TilesFrame } from './billing/tiles/TilesFrame'
 import type { View } from './billing/tiles/views'
 import { CancelSubscriptionDialog } from './cancel-subscription/CancelSubscriptionDialog'
 
@@ -55,6 +59,10 @@ export function BillingDialog() {
     const [lifetimeState, setLifetimeState] = useState<LifetimeBillingState | null>(null)
     const [resolved, setResolved] = useState<Resolved>({ kind: 'loading' })
     const [cancelOpen, setCancelOpen] = useState(false)
+    // Decided at opening too: the checkout creates the Stripe customer of a workspace that had none,
+    // and the link would then pop in on a list with nothing to download.
+    const [pastInvoicesOffered, setPastInvoicesOffered] = useState(false)
+    const [invoicesOpen, setInvoicesOpen] = useState(false)
     useCreditCheckoutReturn()
 
     const entitled = isSubscriptionEntitled(workspace?.subscription_status)
@@ -108,6 +116,7 @@ export function BillingDialog() {
             return
         }
         setResolved({ kind: 'loading' })
+        setPastInvoicesOffered(offersPastInvoices(workspace))
         const read = entitled ? await loadState() : null
         if (read && !read.ok) {
             setResolved({ kind: 'error' })
@@ -135,9 +144,13 @@ export function BillingDialog() {
     }, [loadState])
 
     const close = () => setOpen(false)
+    const changeOpen = (next: boolean) => {
+        if (!next) setInvoicesOpen(false)
+        setOpen(next)
+    }
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={changeOpen}>
             {manager ? (
                 <ManagedCreditDialog manager={manager} canPause={role === 'admin'} />
             ) : role === 'member' ? (
@@ -162,6 +175,8 @@ export function BillingDialog() {
                 <ErrorShell onRetry={() => void decide()} />
             ) : resolved.kind === 'checkout' && resolved.route.variant === 'trial_card' && state ? (
                 <BillingTilesDialog state={state} initialView={trigger === AGENT_LIMIT_TRIGGER ? 'plan' : 'home'} onChanged={reload} />
+            ) : resolved.kind === 'checkout' && invoicesOpen ? (
+                <PastInvoicesShell onBack={() => setInvoicesOpen(false)} />
             ) : resolved.kind === 'checkout' ? (
                 <CheckoutDialog
                     key={`${resolved.route.variant}:${resolved.route.payment}`}
@@ -171,6 +186,7 @@ export function BillingDialog() {
                     onCancelTrial={() => setCancelOpen(true)}
                     onChanged={() => void reload()}
                     onTrialRefused={() => resolve(state, 'paid')}
+                    onOpenInvoices={pastInvoicesOffered ? () => setInvoicesOpen(true) : undefined}
                 />
             ) : state ? (
                 <BillingTilesDialog state={state} initialView={(highlightAddon && HIGHLIGHT_VIEW[highlightAddon]) || 'home'} onChanged={reload} />
@@ -221,6 +237,19 @@ function CreditPurchaseShell({ onClose }: { onClose: () => void }) {
                 />
             )}
         </DialogContent>
+    )
+}
+
+// The invoices of a plan that is over, reached from the checkout and back to it. Read only once
+// opened: server actions run one at a time, and a read at the checkout's opening would hold back its
+// payment form.
+function PastInvoicesShell({ onBack }: { onBack: () => void }) {
+    const t = useTranslations('billing')
+    const invoices = useInvoices()
+    return (
+        <TilesFrame header={{ key: 'invoices', icon: FileTextIcon, title: t('tiles.pages.invoices.title'), description: t('tiles.pages.invoices.description'), backLabel: t('dialog.title'), onBack }} stepKey="invoices" depth={1}>
+            <InvoicesPanel state={{ status: 'canceled' }} data={{ invoices: invoices?.filter(isChargedInvoice) ?? null }} />
+        </TilesFrame>
     )
 }
 

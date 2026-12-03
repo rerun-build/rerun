@@ -8,6 +8,7 @@ import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Skeleton } from '@/components/ui/skeleton'
+import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
 import type { SubscriptionState } from '@/ee/services/billing.service'
 import { APP_SLUGS } from '@/lib/apps/types'
 import { BarChart3, Building2, CoinsIcon, CreditCardIcon, FileTextIcon, Grid2x2Icon, ServerIcon, TriangleAlertIcon, UserPlus } from '@/lib/icons'
@@ -111,8 +112,7 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     const invoices = useInvoices(reloads)
     const data: TilesData = {
         credit: useCreditUsage(),
-        // The $0 invoice Stripe issues when a trial starts charges for nothing.
-        invoices: invoices?.filter(invoice => invoice.amountCents > 0 || invoice.items.length > 0) ?? null,
+        invoices: invoices?.filter(isChargedInvoice) ?? null,
         referrals: useReferrals(),
         apps,
         appSlots: useAppSlots(apps),
