@@ -1,5 +1,6 @@
 'use client'
 
+import { BorderBeam } from '@rerun/ui'
 import { motion, useReducedMotion } from 'motion/react'
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
@@ -12,6 +13,10 @@ import { cn } from '@/lib/utils'
 
 // What the pill says for a moment after the coworker's model changed. `key` grows with every change.
 export type PillConfirmation = { label: string; shown: boolean; key: number }
+
+// For as long as it confirms, the pill reads like the shared Badge: its soft fill, its text colour and
+// a still beam around it.
+const CONFIRMING = 'badge-beam badge-beam--brand rounded-full bg-[var(--badge-soft)] duration-300 hover:bg-[var(--badge-soft)] hover:text-[var(--badge-fg)] aria-expanded:bg-[var(--badge-soft)] aria-expanded:text-[var(--badge-fg)]'
 
 type ModelPillTriggerProps = ComponentProps<'button'> & { provider?: string | null; label: string; usage?: PillUsage | null; usageLabel?: string | null; confirmation?: PillConfirmation }
 
@@ -42,12 +47,13 @@ export function ModelPillTrigger({ provider, label, usage, usageLabel, confirmat
             type="button"
             aria-label={usage && usageLabel ? `${label}, ${usageLabel}` : undefined}
             className={cn(
-                'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground disabled:pointer-events-none',
-                confirming && 'bg-brand/10 text-brand duration-300 hover:bg-brand/10 hover:text-brand',
+                'relative inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground disabled:pointer-events-none',
+                confirming && CONFIRMING,
                 className
             )}
             {...props}
         >
+            {confirming && <BorderBeam tone="brand" width={1} />}
             {confirmation ? <MorphingLabel confirmation={confirmation}>{content}</MorphingLabel> : content}
         </button>
     )
