@@ -33,13 +33,22 @@ export function connectorSkillReadOnlyError(slug: string, service: string): stri
     return `Skill "${slug}" belongs to the ${service} app and is read-only. Reconfigure or reinstall that app to change it, or create a skill of your own instead.`
 }
 
-// A skill of the Brain: shared by every coworker of the box, who reads it and never writes it.
+// Who uses a skill of the Brain: `null` is the whole workspace (every skill put there before the
+// audience existed), otherwise the coworkers named and every coworker of the Boxes listed. On the
+// engine, coworkers are engine agent ids and Boxes are the hub's space ids.
+export const brainSkillAudienceSchema = z
+    .object({ boxes: z.array(z.string().min(1).max(64)).max(200), coworkers: z.array(z.string().min(1).max(120)).max(500) })
+    .nullable()
+export type BrainSkillAudience = z.infer<typeof brainSkillAudienceSchema>
+
+// A skill of the Brain: used by the coworkers of its audience, who read it and never write it.
 // `author` follows the Brain's pages (`user:<email>`, `agent:<handle>`), `addedAt` is when it entered
-// the Brain, `updatedAt` its last change.
+// the Brain, `updatedAt` its last change. An engine older than the audience sends none: the whole workspace.
 export const brainSkillSchema = skillSchema.extend({
     author: z.string().nullable(),
     addedAt: z.string(),
     updatedAt: z.string(),
+    audience: brainSkillAudienceSchema.default(null),
 })
 export type BrainSkill = z.infer<typeof brainSkillSchema>
 export const brainSkillsListSchema = z.object({ skills: z.array(brainSkillSchema) })
@@ -57,10 +66,19 @@ export type BrainSkillCreate = z.input<typeof brainSkillCreateSchema>
 export const brainSkillUpdateSchema = z.object({ description: z.string().optional(), body: z.string().trim().min(1).optional() })
 export type BrainSkillUpdate = z.infer<typeof brainSkillUpdateSchema>
 
-// Moves a coworker's own skill into the Brain: it leaves the coworker, who then reads the Brain's.
-export const brainSkillShareSchema = z.object({ agentId: z.string().min(1), slug: z.string().min(1), author: brainSkillAuthorSchema })
-export type BrainSkillShare = z.infer<typeof brainSkillShareSchema>
+// Moves a coworker's own skill into the Brain: it leaves the coworker, who then reads the Brain's. With
+// no audience it goes to the whole workspace; a list always keeps the coworker it came from.
+export const brainSkillShareSchema = z.object({
+    agentId: z.string().min(1),
+    slug: z.string().min(1),
+    author: brainSkillAuthorSchema,
+    audience: brainSkillAudienceSchema.optional(),
+})
+export type BrainSkillShare = z.input<typeof brainSkillShareSchema>
+
+export const brainSkillAudienceUpdateSchema = z.object({ audience: brainSkillAudienceSchema })
+export type BrainSkillAudienceUpdate = z.infer<typeof brainSkillAudienceUpdateSchema>
 
 export function brainSkillReadOnlyError(slug: string): string {
-    return `Skill "${slug}" is shared from the Brain with every coworker and is read-only here. Ask a person to change it in the Brain, or create a skill of your own under another name.`
+    return `Skill "${slug}" is shared from the Brain and is read-only here. Ask a person to change it in the Brain, or create a skill of your own under another name.`
 }

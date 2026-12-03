@@ -76,6 +76,7 @@ export const CHECKIN_TOOL_NAMES: ReadonlySet<string> = new Set([
     'skill_list',
     'skill_read',
     'skill_read_file',
+    'skill_brain_list',
     'brain_search',
     'brain_read',
     'brain_proposals',

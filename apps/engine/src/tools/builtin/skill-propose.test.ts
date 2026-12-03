@@ -130,7 +130,7 @@ describe('skill_propose', () => {
         const { createBrainSkill } = await import('../../skills/brain.js')
         await createBrainSkill({ name: 'Brand voice', description: 'Write like Acme', body: 'Short sentences.', author: 'user:ada@acme.test' })
         const result = await propose(otherSession, { ...rule, mode: 'edit', slug: 'brand-voice' })
-        expect(result).toContain('is shared from the Brain with every coworker and is read-only')
+        expect(result).toContain('is shared from the Brain and is read-only')
         expect(await listSessionSkillProposals(id, 'session-2')).toHaveLength(0)
     })
 

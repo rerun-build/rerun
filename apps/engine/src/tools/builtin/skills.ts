@@ -3,10 +3,13 @@ import { cp, lstat, readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../skills/frontmatter.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
-import { brainSkillExists, brainSkillShelf, listUsableSkillSummaries } from '../../skills/brain.js'
+import { brainSkillExists, brainSkillShelf, brainSkillUsableBy, joinBrainSkill, listBrainSkillSummariesFor, listUsableSkillSummaries, shareAgentSkillToBrain } from '../../skills/brain.js'
+import { agentSpaceId } from '../../brain/boxes.js'
+import { listAgentIndex } from '../../db/repos/agents.js'
+import { callTargetsOf, resolveTargetAgent } from './call-agent.js'
 import { paginateText } from '../../files/store.js'
 import { resolveWithinReal } from '../sandbox.js'
 import { skillDir, workspaceDir } from '../../config/paths.js'
@@ -28,11 +31,13 @@ export function skillTools(ctx: RunContext): ToolSet {
         return service ? connectorSkillReadOnlyError(slug, service) : null
     }
 
-    // A coworker's own skill wins over the Brain's under the same slug, as everywhere else.
-    function shelfOf(slug: string): { shelf: SkillShelf; fromBrain: boolean } | null {
+    // A coworker's own skill wins over the Brain's under the same slug, as everywhere else. A skill of
+    // the Brain it is not in the audience of is not its own to read until it joins it.
+    async function shelfOf(slug: string): Promise<{ shelf: SkillShelf; fromBrain: boolean } | { refusal: string }> {
         if (skillExists(id, slug)) return { shelf: agentSkillShelf(id), fromBrain: false }
-        if (brainSkillExists(slug)) return { shelf: brainSkillShelf(), fromBrain: true }
-        return null
+        if (await brainSkillUsableBy(id, slug)) return { shelf: brainSkillShelf(), fromBrain: true }
+        if (brainSkillExists(slug)) return { refusal: `You do not use the Brain skill "${slug}" yet. Join it with skill_brain_join if you need it.` }
+        return { refusal: `Skill not found: ${slug}` }
     }
 
     // A write names a skill the coworker does not hold: the Brain's is shared and read-only here.
@@ -55,16 +60,64 @@ export function skillTools(ctx: RunContext): ToolSet {
                     .join('\n')
             },
         }),
+        skill_brain_list: tool({
+            description: 'List the skills of the company Brain you do not use yet.',
+            inputSchema: z.object({}),
+            execute: async () => {
+                const own = new Set((await listUsableSkillSummaries(id)).map(skill => skill.slug))
+                const available = (await listBrainSkillSummariesFor(id, false)).filter(skill => !own.has(skill.slug))
+                if (available.length === 0) return 'You already use every skill of the Brain.'
+                return available.map(skill => `- ${skill.name} (${skill.slug}): ${skill.description}`).join('\n')
+            },
+        }),
+        skill_brain_join: tool({
+            description: 'Start using a skill of the Brain listed by skill_brain_list, then read it with skill_read.',
+            inputSchema: z.object({ slug: z.string() }),
+            execute: async ({ slug }) => {
+                if (!brainSkillExists(slug)) return `No skill "${slug}" in the Brain. List them with skill_brain_list.`
+                if (skillExists(id, slug)) return `You already have a skill of your own under "${slug}": it wins over the Brain's.`
+                const skill = await joinBrainSkill(slug, id)
+                return `You now use the Brain skill ${skill.name} (${slug}). Read it with skill_read.`
+            },
+        }),
+        skill_share: tool({
+            description: 'Move one of your own skills into the company Brain, so other coworkers use the same copy. You keep using it, read-only.',
+            inputSchema: z.object({
+                slug: z.string(),
+                coworkers: z.array(z.string()).optional().describe('Names or ids of other coworkers who use it'),
+                myBox: z.boolean().optional().describe('Every coworker of your Box uses it'),
+                wholeWorkspace: z.boolean().optional(),
+            }),
+            execute: async ({ slug, coworkers = [], myBox = false, wholeWorkspace = false }) => {
+                if (!skillExists(id, slug)) return brainSkillExists(slug) ? `"${slug}" is already in the Brain. Use skill_brain_join to use it.` : `Skill not found: ${slug}`
+                const readOnly = await readOnlyReason(slug)
+                if (readOnly) return readOnly
+                if (brainSkillExists(slug)) return `A skill under "${slug}" is already in the Brain. Rename yours with skill_update first.`
+                const targets = coworkers.length > 0 ? callTargetsOf(await listAgentIndex(), id, ctx.callableAgentIds).filter(agent => agent.id !== FOREMAN_AGENT_ID) : []
+                const named: string[] = []
+                for (const ref of coworkers) {
+                    const resolved = resolveTargetAgent(ref, targets)
+                    if ('error' in resolved) return `Could not share with "${ref}": ${resolved.error}`
+                    named.push(resolved.agent.id)
+                }
+                const box = myBox ? await agentSpaceId(id) : null
+                if (myBox && !box) return 'You are not in a Box: name the coworkers instead, or share it with the whole workspace.'
+                const audience = wholeWorkspace ? undefined : { boxes: box ? [box] : [], coworkers: named }
+                const skill = await shareAgentSkillToBrain(id, slug, `agent:${ctx.agent.config?.name ?? id}`, audience)
+                const who = wholeWorkspace ? 'the whole workspace' : [box && 'your Box', named.length > 0 && `${named.length} other coworker${named.length === 1 ? '' : 's'}`].filter(Boolean).join(' and ') || 'you only'
+                return `${skill.name} is in the Brain, used by ${who}. You keep using it, read-only from now on: a person changes it in the Brain.`
+            },
+        }),
         skill_read: tool({
             description: 'Read the full procedure of a skill before using it.',
             inputSchema: z.object({ slug: z.string() }),
             execute: async ({ slug }) => {
-                const found = shelfOf(slug)
-                if (!found) return `Skill not found: ${slug}`
+                const found = await shelfOf(slug)
+                if ('refusal' in found) return found.refusal
                 const skill = await readShelfSkill(found.shelf, slug)
                 const service = found.fromBrain ? undefined : (await connectorSkillOwners(id)).get(slug)
                 const origin = found.fromBrain
-                    ? `_This skill is shared from the Brain with every coworker and is read-only._\n\n`
+                    ? `_This skill is shared from the Brain and is read-only._\n\n`
                     : service
                       ? `_This skill was installed by the ${service} app and is read-only._\n\n`
                       : ''
@@ -83,8 +136,8 @@ export function skillTools(ctx: RunContext): ToolSet {
                 offset: z.number().int().nonnegative().default(0).describe('Character offset to start at. Use the offset named in the previous page to continue.'),
             }),
             execute: async ({ slug, path, offset = 0 }) => {
-                const found = shelfOf(slug)
-                if (!found) return `Skill not found: ${slug}`
+                const found = await shelfOf(slug)
+                if ('refusal' in found) return found.refusal
                 if (!Number.isInteger(offset) || offset < 0) return 'offset must be a non-negative integer.'
                 try {
                     const content = await readFile(await resolveShelfSkillFile(found.shelf, slug, path), 'utf8')

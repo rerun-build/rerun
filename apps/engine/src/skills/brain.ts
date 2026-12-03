@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, rename, rm, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
-import type { BrainSkill } from '@rerun/contracts'
+import { brainSkillAudienceSchema, type BrainSkill, type BrainSkillAudience } from '@rerun/contracts'
+import { agentSpaceId } from '../brain/boxes.js'
 import { brainSkillsDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { conflict, notFound } from '../lib/errors.js'
@@ -26,10 +27,11 @@ import {
 
 export const brainSkillShelf = (): SkillShelf => ({ root: brainSkillsDir(), staging: resolve(brainSkillsDir(), '.staging') })
 
-// Who put each skill in the Brain and when, by slug. A dotfile, so the listing (folders holding a
-// SKILL.md) never shows it.
+// Who put each skill in the Brain, when, and who uses it, by slug. A dotfile, so the listing (folders
+// holding a SKILL.md) never shows it. An entry without an audience (every one written before it
+// existed) is used by the whole workspace, so a data-dir restored from then reads as it did.
 const META_FILE = '.brain-skills.json'
-const metaSchema = z.record(z.string(), z.object({ author: z.string().nullable(), addedAt: z.string() }))
+const metaSchema = z.record(z.string(), z.object({ author: z.string().nullable(), addedAt: z.string(), audience: brainSkillAudienceSchema.optional() }))
 type BrainSkillsMeta = z.infer<typeof metaSchema>
 
 const metaPath = () => resolve(brainSkillsDir(), META_FILE)
@@ -52,7 +54,18 @@ async function writeMeta(meta: BrainSkillsMeta): Promise<void> {
 async function withMeta(skill: Skill, meta: BrainSkillsMeta): Promise<BrainSkill> {
     const changed = await stat(resolve(shelfSkillDir(brainSkillShelf(), skill.slug), 'SKILL.md'))
     const entry = meta[skill.slug]
-    return { ...skill, author: entry?.author ?? null, addedAt: entry?.addedAt ?? changed.birthtime.toISOString(), updatedAt: changed.mtime.toISOString() }
+    return { ...skill, author: entry?.author ?? null, addedAt: entry?.addedAt ?? changed.birthtime.toISOString(), updatedAt: changed.mtime.toISOString(), audience: entry?.audience ?? null }
+}
+
+export function usesBrainSkill(audience: BrainSkillAudience | undefined, agentId: string, spaceId: string | null): boolean {
+    if (!audience) return true
+    return audience.coworkers.includes(agentId) || (spaceId !== null && audience.boxes.includes(spaceId))
+}
+
+const dedupe = (ids: string[]) => [...new Set(ids)]
+
+function normaliseAudience(audience: BrainSkillAudience): BrainSkillAudience {
+    return audience && { boxes: dedupe(audience.boxes), coworkers: dedupe(audience.coworkers) }
 }
 
 export const brainSkillExists = (slug: string): boolean => shelfSkillExists(brainSkillShelf(), slug)
@@ -80,7 +93,32 @@ export function createBrainSkill(input: { name: string; description: string; bod
         if (taken) throw conflict(`A skill named "${input.name}" is already in the Brain`)
         await writeShelfSkillFolder(brainSkillShelf(), { slug, name: input.name, description: input.description, body: input.body, files: [] })
         const meta = await readMeta()
-        await writeMeta({ ...meta, [slug]: { author: input.author, addedAt: new Date().toISOString() } })
+        await writeMeta({ ...meta, [slug]: { author: input.author, addedAt: new Date().toISOString(), audience: null } })
+        return readBrainSkill(slug)
+    })
+}
+
+export function setBrainSkillAudience(slug: string, audience: BrainSkillAudience): Promise<BrainSkill> {
+    return withKeyedLock(LOCK, async () => {
+        if (!brainSkillExists(slug)) throw notFound('skill')
+        const meta = await readMeta()
+        const entry = meta[slug] ?? { author: null, addedAt: new Date().toISOString() }
+        await writeMeta({ ...meta, [slug]: { ...entry, audience: normaliseAudience(audience) } })
+        return readBrainSkill(slug)
+    })
+}
+
+// A coworker that needs a skill of the Brain takes it itself: it is named in the audience, which a
+// person sees in the Brain and can take back.
+export function joinBrainSkill(slug: string, agentId: string): Promise<BrainSkill> {
+    return withKeyedLock(LOCK, async () => {
+        if (!brainSkillExists(slug)) throw notFound('skill')
+        const meta = await readMeta()
+        const entry = meta[slug] ?? { author: null, addedAt: new Date().toISOString() }
+        const audience = entry.audience
+        if (audience && !usesBrainSkill(audience, agentId, await agentSpaceId(agentId))) {
+            await writeMeta({ ...meta, [slug]: { ...entry, audience: { boxes: audience.boxes, coworkers: [...audience.coworkers, agentId] } } })
+        }
         return readBrainSkill(slug)
     })
 }
@@ -104,7 +142,9 @@ export function deleteBrainSkill(slug: string): Promise<void> {
 
 // The coworker's own skill moves into the Brain with its files: it leaves the coworker's folder, so
 // the coworker reads the Brain's copy like every other one. A skill an app installed stays the app's.
-export function shareAgentSkillToBrain(agentId: string, slug: string, author: string): Promise<BrainSkill> {
+// With no audience the skill goes to the whole workspace; a list always keeps the coworker it came
+// from, which would otherwise lose a skill it just had.
+export function shareAgentSkillToBrain(agentId: string, slug: string, author: string, audience?: BrainSkillAudience): Promise<BrainSkill> {
     return withKeyedLock(LOCK, async () => {
         const own = agentSkillShelf(agentId)
         if (!shelfSkillExists(own, slug)) throw notFound('skill')
@@ -122,7 +162,8 @@ export function shareAgentSkillToBrain(agentId: string, slug: string, author: st
             await rm(staged, { recursive: true, force: true })
         }
         const meta = await readMeta()
-        await writeMeta({ ...meta, [slug]: { author, addedAt: new Date().toISOString() } })
+        const kept = audience ? normaliseAudience({ boxes: audience.boxes, coworkers: [agentId, ...audience.coworkers] }) : null
+        await writeMeta({ ...meta, [slug]: { author, addedAt: new Date().toISOString(), audience: kept } })
         await deleteShelfSkill(own, slug)
         return readBrainSkill(slug)
     })
@@ -130,11 +171,24 @@ export function shareAgentSkillToBrain(agentId: string, slug: string, author: st
 
 export type UsableSkillSummary = SkillSummary & { fromBrain: boolean }
 
-// What a coworker can use: its own skills, then the Brain's it has no skill of its own under.
+// The Brain's skills a coworker uses, or the ones it does not use yet with `used: false`.
+export async function listBrainSkillSummariesFor(agentId: string, used = true): Promise<SkillSummary[]> {
+    const [summaries, meta, spaceId] = await Promise.all([listBrainSkillSummaries().catch(() => []), readMeta(), agentSpaceId(agentId).catch(() => null)])
+    return summaries.filter(skill => usesBrainSkill(meta[skill.slug]?.audience, agentId, spaceId) === used)
+}
+
+export async function brainSkillUsableBy(agentId: string, slug: string): Promise<boolean> {
+    if (!brainSkillExists(slug)) return false
+    const meta = await readMeta()
+    return usesBrainSkill(meta[slug]?.audience, agentId, await agentSpaceId(agentId).catch(() => null))
+}
+
+// What a coworker can use: its own skills, then the Brain's it is in the audience of and has no skill
+// of its own under.
 export async function listUsableSkillSummaries(agentId: string): Promise<UsableSkillSummary[]> {
     const own = await listSkillSummaries(agentId)
     const taken = new Set(own.map(skill => skill.slug))
-    const brain = (await listBrainSkillSummaries().catch(() => [])).filter(skill => !taken.has(skill.slug))
+    const brain = (await listBrainSkillSummariesFor(agentId)).filter(skill => !taken.has(skill.slug))
     return [...own.map(skill => ({ ...skill, fromBrain: false })), ...brain.map(skill => ({ ...skill, fromBrain: true }))]
 }
 

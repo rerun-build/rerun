@@ -1540,33 +1540,44 @@ each page the seed still owns and leaves the ones a person or a coworker wrote s
 
 ### Skills of the Brain
 
-Skills every coworker of the box uses, kept once in `brain-skills/<slug>/` like a coworker's own skill
-folder. A coworker reads them with `skill_list`, `skill_read` and `skill_read_file` and never writes
-them; a skill of its own under the same slug wins. `author` follows the pages (`user:<email>`,
-`agent:<handle>`), `addedAt` is when it entered the Brain, `updatedAt` its last change.
+Skills shared between coworkers, kept once in `brain-skills/<slug>/` like a coworker's own skill
+folder. A coworker reads the ones its `audience` reaches with `skill_list`, `skill_read` and
+`skill_read_file` and never writes them; a skill of its own under the same slug wins. `author` follows the
+pages (`user:<email>`, `agent:<handle>`), `addedAt` is when it entered the Brain, `updatedAt` its last change.
+
+`audience` is `null` for the whole workspace (every skill put there before it existed reads so), or
+`{ "boxes": [<space id>], "coworkers": [<agent id>] }`: a coworker uses the skill when it is named, or
+when its Box (`PUT /brain/agent-boxes`) is listed. An engine that has it lists `brain.skills.audience`
+in the `capabilities` of `/health`.
 
 ### `GET /brain/skills` · `GET /brain/skills/:slug`
 
 ```json
-{ "skills": [ { "slug": "brand-voice", "name": "Brand voice", "description": "...", "body": "...", "files": [], "author": "user:ada@acme.com", "addedAt": "...", "updatedAt": "..." } ] }
+{ "skills": [ { "slug": "brand-voice", "name": "Brand voice", "description": "...", "body": "...", "files": [], "author": "user:ada@acme.com", "addedAt": "...", "updatedAt": "...", "audience": null } ] }
 ```
 
 One skill answers the object alone, `404` for an unknown slug.
 
 ### `POST /brain/skills`
 
-`{ "name", "description"?, "body", "author" }`: the slug comes from the name. `201` with the skill, `409` when
-the Brain already holds that slug.
+`{ "name", "description"?, "body", "author" }`: the slug comes from the name, the audience is the whole
+workspace. `201` with the skill, `409` when the Brain already holds that slug.
 
 ### `PATCH /brain/skills/:slug` · `DELETE /brain/skills/:slug`
 
 `{ "description"?, "body"? }`, the name and the author kept. `DELETE` answers `204` and takes the skill
-away from every coworker.
+away from every coworker that used it.
+
+### `PUT /brain/skills/:slug/audience`
+
+`{ "audience": null | { "boxes": [...], "coworkers": [...] } }`: who uses the skill from now on, ids
+deduplicated. `200` with the skill, `404` for an unknown slug.
 
 ### `POST /brain/skills/share`
 
-`{ "agentId", "slug", "author" }`: moves the coworker's own skill, with its files, into the Brain. It
-leaves the coworker's folder. `201` with the skill; `404` for an unknown coworker or skill; `409` when
+`{ "agentId", "slug", "author", "audience"? }`: moves the coworker's own skill, with its files, into the
+Brain. It leaves the coworker's folder. Without `audience` the whole workspace uses it; a list always
+keeps `agentId`, which goes on using it. `201` with the skill; `404` for an unknown coworker or skill; `409` when
 the Brain already holds that slug or when an app installed the skill.
 
 ---

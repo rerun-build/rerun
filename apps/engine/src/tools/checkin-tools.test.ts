@@ -37,6 +37,8 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'memory_delete',
     'shared_db_execute',
     'skill_create',
+    'skill_brain_join',
+    'skill_share',
     'skill_import',
     'skill_edit',
     'skill_update',

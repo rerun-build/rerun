@@ -141,6 +141,10 @@ export const ENGINE_CAPABILITY_SESSION_ARCHIVE = 'sessions.archive'
 // refuses them, so the hub sends it `high` instead.
 export const ENGINE_CAPABILITY_DEEP_EFFORT = 'agents.deep-effort'
 
+// A skill of the Brain has an audience: `PUT /brain/skills/:slug/audience` answers, `POST /brain/skills/share`
+// takes one, and a coworker only uses the skills of the Brain it is in the audience of.
+export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

@@ -13,12 +13,14 @@ const { agentConfigSchema } = await import('../../agents/types.js')
 const { writeAgentConfig } = await import('../../agents/config-write.js')
 const { agentDir, skillDir } = await import('../../config/paths.js')
 const { buildSkillIndex } = await import('../../skills/index.js')
+const { setAgentBoxes } = await import('../../brain/boxes.js')
+const { brainSkillsDir } = await import('../../config/paths.js')
 
 const app = createServer()
 const sales = 'sales'
 const support = 'support'
 
-type BrainSkill = { slug: string; name: string; description: string; body: string; files: string[]; author: string | null; addedAt: string; updatedAt: string }
+type BrainSkill = { slug: string; name: string; description: string; body: string; files: string[]; author: string | null; addedAt: string; updatedAt: string; audience: { boxes: string[]; coworkers: string[] } | null }
 
 function send(method: string, path: string, body?: unknown) {
     return app.request(path, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
@@ -33,7 +35,7 @@ async function summaries(agentId: string): Promise<string[]> {
 }
 
 beforeAll(async () => {
-    for (const id of [sales, support]) {
+    for (const id of [sales, support, 'beck', 'fred', 'assistant', 'ivy']) {
         await mkdir(agentDir(id), { recursive: true })
         await writeAgentConfig(id, agentConfigSchema.parse({ name: id }))
     }
@@ -110,5 +112,69 @@ describe('Brain skill routes', () => {
         expect(await summaries(sales)).toEqual(['brand-voice'])
         expect((await send('GET', '/brain/skills/discovery-call')).status).toBe(404)
         expect((await send('DELETE', '/brain/skills/discovery-call')).status).toBe(404)
+    })
+})
+
+describe('Brain skill audience', () => {
+    beforeAll(async () => {
+        await setAgentBoxes({ beck: 'box-site', fred: 'box-site', assistant: 'box-office', ivy: 'box-office' })
+        await send('POST', '/brain/skills', { name: 'Planning QC', description: 'Hold points', body: 'Check the hold points.', author: 'user:ada@acme.test' })
+    })
+
+    it('is the whole workspace until someone chooses', async () => {
+        expect(((await (await send('GET', '/brain/skills/planning-qc')).json()) as BrainSkill).audience).toBeNull()
+        for (const id of ['beck', 'fred', 'assistant', 'ivy']) expect(await summaries(id)).toContain('planning-qc')
+    })
+
+    it('reaches the coworkers of a Box and the ones named, and nobody else', async () => {
+        const res = await send('PUT', '/brain/skills/planning-qc/audience', { audience: { boxes: ['box-site'], coworkers: ['assistant', 'assistant'] } })
+        expect(res.status).toBe(200)
+        expect(((await res.json()) as BrainSkill).audience).toEqual({ boxes: ['box-site'], coworkers: ['assistant'] })
+        expect(await summaries('beck')).toContain('planning-qc')
+        expect(await summaries('fred')).toContain('planning-qc')
+        expect(await summaries('assistant')).toContain('planning-qc')
+        expect(await summaries('ivy')).not.toContain('planning-qc')
+        expect(await buildSkillIndex('ivy')).toContain('skill_brain_list')
+        expect(await buildSkillIndex('beck')).toContain('Planning QC (slug: planning-qc)')
+    })
+
+    it('reaches a coworker that joins a Box of the audience later, with nothing else to do', async () => {
+        await setAgentBoxes({ beck: 'box-site', fred: 'box-site', assistant: 'box-office', ivy: 'box-site' })
+        expect(await summaries('ivy')).toContain('planning-qc')
+        await setAgentBoxes({ beck: 'box-site', fred: 'box-site', assistant: 'box-office', ivy: 'box-office' })
+    })
+
+    it('hands every coworker that uses it the change made in the Brain', async () => {
+        await send('PATCH', '/brain/skills/planning-qc', { body: 'Check the hold points twice.' })
+        const index = await send('GET', `/agents/beck/skills?summary=1`)
+        expect(index.status).toBe(200)
+        expect(((await (await send('GET', '/brain/skills/planning-qc')).json()) as BrainSkill).body).toBe('Check the hold points twice.')
+    })
+
+    it('goes back to the whole workspace', async () => {
+        await send('PUT', '/brain/skills/planning-qc/audience', { audience: null })
+        expect(await summaries('ivy')).toContain('planning-qc')
+        expect((await send('PUT', '/brain/skills/nope/audience', { audience: null })).status).toBe(404)
+        expect((await send('PUT', '/brain/skills/planning-qc/audience', { audience: { boxes: 'x' } })).status).toBe(400)
+    })
+
+    it('shares a coworker skill with the audience chosen, the coworker it came from always kept', async () => {
+        await send('POST', `/agents/beck/skills`, { name: 'Estimating', description: 'Takeoffs', body: 'Measure the drawings.' })
+        const res = await send('POST', '/brain/skills/share', { agentId: 'beck', slug: 'estimating', author: 'agent:beck', audience: { boxes: [], coworkers: ['assistant'] } })
+        expect(res.status).toBe(201)
+        expect(((await res.json()) as BrainSkill).audience).toEqual({ boxes: [], coworkers: ['beck', 'assistant'] })
+        expect(await summaries('beck')).toContain('estimating')
+        expect(await summaries('assistant')).toContain('estimating')
+        expect(await summaries('fred')).not.toContain('estimating')
+    })
+
+    it('reads an entry written before the audience existed as the whole workspace', async () => {
+        const { readFile } = await import('node:fs/promises')
+        const metaPath = resolve(brainSkillsDir(), '.brain-skills.json')
+        const meta = JSON.parse(await readFile(metaPath, 'utf8')) as Record<string, Record<string, unknown>>
+        await writeFile(metaPath, JSON.stringify({ ...meta, 'planning-qc': { author: 'user:ada@acme.test', addedAt: '2026-11-01T00:00:00.000Z' } }), 'utf8')
+        expect(((await (await send('GET', '/brain/skills/planning-qc')).json()) as BrainSkill).audience).toBeNull()
+        expect(await summaries('ivy')).toContain('planning-qc')
+        expect(((await (await send('GET', '/brain/skills/estimating')).json()) as BrainSkill).audience).toEqual({ boxes: [], coworkers: ['beck', 'assistant'] })
     })
 })

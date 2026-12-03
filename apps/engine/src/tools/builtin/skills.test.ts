@@ -289,7 +289,7 @@ describe('Brain skills', () => {
             ['skill_write_file', { slug: 'brand-voice', path: 'notes.md', content: 'x' }],
             ['skill_delete_file', { slug: 'brand-voice', path: 'notes.md' }],
         ] as const) {
-            expect(await run(name, args)).toContain('is shared from the Brain with every coworker and is read-only')
+            expect(await run(name, args)).toContain('is shared from the Brain and is read-only')
         }
         expect(await run('skill_read', { slug: 'brand-voice' })).toContain('Short sentences.')
     })
@@ -298,5 +298,46 @@ describe('Brain skills', () => {
         const read = await run('skill_read_file', { slug: 'brand-voice', path: '../.brain-skills.json' })
         expect(read).toContain('Could not read')
         expect(read).not.toContain('ada@acme.test')
+    })
+})
+
+describe('Brain skills with an audience', () => {
+    beforeAll(async () => {
+        const { createBrainSkill, setBrainSkillAudience } = await import('../../skills/brain.js')
+        await createBrainSkill({ name: 'Takeoffs', description: 'Quantities from drawings', body: 'Measure twice.', author: 'user:ada@acme.test' })
+        await setBrainSkillAudience('takeoffs', { boxes: [], coworkers: ['someone-else'] })
+    })
+
+    it('keeps a skill it does not use out of its list, and offers it in skill_brain_list', async () => {
+        expect(await run('skill_list', {})).not.toContain('takeoffs')
+        expect(await run('skill_brain_list', {})).toContain('- Takeoffs (takeoffs): Quantities from drawings')
+        expect(await run('skill_read', { slug: 'takeoffs' })).toContain('skill_brain_join')
+        expect(await run('skill_read_file', { slug: 'takeoffs', path: 'SKILL.md' })).toContain('skill_brain_join')
+    })
+
+    it('joins it, then reads it, and leaves the others of the audience in place', async () => {
+        expect(await run('skill_brain_join', { slug: 'takeoffs' })).toContain('You now use the Brain skill Takeoffs')
+        expect(await run('skill_list', {})).toContain('- Takeoffs (takeoffs)')
+        expect(await run('skill_read', { slug: 'takeoffs' })).toContain('Measure twice.')
+        expect(await run('skill_brain_list', {})).not.toContain('takeoffs')
+        const { readBrainSkill } = await import('../../skills/brain.js')
+        expect((await readBrainSkill('takeoffs')).audience).toEqual({ boxes: [], coworkers: ['someone-else', id] })
+        expect(await run('skill_brain_join', { slug: 'nope' })).toContain('No skill "nope" in the Brain')
+    })
+
+    it('shares one of its own skills, keeping it, and refuses one already in the Brain', async () => {
+        await run('skill_create', { name: 'Variations', description: 'Claims', body: 'Photos then the clause.' })
+        expect(await run('skill_share', { slug: 'variations' })).toContain('used by you only')
+        const { readBrainSkill } = await import('../../skills/brain.js')
+        expect((await readBrainSkill('variations')).audience).toEqual({ boxes: [], coworkers: [id] })
+        expect(await run('skill_read', { slug: 'variations' })).toContain('Photos then the clause.')
+        expect(await run('skill_share', { slug: 'variations' })).toContain('already in the Brain')
+        expect(await run('skill_share', { slug: 'ghost' })).toContain('Skill not found')
+    })
+
+    it('refuses to share with its Box when it has none, and shares with the whole workspace', async () => {
+        await run('skill_create', { name: 'Purchasing', description: 'POs', body: 'Three quotes.' })
+        expect(await run('skill_share', { slug: 'purchasing', myBox: true })).toContain('not in a Box')
+        expect(await run('skill_share', { slug: 'purchasing', wholeWorkspace: true })).toContain('the whole workspace')
     })
 })
