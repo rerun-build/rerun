@@ -114,9 +114,13 @@ app. Tests and the typecheck are not enough. How much to run follows the size of
 Whatever the size, it runs on the local stack only, never on production. For a real change:
 
 - start the local stack (`pnpm db:start`, `pnpm cloud env:local`)
-- `pnpm verify:ui` signs in, captures every width in both themes and reports console errors,
-  failed requests and load timings; a scenario in `.context/verify/` clicks the path that changed
-- look at every capture, fix what the change broke, run it again
+- `pnpm verify:ui` signs in, captures the screens and reports console errors, failed requests and load
+  timings; a scenario in `.context/verify/` clicks the path that changed
+- while building and fixing, one width and one theme (the ones at risk); every width in both themes
+  once, when everything is green, and again only if a review fix touched what shows
+- look at every capture, fix what the change broke, run the targeted check again
+- three failures of the machine in a row (port taken, `EMFILE`, a lock, the database down): stop and
+  say so with the output, instead of a fourth run
 - the final message shows the captures, what was clicked, the errors found, and says plainly what
   could not be tested
 
@@ -298,6 +302,11 @@ reviewable and trackable.
   (`gh pr view <n> --json baseRefName`). Merged while it still targets the branch below, it lands in
   that branch instead of the base (#85 and #86, 11/11/2026). The repository deletes a merged branch,
   so GitHub retargets the next pull request on its own.
+- A rebase on `dev` rechecks only what it moved: the typecheck (`pnpm --filter rerun ts-check`)
+  always, the tests of the touched packages when a file of the pull request also changed on `dev`,
+  `i18n:check` and `mobile:contract:check` when their files moved, and the targeted `verify:ui` of a
+  screen only when a conflict was resolved in a file that shows. Never the whole battery again at
+  merge time: the change was verified before ("Push + merge" in the `create-pr` skill).
 
 # Security fixes
 

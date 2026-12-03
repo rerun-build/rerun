@@ -75,6 +75,8 @@ Ne crée ni commit, ni push, ni pull request : c'est moi qui ouvre la PR.
 la mesure avant / après, et ce qu'il reste à vérifier avant de merger.
 Sois clair, concis, point par point.
 Si le travail est une stack de PRs, ouvre-la dans ce workspace.
+Quand je dirai « Push + merge », suis la section « Push + merge » du skill `create-pr` : après le rebase, revérifie
+seulement ce qu'il a fait bouger, jamais toute la batterie.
 """
 
 [[steps]]
