@@ -58,6 +58,10 @@ export const chatRequestSchema = z.object({
     // feature request or a bug report for it. An engine that predates it drops it; a hub that predates
     // it never offers the card.
     teamRequests: z.boolean().optional(),
+    // The people of this workspace may use its coworkers but not open them (an organization's "use
+    // only" workspace): the coworker keeps its instructions, skills and memory to itself. An engine
+    // that predates it drops it.
+    privateSetup: z.boolean().optional(),
     // The id of a message of this conversation: it and everything after it are removed before the
     // run, so `message` takes its place (an edited message, a reply asked again). An engine without
     // ENGINE_CAPABILITY_MESSAGE_EDIT drops it and only appends.

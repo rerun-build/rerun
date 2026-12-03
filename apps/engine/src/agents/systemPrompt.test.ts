@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-system-prompt-
 const { afterEach, describe, expect, it, vi } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
 const { SKILL_STYLE } = await import('../skills/style.js')
-const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, calledByBlock, checkinMemberInstructionsNote, currentTimeNote, memberInstructionsBlock, nowBlock, relayedBlock, userBlock, userLanguageBlock } = await import('./systemPrompt.js')
+const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, calledByBlock, checkinMemberInstructionsNote, currentTimeNote, memberInstructionsBlock, nowBlock, privateSetupBlock, relayedBlock, userBlock, userLanguageBlock } = await import('./systemPrompt.js')
 
 // The tests read the prompt as the model does, both blocks joined.
 const buildSystemPrompt = async (...args: Parameters<typeof buildSystemPromptBlocks>) => systemPromptText(await buildSystemPromptBlocks(...args))
@@ -663,5 +663,13 @@ describe('paid data section', () => {
 
     it('calls it paid data to the user', async () => {
         expect(await paidDataSection()).toContain('never paid_data, a capability id or a catalog')
+    })
+})
+
+describe('privateSetupBlock', () => {
+    it('keeps the make-up private only where the hub asks it to', () => {
+        expect(privateSetupBlock(true)).toMatch(/^<private_setup>\nThe people of this workspace use you/)
+        expect(privateSetupBlock(false)).toBe('')
+        expect(privateSetupBlock(undefined)).toBe('')
     })
 })

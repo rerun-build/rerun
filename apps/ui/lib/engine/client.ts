@@ -657,7 +657,7 @@ export async function deleteSession(conn: EngineConnection, agentId: string, ses
 // header and pipe the SSE body straight through to the browser.
 // `teamRequests` comes from `offersTeamRequests` on the server: this module also lands in the browser
 // bundle, so it cannot read a workspace's brand itself.
-export async function chat(conn: EngineConnection, agentId: string, params: { sessionId?: string; message: string; connectionId?: string; model?: string; effort?: ReasoningEffort | null; source?: SessionSource; foreman?: ForemanBrief; author?: MessageAuthor; install?: boolean; userLanguage?: string; callableAgentIds?: string[]; teamRequests?: boolean; replaceFrom?: string }): Promise<Response> {
+export async function chat(conn: EngineConnection, agentId: string, params: { sessionId?: string; message: string; connectionId?: string; model?: string; effort?: ReasoningEffort | null; source?: SessionSource; foreman?: ForemanBrief; author?: MessageAuthor; install?: boolean; userLanguage?: string; callableAgentIds?: string[]; teamRequests?: boolean; replaceFrom?: string; privateSetup?: boolean }): Promise<Response> {
     return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/chat`, {
         method: 'POST',
         headers: buildHeaders(conn),

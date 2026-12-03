@@ -25,7 +25,7 @@ import { refreshOpencodePlanLimits } from '../connections/opencode-plan-limits.j
 import { refreshGrokPlanLimits } from '../connections/grok-plan-limits.js'
 import { refreshClaudePlanLimitsAfterRun } from '../connections/claude-plan-limits.js'
 import { behaviourOf } from '../agents/opencode.js'
-import { buildSystemPrompt, calledByBlock, memberInstructionsBlock, nowBlock, recallMemories, recallSection, systemPromptText, relayedBlock, userBlock, userLanguageBlock } from '../agents/systemPrompt.js'
+import { buildSystemPrompt, calledByBlock, memberInstructionsBlock, nowBlock, recallMemories, recallSection, systemPromptText, privateSetupBlock, relayedBlock, userBlock, userLanguageBlock } from '../agents/systemPrompt.js'
 import { readMemberInstructions } from '../db/repos/members.js'
 import { instructingMember } from '../tools/builtin/member-instructions.js'
 import type { LoadedAgent } from '../agents/types.js'
@@ -677,7 +677,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // of the row and are put back on replay: the signature of a shared conversation
         // (`signHistoryMessage`) and the voice marker turned into prose (`voiceMessageForModel`).
         // A shared conversation already signs each turn with its sender.
-        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
+        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), privateSetupBlock(trigger.source === 'chat' ? trigger.privateSetup : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
         const context = suffix ? [contextTextPart(suffix)] : []
         if (!handover) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()

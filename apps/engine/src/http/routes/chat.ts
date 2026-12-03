@@ -73,7 +73,7 @@ chatRoutes.post('/chat', async c => {
     })
     const response = toResumableStreamResponse(run.id, async writer => {
         try {
-            const agentRun = await runAgent(runAgentView, session.id, body.message, override, writer, run.id, { source: 'chat', author: body.author, userLanguage: claim ? body.userLanguage : undefined, callableAgentIds: body.callableAgentIds, teamRequests: body.teamRequests })
+            const agentRun = await runAgent(runAgentView, session.id, body.message, override, writer, run.id, { source: 'chat', author: body.author, userLanguage: claim ? body.userLanguage : undefined, callableAgentIds: body.callableAgentIds, teamRequests: body.teamRequests, privateSetup: body.privateSetup })
             mergeRunStream(writer, agentRun)
         } catch (err) {
             // runAgent registers the run's abort controller itself, and unregistering it is what
