@@ -36,7 +36,8 @@
         "deleteTitle": "{name} 동료를 삭제할까요?",
         "deleteMessage": "동료와 데이터가 영구히 삭제돼요. 되돌릴 수 없어요.",
         "deleteConfirm": "삭제",
-        "deleteFailed": "삭제하지 못했어요"
+        "deleteFailed": "삭제하지 못했어요",
+        "openConversation": "대화 열기"
     },
     "apps": {
         "title": "앱",

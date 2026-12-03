@@ -36,7 +36,8 @@
         "deleteTitle": "Ștergeți {name}?",
         "deleteMessage": "Coworkerul și datele lui vor fi șterse definitiv. Acțiunea nu poate fi anulată.",
         "deleteConfirm": "Ștergeți",
-        "deleteFailed": "Ștergerea a eșuat"
+        "deleteFailed": "Ștergerea a eșuat",
+        "openConversation": "Deschideți conversația"
     },
     "apps": {
         "title": "Aplicații",

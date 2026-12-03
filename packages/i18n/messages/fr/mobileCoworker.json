@@ -36,7 +36,8 @@
         "deleteTitle": "Supprimer {name} ?",
         "deleteMessage": "Cela supprime définitivement le coworker et ses données. Cette action est irréversible.",
         "deleteConfirm": "Supprimer",
-        "deleteFailed": "Impossible de supprimer"
+        "deleteFailed": "Impossible de supprimer",
+        "openConversation": "Ouvrir la conversation"
     },
     "apps": {
         "title": "Apps",

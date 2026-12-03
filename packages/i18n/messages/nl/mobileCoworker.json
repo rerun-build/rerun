@@ -36,7 +36,8 @@
         "deleteTitle": "{name} verwijderen?",
         "deleteMessage": "Hiermee verwijder je de coworker en zijn gegevens definitief. Dit kan niet ongedaan worden gemaakt.",
         "deleteConfirm": "Verwijderen",
-        "deleteFailed": "Kon niet verwijderen"
+        "deleteFailed": "Kon niet verwijderen",
+        "openConversation": "Gesprek openen"
     },
     "apps": {
         "title": "Apps",

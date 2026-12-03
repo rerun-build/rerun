@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, RERUN_CONNECTION_ID, appendAttachmentsRef, authorShortName, prependQuote, threadsByMessage, authorIdOf, mergeQueued, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueue, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, appendAttachmentsRef, authorShortName, prependQuote, threadsByMessage, authorIdOf, mergeQueued, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueue, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, ScrollView, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native'
@@ -11,7 +11,6 @@ import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
-import { track } from '@/lib/analytics'
 import * as Haptics from '@/lib/haptics'
 import { LIFTS_BY_SLIDING, useKeyboardHeight, useKeyboardLift, useRaiseAtRest } from '@/lib/keyboard-height'
 import { useStableCallback } from '@/lib/use-stable-callback'
@@ -37,7 +36,6 @@ import { foremanLabel, useForemanName } from '@/data/useForemanName'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
-import { connectHref } from '@/components/providers/routes'
 import { AppText } from '@/components/ui/AppText'
 import { moodOf } from '@/components/ui/CoworkerAvatar'
 import { PillButton } from '@/components/ui/PillButton'
@@ -49,7 +47,7 @@ import { PinnedSkillProposal } from './cards/SkillProposalRow'
 import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
 import { EditingBanner } from './EditingBanner'
-import { ErrorCard, type ErrorCardActions } from './ErrorCard'
+import { ErrorCard, errorCardActions } from './ErrorCard'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { CoworkerEmptyState, ForemanEmptyState } from './EmptyStates'
 import type { StartedBy } from './origins/StartedByBanner'
@@ -489,21 +487,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const coworkerBoxId = workspaceAgents?.find(agent => agent.id === coworker.id)?.spaceId
     const selfId = me?.user.id ?? null
     const mentionPeople: MentionPeople | null = mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName: boxes.find(box => box.id === coworkerBoxId)?.name ?? '', selfId } : null
-    // The web's chat notices: a dead sign-in opens the connection the coworker runs on, used-up
-    // credits open the two plans. Rerun itself has no sign-in, so it opens the list.
-    const runsOn = models?.resolved?.connectionId ?? models?.boxDefault?.connectionId
-    const openModel = () => router.push({ pathname: '/model', params: { agent: coworker.id } })
-    const errorActions: Omit<ErrorCardActions, 'onRetry'> = {
-        onReconnect: () => {
-            track('connection_cta_clicked', { source: 'ios_chat_error' })
-            router.push(runsOn && runsOn !== RERUN_CONNECTION_ID ? { pathname: '/providers/[id]', params: { id: runsOn } } : '/providers')
-        },
-        onSwitchModel: openModel,
-        onConnect: provider => {
-            track('connection_cta_clicked', { source: `ios_budget_notice_${provider}` })
-            router.push(connectHref(provider))
-        },
-    }
+    const errorActions = errorCardActions(coworker.id, models, 'chat')
+    const openModel = errorActions.onSwitchModel
     const stopTask = useStableCallback((taskId: string) => {
         const runId = chat.activeRunId()
         if (caller && runId) cancelSubRun(caller, coworker.id, runId, taskId).catch(() => Alert.alert(t('stopTaskFailed'), tc('tryAgainShortly')))

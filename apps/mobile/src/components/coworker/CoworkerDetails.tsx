@@ -1,10 +1,11 @@
-import type { CoworkerFiles, InstalledServiceView, RoutineView } from '@rerun/contracts'
+import type { AgentModels, AgentView, CoworkerFiles, InstalledServiceView, RoutineView } from '@rerun/contracts'
 import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import type { ManageLock } from '@/auth/access'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
+import { ErrorCard, errorCardActions } from '@/components/chat/ErrorCard'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
@@ -27,6 +28,10 @@ export type CoworkerSummary = { id: string; kind?: 'coworker' | 'foreman'; name:
 type CoworkerDetailsProps = {
     coworker: CoworkerSummary
     model: ShownModel
+    // What the coworker runs on, so that Reconnect opens that connection; null while on its way.
+    models: AgentModels | null
+    // Why it is in error, null when it is not.
+    lastError: AgentView['lastError']
     // Null while on their way.
     files: CoworkerFiles | null
     apps: InstalledServiceView[] | null
@@ -41,6 +46,7 @@ type CoworkerDetailsProps = {
     // Whether the caller can change the coworker, and why not when they cannot.
     lock: ManageLock
     onBack: () => void
+    onOpenConversation: (conversationId: string) => void
     onModel: () => void
     onEdit: () => void
     onDelete: () => void
@@ -73,7 +79,7 @@ function routinesValue(routines: RoutineView[], t: DetailsTranslator): string {
 
 // The coworker at a glance, from its conversation: the model it runs, what it made, what it is connected to, what runs on its own, its
 // screen, and what of it reaches you. Anything deeper stays on the web, or is asked in the chat.
-export function CoworkerDetails({ coworker, model, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onModel, onEdit, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
+export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onOpenConversation, onModel, onEdit, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
@@ -111,6 +117,8 @@ export function CoworkerDetails({ coworker, model, files, apps, routines, notifi
                     </AppText>
                 ) : null}
             </View>
+
+            {lastError ? <ErrorCard message={lastError.message} retryLabel={t('openConversation')} onRetry={() => onOpenConversation(lastError.conversationId)} {...errorCardActions(coworker.id, models, 'profile')} onSwitchModel={onModel} /> : null}
 
             <Card>
                 <SettingsRow testID="row-model" icon="cpu" label={t('model')} value={model?.label} valueIcon={model ? <ProviderLogo provider={model.provider} size={15} /> : undefined} loading={model === null} accessory="chevron" onPress={onModel} />

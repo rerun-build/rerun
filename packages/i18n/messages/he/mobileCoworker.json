@@ -36,7 +36,8 @@
         "deleteTitle": "למחוק את {name}?",
         "deleteMessage": "פעולה זו מוחקת לצמיתות את העמית ואת הנתונים שלו. אי אפשר לבטל אותה.",
         "deleteConfirm": "למחוק",
-        "deleteFailed": "לא ניתן למחוק"
+        "deleteFailed": "לא ניתן למחוק",
+        "openConversation": "לפתוח שיחה"
     },
     "apps": {
         "title": "אפליקציות",

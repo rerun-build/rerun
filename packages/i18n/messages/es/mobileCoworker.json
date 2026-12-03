@@ -36,7 +36,8 @@
         "deleteTitle": "¿Eliminar a {name}?",
         "deleteMessage": "Esto elimina para siempre el coworker y sus datos. No se puede deshacer.",
         "deleteConfirm": "Eliminar",
-        "deleteFailed": "No se pudo eliminar"
+        "deleteFailed": "No se pudo eliminar",
+        "openConversation": "Abrir conversación"
     },
     "apps": {
         "title": "Apps",

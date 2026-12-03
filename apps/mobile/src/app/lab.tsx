@@ -141,6 +141,8 @@ const SCREENS: { label: string; href: Href }[] = [
     { label: 'Coworker details, switched off', href: '/lab-coworker?state=off' },
     { label: 'Coworker details, muted', href: '/lab-coworker?state=muted' },
     { label: 'Coworker details, use only', href: '/lab-coworker?state=use' },
+    { label: 'Coworker details, in error', href: '/lab-coworker?state=error' },
+    { label: 'Coworker details, plan limit', href: '/lab-coworker?state=limit' },
     { label: 'Coworker files', href: '/lab-coworker?screen=files' },
     { label: 'Coworker files, partial', href: '/lab-coworker?screen=files&state=to-connect' },
     { label: 'Coworker files, none', href: '/lab-coworker?screen=files&state=empty' },

@@ -14,8 +14,9 @@ import { coworkers } from '@/mocks/data'
 // Dev only: the coworker details and the pages they open, on mock data, in each state.
 // `rerun://lab-coworker?screen=details&state=normal`.
 
-// `use`: the caller only uses the coworker's Box, so what changes the coworker is greyed.
-type LabState = 'normal' | 'loading' | 'to-connect' | 'empty' | 'off' | 'muted' | 'use'
+// `use`: the caller only uses the coworker's Box, so what changes the coworker is greyed. `error` and
+// `limit`: its latest conversation failed on a dead sign-in, or on a used-up plan.
+type LabState = 'normal' | 'loading' | 'to-connect' | 'empty' | 'off' | 'muted' | 'use' | 'error' | 'limit'
 
 const SCOUT = coworkers.find(coworker => coworker.id === 'agent-scout')!
 const back = () => router.back()
@@ -34,6 +35,8 @@ function filesFor(state: LabState): CoworkerFilesView | null {
 
 const lockFor = (state: LabState): ManageLock => (state === 'use' ? { locked: true, reason: BOX_MANAGE_REASON } : OPEN_LOCK)
 
+const LAB_ERRORS: Partial<Record<LabState, string>> = { error: 'Claude: 401 Unauthorized, invalid x-api-key', limit: "You've hit your weekly limit · resets Dec 8, 9am" }
+
 const routinesFor = (state: LabState): RoutineView[] | null => (state === 'loading' ? null : state === 'empty' ? [] : MOCK_ROUTINES)
 
 export function DetailsLab({ state }: { state: LabState }) {
@@ -46,8 +49,10 @@ export function DetailsLab({ state }: { state: LabState }) {
         ])
     return (
         <CoworkerDetails
-            coworker={{ id: SCOUT.id, name, status: state === 'off' ? 'offline' : 'working', boxName: 'Sales' }}
+            coworker={{ id: SCOUT.id, name, status: state === 'off' ? 'offline' : LAB_ERRORS[state] ? 'error' : 'working', boxName: 'Sales' }}
             model={state === 'loading' ? null : { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', provider: 'claude' }}
+            models={null}
+            lastError={LAB_ERRORS[state] ? { message: LAB_ERRORS[state], conversationId: 'lab-conversation' } : null}
             files={filesFor(state)}
             apps={appsFor(state)}
             routines={routinesFor(state)}
@@ -56,6 +61,7 @@ export function DetailsLab({ state }: { state: LabState }) {
             canDelete={state !== 'off'}
             lock={lockFor(state)}
             onBack={back}
+            onOpenConversation={() => Alert.alert('Conversation')}
             onModel={() => Alert.alert('Model')}
             onEdit={rename}
             onDelete={remove}

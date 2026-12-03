@@ -36,7 +36,8 @@
         "deleteTitle": "{name} löschen?",
         "deleteMessage": "Der Coworker und seine Daten werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
         "deleteConfirm": "Löschen",
-        "deleteFailed": "Löschen fehlgeschlagen"
+        "deleteFailed": "Löschen fehlgeschlagen",
+        "openConversation": "Unterhaltung öffnen"
     },
     "apps": {
         "title": "Apps",

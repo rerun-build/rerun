@@ -36,7 +36,8 @@
         "deleteTitle": "{name} silinsin mi?",
         "deleteMessage": "Bu işlem coworker'ı ve verilerini kalıcı olarak siler. Geri alınamaz.",
         "deleteConfirm": "Sil",
-        "deleteFailed": "Silinemedi"
+        "deleteFailed": "Silinemedi",
+        "openConversation": "Sohbeti aç"
     },
     "apps": {
         "title": "Uygulamalar",

@@ -36,7 +36,8 @@
         "deleteTitle": "删除 {name}？",
         "deleteMessage": "这将永久删除该同事及其数据，且无法撤销。",
         "deleteConfirm": "删除",
-        "deleteFailed": "无法删除"
+        "deleteFailed": "无法删除",
+        "openConversation": "打开对话"
     },
     "apps": {
         "title": "应用",

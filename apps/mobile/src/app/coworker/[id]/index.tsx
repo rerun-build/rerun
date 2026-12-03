@@ -27,7 +27,7 @@ export default function CoworkerDetailsScreen() {
     const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.details')
     const tCommon = useTranslations('mobileCommon')
-    const { shown: model } = useAgentModels(agentId)
+    const { models, shown: model } = useAgentModels(agentId)
     const errorText = (err: unknown) => (err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
     const rule = useNotificationPrefs().ruleOf(agentId)
     // Opens on what the last visit read, every value is replaced as the hub answers.
@@ -135,6 +135,8 @@ export default function CoworkerDetailsScreen() {
         <CoworkerDetails
             coworker={{ id: agentId, kind: isForeman ? 'foreman' : 'coworker', name: shownName, status: switchedOff ? 'offline' : (agent?.status ?? 'idle'), boxName }}
             model={model}
+            models={models}
+            lastError={switchedOff ? null : (view?.lastError ?? null)}
             files={files}
             apps={apps}
             routines={routines}
@@ -144,6 +146,7 @@ export default function CoworkerDetailsScreen() {
             canDelete={!!caller && !isForeman}
             lock={lock}
             onBack={() => router.back()}
+            onOpenConversation={conversationId => router.push({ pathname: '/chat/[id]', params: { id: conversationId, to: agentId } })}
             onModel={() => router.push({ pathname: '/model', params: { agent: agentId } })}
             onEdit={rename}
             onDelete={remove}

@@ -36,7 +36,8 @@
         "deleteTitle": "Excluir {name}?",
         "deleteMessage": "Isso exclui permanentemente o coworker e os dados dele. Não é possível desfazer.",
         "deleteConfirm": "Excluir",
-        "deleteFailed": "Não foi possível excluir"
+        "deleteFailed": "Não foi possível excluir",
+        "openConversation": "Abrir conversa"
     },
     "apps": {
         "title": "Apps",

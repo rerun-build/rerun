@@ -36,7 +36,8 @@
         "deleteTitle": "Видалити {name}?",
         "deleteMessage": "Колегу та його дані буде видалено назавжди. Цю дію не можна скасувати.",
         "deleteConfirm": "Видалити",
-        "deleteFailed": "Не вдалося видалити"
+        "deleteFailed": "Не вдалося видалити",
+        "openConversation": "Відкрити розмову"
     },
     "apps": {
         "title": "Застосунки",

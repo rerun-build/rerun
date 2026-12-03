@@ -36,7 +36,8 @@
         "deleteTitle": "حذف {name}؟",
         "deleteMessage": "سيؤدي هذا إلى حذف الزميل وبياناته نهائيًا. لا يمكن التراجع عن ذلك.",
         "deleteConfirm": "حذف",
-        "deleteFailed": "تعذّر الحذف"
+        "deleteFailed": "تعذّر الحذف",
+        "openConversation": "فتح المحادثة"
     },
     "apps": {
         "title": "التطبيقات",

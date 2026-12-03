@@ -36,7 +36,8 @@
         "deleteTitle": "要刪除 {name} 嗎？",
         "deleteMessage": "這會永久刪除這位同事及其資料，且無法復原。",
         "deleteConfirm": "刪除",
-        "deleteFailed": "無法刪除"
+        "deleteFailed": "無法刪除",
+        "openConversation": "開啟對話"
     },
     "apps": {
         "title": "App",

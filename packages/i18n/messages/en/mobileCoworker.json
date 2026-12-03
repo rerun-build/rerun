@@ -36,7 +36,8 @@
         "deleteTitle": "Delete {name}?",
         "deleteMessage": "This permanently deletes the coworker and its data. This cannot be undone.",
         "deleteConfirm": "Delete",
-        "deleteFailed": "Could not delete"
+        "deleteFailed": "Could not delete",
+        "openConversation": "Open conversation"
     },
     "apps": {
         "title": "Apps",

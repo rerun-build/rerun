@@ -1,10 +1,13 @@
-import { chatErrorTitle, classifyChatError, friendlyError } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, chatErrorTitle, classifyChatError, friendlyError, type AgentModels } from '@rerun/contracts'
+import { router } from 'expo-router'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
+import { connectHref } from '@/components/providers/routes'
 import { AppText } from '@/components/ui/AppText'
 import { PillButton } from '@/components/ui/PillButton'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import { track } from '@/lib/analytics'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
 
@@ -16,10 +19,27 @@ export type ErrorCardActions = {
     onConnect?: (provider: 'claude' | 'codex') => void
 }
 
+// The web's chat notices: a dead sign-in opens the connection the coworker runs on, used-up credits open
+// the two plans. Rerun itself has no sign-in, so it opens the list.
+export function errorCardActions(agentId: string, models: AgentModels | null, from: 'chat' | 'profile'): Required<Omit<ErrorCardActions, 'onRetry'>> {
+    const runsOn = models?.resolved?.connectionId ?? models?.boxDefault?.connectionId
+    return {
+        onReconnect: () => {
+            track('connection_cta_clicked', { source: from === 'chat' ? 'ios_chat_error' : 'ios_profile_error' })
+            router.push(runsOn && runsOn !== RERUN_CONNECTION_ID ? { pathname: '/providers/[id]', params: { id: runsOn } } : '/providers')
+        },
+        onSwitchModel: () => router.push({ pathname: '/model', params: { agent: agentId } }),
+        onConnect: provider => {
+            track('connection_cta_clicked', { source: from === 'chat' ? `ios_budget_notice_${provider}` : `ios_profile_budget_notice_${provider}` })
+            router.push(connectHref(provider))
+        },
+    }
+}
+
 // The web's ProviderErrorNotice and BudgetExhaustedNotice, without what the app cannot sell: a
 // refusal that repeats on every send is offered its fix instead of a retry. A fix the screen does not
-// offer falls back to Try again.
-export function ErrorCard({ message, onRetry, onReconnect, onSwitchModel, onConnect }: { message: string } & ErrorCardActions) {
+// offer falls back to Try again, or to `retryLabel` where the card sits outside the conversation that failed.
+export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchModel, onConnect }: { message: string; retryLabel?: string } & ErrorCardActions) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.error')
     const tErrors = useTranslations('chatErrors')
@@ -44,7 +64,7 @@ export function ErrorCard({ message, onRetry, onReconnect, onSwitchModel, onConn
                     </>
                 )}
                 {reconnect && <PillButton label={t('reconnect')} onPress={onReconnect} />}
-                {retry && <PillButton label={t('tryAgain')} variant="secondary" onPress={onRetry} />}
+                {retry && <PillButton label={retryLabel ?? t('tryAgain')} variant="secondary" onPress={onRetry} />}
                 {switchable && <PillButton label={t('switchModel')} variant={retry ? 'secondary' : 'primary'} onPress={onSwitchModel} />}
             </View>
         </View>
