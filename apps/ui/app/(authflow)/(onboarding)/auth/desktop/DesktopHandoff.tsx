@@ -7,6 +7,7 @@ import { LazyShowcase } from '@/components/onboarding/panels/LazyPanels'
 import { writeAuthReturnCookie } from '@/lib/auth/auth-return'
 import { ENABLED_OAUTH_PROVIDERS } from '@/lib/auth/oauth-providers'
 import { startOAuthSignIn } from '@/lib/auth/oauth-sign-in'
+import { dropWebPush } from '@/lib/notifications/web-push'
 import { createClient } from '@/supabase/client'
 import { DESKTOP_APP_COOKIE, DESKTOP_AUTH_CALLBACK_HOST, DESKTOP_AUTH_CALLBACK_PATH, desktopShellScheme, type DesktopShellChannel, type DesktopSignInProvider } from '@rerun/contracts'
 import { Skeleton } from '@rerun/ui/primitives'
@@ -79,6 +80,7 @@ export function DesktopHandoff({ challenge, state, channel, provider, account }:
 
     const switchAccount = async () => {
         setSwitching(true)
+        await dropWebPush()
         await createClient().auth.signOut({ scope: 'local' })
         window.location.href = `/auth?next=${encodeURIComponent(signInRoute())}`
     }

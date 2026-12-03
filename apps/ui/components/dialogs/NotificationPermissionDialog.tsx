@@ -4,6 +4,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Icon } from '@/components/ui/icon'
 import { BellIcon } from '@/lib/icons'
 import { requestBrowserPermission } from '@/lib/notifications/browser'
+import { syncWebPush } from '@/lib/notifications/web-push'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -36,6 +37,7 @@ export function NotificationPermissionDialog() {
                         onClick={async () => {
                             await requestBrowserPermission()
                             answer()
+                            void syncWebPush()
                         }}
                     >
                         {t('enable')}

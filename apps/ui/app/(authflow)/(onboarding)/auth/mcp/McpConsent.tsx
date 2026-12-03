@@ -9,6 +9,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { writeAuthReturnCookie } from '@/lib/auth/auth-return'
 import type { ToolAccess } from '@/lib/mcp/key-access'
 import { cn } from '@/lib/utils'
+import { dropWebPush } from '@/lib/notifications/web-push'
 import { createClient } from '@/supabase/client'
 import { BorderBeam } from '@rerun/ui'
 import { ScrollFade, Skeleton } from '@rerun/ui/primitives'
@@ -82,6 +83,7 @@ export function McpConsent({ authorization, client, host, denyUrl, account, work
 
     const switchAccount = async () => {
         setStatus('leaving')
+        await dropWebPush()
         await createClient().auth.signOut({ scope: 'local' })
         window.location.href = `/auth?next=${encodeURIComponent(hereRoute())}`
     }

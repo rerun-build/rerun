@@ -15,6 +15,7 @@ import {
 } from '@/app/api/_actions/two-step.actions'
 import type { ActionResult } from '@/app/api/_actions/space.actions'
 import { SecurityPanel } from '@/components/account/SecurityPanel'
+import { syncWebPush } from '@/lib/notifications/web-push'
 import { AuthenticatorAppStep, BackupCodesStep, PasskeyNameStep } from '@/components/account/SecuritySteps'
 import { useAccountSubPage } from '@/components/account/account-sub-page'
 import { useBrand } from '@/components/brand/BrandProvider'
@@ -219,6 +220,7 @@ export function SecurityTab() {
         setBusy('others')
         try {
             if (refused(await signOutOtherSessionsAction())) return
+            void syncWebPush()
             toast.success(t('sessions.signedOut'))
             await load()
         } finally {

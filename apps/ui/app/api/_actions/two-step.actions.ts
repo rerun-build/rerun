@@ -22,6 +22,10 @@ import { getAuthUser, getSigningInAccount } from '@/supabase/session/getServerSe
 import { selectMany } from '@/supabase/supabase-helpers'
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from '@simplewebauthn/server'
 import type { ActionResult } from './space.actions'
+import type { Database } from '@/app/api/database.types'
+import { WEB_PUSH_PLATFORM } from '@/lib/notifications/web-push-config'
+
+type DeviceTokenUpdate = Database['public']['Tables']['device_tokens']['Update']
 
 export type SecurityMethod = { id: string; createdAt: string; lastUsedAt: string | null }
 export type SecurityPasskey = SecurityMethod & { name: string }
@@ -376,11 +380,15 @@ export async function signOutSessionAction(params: { sessionId: string }): Promi
     }
 }
 
+// The browsers of those sessions stop ringing too. This one's subscription goes with them, and comes
+// back at once: the page subscribes it again (`syncWebPush`).
 export async function signOutOtherSessionsAction(): Promise<ActionResult> {
     try {
-        await requireAccount()
+        const account = await requireAccount()
         const { error } = await (await createClient()).auth.signOut({ scope: 'others' })
         if (error) throw new Error(error.message)
+        const { error: revokeError } = await createServiceRoleClient().from('device_tokens').update<DeviceTokenUpdate>({ revoked_at: new Date().toISOString() }).eq('user_id', account.id).eq('platform', WEB_PUSH_PLATFORM).is('revoked_at', null)
+        if (revokeError) console.error('[two-step] failed to revoke the browsers of the other sessions', revokeError)
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'signOutSessionFailed')

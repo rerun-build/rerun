@@ -17,6 +17,7 @@ const auth = vi.hoisted(() => ({
     flags: [] as boolean[],
     adminDeleteError: null as string | null,
     enrollRecoveryFactor: vi.fn(),
+    deviceWrites: [] as { table: string; payload: unknown; filters: unknown[][] }[],
 }))
 
 function removeFactor(factorId: string) {
@@ -49,6 +50,15 @@ const userClient = {
 }
 
 const serviceClient = {
+    from: (table: string) => ({
+        update: (payload: unknown) => {
+            const write = { table, payload, filters: [] as unknown[][] }
+            auth.deviceWrites.push(write)
+            const filter = (...args: unknown[]) => (write.filters.push(args), chain)
+            const chain = { eq: filter, is: filter, then: (resolve: (value: { error: null }) => void) => resolve({ error: null }) }
+            return chain
+        },
+    }),
     auth: {
         admin: {
             mfa: {
@@ -82,7 +92,7 @@ vi.mock('@/lib/auth/two-step/store', () => ({
     },
 }))
 
-const { getSecurityAction, removeTwoStepMethodAction } = await import('./two-step.actions')
+const { getSecurityAction, removeTwoStepMethodAction, signOutOtherSessionsAction } = await import('./two-step.actions')
 
 const APP: FakeFactor = { id: 'factor-app', friendly_name: 'Authenticator app', factor_type: 'totp', status: 'verified', created_at: '2026-11-27T16:04:34Z' }
 const RECOVERY: FakeFactor = { id: 'factor-recovery', friendly_name: TWO_STEP_RECOVERY_FACTOR_NAME, factor_type: 'totp', status: 'verified', created_at: '2026-11-27T16:06:06Z' }
@@ -95,6 +105,7 @@ beforeEach(() => {
     auth.record = RECORD
     auth.writes = []
     auth.flags = []
+    auth.deviceWrites = []
     auth.adminDeleteError = null
     auth.enrollRecoveryFactor.mockReset().mockResolvedValue({ factorId: 'factor-recovery-2', sealedSecret: 'sealed-2' })
 })
@@ -152,5 +163,22 @@ describe('getSecurityAction', () => {
         await expect(getSecurityAction()).resolves.toMatchObject({ ok: true })
         expect(auth.enrollRecoveryFactor).not.toHaveBeenCalled()
         expect(auth.writes).toEqual([])
+    })
+})
+
+describe('signOutOtherSessionsAction', () => {
+    it('stops the browsers of the account ringing, which the page subscribes again for this one', async () => {
+        await expect(signOutOtherSessionsAction()).resolves.toEqual({ ok: true })
+        expect(auth.deviceWrites).toEqual([
+            {
+                table: 'device_tokens',
+                payload: { revoked_at: expect.any(String) },
+                filters: [
+                    ['user_id', USER_ID],
+                    ['platform', 'web'],
+                    ['revoked_at', null],
+                ],
+            },
+        ])
     })
 })

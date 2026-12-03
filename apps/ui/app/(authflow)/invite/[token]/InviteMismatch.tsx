@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { dropWebPush } from '@/lib/notifications/web-push'
 import { createClient } from '@/supabase/client'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -13,6 +14,7 @@ export function InviteMismatch({ inviteEmail, currentEmail, workspaceName }: { i
 
     const switchAccount = async () => {
         setLoading(true)
+        await dropWebPush()
         await supabase.auth.signOut({ scope: 'local' })
         window.location.href = `/auth?email=${encodeURIComponent(inviteEmail)}&next=${encodeURIComponent(window.location.pathname)}`
     }

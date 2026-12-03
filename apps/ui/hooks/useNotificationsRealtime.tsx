@@ -9,7 +9,9 @@ import { noticeText } from '@/lib/notifications/notice-copy'
 import { ANNOUNCED_STATUS, FINISHED_STATUS } from '@/lib/notifications/announcement'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { appIconUrl } from '@/lib/brand/icons'
-import { playNotificationSoundOnce, showBrowserNotification } from '@/lib/notifications/browser'
+import { notificationUrl } from '@/lib/app-url'
+import { answerPushesOf, playNotificationSoundOnce, showBrowserNotification } from '@/lib/notifications/browser'
+import { syncWebPush } from '@/lib/notifications/web-push'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { openMention } from '@/lib/notifications/open-inbox-item'
@@ -34,6 +36,11 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
     useEffect(() => {
         iconUrlRef.current = iconUrl
     }, [iconUrl])
+    // Again for each account signed in: this browser's subscription follows whoever uses it now.
+    useEffect(() => {
+        if (user?.id) void syncWebPush()
+    }, [user?.id])
+    useEffect(() => answerPushesOf(workspaceId), [workspaceId])
     const prefsRef = useRef(user?.email_notification_prefs)
     useEffect(() => {
         prefsRef.current = user?.email_notification_prefs
@@ -72,7 +79,7 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
                     useNotificationsStore.getState().announce({ id: row.id, agentId: mention.agentId, status: 'mentioned', headline: message, message, engineSessionId: mention.engineSessionId, engineRunId: null, createdAt: row.created_at, mention })
                 }
                 if (delivery === 'sound') playNotificationSoundOnce(row.id)
-                showBrowserNotification({ title, body: message, tag: row.id, icon: iconUrlRef.current, onClick: () => openMention(mention) })
+                showBrowserNotification({ title, body: message, tag: row.id, icon: iconUrlRef.current, onClick: () => openMention(mention), url: notificationUrl(row.id, window.location.origin) })
                 return
             }
             const kind = row.kind as NotificationKind
@@ -117,7 +124,7 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             }
 
             if (delivery === 'sound') playNotificationSoundOnce(row.id)
-            if (shown || delivery === 'sound') showBrowserNotification({ title, body: message, tag: row.id, icon: iconUrlRef.current, onClick: openConversation })
+            if (shown || delivery === 'sound') showBrowserNotification({ title, body: message, tag: row.id, icon: iconUrlRef.current, onClick: openConversation, url: notificationUrl(row.id, window.location.origin) })
         },
     })
 }

@@ -4,6 +4,7 @@ import { isAdminEmail } from '@/lib/auth/admin-emails'
 import { Database } from '@/app/api/database.types'
 import { routes } from '@/lib/routes'
 import { resetCrisp } from '@/lib/crisp'
+import { dropWebPush } from '@/lib/notifications/web-push'
 import { isSubscriptionEntitled, TRIAL_CARD_PROPERTY, trialArm } from '@rerun/cloud/billing'
 import { createClient } from '@/supabase/client'
 import { useBoardStore } from '@/stores/board.store'
@@ -476,6 +477,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     usePresenceHeartbeat(!!user?.id)
 
     const signOut = async () => {
+        await dropWebPush()
         await supabase.auth.signOut({ scope: 'local' })
         router.push(routes.auth)
     }
