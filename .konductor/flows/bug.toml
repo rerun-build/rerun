@@ -36,6 +36,11 @@ Si ton investigation a levé une alerte « bug isolé ou wtf » et que je n'ai p
 rappelle l'alerte en deux lignes et arrête-toi sans plan, le flow attend ma décision.
 Sinon, planifie le fix à partir de ton investigation : la cause racine, le correctif au bon endroit, et le test qui
 reproduit le bug puis prouve le fix.
+Le plan s'ouvre sur quatre lignes, pour que je voie la direction avant le build :
+- « Je réutilise » : l'existant repris (composant, helper, outil, mécanisme), avec son chemin ;
+- « Je crée » : chaque nouveau fichier, helper, outil, table ou abstraction, et pourquoi l'existant ne suffit pas ;
+- « Je ne touche pas » : les écrans et comportements voisins qui restent tels quels ;
+- « Taille » : le nombre de fichiers touchés, comparé à l'impact du bug. Un correctif lourd pour un cas isolé le dit.
 """
 
 [[steps]]

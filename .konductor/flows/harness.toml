@@ -36,6 +36,11 @@ Si ton investigation a levé une alerte « cas isolé ou wtf » et que je n'ai p
 rappelle l'alerte en deux lignes et arrête-toi sans plan, le flow attend ma décision.
 Sinon, planifie le fix à partir du cas rejoué : la cause, la couche où le corriger (hub, prompt du moteur, template),
 et la mesure avant / après qui le prouve.
+Le plan s'ouvre sur quatre lignes, pour que je voie la direction avant le build :
+- « Je réutilise » : l'existant repris (règle, skill, outil, mécanisme), avec son chemin ;
+- « Je crée » : chaque nouvelle règle, outil, fichier ou abstraction, et pourquoi l'existant ne suffit pas ;
+- « Je ne touche pas » : les comportements voisins qui restent tels quels ;
+- « Taille » : ce que le correctif change, comparé à l'impact du cas. Un correctif lourd pour un cas isolé le dit.
 """
 
 [[steps]]

@@ -64,6 +64,10 @@ approve = "auto"
 prompt = """
 Lis {{run.dir}}/design.md, le render lab qu'il cite s'il y en a un, et le ticket {{issue.file}}, puis planifie
 {{issue.identifier}}.
+Le plan s'ouvre sur trois lignes, pour que je voie la direction avant le build :
+- « Je réutilise » : l'existant repris (composant, helper, outil, mécanisme), avec son chemin ;
+- « Je crée » : chaque nouveau fichier, helper, outil, table ou abstraction, et pourquoi l'existant ne suffit pas ;
+- « Je ne touche pas » : les écrans et comportements voisins qui restent tels quels.
 Le composant du design est déjà à sa place dans `apps/ui` : branche-le et complète-le, ne le réécris jamais ailleurs.
 S'il y a un render lab, il fait foi : le résultat doit lui ressembler.
 Une fois le plan approuvé, construis-le, lance les tests à distance et vérifie dans l'app avec verify-in-app si ça se
