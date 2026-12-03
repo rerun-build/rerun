@@ -108,6 +108,7 @@
         "list_brain_skills": "列出 Brain 技能",
         "share_skill_to_brain": "將技能分享到 Brain",
         "set_brain_skill_audience": "選擇技能使用者",
+        "delete_brain_skill": "刪除 Brain 技能",
         "list_schedules": "列出排程任務",
         "upsert_schedule": "排程任務",
         "run_schedule_now": "立即執行任務",

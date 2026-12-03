@@ -62,6 +62,7 @@
     "templateKeyNoMember": "Dieser Workspace hat kein Mitglied, daher lässt sich aus diesem Schlüssel kein Vorlagenautor ermitteln.",
     "templateAuthoringExpertOnly": "Das Erstellen von Vorlagen ist Expertenkonten vorbehalten. Bitte Rerun, es für dieses Konto freizuschalten.",
     "adminOnlyDefaultModel": "Nur ein Admin kann das Standardmodell des Workspace ändern.",
+    "adminOnlyBrainSkillDelete": "Nur ein Admin kann einen Skill des Brain löschen.",
     "missingFileTarget": "agentId oder scope=shared fehlt",
     "noExpertProfile": "Mit diesem Konto ist kein Expertenprofil verknüpft.",
     "signInToEditAccount": "Melde dich an, um dein Konto zu bearbeiten.",

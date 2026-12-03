@@ -86,7 +86,7 @@ A key can be read only, or set group by group to None, Read or Write: see [Key t
 
 ## Guarantees
 
-- **Destructive tools ask twice.** Thirteen tools refuse to run without `confirm: true`, and `create_agent_share` asks the same way before data leaves the workspace. See [Destructive tools](/api/protocol#destructive-tools).
+- **Destructive tools ask twice.** Fifteen tools refuse to run without `confirm: true`, and `create_agent_share` asks the same way before data leaves the workspace. See [Destructive tools](/api/protocol#destructive-tools).
 - **Skills are written atomically.** `upsert_skill` stages the whole folder and swaps it in, so a failed call never leaves a half-written skill.
 - **Multi-statement SQL is transactional.** `db_execute` and `space_db_execute` with `statements` apply all of them or none.
 - **A tool error is readable.** Failures come back as `isError` results with a message written to be acted on, not as an opaque protocol error. See [Errors](/api/protocol#errors).

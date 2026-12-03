@@ -62,6 +62,7 @@
     "templateKeyNoMember": "Bu çalışma alanının üyesi yok, bu yüzden bu anahtardan bir şablon yazarı belirlenemiyor.",
     "templateAuthoringExpertOnly": "Şablon oluşturma uzman hesaplarına özeldir. Bu hesapta etkinleştirmesi için Rerun'a başvurun.",
     "adminOnlyDefaultModel": "Çalışma alanının varsayılan modelini yalnızca bir yönetici değiştirebilir.",
+    "adminOnlyBrainSkillDelete": "Brain'deki bir skill'i yalnızca bir yönetici silebilir.",
     "missingFileTarget": "agentId veya scope=shared eksik",
     "noExpertProfile": "Bu hesaba bağlı bir uzman profili yok.",
     "signInToEditAccount": "Hesabınızı düzenlemek için giriş yapın.",

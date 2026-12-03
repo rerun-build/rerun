@@ -57,7 +57,7 @@ export const FOREMAN_MCP_TOOL_NAMES = [
 // The account MCP tools of the skills of the Brain, handed over only to a box whose Brain skills have an
 // audience (supportsBrainSkillAudience): an older box could not run them, and refuses a brief of more
 // than 64 tools.
-export const FOREMAN_BRAIN_SKILL_TOOL_NAMES = ['list_brain_skills', 'share_skill_to_brain', 'set_brain_skill_audience'] as const
+export const FOREMAN_BRAIN_SKILL_TOOL_NAMES = ['list_brain_skills', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill'] as const
 
 // The account MCP tools of the Vault, handed over only to a box that can take a brief of more than 64
 // tools (supportsForemanVault).

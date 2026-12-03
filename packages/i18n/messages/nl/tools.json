@@ -108,6 +108,7 @@
         "list_brain_skills": "Skills van het Brain tonen",
         "share_skill_to_brain": "Skill delen met het Brain",
         "set_brain_skill_audience": "Kiezen wie een skill gebruikt",
+        "delete_brain_skill": "Skill van het Brain verwijderen",
         "list_schedules": "Geplande taken tonen",
         "upsert_schedule": "Taak plannen",
         "run_schedule_now": "Taak nu uitvoeren",

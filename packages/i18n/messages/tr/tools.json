@@ -108,6 +108,7 @@
         "list_brain_skills": "Brain Skill'lerini Listele",
         "share_skill_to_brain": "Skill'i Brain'e Aktar",
         "set_brain_skill_audience": "Skill'i Kimin Kullanacağını Seç",
+        "delete_brain_skill": "Brain Skill'ini Sil",
         "list_schedules": "Zamanlanmış görevleri listele",
         "upsert_schedule": "Görev zamanla",
         "run_schedule_now": "Görevi şimdi çalıştır",

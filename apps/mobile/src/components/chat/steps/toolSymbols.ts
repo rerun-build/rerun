@@ -118,6 +118,7 @@ const TOOL_SYMBOLS: Record<string, IconName> = {
     list_brain_skills: 'brain',
     share_skill_to_brain: 'share',
     set_brain_skill_audience: 'users',
+    delete_brain_skill: 'trash',
     list_schedules: 'calendar',
     upsert_schedule: 'calendar-clock',
     run_schedule_now: 'zap',

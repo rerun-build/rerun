@@ -62,6 +62,7 @@
     "templateKeyNoMember": "Deze workspace heeft geen leden, dus er kan geen template-auteur uit deze sleutel worden afgeleid.",
     "templateAuthoringExpertOnly": "Templates maken is alleen voor expert-accounts. Vraag Rerun om het voor dit account aan te zetten.",
     "adminOnlyDefaultModel": "Alleen een admin kan het standaardmodel van de workspace wijzigen.",
+    "adminOnlyBrainSkillDelete": "Alleen een admin kan een skill van het Brain verwijderen.",
     "missingFileTarget": "agentId of scope=shared ontbreekt",
     "noExpertProfile": "Er is geen expertprofiel aan dit account gekoppeld.",
     "signInToEditAccount": "Log in om je account te bewerken.",

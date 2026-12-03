@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
-import { EngineRequestError, listBrainSkills, readBrainSkill, shareSkillToBrain } from '@/lib/engine/client'
-import { asStringArray, requireString } from '@/lib/mcp/args'
+import { AccessDeniedError, isAdminActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { deleteBrainSkill, EngineRequestError, listBrainSkills, readBrainSkill, shareSkillToBrain } from '@/lib/engine/client'
+import { asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import type { SkillAudience } from '@/lib/brain/skill-audience'
 import type { BrainSkill } from '@rerun/contracts'
 import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, type AudienceDirectory } from './brain-skill-audience.service'
@@ -119,6 +119,15 @@ async function setAudience(actor: Actor, args: Record<string, unknown>) {
     return { skill: skillView(saved, directory, visible) }
 }
 
+async function deleteSkill(actor: Actor, args: Record<string, unknown>) {
+    if (!isAdminActor(actor)) throw new AccessDeniedError('adminOnlyBrainSkillDelete')
+    const slug = requireString(args.slug, 'slug')
+    requireConfirmation(args, 'the skill of the Brain and its files, which every coworker that uses it loses')
+    const conn = await workspaceMachine(actor.workspaceId)
+    await deleteBrainSkill(conn, slug).catch(err => Promise.reject(skillError(err, slug)))
+    return { slug, deleted: true }
+}
+
 // Chained after the Brain's pages: the conversations come next.
 export async function dispatchBrainSkillTool(actor: Actor, name: string, args: Record<string, unknown>): Promise<unknown> {
     switch (name) {
@@ -128,6 +137,8 @@ export async function dispatchBrainSkillTool(actor: Actor, name: string, args: R
             return shareSkill(actor, args)
         case 'set_brain_skill_audience':
             return setAudience(actor, args)
+        case 'delete_brain_skill':
+            return deleteSkill(actor, args)
         default:
             return await dispatchConversationTool(actor, name, args)
     }

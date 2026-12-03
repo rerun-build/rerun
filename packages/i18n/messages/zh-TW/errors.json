@@ -62,6 +62,7 @@
     "templateKeyNoMember": "此工作區沒有成員，因此無法從此金鑰判斷範本作者。",
     "templateAuthoringExpertOnly": "撰寫範本僅限專家帳號使用。請聯絡 Rerun 為此帳號啟用。",
     "adminOnlyDefaultModel": "只有管理員可以變更工作區的預設模型。",
+    "adminOnlyBrainSkillDelete": "只有管理員可以刪除 Brain 中的技能。",
     "missingFileTarget": "缺少 agentId 或 scope=shared",
     "noExpertProfile": "此帳號沒有連結任何專家個人檔案。",
     "signInToEditAccount": "請登入以編輯您的帳號。",

@@ -62,6 +62,7 @@
     "templateKeyNoMember": "אין חברים בסביבת העבודה הזו, ולכן אי אפשר לזהות מהמפתח הזה את מחבר התבנית.",
     "templateAuthoringExpertOnly": "יצירת תבניות שמורה לחשבונות מומחים. יש לבקש מ-Rerun להפעיל את זה בחשבון הזה.",
     "adminOnlyDefaultModel": "רק מנהל יכול לשנות את מודל ברירת המחדל של סביבת העבודה.",
+    "adminOnlyBrainSkillDelete": "רק מנהל יכול למחוק מיומנות מה-Brain.",
     "missingFileTarget": "חסר agentId או scope=shared",
     "noExpertProfile": "אין פרופיל מומחה שמקושר לחשבון הזה.",
     "signInToEditAccount": "יש להתחבר כדי לערוך את החשבון שלך.",

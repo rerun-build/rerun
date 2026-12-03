@@ -143,6 +143,7 @@
     "templateKeyNoMember": "This workspace has no member, so no template author can be resolved from this key.",
     "templateAuthoringExpertOnly": "Authoring templates is reserved for expert accounts. Ask Rerun to enable it on this account.",
     "adminOnlyDefaultModel": "Only an admin can change the default model of the workspace.",
+    "adminOnlyBrainSkillDelete": "Only an admin can delete a skill of the Brain.",
     "missingFileTarget": "Missing agentId or scope=shared",
     "noExpertProfile": "No expert profile is linked to this account.",
     "signInToEditAccount": "Sign in to edit your account.",

@@ -9,7 +9,7 @@ A workspace exposes two programmatic surfaces, and only two. An agency that runs
 
 <CardGroup cols={2}>
   <Card title="The MCP server" icon="plug" href="/api/protocol">
-    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 91 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
+    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 95 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
   </Card>
   <Card title="Webhook triggers" icon="bolt" href="/api/webhooks">
     A public URL per trigger. Anything that can send an HTTP request can start a coworker run, with no SDK and no key exchange.
@@ -53,7 +53,7 @@ An API key belongs to one workspace and acts with the access of the member who c
     `list_spaces` `create_boxes` `rename_box` `delete_box` `list_agents` `get_team_status` `get_agent` `create_agent` `update_agent` `delete_agent` `list_ai_connections` `set_default_model`
   </Card>
   <Card title="Skills" icon="book" href="/api/tools/skills">
-    `list_skills` `get_skill` `read_skill_file` `upsert_skill` `delete_skill` `list_brain_skills` `share_skill_to_brain` `set_brain_skill_audience`
+    `list_skills` `get_skill` `read_skill_file` `upsert_skill` `delete_skill` `list_brain_skills` `share_skill_to_brain` `set_brain_skill_audience` `delete_brain_skill`
   </Card>
   <Card title="Memory and files" icon="brain" href="/api/tools/memory-and-files">
     `write_memory` `list_memories` `recall_memories` `update_memory` `delete_memory` `upload_workspace_file` `list_files` `read_file`

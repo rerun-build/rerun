@@ -191,6 +191,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
     list_brain_skills: BrainIcon,
     share_skill_to_brain: Share2Icon,
     set_brain_skill_audience: UsersIcon,
+    delete_brain_skill: Trash2Icon,
     list_schedules: CalendarIcon,
     upsert_schedule: CalendarClockIcon,
     run_schedule_now: ZapIcon,

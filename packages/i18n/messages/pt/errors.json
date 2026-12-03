@@ -62,6 +62,7 @@
     "templateKeyNoMember": "Este workspace não tem nenhum membro, então nenhum autor de template pode ser identificado por esta chave.",
     "templateAuthoringExpertOnly": "Criar templates é reservado para contas de especialista. Peça ao Rerun para ativar isso nesta conta.",
     "adminOnlyDefaultModel": "Só um admin pode mudar o modelo padrão do workspace.",
+    "adminOnlyBrainSkillDelete": "Só um admin pode excluir uma skill do Brain.",
     "missingFileTarget": "Falta agentId ou scope=shared",
     "noExpertProfile": "Nenhum perfil de especialista está vinculado a esta conta.",
     "signInToEditAccount": "Entre para editar sua conta.",

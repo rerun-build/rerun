@@ -62,6 +62,7 @@
     "templateKeyNoMember": "此工作区没有成员，因此无法通过此密钥确定模板作者。",
     "templateAuthoringExpertOnly": "创建模板仅限专家账户。请联系 Rerun 为此账户开启。",
     "adminOnlyDefaultModel": "只有管理员可以更改工作区的默认模型。",
+    "adminOnlyBrainSkillDelete": "只有管理员可以删除 Brain 中的技能。",
     "missingFileTarget": "缺少 agentId 或 scope=shared",
     "noExpertProfile": "此账户未关联专家资料。",
     "signInToEditAccount": "请登录以编辑您的账户。",

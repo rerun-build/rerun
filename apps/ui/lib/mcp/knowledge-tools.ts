@@ -185,4 +185,14 @@ export const KNOWLEDGE_TOOL_DEFS = [
             required: ['slug'],
         },
     },
+    {
+        name: 'delete_brain_skill',
+        description:
+            'Delete a skill of the Brain (list_brain_skills) with its files: every coworker that used it loses it. Only a workspace admin can. A coworker that has a skill of its own under the same slug keeps its own. Requires confirm: true.',
+        inputSchema: {
+            type: 'object',
+            properties: { slug: { type: 'string' }, confirm: { type: 'boolean' } },
+            required: ['slug', 'confirm'],
+        },
+    },
 ] as const

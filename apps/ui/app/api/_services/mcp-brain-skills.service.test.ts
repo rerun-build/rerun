@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
     readBrainSkill: vi.fn(),
     listBrainSkills: vi.fn(),
     shareSkillToBrain: vi.fn(),
+    deleteBrainSkill: vi.fn(),
     readAudienceDirectory: vi.fn(),
     requireSkillAudience: vi.fn(),
     saveSkillAudience: vi.fn(),
@@ -25,12 +26,17 @@ class EngineRequestError extends Error {
     }
 }
 class NoEngineError extends Error {}
+class AccessDeniedError extends Error {
+    constructor(readonly code: string) {
+        super(code)
+    }
+}
 
-vi.mock('@/lib/engine/client', () => ({ EngineRequestError, readBrainSkill: mocks.readBrainSkill, listBrainSkills: mocks.listBrainSkills, shareSkillToBrain: mocks.shareSkillToBrain }))
+vi.mock('@/lib/engine/client', () => ({ EngineRequestError, readBrainSkill: mocks.readBrainSkill, listBrainSkills: mocks.listBrainSkills, shareSkillToBrain: mocks.shareSkillToBrain, deleteBrainSkill: mocks.deleteBrainSkill }))
 vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('./workspace-engine.service', () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, NoEngineError }))
 vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
-vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds }))
+vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds, AccessDeniedError, isAdminActor: (actor: Actor) => actor.kind === 'workspace' || actor.role === 'admin' }))
 vi.mock('./brain-skill-audience.service', async importOriginal => ({
     ...(await importOriginal<typeof import('./brain-skill-audience.service')>()),
     readAudienceDirectory: mocks.readAudienceDirectory,
@@ -42,6 +48,7 @@ const { dispatchBrainSkillTool } = await import('./mcp-brain-skills.service')
 
 const conn = { baseUrl: 'https://engine.test', apiKey: null }
 const MEMBER: Actor = { kind: 'user', userId: 'u-ada', workspaceId: 7, role: 'member', boxScope: 'assigned' }
+const ADMIN: Actor = { kind: 'user', userId: 'u-bo', workspaceId: 7, role: 'admin', boxScope: 'all' }
 
 const directory = {
     boxes: [
@@ -111,5 +118,28 @@ describe('share_skill_to_brain', () => {
     it('says the coworker has no such skill when the machine answers 404', async () => {
         mocks.shareSkillToBrain.mockRejectedValue(new EngineRequestError('not found', 404))
         await expect(dispatchBrainSkillTool(MEMBER, 'share_skill_to_brain', { agentId: 'beck', slug: 'nope' })).rejects.toThrow('Coworker "beck" has no skill of its own under "nope". list_skills gives its slugs.')
+    })
+})
+
+describe('delete_brain_skill', () => {
+    it('deletes the skill of the Brain for an admin who confirmed', async () => {
+        mocks.deleteBrainSkill.mockResolvedValue(undefined)
+        await expect(dispatchBrainSkillTool(ADMIN, 'delete_brain_skill', { slug: 'planning-qc', confirm: true })).resolves.toEqual({ slug: 'planning-qc', deleted: true })
+        expect(mocks.deleteBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc')
+    })
+
+    it('refuses a member who is not an admin', async () => {
+        await expect(dispatchBrainSkillTool(MEMBER, 'delete_brain_skill', { slug: 'planning-qc', confirm: true })).rejects.toMatchObject({ code: 'adminOnlyBrainSkillDelete' })
+        expect(mocks.deleteBrainSkill).not.toHaveBeenCalled()
+    })
+
+    it('asks for confirm before deleting anything', async () => {
+        await expect(dispatchBrainSkillTool(ADMIN, 'delete_brain_skill', { slug: 'planning-qc' })).rejects.toThrow('Call again with confirm: true')
+        expect(mocks.deleteBrainSkill).not.toHaveBeenCalled()
+    })
+
+    it('says the Brain has no such skill when the machine answers 404', async () => {
+        mocks.deleteBrainSkill.mockRejectedValue(new EngineRequestError('not found', 404))
+        await expect(dispatchBrainSkillTool(ADMIN, 'delete_brain_skill', { slug: 'nope', confirm: true })).rejects.toThrow('No skill "nope" in the Brain')
     })
 })

@@ -108,6 +108,7 @@
         "list_brain_skills": "Lister les skills du Brain",
         "share_skill_to_brain": "Partager un skill dans le Brain",
         "set_brain_skill_audience": "Choisir qui utilise un skill",
+        "delete_brain_skill": "Supprimer un skill du Brain",
         "list_schedules": "Lister les tâches planifiées",
         "upsert_schedule": "Planifier une tâche",
         "run_schedule_now": "Lancer la tâche maintenant",

@@ -116,6 +116,7 @@
         "list_brain_skills": "List Brain Skills",
         "share_skill_to_brain": "Share Skill to Brain",
         "set_brain_skill_audience": "Choose Who Uses a Skill",
+        "delete_brain_skill": "Delete Brain Skill",
         "list_schedules": "List Scheduled Tasks",
         "upsert_schedule": "Schedule Task",
         "run_schedule_now": "Run Task Now",

@@ -145,3 +145,12 @@ Changes who uses a skill of the Brain. Boxes and coworkers the key's member cann
 <ParamField body="wholeWorkspace" type="boolean">
   `true` gives it to every coworker. `false` keeps only the Boxes and coworkers listed, which is how a skill used by the whole workspace is narrowed: without it, `add` on such a skill changes nothing, since every coworker already uses it.
 </ParamField>
+
+### delete_brain_skill
+
+Deletes a skill of the Brain with its files: every coworker that used it loses it. A coworker that has a skill of its own under the same slug keeps its own. Only a key of a workspace admin can: any other is refused with `Only an admin can delete a skill of the Brain.`
+
+<ParamField body="slug" type="string" required />
+<ParamField body="confirm" type="boolean" required>
+  Must be `true`.
+</ParamField>

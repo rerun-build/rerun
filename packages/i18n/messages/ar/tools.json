@@ -108,6 +108,7 @@
         "list_brain_skills": "عرض مهارات Brain",
         "share_skill_to_brain": "مشاركة مهارة مع Brain",
         "set_brain_skill_audience": "اختيار من يستخدم مهارة",
+        "delete_brain_skill": "حذف مهارة من Brain",
         "list_schedules": "عرض المهام المجدولة",
         "upsert_schedule": "جدولة مهمة",
         "run_schedule_now": "تشغيل المهمة الآن",

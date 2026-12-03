@@ -62,6 +62,7 @@
     "templateKeyNoMember": "لا يوجد أي عضو في مساحة العمل هذه، لذا لا يمكن تحديد مؤلف قالب من هذا المفتاح.",
     "templateAuthoringExpertOnly": "تأليف القوالب مخصص لحسابات الخبراء. اطلب من Rerun تفعيله لهذا الحساب.",
     "adminOnlyDefaultModel": "لا يمكن تغيير النموذج الافتراضي لمساحة العمل إلا للمسؤول.",
+    "adminOnlyBrainSkillDelete": "لا يمكن حذف مهارة من Brain إلا للمسؤول.",
     "missingFileTarget": "agentId أو scope=shared مفقود",
     "noExpertProfile": "لا يوجد ملف خبير مرتبط بهذا الحساب.",
     "signInToEditAccount": "سجّل الدخول لتعديل حسابك.",

@@ -108,6 +108,7 @@
         "list_brain_skills": "Listare skill-uri din Brain",
         "share_skill_to_brain": "Partajare skill în Brain",
         "set_brain_skill_audience": "Alegere utilizatori skill",
+        "delete_brain_skill": "Ștergere skill din Brain",
         "list_schedules": "Listare sarcini programate",
         "upsert_schedule": "Programare sarcină",
         "run_schedule_now": "Rulare sarcină acum",

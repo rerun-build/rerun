@@ -62,6 +62,7 @@
     "templateKeyNoMember": "Acest spațiu de lucru nu are niciun membru, deci din această cheie nu se poate identifica autorul șablonului.",
     "templateAuthoringExpertOnly": "Crearea de șabloane este rezervată conturilor de expert. Cereți echipei Rerun să o activeze pentru acest cont.",
     "adminOnlyDefaultModel": "Doar un administrator poate schimba modelul implicit al spațiului de lucru.",
+    "adminOnlyBrainSkillDelete": "Doar un administrator poate șterge un skill din Brain.",
     "missingFileTarget": "Lipsește agentId sau scope=shared",
     "noExpertProfile": "Niciun profil de expert nu este asociat acestui cont.",
     "signInToEditAccount": "Conectați-vă pentru a vă edita contul.",

@@ -108,6 +108,7 @@
         "list_brain_skills": "브레인 스킬 목록",
         "share_skill_to_brain": "브레인에 스킬 공유",
         "set_brain_skill_audience": "스킬 사용 대상 선택",
+        "delete_brain_skill": "브레인 스킬 삭제",
         "list_schedules": "예약된 작업 목록",
         "upsert_schedule": "작업 예약",
         "run_schedule_now": "지금 작업 실행",
