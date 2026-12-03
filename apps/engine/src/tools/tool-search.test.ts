@@ -1,4 +1,5 @@
-import { asSchema, tool } from 'ai'
+import { createOpenAI } from '@ai-sdk/openai'
+import { asSchema, generateText, tool } from 'ai'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, toolWire, toolsOnDemandNote } from './tool-search.js'
@@ -213,4 +214,47 @@ describe('toolsOnDemandNote', () => {
     it('says nothing when no tool is held back', () => {
         expect(toolsOnDemandNote([])).toBe('')
     })
+})
+
+// OpenAI has a native tool of the same name: a Responses provider must still be sent our call and its
+// result as a plain function call, or it refuses every later step of the conversation (RER-687).
+describe('a tool_search in the history of a Responses provider', () => {
+    async function requestAfter(output: Record<string, unknown>, store: boolean) {
+        let body: { input: { type: string; call_id?: string }[] } | undefined
+        const openai = createOpenAI({
+            apiKey: 'test',
+            fetch: async (_url, init) => {
+                body = JSON.parse(String(init?.body))
+                return new Response(JSON.stringify({ error: { message: 'stop here', type: 'invalid_request_error' } }), { status: 400, headers: { 'content-type': 'application/json' } })
+            },
+        })
+        await generateText({
+            model: openai.responses('gpt-6.2-sol'),
+            providerOptions: { openai: { store } },
+            maxRetries: 0,
+            tools: toolSearchTool(groups),
+            messages: [
+                { role: 'user', content: 'Create a webhook trigger.' },
+                { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'call_1', toolName: TOOL_SEARCH_TOOL, input: { query: 'trigger_create' } }] },
+                { role: 'tool', content: [{ type: 'tool-result', toolCallId: 'call_1', toolName: TOOL_SEARCH_TOOL, output: { type: 'json', value: output as never } }] },
+            ],
+        }).catch(() => {})
+        return body
+    }
+
+    for (const store of [true, false]) {
+        it(`sends a search with results as a function call output (store: ${store})`, async () => {
+            const body = await requestAfter(await search({ query: 'trigger_create' }), store)
+            expect(body).toBeDefined()
+            expect(JSON.stringify(body)).not.toMatch(/tool_search_(call|output)/)
+            expect(body?.input).toContainEqual(expect.objectContaining({ type: 'function_call_output', call_id: 'call_1' }))
+        })
+
+        it(`sends a listing of the groups, which has no tools field, as a function call output (store: ${store})`, async () => {
+            const body = await requestAfter(await search({}), store)
+            expect(body).toBeDefined()
+            expect(JSON.stringify(body)).not.toMatch(/tool_search_(call|output)/)
+            expect(body?.input).toContainEqual(expect.objectContaining({ type: 'function_call_output', call_id: 'call_1' }))
+        })
+    }
 })

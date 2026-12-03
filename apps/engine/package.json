@@ -22,7 +22,7 @@
     "dependencies": {
         "@ai-sdk/anthropic": "^3.0.138",
         "@ai-sdk/google": "^3.0.80",
-        "@ai-sdk/openai": "^3.0.67",
+        "@ai-sdk/openai": "^3.0.104",
         "@hono/node-server": "^1.19.14",
         "@libsql/client": "^0.17.3",
         "@modelcontextprotocol/sdk": "^1.32.2",
