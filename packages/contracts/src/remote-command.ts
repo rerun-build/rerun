@@ -174,6 +174,8 @@ export function analyzeCommand(command: string, shell: CommandShell = 'posix'): 
         if (RELAYS.has(program)) opaque = true
         if (program === 'find' && words.some(token => /^-(exec|execdir|ok|okdir)$/.test(token.text))) opaque = true
         if (program === 'git' && words.some(token => /^(-c|--exec-path|--upload-pack|--config)/.test(token.text))) opaque = true
+        // A Codex setting can start a program (`mcp_servers.x.command`) or approve an MCP tool.
+        if (program === 'codex' && words.some(token => /^(-c|--config)/.test(token.text))) opaque = true
         if (!programs.includes(program)) programs.push(program)
     }
     return { programs, opaque, interpreter: programs.some(isInterpreterProgram) }

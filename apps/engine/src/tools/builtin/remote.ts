@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { alwaysAllowFor, findScreenWindow, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted } from '../../remote/access.js'
+import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
 import { refusedCommand } from '../../remote/command-policy.js'
 import { commandVerdict } from '../../remote/policy.js'
 import { listComputerViews, liveConnection } from '../../remote/registry.js'
@@ -185,7 +186,9 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     const result = await connection.call('exec.run', { execId, command, cwd, timeoutMs, author }, { timeoutMs: timeoutMs + ANSWER_GRACE_MS, signal: ctx.abortSignal })
                     const head = result.timedOut ? `Timed out after ${timeoutSeconds} s and was stopped on #${view.handle}` : `#${view.handle} · exit ${result.exitCode ?? 'killed'} · ${(result.durationMs / 1000).toFixed(1)} s`
                     const body = `${result.stdout}${result.stderr ? `\n[stderr]\n${result.stderr}` : ''}` || '(no output)'
-                    return `${head}${result.truncated ? ' · output trimmed in the middle' : ''}\n${body}`.slice(0, OUTPUT_LIMIT)
+                    const text = `${head}${result.truncated ? ' · output trimmed in the middle' : ''}\n${body}`.slice(0, OUTPUT_LIMIT)
+                    const refusals = codexMcpRefusals(command, body)
+                    return refusals.length ? `${text}\n\n${codexMcpApprovalNote(view.handle, command, refusals)}` : text
                 } catch (err) {
                     if (ctx.abortSignal?.aborted) throw err
                     return callFailure(view, err)

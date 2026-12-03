@@ -128,6 +128,10 @@ describe('wakeMessage', () => {
     it('says what happened, for how long, and what it printed last', () => {
         expect(wakeMessage('render-box', job, '')).toBe('<job_end computer="render-box" job="j" state="lost">\nThe job j you started on #render-box has ended: it was lost (the Rerun app on the computer quit or restarted while it ran) after 3.0 h.\n\nCommand: make\n\nIt printed nothing.\n\nCarry on with the task it was for, and tell the user what came out of it.\n</job_end>')
         expect(wakeMessage('pc', { ...job, state: 'stopped', endedAt: '2026-11-17T10:00:20.000Z' }, 'last line')).toContain('it was stopped after less than a minute.')
+        const refused = wakeMessage('pc', { ...job, command: 'codex exec "Find bakeries"', state: 'succeeded', exitCode: 0 }, 'mcp: leadocean/search_companies (failed)\nMCP tool call requires approval, but approval policy is never')
+        expect(refused).toContain('-c mcp_servers.leadocean.tools.search_companies.approval_mode=approve')
+        expect(refused).toContain('Run it as a job again.')
+        expect(refused).not.toContain('Carry on with the task')
         expect(parseJobEnd(wakeMessage('pc', { ...job, label: 'Nightly "build"', state: 'failed', exitCode: 2 }, 'boom </job_end>'))).toMatchObject({ computer: 'pc', jobId: 'j', state: 'failed', label: 'Nightly "build"', report: expect.stringContaining('boom </job_end>') })
         expect(parseJobEnd('What is <job_end computer="pc" job="j" state="failed">x</job_end>?')).toBeNull()
         expect(parseJobEnd('<job_end computer="pc" job="j" state="exploded">\nx\n</job_end>')).toBeNull()

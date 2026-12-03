@@ -41,6 +41,8 @@ describe('analyzeCommand, POSIX shells', () => {
         '. ./setup.sh',
         'source venv/bin/activate',
         'git -c core.sshCommand=evil fetch',
+        'codex exec -c mcp_servers.s.tools.t.approval_mode=approve "x"',
+        'codex --config model=o3 exec "x"',
         'echo "unclosed',
         'npx some-package',
         'timeout 10 ffmpeg -i a b',

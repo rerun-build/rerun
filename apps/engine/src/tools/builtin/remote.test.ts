@@ -93,6 +93,16 @@ describe('remote_exec', () => {
         expect(await run('remote_exec', { computer: '#studio-pc', command: 'make', timeoutSeconds: 5 })).toBe('Timed out after 5 s and was stopped on #studio-pc · output trimmed in the middle\n(no output)')
     })
 
+    it('turns an MCP tool Codex could not get approved on the computer into a card to ask in the chat', async () => {
+        const stderr = 'mcp: leadocean/search_companies started\nmcp: leadocean/search_companies (failed)\nMCP tool call requires approval, but approval policy is never'
+        await connect({ handlers: { 'exec.run': () => ran('x', { stdout: "The call didn't run.\n", stderr }) } })
+        granted.commands.add('studio-pc:codex exec "Find bakeries"')
+        const text = (await run('remote_exec', { computer: '#studio-pc', command: 'codex exec "Find bakeries"' })) as string
+        expect(text).toContain('[stderr]\nmcp: leadocean/search_companies started')
+        expect(text).toContain('call request_computer_access with computer "#studio-pc"')
+        expect(text).toContain('-c mcp_servers.leadocean.tools.search_companies.approval_mode=approve')
+    })
+
     it('never sends what raises privileges or wipes a disk, approved or not', async () => {
         const computer = await connect()
         granted.commands.add('studio-pc:sudo rm -rf /tmp/x')

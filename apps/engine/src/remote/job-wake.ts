@@ -11,6 +11,7 @@ import { logger } from '../lib/logger.js'
 import { startHeadlessRun } from '../runtime/headless-run.js'
 import { sessionClaim } from '../runtime/run-control.js'
 import { findPendingHitl } from '../tools/builtin/hitl.js'
+import { codexMcpApprovalNote, codexMcpRefusals } from './codex-mcp-approval.js'
 import type { RemoteConnection } from './connection.js'
 import { liveConnection, onRemoteEvent } from './registry.js'
 import { getComputer } from './store.js'
@@ -72,11 +73,12 @@ const OUTCOME: Record<RemoteJob['state'], string> = {
 // Wrapped as a job end, so the chat draws a divider rather than a message the user seems to have typed.
 export function wakeMessage(handle: string, job: RemoteJob, tail: string): string {
     const exit = job.exitCode !== null ? ` (exit ${job.exitCode})` : ''
+    const refusals = codexMcpRefusals(job.command, tail)
     const report = [
         `The job ${job.id} you started on #${handle} has ended: it ${productText(OUTCOME[job.state])}${exit}${duration(job)}.`,
         `Command: ${job.command}`,
         tail.trim() ? `Last lines of its output:\n${tail.trim()}` : 'It printed nothing.',
-        'Carry on with the task it was for, and tell the user what came out of it.',
+        refusals.length ? `${codexMcpApprovalNote(handle, job.command, refusals)} Run it as a job again.` : 'Carry on with the task it was for, and tell the user what came out of it.',
     ].join('\n\n')
     return buildJobEndMessage({ computer: handle, jobId: job.id, state: job.state, label: job.label ?? null, report })
 }

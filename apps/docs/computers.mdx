@@ -35,6 +35,8 @@ When a coworker wants to run a command on your computer, it shows the command in
 
 Always allowing a program that runs any code you give it (`python`, `node`…) allows anything: the card says so. A command that runs other commands the card cannot show (a `$(...)`, `bash -c`, `xargs`, `find -exec`) asks every time. So does a command that sets a variable in front of a program (`FOO=1 ffmpeg …`) or names it by its path (`./ffmpeg`, `/opt/tools/ffmpeg`): only a program called by its plain name can be always allowed.
 
+A command runs with no one at the keyboard of your computer, so a program cannot stop there to ask for its own approval. When Codex wants to call an MCP tool that needs your approval, it refuses the call, and the coworker asks you in the chat instead: the card shows the same `codex exec` command with that one tool approved (`-c mcp_servers.<server>.tools.<tool>.approval_mode=approve`). Allow it and the command runs again, with the tool call going through. A `codex` command that carries a setting (`-c`) asks every time: it cannot be always allowed.
+
 Each computer has an approval mode, set in **Computers**:
 
 - **Ask, then remember** (the default): new programs ask, the ones you always allowed do not.
