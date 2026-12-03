@@ -55,6 +55,9 @@ export type EngineDoctor = z.infer<typeof engineDoctorSchema>
 
 export const ENGINE_CAPABILITY_FILES_STREAM = 'files.stream'
 
+// `GET .../files/zip?path=<folder>` streams a folder back as one ZIP.
+export const ENGINE_CAPABILITY_FILES_ZIP = 'files.zip'
+
 // The foreman's own workspace takes the files of a chat message, and its runs can be read back.
 export const ENGINE_CAPABILITY_FOREMAN_FILES = 'foreman.files'
 

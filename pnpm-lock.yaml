@@ -186,6 +186,9 @@ importers:
       drizzle-orm:
         specifier: ^0.45.2
         version: 0.45.2(@libsql/client@0.17.3)
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.3
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3

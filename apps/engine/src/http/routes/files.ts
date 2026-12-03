@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { MAX_UPLOAD_FILE_BYTES, writeFileSchema } from '@rerun/contracts'
 import { badRequest } from '../../lib/errors.js'
 import * as store from '../../files/store.js'
+import { listFolderForZip, zipStream } from '../../files/zip.js'
 
 const MIME_TYPES: Record<string, string> = {
     txt: 'text/plain',
@@ -106,6 +107,16 @@ export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileC
             ...headers,
             'Content-Length': String(range.end - range.start + 1),
             'Content-Range': `bytes ${range.start}-${range.end}/${size}`,
+        })
+    })
+
+    router.get('/zip', async c => {
+        const path = requirePath(c)
+        const entries = await listFolderForZip(getRoot(c), path)
+        const name = `${path.split('/').filter(part => part && part !== '.').pop() ?? 'files'}.zip`
+        return c.body(zipStream(entries), 200, {
+            'Content-Type': 'application/zip',
+            'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(name)}`,
         })
     })
 

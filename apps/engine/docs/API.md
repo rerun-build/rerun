@@ -105,7 +105,7 @@ version the folder is at against the one this build takes it to.
 - `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight, `claimedSessions`
   the conversations holding a run (the two should move together, apart from the script of a routine,
   which is a run in flight with no conversation), `desktopViewers` the open screen connections.
-- `capabilities`: `files.stream` (`PUT .../files/raw`), `foreman.files` (the Chief of Staff's file
+- `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.grok`, `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
@@ -1269,6 +1269,16 @@ Read a text (UTF-8) file in pages of 100,000 characters. `offset` defaults to `0
 ### `GET <base>/raw?path=<file>`
 
 Download raw bytes. `Content-Type` is guessed from the extension (fallback `application/octet-stream`), with `Content-Disposition: inline`. A `Range: bytes=…` header answers `206` with that slice (`416` when it is outside the file). Use this for images, PDFs, video and other binary files.
+
+### `GET <base>/zip?path=<dir>`
+
+Download a folder as one ZIP, built while it is sent: the engine reads one file at a time, so a folder far larger than its memory goes out whole. `Content-Type: application/zip`, `Content-Disposition: attachment` named after the folder (`export.zip`), no `Content-Length`. Symlinks, `node_modules` and `.git` are left out, and so are empty folders and a file removed while the archive is being sent. Each entry keeps its Unix permissions. Already compressed files (images, video, audio, archives, Office documents) are stored as they are, the rest is deflated.
+
+The archive has no ZIP64 records, so a folder of more than 65,535 files or 4 GB answers `413` with a message, before the first byte. A file answers `400`, a missing folder `404`. Announced by the `files.zip` capability.
+
+```bash
+curl -o export.zip "$BASE/agents/$ID/files/zip?path=export"
+```
 
 ### `PUT <base>`
 
