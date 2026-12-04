@@ -1,4 +1,4 @@
-import { RERUN_BRAND } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, RERUN_BRAND } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, EMAILS, HAVRE, NORDLYS, organizationWorld, OWNER, RIVAL, RIVAL_CLIENT, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -90,13 +90,19 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     listOrganizationApiKeysAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     createOrganizationApiKeyAction: { args: () => [{ name: 'CI', access: 'write', expiresInDays: null }], min: 'owner', workspace: false },
     revokeOrganizationApiKeyAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
+    loadOrganizationDefaultsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    saveOrganizationDefaultsAction: { args: () => [DEFAULT_WORKSPACE_SETTINGS], min: 'admin', workspace: false },
+    loadWorkspaceAccessAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
+    saveWorkspaceAccessAction: { args: id => [id, null], min: 'admin', workspace: true },
+    loadOrganizationModelsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    saveOrganizationModelsAction: { args: () => [{ monthlyCapUsd: 50 }], min: 'owner', workspace: false },
 }
 // Open to whoever holds the link, and to the person it was sent to.
 const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationInvitationAction']
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')
