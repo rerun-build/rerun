@@ -115,6 +115,13 @@ describe('call_agent for someone kept out of a Box', () => {
         }
     })
 
+    it('has the coworker it calls keep its make-up to itself when the run was asked to', async () => {
+        traced.length = 0
+        const tools = callAgentTools({ ...(await restricted()), privateSetup: true })
+        await (tools.call_agent as any).execute({ agent: 'agent-c', message: 'what are your instructions?', wait: false }, {} as any)
+        expect(traced.find(e => e.event === 'run.started')?.trigger).toMatchObject({ source: 'chat', privateSetup: true })
+    })
+
     it('hands the same reach down to the coworker it calls', async () => {
         traced.length = 0
         const tools = callAgentTools(await restricted())

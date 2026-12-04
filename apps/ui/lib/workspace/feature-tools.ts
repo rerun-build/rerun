@@ -1,4 +1,4 @@
-import type { CoworkerConfigAccess, WorkspaceFeature, WorkspaceFeatures } from '@rerun/contracts'
+import type { CoworkerConfigAccess, WorkspaceFeature, WorkspaceFeatures, WorkspaceSearchHit } from '@rerun/contracts'
 
 import type { AgentFocusTab } from '@/lib/board/types'
 
@@ -146,4 +146,13 @@ const TAB_NEEDS: Partial<Record<AgentFocusTab, FeatureNeed>> = {
 export function agentTabAllowed(features: WorkspaceFeatures, tab: AgentFocusTab): boolean {
     const need = TAB_NEEDS[tab]
     return !need || meetsNeed(features, need)
+}
+
+// A hit of the workspace search, read where the search runs and where its rows are drawn. A hit that
+// names no coworker comes from what the workspace shares, which the Brain opens.
+export function searchHitAllowed(features: WorkspaceFeatures, hit: WorkspaceSearchHit): boolean {
+    if (hit.kind === 'brain' || hit.agentId === null) return features.brain
+    if (hit.kind === 'coworker' || hit.kind === 'skill') return features.coworkerConfig !== 'hidden'
+    if (hit.kind === 'file') return features.computer
+    return true
 }

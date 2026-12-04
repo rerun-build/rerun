@@ -10,6 +10,7 @@ import { buildInstallMessage, installSessionTitle } from '@/lib/chat/install-mar
 import { preferredLanguage } from '@/lib/foreman/language'
 import { refusalOf, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { requireString } from '@/lib/mcp/args'
+import { turnRulesFor } from '@/lib/workspace/features.server'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { headers } from 'next/headers'
 
@@ -71,11 +72,11 @@ async function browserLanguage(): Promise<string | undefined> {
 
 async function start(actor: Actor, { agentId, message }: Handoff, fresh: boolean, agentName: string | undefined): Promise<HandoffResult> {
     try {
-        const [{ conn, engineAgentId }, callableAgentIds] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), callableEngineAgentIds(actor)])
+        const [{ conn, engineAgentId }, callableAgentIds, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), callableEngineAgentIds(actor), turnRulesFor(actor)])
         const written = fresh ? { message, title: message, ranItsOwnInstall: false } : await messageFor(conn, engineAgentId, message, agentName)
 
         const userLanguage = written.ranItsOwnInstall ? await browserLanguage() : undefined
-        const res = await engineChat(conn, engineAgentId, { message: written.message, source: 'api', install: written.ranItsOwnInstall, userLanguage, callableAgentIds, teamRequests: await offersTeamRequests(conn) })
+        const res = await engineChat(conn, engineAgentId, { message: written.message, source: 'api', install: written.ranItsOwnInstall, userLanguage, callableAgentIds, teamRequests: await offersTeamRequests(conn), ...(privateSetup ? { privateSetup } : {}) })
         if (!res.ok) {
             const refusal = await res.text().catch(() => '')
             // Its install already runs elsewhere, started from its own chat or by an earlier

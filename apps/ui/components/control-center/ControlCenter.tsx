@@ -12,6 +12,7 @@ import { buildControlCommands, type ControlCommand, type ControlCommandId } from
 import { useSupport } from '@/components/brand/useSupport'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { parseQuery, searchItems } from '@/lib/control-center/search'
+import { searchHitAllowed } from '@/lib/workspace/feature-tools'
 import { MACHINE_SOURCES, SEARCH_FILTERS, splitPath, stillSearching, type SearchFilter, type SearchSource } from '@/lib/control-center/global-search'
 import { BellIcon, BoxIcon, BrainIcon, CirclePlusIcon, CreditCardIcon, FileTextIcon, FocusCenterIcon, FolderIcon, GridIcon, HeadsetIcon, KeyboardIcon, KeyIcon, LayersIcon, LockKeyholeIcon, MegaphoneIcon, MessageCircle, MessageCircleQuestionIcon, MonitorIcon, MoonIcon, SettingsIcon, SunIcon, TableIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
@@ -276,7 +277,7 @@ export function ControlCenter() {
     function globalHits(): { rows: HitRow[]; counts: Map<SearchSource, number>; machineLoading: boolean } {
         const agentById = new Map(agents.map(agent => [agent.id, agent]))
         const ownerOf = (agentId: string | null) => (agentId ? agentById.get(agentId)?.name : t('hit.shared'))
-        const fresh = machine.hits.filter(hit => !machine.loading || hitMentions(hit, text))
+        const fresh = machine.hits.filter(hit => searchHitAllowed(features, hit) && (!machine.loading || hitMentions(hit, text)))
         const matched = searchItems(
             agents.map(agent => ({ agent, label: agent.name, keywords: [agent.handle ?? '', agent.description ?? ''] })),
             text,
@@ -284,8 +285,7 @@ export function ControlCenter() {
         )
         // A soul usually names its coworker: typing the name opens the coworker, never its soul.
         const matchedIds = new Set(matched.map(({ agent }) => agent.id))
-        const configShown = features.coworkerConfig !== 'hidden'
-        const soulHits = configShown ? fresh.filter(hit => hit.kind === 'coworker').filter(hit => !matchedIds.has(hit.agentId)) : []
+        const soulHits = fresh.filter(hit => hit.kind === 'coworker').filter(hit => !matchedIds.has(hit.agentId))
 
         const coworkers: HitRow[] = [
             ...matched.map(({ agent }): HitRow => ({ ...agentRow(agent, 'hits'), badge: undefined, source: 'coworker', snippet: agent.description ?? undefined })),
@@ -299,13 +299,10 @@ export function ControlCenter() {
         const machineRows = fresh.flatMap((hit, index): HitRow[] => {
             const id = `hits-${hit.kind}-${index}`
             if (hit.kind === 'coworker') return []
-            if (hit.kind === 'brain') return features.brain ? [{ id, label: hit.title, leading: { kind: 'icon', icon: BrainIcon }, source: 'brain', snippet: hit.snippet, onSelect: run(() => useWorkspaceSettingsStore.getState().openBrainPage(hit.slug)) }] : []
+            if (hit.kind === 'brain') return [{ id, label: hit.title, leading: { kind: 'icon', icon: BrainIcon }, source: 'brain', snippet: hit.snippet, onSelect: run(() => useWorkspaceSettingsStore.getState().openBrainPage(hit.slug)) }]
             const owner = ownerOf(hit.agentId)
             if (owner === undefined) return []
             const agentId = hit.agentId
-            if (!agentId && !features.brain) return []
-            if (agentId && hit.kind === 'skill' && !configShown) return []
-            if (agentId && hit.kind === 'file' && !features.computer) return []
             if (hit.kind === 'skill') {
                 return [{ id, label: hit.name, detail: agentId ? t('hit.skill', { owner }) : t('hit.brainSkill'), leading: { kind: 'icon', icon: LayersIcon }, source: 'skill', snippet: hit.snippet, onSelect: run(() => (agentId ? useBoardStore.getState().openAgentSkill(agentId, hit.slug) : useWorkspaceSettingsStore.getState().openBrainSkill(hit.slug))) }]
             }

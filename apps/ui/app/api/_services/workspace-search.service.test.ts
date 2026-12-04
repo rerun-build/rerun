@@ -1,3 +1,4 @@
+import { FULL_ACCESS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -8,11 +9,13 @@ const mocks = vi.hoisted(() => ({
     visibleSpaceIds: vi.fn(),
     getWorkspaceConnection: vi.fn(),
     searchWorkspace: vi.fn(),
+    featuresForActor: vi.fn(),
 }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: mocks.selectMany }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), visibleSpaceIds: mocks.visibleSpaceIds }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection }))
 vi.mock('@/lib/engine/client', () => ({ searchWorkspace: mocks.searchWorkspace }))
+vi.mock('@/lib/workspace/features.server', () => ({ featuresForActor: mocks.featuresForActor }))
 
 const { searchWorkspaceContent } = await import('./workspace-search.service')
 
@@ -30,6 +33,7 @@ describe('searchWorkspaceContent', () => {
         mocks.selectMany.mockResolvedValue({ data: AGENTS, error: null })
         mocks.visibleSpaceIds.mockResolvedValue(new Set(['growth']))
         mocks.getWorkspaceConnection.mockResolvedValue({ baseUrl: 'http://box' })
+        mocks.featuresForActor.mockResolvedValue(FULL_ACCESS)
     })
 
     it('asks the machine only about the coworkers whose Box the caller reaches, and answers with their app ids', async () => {
@@ -54,6 +58,23 @@ describe('searchWorkspaceContent', () => {
                 { kind: 'brain', slug: 'ads', title: 'Ads', snippet: 'boost' },
             ],
         })
+    })
+
+    it('leaves out what the organization running the workspace closed to the caller', async () => {
+        mocks.featuresForActor.mockResolvedValue({ ...FULL_ACCESS, coworkerConfig: 'hidden', computer: false, brain: false })
+        mocks.searchWorkspace.mockResolvedValue({
+            truncated: false,
+            hits: [
+                { kind: 'coworker', agentId: 'eng-ada', field: 'soul', line: 2, snippet: 'boost' },
+                { kind: 'skill', agentId: 'eng-ada', slug: 'ads', name: 'Ads', snippet: 'boost' },
+                { kind: 'file', agentId: 'eng-ada', path: 'plan.md', line: 1, snippet: 'boost' },
+                { kind: 'file', agentId: null, path: 'plan.md', line: 1, snippet: 'boost' },
+                { kind: 'brain', slug: 'ads', title: 'Ads', snippet: 'boost' },
+                { kind: 'table', agentId: 'eng-ada', table: 'leads', rowId: 1, title: 'x', snippet: 'boost' },
+            ],
+        })
+        const answer = await searchWorkspaceContent(ctx, 'boost')
+        expect(answer.hits).toEqual([{ kind: 'table', agentId: 'ada', table: 'leads', rowId: 1, title: 'x', snippet: 'boost' }])
     })
 
     it('does not reach the machine for less than two characters', async () => {

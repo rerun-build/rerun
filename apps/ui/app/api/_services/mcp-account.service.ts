@@ -1,5 +1,5 @@
 import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
-import { assertToolAllowed } from '@/lib/workspace/features.server'
+import { assertToolAllowed, turnRulesFor } from '@/lib/workspace/features.server'
 import { AccessDeniedError, agentRowIdOfAnyId, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
 import {
@@ -957,13 +957,13 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             const waitSeconds = clamp(asNumber(args.waitSeconds), DEFAULT_WAIT_SECONDS, MAX_WAIT_SECONDS)
             if (agentId === FOREMAN_AGENT_ID) return await messageChiefOfStaff(actor, requireString(args.message, 'message'), asString(args.sessionId), waitSeconds)
 
-            const [{ conn, engineAgentId }, callableAgentIds, recipient] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), callableEngineAgentIds(actor), assertAgentInWorkspace(agentId, 'use', actor)])
+            const [{ conn, engineAgentId }, callableAgentIds, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), callableEngineAgentIds(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
             // Its conversations are each member's own: they go through the door that opens one of the member's.
             if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
 
             const continued = asString(args.sessionId)
             if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
-            const res = await startChat(conn, engineAgentId, { message: requireString(args.message, 'message'), sessionId: continued, source: 'api', callableAgentIds }, null)
+            const res = await startChat(conn, engineAgentId, { message: requireString(args.message, 'message'), sessionId: continued, source: 'api', callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, null)
             if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
             if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
 

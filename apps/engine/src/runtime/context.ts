@@ -58,6 +58,8 @@ export type RunContext = {
     callTargets?: AgentRow[]
     // Who the person behind the run reaches, handed down to every coworker it calls.
     callableAgentIds?: string[]
+    // The hub asked this run to keep the coworker's make-up to itself; a coworker it calls does too.
+    privateSetup?: boolean
     hostBreaker?: HostBreaker
     partialResults?: PartialResult[]
     skillProposals?: SkillProposalNotice[]

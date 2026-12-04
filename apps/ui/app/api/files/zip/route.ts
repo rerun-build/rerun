@@ -1,6 +1,8 @@
+import { AccessDeniedError } from '@/app/api/_auth/access'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import { resolveFilesBase } from '@/app/api/files/_lib/files-base'
 import * as engine from '@/lib/engine/client'
+import { requireFeatureContext } from '@/lib/workspace/features.server'
 import { withQueryWorkspace } from '@/lib/workspace/query-workspace'
 
 const RELAYED_REFUSALS = new Set([400, 404, 413])
@@ -12,7 +14,10 @@ async function engineError(res: Response): Promise<string | null> {
 
 async function zip(req: Request) {
     try {
-        const target = await resolveFilesBase(new URL(req.url))
+        const url = new URL(req.url)
+        // A whole folder is the files screen's to take: a coworker's with its computer, the shared one with the Brain.
+        await requireFeatureContext(url.searchParams.get('agentId') ? 'computer' : 'brain')
+        const target = await resolveFilesBase(url)
         if (target instanceof Response) return target
         const { conn, base, path } = target
 
@@ -36,6 +41,7 @@ async function zip(req: Request) {
         })
     } catch (err) {
         if (err instanceof UnauthenticatedError) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+        if (err instanceof AccessDeniedError) return Response.json({ error: 'Forbidden' }, { status: 403 })
         if (err instanceof AuthorizationError) return Response.json({ error: 'Not found' }, { status: 404 })
         console.error('[files/zip] failed', new URL(req.url).search, err)
         return Response.json({ error: err instanceof Error ? err.message : 'Failed to zip the folder' }, { status: 500 })
