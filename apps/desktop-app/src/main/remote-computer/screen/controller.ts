@@ -182,8 +182,8 @@ export class ScreenController {
     // top at that point. A notification, a system dialog, the Dock or the banner itself refuse it; a
     // menu or a list of the same app is part of the window.
     private async onTop(session: Session, point: { x: number; y: number }): Promise<void> {
-        const hit = (await this.deps.helper.request('windowAt', { ...point, ignore: this.deps.overlay.passThroughIds() })) as { id?: unknown; pid?: unknown }
-        if (hit.id === session.window.id || hit.pid === session.window.pid) return
+        const hit = (await this.deps.helper.request('windowAt', { ...point, ignore: this.deps.overlay.passThroughIds() })) as { windowId?: unknown; pid?: unknown }
+        if (hit.windowId === session.window.id || hit.pid === session.window.pid) return
         throw new ScreenFailure('outside_window', `Something covers the ${session.window.app} window at that point.`)
     }
 

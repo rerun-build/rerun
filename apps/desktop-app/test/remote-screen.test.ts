@@ -12,7 +12,7 @@ const CHROME: HelperWindow = { id: '42', pid: 900, app: 'Google Chrome', title: 
 const NOTES: HelperWindow = { id: '43', pid: 901, app: 'Notes', title: 'Video ideas', x: 0, y: 0, width: 500, height: 400 }
 const JULIA = { id: 'a1', name: 'Julia' }
 
-type Hit = { id: string; pid: number } | Record<string, never>
+type Hit = { windowId: string; pid: number } | Record<string, never>
 
 function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions>; state?: Partial<HelperState>; windows?: HelperWindow[]; hit?: (x: number, y: number) => Hit; onRequest?: (cmd: string) => void } = {}) {
     const requests: { cmd: string; fields: Record<string, unknown> }[] = []
@@ -29,7 +29,7 @@ function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions
             request: async (cmd, fields = {}) => {
                 requests.push({ cmd, fields })
                 options.onRequest?.(cmd)
-                if (cmd === 'windowAt') return options.hit?.(Number(fields.x), Number(fields.y)) ?? { id: CHROME.id, pid: CHROME.pid }
+                if (cmd === 'windowAt') return options.hit?.(Number(fields.x), Number(fields.y)) ?? { windowId: CHROME.id, pid: CHROME.pid }
                 return {}
             },
         },
@@ -113,14 +113,14 @@ describe('screen control on this Mac', () => {
     })
 
     it('refuses a click where something covers the window, and lets one through on a menu of the same app', async () => {
-        const covered = await begun(setup({ hit: () => ({ id: '77', pid: 300 }) }))
+        const covered = await begun(setup({ hit: () => ({ windowId: '77', pid: 300 }) }))
         const refused = await failure(covered.controller.handle('c1', 'screen.act', { session: covered.session, action: { action: 'click', x: 300, y: 200, button: 'left', double: false } }))
         expect([refused.code, refused.message]).toEqual(['outside_window', 'Something covers the Google Chrome window at that point.'])
         expect(covered.requests.find(request => request.cmd === 'windowAt')?.fields).toEqual({ x: 700, y: 450, ignore: ['7'] })
         expect(covered.requests.some(request => request.cmd === 'click')).toBe(false)
         expect((await failure(covered.controller.handle('c1', 'screen.act', { session: covered.session, action: { action: 'scroll', x: 10, y: 10, direction: 'down', amount: 3 } }))).code).toBe('outside_window')
 
-        const menu = await begun(setup({ hit: () => ({ id: '88', pid: CHROME.pid }) }))
+        const menu = await begun(setup({ hit: () => ({ windowId: '88', pid: CHROME.pid }) }))
         await menu.controller.handle('c1', 'screen.act', { session: menu.session, action: { action: 'click', x: 300, y: 200, button: 'left', double: false } })
         expect(menu.requests.at(-1)?.cmd).toBe('click')
     })

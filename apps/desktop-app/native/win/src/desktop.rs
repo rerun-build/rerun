@@ -301,7 +301,7 @@ pub fn window_at(x: f64, y: f64, ignore: &[String]) -> Value {
             continue;
         }
         if contains(&bounds_of(hwnd), x, y) {
-            return json!({ "id": id_of(hwnd), "pid": pid_of(hwnd) });
+            return json!({ "windowId": id_of(hwnd), "pid": pid_of(hwnd) });
         }
     }
     json!({})
