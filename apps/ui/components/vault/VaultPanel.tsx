@@ -19,7 +19,7 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useThrownText } from '@/hooks/useErrorText'
 import { KeyIcon, LockKeyholeIcon, PlusIcon, SearchIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
-import { Badge, ScrollFade } from '@rerun/ui/primitives'
+import { Badge, ScrollFade, StatusDot } from '@rerun/ui/primitives'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import type { VaultSetupState } from './vault-setup-driver'
 import { VaultAddApp, VaultAppSetup, vaultAppTitle, type VaultAddKind } from './VaultAddApp'
@@ -260,7 +260,7 @@ function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid, running
                 <div className="@container">
                     <div className="grid grid-cols-2 gap-2 @md:grid-cols-3">
                         {apps.map(entry => (
-                            <VaultAppTile key={entry.id} icon={iconOf(entry, 'md')} name={entry.name} label={vaultAccountLabel(entry)} badges={<VaultStatusBadge entry={entry} running={!!running[entry.id]} />} usage={entry} onClick={() => onOpen(entry.id)} />
+                            <VaultAppTile key={entry.id} icon={iconOf(entry, 'md')} name={entry.name} label={vaultAccountLabel(entry)} badges={<VaultStatusBadge entry={entry} running={!!running[entry.id]} dot />} usage={entry} onClick={() => onOpen(entry.id)} />
                         ))}
                         {shownPaid.map(account => (
                             <VaultAppTile
@@ -268,7 +268,7 @@ function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid, running
                                 icon={<AppIcon slug={account.slug} size="md" />}
                                 name={account.name}
                                 label={account.label}
-                                badges={<PaidAccountStatusBadge account={account} />}
+                                badges={<PaidAccountStatusBadge account={account} dot />}
                                 usage={paidUsage(account, coworkerName)}
                                 onClick={() => onOpenPaid(account.connectionId)}
                             />
@@ -287,7 +287,7 @@ function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid, running
                             description={entry.kind === 'mcp' ? t('addPage.mcp') : t('addPage.secret')}
                             actions={
                                 <>
-                                    <VaultStatusBadge entry={entry} running={!!running[entry.id]} />
+                                    <VaultStatusBadge entry={entry} running={!!running[entry.id]} dot />
                                     <VaultCoworkerFaces usage={entry} />
                                 </>
                             }
@@ -311,15 +311,19 @@ function paidUsage(account: VaultPaidAccount, coworkerName: Map<string, string>)
 
 // A secret has no connection to report, so a working one carries no badge. A tested connection says
 // how far it goes.
-export function VaultStatusBadge({ entry, running }: { entry: VaultEntryView; running?: boolean }) {
+// In the list, where almost every app is connected, `dot` says it with a green dot instead of a word.
+export function VaultStatusBadge({ entry, running, dot }: { entry: VaultEntryView; running?: boolean; dot?: boolean }) {
     const t = useTranslations('vault')
     if (entry.kind !== 'secret' && entry.status === 'active' && (entry.health?.testedAt || running)) return <VaultHealthBadge entry={entry} running={running} />
-    if (entry.status === 'active')
-        return entry.kind === 'secret' ? null : (
+    if (entry.status === 'active') {
+        if (entry.kind === 'secret') return null
+        if (dot) return <StatusDot tone="success" label={t('status.connected')} title={t('status.connected')} className="m-1" />
+        return (
             <Badge size="xs" tone="green" glow={false}>
                 {t('status.connected')}
             </Badge>
         )
+    }
     if (entry.status === 'needs_auth')
         return (
             <Badge size="xs" tone="orange" glow={false}>
