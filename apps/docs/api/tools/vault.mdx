@@ -117,17 +117,17 @@ A paid account is lent coworker by coworker and cannot be shared with every cowo
 
 ## rename_vault_entry
 
-Gives the account of an app a name of its own, like `Acme org` or `Personal`. The name replaces the account line wherever the app is shown, and signing in again keeps it. Needs the right to change the entry (`canChange` in `list_vault`).
+Renames an app account or a secret. An app account gets a name of its own, like `Acme org` or `Personal`: the name replaces the account line wherever the app is shown, and signing in again keeps it. A secret takes the new name and keeps its values, its variables and its coworkers. Needs the right to change the entry (`canChange` in `list_vault`).
 
 <ParamField body="entryId" type="string" required>
-  The `id` of an app entry, from `list_vault`.
+  The `id` of an app account or a secret, from `list_vault`.
 </ParamField>
 
 <ParamField body="name" type="string | null" required>
-  Up to 60 characters. `null` gives the account back the name its sign-in reported.
+  Up to 60 characters for an app account, where `null` gives it back the name its sign-in reported. Up to 120 characters for a secret, which always needs a name.
 </ParamField>
 
-Only the account of an app is renamed: a secret, a custom MCP server and a paid account are refused. Returns the entry as `list_vault` shows it.
+A custom MCP server and a paid account are refused. Returns the entry as `list_vault` shows it.
 
 ## delete_vault_entry
 

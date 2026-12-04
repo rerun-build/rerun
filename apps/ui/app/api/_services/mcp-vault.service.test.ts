@@ -241,6 +241,11 @@ describe('rename_vault_entry', () => {
         expect(mocks.renameVaultEntry).toHaveBeenNthCalledWith(2, 'item-gmail', null, ADMIN)
     })
 
+    it('hands a secret to the service, which keeps its values and its coworkers', async () => {
+        await dispatchVaultTool(ADMIN, 'rename_vault_entry', { entryId: 'item-secret', name: 'Amazon seller B' })
+        expect(mocks.renameVaultEntry).toHaveBeenCalledExactlyOnceWith('item-secret', 'Amazon seller B', ADMIN)
+    })
+
     it('refuses a paid account and a name that is no string', async () => {
         await expect(dispatchVaultTool(ADMIN, 'rename_vault_entry', { entryId: 'conn-1', name: 'Mine' })).rejects.toThrow('paid app account')
         await expect(dispatchVaultTool(ADMIN, 'rename_vault_entry', { entryId: 'item-gmail', name: 42 })).rejects.toThrow('name')

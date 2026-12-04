@@ -2,7 +2,7 @@ import 'server-only'
 
 import { after } from 'next/server'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, vaultItemHealthSchema, type UpdateVaultItemHealthInput, type VaultConflict, type VaultItemHealth, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type UpdateVaultItemHealthInput, type VaultConflict, type VaultItemHealth, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
 
 import { AccessDeniedError, assertAgentAccess, isAdminActor, manageableSpaceIds, requireLightSessionActor, visibleSpaceIds, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -32,7 +32,7 @@ import { auditByOf, recordAudit, type AuditAuthor } from './audit.service'
 // | Attach or detach a coworker               | `manage` on that coworker's Box       |
 // | Share with everyone, change, delete       | an admin, or whoever manages every    |
 // |                                           | coworker it reaches (change only)     |
-// | Rename an account                         | as change                             |
+// | Rename an account or a secret             | as change                             |
 
 export class VaultUnavailableError extends AppError {
     constructor() {
@@ -351,14 +351,23 @@ export async function shareVaultEntry(itemId: string, sharedWithAll: boolean, ac
 }
 
 // The name a person gives an account, kept apart from the label its sign-ins write. An empty name
-// gives the account back the one its connection reported.
+// gives the account back the one its connection reported. A secret's name is only a label: its values
+// go by their variables and its coworkers by its id, so they all stay; it has no other name to fall
+// back on, so it is never emptied.
 export async function renameVaultEntry(itemId: string, name: string | null, actor?: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
     const item = await readItem(ctx, itemId)
     await assertCanChangeItem(ctx.actor, item, ctx)
-    if (item.kind !== 'service') throw new Error('Only the account of an app is renamed')
+    if (item.kind === 'secret') {
+        const secretName = name?.trim()
+        if (!secretName) throw new Error('A secret needs a name')
+        if (secretName.length > VAULT_ENTRY_NAME_MAX) throw new Error(`A secret's name holds up to ${VAULT_ENTRY_NAME_MAX} characters`)
+        return patchVaultItem(ctx.conn, itemId, { name: secretName })
+    }
+    if (item.kind !== 'service') throw new Error('Only the account of an app or a secret is renamed')
     if (!(await supportsVaultRename(ctx.conn))) throw new AppError('vaultRenameUnsupported')
     const customLabel = name?.trim() || null
+    if (customLabel && customLabel.length > VAULT_ACCOUNT_LABEL_MAX) throw new Error(`An account's name holds up to ${VAULT_ACCOUNT_LABEL_MAX} characters`)
     const skills = await accountSkills({ ...item, customLabel: customLabel ?? undefined })
     return patchVaultItem(ctx.conn, itemId, { customLabel, ...(skills ? { skills } : {}) })
 }

@@ -85,7 +85,9 @@
         "variables": "变量",
         "rename": "重命名账号",
         "accountName": "账号名称",
-        "namePlaceholder": "为此账号命名"
+        "namePlaceholder": "为此账号命名",
+        "renameSecret": "重命名密钥",
+        "secretName": "密钥名称"
     },
     "delete": {
         "button": "删除",

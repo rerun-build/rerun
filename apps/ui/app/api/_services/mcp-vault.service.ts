@@ -151,7 +151,7 @@ async function shareEntry(actor: Actor, args: Record<string, unknown>) {
 
 async function renameEntry(actor: Actor, args: Record<string, unknown>) {
     const entryId = requireString(args.entryId, 'entryId')
-    if (args.name !== null && typeof args.name !== 'string') throw new Error('name must be a string, or null to give the account back the name its sign-in reported.')
+    if (args.name !== null && typeof args.name !== 'string') throw new Error('name must be a string, or null to give an app account back the name its sign-in reported.')
     if (await paidAccount(actor, entryId)) throw new Error('A paid app account keeps the name of its connection: it is not renamed here.')
     await renameVaultEntry(entryId, args.name, actor)
     return entryAfter(actor, entryId)

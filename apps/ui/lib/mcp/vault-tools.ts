@@ -1,3 +1,5 @@
+import { VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
+
 // The Vault half of the account server: the accounts, secrets and MCP servers the workspace keeps
 // once and lends to its coworkers. Same audience and same rule as account-tools.ts: these
 // descriptions are the only documentation the calling model gets. What every tool here shares: no
@@ -71,12 +73,12 @@ export const VAULT_TOOL_DEFS = [
     {
         name: 'rename_vault_entry',
         description:
-            'Give the account of an app in the Vault a name of its own, like "Acme org" or "Personal", up to 60 characters: it replaces the account line wherever the app is shown, and signing in again keeps it. Pass name null to give it back the name its sign-in reported. Only an app account is renamed, not a secret, a custom MCP server or a paid app account. Needs the right to change the entry (canChange in list_vault). Returns the entry as list_vault shows it.',
+            'Rename an entry of the Vault. An app account gets a name of its own, like "Acme org" or "Personal", up to 60 characters: it replaces the account line wherever the app is shown, and signing in again keeps it; pass name null to give it back the name its sign-in reported. A secret takes the new name, up to 120 characters, and keeps its values and its coworkers; it always needs one, so null is refused. A custom MCP server and a paid app account are not renamed here. Needs the right to change the entry (canChange in list_vault). Returns the entry as list_vault shows it.',
         inputSchema: {
             type: 'object',
             properties: {
-                entryId: { type: 'string', description: 'The id of an app entry, from list_vault.' },
-                name: { type: ['string', 'null'], maxLength: 60 },
+                entryId: { type: 'string', description: 'The id of an app account or a secret, from list_vault.' },
+                name: { type: ['string', 'null'], maxLength: VAULT_ENTRY_NAME_MAX },
             },
             required: ['entryId', 'name'],
         },

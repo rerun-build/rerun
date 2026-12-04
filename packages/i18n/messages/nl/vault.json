@@ -85,7 +85,9 @@
         "variables": "Variabelen",
         "rename": "Account hernoemen",
         "accountName": "Accountnaam",
-        "namePlaceholder": "Geef dit account een naam"
+        "namePlaceholder": "Geef dit account een naam",
+        "renameSecret": "Secret hernoemen",
+        "secretName": "Naam van het secret"
     },
     "delete": {
         "button": "Verwijderen",

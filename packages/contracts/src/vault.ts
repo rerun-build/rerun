@@ -45,6 +45,7 @@ export const vaultComposioSchema = z.object({
 export const vaultAppSchema = z.object({ appSlug: z.string(), serverName: z.string(), accountLabel: z.string().optional() })
 
 export const VAULT_ACCOUNT_LABEL_MAX = 60
+export const VAULT_ENTRY_NAME_MAX = 120
 
 // Why a connection test failed. `outage`: the provider is down or slow, which says nothing about the key.
 export const connectionProblemSchema = z.enum(['masked', 'rejected', 'forbidden', 'unreachable', 'outage', 'failed'])
@@ -83,7 +84,7 @@ const itemFields = {
     kind: vaultItemKindSchema,
     // The catalog app an item installs; null for a custom MCP server and a free secret.
     slug: z.string().min(1).nullable().default(null),
-    name: z.string().trim().min(1).max(120),
+    name: z.string().trim().min(1).max(VAULT_ENTRY_NAME_MAX),
     // Which account this is, for people and coworkers alike: an email, a workspace name, "Gmail 2".
     // A sign-in writes it again with what the connection reports.
     label: z.string().trim().max(200).optional(),

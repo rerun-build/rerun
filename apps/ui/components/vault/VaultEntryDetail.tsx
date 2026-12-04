@@ -1,6 +1,6 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, vaultAccountLabel } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -118,48 +118,91 @@ export function VaultEntryActions({ entry, listing, test, signIn, onSignIn }: { 
     )
 }
 
-export function VaultEntrySubtitle({ entry, listing, onChanged }: { entry: VaultEntryView; listing: VaultListing; onChanged: () => Promise<void> }) {
+type EntryRenameProps = { entry: VaultEntryView; listing: VaultListing; onChanged: () => Promise<void> }
+
+export function VaultEntrySubtitle({ entry, listing, onChanged }: EntryRenameProps) {
     const t = useTranslations('vault')
-    const errorText = useErrorText()
-    const [editing, setEditing] = useState(false)
-    const [saving, setSaving] = useState(false)
+    const rename = useEntryRename(entry, onChanged)
     if (entry.kind !== 'service') return entry.label || entry.envKeys.join(', ') || null
     const label = vaultAccountLabel(entry)
-    const reason = !listing.canRename ? t('reasons.updateBox') : !entry.canChange ? (entry.sharedWithAll ? t('reasons.adminOnly') : t('reasons.manageBox')) : undefined
+    const reason = !listing.canRename ? t('reasons.updateBox') : changeReason(entry, t)
 
-    const save = async (name: string) => {
-        if (!name && !entry.customLabel) {
-            setEditing(false)
-            return
-        }
-        setSaving(true)
-        const res = await renameVaultEntryAction(entry.id, name || null)
-        if (!res.ok) toast.error(errorText(res as never, t('errors.changeFailed')))
-        await onChanged()
-        setSaving(false)
-        setEditing(false)
-    }
+    const save = (name: string) => (!name && !entry.customLabel ? rename.stop() : rename.save(name || null))
 
-    if (editing) return <AccountNameField name={label ?? ''} placeholder={entry.label ?? t('detail.namePlaceholder')} busy={saving} onSubmit={name => void save(name)} onCancel={() => setEditing(false)} />
+    if (rename.editing) return <EntryNameField size="subtitle" name={label ?? ''} label={t('detail.accountName')} placeholder={entry.label ?? t('detail.namePlaceholder')} maxLength={VAULT_ACCOUNT_LABEL_MAX} allowEmpty busy={rename.saving} onSubmit={name => void save(name)} onCancel={rename.stop} />
     return (
         <span className="flex min-w-0 items-center gap-1">
             {label ? <span className="truncate">{label}</span> : <span className="truncate opacity-70">{t('detail.namePlaceholder')}</span>}
-            <TooltipDisabledReason reason={reason} className="shrink-0">
-                <Button aria-label={t('detail.rename')} title={reason ? undefined : t('detail.rename')} variant="ghost" size="icon-xs" className="size-5 shrink-0 text-muted-foreground" disabled={!!reason} onClick={() => setEditing(true)}>
-                    <PencilIcon className="size-3" />
-                </Button>
-            </TooltipDisabledReason>
+            <RenamePencil label={t('detail.rename')} reason={reason} size="subtitle" onClick={rename.start} />
         </span>
     )
 }
 
-function AccountNameField({ name, placeholder, busy, onSubmit, onCancel }: { name: string; placeholder: string; busy: boolean; onSubmit: (name: string) => void; onCancel: () => void }) {
+// A secret is known by its own name, so its pencil sits on the title; every other entry keeps its
+// app's name, or the one its server was added under.
+export function VaultEntryTitle({ entry, onChanged }: Omit<EntryRenameProps, 'listing'>) {
     const t = useTranslations('vault')
-    const { inputProps } = useRenameField({ name, onSubmit, onCancel, busy, allowEmpty: true })
+    const rename = useEntryRename(entry, onChanged)
+    if (entry.kind !== 'secret') return entry.name
+
+    if (rename.editing) return <EntryNameField size="title" name={entry.name} label={t('detail.secretName')} placeholder={entry.name} maxLength={VAULT_ENTRY_NAME_MAX} busy={rename.saving} onSubmit={name => void rename.save(name)} onCancel={rename.stop} />
     return (
-        <span className="flex h-5 items-center gap-1 rounded-md bg-background pe-1.5 ps-1.5 text-xs ring-1 ring-primary ring-inset">
-            <input {...inputProps} data-vault-account-name aria-label={t('detail.accountName')} placeholder={placeholder} maxLength={VAULT_ACCOUNT_LABEL_MAX} readOnly={busy} className="min-w-0 flex-1 bg-transparent outline-none selection:bg-foreground/20 read-only:opacity-60" />
-            {busy && <Spinner className="size-3 text-muted-foreground" />}
+        <span className="flex min-w-0 items-center gap-1">
+            <span className="truncate">{entry.name}</span>
+            <RenamePencil label={t('detail.renameSecret')} reason={changeReason(entry, t)} size="title" onClick={rename.start} />
+        </span>
+    )
+}
+
+function changeReason(entry: VaultEntryView, t: (key: 'reasons.adminOnly' | 'reasons.manageBox') => string): string | undefined {
+    if (entry.canChange) return undefined
+    return entry.sharedWithAll ? t('reasons.adminOnly') : t('reasons.manageBox')
+}
+
+function useEntryRename(entry: VaultEntryView, onChanged: () => Promise<void>) {
+    const t = useTranslations('vault')
+    const errorText = useErrorText()
+    const [editing, setEditing] = useState(false)
+    const [saving, setSaving] = useState(false)
+    return {
+        editing,
+        saving,
+        start: () => setEditing(true),
+        stop: () => setEditing(false),
+        save: async (name: string | null) => {
+            setSaving(true)
+            const res = await renameVaultEntryAction(entry.id, name)
+            if (!res.ok) toast.error(errorText(res as never, t('errors.changeFailed')))
+            await onChanged()
+            setSaving(false)
+            setEditing(false)
+        },
+    }
+}
+
+const NAME_SIZES = {
+    title: { pencil: 'size-6', icon: 'size-3.5', field: 'h-6', spinner: 'size-3.5' },
+    subtitle: { pencil: 'size-5', icon: 'size-3', field: 'h-5 text-xs', spinner: 'size-3' },
+}
+
+function RenamePencil({ label, reason, size, onClick }: { label: string; reason: string | undefined; size: keyof typeof NAME_SIZES; onClick: () => void }) {
+    return (
+        <TooltipDisabledReason reason={reason} className="shrink-0">
+            <Button aria-label={label} title={reason ? undefined : label} variant="ghost" size="icon-xs" className={cn(NAME_SIZES[size].pencil, 'shrink-0 text-muted-foreground')} disabled={!!reason} onClick={onClick}>
+                <PencilIcon className={NAME_SIZES[size].icon} />
+            </Button>
+        </TooltipDisabledReason>
+    )
+}
+
+type EntryNameFieldProps = { name: string; label: string; placeholder: string; maxLength: number; allowEmpty?: boolean; busy: boolean; size: keyof typeof NAME_SIZES; onSubmit: (name: string) => void; onCancel: () => void }
+
+function EntryNameField({ name, label, placeholder, maxLength, allowEmpty = false, busy, size, onSubmit, onCancel }: EntryNameFieldProps) {
+    const { inputProps } = useRenameField({ name, onSubmit, onCancel, busy, allowEmpty })
+    return (
+        <span className={cn('flex items-center gap-1 rounded-md bg-background pe-1.5 ps-1.5 ring-1 ring-primary ring-inset', NAME_SIZES[size].field)}>
+            <input {...inputProps} data-vault-entry-name aria-label={label} placeholder={placeholder} maxLength={maxLength} readOnly={busy} className="min-w-0 flex-1 bg-transparent outline-none selection:bg-foreground/20 read-only:opacity-60" />
+            {busy && <Spinner className={cn(NAME_SIZES[size].spinner, 'text-muted-foreground')} />}
         </span>
     )
 }

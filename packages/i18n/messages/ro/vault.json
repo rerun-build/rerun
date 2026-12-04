@@ -85,7 +85,9 @@
         "variables": "Variabile",
         "rename": "Redenumiți contul",
         "accountName": "Numele contului",
-        "namePlaceholder": "Denumiți acest cont"
+        "namePlaceholder": "Denumiți acest cont",
+        "renameSecret": "Redenumește secretul",
+        "secretName": "Numele secretului"
     },
     "delete": {
         "button": "Ștergeți",

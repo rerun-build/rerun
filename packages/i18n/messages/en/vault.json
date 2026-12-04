@@ -6,6 +6,7 @@
         "row.everyoneShort": "A tiny badge on an entry shared with every coworker of the workspace. One short word.",
         "detail.hiddenCoworkers": "Coworkers that sit in Boxes the reader cannot see.",
         "detail.namePlaceholder": "Shown in an empty field naming one account of an app, such as a second GitHub account.",
+        "detail.renameSecret": "A secret is a key or a password kept in the Vault, such as an API key. Pencil button that renames it.",
         "delete.loses": "{names} is a comma-separated list of coworker names.",
         "addSecret.variable": "The environment variable name a coworker reads the secret under, like STRIPE_API_KEY.",
         "addMcp.header": "An HTTP header name, like Authorization.",
@@ -100,7 +101,9 @@
         "variables": "Variables",
         "rename": "Rename account",
         "accountName": "Account name",
-        "namePlaceholder": "Name this account"
+        "namePlaceholder": "Name this account",
+        "renameSecret": "Rename secret",
+        "secretName": "Secret name"
     },
     "delete": {
         "button": "Delete",

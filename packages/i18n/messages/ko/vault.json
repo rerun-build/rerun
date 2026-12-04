@@ -85,7 +85,9 @@
         "variables": "변수",
         "rename": "계정 이름 변경",
         "accountName": "계정 이름",
-        "namePlaceholder": "이 계정의 이름"
+        "namePlaceholder": "이 계정의 이름",
+        "renameSecret": "시크릿 이름 변경",
+        "secretName": "시크릿 이름"
     },
     "delete": {
         "button": "삭제",

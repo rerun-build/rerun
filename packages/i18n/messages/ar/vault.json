@@ -85,7 +85,9 @@
         "variables": "المتغيرات",
         "rename": "إعادة تسمية الحساب",
         "accountName": "اسم الحساب",
-        "namePlaceholder": "سمِّ هذا الحساب"
+        "namePlaceholder": "سمِّ هذا الحساب",
+        "renameSecret": "إعادة تسمية السر",
+        "secretName": "اسم السر"
     },
     "delete": {
         "button": "حذف",

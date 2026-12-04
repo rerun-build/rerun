@@ -85,7 +85,9 @@
         "variables": "Değişkenler",
         "rename": "Hesabı yeniden adlandır",
         "accountName": "Hesap adı",
-        "namePlaceholder": "Bu hesaba bir ad verin"
+        "namePlaceholder": "Bu hesaba bir ad verin",
+        "renameSecret": "Gizli anahtarı yeniden adlandır",
+        "secretName": "Gizli anahtar adı"
     },
     "delete": {
         "button": "Sil",

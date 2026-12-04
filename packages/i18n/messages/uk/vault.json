@@ -85,7 +85,9 @@
         "variables": "Змінні",
         "rename": "Перейменувати акаунт",
         "accountName": "Назва акаунта",
-        "namePlaceholder": "Назвіть цей акаунт"
+        "namePlaceholder": "Назвіть цей акаунт",
+        "renameSecret": "Перейменувати секрет",
+        "secretName": "Назва секрету"
     },
     "delete": {
         "button": "Видалити",

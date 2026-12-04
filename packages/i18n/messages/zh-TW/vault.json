@@ -85,7 +85,9 @@
         "variables": "變數",
         "rename": "重新命名帳號",
         "accountName": "帳號名稱",
-        "namePlaceholder": "為這個帳號命名"
+        "namePlaceholder": "為這個帳號命名",
+        "renameSecret": "重新命名密鑰",
+        "secretName": "密鑰名稱"
     },
     "delete": {
         "button": "刪除",

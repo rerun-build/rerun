@@ -85,7 +85,9 @@
         "variables": "Variables",
         "rename": "Cambiar nombre de la cuenta",
         "accountName": "Nombre de la cuenta",
-        "namePlaceholder": "Ponle nombre a esta cuenta"
+        "namePlaceholder": "Ponle nombre a esta cuenta",
+        "renameSecret": "Cambiar nombre del secreto",
+        "secretName": "Nombre del secreto"
     },
     "delete": {
         "button": "Eliminar",

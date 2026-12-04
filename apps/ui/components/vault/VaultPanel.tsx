@@ -24,7 +24,7 @@ import { ConnectionTestBadge, type ConnectionTestState } from '@/components/serv
 import type { VaultSetupState } from './vault-setup-driver'
 import { VaultAddApp, VaultAppSetup, vaultAppTitle, type VaultAddKind } from './VaultAddApp'
 import { VaultEmpty } from './VaultEmpty'
-import { VaultEntryActions, VaultEntryDetail, VaultEntrySubtitle, type SignInAttempt } from './VaultEntryDetail'
+import { VaultEntryActions, VaultEntryDetail, VaultEntrySubtitle, VaultEntryTitle, type SignInAttempt } from './VaultEntryDetail'
 import { AppIcon } from '@/components/apps/PaidAppViews'
 import { PaidAccountStatusBadge, VaultPaidAccountActions, VaultPaidAccountDetail } from './VaultPaidAccountDetail'
 import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
@@ -167,7 +167,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
                 : selected && listing
                   ? {
                         icon: iconOf(selected, 'md'),
-                        title: selected.name,
+                        title: <VaultEntryTitle key={selected.id} entry={selected} onChanged={onChanged} />,
                         description: <VaultEntrySubtitle key={selected.id} entry={selected} listing={listing} onChanged={onChanged} />,
                         actions: <VaultEntryActions entry={selected} listing={listing} test={testHere} signIn={signInHere} onSignIn={reportSignIn} />,
                         onBack: back,

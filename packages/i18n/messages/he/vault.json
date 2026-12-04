@@ -85,7 +85,9 @@
         "variables": "משתנים",
         "rename": "לשנות את שם החשבון",
         "accountName": "שם החשבון",
-        "namePlaceholder": "שם לחשבון הזה"
+        "namePlaceholder": "שם לחשבון הזה",
+        "renameSecret": "שינוי שם הסוד",
+        "secretName": "שם הסוד"
     },
     "delete": {
         "button": "למחוק",
