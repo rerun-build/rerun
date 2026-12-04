@@ -366,6 +366,15 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'drop-memory-vector-index',
         up: client => dropVectorIndex(client, 'memories_vec_idx'),
     },
+    {
+        // A conversation is read a page of turns at a time, backwards from its end: without the time
+        // in the index, every page sorted all the messages of the conversation first.
+        version: 13,
+        id: 'message-session-time-index',
+        up: async client => {
+            await client.execute('CREATE INDEX IF NOT EXISTS messages_session_time_idx ON messages(session_id, created_at)')
+        },
+    },
 ]
 
 export const SYSTEM_DB_VERSION = latestVersion(SYSTEM_DB_MIGRATIONS)

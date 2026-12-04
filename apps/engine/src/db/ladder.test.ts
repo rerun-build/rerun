@@ -144,6 +144,10 @@ describe('sqlite ladders', () => {
               12,
               "drop-memory-vector-index",
             ],
+            [
+              13,
+              "message-session-time-index",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
@@ -408,6 +412,25 @@ describe('system.db v11 to v12', () => {
         expect(kept.rows).toHaveLength(1)
         expect(kept.rows[0].id).toBe('m1')
         expect(Number(kept.rows[0].dist)).toBeCloseTo(0)
+    })
+})
+
+describe('system.db v12 to v13', () => {
+    it('indexes the messages by conversation and time, keeps them, and replays without harm', async () => {
+        const client = freshFile('v12-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 12), 'v12-system.db')
+        await client.execute("INSERT INTO messages (id, session_id, role, content_json, created_at) VALUES ('m1', 's1', 'user', '\"hello\"', '2026-12-03')")
+        const indexes = async () => (await client.execute("SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'messages' ORDER BY name")).rows.map(r => String(r.name))
+        expect(await indexes()).not.toContain('messages_session_time_idx')
+
+        await migrateSystemDb(client, 'v12-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[12].up(client)
+
+        expect(await indexes()).toEqual(expect.arrayContaining(['messages_session_idx', 'messages_session_time_idx']))
+        expect((await client.execute('SELECT id FROM messages')).rows.map(r => r.id)).toEqual(['m1'])
+        const plan = await client.execute("EXPLAIN QUERY PLAN SELECT id FROM messages WHERE session_id = 's1' ORDER BY created_at DESC LIMIT 30")
+        expect(plan.rows.map(r => String(r.detail)).join(' ')).toContain('messages_session_time_idx')
     })
 })
 

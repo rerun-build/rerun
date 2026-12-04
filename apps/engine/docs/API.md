@@ -110,7 +110,8 @@ version the folder is at against the one this build takes it to.
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.grok`, `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
-  (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `mcp.file-secrets`
+  (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
+  (`GET .../sessions/:sid/messages` reads a page: `?turns`, `?before`, `?from`), `mcp.file-secrets`
   (an MCP server may read a variable as `${file:VAR}`, the path of a file holding it), `memories.update`
   (`PATCH /agents/:id/memories/:memoryId`), `brain.search` (`GET /brain/search`), `chat.side-question`
   (`POST /agents/:id/side-question`), `sessions.archive` (`PATCH` and `DELETE /agents/:id/sessions/:sid`), `members.instructions` (`GET`/`PUT /members/:id/instructions`
@@ -1022,6 +1023,18 @@ One session, same shape. `404 { "error": "session not found" }` when it belongs 
 ### `GET /agents/:id/sessions/:sid/messages`
 
 Full transcript of a session (ordered). `404` if the session does not belong to the agent.
+
+With a query, a page of it instead (capability `messages.page`):
+
+- `?turns=N` (1 to 200): the last N turns. A turn starts on a message of the user, so a tool call and its result
+  are always on the same page, and a turn longer than a page comes whole.
+- `?turns=N&before=<message id>`: the N turns before that message, to read further back.
+- `?from=<message id>`: that message and everything after it, to read again what a run added.
+
+A page also carries `olderCursor`: the id of its first message when older ones exist, `null` once the
+conversation starts on the page. `404 { "code": "message_not_found" }` when `before` or `from` is not a message of
+the session, `400` on an invalid query. An engine without `messages.page` ignores the query and answers the
+full transcript.
 
 ```json
 { "messages": [ { "id": "...", "sessionId": "...", "role": "user", "contentJson": "\"hi\"", "toolCallsJson": null, "authorId": "user-uuid", "authorName": "Ana", "authorVia": null, "createdAt": "..." } ] }

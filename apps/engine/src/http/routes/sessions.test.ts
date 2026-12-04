@@ -109,6 +109,34 @@ describe('GET /agents/:id/sessions/:sid/messages', () => {
     it('404s on a session that does not exist', async () => {
         expect((await app.request(`/agents/${id}/sessions/nope/messages`)).status).toBe(404)
     })
+
+    it('reads a page of turns, the turns before it, and what follows a message', async () => {
+        const session = await createSession(id, 'long talk')
+        const rows = []
+        for (const text of ['a', 'b', 'c']) {
+            rows.push(await appendMessage(id, session.id, { role: 'user', content: text }))
+            rows.push(await appendMessage(id, session.id, { role: 'assistant', content: `re ${text}` }))
+        }
+        type Page = { messages: { id: string }[]; olderCursor: string | null }
+        const read = async (query: string) => {
+            const res = await app.request(`/agents/${id}/sessions/${session.id}/messages?${query}`)
+            return { status: res.status, body: (await res.json()) as Page }
+        }
+
+        const last = await read('turns=1')
+        expect(last.body.messages.map(m => m.id)).toEqual([rows[4].id, rows[5].id])
+        expect(last.body.olderCursor).toBe(rows[4].id)
+
+        const before = await read(`turns=5&before=${last.body.olderCursor}`)
+        expect(before.body.messages.map(m => m.id)).toEqual(rows.slice(0, 4).map(r => r.id))
+        expect(before.body.olderCursor).toBeNull()
+
+        const from = await read(`from=${rows[2].id}`)
+        expect(from.body.messages.map(m => m.id)).toEqual(rows.slice(2).map(r => r.id))
+
+        expect((await read('from=gone')).status).toBe(404)
+        expect((await read('turns=0')).status).toBe(400)
+    })
 })
 
 describe('DELETE /agents/:id/sessions/:sid/messages/:mid', () => {

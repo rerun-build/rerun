@@ -55,7 +55,66 @@ export async function lastProviderSwitch(agentId: string, sessionId: string): Pr
 
 export async function listMessages(agentId: string, sessionId: string): Promise<MessageRow[]> {
     const { db } = await getSystemDb(agentId)
-    return db.select().from(messages).where(eq(messages.sessionId, sessionId)).orderBy(asc(messages.createdAt))
+    return db.select().from(messages).where(eq(messages.sessionId, sessionId)).orderBy(asc(messages.createdAt), asc(sql`rowid`))
+}
+
+// A page of a conversation, and the message the page before it ends on: null once the first message
+// is on the page.
+export type MessagePage = { messages: MessageRow[]; olderCursor: string | null }
+
+type Position = { createdAt: string; rowid: number }
+
+const ROW_POSITION = sql`(${messages.createdAt}, rowid)`
+
+async function positionOf(agentId: string, sessionId: string, messageId: string): Promise<Position | null> {
+    const { db } = await getSystemDb(agentId)
+    const [row] = await db
+        .select({ createdAt: messages.createdAt, rowid: sql<number>`rowid` })
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), eq(messages.id, messageId)))
+        .limit(1)
+    return row ?? null
+}
+
+async function pageFrom(agentId: string, sessionId: string, start: Position | null, end: Position | null): Promise<MessagePage> {
+    const { db } = await getSystemDb(agentId)
+    const rows = await db
+        .select()
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), start ? sql`${ROW_POSITION} >= (${start.createdAt}, ${start.rowid})` : undefined, end ? sql`${ROW_POSITION} < (${end.createdAt}, ${end.rowid})` : undefined))
+        .orderBy(asc(messages.createdAt), asc(sql`rowid`))
+    if (!start || rows.length === 0) return { messages: rows, olderCursor: null }
+    const [older] = await db
+        .select({ id: messages.id })
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), sql`${ROW_POSITION} < (${start.createdAt}, ${start.rowid})`))
+        .limit(1)
+    return { messages: rows, olderCursor: older ? rows[0].id : null }
+}
+
+// The last `turns` turns before `before` (a message id), or of the whole conversation. A page starts
+// on a message of the user, so a tool call never lands on one page and its result on the next: a turn
+// longer than a page comes whole. Null when `before` is not a message of this conversation.
+export async function listMessageTurns(agentId: string, sessionId: string, turns: number, before?: string): Promise<MessagePage | null> {
+    const end = before ? await positionOf(agentId, sessionId, before) : null
+    if (before && !end) return null
+    const { db } = await getSystemDb(agentId)
+    const [start] = await db
+        .select({ createdAt: messages.createdAt, rowid: sql<number>`rowid` })
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), eq(messages.role, 'user'), end ? sql`${ROW_POSITION} < (${end.createdAt}, ${end.rowid})` : undefined))
+        .orderBy(desc(messages.createdAt), desc(sql`rowid`))
+        .limit(1)
+        .offset(turns - 1)
+    return pageFrom(agentId, sessionId, start ?? null, end)
+}
+
+// Everything from a message on, that message included: what a conversation already on screen reads
+// again once a run has moved it. Null when the message is no longer there.
+export async function listMessagesFrom(agentId: string, sessionId: string, from: string): Promise<MessagePage | null> {
+    const start = await positionOf(agentId, sessionId, from)
+    if (!start) return null
+    return pageFrom(agentId, sessionId, start, null)
 }
 
 // Two messages of one turn can share a millisecond, so the insertion order breaks the tie.

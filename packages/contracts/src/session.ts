@@ -35,4 +35,11 @@ export const messageSchema = z.object({
 })
 export type Message = z.infer<typeof messageSchema>
 
-export const messagesListSchema = z.object({ messages: z.array(messageSchema) })
+// `olderCursor` comes with a page only (`turns`, `before`, `from`): the message the page before it ends
+// on, null once the first message is on the page.
+export const messagesListSchema = z.object({ messages: z.array(messageSchema), olderCursor: z.string().nullish() })
+
+// How many turns a conversation opens on, and the most a page may ask for. A turn runs from a message of
+// the user to the next one, whatever it holds.
+export const MESSAGE_PAGE_TURNS = 30
+export const MESSAGE_PAGE_MAX_TURNS = 200

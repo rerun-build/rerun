@@ -1,8 +1,8 @@
-import { MESSAGE_NOT_FOUND } from '@rerun/contracts'
+import { MESSAGE_NOT_FOUND, MESSAGE_PAGE_MAX_TURNS, MESSAGE_PAGE_TURNS } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { deleteSession, getSession, listSessions, sessionBelongsToAgent, setSessionArchived } from '../../db/repos/sessions.js'
-import { deleteConversationMessage, listMessages } from '../../db/repos/messages.js'
+import { deleteConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { newId } from '../../lib/ids.js'
 import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
@@ -22,11 +22,25 @@ sessionRoutes.get('/:sid', async c => {
     return c.json(session)
 })
 
+const messagePageSchema = z.object({
+    turns: z.coerce.number().int().min(1).max(MESSAGE_PAGE_MAX_TURNS).optional(),
+    before: z.string().min(1).optional(),
+    from: z.string().min(1).optional(),
+})
+
+// Without a query, the whole conversation, as every hub before paging reads it. `turns` (and
+// `before`) reads a page of turns backwards, `from` what follows a message already on screen.
 sessionRoutes.get('/:sid/messages', async c => {
     const agentId = c.req.param('id')!
     const sid = c.req.param('sid')
     if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
-    return c.json({ messages: await listMessages(agentId, sid) })
+    const query = messagePageSchema.safeParse(c.req.query())
+    if (!query.success) return c.json({ error: 'invalid page' }, 400)
+    const { turns, before, from } = query.data
+    if (turns === undefined && before === undefined && from === undefined) return c.json({ messages: await listMessages(agentId, sid) })
+    const page = from ? await listMessagesFrom(agentId, sid, from) : await listMessageTurns(agentId, sid, turns ?? MESSAGE_PAGE_TURNS, before)
+    if (!page) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
+    return c.json(page)
 })
 
 // The message the screening held, run as its trigger would have run it, on the person's word.
