@@ -57,6 +57,9 @@ unsafe extern "system" fn mouse_hook(code: i32, wparam: WPARAM, lparam: LPARAM) 
     if code >= 0 {
         let event = &*(lparam as *const MSLLHOOKSTRUCT);
         if !(event.flags & LLMHF_INJECTED != 0 && event.dwExtraInfo == TAG) {
+            if crate::tracing() {
+                crate::trace(&format!("human mouse: message {wparam:#x} flags {:#x} extra {:#x} at {},{}", event.flags, event.dwExtraInfo, event.pt.x, event.pt.y));
+            }
             human("mouse");
         }
     }
@@ -67,6 +70,9 @@ unsafe extern "system" fn keyboard_hook(code: i32, wparam: WPARAM, lparam: LPARA
     if code >= 0 {
         let event = &*(lparam as *const KBDLLHOOKSTRUCT);
         if !(event.flags & LLKHF_INJECTED != 0 && event.dwExtraInfo == TAG) {
+            if crate::tracing() {
+                crate::trace(&format!("human keyboard: vk {:#x} flags {:#x} extra {:#x}", event.vkCode, event.flags, event.dwExtraInfo));
+            }
             human("keyboard");
         }
     }

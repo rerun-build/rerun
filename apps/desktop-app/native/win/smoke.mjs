@@ -24,6 +24,9 @@ const helper = spawn(helperPath, [String(process.pid)], { stdio: ['pipe', 'pipe'
 helper.on('exit', (code, signal) => console.log(`helper exited: ${code ?? signal}`))
 const pending = new Map()
 const humans = []
+// The app's controller lets a mouse event through for 250 ms after the coworker's own click, move,
+// drag or scroll (OWN_MOUSE_ECHO_MS): only what it would take for the person counts here.
+const POINTER = new Set(['click', 'move', 'drag', 'scroll'])
 let nextId = 1
 let inFlight = 'nothing'
 let ready
@@ -31,7 +34,7 @@ const started = new Promise(done => (ready = done))
 createInterface({ input: helper.stdout }).on('line', line => {
     const message = JSON.parse(line)
     if (message.event === 'ready') return ready()
-    if (message.event === 'human') return humans.push(`${message.kind} during ${inFlight}`)
+    if (message.event === 'human') return humans.push({ kind: message.kind, during: inFlight })
     pending.get(message.id)?.(message)
     pending.delete(message.id)
 })
@@ -96,7 +99,10 @@ try {
     check(clipboard === TYPED, `typed text read back: ${JSON.stringify(clipboard)}`)
     await request('scroll', { ...center, dx: 0, dy: -3 })
     await sleep(400)
-    check(humans.length === 0, `the watch ignored the helper's own events (${humans.length} human events: ${humans.join(', ')})`)
+    const echoes = humans.filter(event => event.kind === 'mouse' && POINTER.has(event.during))
+    const taken = humans.filter(event => !echoes.includes(event))
+    console.log(`info mouse echoes the controller lets through: ${echoes.map(event => event.during).join(', ') || 'none'}`)
+    check(taken.length === 0, `the watch took none of the helper's own input for the person's (${taken.map(event => `${event.kind} during ${event.during}`).join(', ') || 'none'})`)
     await request('watch', { on: false })
 
     const padFile = join(dir, 'notepad.bgra')

@@ -56,12 +56,17 @@ fn main() {
     std::process::exit(0);
 }
 
-// RERUN_SCREEN_TRACE=1 writes each request and each step of a raise on stderr, for a run on a
+// RERUN_SCREEN_TRACE=1 writes each request and each input the watch takes for the person's on stderr, for a run on a
 // machine nobody can watch (the smoke test of the CI).
 #[cfg(windows)]
-pub fn trace(what: &str) {
+pub fn tracing() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if *ON.get_or_init(|| std::env::var_os("RERUN_SCREEN_TRACE").is_some()) {
+    *ON.get_or_init(|| std::env::var_os("RERUN_SCREEN_TRACE").is_some())
+}
+
+#[cfg(windows)]
+pub fn trace(what: &str) {
+    if tracing() {
         eprintln!("[helper] {what}");
     }
 }
