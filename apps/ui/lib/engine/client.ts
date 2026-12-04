@@ -69,6 +69,7 @@ import {
     type ForemanBrief,
     type MessageAuthor,
     type ReasoningEffort,
+    type TriggerVerification,
     brainPageResponseSchema,
     brainPagesListSchema,
     brainSearchResultSchema,
@@ -1130,11 +1131,13 @@ export async function deleteSchedule(conn: EngineConnection, agentId: string, sl
 
 // --- Triggers (public webhook URLs) ---
 
-export type TriggerCreateParams = { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
-export type TriggerUpdateParams = { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
-export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number }
+type TriggerCheckParams = { verification?: TriggerVerification | null; deliveryHeader?: string | null }
+export type TriggerCreateParams = TriggerCheckParams & { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
+export type TriggerUpdateParams = TriggerCheckParams & { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
+export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number; headers?: Record<string, string> }
 // `held`: the screening read the payload as orders planted for the coworker, and nothing was run.
-export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[]; held?: boolean; sessionId?: string }
+// `duplicate`: the trigger already took this delivery in, and nothing was run again.
+export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[]; held?: boolean; duplicate?: boolean; sessionId?: string }
 
 export async function listTriggers(conn: EngineConnection, agentId: string): Promise<EngineTrigger[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/triggers`, { method: 'GET' }, d => engineTriggersListSchema.parse(d).triggers)
@@ -1173,11 +1176,12 @@ export async function fireTrigger(conn: EngineConnection, agentId: string, slug:
         body: JSON.stringify(payload),
         signal: signal ?? AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
     })
-    const data = (await res.json().catch(() => ({}))) as { runId?: string | null; sessionId?: string | null; allow?: EngineTriggerMethod[]; held?: boolean }
+    const data = (await res.json().catch(() => ({}))) as { runId?: string | null; sessionId?: string | null; allow?: EngineTriggerMethod[]; held?: boolean; duplicate?: boolean }
     // The engine answers 202 to a fired trigger. A 200 counts too, so the engine can move to it later
     // without breaking a hub that is already deployed: the hub ships before the fleet updates.
     const accepted = res.status === 200 || res.status === 202
     if (accepted && data.held === true) return { fired: false, status: res.status, held: true, sessionId: data.sessionId ?? undefined }
+    if (accepted && data.duplicate === true) return { fired: false, status: res.status, duplicate: true }
     if (accepted && data.runId) return { fired: true, status: res.status, runId: data.runId, sessionId: data.sessionId ?? undefined }
     return { fired: false, status: res.status, allow: data.allow }
 }

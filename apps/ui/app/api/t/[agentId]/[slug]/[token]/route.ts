@@ -4,13 +4,14 @@ import { resolveAgentTargetForTrigger } from '@/app/api/_services/chat.service'
 import { fireTrigger } from '@/lib/engine/client'
 import type { EngineTriggerMethod } from '@/lib/engine/types'
 import { isPassiveVisit } from '@/lib/triggers/passive-visit'
-import { MAX_TRIGGER_BODY_BYTES, readBodyCapped } from '@/lib/triggers/webhook'
+import { forwardedHeaders, MAX_TRIGGER_BODY_BYTES, readBodyCapped } from '@/lib/triggers/webhook'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { conversationUrl } from '@/lib/webhooks/payload'
 
 // Public webhook endpoint. It is the front door of a trigger: it resolves the agent, forwards the
 // caller's payload to the space's engine, and answers immediately with the run id. The engine owns
-// the trigger definition and is what actually verifies the token, so nothing here is authoritative.
+// the trigger definition and is what actually verifies the token, the signature and the delivery id,
+// so nothing here is authoritative.
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
@@ -53,12 +54,14 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
                 contentType: req.headers.get('content-type') ?? '',
                 body: raw,
                 bodyBytes,
+                headers: forwardedHeaders(req.headers),
             },
             AbortSignal.timeout(FIRE_TIMEOUT_MS),
         )
         if (!outcome.fired) {
-            // A held message answers like any accepted one, without the ids of its conversation.
-            if (outcome.held) return Response.json({ trigger: slug }, { status: 200 })
+            // A held message, or a delivery already taken in, answers like any accepted one, without
+            // the ids of its conversation.
+            if (outcome.held || outcome.duplicate) return Response.json({ trigger: slug }, { status: 200 })
             if (outcome.status !== 405) return notFound()
             const allow = outcome.allow ?? []
             return Response.json({ error: 'Method not allowed' }, { status: 405, headers: allow.length ? { Allow: allow.join(', ') } : undefined })

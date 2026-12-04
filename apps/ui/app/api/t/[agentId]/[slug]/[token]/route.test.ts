@@ -40,9 +40,27 @@ describe('/api/t/[agentId]/[slug]/[token]', () => {
             target.conn,
             'engine-agent',
             'new-lead',
-            { token: 'secret-token', method: 'POST', query: 'source=form', contentType: 'application/json', body: '{"email":"a@b.c"}', bodyBytes: 17 },
+            { token: 'secret-token', method: 'POST', query: 'source=form', contentType: 'application/json', body: '{"email":"a@b.c"}', bodyBytes: 17, headers: { 'content-type': 'application/json' } },
             expect.any(AbortSignal),
         )
+    })
+
+    it('forwards the headers a trigger may verify, never the cookies', async () => {
+        const headers = { 'content-type': 'application/json', 'x-subscribr-signature': 'sha256=abc', 'x-subscribr-delivery': 'del_1', cookie: 'sb-access-token=secret' }
+        await POST(request({ body: '{}', headers }), context())
+
+        const forwarded = vi.mocked(fireTrigger).mock.calls[0][3].headers
+        expect(forwarded).toMatchObject({ 'x-subscribr-signature': 'sha256=abc', 'x-subscribr-delivery': 'del_1' })
+        expect(forwarded).not.toHaveProperty('cookie')
+    })
+
+    it('answers 200 to a delivery the engine already took in, without a run id or an event', async () => {
+        vi.mocked(fireTrigger).mockResolvedValue({ status: 200, fired: false, duplicate: true })
+        const response = await POST(request({ body: '{}' }), context())
+
+        expect(response.status).toBe(200)
+        expect(await response.json()).toEqual({ trigger: 'new-lead' })
+        expect(emitCoworkerEvent).not.toHaveBeenCalled()
     })
 
     it.each(['Bad_Slug', '-leading-dash', 'a'.repeat(65), 'has/slash'])('answers 404 for the malformed slug %s without resolving the agent', async slug => {
