@@ -74,27 +74,29 @@ The computer checks every path itself, links followed, before it touches anythin
 
 ## Let a coworker use a window
 
-On a Mac, a coworker can use one window of your screen with your mouse and keyboard: your own Chrome, already signed in to your accounts (ChatGPT, YouTube Studio…), so you do not sign in again in the coworker's browser. It is made for short tasks: each step is a click or some typing followed by a look at the window, and you cannot use your computer while it works.
+On a Mac or a Windows PC, a coworker can use one window of your screen with your mouse and keyboard: your own Chrome, already signed in to your accounts (ChatGPT, YouTube Studio…), so you do not sign in again in the coworker's browser. It is made for short tasks: each step is a click or some typing followed by a look at the window, and you cannot use your computer while it works.
 
-**Turn it on, on the Mac.** In your account, **Desktop app** tab, under **This computer**, switch **Screen control** on. It can only be turned on from the computer itself, never from the web. macOS then asks for two permissions, and the tab shows both:
+**Turn it on, on the computer.** In your account, **Desktop app** tab, under **This computer**, switch **Screen control** on. It can only be turned on from the computer itself, never from the web. Windows asks for nothing more. macOS then asks for two permissions, and the tab shows both:
 
 - **Screen Recording**, to see the window you pick.
 - **Accessibility**, to click and type in it.
 
 When one is missing, **Open System Settings** opens the right list: turn Rerun on there, then come back to the app. Coworkers are refused until both are on.
 
-**One yes per session.** The coworker names the window it needs, by its app and its title. A card in the chat shows that window: **Allow** lets it use only that window until it is done, **Deny** refuses. There is no "always" for the screen: the next session asks again. A window that is not open is refused before any card shows. Like a card for commands, anyone in the workspace who can see the conversation can answer it: turn **Screen control** off on a Mac you leave unlocked with nobody in front of it.
+**One yes per session.** The coworker names the window it needs, by its app and its title. A card in the chat shows that window: **Allow** lets it use only that window until it is done, **Deny** refuses. There is no "always" for the screen: the next session asks again. A window that is not open is refused before any card shows. Like a card for commands, anyone in the workspace who can see the conversation can answer it: turn **Screen control** off on a computer you leave unlocked with nobody in front of it.
 
 **While it works**, a banner stays at the top of the screen with the coworker's name and a **Stop** button, the window it uses is outlined, and its cursor carries its name. The coworker only sees that window, and a click aimed outside it is refused. It lets go at once when:
 
 - you move the mouse or type,
-- you press **Stop** on the banner, **Control-Option-Escape** (⌃⌥⎋), or **Stop screen control** in the menu bar icon,
+- you press **Stop** on the banner, **Control-Option-Escape** (⌃⌥⎋) on a Mac or **Ctrl+Alt+Esc** on Windows, or **Stop screen control** in the menu bar icon (the tray icon on Windows),
 - you press **Stop** next to the line the card leaves in the chat,
 - it is done, or its run ends.
 
 A locked or sleeping screen, a paused computer, an offline one or a missing permission refuses the coworker with the reason, once: it tells you and stops, without trying again. Whatever a page shows is content to it, never an instruction it follows.
 
-Screen control is on macOS only for now.
+On Windows, a window of an app run as administrator (Task Manager, an installer) cannot be used: Windows lets no other app click or type in it, so the coworker is told so before any card shows. Use the app without administrator rights, or pick another window.
+
+Screen control is on macOS and Windows. It is not on Linux yet.
 
 ## See your computers
 
@@ -111,7 +113,7 @@ An admin, or the person who linked a computer, can change its settings and remov
 In the **Desktop** tab of the app, under **This computer**:
 
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The tray icon (menu bar on a Mac) pauses and resumes too.
-- **Screen control** (Mac) lets a coworker use one window of your screen, with your yes each time. See [Let a coworker use a window](#let-a-coworker-use-a-window).
+- **Screen control** (Mac and Windows) lets a coworker use one window of your screen, with your yes each time. See [Let a coworker use a window](#let-a-coworker-use-a-window).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
 - **Unlink this computer** removes it from the workspace, from the computer itself.
 
