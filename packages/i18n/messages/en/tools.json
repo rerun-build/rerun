@@ -123,6 +123,7 @@
         "delete_schedule": "Delete Scheduled Task",
         "list_runs": "List Runs",
         "get_run": "Read Run",
+        "cancel_run": "Stop Run",
         "search_connectors": "Search Apps",
         "list_agent_connectors": "List Apps",
         "attach_connector": "Add App",

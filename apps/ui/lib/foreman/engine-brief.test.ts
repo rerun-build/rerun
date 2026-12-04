@@ -135,6 +135,16 @@ describe('foremanEngineBrief', () => {
         expect(kinds.open_template_card).toBe('intent')
     })
 
+    // A coworker that keeps running is stopped from the chat, never by deleting it (RER-678).
+    it('stops a coworker run on every box, but never in a check-in', () => {
+        expect(brief.tools.find(tool => tool.name === 'cancel_run')?.kind).toBe('hub')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('cancel_run')).toBe(true)
+        expect((foremanEngineBrief(state, { vault: true }).toolsOnDemand ?? []).flatMap(group => group.tools)).not.toContain('cancel_run')
+        expect(foremanCheckinBrief(state, 'pulse', { vault: true, brainSkills: true }).tools.map(tool => tool.name)).not.toContain('cancel_run')
+        expect(brief.instructions).toContain('then cancel_run on each of its runs in running')
+        expect(brief.instructions).toContain('Its stillWorking lists the coworkers still at work')
+    })
+
     // The brain is written by the engine's own builtins; the browser only shows the page.
     it('opens the brain in the browser', () => {
         const kinds = Object.fromEntries(brief.tools.map(tool => [tool.name, tool.kind]))

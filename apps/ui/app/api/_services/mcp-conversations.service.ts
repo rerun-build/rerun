@@ -2,7 +2,7 @@ import 'server-only'
 
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
-import { assertRunInReach, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
+import { assertRunInReach, keepVisible, runSessionsInReach, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import { cancelRun, getRun } from '@/lib/engine/client'
 import { dispatchInboxTool } from '@/lib/foreman/inbox-tools'
@@ -13,6 +13,7 @@ import { truncateField } from '@/lib/mcp/truncate'
 import { resolveRunTarget } from './chat.service'
 import { archiveConversation, deleteConversation, listAgentSessions, listArchivedAgentSessions, readSessionTranscript, restoreConversation, searchConversationsAs, type SessionHistoryEntry } from './conversation.service'
 import { dispatchPublishTool } from './mcp-publish.service'
+import { readTeamStatus } from './team-status.service'
 
 // `sessionId` is what send_message takes to continue it: the engine's id for a coworker, the
 // conversation's own for the Chief of Staff, whose turns go through the member's row.
@@ -100,6 +101,16 @@ async function searchConversations(actor: Actor, args: Record<string, unknown>) 
     return { conversations: hits.map(hit => ({ conversationId: hit.id, agentId: hit.agentId, title: hit.title, status: hit.status, updatedAt: hit.updatedAt })) }
 }
 
+// The engine stops only this run: work it dispatched to another coworker without waiting is a run of
+// its own and keeps going (RER-678). Read here rather than left to the caller, who would answer
+// "stopped" without looking.
+async function coworkersStillWorking(actor: Actor) {
+    const [status, visible] = await Promise.all([readTeamStatus(actor.workspaceId), visibleAgentIds(actor)])
+    return keepVisible(status.agents, visible, agent => agent.id)
+        .filter(agent => agent.status === 'working')
+        .map(agent => ({ agentId: agent.id, name: agent.name, runIds: agent.running.map(run => run.runId) }))
+}
+
 // The same reach as get_run: a run of a coworker whose conversations are each member's own is the
 // member's whose conversation it ran in.
 async function cancelAgentRun(actor: Actor, args: Record<string, unknown>) {
@@ -110,7 +121,13 @@ async function cancelAgentRun(actor: Actor, args: Record<string, unknown>) {
     assertRunInReach(await runSessionsInReach(agentId, [run.sessionId], actor), run)
     if (run.status !== 'running') return { ...projectRun(run), cancelled: false, note: `This run already ended (${run.status}): nothing to stop.` }
     await cancelRun(conn, engineAgentId, runId)
-    return { ...projectRun(await getRun(conn, engineAgentId, runId)), cancelled: true }
+    const [stopped, stillWorking] = await Promise.all([getRun(conn, engineAgentId, runId), coworkersStillWorking(actor).catch(() => null)])
+    return {
+        ...projectRun(stopped),
+        cancelled: true,
+        ...(stillWorking ? { stillWorking } : {}),
+        ...(stillWorking?.length ? { note: 'Only this run stopped: the coworkers in stillWorking are still at work. Name them as still working, without saying why: nothing here tells which of them this run handed work to. Stop their runs with cancel_run too only when the user asked to stop everything.' } : {}),
+    }
 }
 
 // Chained after the knowledge tools: the published pages come next.

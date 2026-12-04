@@ -125,6 +125,7 @@ const TOOL_SYMBOLS: Record<string, IconName> = {
     delete_schedule: 'trash',
     list_runs: 'history',
     get_run: 'activity',
+    cancel_run: 'stop-fill',
     search_connectors: 'search',
     list_agent_connectors: 'link',
     attach_connector: 'link',

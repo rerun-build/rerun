@@ -131,6 +131,8 @@ Stops a run that is still working. The coworker stops at its next step and the r
 
 It needs **Can use** on the coworker's Box, like `get_run`. A run of the Chief of Staff can only be stopped by the member whose conversation it runs in. A run that already ended is left as it is: the answer carries `cancelled: false` and its status.
 
+Only that run stops. Work the coworker already handed to another coworker without waiting for its answer is a run of its own and keeps going. Once the run is stopped, `stillWorking` lists the coworkers of the Boxes you reach that are still at work, with the `runIds` to stop next. It is left out when the team could not be read.
+
 ```json Response
-{ "runId": "…", "status": "cancelled", "cancelled": true, "steps": 4 }
+{ "runId": "…", "status": "cancelled", "cancelled": true, "steps": 4, "stillWorking": [{ "agentId": "…", "name": "PDF to Docs", "runIds": ["…"] }] }
 ```

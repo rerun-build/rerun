@@ -115,6 +115,7 @@
         "delete_schedule": "Geplante Aufgabe löschen",
         "list_runs": "Ausführungen auflisten",
         "get_run": "Ausführung lesen",
+        "cancel_run": "Ausführung stoppen",
         "search_connectors": "Apps suchen",
         "list_agent_connectors": "Apps auflisten",
         "attach_connector": "App hinzufügen",

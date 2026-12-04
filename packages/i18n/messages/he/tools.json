@@ -115,6 +115,7 @@
         "delete_schedule": "מחיקת משימה מתוזמנת",
         "list_runs": "רשימת הרצות",
         "get_run": "קריאת הרצה",
+        "cancel_run": "עצירת הרצה",
         "search_connectors": "חיפוש אפליקציות",
         "list_agent_connectors": "רשימת אפליקציות",
         "attach_connector": "הוספת אפליקציה",

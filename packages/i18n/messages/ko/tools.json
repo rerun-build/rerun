@@ -115,6 +115,7 @@
         "delete_schedule": "예약된 작업 삭제",
         "list_runs": "실행 목록",
         "get_run": "실행 읽기",
+        "cancel_run": "실행 중지",
         "search_connectors": "앱 검색",
         "list_agent_connectors": "앱 목록",
         "attach_connector": "앱 추가",

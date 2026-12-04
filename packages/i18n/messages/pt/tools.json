@@ -115,6 +115,7 @@
         "delete_schedule": "Excluir tarefa agendada",
         "list_runs": "Listar execuções",
         "get_run": "Ler execução",
+        "cancel_run": "Parar execução",
         "search_connectors": "Buscar apps",
         "list_agent_connectors": "Listar apps",
         "attach_connector": "Adicionar app",

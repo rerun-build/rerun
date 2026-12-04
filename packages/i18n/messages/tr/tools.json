@@ -115,6 +115,7 @@
         "delete_schedule": "Zamanlanmış görevi sil",
         "list_runs": "Çalıştırmaları listele",
         "get_run": "Çalıştırmayı oku",
+        "cancel_run": "Çalıştırmayı durdur",
         "search_connectors": "Uygulama ara",
         "list_agent_connectors": "Uygulamaları listele",
         "attach_connector": "Uygulama ekle",

@@ -30,6 +30,7 @@ export const FOREMAN_MCP_TOOL_NAMES = [
     'delete_schedule',
     'list_runs',
     'get_run',
+    'cancel_run',
     'search_connectors',
     'list_agent_connectors',
     'attach_connector',

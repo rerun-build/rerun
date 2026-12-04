@@ -115,6 +115,7 @@
         "delete_schedule": "Видалити заплановане завдання",
         "list_runs": "Список запусків",
         "get_run": "Прочитати запуск",
+        "cancel_run": "Зупинити запуск",
         "search_connectors": "Пошук застосунків",
         "list_agent_connectors": "Список застосунків",
         "attach_connector": "Додати застосунок",

@@ -115,6 +115,7 @@
         "delete_schedule": "حذف مهمة مجدولة",
         "list_runs": "عرض عمليات التشغيل",
         "get_run": "قراءة تشغيل",
+        "cancel_run": "إيقاف عملية التشغيل",
         "search_connectors": "البحث عن تطبيقات",
         "list_agent_connectors": "عرض التطبيقات",
         "attach_connector": "إضافة تطبيق",

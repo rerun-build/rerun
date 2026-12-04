@@ -115,6 +115,7 @@
         "delete_schedule": "刪除排程任務",
         "list_runs": "列出執行",
         "get_run": "讀取執行",
+        "cancel_run": "停止執行",
         "search_connectors": "搜尋應用程式",
         "list_agent_connectors": "列出應用程式",
         "attach_connector": "新增應用程式",

@@ -115,6 +115,7 @@
         "delete_schedule": "Ștergere sarcină programată",
         "list_runs": "Listare rulări",
         "get_run": "Citire rulare",
+        "cancel_run": "Oprire rulare",
         "search_connectors": "Căutare aplicații",
         "list_agent_connectors": "Listare aplicații",
         "attach_connector": "Adăugare aplicație",

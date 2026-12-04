@@ -74,7 +74,7 @@ export const CONVERSATION_TOOL_DEFS = [
     },
     {
         name: 'cancel_run',
-        description: 'Stop a run that is still working, by its runId from list_runs, get_run, send_message or run_schedule_now: the coworker stops at its next step and the run ends as cancelled. A run that already ended is left as it is. What it did before it stopped stays done.',
+        description: 'Stop a run that is still working, by its runId from list_runs, get_run, send_message or run_schedule_now: the coworker stops at its next step and the run ends as cancelled. A run that already ended is left as it is. What it did before it stopped stays done. Only this run stops: stillWorking lists the coworkers still at work once it did, including any it passed work to without waiting.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' }, runId: { type: 'string' } },

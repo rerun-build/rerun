@@ -115,6 +115,7 @@
         "delete_schedule": "删除计划任务",
         "list_runs": "列出运行",
         "get_run": "读取运行",
+        "cancel_run": "停止运行",
         "search_connectors": "搜索应用",
         "list_agent_connectors": "列出应用",
         "attach_connector": "添加应用",

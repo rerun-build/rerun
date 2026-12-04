@@ -115,6 +115,7 @@
         "delete_schedule": "Geplande taak verwijderen",
         "list_runs": "Runs tonen",
         "get_run": "Run lezen",
+        "cancel_run": "Run stoppen",
         "search_connectors": "Apps zoeken",
         "list_agent_connectors": "Apps tonen",
         "attach_connector": "App toevoegen",

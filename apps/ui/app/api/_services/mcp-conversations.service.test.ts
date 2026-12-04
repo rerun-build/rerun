@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
     cancelRun: vi.fn(),
     dispatchInboxTool: vi.fn(),
     dispatchPublishTool: vi.fn(),
+    readTeamStatus: vi.fn(),
+    visibleAgentIds: vi.fn(),
 }))
 
 vi.mock('./conversation.service', () => ({
@@ -29,9 +31,10 @@ vi.mock('./conversation.service', () => ({
 }))
 vi.mock('./chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('./mcp-publish.service', () => ({ dispatchPublishTool: mocks.dispatchPublishTool }))
+vi.mock('./team-status.service', () => ({ readTeamStatus: mocks.readTeamStatus }))
 vi.mock('@/lib/foreman/inbox-tools', () => ({ dispatchInboxTool: mocks.dispatchInboxTool }))
 vi.mock('@/lib/engine/client', () => ({ getRun: mocks.getRun, cancelRun: mocks.cancelRun }))
-vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), runSessionsInReach: mocks.runSessionsInReach }))
+vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), runSessionsInReach: mocks.runSessionsInReach, visibleAgentIds: mocks.visibleAgentIds }))
 
 const { dispatchConversationTool } = await import('./mcp-conversations.service')
 
@@ -44,6 +47,8 @@ beforeEach(() => {
     vi.clearAllMocks()
     mocks.resolveRunTarget.mockResolvedValue({ conn, engineAgentId: 'engine-lea' })
     mocks.runSessionsInReach.mockResolvedValue({ inReach: () => true })
+    mocks.readTeamStatus.mockResolvedValue({ checkedAt: '2026-11-26', agents: [] })
+    mocks.visibleAgentIds.mockResolvedValue('all')
 })
 
 describe('reading conversations', () => {
@@ -124,10 +129,29 @@ describe('archiving, restoring and deleting a conversation', () => {
 describe('cancel_run', () => {
     it('stops a run that is working, within the reach get_run has', async () => {
         mocks.getRun.mockResolvedValueOnce(run('running')).mockResolvedValueOnce(run('cancelled'))
-        await expect(dispatchConversationTool(MEMBER, 'cancel_run', { agentId: 'agent-lea', runId: 'run-1' })).resolves.toMatchObject({ runId: 'run-1', status: 'cancelled', cancelled: true })
+        await expect(dispatchConversationTool(MEMBER, 'cancel_run', { agentId: 'agent-lea', runId: 'run-1' })).resolves.toMatchObject({ runId: 'run-1', status: 'cancelled', cancelled: true, stillWorking: [] })
         expect(mocks.resolveRunTarget).toHaveBeenCalledWith('agent-lea', 'use', MEMBER)
         expect(mocks.runSessionsInReach).toHaveBeenCalledWith('agent-lea', ['engine-s1'], MEMBER)
         expect(mocks.cancelRun).toHaveBeenCalledWith(conn, 'engine-lea', 'run-1')
+    })
+
+    // A run it passed to another coworker without waiting keeps going on its own (RER-678).
+    it('names the coworkers still at work once it stopped, among the ones the member reaches', async () => {
+        mocks.getRun.mockResolvedValueOnce(run('running')).mockResolvedValueOnce(run('cancelled'))
+        const member = (id: string, name: string, status: string, runIds: string[]) => ({ id, name, status, running: runIds.map(runId => ({ runId })) })
+        mocks.readTeamStatus.mockResolvedValue({ checkedAt: '2026-11-26', agents: [member('agent-lea', 'Lea', 'idle', []), member('agent-max', 'Max', 'working', ['run-2']), member('agent-hidden', 'Hidden', 'working', ['run-3'])] })
+        mocks.visibleAgentIds.mockResolvedValue(new Set(['agent-lea', 'agent-max']))
+        const answer = await dispatchConversationTool(MEMBER, 'cancel_run', { agentId: 'agent-lea', runId: 'run-1' })
+        expect(answer).toMatchObject({ cancelled: true, stillWorking: [{ agentId: 'agent-max', name: 'Max', runIds: ['run-2'] }], note: expect.stringContaining('stillWorking') })
+        expect(mocks.readTeamStatus).toHaveBeenCalledWith(7)
+    })
+
+    it('still answers the stop when the team cannot be read', async () => {
+        mocks.getRun.mockResolvedValueOnce(run('running')).mockResolvedValueOnce(run('cancelled'))
+        mocks.readTeamStatus.mockRejectedValue(new Error('engine down'))
+        const answer = await dispatchConversationTool(MEMBER, 'cancel_run', { agentId: 'agent-lea', runId: 'run-1' })
+        expect(answer).toMatchObject({ cancelled: true })
+        expect(answer).not.toHaveProperty('stillWorking')
     })
 
     it('leaves a run that already ended', async () => {
