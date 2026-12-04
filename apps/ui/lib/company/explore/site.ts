@@ -1,3 +1,4 @@
+import { mapWithConcurrency } from '@rerun/contracts'
 import { firecrawl } from '../firecrawl'
 import { linkedinPeople, socialProfiles, type SocialProfiles } from './social'
 import type { Collector } from './types'
@@ -92,19 +93,6 @@ export function productUrlsOf(links: string[], homeUrl: string): string[] {
         if (urls.size === MAX_PRODUCT_URLS) break
     }
     return [...urls]
-}
-
-export async function mapWithConcurrency<T, R>(items: T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
-    const results: R[] = new Array(items.length)
-    let next = 0
-    const worker = async () => {
-        while (next < items.length) {
-            const index = next++
-            results[index] = await task(items[index])
-        }
-    }
-    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
-    return results
 }
 
 type ScrapeResponse = {

@@ -1,6 +1,7 @@
+import { mapWithConcurrency } from '@rerun/contracts'
 import { firecrawl } from '../firecrawl'
 import { fetchPublic } from './public-fetch'
-import { mapWithConcurrency, productUrlsOf } from './site'
+import { productUrlsOf } from './site'
 import { CollectorSkipped, type Collector } from './types'
 
 // Only the products a shop puts forward get a brain page each; the rest of the catalogue stays on
