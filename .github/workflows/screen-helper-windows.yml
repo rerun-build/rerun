@@ -1,0 +1,39 @@
+name: Screen helper (Windows)
+
+# The native helper a coworker drives a window of a Windows PC through (apps/desktop-app/native/win):
+# built for both chips, linted, then driven on the runner's own desktop (Notepad, Edge). The main CI
+# only runs towards master and staging; this one runs on every pull request that touches the helper.
+
+on:
+  pull_request:
+    paths:
+      - apps/desktop-app/native/win/**
+      - apps/desktop-app/scripts/build-native.mjs
+      - .github/workflows/screen-helper-windows.yml
+  workflow_dispatch:
+
+concurrency:
+  group: screen-helper-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  helper:
+    if: github.repository == 'rerun-build/rerun'
+    name: Build and smoke test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/desktop-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup component add clippy
+      - run: node scripts/build-native.mjs
+        env:
+          CI: 'true'
+      - run: cargo clippy --release --locked --target x86_64-pc-windows-msvc -- -D warnings
+        working-directory: apps/desktop-app/native/win
+      - run: node native/win/smoke.mjs

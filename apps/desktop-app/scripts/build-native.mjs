@@ -1,26 +1,69 @@
-// Builds the native helper of screen control (`native/mac/screen-helper.swift`) into
-// `native/mac/build/rerun-screen-helper`, one universal binary for both chips. Only on macOS, where
-// it ships; elsewhere there is nothing to build and the app offers no screen control.
+// Builds the native helper of screen control where the app ships it:
+//   macOS    `native/mac/screen-helper.swift` into `native/mac/build/rerun-screen-helper`, one universal
+//            binary for both chips
+//   Windows  the Rust crate `native/win` into `native/win/build/<x64|arm64>/rerun-screen-helper.exe`,
+//            one per installer
+// Elsewhere there is nothing to build and the app offers no screen control.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, rmSync, statSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), '..')
-const source = join(root, 'native/mac/screen-helper.swift')
-const buildDir = join(root, 'native/mac/build')
-const output = join(buildDir, 'rerun-screen-helper')
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const MINIMUM_MACOS = '13.0'
 
-if (process.platform !== 'darwin') process.exit(0)
+const newestChange = path => (statSync(path).isDirectory() ? Math.max(...readdirSync(path).map(name => newestChange(join(path, name)))) : statSync(path).mtimeMs)
+const upToDate = (outputs, sources) => outputs.every(existsSync) && Math.min(...outputs.map(output => statSync(output).mtimeMs)) >= Math.max(...sources.map(newestChange))
 
-if (existsSync(output) && statSync(output).mtimeMs >= statSync(source).mtimeMs) process.exit(0)
+function buildMac() {
+    const source = join(root, 'native/mac/screen-helper.swift')
+    const buildDir = join(root, 'native/mac/build')
+    const output = join(buildDir, 'rerun-screen-helper')
+    if (upToDate([output], [source])) return
+    mkdirSync(buildDir, { recursive: true })
+    const slices = ['arm64', 'x86_64'].map(arch => {
+        const slice = join(buildDir, `rerun-screen-helper-${arch}`)
+        execFileSync('xcrun', ['swiftc', '-O', '-target', `${arch}-apple-macos${MINIMUM_MACOS}`, source, '-o', slice], { stdio: 'inherit' })
+        return slice
+    })
+    execFileSync('lipo', ['-create', ...slices, '-output', output], { stdio: 'inherit' })
+    for (const slice of slices) rmSync(slice, { force: true })
+    console.log(`[build-native] ${output}`)
+}
 
-mkdirSync(buildDir, { recursive: true })
-const slices = ['arm64', 'x86_64'].map(arch => {
-    const slice = join(buildDir, `rerun-screen-helper-${arch}`)
-    execFileSync('xcrun', ['swiftc', '-O', '-target', `${arch}-apple-macos${MINIMUM_MACOS}`, source, '-o', slice], { stdio: 'inherit' })
-    return slice
-})
-execFileSync('lipo', ['-create', ...slices, '-output', output], { stdio: 'inherit' })
-for (const slice of slices) rmSync(slice, { force: true })
-console.log(`[build-native] ${output}`)
+const WINDOWS_TARGETS = { x64: 'x86_64-pc-windows-msvc', arm64: 'aarch64-pc-windows-msvc' }
+
+const hasCommand = command => {
+    try {
+        execFileSync(command, ['--version'], { stdio: 'ignore' })
+        return true
+    } catch {
+        return false
+    }
+}
+
+function buildWindows() {
+    const crate = join(root, 'native/win')
+    // A release builds both installers; a developer's PC only the chip it runs, which needs no cross linker.
+    const arches = process.env.CI ? Object.keys(WINDOWS_TARGETS) : [process.arch === 'arm64' ? 'arm64' : 'x64']
+    const targets = arches.map(arch => [arch, WINDOWS_TARGETS[arch]])
+    const outputs = arches.map(arch => join(crate, 'build', arch, 'rerun-screen-helper.exe'))
+    if (upToDate(outputs, [join(crate, 'src'), join(crate, 'Cargo.toml'), join(crate, 'Cargo.lock')])) return
+    if (!hasCommand('cargo')) {
+        // A release or CI build without the helper would ship a Windows app with no screen control.
+        if (process.env.CI) throw new Error('[build-native] cargo is missing: install Rust (https://rustup.rs) to build the screen helper.')
+        console.warn('[build-native] cargo is missing: the app builds without screen control. Install Rust (https://rustup.rs) to get it.')
+        return
+    }
+    if (hasCommand('rustup')) execFileSync('rustup', ['target', 'add', ...targets.map(([, target]) => target)], { stdio: 'inherit' })
+    for (const [arch, target] of targets) {
+        execFileSync('cargo', ['build', '--release', '--locked', '--target', target], { cwd: crate, stdio: 'inherit' })
+        const output = join(crate, 'build', arch, 'rerun-screen-helper.exe')
+        mkdirSync(dirname(output), { recursive: true })
+        copyFileSync(join(crate, 'target', target, 'release', 'rerun-screen-helper.exe'), output)
+        console.log(`[build-native] ${output}`)
+    }
+}
+
+if (process.platform === 'darwin') buildMac()
+else if (process.platform === 'win32') buildWindows()

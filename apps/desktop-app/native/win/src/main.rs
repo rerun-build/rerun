@@ -1,0 +1,134 @@
+// The hands of a coworker on one window of this PC, for the desktop app's main process: the twin of
+// `native/mac/screen-helper.swift`, speaking the same JSON lines on stdin and stdout. A request
+// `{"id":1,"cmd":"windows"}` gets `{"id":1,"ok":true,...}` or `{"id":1,"ok":false,"error":"..."}`, and
+// `{"event":"human"}` comes on its own when the person moves the mouse, clicks, scrolls or types while
+// it watches.
+//
+// Every point is in physical pixels of the virtual screen (the process is per-monitor DPI aware), and a
+// window's id is its HWND in decimal, as Electron's `getMediaSourceId()` writes it. Every event it sends
+// carries `input::TAG` in its extra info, which is how the watch tells the coworker's events from the
+// person's.
+
+#[cfg(windows)]
+mod capture;
+#[cfg(windows)]
+mod desktop;
+#[cfg(windows)]
+mod input;
+#[cfg(windows)]
+mod watch;
+
+#[cfg(not(windows))]
+fn main() {
+    eprintln!("rerun-screen-helper runs on Windows only.");
+    std::process::exit(1);
+}
+
+#[cfg(windows)]
+fn main() {
+    use std::io::BufRead;
+    use windows_sys::Win32::UI::HiDpi::{SetProcessDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2};
+
+    unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
+    let parent_pid = std::env::args().nth(1).and_then(|arg| arg.parse::<u32>().ok()).unwrap_or(0);
+    watch::start();
+    send(&serde_json::json!({ "event": "ready" }));
+    for line in std::io::stdin().lock().lines() {
+        let Ok(line) = line else { break };
+        let Ok(serde_json::Value::Object(request)) = serde_json::from_str::<serde_json::Value>(&line) else { continue };
+        let id = request.get("id").cloned().unwrap_or(serde_json::Value::Null);
+        let mut answer = match handle(&request, parent_pid) {
+            Ok(serde_json::Value::Object(fields)) => fields,
+            Ok(_) => serde_json::Map::new(),
+            Err(message) => {
+                send(&serde_json::json!({ "id": id, "ok": false, "error": message }));
+                continue;
+            }
+        };
+        answer.insert("id".into(), id);
+        answer.insert("ok".into(), true.into());
+        send(&serde_json::Value::Object(answer));
+    }
+    // Stdin closed: the app is gone.
+    std::process::exit(0);
+}
+
+#[cfg(windows)]
+static OUTPUT: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(windows)]
+pub fn send(message: &serde_json::Value) {
+    use std::io::Write;
+    let _guard = OUTPUT.lock();
+    let mut out = std::io::stdout().lock();
+    let _ = writeln!(out, "{message}");
+    let _ = out.flush();
+}
+
+#[cfg(windows)]
+fn handle(request: &serde_json::Map<String, serde_json::Value>, parent_pid: u32) -> Result<serde_json::Value, String> {
+    use serde_json::json;
+    let number = |field: &str| request.get(field).and_then(|value| value.as_f64());
+    let text = |field: &str| request.get(field).and_then(|value| value.as_str());
+    let point = |cmd: &str| match (number("x"), number("y")) {
+        (Some(x), Some(y)) => Ok((x, y)),
+        _ => Err(format!("{cmd} needs x and y")),
+    };
+    match text("cmd").unwrap_or("") {
+        "windows" => Ok(json!({ "windows": desktop::list(parent_pid) })),
+        "state" => Ok(json!({ "locked": desktop::locked(), "displayAsleep": watch::display_asleep(), "accessibility": true })),
+        "raise" => {
+            let window = desktop::find(text("id"), number("pid").unwrap_or(0.0) as u32, text("title").unwrap_or(""))?;
+            desktop::raise(window)?;
+            Ok(json!({}))
+        }
+        "click" => {
+            let (x, y) = point("click")?;
+            input::click(x, y, text("button").unwrap_or("left"), request.get("double").and_then(|value| value.as_bool()).unwrap_or(false));
+            Ok(json!({}))
+        }
+        "move" => {
+            let (x, y) = point("move")?;
+            input::move_to(x, y);
+            Ok(json!({}))
+        }
+        "drag" => {
+            let (x, y) = point("drag")?;
+            let (Some(to_x), Some(to_y)) = (number("toX"), number("toY")) else { return Err("drag needs x, y, toX and toY".into()) };
+            input::drag((x, y), (to_x, to_y));
+            Ok(json!({}))
+        }
+        "scroll" => {
+            let (x, y) = point("scroll")?;
+            input::scroll(x, y, number("dx").unwrap_or(0.0) as i32, number("dy").unwrap_or(0.0) as i32);
+            Ok(json!({}))
+        }
+        "type" => {
+            input::type_text(text("text").ok_or("type needs text")?);
+            Ok(json!({}))
+        }
+        "key" => {
+            input::press_combo(text("combo").ok_or("key needs combo")?)?;
+            Ok(json!({}))
+        }
+        "watch" => {
+            watch::set(request.get("on").and_then(|value| value.as_bool()).unwrap_or(false))?;
+            Ok(json!({}))
+        }
+        "windowAt" => {
+            let (x, y) = point("windowAt")?;
+            let ignore: Vec<String> = request.get("ignore").and_then(|value| value.as_array()).map(|ids| ids.iter().filter_map(|id| id.as_str().map(String::from)).collect()).unwrap_or_default();
+            Ok(desktop::window_at(x, y, &ignore))
+        }
+        "cursor" => {
+            let (x, y) = input::cursor();
+            Ok(json!({ "x": x, "y": y }))
+        }
+        "capture" => {
+            let window = desktop::find(text("windowId"), 0, "")?;
+            let (width, height) = capture::to_file(window, text("path").ok_or("capture needs path")?)?;
+            Ok(json!({ "width": width, "height": height }))
+        }
+        _ => Err("Unknown command".into()),
+    }
+}

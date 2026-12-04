@@ -1,0 +1,6 @@
+# The C runtime inside the binary: without it the helper needs vcruntime140.dll on the person's PC.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
