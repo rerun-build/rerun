@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "Henüz mesaj yok",
         "emptyDescription": "Mesajları burada görmek için bir konuşma başlatın",
-        "scrollToLatest": "Son mesaja kaydır"
+        "scrollToLatest": "Son mesaja kaydır",
+        "loadOlderFailed": "Eski mesajlar yüklenemedi. Tekrar dene"
     },
     "brainProposal": {
         "create": "Yeni Brain sayfası: {title}",

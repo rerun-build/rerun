@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "אין עדיין הודעות",
         "emptyDescription": "התחל שיחה כדי לראות כאן הודעות",
-        "scrollToLatest": "לגלול להודעה האחרונה"
+        "scrollToLatest": "לגלול להודעה האחרונה",
+        "loadOlderFailed": "לא הצלחנו לטעון הודעות ישנות יותר. כדאי לנסות שוב"
     },
     "brainProposal": {
         "create": "דף חדש ב-Brain: {title}",

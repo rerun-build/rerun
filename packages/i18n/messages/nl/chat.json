@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "Nog geen berichten",
         "emptyDescription": "Start een gesprek om hier berichten te zien",
-        "scrollToLatest": "Naar het nieuwste bericht scrollen"
+        "scrollToLatest": "Naar het nieuwste bericht scrollen",
+        "loadOlderFailed": "Oudere berichten laden mislukt. Probeer het opnieuw"
     },
     "brainProposal": {
         "create": "Nieuwe Brain-pagina: {title}",

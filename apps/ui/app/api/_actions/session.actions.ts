@@ -7,7 +7,7 @@ import { ApiError } from '@/lib/api-error'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { historyCursorSchema, sessionHistoryFilterSchema, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, readSessionMessages, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadRow } from '@/app/api/_services/conversation.service'
+import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadRow } from '@/app/api/_services/conversation.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
     await finalizeSession(sessionId, status, options).catch(() => {})
@@ -84,10 +84,6 @@ export async function deleteConversationAction(sessionId: string): Promise<Threa
 
 export async function renameSessionAction(sessionId: string, title: string): Promise<boolean> {
     return renameSession(sessionId, title).catch(() => false)
-}
-
-export async function fetchSessionMessages(sessionId: string) {
-    return readSessionMessages(sessionId).catch(() => [])
 }
 
 // Null when the conversation cannot be read: the inbox then only offers to open it.

@@ -32,6 +32,8 @@ type TranscriptProps = {
     streaming: boolean
     showLoader: boolean
     historyAwaited: boolean
+    // Older turns are left to read above: a thread older than the first message on screen waits for them.
+    olderLeft?: boolean
     // A setup block waits for an answer: the last message has nothing to regenerate.
     hitlPending: boolean
     pendingHitlToolCallId?: string
@@ -128,7 +130,7 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
     return wrap(message, <MessageView message={message} {...view} />)
 })
 
-const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf }: TranscriptProps) {
+const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
     const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
     const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
@@ -142,7 +144,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
 
     return (
         <ScreenCaptureReader.Provider value={readCapture}>
-            {threadRows.leading.length > 0 && !historyAwaited && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
+            {threadRows.leading.length > 0 && !historyAwaited && !olderLeft && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
             {authorTurns.map(turn => {
                 const views = turn.items.map(({ message, index: mi }) => {
                     const isLast = mi === messages.length - 1

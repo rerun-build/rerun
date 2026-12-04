@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "尚無訊息",
         "emptyDescription": "開始對話後，訊息就會顯示在這裡",
-        "scrollToLatest": "捲動到最新訊息"
+        "scrollToLatest": "捲動到最新訊息",
+        "loadOlderFailed": "無法載入較早的訊息，請再試一次"
     },
     "brainProposal": {
         "create": "新的 Brain 頁面：{title}",

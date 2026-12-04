@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "Ще немає повідомлень",
         "emptyDescription": "Почніть розмову, і повідомлення зʼявляться тут",
-        "scrollToLatest": "До останнього повідомлення"
+        "scrollToLatest": "До останнього повідомлення",
+        "loadOlderFailed": "Не вдалося завантажити старіші повідомлення. Спробуйте ще раз"
     },
     "brainProposal": {
         "create": "Нова сторінка Brain: {title}",

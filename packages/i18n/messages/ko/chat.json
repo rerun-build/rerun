@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "아직 메시지가 없어요",
         "emptyDescription": "대화를 시작하면 여기에 메시지가 표시돼요",
-        "scrollToLatest": "최신 메시지로 이동"
+        "scrollToLatest": "최신 메시지로 이동",
+        "loadOlderFailed": "이전 메시지를 불러올 수 없어요. 다시 시도하세요"
     },
     "brainProposal": {
         "create": "새 브레인 페이지: {title}",

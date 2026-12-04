@@ -41,8 +41,10 @@ import { FeatureRequestConversationProvider } from '@/components/chat/feature-re
 import { SkeletonChat } from '@/components/ui/skeleton'
 
 import { cancelRunAction, getRunAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
-import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, fetchSessionMessages, finalizeSessionAction, restoreConversationAction, runHeldMessageAction } from '@/app/api/_actions/session.actions'
-import { fetchSessionSnapshot, fetchSessionTranscript } from '@/lib/chat/session-snapshot'
+import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, finalizeSessionAction, restoreConversationAction, runHeldMessageAction } from '@/app/api/_actions/session.actions'
+import { fetchSessionPage, fetchSessionSnapshot, fetchSessionTail } from '@/lib/chat/session-snapshot'
+import { useConversationWindow } from '@/hooks/useConversationWindow'
+import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
 import { draftConversationId, readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
@@ -88,7 +90,7 @@ import { track } from '@rerun/analytics/client'
 import { AnimatePresence, motion } from 'motion/react'
 import { DefaultChatTransport } from 'ai'
 import { useTranslations } from 'next-intl'
-import type { KeyboardEvent, ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { scrollFadeMask, useScrollEdges } from '@rerun/ui/primitives'
 import { toast } from 'sonner'
@@ -304,6 +306,20 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         },
     })
 
+    const messagesRef = useRef(messages)
+    useEffect(() => {
+        messagesRef.current = messages
+    }, [messages])
+
+    // A long conversation holds its last turns, the older ones read as the person scrolls up.
+    const conversationRef = useRef<ConversationHandle | null>(null)
+    const scrollRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return conversationRef.current?.scrollRef.current ?? null } }), [])
+    const fetchTail = useCallback((from: string | null, turns?: number) => (sessionId ? fetchSessionTail(sessionId, from, turns) : Promise.resolve(null)), [sessionId])
+    const fetchOlder = useCallback((before: string) => (sessionId ? fetchSessionPage(sessionId, before) : Promise.reject(new Error('No conversation'))), [sessionId])
+    const conversationWindow = useConversationWindow({ conversationId: sessionId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId: focusMessageId })
+    const { readHistory, applyHistory, openOn } = conversationWindow
+    const readHistoryOrNothing = useCallback(() => readHistory().catch(() => []), [readHistory])
+
     // The very first message anyone sends is where the browser notification permission is asked
     // for, through the store's one-shot dialog. A run kicked off elsewhere is not a message the
     // user typed, so it stays out of this.
@@ -328,7 +344,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
 
     // Scrolling up unsticks the conversation for good, so speaking up has to re-arm the follow:
     // otherwise the message just sent, and the answer streaming under it, land off-screen.
-    const conversationRef = useRef<ConversationHandle | null>(null)
     const [scroller, setScroller] = useState<HTMLElement | null>(null)
     const [chatRoot, setChatRoot] = useState<HTMLElement | null>(null)
     useEffect(() => {
@@ -567,6 +582,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                 // now, and writing the persisted history back would wipe what it has emitted.
                 if (snapshot.messages.length > 0 && !attachedRunRef.current) {
                     setMessages(snapshot.messages as Parameters<typeof setMessages>[0])
+                    openOn(snapshot)
                 }
                 if (snapshot.usage) setSeededUsage(snapshot.usage)
                 seedProposalsRef.current(sessionId, snapshot.proposals)
@@ -584,7 +600,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                 setHistoryReadFor(sessionId)
                 setSnapshotPendingFor(null)
             })
-    }, [active, sessionId, messages.length, setMessages, initialRunId, showReplayedRunError])
+    }, [active, sessionId, messages.length, setMessages, initialRunId, showReplayedRunError, openOn])
     // From the first frame a conversation is on screen, not once the effect above has asked for its
     // history: the empty state would flash in between, as if the conversation had nothing in it.
     const historyAwaited = historyLoading || (messages.length === 0 && (sessionPending || (active && !!sessionId && !initialRunId && historyReadFor !== sessionId)))
@@ -599,7 +615,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             return {
                 runId,
                 getRun: () => getRunAction(agentId, runId),
-                fetchMessages: () => fetchSessionMessages(sid),
+                fetchMessages: readHistoryOrNothing,
                 onSettled: async ({ errored, errorText }) => {
                     // The run's end belongs to the engine's notification: a run that stopped on a card has
                     // already put the session in `awaiting_*`, and settling here must not close that card.
@@ -610,16 +626,15 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             }
         },
         resumeStream,
-        setMessages: setMessages as (messages: never[]) => void,
+        setMessages: applyHistory as (messages: never[]) => void,
         clearError,
     })
 
-    const fetchOpenSession = useCallback(() => (sessionId ? fetchSessionTranscript(sessionId) : Promise.resolve([])), [sessionId])
     useTranscriptCatchUp({
         idle: status === 'ready' && !reconnecting,
         messages,
-        fetchMessages: fetchOpenSession,
-        setMessages,
+        fetchMessages: readHistory,
+        setMessages: applyHistory,
         row: { table: 'sessions', id: sessionId, channelId: `session-transcript-${uid}`, enabled: active },
     })
 
@@ -892,11 +907,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         }
     }, [active, sessionId, sessionWorking, attachRunId, status, snapshotPendingFor])
 
-    const messagesRef = useRef(messages)
-    useEffect(() => {
-        messagesRef.current = messages
-    }, [messages])
-
     // Load the persisted messages (retrying while the engine hasn't written the first one yet),
     // then replay the run stream from its start via /api/chat/resume, and read the transcript back
     // once the run is over so nothing the replay got wrong survives it.
@@ -914,9 +924,9 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             setHistoryLoading(true)
             try {
                 for (let i = 0; i < 5; i++) {
-                    const data = await fetchSessionMessages(sessionId).catch(() => [])
+                    const data = await readHistoryOrNothing()
                     if (data.length > 0) {
-                        if (mountedRef.current) setMessages(data as Parameters<typeof setMessages>[0])
+                        if (mountedRef.current) applyHistory(data)
                         break
                     }
                     await wait()
@@ -940,18 +950,18 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             // the replay by a moment. The live transcript is read after the fetch, once React has
             // rendered the replay's last write. A send that left from this tab meanwhile owns it.
             for (let i = 0; i < 5 && mountedRef.current; i++) {
-                const data = await fetchSessionMessages(sessionId).catch(() => [])
+                const data = await readHistoryOrNothing()
                 if (!mountedRef.current || sendingRef.current) return
                 const live = messagesRef.current
                 if (!needsReconcile(live)) return
                 if (historyCovers(live, data)) {
-                    setMessages(data as Parameters<typeof setMessages>[0])
+                    applyHistory(data)
                     return
                 }
                 await wait()
             }
         })()
-    }, [attachRunId, initialRunId, active, sessionId, agentId, resumeStream, setMessages, showReplayedRunError])
+    }, [attachRunId, initialRunId, active, sessionId, agentId, resumeStream, readHistoryOrNothing, applyHistory, showReplayedRunError])
 
     // A message edited or a reply asked again: the engine drops the message and what followed, and
     // the message of the user is sent again in its place.
@@ -967,7 +977,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     )
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
-    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError })
+    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError })
     // Inline, this arrow would be a new prop on every render and would defeat the transcript's memo.
     const { regenerateReply: handleRegenerate, onComposerKeyDown } = messageActions
     const composerTextareaProps = useMemo(
@@ -1155,6 +1165,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
                             <ConversationContent className="mx-auto w-full max-w-[var(--chat-column,none)]">
                                 {historyAwaited && <SkeletonChat className="py-2" />}
+                                <OlderMessagesEdge rootRef={scrollRef} olderLeft={conversationWindow.olderLeft} loading={conversationWindow.loadingOlder} failed={conversationWindow.olderFailed} loaded={messages.length} onLoad={conversationWindow.loadOlder} onRetry={conversationWindow.retryOlder} />
                                 <ChatTranscript
                                     messages={messages}
                                     agentId={agentId}
@@ -1163,6 +1174,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     streaming={status === 'streaming' || status === 'submitted'}
                                     showLoader={showLoader}
                                     historyAwaited={historyAwaited}
+                                    olderLeft={conversationWindow.olderLeft}
                                     hitlPending={!!pendingHitl}
                                     pendingHitlToolCallId={pendingHitl?.toolCallId}
                                     pendingMcpSignIn={pendingHitl?.kind === 'mcp' ? pendingMcpSignIn(pendingHitl.input).name : undefined}

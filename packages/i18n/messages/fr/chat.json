@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "Aucun message pour l'instant",
         "emptyDescription": "Démarrez une conversation pour voir les messages ici",
-        "scrollToLatest": "Aller au dernier message"
+        "scrollToLatest": "Aller au dernier message",
+        "loadOlderFailed": "Impossible de charger les messages plus anciens. Réessayer"
     },
     "brainProposal": {
         "create": "Nouvelle page du Brain : {title}",

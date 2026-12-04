@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "暂无消息",
         "emptyDescription": "开始对话后，消息会显示在这里",
-        "scrollToLatest": "滚动到最新消息"
+        "scrollToLatest": "滚动到最新消息",
+        "loadOlderFailed": "无法加载更早的消息，请重试"
     },
     "brainProposal": {
         "create": "新的 Brain 页面：{title}",

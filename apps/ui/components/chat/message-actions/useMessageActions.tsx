@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react'
 import { toast } from 'sonner'
 
-import { deleteConversationMessageAction, fetchSessionMessages, messageEditsAvailableAction } from '@/app/api/_actions/session.actions'
+import { deleteConversationMessageAction, messageEditsAvailableAction } from '@/app/api/_actions/session.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { useErrorText } from '@/hooks/useErrorText'
 import { actionForKey, isSelectableMessage, keepsMessageSelection, type MessageAction } from '@/lib/chat/message-actions'
@@ -27,6 +27,10 @@ type MessageActionsOptions = {
     sessionId: string | null
     messages: UIMessage[]
     setMessages: (messages: UIMessage[]) => void
+    // The conversation as far as the chat has read it, its last turns read again: empty when the read
+    // failed. `applyHistory` puts it on screen without the older turns read meanwhile.
+    readHistory: () => Promise<UIMessage[]>
+    applyHistory: (messages: UIMessage[]) => void
     // Sends the last message of the user again, in place of everything from `replaceFrom` on.
     replay: (options: ReplayOptions) => void
     // A reply is being written: nothing may change under it.
@@ -62,7 +66,7 @@ function rowOf(root: HTMLElement | null, messageId: string): HTMLElement | null 
     return root?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(messageId)}"]`) ?? null
 }
 
-export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError }: MessageActionsOptions) {
+export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError }: MessageActionsOptions) {
     const t = useTranslations('chat.messageActions')
     const errorText = useErrorText()
     const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -92,15 +96,15 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             if (index < 0) return null
             if (engineMessageIdOf(messageId)) return { list: live, id: messageId }
             if (!sessionId) return null
-            const history = (await fetchSessionMessages(sessionId).catch(() => [])) as UIMessage[]
+            const history = await readHistory()
             if (!historyCovers(live, history)) return null
             const id = counterpartIn(live, index, history)
             if (!id) return null
-            setMessages(history)
+            applyHistory(history)
             setSelectedId(current => (current === messageId ? id : current))
             return { list: history, id }
         },
-        [sessionId, setMessages]
+        [sessionId, readHistory, applyHistory]
     )
 
     const editsChecked = useRef<{ sessionId: string; available: boolean } | null>(null)
@@ -139,10 +143,10 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
         clearError()
         toast.error(t(refusal === 'engineOutdated' ? 'engineOutdated' : 'failed'))
         if (!sessionId) return
-        void fetchSessionMessages(sessionId).then(history => {
-            if (history.length > 0) setMessages(history as UIMessage[])
+        void readHistory().then(history => {
+            if (history.length > 0) applyHistory(history)
         })
-    }, [error, clearError, sessionId, setMessages, t])
+    }, [error, clearError, sessionId, readHistory, applyHistory, t])
 
     const regenerateReply = useCallback(
         (messageId: string) => {

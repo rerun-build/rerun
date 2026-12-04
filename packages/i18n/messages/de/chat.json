@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "Noch keine Nachrichten",
         "emptyDescription": "Starte eine Unterhaltung, um hier Nachrichten zu sehen",
-        "scrollToLatest": "Zur neuesten Nachricht scrollen"
+        "scrollToLatest": "Zur neuesten Nachricht scrollen",
+        "loadOlderFailed": "Ältere Nachrichten konnten nicht geladen werden. Erneut versuchen"
     },
     "brainProposal": {
         "create": "Neue Brain-Seite: {title}",

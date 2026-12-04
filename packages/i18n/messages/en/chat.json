@@ -216,7 +216,8 @@
     "conversation": {
         "emptyTitle": "No messages yet",
         "emptyDescription": "Start a conversation to see messages here",
-        "scrollToLatest": "Scroll to the latest message"
+        "scrollToLatest": "Scroll to the latest message",
+        "loadOlderFailed": "Couldn't load earlier messages. Try again"
     },
     "brainProposal": {
         "create": "New Brain page: {title}",

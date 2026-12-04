@@ -85,7 +85,8 @@
     "conversation": {
         "emptyTitle": "Încă nu există mesaje",
         "emptyDescription": "Începeți o conversație pentru a vedea mesajele aici",
-        "scrollToLatest": "Derulați la cel mai recent mesaj"
+        "scrollToLatest": "Derulați la cel mai recent mesaj",
+        "loadOlderFailed": "Mesajele mai vechi nu au putut fi încărcate. Încercați din nou"
     },
     "brainProposal": {
         "create": "Pagină nouă în Brain: {title}",
