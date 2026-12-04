@@ -221,7 +221,7 @@ describe('screen control on a Windows PC', () => {
 
     it('raises the window by its id', async () => {
         const { requests } = await begun(setup({ os: 'win', windows: [CHROME, NOTEPAD] }))
-        expect(requests.find(request => request.cmd === 'raise')?.fields).toMatchObject({ id: CHROME.id, pid: CHROME.pid })
+        expect(requests.find(request => request.cmd === 'raise')?.fields).toMatchObject({ windowId: CHROME.id, pid: CHROME.pid })
     })
 
     it('lists a window run as administrator as such, and refuses to begin on it', async () => {

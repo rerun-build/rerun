@@ -59,7 +59,7 @@ export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
     ...(window.elevated ? { elevated: true } : {}),
 })
 
-const raiseFields = (window: HelperWindow) => ({ id: window.id, pid: window.pid, title: window.title, x: window.x, y: window.y })
+const raiseFields = (window: HelperWindow) => ({ windowId: window.id, pid: window.pid, title: window.title, x: window.x, y: window.y })
 
 export class ScreenController {
     private session: Session | null = null

@@ -10,10 +10,10 @@ use windows_sys::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED, DW
 use windows_sys::Win32::Security::{GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TokenIntegrityLevel, TOKEN_MANDATORY_LABEL, TOKEN_QUERY};
 use windows_sys::Win32::Storage::FileSystem::{GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW};
 use windows_sys::Win32::System::StationsAndDesktops::{CloseDesktop, GetUserObjectInformationW, OpenInputDesktop, DESKTOP_READOBJECTS, UOI_NAME};
-use windows_sys::Win32::System::Threading::{GetCurrentProcess, GetCurrentProcessId, GetProcessTimes, OpenProcess, OpenProcessToken, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
+use windows_sys::Win32::System::Threading::{AttachThreadInput, GetCurrentProcess, GetCurrentProcessId, GetCurrentThreadId, GetProcessTimes, OpenProcess, OpenProcessToken, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_MENU;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumChildWindows, EnumWindows, GetAncestor, GetClassNameW, GetForegroundWindow, GetLastActivePopup, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, ShowWindow, WindowFromPoint, GA_ROOT, GWL_EXSTYLE, GW_OWNER, SW_RESTORE,
+    BringWindowToTop, EnumChildWindows, EnumWindows, GetAncestor, GetClassNameW, GetForegroundWindow, GetLastActivePopup, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, ShowWindow, WindowFromPoint, GA_ROOT, GWL_EXSTYLE, GW_OWNER, SW_RESTORE,
     WS_EX_TOOLWINDOW,
 };
 
@@ -22,7 +22,6 @@ use crate::input;
 // The smallest window worth listing, as on the Mac.
 const MIN_WIDTH: i32 = 80;
 const MIN_HEIGHT: i32 = 60;
-const RAISE_TIMEOUT: Duration = Duration::from_secs(3);
 
 #[derive(Clone, Copy)]
 pub struct Window(pub HWND);
@@ -329,58 +328,45 @@ fn in_front(hwnd: HWND) -> bool {
     false
 }
 
-// The window in front, as the coworker and the logs can name it.
-fn front_window() -> String {
-    let front = unsafe { GetForegroundWindow() };
-    if front.is_null() {
-        return "no window".into();
-    }
-    format!("the \"{}\" window of {} ({})", title_of(front), app_name(&process(pid_of(front))), class_of(front))
-}
-
 // Brings the window to the front, or the dialog it last opened, as Alt+Tab does. Windows lets a
-// background process do it right after it sent the last input: a tap of Alt (tagged, so the watch
-// ignores it), then the window. Those calls wait on the windows they touch, so they run on a thread of
-// their own: a window that does not answer costs one raise, never the helper and every request after.
+// background process do it only while it shares the input of the window in front, or right after it
+// sent the last input: the first try attaches to the front window's thread, the second taps Alt
+// (tagged, so the watch ignores it) and tries again.
 pub fn raise(window: Window) -> Result<(), String> {
     let hwnd = window.0;
-    crate::trace("raise: elevated?");
     if let Some(message) = elevated_message(hwnd) {
         return Err(message);
     }
-    crate::trace(&format!("raise: in front? {}", front_window()));
-    if in_front(hwnd) && unsafe { IsIconic(hwnd) } == 0 {
+    if unsafe { IsIconic(hwnd) } != 0 {
+        unsafe { ShowWindow(hwnd, SW_RESTORE) };
+    }
+    if in_front(hwnd) {
         return Ok(());
     }
-    let chosen = hwnd as usize;
-    let (done, finished) = std::sync::mpsc::channel();
-    std::thread::spawn(move || {
-        let hwnd = chosen as HWND;
-        if unsafe { IsIconic(hwnd) } != 0 {
-            unsafe { ShowWindow(hwnd, SW_RESTORE) };
-        }
-        let popup = unsafe { GetLastActivePopup(hwnd) };
-        let target = if popup.is_null() { hwnd } else { popup };
-        crate::trace("raise: SetForegroundWindow");
-        if unsafe { SetForegroundWindow(target) } == 0 || !in_front(hwnd) {
-            crate::trace("raise: tap Alt");
-            input::tap(VK_MENU);
-            crate::trace("raise: SetForegroundWindow again");
-            unsafe { SetForegroundWindow(target) };
-        }
-        crate::trace("raise: done");
-        let _ = done.send(());
-    });
-    if finished.recv_timeout(RAISE_TIMEOUT).is_err() {
-        return Err(format!("Windows did not bring the {} window forward: {} does not answer.", app_name(&process(pid_of(hwnd))), front_window()));
+    let popup = unsafe { GetLastActivePopup(hwnd) };
+    let target = if popup.is_null() { hwnd } else { popup };
+    let front = unsafe { GetForegroundWindow() };
+    let own_thread = unsafe { GetCurrentThreadId() };
+    let front_thread = if front.is_null() { 0 } else { unsafe { GetWindowThreadProcessId(front, std::ptr::null_mut()) } };
+    let attached = front_thread != 0 && front_thread != own_thread && unsafe { AttachThreadInput(own_thread, front_thread, 1) } != 0;
+    unsafe {
+        BringWindowToTop(target);
+        SetForegroundWindow(target);
     }
-    for _ in 0..10 {
+    if attached {
+        unsafe { AttachThreadInput(own_thread, front_thread, 0) };
+    }
+    if !in_front(hwnd) {
+        input::tap(VK_MENU);
+        unsafe { SetForegroundWindow(target) };
+    }
+    for _ in 0..5 {
         if in_front(hwnd) {
             return Ok(());
         }
         sleep(Duration::from_millis(20));
     }
-    Err(format!("Windows kept {} in front of the {} window.", front_window(), app_name(&process(pid_of(hwnd)))))
+    Err(format!("Windows kept another window in front of the {} window.", app_name(&process(pid_of(hwnd)))))
 }
 
 // The input desktop is "Default" while the person's session is open: the lock screen, and the secure

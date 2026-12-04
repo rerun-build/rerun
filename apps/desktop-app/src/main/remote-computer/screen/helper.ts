@@ -78,7 +78,7 @@ export class ScreenHelper {
                 reject(new Error(`The screen helper did not answer ${cmd}.`))
             }, REQUEST_TIMEOUT_MS)
             this.pending.set(id, { resolve, reject, timer })
-            child.stdin.write(`${JSON.stringify({ id, cmd, ...fields })}\n`)
+            child.stdin.write(`${JSON.stringify({ ...fields, id, cmd })}\n`)
         })
     }
 

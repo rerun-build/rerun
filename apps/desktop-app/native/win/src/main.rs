@@ -91,7 +91,7 @@ fn handle(request: &serde_json::Map<String, serde_json::Value>, parent_pid: u32)
         "windows" => Ok(json!({ "windows": desktop::list(parent_pid) })),
         "state" => Ok(json!({ "locked": desktop::locked(), "displayAsleep": watch::display_asleep(), "accessibility": true })),
         "raise" => {
-            let window = desktop::find(text("id"), number("pid").unwrap_or(0.0) as u32, text("title").unwrap_or(""))?;
+            let window = desktop::find(text("windowId"), number("pid").unwrap_or(0.0) as u32, text("title").unwrap_or(""))?;
             desktop::raise(window)?;
             Ok(json!({}))
         }

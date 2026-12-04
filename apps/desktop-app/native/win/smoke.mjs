@@ -42,7 +42,7 @@ const request = (cmd, fields = {}) =>
             clearTimeout(timer)
             message.ok ? done(message) : fail(new Error(`${cmd}: ${message.error}`))
         })
-        helper.stdin.write(`${JSON.stringify({ id, cmd, ...fields })}\n`)
+        helper.stdin.write(`${JSON.stringify({ ...fields, id, cmd })}\n`)
     })
 
 async function waitForWindow(match, what) {
@@ -79,7 +79,7 @@ try {
     check(!pad.elevated, 'Notepad is not seen as run as administrator')
 
     await request('watch', { on: true })
-    await request('raise', { id: pad.id, pid: pad.pid, title: pad.title, x: pad.x, y: pad.y })
+    await request('raise', { windowId: pad.id, pid: pad.pid, title: pad.title, x: pad.x, y: pad.y })
     const center = { x: pad.x + pad.width / 2, y: pad.y + pad.height / 2 }
     const hit = await request('windowAt', center)
     check(hit.id === pad.id, `windowAt the centre is Notepad (${hit.id})`)
