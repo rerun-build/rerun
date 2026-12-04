@@ -4,6 +4,7 @@ import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
 import { cn } from '../cn'
+import { Checkbox } from '../forms/checkbox'
 import { CheckIcon, ChevronRightIcon } from '../icons'
 
 function DropdownMenu({
@@ -81,35 +82,45 @@ function DropdownMenuItem({
   )
 }
 
+// `indicator="checkbox"` puts a checkbox before the text, for a menu of filters, instead of the check at the end.
 function DropdownMenuCheckboxItem({
   className,
   children,
   checked,
   inset,
+  indicator = "check",
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem> & {
   inset?: boolean
+  indicator?: "check" | "checkbox"
 }) {
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-md py-1 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        indicator === "check" ? "pe-8" : "gap-2 pe-1.5",
         className
       )}
       checked={checked}
       {...props}
     >
-      <span
-        className="pointer-events-none absolute end-2 flex items-center justify-center"
-        data-slot="dropdown-menu-checkbox-item-indicator"
-      >
-        <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon
-          />
-        </DropdownMenuPrimitive.ItemIndicator>
-      </span>
+      {indicator === "checkbox" ? (
+        <span className="flex h-5 shrink-0 items-center" data-slot="dropdown-menu-checkbox-item-indicator">
+          <Checkbox size="sm" checked={checked} tabIndex={-1} aria-hidden className="pointer-events-none" />
+        </span>
+      ) : (
+        <span
+          className="pointer-events-none absolute end-2 flex items-center justify-center"
+          data-slot="dropdown-menu-checkbox-item-indicator"
+        >
+          <DropdownMenuPrimitive.ItemIndicator>
+            <CheckIcon
+            />
+          </DropdownMenuPrimitive.ItemIndicator>
+        </span>
+      )}
       {children}
     </DropdownMenuPrimitive.CheckboxItem>
   )
@@ -191,6 +202,16 @@ function DropdownMenuSeparator({
   )
 }
 
+// The text of an item that explains itself: its label, then a short hint under it.
+function DropdownMenuItemText({ label, hint }: { label: string; hint: string }) {
+  return (
+    <span className="flex min-w-0 flex-1 flex-col">
+      <span>{label}</span>
+      <span className="text-xs text-muted-foreground">{hint}</span>
+    </span>
+  )
+}
+
 function DropdownMenuShortcut({
   className,
   ...props
@@ -262,6 +283,7 @@ export {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuItemText,
   DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubTrigger,

@@ -220,6 +220,11 @@ export function composioTarget(method: AuthMethod): { toolkit: string; serverNam
     return { toolkit: method.composio.toolkit, serverName }
 }
 
+// An app whose every way in goes through Composio: the customer's data passes through a third party.
+export function goesThroughThirdParty(methods: { kind: AuthMethod['kind'] }[]): boolean {
+    return methods.length > 0 && methods.every(method => method.kind === 'composio')
+}
+
 export function isPaidApp(manifest: ServiceManifest): boolean {
     return manifest.authMethods.some(method => method.kind === 'app')
 }

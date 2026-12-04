@@ -8,7 +8,7 @@ import { PanelRow } from '@/components/ui/panel-row'
 import { serviceIconProps } from '@/lib/services/icons'
 import type { ServiceSearchResult } from '@/lib/services/types'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { Badge } from '@rerun/ui/primitives'
+import { CatalogAppTitle } from '@/components/services/ThirdPartyFilter'
 
 type ServiceListProps = {
     // Apps the coworker does not hold yet: an installed one is managed from its tile.
@@ -28,18 +28,7 @@ export function ServiceList({ services, onInstall, disabledReason }: ServiceList
                 <PanelRow
                     key={s.slug}
                     leading={<Icon {...serviceIconProps(s.icon, s.category)} size="sm" />}
-                    title={
-                        s.paidApp ? (
-                            <span className="flex min-w-0 items-center gap-1.5">
-                                <span className="truncate">{s.name}</span>
-                                <Badge size="xs" tone="brand" glow={false}>
-                                    Pro
-                                </Badge>
-                            </span>
-                        ) : (
-                            s.name
-                        )
-                    }
+                    title={<CatalogAppTitle name={s.name} thirdParty={s.thirdParty} premium={!!s.paidApp} />}
                     description={s.summary}
                     actions={
                         onInstall && (

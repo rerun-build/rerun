@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuItemText, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { CalendarClock, SettingsIcon } from '@/lib/icons'
 import { COWORKER_MODES, type CoworkerMode, type CoworkerRule, type NotificationScope } from '@/lib/notifications/prefs'
@@ -23,15 +23,6 @@ type CoworkerBellMenuProps = {
     modal?: boolean
     align?: 'start' | 'end'
     className?: string
-}
-
-function ItemText({ label, hint }: { label: string; hint: string }) {
-    return (
-        <span className="flex min-w-0 flex-1 flex-col">
-            <span>{label}</span>
-            <span className="text-xs text-muted-foreground">{hint}</span>
-        </span>
-    )
 }
 
 // The glyph says the state at a glance: a plain bell follows your setting, a ringing one gets
@@ -70,7 +61,7 @@ export function CoworkerBellMenu({ name, rule, scope, scheduledCount, onChange, 
                         return (
                             <DropdownMenuRadioItem key={mode} value={mode} className="items-start py-1.5">
                                 <ItemIcon className="mt-0.5" />
-                                <ItemText label={t(`modes.${mode}.label`)} hint={hintOf(mode)} />
+                                <DropdownMenuItemText label={t(`modes.${mode}.label`)} hint={hintOf(mode)} />
                             </DropdownMenuRadioItem>
                         )
                     })}
@@ -79,7 +70,7 @@ export function CoworkerBellMenu({ name, rule, scope, scheduledCount, onChange, 
                 <TooltipDisabledReason reason={noSchedule ? t('bell.noSchedule', { name }) : undefined} className="flex w-full">
                     <DropdownMenuCheckboxItem checked={following} disabled={noSchedule} onCheckedChange={checked => onChange({ ...rule, follow: checked === true })} className="w-full items-start py-1.5">
                         <CalendarClock className="mt-0.5" />
-                        <ItemText label={t('bell.follow')} hint={noSchedule ? t('bell.nothingScheduled') : t('bell.scheduled', { count: scheduledCount })} />
+                        <DropdownMenuItemText label={t('bell.follow')} hint={noSchedule ? t('bell.nothingScheduled') : t('bell.scheduled', { count: scheduledCount })} />
                     </DropdownMenuCheckboxItem>
                 </TooltipDisabledReason>
                 <DropdownMenuSeparator />

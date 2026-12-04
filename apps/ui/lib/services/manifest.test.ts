@@ -1,4 +1,4 @@
-import { composioTarget, defaultMethod, fileInputKeys, predictInstall, serviceManifestSchema, skillQuotesAccount, takesSeveralAccounts, usesInstances } from '@/lib/services/manifest'
+import { composioTarget, defaultMethod, fileInputKeys, goesThroughThirdParty, predictInstall, serviceManifestSchema, skillQuotesAccount, takesSeveralAccounts, usesInstances } from '@/lib/services/manifest'
 import { describe, expect, it } from 'vitest'
 
 const linkedinManifest = {
@@ -104,5 +104,20 @@ describe('takesSeveralAccounts', () => {
     it('offers no second account of an app with nothing to connect', () => {
         const mdn = serviceManifestSchema.parse({ slug: 'mozilla', name: 'MDN', mcpServers: [{ name: 'mdn', transport: 'http', url: 'https://mdn.test/mcp' }] })
         expect(takesSeveralAccounts(mdn)).toBe(false)
+    })
+})
+
+describe('goesThroughThirdParty', () => {
+    it('is true when every way in goes through Composio', () => {
+        expect(goesThroughThirdParty([{ kind: 'composio' }])).toBe(true)
+    })
+
+    it('is false when the app can also be connected directly', () => {
+        expect(goesThroughThirdParty([{ kind: 'composio' }, { kind: 'oauth' }])).toBe(false)
+        expect(goesThroughThirdParty([{ kind: 'managed' }])).toBe(false)
+    })
+
+    it('is false for an app with nothing to connect', () => {
+        expect(goesThroughThirdParty([])).toBe(false)
     })
 })

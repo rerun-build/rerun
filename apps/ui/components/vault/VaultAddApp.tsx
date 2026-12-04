@@ -20,6 +20,8 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { ChevronRightIcon, SearchIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { Segmented } from '@/components/ui/segmented'
+import { CatalogAppTitle, CatalogSearchBar, FilteredOutNotice, usePremiumFilterOffered } from '@/components/services/ThirdPartyFilter'
+import { NO_CATALOG_FILTERS, passesCatalogFilters } from '@/lib/services/catalog-filters'
 import { vaultSetupDriver, type VaultSetupState } from './vault-setup-driver'
 import { VaultAddMcp, VaultAddSecret } from './VaultAddOther'
 
@@ -74,6 +76,9 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
     const [query, setQuery] = useState('')
     const [apps, setApps] = useState<VaultCatalogApp[] | null>(null)
     const [error, setError] = useState<string | null>(null)
+    const [filters, setFilters] = useState(NO_CATALOG_FILTERS)
+    const premiumOffered = usePremiumFilterOffered()
+    const shown = apps && apps.filter(app => passesCatalogFilters(filters, { thirdParty: app.thirdParty, premium: !!app.paidApp }))
 
     useEffect(() => {
         let cancelled = false
@@ -97,16 +102,18 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <div className="border-b p-3">
-                <div className="relative">
-                    <SearchIcon className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                    <Input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder={t('addPage.search')} className="ps-8" aria-label={t('addPage.search')} />
-                </div>
+                <CatalogSearchBar filters={filters} onFilters={setFilters} premium={premiumOffered}>
+                    <div className="relative">
+                        <SearchIcon className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                        <Input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder={t('addPage.search')} className="ps-8" aria-label={t('addPage.search')} />
+                    </div>
+                </CatalogSearchBar>
             </div>
             <ScrollFade className="min-h-0 flex-1 p-3">
                 <div className="space-y-1.5">
                     {error ? (
                         <p className="py-6 text-center text-sm text-muted-foreground">{error}</p>
-                    ) : apps === null ? (
+                    ) : shown === null ? (
                         Array.from({ length: 6 }, (_, i) => (
                             <div key={i} className="flex items-center gap-3 rounded-md border p-3">
                                 <Skeleton className="size-8 rounded-md" />
@@ -116,15 +123,19 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
                                 </div>
                             </div>
                         ))
-                    ) : apps.length === 0 ? (
-                        <p className="py-6 text-center text-sm text-muted-foreground">{t('noMatch')}</p>
+                    ) : shown.length === 0 ? (
+                        apps?.length ? (
+                            <FilteredOutNotice count={apps.length} onClear={() => setFilters(NO_CATALOG_FILTERS)} />
+                        ) : (
+                            <p className="py-6 text-center text-sm text-muted-foreground">{t('noMatch')}</p>
+                        )
                     ) : (
-                        apps.map(app => (
+                        shown.map(app => (
                             <PanelRow
                                 key={app.slug}
                                 onClick={() => onPick(app)}
                                 leading={<Icon {...serviceIconProps(app.icon, app.category)} size="sm" />}
-                                title={app.name}
+                                title={<CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={!!app.paidApp} />}
                                 description={app.summary}
                                 actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
                             />

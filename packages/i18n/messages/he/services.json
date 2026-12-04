@@ -216,5 +216,15 @@
         "dev": "פיתוח",
         "productivity": "פרודוקטיביות",
         "other": "אחר"
+    },
+    "thirdParty": {
+        "filter": "סינון",
+        "direct": "ישיר",
+        "premium": "פרימיום",
+        "through": "עובר דרך {name}",
+        "directHint": "ללא צד שלישי",
+        "premiumHint": "אפליקציות בתשלום כמו LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {אפליקציה אחת מוסתרת על ידי הסינון} other {# אפליקציות מוסתרות על ידי הסינון}}",
+        "clearFilters": "ניקוי הסינון"
     }
 }

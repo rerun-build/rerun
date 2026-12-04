@@ -216,5 +216,15 @@
         },
         "close": "Închideți",
         "tryAgain": "Încercați din nou"
+    },
+    "thirdParty": {
+        "filter": "Filtrează",
+        "direct": "Directe",
+        "premium": "Premium",
+        "through": "Trece prin {name}",
+        "directHint": "Fără terți",
+        "premiumHint": "Aplicații plătite, ca LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {# aplicație este ascunsă de filtru} few {# aplicații sunt ascunse de filtru} other {# de aplicații sunt ascunse de filtru}}",
+        "clearFilters": "Șterge filtrele"
     }
 }

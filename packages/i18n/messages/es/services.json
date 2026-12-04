@@ -216,5 +216,15 @@
         "dev": "Desarrollo",
         "productivity": "Productividad",
         "other": "Otros"
+    },
+    "thirdParty": {
+        "filter": "Filtrar",
+        "direct": "Directas",
+        "premium": "Premium",
+        "through": "Pasa por {name}",
+        "directHint": "Sin intermediarios",
+        "premiumHint": "Apps de pago como LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {El filtro oculta # app} other {El filtro oculta # apps}}",
+        "clearFilters": "Quitar filtros"
     }
 }

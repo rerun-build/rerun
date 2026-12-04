@@ -57,6 +57,8 @@ export type ServiceSearchResult = {
     verified: boolean
     // A paid Rerun app (LinkedIn Pro): sold by the slot, shown with a Pro badge.
     paidApp?: boolean
+    // Every way to connect it goes through Composio, a third party the data passes through.
+    thirdParty: boolean
     // The coworker can add a second account of this app next to the first.
     multiInstance: boolean
     // Cosine similarity (0..1) when results come from semantic search; absent for the

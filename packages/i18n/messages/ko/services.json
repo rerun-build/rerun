@@ -216,5 +216,15 @@
         "dev": "개발",
         "productivity": "생산성",
         "other": "기타"
+    },
+    "thirdParty": {
+        "filter": "필터",
+        "direct": "직접 연결",
+        "premium": "프리미엄",
+        "through": "{name}을(를) 거침",
+        "directHint": "제3자 없음",
+        "premiumHint": "LinkedIn Pro 같은 유료 앱",
+        "hiddenByFilter": "{count, plural, other {필터로 앱 #개가 숨겨짐}}",
+        "clearFilters": "필터 지우기"
     }
 }

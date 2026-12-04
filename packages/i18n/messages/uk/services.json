@@ -216,5 +216,15 @@
         },
         "close": "Закрити",
         "tryAgain": "Спробувати ще раз"
+    },
+    "thirdParty": {
+        "filter": "Фільтр",
+        "direct": "Напряму",
+        "premium": "Преміум",
+        "through": "Через {name}",
+        "directHint": "Без посередників",
+        "premiumHint": "Платні застосунки, як-от LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {Фільтр приховує # застосунок} few {Фільтр приховує # застосунки} many {Фільтр приховує # застосунків} other {Фільтр приховує # застосунку}}",
+        "clearFilters": "Скинути фільтри"
     }
 }

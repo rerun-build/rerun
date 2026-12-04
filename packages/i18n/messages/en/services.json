@@ -244,5 +244,15 @@
         },
         "close": "Close",
         "tryAgain": "Try again"
+    },
+    "thirdParty": {
+        "filter": "Filter",
+        "direct": "Direct",
+        "premium": "Premium",
+        "through": "Goes through {name}",
+        "directHint": "No third party",
+        "premiumHint": "Paid apps like LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {# app is hidden by the filter} other {# apps are hidden by the filter}}",
+        "clearFilters": "Clear filters"
     }
 }

@@ -20,6 +20,8 @@ import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { ServiceList } from '@/components/services/ServiceList'
+import { CatalogSearchBar, FilteredOutNotice, usePremiumFilterOffered } from '@/components/services/ThirdPartyFilter'
+import { NO_CATALOG_FILTERS, passesCatalogFilters } from '@/lib/services/catalog-filters'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Icon } from '@/components/ui/icon'
@@ -101,6 +103,8 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const [customStep, setCustomStep] = useState<CustomStep | null>(null)
     const { statuses: customStatuses } = useMcpServerStatuses(agentId)
     const [query, setQuery] = useState('')
+    const [filters, setFilters] = useState(NO_CATALOG_FILTERS)
+    const premiumOffered = usePremiumFilterOffered()
     const [debouncedQuery, setDebouncedQuery] = useState('')
     const [loading, setLoading] = useState(true)
     const [setupTarget, setSetupTarget] = useState<SetupTarget | null>(null)
@@ -469,16 +473,20 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
 
     const groups = groupTiles(tiles.filter(tile => tileMatches(query, tile, foundSlugs)))
     const shownVault = vaultAvailable.filter(item => vaultEntryMatches(query, item, foundSlugs))
-    const library = (isSearchActive ? searchResults : browseServices).filter(s => !taken.has(s.slug))
-    const nothing = isSearchActive && !searchLoading && groups.length + shownVault.length + library.length === 0
-    const showRequest = isSearchActive ? !searchLoading && library.length === 0 : !browseHasMore
+    const catalog = (isSearchActive ? searchResults : browseServices).filter(s => !taken.has(s.slug))
+    const library = catalog.filter(s => passesCatalogFilters(filters, { thirdParty: s.thirdParty, premium: !!s.paidApp }))
+    const filteredOut = library.length === 0 && catalog.length > 0 && !searchLoading && (isSearchActive || !browseHasMore)
+    const nothing = isSearchActive && !searchLoading && !filteredOut && groups.length + shownVault.length + library.length === 0
+    const showRequest = !filteredOut && (isSearchActive ? !searchLoading && library.length === 0 : !browseHasMore)
     const initialLoading = loading || (!isSearchActive && browseServices.length === 0 && browseHasMore)
 
     return (
         <PanelSteps stepKey="list" depth={0}>
             <div className="flex h-full flex-col">
                 <div className="border-b border-border p-3">
-                    <Input value={query} placeholder={t('searchPlaceholder')} className="h-8 text-sm" onChange={e => setQuery(e.target.value)} />
+                    <CatalogSearchBar filters={filters} onFilters={setFilters} premium={premiumOffered}>
+                        <Input value={query} placeholder={t('searchPlaceholder')} className="h-8 text-sm" onChange={e => setQuery(e.target.value)} />
+                    </CatalogSearchBar>
                 </div>
                 <PanelScroller className="space-y-5">
                     {error && <p className="text-xs text-destructive">{error}</p>}
@@ -508,6 +516,8 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
                             <CoworkerVaultAvailable items={shownVault} canAttach={!!coworkerVault.vault?.canAttach} busy={coworkerVault.busy} change={coworkerVault.change} disabledReason={manageReason} />
                             {searchLoading ? (
                                 <SkeletonPanelRows rows={6} leading className="p-0" />
+                            ) : filteredOut ? (
+                                <FilteredOutNotice count={catalog.length} onClear={() => setFilters(NO_CATALOG_FILTERS)} />
                             ) : (
                                 library.length > 0 && (
                                     <section>

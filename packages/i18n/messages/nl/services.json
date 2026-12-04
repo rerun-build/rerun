@@ -216,5 +216,15 @@
         },
         "close": "Sluiten",
         "tryAgain": "Opnieuw proberen"
+    },
+    "thirdParty": {
+        "filter": "Filter",
+        "direct": "Direct",
+        "premium": "Premium",
+        "through": "Loopt via {name}",
+        "directHint": "Geen tussenpartij",
+        "premiumHint": "Betaalde apps zoals LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {# app wordt verborgen door het filter} other {# apps worden verborgen door het filter}}",
+        "clearFilters": "Filters wissen"
     }
 }

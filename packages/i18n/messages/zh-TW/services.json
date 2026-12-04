@@ -216,5 +216,15 @@
         "dev": "開發者",
         "productivity": "生產力",
         "other": "其他"
+    },
+    "thirdParty": {
+        "filter": "篩選",
+        "direct": "直連",
+        "premium": "進階",
+        "through": "經由 {name}",
+        "directHint": "無第三方",
+        "premiumHint": "LinkedIn Pro 等付費應用程式",
+        "hiddenByFilter": "{count, plural, other {篩選隱藏了 # 個應用程式}}",
+        "clearFilters": "清除篩選"
     }
 }

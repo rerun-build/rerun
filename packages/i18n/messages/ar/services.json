@@ -216,5 +216,15 @@
         "dev": "المطوّرون",
         "productivity": "الإنتاجية",
         "other": "أخرى"
+    },
+    "thirdParty": {
+        "filter": "تصفية",
+        "direct": "مباشر",
+        "premium": "مميزة",
+        "through": "تمر عبر {name}",
+        "directHint": "بدون طرف ثالث",
+        "premiumHint": "تطبيقات مدفوعة مثل LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {يُخفي عامل التصفية تطبيقًا واحدًا} other {يُخفي عامل التصفية # تطبيقات}}",
+        "clearFilters": "مسح عوامل التصفية"
     }
 }

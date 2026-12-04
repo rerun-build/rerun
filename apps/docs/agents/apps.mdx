@@ -26,6 +26,8 @@ A coworker can hold several accounts of the same app, each with its own label (f
     - **Library**: every other app, each with **Add**. An app the coworker already holds, or that the Vault offers, is not listed again.
 
     **Search apps…** filters the three sections at once, and a section with nothing left disappears. Rerun tells you what an app needs before you commit.
+
+    The filter button (a funnel icon) next to the search narrows the **Library**: its menu has two checkboxes. **Direct** hides the apps that [go through a third party](#apps-that-go-through-a-third-party), **Premium** keeps only the [paid apps](#paid-apps). **Premium** only shows when your plan offers paid apps. Both can be checked at once, and a number on the button shows how many are on. When the filter hides every app the search found, the list says how many and offers **Clear filters**.
   </Tab>
   <Tab title="Ask the coworker">
     Name the service in the chat. The coworker searches the library itself and raises a setup card for you to finish, paid apps included. When the Vault already holds an account of that app, the card offers to use it. When the coworker has a computer and the app works in a website you have an account on, the card also offers **Use** the site **on the computer**: see [Human in the loop](/agents/human-in-the-loop#the-pauses). The coworker never asks you to paste a key into the conversation.
@@ -81,6 +83,10 @@ A service can offer several ways to connect, and you pick one at install time.
 | **Local command** | **Local** | The app runs a local MCP command on your workspace's machine |
 | **Workspace account** | **Workspace account** | Pick an account already connected to the workspace. This is how a [paid app](#paid-apps) is attached |
 | **None** | **Connect** | No credentials required. It works right away |
+
+### Apps that go through a third party
+
+An app whose only way to connect is **Composio** sends its data through Composio, a third party, on every call. In the catalog of the **Apps** tab and of the Vault, its name carries a shield: hover or tap it to read **Goes through Composio**. To keep your data between Rerun and the service, check **Direct** in the filter menu (the funnel icon next to the search): those apps leave the list. An app that offers another method next to Composio is not marked.
 
 ### The connection test
 

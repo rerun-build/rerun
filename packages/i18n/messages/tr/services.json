@@ -216,5 +216,15 @@
         "dev": "Geliştirici",
         "productivity": "Verimlilik",
         "other": "Diğer"
+    },
+    "thirdParty": {
+        "filter": "Filtrele",
+        "direct": "Doğrudan",
+        "premium": "Premium",
+        "through": "{name} üzerinden geçer",
+        "directHint": "Aracı yok",
+        "premiumHint": "LinkedIn Pro gibi ücretli uygulamalar",
+        "hiddenByFilter": "{count, plural, one {Filtre # uygulamayı gizliyor} other {Filtre # uygulamayı gizliyor}}",
+        "clearFilters": "Filtreleri temizle"
     }
 }

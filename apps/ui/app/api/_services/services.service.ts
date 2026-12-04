@@ -24,7 +24,7 @@ import type { EngineConnection } from '@/lib/engine/types'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { compileService, decompileService } from '@/lib/services/compiler'
 import { embedText, toVectorLiteral } from '@/lib/services/embed'
-import { type AuthMethod, type ServiceManifest, defaultMethod, getMethod, isPaidApp, missingRequiredInputs, predictInstall, requiredSecretInputs, serviceManifestSchema, takesSeveralAccounts, usesInstances } from '@/lib/services/manifest'
+import { type AuthMethod, type ServiceManifest, defaultMethod, getMethod, goesThroughThirdParty, isPaidApp, missingRequiredInputs, predictInstall, requiredSecretInputs, serviceManifestSchema, takesSeveralAccounts, usesInstances } from '@/lib/services/manifest'
 import { type ServiceInstanceSeed, heldAccounts, instanceServerName, nextServiceInstance, ordinalInstanceLabel } from '@/lib/services/instances'
 import { isPublishedAccess } from '@/lib/published/access'
 import { brandDescriptions, brandText } from '@/lib/brand/text'
@@ -167,6 +167,7 @@ function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus
         installStatus: status,
         verified: Boolean(s.verified),
         multiInstance: takesSeveralAccounts(manifest),
+        thirdParty: goesThroughThirdParty(manifest.authMethods),
         ...(isPaidApp(manifest) ? { paidApp: true } : {}),
         ...(similarity === undefined ? {} : { similarity }),
     }
