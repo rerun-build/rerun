@@ -67,6 +67,16 @@ describe('the whole catalog', () => {
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })
 
+    it('lets a coworker reach, read and file into nested Outlook folders, never delete one', () => {
+        const outlook = catalog.find(manifest => manifest.slug === 'outlook')
+        const allowedTools = outlook?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools).toEqual(expect.arrayContaining(['OUTLOOK_LIST_CHILD_MAIL_FOLDERS', 'OUTLOOK_CREATE_USER_MAIL_FOLDERS_CHILD_FOLDERS', 'OUTLOOK_LIST_MESSAGES', 'OUTLOOK_MOVE_MESSAGE']))
+        expect(allowedTools.filter(tool => tool.startsWith('OUTLOOK_DELETE_') && tool.includes('FOLDER'))).toEqual([])
+        const namedTools = outlook?.skills.flatMap(skill => skill.body.match(/OUTLOOK_[A-Z_]+/g) ?? []) ?? []
+        expect(namedTools).toContain('OUTLOOK_LIST_CHILD_MAIL_FOLDERS')
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     it('lets a coworker add and fix the subtitle tracks of a YouTube video, never delete one', () => {
         const youtube = catalog.find(manifest => manifest.slug === 'youtube')
         const allowedTools = youtube?.authMethods[0].composio?.allowedTools ?? []
