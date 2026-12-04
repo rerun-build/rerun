@@ -28,6 +28,9 @@ export type RunTerminal = {
     costMicros?: number | null
     // The run of a script routine, which has no session and no model.
     script?: { exitCode: number | null; timedOut: boolean; notify: ScriptNotify }
+    // A run that stopped on a spent subscription and carries on by itself at `resumesAt`. It still
+    // ends as an error, which is what a hub that does not read the pause shows.
+    paused?: { resumesAt: string }
 }
 
 // A stored run only keeps the trigger's slug, not its display name; the slug is the best label
@@ -69,7 +72,7 @@ export async function emitRunTerminal(terminal: RunTerminal): Promise<void> {
     const { trigger } = terminal
     const metadata: Record<string, unknown> = {
         source: trigger.source,
-        status: terminal.cancelled ? 'cancelled' : terminal.kind,
+        status: terminal.cancelled ? 'cancelled' : terminal.paused ? 'paused' : terminal.kind,
         stepCount: terminal.stepCount,
         usage: terminal.usage ?? null,
         provider: terminal.provider ?? null,
@@ -90,6 +93,7 @@ export async function emitRunTerminal(terminal: RunTerminal): Promise<void> {
     if (trigger.source === 'chat' && trigger.author) metadata.authorId = trigger.author.id
     if (terminal.error) metadata.error = terminal.error
     if (terminal.errorCode) metadata.errorCode = terminal.errorCode
+    if (terminal.paused) metadata.resumesAt = terminal.paused.resumesAt
     if (terminal.script) {
         metadata.script = true
         metadata.exitCode = terminal.script.exitCode

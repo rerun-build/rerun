@@ -277,6 +277,21 @@ CREATE TABLE IF NOT EXISTS audit_events (
 CREATE INDEX IF NOT EXISTS audit_events_at_idx ON audit_events (at);
 `
 
+// The conversations whose run stopped on a spent subscription with no backup to take over: each
+// carries on by itself at `resumes_at`, on the model and under the trigger it was paused with.
+// `paused_since` is when the first of its pauses began, so a plan that never comes back ends it.
+const LIMIT_RESUMES_DDL = `
+CREATE TABLE IF NOT EXISTS limit_resumes (
+    session_id TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL,
+    connection_id TEXT NOT NULL,
+    override_json TEXT,
+    trigger_json TEXT NOT NULL,
+    resumes_at TEXT NOT NULL,
+    paused_since TEXT NOT NULL
+);
+`
+
 // What each member asked the Chief of Staff to keep in every one of their conversations.
 const MEMBER_INSTRUCTIONS_COLUMNS = ['instructions TEXT']
 
@@ -419,6 +434,13 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'trigger-deliveries',
         up: async client => {
             await client.executeMultiple(TRIGGER_DELIVERIES_DDL)
+        },
+    },
+    {
+        version: 16,
+        id: 'limit-resumes',
+        up: async client => {
+            await client.executeMultiple(LIMIT_RESUMES_DDL)
         },
     },
 ]

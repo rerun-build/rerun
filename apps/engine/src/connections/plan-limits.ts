@@ -159,9 +159,14 @@ export function clearPlanLimitLatch(connectionId: string): void {
     limitLatches.delete(connectionId)
 }
 
-export function isPlanLimitLatched(connectionId: string, now = Date.now()): boolean {
+export function planLimitLatchEndsAt(connectionId: string): number | null {
     const armedAt = limitLatches.get(connectionId)
-    if (armedAt === undefined) return false
+    if (armedAt === undefined) return null
     const resetsAt = Date.parse(spentPlanWindow(connectionId)?.resetsAt ?? '')
-    return now < (resetsAt > armedAt ? resetsAt : armedAt + PLAN_LIMIT_PROBE_MS)
+    return resetsAt > armedAt ? resetsAt : armedAt + PLAN_LIMIT_PROBE_MS
+}
+
+export function isPlanLimitLatched(connectionId: string, now = Date.now()): boolean {
+    const endsAt = planLimitLatchEndsAt(connectionId)
+    return endsAt !== null && now < endsAt
 }

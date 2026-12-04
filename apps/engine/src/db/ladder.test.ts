@@ -156,6 +156,10 @@ describe('sqlite ladders', () => {
               15,
               "trigger-deliveries",
             ],
+            [
+              16,
+              "limit-resumes",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
@@ -470,6 +474,21 @@ describe('system.db v14 to v15', () => {
         expect(await columns(client, 'trigger_deliveries')).toEqual(['trigger_slug', 'delivery_id', 'received_at'])
         expect((await client.execute('SELECT count(*) AS n FROM trigger_deliveries')).rows[0].n).toBe(1)
         expect((await client.execute('SELECT count(*) AS n FROM audit_events')).rows[0].n).toBe(1)
+    })
+})
+
+describe('system.db v15 to v16', () => {
+    it('adds the paused conversations, keeps the runs already there, and replays without harm', async () => {
+        const client = freshFile('v15-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 15), 'v15-system.db')
+        await client.execute("INSERT INTO runs (id, agent_id, session_id, status, started_at) VALUES ('r1', 'a1', 's1', 'error', '2026-12-04T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v15-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await client.execute("INSERT INTO limit_resumes (session_id, run_id, connection_id, trigger_json, resumes_at, paused_since) VALUES ('s1', 'r1', 'c1', '{\"source\":\"chat\"}', '2026-12-04T05:00:00.000Z', '2026-12-04T00:00:00.000Z')")
+        await SYSTEM_DB_MIGRATIONS[15].up(client)
+        expect(await columns(client, 'limit_resumes')).toEqual(['session_id', 'run_id', 'connection_id', 'override_json', 'trigger_json', 'resumes_at', 'paused_since'])
+        expect((await client.execute('SELECT count(*) AS n FROM limit_resumes')).rows[0].n).toBe(1)
+        expect((await client.execute('SELECT count(*) AS n FROM runs')).rows[0].n).toBe(1)
     })
 })
 

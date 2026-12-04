@@ -15,6 +15,7 @@ import { sweepCodexHomesIfDue } from '../connections/codex-sweep.js'
 import { isPlanLimitLatched } from '../connections/plan-limits.js'
 import { offersComputer } from '../tools/builtin/computer.js'
 import { startHeadlessRun } from './headless-run.js'
+import { resumeDueRuns } from './limit-resume.js'
 import { sendNotification } from './notify.js'
 import { isBudgetLatched } from './budget-latch.js'
 import { agentHasLiveRun } from './run-control.js'
@@ -170,6 +171,7 @@ async function tick(): Promise<void> {
         // letting fireSchedule throw keeps the tick from logging an error every 30 seconds.
         const agent = await getAgent(agentId).catch(() => null)
         if (!agent?.config.enabled) continue
+        void resumeDueRuns(agentId, startHeadlessRun, now).catch(err => logger.warn({ agent: agentId, err: String(err) }, 'reading the paused runs failed'))
 
         let schedules: Schedule[]
         try {

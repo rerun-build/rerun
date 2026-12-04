@@ -6,8 +6,10 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-backup-'))
 
 // Each connection answers its own way: the test says which one is out of its subscription.
-const { sent, answers, prompts, signals, efforts } = vi.hoisted(() => ({
+const { sent, answers, prompts, signals, efforts, delays } = vi.hoisted(() => ({
     sent: [] as Array<Record<string, unknown>>,
+    // How long the hub takes to take a run's start, to tell an awaited start from one sent and forgotten.
+    delays: { startedMs: 0 },
     efforts: [] as Array<{ connectionId: string; effort: unknown }>,
     answers: new Map<string, 'limit' | 'limit-after-text' | 'limit-after-tools' | 'workspace-credits' | 'not-in-plan' | 'ok'>(),
     prompts: [] as Array<{ connectionId: string; prompt: string }>,
@@ -19,6 +21,7 @@ vi.mock('./notify.js', async importOriginal => {
     return {
         ...actual,
         sendNotification: async (input: Record<string, unknown>) => {
+            if (input.event === 'agent.run.started' && delays.startedMs) await new Promise(done => setTimeout(done, delays.startedMs))
             sent.push(input)
             return { delivered: true }
         },
@@ -88,12 +91,15 @@ const { writeAgentConfig } = await import('../agents/config-write.js')
 const { agentDir } = await import('../config/paths.js')
 const { clearAgentCache, getAgent } = await import('../agents/registry.js')
 const { createSession } = await import('../db/repos/sessions.js')
-const { getRun } = await import('../db/repos/runs.js')
+const { getRun, startRun } = await import('../db/repos/runs.js')
+const { getSystemDb } = await import('../db/systemDb.js')
+const { listDueLimitResumes } = await import('../db/repos/limit-resumes.js')
+const { LIMIT_PAUSE_MAX_MS, forgetLimitResume, resumeDueRuns } = await import('./limit-resume.js')
 const { listMessages } = await import('../db/repos/messages.js')
 const { createConnection } = await import('../connections/store.js')
 const { clearBoxBackups, writeBoxBackups } = await import('../connections/backups.js')
 const { forgetCredentialRejected, recordCredentialRejected } = await import('../connections/credential-rejections.js')
-const { armPlanLimitLatch, clearPlanLimitLatch, isPlanLimitLatched } = await import('../connections/plan-limits.js')
+const { armPlanLimitLatch, clearPlanLimitLatch, forgetPlanLimits, isPlanLimitLatched, recordPlanLimits } = await import('../connections/plan-limits.js')
 const { runAgent } = await import('./loop.js')
 const { sessionClaim } = await import('./run-control.js')
 const { mergeRunStream } = await import('./run-stream-merge.js')
@@ -160,7 +166,7 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         await clearBoxBackups()
     })
 
-    it('fails as before when no backup is set', async () => {
+    it('ends the turn on the limit when no backup is set', async () => {
         await clearBoxBackups()
         answers.set(primary, 'limit')
 
@@ -363,5 +369,180 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         expect(stuck.run.providerSwitch).toBeUndefined()
         expect(stuck.outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
         expect(storedSwitches(await listMessages(id, first.sessionId)).map(change => change?.kind)).toEqual(['switch'])
+    })
+})
+
+describe('a turn whose subscription runs out with no backup waits for the plan to come back', () => {
+    const later = (ms: number) => new Date(Date.now() + ms)
+    const resumed: Array<Awaited<ReturnType<typeof runAgent>>> = []
+    // The run a resume starts, driven here without the stream the hub would attach to.
+    const start: Parameters<typeof resumeDueRuns>[1] = async (agent, sessionId, message, override, trigger, opts = {}) => {
+        await startRun(agent.id, sessionId, opts.runId)
+        const run = await runAgent(agent, sessionId, message, override, undefined, opts.runId, trigger, opts.resume)
+        resumed.push(run)
+        return run
+    }
+
+    const forgetPauses = async () => {
+        const { client } = await getSystemDb(id)
+        await client.execute('DELETE FROM limit_resumes')
+    }
+
+    beforeEach(async () => {
+        clearAgentCache()
+        await clearBoxBackups()
+        await forgetPauses()
+    })
+
+    afterEach(async () => {
+        sent.length = 0
+        prompts.length = 0
+        resumed.length = 0
+        answers.clear()
+        delays.startedMs = 0
+        clearPlanLimitLatch(primary)
+        clearPlanLimitLatch(backup)
+        forgetPlanLimits(backup)
+        await forgetPauses()
+    })
+
+    it('pauses the run instead of failing it, frees the conversation and tells the hub when it carries on', async () => {
+        answers.set(primary, 'limit-after-text')
+
+        const { outcome, run, sessionId } = await send('draft the report')
+
+        expect(outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
+        expect((await getRun(id, run.runId))?.status).toBe('error')
+        expect(sessionClaim(sessionId)).toBeNull()
+        const completions = sent.filter(n => n.event === 'agent.message.completed')
+        expect(completions).toEqual([expect.objectContaining({ kind: 'error', metadata: expect.objectContaining({ status: 'paused', errorCode: 'provider_usage_limit', resumesAt: expect.any(String) }) })])
+        const resumesAt = Date.parse(String((completions[0].metadata as { resumesAt: string }).resumesAt))
+        expect(resumesAt).toBeGreaterThan(Date.now())
+        expect(await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())).toEqual([expect.objectContaining({ sessionId, runId: run.runId, connectionId: primary })])
+    })
+
+    it('carries on by itself once the plan is back, on the same plan, without a new message from the user', async () => {
+        answers.set(primary, 'limit-after-text')
+        const { sessionId } = await send('draft the report')
+        answers.set(primary, 'ok')
+        prompts.length = 0
+
+        await resumeDueRuns(id, start, new Date())
+        expect(resumed).toHaveLength(0)
+
+        await resumeDueRuns(id, start, later(31 * 60_000))
+        expect(resumed).toHaveLength(1)
+        expect((await resumed[0].settled).kind).toBe('done')
+
+        const rows = await listMessages(id, sessionId)
+        expect(rows.filter(row => row.role === 'user')).toHaveLength(1)
+        expect(rows.at(-1)?.contentJson).toContain('answered by claude-opus-4-8')
+        expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary])
+        expect(prompts[0].prompt).toContain('Continue from where it left off')
+        expect(await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())).toEqual([])
+        expect(sessionClaim(sessionId)).toBeNull()
+    })
+
+    it('waits again when the plan is still out, and gives up once it has waited a week', async () => {
+        answers.set(primary, 'limit')
+        const { sessionId } = await send('draft the report')
+
+        await resumeDueRuns(id, start, later(31 * 60_000))
+        expect((await resumed[0].settled).kind).toBe('error')
+        const [again] = await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())
+        expect(again).toMatchObject({ sessionId })
+
+        const { client } = await getSystemDb(id)
+        await client.execute({ sql: 'UPDATE limit_resumes SET paused_since = ?, resumes_at = ? WHERE session_id = ?', args: [new Date(Date.now() - LIMIT_PAUSE_MAX_MS - 1).toISOString(), new Date().toISOString(), sessionId] })
+        sent.length = 0
+        answers.set(primary, 'ok')
+        await resumeDueRuns(id, start, later(1000))
+        expect(resumed).toHaveLength(1)
+        expect(await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())).toEqual([])
+        expect(sent.filter(n => n.event === 'agent.message.completed')).toEqual([expect.objectContaining({ kind: 'error', runId: again.runId, metadata: expect.objectContaining({ status: 'error', errorCode: 'provider_usage_limit' }) })])
+    })
+
+    it('waits for the first of its plans to come back, and keeps counting the week from its first pause', async () => {
+        await writeBoxBackups({ backups: [{ connectionId: backup, model: 'claude-sonnet-4-8' }], rerunCreditLastResort: false })
+        recordPlanLimits(backup, [{ kind: 'weekly', label: null, usedPercent: 100, resetsAt: later(3 * 24 * 60 * 60_000).toISOString() }])
+        answers.set(primary, 'limit')
+        answers.set(backup, 'limit')
+
+        const { sessionId } = await send('draft the report')
+        const [paused] = await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())
+        expect(paused).toMatchObject({ sessionId, connectionId: primary, overrideJson: null })
+        expect(Date.parse(paused.resumesAt)).toBeLessThan(later(31 * 60_000).getTime())
+
+        // Both plans are free again when the run carries on, and both run out once more.
+        clearPlanLimitLatch(primary)
+        clearPlanLimitLatch(backup)
+        prompts.length = 0
+        await resumeDueRuns(id, start, later(31 * 60_000))
+        expect((await resumed[0].settled).kind).toBe('error')
+        expect(prompts.map(prompt => prompt.connectionId)).toEqual([primary, backup])
+        const [again] = await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())
+        expect(again).toMatchObject({ sessionId, pausedSince: paused.pausedSince })
+    })
+
+    it('tells the hub a resumed run started before it can say the run paused again', async () => {
+        answers.set(primary, 'limit')
+        await send('draft the report')
+        delays.startedMs = 200
+        sent.length = 0
+
+        await resumeDueRuns(id, start, later(31 * 60_000))
+        await resumed[0].settled
+
+        expect(sent.map(n => n.event)).toEqual(['agent.run.started', 'agent.message.completed'])
+        expect(sent[1]).toMatchObject({ metadata: expect.objectContaining({ status: 'paused' }) })
+    })
+
+    it('leaves a paused run another one lifted since it was read', async () => {
+        answers.set(primary, 'limit')
+        const first = await send('draft the report')
+        const second = await send('draft the memo')
+        answers.set(primary, 'ok')
+        const lifting: typeof start = async (...args) => {
+            await forgetLimitResume(id, second.sessionId)
+            return start(...args)
+        }
+
+        await resumeDueRuns(id, lifting, later(31 * 60_000))
+
+        expect(resumed).toHaveLength(1)
+        expect(sessionClaim(second.sessionId)).toBeNull()
+        await resumed[0].settled
+        expect((await getRun(id, resumed[0].runId))?.sessionId).toBe(first.sessionId)
+    })
+
+    it('lets a message sent during the pause take its place', async () => {
+        answers.set(primary, 'limit')
+        const { sessionId } = await send('draft the report')
+        answers.set(primary, 'ok')
+        clearPlanLimitLatch(primary)
+
+        await send('never mind, just the summary', sessionId)
+        await resumeDueRuns(id, start, later(LIMIT_PAUSE_MAX_MS))
+
+        expect(resumed).toHaveLength(0)
+    })
+
+    it('keeps the routine a paused run belongs to, and leaves a run of another kind failing as before', async () => {
+        answers.set(primary, 'limit')
+        const session = await createSession(id, 'schedule: digest')
+        const scheduled = await runAgent(await getAgent(id), session.id, 'Send the digest', undefined, undefined, undefined, { source: 'schedule', slug: 'digest', name: 'Digest' })
+        await scheduled.settled
+        expect(sent.find(n => n.event === 'agent.schedule.completed')).toMatchObject({ metadata: expect.objectContaining({ status: 'paused' }) })
+
+        answers.set(primary, 'ok')
+        await resumeDueRuns(id, start, later(31 * 60_000))
+        expect((await resumed[0].settled).kind).toBe('done')
+        expect(sent.filter(n => n.event === 'agent.schedule.completed').at(-1)).toMatchObject({ kind: 'done', metadata: expect.objectContaining({ scheduleSlug: 'digest' }) })
+
+        answers.set(primary, 'limit')
+        clearPlanLimitLatch(primary)
+        const job = await createSession(id, 'job')
+        await (await runAgent(await getAgent(id), job.id, 'The job ended', undefined, undefined, undefined, { source: 'job', computer: 'mac', jobId: 'j1' })).settled
+        expect(await listDueLimitResumes(id, later(LIMIT_PAUSE_MAX_MS).toISOString())).toEqual([])
     })
 })

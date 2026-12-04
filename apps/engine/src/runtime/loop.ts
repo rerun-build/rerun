@@ -72,6 +72,7 @@ import { stepWithScreenshots } from './screenshots.js'
 import { costMicrosFrom } from './step-cost.js'
 import { authorMetadata, sendNotification, type NotificationKind } from './notify.js'
 import { emitRunTerminal } from './run-events.js'
+import { forgetLimitResume, pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from './limit-resume.js'
 import { chatGptWorkspaceError, ClaudeSignInRenewedError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, ProviderStreamCutError, RUN_ERROR_CODES, refusalReason, unreachableEndpointError, type RunErrorCode } from './provider-errors.js'
 import { armBudgetLatch, clearBudgetLatch, RERUN_BUDGET_ERROR_CODE } from './budget-latch.js'
 import { agentMcpServers } from '../vault/runtime.js'
@@ -105,13 +106,14 @@ export type AgentRun = {
 // session claim, the subscriptions already tried, and the switch lines not yet stored with a message.
 type Handover = { controller: AbortController; tried: Set<string>; to: RunModel; change: ProviderSwitch; unstored: ProviderSwitch[]; steps: number }
 
-const CONTINUE_AFTER_SWITCH = 'The previous model stopped partway through this turn. Continue from where it left off.'
+const CONTINUE_AFTER_STOP = 'This turn stopped partway through. Continue from where it left off.'
 
 // The turn is already stored and ends the history, unless the model that ran out had started to
-// answer: a turn has to end on the user's side, so a note asks the backup to carry on.
+// answer: a turn has to end on the user's side, so a note asks the backup, or the plan once it is
+// back, to carry on.
 function continuationTurn(history: ModelMessage[]): ModelMessage[] {
     if (history.at(-1)?.role === 'user') return history
-    return [...history, { role: 'user', content: [contextTextPart(CONTINUE_AFTER_SWITCH)] }]
+    return [...history, { role: 'user', content: [contextTextPart(CONTINUE_AFTER_STOP)] }]
 }
 
 function storedTurnText(row: MessageRow): string | undefined {
@@ -284,8 +286,8 @@ async function recordStepTelemetry(agentId: string, sessionId: string, runId: st
     }
 }
 
-export async function runAgent(agent: LoadedAgent, sessionId: string, userText: string, override?: ModelOverride, writer?: UIMessageStreamWriter, runId?: string, trigger: RunTrigger = { source: 'chat' }): Promise<AgentRun> {
-    return runTurn(agent, sessionId, userText, override, writer, runId, trigger, undefined)
+export async function runAgent(agent: LoadedAgent, sessionId: string, userText: string, override?: ModelOverride, writer?: UIMessageStreamWriter, runId?: string, trigger: RunTrigger = { source: 'chat' }, resume?: LimitResume): Promise<AgentRun> {
+    return runTurn(agent, sessionId, userText, override, writer, runId, trigger, undefined, resume)
 }
 
 // How a turn ends. Everything terminal about a run is expressed as one of these three and handed to
@@ -295,17 +297,27 @@ type Settlement =
     | { kind: 'error'; error: unknown; errorCode?: RunErrorCode | null; messages?: ModelMessage[] }
     | { kind: 'cancelled' }
 
-async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: string, override: ModelOverride | undefined, writer: UIMessageStreamWriter | undefined, runId: string | undefined, trigger: RunTrigger, handover: Handover | undefined): Promise<AgentRun> {
+async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: string, override: ModelOverride | undefined, writer: UIMessageStreamWriter | undefined, runId: string | undefined, trigger: RunTrigger, handover: Handover | undefined, resume?: LimitResume): Promise<AgentRun> {
     // The run row and its abort controller exist before any preparation step can throw: for chat
     // and headless callers the row was already inserted, and a throw in `resolveRunModel` or the
     // tool/MCP setup would otherwise leave it `running` forever with no terminal event for the hub.
     const startedAt = Date.now()
     const run = runId ? { id: runId } : await startRun(baseAgent.id, sessionId)
+    // A backup taking over and a run back from its pause carry on a turn already stored.
+    const continuing = handover !== undefined || resume !== undefined
+    const liftedPause = continuing
+        ? false
+        : await forgetLimitResume(baseAgent.id, sessionId).catch(err => {
+              logger.warn({ err: String(err), agent: baseAgent.id, session: sessionId }, 'lifting the paused run failed')
+              return false
+          })
     if (!handover) {
         const starter = starterOf(trigger)
         await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err: String(err) }, 'run starter not recorded'))
         // A check-in announces nothing of its own: it speaks through settleCheckin, or not at all.
-        if (trigger.source !== 'checkin') void sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).catch(() => {})
+        const started = trigger.source === 'checkin' ? Promise.resolve() : sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).then(() => {}, () => {})
+        // The hub lifts the pause on this start: it has to land before this run, if it pauses again, says so.
+        if (resume || liftedPause) await started
     }
     const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
     // Its own signal rather than the run's: a turn handed over to a backup goes on in the same run.
@@ -409,7 +421,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         logger.warn({ agent: agent.id, run: run.id, from: `${connection?.id}:${model}`, to: `${to.connection?.id}:${to.model}` }, 'subscription limit reached, handing the turn to a backup')
         let outcome: AttemptOutcome
         try {
-            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, unstored: unstoredSwitches, steps })
+            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, unstored: unstoredSwitches, steps }, resume)
             outcome = { kind: 'handover', next }
         } catch (err) {
             // The backup's own preparation failed and already closed the run, row and event included.
@@ -427,6 +439,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         let text: string | undefined
         let usage: LanguageModelUsage | undefined
         let costMicros: number | null = null
+        let pausedSince: string | null = null
 
         if (settlement.kind === 'done') {
             const messages = canonicalizeHitlNames(settlement.messages)
@@ -492,6 +505,10 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             await writeSidecar(await storeSwitches(await storeMessages(canonicalizeHitlNames(settlement.messages ?? []))))
             const backup = errorCode === RUN_ERROR_CODES.usageLimit && connection && !controller.signal.aborted ? await pickBackup(tried) : null
             if (backup) return handOver(backup)
+            // No backup to take over: a plan that refills on its own is waited for rather than failed on.
+            // Credits or a spend cap that ran out do not come back with the plan's window.
+            const since = resume?.pausedSince ?? nowIso()
+            if (errorCode === RUN_ERROR_CODES.usageLimit && !outOfCredits && connection && connection.id !== RERUN_CONNECTION_ID && !controller.signal.aborted && pausesOnLimit(trigger) && withinLimitPause(since)) pausedSince = since
             await failRun(agent.id, run.id, errorMessage).catch(() => {})
             outcome = { kind: 'error', error: errorMessage, errorCode }
         }
@@ -506,6 +523,13 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // An app-server still up holds its thread's writer lock: resuming it would be refused.
         if (!(await closeSafely()) && provider === 'codex') forgetCodexThread(agent.id, sessionId)
         void cliAuthP?.then(release => release(), () => {})
+        const pausedUntil = pausedSince
+            ? await pauseForLimit({ agentId: agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), override, trigger, pausedSince }).catch(err => {
+                  logger.warn({ err: String(err), agent: agent.id, run: run.id }, 'pausing the run on the plan limit failed')
+                  return null
+              })
+            : null
+        if (pausedUntil) logger.info({ agent: agent.id, run: run.id, tried: [...tried], resumesAt: pausedUntil }, 'subscription limit reached with no backup, run paused until a plan resets')
         // Last, not first: freeing the session claim before the transcript is written and before
         // the provider is down let a second send in on a history missing this turn.
         unregisterRunAbort(run.id)
@@ -530,6 +554,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                 provider,
                 model,
                 costMicros,
+                paused: pausedUntil ? { resumesAt: pausedUntil } : undefined,
             })
             const proposed = skillProposals.at(-1)
             if (outcome.kind === 'done' && proposed) await emitSkillProposalEvent(agent, sessionId, run.id, proposed, author)
@@ -588,7 +613,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // The recall waits on the hub's embedding: it runs alongside the whole preparation rather
         // than after it. It never rejects, a failed search only means no memories this turn.
         // A backup carrying on a turn finds it stored already, recalled memories included.
-        const memoriesP = handover ? Promise.resolve([]) : recallMemories(baseAgent, userText)
+        const memoriesP = continuing ? Promise.resolve([]) : recallMemories(baseAgent, userText)
         // An override can name a different box connection than the agent's default, so the run works
         // off a view of the agent bound to the connection it will actually bill. The connection object
         // itself stays the shared instance, so a token refreshed here is refreshed for everyone.
@@ -656,7 +681,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const sentTools = sentNames ? Object.fromEntries(sentNames.map(name => [name, tools[name]])) : tools
         const toolChars = toolPayloadChars(sentTools)
         const repeatId =
-            !handover && trigger.source === 'chat'
+            !continuing && trigger.source === 'chat'
                 ? await unansweredRepeatId(agent.id, sessionId, userText, author).catch(err => {
                       logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'reading the unanswered repeat failed')
                       return undefined
@@ -679,7 +704,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // A shared conversation already signs each turn with its sender.
         const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), privateSetupBlock(trigger.source === 'chat' ? trigger.privateSetup : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
         const context = suffix ? [contextTextPart(suffix)] : []
-        if (!handover) {
+        if (!continuing) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
             appendP = replaced.then(() => appendMessage(agent.id, sessionId, { role: 'user', content: [{ type: 'text', text: userText }, ...context] }, author))
             appendP.catch(err => logger.error({ err: String(err), agent: agent.id }, 'append user message failed'))
@@ -688,7 +713,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
         const spoken = voiceTextForModel(userText)
         const turnText = shared ? signText(spoken, author) : spoken
-        const turnMessages: ModelMessage[] = handover ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
+        const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
 
         const cached = applyCaching(provider, { system, messages: turnMessages, sessionId, model })
         const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages })

@@ -14,7 +14,7 @@ const state = vi.hoisted(() => ({
 }))
 
 vi.mock('../db/repos/runs.js', () => ({
-    startRun: async () => ({ id: `headless-run-${++state.started}` }),
+    startRun: async (_agentId: string, _sessionId: string, id?: string) => ({ id: id ?? `headless-run-${++state.started}` }),
 }))
 vi.mock('./loop.js', () => ({
     runAgent: async (...args: unknown[]) => {
@@ -59,7 +59,14 @@ describe('startHeadlessRun', () => {
         const run = await startHeadlessRun(agent, 'sess-1', 'do it', undefined, trigger)
 
         expect(run.runId).toBe(`headless-run-${state.started}`)
-        expect(state.calls[0]).toEqual([agent, 'sess-1', 'do it', undefined, expect.anything(), run.runId, trigger])
+        expect(state.calls[0]).toEqual([agent, 'sess-1', 'do it', undefined, expect.anything(), run.runId, trigger, undefined])
+    })
+
+    it('carries a paused run on under the row id it was given, with the turn already stored', async () => {
+        const run = await startHeadlessRun(agent, 'sess-1', '', undefined, trigger, { runId: 'resumed-run', resume: { pausedSince: '2026-12-04T10:00:00.000Z' } })
+
+        expect(run.runId).toBe('resumed-run')
+        expect(state.calls.at(-1)).toEqual([agent, 'sess-1', '', undefined, expect.anything(), 'resumed-run', trigger, { pausedSince: '2026-12-04T10:00:00.000Z' }])
     })
 
     it('publishes the run stream so the dashboard can attach to it later', async () => {
