@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "Diese Organisation ist gesperrt",
-        "description": "Ihre Workspaces sind gestoppt und nichts lässt sich ändern."
+        "description": "Ihre Workspaces sind gestoppt. Nur Inhaber können noch bezahlen und API-Schlüssel widerrufen."
     },
     "blocked": {
         "suspended": "Diese Organisation ist gesperrt",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "Verbrauch",
                 "description": "Ausgaben und Aktivität"
+            },
+            "auditLog": {
+                "label": "Audit-Log",
+                "description": "Wer im Workspace was getan hat"
             },
             "createCoworkers": {
                 "label": "Coworker erstellen",

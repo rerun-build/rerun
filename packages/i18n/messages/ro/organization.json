@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "Această organizație este suspendată",
-        "description": "Spațiile ei de lucru sunt oprite și nu se mai poate modifica nimic."
+        "description": "Spațiile ei de lucru sunt oprite. Doar un proprietar mai poate plăti și revoca cheile API."
     },
     "blocked": {
         "suspended": "Această organizație este suspendată",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "Consum",
                 "description": "Cheltuieli și activitate"
+            },
+            "auditLog": {
+                "label": "Jurnal de audit",
+                "description": "Cine ce a făcut în spațiul de lucru"
             },
             "createCoworkers": {
                 "label": "Creați coworkeri",

@@ -23,6 +23,13 @@ describe('workspace features', () => {
         expect(readWorkspaceSettings({ features: { billing: false } }, fallback).features).toEqual({ ...FULL_ACCESS, vault: false, billing: false })
     })
 
+    it('keeps the audit log open in settings stored before it could be closed, and closes it in use only', () => {
+        const { auditLog: _unknownThen, ...storedBefore } = { ...FULL_ACCESS, billing: false }
+        expect(readWorkspaceSettings({ features: storedBefore }).features.auditLog).toBe(true)
+        expect(WORKSPACE_ACCESS_PRESETS.standard.auditLog).toBe(true)
+        expect(WORKSPACE_ACCESS_PRESETS.useOnly.auditLog).toBe(false)
+    })
+
     it('closes what would read a hidden make-up', () => {
         const features = effectiveWorkspaceFeatures({ ...FULL_ACCESS, coworkerConfig: 'hidden' })
         expect(features).toMatchObject({ computer: false, shareLinks: false, apiKeys: false, publish: true })

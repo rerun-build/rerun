@@ -343,12 +343,14 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     </DropdownMenuItem>
                 </DisabledWithReason>
             )}
-            <DisabledWithReason allowed={workspaceAdmin && !needsPlan} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.auditLog')}>
-                <DropdownMenuItem disabled={!workspaceAdmin || needsPlan} onSelect={() => openWorkspacePanel('audit_log')} className="gap-2 text-muted-foreground">
-                    <ScrollTextIcon className="size-4" />
-                    {t('auditLog')}
-                </DropdownMenuItem>
-            </DisabledWithReason>
+            {features.auditLog && (
+                <DisabledWithReason allowed={workspaceAdmin && !needsPlan} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.auditLog')}>
+                    <DropdownMenuItem disabled={!workspaceAdmin || needsPlan} onSelect={() => openWorkspacePanel('audit_log')} className="gap-2 text-muted-foreground">
+                        <ScrollTextIcon className="size-4" />
+                        {t('auditLog')}
+                    </DropdownMenuItem>
+                </DisabledWithReason>
+            )}
             {apiKeysItem}
             {webhooksItem}
             {SERVERS_ENABLED && (
@@ -569,7 +571,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             )}
             <ComputersDialog open={panel === 'computers'} onOpenChange={open => setPanel(open ? 'computers' : null)} />
             {features.usage && <UsageDialog open={panel === 'usage'} onOpenChange={open => setPanel(open ? 'usage' : null)} />}
-            {workspaceAdmin && <AuditLogDialog open={panel === 'audit_log'} onOpenChange={open => setPanel(open ? 'audit_log' : null)} workspaceName={workspace.name || t('defaultName')} />}
+            {workspaceAdmin && features.auditLog && <AuditLogDialog open={panel === 'audit_log'} onOpenChange={open => setPanel(open ? 'audit_log' : null)} workspaceName={workspace.name || t('defaultName')} />}
             {features.brain && <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
             <PaidAppDialogs apps={paidApps} />
             <WorkspacePowerDialog action={powerAction} onOpenChange={open => setPowerAction(open ? powerAction : null)} />

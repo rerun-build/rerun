@@ -87,6 +87,9 @@
                                                         "apiKeys": {
                                                             "type": "boolean"
                                                         },
+                                                        "auditLog": {
+                                                            "type": "boolean"
+                                                        },
                                                         "billing": {
                                                             "type": "boolean"
                                                         },
@@ -143,6 +146,7 @@
                                                         "brain",
                                                         "vault",
                                                         "usage",
+                                                        "auditLog",
                                                         "createCoworkers",
                                                         "computer",
                                                         "connectApps",
@@ -220,6 +224,9 @@
                                                     "apiKeys": {
                                                         "type": "boolean"
                                                     },
+                                                    "auditLog": {
+                                                        "type": "boolean"
+                                                    },
                                                     "billing": {
                                                         "type": "boolean"
                                                     },
@@ -276,6 +283,7 @@
                                                     "brain",
                                                     "vault",
                                                     "usage",
+                                                    "auditLog",
                                                     "createCoworkers",
                                                     "computer",
                                                     "connectApps",
@@ -321,6 +329,9 @@
                                                             "type": "boolean"
                                                         },
                                                         "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "auditLog": {
                                                             "type": "boolean"
                                                         },
                                                         "billing": {
@@ -379,6 +390,7 @@
                                                         "brain",
                                                         "vault",
                                                         "usage",
+                                                        "auditLog",
                                                         "createCoworkers",
                                                         "computer",
                                                         "connectApps",
@@ -3189,6 +3201,9 @@
                                                         "apiKeys": {
                                                             "type": "boolean"
                                                         },
+                                                        "auditLog": {
+                                                            "type": "boolean"
+                                                        },
                                                         "billing": {
                                                             "type": "boolean"
                                                         },
@@ -3245,6 +3260,7 @@
                                                         "brain",
                                                         "vault",
                                                         "usage",
+                                                        "auditLog",
                                                         "createCoworkers",
                                                         "computer",
                                                         "connectApps",
@@ -3336,6 +3352,9 @@
                                                             "apiKeys": {
                                                                 "type": "boolean"
                                                             },
+                                                            "auditLog": {
+                                                                "type": "boolean"
+                                                            },
                                                             "billing": {
                                                                 "type": "boolean"
                                                             },
@@ -3392,6 +3411,7 @@
                                                             "brain",
                                                             "vault",
                                                             "usage",
+                                                            "auditLog",
                                                             "createCoworkers",
                                                             "computer",
                                                             "connectApps",
@@ -3445,6 +3465,9 @@
                                                             "type": "boolean"
                                                         },
                                                         "apiKeys": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "auditLog": {
                                                             "type": "boolean"
                                                         },
                                                         "billing": {
@@ -3503,6 +3526,7 @@
                                                         "brain",
                                                         "vault",
                                                         "usage",
+                                                        "auditLog",
                                                         "createCoworkers",
                                                         "computer",
                                                         "connectApps",

@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "Bu kuruluş askıya alındı",
-        "description": "Çalışma alanları durduruldu ve hiçbir şey değiştirilemez."
+        "description": "Çalışma alanları durduruldu. Yalnızca sahipler hâlâ ödeme yapabilir ve API anahtarlarını iptal edebilir."
     },
     "blocked": {
         "suspended": "Bu kuruluş askıya alındı",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "Kullanım",
                 "description": "Harcama ve etkinlik"
+            },
+            "auditLog": {
+                "label": "Denetim günlüğü",
+                "description": "Çalışma alanında kim ne yaptı"
             },
             "createCoworkers": {
                 "label": "Coworker oluşturma",

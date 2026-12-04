@@ -15,6 +15,7 @@ export const WORKSPACE_FEATURES = [
     'brain',
     'vault',
     'usage',
+    'auditLog',
     'createCoworkers',
     'computer',
     'connectApps',
@@ -32,7 +33,7 @@ export const COWORKER_CONFIG_ACCESS = ['edit', 'view', 'hidden'] as const
 export type CoworkerConfigAccess = (typeof COWORKER_CONFIG_ACCESS)[number]
 
 export const WORKSPACE_FEATURE_GROUPS = {
-    workspace: ['billing', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage'],
+    workspace: ['billing', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage', 'auditLog'],
     coworkers: ['createCoworkers', 'computer', 'connectApps', 'routines'],
     sharing: ['shareLinks', 'publish', 'apiKeys', 'webhooks'],
 } as const satisfies Record<string, readonly WorkspaceFeature[]>

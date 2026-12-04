@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "此组织已被暂停",
-        "description": "其工作区已停止，无法更改任何内容。"
+        "description": "其工作区已停止。只有所有者仍可付款和撤销 API 密钥。"
     },
     "blocked": {
         "suspended": "此组织已被暂停",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "用量",
                 "description": "支出和活动"
+            },
+            "auditLog": {
+                "label": "审计日志",
+                "description": "谁在工作区里做了什么"
             },
             "createCoworkers": {
                 "label": "创建同事",

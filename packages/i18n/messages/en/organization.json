@@ -85,7 +85,7 @@
     },
     "suspended": {
         "title": "This organization is suspended",
-        "description": "Its workspaces are stopped and nothing can be changed."
+        "description": "Its workspaces are stopped. Only an owner can still pay and revoke API keys."
     },
     "blocked": {
         "suspended": "This organization is suspended",
@@ -822,6 +822,10 @@
             "usage": {
                 "label": "Usage",
                 "description": "Spending and activity"
+            },
+            "auditLog": {
+                "label": "Audit log",
+                "description": "Who did what in the workspace"
             },
             "createCoworkers": {
                 "label": "Create coworkers",

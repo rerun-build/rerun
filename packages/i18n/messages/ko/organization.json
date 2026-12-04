@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "이 조직은 정지되었어요",
-        "description": "워크스페이스가 중지되어 아무것도 변경할 수 없어요."
+        "description": "워크스페이스가 중지되었어요. 소유자만 결제하고 API 키를 취소할 수 있어요."
     },
     "blocked": {
         "suspended": "이 조직은 정지되었어요",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "사용량",
                 "description": "지출과 활동"
+            },
+            "auditLog": {
+                "label": "감사 로그",
+                "description": "워크스페이스에서 누가 무엇을 했는지"
             },
             "createCoworkers": {
                 "label": "동료 만들기",

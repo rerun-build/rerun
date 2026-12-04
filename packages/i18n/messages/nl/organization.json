@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "Deze organisatie is opgeschort",
-        "description": "De workspaces zijn gestopt en er kan niets worden gewijzigd."
+        "description": "De workspaces zijn gestopt. Alleen een eigenaar kan nog betalen en API-sleutels intrekken."
     },
     "blocked": {
         "suspended": "Deze organisatie is opgeschort",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "Gebruik",
                 "description": "Uitgaven en activiteit"
+            },
+            "auditLog": {
+                "label": "Auditlog",
+                "description": "Wie wat deed in de workspace"
             },
             "createCoworkers": {
                 "label": "Coworkers maken",

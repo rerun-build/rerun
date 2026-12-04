@@ -19,7 +19,7 @@
     },
     "suspended": {
         "title": "Esta organização está suspensa",
-        "description": "Os workspaces dela estão parados e nada pode ser alterado."
+        "description": "Os workspaces dela estão parados. Só um proprietário ainda pode pagar e revogar chaves de API."
     },
     "blocked": {
         "suspended": "Esta organização está suspensa",
@@ -756,6 +756,10 @@
             "usage": {
                 "label": "Consumo",
                 "description": "Gastos e atividade"
+            },
+            "auditLog": {
+                "label": "Registro de auditoria",
+                "description": "Quem fez o quê no workspace"
             },
             "createCoworkers": {
                 "label": "Criar coworkers",
