@@ -17,6 +17,10 @@
             "label": "اللغة",
             "description": "اللغة التي يستخدمها {brand} معك."
         },
+        "display": {
+            "label": "العرض",
+            "description": "مظهر {brand} على هذا الجهاز."
+        },
         "desktop": {
             "label": "تطبيق سطح المكتب",
             "description": "كيف يعمل تطبيق Rerun على هذا الكمبيوتر."
@@ -31,6 +35,17 @@
         "automatic": "تلقائي",
         "automaticHint": "يتبع متصفحك: {language}.",
         "failed": "تعذّر تغيير اللغة. حاول مرة أخرى."
+    },
+    "display": {
+        "theme": "المظهر",
+        "chatTextSize": "حجم نص المحادثة",
+        "chatTextSizeHint": "يتغيّر حجم رسائل المحادثة فقط.",
+        "small": "صغير",
+        "default": "افتراضي",
+        "large": "كبير",
+        "reduceMotion": "تقليل الحركة",
+        "reduceMotionHint": "على هذا الجهاز فقط",
+        "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل"
     },
     "profile": {
         "photo": "الصورة",

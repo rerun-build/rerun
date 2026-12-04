@@ -17,6 +17,10 @@
             "label": "Мова",
             "description": "Мова, якою {brand} спілкується з вами."
         },
+        "display": {
+            "label": "Відображення",
+            "description": "Як {brand} виглядає на цьому пристрої."
+        },
         "desktop": {
             "label": "Застосунок для ПК",
             "description": "Як застосунок Rerun поводиться на цьому компʼютері."
@@ -31,6 +35,17 @@
         "automatic": "Автоматично",
         "automaticHint": "Як у браузері: {language}.",
         "failed": "Не вдалося змінити мову. Спробуйте ще раз."
+    },
+    "display": {
+        "theme": "Тема",
+        "chatTextSize": "Розмір тексту в чаті",
+        "chatTextSizeHint": "Змінюється розмір лише повідомлень у чаті.",
+        "small": "Малий",
+        "default": "Стандартний",
+        "large": "Великий",
+        "reduceMotion": "Менше анімації",
+        "reduceMotionHint": "Лише на цьому пристрої",
+        "reduceMotionSystem": "Ваша система вже зменшує анімацію"
     },
     "profile": {
         "photo": "Фото",

@@ -17,6 +17,10 @@
             "label": "Langue",
             "description": "La langue que {brand} utilise avec vous."
         },
+        "display": {
+            "label": "Affichage",
+            "description": "L'apparence de {brand} sur cet appareil."
+        },
         "desktop": {
             "label": "App de bureau",
             "description": "Le comportement de l’app Rerun sur cet ordinateur."
@@ -31,6 +35,17 @@
         "automatic": "Automatique",
         "automaticHint": "Suit votre navigateur : {language}.",
         "failed": "Impossible de changer la langue. Réessayez."
+    },
+    "display": {
+        "theme": "Thème",
+        "chatTextSize": "Taille du texte du chat",
+        "chatTextSizeHint": "Seuls les messages du chat changent de taille.",
+        "small": "Petit",
+        "default": "Normal",
+        "large": "Grand",
+        "reduceMotion": "Réduire les animations",
+        "reduceMotionHint": "Seulement sur cet appareil",
+        "reduceMotionSystem": "Votre système réduit déjà les animations"
     },
     "profile": {
         "photo": "Photo",

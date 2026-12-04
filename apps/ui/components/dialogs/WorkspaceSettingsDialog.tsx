@@ -10,7 +10,6 @@ import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import { PublishPolicyField, usePublishPolicyDraft } from '@/components/published/PublishPolicyField'
 import { TimezoneCombobox } from '@/components/agent/TimezoneCombobox'
 import { DeleteWorkspaceField } from '@/components/settings/DeleteWorkspaceField'
-import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
@@ -63,7 +62,6 @@ export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }:
     const extra = (
         <>
             {policyField}
-            <ReduceMotionField />
             {!workspace.is_sandbox && <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={() => onOpenChange(false)} />}
         </>
     )

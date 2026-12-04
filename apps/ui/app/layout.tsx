@@ -24,6 +24,7 @@ import { DomMutationGuard } from "@rerun/ui/dom-guard";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
 import { ThemeCookieBootstrap, ThemeProvider } from "@rerun/ui/theme";
 import { ReduceMotionBootstrap } from "@rerun/ui/motion";
+import { ChatTextSizeBootstrap } from "@/components/chat/ChatTextSizeBootstrap";
 import { MotionPreference } from "@/components/layout/MotionPreference";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
@@ -126,6 +127,7 @@ export default async function RootLayout({
         <DomMutationGuard />
         <ThemeCookieBootstrap />
         <ReduceMotionBootstrap />
+        <ChatTextSizeBootstrap />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.__pwaPrompt=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;dispatchEvent(new Event('pwa-can-install'))});addEventListener('appinstalled',function(){window.__pwaPrompt=null;dispatchEvent(new Event('pwa-installed'))});`,

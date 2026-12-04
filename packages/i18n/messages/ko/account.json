@@ -17,6 +17,10 @@
             "label": "언어",
             "description": "{brand}에서 사용할 언어예요."
         },
+        "display": {
+            "label": "화면 표시",
+            "description": "이 기기에서 보이는 {brand}의 모습이에요."
+        },
         "desktop": {
             "label": "데스크톱 앱",
             "description": "이 컴퓨터에서 Rerun 앱이 동작하는 방식이에요."
@@ -31,6 +35,17 @@
         "automatic": "자동",
         "automaticHint": "브라우저 설정을 따라요: {language}.",
         "failed": "언어를 바꾸지 못했어요. 다시 시도하세요."
+    },
+    "display": {
+        "theme": "테마",
+        "chatTextSize": "채팅 글자 크기",
+        "chatTextSizeHint": "채팅 메시지의 글자 크기만 바뀌어요.",
+        "small": "작게",
+        "default": "기본",
+        "large": "크게",
+        "reduceMotion": "동작 줄이기",
+        "reduceMotionHint": "이 기기에서만",
+        "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요"
     },
     "profile": {
         "photo": "사진",

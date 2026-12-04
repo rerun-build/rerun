@@ -7,9 +7,8 @@ import { Field } from '@/components/ui/field'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 
-// Unlike the rest of the workspace settings, it applies at once, only on this device, and never waits for Save.
 export function ReduceMotionField() {
-    const t = useTranslations('workspace.settings')
+    const t = useTranslations('account.display')
     const appReduces = useAppReducedMotion()
     const systemReduces = useSystemReducedMotion()
     return (

@@ -13,7 +13,14 @@
         "security.sessions.device.browserOn": "A signed-in session. {browser} is a browser brand (Chrome, Safari), {os} a system (macOS, Windows).",
         "security.sessions.device.desktopOn": "{brand} is the product name, {os} a system (macOS, Windows).",
         "security.passkeyNames": "Default names given to a new passkey, from the device it was made on. Touch ID, Face ID and Windows Hello are Apple and Microsoft feature names.",
-        "security.setup.codes.fileHeading": "First line of the downloaded text file. {account} is the person's email address."
+        "security.setup.codes.fileHeading": "First line of the downloaded text file. {account} is the person's email address.",
+        "tabs.display.label": "Tab of the account dialog holding how the app looks on this device: theme, chat text size, reduce motion.",
+        "display.chatTextSize": "Field label: how big the text of the chat messages is, for this person on this device only.",
+        "display.small": "One of three options of the chat text size: smaller text than usual. Keep it one short word.",
+        "display.default": "One of three options of the chat text size: the usual text size. Keep it one short word.",
+        "display.large": "One of three options of the chat text size: bigger text than usual. Keep it one short word.",
+        "display.theme": "Row label of the light/dark/system theme switch.",
+        "display.reduceMotion": "Label of a switch in the Display tab of the account dialog that stops the animations of the app, for this person on this device only."
     },
     "title": "Account",
     "tabs": {
@@ -33,6 +40,10 @@
             "label": "Language",
             "description": "The language {brand} uses with you."
         },
+        "display": {
+            "label": "Display",
+            "description": "How {brand} looks on this device."
+        },
         "desktop": {
             "label": "Desktop app",
             "description": "How the Rerun app behaves on this computer."
@@ -47,6 +58,17 @@
         "automatic": "Automatic",
         "automaticHint": "Follows your browser: {language}.",
         "failed": "Could not change the language. Try again."
+    },
+    "display": {
+        "theme": "Theme",
+        "chatTextSize": "Chat text size",
+        "chatTextSizeHint": "Only the messages of the chat change size.",
+        "small": "Small",
+        "default": "Default",
+        "large": "Large",
+        "reduceMotion": "Reduce motion",
+        "reduceMotionHint": "Only on this device",
+        "reduceMotionSystem": "Your system already reduces motion"
     },
     "profile": {
         "photo": "Photo",

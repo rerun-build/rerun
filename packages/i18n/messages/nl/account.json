@@ -17,6 +17,10 @@
             "label": "Taal",
             "description": "De taal die {brand} met je spreekt."
         },
+        "display": {
+            "label": "Weergave",
+            "description": "Hoe {brand} eruitziet op dit apparaat."
+        },
         "desktop": {
             "label": "Desktop-app",
             "description": "Hoe de Rerun-app zich op deze computer gedraagt."
@@ -31,6 +35,17 @@
         "automatic": "Automatisch",
         "automaticHint": "Volgt je browser: {language}.",
         "failed": "Kan de taal niet wijzigen. Probeer het opnieuw."
+    },
+    "display": {
+        "theme": "Thema",
+        "chatTextSize": "Tekstgrootte in de chat",
+        "chatTextSizeHint": "Alleen de berichten in de chat veranderen van grootte.",
+        "small": "Klein",
+        "default": "Standaard",
+        "large": "Groot",
+        "reduceMotion": "Minder beweging",
+        "reduceMotionHint": "Alleen op dit apparaat",
+        "reduceMotionSystem": "Je systeem beperkt beweging al"
     },
     "profile": {
         "photo": "Foto",

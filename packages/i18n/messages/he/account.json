@@ -17,6 +17,10 @@
             "label": "שפה",
             "description": "השפה שבה {brand} פונה אליך."
         },
+        "display": {
+            "label": "תצוגה",
+            "description": "איך {brand} נראה במכשיר הזה."
+        },
         "desktop": {
             "label": "אפליקציית מחשב",
             "description": "איך אפליקציית Rerun מתנהגת במחשב הזה."
@@ -31,6 +35,17 @@
         "automatic": "אוטומטי",
         "automaticHint": "לפי הדפדפן שלך: {language}.",
         "failed": "לא ניתן לשנות את השפה. כדאי לנסות שוב."
+    },
+    "display": {
+        "theme": "ערכת נושא",
+        "chatTextSize": "גודל הטקסט בצ'אט",
+        "chatTextSizeHint": "רק ההודעות בצ'אט משנות את הגודל.",
+        "small": "קטן",
+        "default": "ברירת מחדל",
+        "large": "גדול",
+        "reduceMotion": "הפחתת תנועה",
+        "reduceMotionHint": "רק במכשיר הזה",
+        "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה"
     },
     "profile": {
         "photo": "תמונה",

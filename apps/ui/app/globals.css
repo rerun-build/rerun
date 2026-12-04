@@ -281,25 +281,40 @@ html:not(.dark) .progress-fill {
   }
 }
 
+/* The Chat text size of the account's Display tab (CHAT_TEXT_SIZE_ATTRIBUTE): the text of the messages
+   only, 13, 14 or 16px, and the headings above in proportion. */
+[data-chat-text] {
+  --chat-text-scale: 1;
+  font-size: calc(0.875rem * var(--chat-text-scale));
+}
+
+html[data-chat-text-size="small"] [data-chat-text] {
+  --chat-text-scale: calc(13 / 14);
+}
+
+html[data-chat-text-size="large"] [data-chat-text] {
+  --chat-text-scale: calc(16 / 14);
+}
+
 [data-streamdown="heading-1"] {
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: calc(1.5rem * var(--chat-text-scale, 1));
+  line-height: calc(2rem * var(--chat-text-scale, 1));
   font-weight: 700;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
 }
 
 [data-streamdown="heading-2"] {
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: calc(1.25rem * var(--chat-text-scale, 1));
+  line-height: calc(1.75rem * var(--chat-text-scale, 1));
   font-weight: 600;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
 [data-streamdown="heading-3"] {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
+  font-size: calc(1.125rem * var(--chat-text-scale, 1));
+  line-height: calc(1.75rem * var(--chat-text-scale, 1));
   font-weight: 600;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
@@ -308,8 +323,8 @@ html:not(.dark) .progress-fill {
 [data-streamdown="heading-4"],
 [data-streamdown="heading-5"],
 [data-streamdown="heading-6"] {
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: calc(1rem * var(--chat-text-scale, 1));
+  line-height: calc(1.5rem * var(--chat-text-scale, 1));
   font-weight: 600;
   margin-top: 0.75rem;
   margin-bottom: 0.25rem;

@@ -17,6 +17,10 @@
             "label": "Idioma",
             "description": "O idioma que o {brand} usa com você."
         },
+        "display": {
+            "label": "Exibição",
+            "description": "Como o {brand} aparece neste dispositivo."
+        },
         "desktop": {
             "label": "App para desktop",
             "description": "Como o app do Rerun funciona neste computador."
@@ -31,6 +35,17 @@
         "automatic": "Automático",
         "automaticHint": "Segue seu navegador: {language}.",
         "failed": "Não foi possível mudar o idioma. Tente de novo."
+    },
+    "display": {
+        "theme": "Tema",
+        "chatTextSize": "Tamanho do texto do chat",
+        "chatTextSizeHint": "Só as mensagens do chat mudam de tamanho.",
+        "small": "Pequeno",
+        "default": "Padrão",
+        "large": "Grande",
+        "reduceMotion": "Reduzir movimento",
+        "reduceMotionHint": "Somente neste dispositivo",
+        "reduceMotionSystem": "Seu sistema já reduz o movimento"
     },
     "profile": {
         "photo": "Foto",

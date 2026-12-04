@@ -17,6 +17,10 @@
             "label": "語言",
             "description": "{brand} 與您溝通時使用的語言。"
         },
+        "display": {
+            "label": "顯示",
+            "description": "{brand} 在此裝置上的外觀。"
+        },
         "desktop": {
             "label": "桌面應用程式",
             "description": "Rerun 應用程式在這台電腦上的運作方式。"
@@ -31,6 +35,17 @@
         "automatic": "自動",
         "automaticHint": "跟隨您的瀏覽器：{language}。",
         "failed": "無法變更語言，請再試一次。"
+    },
+    "display": {
+        "theme": "主題",
+        "chatTextSize": "聊天文字大小",
+        "chatTextSizeHint": "只有聊天訊息的文字大小會改變。",
+        "small": "小",
+        "default": "預設",
+        "large": "大",
+        "reduceMotion": "減少動態效果",
+        "reduceMotionHint": "僅限此裝置",
+        "reduceMotionSystem": "您的系統已開啟減少動態效果"
     },
     "profile": {
         "photo": "照片",

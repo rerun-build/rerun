@@ -32,7 +32,7 @@ export function MessageBubbles({ agentId, children, isAnimating = false, created
             {bubbles.map((bubble, i) => {
                 const frame = (
                     <MessageTimeTooltip createdAt={i === 0 ? createdAt : undefined} side="right">
-                        <div data-bubble-frame={bubble.frame} data-quote-text={bubble.frame === 'media' ? undefined : 'assistant'} className={cn('min-w-0', FRAME_CLASSES[bubble.frame])}>
+                        <div data-bubble-frame={bubble.frame} data-chat-text data-quote-text={bubble.frame === 'media' ? undefined : 'assistant'} className={cn('min-w-0', FRAME_CLASSES[bubble.frame])}>
                             <AgentWorkspaceMessage agentId={agentId} isAnimating={isAnimating && i === bubbles.length - 1}>
                                 {bubble.markdown}
                             </AgentWorkspaceMessage>

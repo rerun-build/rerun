@@ -428,13 +428,15 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                     <>
                         {quoted && <QuoteInBubble quote={quoted.quote} />}
                         {userText && (
-                            <div data-quote-text="user" className="min-w-0">
+                            <div data-quote-text="user" data-chat-text className="min-w-0">
                                 <ExpandableMessage agentId={agentId} mentions={mentions}>{userText}</ExpandableMessage>
                             </div>
                         )}
                     </>
                 ) : (
-                    <AgentWorkspaceMessage agentId={agentId}>{messageText(message)}</AgentWorkspaceMessage>
+                    <div data-chat-text className="min-w-0">
+                        <AgentWorkspaceMessage agentId={agentId}>{messageText(message)}</AgentWorkspaceMessage>
+                    </div>
                 )}
             </MessageContent>
         </MessageTimeTooltip>

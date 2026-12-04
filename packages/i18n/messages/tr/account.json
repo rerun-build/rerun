@@ -17,6 +17,10 @@
             "label": "Dil",
             "description": "{brand}'ın sizinle kullandığı dil."
         },
+        "display": {
+            "label": "Görünüm",
+            "description": "{brand}'ın bu cihazdaki görünümü."
+        },
         "desktop": {
             "label": "Masaüstü uygulaması",
             "description": "Rerun uygulamasının bu bilgisayardaki davranışı."
@@ -31,6 +35,17 @@
         "automatic": "Otomatik",
         "automaticHint": "Tarayıcınızı izler: {language}.",
         "failed": "Dil değiştirilemedi. Tekrar deneyin."
+    },
+    "display": {
+        "theme": "Tema",
+        "chatTextSize": "Sohbet metni boyutu",
+        "chatTextSizeHint": "Yalnızca sohbet mesajlarının boyutu değişir.",
+        "small": "Küçük",
+        "default": "Varsayılan",
+        "large": "Büyük",
+        "reduceMotion": "Hareketi azalt",
+        "reduceMotionHint": "Yalnızca bu cihazda",
+        "reduceMotionSystem": "Sisteminiz hareketi zaten azaltıyor"
     },
     "profile": {
         "photo": "Fotoğraf",

@@ -47,6 +47,7 @@ import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { DesktopAppPanel } from '@/components/account/DesktopAppPanel'
+import { DisplayPanel } from '@/components/account/DisplayPanel'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { toast } from 'sonner'
 
@@ -276,6 +277,7 @@ const TAB_CONTENT: Record<AccountTab, () => ReactNode> = {
     'sign-in': SignInTab,
     security: SecurityTab,
     language: LanguageTab,
+    display: DisplayPanel,
     desktop: DesktopAppPanel,
     delete: DeleteAccountTab,
 }

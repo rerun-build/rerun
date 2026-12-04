@@ -17,6 +17,10 @@
             "label": "Limbă",
             "description": "Limba în care vă vorbește {brand}."
         },
+        "display": {
+            "label": "Afișare",
+            "description": "Cum arată {brand} pe acest dispozitiv."
+        },
         "desktop": {
             "label": "Aplicația desktop",
             "description": "Cum se comportă aplicația Rerun pe acest computer."
@@ -31,6 +35,17 @@
         "automatic": "Automat",
         "automaticHint": "Urmează browserul: {language}.",
         "failed": "Limba nu a putut fi schimbată. Încercați din nou."
+    },
+    "display": {
+        "theme": "Temă",
+        "chatTextSize": "Dimensiunea textului din chat",
+        "chatTextSizeHint": "Doar mesajele din chat își schimbă dimensiunea.",
+        "small": "Mic",
+        "default": "Implicit",
+        "large": "Mare",
+        "reduceMotion": "Reduceți animațiile",
+        "reduceMotionHint": "Doar pe acest dispozitiv",
+        "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile"
     },
     "profile": {
         "photo": "Fotografie",
