@@ -33,6 +33,7 @@ import { flushCamera, readCamera, writeCamera } from '@/lib/camera-storage'
 import { attentionCountByAgent } from '@/lib/board/attention'
 import { useNextRuns } from '@/hooks/useNextRuns'
 import { useUnseenGroups } from '@/hooks/useUnseenGroups'
+import { wasOpenedHere } from '@/hooks/useSessionTabs'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { containerFromSpace, linksFromSessions, tileFromAgent } from '@/lib/board/iso-adapter'
 import { useKitTranslations } from '@rerun/ui/locale'
@@ -231,13 +232,14 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
         if (foreman.open) foreman.close()
     }, [belowMd, guidedByForeman])
     const unseenGroups = useUnseenGroups()
-    // A coworker with results opens on the newest one: opening it is what marks it read, and the
-    // runs of the same scheduled task go with it.
+    // A coworker opened in this browser before comes back on the conversation left on screen, its
+    // results still counted on its badge. Only the first time does it open on the newest result:
+    // opening it is what marks it read, and the runs of the same scheduled task go with it.
     const handleTileSelect = useCallback(
         (id: string | null) => {
             dismissForemanSheet()
             const latest = id ? unseenGroups.find(group => group.agentId === id) : undefined
-            if (!id || !latest) {
+            if (!id || !latest || wasOpenedHere(id)) {
                 selectAgent(id)
                 return
             }

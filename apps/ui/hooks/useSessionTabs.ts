@@ -105,6 +105,15 @@ export function loadFromStorage(agentId: string): SessionTabsState | null {
     }
 }
 
+// The coworker's chat has been on screen in this browser: its tabs, General alone included, are kept.
+export function wasOpenedHere(agentId: string): boolean {
+    try {
+        return localStorage.getItem(getStorageKey(agentId)) !== null
+    } catch {
+        return false
+    }
+}
+
 export function saveToStorage(agentId: string, state: SessionTabsState) {
     try {
         const stored: StoredState = { tabs: state.tabs.filter(t => !isGeneralTab(t)), activeIndex: state.activeIndex, pinned: 'general' }
