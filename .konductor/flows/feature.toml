@@ -87,6 +87,9 @@ voit, en comparant au render lab s'il y en a un. Ne crée ni commit, ni push, ni
 id = "review"
 title = "Review"
 kind = "review"
+# Un ticket clos sans correctif (alerte « bug isolé », /resolve-linear-issue) ne laisse rien à relire : le run s'arrête.
+stop_if_no_changes = true
+prompt = "Lis le diff et le code autour. Ne relance ni tests, ni typecheck, ni verify:ui : ils ont tourné pendant le build."
 
 [[steps]]
 id = "fixes"
@@ -100,6 +103,7 @@ skip_if_no_comments = true
 prompt = """
 Voici les {{comments.count}} remarques de la review.
 Corrige toutes les remarques bloquantes et majeures. Corrige aussi les mineures et les petits détails qui se règlent en quelques lignes. Pour chaque remarque que tu laisses de côté, dis en une phrase pourquoi.
+Revérifie seulement ce que tes corrections touchent : le test des fichiers modifiés, et le verify:ui ciblé (une largeur, un thème) si ça se voit. Pas toute la batterie, elle a tourné au build.
 """
 
 [[steps]]
