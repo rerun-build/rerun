@@ -21,6 +21,18 @@ export async function fetchMessages(caller: Caller, sessionId: string, etag: str
     return { messages: read.payload, etag: read.etag, updatedAt: read.headers.get(TRANSCRIPT_UPDATED_AT_HEADER) }
 }
 
+// A page of the conversation: its last turns, the turns `before` a message, or what follows `from`
+// one. `updatedAt` as on the whole transcript.
+export type PageQuery = { before?: string; from?: string; turns?: number }
+export type PageRead = { messages: ConversationMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null }
+
+export async function fetchConversationPage(caller: Caller, sessionId: string, { before, from, turns }: PageQuery): Promise<PageRead> {
+    const query = { ...(before && { before }), ...(from !== undefined && { from }), ...(turns !== undefined && { turns: String(turns) }) }
+    const read = await hubConditional(mobileApi.getConversationPage, { ...caller, params: { id: sessionId }, query, etag: null })
+    const page = read.payload ?? { messages: [], olderCursor: null, from: null }
+    return { ...page, updatedAt: read.headers.get(TRANSCRIPT_UPDATED_AT_HEADER) }
+}
+
 export async function fetchActiveRun(caller: Caller, sessionId: string): Promise<string | null> {
     return (await hub(mobileApi.getActiveRun, { ...caller, params: { id: sessionId } })).runId
 }

@@ -1,8 +1,8 @@
 import { forgetPreloads, preloadGenerals } from './preload'
 
 const mockLoad = jest.fn(async (_workspaceId: number, _sessionId: string, _fetch: unknown) => ({ messages: [], unchanged: true, updatedAt: null }))
-jest.mock('@/data/local-cache', () => ({ loadTranscript: (workspaceId: number, sessionId: string, fetch: unknown) => mockLoad(workspaceId, sessionId, fetch) }))
-jest.mock('@/chat/endpoints', () => ({ coworkerEndpoints: () => ({ messages: jest.fn() }) }))
+jest.mock('@/data/local-cache', () => ({ loadTranscriptPage: (workspaceId: number, sessionId: string, fetch: unknown) => mockLoad(workspaceId, sessionId, fetch) }))
+jest.mock('@/chat/endpoints', () => ({ readCoworkerPage: jest.fn() }))
 
 const caller = { accessToken: 't', workspaceId: 7 }
 const coworker = (id: string, updatedAt: string | null, generalSessionId: string | null = `general-${id}`) => ({ id, generalSessionId, latest: updatedAt ? { updatedAt } : null })

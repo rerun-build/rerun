@@ -568,3 +568,65 @@ describe('useCoworkerChat trying a failed turn again', () => {
         expect(mockChat.regenerate).toHaveBeenCalledWith({ messageId: 'u1' })
     })
 })
+
+describe('useCoworkerChat a page at a time', () => {
+    const user = (id: string) => ({ id, role: 'user' as const, parts: [{ type: 'text' as const, text: id }] })
+    const reply = (id: string) => ({ id, role: 'assistant' as const, parts: [{ type: 'text' as const, text: id }] })
+    const caller = { accessToken: 't', workspaceId: 7 }
+
+    function pagedEndpoints(read: NonNullable<ChatEndpoints['page']>): ChatEndpoints {
+        return { ...fakeEndpoints(null), page: jest.fn(read) }
+    }
+
+    beforeEach(() => {
+        clearLocalCache()
+        mockChat.initialStatus = 'ready'
+        mockChat.messages = []
+        jest.clearAllMocks()
+    })
+
+    it('opens on the last turns of a conversation it kept nothing of, and knows older ones are left', async () => {
+        const last = [user('engine-u2'), reply('engine-a2')]
+        const endpoints = pagedEndpoints(async () => ({ messages: last, olderCursor: 'engine-u2', from: null, updatedAt: '2026-11-19T08:00:00Z' }))
+
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+
+        expect(endpoints.page).toHaveBeenCalledWith(caller, 's1', { turns: 30 })
+        expect(endpoints.messages).not.toHaveBeenCalled()
+        expect(mockChat.setMessages).toHaveBeenCalledWith(last)
+        expect(result.current.olderLeft).toBe(true)
+    })
+
+    it('reads only what follows the last message of the user it kept', async () => {
+        const kept = [user('engine-u1'), reply('engine-a1')]
+        saveTranscript(7, 's1', kept, { updatedAt: '2026-11-19T08:00:00Z', olderLeft: false })
+        mockChat.messages = kept
+        const endpoints = pagedEndpoints(async () => ({ messages: [user('engine-u1'), reply('engine-a1'), user('engine-u2'), reply('engine-a2')], olderCursor: null, from: 'engine-u1', updatedAt: '2026-11-19T08:05:00Z' }))
+
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+
+        expect(endpoints.page).toHaveBeenCalledWith(caller, 's1', { from: 'engine-u1' })
+        expect(mockChat.setMessages).toHaveBeenCalledWith([user('engine-u1'), reply('engine-a1'), user('engine-u2'), reply('engine-a2')])
+        expect(result.current.olderLeft).toBe(false)
+    })
+
+    it('reads the turns before the first message it holds, above them', async () => {
+        const held = [user('engine-u2'), reply('engine-a2')]
+        saveTranscript(7, 's1', held, { updatedAt: null, olderLeft: true })
+        mockChat.messages = held
+        const endpoints = pagedEndpoints(async (_caller, _sessionId, query) => (query.before ? { messages: [user('engine-u1'), reply('engine-a1')], olderCursor: null, from: null, updatedAt: null } : { messages: held, olderCursor: null, from: 'engine-u2', updatedAt: null }))
+
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+        expect(result.current.olderLeft).toBe(true)
+
+        await act(async () => result.current.loadOlder())
+
+        expect(endpoints.page).toHaveBeenLastCalledWith(caller, 's1', { before: 'engine-u2' })
+        const update = mockChat.setMessages.mock.calls.at(-1)?.[0] as (live: unknown[]) => unknown[]
+        expect(update(held)).toEqual([user('engine-u1'), reply('engine-a1'), ...held])
+        expect(result.current.olderLeft).toBe(false)
+    })
+})

@@ -1,4 +1,4 @@
-import { agentConversationsOverviewSchema, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
+import { agentConversationsOverviewSchema, lastEngineUserId, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Directory, File, Paths } from 'expo-file-system'
 
@@ -184,26 +184,31 @@ const coworkerKey = (workspaceId: number, agentId: string) => `coworker-${worksp
 
 // A transcript as the hub last sent it: `etag` names it to the hub, `updatedAt` is the version of the
 // conversation it was read at. Both null for one streamed on the phone, or kept by an app older than them.
-export type KeptTranscript = { messages: UIMessage[]; etag: string | null; updatedAt: string | null }
+// `olderLeft`: older turns are left to read above it on the hub; null when the app that kept it did not say.
+export type KeptTranscript = { messages: UIMessage[]; etag: string | null; updatedAt: string | null; olderLeft: boolean | null }
 
 function parseTranscript(value: unknown): KeptTranscript {
-    if (Array.isArray(value)) return { messages: value as UIMessage[], etag: null, updatedAt: null }
-    const { messages, etag, updatedAt } = fieldsOf(value)
+    if (Array.isArray(value)) return { messages: value as UIMessage[], etag: null, updatedAt: null, olderLeft: null }
+    const { messages, etag, updatedAt, olderLeft } = fieldsOf(value)
     if (!Array.isArray(messages)) throw new Error('not a transcript')
-    return { messages: messages as UIMessage[], etag: typeof etag === 'string' ? etag : null, updatedAt: typeof updatedAt === 'string' ? updatedAt : null }
+    return { messages: messages as UIMessage[], etag: typeof etag === 'string' ? etag : null, updatedAt: typeof updatedAt === 'string' ? updatedAt : null, olderLeft: typeof olderLeft === 'boolean' ? olderLeft : null }
 }
 
 export function readTranscript(workspaceId: number, sessionId: string): KeptTranscript | null {
     return read(transcriptKey(workspaceId, sessionId), parseTranscript)
 }
 
-// Cut to its last messages, a transcript is no longer the one its ETag names.
-export function saveTranscript(workspaceId: number, sessionId: string, messages: UIMessage[], version: { etag: string | null; updatedAt: string | null } = { etag: null, updatedAt: null }) {
+type TranscriptVersion = { etag?: string | null; updatedAt: string | null; olderLeft?: boolean | null }
+
+// Cut to its last messages, a transcript is no longer the one its ETag names, and has turns above it.
+export function saveTranscript(workspaceId: number, sessionId: string, messages: UIMessage[], version: TranscriptVersion = { etag: null, updatedAt: null }) {
     const cut = messages.length > MESSAGE_LIMIT
-    write(transcriptKey(workspaceId, sessionId), { messages: messages.slice(-MESSAGE_LIMIT), etag: cut ? null : version.etag, updatedAt: version.updatedAt })
+    write(transcriptKey(workspaceId, sessionId), { messages: messages.slice(-MESSAGE_LIMIT), etag: cut ? null : (version.etag ?? null), updatedAt: version.updatedAt, olderLeft: cut ? true : (version.olderLeft ?? null) })
 }
 
-export type TranscriptLoad = { messages: UIMessage[]; unchanged: boolean; updatedAt: string | null }
+// `replaced`: the read started the conversation over (its last turns), rather than going on from what
+// the phone kept; `olderLeft` then says what is left above it.
+export type TranscriptLoad = { messages: UIMessage[]; unchanged: boolean; updatedAt: string | null; replaced: boolean; olderLeft: boolean | null }
 
 // One read per conversation at a time: the row touched on the home starts it, the page opening
 // behind takes the same answer instead of asking again. The transcript kept is named to the hub,
@@ -217,12 +222,37 @@ export function loadTranscript(workspaceId: number, sessionId: string, fetchMess
     const loading = fetchMessages(kept?.etag ?? null)
         .then((answer): TranscriptLoad => {
             if (answer.messages === null && kept) {
-                if (askedFor === generation && answer.updatedAt !== kept.updatedAt) saveTranscript(workspaceId, sessionId, kept.messages, { etag: kept.etag, updatedAt: answer.updatedAt })
-                return { messages: kept.messages, unchanged: true, updatedAt: answer.updatedAt }
+                if (askedFor === generation && answer.updatedAt !== kept.updatedAt) saveTranscript(workspaceId, sessionId, kept.messages, { etag: kept.etag, updatedAt: answer.updatedAt, olderLeft: false })
+                return { messages: kept.messages, unchanged: true, updatedAt: answer.updatedAt, replaced: true, olderLeft: false }
             }
             const messages = answer.messages ?? []
-            if (askedFor === generation) saveTranscript(workspaceId, sessionId, messages, answer)
-            return { messages, unchanged: false, updatedAt: answer.updatedAt }
+            if (askedFor === generation) saveTranscript(workspaceId, sessionId, messages, { ...answer, olderLeft: false })
+            return { messages, unchanged: false, updatedAt: answer.updatedAt, replaced: true, olderLeft: false }
+        })
+        .finally(() => inFlight.delete(key))
+    inFlight.set(key, loading)
+    return loading
+}
+
+type PageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null }
+
+// The same, a page at a time: what follows the last message of the user the phone kept, or the last
+// turns of a conversation it kept nothing of (`turns`, for one streamed on the phone and not read back).
+export function loadTranscriptPage(workspaceId: number, sessionId: string, readPage: (query: { from?: string; turns?: number }) => Promise<PageRead>, turns?: number): Promise<TranscriptLoad> {
+    const key = transcriptKey(workspaceId, sessionId)
+    const pending = inFlight.get(key)
+    if (pending) return pending
+    const askedFor = generation
+    const kept = readTranscript(workspaceId, sessionId)
+    const from = kept ? lastEngineUserId(kept.messages) : null
+    const loading = readPage(from ? { from } : { turns })
+        .then((page): TranscriptLoad => {
+            const messages = withTail(kept?.messages ?? [], page)
+            const replaced = !page.from
+            const olderLeft = replaced ? page.olderCursor !== null : (kept?.olderLeft ?? null)
+            const unchanged = !!kept && sameTranscript(messages, kept.messages)
+            if (askedFor === generation) saveTranscript(workspaceId, sessionId, messages, { updatedAt: page.updatedAt, olderLeft })
+            return { messages: unchanged && kept ? kept.messages : messages, unchanged, updatedAt: page.updatedAt, replaced, olderLeft }
         })
         .finally(() => inFlight.delete(key))
     inFlight.set(key, loading)

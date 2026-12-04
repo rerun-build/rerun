@@ -1,7 +1,7 @@
 import type { Me } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
-import { cachedBoard, cachedForeman, cachedMe, clearLocalCache, loadCoworkerDetail, loadTranscript, readCoworkerDetails, readCoworkerScreen, readTranscript, sameTranscript, saveCoworkerScreen, saveTranscript } from './local-cache'
+import { cachedBoard, cachedForeman, cachedMe, clearLocalCache, loadCoworkerDetail, loadTranscript, loadTranscriptPage, readCoworkerDetails, readCoworkerScreen, readTranscript, sameTranscript, saveCoworkerScreen, saveTranscript } from './local-cache'
 
 // The cache folder as a map of file name to its text, written in order.
 const mockDisk = new Map<string, { text: string; writtenAt: number }>()
@@ -83,7 +83,7 @@ describe('chat cache', () => {
 
         expect(fetchMessages).toHaveBeenCalledTimes(1)
         expect(first).toBe(second)
-        expect(readTranscript(7, 's1')).toEqual({ messages: [message('a')], etag: '"v1"', updatedAt: '2026-11-19T08:00:00Z' })
+        expect(readTranscript(7, 's1')).toEqual({ messages: [message('a')], etag: '"v1"', updatedAt: '2026-11-19T08:00:00Z', olderLeft: false })
     })
 
     // The hub reads the conversation again, the body stays there: the copy on the phone is the transcript.
@@ -94,7 +94,7 @@ describe('chat cache', () => {
         const loaded = await loadTranscript(7, 's1', fetchMessages)
 
         expect(fetchMessages).toHaveBeenCalledWith('"v1"')
-        expect(loaded).toEqual({ messages: [message('a')], unchanged: true, updatedAt: '2026-11-19T08:05:00Z' })
+        expect(loaded).toEqual({ messages: [message('a')], unchanged: true, updatedAt: '2026-11-19T08:05:00Z', replaced: true, olderLeft: false })
         expect(readTranscript(7, 's1')?.updatedAt).toBe('2026-11-19T08:05:00Z')
     })
 
@@ -103,7 +103,28 @@ describe('chat cache', () => {
         expect(readTranscript(7, 's1')?.etag).toBeNull()
 
         mockDisk.set('transcript-7-s2.json', { text: JSON.stringify({ v: 1, value: [message('a')] }), writtenAt: 1 })
-        expect(readTranscript(7, 's2')).toEqual({ messages: [message('a')], etag: null, updatedAt: null })
+        expect(readTranscript(7, 's2')).toEqual({ messages: [message('a')], etag: null, updatedAt: null, olderLeft: null })
+    })
+
+    it('reads a page at a time: what follows the last message of the user it kept, the turns above it left as they were', async () => {
+        const reply = (id: string): UIMessage => ({ id, role: 'assistant', parts: [{ type: 'text', text: id }] })
+        saveTranscript(7, 's1', [message('engine-u1'), reply('engine-a1')], { updatedAt: null, olderLeft: true })
+        const readPage = jest.fn(async () => ({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], olderCursor: 'engine-u1', from: 'engine-u1', updatedAt: '2026-11-19T08:05:00Z' }))
+
+        const loaded = await loadTranscriptPage(7, 's1', readPage)
+
+        expect(readPage).toHaveBeenCalledWith({ from: 'engine-u1' })
+        expect(loaded).toEqual({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], unchanged: false, updatedAt: '2026-11-19T08:05:00Z', replaced: false, olderLeft: true })
+        expect(readTranscript(7, 's1')?.olderLeft).toBe(true)
+    })
+
+    it('opens on the last turns of a conversation it kept nothing of', async () => {
+        const readPage = jest.fn(async (_query: { from?: string; turns?: number }) => ({ messages: [message('engine-u1')], olderCursor: null, from: null, updatedAt: null }))
+
+        const loaded = await loadTranscriptPage(7, 's1', readPage, 30)
+
+        expect(readPage).toHaveBeenCalledWith({ turns: 30 })
+        expect(loaded).toMatchObject({ replaced: true, olderLeft: false })
     })
 
     it('drops a read that lands after a sign-out', async () => {

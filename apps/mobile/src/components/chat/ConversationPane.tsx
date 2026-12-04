@@ -158,6 +158,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         initialSessionId,
         knownUpdatedAt: updatedAt,
         onScreen,
+        seekId: focusMessageId,
         onSessionCreated,
         onRefused: (text, behindRunId) => queueRef.current?.enqueue(text, behindRunId, { front: queuedSendRef.current }),
         onRunStarted: runId => {
@@ -552,7 +553,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             metrics.current = { content: contentSize.height, viewport: layoutMeasurement.height }
                             placeFold(below, blockHeight)
                             // A screen from the top of what is drawn, the stretch before it comes in above.
-                            if (transcriptWindow.hasEarlier && contentOffset.y < layoutMeasurement.height) transcriptWindow.showEarlier()
+                            // Past what the phone holds, the turns before it are read from the hub, then drawn the same way.
+                            if (contentOffset.y < layoutMeasurement.height) {
+                                if (transcriptWindow.hasEarlier) transcriptWindow.showEarlier()
+                                else if (chat.olderLeft) void chat.loadOlder()
+                            }
                             if (screenInThread) {
                                 setScrollTop(contentOffset.y)
                                 setViewport(layoutMeasurement.height)
@@ -599,6 +604,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             // The transcript a conversation opens on is already there; the first bubble of a
                             // new conversation, sent as the list appears, still rises.
                             <LayoutAnimationConfig skipEntering={!chat.busy}>
+                                {chat.loadingOlder && !transcriptWindow.hasEarlier && (
+                                    <View style={{ marginBottom: spacing.xl }}>
+                                        <ConversationSkeleton />
+                                    </View>
+                                )}
                                 {transcriptWindow.earlier.map(range => (
                                     <View key={range.key} style={{ gap: spacing.xl, marginBottom: spacing.xl }}>
                                         <Transcript {...transcript} from={range.from} to={range.to} />

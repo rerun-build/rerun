@@ -1,6 +1,6 @@
 'use client'
 
-import { engineMessageIdOf, MESSAGE_PAGE_MAX_TURNS, MESSAGE_PAGE_TURNS } from '@rerun/contracts'
+import { engineMessageIdOf, turnsToCover } from '@rerun/contracts'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
@@ -26,13 +26,6 @@ type ConversationWindowOptions<M extends Identified> = {
 
 // How far back a link to a message reads before giving up: 20 pages of 30 turns.
 const SEEK_PAGE_LIMIT = 20
-
-// A chat with no message of the engine yet (everything streamed in this tab) reads as many turns as it
-// holds, and one more written meanwhile: fewer would never cover it, and nothing would be put back.
-function turnsToCover(held: readonly Identified[]): number {
-    const heldTurns = held.filter(message => message.role === 'user').length
-    return Math.min(MESSAGE_PAGE_MAX_TURNS, Math.max(MESSAGE_PAGE_TURNS, heldTurns + 1))
-}
 
 /**
  * A conversation holds its last turns, and older ones as the person scrolls up: a long one never

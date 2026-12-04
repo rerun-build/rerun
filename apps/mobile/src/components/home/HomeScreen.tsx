@@ -8,7 +8,7 @@ import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
 import { BuddyClock } from '@/components/buddy/motion'
-import { coworkerEndpoints } from '@/chat/endpoints'
+import { readCoworkerPage } from '@/chat/endpoints'
 import { preloadGenerals } from '@/chat/preload'
 import { foremanOnBoard, lineOf, minutesSince, moodStatus, recentCoworkers, suggestedGroup, type HomeCoworker } from '@/components/home/board'
 import { SkeletonFade, useBootFill } from '@/components/home/BootFill'
@@ -32,7 +32,7 @@ import { AppText } from '@/components/ui/AppText'
 import { EdgeFade } from '@/components/ui/EdgeFade'
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { PillButton } from '@/components/ui/PillButton'
-import { loadTranscript } from '@/data/local-cache'
+import { loadTranscriptPage } from '@/data/local-cache'
 import { useInbox } from '@/data/InboxProvider'
 import { useBoard } from '@/data/useBoard'
 import { startTiming } from '@/perf/timing'
@@ -113,7 +113,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
         const sessionId = coworker.generalSessionId
         if (!sessionId || !session || !me) return
         const caller = { accessToken: session.access_token, workspaceId: me.workspace.id }
-        loadTranscript(caller.workspaceId, sessionId, etag => coworkerEndpoints(coworker.id).messages(caller, sessionId, etag)).catch(() => {})
+        loadTranscriptPage(caller.workspaceId, sessionId, query => readCoworkerPage(caller, sessionId, query)).catch(() => {})
     }
 
     const togglePin = (coworker: HomeCoworker) => (pins.pinned.includes(coworker.id) ? pins.unpin(coworker.id) : pins.pin(coworker.id))
