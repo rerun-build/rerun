@@ -283,7 +283,7 @@ function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
 // se re-rend sur ce seul changement de référence. Les mutations du store sortent donc {} tant que
 // la valeur est identique.
 function sameSession(a: SessionEntry, b: SessionEntry): boolean {
-    return a.id === b.id && a.agentId === b.agentId && a.originAgentId === b.originAgentId && a.status === b.status
+    return a.id === b.id && a.agentId === b.agentId && a.originAgentId === b.originAgentId && a.status === b.status && (a.limitResumesAt ?? null) === (b.limitResumesAt ?? null)
 }
 
 const initialState = {

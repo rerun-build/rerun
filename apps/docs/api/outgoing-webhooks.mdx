@@ -226,6 +226,7 @@ A self-hosted install can allow them with `RERUN_WEBHOOKS_PRIVATE_URLS=on`, to p
 
 - `run.started`, `run.skipped` and `brain_proposal.created` come from the machine of the workspace: they start once it runs a version of Rerun that sends them.
 - `run.skipped` is sent once per occurrence of a schedule that cannot start for lack of credit or over the subscription limit. A coworker that is switched off sends `coworker.paused` instead.
+- A run that hits the usage limit of its AI subscription with no backup free ends with `run.failed` (`error_code` `provider_usage_limit`) and carries `run.resumes_at`, the time the plan resets. The coworker then carries on by itself in a new run of the same conversation, which sends `run.started`.
 - `machine.alert` and `machine.recovered` watch the disk of the machine, at 80 % and 95 %. They are sent where Rerun measures the disk, on Rerun Cloud.
 - `credit.*` concern the Rerun credit, on Rerun Cloud.
 - The Chief of Staff sends no events: webhooks follow the coworkers.

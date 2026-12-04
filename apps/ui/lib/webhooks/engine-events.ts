@@ -70,6 +70,8 @@ export function webhookEventsOfNotification(payload: NotificationPayload, agent:
         steps: typeof metadata?.stepCount === 'number' ? metadata.stepCount : null,
         model: metadataString(metadata, 'model'),
         url,
+        // A run paused on its spent subscription: the conversation carries on in a new run at this hour.
+        ...(metadata?.status === 'paused' && { resumes_at: metadataString(metadata, 'resumesAt') }),
     }
     const events: WebhookEmit[] = [{ type, agentId: agent.id, dedupKey: `run:${runKey}:${type}`, data: { run } }]
 

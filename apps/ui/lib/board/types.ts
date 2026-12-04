@@ -24,6 +24,8 @@ export type SessionEntry = {
     agentId: string
     originAgentId: string | null
     status: SessionStatus
+    // Set while the conversation's run waits for its plan to reset, and carries on by itself then.
+    limitResumesAt?: string | null
 }
 
 // Lien « vivant » entre deux agents : un appel en cours (call_agent) de `source` vers `target`.

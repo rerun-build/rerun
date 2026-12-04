@@ -40,6 +40,14 @@ export function scriptRoutineSlugOf(metadata: unknown): string | null {
     return script === true && typeof scheduleSlug === 'string' && scheduleSlug ? scheduleSlug : null
 }
 
+// A run that stopped on a spent subscription with no backup, and that the engine carries on by itself
+// once the plan resets: the hour it does. It ends as an error for the hubs that do not read it.
+export function limitResumesAt(notification: Pick<StoredNotification, 'event' | 'metadata'>): string | null {
+    if (!isRunCompletion(notification.event)) return null
+    const { status, resumesAt } = (notification.metadata ?? {}) as { status?: unknown; resumesAt?: unknown }
+    return status === 'paused' && typeof resumesAt === 'string' && Number.isFinite(Date.parse(resumesAt)) ? resumesAt : null
+}
+
 export function completionStatus(notification: StoredNotification): SessionStatus | null {
     if (notification.event === 'agent.notification') {
         if (notification.kind === 'question') return 'awaiting_question' as unknown as SessionStatus
@@ -48,7 +56,7 @@ export function completionStatus(notification: StoredNotification): SessionStatu
         return 'awaiting_ack' as unknown as SessionStatus
     }
     if (!isRunCompletion(notification.event)) return null
-    if (notification.kind === 'done') return 'idle'
+    if (notification.kind === 'done' || limitResumesAt(notification)) return 'idle'
     if (notification.kind === 'error') return 'error'
     return null
 }

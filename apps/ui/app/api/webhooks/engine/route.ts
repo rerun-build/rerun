@@ -3,7 +3,7 @@ import { after } from 'next/server'
 import { closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
 import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.service'
 import { followAuthorOfCreatedTask } from '@/app/api/_services/notification-audience.service'
-import { recordNotification } from '@/app/api/_services/notification.service'
+import { liftLimitPause, recordNotification } from '@/app/api/_services/notification.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     const forwarded = engineWebhookEventSchema.safeParse(body)
     if (forwarded.success) {
         const event = forwarded.data
+        if (event.event === 'agent.run.started' && event.sessionId) await liftLimitPause(engine.workspaceId, event.agentId, event.sessionId).catch(err => console.error('[webhooks:engine] lifting the paused session failed', err))
         after(() => emitEngineWebhook(engine.workspaceId, event))
         return Response.json({ ok: true }, { status: 202 })
     }

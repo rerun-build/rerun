@@ -3249,6 +3249,7 @@ export type Database = {
           last_message_at: string | null
           last_message_author_id: string | null
           last_message_from: string | null
+          limit_resumes_at: string | null
           origin_agent_id: string | null
           owner_user_id: string | null
           outcome: Database["public"]["Enums"]["session_outcome"] | null
@@ -3272,6 +3273,7 @@ export type Database = {
           last_message_at?: string | null
           last_message_author_id?: string | null
           last_message_from?: string | null
+          limit_resumes_at?: string | null
           origin_agent_id?: string | null
           owner_user_id?: string | null
           outcome?: Database["public"]["Enums"]["session_outcome"] | null
@@ -3295,6 +3297,7 @@ export type Database = {
           last_message_at?: string | null
           last_message_author_id?: string | null
           last_message_from?: string | null
+          limit_resumes_at?: string | null
           origin_agent_id?: string | null
           owner_user_id?: string | null
           outcome?: Database["public"]["Enums"]["session_outcome"] | null

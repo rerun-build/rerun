@@ -15,7 +15,7 @@ import { ACCOUNT_REFUSED_ERROR_CODE, RERUN_BUDGET_ERROR_CODE, suppressesErrorEma
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { isPresent } from '@/lib/notifications/presence'
 import { emailReasonSentence } from '@/lib/notifications/reason-copy'
@@ -79,8 +79,9 @@ export async function recordNotification(token: string, payload: NotificationPay
     const notification: StoredNotification = { ...payload, kind }
 
     // A stopped run still has to clear the conversation's "working" state, but it is not news: the
-    // person who pressed Stop does not need "Run finished" in their inbox and in their mailbox.
-    if (isCancelled(notification)) {
+    // person who pressed Stop does not need "Run finished" in their inbox and in their mailbox. Nor
+    // does a run paused on its plan: the chat says when it carries on, and nothing failed.
+    if (isCancelled(notification) || limitResumesAt(notification)) {
         await applySessionStatus(supabase, agent ?? null, notification)
         return { ok: true }
     }
@@ -236,6 +237,19 @@ async function notifyingAgent(supabase: ServiceRoleClient, workspaceId: number, 
     return (await selectMaybeSingle(supabase, 'agents', ['id', 'name', 'space_id', 'kind'] as const, { workspace_id: workspaceId, engine_agent_id: engineAgentId })).data
 }
 
+// A run of a paused conversation, the engine's own once the plan reset or one someone started: the
+// pause is over, and the conversation works again, which the chat attaches to. Only a paused row
+// matches. The engine waits for this start to be delivered before such a run goes on, so a new pause
+// of that same run always lands after it.
+export async function liftLimitPause(workspaceId: number, engineAgentId: string, engineSessionId: string): Promise<void> {
+    const supabase = createServiceRoleClient()
+    const agent = await notifyingAgent(supabase, workspaceId, engineAgentId)
+    if (!agent) return
+    const { data: updated, error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'working', limit_resumes_at: null }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId).not('limit_resumes_at', 'is', null).select('id')
+    if (error) console.error('[notification] failed to lift the paused session', error)
+    if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
+}
+
 function isCancelled(notification: StoredNotification): boolean {
     return (notification.metadata as { status?: unknown } | null)?.status === 'cancelled'
 }
@@ -247,7 +261,7 @@ async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: stri
     try {
         // An archived conversation stays idle: the end of the run its archiving stopped must not bring
         // it back among what waits on someone.
-        let query = supabase.from('sessions').update<SessionUpdate>({ status }, { count: 'exact' }).eq('agent_id', agentId).eq('engine_session_id', notification.sessionId).is('archived_at', null)
+        let query = supabase.from('sessions').update<SessionUpdate>({ status, limit_resumes_at: limitResumesAt(notification) }, { count: 'exact' }).eq('agent_id', agentId).eq('engine_session_id', notification.sessionId).is('archived_at', null)
         // The other awaiting_* states hold because the run stopped on them and never emitted its
         // `done`. An `info` notification does not stop the run, so that `done` does arrive, seconds
         // later: without this guard it would clear the acknowledgement the notification just asked for.

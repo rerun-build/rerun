@@ -106,6 +106,13 @@ describe('what an engine message stands for', () => {
         expect(webhookEventsOfNotification(payload({ metadata: { status: 'cancelled' } }), AGENT, ORIGIN).map(event => event.type)).toEqual(['run.cancelled'])
     })
 
+    it('ends a run paused on its plan as failed, with the time the conversation carries on', () => {
+        const [paused] = webhookEventsOfNotification(payload({ kind: 'error', message: 'Message failed: usage limit', metadata: { status: 'paused', errorCode: 'provider_usage_limit', resumesAt: '2026-12-04T16:40:00.000Z' } }), AGENT, ORIGIN)
+        expect(paused).toMatchObject({ type: 'run.failed', data: { run: { status: 'failed', error_code: 'provider_usage_limit', resumes_at: '2026-12-04T16:40:00.000Z' } } })
+        const [failed] = webhookEventsOfNotification(payload({ kind: 'error', message: 'Stripe API returned 401' }), AGENT, ORIGIN)
+        expect(failed.data.run).not.toHaveProperty('resumes_at')
+    })
+
     it('reads the request from the tool the run stopped on', () => {
         const [event] = webhookEventsOfNotification(payload({ event: 'agent.notification', kind: 'approval', message: 'Send the invoice?', metadata: { toolName: 'mcp__rerun__request_approval', toolCallId: 'call-9' } }), AGENT, ORIGIN)
         expect(event).toMatchObject({ type: 'approval.requested', dedupKey: 'req:call-9', data: { request: { id: 'call-9', kind: 'approval', summary: 'Send the invoice?' } } })

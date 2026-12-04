@@ -655,8 +655,34 @@ describe('POST /api/webhooks/engine', () => {
 
             expect(response.status).toBe(202)
             const update = db.writes('sessions').find(write => write.method === 'update')
-            expect(update?.payload).toEqual({ status: 'idle' })
+            expect(update?.payload).toEqual({ status: 'idle', limit_resumes_at: null })
             expect(captureServer).not.toHaveBeenCalled()
+        })
+    })
+
+    describe('a run paused on its plan', () => {
+        const paused = { event: 'agent.message.completed', kind: 'error', message: 'Message failed: You have hit your usage limit', metadata: { status: 'paused', errorCode: 'provider_usage_limit', resumesAt: '2026-12-04T16:40:00.000Z', provider: 'codex' } }
+
+        it('leaves the conversation idle until the hour it carries on at, and tells nobody of a failure', async () => {
+            sandbox = false
+
+            const response = await POST(request(notification(paused)))
+            await afterResponse()
+
+            expect(response.status).toBe(202)
+            expect(db.writes('sessions').find(write => write.method === 'update')?.payload).toEqual({ status: 'idle', limit_resumes_at: '2026-12-04T16:40:00.000Z' })
+            expect(db.chainsOn('notifications').flat().find(call => call.method === 'insert')).toBeUndefined()
+            expect(sendNotificationEmail).not.toHaveBeenCalled()
+            expect(captureServer).not.toHaveBeenCalled()
+        })
+
+        it('works again once a run of the conversation starts, and only on a paused conversation', async () => {
+            const response = await POST(request({ event: 'agent.run.started', kind: 'info', agentId: 'engine-own', sessionId: 'engine-session', runId: 'run-2', message: 'schedule', source: 'chat', timestamp: '2026-12-04T16:40:30.000Z' }))
+
+            expect(response.status).toBe(202)
+            const lift = db.chainsOn('sessions').find(chain => chain.some(call => call.method === 'update'))
+            expect(lift?.find(call => call.method === 'update')?.args[0]).toEqual({ status: 'working', limit_resumes_at: null })
+            expect(lift).toEqual(expect.arrayContaining([expect.objectContaining({ method: 'eq', args: ['agent_id', 'agent-own'] }), expect.objectContaining({ method: 'eq', args: ['engine_session_id', 'engine-session'] }), expect.objectContaining({ method: 'not', args: ['limit_resumes_at', 'is', null] })]))
         })
     })
 })

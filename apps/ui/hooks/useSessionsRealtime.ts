@@ -24,6 +24,7 @@ export function useSessionsRealtime(enabled: boolean) {
                 agentId: row.agent_id,
                 originAgentId: row.origin_agent_id,
                 status: (row.status as SessionStatus) || 'idle',
+                limitResumesAt: row.limit_resumes_at ?? null,
             })
         },
         onUpdate: row => {
@@ -33,6 +34,7 @@ export function useSessionsRealtime(enabled: boolean) {
                 agentId: row.agent_id,
                 originAgentId: row.origin_agent_id,
                 status: (row.status as SessionStatus) || 'idle',
+                limitResumesAt: row.limit_resumes_at ?? null,
             })
         },
         onDelete: row => {
