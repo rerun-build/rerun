@@ -2,7 +2,8 @@ import { actorFromContext, assertAgentAccess, assertSessionInWorkspace, keepVisi
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, type SessionUsageSeed, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { type HistoryMessage, transformEngineMessages } from '@/lib/chat/engine-history'
-import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot } from '@/lib/chat/session-snapshot'
+import { readTranscriptTail, transcriptPageOf } from '@/lib/chat/transcript-page'
+import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
 import { openSkillProposal, PEEK_STATUSES, pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
@@ -11,12 +12,13 @@ import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
 import { sanitizeIlike } from '@/lib/search/ilike'
-import { cancelRun, deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
+import { cancelRun, deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
 import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineSession, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
+import { EMPTY_MESSAGE_PAGE } from '@/lib/engine/message-page'
 import { sourcesOf, type SessionHistoryFilter } from '@/lib/chat/history-filter'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type SessionKind, type SessionOutcome, type SessionStatus, type ToHandleList } from '@rerun/contracts'
+import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type SessionKind, type SessionOutcome, type SessionStatus, type ToHandleList } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -634,33 +636,52 @@ export async function readSessionTranscript(sessionId: string, actor?: Actor): P
     return { messages: transformEngineMessages(messages), updatedAt: ctx.updatedAt ?? null }
 }
 
-// What the conversation waits on, read the way the chat would read it when opened. Without its
-// proposals, the request is still worth showing.
+// The turns before `before`, a message the chat holds. Null when that message is gone.
+export async function readSessionPage(sessionId: string, before: string): Promise<TranscriptPage | null> {
+    const ctx = await getSessionEngineContext(sessionId)
+    const engineBefore = engineMessageIdOf(before)
+    if (!ctx || !ctx.engineSessionId || !engineBefore) return null
+    const page = await getSessionMessagePage(ctx.conn, ctx.engineAgentId, ctx.engineSessionId, { turns: MESSAGE_PAGE_TURNS, before: engineBefore })
+    return page && transcriptPageOf(page)
+}
+
+// What a conversation on screen reads once a run moved it: from its last message of the user on. When
+// that message went (deleted, edited), the last `turns` turns, for the chat to start over from.
+export async function readSessionTail(sessionId: string, from: string | null, turns = MESSAGE_PAGE_TURNS): Promise<TranscriptTail> {
+    const ctx = await getSessionEngineContext(sessionId)
+    if (!ctx || !ctx.engineSessionId) return { messages: [], olderCursor: null, from: null }
+    const { conn, engineAgentId, engineSessionId } = ctx
+    return readTranscriptTail(query => getSessionMessagePage(conn, engineAgentId, engineSessionId, query), from, turns)
+}
+
+// What the conversation waits on, read the way the chat would read it when opened: its last turn is
+// enough. Without its proposals, the request is still worth showing.
 export async function readPendingRequest(sessionId: string, actor?: Actor): Promise<PendingRequestPeek> {
     const ctx = await getSessionEngineContext(sessionId, actor)
     if (!ctx || !ctx.engineSessionId) return pendingRequestPeek([])
     const { conn, engineAgentId, engineSessionId } = ctx
-    const [messages, proposals] = await Promise.all([getSessionMessages(conn, engineAgentId, engineSessionId).then(transformEngineMessages), listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => [])])
-    return pendingRequestPeek(messages, openSkillProposal(proposals))
+    const [lastTurn, proposals] = await Promise.all([getSessionMessagePage(conn, engineAgentId, engineSessionId, { turns: 1 }),listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => [])])
+    return pendingRequestPeek(transformEngineMessages(lastTurn?.messages ?? []), openSkillProposal(proposals))
 }
 
 // Everything a reopened conversation shows, from one resolution of the session and one read of its
-// runs. Each part fails on its own: a transcript with no usage gauge beats no transcript at all.
+// runs: its last turns, the older ones read as the person scrolls up. Each part fails on its own: a
+// transcript with no usage gauge beats no transcript at all.
 export async function readSessionSnapshot(sessionId: string): Promise<SessionSnapshot> {
     const ctx = await getSessionEngineContext(sessionId)
     if (!ctx || !ctx.engineSessionId) return EMPTY_SESSION_SNAPSHOT
     const { conn, engineAgentId, engineSessionId } = ctx
 
-    const [messages, runs, proposals] = await Promise.all([
-        getSessionMessages(conn, engineAgentId, engineSessionId)
-            .then(transformEngineMessages)
-            .catch(() => []),
+    const [page, runs, proposals] = await Promise.all([
+        getSessionMessagePage(conn, engineAgentId, engineSessionId, { turns: MESSAGE_PAGE_TURNS })
+            .then(last => transcriptPageOf(last ?? EMPTY_MESSAGE_PAGE))
+            .catch(() => transcriptPageOf(EMPTY_MESSAGE_PAGE)),
         listSessionRuns(conn, engineAgentId, engineSessionId).catch(() => null),
         listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => []),
     ])
     const usage = runs?.lastDone ? await readUsageSeed(conn, engineAgentId, runs.lastDone).catch(() => null) : null
 
-    return { messages, usage, lastError: lastRunError(runs?.latest), activeRunId: runs?.running?.id ?? null, proposals }
+    return { ...page, usage, lastError: lastRunError(runs?.latest), activeRunId: runs?.running?.id ?? null, proposals }
 }
 
 // Whether the machine running the conversation can edit and delete its messages: a box that has

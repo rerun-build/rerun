@@ -19,6 +19,8 @@ import {
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
     ENGINE_CAPABILITY_FOREMAN_FILES,
     ENGINE_CAPABILITY_MESSAGE_EDIT,
+    ENGINE_CAPABILITY_MESSAGE_PAGE,
+    MESSAGE_NOT_FOUND,
     ENGINE_CAPABILITY_SESSION_ARCHIVE,
     ENGINE_CAPABILITY_SIDE_QUESTION,
     sideQuestionErrorOf,
@@ -193,6 +195,7 @@ import {
     engineSkillProposalSchema,
     engineSkillProposalsListSchema,
 } from './types'
+import { pageOfMessages, type EngineMessagePage, type MessagePageQuery } from './message-page'
 
 const CHAT_TIMEOUT_MS = Number(process.env.ENGINE_CHAT_TIMEOUT_MS) || 60 * 60 * 1000
 
@@ -614,6 +617,23 @@ export async function getSessionMessages(conn: EngineConnection, agentId: string
     return engineMessagesListSchema.parse(await res.json()).messages
 }
 
+// A page of a conversation. An engine that predates paging answers the whole of it, which is cut here
+// the same way: the caller gets the same page either way. Null when `before` or `from` is gone; any
+// other refusal throws, so a failed read is never taken for a conversation with nothing in it.
+export async function getSessionMessagePage(conn: EngineConnection, agentId: string, sessionId: string, query: MessagePageQuery): Promise<EngineMessagePage | null> {
+    if (!(await supportsMessagePaging(conn))) return pageOfMessages(await getSessionMessages(conn, agentId, sessionId), query)
+    const params = new URLSearchParams('from' in query ? { from: query.from } : { turns: String(query.turns), ...(query.before && { before: query.before }) })
+    const path = `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages?${params}`
+    const res = await fetchEngine(`${conn.baseUrl}${path}`, { headers: buildHeaders(conn) })
+    if (!res.ok) {
+        const body = await res.text().catch(() => '')
+        if (res.status === 404 && body.includes(`"${MESSAGE_NOT_FOUND}"`)) return null
+        throw new EngineRequestError(`rerun-engine GET ${path} failed: ${res.status} ${body}`, res.status)
+    }
+    const page = engineMessagesListSchema.parse(await res.json())
+    return { messages: page.messages, olderCursor: page.olderCursor ?? null }
+}
+
 // The ids of the rows that went: a reply takes its tool calls and their results with it.
 export async function deleteSessionMessage(conn: EngineConnection, agentId: string, sessionId: string, messageId: string): Promise<string[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages/${encodeURIComponent(messageId)}`, { method: 'DELETE' }, d => engineDeletedMessagesSchema.parse(d).deletedIds)
@@ -825,6 +845,10 @@ export async function supportsFolderZip(conn: EngineConnection): Promise<boolean
 
 export async function supportsMessageEdit(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MESSAGE_EDIT)
+}
+
+export async function supportsMessagePaging(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_MESSAGE_PAGE)
 }
 
 export async function supportsSessionArchive(conn: EngineConnection): Promise<boolean> {

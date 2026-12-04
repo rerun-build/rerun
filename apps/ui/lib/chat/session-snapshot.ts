@@ -2,17 +2,25 @@ import type { GeneralSession, SessionUsageSeed } from '@/app/api/_services/chat.
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 
-// What a reopened conversation needs in one read: transcript, context gauge, why the last run
+// A stretch of a conversation, from a message of the user on. `olderCursor` is the id of its first
+// message while older ones are left to read (`/api/sessions/:id/messages?before=`), null once the
+// conversation starts on it.
+export type TranscriptPage = { messages: HistoryMessage[]; olderCursor: string | null }
+
+// What a conversation on screen reads again once a run moved it: `from` the message asked for, or the
+// last turns when that message is gone (`from: null`), which then replace the whole conversation.
+export type TranscriptTail = TranscriptPage & { from: string | null }
+
+// What a reopened conversation needs in one read: its last turns, context gauge, why the last run
 // failed, the run to attach to, and the skill proposals still waiting.
-export type SessionSnapshot = {
-    messages: HistoryMessage[]
+export type SessionSnapshot = TranscriptPage & {
     usage: SessionUsageSeed | null
     lastError: string | null
     activeRunId: string | null
     proposals: EngineSkillProposal[]
 }
 
-export const EMPTY_SESSION_SNAPSHOT: SessionSnapshot = { messages: [], usage: null, lastError: null, activeRunId: null, proposals: [] }
+export const EMPTY_SESSION_SNAPSHOT: SessionSnapshot = { messages: [], olderCursor: null, usage: null, lastError: null, activeRunId: null, proposals: [] }
 
 // Both reads below go to a route rather than a server action. Actions from one page run one after
 // the other, so the transcript used to wait behind everything the panel mounts with it; a fetch
@@ -22,6 +30,27 @@ export const EMPTY_SESSION_SNAPSHOT: SessionSnapshot = { messages: [], usage: nu
 export async function fetchSessionSnapshot(sessionId: string): Promise<SessionSnapshot> {
     const res = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/snapshot`, { cache: 'no-store' })
     return res.ok ? ((await res.json()) as SessionSnapshot) : EMPTY_SESSION_SNAPSHOT
+}
+
+// The query of a tail read: `from` always (empty when the chat holds no message of the engine), `turns`
+// only then.
+export function tailQuery(from: string | null, turns?: number): string {
+    return new URLSearchParams({ from: from ?? '', ...(turns !== undefined && { turns: String(turns) }) }).toString()
+}
+
+// What the conversation added after `from`, the last message of the user the chat holds; when it holds
+// none, its last `turns` turns. Null when the read failed: the chat keeps what it shows.
+export async function fetchSessionTail(sessionId: string, from: string | null, turns?: number): Promise<TranscriptTail | null> {
+    const res = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/transcript?${tailQuery(from, turns)}`, { cache: 'no-store' })
+    return res.ok ? ((await res.json()) as TranscriptTail) : null
+}
+
+// The turns before `before`, the first message the chat holds. Throws when the read failed, so the
+// chat can offer to try again.
+export async function fetchSessionPage(sessionId: string, before: string): Promise<TranscriptPage> {
+    const res = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}/messages?before=${encodeURIComponent(before)}`, { cache: 'no-store' })
+    if (!res.ok) throw new Error(`older messages: ${res.status}`)
+    return (await res.json()) as TranscriptPage
 }
 
 export async function fetchSessionTranscript(sessionId: string): Promise<HistoryMessage[]> {
