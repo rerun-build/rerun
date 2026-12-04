@@ -408,5 +408,5 @@ export function useForemanChat() {
 
     const older = useMemo(() => ({ olderLeft: conversationWindow.olderLeft, loading: conversationWindow.loadingOlder, failed: conversationWindow.olderFailed, onLoad: conversationWindow.loadOlder, onRetry: conversationWindow.retryOlder }), [conversationWindow.olderLeft, conversationWindow.loadingOlder, conversationWindow.olderFailed, conversationWindow.loadOlder, conversationWindow.retryOlder])
 
-    return { ...chat, older, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
+    return { ...chat, older, readHistory, applyHistory, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
 }

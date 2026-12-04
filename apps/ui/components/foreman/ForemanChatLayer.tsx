@@ -4,7 +4,7 @@ import { restoreConversationAction } from '@/app/api/_actions/session.actions'
 import type { UIMessage } from 'ai'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref, type RefObject } from 'react'
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import { useScrollFade } from '@rerun/ui/primitives'
 
@@ -54,6 +54,9 @@ import { skillProposalRow, type ForemanSkillProposals } from './widgets/skill-pr
 // De quoi laisser un message entier se dissoudre plutôt que d'en gommer la dernière ligne.
 const SCROLL_FADE = 56
 
+/** What the column's message actions reach of the stack: where the messages are, and its follow of the end. */
+export type ForemanChatLayerHandle = { root: () => HTMLElement | null; stopFollowing: () => void }
+
 type ForemanChatLayerProps = {
     messages: UIMessage[]
     streaming?: boolean
@@ -102,6 +105,11 @@ type ForemanChatLayerProps = {
     onStackElement?: (element: HTMLElement | null) => void
     /** The column is folded away: the welcome orb is out of sight and stops moving. */
     orbPaused?: boolean
+    /** A message with its selection and its actions, as a coworker's transcript wraps it. */
+    wrap?: (message: UIMessage, view: ReactElement) => ReactNode
+    /** The selected message hides its own Regenerate: the bar under it holds the actions. */
+    selectedId?: string | null
+    handleRef?: Ref<ForemanChatLayerHandle>
     className?: string
 }
 
@@ -112,7 +120,7 @@ type ForemanChatLayerProps = {
  * Le défilement est celui du chat d'un agent : `Conversation` colle au bas et rend le même bouton de
  * retour en bas.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined
@@ -149,6 +157,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const runOnScreen = useMemo(() => runUsesScreen(messages), [messages])
     const screenShown = (!!streaming && runOnScreen) || !!takeoverAsk
     const [root, setRoot] = useState<HTMLDivElement | null>(null)
+    useImperativeHandle(handleRef, () => ({ root: () => root, stopFollowing: () => conversationRef.current?.stopScroll() }), [root])
     // `null` fait disparaître la part, `undefined` la rend à son étape d'outil normale : la question
     // de l'engine se dessine après le dernier message et sort donc de la pile. Le littéral compte :
     // un composant qui rend `null` laisserait, lui, un nœud vide dans la pile.
@@ -239,7 +248,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                         renderToolPart={renderToolPart}
                                         mentions={mentions}
                                         onStopTask={onStopTask}
-                                        onRegenerate={engineHitl && index === visible.length - 1 ? undefined : actions?.onRegenerate}
+                                        onRegenerate={(engineHitl && index === visible.length - 1) || selectedId === message.id ? undefined : actions?.onRegenerate}
                                         onRateMessage={actions?.onRate}
                                         feedbackRating={actions ? actions.ratingOf(message.id) : undefined}
                                         hitlCall={hitlCallBefore(visible, index)}
@@ -247,6 +256,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                         onSendMessage={sendQuickReply}
                                         onDraftReply={onPrefill}
                                         onOpenTable={onOpenTable}
+                                        wrap={wrap}
                                     />,
                                     ...(threadBranches(threadRows.after.get(index)) ?? []),
                                 ])

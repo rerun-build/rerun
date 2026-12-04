@@ -10,14 +10,16 @@ export type MessageActionItem = {
     disabledReason?: string
 }
 
-export type MessageActionAvailability = { isUser: boolean; editBlockedReason?: string; changeBlockedReason?: string }
+// `offered`: the actions this chat knows how to run, all of them when absent.
+export type MessageActionAvailability = { isUser: boolean; editBlockedReason?: string; changeBlockedReason?: string; offered?: readonly MessageAction[] }
 
 // The same actions, in the same order, in the bar under a selected message and in its menu.
-export function messageActionItems({ isUser, editBlockedReason, changeBlockedReason }: MessageActionAvailability): MessageActionItem[] {
-    return [
+export function messageActionItems({ isUser, editBlockedReason, changeBlockedReason, offered }: MessageActionAvailability): MessageActionItem[] {
+    const items: MessageActionItem[] = [
         isUser ? { action: 'edit', icon: PencilIcon, disabledReason: changeBlockedReason ?? editBlockedReason } : { action: 'regenerate', icon: RefreshCcwIcon, disabledReason: changeBlockedReason },
         { action: 'copy', icon: CopyIcon },
         { action: 'link', icon: LinkIcon },
         { action: 'delete', icon: Trash2Icon, disabledReason: changeBlockedReason },
     ]
+    return offered ? items.filter(item => offered.includes(item.action)) : items
 }

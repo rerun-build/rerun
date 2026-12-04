@@ -741,6 +741,7 @@ export async function deleteConversationMessage(sessionId: string, messageId: st
         throw err
     }
     await settleAfterDelete(sessionId, ctx.conn, ctx.engineAgentId, ctx.engineSessionId).catch(err => console.error('[conversation] could not settle the row after a deleted message', err))
+    await copyToShippedForemanRow(sessionId)
     return deletedIds
 }
 

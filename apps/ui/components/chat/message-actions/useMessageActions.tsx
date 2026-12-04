@@ -46,6 +46,8 @@ type MessageActionsOptions = {
     // The error of the chat's last send: a replacement the hub refused leaves the screen cut short.
     error: Error | undefined
     clearError: () => void
+    // The actions this chat runs, all of them when absent: the Chief of Staff's neither edits nor replays.
+    offered?: readonly MessageAction[]
 }
 
 // Parsing the markers of every message on every streamed chunk adds up; a message object only
@@ -66,7 +68,7 @@ function rowOf(root: HTMLElement | null, messageId: string): HTMLElement | null 
     return root?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(messageId)}"]`) ?? null
 }
 
-export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError }: MessageActionsOptions) {
+export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered }: MessageActionsOptions) {
     const t = useTranslations('chat.messageActions')
     const errorText = useErrorText()
     const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -180,6 +182,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
 
     const run = useCallback(
         (action: MessageAction, message: UIMessage, selectedText?: string) => {
+            if (offered && !offered.includes(action)) return
             const changing = action === 'edit' || action === 'regenerate' || action === 'delete'
             if (changing && busy) return
             if (action === 'edit' && message.role === 'user' && editableTextOf(message)) {
@@ -194,7 +197,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             if (action === 'link') void copyLink(message.id)
             if (action === 'delete') setDeletingId(message.id)
         },
-        [busy, regenerateReply, copyLink, t]
+        [offered, busy, regenerateReply, copyLink, t]
     )
 
     const confirmDelete = useCallback(async () => {
@@ -293,7 +296,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             // Text selected in the thread takes R to quote it (QuoteSelectionPill), not to regenerate.
             if (action === 'regenerate' && hasQuotableSelection(rootRef.current)) return
             const message = messagesRef.current.find(item => item.id === selectedId)
-            if (!action || !message) return
+            if (!action || !message || (offered && !offered.includes(action))) return
             if (action === 'edit' && message.role !== 'user') return
             if (action === 'regenerate' && message.role !== 'assistant') return
             handled()
@@ -301,7 +304,7 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
         }
         window.addEventListener('keydown', onKeyDown, true)
         return () => window.removeEventListener('keydown', onKeyDown, true)
-    }, [active, editingId, deletingId, selectedId, selectableIds, rootRef, inputRef, select, release, run])
+    }, [active, editingId, deletingId, selectedId, selectableIds, rootRef, inputRef, offered, select, release, run])
 
     useEffect(() => {
         if (!active || !selectedId || editingId || deletingId) return
@@ -351,14 +354,14 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
                 if (editable) return <InlineMessageEditor key={message.id} initial={editable.text} onSave={text => saveEdit(message.id, text)} onCancel={() => setEditingId(null)} />
             }
             const isUser = message.role === 'user'
-            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined })
+            const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined, offered })
             return (
                 <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)}>
                     {view}
                 </SelectableMessage>
             )
         },
-        [editingId, selectedId, leavingId, changeBlockedReason, saveEdit, release, select, run, t]
+        [editingId, selectedId, leavingId, changeBlockedReason, offered, saveEdit, release, select, run, t]
     )
 
     const deletingMessage = messages.find(message => message.id === deletingId)

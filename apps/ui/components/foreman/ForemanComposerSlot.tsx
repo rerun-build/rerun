@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
-import { useCallback, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
 
 import { mentionMenuBox, useMentionAutocomplete, type MentionMenuBox } from '@/components/chat/MentionAutocomplete'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
@@ -42,12 +42,16 @@ type ForemanComposerSlotProps = Omit<ForemanComposerProps, keyof ForemanComposer
     framed?: boolean
     /** What waits on the user above the field, as a coworker's chat pins its skill proposals. */
     above?: ReactNode
+    /** Runs after the mentions had their say: ↑ in an empty field reaches the messages. */
+    onComposerKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void
+    /** Handed the field, for the messages to give the focus back to it. */
+    fieldRef?: RefObject<HTMLTextAreaElement | null>
     ref?: Ref<HTMLDivElement>
 }
 
 const NO_SKILLS: ReturnType<typeof useAgentSkillSummaries> = []
 
-export function ForemanComposerSlot({ aside, sessionId, framed = false, above, ref, ...composer }: ForemanComposerSlotProps) {
+export function ForemanComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDown, fieldRef, ref, ...composer }: ForemanComposerSlotProps) {
     const bare = aside
 
     const { composerRef } = composer
@@ -65,6 +69,16 @@ export function ForemanComposerSlot({ aside, sessionId, framed = false, above, r
     const sideCommands = useSideQuestionCommands(side)
     const { inputRef, menu: mentionMenu, tokens: mentionTokens, commands: mentionCommands, textareaProps: mentionTextareaProps } = useMentionAutocomplete(mentionAgents, mentionSkills, syncComposer, mentionComputers.computers, mentionComputers.refresh, undefined, sideCommands)
     const composerShown = !aside
+    useEffect(() => {
+        if (fieldRef) fieldRef.current = inputRef.current
+    })
+    const textareaProps = {
+        ...mentionTextareaProps,
+        onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => {
+            mentionTextareaProps.onKeyDown(event)
+            onComposerKeyDown?.(event)
+        },
+    }
 
     // The composer folds inside an `overflow-hidden` box that would clip the menu, so the menu is
     // placed against the slot itself and sits on the field.
@@ -97,7 +111,7 @@ export function ForemanComposerSlot({ aside, sessionId, framed = false, above, r
                 {composerShown && (
                     <motion.div key="composer" {...SLOT_MOTION} className="overflow-hidden pb-px">
                         {/* Keyed on the conversation: the field reads the draft of the one taking the screen. */}
-                        <ForemanComposer key={composer.uid} {...composer} textareaRef={inputRef} textareaProps={mentionTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={side} />
+                        <ForemanComposer key={composer.uid} {...composer} textareaRef={inputRef} textareaProps={textareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={side} />
                     </motion.div>
                 )}
             </AnimatePresence>
