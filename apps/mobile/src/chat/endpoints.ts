@@ -4,7 +4,7 @@ import { randomUUID } from 'expo-crypto'
 
 import { fetchActiveRun, fetchConversationPage, fetchMessages, stopConversation, type PageQuery } from '@/api/chat'
 import type { FileOwner } from '@/api/files'
-import { fetchForemanActiveRun, fetchForemanMessages, stopForeman } from '@/api/foreman'
+import { fetchForemanActiveRun, fetchForemanMessages, fetchForemanPage, stopForeman } from '@/api/foreman'
 
 type Caller = { accessToken: string; workspaceId: number }
 
@@ -60,6 +60,7 @@ export function foremanEndpoints(filesOnEngine: () => boolean, { general = false
         sendBody: (sessionId, text) => ({ sessionId: sessionId ?? draftId, kind: general ? 'general' : 'thread', text }),
         bornSessionOf: response => (response.ok ? (response.headers.get('X-Session-Id') ?? draftId) : null),
         messages: async (caller, sessionId) => ({ messages: (await fetchForemanMessages(caller, sessionId)) as UIMessage[], etag: null, updatedAt: null }),
+        page: async (caller, sessionId, query) => ({ ...((await fetchForemanPage(caller, sessionId, query)) as Omit<TranscriptPageRead, 'updatedAt'>), updatedAt: null }),
         activeRun: fetchForemanActiveRun,
         stop: stopForeman,
         fileOwner: sessionId => (filesOnEngine() ? { kind: 'agent', agentId: FOREMAN_AGENT_ID } : { kind: 'foreman', sessionId: sessionId ?? draftId }),

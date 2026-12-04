@@ -152,6 +152,12 @@ export const foremanEngineConversationSchema = z
     .nullable()
 export const foremanEngineMessagesSchema = z.object({ messages: z.array(foremanMessageSchema) })
 
+// GET /api/chat/foreman/engine/messages: a page of one of the caller's conversations, as a coworker's
+// (`conversationPageSchema`). `before`: the turns before that message. `from`: what follows that
+// message, the last of the user the app holds; empty, the last `turns` turns.
+export const foremanPageQuerySchema = z.object({ sessionId: z.string(), before: z.string().optional(), from: z.string().optional(), turns: z.string().optional() })
+export const foremanPageSchema = z.object({ messages: z.array(foremanMessageSchema), olderCursor: z.string().nullable(), from: z.string().nullable() })
+
 const templateCategorySchema = z.enum(TEMPLATE_CATEGORIES)
 
 // POST /api/v1/onboarding/intake: the welcome card's answers, the same four the web card hands over.
