@@ -69,10 +69,12 @@ function StandingBuddy({ agentId, mood, active, editing, showsTop }: StandingBud
             />
             <SketchCorners shown={shown} />
             <span aria-hidden className={cn('pointer-events-none absolute bottom-2 left-1/2 h-4 -translate-x-1/2 rounded-[50%] border border-dashed border-foreground/35 transition-all duration-500', up ? 'w-[56%] opacity-100' : 'w-[40%] opacity-0')} />
-            <span className="absolute inset-0 flex items-center justify-center" style={isoTurn}>
+            {/* A face turned edge-on under the perspective still catches clicks along the card's centre line,
+                far below the buddy (RER-713): the button takes the pointer, never the drawings. */}
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center" style={isoTurn}>
                 <AgentBuddy agentId={agentId} mood={showsTop ? 'idle' : mood} size={SIZE} facing="left" alive closesEyesAtRest={!showsTop} />
             </span>
-            <span className="absolute inset-0 flex items-center justify-center" style={frontTurn}>
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center" style={frontTurn}>
                 <FrontBuddy agentId={agentId} size={SIZE} />
             </span>
         </span>
