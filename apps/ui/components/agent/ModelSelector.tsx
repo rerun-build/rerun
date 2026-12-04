@@ -22,7 +22,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import type { SuccessResult } from '@/lib/i18n/action-error'
 import { refusedModelReason } from '@/lib/engine/model-groups'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
-import { pillUsage } from '@/lib/engine/ai-sources'
+import { creditGatesModels, pillUsage } from '@/lib/engine/ai-sources'
 import { modelLabel } from '@/lib/engine/models'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { CheckIcon, ChevronDownIcon, Settings2Icon, StarIcon } from '@/lib/icons'
@@ -473,7 +473,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                     >
                         {group.models.map(m => {
                             const levelOfRow = rowEffort(group, m.id)
-                            const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
+                            const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID || !creditGatesModels(rerunCredit) ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
                             if (disabledReason) {
                                 return (
                                     <TooltipDisabledReason key={m.id} reason={disabledReason} side="right" className="flex w-full">

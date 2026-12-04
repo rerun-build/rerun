@@ -39,7 +39,8 @@ export async function loadWorkspaceAccess(ctx: OrganizationContext, workspaceId:
     const [{ data, error }, defaults] = await Promise.all([selectMaybeSingle(ctx.supabase, 'workspaces', ['organization_settings'] as const, { id: workspaceId }), loadOrganizationDefaults(ctx)])
     if (error) throw new Error(error.message)
     if (!data?.organization_settings) return { followsDefaults: true, settings: defaults }
-    return { followsDefaults: false, settings: readWorkspaceSettings(data.organization_settings, defaults) }
+    // Read as the hub reads it (`workspaceFeaturesOf`): the console never shows closed what the hub leaves open.
+    return { followsDefaults: false, settings: readWorkspaceSettings(data.organization_settings) }
 }
 
 // `null` puts the workspace back on the organization's defaults.

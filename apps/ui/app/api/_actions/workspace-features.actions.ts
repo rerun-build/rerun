@@ -3,9 +3,13 @@
 import { FULL_ACCESS, type WorkspaceFeatures } from '@rerun/contracts'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { runsOnOrganizationKey } from '@/ee/services/organization-models.service'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 
-export async function loadWorkspaceFeaturesAction(): Promise<WorkspaceFeatures> {
+// What the organization that runs the workspace set for it: what its client may do, and whether its own
+// key pays for the models.
+export async function loadWorkspaceFeaturesAction(): Promise<{ features: WorkspaceFeatures; modelsOnOrganizationKey: boolean }> {
     const ctx = await requireWorkspaceContext()
-    return ctx.organizationStaff ? FULL_ACCESS : workspaceFeaturesOf(ctx.workspace.id)
+    const [features, modelsOnOrganizationKey] = await Promise.all([ctx.organizationStaff ? FULL_ACCESS : workspaceFeaturesOf(ctx.workspace.id), runsOnOrganizationKey(ctx.workspace)])
+    return { features, modelsOnOrganizationKey }
 }

@@ -25,6 +25,30 @@ const claude = { ...rerun, id: 'c1', name: 'Claude', provider: 'claude', models:
 // A lifetime workspace as it stands in production (RER-498): every credit column at 0.
 const lifetime = { plan: 'lifetime', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0, current_period_end: null, rerun_credit_paused_at: null, organization_id: null }
 
+describe('a workspace whose organization pays the models with its own key', () => {
+    const t = englishTranslator('connections')
+    const neverGiven = { ...lifetime, plan: 'managed', organization_id: 'org' }
+
+    beforeEach(() => {
+        billing.enabled = true
+    })
+
+    it('runs the Rerun models with no credit given, and shows no gauge for them', () => {
+        const credit = rerunCreditOf(neverGiven, { modelsOnOrganizationKey: true })
+        expect(credit.none).toBe(true)
+        expect(isRerunNotIncluded(rerun, credit)).toBe(false)
+        expect(isCreditExhausted(rerun, credit)).toBe(false)
+        expect(isUsable(rerun, credit)).toBe(true)
+        expect(creditWindowView(credit, t, 'en')).toBeNull()
+    })
+
+    it('runs them once the credit it was given is spent', () => {
+        const spent = { ...neverGiven, rerun_topup_micros: 0, rerun_budget_micros: 1_000_000, rerun_used_micros: 1_000_000 }
+        expect(isUsable(rerun, rerunCreditOf(spent))).toBe(false)
+        expect(isUsable(rerun, rerunCreditOf(spent, { modelsOnOrganizationKey: true }))).toBe(true)
+    })
+})
+
 describe('a workspace whose plan carries no Rerun credit', () => {
     const t = englishTranslator('connections')
 

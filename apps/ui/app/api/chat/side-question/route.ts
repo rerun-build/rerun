@@ -6,6 +6,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { isConversationId } from '@/lib/chat/conversation-id'
 import { answerOnTheSide, sideQuestionError } from '@/lib/chat/side-question.server'
+import { turnRulesFor } from '@/lib/workspace/features.server'
 
 // A quick question to a coworker beside its conversation (`/btw`): answered at once, while its run
 // goes on, and kept out of the conversation.
@@ -38,5 +39,6 @@ export async function POST(request: Request) {
         }
     }
 
-    return answerOnTheSide(target, { engineSessionId, question, connectionId, model }, `agent=${agentId}`)
+    const { modelChoice } = await turnRulesFor(actor)
+    return answerOnTheSide(target, { engineSessionId, question, ...(modelChoice ? { connectionId, model } : {}) }, `agent=${agentId}`)
 }

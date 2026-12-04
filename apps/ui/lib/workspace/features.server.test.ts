@@ -11,7 +11,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({
 }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
 
-const { assertToolAllowed, featuresForActor, FeatureUnavailableError, workspaceFeaturesOf } = await import('./features.server')
+const { assertToolAllowed, featuresForActor, FeatureUnavailableError, turnRulesFor, workspaceFeaturesOf } = await import('./features.server')
 
 const MEMBER = { kind: 'user', userId: 'u1', workspaceId: 2, role: 'admin', boxScope: 'all' } as const
 const STAFF = { ...MEMBER, organizationStaff: true } as const
@@ -45,5 +45,16 @@ describe('the guards', () => {
 
     it('lets through what needs nothing', async () => {
         await expect(assertToolAllowed(MEMBER, 'list_agents')).resolves.toBeUndefined()
+    })
+})
+
+describe('turnRulesFor', () => {
+    it('takes the model choice and the make-up away from the client of a use only workspace', async () => {
+        expect(await turnRulesFor(MEMBER)).toEqual({ modelChoice: false, privateSetup: true })
+    })
+
+    it('holds nothing back from the organization team, nor where no organization runs the workspace', async () => {
+        expect(await turnRulesFor(STAFF)).toEqual({ modelChoice: true, privateSetup: false })
+        expect(await turnRulesFor({ ...MEMBER, workspaceId: 1 })).toEqual({ modelChoice: true, privateSetup: false })
     })
 })

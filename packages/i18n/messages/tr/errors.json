@@ -716,5 +716,6 @@
     "workspaceDeletionBusy": "Bir coworker hâlâ çalışıyor. Durduğunda tekrar deneyin.",
     "featureUnavailable": "Bu özellik bu çalışma alanında kullanılamıyor.",
     "organizationModelKeyRefused": "OpenRouter bu anahtarı kabul etmedi. Kontrol edip tekrar deneyin.",
-    "organizationModelKeyMissing": "Kullanmadan önce bir OpenRouter anahtarı ekleyin."
+    "organizationModelKeyMissing": "Kullanmadan önce bir OpenRouter anahtarı ekleyin.",
+    "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin."
 }

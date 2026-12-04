@@ -4,6 +4,7 @@ import { RERUN_TIERS, type OrganizationModels, type OrganizationModelSource, typ
 import { useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
 
+import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ChoiceCards } from '@/components/ui/choice-cards'
@@ -43,6 +44,7 @@ export function ModelsView({ models, rerunModels, block, onSave }: ModelsViewPro
     const [key, setKey] = useState('')
     const [saving, setSaving] = useState<'key' | 'settings' | 'remove' | null>(null)
     const [error, setError] = useState<string | null>(null)
+    const [confirmingRemoval, setConfirmingRemoval] = useState(false)
 
     const savedKey = JSON.stringify(draftOf(models))
     const [startedFrom, setStartedFrom] = useState(savedKey)
@@ -131,7 +133,7 @@ export function ModelsView({ models, rerunModels, block, onSave }: ModelsViewPro
                             </TooltipDisabledReason>
                             {models.keyHint && (
                                 <TooltipDisabledReason reason={blockReason}>
-                                    <Button type="button" variant="ghost" loading={saving === 'remove'} disabled={!!blockReason} onClick={() => void run('remove', { key: null })}>
+                                    <Button type="button" variant="ghost" loading={saving === 'remove'} disabled={!!blockReason} onClick={() => setConfirmingRemoval(true)}>
                                         {t('key.remove')}
                                     </Button>
                                 </TooltipDisabledReason>
@@ -159,6 +161,7 @@ export function ModelsView({ models, rerunModels, block, onSave }: ModelsViewPro
                     </div>
                 </Section>
             </div>
+            <ConfirmDialog open={confirmingRemoval} onOpenChange={setConfirmingRemoval} title={t('key.removeConfirm.title')} description={t('key.removeConfirm.description')} confirmLabel={t('key.remove')} onConfirm={() => void run('remove', { key: null })} />
         </Page>
     )
 }

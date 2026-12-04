@@ -92,7 +92,8 @@ import { nextRunAt } from '@/lib/schedules/cron'
 import { latestOutcomes, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
+import { AGENT_MODEL_FIELDS, agentConfigNeeds } from '@/lib/workspace/feature-tools'
+import { requireContextWith, requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
 
 export async function deleteAgentAction(id: string) {
     await requireFeatureContext('createCoworkers')
@@ -194,11 +195,10 @@ export async function activateAgentAutomationsAction(agentId: string): Promise<v
 
 // The model a coworker runs on, its effort included: what the model picker sets. On a coworker whose
 // conversations are each member's own, any member picks it; everything else takes `manage`.
-const MODEL_FIELDS = new Set(['connectionId', 'provider', 'model', 'effort'])
-
 export async function updateAgentConfigAction(agentId: string, patch: EngineAgentConfigPatch & { soul?: string; install?: string }): Promise<SuccessResult> {
     try {
-        const onlyTheModel = Object.keys(patch).every(field => MODEL_FIELDS.has(field))
+        await requireContextWith(agentConfigNeeds(patch))
+        const onlyTheModel = Object.keys(patch).every(field => AGENT_MODEL_FIELDS.has(field))
         const { conn, engineAgentId } = onlyTheModel ? await resolveRunTarget(agentId, 'manage') : await resolveAgentTarget(agentId, 'manage')
         await enginePatchAgent(conn, engineAgentId, patch)
         void emitCoworkerChange(agentId, 'coworker.updated', { fields: Object.keys(patch) })

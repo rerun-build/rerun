@@ -823,7 +823,11 @@
             "current": "키 끝자리: {hint}",
             "helper": "OpenRouter에서 확인한 뒤 암호화해 보관해요. 고객에게는 절대 전달되지 않아요.",
             "save": "키 저장",
-            "remove": "키 삭제"
+            "remove": "키 삭제",
+            "removeConfirm": {
+                "title": "OpenRouter 키를 삭제할까요?",
+                "description": "모든 워크스페이스가 크레딧으로 돌아가요. 크레딧이 없는 워크스페이스는 멈춰요."
+            }
         },
         "keyError": {
             "refused": "OpenRouter가 키를 거부했어요. 고객의 동료가 멈췄어요. 새 키를 붙여 넣으세요.",

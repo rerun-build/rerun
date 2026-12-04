@@ -50,7 +50,7 @@ import { useGeneralWindow } from '@/hooks/useGeneralWindow'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { draftConversationId, readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
-import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
+import { useModelsOnOrganizationKey, useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
 import { refreshWorkspaceConnections, useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
@@ -508,7 +508,8 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // A failure read back from the engine on reopening, rather than one this tab just streamed. It
     // was reported when it happened, and a budget refusal is over once the credit has room again:
     // a payment made since must not meet the same notice on the way back.
-    const rerunCredit = useMemo(() => rerunCreditOf(workspace), [workspace])
+    const modelsOnOrganizationKey = useModelsOnOrganizationKey()
+    const rerunCredit = useMemo(() => rerunCreditOf(workspace, { modelsOnOrganizationKey }), [workspace, modelsOnOrganizationKey])
     const manager = useWorkspaceManager()
     const creditHasRoom = !rerunCredit.paused && rerunCredit.budgetMicros > rerunCredit.usedMicros
     const creditHasRoomRef = useRef(creditHasRoom)

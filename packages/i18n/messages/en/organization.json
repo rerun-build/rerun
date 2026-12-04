@@ -889,7 +889,11 @@
             "current": "Key ending in {hint}",
             "helper": "Checked with OpenRouter, then kept encrypted. It never reaches your clients.",
             "save": "Save key",
-            "remove": "Remove key"
+            "remove": "Remove key",
+            "removeConfirm": {
+                "title": "Remove your OpenRouter key?",
+                "description": "Every workspace goes back to your credit. One with no credit stops."
+            }
         },
         "keyError": {
             "refused": "OpenRouter refused your key: your clients' coworkers are stopped. Paste a new one.",

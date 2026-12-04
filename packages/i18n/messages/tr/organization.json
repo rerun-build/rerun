@@ -823,7 +823,11 @@
             "current": "Sonu {hint} ile biten anahtar",
             "helper": "OpenRouter ile doğrulanır, ardından şifreli saklanır. Müşterilerinize asla ulaşmaz.",
             "save": "Anahtarı kaydet",
-            "remove": "Anahtarı kaldır"
+            "remove": "Anahtarı kaldır",
+            "removeConfirm": {
+                "title": "OpenRouter anahtarınız kaldırılsın mı?",
+                "description": "Tüm çalışma alanları kredinize geri döner. Kredisi olmayan çalışma alanı durur."
+            }
         },
         "keyError": {
             "refused": "OpenRouter anahtarınızı reddetti: müşterilerinizin coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",

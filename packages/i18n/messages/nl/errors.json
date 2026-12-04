@@ -716,5 +716,6 @@
     "workspaceDeletionBusy": "Er draait nog een coworker. Probeer het opnieuw zodra die klaar is.",
     "featureUnavailable": "Dit is niet beschikbaar in deze workspace.",
     "organizationModelKeyRefused": "OpenRouter heeft deze sleutel niet geaccepteerd. Controleer hem en probeer het opnieuw.",
-    "organizationModelKeyMissing": "Voeg een OpenRouter-sleutel toe voordat je die gebruikt."
+    "organizationModelKeyMissing": "Voeg een OpenRouter-sleutel toe voordat je die gebruikt.",
+    "organizationModelUnknown": "OpenRouter heeft geen model met de naam {model}. Controleer de naam."
 }

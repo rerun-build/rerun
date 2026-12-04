@@ -823,7 +823,11 @@
             "current": "Clave que termina en {hint}",
             "helper": "Verificada con OpenRouter y guardada cifrada. Nunca llega a tus clientes.",
             "save": "Guardar clave",
-            "remove": "Eliminar clave"
+            "remove": "Eliminar clave",
+            "removeConfirm": {
+                "title": "¿Eliminar tu clave de OpenRouter?",
+                "description": "Todos los workspaces vuelven a usar tu crédito. Uno sin crédito se detiene."
+            }
         },
         "keyError": {
             "refused": "OpenRouter rechazó tu clave: los coworkers de tus clientes están detenidos. Pega una nueva.",

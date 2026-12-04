@@ -823,7 +823,11 @@
             "current": "Cheie care se termină în {hint}",
             "helper": "Verificată la OpenRouter, apoi păstrată criptat. Nu ajunge niciodată la clienții dumneavoastră.",
             "save": "Salvați cheia",
-            "remove": "Eliminați cheia"
+            "remove": "Eliminați cheia",
+            "removeConfirm": {
+                "title": "Eliminați cheia OpenRouter?",
+                "description": "Toate spațiile de lucru revin la creditul dumneavoastră. Unul fără credit se oprește."
+            }
         },
         "keyError": {
             "refused": "OpenRouter a refuzat cheia dumneavoastră: coworkerii clienților sunt opriți. Lipiți una nouă.",

@@ -36,6 +36,13 @@ export async function featuresForActor(actor: Actor): Promise<WorkspaceFeatures>
     return isOrganizationStaff(actor) ? FULL_ACCESS : workspaceFeaturesOf(actor.workspaceId)
 }
 
+// What a turn takes of its sender's workspace: a closed model choice runs each coworker on its own
+// model, and a hidden make-up has the coworker keep it to itself.
+export async function turnRulesFor(actor: Actor): Promise<{ modelChoice: boolean; privateSetup: boolean }> {
+    const features = await featuresForActor(actor)
+    return { modelChoice: features.modelPicker, privateSetup: features.coworkerConfig === 'hidden' }
+}
+
 export async function assertActorNeeds(actor: Actor, needs: FeatureNeed[]): Promise<void> {
     if (!needs.length) return
     const features = await featuresForActor(actor)
@@ -55,17 +62,19 @@ export function assertToolAllowed(actor: Actor, tool: string, args?: Record<stri
     return assertActorNeeds(actor, toolFeatureNeeds(tool, args))
 }
 
-// The session's context, once the feature is open to it.
-export async function requireFeatureContext(feature: WorkspaceFeature): Promise<WorkspaceContext> {
+// The session's context, once what the call needs is open to it.
+export async function requireContextWith(needs: FeatureNeed[]): Promise<WorkspaceContext> {
     const ctx = await requireWorkspaceContext()
-    await assertContextNeeds(ctx, [{ feature }])
+    await assertContextNeeds(ctx, needs)
     return ctx
 }
 
-export async function requireCoworkerConfigContext(level: 'view' | 'edit'): Promise<WorkspaceContext> {
-    const ctx = await requireWorkspaceContext()
-    await assertContextNeeds(ctx, [{ coworkerConfig: level }])
-    return ctx
+export function requireFeatureContext(feature: WorkspaceFeature): Promise<WorkspaceContext> {
+    return requireContextWith([{ feature }])
+}
+
+export function requireCoworkerConfigContext(level: 'view' | 'edit'): Promise<WorkspaceContext> {
+    return requireContextWith([{ coworkerConfig: level }])
 }
 
 export async function assertContextNeeds(ctx: Pick<WorkspaceContext, 'workspace' | 'organizationStaff'>, needs: FeatureNeed[]): Promise<void> {

@@ -8,6 +8,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { answerOnTheSide, sideQuestionError } from '@/lib/chat/side-question.server'
 import { engineSessionOf } from '@/lib/foreman/conversation'
+import { turnRulesFor } from '@/lib/workspace/features.server'
 
 // A quick question to the caller's Chief of Staff beside one of their conversations with it (`/btw`).
 export async function POST(request: Request) {
@@ -29,8 +30,9 @@ export async function POST(request: Request) {
     const existing = sessionId ? await engineSessionOf(ctx, sessionId) : null
 
     try {
-        const target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'use', actorFromContext(ctx))
-        return answerOnTheSide(target, { engineSessionId: existing?.engineSessionId ?? undefined, question, connectionId, model }, 'agent=foreman')
+        const actor = actorFromContext(ctx)
+        const [target, { modelChoice }] = await Promise.all([resolveAgentTarget(FOREMAN_AGENT_ID, 'use', actor), turnRulesFor(actor)])
+        return answerOnTheSide(target, { engineSessionId: existing?.engineSessionId ?? undefined, question, ...(modelChoice ? { connectionId, model } : {}) }, 'agent=foreman')
     } catch (err) {
         if (err instanceof NoEngineError) return sideQuestionError(SIDE_QUESTION_ERRORS.failed, 409)
         console.error('[SIDE QUESTION] agent=foreman target failed:', err)

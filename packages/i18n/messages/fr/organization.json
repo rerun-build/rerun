@@ -823,7 +823,11 @@
             "current": "Clé se terminant par {hint}",
             "helper": "Vérifiée auprès d’OpenRouter, puis conservée chiffrée. Elle n’arrive jamais jusqu’à vos clients.",
             "save": "Enregistrer la clé",
-            "remove": "Supprimer la clé"
+            "remove": "Supprimer la clé",
+            "removeConfirm": {
+                "title": "Supprimer votre clé OpenRouter ?",
+                "description": "Tous les workspaces repassent sur votre crédit. Un workspace sans crédit s’arrête."
+            }
         },
         "keyError": {
             "refused": "OpenRouter a refusé votre clé : les coworkers de vos clients sont à l’arrêt. Collez-en une nouvelle.",

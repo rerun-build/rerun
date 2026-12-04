@@ -16,12 +16,13 @@ type ForemanTurnChoice = Pick<ChatParams, 'connectionId' | 'model' | 'effort' | 
 // What the engine is handed with every message to the Chief of Staff, whoever sends it: the
 // instructions and the tools of where the workspace stands now, with a token that carries this
 // member's rights.
-export async function foremanTurnParams(ctx: WorkspaceContext, state: ForemanState, target: AgentChatTarget, { greeting = false, typed = false, ...choice }: ForemanTurnChoice): Promise<Omit<ChatParams, 'sessionId' | 'message' | 'author'>> {
+export async function foremanTurnParams(ctx: WorkspaceContext, state: ForemanState, target: AgentChatTarget, { greeting = false, typed = false, connectionId, model, effort, ...turn }: ForemanTurnChoice): Promise<Omit<ChatParams, 'sessionId' | 'message' | 'author'>> {
     const actor = actorFromContext(ctx)
     const allowed = await featuresForActor(actor)
     return {
-        ...choice,
-        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && drawsPlanCard(state.client, choice.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn) }), hubToken: mintForemanHubToken(ctx.workspace.id, ctx.userId) ?? undefined },
+        ...turn,
+        ...(allowed.modelPicker ? { connectionId, model, effort } : {}),
+        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && drawsPlanCard(state.client, turn.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn) }), hubToken: mintForemanHubToken(ctx.workspace.id, ctx.userId) ?? undefined },
         callableAgentIds: await callableEngineAgentIds(actor),
     }
 }

@@ -13,3 +13,10 @@ export function useWorkspaceFeatures(): WorkspaceFeatures {
 export function useWorkspaceFeature(feature: WorkspaceFeature): boolean {
     return useWorkspaceFeatures()[feature]
 }
+
+// Whether the organization that runs the workspace pays its models with a key of its own.
+export const ModelsOnOrganizationKeyContext = createContext(false)
+
+export function useModelsOnOrganizationKey(): boolean {
+    return useContext(ModelsOnOrganizationKeyContext)
+}

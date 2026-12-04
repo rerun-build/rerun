@@ -103,6 +103,19 @@ export function toolFeatureNeeds(tool: string, args: Record<string, unknown> = {
     return needs
 }
 
+// A change to a coworker's configuration: its model is the model picker's, the rest is its make-up.
+// Letting it spend on paid data without asking is neither, the card of a conversation sets it.
+export const AGENT_MODEL_FIELDS: ReadonlySet<string> = new Set(['connectionId', 'provider', 'model', 'effort'])
+const CONFIG_FIELDS_OPEN_TO_ALL: ReadonlySet<string> = new Set(['paidDataAlwaysAllow'])
+
+export function agentConfigNeeds(patch: Record<string, unknown>): FeatureNeed[] {
+    const fields = Object.keys(patch)
+    const needs: FeatureNeed[] = []
+    if (fields.some(field => AGENT_MODEL_FIELDS.has(field))) needs.push(feature('modelPicker'))
+    if (fields.some(field => !AGENT_MODEL_FIELDS.has(field) && !CONFIG_FIELDS_OPEN_TO_ALL.has(field))) needs.push(edits)
+    return needs
+}
+
 const CONFIG_RANK: Record<CoworkerConfigAccess, number> = { hidden: 0, view: 1, edit: 2 }
 
 export function meetsNeed(features: WorkspaceFeatures, need: FeatureNeed): boolean {

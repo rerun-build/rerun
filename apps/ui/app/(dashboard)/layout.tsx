@@ -25,8 +25,9 @@ import { RerunOnly } from '@/components/brand/RerunOnly'
 import { WorkspaceBrandProvider } from '@/components/brand/WorkspaceBrandProvider'
 import { WorkspaceFeaturesProvider, type InitialWorkspaceFeatures } from '@/components/workspace/WorkspaceFeaturesProvider'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
+import { runsOnOrganizationKey } from '@/ee/services/organization-models.service'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { isWhiteLabel } from '@rerun/contracts'
+import { FULL_ACCESS, isWhiteLabel } from '@rerun/contracts'
 import { getTranslations } from 'next-intl/server'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,12 +45,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
     // key is there whatever the workspace: going from a managed one to another reloads nothing.
     const opensAccountChat = !isWhiteLabel(hostBrand) && !isTeamSession(cookieStore.get(TEAM_SESSION_COOKIE)?.value, session.user?.id)
     const managedWorkspace = session.workspace && isManagedWorkspace(session.workspace) ? session.workspace : null
-    const [brand, supportChatToken, features] = await Promise.all([
+    const [brand, supportChatToken, features, modelsOnOrganizationKey] = await Promise.all([
         !isWhiteLabel(hostBrand) && managedWorkspace ? workspaceBrand(managedWorkspace.id) : hostBrand,
         session.user && opensAccountChat ? supportChatTokenOf(createServiceRoleClient(), session.user.id) : null,
-        managedWorkspace && !session.membership?.organization_staff ? workspaceFeaturesOf(managedWorkspace.id) : null,
+        managedWorkspace ? (session.membership?.organization_staff ? FULL_ACCESS : workspaceFeaturesOf(managedWorkspace.id)) : null,
+        managedWorkspace ? runsOnOrganizationKey(managedWorkspace) : false,
     ])
-    const initialFeatures: InitialWorkspaceFeatures = managedWorkspace && features ? { workspaceId: managedWorkspace.id, features } : null
+    const initialFeatures: InitialWorkspaceFeatures = managedWorkspace && features ? { workspaceId: managedWorkspace.id, features, modelsOnOrganizationKey } : null
     // The session this request already verified, so the browser does not read it again before the board.
     const initialSession: InitialSession | null = session.user && session.workspace && session.membership ? { user: session.user, workspace: session.workspace, role: session.membership.role, boxScope: session.membership.box_scope, organizationStaff: session.membership.organization_staff } : null
     // Les miroirs des préférences de la colonne, ouverture et placement, pour la rendre déjà à sa place.

@@ -7,6 +7,7 @@ import { ApiError } from '@/lib/api-error'
 import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { replyTextOf } from '@/lib/chat/reply-text'
 import { refusal } from '@/lib/i18n/action-error'
+import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ENGINE_SESSION_NOT_FOUND, findPendingHitl, needsHuman, sessionStatusSchema, type ConversationReply, type ConversationReplyResult, type MessageAuthor, type SessionStatus } from '@rerun/contracts'
@@ -42,14 +43,14 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
     const text = replyTextOf(reply, pending)
     if (!text) throw new ApiError(400, refusal('invalidRequest'))
 
-    const [target, callableAgentIds] = await Promise.all([resolveAgentTarget(session.agentId, 'use', actor), callableEngineAgentIds(actor)])
+    const [target, callableAgentIds, { privateSetup }] = await Promise.all([resolveAgentTarget(session.agentId, 'use', actor), callableEngineAgentIds(actor), turnRulesFor(actor)])
     if (waitingAs && !(await claimWaitingSession(session.sessionId, waitingAs))) throw alreadyAnswered()
     // An answer the engine did not take gives the card back, a 409 included: were it left working
     // with no run behind it, nothing would ever move it again. A run really under way sets it itself.
     const giveBack = async () => {
         if (waitingAs) await updateSessionStatus(session.sessionId, waitingAs)
     }
-    const response = await startChat(target.conn, target.engineAgentId, { sessionId: session.engineSessionId, message: text, author, callableAgentIds }, QUEUED_RETRY_DELAYS_MS).catch(async error => {
+    const response = await startChat(target.conn, target.engineAgentId, { sessionId: session.engineSessionId, message: text, author, callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS).catch(async error => {
         await giveBack()
         throw error
     })

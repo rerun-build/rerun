@@ -38,7 +38,7 @@ describe('GET /api/llm/models', () => {
     })
 
     it("names the organization's model behind a tier it set, Rerun's behind the others", async () => {
-        vi.mocked(organizationModelKeyOf).mockResolvedValueOnce({ organizationId: 'org', key: 'k', tiers: { balanced: 'openai/gpt-agency' }, monthlyCapMicros: null })
+        vi.mocked(organizationModelKeyOf).mockResolvedValueOnce({ organizationId: 'org', key: 'k', keyError: null, tiers: { balanced: 'openai/gpt-agency' }, monthlyCapMicros: null })
         const { models } = await (await GET(request())).json()
         expect(models[RERUN_MODELS.balanced]).toBe('openai/gpt-agency')
         expect(models[RERUN_MODELS.fast]).toBe(RERUN_UPSTREAM_MODELS.fast)

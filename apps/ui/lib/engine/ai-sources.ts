@@ -134,7 +134,9 @@ export function effectiveDefault(boxDefault: BoxDefault | null): BoxDefault {
 // `none`: a workspace whose plan carries no Rerun credit at all (a lifetime plan), or one its organization
 // never gave any: nothing ran out, the Rerun models were never its to run. A self-hosted install meters no
 // credit, so it is never `none`.
-export type RerunCredit = { usedMicros: number; budgetMicros: number; resetAt: string | null; percent: number; paused?: boolean; managed?: boolean; none?: boolean }
+// `modelsOnOrganizationKey`: the organization pays the models with a key of its own, so the credit, which
+// still pays for paid data, says nothing of whether a Rerun model can run.
+export type RerunCredit = { usedMicros: number; budgetMicros: number; resetAt: string | null; percent: number; paused?: boolean; managed?: boolean; none?: boolean; modelsOnOrganizationKey?: boolean }
 
 type RerunCreditWorkspace = RerunCreditColumns & { plan?: string | null; current_period_end?: string | null; rerun_credit_paused_at?: string | null; organization_id?: string | null }
 
@@ -149,14 +151,19 @@ function carriesNoCredit(workspace: RerunCreditWorkspace | null | undefined, tot
     return isLifetimePlan({ plan: workspace?.plan ?? null }) && !workspace?.rerun_budget_micros && !workspace?.rerun_topup_micros
 }
 
-export function rerunCreditOf(workspace: RerunCreditWorkspace | null | undefined): RerunCredit {
+export function rerunCreditOf(workspace: RerunCreditWorkspace | null | undefined, { modelsOnOrganizationKey = false }: { modelsOnOrganizationKey?: boolean } = {}): RerunCredit {
     const usedMicros = workspace?.rerun_used_micros ?? 0
     const managed = isManagedWorkspace(workspace)
     const totalMicros = rerunCreditTotalMicros(workspace)
     const none = BILLING_ENABLED && carriesNoCredit(workspace, totalMicros, managed)
     const budgetMicros = none ? 0 : totalMicros
     const percent = budgetMicros > 0 ? Math.min(100, Math.round((usedMicros / budgetMicros) * 100)) : managed && !none ? 100 : 0
-    return { usedMicros, budgetMicros, resetAt: managed ? null : (workspace?.current_period_end ?? null), percent, paused: !!workspace?.rerun_credit_paused_at, ...(managed ? { managed } : {}), ...(none ? { none } : {}) }
+    return { usedMicros, budgetMicros, resetAt: managed ? null : (workspace?.current_period_end ?? null), percent, paused: !!workspace?.rerun_credit_paused_at, ...(managed ? { managed } : {}), ...(none ? { none } : {}), ...(modelsOnOrganizationKey ? { modelsOnOrganizationKey } : {}) }
+}
+
+// Whether the credit decides if the Rerun models run: not where an organization's own key pays for them.
+export function creditGatesModels(credit: RerunCredit): boolean {
+    return !credit.modelsOnOrganizationKey
 }
 
 export function isCreditUsedUp(credit: RerunCredit) {
@@ -297,15 +304,15 @@ export function inTierOrder<T extends { id: string }>(connectionId: string, mode
 }
 
 export function isCreditExhausted(source: BoxConnection, credit: RerunCredit) {
-    return source.id === RERUN_CONNECTION_ID && isCreditUsedUp(credit)
+    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && isCreditUsedUp(credit)
 }
 
 export function isRerunPaused(source: BoxConnection, credit: RerunCredit) {
-    return source.id === RERUN_CONNECTION_ID && !!credit.paused
+    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && !!credit.paused
 }
 
 export function isRerunNotIncluded(source: BoxConnection, credit: RerunCredit) {
-    return source.id === RERUN_CONNECTION_ID && !!credit.none
+    return source.id === RERUN_CONNECTION_ID && creditGatesModels(credit) && !!credit.none
 }
 
 export function isUsable(source: BoxConnection, credit: RerunCredit) {
@@ -372,7 +379,7 @@ export function planWindowView(window: PlanLimitWindow, t: SourceCopy, provider:
 // The Rerun credit as one more gauge, shown where the web picker's RerunCreditHint shows it. The credit an
 // organization hands out comes back with no month, so its gauge is not named after one.
 export function creditWindowView(credit: RerunCredit, t: SourceCopy, locale: string): PlanWindowView | null {
-    if (credit.paused || credit.none || (credit.budgetMicros <= 0 && !credit.managed)) return null
+    if (!creditGatesModels(credit) || credit.paused || credit.none || (credit.budgetMicros <= 0 && !credit.managed)) return null
     const name = credit.managed ? t('sources.windows.credit') : t('sources.windows.monthlyCredit')
     return { name, usedPercent: credit.percent, reset: credit.resetAt ? t('sources.windowResets', { when: shortDate(credit.resetAt, locale) }) : null }
 }

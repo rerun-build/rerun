@@ -716,5 +716,6 @@
     "workspaceDeletionBusy": "仍有同事在运行。请在其停止后重试。",
     "featureUnavailable": "此工作区不提供该功能。",
     "organizationModelKeyRefused": "OpenRouter 未接受此密钥。请检查后重试。",
-    "organizationModelKeyMissing": "请先添加 OpenRouter 密钥再使用。"
+    "organizationModelKeyMissing": "请先添加 OpenRouter 密钥再使用。",
+    "organizationModelUnknown": "OpenRouter 没有名为 {model} 的模型。请检查名称。"
 }

@@ -823,7 +823,11 @@
             "current": "Schlüssel endet auf {hint}",
             "helper": "Bei OpenRouter geprüft, dann verschlüsselt gespeichert. Er erreicht deine Kunden nie.",
             "save": "Schlüssel speichern",
-            "remove": "Schlüssel entfernen"
+            "remove": "Schlüssel entfernen",
+            "removeConfirm": {
+                "title": "Deinen OpenRouter-Schlüssel entfernen?",
+                "description": "Jeder Workspace nutzt wieder dein Guthaben. Einer ohne Guthaben stoppt."
+            }
         },
         "keyError": {
             "refused": "OpenRouter hat deinen Schlüssel abgelehnt: Die Coworker deiner Kunden sind gestoppt. Füge einen neuen ein.",

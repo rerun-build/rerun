@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { TOOL_ACCESS } from '@/lib/mcp/key-access'
 
-import { toolAllowed, toolFeatureNeeds } from './feature-tools'
+import { agentConfigNeeds, toolAllowed, toolFeatureNeeds } from './feature-tools'
 
 describe('toolFeatureNeeds', () => {
     it('asks the model choice of a call that picks a model', () => {
@@ -27,5 +27,17 @@ describe('toolFeatureNeeds', () => {
         const gated = Object.keys(TOOL_ACCESS).filter(tool => toolFeatureNeeds(tool).length > 0)
         expect(gated.length).toBeGreaterThan(40)
         for (const tool of hubOnly) expect(toolFeatureNeeds(tool).length).toBe(1)
+    })
+})
+
+describe('agentConfigNeeds', () => {
+    it('asks the model choice of a change of model, and the make-up of anything else', () => {
+        expect(agentConfigNeeds({ connectionId: null, provider: null, model: null })).toEqual([{ feature: 'modelPicker' }])
+        expect(agentConfigNeeds({ soul: 'x' })).toEqual([{ coworkerConfig: 'edit' }])
+        expect(agentConfigNeeds({ model: 'x', verbosity: 'low' })).toEqual([{ feature: 'modelPicker' }, { coworkerConfig: 'edit' }])
+    })
+
+    it('leaves the card of a conversation its "always allow"', () => {
+        expect(agentConfigNeeds({ paidDataAlwaysAllow: true })).toEqual([])
     })
 })

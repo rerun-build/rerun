@@ -823,7 +823,11 @@
             "current": "Chave terminada em {hint}",
             "helper": "Verificada com o OpenRouter e guardada criptografada. Nunca chega aos seus clientes.",
             "save": "Salvar chave",
-            "remove": "Remover chave"
+            "remove": "Remover chave",
+            "removeConfirm": {
+                "title": "Remover sua chave do OpenRouter?",
+                "description": "Todos os workspaces voltam a usar seu crédito. Um workspace sem crédito fica parado."
+            }
         },
         "keyError": {
             "refused": "O OpenRouter recusou sua chave: os coworkers dos seus clientes estão parados. Cole uma nova.",

@@ -23,8 +23,8 @@ export async function listFilesAction(agentId: string, relativePath = '', showHi
     return { entries: mapped, path: relativePath }
 }
 
+// Also what a conversation opens a file with: reading one the coworker handed over is not its computer.
 export async function readFileAction(agentId: string, filePath: string): Promise<{ content: string; truncated: boolean }> {
-    await requireFeatureContext('computer')
     const { conn, engineAgentId } = await resolveRunTarget(agentId)
     const page = await engine.readFileText(conn, `/agents/${engineAgentId}/files`, filePath)
     return { content: page.content, truncated: page.truncated ?? page.content.length >= TEXT_FILE_PAGE_CHARS }

@@ -4,7 +4,7 @@ import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/consta
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-usage'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
-import { markOrganizationModelKey, organizationKeySpentThisMonth, organizationModelKeyOf, organizationModelOf, type WorkspaceModelKey } from '@/ee/services/organization-models.service'
+import { addOrganizationKeySpend, markOrganizationModelKey, organizationKeySpentThisMonth, organizationModelKeyOf, organizationModelOf, type WorkspaceModelKey } from '@/ee/services/organization-models.service'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, RERUN_CREDIT_PAUSED_ERROR, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
@@ -98,7 +98,9 @@ async function withOrganizationKey(req: Request, body: Record<string, unknown>, 
     const engineAgentId = req.headers.get('x-rerun-agent')
     const settle = (usage: OpenRouterUsage) => {
         if (typeof usage.cost !== 'number') return
-        void recordOrganizationKeyUsage({ workspaceId, engineAgentId, model, tier, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? 0, costMicros: Math.round(usage.cost * MICROS_PER_USD) }).catch(() => {})
+        const costMicros = Math.round(usage.cost * MICROS_PER_USD)
+        addOrganizationKeySpend(workspaceId, costMicros)
+        void recordOrganizationKeyUsage({ workspaceId, engineAgentId, model, tier, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? 0, costMicros }).catch(() => {})
     }
     // Only Rerun's own tiers keep Rerun's reasoning: a model the organization picked takes what the box sent.
     const reasoning = model === call.rerunModel ? call.reasoning : undefined
@@ -108,9 +110,10 @@ async function withOrganizationKey(req: Request, body: Record<string, unknown>, 
         body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
         signal: body.stream === true ? req.signal : undefined,
     })
-    // A key revoked or out of funds is the organization's to fix: its console says so.
-    if (upstream.status === 401 || upstream.status === 402) after(() => markOrganizationModelKey(key.organizationId, upstream.status === 402 ? 'out_of_funds' : 'refused'))
-    else if (upstream.ok) after(() => markOrganizationModelKey(key.organizationId, null))
+    // A key revoked or out of funds is the organization's to fix: its console says so, until a call goes
+    // through again. Written only when it changes, never on each call.
+    const keyError = upstream.status === 402 ? 'out_of_funds' : upstream.status === 401 ? 'refused' : upstream.ok ? null : key.keyError
+    if (keyError !== key.keyError) after(() => markOrganizationModelKey(key.organizationId, keyError))
     if (!upstream.ok) after(() => logUpstreamRefusal(upstream.clone(), { workspaceId, engineAgentId, model }))
     return upstream
 }

@@ -716,5 +716,6 @@
     "workspaceDeletionBusy": "Um coworker ainda está em execução. Tente de novo quando ele terminar.",
     "featureUnavailable": "Isso não está disponível neste workspace.",
     "organizationModelKeyRefused": "O OpenRouter não aceitou esta chave. Verifique e tente de novo.",
-    "organizationModelKeyMissing": "Adicione uma chave do OpenRouter antes de usá-la."
+    "organizationModelKeyMissing": "Adicione uma chave do OpenRouter antes de usá-la.",
+    "organizationModelUnknown": "O OpenRouter não tem nenhum modelo chamado {model}. Verifique o nome."
 }

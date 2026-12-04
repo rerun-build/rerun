@@ -823,7 +823,11 @@
             "current": "Sleutel eindigend op {hint}",
             "helper": "Gecontroleerd bij OpenRouter en daarna versleuteld bewaard. Hij komt nooit bij je klanten.",
             "save": "Sleutel opslaan",
-            "remove": "Sleutel verwijderen"
+            "remove": "Sleutel verwijderen",
+            "removeConfirm": {
+                "title": "Je OpenRouter-sleutel verwijderen?",
+                "description": "Elke workspace gebruikt weer je tegoed. Een workspace zonder tegoed stopt."
+            }
         },
         "keyError": {
             "refused": "OpenRouter heeft je sleutel geweigerd: de coworkers van je klanten zijn gestopt. Plak een nieuwe.",

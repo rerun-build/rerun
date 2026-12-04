@@ -716,5 +716,6 @@
     "workspaceDeletionBusy": "Колега ще працює. Спробуйте ще раз, коли він зупиниться.",
     "featureUnavailable": "Ця функція недоступна в цьому робочому просторі.",
     "organizationModelKeyRefused": "OpenRouter не прийняв цей ключ. Перевірте його та спробуйте ще раз.",
-    "organizationModelKeyMissing": "Додайте ключ OpenRouter, перш ніж його використовувати."
+    "organizationModelKeyMissing": "Додайте ключ OpenRouter, перш ніж його використовувати.",
+    "organizationModelUnknown": "В OpenRouter немає моделі з назвою {model}. Перевірте назву."
 }

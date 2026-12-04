@@ -823,7 +823,11 @@
             "current": "密钥尾号 {hint}",
             "helper": "经 OpenRouter 验证后加密保存，绝不会传给您的客户。",
             "save": "保存密钥",
-            "remove": "删除密钥"
+            "remove": "删除密钥",
+            "removeConfirm": {
+                "title": "删除您的 OpenRouter 密钥？",
+                "description": "所有工作区将改回使用您的积分。没有积分的工作区会停止工作。"
+            }
         },
         "keyError": {
             "refused": "OpenRouter 拒绝了您的密钥：您客户的同事已停止工作。请粘贴新的密钥。",

@@ -716,5 +716,6 @@
     "workspaceDeletionBusy": "Un coworker încă rulează. Încercați din nou după ce se oprește.",
     "featureUnavailable": "Această funcție nu este disponibilă în acest spațiu de lucru.",
     "organizationModelKeyRefused": "OpenRouter nu a acceptat această cheie. Verificați-o și încercați din nou.",
-    "organizationModelKeyMissing": "Adăugați o cheie OpenRouter înainte de a o folosi."
+    "organizationModelKeyMissing": "Adăugați o cheie OpenRouter înainte de a o folosi.",
+    "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele."
 }

@@ -20,6 +20,7 @@ vi.mock('@/ee/services/organization-models.service', () => ({
     organizationModelKeyOf: vi.fn(async () => null),
     organizationModelOf: (key: { tiers: Record<string, string | null | undefined> }, tier: string, rerunModel: string) => key.tiers[tier] ?? rerunModel,
     organizationKeySpentThisMonth: vi.fn(async () => 0),
+    addOrganizationKeySpend: vi.fn(),
     markOrganizationModelKey: vi.fn(async () => {}),
 }))
 
@@ -203,11 +204,12 @@ describe('POST /api/llm/chat/completions', () => {
     })
 
     describe('a workspace whose organization pays with its own key', () => {
-        const KEY = { organizationId: 'org', key: 'sk-or-agency', tiers: { smart: 'openai/gpt-agency' }, monthlyCapMicros: 5_000_000 }
+        const KEY = { organizationId: 'org', key: 'sk-or-agency', keyError: null, tiers: { smart: 'openai/gpt-agency' }, monthlyCapMicros: 5_000_000 }
 
         beforeEach(() => {
             vi.mocked(organizationModelKeyOf).mockResolvedValue(KEY)
             vi.mocked(organizationKeySpentThisMonth).mockResolvedValue(0)
+            vi.mocked(markOrganizationModelKey).mockClear()
         })
 
         afterEach(() => vi.mocked(organizationModelKeyOf).mockResolvedValue(null))
@@ -251,6 +253,27 @@ describe('POST /api/llm/chat/completions', () => {
             await (await POST(request())).text()
 
             expect(markOrganizationModelKey).toHaveBeenCalledWith('org', 'out_of_funds')
+        })
+
+        it('writes nothing about a key whose state did not change', async () => {
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
+            await (await POST(request())).text()
+
+            vi.mocked(organizationModelKeyOf).mockResolvedValue({ ...KEY, keyError: 'out_of_funds' })
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ error: { message: 'Insufficient credits' } }, { status: 402 }))
+            vi.spyOn(console, 'error').mockImplementation(() => {})
+            await (await POST(request())).text()
+
+            expect(markOrganizationModelKey).not.toHaveBeenCalled()
+        })
+
+        it('clears the refusal once a call goes through again', async () => {
+            vi.mocked(organizationModelKeyOf).mockResolvedValue({ ...KEY, keyError: 'refused' })
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
+
+            await (await POST(request())).text()
+
+            expect(markOrganizationModelKey).toHaveBeenCalledWith('org', null)
         })
     })
 })

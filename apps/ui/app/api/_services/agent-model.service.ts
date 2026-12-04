@@ -6,7 +6,8 @@ import { ApiError } from '@/lib/api-error'
 import { getBrand } from '@/lib/brand/server'
 import { refusal } from '@/lib/i18n/action-error'
 import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchAgent } from '@/lib/engine/client'
-import { brandConnections, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
+import { brandConnections, creditGatesModels, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
+import { runsOnOrganizationKey } from '@/ee/services/organization-models.service'
 import { boxDefaultPick, connectionGroups } from '@/lib/engine/model-groups'
 import type { EngineAgentConfigPatch, EngineConnection } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -36,7 +37,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id).then(async locale => ({ locale, t: await translatorFor(locale, 'connections', brand.name) })),
     ])
     const groups = connectionGroups(brandConnections(list, brand).connections, t, brand.name)
-    const credit = rerunCreditOf(ctx.workspace)
+    const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
     const creditWindow = creditWindowView(credit, t, locale)
     return {
         groups: groups.map(group => ({
@@ -44,7 +45,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
             label: group.label,
             provider: group.provider,
             defaultModel: group.defaultModel,
-            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description, ...(group.connectionId === RERUN_CONNECTION_ID && credit.none ? { locked: true } : {}) })),
+            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description, ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) ? { locked: true } : {}) })),
             planWindows: group.connectionId === RERUN_CONNECTION_ID ? (creditWindow ? [creditWindow] : []) : group.planWindows.map(window => planWindowView(window, t, group.provider, locale)),
         })),
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),

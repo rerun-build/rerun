@@ -7,6 +7,7 @@ import { reformulateKickoff } from '@/lib/ai/reformulate-kickoff'
 import { offersTeamRequests } from '@/lib/brand/connection'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { chat } from '@/lib/engine/client'
+import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { MessageAuthor } from '@rerun/contracts'
 
@@ -32,8 +33,8 @@ export async function startKickoff(agentId: string, input: { kickoff?: string; d
         if (!message) return { ok: false, error: 'Nothing to send', agentGone: true }
 
         const caller = actor ?? (await requireLightSessionActor())
-        const callableAgentIds = await callableEngineAgentIds(caller)
-        const engineRes = await chat(target.conn, target.engineAgentId, { message, source: 'dashboard', author, callableAgentIds, teamRequests: await offersTeamRequests(target.conn) })
+        const [callableAgentIds, { privateSetup }] = await Promise.all([callableEngineAgentIds(caller), turnRulesFor(caller)])
+        const engineRes = await chat(target.conn, target.engineAgentId, { message, source: 'dashboard', author, callableAgentIds, teamRequests: await offersTeamRequests(target.conn), ...(privateSetup ? { privateSetup } : {}) })
         if (!engineRes.ok) {
             const errBody = await engineRes.text().catch(() => '')
             return { ok: false, error: `Engine error: ${engineRes.status} ${errBody}`, agentGone: false }

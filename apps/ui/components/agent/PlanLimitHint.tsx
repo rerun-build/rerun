@@ -2,7 +2,7 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { TooltipLabeled } from '@/components/ui/tooltip'
-import { isCreditUsedUp, planLimitTone, planWindowPercent, tightestPlanWindow, type PlanLimitTone, type RerunCredit } from '@/lib/engine/ai-sources'
+import { creditGatesModels, isCreditUsedUp, planLimitTone, planWindowPercent, tightestPlanWindow, type PlanLimitTone, type RerunCredit } from '@/lib/engine/ai-sources'
 import { shortRelativeTime, shortUntil } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import type { PlanLimitWindow } from '@rerun/contracts'
@@ -93,6 +93,7 @@ export function RerunCreditHint({ credit }: { credit: RerunCredit }) {
     const locale = useLocale()
     const creditDetail = useRerunCreditDetail()
 
+    if (!creditGatesModels(credit)) return null
     if (credit.none) {
         return (
             <TooltipLabeled label={credit.managed ? tManaged('notGiven', { manager }) : tShared('creditNotIncluded')} side="right">

@@ -206,6 +206,8 @@ Three shortcuts at the top fill the switches at once: **Full access**, **Standar
 - **Building**: Create coworkers, Computer (the screen, files and terminal of a coworker), Apps, Routines.
 - **Sharing and developers**: Share links, Published pages, API keys, Webhooks.
 
+What you turn off is off for the coworkers of the workspace too, not only for the people who talk to them: with **Published pages** off a coworker cannot publish a file, and with **Apps** off it cannot find or install an app, even in a routine your team set up. Otherwise a client would only have to ask a coworker to do it for them.
+
 **Coworker setup** decides how much of a coworker your clients reach, its instructions, skills, memory and tools: **Edit**, **View**, or **Hidden**. Hidden also turns off Computer, Share links and API keys, which would read them anyway, and asks each coworker never to reveal how it is set up. That last part is an instruction the coworker follows, not a lock: a determined user may still get some of it out of a conversation.
 
 What you set on **Access** is the default of every workspace. To give one workspace settings of its own, open it and turn off **Use your defaults** in its **Access** section; turn it back on to follow your defaults again. Members keep their roles inside what you leave open: a member still needs an admin's rights for what only admins do.
@@ -217,11 +219,11 @@ What you set on **Access** is the default of every workspace. To give one worksp
 - **Your credit**, the default: the models spend the [credit](#credit) you hand out to each workspace.
 - **Your OpenRouter key**: Rerun calls the models with your own [OpenRouter](https://openrouter.ai) key, for every workspace you run. Your credit then only pays for paid data, and a workspace runs even if you never gave it credit.
 
-Paste your key under **OpenRouter key** and click **Save key**: Rerun checks it with OpenRouter, keeps it encrypted, and only ever shows its last 4 characters. It never reaches your clients' machines. **Remove key** puts every workspace back on your credit.
+Paste your key under **OpenRouter key** and click **Save key**: Rerun checks it with OpenRouter, keeps it encrypted, and only ever shows its last 4 characters. It never reaches your clients' machines. **Remove key** asks you to confirm, then puts every workspace back on your credit: one you gave no credit stops.
 
-Under **Models**, name the OpenRouter model behind each level your clients pick, **Fast**, **Balanced** and **Smart**, for example `anthropic/claude-sonnet-4.5`. A level left empty keeps Rerun's model. Your clients see the levels, never the key. To keep them on one level only, turn off **Model choice** on [Access](#access).
+Under **Models**, name the OpenRouter model behind each level your clients pick, **Fast**, **Balanced** and **Smart**, for example `anthropic/claude-sonnet-4.5`. A level left empty keeps Rerun's model. Rerun checks each name against OpenRouter's list when you save, and refuses one it does not find. Your clients see the levels, never the key. To keep them on one level only, turn off **Model choice** on [Access](#access).
 
-**Monthly cap**, in dollars, stops a workspace for the rest of the calendar month once it has spent that much of your key; its people read that they are out of credit. If OpenRouter refuses your key (revoked, out of funds), the coworkers stop and **Models** says why until a call goes through again.
+**Monthly cap**, in dollars, stops a workspace for the rest of the calendar month once it has spent that much of your key; its people read that they are out of credit. Rerun adds up the month about once a minute, so a busy workspace can go a little past the cap before it stops. If OpenRouter refuses your key (revoked, out of funds), the coworkers stop and **Models** says why until a call goes through again.
 
 ## Billing
 
