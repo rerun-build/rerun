@@ -91,6 +91,7 @@
     "detail": {
         "signedOut": "Signed out: its coworkers can't use {name} until someone signs in again.",
         "signInRequired": "Sign in to {name} so its coworkers can use it.",
+        "moreScopes": "A coworker needs {count, plural, one {a permission} other {# permissions}} {name} didn't grant. Connect again to allow {count, plural, one {it} other {them}}.",
         "notSetUp": "{name} is not set up yet.",
         "reconnect": "Reconnect",
         "everyone": "Every coworker",

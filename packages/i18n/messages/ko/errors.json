@@ -584,6 +584,7 @@
     "composioNotConfigured": "이 서버에는 Composio 연결이 설정되어 있지 않아요.",
     "composioAuthConfigMissing": "{name} 앱에는 Composio auth config가 필요해요. Composio에서 {toolkit}용으로 만들고 그 id를 서비스에 설정하세요.",
     "vaultEntryOtherServer": "이 항목은 이 서버로 로그인하지 않아요",
+    "extraScopeRefused": "{name}에서 동료가 요청한 추가 권한을 거부했어요. 다시 연결해 허용되는 권한으로 로그인하세요.",
     "noOAuthClient": "이 제공업체에 사용할 수 있는 OAuth 클라이언트가 없어요",
     "signInRedirectNotAllowed": "{server} 서버가 {brand} 로그인을 허용하지 않아요. 동료는 자기 브라우저에서 계속 사용할 수 있어요.",
     "clientRegistrationRefused": "{server} 서버가 로그인을 거부했어요: {reason}",

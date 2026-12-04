@@ -9,7 +9,7 @@ import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, requireLightSessionActor, workspaceActor } from '@/app/api/_auth/access'
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
-import { putVaultToken } from '@/lib/engine/vault-client'
+import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { AppError, refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
@@ -39,6 +39,31 @@ function tokenBundle(ctx: OAuthContext, token: ExchangedToken): McpTokenBundle {
         clientSecret: ctx.clientSecret,
         resource: oauthResource(ctx),
         obtainedAt: Date.now(),
+    }
+}
+
+// The Vault entry a sign-in was for, from its own context or from the ticket of an organization's address.
+function vaultTargetOf(raw: string | undefined, host: HostReturn | undefined): { itemId: string; workspaceId: number } | null {
+    if (host) return host.target.flow === 'mcp' && host.target.vaultItem ? { itemId: host.target.vaultItem, workspaceId: host.workspaceId } : null
+    try {
+        return raw ? (decodeContext(raw).vault ?? null) : null
+    } catch {
+        return null
+    }
+}
+
+// The provider refused a scope a call of the entry was refused for (RER-710): it is forgotten, so the
+// next sign-in asks only for what the server lists and the entry can be connected again.
+async function forgetRefusedScopes(target: { itemId: string; workspaceId: number }): Promise<ActionRefusal | null> {
+    try {
+        const { conn } = await vaultContext(workspaceActor(target.workspaceId))
+        const item = await getVaultItem(conn, target.itemId)
+        if (!item.oauth?.extraScopes?.length) return null
+        await patchVaultItem(conn, item.id, { oauth: { serverName: item.oauth.serverName, url: item.oauth.url } })
+        return refusal('extraScopeRefused', { name: item.name })
+    } catch (err) {
+        console.warn('mcp oauth: the refused scopes of a Vault entry could not be forgotten', err)
+        return null
     }
 }
 
@@ -78,7 +103,11 @@ export async function GET(req: Request) {
         return res
     }
 
-    if (providerError) return finish({ ok: false, error: providerError })
+    if (providerError) {
+        const target = providerError === 'invalid_scope' ? vaultTargetOf(raw, host) : null
+        const refused = target ? await forgetRefusedScopes(target) : null
+        return finish(refused ? { ok: false, ...refused } : { ok: false, error: providerError })
+    }
     if (!code || !state) return finish({ ok: false, ...refusal('missingCodeOrState') })
 
     if (!raw) return finish({ ok: false, ...refusal('oauthSessionExpired') })

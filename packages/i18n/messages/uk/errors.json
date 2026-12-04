@@ -584,6 +584,7 @@
     "composioNotConfigured": "Зʼєднання Composio не налаштовано на цьому сервері.",
     "composioAuthConfigMissing": "Для {name} потрібен auth config Composio: створіть його для {toolkit} у Composio і вкажіть його id у сервісі.",
     "vaultEntryOtherServer": "Цей запис не входить через цей сервер",
+    "extraScopeRefused": "{name} відхилив додатковий дозвіл, який попросив колега. Підключіться знову, щоб увійти з дозволами, які він надає.",
     "noOAuthClient": "Для цього провайдера немає OAuth-клієнта",
     "signInRedirectNotAllowed": "Сервер {server} не дозволяє {brand} увійти. Колега все одно може користуватися ним у своєму браузері.",
     "clientRegistrationRefused": "Сервер {server} відхилив вхід: {reason}",

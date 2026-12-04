@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "Desconectado: os coworkers dele não podem usar {name} até alguém entrar de novo.",
         "signInRequired": "Entre no {name} para que os coworkers dele possam usá-lo.",
+        "moreScopes": "Um coworker precisa de {count, plural, one {uma permissão} other {# permissões}} que o {name} não concedeu. Conecte de novo para {count, plural, one {permiti-la} other {permiti-las}}.",
         "notSetUp": "{name} ainda não está configurado.",
         "reconnect": "Reconectar",
         "everyone": "Todos os coworkers",

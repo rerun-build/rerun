@@ -584,6 +584,7 @@
     "composioNotConfigured": "Composio bağlantıları bu sunucuda yapılandırılmamış.",
     "composioAuthConfigMissing": "{name} için bir Composio auth config gerekiyor: Composio'da {toolkit} için bir tane oluşturun ve id değerini servise girin.",
     "vaultEntryOtherServer": "Bu kayıt bu sunucu üzerinden giriş yapmıyor",
+    "extraScopeRefused": "{name}, bir coworker'ın istediği ek izni reddetti. İzin verdiği izinlerle giriş yapmak için yeniden bağlanın.",
     "noOAuthClient": "Bu sağlayıcı için kullanılabilir OAuth istemcisi yok",
     "signInRedirectNotAllowed": "{server}, {brand} ile oturum açılmasına izin vermiyor. Bir coworker yine de onu kendi tarayıcısında kullanabilir.",
     "clientRegistrationRefused": "{server} oturum açmayı reddetti: {reason}",

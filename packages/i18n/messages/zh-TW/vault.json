@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "已登出：在有人重新登入之前，同事都無法使用 {name}。",
         "signInRequired": "登入 {name}，同事才能使用它。",
+        "moreScopes": "有同事需要 {name} 未授予的 {count, plural, other {# 項權限}}。重新連線即可授予。",
         "notSetUp": "{name} 尚未設定。",
         "reconnect": "重新連線",
         "everyone": "所有同事",

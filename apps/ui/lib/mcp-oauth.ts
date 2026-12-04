@@ -257,6 +257,13 @@ export async function discoverAuthServer(mcpUrl: string): Promise<DiscoveredMeta
     }
 }
 
+// MCP step-up authorization (RER-710): the scopes a call of a Vault entry was refused for are asked on
+// top of the ones the server advertises, at registration as at the authorize step.
+export function withExtraScopes<T extends Pick<DiscoveredMetadata, 'scopesSupported'>>(metadata: T, extraScopes: string[] | undefined): T {
+    if (!extraScopes?.length) return metadata
+    return { ...metadata, scopesSupported: [...new Set([...(metadata.scopesSupported ?? []), ...extraScopes])] }
+}
+
 // Client ID Metadata Document (draft-ietf-oauth-client-id-metadata-document): the client_id is
 // this document's own HTTPS URL, which the authorization server dereferences to read our
 // registration. Used instead of Dynamic Client Registration for servers that advertise

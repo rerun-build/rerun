@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "Oturum kapalı: biri yeniden oturum açana kadar coworker'lar {name} uygulamasını kullanamaz.",
         "signInRequired": "Coworker'ların {name} uygulamasını kullanabilmesi için oturum açın.",
+        "moreScopes": "Bir coworker, {name} uygulamasının vermediği {count, plural, one {bir izne} other {# izne}} ihtiyaç duyuyor. {count, plural, one {İzin vermek} other {İzinleri vermek}} için yeniden bağlanın.",
         "notSetUp": "{name} henüz kurulmadı.",
         "reconnect": "Yeniden bağlan",
         "everyone": "Tüm coworker'lar",

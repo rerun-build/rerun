@@ -72,7 +72,10 @@ export async function compileIntoVault(install: VaultInstall): Promise<CompileRe
     // The account an entry is connected to survives a recompile, so that signing in again can replace it.
     const held = current?.composio?.toolkit === compiled.composio?.toolkit ? current?.composio : undefined
     const composio = compiled.composio && { ...held, ...compiled.composio }
-    const targets = { oauth: compiled.oauth, managed: compiled.managed, composio, app: compiled.app }
+    // So do the scopes a call was refused for, while the entry still signs in at the same address.
+    const heldScopes = current?.oauth && current.oauth.url === compiled.oauth?.url ? { extraScopes: current.oauth.extraScopes, missingScopes: current.oauth.missingScopes } : {}
+    const oauth = compiled.oauth && { ...compiled.oauth, ...Object.fromEntries(Object.entries(heldScopes).filter(([, scopes]) => scopes?.length)) }
+    const targets = { oauth, managed: compiled.managed, composio, app: compiled.app }
 
     let item: VaultItemSummary
     if (itemId && current) {

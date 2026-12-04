@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "로그아웃됨: 누군가 다시 로그인할 때까지 동료가 {name} 앱을 사용할 수 없어요.",
         "signInRequired": "동료가 사용할 수 있도록 {name}에 로그인하세요.",
+        "moreScopes": "동료에게 {name}에서 허용하지 않은 {count, plural, other {권한 #개}}이(가) 필요합니다. 다시 연결해 허용하세요.",
         "notSetUp": "{name} 앱이 아직 설정되지 않았어요.",
         "reconnect": "다시 연결",
         "everyone": "모든 동료",

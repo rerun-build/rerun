@@ -124,6 +124,15 @@ describe('GET /api/oauth/mobile/start, for an entry of the Vault', () => {
         expect(callbackGrant(ctx)).toMatchObject({ vaultItem: 'item-1', workspaceId: 7, userId: 'user-1', desktop: 'stable' })
     })
 
+    it('asks again, from the app too, for the scopes a call of the entry was refused for (RER-710)', async () => {
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', oauth: { serverName: 'notion', url: 'https://mcp.notion.com/mcp', extraScopes: ['write'] } } as never)
+
+        const res = await open(vaultTicket())
+
+        expect(new URL(res.headers.get('location')!).searchParams.get('scope')).toBe('read write')
+        expect(resolveClient).toHaveBeenCalledWith(expect.objectContaining({ scopesSupported: ['read', 'write'] }), 'https://mcp.notion.com/mcp', expect.anything())
+    })
+
     it("signs a WordPress.com entry in through Rerun's own app on the OAuth 2 endpoints, the secret kept on the hub", async () => {
         const actual = await vi.importActual<typeof import('@/lib/mcp-oauth')>('@/lib/mcp-oauth')
         resolveClient.mockImplementation(actual.resolveClient)

@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "מנותק: העמיתים לא יכולים להשתמש ב-{name} עד שמישהו יתחבר שוב.",
         "signInRequired": "התחבר ל-{name} כדי שהעמיתים יוכלו להשתמש בו.",
+        "moreScopes": "עמית צריך {count, plural, one {הרשאה} other {# הרשאות}} ש-{name} לא העניק. התחבר מחדש כדי לאשר {count, plural, one {אותה} other {אותן}}.",
         "notSetUp": "{name} עדיין לא הוגדר.",
         "reconnect": "להתחבר מחדש",
         "everyone": "כל העמיתים",

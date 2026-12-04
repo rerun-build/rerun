@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "Déconnectée : ses coworkers ne peuvent plus utiliser {name} tant que personne ne se reconnecte.",
         "signInRequired": "Connectez-vous à {name} pour que ses coworkers puissent l'utiliser.",
+        "moreScopes": "Un coworker a besoin {count, plural, one {d'une autorisation} other {de # autorisations}} que {name} n'a pas accordée{count, plural, one {} other {s}}. Connectez-le à nouveau pour {count, plural, one {l'autoriser} other {les autoriser}}.",
         "notSetUp": "{name} n'est pas encore configurée.",
         "reconnect": "Reconnecter",
         "everyone": "Tous les coworkers",

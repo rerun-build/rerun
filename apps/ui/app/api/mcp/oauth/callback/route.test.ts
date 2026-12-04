@@ -1,6 +1,6 @@
 import { findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { putMcpToken, supportsVault } from '@/lib/engine/client'
-import { listVaultItems, putVaultToken } from '@/lib/engine/vault-client'
+import { getVaultItem, listVaultItems, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { type OAuthContext, encodeContext, exchangeCode } from '@/lib/mcp-oauth'
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { parkSignIn } from '@/lib/oauth/pending-grant'
@@ -19,7 +19,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
 })
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(), findWorkspaceEngine: vi.fn(), NoEngineError: class NoEngineError extends Error {} }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: vi.fn(), deleteMcpToken: vi.fn(), supportsVault: vi.fn(async () => false), supportsForemanCoworker: vi.fn(async () => false), listRuns: vi.fn() }))
-vi.mock('@/lib/engine/vault-client', () => ({ putVaultToken: vi.fn(), listVaultItems: vi.fn(async () => []) }))
+vi.mock('@/lib/engine/vault-client', () => ({ putVaultToken: vi.fn(), listVaultItems: vi.fn(async () => []), getVaultItem: vi.fn(), patchVaultItem: vi.fn() }))
 vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn() }))
 vi.mock('@/lib/mcp-oauth', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/mcp-oauth')>()), exchangeCode: vi.fn() }))
 
@@ -422,6 +422,30 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
             expect(await res.text()).toContain('mcp-oauth-error')
             expect(exchangeCode).not.toHaveBeenCalled()
             expect(putVaultToken).not.toHaveBeenCalled()
+        })
+
+        // RER-710: a scope a call was refused for, which the provider will not grant, must not lock the entry.
+        it('forgets the extra scopes the provider refused, so the entry can be connected again', async () => {
+            const oauth = { serverName: 'acme', url: 'https://mcp.acme.test/mcp' }
+            vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', name: 'Acme', oauth: { ...oauth, extraScopes: ['documents:write'], missingScopes: ['documents:write'] } } as never)
+            withContext(VAULT_CONTEXT)
+
+            const res = await callback({ error: 'invalid_scope', state: STATE })
+
+            expect(await res.text()).toContain('Acme refused the extra permission')
+            expect(patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'item-1', { oauth })
+            expect(exchangeCode).not.toHaveBeenCalled()
+            expect(deletesStateCookie(res)).toBe(true)
+        })
+
+        it('reports the provider error as it is when the entry asked for no extra scope', async () => {
+            vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', name: 'Acme', oauth: { serverName: 'acme', url: 'https://mcp.acme.test/mcp' } } as never)
+            withContext(VAULT_CONTEXT)
+
+            const res = await callback({ error: 'invalid_scope', state: STATE })
+
+            expect(await res.text()).toContain('invalid_scope')
+            expect(patchVaultItem).not.toHaveBeenCalled()
         })
 
         it('refuses a sign-in started in another workspace', async () => {

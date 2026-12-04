@@ -52,4 +52,16 @@ describe('GET /api/oauth/host/start, for a sign-in started on an organization ad
         expect(ctx).toMatchObject({ clientId: 'wpcom-app', tokenEndpoint: 'https://public-api.wordpress.com/oauth2/token', mcpUrl: WPCOM_MCP, resource: WPCOM_MCP })
         expect(ctx.clientSecret).toBeUndefined()
     })
+
+    // RER-710: a scope a call of the entry was refused for travels in the ticket, onto the fixed list.
+    it('asks for the scopes the ticket carries on top of those of Rerun\'s own app', async () => {
+        vi.stubEnv('RERUN_WORDPRESS_MCP_CLIENT_ID', 'wpcom-app')
+        vi.stubEnv('RERUN_WORDPRESS_MCP_CLIENT_SECRET', 'wpcom-secret')
+        vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-ticket-secret-of-at-least-32-chars')
+        back.target = { flow: 'mcp', serverName: 'wordpress', mcpUrl: WPCOM_MCP, vaultItem: 'item-1', extraScopes: ['posts'] }
+
+        const res = await GET(new Request('https://rerun.test/api/oauth/host/start?t=ticket'))
+
+        expect(new URL(res.headers.get('location')!).searchParams.get('scope')).toBe('global posts')
+    })
 })

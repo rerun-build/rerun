@@ -1,0 +1,92 @@
+{
+    "ticket": "RER-710",
+    "note": "The protected resource lists its read scopes only, while the authorization server also lists the writes: a write tool answers 403 insufficient_scope naming documents:write, which the Vault then asks on top of these.",
+    "readOn": "2026-12-04",
+    "mcpUrl": "https://www.plutusdoc.com/api/mcp",
+    "challenge": "Bearer error=\"invalid_token\", error_description=\"No authorization provided\", resource_metadata=\"https://www.plutusdoc.com/.well-known/oauth-protected-resource\", scope=\"documents:read contacts:read reminders:read workspaces:read teams:read calendar:read\"",
+    "documents": {
+        "https://www.plutusdoc.com/.well-known/oauth-protected-resource/api/mcp": {
+            "resource": "https://www.plutusdoc.com/api/mcp",
+            "authorization_servers": [
+                "https://www.plutusdoc.com"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "scopes_supported": [
+                "documents:read",
+                "contacts:read",
+                "reminders:read",
+                "workspaces:read",
+                "teams:read",
+                "calendar:read"
+            ]
+        },
+        "https://www.plutusdoc.com/.well-known/oauth-protected-resource": {
+            "resource": "https://www.plutusdoc.com/api/mcp",
+            "authorization_servers": [
+                "https://www.plutusdoc.com"
+            ],
+            "bearer_methods_supported": [
+                "header"
+            ],
+            "scopes_supported": [
+                "documents:read",
+                "contacts:read",
+                "reminders:read",
+                "workspaces:read",
+                "teams:read",
+                "calendar:read"
+            ]
+        },
+        "https://www.plutusdoc.com/.well-known/oauth-authorization-server": {
+            "issuer": "https://www.plutusdoc.com",
+            "authorization_endpoint": "https://www.plutusdoc.com/oauth/authorize",
+            "token_endpoint": "https://www.plutusdoc.com/oauth/token",
+            "registration_endpoint": "https://www.plutusdoc.com/oauth/register",
+            "revocation_endpoint": "https://www.plutusdoc.com/oauth/revoke",
+            "scopes_supported": [
+                "documents:read",
+                "documents:write",
+                "documents:send",
+                "contacts:read",
+                "reminders:read",
+                "reminders:write",
+                "workspaces:read",
+                "teams:read",
+                "calendar:read",
+                "calendar:write"
+            ],
+            "response_types_supported": [
+                "code"
+            ],
+            "grant_types_supported": [
+                "authorization_code",
+                "refresh_token"
+            ],
+            "token_endpoint_auth_methods_supported": [
+                "none",
+                "client_secret_basic",
+                "client_secret_post"
+            ],
+            "code_challenge_methods_supported": [
+                "S256"
+            ]
+        }
+    },
+    "expected": {
+        "authorizationEndpoint": "https://www.plutusdoc.com/oauth/authorize",
+        "tokenEndpoint": "https://www.plutusdoc.com/oauth/token",
+        "registrationEndpoint": "https://www.plutusdoc.com/oauth/register",
+        "scopesSupported": [
+            "documents:read",
+            "contacts:read",
+            "reminders:read",
+            "workspaces:read",
+            "teams:read",
+            "calendar:read"
+        ],
+        "clientIdMetadataDocumentSupported": false,
+        "resource": "https://www.plutusdoc.com/api/mcp"
+    }
+}

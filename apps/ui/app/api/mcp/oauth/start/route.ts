@@ -2,7 +2,7 @@ import { assertAgentAccess, signedInUserId, type Actor } from '@/app/api/_auth/a
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
 import { getBrand } from '@/lib/brand/server'
 import { getVaultItem } from '@/lib/engine/vault-client'
-import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type OAuthContext, buildAuthorizeUrl, callbackUrl, createPkce, discoverAuthServer, encodeContext, isPreRegistered, resolveClient } from '@/lib/mcp-oauth'
+import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type OAuthContext, buildAuthorizeUrl, callbackUrl, createPkce, discoverAuthServer, encodeContext, isPreRegistered, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
 import { requestHostReturn, startOnRerunHost } from '@/lib/oauth/host-sign-in'
 import { signInRefusal } from '@/lib/net/network-error'
 import { refusal } from '@/lib/i18n/action-error'
@@ -19,6 +19,7 @@ export async function POST(req: Request) {
         let { mcpUrl } = body
         const agentId = body.agentId ?? ''
         let vault: OAuthContext['vault']
+        let extraScopes: string[] | undefined
         let workspaceId: number | undefined
         let starter: Actor
         if (body.vaultItemId) {
@@ -28,6 +29,7 @@ export async function POST(req: Request) {
             const item = await getVaultItem(ctx.conn, body.vaultItemId)
             if (!item.oauth || item.oauth.serverName !== serverName) return NextResponse.json(refusal('vaultEntryOtherServer'), { status: 400 })
             mcpUrl = item.oauth.url
+            extraScopes = item.oauth.extraScopes
             vault = { itemId: item.id, workspaceId: ctx.actor.workspaceId }
             starter = ctx.actor
         } else {
@@ -36,13 +38,13 @@ export async function POST(req: Request) {
         }
 
         const from = isPreRegistered(mcpUrl) ? await requestHostReturn(req) : null
-        if (from) return startOnRerunHost(from, { agentId: vault ? '' : agentId, workspaceId: starter.workspaceId, userId: signedInUserId(starter) }, { flow: 'mcp', serverName, mcpUrl, ...(vault ? { vaultItem: vault.itemId } : {}) })
+        if (from) return startOnRerunHost(from, { agentId: vault ? '' : agentId, workspaceId: starter.workspaceId, userId: signedInUserId(starter) }, { flow: 'mcp', serverName, mcpUrl, ...(vault ? { vaultItem: vault.itemId } : {}), ...(extraScopes?.length ? { extraScopes } : {}) })
 
-        const discovered = await discoverAuthServer(mcpUrl)
+        const discovered = withExtraScopes(await discoverAuthServer(mcpUrl), extraScopes)
         const clientInfo = await resolveClient(discovered, mcpUrl, req, (await getBrand()).name)
 
         if (!clientInfo?.clientId) return NextResponse.json(refusal('noOAuthClient'), { status: 400 })
-        const metadata = { ...discovered, ...clientInfo.signIn }
+        const metadata = withExtraScopes({ ...discovered, ...clientInfo.signIn }, extraScopes)
 
         const { verifier, challenge, state } = createPkce()
         const ctx: OAuthContext = {

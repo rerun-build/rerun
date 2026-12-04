@@ -584,6 +584,7 @@
     "composioNotConfigured": "Conexiunile Composio nu sunt configurate pe acest server.",
     "composioAuthConfigMissing": "{name} are nevoie de un auth config Composio: creați unul pentru {toolkit} în Composio și setați-i id-ul pe serviciu.",
     "vaultEntryOtherServer": "Această intrare nu se conectează prin acest server",
+    "extraScopeRefused": "{name} a refuzat permisiunea suplimentară cerută de un coworker. Conectați-vă din nou pentru a vă autentifica cu permisiunile pe care le permite.",
     "noOAuthClient": "Niciun client OAuth disponibil pentru acest furnizor",
     "signInRedirectNotAllowed": "{server} nu îi permite lui {brand} să se conecteze. Un coworker îl poate folosi totuși în browserul său.",
     "clientRegistrationRefused": "{server} a refuzat conectarea: {reason}",

@@ -113,7 +113,7 @@ export function VaultEntryActions({ entry, listing, test, signIn, onSignIn }: { 
         <>
             {/* A narrow header has no room for both: the connection's state is on the page, in its ladder. */}
             <span className={cn('contents', showsConnectionHealth(entry) && 'max-sm:hidden')}>{test ? <ConnectionTestBadge state={test} /> : <VaultStatusBadge entry={entry} />}</span>
-            {signInKind && entry.status !== 'needs_auth' && !signIn && <ReconnectButton entry={entry} kind={signInKind} canAdd={listing.canAdd} onSignIn={onSignIn} />}
+            {signInKind && entry.status !== 'needs_auth' && !signIn && !asksMoreScopes(entry) && <ReconnectButton entry={entry} kind={signInKind} canAdd={listing.canAdd} onSignIn={onSignIn} />}
         </>
     )
 }
@@ -213,6 +213,9 @@ export type SignInAttempt = { popup: Window | null }
 
 const isNotSetUp = (entry: VaultEntryView) => entry.status === 'needs_config' && !!entry.slug
 
+// A call was refused for a scope the sign-in did not grant: the next one asks for it too (RER-710).
+const asksMoreScopes = (entry: VaultEntryView) => entry.status === 'active' && (entry.oauth?.missingScopes?.length ?? 0) > 0
+
 function signInKindOf(entry: VaultEntryView): SignInKind | null {
     if (isNotSetUp(entry)) return null
     if (entry.oauth) return 'oauth'
@@ -277,12 +280,25 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
     }
 
     const signedOut = entry.status === 'needs_auth'
-    if (!kind || (!signedOut && !signIn)) return null
+    const moreScopes = asksMoreScopes(entry) ? (entry.oauth?.missingScopes ?? []) : []
+    if (!kind || (!signedOut && !signIn && moreScopes.length === 0)) return null
     if (kind === 'brokered' && signIn) return <BrokeredSignIn entry={entry} popup={signIn.popup} onSignIn={onSignIn} onChanged={onChanged} />
     return (
-        <Alert variant={signedOut ? 'warning' : 'default'}>
+        <Alert variant={signedOut || moreScopes.length > 0 ? 'warning' : 'default'}>
             <AlertDescription className="space-y-3">
                 {signedOut && <p>{neverSignedIn(entry) ? t('detail.signInRequired', { name: entry.name }) : t('detail.signedOut', { name: entry.name })}</p>}
+                {moreScopes.length > 0 && (
+                    <div className="space-y-2">
+                        <p>{t('detail.moreScopes', { name: entry.name, count: moreScopes.length })}</p>
+                        <div className="flex flex-wrap gap-1.5">
+                            {moreScopes.map(scope => (
+                                <code key={scope} className="break-all rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
+                                    {scope}
+                                </code>
+                            ))}
+                        </div>
+                    </div>
+                )}
                 {kind === 'oauth' && entry.oauth ? (
                     <McpOAuthAuthorize
                         url={entry.oauth.url}

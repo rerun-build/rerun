@@ -140,6 +140,19 @@ describe('compileIntoVault', () => {
         expect(composio).toEqual({ toolkit: 'gmail', serverName: 'gmail' })
     })
 
+    // RER-710: the scopes a call was refused for are asked again at every sign-in of the entry.
+    it('keeps the scopes a call was refused for while the entry signs in at the same address', async () => {
+        const plutus = serviceManifestSchema.parse({ slug: 'plutusdoc', name: 'PlutusDoc', authMethods: [{ id: 'oauth', kind: 'oauth', mcpServers: [{ name: 'plutusdoc', transport: 'http', url: 'https://www.plutusdoc.test/api/mcp', oauth: {} }] }] })
+        const held = { serverName: 'plutusdoc', url: 'https://www.plutusdoc.test/api/mcp', extraScopes: ['documents:write'], missingScopes: ['documents:write'] }
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: [], oauth: held } as never)
+        await compileIntoVault({ conn, manifest: plutus, values: {}, itemId: 'item-1' })
+        expect(patchVaultItem).toHaveBeenCalledWith(conn, 'item-1', expect.objectContaining({ oauth: held }))
+
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: [], oauth: { ...held, url: 'https://old.plutusdoc.test/mcp' } } as never)
+        await compileIntoVault({ conn, manifest: plutus, values: {}, itemId: 'item-1' })
+        expect(patchVaultItem).toHaveBeenLastCalledWith(conn, 'item-1', expect.objectContaining({ oauth: { serverName: 'plutusdoc', url: 'https://www.plutusdoc.test/api/mcp' } }))
+    })
+
     it('drops the variables of the method it was compiled with before', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce({ id: 'item-1', agentIds: [], authMethodId: 'oauth', envKeys: ['OLD_TOKEN', 'RERUN_SVC_ATLASSIAN_ATLASSIAN_API_TOKEN'] } as never)
         await compileIntoVault({ conn, manifest, values, authMethodId: 'api-token', itemId: 'item-1' })

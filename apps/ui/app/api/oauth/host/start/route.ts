@@ -3,7 +3,7 @@ import { isRerunHost } from '@/lib/brand/request-site'
 import { refusal, refusalOf } from '@/lib/i18n/action-error'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, buildManagedAuthorizeUrl, createPkceState, encodeManagedContext, managedCallbackUrl, type ManagedOAuthContext } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
-import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, buildAuthorizeUrl, callbackUrl, createPkce, discoverAuthServer, encodeContext, isPreRegistered, resolveClient, type OAuthContext } from '@/lib/mcp-oauth'
+import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, buildAuthorizeUrl, callbackUrl, createPkce, discoverAuthServer, encodeContext, isPreRegistered, resolveClient, withExtraScopes, type OAuthContext } from '@/lib/mcp-oauth'
 import { AppError } from '@/lib/i18n/action-error'
 import { openHostTicket, returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { NextResponse } from 'next/server'
@@ -34,10 +34,10 @@ async function startManaged(back: HostReturn, target: Extract<HostReturn['target
 
 async function startMcp(back: HostReturn, target: Extract<HostReturn['target'], { flow: 'mcp' }>): Promise<NextResponse> {
     if (!isPreRegistered(target.mcpUrl)) throw new AppError('noOAuthClient')
-    const discovered = await discoverAuthServer(target.mcpUrl)
+    const discovered = withExtraScopes(await discoverAuthServer(target.mcpUrl), target.extraScopes)
     const client = await resolveClient(discovered, target.mcpUrl, onRerunHost())
     if (!client) throw new AppError('noOAuthClient')
-    const metadata = { ...discovered, ...client.signIn }
+    const metadata = withExtraScopes({ ...discovered, ...client.signIn }, target.extraScopes)
 
     const { verifier, challenge, state } = createPkce()
     const ctx: OAuthContext = { verifier, agentId: back.agentId, serverName: target.serverName, mcpUrl: target.mcpUrl, resource: discovered.resource, tokenEndpoint: metadata.tokenEndpoint, clientId: client.clientId, redirectUri: callbackUrl(onRerunHost()), workspaceId: back.workspaceId, host: back }

@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "Abgemeldet: Ihre Coworker können {name} nicht nutzen, bis sich jemand wieder anmeldet.",
         "signInRequired": "Melden Sie sich bei {name} an, damit Ihre Coworker es nutzen können.",
+        "moreScopes": "Ein Coworker braucht {count, plural, one {eine Berechtigung} other {# Berechtigungen}}, die {name} nicht erteilt hat. Verbinden Sie es erneut, um sie zu erlauben.",
         "notSetUp": "{name} ist noch nicht eingerichtet.",
         "reconnect": "Neu verbinden",
         "everyone": "Alle Coworker",

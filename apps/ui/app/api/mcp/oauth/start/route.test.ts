@@ -236,6 +236,31 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
         expect(res.cookies.getAll()).toEqual([])
     })
 
+    // RER-710: PlutusDoc's resource lists its read scopes only, and a write answers 403 insufficient_scope.
+    it('asks again for the scopes a call of the entry was refused for, at registration as at the authorize step', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...entry, oauth: { ...entry.oauth, extraScopes: ['documents:write'], missingScopes: ['documents:write'] } } as never)
+        documents[RESOURCE_METADATA_URL] = { authorization_servers: ['https://auth.acme.test'], scopes_supported: ['documents:read', 'contacts:read'] }
+        documents[AUTH_SERVER_METADATA_URL] = { ...AUTH_SERVER_METADATA, registration_endpoint: 'https://auth.acme.test/register', client_id_metadata_document_supported: false }
+        documents['https://auth.acme.test/register'] = { client_id: 'registered' }
+
+        const res = await start({ agentId: undefined, vaultItemId: 'item-1' })
+
+        expect(res.status).toBe(200)
+        const { authorizationUrl } = (await res.json()) as { authorizationUrl: string }
+        expect(new URL(authorizationUrl).searchParams.get('scope')).toBe('documents:read contacts:read documents:write')
+        const registration = fetchMock.mock.calls.find(([input]) => String(input) === 'https://auth.acme.test/register') as unknown as [string, RequestInit]
+        expect(JSON.parse(String(registration[1].body))).toMatchObject({ scope: 'documents:read contacts:read documents:write' })
+    })
+
+    it('asks for the scopes the server advertises only, for an entry never refused', async () => {
+        documents[RESOURCE_METADATA_URL] = { authorization_servers: ['https://auth.acme.test'], scopes_supported: ['documents:read', 'contacts:read'] }
+
+        const res = await start({ agentId: undefined, vaultItemId: 'item-1' })
+
+        const { authorizationUrl } = (await res.json()) as { authorizationUrl: string }
+        expect(new URL(authorizationUrl).searchParams.get('scope')).toBe('documents:read contacts:read')
+    })
+
     it('refuses a member who manages no Box', async () => {
         role = 'member'
 
@@ -382,6 +407,19 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
             const context = decodeContext(res.cookies.getAll()[0].value)
             expect(context).toMatchObject({ clientId: 'xero-app', tokenEndpoint: 'https://identity.xero.com/connect/token', mcpUrl: XERO_MCP })
             expect(context.clientSecret).toBeUndefined()
+        })
+
+        // RER-710: the scope a call was refused for joins the list Rerun's own app asks for.
+        it('asks its own app for a scope a call of the entry was refused for, on top of its fixed list', async () => {
+            vi.stubEnv('RERUN_XERO_MCP_CLIENT_ID', 'xero-app')
+            vi.stubEnv('RERUN_XERO_MCP_CLIENT_SECRET', 'xero-secret')
+            vi.mocked(getVaultItem).mockResolvedValue({ ...entry, slug: 'xero', oauth: { serverName: 'xero', url: XERO_MCP, extraScopes: ['accounting.manualjournals'] } } as never)
+
+            const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'xero' })
+
+            const scopes = new URL(((await res.json()) as { authorizationUrl: string }).authorizationUrl).searchParams.get('scope')?.split(' ')
+            expect(scopes).toEqual(expect.arrayContaining(['offline_access', 'accounting.invoices', 'accounting.manualjournals']))
+            expect(scopes).not.toContain('accounting.banktransactions')
         })
     })
 

@@ -584,6 +584,7 @@
     "composioNotConfigured": "Composio-koppelingen zijn niet geconfigureerd op deze server.",
     "composioAuthConfigMissing": "{name} heeft een Composio-auth config nodig: maak er een voor {toolkit} in Composio en zet de id ervan op de dienst.",
     "vaultEntryOtherServer": "Dit item logt niet in via deze server",
+    "extraScopeRefused": "{name} heeft de extra toestemming geweigerd die een coworker vroeg. Koppel opnieuw om in te loggen met de toestemmingen die het toestaat.",
     "noOAuthClient": "Geen OAuth-client beschikbaar voor deze provider",
     "signInRedirectNotAllowed": "{server} laat {brand} niet inloggen. Een coworker kan het nog wel in zijn browser gebruiken.",
     "clientRegistrationRefused": "{server} weigerde het inloggen: {reason}",

@@ -584,6 +584,7 @@
     "composioNotConfigured": "此服务器未配置 Composio 连接。",
     "composioAuthConfigMissing": "{name} 需要一个 Composio auth config：请在 Composio 中为 {toolkit} 创建一个，并在服务上设置其 id。",
     "vaultEntryOtherServer": "此条目不通过此服务器登录",
+    "extraScopeRefused": "{name} 拒绝了同事请求的额外权限。请重新连接，以它允许的权限登录。",
     "noOAuthClient": "此提供商没有可用的 OAuth 客户端",
     "signInRedirectNotAllowed": "{server} 不允许 {brand} 登录。同事仍然可以在它的浏览器中使用它。",
     "clientRegistrationRefused": "{server} 拒绝了登录：{reason}",

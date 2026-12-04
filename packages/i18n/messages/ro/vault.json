@@ -75,6 +75,7 @@
     "detail": {
         "signedOut": "Deconectat: coworkerii săi nu pot folosi {name} până când cineva nu se conectează din nou.",
         "signInRequired": "Conectați-vă la {name} pentru ca coworkerii să aibă acces.",
+        "moreScopes": "Un coworker are nevoie de {count, plural, one {o permisiune} few {# permisiuni} other {# de permisiuni}} pe care {name} nu le-a acordat. Conectați-vă din nou pentru a le permite.",
         "notSetUp": "{name} nu este încă configurat.",
         "reconnect": "Reconectați",
         "everyone": "Toți coworkerii",

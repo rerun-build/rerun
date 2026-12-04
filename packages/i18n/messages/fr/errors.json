@@ -584,6 +584,7 @@
     "composioNotConfigured": "Les connexions Composio ne sont pas configurées sur ce serveur.",
     "composioAuthConfigMissing": "{name} a besoin d'une auth config Composio : créez-en une pour {toolkit} dans Composio et indiquez son id sur le service.",
     "vaultEntryOtherServer": "Cette entrée ne se connecte pas via ce serveur",
+    "extraScopeRefused": "{name} a refusé l'autorisation supplémentaire demandée par un coworker. Connectez-vous à nouveau avec les autorisations qu'il accorde.",
     "noOAuthClient": "Aucun client OAuth disponible pour ce fournisseur",
     "signInRedirectNotAllowed": "{server} ne laisse pas {brand} se connecter. Un coworker peut quand même l'utiliser dans son navigateur.",
     "clientRegistrationRefused": "{server} a refusé la connexion : {reason}",
