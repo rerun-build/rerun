@@ -22,7 +22,7 @@ import { stateOf } from './conversation-sections'
 import { activePageIndex, conversationPages, GENERAL_DRAFT_KEY, GENERAL_PAGE_ID, type ConversationPage } from './conversation-pages'
 import { ConversationPager } from './ConversationPager'
 import { ConversationPane, type ChatCoworker } from './ConversationPane'
-import { generalThreadsOf } from './threads/general-threads'
+import { useGeneralThreads } from './threads/useGeneralThreads'
 import type { StartedBy } from './origins/StartedByBanner'
 import { useConversationArchive } from './useConversationArchive'
 import { useConversationRename } from './useConversationRename'
@@ -65,7 +65,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
     const coworker = coworkerOf(agentId, view)
     const generalId = conversations.find(conversation => conversation.kind === 'general')?.id ?? knownGeneralId
     const { openIds, resume, select: pickChat, close: closeChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: sessionId === GENERAL_PAGE_ID || sessionId === knownGeneralId ? null : sessionId, activeId: activeId === GENERAL_PAGE_ID || (activeId && activeId === generalId) ? null : (activeId ?? undefined) })
-    const generalThreads = useMemo(() => generalThreadsOf(conversations), [conversations])
+    const generalThreads = useGeneralThreads(caller, agentId, conversations)
     // Read again when the details come back on a new name. The first focus is the opening, which the
     // read above already covers.
     const focusedBefore = useRef(false)
@@ -174,7 +174,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
-            <ConversationPager pages={pages} activeIndex={activeIndex} progress={progress} onSettle={settleOn} renderPage={(page: ConversationPage, onScreen) => (page.general && !page.sessionId && !conversationsLoaded ? <ConversationPagePlaceholder /> : <ConversationPane coworker={coworker} makeEndpoints={() => coworkerEndpoints(agentId, { general: page.general })} initialSessionId={page.sessionId} onSessionCreated={page.general ? onGeneralCreated : onSessionCreated} models={models} status={(page.sessionId && byId.get(page.sessionId)?.status) || null} updatedAt={conversationsFresh && page.sessionId ? (byId.get(page.sessionId)?.updatedAt ?? null) : null} onStatusChange={loadConversations} webUrl={`${environment.apiUrl}/?agent=${encodeURIComponent(agentId)}`} onScreen={onScreen} startedBy={startedByOf(page.sessionId ? byId.get(page.sessionId) : undefined)} threads={page.general ? generalThreads : undefined} onOpenThread={select} aboveComposer={onScreen ? resumePill : undefined} focusMessageId={page.sessionId && page.sessionId === sessionId ? focusMessageId : undefined} />)} />
+            <ConversationPager pages={pages} activeIndex={activeIndex} progress={progress} onSettle={settleOn} renderPage={(page: ConversationPage, onScreen) => (page.general && !page.sessionId && !conversationsLoaded ? <ConversationPagePlaceholder /> : <ConversationPane coworker={coworker} makeEndpoints={() => coworkerEndpoints(agentId, { general: page.general })} initialSessionId={page.sessionId} onSessionCreated={page.general ? onGeneralCreated : onSessionCreated} models={models} status={(page.sessionId && byId.get(page.sessionId)?.status) || null} updatedAt={conversationsFresh && page.sessionId ? (byId.get(page.sessionId)?.updatedAt ?? null) : null} onStatusChange={loadConversations} webUrl={`${environment.apiUrl}/?agent=${encodeURIComponent(agentId)}`} onScreen={onScreen} startedBy={startedByOf(page.sessionId ? byId.get(page.sessionId) : undefined)} threadFeed={page.general ? generalThreads : undefined} onOpenThread={select} aboveComposer={onScreen ? resumePill : undefined} focusMessageId={page.sessionId && page.sessionId === sessionId ? focusMessageId : undefined} />)} />
             <ChatHeader coworker={coworker} tabs={tabs} activeId={shownId ?? undefined} progress={progress} allSessions={allTabs} onBack={back} onSelect={select} onNewSession={startNew} onCloseSession={closableId ? () => closeActive(closableId) : undefined} onArchiveSession={closableId ? () => threadArchive.archive(closableId) : undefined} onDeleteSession={closableId ? () => threadArchive.remove(closableId) : undefined} onRenameSession={closableId ? () => rename(closableId, byId.get(closableId)?.title ?? null) : undefined} onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name } })} />
         </View>
     )

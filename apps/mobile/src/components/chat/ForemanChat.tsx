@@ -30,7 +30,7 @@ import { activePageIndex, conversationPages, GENERAL_DRAFT_KEY, GENERAL_PAGE_ID,
 import { ConversationPager } from './ConversationPager'
 import { BLUR_ABOVE_FOOTER, ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
-import { generalThreadsOf } from './threads/general-threads'
+import { useGeneralThreads } from './threads/useGeneralThreads'
 import { useConversationArchive } from './useConversationArchive'
 import { useConversationRename } from './useConversationRename'
 import { useForemanConversations } from './useCoworkerConversations'
@@ -108,7 +108,8 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const filesOnEngineRef = useRef(false)
     const generalId = conversations.find(conversation => conversation.kind === 'general')?.id ?? null
     const { openIds, resume, select: pickChat, close: closeChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(FOREMAN_AGENT_ID, { openedOn: opensGeneral ? null : sessionId, activeId: activeId === GENERAL_PAGE_ID || (activeId && activeId === generalId) ? null : (activeId ?? undefined) })
-    const generalThreads = useMemo(() => generalThreadsOf(conversations), [conversations])
+    const threadsCaller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const generalThreads = useGeneralThreads(threadsCaller, FOREMAN_AGENT_ID, conversations)
     const { models } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -276,7 +277,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                             onScreen={onScreen}
                             initialMessage={page.general ? (ask ?? greeting) : undefined}
                             canAttach={filesOnEngine}
-                            threads={page.general ? generalThreads : undefined}
+                            threadFeed={page.general ? generalThreads : undefined}
                             onOpenThread={select}
                             aboveComposer={onScreen ? resumePill : undefined}
                         />

@@ -1,6 +1,6 @@
 import type { Conversation } from '@rerun/contracts'
 
-import { GENERAL_THREAD_LIMIT, generalThreadsOf } from '@/components/chat/threads/general-threads'
+import { generalThreadsOf, withOlderThreads } from '@/components/chat/threads/general-threads'
 
 const conversation = (id: string | null, createdAt: string | undefined, extra: Partial<Conversation> = {}): Conversation => ({ id, agentId: 'a', engineSessionId: `engine-${id}`, title: `${id} title`, status: 'idle', source: 'dashboard', updatedAt: '2026-11-10T09:00:00Z', originAgentName: null, kind: 'thread', createdAt, ...extra })
 
@@ -14,11 +14,9 @@ describe('generalThreadsOf', () => {
         expect(generalThreadsOf([conversation(null, '2026-11-08T10:00:00Z'), conversation('old', undefined)])).toEqual([])
     })
 
-    it('keeps the newest ones, as the web does', () => {
-        const many = Array.from({ length: GENERAL_THREAD_LIMIT + 5 }, (_, i) => conversation(`t${i}`, new Date(Date.UTC(2026, 10, 1) + i * 60_000).toISOString()))
-        const threads = generalThreadsOf(many)
-        expect(threads).toHaveLength(GENERAL_THREAD_LIMIT)
-        expect(threads[0].id).toBe(`t${GENERAL_THREAD_LIMIT + 4}`)
-        expect(threads.some(thread => thread.id === 't0')).toBe(false)
+    it('keeps them newest first, and the threads read further back below them, never twice', () => {
+        const threads = generalThreadsOf([conversation('a', '2026-11-08T08:00:00Z'), conversation('b', '2026-11-08T10:00:00Z')])
+        expect(threads.map(thread => thread.id)).toEqual(['b', 'a'])
+        expect(withOlderThreads(threads, [threads[1], { ...threads[1], id: 'z', createdAt: '2026-11-07T08:00:00Z' }]).map(thread => thread.id)).toEqual(['b', 'a', 'z'])
     })
 })

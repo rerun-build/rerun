@@ -2,9 +2,9 @@ import type { Conversation } from '@rerun/contracts'
 
 export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName'> & { id: string; createdAt: string; firstMessage?: string | null }
 
-// The web's General reads its threads with this cap (`THREAD_FEED_LIMIT`): the newest ones, the
-// Threads menu stays the way to every older one.
-export const GENERAL_THREAD_LIMIT = 200
+// General opens on its newest threads, as many as the web reads in a page (`THREAD_PAGE_SIZE`); the
+// older ones are read as the person scrolls up to them.
+export const GENERAL_THREAD_PAGE = 30
 
 /**
  * The threads General hangs between its messages, as the web lists them: the coworker's
@@ -19,5 +19,10 @@ export function generalThreadsOf(conversations: readonly Conversation[]): Thread
                 : []
         )
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .slice(0, GENERAL_THREAD_LIMIT)
+}
+
+// The threads read further back, below the newest ones the list holds, never twice.
+export function withOlderThreads(held: readonly ThreadItem[], older: readonly ThreadItem[]): ThreadItem[] {
+    const known = new Set(held.map(thread => thread.id))
+    return [...held, ...older.filter(thread => !known.has(thread.id))]
 }
