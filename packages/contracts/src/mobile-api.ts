@@ -40,8 +40,6 @@ import {
     foremanIntakeSchema,
     foremanStateSchema,
     foremanTrialResultSchema,
-    foremanPageQuerySchema,
-    foremanPageSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint } from './hub-endpoint.js'
 import { deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
@@ -289,7 +287,6 @@ export const mobileApi = {
     listForemanConversations: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/conversations', response: z.array(conversationSchema) }),
     getForemanState: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/state', response: foremanStateSchema }),
     getForemanConversation: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/engine', query: foremanConversationQuerySchema, response: foremanConversationReplySchema }),
-    getForemanPage: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/engine/messages', query: foremanPageQuerySchema, response: foremanPageSchema, errors: { 404: hubErrorSchema } }),
     sendForemanMessage: hubEndpoint({ method: 'POST', path: '/api/chat/foreman/engine', body: hubForemanChatRequestSchema, response: 'ui-message-stream', headers: CHAT_HEADERS, errors: { 409: hubErrorSchema } }),
     stopForeman: hubEndpoint({ method: 'DELETE', path: '/api/chat/foreman/engine', query: foremanStopQuerySchema, response: 'none', status: 200 }),
 

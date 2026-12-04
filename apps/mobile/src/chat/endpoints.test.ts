@@ -42,6 +42,12 @@ describe('Foreman endpoints', () => {
         expect(general.bornSessionOf(response(200, { 'X-Session-Id': 'general-1' }))).toBe('general-1')
     })
 
+    it('reads its conversations through the routes of a coworker, never a twin of its own', () => {
+        const coworker = coworkerEndpoints('agent-1')
+        expect(endpoints.page).toBe(coworker.page)
+        expect(endpoints.activeRun).toBe(coworker.activeRun)
+    })
+
     it('counts the conversation as born only once the hub accepted the send', () => {
         expect(endpoints.bornSessionOf(response(200))).toBe('7d3f2c1a-0000-4000-8000-000000000001')
         expect(endpoints.bornSessionOf(response(409))).toBeNull()

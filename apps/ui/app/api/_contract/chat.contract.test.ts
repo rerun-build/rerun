@@ -304,19 +304,6 @@ describe('the Chief of Staff on the engine', () => {
         expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.anything(), FOREMAN_AGENT_ID, 'eng-fm-1', { turns: 30 })
     })
 
-    it('reads a page of a conversation: what follows a message, or the turns before one', async () => {
-        const { GET } = await import('@/app/api/chat/foreman/engine/messages/route')
-        const tail = (await expectContract(mobileApi.getForemanPage, await callRoute(GET, mobileApi.getForemanPage, { query: { sessionId: 'fm-general', from: '' } }))) as { messages: UIMessage[]; olderCursor: string | null; from: string | null }
-        expect(tail.messages.map(message => message.role)).toEqual(['user', 'assistant', 'assistant'])
-        expect(tail).toMatchObject({ olderCursor: null, from: null })
-
-        const older = (await expectContract(mobileApi.getForemanPage, await callRoute(GET, mobileApi.getForemanPage, { query: { sessionId: 'fm-general', before: 'engine-m2' } }))) as { messages: UIMessage[]; from: string | null }
-        expect(older.messages.map(message => message.id)).toEqual(['engine-m1'])
-        expect(older.from).toBeNull()
-
-        await expectContract(mobileApi.getForemanPage, await callRoute(GET, mobileApi.getForemanPage, { query: { sessionId: 'fm-general', before: 'engine-gone' } }), 404)
-    })
-
     it('opens empty when the conversation cannot be read', async () => {
         engine.getSessionMessages.mockRejectedValue(new Error('fetch failed'))
         const { GET } = await import('@/app/api/chat/foreman/engine/route')

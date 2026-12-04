@@ -91,8 +91,8 @@ const sessions: (Row<'sessions'> & { agent: Row<'agents'> })[] = [
     { id: PRICING, agent_id: AGENT, engine_session_id: 'eng-pricing', title: 'Quote for Maison Perrin', status: 'awaiting_question', kind: 'thread', source: 'dashboard', updated_at: '2026-11-19T08:30:00.000Z', agent: agentInBox },
     { id: DIGEST, agent_id: AGENT, engine_session_id: 'eng-digest', title: 'Weekly lead digest', status: 'awaiting_ack', kind: 'thread', source: 'schedule', updated_at: '2026-11-19T07:00:00.000Z', agent: agentInBox },
     { id: FOR_GRACE, agent_id: AGENT, engine_session_id: 'eng-grace', title: 'Send the Q4 deck', status: 'awaiting_approval', kind: 'thread', source: 'dashboard', updated_at: '2026-11-19T06:00:00.000Z', agent: agentInBox },
-    { id: CHIEF_MINE, agent_id: CHIEF, owner_user_id: 'user-ada', engine_session_id: 'eng-chief-ada', title: 'Your invoices coworker keeps failing', status: 'awaiting_question', kind: 'thread', source: 'schedule', updated_at: '2026-11-19T08:50:00.000Z', agent: { workspace_id: 7, space_id: null, engine_agent_id: 'foreman' } },
-    { id: CHIEF_GRACE, agent_id: CHIEF, owner_user_id: 'user-grace', engine_session_id: 'eng-chief-grace', title: 'Grace asked about the payroll', status: 'awaiting_question', kind: 'thread', source: 'dashboard', updated_at: '2026-11-19T08:55:00.000Z', agent: { workspace_id: 7, space_id: null, engine_agent_id: 'foreman' } },
+    { id: CHIEF_MINE, agent_id: CHIEF, owner_user_id: 'user-ada', engine_session_id: 'eng-chief-ada', title: 'Your invoices coworker keeps failing', status: 'awaiting_question', kind: 'thread', source: 'schedule', updated_at: '2026-11-19T08:50:00.000Z', agent: { workspace_id: 7, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } },
+    { id: CHIEF_GRACE, agent_id: CHIEF, owner_user_id: 'user-grace', engine_session_id: 'eng-chief-grace', title: 'Grace asked about the payroll', status: 'awaiting_question', kind: 'thread', source: 'dashboard', updated_at: '2026-11-19T08:55:00.000Z', agent: { workspace_id: 7, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } },
     { id: ELSEWHERE, agent_id: 'agent-other-workspace', engine_session_id: 'eng-elsewhere', title: 'Bakeries of another company', status: 'idle', kind: 'thread', source: 'dashboard', updated_at: '2026-11-19T09:00:00.000Z', agent: { workspace_id: 9, space_id: 'space-other', engine_agent_id: 'intruder' } },
 ]
 
@@ -364,6 +364,14 @@ describe('a conversation in the mobile app', () => {
 
             const gone = await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES }, query: { before: 'engine-msg-gone' } })
             await expectContract(mobileApi.getConversationPage, gone, 404)
+        })
+
+        it("reads a conversation of the Chief of Staff the same way, for the member who holds it alone", async () => {
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: CHIEF_MINE } }))
+            expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.anything(), 'foreman', 'eng-chief-ada', { turns: MESSAGE_PAGE_TURNS })
+
+            await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: CHIEF_GRACE } }), 404)
         })
 
         it('answers 404 for a conversation of another workspace', async () => {
