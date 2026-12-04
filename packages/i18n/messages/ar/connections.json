@@ -132,7 +132,9 @@
         "updatedJustNow": "حُدّث للتو",
         "updatedAgo": "حُدّث منذ {age}",
         "used": "استُخدم {percent}",
-        "usedWithReset": "استُخدم {percent}، {reset}"
+        "usedWithReset": "استُخدم {percent}، {reset}",
+        "resetsToday": "يُعاد الضبط في {time}",
+        "resetsOn": "يُعاد الضبط {day} في {time}"
     },
     "meter": {
         "planLimit": "المستخدم من حد {name}",
@@ -217,11 +219,14 @@
         "lockDefault": "هذا هو النموذج الافتراضي. اختر افتراضيًا آخر أولًا.",
         "lockLast": "يحتاج الزملاء إلى نموذج واحد على الأقل من هذا المصدر.",
         "lockCustom": "نموذج مخصص. أزله أدناه.",
-        "available": "يمكن لزملائك استخدامها",
-        "count": "{on} من {total}",
         "availableEmpty": "اسحب نموذجًا إلى هنا ليستخدمه الزملاء.",
         "hidden": "متوقفة",
-        "hiddenEmpty": "اسحب نموذجًا إلى هنا لإبعاد الزملاء عنه."
+        "hiddenEmpty": "اسحب نموذجًا إلى هنا لإبعاد الزملاء عنه.",
+        "picker": {
+            "title": "في منتقي النماذج",
+            "hint": "يرى الزملاء النماذج بهذا الترتيب."
+        },
+        "hiddenHint": "لا يمكن للزملاء اختيار هذه النماذج."
     },
     "opencode": {
         "goTitle": "مضمَّن في OpenCode Go",

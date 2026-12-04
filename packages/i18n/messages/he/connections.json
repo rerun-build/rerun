@@ -132,7 +132,9 @@
         "updatedJustNow": "עודכן הרגע",
         "updatedAgo": "עודכן לפני {age}",
         "used": "נוצלו {percent}",
-        "usedWithReset": "נוצלו {percent}, {reset}"
+        "usedWithReset": "נוצלו {percent}, {reset}",
+        "resetsToday": "מתאפס ב-{time}",
+        "resetsOn": "מתאפס ב{day} ב-{time}"
     },
     "meter": {
         "planLimit": "ניצול מגבלת {name}",
@@ -217,11 +219,14 @@
         "lockDefault": "זה מודל ברירת המחדל. צריך לבחור ברירת מחדל אחרת קודם.",
         "lockLast": "העמיתים צריכים לפחות מודל אחד מהמקור הזה.",
         "lockCustom": "מודל מותאם. אפשר להסיר אותו למטה.",
-        "available": "העמיתים שלך יכולים להשתמש",
-        "count": "{on} מתוך {total}",
         "availableEmpty": "לגרור לכאן מודל כדי שהעמיתים יוכלו להשתמש בו.",
         "hidden": "כבויים",
-        "hiddenEmpty": "לגרור לכאן מודל כדי למנוע מהעמיתים להשתמש בו."
+        "hiddenEmpty": "לגרור לכאן מודל כדי למנוע מהעמיתים להשתמש בו.",
+        "picker": {
+            "title": "בבורר המודלים",
+            "hint": "העמיתים רואים אותם בסדר הזה."
+        },
+        "hiddenHint": "העמיתים לא יכולים לבחור בהם."
     },
     "opencode": {
         "goTitle": "כלול ב-OpenCode Go",

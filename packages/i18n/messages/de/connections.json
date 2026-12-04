@@ -132,7 +132,9 @@
         "updatedJustNow": "Gerade aktualisiert",
         "updatedAgo": "Vor {age} aktualisiert",
         "used": "{percent} verbraucht",
-        "usedWithReset": "{percent} verbraucht, {reset}"
+        "usedWithReset": "{percent} verbraucht, {reset}",
+        "resetsToday": "wird um {time} zurückgesetzt",
+        "resetsOn": "wird {day} um {time} zurückgesetzt"
     },
     "meter": {
         "planLimit": "{name}-Limit verbraucht",
@@ -217,11 +219,14 @@
         "lockDefault": "Das ist das Standardmodell. Wähle zuerst einen anderen Standard.",
         "lockLast": "Coworker brauchen mindestens ein Modell aus dieser Quelle.",
         "lockCustom": "Eigenes Modell. Unten entfernen.",
-        "available": "Deine Coworker können nutzen",
-        "count": "{on} von {total}",
         "availableEmpty": "Zieh ein Modell hierher, damit Coworker es nutzen können.",
         "hidden": "Ausgeschaltet",
-        "hiddenEmpty": "Zieh ein Modell hierher, um es von Coworkern fernzuhalten."
+        "hiddenEmpty": "Zieh ein Modell hierher, um es von Coworkern fernzuhalten.",
+        "picker": {
+            "title": "In der Modellauswahl",
+            "hint": "Coworker sehen sie in dieser Reihenfolge."
+        },
+        "hiddenHint": "Coworker können diese nicht auswählen."
     },
     "opencode": {
         "goTitle": "In OpenCode Go enthalten",

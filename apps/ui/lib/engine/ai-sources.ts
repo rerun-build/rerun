@@ -208,8 +208,17 @@ export function isModelEnabled(source: BoxConnection, modelId: string) {
     return source.models.includes(modelId) || source.extraModels.includes(modelId)
 }
 
+// In the order the admin dragged them to on the connection's page, which is its own `models` list. Rerun keeps
+// its tiers' order, OpenCode its Go models first as the chat's picker does, and a model the list does not
+// hold (a custom endpoint's extra) comes last.
 export function enabledModels(source: BoxConnection, brandName?: string): CatalogModel[] {
-    return offeredModels(source, brandName).filter(m => isModelEnabled(source, m.id))
+    const enabled = offeredModels(source, brandName).filter(m => isModelEnabled(source, m.id))
+    if (source.id === RERUN_CONNECTION_ID) return enabled
+    const rank = (id: string) => {
+        const at = source.models.indexOf(id)
+        return at === -1 ? source.models.length : at
+    }
+    return inPlanOrder(source.provider, enabled.sort((a, b) => rank(a.id) - rank(b.id)))
 }
 
 // Balanced is labelled with the brand's name already; only a tier pinned before the others were hidden needs the prefix.

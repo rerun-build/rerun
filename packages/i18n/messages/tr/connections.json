@@ -132,7 +132,9 @@
         "updatedJustNow": "Az önce güncellendi",
         "updatedAgo": "{age} önce güncellendi",
         "used": "{percent} kullanıldı",
-        "usedWithReset": "{percent} kullanıldı, {reset}"
+        "usedWithReset": "{percent} kullanıldı, {reset}",
+        "resetsToday": "{time} itibarıyla sıfırlanır",
+        "resetsOn": "{day} {time} itibarıyla sıfırlanır"
     },
     "meter": {
         "planLimit": "{name} limiti kullanımı",
@@ -217,11 +219,14 @@
         "lockDefault": "Bu varsayılan model. Önce başka bir varsayılan seçin.",
         "lockLast": "Coworker'ların bu kaynaktan en az bir modele ihtiyacı var.",
         "lockCustom": "Özel model. Aşağıdan kaldırın.",
-        "available": "Coworker'larınız kullanabilir",
-        "count": "{on}/{total}",
         "availableEmpty": "Coworker'lar kullansın diye bir modeli buraya sürükleyin.",
         "hidden": "Kapalı",
-        "hiddenEmpty": "Coworker'lar kullanmasın diye bir modeli buraya sürükleyin."
+        "hiddenEmpty": "Coworker'lar kullanmasın diye bir modeli buraya sürükleyin.",
+        "picker": {
+            "title": "Model seçicide",
+            "hint": "Coworker'lar bunları bu sırayla görür."
+        },
+        "hiddenHint": "Coworker'lar bunları seçemez."
     },
     "opencode": {
         "goTitle": "OpenCode Go'ya dahil",

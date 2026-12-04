@@ -132,7 +132,9 @@
         "updatedJustNow": "Actualizat chiar acum",
         "updatedAgo": "Actualizat acum {age}",
         "used": "{percent} folosit",
-        "usedWithReset": "{percent} folosit, {reset}"
+        "usedWithReset": "{percent} folosit, {reset}",
+        "resetsToday": "se resetează la {time}",
+        "resetsOn": "se resetează {day} la {time}"
     },
     "meter": {
         "planLimit": "Limită {name} folosită",
@@ -217,11 +219,14 @@
         "lockDefault": "Acesta este modelul implicit. Alegeți mai întâi alt model implicit.",
         "lockLast": "Coworkerii au nevoie de cel puțin un model din această sursă.",
         "lockCustom": "Model personalizat. Eliminați-l mai jos.",
-        "available": "Coworkerii pot folosi",
-        "count": "{on} din {total}",
         "availableEmpty": "Trageți un model aici ca să-l poată folosi coworkerii.",
         "hidden": "Dezactivate",
-        "hiddenEmpty": "Trageți un model aici ca să nu-l folosească coworkerii."
+        "hiddenEmpty": "Trageți un model aici ca să nu-l folosească coworkerii.",
+        "picker": {
+            "title": "În selectorul de modele",
+            "hint": "Coworkerii le văd în această ordine."
+        },
+        "hiddenHint": "Coworkerii nu le pot alege."
     },
     "opencode": {
         "goTitle": "Incluse în OpenCode Go",

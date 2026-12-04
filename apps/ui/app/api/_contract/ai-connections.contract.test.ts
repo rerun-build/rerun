@@ -202,6 +202,16 @@ describe('the AI providers of the mobile app', () => {
         expect(engine.patchConnection).toHaveBeenCalledWith(expect.anything(), 'cnx-claude', { name: 'Claude Max' })
     })
 
+    it('keeps the order set on the web when the app switches a model on or off', async () => {
+        const { PATCH } = await import('@/app/api/v1/ai-connections/[id]/route')
+        const res = await callRoute(PATCH, mobileApi.updateAiConnection, { params: { id: 'cnx-claude' }, body: { models: ['claude-sonnet-4-6', 'claude-haiku-4-5', 'claude-opus-5-5'] } })
+        await expectContract(mobileApi.updateAiConnection, res)
+        expect(engine.patchConnection).toHaveBeenLastCalledWith(expect.anything(), 'cnx-claude', { models: ['claude-opus-5-5', 'claude-sonnet-4-6', 'claude-haiku-4-5'] })
+
+        await callRoute(PATCH, mobileApi.updateAiConnection, { params: { id: 'cnx-claude' }, body: { models: ['claude-sonnet-4-6'] } })
+        expect(engine.patchConnection).toHaveBeenLastCalledWith(expect.anything(), 'cnx-claude', { models: ['claude-sonnet-4-6'] })
+    })
+
     it('reads a provider the machine no longer lists as missing', async () => {
         const { PATCH } = await import('@/app/api/v1/ai-connections/[id]/route')
         const res = await callRoute(PATCH, mobileApi.updateAiConnection, { params: { id: 'cnx-gone' }, body: { name: 'Gone' } })

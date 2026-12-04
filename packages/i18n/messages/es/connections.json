@@ -132,7 +132,9 @@
         "updatedJustNow": "Actualizado ahora mismo",
         "updatedAgo": "Actualizado hace {age}",
         "used": "{percent} usado",
-        "usedWithReset": "{percent} usado, {reset}"
+        "usedWithReset": "{percent} usado, {reset}",
+        "resetsToday": "se reinicia a las {time}",
+        "resetsOn": "se reinicia el {day} a las {time}"
     },
     "meter": {
         "planLimit": "Límite {name} usado",
@@ -217,11 +219,14 @@
         "lockDefault": "Es el modelo predeterminado. Elige otro predeterminado primero.",
         "lockLast": "Los coworkers necesitan al menos un modelo de esta fuente.",
         "lockCustom": "Modelo personalizado. Quítalo más abajo.",
-        "available": "Tus coworkers pueden usar",
-        "count": "{on} de {total}",
         "availableEmpty": "Arrastra un modelo aquí para que los coworkers puedan usarlo.",
         "hidden": "Desactivados",
-        "hiddenEmpty": "Arrastra un modelo aquí para que los coworkers no lo usen."
+        "hiddenEmpty": "Arrastra un modelo aquí para que los coworkers no lo usen.",
+        "picker": {
+            "title": "En el selector de modelos",
+            "hint": "Los coworkers los ven en este orden."
+        },
+        "hiddenHint": "Los coworkers no pueden elegirlos."
     },
     "opencode": {
         "goTitle": "Incluido en OpenCode Go",

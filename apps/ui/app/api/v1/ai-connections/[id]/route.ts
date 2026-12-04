@@ -7,10 +7,16 @@ import { mobileApi, RERUN_CONNECTION_ID } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
+// The app has no way to order models and sends them in catalog order: what it sends decides which are
+// on, the order dragged on the web stays, and a model switched on joins at the end.
+function inStoredOrder(stored: string[], sent: string[]): string[] {
+    return [...stored.filter(id => sent.includes(id)), ...sent.filter(id => !stored.includes(id))]
+}
+
 export const PATCH = apiRoute(mobileApi.updateAiConnection, { auth: 'admin' }, async ({ ctx, params, body }) =>
     answeringConnectionErrors(async () => {
         const target = await connectionTarget(ctx.workspace.id, params.id)
-        await updateAiConnection(ctx.workspace.id, target.id, body)
+        await updateAiConnection(ctx.workspace.id, target.id, body.models ? { ...body, models: inStoredOrder(target.models, body.models) } : body)
     })
 )
 

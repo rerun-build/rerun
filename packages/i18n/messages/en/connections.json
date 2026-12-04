@@ -209,7 +209,9 @@
         "updatedJustNow": "Updated just now",
         "updatedAgo": "Updated {age} ago",
         "used": "{percent} used",
-        "usedWithReset": "{percent} used, {reset}"
+        "usedWithReset": "{percent} used, {reset}",
+        "resetsToday": "resets at {time}",
+        "resetsOn": "resets {day} at {time}"
     },
     "meter": {
         "planLimit": "{name} limit used",
@@ -294,11 +296,14 @@
         "lockDefault": "This is the default model. Pick another default first.",
         "lockLast": "Coworkers need at least one model from this source.",
         "lockCustom": "Custom model. Remove it below.",
-        "available": "Your coworkers can use",
-        "count": "{on} of {total}",
         "availableEmpty": "Drag a model here so coworkers can use it.",
         "hidden": "Turned off",
-        "hiddenEmpty": "Drag a model here to keep coworkers off it."
+        "hiddenEmpty": "Drag a model here to keep coworkers off it.",
+        "picker": {
+            "title": "In the model picker",
+            "hint": "Coworkers see them in this order."
+        },
+        "hiddenHint": "Coworkers can't pick these."
     },
     "opencode": {
         "goTitle": "Included in OpenCode Go",

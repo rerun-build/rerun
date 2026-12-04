@@ -132,7 +132,9 @@
         "updatedJustNow": "Zojuist bijgewerkt",
         "updatedAgo": "{age} geleden bijgewerkt",
         "used": "{percent} verbruikt",
-        "usedWithReset": "{percent} verbruikt, {reset}"
+        "usedWithReset": "{percent} verbruikt, {reset}",
+        "resetsToday": "reset om {time}",
+        "resetsOn": "reset {day} om {time}"
     },
     "meter": {
         "planLimit": "{name}-limiet verbruikt",
@@ -217,11 +219,14 @@
         "lockDefault": "Dit is het standaardmodel. Kies eerst een andere standaard.",
         "lockLast": "Coworkers hebben minstens één model van deze bron nodig.",
         "lockCustom": "Eigen model. Verwijder het hieronder.",
-        "available": "Je coworkers kunnen gebruiken",
-        "count": "{on} van {total}",
         "availableEmpty": "Sleep een model hierheen zodat coworkers het kunnen gebruiken.",
         "hidden": "Uitgezet",
-        "hiddenEmpty": "Sleep een model hierheen om het bij coworkers weg te houden."
+        "hiddenEmpty": "Sleep een model hierheen om het bij coworkers weg te houden.",
+        "picker": {
+            "title": "In de modelkiezer",
+            "hint": "Coworkers zien ze in deze volgorde."
+        },
+        "hiddenHint": "Coworkers kunnen deze niet kiezen."
     },
     "opencode": {
         "goTitle": "Inbegrepen in OpenCode Go",

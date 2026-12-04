@@ -132,7 +132,9 @@
         "updatedJustNow": "刚刚更新",
         "updatedAgo": "{age}前更新",
         "used": "已使用 {percent}",
-        "usedWithReset": "已使用 {percent}，{reset}"
+        "usedWithReset": "已使用 {percent}，{reset}",
+        "resetsToday": "{time}重置",
+        "resetsOn": "{day} {time}重置"
     },
     "meter": {
         "planLimit": "{name}限额已使用",
@@ -217,11 +219,14 @@
         "lockDefault": "这是默认模型。请先选择另一个默认模型。",
         "lockLast": "同事至少需要此来源的一个模型。",
         "lockCustom": "自定义模型。请在下方移除。",
-        "available": "您的同事可以使用",
-        "count": "{on} / {total}",
         "availableEmpty": "将模型拖到这里，同事即可使用。",
         "hidden": "已关闭",
-        "hiddenEmpty": "将模型拖到这里，同事将无法使用。"
+        "hiddenEmpty": "将模型拖到这里，同事将无法使用。",
+        "picker": {
+            "title": "在模型选择器中",
+            "hint": "同事会按此顺序看到它们。"
+        },
+        "hiddenHint": "同事无法选用这些模型。"
     },
     "opencode": {
         "goTitle": "包含在 OpenCode Go 中",

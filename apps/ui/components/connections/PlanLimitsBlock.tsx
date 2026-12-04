@@ -2,7 +2,8 @@
 
 import { DetailBlock } from '@/components/connections/DetailBlock'
 import { PlanLimitMeter } from '@/components/connections/SourceBits'
-import { livePlanWindows, planWindowName, planWindowPercent, planWindowReset } from '@/lib/engine/ai-sources'
+import { useResetPhrase } from '@/components/connections/reset-time'
+import { livePlanWindows, planWindowName, planWindowPercent } from '@/lib/engine/ai-sources'
 import type { BoxConnection } from '@/lib/engine/types'
 import { shortRelativeTime } from '@/lib/time'
 import { useLocale, useTranslations } from 'next-intl'
@@ -18,6 +19,7 @@ export function PlanLimitsBlock({ connection }: { connection: Pick<BoxConnection
     const t = useTranslations('connections')
     const locale = useLocale()
     const windows = livePlanWindows(connection)
+    const resetPhrase = useResetPhrase()
 
     if (!connection.planLimits || windows.length === 0) {
         return (
@@ -35,7 +37,7 @@ export function PlanLimitsBlock({ connection }: { connection: Pick<BoxConnection
             <div className="space-y-3 rounded-md border bg-muted/20 p-3">
                 {windows.map(window => {
                     const name = planWindowName(window, t, connection.provider)
-                    const reset = planWindowReset(window, t, locale)
+                    const reset = window.resetsAt ? resetPhrase(window.resetsAt) : null
                     const percent = planWindowPercent(window)
                     return (
                         <div key={`${window.kind}:${window.label ?? ''}`} className="space-y-1.5">

@@ -110,7 +110,7 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 {connection.provider === 'opencode' ? (
                     <OpencodeModels connection={connection} defaultModel={defaultModel} onModelsChange={models => void patch({ models })} />
                 ) : (
-                    <ModelBuckets connection={connection} defaultModel={defaultModel} onModelsChange={models => void patch({ models })} />
+                    <ModelBuckets connection={connection} defaultModel={defaultModel} readOnly={!!readOnlyReason} onModelsChange={models => patch({ models })} />
                 )}
                 {isOpenRouter && <BaseUrlField baseUrl={connection.baseUrl ?? ''} onCommit={value => void patch({ baseUrl: value })} />}
                 {isOpenRouter && connection.connected && <CustomModelList models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={catalog.models.map(m => m.id)} />}
