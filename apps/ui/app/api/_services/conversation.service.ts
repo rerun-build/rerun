@@ -229,20 +229,25 @@ export type ThreadRow = {
 
 export const THREAD_COLUMNS = ['id', 'title', 'status', 'source', 'created_at', 'updated_at', 'origin_agent_id', 'automation_name', 'outcome', 'first_message'] as const
 
-// PostgREST caps a select at 1000 rows: General shows the newest threads, the Threads list stays
-// the way to every older one.
-export const THREAD_FEED_LIMIT = 200
+// General reads its threads a page at a time, newest first, the way it reads its turns: a coworker
+// that a webhook wakes all day opens hundreds of them.
+export const THREAD_PAGE_SIZE = 30
+
+// `before` reads the next page: the threads opened at or before it, the one on the edge coming back
+// on both pages. Null once there is nothing older.
+export type ThreadPage = { threads: ThreadRow[]; before: string | null }
 
 // The threads General hangs under its messages, newest first. Read from Supabase alone: the engine
 // mirrors every conversation it opens on its own (`agent.session.created`), and the live state
 // comes from the board store, so there is nothing to ask the Box for here.
-export async function listAgentThreads(agentId: string, actor?: Actor): Promise<ThreadRow[]> {
+export async function listAgentThreads(agentId: string, actor?: Actor, before?: string): Promise<ThreadPage> {
     const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
     const owner = ownerFilterOf(agent, caller)
-    if (!owner) return []
-    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', THREAD_COLUMNS, { agent_id: agent.id, kind: 'thread', ...NOT_ARCHIVED, ...owner.filter }, { column: 'created_at', ascending: false }, THREAD_FEED_LIMIT)
+    if (!owner) return { threads: [], before: null }
+    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', THREAD_COLUMNS, { agent_id: agent.id, kind: 'thread', ...NOT_ARCHIVED, ...owner.filter, created_at: before ? { lte: before } : undefined }, { column: 'created_at', ascending: false }, THREAD_PAGE_SIZE)
     if (error) throw error
-    return (data ?? []).map(row => ({
+    const rows = data ?? []
+    const threads = rows.map(row => ({
         id: row.id,
         title: row.title,
         status: row.status,
@@ -254,6 +259,7 @@ export async function listAgentThreads(agentId: string, actor?: Actor): Promise<
         outcome: row.outcome,
         firstMessage: row.first_message,
     }))
+    return { threads, before: rows.length === THREAD_PAGE_SIZE ? rows[rows.length - 1].created_at : null }
 }
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,

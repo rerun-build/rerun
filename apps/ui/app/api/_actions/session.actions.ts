@@ -7,7 +7,7 @@ import { ApiError } from '@/lib/api-error'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { historyCursorSchema, sessionHistoryFilterSchema, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadRow } from '@/app/api/_services/conversation.service'
+import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage } from '@/app/api/_services/conversation.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
     await finalizeSession(sessionId, status, options).catch(() => {})
@@ -32,8 +32,9 @@ export async function listAgentSessionsAction(agentId: string, filter: SessionHi
     return listAgentSessions(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before))
 }
 
-export async function listAgentThreadsAction(agentId: string): Promise<ThreadRow[]> {
-    return listAgentThreads(agentId).catch(() => [])
+// Null when the read failed: the threads General holds stay, and a page asked by scrolling can be retried.
+export async function listAgentThreadsAction(agentId: string, before?: string): Promise<ThreadPage | null> {
+    return listAgentThreads(agentId, undefined, historyCursorSchema.parse(before)).catch(() => null)
 }
 
 export async function searchConversationsAction(query: string, agentId?: string): Promise<ConversationHit[]> {

@@ -70,7 +70,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     const sessionTabs = useSessionTabs(agentId)
     const { tabs, activeIndex, createNew, selectTab, closeTab, openTab, updateTabByUid, updateTabTitle, setGeneralSessionId } = sessionTabs
     const { resume, dismiss: dismissResume, stay } = useOpenChatsSync({ agentId, storageKey: agentId, tabs: sessionTabs, onScreen: selected })
-    const { threads, refresh: refreshThreads } = useAgentThreads(agentId)
+    const { feed: threadFeed, refresh: refreshThreads, patch: patchThread } = useAgentThreads(agentId)
 
     // General's row exists once someone has spoken in it; until then its tab opens on nothing, and
     // the first message sent there creates it. A General opened after this read, by another tab or
@@ -247,6 +247,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
             if (updated.title) {
                 updateTabTitle(updated.id, updated.title)
             }
+            patchThread(updated)
             refreshThreads()
         },
         onResync: refreshThreads,
@@ -357,7 +358,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                             onNewConversation={createNew}
                             kind={tab.kind}
                             title={tab.title}
-                            threads={isGeneralTab(tab) ? threads : undefined}
+                            threadFeed={isGeneralTab(tab) ? threadFeed : undefined}
                             onOpenThread={openTab}
                             aboveComposer={active && <ResumeChatPill resume={resume} onContinue={openTab} onDismiss={dismissResume} />}
                         />

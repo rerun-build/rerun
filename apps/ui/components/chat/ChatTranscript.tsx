@@ -17,8 +17,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { threadsByMessage } from '@/lib/chat/thread-rows'
-import { paidDataSourcesByTurn } from '@rerun/contracts'
+import { generalWindowOf, paidDataSourcesByTurn } from '@rerun/contracts'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
 type SkillProposals = ReturnType<typeof useSkillProposals>
@@ -32,8 +31,9 @@ type TranscriptProps = {
     streaming: boolean
     showLoader: boolean
     historyAwaited: boolean
-    // Older turns are left to read above: a thread older than the first message on screen waits for them.
-    olderLeft?: boolean
+    // General shows nothing older than this time: what is held above it waits for the feed that has
+    // read the least far back (`generalWindowStart`). Null shows everything held.
+    windowStart?: number | null
     // A setup block waits for an answer: the last message has nothing to regenerate.
     hitlPending: boolean
     pendingHitlToolCallId?: string
@@ -130,12 +130,16 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
     return wrap(message, <MessageView message={message} {...view} />)
 })
 
-const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf }: TranscriptProps) {
+const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, windowStart = null, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
     const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
     const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
-    const threadRows = useMemo(() => threadsByMessage(messageTimes, threads ?? []), [messageTimes, threads])
-    const authorTurns = useMemo(() => splitTurnsAtBreaks(authorTurnsOf(messages), timeBreaks), [messages, timeBreaks])
+    const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
+    const authorTurns = useMemo(() => {
+        const turns = splitTurnsAtBreaks(authorTurnsOf(messages), timeBreaks)
+        if (firstMessage === 0) return turns
+        return turns.map(turn => ({ ...turn, items: turn.items.filter(item => item.index >= firstMessage) })).filter(turn => turn.items.length > 0)
+    }, [messages, timeBreaks, firstMessage])
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
     const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
     const threadBranches = useCallback((rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />), [threadOwner, onOpenThread])
@@ -144,7 +148,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
 
     return (
         <ScreenCaptureReader.Provider value={readCapture}>
-            {threadRows.leading.length > 0 && !historyAwaited && !olderLeft && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
+            {threadRows.leading.length > 0 && !historyAwaited && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
             {authorTurns.map(turn => {
                 const views = turn.items.map(({ message, index: mi }) => {
                     const isLast = mi === messages.length - 1
@@ -199,7 +203,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                 const opening = turn.items[0].index
                 return (
                     <Fragment key={turn.key}>
-                        {timeBreaks.has(opening) && <ChatTimeSeparator createdAt={messageTimes[opening]} />}
+                        {(timeBreaks.has(opening) || opening === firstMessage) && <ChatTimeSeparator createdAt={messageTimes[opening]} />}
                         {turn.authorId ? <AuthoredGroup author={profileOf(turn.authorId)} relayed={turn.relayed}>{views}</AuthoredGroup> : views}
                     </Fragment>
                 )

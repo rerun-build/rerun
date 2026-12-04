@@ -30,14 +30,15 @@ const thread: ThreadRow = {
 }
 
 let root: Root | null = null
-let seen: { threads: ThreadRow[]; refresh: () => void } = { threads: [], refresh: () => {} }
+let seen = {} as import('./useAgentThreads').ThreadFeed & { refresh: () => void }
 let unhandled: unknown[] = []
 const collectUnhandled = (reason: unknown) => unhandled.push(reason)
 
 async function mount() {
     const { useAgentThreads } = await import('./useAgentThreads')
     function Probe() {
-        seen = useAgentThreads('agent-1')
+        const { feed, refresh } = useAgentThreads('agent-1')
+        seen = { ...feed, refresh }
         return null
     }
     root = createRoot(document.createElement('div'))
@@ -67,7 +68,7 @@ describe('useAgentThreads on a network failure', () => {
 
     it('keeps the threads it shows when a refresh never reaches the server', async () => {
         vi.useFakeTimers()
-        mocks.listAgentThreadsAction.mockResolvedValueOnce([thread]).mockRejectedValueOnce(new TypeError('Failed to fetch'))
+        mocks.listAgentThreadsAction.mockResolvedValueOnce({ threads: [thread], before: null }).mockRejectedValueOnce(new TypeError('Failed to fetch'))
         await mount()
         expect(seen.threads.map(row => row.id)).toEqual(['session-1'])
 
@@ -90,5 +91,61 @@ describe('useAgentThreads on a network failure', () => {
         expect(mocks.listAgentThreadsAction).toHaveBeenCalledTimes(1)
         expect(unhandled).toEqual([])
         expect(seen.threads).toEqual([])
+    })
+})
+
+const at = (minutes: number) => new Date(Date.UTC(2026, 10, 12, 12, 0, 0) - minutes * 60_000).toISOString()
+const row = (id: string, minutes: number): ThreadRow => ({ ...thread, id, createdAt: at(minutes) })
+
+describe('useAgentThreads, a page at a time', () => {
+    beforeEach(() => {
+        ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+        mocks.listAgentThreadsAction.mockReset()
+    })
+    afterEach(() => {
+        act(() => root?.unmount())
+        root = null
+        vi.useRealTimers()
+    })
+
+    it('reads the page before the oldest thread it holds, below them, until nothing older is left', async () => {
+        mocks.listAgentThreadsAction.mockResolvedValueOnce({ threads: [row('t1', 1), row('t2', 2)], before: at(2) }).mockResolvedValueOnce({ threads: [row('t2', 2), row('t3', 3)], before: null })
+        await mount()
+        expect(seen.olderLeft).toBe(true)
+
+        await act(async () => seen.loadOlder())
+
+        expect(mocks.listAgentThreadsAction).toHaveBeenLastCalledWith('agent-1', at(2))
+        expect(seen.threads.map(t => t.id)).toEqual(['t1', 't2', 't3'])
+        expect(seen.olderLeft).toBe(false)
+    })
+
+    it('reads only the newest page again on a realtime event, the older pages kept below it', async () => {
+        vi.useFakeTimers()
+        mocks.listAgentThreadsAction
+            .mockResolvedValueOnce({ threads: [row('t1', 1), row('t2', 2)], before: at(2) })
+            .mockResolvedValueOnce({ threads: [row('t3', 3)], before: at(3) })
+            .mockResolvedValueOnce({ threads: [row('t0', 0), row('t1', 1)], before: at(1) })
+        await mount()
+        await act(async () => seen.loadOlder())
+
+        await act(async () => {
+            seen.refresh()
+            await vi.advanceTimersByTimeAsync(REFRESH_DEBOUNCE_MS)
+        })
+
+        expect(mocks.listAgentThreadsAction).toHaveBeenLastCalledWith('agent-1')
+        expect(seen.threads.map(t => t.id)).toEqual(['t0', 't1', 't2', 't3'])
+        expect(seen.olderLeft).toBe(true)
+    })
+
+    it('marks a page asked by scrolling as failed, and keeps what it holds', async () => {
+        mocks.listAgentThreadsAction.mockResolvedValueOnce({ threads: [row('t1', 1)], before: at(1) }).mockResolvedValueOnce(null)
+        await mount()
+
+        await act(async () => seen.loadOlder())
+
+        expect(seen.olderFailed).toBe(true)
+        expect(seen.threads.map(t => t.id)).toEqual(['t1'])
     })
 })

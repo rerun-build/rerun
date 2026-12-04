@@ -9,7 +9,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptEngineSession, cancelSessionRuns, finalizeSession, listAgentConversations, listAgentSessions, listPendingCards, listAgentThreads, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations, SESSION_HISTORY_LIMIT, THREAD_FEED_LIMIT } from './conversation.service'
+import { adoptEngineSession, cancelSessionRuns, finalizeSession, listAgentConversations, listAgentSessions, listPendingCards, listAgentThreads, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations, SESSION_HISTORY_LIMIT, THREAD_PAGE_SIZE } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn() }))
@@ -828,12 +828,26 @@ describe('listAgentThreads', () => {
     it('reads the newest threads of the coworker from Supabase alone, General left out', async () => {
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ ...session('a', 's2', '2026-11-08T10:00:00Z'), automation_name: 'Daily check', outcome: 'done', origin_agent_id: null, first_message: 'Check the funnel' }], error: null } as never)
 
-        const threads = await listAgentThreads('a', adminActor)
+        const { threads, before } = await listAgentThreads('a', adminActor)
 
         expect(assertAgentAccess).toHaveBeenCalledWith('a', 'use', adminActor)
-        expect(vi.mocked(selectMany).mock.calls[0].slice(3)).toEqual([{ agent_id: 'agent-1', kind: 'thread', archived_at: { isNull: true } }, { column: 'created_at', ascending: false }, THREAD_FEED_LIMIT])
+        expect(vi.mocked(selectMany).mock.calls[0].slice(3)).toEqual([{ agent_id: 'agent-1', kind: 'thread', archived_at: { isNull: true }, created_at: undefined }, { column: 'created_at', ascending: false }, THREAD_PAGE_SIZE])
         expect(vi.mocked(resolveAgentTarget)).not.toHaveBeenCalled()
+        expect(before).toBeNull()
         expect(threads).toEqual([{ id: 's2', title: 's2 title', status: 'idle', source: 'dashboard', createdAt: '2026-11-08T10:00:00Z', updatedAt: '2026-11-08T10:00:00Z', originAgentId: null, automationName: 'Daily check', outcome: 'done', firstMessage: 'Check the funnel' }])
+    })
+
+    it('reads a page at a time: a full page names the next, which starts at its oldest thread', async () => {
+        const full = Array.from({ length: THREAD_PAGE_SIZE }, (_, i) => session('a', `t${i}`, new Date(Date.UTC(2026, 10, 8, 12, 0, 0) - i * 60_000).toISOString()))
+        vi.mocked(selectMany).mockResolvedValueOnce({ data: full, error: null } as never).mockResolvedValueOnce({ data: full.slice(0, 3), error: null } as never)
+
+        const first = await listAgentThreads('a', adminActor)
+        expect(first.threads).toHaveLength(THREAD_PAGE_SIZE)
+        expect(first.before).toBe(full.at(-1)!.created_at)
+
+        const next = await listAgentThreads('a', adminActor, first.before!)
+        expect(vi.mocked(selectMany).mock.calls[1][3]).toMatchObject({ created_at: { lte: first.before } })
+        expect(next.before).toBeNull()
     })
 
     it("reads only the caller's own threads of the Chief of Staff, and none for an API key", async () => {
@@ -842,10 +856,10 @@ describe('listAgentThreads', () => {
         vi.mocked(selectMany).mockReset().mockResolvedValue({ data: [], error: null } as never)
 
         await listAgentThreads('foreman', adminActor)
-        expect(vi.mocked(selectMany).mock.calls[0][3]).toEqual({ agent_id: 'cos-1', kind: 'thread', archived_at: { isNull: true }, owner_user_id: adminActor.kind === 'user' ? adminActor.userId : '' })
+        expect(vi.mocked(selectMany).mock.calls[0][3]).toEqual({ agent_id: 'cos-1', kind: 'thread', archived_at: { isNull: true }, owner_user_id: adminActor.kind === 'user' ? adminActor.userId : '', created_at: undefined })
 
         vi.mocked(selectMany).mockClear()
-        expect(await listAgentThreads('foreman', { kind: 'workspace', workspaceId: 7 })).toEqual([])
+        expect(await listAgentThreads('foreman', { kind: 'workspace', workspaceId: 7 })).toEqual({ threads: [], before: null })
         expect(selectMany).not.toHaveBeenCalled()
     })
 

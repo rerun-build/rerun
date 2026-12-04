@@ -1,6 +1,6 @@
 'use client'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadFeed } from '@/hooks/useAgentThreads'
 import { AgentChat } from '@/components/chat/AgentChat'
 import type { MentionAgent, MentionPeople } from '@/components/chat/MentionAutocomplete'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
@@ -35,12 +35,12 @@ type AgentSheetChatProps = {
     // The coworker's General: its first message opens it on the hub, its feed hangs the threads.
     kind?: 'general'
     title?: string
-    threads?: ThreadRow[]
+    threadFeed?: ThreadFeed
     onOpenThread?: (sessionId: string, title: string) => void
     aboveComposer?: ReactNode
 }
 
-export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threads, onOpenThread, aboveComposer }: AgentSheetChatProps) {
+export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, onOpenThread, aboveComposer }: AgentSheetChatProps) {
     const t = useTranslations('agent')
     const boardAgents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
@@ -139,7 +139,7 @@ export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending
             onNewConversation={onNewConversation}
             onSessionInserted={onSessionInsert}
             onSessionStatusChange={setSessionStatus}
-            threads={threads}
+            threadFeed={threadFeed}
             onOpenThread={onOpenThread}
             composerPlaceholder={composerPlaceholder}
             aboveComposer={aboveComposer}

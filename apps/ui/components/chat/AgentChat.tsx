@@ -45,8 +45,9 @@ import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionAct
 import { fetchSessionPage, fetchSessionSnapshot, fetchSessionTail } from '@/lib/chat/session-snapshot'
 import { useConversationWindow } from '@/hooks/useConversationWindow'
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
+import type { ThreadFeed } from '@/hooks/useAgentThreads'
+import { useGeneralWindow } from '@/hooks/useGeneralWindow'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
 import { draftConversationId, readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
 import { useSideQuestion, useSideQuestionCommands } from '@/hooks/useSideQuestion'
@@ -143,7 +144,7 @@ type AgentChatProps = {
     // Opens a blank conversation with this coworker, the way out of one it cannot reach.
     onNewConversation?: () => void
     // General only: the coworker's threads, each hung under the message it was opened after.
-    threads?: ThreadRow[]
+    threadFeed?: ThreadFeed
     onOpenThread?: (sessionId: string, title: string) => void
     composerPlaceholder?: string
     // Floats between the transcript and the composer.
@@ -152,7 +153,7 @@ type AgentChatProps = {
 
 const NO_SIDE_COMMANDS: MentionSlashCommand[] = []
 
-export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threads, onOpenThread, composerPlaceholder, aboveComposer }: AgentChatProps) {
+export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionPending = false, onSessionCreated, initialRunId, arrival = 0, focusMessageId, mentionAgents = [], mentionSkills = [], mentionPeople = null, sessionWorking = false, sessionIdle = false, alertPending = false, body, header, suppressEmptyState = false, setup, onSetupSkipped, onOpenInstall, onRunFinished, onSessionInserted, onSessionStatusChange, onMessageSent, onNewConversation, threadFeed, onOpenThread, composerPlaceholder, aboveComposer }: AgentChatProps) {
     const t = useTranslations('chat.agentChat')
     const tHitlCue = useTranslations('chat.hitlCue')
     const errorText = useErrorText()
@@ -318,6 +319,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const fetchOlder = useCallback((before: string) => (sessionId ? fetchSessionPage(sessionId, before) : Promise.reject(new Error('No conversation'))), [sessionId])
     const conversationWindow = useConversationWindow({ conversationId: sessionId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId: focusMessageId })
     const { readHistory, applyHistory, openOn } = conversationWindow
+    const generalWindow = useGeneralWindow({ messages, messageFeed: conversationWindow, threadFeed, seekId: focusMessageId })
     const readHistoryOrNothing = useCallback(() => readHistory().catch(() => []), [readHistory])
 
     // The very first message anyone sends is where the browser notification permission is asked
@@ -1165,7 +1167,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
                             <ConversationContent className="mx-auto w-full max-w-[var(--chat-column,none)]">
                                 {historyAwaited && <SkeletonChat className="py-2" />}
-                                <OlderMessagesEdge rootRef={scrollRef} olderLeft={conversationWindow.olderLeft} loading={conversationWindow.loadingOlder} failed={conversationWindow.olderFailed} loaded={messages.length} onLoad={conversationWindow.loadOlder} onRetry={conversationWindow.retryOlder} />
+                                <OlderMessagesEdge rootRef={scrollRef} {...generalWindow.edge} />
                                 <ChatTranscript
                                     messages={messages}
                                     agentId={agentId}
@@ -1174,7 +1176,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     streaming={status === 'streaming' || status === 'submitted'}
                                     showLoader={showLoader}
                                     historyAwaited={historyAwaited}
-                                    olderLeft={conversationWindow.olderLeft}
+                                    windowStart={generalWindow.windowStart}
                                     hitlPending={!!pendingHitl}
                                     pendingHitlToolCallId={pendingHitl?.toolCallId}
                                     pendingMcpSignIn={pendingHitl?.kind === 'mcp' ? pendingMcpSignIn(pendingHitl.input).name : undefined}
@@ -1194,11 +1196,11 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     onDecideProposal={skillProposals.decide}
                                     pinnedProposalIds={skillProposals.pinnedIds}
                                     mentions={mentionTokens}
-                                    threads={threads}
+                                    threads={threadFeed?.threads}
                                     onOpenThread={openThread}
                                     profileOf={profileOf}
                                 />
-                                {messages.length === 0 && !threads?.length && !suppressEmptyState && !historyAwaited && !showInstallGate && (
+                                {messages.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !historyAwaited && !showInstallGate && (
                                     <ConversationEmptyState>
                                         <AgentBuddy agentId={agentId} mood={buddyMood} size={96} closesEyesAtRest />
                                         <div className="space-y-1">
