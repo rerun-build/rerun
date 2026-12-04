@@ -359,6 +359,7 @@ export type Database = {
           app_slug: string
           connected_by: string | null
           created_at: string
+          disconnected_setup: Json | null
           id: string
           ignore_unlisted: boolean
           label: string | null
@@ -379,6 +380,7 @@ export type Database = {
           app_slug: string
           connected_by?: string | null
           created_at?: string
+          disconnected_setup?: Json | null
           id?: string
           ignore_unlisted?: boolean
           label?: string | null
@@ -399,6 +401,7 @@ export type Database = {
           app_slug?: string
           connected_by?: string | null
           created_at?: string
+          disconnected_setup?: Json | null
           id?: string
           ignore_unlisted?: boolean
           label?: string | null

@@ -333,7 +333,9 @@ export interface AnalyticsEventMap {
 
     // Paid apps, LinkedIn Pro first. `allowance` says how the account got its slot: a paid one, the
     // workspace trial's, the subscriber's free week. `app_trial_converted` reads the end of that week.
-    app_connected: { app: string; allowance: string; reconnect: boolean }
+    // `restored_coworkers` and `restore_failures`: a number or profile connected again after a
+    // disconnect, given back to the coworkers that held it (RER-734).
+    app_connected: { app: string; allowance: string; reconnect: boolean; restored_coworkers?: number; restore_failures?: number }
     app_slot_added: { app: string; trial_slot: boolean }
     // A lifetime workspace sent to Checkout for its first slot.
     app_slot_checkout: { app: string; trial: boolean }
