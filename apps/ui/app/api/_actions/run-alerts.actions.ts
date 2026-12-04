@@ -11,7 +11,7 @@ import type { ActionResult } from './space.actions'
 
 // Always the person signed in, in the workspace they are in: anyone keeps their own alerts, admin or
 // not, and reads nobody else's.
-const ownerOf = (ctx: WorkspaceContext): AlertOwner => ({ workspaceId: ctx.workspace.id, userId: ctx.userId, role: ctx.role, boxScope: ctx.boxScope })
+const ownerOf = (ctx: WorkspaceContext): AlertOwner => ({ workspaceId: ctx.workspace.id, userId: ctx.userId, role: ctx.role, boxScope: ctx.boxScope, organizationStaff: ctx.organizationStaff })
 
 export type RunAlertsState = { alerts: RunAlert[]; fired: Record<string, number> }
 

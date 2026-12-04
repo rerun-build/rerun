@@ -31,6 +31,7 @@ const engine = vi.hoisted(() => ({
     // The box's /health is not part of the conversation under test.
     supportsForemanVault: vi.fn(async () => false),
     supportsBrainSkillAudience: vi.fn(async () => false),
+    supportsServiceTarget: vi.fn(async () => false),
 }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({

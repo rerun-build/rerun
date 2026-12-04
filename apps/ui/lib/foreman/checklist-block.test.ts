@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
 import { NO_PROGRESS } from '@/lib/onboarding/getting-started'
 import { checklistBlock, subscriptionRelaunchBlock } from './checklist-block'

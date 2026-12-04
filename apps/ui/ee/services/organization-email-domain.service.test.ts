@@ -8,6 +8,11 @@ const mocks = vi.hoisted(() => ({ client: null as unknown, resend: null as unkno
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
 vi.mock('@/lib/app-url', () => ({ APP_URL: 'https://app.rerun.build' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
+// Rerun Cloud's sender, in both builds: a self-hosted install sends from Resend's test address.
+vi.mock('@rerun/cloud/senders', async importOriginal => {
+    const real = await importOriginal<typeof import('@rerun/cloud/senders')>()
+    return { ...real, DEFAULT_SENDERS: { ...real.DEFAULT_SENDERS, transactional: 'Rerun <hey@notifications.rerun.build>' } }
+})
 vi.mock('@/lib/email/client', async importOriginal => ({ ...(await importOriginal<object>()), getResendDomainsClient: () => mocks.resend }))
 
 const { checkOrganizationEmailDomain, checkOrganizationEmailDomains, nextEmailDomainState, readOrganizationEmailDomain, releaseOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } = await import('./organization-email-domain.service')

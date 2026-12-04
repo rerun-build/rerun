@@ -17,6 +17,8 @@ const mocks = vi.hoisted(() => ({
 }))
 vi.mock('next/server', () => ({ after: (task: () => Promise<unknown>) => void mocks.after.push(task) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+// Rerun Cloud's organizations, in both builds: a self-hosted install has none.
+vi.mock('@rerun/cloud/organizations', async importOriginal => ({ ...(await importOriginal<object>()), ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/email', () => ({ sendSignInCodeEmail: mocks.sent }))
 vi.mock('@/app/api/_services/sign-in-code.service', () => ({
     SIGN_IN_CODE_TTL_MINUTES: 15,

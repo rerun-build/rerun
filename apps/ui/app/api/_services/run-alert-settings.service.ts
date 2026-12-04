@@ -10,7 +10,7 @@ import { coworkersReachedBy, ROUTINE_END_EVENTS, routineOf, RUN_END_EVENTS, work
 type Client = SupabaseClient<Database>
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
 
-export type AlertOwner = { workspaceId: number; userId: string; role: Database['public']['Enums']['workspace_role']; boxScope: string }
+export type AlertOwner = { workspaceId: number; userId: string; role: Database['public']['Enums']['workspace_role']; boxScope: string; organizationStaff?: boolean }
 
 export async function readRunAlerts(supabase: Client, { workspaceId, userId }: AlertOwner): Promise<RunAlert[]> {
     const { data, error } = await selectMaybeSingle(supabase, 'workspace_members', ['run_alerts'] as const, { workspace_id: workspaceId, user_id: userId })

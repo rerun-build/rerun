@@ -6,6 +6,8 @@ import { ADMIN, AGENCY_HOME, CLIENT, CLIENT_ADMIN, memberRow, NORDLYS, organizat
 
 const mocks = vi.hoisted(() => ({ client: null as unknown }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+// Rerun Cloud's organizations, in both builds: a self-hosted install has none.
+vi.mock('@rerun/cloud/organizations', async importOriginal => ({ ...(await importOriginal<object>()), ORGANIZATIONS_ENABLED: true }))
 
 const { brandReachedBy, reachesBeyondOrganization } = await import('./organization-reach.service')
 
