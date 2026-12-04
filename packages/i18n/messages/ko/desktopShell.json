@@ -129,6 +129,8 @@
         "noChats": "아직 채팅이 없어요",
         "notesWaiting": "{count, plural, other {기다리는 노트 #개}}",
         "notifications": "알림",
-        "typing": "입력 중"
+        "typing": "입력 중",
+        "waitingAbove": "{count, plural, other {위에서 기다리는 동료 #명}}",
+        "waitingBelow": "{count, plural, other {아래에서 기다리는 동료 #명}}"
     }
 }

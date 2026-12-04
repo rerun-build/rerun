@@ -129,6 +129,8 @@
         "noChats": "Henüz sohbet yok",
         "notesWaiting": "{count, plural, one {Sizi bekleyen # not var} other {Sizi bekleyen # not var}}",
         "notifications": "Bildirimler",
-        "typing": "Yazıyor"
+        "typing": "Yazıyor",
+        "waitingAbove": "{count, plural, one {Yukarıda sizi bekleyen # coworker var} other {Yukarıda sizi bekleyen # coworker var}}",
+        "waitingBelow": "{count, plural, one {Aşağıda sizi bekleyen # coworker var} other {Aşağıda sizi bekleyen # coworker var}}"
     }
 }

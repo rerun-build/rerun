@@ -129,6 +129,8 @@
         "noChats": "עדיין אין צ'אטים",
         "notesWaiting": "{count, plural, one {הערה אחת ממתינה לך} two {# הערות ממתינות לך} other {# הערות ממתינות לך}}",
         "notifications": "התראות",
-        "typing": "מקליד"
+        "typing": "מקליד",
+        "waitingAbove": "{count, plural, one {עמית אחד ממתין לך למעלה} two {# עמיתים ממתינים לך למעלה} other {# עמיתים ממתינים לך למעלה}}",
+        "waitingBelow": "{count, plural, one {עמית אחד ממתין לך למטה} two {# עמיתים ממתינים לך למטה} other {# עמיתים ממתינים לך למטה}}"
     }
 }

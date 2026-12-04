@@ -129,6 +129,8 @@
         "noChats": "Nicio conversație încă",
         "notesWaiting": "{count, plural, one {# notă vă așteaptă} few {# note vă așteaptă} other {# de note vă așteaptă}}",
         "notifications": "Notificări",
-        "typing": "Scrie"
+        "typing": "Scrie",
+        "waitingAbove": "{count, plural, one {# coworker vă așteaptă mai sus} few {# coworkeri vă așteaptă mai sus} other {# de coworkeri vă așteaptă mai sus}}",
+        "waitingBelow": "{count, plural, one {# coworker vă așteaptă mai jos} few {# coworkeri vă așteaptă mai jos} other {# de coworkeri vă așteaptă mai jos}}"
     }
 }

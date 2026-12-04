@@ -129,6 +129,8 @@
         "noChats": "還沒有聊天",
         "notesWaiting": "{count, plural, other {有 # 則筆記等你處理}}",
         "notifications": "通知",
-        "typing": "正在輸入"
+        "typing": "正在輸入",
+        "waitingAbove": "{count, plural, other {上方有 # 位同事等你處理}}",
+        "waitingBelow": "{count, plural, other {下方有 # 位同事等你處理}}"
     }
 }

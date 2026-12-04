@@ -162,6 +162,8 @@
         "noChats": "No chats yet",
         "notesWaiting": "{count, plural, one {# note waiting for you} other {# notes waiting for you}}",
         "notifications": "Notifications",
-        "typing": "Typing"
+        "typing": "Typing",
+        "waitingAbove": "{count, plural, one {# coworker needs you} other {# coworkers need you}} above",
+        "waitingBelow": "{count, plural, one {# coworker needs you} other {# coworkers need you}} below"
     }
 }

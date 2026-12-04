@@ -129,6 +129,8 @@
         "noChats": "Aucune discussion pour l’instant",
         "notesWaiting": "{count, plural, one {# note vous attend} other {# notes vous attendent}}",
         "notifications": "Notifications",
-        "typing": "En train d’écrire"
+        "typing": "En train d’écrire",
+        "waitingAbove": "{count, plural, one {# coworker vous attend plus haut} other {# coworkers vous attendent plus haut}}",
+        "waitingBelow": "{count, plural, one {# coworker vous attend plus bas} other {# coworkers vous attendent plus bas}}"
     }
 }

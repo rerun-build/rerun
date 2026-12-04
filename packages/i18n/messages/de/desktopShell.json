@@ -129,6 +129,8 @@
         "noChats": "Noch keine Chats",
         "notesWaiting": "{count, plural, one {# Notiz wartet auf dich} other {# Notizen warten auf dich}}",
         "notifications": "Benachrichtigungen",
-        "typing": "Schreibt"
+        "typing": "Schreibt",
+        "waitingAbove": "{count, plural, one {# Coworker wartet oben auf dich} other {# Coworker warten oben auf dich}}",
+        "waitingBelow": "{count, plural, one {# Coworker wartet unten auf dich} other {# Coworker warten unten auf dich}}"
     }
 }
