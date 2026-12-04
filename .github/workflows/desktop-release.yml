@@ -1,0 +1,247 @@
+name: Desktop release
+
+# Builds, signs and publishes the desktop app (apps/desktop-app) for macOS, Windows and Linux to the
+# public update feed behind downloads.rerun.build, which the installed apps poll. Started on `master` for
+# the stable channel and on `staging` for staging, by Rerun Cloud's release script after it pushes them:
+# a desktop release is rare, the web app ships without one. It lives in this repository because it builds
+# public code only, and the runners of a public repository cost nothing (a macOS minute of a private one
+# counts ten times against the organization's included minutes).
+#
+# Feed layout in the bucket (public read, one folder per channel):
+#   desktop/<channel>/latest-mac.yml, latest.yml, latest-linux.yml   what electron-updater reads, each
+#                                                                    uploaded last by its own system
+#   desktop/<channel>/<name>-<version>-<system>-<arch>...            what it downloads (+ .blockmap)
+#   desktop/<channel>/<name>-<system>-<arch>...                      the same files under a name that
+#                                                                    never changes, for /download
+#   desktop/<channel>/<name>-mac.dmg, <name>-win.exe                 the links published before the
+#                                                                    builds split per architecture:
+#                                                                    Apple Silicon and Windows x64
+#
+# Each system publishes on its own (fail-fast off): a red Windows job leaves the macOS and Linux
+# releases out. A bad release is pulled by publishing a higher version. A staged rollout sets
+# `rollout` below 100: the apps draw a number and only those under it take the update.
+#
+# Windows ships signed or not at all, unless the run is started with `windows_unsigned`: SmartScreen then
+# warns on install ("More info", "Run anyway"). An unsigned build does not check who signed its updates,
+# so those installs take the first signed release on their own.
+#
+# Secrets and variables live in the `desktop-release` environment of this repository, which only the
+# `master` and `staging` branches may deploy to: a run started from any other branch sees none of them.
+#
+# Secrets:
+#   DESKTOP_DOWNLOADS_S3_ENDPOINT, _BUCKET, _ACCESS_KEY, _SECRET_KEY   the public bucket
+#   MAC_CERTIFICATE_P12_BASE64, MAC_CERTIFICATE_PASSWORD              "Developer ID Application" export
+#   APPLE_API_KEY_P8_BASE64, APPLE_API_KEY_ID, APPLE_API_ISSUER        App Store Connect key (notarization)
+#   AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET              the Entra app holding the role
+#                                                                      "Artifact Signing Certificate
+#                                                                      Profile Signer"
+#
+# Variables (not secret):
+#   RERUN_AZURE_SIGNING_ENDPOINT    e.g. https://weu.codesigning.azure.net/
+#   RERUN_AZURE_SIGNING_ACCOUNT     the Artifact Signing account
+#   RERUN_AZURE_SIGNING_PROFILE     its Public Trust certificate profile
+#   RERUN_AZURE_SIGNING_PUBLISHER   the certificate's CN, the company's validated legal name, to the
+#                                   letter: the Windows updater refuses an update signed by any other
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: stable (app.rerun.build) or staging (staging.rerun.build)
+        type: choice
+        options: [staging, stable]
+        default: staging
+      rollout:
+        description: Percentage of installed apps offered the update (1 to 100)
+        type: number
+        default: 100
+      windows_unsigned:
+        description: Publish Windows without a signature (SmartScreen warns, the app still installs and updates)
+        type: boolean
+        default: false
+
+concurrency:
+  group: desktop-release-${{ inputs.channel }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CHANNEL: ${{ inputs.channel }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.DESKTOP_DOWNLOADS_S3_ACCESS_KEY }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.DESKTOP_DOWNLOADS_S3_SECRET_KEY }}
+  AWS_DEFAULT_REGION: fsn1
+  AWS_EC2_METADATA_DISABLED: 'true'
+  # Hetzner Object Storage does not take the CRC32 checksums the AWS CLI sends by default.
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+  AWS_RETRY_MODE: adaptive
+  AWS_MAX_ATTEMPTS: '10'
+  S3_ENDPOINT: ${{ secrets.DESKTOP_DOWNLOADS_S3_ENDPOINT }}
+  S3_BUCKET: ${{ secrets.DESKTOP_DOWNLOADS_S3_BUCKET }}
+
+jobs:
+  release:
+    name: ${{ matrix.name }}
+    if: github.repository == 'rerun-build/rerun'
+    environment: desktop-release
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-15
+            feed: latest-mac.yml
+            files: '*.zip *.zip.blockmap *.dmg'
+            fixed_names: '*.dmg'
+          - name: Windows
+            os: windows-latest
+            feed: latest.yml
+            files: '*.exe *.exe.blockmap'
+            fixed_names: '*.exe'
+          - name: Linux
+            os: ubuntu-latest
+            feed: latest-linux.yml
+            files: '*.AppImage *.deb *.rpm'
+            fixed_names: '*.AppImage *.deb *.rpm'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require Azure Artifact Signing
+        if: runner.os == 'Windows' && !inputs.windows_unsigned && (vars.RERUN_AZURE_SIGNING_ENDPOINT == '' || vars.RERUN_AZURE_SIGNING_PUBLISHER == '')
+        run: |
+          echo "::error::Windows is not released unsigned: set the RERUN_AZURE_SIGNING_* variables and the AZURE_* secrets (see the top of this file), or start the run with windows_unsigned."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # No install scripts: the root postinstall is POSIX shell that cmd.exe cannot run, and nothing the
+      # desktop app builds with needs one (the public CI builds the same way).
+      - name: Install
+        run: corepack enable && corepack prepare --activate && pnpm install --frozen-lockfile --ignore-scripts --filter rerun-desktop...
+
+      - name: rpmbuild, for the .rpm
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q rpm
+
+      - name: Notarization key
+        if: runner.os == 'macOS'
+        env:
+          APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+        run: |
+          echo "$APPLE_API_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          echo "APPLE_API_KEY=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"
+
+      # electron-builder signs on its own when its credentials are in the environment: the Developer ID
+      # on macOS, Azure Artifact Signing on Windows (RERUN_AZURE_SIGNING_ENDPOINT switches it on).
+      - name: Build and sign
+        env:
+          RERUN_DESKTOP_CHANNEL: ${{ inputs.channel }}
+          RERUN_DESKTOP_DEFAULT_URL: ${{ inputs.channel == 'stable' && 'https://app.rerun.build' || 'https://staging.rerun.build' }}
+          CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CERTIFICATE_P12_BASE64 || '' }}
+          CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CERTIFICATE_PASSWORD || '' }}
+          APPLE_API_KEY_ID: ${{ runner.os == 'macOS' && secrets.APPLE_API_KEY_ID || '' }}
+          APPLE_API_ISSUER: ${{ runner.os == 'macOS' && secrets.APPLE_API_ISSUER || '' }}
+          AZURE_TENANT_ID: ${{ runner.os == 'Windows' && secrets.AZURE_TENANT_ID || '' }}
+          AZURE_CLIENT_ID: ${{ runner.os == 'Windows' && secrets.AZURE_CLIENT_ID || '' }}
+          AZURE_CLIENT_SECRET: ${{ runner.os == 'Windows' && secrets.AZURE_CLIENT_SECRET || '' }}
+          RERUN_AZURE_SIGNING_ENDPOINT: ${{ runner.os == 'Windows' && !inputs.windows_unsigned && vars.RERUN_AZURE_SIGNING_ENDPOINT || '' }}
+          RERUN_AZURE_SIGNING_ACCOUNT: ${{ vars.RERUN_AZURE_SIGNING_ACCOUNT }}
+          RERUN_AZURE_SIGNING_PROFILE: ${{ vars.RERUN_AZURE_SIGNING_PROFILE }}
+          RERUN_AZURE_SIGNING_PUBLISHER: ${{ vars.RERUN_AZURE_SIGNING_PUBLISHER }}
+        run: |
+          pnpm --filter @rerun/contracts build
+          pnpm --filter rerun-desktop run package
+
+      - name: Check the signature, the notarization and the fuses
+        if: runner.os == 'macOS'
+        working-directory: apps/desktop-app/release/${{ inputs.channel }}
+        run: |
+          shopt -s nullglob
+          # One app per architecture: electron-builder unpacks x64 in mac/ and Apple Silicon in mac-arm64/.
+          apps=(mac/*.app mac-arm64/*.app)
+          [ "${#apps[@]}" -eq 2 ] || { echo "::error::expected mac/*.app and mac-arm64/*.app, found: ${apps[*]}"; exit 1; }
+          for app in "${apps[@]}"; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+            spctl --assess --type execute --verbose "$app"
+            xcrun stapler validate "$app"
+            npx --yes @electron/fuses read --app "$app" | tee fuses.txt
+            grep -q 'EnableNodeCliInspectArguments is Disabled' fuses.txt
+            grep -q 'RunAsNode is Disabled' fuses.txt
+          done
+          dmgs=(*-mac-arm64.dmg *-mac-x64.dmg)
+          [ "${#dmgs[@]}" -eq 2 ] || { echo "::error::expected one .dmg per architecture, found: ${dmgs[*]}"; exit 1; }
+          # electron-builder notarizes and staples the app, not the disk image around it: Gatekeeper
+          # reads the ticket from the app, so a bare .dmg is a warning, never a stop.
+          for dmg in "${dmgs[@]}"; do xcrun stapler validate "$dmg" || echo "::warning::$dmg has no stapled ticket; the app inside is notarized"; done
+
+      # The installer and the app inside it carry a valid signature whose subject is the publisher the
+      # updater will expect: a mismatch here would brick every later update.
+      - name: Check the signature
+        if: runner.os == 'Windows' && !inputs.windows_unsigned
+        shell: pwsh
+        working-directory: apps/desktop-app/release/${{ inputs.channel }}
+        env:
+          PUBLISHER: ${{ vars.RERUN_AZURE_SIGNING_PUBLISHER }}
+        run: |
+          $files = @(Get-ChildItem -Filter *.exe) + @(Get-ChildItem -Recurse -Filter *.exe -Path win-unpacked, win-arm64-unpacked -ErrorAction SilentlyContinue)
+          foreach ($file in $files) {
+            $signature = Get-AuthenticodeSignature $file.FullName
+            Write-Host "$($file.Name): $($signature.Status) $($signature.SignerCertificate.Subject)"
+            if ($signature.Status -ne 'Valid') { throw "$($file.Name) is not validly signed" }
+            if ($signature.SignerCertificate.Subject -notmatch "CN=`"?$([regex]::Escape($env:PUBLISHER))`"?(,|$)") { throw "$($file.Name) is signed by $($signature.SignerCertificate.Subject), not $env:PUBLISHER" }
+          }
+
+      - name: Publish to the feed
+        working-directory: apps/desktop-app/release/${{ inputs.channel }}
+        env:
+          ROLLOUT: ${{ inputs.rollout }}
+          FEED: ${{ matrix.feed }}
+          FILES: ${{ matrix.files }}
+          FIXED_NAMES: ${{ matrix.fixed_names }}
+          PRODUCT: ${{ inputs.channel == 'stable' && 'Rerun' || 'Rerun Staging' }}
+          WINDOWS_UNSIGNED: ${{ inputs.windows_unsigned }}
+        run: |
+          shopt -s nullglob
+          prefix="desktop/$CHANNEL"
+          if [ "$ROLLOUT" -lt 100 ]; then echo "stagingPercentage: $ROLLOUT" >> "$FEED"; fi
+          for file in $FILES; do
+            aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read "$file" "s3://$S3_BUCKET/$prefix/$file"
+          done
+          # The fixed names drop the version and keep the architecture (rerun-mac-arm64.dmg). The browser
+          # saves them under the product's name, not the bucket key.
+          case "$RUNNER_OS" in
+            macOS) saved_as="$PRODUCT.dmg" ;;
+            Windows) saved_as="$PRODUCT Setup.exe" ;;
+            *) saved_as="" ;;
+          esac
+          publish_fixed() {
+            if [ -n "$saved_as" ]; then
+              aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read --cache-control 'no-cache' --content-disposition "attachment; filename=\"$saved_as\"" "$1" "s3://$S3_BUCKET/$prefix/$2"
+            else
+              aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read --cache-control 'no-cache' "$1" "s3://$S3_BUCKET/$prefix/$2"
+            fi
+            echo "$2" >> fixed-names.txt
+          }
+          for file in $FIXED_NAMES; do
+            fixed="$(echo "$file" | sed -E 's/-[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?-(mac|win|linux)/-\2/')"
+            publish_fixed "$file" "$fixed"
+            # The links published before the builds split per architecture keep working: Apple Silicon
+            # for the Mac, x64 for Windows.
+            case "$fixed" in
+              *-mac-arm64.dmg) publish_fixed "$file" "${fixed/-mac-arm64.dmg/-mac.dmg}" ;;
+              *-win-x64.exe) publish_fixed "$file" "${fixed/-win-x64.exe/-win.exe}" ;;
+            esac
+          done
+          # Last: the apps only see the new version once everything it points at is there.
+          aws s3 cp --endpoint-url "$S3_ENDPOINT" --acl public-read --cache-control 'no-cache' "$FEED" "s3://$S3_BUCKET/$prefix/$FEED"
+          echo "${{ matrix.name }}: published $(grep '^version:' "$FEED") of $GITHUB_SHA to $prefix ($ROLLOUT%): $(paste -sd' ' fixed-names.txt)." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RUNNER_OS" = Windows ] && [ "$WINDOWS_UNSIGNED" = true ]; then echo "Windows: **unsigned**, SmartScreen warns on install." >> "$GITHUB_STEP_SUMMARY"; fi

@@ -139,7 +139,8 @@ architecture from the feed.
 
 Unsigned (ad hoc on macOS) unless signing credentials are in the environment: see
 `electron-builder.config.ts`. The signed, notarized release and its upload to the update feed
-(`downloads.rerun.build/desktop/<channel>/`) run in Rerun Cloud's private repository. A bad release is
+(`downloads.rerun.build/desktop/<channel>/`) run in `.github/workflows/desktop-release.yml`, started on
+`master` for the stable channel and on `staging` for staging. A bad release is
 pulled by publishing a higher version; `DESKTOP_MIN_SHELL_VERSION` on the server makes older apps
 update before they load anything.
 
