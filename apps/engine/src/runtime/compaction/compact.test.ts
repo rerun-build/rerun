@@ -20,6 +20,8 @@ const state = vi.hoisted(() => ({
     cliAuth: [] as Array<{ provider: string; beforeSummary: number }>,
     steps: [] as Array<Record<string, unknown>>,
     providerMetadata: undefined as Record<string, Record<string, never>> | undefined,
+    reasoningTokens: 0,
+    refusesTemperature: false,
 }))
 
 vi.mock('../../agents/providers.js', async () => {
@@ -30,6 +32,16 @@ vi.mock('../../agents/providers.js', async () => {
                 doGenerate: async options => {
                     state.prompts.push(options as unknown as Record<string, unknown>)
                     if (state.summary instanceof Error) throw state.summary
+                    if (state.refusesTemperature && options.temperature !== undefined) throw new Error("Unsupported parameter: 'temperature' is not supported with this model.")
+                    // A reasoning model counts its thought in the output: past the ceiling, it never gets to write.
+                    if (state.reasoningTokens && (options.maxOutputTokens ?? Infinity) <= state.reasoningTokens) {
+                        return {
+                            content: [{ type: 'reasoning', text: 'thinking…' }],
+                            finishReason: { unified: 'length', raw: 'length' },
+                            usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: options.maxOutputTokens, text: 0, reasoning: options.maxOutputTokens } },
+                            warnings: [],
+                        }
+                    }
                     return {
                         content: [{ type: 'text', text: state.summary }],
                         finishReason: { unified: 'stop', raw: 'stop' },
@@ -112,6 +124,8 @@ afterEach(() => {
     state.cliAuth = []
     state.steps = []
     state.providerMetadata = undefined
+    state.reasoningTokens = 0
+    state.refusesTemperature = false
 })
 
 describe('prepareRunHistory', () => {
@@ -237,8 +251,8 @@ describe('prepareRunHistory', () => {
 
         expect(state.prompts).toHaveLength(1)
         const call = state.prompts[0]
-        expect(call.maxOutputTokens).toBe(12_000)
-        expect(call.temperature).toBe(0)
+        expect(call.maxOutputTokens).toBe(28_000)
+        expect(call.temperature).toBeUndefined()
         const prompt = JSON.stringify(call.prompt)
         expect(prompt).toContain('dense handoff summary')
         expect(prompt).toContain('[user]')
@@ -323,6 +337,44 @@ describe('prepareRunHistory', () => {
         expect(writes.map(w => w.data.status)).toEqual(['running', 'error'])
         expect(writes[1].id).toBe(writes[0].id)
         expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ agent: 'compact-agent', err: expect.stringContaining('model overloaded') }), 'compaction failed')
+    })
+
+    // RER-719: MiniMax-M4 thought for 15,000 tokens before writing its summary, and the 12,000 it was
+    // given went to the thought alone.
+    it('lets a model that reasons past 12,000 tokens still write its summary', async () => {
+        state.rows = longHistory()
+        state.reasoningTokens = 15_000
+        const { ctx, writes } = context()
+
+        await prepareRunHistory(ctx, 'system')
+
+        expect(state.saved).toHaveLength(1)
+        expect(writes.map(w => w.data.status)).toEqual(['running', 'done'])
+    })
+
+    it('summarises on a model that refuses a temperature', async () => {
+        state.rows = longHistory()
+        state.refusesTemperature = true
+        const { ctx, writes } = context()
+
+        await prepareRunHistory(ctx, 'system')
+
+        expect(state.saved).toHaveLength(1)
+        expect(writes.map(w => w.data.status)).toEqual(['running', 'done'])
+    })
+
+    it('keeps what the summary reads and writes inside a small window', async () => {
+        state.rows = longHistory()
+        const connection = { id: 'small', config: { contextWindow: 32_000 } }
+        const { ctx } = context('local-model', { provider: 'custom', agent: { id: 'compact-agent', resolved: { provider: 'custom', model: 'local-model', connection } } })
+
+        await prepareRunHistory(ctx, 'system')
+
+        const call = state.prompts[0]
+        const [system, user] = call.prompt as [{ content: string }, { content: Array<{ text: string }> }]
+        const readTokens = (system.content.length + user.content.map(part => part.text).join('').length) / 3
+        expect(call.maxOutputTokens).toBe(16_000)
+        expect(readTokens + (call.maxOutputTokens as number)).toBeLessThanOrEqual(32_000 - 32_000 / 8)
     })
 
     // A model that reads a transcript ending on a tool result may carry it on or answer it. Saved, that

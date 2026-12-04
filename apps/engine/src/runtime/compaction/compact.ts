@@ -18,7 +18,7 @@ import { signHistoryMessage } from '../message-authors.js'
 import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
-import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_TOKENS_CEILING, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
+import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens } from './estimate.js'
 import { savedPointerOf } from './prune.js'
 import { repairToolPairs } from './repair.js'
@@ -119,9 +119,21 @@ export function serializeForSummary(messages: ModelMessage[], budgetChars: numbe
 
 // The summary is asked of the run's own model, so what it reads stays under the threshold the run
 // is compacted at, with room left for the summary it writes.
+function summaryInputTokens(threshold: number): number {
+    return Math.max(threshold / 2, threshold - COMPACTION_SUMMARY_TEXT_TOKENS)
+}
+
 function summaryInputBudgetChars(threshold: number): number {
-    const tokens = Math.max(threshold / 2, threshold - COMPACTION_SUMMARY_TOKENS_CEILING)
-    return Math.floor(tokens * COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN) - SUMMARY_SYSTEM.length - SUMMARY_REQUEST.length - '<transcript>\n\n</transcript>\n\n'.length
+    return Math.floor(summaryInputTokens(threshold) * COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN) - SUMMARY_SYSTEM.length - SUMMARY_REQUEST.length - '<transcript>\n\n</transcript>\n\n'.length
+}
+
+// The window is at least the threshold over the trigger ratio. What the summary reads and writes, its
+// reasoning included, leaves an eighth of it free: what it reads is only estimated, and a strict
+// server (vLLM) refuses a prompt and a `max_tokens` that add up past the window.
+function summaryOutputTokens(threshold: number): number {
+    const window = threshold / COMPACTION_TRIGGER_RATIO
+    const room = Math.floor((threshold + window) / 2 - summaryInputTokens(threshold))
+    return Math.max(COMPACTION_SUMMARY_TEXT_TOKENS, Math.min(COMPACTION_SUMMARY_OUTPUT_TOKENS, room))
 }
 
 export type CompactionSummary = { text: string; usage: LanguageModelUsage; providerMetadata: unknown; durationMs: number }
@@ -136,8 +148,8 @@ export async function summarizeMiddle(ctx: RunContext, override: ModelOverride |
                 model: modelFor(ctx.agent, override, undefined, undefined, { sessionId: ctx.sessionId }),
                 system: SUMMARY_SYSTEM,
                 prompt: `<transcript>\n${serializeForSummary(middle, summaryInputBudgetChars(threshold))}\n</transcript>\n\n${SUMMARY_REQUEST}`,
-                temperature: 0,
-                maxOutputTokens: COMPACTION_SUMMARY_TOKENS_CEILING,
+                // No temperature: the reasoning models refuse any but their own (RER-719).
+                maxOutputTokens: summaryOutputTokens(threshold),
                 abortSignal: signal,
             }),
             signal,
