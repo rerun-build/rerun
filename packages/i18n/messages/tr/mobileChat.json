@@ -381,5 +381,10 @@
         "engineOutdated": "Mesajları düzenlemek için bu çalışma alanının makinesini güncelleyin.",
         "notReady": "Bu mesaj hâlâ kaydediliyor. Birazdan tekrar deneyin.",
         "failed": "Mesaj değiştirilemedi. Tekrar deneyin."
+    },
+    "limitPause": {
+        "resumesAt": "{time} itibarıyla devam eder",
+        "resumesOn": "{date}, {time} itibarıyla devam eder",
+        "resuming": "şimdi devam ediyor"
     }
 }

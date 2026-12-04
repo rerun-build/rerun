@@ -1824,6 +1824,10 @@
                                                         ],
                                                         "type": "object"
                                                     },
+                                                    "limitResumesAt": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
                                                     "originAgentId": {
                                                         "nullable": true,
                                                         "type": "string"
@@ -2824,6 +2828,10 @@
                                                     "mine"
                                                 ],
                                                 "type": "object"
+                                            },
+                                            "limitResumesAt": {
+                                                "nullable": true,
+                                                "type": "string"
                                             },
                                             "originAgentId": {
                                                 "nullable": true,
@@ -10498,6 +10506,10 @@
                                                     "mine"
                                                 ],
                                                 "type": "object"
+                                            },
+                                            "limitResumesAt": {
+                                                "nullable": true,
+                                                "type": "string"
                                             },
                                             "originAgentId": {
                                                 "nullable": true,

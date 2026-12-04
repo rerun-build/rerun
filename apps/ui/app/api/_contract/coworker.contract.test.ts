@@ -98,7 +98,7 @@ const agents: Rows<'agents'> = [
 ]
 const spaces: Rows<'spaces'> = [{ id: SPACE, workspace_id: 7, name: 'Sales', visibility: 'workspace', col_start: 0, row_start: 0, col_end: 7, row_end: 7, created_at: '2026-11-02T09:00:00.000Z' }]
 const sessions: Rows<'sessions'> = [
-    { id: GENERAL, agent_id: SCOUT, engine_session_id: 'eng-general', title: 'General', status: 'idle', source: 'dashboard', kind: 'general', origin_agent_id: null, automation_name: null, outcome: null, first_message: null, created_at: '2026-11-03T10:05:00.000Z', updated_at: '2026-11-18T08:00:00.000Z' },
+    { id: GENERAL, agent_id: SCOUT, engine_session_id: 'eng-general', title: 'General', status: 'idle', source: 'dashboard', kind: 'general', origin_agent_id: null, automation_name: null, outcome: null, first_message: null, created_at: '2026-11-03T10:05:00.000Z', updated_at: '2026-11-18T08:00:00.000Z', limit_resumes_at: '2026-11-18T11:00:00.000Z' },
     { id: THREAD, agent_id: SCOUT, engine_session_id: 'eng-thread', title: 'Bakeries in Lyon', status: 'awaiting_question', source: 'dashboard', kind: 'thread', origin_agent_id: null, automation_name: null, outcome: null, first_message: 'Find bakeries in Lyon', created_at: '2026-11-18T09:00:00.000Z', updated_at: '2026-11-18T09:30:00.000Z' },
 ]
 const notifications: Rows<'notifications'> = [
@@ -467,11 +467,11 @@ describe('a coworker in the mobile app', () => {
 
     it('lists its conversations, one another coworker opened on it included', async () => {
         const { GET } = await import('@/app/api/v1/agents/[id]/conversations/route')
-        const conversations = (await expectContract(mobileApi.listAgentConversations, await callRoute(GET, mobileApi.listAgentConversations, { params: { id: SCOUT } }))) as { id: string | null; unseen?: boolean; ask?: string | null; originAgentName: string | null }[]
-        expect(conversations.map(c => ({ id: c.id, unseen: c.unseen, ask: c.ask, originAgentName: c.originAgentName }))).toEqual([
-            { id: THREAD, unseen: false, ask: 'Should I include the bakeries of Villeurbanne?', originAgentName: null },
-            { id: GENERAL, unseen: true, ask: null, originAgentName: null },
-            { id: null, unseen: false, ask: null, originAgentName: 'Ledger' },
+        const conversations = (await expectContract(mobileApi.listAgentConversations, await callRoute(GET, mobileApi.listAgentConversations, { params: { id: SCOUT } }))) as { id: string | null; unseen?: boolean; ask?: string | null; originAgentName: string | null; limitResumesAt?: string | null }[]
+        expect(conversations.map(c => ({ id: c.id, unseen: c.unseen, ask: c.ask, originAgentName: c.originAgentName, limitResumesAt: c.limitResumesAt ?? null }))).toEqual([
+            { id: THREAD, unseen: false, ask: 'Should I include the bakeries of Villeurbanne?', originAgentName: null, limitResumesAt: null },
+            { id: GENERAL, unseen: true, ask: null, originAgentName: null, limitResumesAt: '2026-11-18T11:00:00.000Z' },
+            { id: null, unseen: false, ask: null, originAgentName: 'Ledger', limitResumesAt: null },
         ])
     })
 

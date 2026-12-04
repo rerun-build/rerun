@@ -60,7 +60,9 @@ function WaveLine({ side, flowing }: { side: 'left' | 'right'; flowing: boolean 
 }
 
 // What the divider reads, in the web's order: what happened, then names and links one dot apart.
-export type DividerPiece = { kind: 'text'; text: string } | { kind: 'name'; text: string } | { kind: 'link'; text: string; onPress: () => void }
+// `shrink`: what gives way on a narrow screen, cut short rather than pushing the rest out. A name
+// does unless told otherwise, a text does not.
+export type DividerPiece = { kind: 'text'; text: string; shrink?: boolean } | { kind: 'name'; text: string; shrink?: boolean } | { kind: 'link'; text: string; onPress: () => void }
 
 export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, accessory }: { symbol: IconName; symbolTint?: string; flowing?: boolean; pieces: DividerPiece[]; accessory?: ReactNode }) {
     const theme = useTheme()
@@ -69,28 +71,31 @@ export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, acc
             <WaveLine side={RIGHT_TO_LEFT ? 'right' : 'left'} flowing={flowing} />
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                 {accessory ?? <Icon name={symbol} size={13} color={symbolTint ?? theme.mutedForeground} />}
-                {pieces.map((piece, i) => (
-                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: piece.kind === 'name' ? 1 : 0, minWidth: piece.kind === 'name' ? 64 : undefined }}>
-                        {i > 0 && (
-                            <AppText variant="caption" tone="muted" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                                ·
-                            </AppText>
-                        )}
-                        {piece.kind === 'link' ? (
-                            <Pressable onPress={piece.onPress} accessibilityRole="button" hitSlop={10}>
-                                {({ pressed }) => (
-                                    <AppText variant="caption" tone="muted" numberOfLines={1} style={{ textDecorationLine: 'underline', opacity: pressed ? 0.5 : 1 }}>
-                                        {piece.text}
-                                    </AppText>
-                                )}
-                            </Pressable>
-                        ) : (
-                            <AppText variant="caption" tone={piece.kind === 'name' ? 'default' : 'muted'} numberOfLines={1} style={piece.kind === 'name' ? { fontFamily: fonts.medium, flexShrink: 1 } : undefined}>
-                                {piece.text}
-                            </AppText>
-                        )}
-                    </View>
-                ))}
+                {pieces.map((piece, i) => {
+                    const shrinks = piece.kind !== 'link' && (piece.shrink ?? piece.kind === 'name')
+                    return (
+                        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: shrinks ? 1 : 0, minWidth: shrinks ? 64 : undefined }}>
+                            {i > 0 && (
+                                <AppText variant="caption" tone="muted" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                                    ·
+                                </AppText>
+                            )}
+                            {piece.kind === 'link' ? (
+                                <Pressable onPress={piece.onPress} accessibilityRole="button" hitSlop={10}>
+                                    {({ pressed }) => (
+                                        <AppText variant="caption" tone="muted" numberOfLines={1} style={{ textDecorationLine: 'underline', opacity: pressed ? 0.5 : 1 }}>
+                                            {piece.text}
+                                        </AppText>
+                                    )}
+                                </Pressable>
+                            ) : (
+                                <AppText variant="caption" tone={piece.kind === 'name' ? 'default' : 'muted'} numberOfLines={1} style={{ fontFamily: piece.kind === 'name' ? fonts.medium : undefined, flexShrink: shrinks ? 1 : 0 }}>
+                                    {piece.text}
+                                </AppText>
+                            )}
+                        </View>
+                    )
+                })}
             </View>
             <WaveLine side={RIGHT_TO_LEFT ? 'left' : 'right'} flowing={flowing} />
         </View>

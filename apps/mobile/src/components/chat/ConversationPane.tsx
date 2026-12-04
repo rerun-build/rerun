@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, mergeQueued, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueue, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, mergeQueued, queuedPreview, runUsesScreen, scrollCueOf, screenSite, shouldFlush, shouldKeepQueue, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus, classifyChatError } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, ScrollView, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native'
@@ -48,6 +48,7 @@ import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
 import { EditingBanner } from './EditingBanner'
 import { ErrorCard, errorCardActions } from './ErrorCard'
+import { LimitPauseDivider } from './LimitPauseDivider'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { CoworkerEmptyState, ForemanEmptyState } from './EmptyStates'
 import type { StartedBy } from './origins/StartedByBanner'
@@ -102,6 +103,8 @@ type ConversationPaneProps = {
     // What the hub says the conversation waits on. A call the app cannot name is one to answer only
     // when the session waits on a human; a notification is pinned until read.
     status: SessionStatus | null
+    // When the run, paused on a spent plan with no backup to take over, carries on by itself.
+    limitResumesAt?: string | null
     // The version of the conversation in a list the hub just sent: a transcript kept at it is current.
     updatedAt?: string | null
     onStatusChange: () => void
@@ -135,7 +138,7 @@ export function ConversationPane(props: ConversationPaneProps) {
     )
 }
 
-function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, updatedAt = null, onStatusChange, webUrl, onScreen = true, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
+function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, limitResumesAt = null, updatedAt = null, onStatusChange, webUrl, onScreen = true, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
     noteRender('ConversationPane')
     const { session, me } = useAuth()
     const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
@@ -504,6 +507,20 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const selfId = me?.user.id ?? null
     const mentionPeople: MentionPeople | null = mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName: boxes.find(box => box.id === coworkerBoxId)?.name ?? '', selfId } : null
     const errorActions = errorCardActions(coworker.id, models, 'chat')
+    // Paused on its plan: the line stands for the limit, whether the chat saw the run stop or opened afterwards.
+    const limitPaused = !!limitResumesAt && !chat.busy && (!chat.error || classifyChatError(chat.error.message) === 'usage_limit')
+    // The pause lifted: the engine carries the run on, which the chat follows instead of the limit. A
+    // pause that ended on the limit after all leaves the conversation in error, and the card stays.
+    const pausedUntil = useRef(limitResumesAt)
+    const followResumedRun = useEffectEvent(() => {
+        chat.clearError()
+        chat.retry()
+    })
+    useEffect(() => {
+        const wasPaused = pausedUntil.current
+        pausedUntil.current = limitResumesAt
+        if (wasPaused && !limitResumesAt && status !== 'error') followResumedRun()
+    }, [limitResumesAt, status])
     const openModel = errorActions.onSwitchModel
     const stopTask = useStableCallback((taskId: string) => {
         const runId = chat.activeRunId()
@@ -662,7 +679,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         </Animated.View>
                                     )}
                                     {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
-                                    {chat.error && <ErrorCard message={chat.error.message} onRetry={chat.regenerate} {...errorActions} />}
+                                    {limitPaused ? <LimitPauseDivider message={chat.error?.message} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : chat.error && <ErrorCard message={chat.error.message} onRetry={chat.regenerate} {...errorActions} />}
                                     {chat.busy && !screenInThread && !stepGroupShowsActivity(chat.messages.at(-1)) && <RunStatus coworker={coworker} phase={phase} />}
                                 </View>
                             </LayoutAnimationConfig>

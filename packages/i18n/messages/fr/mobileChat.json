@@ -381,5 +381,10 @@
         "engineOutdated": "Mettez à jour la machine de ce workspace pour modifier les messages.",
         "notReady": "Ce message est encore en cours d'enregistrement. Réessayez dans un instant.",
         "failed": "Le message n'a pas pu être modifié. Réessayez."
+    },
+    "limitPause": {
+        "resumesAt": "reprise à {time}",
+        "resumesOn": "reprise le {date}, {time}",
+        "resuming": "reprise en cours"
     }
 }

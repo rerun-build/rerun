@@ -381,5 +381,10 @@
         "engineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita mesaje.",
         "notReady": "Acest mesaj încă se salvează. Încercați din nou peste câteva momente.",
         "failed": "Mesajul nu a putut fi modificat. Încercați din nou."
+    },
+    "limitPause": {
+        "resumesAt": "se reia la {time}",
+        "resumesOn": "se reia pe {date}, {time}",
+        "resuming": "se reia acum"
     }
 }

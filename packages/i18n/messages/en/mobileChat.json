@@ -382,6 +382,11 @@
         "notReady": "This message is still being saved. Try again in a moment.",
         "failed": "The message could not be changed. Try again."
     },
+    "limitPause": {
+        "resumesAt": "resumes at {time}",
+        "resumesOn": "resumes {date}, {time}",
+        "resuming": "resuming now"
+    },
     "_context": {
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
@@ -426,6 +431,9 @@
         "messageActions.engineOutdated": "The machine is the server that runs the workspace's coworkers.",
         "side.strip": "Above the message field while it asks a quick question on the side: the coworker named goes on with its work, and neither the question nor the answer is added to the conversation.",
         "side.badge": "Short badge on a card holding the answer to a quick question asked on the side of a conversation (the /btw command).",
-        "composer.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name."
+        "composer.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name.",
+        "limitPause.resumesAt": "Part of a thin line across the chat after '<plan> usage limit reached ·': the AI subscription ran out and the coworker carries on by itself at {time} (e.g. 4:40 PM). Lowercase, no final period.",
+        "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
+        "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on."
     }
 }

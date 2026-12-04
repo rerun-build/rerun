@@ -123,7 +123,7 @@ async function readEngineConversation(ctx: WorkspaceContext, data: EngineConvers
     return { ...base, ...transcript, proposals, ...runState }
 }
 
-const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at', 'archived_at'] as const
+const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at', 'archived_at', 'limit_resumes_at'] as const
 
 // As many as a coworker's General shows.
 const CONVERSATION_LIST_LIMIT = 200
@@ -150,6 +150,7 @@ export function foremanConversationOf(row: ListedRow): Conversation {
         createdAt: row.created_at,
         firstMessage: row.first_message,
         archivedAt: row.archived_at,
+        limitResumesAt: row.limit_resumes_at,
     }
 }
 

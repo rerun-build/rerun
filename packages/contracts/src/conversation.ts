@@ -68,6 +68,9 @@ export const conversationSchema = z.object({
     // Optional for a hub older than it. When the conversation was archived: the lists the app reads
     // leave archived ones out, so it is null there.
     archivedAt: z.string().nullable().optional(),
+    // Optional for a hub older than it. When a run that stopped on a spent plan, with no backup to
+    // take over, carries on by itself; null when nothing is paused.
+    limitResumesAt: z.string().nullable().optional(),
 })
 export type Conversation = z.infer<typeof conversationSchema>
 

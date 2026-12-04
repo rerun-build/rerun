@@ -381,5 +381,10 @@
         "engineOutdated": "Werk de machine van deze workspace bij om berichten te bewerken.",
         "notReady": "Dit bericht wordt nog opgeslagen. Probeer het zo opnieuw.",
         "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw."
+    },
+    "limitPause": {
+        "resumesAt": "gaat verder om {time}",
+        "resumesOn": "gaat verder op {date}, {time}",
+        "resuming": "gaat nu verder"
     }
 }

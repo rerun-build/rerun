@@ -381,5 +381,10 @@
         "engineOutdated": "Aktualisiere die Maschine dieses Workspace, um Nachrichten zu bearbeiten.",
         "notReady": "Diese Nachricht wird noch gespeichert. Versuch es gleich noch einmal.",
         "failed": "Die Nachricht konnte nicht geändert werden. Versuch es erneut."
+    },
+    "limitPause": {
+        "resumesAt": "geht um {time} weiter",
+        "resumesOn": "geht am {date}, {time} weiter",
+        "resuming": "geht jetzt weiter"
     }
 }

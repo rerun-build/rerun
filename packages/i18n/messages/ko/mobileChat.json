@@ -381,5 +381,10 @@
         "engineOutdated": "메시지를 수정하려면 이 워크스페이스의 머신을 업데이트하세요.",
         "notReady": "이 메시지는 아직 저장 중이에요. 잠시 후 다시 시도하세요.",
         "failed": "메시지를 바꾸지 못했어요. 다시 시도하세요."
+    },
+    "limitPause": {
+        "resumesAt": "{time}에 재개",
+        "resumesOn": "{date} {time}에 재개",
+        "resuming": "지금 재개 중"
     }
 }

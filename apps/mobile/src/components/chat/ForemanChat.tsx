@@ -272,6 +272,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                             onSessionCreated={page.general ? onGeneralCreated : onSessionCreated}
                             models={models}
                             status={(page.sessionId && byId.get(page.sessionId)?.status) || null}
+                            limitResumesAt={(page.sessionId && byId.get(page.sessionId)?.limitResumesAt) || null}
                             onStatusChange={loadConversations}
                             webUrl={`${environment.apiUrl}/`}
                             onScreen={onScreen}

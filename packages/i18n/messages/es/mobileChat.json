@@ -381,5 +381,10 @@
         "engineOutdated": "Actualiza la máquina de este workspace para editar mensajes.",
         "notReady": "Este mensaje todavía se está guardando. Inténtalo de nuevo en un momento.",
         "failed": "No se pudo cambiar el mensaje. Inténtalo de nuevo."
+    },
+    "limitPause": {
+        "resumesAt": "se reanuda a las {time}",
+        "resumesOn": "se reanuda el {date}, {time}",
+        "resuming": "reanudando ahora"
     }
 }

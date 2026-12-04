@@ -381,5 +381,10 @@
         "engineOutdated": "請更新這個工作區的機器，才能編輯訊息。",
         "notReady": "這則訊息仍在儲存中，請稍後再試。",
         "failed": "無法修改這則訊息，請再試一次。"
+    },
+    "limitPause": {
+        "resumesAt": "{time} 恢復",
+        "resumesOn": "{date} {time} 恢復",
+        "resuming": "正在恢復"
     }
 }
