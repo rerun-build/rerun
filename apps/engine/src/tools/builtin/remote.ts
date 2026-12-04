@@ -5,6 +5,7 @@ import { newId } from '../../lib/ids.js'
 import { commandGranted } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
 import { refusedCommand } from '../../remote/command-policy.js'
+import { fileDecision } from '../../remote/file-access.js'
 import { commandVerdict } from '../../remote/policy.js'
 import { listComputerViews, liveConnection } from '../../remote/registry.js'
 import { callFailure, findComputer, unavailable, unknownComputer } from './remote-common.js'
@@ -64,6 +65,14 @@ function alwaysOffer(view: RemoteComputerView, commands: string[], paths: string
     if (resolved.some(path => isSensitiveRemotePath(path, facts.os, facts.homeDir))) return null
     const folders = [...new Set(resolved.map(remoteParentOf))]
     return folders.length === 1 ? { rule: 'folder', value: folders[0]!, interpreter: false } : null
+}
+
+// Everything the card would ask for already goes through without a yes, by the same rules remote_exec
+// and the file tools apply: a card there would ask for nothing and could offer nothing to keep.
+function letsThrough(view: RemoteComputerView, commands: string[], paths: string[]): boolean {
+    if (commands.length + paths.length === 0) return false
+    if (paths.length > 0 && !view.facts) return false
+    return commands.every(command => !refusedCommand(command) && commandVerdict(view, command).allowed) && paths.every(path => fileDecision(view, path, []).kind === 'allowed')
 }
 
 export function remoteComputerTools(ctx: RunContext): ToolSet {
@@ -229,6 +238,10 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     const checked = await screenCard(view, screen)
                     if (typeof checked === 'string') throw new Error(checked)
                     return { ...hitlAck(ctx.turnOrder), card: { computerId: view.id, always: null, window: checked.window } }
+                }
+                if (view && letsThrough(view, commands, paths)) {
+                    const why = view.settings.mode === 'full' ? 'has full access' : 'already lets these through: always allowed by its owner'
+                    throw new Error(`Not asked: #${view.handle} ${why}, so they need no yes. Run them now with remote_exec or the remote_file tools, without a card.`)
                 }
                 return { ...hitlAck(ctx.turnOrder), card: { computerId: view?.id ?? null, always: view ? alwaysOffer(view, commands, paths) : null } }
             },

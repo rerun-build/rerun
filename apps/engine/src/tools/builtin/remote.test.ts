@@ -221,4 +221,22 @@ describe('request_computer_access', () => {
         expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', commands: ['sh -c ls'] })) as { card: unknown }).card).toEqual({ computerId: 'c1', always: null })
         expect(((await run('request_computer_access', { computer: '#nope', reason: 'x', commands: ['ls'] })) as { card: unknown }).card).toEqual({ computerId: null, always: null })
     })
+
+    // RER-729: a Windows computer in full access got seven cards for a folder on a mounted drive,
+    // none of them needed, none able to offer "Always allow".
+    it('shows no card for what the computer already lets through, and still asks where secrets live', async () => {
+        const windows = { os: 'win' as const, shell: 'powershell', homeDir: 'C:\\Users\\claire', workDir: 'C:\\Users\\claire\\Rerun' }
+        const contracts = 'T:\\Pro\\Office\\0. Signed contracts'
+        await upsertComputer(studio, { mode: 'full' })
+        await connect({ facts: windows })
+        await expect(run('request_computer_access', { computer: '#studio-pc', reason: 'x', paths: [contracts] })).rejects.toThrow(/^Not asked: #studio-pc has full access/)
+        await expect(run('request_computer_access', { computer: '#studio-pc', reason: 'x', commands: [`Get-ChildItem -LiteralPath '${contracts}' -Name | Select-Object -First 5`] })).rejects.toThrow(/^Not asked/)
+        const secrets = (await run('request_computer_access', { computer: '#studio-pc', reason: 'x', paths: ['~/.ssh/config'] })) as { status: string }
+        expect(secrets.status).toBe('delivered')
+
+        await upsertComputer(studio, { mode: 'remember', allowedFolders: ['T:\\Pro'], allowedPrograms: ['get-childitem'] })
+        await expect(run('request_computer_access', { computer: '#studio-pc', reason: 'x', paths: [contracts] })).rejects.toThrow(/^Not asked: #studio-pc already lets/)
+        await expect(run('request_computer_access', { computer: '#studio-pc', reason: 'x', commands: ['Get-ChildItem -Name'] })).rejects.toThrow(/^Not asked/)
+        expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', paths: ['D:\\Rushes\\day2.mov'] })) as { card: unknown }).card).toEqual({ computerId: 'c1', always: { rule: 'folder', value: 'D:\\Rushes', interpreter: false } })
+    })
 })

@@ -337,7 +337,9 @@ protocol, `4004` replaced by a newer connection of the same computer, `4005` unl
 A coworker gets the `remoteComputers` family (on by default, a switch per coworker) once a computer
 is linked: `remote_computers` lists them with what they said about themselves, `remote_exec` runs one
 command on one of them (`{ computer: "#studio-pc", command, cwd?, timeoutSeconds? }`, up to 600 s), and
-`request_computer_access` is the card that asks the person's yes. A command runs without a card when the
+`request_computer_access` is the card that asks the person's yes. It shows no card when every command
+and path it names already goes through by the rules below (`commandVerdict`, `fileDecision`): it throws
+`Not asked: …` and the coworker runs them directly. A command runs without a card when the
 computer's settings let it through (`full`, or `remember` and every program it starts is always
 allowed and it hides nothing it runs: no substitution, no shell or relay like `bash -c`, `xargs`,
 `env`, no variable set in front of the program, no program named by its path, read by
@@ -366,8 +368,8 @@ stop them from the hub; they answer `409` while the computer is offline. File to
 file is described), `remote_file_write` (text), and `remote_transfer` (one file of up to 100 MB between the
 computer and the coworker's workspace, in 1 MB pieces checked with a sha256, refused when the box's disk
 would be left with less than 200 MB). A path inside the computer's working folder or an allowed folder
-goes through; elsewhere it needs a yes (`request_computer_access` with `paths`), and where secrets live it
-always does, by a yes to a path that is itself one of those: a yes to the home folder does not open the keys in it. The engine sends the computer the folders it may reach (`roots`) and whether the person said
+goes through; elsewhere it needs a yes (`request_computer_access` with `paths`), except on a computer in
+`full`. Where secrets live it always needs one, on every computer, by a yes to a path that is itself one of those: a yes to the home folder does not open the keys in it. The engine sends the computer the folders it may reach (`roots`) and whether the person said
 yes to a secret (`sensitiveOk`); the computer checks them on the real path, links followed. The prompt
 lists the linked computers in a `linked_computers` section.
 
