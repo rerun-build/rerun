@@ -22,6 +22,7 @@ use crate::input;
 // The smallest window worth listing, as on the Mac.
 const MIN_WIDTH: i32 = 80;
 const MIN_HEIGHT: i32 = 60;
+const RAISE_TIMEOUT: Duration = Duration::from_secs(3);
 
 #[derive(Clone, Copy)]
 pub struct Window(pub HWND);
@@ -328,26 +329,44 @@ fn in_front(hwnd: HWND) -> bool {
     false
 }
 
+// The window in front, as the coworker and the logs can name it.
+fn front_window() -> String {
+    let front = unsafe { GetForegroundWindow() };
+    if front.is_null() {
+        return "no window".into();
+    }
+    format!("the \"{}\" window of {} ({})", title_of(front), app_name(&process(pid_of(front))), class_of(front))
+}
+
 // Brings the window to the front, or the dialog it last opened, as Alt+Tab does. Windows lets a
 // background process do it right after it sent the last input: a tap of Alt (tagged, so the watch
-// ignores it), then the window. Never through AttachThreadInput: tied to the input of a front window
-// whose thread does not answer, the helper hung with it, and every request after.
+// ignores it), then the window. Those calls wait on the windows they touch, so they run on a thread of
+// their own: a window that does not answer costs one raise, never the helper and every request after.
 pub fn raise(window: Window) -> Result<(), String> {
     let hwnd = window.0;
     if let Some(message) = elevated_message(hwnd) {
         return Err(message);
     }
-    if unsafe { IsIconic(hwnd) } != 0 {
-        unsafe { ShowWindow(hwnd, SW_RESTORE) };
-    }
-    if in_front(hwnd) {
+    if in_front(hwnd) && unsafe { IsIconic(hwnd) } == 0 {
         return Ok(());
     }
-    let popup = unsafe { GetLastActivePopup(hwnd) };
-    let target = if popup.is_null() { hwnd } else { popup };
-    if unsafe { SetForegroundWindow(target) } == 0 || !in_front(hwnd) {
-        input::tap(VK_MENU);
-        unsafe { SetForegroundWindow(target) };
+    let chosen = hwnd as usize;
+    let (done, finished) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let hwnd = chosen as HWND;
+        if unsafe { IsIconic(hwnd) } != 0 {
+            unsafe { ShowWindow(hwnd, SW_RESTORE) };
+        }
+        let popup = unsafe { GetLastActivePopup(hwnd) };
+        let target = if popup.is_null() { hwnd } else { popup };
+        if unsafe { SetForegroundWindow(target) } == 0 || !in_front(hwnd) {
+            input::tap(VK_MENU);
+            unsafe { SetForegroundWindow(target) };
+        }
+        let _ = done.send(());
+    });
+    if finished.recv_timeout(RAISE_TIMEOUT).is_err() {
+        return Err(format!("Windows did not bring the {} window forward: {} does not answer.", app_name(&process(pid_of(hwnd))), front_window()));
     }
     for _ in 0..10 {
         if in_front(hwnd) {
@@ -355,7 +374,7 @@ pub fn raise(window: Window) -> Result<(), String> {
         }
         sleep(Duration::from_millis(20));
     }
-    Err(format!("Windows kept another window in front of the {} window.", app_name(&process(pid_of(hwnd)))))
+    Err(format!("Windows kept {} in front of the {} window.", front_window(), app_name(&process(pid_of(hwnd)))))
 }
 
 // The input desktop is "Default" while the person's session is open: the lock screen, and the secure
