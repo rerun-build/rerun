@@ -97,7 +97,10 @@
         "connectFailed": "Не вдалося підключити застосунок",
         "connected": "{name}: підключено",
         "notFound": "Не знайдено в каталозі, пропущено.",
-        "skipped": "Пропущено."
+        "skipped": "Пропущено.",
+        "orFree": "Або безкоштовно",
+        "useComputer": "Використати {site} на компʼютері",
+        "onComputer": "На компʼютері, у {site}. Я відкрию сайт і передам вам вхід."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Підключено",
         "notReconnected": "Не перепідключено",
         "notFound": "Не знайдено",
+        "onComputer": "На компʼютері",
+        "inSite": "{name}, у {site}",
         "apps": "Застосунки",
         "appsConnected": "Підключено: {connected} з {total}",
         "instead": "{name} (замість {replaced})",

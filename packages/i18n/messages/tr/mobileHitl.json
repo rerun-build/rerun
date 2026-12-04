@@ -97,7 +97,10 @@
         "connectFailed": "Uygulama bağlanamadı",
         "connected": "{name} bağlandı",
         "notFound": "Katalogda bulunamadı, atlandı.",
-        "skipped": "Atlandı."
+        "skipped": "Atlandı.",
+        "orFree": "Veya ücretsiz",
+        "useComputer": "Bilgisayarda kullan: {site}",
+        "onComputer": "Bilgisayarda: {site}. Siteyi ben açarım, girişi size bırakırım."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Bağlandı",
         "notReconnected": "Yeniden bağlanmadı",
         "notFound": "Bulunamadı",
+        "onComputer": "Bilgisayarda",
+        "inSite": "{name}, site: {site}",
         "apps": "Uygulamalar",
         "appsConnected": "{connected} / {total} bağlandı",
         "instead": "{name} (yerine: {replaced})",

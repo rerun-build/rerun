@@ -97,7 +97,10 @@
         "connectFailed": "앱을 연결할 수 없어요",
         "connected": "{name} 연결됨",
         "notFound": "카탈로그에 없어서 건너뛰었어요.",
-        "skipped": "건너뜀."
+        "skipped": "건너뜀.",
+        "orFree": "또는 무료로",
+        "useComputer": "컴퓨터에서 {site} 사용",
+        "onComputer": "컴퓨터에서, {site}. 제가 열어서 로그인 단계를 넘겨드려요."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "연결됨",
         "notReconnected": "다시 연결 안 됨",
         "notFound": "찾을 수 없음",
+        "onComputer": "컴퓨터에서",
+        "inSite": "{name}, {site}",
         "apps": "앱",
         "appsConnected": "{total}개 중 {connected}개 연결됨",
         "instead": "{name} ({replaced} 대신)",

@@ -97,7 +97,10 @@
         "connectFailed": "无法连接该应用",
         "connected": "{name} 已连接",
         "notFound": "目录中未找到，已跳过。",
-        "skipped": "已跳过。"
+        "skipped": "已跳过。",
+        "orFree": "或者免费使用",
+        "useComputer": "在电脑上使用 {site}",
+        "onComputer": "在电脑上，使用 {site}。我来打开，登录这一步交给您。"
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "已连接",
         "notReconnected": "未重新连接",
         "notFound": "未找到",
+        "onComputer": "在电脑上",
+        "inSite": "{name}，在 {site} 中",
         "apps": "应用",
         "appsConnected": "已连接 {connected}/{total}",
         "instead": "{name}（替代 {replaced}）",

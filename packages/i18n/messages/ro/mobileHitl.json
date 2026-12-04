@@ -97,7 +97,10 @@
         "connectFailed": "Aplicația nu a putut fi conectată",
         "connected": "{name} conectat",
         "notFound": "Negăsit în catalog, sărit.",
-        "skipped": "Sărit."
+        "skipped": "Sărit.",
+        "orFree": "Sau gratuit",
+        "useComputer": "Folosiți {site} pe computer",
+        "onComputer": "Pe computer, în {site}. Îl deschid eu și vă las pasul de autentificare."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Conectat",
         "notReconnected": "Nereconectat",
         "notFound": "Negăsit",
+        "onComputer": "Pe computer",
+        "inSite": "{name}, în {site}",
         "apps": "Aplicații",
         "appsConnected": "{connected} din {total} conectate",
         "instead": "{name} (în loc de {replaced})",

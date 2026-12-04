@@ -97,7 +97,10 @@
         "connectFailed": "Impossible de connecter l'app",
         "connected": "{name} connecté",
         "notFound": "Introuvable dans le catalogue, ignoré.",
-        "skipped": "Ignoré."
+        "skipped": "Ignoré.",
+        "orFree": "Ou gratuitement",
+        "useComputer": "Utiliser {site} sur l'ordinateur",
+        "onComputer": "Sur l'ordinateur, dans {site}. Je l'ouvre et je vous passe la connexion."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Connecté",
         "notReconnected": "Non reconnecté",
         "notFound": "Introuvable",
+        "onComputer": "Sur l'ordinateur",
+        "inSite": "{name}, dans {site}",
         "apps": "Apps",
         "appsConnected": "{connected} sur {total} connectées",
         "instead": "{name} (à la place de {replaced})",

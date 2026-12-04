@@ -14,6 +14,7 @@ export {
     pendingSecrets,
     pendingSecretVault,
     pendingServices,
+    pendingServiceTarget,
     pendingSpend,
     pendingTakeover,
     serializeAnswers,

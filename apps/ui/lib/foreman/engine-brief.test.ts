@@ -214,6 +214,27 @@ describe('foremanEngineBrief', () => {
         expect(settled).not.toContain('the language the app is shown to them in')
     })
 
+    // An engine that drops agentId would connect the app to the Chief of Staff itself.
+    it('sends a paid app to its coworker through the card only when the engine keeps agentId', () => {
+        const paidApp = (brief: ReturnType<typeof foremanEngineBrief>) => ({
+            instructions: brief.instructions,
+            apps: brief.toolsOnDemand?.find(group => group.name === 'coworker_apps')?.description ?? '',
+            vault: brief.tools.find(tool => tool.name === 'add_vault_entry')?.description ?? '',
+        })
+        const older = paidApp(foremanEngineBrief(state, { vault: true }))
+        expect(older.instructions).toContain('goes to the coworker that needs it, never to you')
+        expect(older.instructions).not.toContain('agentId and the card connects it to them')
+        expect(older.apps).not.toContain('suggest_service')
+        expect(older.vault).toContain('open_vault without an entry, and they add it from there')
+
+        const current = paidApp(foremanEngineBrief(state, { vault: true, serviceTarget: true }))
+        expect(current.instructions).toContain("call suggest_service with that coworker's agentId")
+        expect(current.instructions).not.toContain('never to you')
+        expect(current.apps).toContain("offer it with suggest_service and the coworker's agentId")
+        expect(current.vault).toContain('offer it with suggest_service, with the agentId of the coworker that needs it')
+        expect(current.vault).not.toContain('open_vault without an entry')
+    })
+
     it('tells it to ask with ask_user and to get an approval before deleting', () => {
         expect(brief.instructions).toContain('ask_user')
         expect(brief.instructions).toContain('request_approval')

@@ -56,14 +56,26 @@ function foremanVaultDef(def: ForemanToolDef): ForemanToolDef {
 
 const VAULT_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_VAULT_TOOL_NAMES.map(accountToolDef).map(foremanVaultDef), ...FOREMAN_VAULT_TOOL_DEFS]
 
+// A box with ENGINE_CAPABILITY_SERVICE_TARGET keeps the agentId of suggest_service: a paid app goes to
+// its coworker from a card in the chat. An older one drops it, so the Vault stays the way in.
+const PAID_APP_FROM_THE_VAULT = 'A paid app (LinkedIn Pro, WhatsApp Pro) is not added here: open_vault without an entry, and they add it from there.'
+const PAID_APP_FROM_A_CARD = 'A paid app (LinkedIn Pro, WhatsApp Pro) is not added here: offer it with suggest_service, with the agentId of the coworker that needs it, and the user picks or adds its account on the card.'
+const PAID_APP_ON_A_COWORKER = "A paid app (LinkedIn Pro, WhatsApp Pro) is never attached here: offer it with suggest_service and the coworker's agentId, and the user picks its account on the card in this chat."
+
+function withServiceTarget(def: ForemanToolDef): ForemanToolDef {
+    return { ...def, description: def.description.replace(PAID_APP_FROM_THE_VAULT, PAID_APP_FROM_A_CARD) }
+}
+
 const BRAIN_SKILL_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_BRAIN_SKILL_TOOL_NAMES.map(accountToolDef)
 
 // What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
-// `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE.
-export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean }
+// `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
+// `serviceTarget` one with ENGINE_CAPABILITY_SERVICE_TARGET.
+export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean }
 
-function hubToolDefs({ vault = false, brainSkills = false }: ForemanBoxFeatures): ForemanToolDef[] {
-    return [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? VAULT_HUB_TOOL_DEFS : [])]
+function hubToolDefs({ vault = false, brainSkills = false, serviceTarget = false }: ForemanBoxFeatures): ForemanToolDef[] {
+    const defs = [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? VAULT_HUB_TOOL_DEFS : [])]
+    return serviceTarget ? defs.map(withServiceTarget) : defs
 }
 
 // The tools the hub runs for a box, whatever it can take: a turn the box started on an older brief
@@ -135,9 +147,9 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
 ]
 
 // Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
-function toolsOnDemand(tools: ForemanToolSpec[]): ForemanToolGroup[] {
+function toolsOnDemand(tools: ForemanToolSpec[], { serviceTarget = false }: ForemanBoxFeatures): ForemanToolGroup[] {
     const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
-    return FOREMAN_ON_DEMAND_GROUPS.map(group => ({ ...group, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
+    return FOREMAN_ON_DEMAND_GROUPS.map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
 // Under the brand of the workspace, whose clients have no bill to open when it is an organization's.
@@ -163,5 +175,5 @@ export function foremanEngineBrief(state: ForemanState, options: { greeting?: bo
     const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
     const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
-    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools) }
+    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, options) }
 }

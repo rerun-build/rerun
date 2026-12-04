@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { findUnknownPendingCall, hitlVersionOf, withHitlVersion } from '@rerun/contracts'
-import { findPendingAlert, findPendingHitl, HITL_CANCELLED, hitlInputIsUsable, hitlKindOf, parseHitlReply, pendingApprovals, pendingComputerLink, serializeComputerLinked, pendingFeatureRequest, serializeFeatureRequestSent, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, pendingSpend, pendingTakeover, serializeAnswers, serializeApprovalDecisions, serializeMcpSignInResult, serializeSecretResult, serializeServiceSetupResult, serializeSpendDecision, serializeTakeoverResult } from './chat-hitl'
+import { findPendingAlert, findPendingHitl, HITL_CANCELLED, hitlInputIsUsable, hitlKindOf, parseHitlReply, pendingApprovals, pendingComputerLink, serializeComputerLinked, pendingFeatureRequest, serializeFeatureRequestSent, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, pendingServiceTarget, pendingSpend, pendingTakeover, serializeAnswers, serializeApprovalDecisions, serializeMcpSignInResult, serializeSecretResult, serializeServiceSetupResult, serializeSpendDecision, serializeTakeoverResult } from './chat-hitl'
 import { parseAttachments } from './chat/attachments-marker'
 
 describe('pendingQuestions', () => {
@@ -92,6 +92,14 @@ describe('withHitlVersion', () => {
         const input = { questions: [{ question: 'Which?', options: [{ label: 'A', description: 'first' }, 'B'] }] }
         expect(withHitlVersion('ask_user', input)).toEqual({ ...input, v: 2 })
         expect(withHitlVersion('mcp__rerun__ask_user', input)).toEqual({ ...input, v: 2 })
+    })
+
+    // A build that only knows the first card would install the apps on the Chief of Staff itself.
+    it('raises an app card the Chief of Staff sends for a coworker past what older clients draw', () => {
+        const forCoworker = { services: [{ slug: 'whatsapp-pro' }], agentId: 'agent-1' }
+        expect(withHitlVersion('suggest_service', forCoworker)).toEqual({ ...forCoworker, v: 2 })
+        const forItself = { services: [{ slug: 'whatsapp-pro', computer: { site: 'WhatsApp Web' } }] }
+        expect(withHitlVersion('suggest_service', forItself)).toBe(forItself)
     })
 
     it('reads a stringified batch', () => {
@@ -290,6 +298,22 @@ describe('pendingServices', () => {
     it('drops an entry with no slug', () => {
         expect(pendingServices({ services: [{ reason: 'orphan' }] })).toEqual([])
     })
+
+    it('keeps the site the agent can open on its computer, and only a named one', () => {
+        expect(pendingServices({ services: [{ slug: 'whatsapp-pro', computer: { site: ' WhatsApp Web ' } }, { slug: 'notion', computer: { site: '' } }, { slug: 'gmail', computer: 'yes' }] })).toEqual([
+            { slug: 'whatsapp-pro', reason: undefined, computer: { site: 'WhatsApp Web' } },
+            { slug: 'notion', reason: undefined },
+            { slug: 'gmail', reason: undefined },
+        ])
+    })
+})
+
+describe('pendingServiceTarget', () => {
+    it('names the coworker the Chief of Staff suggests the apps for', () => {
+        expect(pendingServiceTarget({ services: [], agentId: 'agent-1' })).toBe('agent-1')
+        expect(pendingServiceTarget({ services: [] })).toBeNull()
+        expect(pendingServiceTarget({ services: [], agentId: '' })).toBeNull()
+    })
 })
 
 describe('serializeServiceSetupResult', () => {
@@ -308,6 +332,10 @@ describe('serializeServiceSetupResult', () => {
 
     it('names the app an alternative replaced', () => {
         expect(serializeServiceSetupResult([{ slug: 'outlook', name: 'Outlook', outcome: 'connected', replaces: 'Gmail' }])).toBe('App setup result:\n- Outlook (instead of Gmail): connected\n\nPlease continue.')
+    })
+
+    it('tells the agent to do an app on its computer, in the site the user chose', () => {
+        expect(serializeServiceSetupResult([{ slug: 'whatsapp-pro', name: 'WhatsApp Pro', outcome: 'computer', site: 'WhatsApp Web' }])).toBe('App setup result:\n- WhatsApp Pro: not connected, do it on your computer in WhatsApp Web\n\nPlease continue.')
     })
 
     it('still answers the agent when nothing was suggested', () => {
@@ -330,6 +358,22 @@ describe('parseHitlReply', () => {
                 { name: 'TrendTrack (beta)', outcome: 'skipped' },
                 { name: 'HubSpot', outcome: 'reset' },
                 { name: 'frobnicator', outcome: 'not-found' },
+            ],
+        })
+    })
+
+    it('reads back an app done on the computer, with its site', () => {
+        const text = serializeServiceSetupResult([
+            { slug: 'whatsapp-pro', name: 'WhatsApp Pro', outcome: 'computer', site: 'WhatsApp Web' },
+            { slug: 'linkedin-pro', name: 'LinkedIn Pro', outcome: 'computer', replaces: 'LinkedIn', site: 'linkedin.com: messages, in: inbox' },
+            { slug: 'gmail', name: 'Gmail', outcome: 'skipped' },
+        ])
+        expect(parseHitlReply(text)).toEqual({
+            kind: 'service',
+            entries: [
+                { name: 'WhatsApp Pro', outcome: 'computer', site: 'WhatsApp Web' },
+                { name: 'LinkedIn Pro', outcome: 'computer', replaces: 'LinkedIn', site: 'linkedin.com: messages, in: inbox' },
+                { name: 'Gmail', outcome: 'skipped' },
             ],
         })
     })

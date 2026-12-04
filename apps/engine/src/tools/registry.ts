@@ -174,7 +174,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.cards) add('cards', cardTools(ctx))
     if (cfg.askUser) add('askUser', askUserTool(ctx))
     if (cfg.requestApproval) add('requestApproval', requestApprovalTool(ctx))
-    if (cfg.suggestService) add('suggestService', suggestServiceTool(ctx))
+    if (cfg.suggestService) add('suggestService', suggestServiceTool(ctx, computer !== null))
     if (cfg.requestSecret) add('requestSecret', requestSecretTool(ctx))
     if (ctx.teamRequests) Object.assign(tools, requestFeatureTool(ctx))
     // Not to a delegate either: nobody reads its session, so its run would end on a card nobody sees.

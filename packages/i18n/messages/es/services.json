@@ -179,6 +179,7 @@
         "loadFailed": "No se pudo cargar {name}.",
         "notFoundSkipped": "No está en el catálogo, se omitió.",
         "notNow": "Ahora no",
+        "unreachable": "No se puede acceder a este coworker desde este chat.",
         "connect": "Conectar",
         "cancel": "Cancelar",
         "connected": "{name} conectado",
@@ -190,7 +191,14 @@
         "nextApp": "Siguiente app",
         "fromVault": "Ya en el Vault",
         "useAccount": "Usar {label}",
-        "connectNew": "Cuenta nueva"
+        "connectNew": "Cuenta nueva",
+        "computer": {
+            "divider": "O gratis",
+            "or": "O",
+            "use": "Usar {site} en la computadora",
+            "chosenTitle": "En la computadora, en {site}",
+            "chosenHint": "Lo abro y te paso el inicio de sesión."
+        }
     },
     "signInPopup": {
         "connecting": "Conectando con {name}…",

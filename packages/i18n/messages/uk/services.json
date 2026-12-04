@@ -121,6 +121,7 @@
         "loadFailed": "Не вдалося завантажити {name}.",
         "notFoundSkipped": "Немає в каталозі, пропущено.",
         "notNow": "Не зараз",
+        "unreachable": "З цього чату неможливо звернутися до цього колеги.",
         "connect": "Підключити",
         "cancel": "Скасувати",
         "connected": "{name} підключено",
@@ -132,7 +133,14 @@
         "nextApp": "Наступний застосунок",
         "fromVault": "Уже у Vault",
         "useAccount": "Використати {label}",
-        "connectNew": "Новий акаунт"
+        "connectNew": "Новий акаунт",
+        "computer": {
+            "divider": "Або безкоштовно",
+            "or": "Або",
+            "use": "Використати {site} на компʼютері",
+            "chosenTitle": "На компʼютері, у {site}",
+            "chosenHint": "Я відкрию сайт і передам вам вхід."
+        }
     },
     "signInPopup": {
         "connecting": "Підключення до {name}…",

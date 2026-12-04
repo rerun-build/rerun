@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -144,9 +144,21 @@ export function boardAgentsForClient(req: Request, agents: BoardAgent[]): BoardA
 // instead. Unset, no build of that platform reads one.
 const FIRST_QUOTE_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_QUOTE_BUILD', android: 'MOBILE_ANDROID_QUOTE_BUILD' }
 
-const withQuoteAsMarkdown = (message: ConversationMessage): ConversationMessage =>
-    message.role === 'user' ? { ...message, parts: message.parts.map(part => (part.type === 'text' && typeof part.text === 'string' ? { ...part, text: quoteAsMarkdown(part.text) } : part)) } : message
+const withUserText = (rewrite: (text: string) => string) => (message: ConversationMessage): ConversationMessage =>
+    message.role === 'user' ? { ...message, parts: message.parts.map(part => (part.type === 'text' && typeof part.text === 'string' ? { ...part, text: rewrite(part.text) } : part)) } : message
+
+// An app the user chose to have done on the coworker's computer is an answer of the app card only
+// these builds read: an older one would show the whole reply as a bubble of prose. It reads the app
+// as skipped instead.
+const FIRST_SERVICE_COMPUTER_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_SERVICE_COMPUTER_BUILD', android: 'MOBILE_ANDROID_SERVICE_COMPUTER_BUILD' }
+
+function computerChoiceAsSkipped(text: string): string {
+    const entries = parseServiceSetupResult(text)
+    if (!entries?.some(entry => entry.outcome === 'computer')) return text
+    return serializeServiceSetupResult(entries.map(entry => ({ slug: entry.name, name: entry.name, replaces: entry.replaces, outcome: entry.outcome === 'computer' ? 'skipped' : entry.outcome })))
+}
 
 export function messagesForClient(req: Request, messages: ConversationMessage[]): ConversationMessage[] {
-    return clientAtOrPast(req, FIRST_QUOTE_BUILD_ENV) ? messages : messages.map(withQuoteAsMarkdown)
+    const quoted = clientAtOrPast(req, FIRST_QUOTE_BUILD_ENV) ? messages : messages.map(withUserText(quoteAsMarkdown))
+    return clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
 }

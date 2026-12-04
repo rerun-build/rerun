@@ -40,7 +40,8 @@ export type SecretVaultTarget = {
     mcpServer?: { url: string; headers: { header: string; key: string; prefix?: string }[] }
 }
 
-export type ServiceSuggestionItem = { slug: string; reason?: string }
+// `computer`: the site the agent can open on its own computer instead, signed in to the user's account.
+export type ServiceSuggestionItem = { slug: string; reason?: string; computer?: { site: string } }
 
 export type TakeoverRequest = { url: string; reason: string }
 
@@ -206,11 +207,16 @@ const SECRET_VAULT_VERSION = 2
 // as one for files, and says yes to something else than what it shows.
 const COMPUTER_SCREEN_VERSION = 2
 
+// A client that knows only version 1 of the app card installs the apps on the agent it talks to: one
+// the Chief of Staff suggests for a coworker has to look unknown to it.
+const SERVICE_TARGET_VERSION = 2
+
 export function withHitlVersion<T>(toolName: string | undefined, input: T): T {
     const kind = toolName ? hitlKindOf(toolName) : null
-    if (kind !== 'question' && kind !== 'secret' && kind !== 'computer') return input
+    if (kind !== 'question' && kind !== 'secret' && kind !== 'computer' && kind !== 'service') return input
     if (!input || typeof input !== 'object' || Array.isArray(input)) return input
     const record = input as Record<string, unknown>
+    if (kind === 'service') return hitlVersionOf(record) >= SERVICE_TARGET_VERSION || !pendingServiceTarget(record) ? input : ({ ...record, v: SERVICE_TARGET_VERSION } as T)
     if (kind === 'computer') return hitlVersionOf(record) >= COMPUTER_SCREEN_VERSION || !screenWindowNameOf(record.screen) ? input : ({ ...record, v: COMPUTER_SCREEN_VERSION } as T)
     if (kind === 'secret') return hitlVersionOf(record) >= SECRET_VAULT_VERSION || !pendingSecretVault(record) ? input : ({ ...record, v: SECRET_VAULT_VERSION } as T)
     if (hitlVersionOf(record) >= QUESTION_OPTIONS_VERSION || !questionsCarryOptionObjects(record)) return input
@@ -309,10 +315,21 @@ export function pendingServices(input: Record<string, unknown>): ServiceSuggesti
     if (!Array.isArray(services)) return []
     return services
         .map(value => {
-            const item = (value ?? {}) as { slug?: unknown; reason?: unknown }
-            return { slug: String(item.slug ?? ''), reason: typeof item.reason === 'string' ? item.reason : undefined }
+            const item = (value ?? {}) as { slug?: unknown; reason?: unknown; computer?: unknown }
+            const site = computerSiteOf(item.computer)
+            return { slug: String(item.slug ?? ''), reason: typeof item.reason === 'string' ? item.reason : undefined, ...(site ? { computer: { site } } : {}) }
         })
         .filter(item => item.slug.length > 0)
+}
+
+function computerSiteOf(value: unknown): string | null {
+    const site = value && typeof value === 'object' ? (value as { site?: unknown }).site : null
+    return typeof site === 'string' && site.trim() ? site.trim() : null
+}
+
+// The coworker the Chief of Staff suggests the apps for; null when they are for the agent that asks.
+export function pendingServiceTarget(input: Record<string, unknown>): string | null {
+    return typeof input.agentId === 'string' && input.agentId.length > 0 ? input.agentId : null
 }
 
 export function pendingMcpSignIn(input: Record<string, unknown>): McpSignInRequest {
@@ -361,14 +378,18 @@ export function serializeSecretResult(secrets: SecretRequestItem[], providedKeys
 
 // A reset the user walked away from is not the same as never touching the connector: the agent
 // must not read it as "the user declined this one".
-export type ServiceSetupOutcome = 'connected' | 'skipped' | 'reset' | 'not-found'
+// `computer`: the user chose the agent's own computer over the app, in the site `site` names.
+export type ServiceSetupOutcome = 'connected' | 'skipped' | 'reset' | 'not-found' | 'computer'
+
+const ON_THE_COMPUTER = ': not connected, do it on your computer in '
 
 // `replaces` is the name of the app the agent asked for when the user picked an alternative in its
 // place, so the agent knows to work with the other app rather than wait for the one it named.
-export function serializeServiceSetupResult(entries: { slug: string; name: string; outcome: ServiceSetupOutcome; replaces?: string }[]): string {
+export function serializeServiceSetupResult(entries: { slug: string; name: string; outcome: ServiceSetupOutcome; replaces?: string; site?: string }[]): string {
     const lines = entries.length === 0 ? ['- (no apps suggested)'] : entries.map(entry => {
         if (entry.outcome === 'not-found') return `- ${entry.slug}: not found in the catalog`
         const name = entry.replaces ? `${entry.name} (instead of ${entry.replaces})` : entry.name
+        if (entry.outcome === 'computer' && entry.site) return `- ${name}${ON_THE_COMPUTER}${entry.site}`
         if (entry.outcome === 'connected') return `- ${name}: connected`
         if (entry.outcome === 'reset') return `- ${name}: connection reset, not reconnected`
         return `- ${name}: skipped`
@@ -490,11 +511,17 @@ const SERVICE_SUFFIXES: [string, ServiceSetupOutcome][] = [
 ]
 const INSTEAD_OF = /^(.*) \(instead of (.*)\)$/
 
-export type ServiceSetupEntry = { name: string; outcome: ServiceSetupOutcome; replaces?: string }
+export type ServiceSetupEntry = { name: string; outcome: ServiceSetupOutcome; replaces?: string; site?: string }
 
 function parseServiceLine(line: string): ServiceSetupEntry | null {
     if (!line.startsWith('- ')) return null
     const body = line.slice(2)
+    const computerAt = body.lastIndexOf(ON_THE_COMPUTER)
+    if (computerAt > 0) {
+        const site = body.slice(computerAt + ON_THE_COMPUTER.length)
+        const replaced = INSTEAD_OF.exec(body.slice(0, computerAt))
+        if (site) return replaced ? { name: replaced[1], outcome: 'computer', replaces: replaced[2], site } : { name: body.slice(0, computerAt), outcome: 'computer', site }
+    }
     const match = SERVICE_SUFFIXES.find(([suffix]) => body.endsWith(suffix))
     if (!match) return null
     const [suffix, outcome] = match

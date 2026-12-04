@@ -271,6 +271,15 @@ describe('the apps of the catalog on a coworker', () => {
         expect(cards[0]).toMatchObject({ reason: 'To file the bugs Ada reports', icon: 'https://cdn.rerun.build/services/linear.svg' })
     })
 
+    // A card the Chief of Staff sent for a coworker this member cannot reach: the app falls back to its
+    // load failure, never to a list of apps that read as unknown.
+    it('answers 404 to the cards of a coworker of another workspace', async () => {
+        const { POST } = await import('@/app/api/v1/agents/[id]/services/resolve/route')
+        const res = await callRoute(POST, mobileApi.resolveServices, { params: { id: '1d4e6f80-2a3b-4c5d-8e9f-0a1b2c3d4e5f' }, body: { services: [{ slug: 'linear' }] } })
+        expect(res.status).toBe(404)
+        await expectContract(mobileApi.resolveServices, res, 404)
+    })
+
     it('answers 400 to an empty block', async () => {
         const { POST } = await import('@/app/api/v1/agents/[id]/services/resolve/route')
         const res = await callRoute(POST, mobileApi.resolveServices, { params: { id: AGENT_ID }, body: { services: [] } })

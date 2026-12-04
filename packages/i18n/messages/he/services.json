@@ -179,6 +179,7 @@
         "loadFailed": "לא ניתן לטעון את {name}.",
         "notFoundSkipped": "לא נמצא בקטלוג, דולג.",
         "notNow": "לא עכשיו",
+        "unreachable": "אי אפשר להגיע לעמית הזה מהצ׳אט הזה.",
         "connect": "לחבר",
         "cancel": "ביטול",
         "connected": "{name} חובר",
@@ -190,7 +191,14 @@
         "nextApp": "האפליקציה הבאה",
         "fromVault": "כבר ב-Vault",
         "useAccount": "להשתמש ב-{label}",
-        "connectNew": "חשבון חדש"
+        "connectNew": "חשבון חדש",
+        "computer": {
+            "divider": "או בחינם",
+            "or": "או",
+            "use": "להשתמש ב-{site} במחשב",
+            "chosenTitle": "במחשב, ב-{site}",
+            "chosenHint": "אני פותח אותו ומעביר לך את שלב ההתחברות."
+        }
     },
     "signInPopup": {
         "connecting": "מתחבר ל-{name}…",

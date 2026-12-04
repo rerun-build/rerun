@@ -71,4 +71,28 @@ describe('ServiceWidget', () => {
         await fireEvent.press(await screen.findByLabelText('Not now'))
         await waitFor(() => expect(services.onAnswer).toHaveBeenCalledWith('App setup result:\n- NOTION: skipped\n\nPlease continue.'))
     })
+
+    it('connects the apps to the coworker the Chief of Staff names, and only in its chat', async () => {
+        jest.mocked(resolveServices).mockResolvedValue([service('notion')] as never)
+        const input = { services: [{ slug: 'notion' }], agentId: 'nova' }
+        await render(<ServiceWidget {...props('service', input)} />)
+        await screen.findByLabelText('Connect')
+        expect(resolveServices).toHaveBeenLastCalledWith(expect.anything(), 'a1', [{ slug: 'notion', reason: undefined }])
+
+        await render(<ServiceWidget {...props('service', input)} agentId="foreman" />)
+        await screen.findByLabelText('Connect')
+        expect(resolveServices).toHaveBeenLastCalledWith(expect.anything(), 'nova', [{ slug: 'notion', reason: undefined }])
+    })
+
+    it('says "Or for free" before the computer only under an app that costs something', async () => {
+        const paidApp = { authMethods: [{ id: 'app', label: 'Account', kind: 'app', recommended: true, inputs: [], requiresSecrets: false }] }
+        jest.mocked(resolveServices).mockResolvedValue([service('whatsapp-pro', paidApp)] as never)
+        await render(<ServiceWidget {...props('service', { services: [{ slug: 'whatsapp-pro', computer: { site: 'WhatsApp Web' } }] })} />)
+        expect(await screen.findByText('Or for free')).toBeTruthy()
+
+        jest.mocked(resolveServices).mockResolvedValue([service('linkedin')] as never)
+        await render(<ServiceWidget {...props('service', { services: [{ slug: 'linkedin', computer: { site: 'LinkedIn' } }] })} />)
+        expect(await screen.findByText('Or')).toBeTruthy()
+        expect(screen.queryByText('Or for free')).toBeNull()
+    })
 })

@@ -179,6 +179,7 @@
         "loadFailed": "불러오지 못했어요: {name}",
         "notFoundSkipped": "카탈로그에 없어서 건너뛰었어요.",
         "notNow": "나중에",
+        "unreachable": "이 채팅에서는 이 동료에게 접근할 수 없어요.",
         "connect": "연결",
         "cancel": "취소",
         "connected": "{name} 연결됨",
@@ -190,7 +191,14 @@
         "nextApp": "다음 앱",
         "fromVault": "이미 Vault에 있음",
         "useAccount": "{label} 사용",
-        "connectNew": "새 계정"
+        "connectNew": "새 계정",
+        "computer": {
+            "divider": "또는 무료로",
+            "or": "또는",
+            "use": "컴퓨터에서 {site} 사용",
+            "chosenTitle": "컴퓨터에서, {site}",
+            "chosenHint": "제가 열어서 로그인 단계를 넘겨드려요."
+        }
     },
     "signInPopup": {
         "connecting": "{name}에 연결하는 중…",

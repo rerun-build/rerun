@@ -179,6 +179,7 @@
         "loadFailed": "{name} yüklenemedi.",
         "notFoundSkipped": "Katalogda bulunamadı, atlandı.",
         "notNow": "Şimdi değil",
+        "unreachable": "Bu sohbetten bu coworker'a ulaşılamıyor.",
         "connect": "Bağla",
         "cancel": "İptal",
         "connected": "{name} bağlandı",
@@ -190,7 +191,14 @@
         "nextApp": "Sonraki uygulama",
         "fromVault": "Zaten Vault'ta",
         "useAccount": "Kullan: {label}",
-        "connectNew": "Yeni hesap"
+        "connectNew": "Yeni hesap",
+        "computer": {
+            "divider": "Veya ücretsiz",
+            "or": "Veya",
+            "use": "Bilgisayarda kullan: {site}",
+            "chosenTitle": "Bilgisayarda: {site}",
+            "chosenHint": "Siteyi ben açarım, girişi size bırakırım."
+        }
     },
     "signInPopup": {
         "connecting": "Bağlanılıyor: {name}…",

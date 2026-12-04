@@ -179,6 +179,7 @@
         "loadFailed": "{name} konnte nicht geladen werden.",
         "notFoundSkipped": "Nicht im Katalog gefunden, übersprungen.",
         "notNow": "Nicht jetzt",
+        "unreachable": "Dieser Coworker ist aus diesem Chat nicht erreichbar.",
         "connect": "Verbinden",
         "cancel": "Abbrechen",
         "connected": "{name} verbunden",
@@ -190,7 +191,14 @@
         "nextApp": "Nächste App",
         "fromVault": "Schon im Vault",
         "useAccount": "{label} verwenden",
-        "connectNew": "Neues Konto"
+        "connectNew": "Neues Konto",
+        "computer": {
+            "divider": "Oder kostenlos",
+            "or": "Oder",
+            "use": "{site} am Computer verwenden",
+            "chosenTitle": "Am Computer, in {site}",
+            "chosenHint": "Ich öffne es und übergebe dir die Anmeldung."
+        }
     },
     "signInPopup": {
         "connecting": "Verbindung zu {name}…",

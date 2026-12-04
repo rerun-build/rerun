@@ -97,7 +97,10 @@
         "connectFailed": "تعذّر ربط التطبيق",
         "connected": "تم ربط {name}",
         "notFound": "غير موجود في الكتالوج، تم تخطيه.",
-        "skipped": "تم التخطي."
+        "skipped": "تم التخطي.",
+        "orFree": "أو مجانًا",
+        "useComputer": "استخدام {site} على الكمبيوتر",
+        "onComputer": "على الكمبيوتر، في {site}. أفتحه وأسلّمك خطوة تسجيل الدخول."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "متصل",
         "notReconnected": "لم يُعد ربطه",
         "notFound": "غير موجود",
+        "onComputer": "على الكمبيوتر",
+        "inSite": "{name}، في {site}",
         "apps": "التطبيقات",
         "appsConnected": "تم ربط {connected} من {total}",
         "instead": "{name} (بدلًا من {replaced})",

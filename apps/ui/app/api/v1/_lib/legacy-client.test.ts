@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { agentViewSchema, boardAgentSchema, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
+import { agentViewSchema, boardAgentSchema, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
@@ -307,9 +307,33 @@ describe('messagesForClient', () => {
     it('hands the quote as it is from the build named for its platform', () => {
         vi.stubEnv('MOBILE_IOS_QUOTE_BUILD', '52')
         vi.stubEnv('MOBILE_ANDROID_QUOTE_BUILD', '19')
+        vi.stubEnv('MOBILE_IOS_SERVICE_COMPUTER_BUILD', '52')
+        vi.stubEnv('MOBILE_ANDROID_SERVICE_COMPUTER_BUILD', '19')
         expect(messagesForClient(request('ios/1.1.0 (52)'), messages)).toBe(messages)
         expect(messagesForClient(request('android/1.1.0 (19)'), messages)).toBe(messages)
         expect(messagesForClient(request('ios/1.0.9 (51)'), messages)[0].parts[0]).toMatchObject({ text: expect.stringMatching(/^> \*\*Nova\*\*/) })
+    })
+})
+
+describe('an app the user chose to have done on the computer', () => {
+    const text = serializeServiceSetupResult([
+        { slug: 'whatsapp-pro', name: 'WhatsApp Pro', outcome: 'computer', site: 'WhatsApp Web' },
+        { slug: 'gmail', name: 'Gmail', outcome: 'connected' },
+    ])
+    const messages: ConversationMessage[] = [{ id: 'u1', role: 'user', parts: [{ type: 'text', text }] }]
+
+    it('reads as skipped to a build from before the choice', () => {
+        for (const client of [undefined, 'ios/1.0.9 (51)', 'android/1.0.9 (18)']) {
+            const [reply] = messagesForClient(request(client), messages)
+            expect(reply.parts).toEqual([{ type: 'text', text: 'App setup result:\n- WhatsApp Pro: skipped\n- Gmail: connected\n\nPlease continue.' }])
+        }
+    })
+
+    it('stays as it is from the build named for its platform', () => {
+        vi.stubEnv('MOBILE_IOS_QUOTE_BUILD', '52')
+        vi.stubEnv('MOBILE_IOS_SERVICE_COMPUTER_BUILD', '60')
+        expect(messagesForClient(request('ios/1.2.0 (60)'), messages)[0].parts).toEqual(messages[0].parts)
+        expect(messagesForClient(request('ios/1.1.0 (59)'), messages)[0].parts[0]).toMatchObject({ text: expect.stringContaining('- WhatsApp Pro: skipped') })
     })
 })
 

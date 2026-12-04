@@ -179,6 +179,7 @@
         "loadFailed": "無法載入 {name}。",
         "notFoundSkipped": "目錄中找不到，已略過。",
         "notNow": "稍後再說",
+        "unreachable": "無法從此對話存取這位同事。",
         "connect": "連結",
         "cancel": "取消",
         "connected": "已連結 {name}",
@@ -190,7 +191,14 @@
         "nextApp": "下一個 App",
         "fromVault": "已在 Vault 中",
         "useAccount": "使用 {label}",
-        "connectNew": "新帳號"
+        "connectNew": "新帳號",
+        "computer": {
+            "divider": "或者免費使用",
+            "or": "或",
+            "use": "在電腦上使用 {site}",
+            "chosenTitle": "在電腦上，使用 {site}",
+            "chosenHint": "我來開啟，登入這一步交給您。"
+        }
     },
     "signInPopup": {
         "connecting": "正在連結 {name}…",

@@ -47,6 +47,7 @@ import {
     ENGINE_CAPABILITY_VAULT_RENAME,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
     ENGINE_CAPABILITY_REMOTE_COMPUTERS,
+    ENGINE_CAPABILITY_SERVICE_TARGET,
     engineDbGroupsSchema,
     engineRowUpdateResultSchema,
     engineTableViewSchema,
@@ -946,6 +947,11 @@ export async function supportsVaultInstance(conn: EngineConnection): Promise<boo
 // The Chief of Staff manages the Vault, and its brief may carry more than 64 tools.
 export async function supportsForemanVault(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_FOREMAN_VAULT)
+}
+
+// The Chief of Staff's suggest_service keeps the coworker its card connects the apps to.
+export async function supportsServiceTarget(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_SERVICE_TARGET)
 }
 
 // The Chief of Staff wakes on its own, and its settings and log answer under /checkins.

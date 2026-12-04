@@ -59,4 +59,20 @@ describe('ServiceSuggestionCard', () => {
         expect(text).toContain('Use Personal')
         expect(text).not.toContain('Cloudflare connected')
     })
+
+    it('offers the site on the coworker computer under the app when the coworker named one', () => {
+        const paidApp = [{ id: 'app', label: 'Account', kind: 'app' as const, recommended: true, inputs: [], requiresSecrets: false }]
+        const whatsapp = { ...cloudflare(null, []), slug: 'whatsapp-pro', name: 'WhatsApp Pro', authMethods: paidApp, computer: { site: 'WhatsApp Web' } }
+
+        expect(cardText(whatsapp)).toContain('Or for free')
+        expect(cardText(whatsapp)).toContain('Use WhatsApp Web on the computer')
+        expect(cardText(cloudflare(null, []))).not.toContain('on the computer')
+    })
+
+    it('only says "for free" under an app that costs something', () => {
+        const linkedin = { ...cloudflare(null, []), slug: 'linkedin', name: 'LinkedIn', computer: { site: 'LinkedIn' } }
+
+        expect(cardText(linkedin)).toContain('Use LinkedIn on the computer')
+        expect(cardText(linkedin)).not.toContain('for free')
+    })
 })

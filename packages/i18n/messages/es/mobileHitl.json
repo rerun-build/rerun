@@ -97,7 +97,10 @@
         "connectFailed": "No se pudo conectar la app",
         "connected": "{name} conectada",
         "notFound": "No está en el catálogo, omitida.",
-        "skipped": "Omitida."
+        "skipped": "Omitida.",
+        "orFree": "O gratis",
+        "useComputer": "Usar {site} en la computadora",
+        "onComputer": "En la computadora, en {site}. Lo abro y te paso el inicio de sesión."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Conectada",
         "notReconnected": "No reconectada",
         "notFound": "No encontrada",
+        "onComputer": "En la computadora",
+        "inSite": "{name}, en {site}",
         "apps": "Apps",
         "appsConnected": "{connected} de {total} conectadas",
         "instead": "{name} (en lugar de {replaced})",

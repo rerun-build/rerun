@@ -168,7 +168,8 @@ function ReceiptCard({ icon: Glyph, title, meta, children }: { icon: ComponentTy
     )
 }
 
-const SERVICE_STATUS: Record<ServiceSetupOutcome, { labelKey: 'connected' | 'skipped' | 'notReconnected' | 'notFound'; tone: BadgeTone }> = {
+// An app left to the coworker's computer carries no badge: the line under its name says where it went.
+const SERVICE_STATUS: Record<Exclude<ServiceSetupOutcome, 'computer'>, { labelKey: 'connected' | 'skipped' | 'notReconnected' | 'notFound'; tone: BadgeTone }> = {
     connected: { labelKey: 'connected', tone: 'green' },
     skipped: { labelKey: 'skipped', tone: 'neutral' },
     reset: { labelKey: 'notReconnected', tone: 'orange' },
@@ -197,16 +198,19 @@ function useAlternativeIcons(slugs: string[]): Map<string, string> {
 
 function ServicesReceipt({ entries, askedSlugs }: { entries: ServiceSetupEntry[]; askedSlugs: string[] }) {
     const t = useTranslations('chat.receipt')
+    const tComputer = useTranslations('services.suggestion.computer')
     const { resolved, loading } = useCatalogServices(askedSlugs)
     const alternativeIcons = useAlternativeIcons(entries.some(entry => entry.replaces) ? askedSlugs : [])
     const iconByName = new Map([...resolved.values()].flatMap(service => (service.icon ? [[service.name, service.icon] as const] : [])))
     const connected = entries.filter(entry => entry.outcome === 'connected').length
+    // An app left to the coworker's computer was never meant to be connected: it is not counted.
+    const toConnect = entries.filter(entry => entry.outcome !== 'computer').length
 
     return (
-        <ReceiptCard icon={LinkIcon} title={t('apps.title')} meta={t('apps.meta', { connected, total: entries.length })}>
+        <ReceiptCard icon={LinkIcon} title={t('apps.title')} meta={toConnect > 0 ? t('apps.meta', { connected, total: toConnect }) : undefined}>
             {entries.map(entry => {
-                const status = SERVICE_STATUS[entry.outcome]
-                const dimmed = entry.outcome !== 'connected'
+                const status = entry.outcome === 'computer' ? null : SERVICE_STATUS[entry.outcome]
+                const dimmed = entry.outcome !== 'connected' && entry.outcome !== 'computer'
                 const icon = entry.replaces ? alternativeIcons.get(entry.name) : iconByName.get(entry.name)
                 return (
                     <div key={entry.name} className="flex items-center gap-3 px-3 py-2.5">
@@ -214,10 +218,13 @@ function ServicesReceipt({ entries, askedSlugs }: { entries: ServiceSetupEntry[]
                         <div className="min-w-0 flex-1">
                             <p className={cn('truncate text-sm', dimmed ? 'text-muted-foreground' : 'text-foreground')}>{entry.name}</p>
                             {entry.replaces && <p className="truncate text-xs text-muted-foreground">{t('apps.insteadOf', { name: entry.replaces })}</p>}
+                            {entry.site && <p className="text-xs break-words text-muted-foreground">{tComputer('chosenTitle', { site: entry.site })}</p>}
                         </div>
-                        <Badge size="xs" tone={status.tone} glow={false}>
-                            {t(`status.${status.labelKey}`)}
-                        </Badge>
+                        {status && (
+                            <Badge size="xs" tone={status.tone} glow={false}>
+                                {t(`status.${status.labelKey}`)}
+                            </Badge>
+                        )}
                     </div>
                 )
             })}

@@ -97,7 +97,10 @@
         "connectFailed": "לא ניתן היה לחבר את האפליקציה",
         "connected": "{name} חובר",
         "notFound": "לא נמצא בקטלוג, דולג.",
-        "skipped": "דולג."
+        "skipped": "דולג.",
+        "orFree": "או בחינם",
+        "useComputer": "להשתמש ב-{site} במחשב",
+        "onComputer": "במחשב, ב-{site}. אני פותח אותו ומעביר לך את שלב ההתחברות."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "מחובר",
         "notReconnected": "לא חובר מחדש",
         "notFound": "לא נמצא",
+        "onComputer": "במחשב",
+        "inSite": "{name}, ב-{site}",
         "apps": "אפליקציות",
         "appsConnected": "חוברו {connected} מתוך {total}",
         "instead": "{name} (במקום {replaced})",

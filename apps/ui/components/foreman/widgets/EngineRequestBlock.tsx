@@ -13,7 +13,7 @@ import { McpSignInBlock } from '@/components/chat/McpSignInBlock'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { SpendRequestBlock } from '@/components/chat/spend/SpendRequestBlock'
 import { ServiceSuggestionBlock } from '@/components/services/ServiceSuggestionBlock'
-import { HITL_CANCELLED, pendingApprovals, pendingFeatureRequest, pendingMcpSignIn, pendingSecrets, pendingSecretVault, serializeApprovalDecisions, serializeSpendDecision, type SpendDecision } from '@/lib/chat-hitl'
+import { HITL_CANCELLED, pendingApprovals, pendingFeatureRequest, pendingMcpSignIn, pendingSecrets, pendingSecretVault, pendingServices, pendingServiceTarget, serializeApprovalDecisions, serializeSpendDecision, type SpendDecision } from '@/lib/chat-hitl'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import type { PendingWidget } from '@/lib/foreman/pending-widget'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -72,8 +72,12 @@ export function EngineRequestBlock({ request, answerAttachments, onAnswer, onDis
                     onDismiss={() => onDismiss?.()}
                 />
             )
-        case 'suggest_service':
-            return <ServiceSuggestionBlock inline agentId={FOREMAN_AGENT_ID} services={(Array.isArray(input.services) ? input.services : []) as { slug: string; reason?: string }[]} onDone={onAnswer} />
+        case 'suggest_service': {
+            const coworker = pendingServiceTarget(input)
+            // The computer a card offers is the Chief of Staff's own: a card for a coworker offers its apps only.
+            const services = coworker ? pendingServices(input).map(({ slug, reason }) => ({ slug, reason })) : pendingServices(input)
+            return <ServiceSuggestionBlock inline agentId={coworker ?? FOREMAN_AGENT_ID} services={services} onDone={onAnswer} />
+        }
         case 'request_mcp_sign_in':
             return <McpSignInBlock inline agentId={FOREMAN_AGENT_ID} {...pendingMcpSignIn(input)} onDone={onAnswer} onSkip={() => onAnswer(HITL_CANCELLED.mcp)} />
         case 'request_spend':

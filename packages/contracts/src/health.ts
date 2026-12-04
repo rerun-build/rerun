@@ -161,6 +161,11 @@ export const ENGINE_CAPABILITY_AUTOMATION_EFFORT = 'automations.effort'
 // takes one, and a coworker only uses the skills of the Brain it is in the audience of.
 export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
 
+// The Chief of Staff's suggest_service keeps an `agentId`, the coworker its card connects the apps to,
+// and refuses one that names no coworker the member reaches. An older box drops the field, and the card
+// connects the apps to the Chief of Staff itself.
+export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
+
 // What the last `rerun update` on a box did, as `/health` reports it.
 export const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),

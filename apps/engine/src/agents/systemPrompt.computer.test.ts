@@ -143,11 +143,18 @@ describe('service catalog next to a computer', () => {
 
     const catalogOf = (prompt: string) => prompt.slice(prompt.indexOf('<service_catalog>'), prompt.indexOf('</service_catalog>'))
 
-    it('does the work of a paid relay service on the screen instead of suggesting it', async () => {
+    it('offers the catalog app, paid or not, with the site on its computer beside it, and follows the choice', async () => {
         const catalog = catalogOf(await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' }))
-        expect(catalog).toContain('Unipile')
+        expect(catalog).toContain('offer the catalog app that matches, paid or not, and always give it that site in the computer field of suggest_service')
         expect(catalog).toContain('computer_open_app')
         expect(catalog).toContain('request_takeover')
+    })
+
+    it('says nowhere not to suggest a paid app or a paid relay', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' })
+        expect(prompt).not.toContain('Unipile')
+        expect(prompt).not.toContain('Do not suggest that service')
+        expect(prompt).not.toContain('paid relay')
     })
 
     it('keeps reading public data off the screen, through paid data when the agent has it', async () => {
@@ -161,15 +168,15 @@ describe('service catalog next to a computer', () => {
         expect(withoutPaidData).toContain('using the web, the browser, your database')
     })
 
-    it('leaves the takeover out of that exception when the agent has no browser to hand over', async () => {
+    it('leaves the takeover out of the computer route when the agent has no browser to hand over', async () => {
         const catalog = catalogOf(await buildSystemPrompt(agentWith({ computer: true, browser: false }), { source: 'chat' }))
-        expect(catalog).toContain('Unipile')
+        expect(catalog).toContain('computer_open_app')
         expect(catalog).not.toContain('request_takeover')
     })
 
     it('keeps the catalog rules unchanged for an agent with no computer', async () => {
         expect(catalogOf(await buildSystemPrompt(agentWith({ computer: false }), { source: 'chat' }))).not.toContain('computer')
         box.capture = false
-        expect(catalogOf(await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' }))).not.toContain('Unipile')
+        expect(catalogOf(await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' }))).not.toContain('computer field')
     })
 })

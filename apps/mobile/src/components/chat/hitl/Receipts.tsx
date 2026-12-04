@@ -127,6 +127,7 @@ export function SpendReceipt({ decision }: { decision: SpendDecision }) {
 
 const SERVICE_STATUS = {
     connected: { approved: true, label: 'connected' },
+    computer: { approved: true, label: 'onComputer' },
     skipped: { approved: false, label: 'skipped' },
     reset: { approved: false, label: 'notReconnected' },
     'not-found': { approved: false, label: 'notFound' },
@@ -146,10 +147,12 @@ function StatusRow({ text, approved, label }: { text: string; approved: boolean;
 export function ServiceReceipt({ entries }: { entries: ServiceSetupEntry[] }) {
     const t = useTranslations('mobileHitl.receipts')
     const connected = entries.filter(entry => entry.outcome === 'connected').length
+    // An app left to the coworker's computer was never meant to be connected: it is not counted.
+    const toConnect = entries.filter(entry => entry.outcome !== 'computer').length
     return (
-        <ReceiptCard title={t('apps')} count={t('appsConnected', { connected, total: entries.length })}>
+        <ReceiptCard title={t('apps')} count={toConnect > 0 ? t('appsConnected', { connected, total: toConnect }) : undefined}>
             {entries.map((entry, index) => (
-                <StatusRow key={index} text={entry.replaces ? t('instead', { name: entry.name, replaced: entry.replaces }) : entry.name} approved={SERVICE_STATUS[entry.outcome].approved} label={t(SERVICE_STATUS[entry.outcome].label)} />
+                <StatusRow key={index} text={entry.site ? t('inSite', { name: entry.name, site: entry.site }) : entry.replaces ? t('instead', { name: entry.name, replaced: entry.replaces }) : entry.name} approved={SERVICE_STATUS[entry.outcome].approved} label={t(SERVICE_STATUS[entry.outcome].label)} />
             ))}
         </ReceiptCard>
     )

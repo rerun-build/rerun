@@ -74,6 +74,16 @@ export async function getServiceAlternativesAction(slugs: string[]): Promise<Rec
     }
 }
 
+// Whether the member may use that coworker: without it, every app of a card for it would read as unknown.
+export async function coworkerReachableAction(agentId: string): Promise<boolean> {
+    try {
+        await assertAgentAccess(agentId, 'use')
+        return true
+    } catch {
+        return false
+    }
+}
+
 export async function getServiceDetailsAction(agentId: string, key: string): Promise<ServiceDetails | null> {
     try {
         const { actor } = await assertAgentAccess(agentId, 'use')

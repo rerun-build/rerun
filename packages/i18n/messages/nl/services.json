@@ -121,6 +121,7 @@
         "loadFailed": "{name} kon niet worden geladen.",
         "notFoundSkipped": "Niet gevonden in de catalogus, overgeslagen.",
         "notNow": "Niet nu",
+        "unreachable": "Deze coworker is vanuit deze chat niet bereikbaar.",
         "connect": "Koppelen",
         "cancel": "Annuleren",
         "connected": "{name} gekoppeld",
@@ -132,7 +133,14 @@
         "nextApp": "Volgende app",
         "fromVault": "Al in de Vault",
         "useAccount": "{label} gebruiken",
-        "connectNew": "Nieuw account"
+        "connectNew": "Nieuw account",
+        "computer": {
+            "divider": "Of gratis",
+            "or": "Of",
+            "use": "{site} op de computer gebruiken",
+            "chosenTitle": "Op de computer, in {site}",
+            "chosenHint": "Ik open het en geef je de inlogstap door."
+        }
     },
     "signInPopup": {
         "connecting": "Verbinden met {name}…",

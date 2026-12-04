@@ -1,5 +1,7 @@
+import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { tool, type ModelMessage, type ToolSet } from 'ai'
 import { z } from 'zod'
+import { agentExists } from '../../agents/loader.js'
 import { productText } from '../../brand/brand.js'
 import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming, type TurnOrder } from '../../agents/turn-order.js'
@@ -253,26 +255,45 @@ export function requestApprovalTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet
     }
 }
 
-export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet {
+// `computer`: the agent has a computer of its own, so a card may offer a site on it beside the app.
+export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder' | 'callableAgentIds'> & { agent?: Pick<RunContext['agent'], 'config'> }, computer = false): ToolSet {
+    const foreman = ctx.agent?.config.kind === 'foreman'
+    const service = z.object({
+        slug: z.string().min(1).describe('Exact catalog slug from rerun_hub_service_search / rerun_hub_service_details.'),
+        reason: nullTolerantOptional(z.string().max(300)).describe('One short line telling the user why this app helps with their request. The card truncates it to a single line, so keep it to a brief phrase; put any longer explanation in your message.'),
+    })
+    const withComputer = service.extend({
+        computer: nullTolerantOptional(z.object({ site: z.string().min(1).max(60).describe('The site as the user knows it, e.g. "WhatsApp Web", "LinkedIn".') })).describe(
+            'Set it on every app that acts in a website the user signs in to with their own account (WhatsApp: "WhatsApp Web", LinkedIn: "LinkedIn", Instagram, Facebook, X), even when they did not ask for your computer: the card then offers that site on your computer beside the app, and the user picks one. Leave it out for an official app reached through its own API (Gmail, Notion, Slack, HubSpot).',
+        ),
+    })
+    const services = jsonTolerantArray(z.array(computer ? withComputer : service).min(1).max(20)).describe('The apps to suggest, each identified by its exact catalog slug.')
+    const input = foreman
+        ? z.object({
+              services,
+              agentId: nullTolerantOptional(z.string().min(1)).describe('The id of the coworker these apps are for, when they are for one of them rather than for you: the card connects them to that coworker. Leave out the computer field then: it offers your computer, not theirs.'),
+          })
+        : z.object({ services })
     return {
         suggest_service: hitlTool(
             ctx.turnOrder,
-            'Suggest one or more catalog apps for the user to set up, then END YOUR TURN. Call it at the moment an action needs the app, after showing the user what you prepared, not as a first step. The UI shows a setup card per app where the user enters keys, signs in (OAuth), or skips. Use this — NOT rerun_hub_service_install — whenever a service needs credentials or a sign-in: never ask the user to paste secrets in the chat. Get exact slugs from rerun_hub_service_search / rerun_hub_service_details first.',
-            z.object({
-                services: jsonTolerantArray(
-                    z
-                        .array(
-                            z.object({
-                                slug: z.string().min(1).describe('Exact catalog slug from rerun_hub_service_search / rerun_hub_service_details.'),
-                                reason: nullTolerantOptional(z.string().max(300)).describe('One short line telling the user why this app helps with their request. The card truncates it to a single line, so keep it to a brief phrase; put any longer explanation in your message.'),
-                            }),
-                        )
-                        .min(1)
-                        .max(20),
-                ).describe('The apps to suggest, each identified by its exact catalog slug.'),
-            }),
+            'Suggest one or more catalog apps for the user to set up, then END YOUR TURN. Call it at the moment an action needs the app, after showing the user what you prepared, not as a first step. The UI shows a setup card per app where the user enters keys, signs in (OAuth), picks an account of a paid app, or skips. Use this — NOT rerun_hub_service_install — whenever a service needs credentials or a sign-in: never ask the user to paste secrets in the chat. Get exact slugs from rerun_hub_service_search / rerun_hub_service_details first.',
+            input,
+            parsed => {
+                const agentId = 'agentId' in parsed && typeof parsed.agentId === 'string' ? parsed.agentId : null
+                if (!agentId) return null
+                if (!coworkerInReach(agentId, ctx.callableAgentIds)) return `No coworker this member can reach has the id "${agentId}": read the ids with get_team_status and call suggest_service again with the right one, or leave agentId out for an app of your own.`
+                return parsed.services.some(item => 'computer' in item && item.computer) ? 'A card for a coworker (agentId) offers its apps only: call suggest_service again without the computer field, and do not offer your computer in your message.' : null
+            },
         ),
     }
+}
+
+// The card connects the apps to that coworker as the member in front of it: an id the model made up,
+// or one in a Box they cannot open, would only load a card where every app reads as unknown.
+function coworkerInReach(agentId: string, callableAgentIds: string[] | undefined): boolean {
+    if (agentId === FOREMAN_AGENT_ID || !agentExists(agentId)) return false
+    return !callableAgentIds || callableAgentIds.includes(agentId)
 }
 
 const SECRET_KEY = z.string().regex(/^[A-Z][A-Z0-9_]*$/)

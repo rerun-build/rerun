@@ -179,6 +179,7 @@
         "loadFailed": "تعذّر تحميل {name}.",
         "notFoundSkipped": "غير موجود في الكتالوج، تم تخطيه.",
         "notNow": "ليس الآن",
+        "unreachable": "لا يمكن الوصول إلى هذا الزميل من هذه المحادثة.",
         "connect": "ربط",
         "cancel": "إلغاء",
         "connected": "تم ربط {name}",
@@ -190,7 +191,14 @@
         "nextApp": "التطبيق التالي",
         "fromVault": "موجود بالفعل في Vault",
         "useAccount": "استخدام {label}",
-        "connectNew": "حساب جديد"
+        "connectNew": "حساب جديد",
+        "computer": {
+            "divider": "أو مجانًا",
+            "or": "أو",
+            "use": "استخدام {site} على الكمبيوتر",
+            "chosenTitle": "على الكمبيوتر، في {site}",
+            "chosenHint": "أفتحه وأسلّمك خطوة تسجيل الدخول."
+        }
     },
     "signInPopup": {
         "connecting": "جارٍ الاتصال بـ {name}…",

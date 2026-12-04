@@ -97,7 +97,10 @@
         "connectFailed": "Die App konnte nicht verbunden werden",
         "connected": "{name} verbunden",
         "notFound": "Nicht im Katalog gefunden, übersprungen.",
-        "skipped": "Übersprungen."
+        "skipped": "Übersprungen.",
+        "orFree": "Oder kostenlos",
+        "useComputer": "{site} am Computer verwenden",
+        "onComputer": "Am Computer, in {site}. Ich öffne es und übergebe dir die Anmeldung."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Verbunden",
         "notReconnected": "Nicht neu verbunden",
         "notFound": "Nicht gefunden",
+        "onComputer": "Am Computer",
+        "inSite": "{name}, in {site}",
         "apps": "Apps",
         "appsConnected": "{connected} von {total} verbunden",
         "instead": "{name} (statt {replaced})",

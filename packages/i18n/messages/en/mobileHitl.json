@@ -97,7 +97,10 @@
         "connectFailed": "Could not connect the app",
         "connected": "{name} connected",
         "notFound": "Not found in the catalog, skipped.",
-        "skipped": "Skipped."
+        "skipped": "Skipped.",
+        "orFree": "Or for free",
+        "useComputer": "Use {site} on the computer",
+        "onComputer": "On the computer, in {site}. I open it and hand you the sign-in."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Connected",
         "notReconnected": "Not reconnected",
         "notFound": "Not found",
+        "onComputer": "On the computer",
+        "inSite": "{name}, in {site}",
         "apps": "Apps",
         "appsConnected": "{connected} of {total} connected",
         "instead": "{name} (instead of {replaced})",

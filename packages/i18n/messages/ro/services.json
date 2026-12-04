@@ -121,6 +121,7 @@
         "loadFailed": "{name} nu a putut fi încărcat.",
         "notFoundSkipped": "Nu a fost găsit în catalog, omis.",
         "notNow": "Nu acum",
+        "unreachable": "Acest coworker nu poate fi accesat din acest chat.",
         "connect": "Conectați",
         "cancel": "Anulați",
         "connected": "{name} conectat",
@@ -132,7 +133,14 @@
         "nextApp": "Aplicația următoare",
         "fromVault": "Deja în Vault",
         "useAccount": "Folosiți {label}",
-        "connectNew": "Cont nou"
+        "connectNew": "Cont nou",
+        "computer": {
+            "divider": "Sau gratuit",
+            "or": "Sau",
+            "use": "Folosiți {site} pe computer",
+            "chosenTitle": "Pe computer, în {site}",
+            "chosenHint": "Îl deschid eu și vă las pasul de autentificare."
+        }
     },
     "signInPopup": {
         "connecting": "Se conectează la {name}…",

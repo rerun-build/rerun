@@ -23,7 +23,9 @@
         "connectionTest.problem.masked.title": "The key pasted holds the dots or ellipsis of a page that hides it.",
         "connectionTest.problem.failed.detail": "{reason} is the raw error of the server, in English, kept as is.",
         "connectionTest.problem.unreachable.detail": "{host} is a host name (mcp.example.com), kept as is.",
-        "connectionTest.badge.notTested": "Status pill: the app did not answer the connection test, so it could not be checked."
+        "connectionTest.badge.notTested": "Status pill: the app did not answer the connection test, so it could not be checked.",
+        "suggestion.unreachable": "Shown instead of the app card when the coworker the Chief of Staff suggested the apps for is gone or in a Box this person cannot open.",
+        "suggestion.computer.or": "Divider label between the app's own buttons and the button that uses the site on the coworker's computer instead, under an app that costs nothing."
     },
     "appAccount": {
         "addAccount": "Add account",
@@ -147,6 +149,7 @@
         "loadFailed": "{name} could not be loaded.",
         "notFoundSkipped": "Not found in the catalog, skipped.",
         "notNow": "Not now",
+        "unreachable": "This coworker can't be reached from this chat.",
         "connect": "Connect",
         "cancel": "Cancel",
         "connected": "{name} connected",
@@ -158,7 +161,14 @@
         "nextApp": "Next app",
         "fromVault": "Already in the Vault",
         "useAccount": "Use {label}",
-        "connectNew": "New account"
+        "connectNew": "New account",
+        "computer": {
+            "divider": "Or for free",
+            "or": "Or",
+            "use": "Use {site} on the computer",
+            "chosenTitle": "On the computer, in {site}",
+            "chosenHint": "I open it and hand you the sign-in."
+        }
     },
     "signInPopup": {
         "connecting": "Connecting to {name}…",

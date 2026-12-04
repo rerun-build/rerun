@@ -97,7 +97,10 @@
         "connectFailed": "Kan de app niet koppelen",
         "connected": "{name} gekoppeld",
         "notFound": "Niet gevonden in de catalogus, overgeslagen.",
-        "skipped": "Overgeslagen."
+        "skipped": "Overgeslagen.",
+        "orFree": "Of gratis",
+        "useComputer": "{site} op de computer gebruiken",
+        "onComputer": "Op de computer, in {site}. Ik open het en geef je de inlogstap door."
     },
     "receipts": {
         "cancelled": {
@@ -122,6 +125,8 @@
         "connected": "Gekoppeld",
         "notReconnected": "Niet opnieuw gekoppeld",
         "notFound": "Niet gevonden",
+        "onComputer": "Op de computer",
+        "inSite": "{name}, in {site}",
         "apps": "Apps",
         "appsConnected": "{connected} van {total} gekoppeld",
         "instead": "{name} (in plaats van {replaced})",

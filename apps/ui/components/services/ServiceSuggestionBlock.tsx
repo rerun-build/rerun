@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { getCatalogServicesBySlugsAction, getServiceAlternativesAction, getServiceDetailsAction } from '@/app/api/_actions/services.actions'
+import { coworkerReachableAction, getCatalogServicesBySlugsAction, getServiceAlternativesAction, getServiceDetailsAction } from '@/app/api/_actions/services.actions'
 import { attachVaultEntryAction, coworkerVaultAction } from '@/app/api/_actions/vault.actions'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ServiceAlternatives } from '@/components/services/ServiceAlternatives'
@@ -9,26 +9,27 @@ import { connectsInOneClick, ServiceConfigForm } from '@/components/services/Ser
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { useServiceSetupDriver } from '@/components/services/service-setup-driver'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { IconBadge } from '@/components/ui/icon-badge'
 import { Separator } from '@/components/ui/separator'
 import { StepDots } from '@/components/ui/step-dots'
-import { serializeServiceSetupResult } from '@/lib/chat-hitl'
+import { HITL_CANCELLED, serializeServiceSetupResult, type ServiceSetupOutcome, type ServiceSuggestionItem } from '@/lib/chat-hitl'
+import { ComputerChosen, ComputerRoute } from '@/components/services/ComputerRoute'
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
 import { MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
 import type { AgentServiceStatus, AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails } from '@/lib/services/types'
 import { BorderBeam } from '@rerun/ui'
 import { vaultAccounts, type VaultAccount } from '@rerun/contracts'
-import { ArrowRight, CheckIcon, Loader2Icon, RefreshCwIcon } from '@/lib/icons'
+import { ArrowRight, CheckIcon, Loader2Icon, RefreshCwIcon, TriangleAlertIcon } from '@/lib/icons'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
-type SuggestedService = { slug: string; reason?: string }
 
-type CardStatus = 'pending' | 'connected' | 'skipped'
+type CardStatus = 'pending' | 'connected' | 'skipped' | 'computer'
 
 export type ResolvedService = {
     slug: string
@@ -50,12 +51,13 @@ export type ResolvedService = {
     vaultAccounts?: VaultAccount[]
     // Whether the user may attach them: `manage` on the coworker's Box.
     canAttachVault?: boolean
+    computer?: { site: string }
 }
 
 
 type ServiceSuggestionBlockProps = {
     agentId: string
-    services: SuggestedService[]
+    services: ServiceSuggestionItem[]
     // Called once the user is done (set up and/or skipped) — sends a summary chat message
     // that resumes the run.
     onDone: (summary: string) => void
@@ -63,8 +65,8 @@ type ServiceSuggestionBlockProps = {
     inline?: boolean
 }
 
-function toResolved(suggested: SuggestedService, details: ServiceDetails | null, icon: string | null, alternatives: ServiceAlternative[]): ResolvedService {
-    if (!details || details.authMethods.length === 0) return { slug: suggested.slug, reason: suggested.reason, name: suggested.slug, category: 'other', icon, authMethods: [], installStatus: null, notFound: true, alternatives: [] }
+function toResolved(suggested: ServiceSuggestionItem, details: ServiceDetails | null, icon: string | null, alternatives: ServiceAlternative[]): ResolvedService {
+    if (!details || details.authMethods.length === 0) return { slug: suggested.slug, reason: suggested.reason, name: suggested.slug, category: 'other', icon, authMethods: [], installStatus: null, notFound: true, alternatives: [], computer: suggested.computer }
     return {
         slug: suggested.slug,
         reason: suggested.reason,
@@ -79,7 +81,15 @@ function toResolved(suggested: SuggestedService, details: ServiceDetails | null,
         composio: details.composio,
         notFound: false,
         alternatives,
+        computer: suggested.computer,
     }
+}
+
+function outcomeOf(service: ResolvedService, status: CardStatus, resetPending: Set<string>): ServiceSetupOutcome {
+    if (service.notFound) return 'not-found'
+    if (status === 'connected') return 'connected'
+    if (status === 'computer' && service.computer) return 'computer'
+    return resetPending.has(service.slug) ? 'reset' : 'skipped'
 }
 
 function buildSummary(resolved: ResolvedService[], statuses: Record<string, CardStatus>, resetPending: Set<string>): string {
@@ -87,8 +97,9 @@ function buildSummary(resolved: ResolvedService[], statuses: Record<string, Card
         resolved.map(s => ({
             slug: s.slug,
             name: s.name,
-            outcome: s.notFound ? 'not-found' : (statuses[s.slug] ?? 'skipped') === 'connected' ? 'connected' : resetPending.has(s.slug) ? 'reset' : 'skipped',
+            outcome: outcomeOf(s, statuses[s.slug] ?? 'skipped', resetPending),
             replaces: s.replaces?.name,
+            site: s.computer?.site,
         })),
     )
 }
@@ -96,10 +107,11 @@ function buildSummary(resolved: ResolvedService[], statuses: Record<string, Card
 export function ServiceSuggestionBlock({ agentId, services, onDone, inline }: ServiceSuggestionBlockProps) {
     // The caller rebuilds this array on every one of its renders, so keying the load below on its
     // identity would re-fetch and reset the cards each time. Key on the content instead.
-    const servicesKey = services.map(s => `${s.slug}\0${s.reason ?? ''}`).join('\x01')
+    const servicesKey = services.map(s => `${s.slug}\0${s.reason ?? ''}\0${s.computer?.site ?? ''}`).join('\x01')
     const suggestedRef = useRef(services)
     suggestedRef.current = services
     const [resolved, setResolved] = useState<ResolvedService[] | null>(null)
+    const [unreachable, setUnreachable] = useState(false)
     const answeredEmptyRef = useRef(false)
 
     useEffect(() => {
@@ -107,13 +119,16 @@ export function ServiceSuggestionBlock({ agentId, services, onDone, inline }: Se
         const suggested = suggestedRef.current
         const slugs = suggested.map(s => s.slug)
         const load = async () => {
-            const [details, catalog, alternatives, vault] = await Promise.all([
+            const [reachable, details, catalog, alternatives, vault] = await Promise.all([
+                coworkerReachableAction(agentId),
                 Promise.all(slugs.map(slug => getServiceDetailsAction(agentId, slug))),
                 getCatalogServicesBySlugsAction(slugs),
                 getServiceAlternativesAction(slugs),
                 coworkerVaultAction(agentId),
             ])
             if (cancelled) return
+            setUnreachable(!reachable)
+            if (!reachable) return
             const iconBySlug = new Map(catalog.map(c => [c.slug, c.icon]))
             setResolved(suggested.map((s, i) => ({ ...toResolved(s, details[i], iconBySlug.get(s.slug) ?? null, alternatives[s.slug] ?? []), vaultAccounts: vaultAccounts(vault?.available ?? []).filter(account => account.slug === s.slug), canAttachVault: vault?.canAttach ?? false })))
         }
@@ -129,10 +144,30 @@ export function ServiceSuggestionBlock({ agentId, services, onDone, inline }: Se
         onDone(serializeServiceSetupResult([]))
     }, [resolved, onDone])
 
+    if (unreachable) return <ServiceSuggestionUnreachable onSkip={() => onDone(HITL_CANCELLED.service)} />
     if (!resolved) return <ServiceSuggestionLoading />
     if (resolved.length === 0) return null
 
     return <ServiceSuggestionCard key={servicesKey} agentId={agentId} services={resolved} onDone={onDone} inline={inline} />
+}
+
+// A card the Chief of Staff sent for a coworker that is gone, or in a Box this member cannot open: its
+// apps are not unknown, so the reply is a dismissal rather than a list of apps not found.
+function ServiceSuggestionUnreachable({ onSkip }: { onSkip: () => void }) {
+    const t = useTranslations('services.suggestion')
+    return (
+        <div className="space-y-2">
+            <Alert variant="warning">
+                <TriangleAlertIcon />
+                <AlertDescription>{t('unreachable')}</AlertDescription>
+            </Alert>
+            <div className="flex justify-end">
+                <Button size="sm" variant="ghost" onClick={onSkip}>
+                    {t('notNow')}
+                </Button>
+            </div>
+        </div>
+    )
 }
 
 export function ServiceSuggestionLoading() {
@@ -342,6 +377,16 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
         advance(next)
     }
 
+    const chooseComputer = () => {
+        if (locked) return
+        const next = { ...statuses, [s.slug]: 'computer' as CardStatus }
+        setStatuses(next)
+        advance(next)
+    }
+
+    const computerSite = s.computer?.site
+    const paid = s.authMethods.some(method => method.kind === 'app')
+
     return (
         <div className={cn('relative space-y-3 overflow-hidden rounded-lg border border-border bg-muted/30 p-3', !inline && 'mb-2')}>
             <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />
@@ -377,6 +422,8 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
 
                     {folded && fromVault}
 
+                    {folded && computerSite && <ComputerRoute site={computerSite} paid={paid} disabled={locked || swapping !== null || attaching !== null} onPick={chooseComputer} />}
+
                     {folded && <ServiceAlternatives alternatives={alternatives} swapping={swapping} disabled={locked} error={swapError} onPick={swapTo} />}
 
                     {!folded && <Separator className="-mx-3 border-t border-dashed bg-transparent data-horizontal:h-0 data-horizontal:w-auto" />}
@@ -401,6 +448,8 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                                 advance(next)
                             }}
                         />
+                    ) : status === 'computer' && computerSite ? (
+                        <ComputerChosen site={computerSite} />
                     ) : status === 'connected' ? (
                         <>
                             <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -421,7 +470,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                 </motion.div>
             </AnimatePresence>
 
-            {(multiple || status !== 'pending') && (
+            {(multiple || (status !== 'pending' && status !== 'computer')) && (
                 <>
                     <Separator className="-mx-3 data-horizontal:w-auto" />
                     <div className="flex items-center gap-2">
