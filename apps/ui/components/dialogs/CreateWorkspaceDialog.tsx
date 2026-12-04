@@ -212,7 +212,7 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
 
                         <DialogFooter className="m-0">
                             {created ? (
-                                <Button type="button" onClick={enterActiveWorkspace}>
+                                <Button type="button" onClick={() => enterActiveWorkspace()}>
                                     {t('open')}
                                 </Button>
                             ) : step > 0 ? (

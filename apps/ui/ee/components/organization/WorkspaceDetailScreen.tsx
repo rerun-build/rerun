@@ -110,7 +110,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage }: Workspa
             if (result.ok) elsewhere = result.url
             return result
         }
-        return run('open', open, { leave: () => (elsewhere ? window.location.assign(elsewhere) : enterActiveWorkspace()) })
+        return run('open', open, { leave: () => (elsewhere ? window.location.assign(elsewhere) : enterActiveWorkspace(workspaceId)) })
     }
 
     return (

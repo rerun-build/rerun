@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { clearTabWorkspace } from './tab-workspace'
+import { WORKSPACE_PARAM } from './workspace-header'
 
 // Switching workspace reloads the whole app rather than swapping the context in place: module
 // caches, stores and realtime channels all hold the previous workspace, and a hard navigation is
@@ -27,11 +28,12 @@ export function abortWorkspaceSwitch() {
 }
 
 // Every switch has just written `users.workspace_id` server-side: dropping the tab's pin is what
-// makes it open on that one.
-export function enterActiveWorkspace() {
+// makes it open on that one. Named, it opens even where `/` alone would not, as an organization's
+// address sends its team to the console.
+export function enterActiveWorkspace(workspaceId?: number) {
     setState(true, true)
     clearTabWorkspace()
-    window.location.assign('/')
+    window.location.assign(workspaceId === undefined ? '/' : `/?${WORKSPACE_PARAM}=${workspaceId}`)
 }
 
 // Lets the session tell a switch this tab is carrying out, which navigates on its own once done,

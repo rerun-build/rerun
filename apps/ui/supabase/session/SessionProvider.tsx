@@ -13,7 +13,7 @@ import { usePresenceHeartbeat } from '@/hooks/usePresenceHeartbeat'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 import { enterActiveWorkspace, isWorkspaceSwitchInFlight } from '@/lib/workspace/workspace-switch'
 import { opensOnHost, pickHostWorkspace, type HostMembership, type HostScope } from '@/lib/workspace/host-workspace'
-import { clearTabWorkspace, installWorkspaceHeader, pinTabWorkspace, readLastHostWorkspace, readTabWorkspace, readUrlWorkspace, rememberHostWorkspace } from '@/lib/workspace/tab-workspace'
+import { clearTabWorkspace, forgetHostWorkspace, installWorkspaceHeader, pinTabWorkspace, readLastHostWorkspace, readTabWorkspace, readUrlWorkspace, rememberHostWorkspace } from '@/lib/workspace/tab-workspace'
 import { PHONE_STATUS_COLUMNS, phoneStatusOf, type PhoneStatus } from '@rerun/cloud/phone'
 import { awaitSignupStamp } from '@/supabase/session/signup-stamp'
 import { Session } from '@supabase/supabase-js'
@@ -161,6 +161,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             if (event === 'SIGNED_OUT') {
                 useBoardStore.getState().reset()
                 clearTabWorkspace()
+                forgetHostWorkspace()
                 posthog.reset()
                 resetCrisp()
                 // The middleware clears it too, but the navigation that follows a sign-out can be

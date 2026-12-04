@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, CLIENT_ADMIN, NORDLYS, organizationWorld, OWNER, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, enabled: true, getSessionIdentity: vi.fn() }))
+const mocks = vi.hoisted(() => ({ client: null as unknown, enabled: true, getSessionIdentity: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('react', async importOriginal => ({ ...(await importOriginal<object>()), cache: (read: unknown) => read }))
 vi.mock('next/navigation', () => ({
     notFound: () => {
@@ -14,7 +14,7 @@ vi.mock('next/navigation', () => ({
     },
 }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
-vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.getSessionIdentity, getAuthUser: vi.fn(), getServerSession: vi.fn(), getSessionWorkspace: vi.fn() }))
+vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.getSessionIdentity, getAuthUser: vi.fn(), getServerSession: vi.fn(), getSessionWorkspace: mocks.getSessionWorkspace }))
 vi.mock('@/lib/brand/server', () => ({ getBrand: async () => RERUN_BRAND }))
 vi.mock('@rerun/cloud/organizations', () => ({ get ORGANIZATIONS_ENABLED() { return mocks.enabled } }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationBrandOfWorkspace: async () => null, readOrganizationMachine: async () => null, readOrganizationMachines: async () => new Map() }))
@@ -26,7 +26,7 @@ vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberCom
 vi.mock('@/lib/workspace/read-logo', () => ({ readWorkspaceLogo: vi.fn() }))
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn() }))
 
-const { openConsole, openConsoleWorkspace } = await import('./console.server')
+const { consoleBackHref, openConsole, openConsoleWorkspace } = await import('./console.server')
 
 let world: OrganizationWorld
 const signedIn = (id: string) => mocks.getSessionIdentity.mockResolvedValue({ id, email: 'someone@nordlys.test', is_anonymous: false, user_metadata: {}, app_metadata: {} })
@@ -78,5 +78,17 @@ describe('openConsoleWorkspace', () => {
 
     it.each([String(RIVAL_WORKSPACE), '999999', '0', '-1', '1e3', `${CLIENT}abc`, '', '9'.repeat(30), '../credit'])('answers %j like one that does not exist', async id => {
         await expect(openConsoleWorkspace(id)).rejects.toThrow('NOT FOUND')
+    })
+})
+
+describe('consoleBackHref', () => {
+    it('names the workspace the app opens here, which `/` alone would leave for the console', async () => {
+        mocks.getSessionWorkspace.mockResolvedValue({ user: { workspace_id: CLIENT } })
+        await expect(consoleBackHref()).resolves.toBe(`/?workspace=${CLIENT}`)
+    })
+
+    it('goes home when no workspace opens here', async () => {
+        mocks.getSessionWorkspace.mockResolvedValue({ user: null })
+        await expect(consoleBackHref()).resolves.toBe('/')
     })
 })

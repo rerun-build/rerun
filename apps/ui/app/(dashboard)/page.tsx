@@ -5,7 +5,7 @@ import { requestHostScope } from '@/lib/brand/host-scope'
 import { requestDesktopShell } from '@/lib/desktop-shell/server'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { readWorkspaceId } from '@/lib/workspace/host-workspace'
+import { LAST_WORKSPACE_COOKIE, readWorkspaceId } from '@/lib/workspace/host-workspace'
 import { createClient, getRequestWorkspaceId } from '@/supabase/server'
 import { getSessionIdentity, getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -13,6 +13,8 @@ import type { SpacePublic } from '@/lib/board/types'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { readWelcomeState } from '@/lib/onboarding/welcome.server'
+import { isInOrganizationTeam } from '@rerun/cloud/organizations.server'
+import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 
@@ -47,6 +49,16 @@ const namedWorkspace = (search: HomeSearch): number | null => {
     return readWorkspaceId(Array.isArray(value) ? value[0] : value)
 }
 
+// An organization's team signing in at its address lands in its console, not in the last client they
+// opened from it. Not while they move around in the app: the console and links name the workspace, and
+// the cookie of the last one opened here stays until they sign out.
+async function arrivesForConsole(organizationId: string, userId: string, search: HomeSearch): Promise<boolean> {
+    if (namedWorkspace(search) !== null || (await getRequestWorkspaceId()) !== null) return false
+    if ((await cookies()).has(LAST_WORKSPACE_COOKIE)) return false
+    const { membership } = await getSessionWorkspace()
+    return !!membership?.organization_staff && (await isInOrganizationTeam(organizationId, userId))
+}
+
 export default async function Home({ searchParams }: { searchParams: Promise<HomeSearch> }) {
     let initialSpaces: SpacePublic[] = []
     let initialWorkspaceId: number | null = null
@@ -63,6 +75,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
             const search = await searchParams
             await leaveForOrganization(supabase, user.id, namedWorkspace(search) ?? opened, search)
         }
+        if (scope?.organizationId && opened !== null && (await arrivesForConsole(scope.organizationId, user.id, await searchParams))) redirect('/organization')
         // A creator's own places are Rerun's: an organization's address opens none of them.
         const userRow = storedRow && { workspace_id: opened, account_role: scope?.organizationId ? null : storedRow.account_role }
 

@@ -11,6 +11,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { requestHost, requestProtocol } from '@/lib/request-host'
 import { MOVED_PARAM } from '@/lib/brand/host-paths'
 import { MCP_AUTHORIZE_PATH } from '@/lib/mcp/connect'
+import { LAST_WORKSPACE_COOKIE } from '@/lib/workspace/host-workspace'
 import { routes } from '@/lib/routes'
 import { DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE, parseSessionHintCookie } from '@rerun/contracts'
 import { createServerClient } from '@supabase/ssr'
@@ -124,6 +125,13 @@ function applySessionHint(request: NextRequest, response: NextResponse, signedIn
         secure: isSecure(request),
         httpOnly: false,
     })
+}
+
+// Signed out however it happened (expired, revoked elsewhere, a page without the session), the next
+// sign-in at an organization's address starts from where it sends the person. Host-only, like the cookie.
+function forgetLastWorkspace(request: NextRequest, response: NextResponse, signedIn: boolean): void {
+    if (signedIn || !isPageLoad(request) || !request.cookies.has(LAST_WORKSPACE_COOKIE)) return
+    response.cookies.set(LAST_WORKSPACE_COOKIE, '', { path: '/', maxAge: 0, sameSite: 'lax', secure: isSecure(request) })
 }
 
 // Who the request comes from, as far as the middleware needs to know.
@@ -278,6 +286,7 @@ export async function updateSession(request: NextRequest, site: HostSite = { kin
     // token refresh, and a cookie written earlier would go down with the old object. Both early
     // returns below carry them over through `redirectKeepingSession`.
     applySessionHint(request, supabaseResponse, !!identity)
+    forgetLastWorkspace(request, supabaseResponse, !!identity)
     if (identity && provisioned) applyProvisionedCookie(request, supabaseResponse, identity, provisioned.signedUp)
     // Read once, at the birth of the account: an account that already existed never becomes a friend.
     if (identity && provisioned && request.cookies.has(REFERRAL_COOKIE)) supabaseResponse.cookies.delete(REFERRAL_COOKIE)

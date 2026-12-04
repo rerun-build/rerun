@@ -47,6 +47,12 @@ export function rememberHostWorkspace(workspaceId: number) {
     document.cookie = `${LAST_WORKSPACE_COOKIE}=${workspaceId}; path=/; max-age=${LAST_WORKSPACE_MAX_AGE}; samesite=lax${secure}`
 }
 
+// On signing out: the next sign-in at the address starts from where it sends the person, not from here.
+export function forgetHostWorkspace() {
+    const secure = window.location.protocol === 'https:' ? '; secure' : ''
+    document.cookie = `${LAST_WORKSPACE_COOKIE}=; path=/; max-age=0; samesite=lax${secure}`
+}
+
 export function readLastHostWorkspace(): number | null {
     const prefix = `${LAST_WORKSPACE_COOKIE}=`
     const entry = document.cookie.split('; ').find(cookie => cookie.startsWith(prefix))

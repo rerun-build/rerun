@@ -1,3 +1,4 @@
+import { LAST_WORKSPACE_COOKIE } from '@/lib/workspace/host-workspace'
 import { SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE } from '@rerun/contracts'
 import { NextRequest } from 'next/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -291,6 +292,27 @@ describe('updateSession', () => {
             )
 
             expect(response.cookies.get(SESSION_HINT_COOKIE)).toBeUndefined()
+        })
+    })
+
+    describe("the workspace last opened on an organization's address", () => {
+        const remembered = { ...DOCUMENT, cookie: `${LAST_WORKSPACE_COOKIE}=7` }
+
+        it('is forgotten once the session is gone, however it ended', async () => {
+            mocks.getUser.mockResolvedValue({ data: { user: null } })
+
+            const response = await updateSession(new NextRequest('https://app.nordlys.test/auth', { headers: remembered }))
+
+            expect(response.cookies.get(LAST_WORKSPACE_COOKIE)?.maxAge).toBe(0)
+            expect(response.cookies.get(LAST_WORKSPACE_COOKIE)?.domain).toBeUndefined()
+        })
+
+        it('stays while signed in', async () => {
+            mocks.getUser.mockResolvedValue({ data: { user: { id: 'user-1', is_anonymous: false } } })
+
+            const response = await updateSession(new NextRequest('https://app.nordlys.test/board', { headers: remembered }))
+
+            expect(response.cookies.get(LAST_WORKSPACE_COOKIE)).toBeUndefined()
         })
     })
 

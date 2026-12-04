@@ -139,7 +139,7 @@ function held<Answer>() {
 describe('ConsoleLoading', () => {
     const load = (pathname: string) => {
         place.pathname = pathname
-        return act(async () => root.render(<ConsoleLoading organization={{ name: 'Nordlys', iconUrl: null }} hosted />))
+        return act(async () => root.render(<ConsoleLoading organization={{ name: 'Nordlys', iconUrl: null }} hosted backHref="/" />))
     }
 
     it.each([
@@ -355,7 +355,7 @@ describe('WorkspaceDetailScreen', () => {
         await click(open)
         await click(open)
         expect(actions.openOrganizationWorkspaceAction).toHaveBeenCalledExactlyOnceWith(7)
-        expect(enterActiveWorkspace).toHaveBeenCalledTimes(1)
+        expect(enterActiveWorkspace).toHaveBeenCalledExactlyOnceWith(7)
     })
 
     it('opens it at the address of its organization when this one does not', async () => {
