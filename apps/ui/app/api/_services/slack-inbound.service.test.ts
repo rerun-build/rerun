@@ -100,6 +100,17 @@ describe('handleSlackEvent', () => {
         expect(ensureSessionRow).not.toHaveBeenCalled()
     })
 
+    it('hands the coworker the thread it is mentioned in, and none for a mention outside a thread or a DM', async () => {
+        const sent = async (event: object) => {
+            vi.mocked(startChat).mockClear()
+            await handleSlackEvent(database(), connection(), { ...mention, event: { ...mention.event, ...event } })
+            return vi.mocked(startChat).mock.calls[0][2].message
+        }
+        expect(await sent({ thread_ts: '1765000000.000001', ts: '1765000200.000001' })).toContain('channel="C1" thread_ts="1765000000.000001"')
+        expect(await sent({})).not.toContain('thread_ts=')
+        expect(await sent({ type: 'message', channel: 'D1', channel_type: 'im', thread_ts: '1765000000.000001', ts: '1765000300.000001' })).not.toContain('thread_ts=')
+    })
+
     it('speaks to someone who is not a member without a Rerun author', async () => {
         vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', is_restricted: true, profile: { email: 'karim@client.test' } } } : {}) as never)
         await handleSlackEvent(database(), connection(), mention)

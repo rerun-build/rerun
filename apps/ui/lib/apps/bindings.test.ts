@@ -108,4 +108,22 @@ describe('unbindAgent', () => {
         expect(vi.mocked(deleteTrigger).mock.calls.map(call => call.slice(1))).toEqual([['e-alice', 'linkedin-events'], ['e-alice', 'linkedin-events-bea']])
         expect(deleted(supabase)).toEqual([{ agent_id: 'alice', app_slug: 'linkedin' }])
     })
+
+    it("takes the coworker's own Slack app out of Slack with the service, and leaves a Linkup account connected", async () => {
+        const tables = {
+            agents: AGENTS,
+            app_connections: [...CONNECTIONS, { id: 'conn-slack', workspace_id: 7, label: 'Alice', status: 'connected', provider_account_id: null, provider_credentials: null }],
+            app_connection_agents: [bound('alice', 'conn-a'), { ...bound('alice', 'conn-slack'), app_slug: 'slack' }],
+        }
+        const statusWrites = (supabase: ReturnType<typeof fakeSupabase>) => supabase.writes('app_connections').filter(write => (write.payload as { status?: string } | undefined)?.status)
+
+        const slack = fakeSupabase(tableResolver(tables))
+        await unbindAgent(slack.client, 7, 'alice', 'slack')
+        expect(statusWrites(slack)).toEqual([expect.objectContaining({ method: 'update', payload: expect.objectContaining({ status: 'deleted' }), filters: [expect.objectContaining({ args: ['id', 'conn-slack'] })] })])
+        expect(deleted(slack)).toEqual([{ agent_id: 'alice', app_slug: 'slack' }])
+
+        const linkedin = fakeSupabase(tableResolver(tables))
+        await unbindAgent(linkedin.client, 7, 'alice', 'linkedin')
+        expect(statusWrites(linkedin)).toEqual([])
+    })
 })

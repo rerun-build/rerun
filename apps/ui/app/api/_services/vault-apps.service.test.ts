@@ -86,6 +86,18 @@ describe('attachVaultPaidAccount', () => {
     })
 })
 
+describe("a coworker's own Slack app", () => {
+    it('is lent to no other coworker and taken off none: nothing is read nor written', async () => {
+        await expect(attachVaultPaidAccount('slack', 'conn-slack', 'bob', actor)).rejects.toThrow('Slack app is its own')
+        await expect(detachVaultPaidAccount('slack', 'conn-slack', 'alice', actor)).rejects.toThrow('Slack app is its own')
+        expect(assertAgentAccess).not.toHaveBeenCalled()
+        expect(installService).not.toHaveBeenCalled()
+        expect(attachAgentToConnection).not.toHaveBeenCalled()
+        expect(uninstallService).not.toHaveBeenCalled()
+        expect(unbindAgent).not.toHaveBeenCalled()
+    })
+})
+
 describe('detachVaultPaidAccount', () => {
     const holds = (...ids: string[]) => vi.mocked(selectMany).mockResolvedValue({ data: ids.map(connection_id => ({ connection_id })), error: null } as never)
 

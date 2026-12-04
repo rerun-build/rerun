@@ -226,7 +226,8 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     const sender = await senderOf(supabase, connection.workspace_id, botToken, event, teamId)
     const text = readableSlackText(event.text ?? '', { botUserId: connection.provider_member_id, coworkerName: agent.name })
     const channelLabel = decision.reason === 'dm' ? 'a direct message' : `the channel ${event.channel}`
-    const message = frameSlackMessage({ text, sender, channelLabel, at: new Date((envelope.event_time ?? now.getTime() / 1000) * 1000), reason: decision.reason, files: event.files ?? [] })
+    const thread = decision.reason !== 'dm' && event.thread_ts ? { channel: event.channel, threadTs: event.thread_ts } : undefined
+    const message = frameSlackMessage({ text, sender, channelLabel, at: new Date((envelope.event_time ?? now.getTime() / 1000) * 1000), reason: decision.reason, files: event.files ?? [], thread })
     const author: MessageAuthor | undefined = sender.memberId ? { id: sender.memberId, name: sender.name.slice(0, 80), ...(sender.timezone ? { timezone: sender.timezone } : {}) } : undefined
 
     let res: Response

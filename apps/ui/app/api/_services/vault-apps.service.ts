@@ -5,6 +5,7 @@ import { agentAddress, agentKindPolicy } from '@rerun/contracts'
 
 import { assertAgentAccess, requireLightSessionActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { appInfo } from '@/lib/apps/catalog'
+import { isLinkupSlug } from '@/lib/apps/registry'
 import { APP_SLUGS, SLOT_HOLDING_STATUSES, type AppConnectionStatus, type AppSlug } from '@/lib/apps/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -55,9 +56,17 @@ export async function vaultPaidAccounts(actor?: Actor): Promise<VaultPaidAccount
     })
 }
 
+// An account signed in through Linkup is lent to the coworkers that act with it. A coworker's Slack
+// app is that coworker in Slack: a second coworker on it would post under the first one's name, and
+// taking the first one off would leave its app in Slack with nobody behind it.
+function assertLendable(slug: AppSlug): void {
+    if (!isLinkupSlug(slug)) throw new Error(`A coworker's ${appInfo(slug).providerLabel} app is its own: add the coworker to ${appInfo(slug).providerLabel} or take it out from ${appInfo(slug).name} in the app.`)
+}
+
 // What ticking the account in the coworker's Apps tab does: the app's connector on the coworker if it
 // has none yet, and the account next to those it already holds.
 export async function attachVaultPaidAccount(slug: AppSlug, connectionId: string, agentId: string, actor?: Actor): Promise<void> {
+    assertLendable(slug)
     const { actor: resolved } = await assertAgentAccess(agentId, 'manage', actor)
     await installService(agentId, appInfo(slug).serviceSlug, {}, undefined, resolved)
     await attachAgentToConnection(slug, agentId, connectionId, resolved)
@@ -66,6 +75,7 @@ export async function attachVaultPaidAccount(slug: AppSlug, connectionId: string
 // The coworker stops acting with the account, which stays connected. Its other accounts of the app
 // keep their wake-ups, and the connector only goes with the last one.
 export async function detachVaultPaidAccount(slug: AppSlug, connectionId: string, agentId: string, actor?: Actor): Promise<void> {
+    assertLendable(slug)
     const { actor: resolved, agent } = await assertAgentAccess(agentId, 'manage', actor)
     const supabase = createServiceRoleClient()
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agent.id, app_slug: slug })

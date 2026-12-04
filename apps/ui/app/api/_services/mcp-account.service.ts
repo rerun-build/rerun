@@ -59,6 +59,7 @@ import { describeSkillFiles, normalizeSkillFilePath, planSkillFileRemovals, read
 import { connectorSkillOwners, readRegistry } from '@/lib/services/registry'
 import { slugify } from '@/lib/slugify'
 import { MAX_TRIGGER_BODY_BYTES, triggerWebhookUrl } from '@/lib/triggers/webhook'
+import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { changeAgentHandle, createAgent, deleteAgent, moveAgentToBox, readAgentLook, renameAgent, setAgentLook } from './agent.service'
@@ -609,6 +610,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
                 if (description !== undefined) {
                     const supabase = createServiceRoleClient()
                     await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ description }).eq('id', agentId)
+                    await followCoworkerInSlack(supabase, agentId, { profile: true }).catch(err => console.warn('[apps:slack] the Slack app keeps the old description for now', err instanceof Error ? err.message : err))
                 }
             }
 

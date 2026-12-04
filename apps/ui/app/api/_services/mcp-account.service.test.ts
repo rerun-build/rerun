@@ -3,6 +3,7 @@ import { MAX_TEXT_WRITE_CHARS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { agentFilesBase, chat as engineChat, createMemory, getAgent, getRun, importSkill, listConnections, listRuns, listSchedules, listSkills, listTriggers, patchAgent, uploadFile, writeFileText } from '@/lib/engine/client'
+import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 
@@ -20,6 +21,7 @@ import { dispatchKnowledgeTool } from './mcp-knowledge.service'
 import { allocateServiceInstance, listInstalledServices, loadManifest, uninstallService } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/lib/apps/slack/profile', () => ({ followCoworkerInSlack: vi.fn(async () => {}) }))
 vi.mock('@/lib/engine/client')
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(), getConnectionForAgent: vi.fn(), getWorkspaceConnection: vi.fn() }))
 vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), renameAgent: vi.fn() }))
@@ -402,6 +404,15 @@ describe('dispatchAccountTool', () => {
 
             expect(renameAgent).not.toHaveBeenCalled()
             expect(changeAgentHandle).not.toHaveBeenCalled()
+        })
+
+        it('brings the Slack app of the coworker in line with a new description', async () => {
+            await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', description: 'Finds leads' })
+            expect(followCoworkerInSlack).toHaveBeenCalledWith(expect.anything(), 'agent-own', { profile: true })
+
+            vi.mocked(followCoworkerInSlack).mockClear()
+            await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', soul: '# Scout' })
+            expect(followCoworkerInSlack).not.toHaveBeenCalled()
         })
 
         it('names a part get_agent could not read instead of passing it off as empty', async () => {
