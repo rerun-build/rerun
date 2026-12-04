@@ -13,6 +13,7 @@ import {
     type UpdateVaultItemInput,
     type VaultItemConfig,
     type VaultItemHealth,
+    type VaultOAuth,
     type VaultItemStatus,
     type VaultItemSummary,
     createVaultItemSchema,
@@ -214,6 +215,21 @@ export async function updateVaultItem(id: string, patch: UpdateVaultItemInput): 
         if (parsed.mcpServers !== undefined || parsed.skills !== undefined || parsed.sharedWithAll !== undefined) await assertNoConflicts({ id, config, env: current.env })
         await writeItemConfig(id, config)
         return reload(id)
+    })
+}
+
+// The item's sign-in target, changed from what it holds under the lock: two refusals recorded at once
+// both land. Null from `change` leaves it as it is. False when the item is gone or has no sign-in.
+export async function updateVaultOAuth(id: string, change: (oauth: VaultOAuth) => VaultOAuth | null): Promise<boolean> {
+    return withVaultLock(async () => {
+        if (!vaultItemExists(id)) return false
+        const current = await getVaultItem(id)
+        if (!current.config.oauth) return false
+        const oauth = change(current.config.oauth)
+        if (!oauth) return true
+        await writeItemConfig(id, vaultItemConfigSchema.parse({ ...current.config, oauth, updatedAt: nowIso() }))
+        reload(id)
+        return true
     })
 }
 

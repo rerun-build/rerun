@@ -114,7 +114,7 @@ export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | '
     const spawn = agentMcpSpawn(agent)
     return Promise.all(
         servers.map(async server => {
-            const relay = await acquireMcp(agent.id, server, spawn)
+            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId)
             return relay ? { ...server, relay, guard } : server
         })
     )

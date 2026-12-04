@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { createHash } from 'node:crypto'
 import type { ToolSet } from 'ai'
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -5,7 +6,7 @@ import { DEFAULT_REQUEST_TIMEOUT_MSEC, type RequestOptions } from '@modelcontext
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
 import { agentProcessEnv } from '../agents/process-env.js'
-import { agentMcpServers } from '../vault/runtime.js'
+import { agentMcpServers, recordMissingScopes } from '../vault/runtime.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
 import { callMcpTool, mcpToolSet, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
@@ -35,9 +36,24 @@ function droppedCall(server: string, error: unknown, options?: RequestOptions): 
     return new Error(`${server} gave no answer and no progress for ${silence} s, so the call was dropped here, but the server may still be carrying it out: check whether it took effect before calling it again.`)
 }
 
+// Told as it is, the 403 reads as a dead end: the coworker is sent to the one place that can grant it,
+// once the Vault holds the scopes for the next sign-in. Any other server keeps the error it gave.
+async function deniedCall(server: string, error: unknown, denied: Denied | undefined): Promise<Error | null> {
+    if ((error as { code?: unknown }).code !== 403 || !denied || !(await denied.recorded)) return null
+    return new Error(
+        `${server} refused this call: it needs the ${denied.scopes.join(', ')} permission, which its sign-in did not grant. Ask the user to reconnect it from the Vault (workspace menu, Vault), which now asks for that permission too; you cannot sign it in yourself.`
+    )
+}
+
 type CallResult = McpCallResult
 type Session = { client: Client; tools: McpTool[] }
 type Entry = { fingerprint: string; opening: Promise<Session>; inFlight: number; timer?: NodeJS.Timeout }
+
+// The scopes a server said one call lacked. The challenge is read in the fetch of that call's own
+// request, so it reaches the call that made it even when several are out on one connection.
+type Denied = { scopes: string[]; recorded: Promise<boolean> }
+type CallSlot = { denied?: Denied }
+const callSlots = new AsyncLocalStorage<CallSlot>()
 
 export type PooledMcp = {
     agentId: string
@@ -76,13 +92,18 @@ function arm(key: string, entry: Entry): void {
     entry.timer.unref()
 }
 
-function entryFor(agentId: string, server: McpServer, spawn: McpSpawn): { key: string; entry: Entry } {
+function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): { key: string; entry: Entry } {
     const key = keyOf(agentId, server.name)
     const fingerprint = fingerprintOf(server, spawn)
     const current = entries.get(key)
     if (current?.fingerprint === fingerprint) return { key, entry: current }
     if (current) drop(key, current)
-    const entry: Entry = { fingerprint, opening: openMcpClient(server, spawn), inFlight: 0 }
+    const onInsufficientScope = (scopes: string[]) => {
+        const recorded = recordMissingScopes(vaultOwnerId, server.name, scopes)
+        const slot = callSlots.getStore()
+        if (slot) slot.denied = { scopes, recorded }
+    }
+    const entry: Entry = { fingerprint, opening: openMcpClient(server, spawn, { onInsufficientScope }), inFlight: 0 }
     entries.set(key, entry)
     entry.opening.then(
         ({ client }) => {
@@ -97,8 +118,8 @@ type Live = { key: string; entry: Entry; session: Session }
 
 // The connection the agent already has to this server, or a new one. A server that cannot be reached
 // answers null and is tried again on the next call, never kept as failed.
-async function connect(agentId: string, server: McpServer, spawn: McpSpawn): Promise<Live | null> {
-    const { key, entry } = entryFor(agentId, server, spawn)
+async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): Promise<Live | null> {
+    const { key, entry } = entryFor(agentId, server, spawn, vaultOwnerId)
     let timer: NodeJS.Timeout | undefined
     const deadline = new Promise<never>((_, reject) => {
         timer = setTimeout(() => reject(new Error(`no answer within ${MCP_CONNECT_TIMEOUT_MS / 1000}s`)), MCP_CONNECT_TIMEOUT_MS)
@@ -119,21 +140,22 @@ async function connect(agentId: string, server: McpServer, spawn: McpSpawn): Pro
 // A run holds the handle for as long as it lasts, which can outlive the connection it was given:
 // closed as idle between two of its calls, or dropped by the server. A call made on a connection
 // the pool no longer holds dials the server again rather than failing on the closed client.
-export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn): Promise<PooledMcp | null> {
-    const first = await connect(agentId, server, spawn)
+export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId): Promise<PooledMcp | null> {
+    const first = await connect(agentId, server, spawn, vaultOwnerId)
     if (!first) return null
     return {
         agentId,
         name: server.name,
         tools: first.session.tools,
         call: async (name, args, options) => {
-            const live = entries.get(first.key) === first.entry ? first : await connect(agentId, server, spawn)
+            const live = entries.get(first.key) === first.entry ? first : await connect(agentId, server, spawn, vaultOwnerId)
             if (!live) throw new Error(`server "${server.name}" unreachable`)
             live.entry.inFlight++
+            const slot: CallSlot = {}
             try {
-                return await callMcpTool(live.session.client, name, args, options)
+                return await callSlots.run(slot, () => callMcpTool(live.session.client, name, args, options))
             } catch (error) {
-                throw droppedCall(server.name, error, options)
+                throw (await deniedCall(server.name, error, slot.denied)) ?? droppedCall(server.name, error, options)
             } finally {
                 live.entry.inFlight--
                 arm(live.key, live.entry)
@@ -156,7 +178,7 @@ export function agentMcpSpawn(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' |
 export async function pooledMcpServers(agent: LoadedAgent): Promise<PooledMcp[]> {
     const spawn = agentMcpSpawn(agent)
     const prepared = await Promise.all(agentMcpServers(agent).map(server => prepareMcpServer(agent.id, server, agent.env, agent.hubAgentId)))
-    const pooled = await Promise.all(prepared.map(server => acquireMcp(agent.id, server, spawn)))
+    const pooled = await Promise.all(prepared.map(server => acquireMcp(agent.id, server, spawn, agent.hubAgentId)))
     return pooled.filter(server => server !== null)
 }
 

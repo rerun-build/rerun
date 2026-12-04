@@ -3,8 +3,9 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
+import { extractWWWAuthenticateParams } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
-import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
+import type { FetchLike, Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS, type LoadedAgent, type McpServer } from '../agents/types.js'
@@ -42,7 +43,23 @@ export function resolveTransport(server: McpServer): McpTransport {
     return 'stdio'
 }
 
-function buildTransport(server: McpServer, spawn: McpSpawn): Transport | null {
+// A server that grants little at sign-in answers a call needing more with 403 insufficient_scope and
+// the scopes it wants in its challenge (MCP step-up authorization). The SDK reads it only for a client
+// that signs in by itself; the engine's bearer comes from the hub, so the scopes are handed up instead.
+export type McpDialHooks = { onInsufficientScope?: (scopes: string[]) => void }
+
+function scopeChallengeFetch(onInsufficientScope: (scopes: string[]) => void): FetchLike {
+    return async (url, init) => {
+        const res = await fetch(url, init)
+        if (res.status !== 403) return res
+        const { error, scope } = extractWWWAuthenticateParams(res)
+        const scopes = scope?.split(/\s+/).filter(Boolean) ?? []
+        if (error === 'insufficient_scope' && scopes.length > 0) onInsufficientScope(scopes)
+        return res
+    }
+}
+
+function buildTransport(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks): Transport | null {
     const kind = resolveTransport(server)
     if (kind === 'stdio') {
         if (!server.command) return null
@@ -52,7 +69,10 @@ function buildTransport(server: McpServer, spawn: McpSpawn): Transport | null {
     if (!server.url) return null
     const url = new URL(server.url)
     const headers = Object.keys(server.headers).length > 0 ? server.headers : undefined
-    if (kind === 'http') return new StreamableHTTPClientTransport(url, headers ? { requestInit: { headers } } : undefined)
+    if (kind === 'http') {
+        const onInsufficientScope = hooks?.onInsufficientScope
+        return new StreamableHTTPClientTransport(url, { ...(headers ? { requestInit: { headers } } : {}), ...(onInsufficientScope ? { fetch: scopeChallengeFetch(onInsufficientScope) } : {}) })
+    }
     return new SSEClientTransport(url, headers ? { requestInit: { headers } } : undefined)
 }
 
@@ -71,8 +91,8 @@ async function listAllTools(client: Client): Promise<McpTool[]> {
     return tools
 }
 
-export async function openMcpClient(server: McpServer, spawn: McpSpawn): Promise<{ client: Client; tools: McpTool[] }> {
-    const transport = buildTransport(server, spawn)
+export async function openMcpClient(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks): Promise<{ client: Client; tools: McpTool[] }> {
+    const transport = buildTransport(server, spawn, hooks)
     if (!transport) throw new Error(`server "${server.name}" needs a command (stdio) or a url (sse/http)`)
     const client = new Client({ name: 'rerun-engine', version: '1.0.0' })
     try {

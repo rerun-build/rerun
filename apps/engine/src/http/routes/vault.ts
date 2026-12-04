@@ -19,6 +19,7 @@ import {
 } from '../../vault/store.js'
 import { clearVaultToken, saveVaultToken } from '../../vault/tokens.js'
 import { applyVaultChange } from '../../vault/apply.js'
+import { settleMissingScopes } from '../../vault/runtime.js'
 import type { LoadedVaultItem } from '../../vault/types.js'
 import { probeMcpStatuses } from '../../tools/mcp-status.js'
 import { workspaceDir } from '../../config/paths.js'
@@ -103,7 +104,9 @@ vaultRoutes.put('/:id/tokens/:server', async c => {
     const id = c.req.param('id')
     if (!vaultItemExists(id)) return c.json({ error: 'vault item not found' }, 404)
     const token = mcpTokenSchema.parse(await c.req.json())
-    await saveVaultToken(id, serverParam(c.req.param('server')), { ...token, obtainedAt: token.obtainedAt ?? Date.now() })
+    const server = serverParam(c.req.param('server'))
+    await saveVaultToken(id, server, { ...token, obtainedAt: token.obtainedAt ?? Date.now() })
+    await settleMissingScopes(id, server, token.scope)
     return c.json({ ok: true })
 })
 

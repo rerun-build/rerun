@@ -2,7 +2,8 @@ import { vaultAccountLabel } from '@rerun/contracts'
 
 import type { LoadedAgent, McpServer } from '../agents/types.js'
 import type { ConnectorServerState } from '../services/registry.js'
-import { vaultItemsForAgent } from './store.js'
+import { logger } from '../lib/logger.js'
+import { updateVaultOAuth, vaultItemsForAgent } from './store.js'
 import type { LoadedVaultItem } from './types.js'
 
 // A server a run got from the Vault rather than from the coworker's own config. The tag only lives
@@ -43,6 +44,48 @@ export function vaultServerNote(name: string, agent: VaultHolder): string | null
 // stands behind it to suggest, only the Vault signs it in.
 export function vaultServerSignedOut(name: string, agent: VaultHolder): boolean {
     return attachedVaultItems(agent).some(item => item.config.kind !== 'service' && item.config.status === 'needs_auth' && item.config.mcpServers.some(server => server.name === name))
+}
+
+// A scope as RFC 6749 spells it, and a bound on how many a third-party challenge can make us ask for.
+const SCOPE_TOKEN = /^[\x21\x23-\x5B\x5D-\x7E]{1,128}$/
+const MAX_EXTRA_SCOPES = 20
+
+// A server of the Vault signed in with fewer scopes than a call needs: the scopes it named are asked
+// again at its next sign-in, and the Vault shows them until then. The item stays active, its reads go on.
+// False when no OAuth entry of the Vault signs this server in, or the scopes could not be written: the
+// coworker is then not sent to the Vault.
+export async function recordMissingScopes(vaultOwnerId: string, serverName: string, scopes: string[]): Promise<boolean> {
+    const named = scopes.filter(scope => SCOPE_TOKEN.test(scope))
+    if (named.length === 0) return false
+    try {
+        const item = vaultItemsForAgent(vaultOwnerId).find(candidate => candidate.config.oauth?.serverName === serverName)
+        if (!item) return false
+        let asked = false
+        const held = await updateVaultOAuth(item.id, oauth => {
+            const extraScopes = [...new Set([...(oauth.extraScopes ?? []), ...named])].slice(0, MAX_EXTRA_SCOPES)
+            const missingScopes = [...new Set([...(oauth.missingScopes ?? []), ...named])].filter(scope => extraScopes.includes(scope))
+            asked = named.every(scope => extraScopes.includes(scope))
+            if (extraScopes.length === oauth.extraScopes?.length && missingScopes.length === oauth.missingScopes?.length) return null
+            return { ...oauth, extraScopes, missingScopes }
+        })
+        return held && asked
+    } catch (err) {
+        logger.warn({ server: serverName, err: String(err) }, 'vault item could not record the scopes a call asked for')
+        return false
+    }
+}
+
+// A new sign-in settles the scopes it granted. One that names none is taken to grant them all: a call
+// still refused records them again. GitHub separates the scopes it granted with commas.
+export async function settleMissingScopes(itemId: string, serverName: string, grantedScope: string | undefined): Promise<void> {
+    const granted = grantedScope ? new Set(grantedScope.split(/[\s,]+/)) : null
+    await updateVaultOAuth(itemId, oauth => {
+        if (!oauth.missingScopes || oauth.serverName !== serverName) return null
+        const missingScopes = granted ? oauth.missingScopes.filter(scope => !granted.has(scope)) : []
+        if (missingScopes.length === oauth.missingScopes.length) return null
+        const { missingScopes: _settled, ...rest } = oauth
+        return missingScopes.length > 0 ? { ...rest, missingScopes } : rest
+    })
 }
 
 // Where the setup of each catalog app of the Vault stands, in the shape a coworker's own connectors
