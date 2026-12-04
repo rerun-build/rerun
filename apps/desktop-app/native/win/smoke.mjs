@@ -20,7 +20,8 @@ const check = (ok, what) => {
     if (!ok) failures.push(what)
 }
 
-const helper = spawn(helperPath, [String(process.pid)], { stdio: ['pipe', 'pipe', 'inherit'] })
+const helper = spawn(helperPath, [String(process.pid)], { stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, RERUN_SCREEN_TRACE: '1' } })
+helper.on('exit', (code, signal) => console.log(`helper exited: ${code ?? signal}`))
 const pending = new Map()
 const humans = []
 let nextId = 1

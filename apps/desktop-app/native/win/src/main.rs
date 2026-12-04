@@ -37,20 +37,33 @@ fn main() {
         let Ok(line) = line else { break };
         let Ok(serde_json::Value::Object(request)) = serde_json::from_str::<serde_json::Value>(&line) else { continue };
         let id = request.get("id").cloned().unwrap_or(serde_json::Value::Null);
+        trace(&format!("{} {}", id, request.get("cmd").and_then(|cmd| cmd.as_str()).unwrap_or("")));
         let mut answer = match handle(&request, parent_pid) {
             Ok(serde_json::Value::Object(fields)) => fields,
             Ok(_) => serde_json::Map::new(),
             Err(message) => {
+                trace(&format!("{id} failed: {message}"));
                 send(&serde_json::json!({ "id": id, "ok": false, "error": message }));
                 continue;
             }
         };
+        trace(&format!("{id} answered"));
         answer.insert("id".into(), id);
         answer.insert("ok".into(), true.into());
         send(&serde_json::Value::Object(answer));
     }
     // Stdin closed: the app is gone.
     std::process::exit(0);
+}
+
+// RERUN_SCREEN_TRACE=1 writes each request and each step of a raise on stderr, for a run on a
+// machine nobody can watch (the smoke test of the CI).
+#[cfg(windows)]
+pub fn trace(what: &str) {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *ON.get_or_init(|| std::env::var_os("RERUN_SCREEN_TRACE").is_some()) {
+        eprintln!("[helper] {what}");
+    }
 }
 
 #[cfg(windows)]

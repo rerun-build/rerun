@@ -344,9 +344,11 @@ fn front_window() -> String {
 // their own: a window that does not answer costs one raise, never the helper and every request after.
 pub fn raise(window: Window) -> Result<(), String> {
     let hwnd = window.0;
+    crate::trace("raise: elevated?");
     if let Some(message) = elevated_message(hwnd) {
         return Err(message);
     }
+    crate::trace(&format!("raise: in front? {}", front_window()));
     if in_front(hwnd) && unsafe { IsIconic(hwnd) } == 0 {
         return Ok(());
     }
@@ -359,10 +361,14 @@ pub fn raise(window: Window) -> Result<(), String> {
         }
         let popup = unsafe { GetLastActivePopup(hwnd) };
         let target = if popup.is_null() { hwnd } else { popup };
+        crate::trace("raise: SetForegroundWindow");
         if unsafe { SetForegroundWindow(target) } == 0 || !in_front(hwnd) {
+            crate::trace("raise: tap Alt");
             input::tap(VK_MENU);
+            crate::trace("raise: SetForegroundWindow again");
             unsafe { SetForegroundWindow(target) };
         }
+        crate::trace("raise: done");
         let _ = done.send(());
     });
     if finished.recv_timeout(RAISE_TIMEOUT).is_err() {
