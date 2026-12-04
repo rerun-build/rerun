@@ -225,8 +225,12 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     // matters: the chat transport sends the stored selection.
     useEffect(() => {
         if (loading || active || !hasAvailable || engineResolvesModel) return
-        const fallback = connectionOf(model, connectionId) ?? availableGroups.find(group => group.connectionId === boxDefaultPick?.connectionId) ?? availableGroups[0]
-        const nextModel = model && fallback.models.some(m => m.id === model) ? model : fallback.defaultModel
+        const boxDefaultGroup = availableGroups.find(group => group.connectionId === boxDefaultPick?.connectionId)
+        const fallback = connectionOf(model, connectionId) ?? boxDefaultGroup ?? availableGroups[0]
+        // The Box default's connection lists its models in its own order: its first one is not the
+        // model the owner made the default (RER-730, a ChatGPT default on Sol repointed to Astra).
+        const fallbackModel = fallback === boxDefaultGroup && boxDefaultPick && fallback.models.some(m => m.id === boxDefaultPick.model) ? boxDefaultPick.model : fallback.defaultModel
+        const nextModel = model && fallback.models.some(m => m.id === model) ? model : fallbackModel
         select({ connectionId: fallback.connectionId, model: nextModel, effort: nextModel === model ? effort : null })
     }, [loading, active, hasAvailable, engineResolvesModel, availableGroups, connectionOf, boxDefaultPick, model, connectionId, effort, select])
 

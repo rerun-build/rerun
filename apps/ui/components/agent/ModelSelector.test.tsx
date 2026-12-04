@@ -152,6 +152,30 @@ describe('ModelSelector override', REIMPORT_TIMEOUT, () => {
         await mount('stale-pin')
         expect(await carried('stale-pin')).toEqual({ connectionId: 'claude-1', model: 'claude-sonnet-5-5', effort: null })
     })
+
+    it("repoints a pin removed from its connection at the Box default model, not at the first model of the default's connection", async () => {
+        mocks.listAiConnectionsAction.mockResolvedValue({
+            connections: [
+                connection('rerun', 'rerun', ['rerun-max', 'rerun-fast', 'rerun-smart']),
+                { ...connection('chatgpt', 'codex', ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']), name: 'ChatGPT' },
+                { ...connection('commandcode', 'custom', []), name: 'CommandCode', extraModels: ['zai-org/GLM-5.4'] },
+            ],
+            default: { connectionId: 'chatgpt', model: 'gpt-6.2-sol' },
+            opencodeOffered: false,
+            customOffered: true,
+        })
+        mocks.getAgentContextAction.mockResolvedValue(modelContext({ connectionId: 'commandcode', model: 'amazon:ergo-1.0', resolvedConnectionId: 'commandcode', resolvedModel: 'amazon:ergo-1.0' }))
+        await mount('removed-pin', undefined, { conversationId: 'conv-1' })
+        expect(await carried('removed-pin', 'conv-1')).toEqual({ connectionId: 'chatgpt', model: 'gpt-6.2-sol', effort: null })
+    })
+
+    // Fast and Smart are still a Box default on some engines, but no picker offers them any more.
+    it('repoints a pin that no longer resolves at its connection default when the picker hides the Box default model', async () => {
+        mocks.listAiConnectionsAction.mockResolvedValue({ ...CLAUDE_DEFAULT, default: { connectionId: 'rerun', model: 'rerun-fast' } })
+        mocks.getAgentContextAction.mockResolvedValue(modelContext({ connectionId: 'gone', model: 'gpt-6-astra', resolvedConnectionId: 'gone', resolvedModel: 'gpt-6-astra' }))
+        await mount('hidden-box-default')
+        expect(await carried('hidden-box-default')).toEqual({ connectionId: 'rerun', model: 'rerun-max', effort: null })
+    })
 })
 
 // What a coworker runs is managed through its Box: someone who only uses it sees every row greyed.
