@@ -9,8 +9,9 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{GetCursorPos, GetSystemMetrics, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, WHEEL_DELTA};
 
-// "RERUN", in the extra info of every event this helper sends.
-pub const TAG: usize = 0x0052_4552_554E;
+// "RERU", in the extra info of every event this helper sends. 32 bits: the mouse hook sees only the
+// low half of an event's extra info.
+pub const TAG: usize = 0x5245_5255;
 
 fn send(inputs: &[INPUT]) {
     unsafe { SendInput(inputs.len() as u32, inputs.as_ptr(), std::mem::size_of::<INPUT>() as i32) };
