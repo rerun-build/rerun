@@ -45,6 +45,8 @@ type ServiceConfigFormProps = {
     vault?: boolean
     // Follows the connection test, for the status pill of the header the form sits under.
     onTestChange?: (state: ConnectionTestState | null) => void
+    // Read before the sign-in popup opens: shown above Connect when the chosen method signs in through the browser.
+    signInHint?: string
 }
 
 type AuthTarget = NonNullable<ServiceConfigFormProps['initialAuthTarget']>
@@ -78,7 +80,7 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
 // When a service offers several auth methods, a picker swaps the fields; submitting compiles
 // the selected method into engine primitives. OAuth methods surface an inline sign-in step,
 // so the form handles both credential and browser-sign-in flows end-to-end.
-export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange }: ServiceConfigFormProps) {
+export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint }: ServiceConfigFormProps) {
     const t = useTranslations('services')
     const errorText = useErrorText()
     const driver = useServiceSetupDriver()
@@ -366,6 +368,8 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
                     {test && <ConnectionTestSteps state={test} />}
 
                     {error && <p className="text-xs text-destructive">{error}</p>}
+
+                    {isConnect && signInHint && <p className="text-xs text-muted-foreground">{signInHint}</p>}
 
                     {isConnect ? (
                         <Button variant="outline" size="sm" disabled={loading || missingRequired} onClick={() => connect(openPendingSignInPopup(name, t('signInPopup.connecting', { name })))} className="w-full">

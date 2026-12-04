@@ -52,6 +52,8 @@ export type ResolvedService = {
     // Whether the user may attach them: `manage` on the coworker's Box.
     canAttachVault?: boolean
     computer?: { site: string }
+    // The coworker may hold a second account of the app next to the first.
+    multiInstance?: boolean
 }
 
 
@@ -82,6 +84,7 @@ function toResolved(suggested: ServiceSuggestionItem, details: ServiceDetails | 
         notFound: false,
         alternatives,
         computer: suggested.computer,
+        multiInstance: details.multiInstance,
     }
 }
 
@@ -238,6 +241,8 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
             return next
         })
 
+    // The app whose card is connecting one more account, next to the one the coworker already holds.
+    const [addingAccount, setAddingAccount] = useState<string | null>(null)
     const [autoConnect, setAutoConnect] = useState<{ slug: string; popup: Window | null } | null>(null)
     const [test, setTest] = useState<{ slug: string; state: ConnectionTestState } | null>(null)
     const dropAutoConnect = () => {
@@ -251,7 +256,8 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
     const s = resolved[Math.min(current, resolved.length - 1)]
     const status = statuses[s.slug] ?? 'pending'
     const connectable = status === 'pending' && !s.notFound
-    const showForm = connectable && openSlugs.has(s.slug)
+    const adding = addingAccount === s.slug
+    const showForm = (connectable || adding) && openSlugs.has(s.slug)
     const keptThroughOutage = test?.slug === s.slug && test.state.phase === 'done' && test.state.problem === 'outage'
     const folded = connectable && !showForm
     // An app already on another card would share its status with it, since statuses are keyed by slug.
@@ -268,6 +274,15 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
         dropAutoConnect()
         setTest(null)
         setOpen(s.slug, false)
+        setAddingAccount(null)
+    }
+
+    // Opens the form without the sign-in popup: the user reads the hint above Connect before an
+    // app like Instagram picks the account the browser is signed in to.
+    const addAccount = () => {
+        if (locked || resetting || attaching) return
+        setAddingAccount(s.slug)
+        setOpen(s.slug, true)
     }
 
     const finish = (finalStatuses: Record<string, CardStatus>) => {
@@ -386,6 +401,8 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
 
     const computerSite = s.computer?.site
     const paid = s.authMethods.some(method => method.kind === 'app')
+    // A paid app's accounts share one connector: another one is picked in its own window.
+    const canAddAccount = !!s.multiInstance && !paid
 
     return (
         <div className={cn('relative space-y-3 overflow-hidden rounded-lg border border-border bg-muted/30 p-3', !inline && 'mb-2')}>
@@ -430,18 +447,20 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
 
                     {showForm ? (
                         <ServiceConfigForm
-                            key={`${s.slug}:${resetSeq}`}
+                            key={`${s.slug}:${resetSeq}${adding ? ':new' : ''}`}
                             agentId={agentId}
                             slug={s.slug}
                             name={s.name}
                             authMethods={s.authMethods}
-                            instanceKey={installedKeys[s.slug]}
-                            newInstance={!installedKeys[s.slug] && vaultAccounts.length > 0 && !s.installStatus}
+                            instanceKey={adding ? undefined : installedKeys[s.slug]}
+                            newInstance={adding || (!installedKeys[s.slug] && vaultAccounts.length > 0 && !s.installStatus)}
                             initialMethodId={s.installedMethodId}
-                            initialAuthTarget={authTarget}
+                            initialAuthTarget={adding ? undefined : authTarget}
                             autoConnect={autoConnect?.slug === s.slug ? autoConnect : undefined}
+                            signInHint={adding ? t('suggestion.otherAccountHint', { name: s.name }) : undefined}
                             onTestChange={state => setTest(state ? { slug: s.slug, state } : null)}
                             onInstalled={key => {
+                                setAddingAccount(null)
                                 setInstalledKeys(keys => ({ ...keys, [s.slug]: key }))
                                 const next = { ...statuses, [s.slug]: 'connected' as CardStatus }
                                 setStatuses(next)
@@ -454,11 +473,18 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                         <>
                             <div className="flex flex-wrap items-center gap-2 text-sm">
                                 <IconBadge tone="green" icon={CheckIcon} glow={false} />
-                                <span className="min-w-0 flex-1 truncate font-medium">{t('suggestion.connected', { name: s.name })}</span>
-                                <Button size="sm" variant="ghost" className="-my-1 shrink-0 text-muted-foreground" disabled={locked || resetting === s.slug || attaching !== null} onClick={reconnect}>
-                                    {resetting === s.slug ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />}
-                                    {t('suggestion.reconnect')}
-                                </Button>
+                                <span className="min-w-32 flex-1 truncate font-medium">{t('suggestion.connected', { name: s.name })}</span>
+                                <div className="ms-auto flex shrink-0 items-center gap-2">
+                                    <Button size="sm" variant="ghost" className="-my-1 shrink-0 text-muted-foreground" disabled={locked || resetting === s.slug || attaching !== null} onClick={reconnect}>
+                                        {resetting === s.slug ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />}
+                                        {t('suggestion.reconnect')}
+                                    </Button>
+                                    {canAddAccount && (
+                                        <Button size="sm" variant="outline" className="-my-1 shrink-0" disabled={locked || resetting !== null || attaching !== null} onClick={addAccount}>
+                                            {t('suggestion.connectNew')}
+                                        </Button>
+                                    )}
+                                </div>
                                 {resetError && <p className="basis-full text-xs text-destructive">{resetError}</p>}
                             </div>
                             {/* Connected through one account, the coworker may still be lent the Vault's others. */}

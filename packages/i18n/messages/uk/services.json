@@ -134,6 +134,7 @@
         "fromVault": "Уже у Vault",
         "useAccount": "Використати {label}",
         "connectNew": "Новий акаунт",
+        "otherAccountHint": "Щоб вибрати інший обліковий запис, спершу вийдіть із {name} у цьому браузері.",
         "computer": {
             "divider": "Або безкоштовно",
             "or": "Або",

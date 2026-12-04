@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import type { ResolvedService } from './ServiceSuggestionBlock'
+import type { AuthMethodSummary } from '@/lib/services/types'
 
 vi.mock('@/app/api/_actions/services.actions', () => ({}))
 vi.mock('@/app/api/_actions/vault.actions', () => ({}))
@@ -9,8 +10,9 @@ vi.mock('@/components/services/service-setup-driver', () => ({ useServiceSetupDr
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 
 const { ServiceSuggestionCard } = await import('./ServiceSuggestionBlock')
+const { ServiceConfigForm } = await import('./ServiceConfigForm')
 
-function cloudflare(installStatus: ResolvedService['installStatus'], vaultLabels: string[]): ResolvedService {
+function cloudflare(installStatus: ResolvedService['installStatus'], vaultLabels: string[], multiInstance = false): ResolvedService {
     return {
         slug: 'cloudflare',
         reason: 'Read the DNS of both accounts',
@@ -23,7 +25,12 @@ function cloudflare(installStatus: ResolvedService['installStatus'], vaultLabels
         alternatives: [],
         vaultAccounts: vaultLabels.map((label, i) => ({ id: `item-${i}`, slug: 'cloudflare', label })),
         canAttachVault: true,
+        multiInstance,
     }
+}
+
+function paidApp(): ResolvedService {
+    return { ...cloudflare('active', [], true), slug: 'linkedin-pro', name: 'LinkedIn Pro', authMethods: [{ id: 'app', label: '', kind: 'app', recommended: true, inputs: [], requiresSecrets: false }] }
 }
 
 function cardText(service: ResolvedService): string {
@@ -74,5 +81,37 @@ describe('ServiceSuggestionCard', () => {
 
         expect(cardText(linkedin)).toContain('Use LinkedIn on the computer')
         expect(cardText(linkedin)).not.toContain('for free')
+    })
+
+    it('offers a new account next to Reconnect when the app takes several accounts and the Vault holds no other', () => {
+        const text = cardText(cloudflare('active', [], true))
+
+        expect(text).toContain('Cloudflare connected')
+        expect(text).toContain('Reconnect')
+        expect(text).toContain('New account')
+    })
+
+    it('offers no new account for an app that takes a single account', () => {
+        expect(cardText(cloudflare('active', [], false))).not.toContain('New account')
+    })
+
+    it('offers no new account for a paid app, whose accounts share one connector', () => {
+        expect(cardText(paidApp())).not.toContain('New account')
+    })
+})
+
+describe('ServiceConfigForm signInHint', () => {
+    const hint = 'Sign out of Notion in this browser first to pick another account.'
+    const oauth: AuthMethodSummary = { id: 'oauth', label: 'Sign in', kind: 'oauth', recommended: true, inputs: [], requiresSecrets: false }
+    const key: AuthMethodSummary = { id: 'key', label: 'Integration token', kind: 'key', recommended: false, inputs: [{ key: 'NOTION_TOKEN', label: 'Token', type: 'password', required: true, secret: true }], requiresSecrets: true }
+    const formText = (authMethods: AuthMethodSummary[], initialMethodId?: string) =>
+        renderToStaticMarkup(createElement(ServiceConfigForm, { agentId: 'argus', slug: 'notion', name: 'Notion', authMethods, initialMethodId, newInstance: true, signInHint: hint }))
+
+    it('shows the hint above Connect for a browser sign-in', () => {
+        expect(formText([oauth])).toContain(hint)
+    })
+
+    it('hides the hint under an API key field', () => {
+        expect(formText([oauth, key], 'key')).not.toContain(hint)
     })
 })

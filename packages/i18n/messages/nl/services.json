@@ -134,6 +134,7 @@
         "fromVault": "Al in de Vault",
         "useAccount": "{label} gebruiken",
         "connectNew": "Nieuw account",
+        "otherAccountHint": "Log eerst uit bij {name} in deze browser om een ander account te kiezen.",
         "computer": {
             "divider": "Of gratis",
             "or": "Of",

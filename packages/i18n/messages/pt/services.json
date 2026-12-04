@@ -192,6 +192,7 @@
         "fromVault": "Já no Vault",
         "useAccount": "Usar {label}",
         "connectNew": "Nova conta",
+        "otherAccountHint": "Saia do {name} neste navegador para escolher outra conta.",
         "computer": {
             "divider": "Ou de graça",
             "or": "Ou",

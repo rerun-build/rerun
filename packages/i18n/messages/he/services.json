@@ -192,6 +192,7 @@
         "fromVault": "כבר ב-Vault",
         "useAccount": "להשתמש ב-{label}",
         "connectNew": "חשבון חדש",
+        "otherAccountHint": "כדי לבחור חשבון אחר, קודם צריך להתנתק מ-{name} בדפדפן הזה.",
         "computer": {
             "divider": "או בחינם",
             "or": "או",

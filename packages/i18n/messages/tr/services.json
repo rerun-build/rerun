@@ -192,6 +192,7 @@
         "fromVault": "Zaten Vault'ta",
         "useAccount": "Kullan: {label}",
         "connectNew": "Yeni hesap",
+        "otherAccountHint": "Başka bir hesap seçmek için önce bu tarayıcıda şu uygulamadan çıkış yapın: {name}",
         "computer": {
             "divider": "Veya ücretsiz",
             "or": "Veya",

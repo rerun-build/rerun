@@ -192,6 +192,7 @@
         "fromVault": "موجود بالفعل في Vault",
         "useAccount": "استخدام {label}",
         "connectNew": "حساب جديد",
+        "otherAccountHint": "سجّل الخروج من {name} في هذا المتصفح أولًا لاختيار حساب آخر.",
         "computer": {
             "divider": "أو مجانًا",
             "or": "أو",

@@ -192,6 +192,7 @@
         "fromVault": "已在 Vault 中",
         "useAccount": "使用 {label}",
         "connectNew": "新帳號",
+        "otherAccountHint": "請先在此瀏覽器登出 {name}，再選擇其他帳號。",
         "computer": {
             "divider": "或者免費使用",
             "or": "或",

@@ -162,6 +162,7 @@
         "fromVault": "Already in the Vault",
         "useAccount": "Use {label}",
         "connectNew": "New account",
+        "otherAccountHint": "Sign out of {name} in this browser first to pick another account.",
         "computer": {
             "divider": "Or for free",
             "or": "Or",

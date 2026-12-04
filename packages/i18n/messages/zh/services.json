@@ -192,6 +192,7 @@
         "fromVault": "已在 Vault 中",
         "useAccount": "使用 {label}",
         "connectNew": "新账号",
+        "otherAccountHint": "请先在此浏览器中退出 {name}，再选择其他账号。",
         "computer": {
             "divider": "或者免费使用",
             "or": "或",

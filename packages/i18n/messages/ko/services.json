@@ -192,6 +192,7 @@
         "fromVault": "이미 Vault에 있음",
         "useAccount": "{label} 사용",
         "connectNew": "새 계정",
+        "otherAccountHint": "다른 계정을 선택하려면 먼저 이 브라우저에서 로그아웃하세요: {name}",
         "computer": {
             "divider": "또는 무료로",
             "or": "또는",
