@@ -15,13 +15,45 @@ To hear back from Rerun when a run ends or a coworker needs someone, use an [out
 
 ## The URL is the credential
 
-There is no signature, no secret header and no allowlist. Whoever holds the URL can fire the coworker, as many times as they want.
+By default the URL is the whole authentication: whoever holds it can fire the coworker, as many times as they want.
 
 <Warning>
   Treat every trigger URL like a password. Do not paste it into a shared document, a ticket or a public repository. If one leaks, rotate it with [`rotate_trigger_token`](/api/tools/triggers#rotate_trigger_token) or from the **Triggers** tab, and update every service configured with it.
 </Warning>
 
-Because the URL is the whole authentication, Rerun cannot validate a third-party signature header today. Caller headers are never forwarded to the coworker: they carry credentials and are trivially spoofed.
+When the sending service signs its webhooks or sends a shared token, the trigger can also check that, see [Verify the sender](#verify-the-sender). Caller headers are never handed to the coworker: Rerun reads only the ones the trigger is set to check.
+
+## Verify the sender
+
+Open the trigger on the **Triggers** tab and pick a mode under **Verify the sender**. The secret is a variable of the [Vault](/vault): add it there as a secret, attach it to the coworker, then pick it in **Secret from the Vault**. Only variables attached to the coworker are listed, and if the variable is later detached or deleted every call is refused. A trigger whose verification was edited by hand into something Rerun cannot read refuses every call too, until a mode is picked and saved again.
+
+| Mode | The sender | Rerun checks |
+| --- | --- | --- |
+| **URL only** | Calls the URL | The token in the URL, nothing else (the default) |
+| **Signature (HMAC-SHA256)** | Signs the raw body with the shared secret and sends the signature in a header | The HMAC-SHA256 of the body, read as UTF-8 text, against the **Signature header**, after the optional **Signature prefix** (`sha256=`). Hex and base64 signatures both work. A body that is not valid UTF-8, or that starts with a byte order mark, never matches |
+| **Token in the body** | Puts the shared secret in a field of a JSON or form body | The **Token field** (`token` by default) against the secret. The field is then removed: it never reaches the prompt, the thread, a tool or the logs |
+
+A call that fails the check answers `404`, like a wrong URL, and starts nothing. Signature schemes that sign a timestamp along with the body (Stripe, Slack) are not supported. A signature proves who wrote the body, not when: a signed call someone captured can be sent again and still passes, so keep the URL secret.
+
+### One run per delivery
+
+Most services that sign their webhooks also name each delivery, and send it again when they did not get an answer in time. Set **Delivery ID header** to that header (`X-Subscribr-Delivery`, `X-GitHub-Delivery`): a delivery the trigger already took in answers `200` and starts no second run. The trigger remembers a delivery for 7 days. A call without the header still runs.
+
+This stops the sender's own retries, not a replay: the delivery ID is not part of the signature, so a captured call sent again under another ID, or without one, starts a new run.
+
+### Examples
+
+A service that signs with HMAC-SHA256 and names its deliveries, like Subscribr or GitHub:
+
+| Field | Value |
+| --- | --- |
+| Verify the sender | Signature (HMAC-SHA256) |
+| Secret from the Vault | `SUBSCRIBR_WEBHOOK_SECRET` |
+| Signature header | `X-Subscribr-Signature` (GitHub: `X-Hub-Signature-256`) |
+| Signature prefix | `sha256=` when the service writes one |
+| Delivery ID header | `X-Subscribr-Delivery` (GitHub: `X-GitHub-Delivery`) |
+
+A Mattermost outgoing webhook, which puts its token in the body: pick **Token in the body**, the Vault variable that holds the token Mattermost shows (`MATTERMOST_OUTGOING_TOKEN`) and keep the field `token`.
 
 ## Methods
 
@@ -52,7 +84,7 @@ The opening tag also carries `query="…"` when the URL had a query string, and 
 
 JSON is pretty-printed. The payload is truncated at 64 KB, with a closing line that gives its full size in bytes. Any closing tag inside the payload is escaped, so a caller cannot inject instructions by ending the block early.
 
-Each call opens a new session named `trigger: <slug>`. Two calls are always two runs: nothing is collapsed or debounced.
+Each call opens a new session named `trigger: <slug>`. Two calls are two runs: nothing is collapsed or debounced, unless the trigger has a [Delivery ID header](#one-run-per-delivery) and both calls carry the same delivery.
 
 ## Response codes
 
@@ -66,8 +98,10 @@ sequenceDiagram
   S->>R: POST /api/t/{agentId}/{slug}/{token}
   alt passive visit (GET only)
     R-->>S: 204, no run
-  else wrong URL, trigger off, no answer from the machine
+  else wrong URL, trigger off, failed check, no answer from the machine
     R-->>S: 404
+  else delivery already taken in
+    R-->>S: 200 { trigger }, no run
   else accepted
     R->>M: your prompt and the payload
     M-->>R: run started, within 15 seconds
@@ -84,13 +118,14 @@ sequenceDiagram
 | --- | --- | --- |
 | `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…" }` | The run started |
 | `200` | `{ "trigger": "…" }` | The payload reads as orders planted for the coworker: its thread was opened with nothing run, and the owner decides. See [Prompt injection](/prompt-injection#held-messages) |
+| `200` | `{ "trigger": "…" }` | The trigger already took in this delivery: nothing run again. See [One run per delivery](#one-run-per-delivery) |
 | `204` | empty | Passive visit, or `OPTIONS` |
 | `200` | empty | `HEAD` |
 | `405` | `{ "error": "Method not allowed" }` plus an `Allow` header | The trigger does not accept that method |
 | `413` | `{ "error": "Payload too large" }` | Body over 1 MB |
 | `404` | `{ "error": "Not found" }` | Everything else |
 
-That last row is deliberate. A malformed slug, a missing token, an unknown or switched-off coworker, a wrong token, a disabled trigger, a machine that did not acknowledge the call within 15 seconds and an engine that turned the call away all answer `404`, so nobody can probe which triggers exist on your account.
+That last row is deliberate. A malformed slug, a missing token, an unknown or switched-off coworker, a wrong token, a disabled trigger, a signature or body token that does not match, a verification Rerun cannot read, a machine that did not acknowledge the call within 15 seconds and an engine that turned the call away all answer `404`, so nobody can probe which triggers exist on your account.
 
 ## Passive visits
 
@@ -108,6 +143,8 @@ A `POST`, `PUT`, `PATCH` or `DELETE` always goes through to your coworker, whate
 | --- | --- |
 | Request body | 1 MB, `413` above |
 | Payload handed to the coworker | 64 KB, truncated |
+| Headers read for a check | 64, up to 8 KB each |
+| Delivery IDs remembered | 7 days, 200 characters each |
 | Time the front door waits for the machine to acknowledge | 15 seconds |
 | Rate limit | None |
 

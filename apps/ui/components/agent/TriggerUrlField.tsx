@@ -27,13 +27,15 @@ type TriggerUrlFieldProps = {
     agentId: string
     slug: string
     token: string
+    // The trigger also checks its caller, so holding the URL is no longer enough to start a run.
+    verified?: boolean
     rotating: boolean
     onRotate: () => void
     // Why issuing a new secret is out of reach: copying the URL stays open.
     rotateDisabledReason?: string
 }
 
-export function TriggerUrlField({ agentId, slug, token, rotating, onRotate, rotateDisabledReason }: TriggerUrlFieldProps) {
+export function TriggerUrlField({ agentId, slug, token, verified = false, rotating, onRotate, rotateDisabledReason }: TriggerUrlFieldProps) {
     const t = useTranslations('agent.triggerUrlField')
     const [copied, setCopied] = useState(false)
     const url = useTriggerUrl(agentId, slug, token)
@@ -66,7 +68,7 @@ export function TriggerUrlField({ agentId, slug, token, rotating, onRotate, rota
     }
 
     return (
-        <Field label={t('label')} helperText={t('helper')}>
+        <Field label={t('label')} helperText={verified ? t('verifiedHelper') : t('helper')}>
             <div className="flex items-center gap-1.5">
                 <code className="flex h-8 min-w-0 flex-1 items-center truncate rounded-md border border-input bg-muted/40 px-3 font-mono text-xs">{url}</code>
                 <Button size="icon-sm" variant="outline" aria-label={t('copy')} onClick={copy}>
