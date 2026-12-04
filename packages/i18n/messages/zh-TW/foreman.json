@@ -18,7 +18,18 @@
     "history": {
         "title": "對話",
         "close": "關閉",
-        "empty": "尚無討論串。"
+        "empty": "尚無討論串。",
+        "moreForGeneral": "一般的更多操作",
+        "clear": "清空對話",
+        "clearEmpty": "目前沒有可清空的內容",
+        "clearBusy": "請等待回覆完成",
+        "clearOutdated": "請更新這個工作區的機器，才能清空一般。",
+        "cleared": "一般已清空",
+        "clearConfirm": {
+            "title": "清空一般？",
+            "description": "一般中的所有訊息將被永久刪除，您和 {named, select, yes {{name}} other {Chief of Staff}} 都將看不到。您的討論串會保留。",
+            "confirm": "清空"
+        }
     },
     "resize": "調整對話視窗大小",
     "dock": {

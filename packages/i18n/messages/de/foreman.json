@@ -18,7 +18,18 @@
     "history": {
         "title": "Unterhaltungen",
         "close": "Schließen",
-        "empty": "Noch kein Thread."
+        "empty": "Noch kein Thread.",
+        "moreForGeneral": "Mehr für Allgemein",
+        "clear": "Unterhaltung leeren",
+        "clearEmpty": "Noch nichts zu leeren",
+        "clearBusy": "Warte, bis die Antwort fertig ist",
+        "clearOutdated": "Aktualisiere die Maschine dieses Workspace, um Allgemein zu leeren.",
+        "cleared": "Allgemein geleert",
+        "clearConfirm": {
+            "title": "Allgemein leeren?",
+            "description": "Alle Nachrichten in Allgemein werden endgültig gelöscht, für dich und für {named, select, yes {{name}} other {deinen Chief of Staff}}. Deine Threads bleiben erhalten.",
+            "confirm": "Leeren"
+        }
     },
     "resize": "Chatgröße ändern",
     "dock": {

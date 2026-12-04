@@ -204,7 +204,7 @@ export function useThreadArchive({ live, archived, archivedTotal, resolveId, onG
         return state === 'archived' || state === 'deleted'
     }
 
-    return { ...view, actionsFor, isGone, dialogs }
+    return { ...view, actionsFor, isGone, dialogs, deletable }
 }
 
 // A row of what waits on the person is drawn by the inbox of the kit, which takes its menu as a

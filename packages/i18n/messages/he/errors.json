@@ -49,6 +49,7 @@
     "conversationArchived": "השרשור הזה בארכיון. כדי להמשיך, יש לשחזר אותו.",
     "conversationNotArchivable": "אי אפשר להעביר את השיחה כללי לארכיון או למחוק אותה.",
     "conversationDeleteEngineOutdated": "יש לעדכן את המכונה של סביבת העבודה הזו כדי למחוק שרשורים. בינתיים אפשר להעביר אותם לארכיון.",
+    "generalNotClearable": "אפשר לנקות רק את כללי שלך.",
     "invalidFeatureRequest": "לבקשה הזו חסרה כותרת או שהיא ארוכה מדי.",
     "featureRequestsUnavailable": "בקשות לצוות {brand} לא זמינות בהתקנה הזו.",
     "requestAlreadyAnswered": "כבר ניתנה תשובה לבקשה הזו.",

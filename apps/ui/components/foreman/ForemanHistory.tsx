@@ -1,19 +1,24 @@
 'use client'
 
-import { needsHuman } from '@rerun/contracts'
+import { needsHuman, type SessionStatus } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { toast as notify } from 'sonner'
 
-import { renameSessionAction } from '@/app/api/_actions/session.actions'
+import { clearGeneralConversationAction, renameSessionAction } from '@/app/api/_actions/session.actions'
 import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
 import { ChatListRow, groupByDay } from '@/components/agent/sheet/AgentChatsList'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { ArchivedThreads, useThreadArchive } from '@/components/agent/sheet/ThreadArchive'
 import { Button } from '@/components/ui/button'
+import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Chip } from '@/components/ui/chip'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { TooltipLabeled } from '@/components/ui/tooltip'
-import { HistoryIcon, MessageCircle, MessagesSquare, PlusIcon, XIcon } from '@/lib/icons'
+import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
+import { useErrorText } from '@/hooks/useErrorText'
+import { useForemanName } from '@/hooks/useForemanName'
+import { EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, PlusIcon, Trash2Icon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 type ForemanHistoryProps = {
@@ -32,12 +37,18 @@ type ForemanHistoryProps = {
     onThreadGone: (sessionId: string) => void
     /** A thread renamed, archived, restored or deleted: the list is read again. */
     onChanged: () => void
+    /** This person's General once they spoke in it, null before: only then is there something to clear. */
+    general: { id: string; status: SessionStatus } | null
+    /** General is answering on screen: clearing it would cut the answer. */
+    generalBusy: boolean
+    /** General was cleared: the column opens on an empty one. */
+    onGeneralCleared: () => void
     /** At the start of the bar over the chat, where a coworker keeps its conversations: their button, and the list opens under it. */
     inBar?: boolean
 }
 
 /** Every conversation with the Chief of Staff, under its button in the header: General pinned on top, its threads by day. */
-export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntries, archived: archivedEntries, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, inBar = false }: ForemanHistoryProps) {
+export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntries, archived: archivedEntries, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, general, generalBusy, onGeneralCleared, inBar = false }: ForemanHistoryProps) {
     const t = useTranslations('foreman.history')
     const tThreads = useTranslations('foreman.threads')
     const tHeader = useTranslations('foreman.header')
@@ -58,6 +69,26 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
     const waitingEntries = entries.filter(entry => needsHuman(entry.status))
     const days = groupByDay(filter === 'needs' ? waitingEntries : entries, locale)
     const onClose = () => onOpenChange(false)
+
+    const errorText = useErrorText()
+    const foremanName = useForemanName()
+    const [confirmingClear, setConfirmingClear] = useState(false)
+    const [clearing, setClearing] = useState(false)
+    const clearLockedReason = !general ? t('clearEmpty') : generalBusy || general.status === 'working' ? t('clearBusy') : !threads.deletable ? t('clearOutdated') : undefined
+    const clearGeneral = async () => {
+        if (!general) return
+        setClearing(true)
+        try {
+            const result = await clearGeneralConversationAction(general.id).catch(() => ({ ok: false as const, error: '' }))
+            if (!result.ok) return void notify.error(errorText(result))
+            notify(t('cleared'))
+            onGeneralCleared()
+            onChanged()
+        } finally {
+            setClearing(false)
+            setConfirmingClear(false)
+        }
+    }
     const pick = (action: () => void) => () => {
         action()
         onClose()
@@ -110,14 +141,38 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
                     </div>
                     <div className="min-h-0 space-y-0.5 overflow-y-auto px-2 pb-2">
                         {filter === 'all' && (
-                            <button
-                                type="button"
-                                onClick={pick(onOpenGeneral)}
-                                className={cn('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium transition-colors', activeThreadId === null ? 'bg-muted/60' : 'hover:bg-muted/40')}
-                            >
-                                <MessagesSquare className="size-3.5 text-brand-text" />
-                                {tThreads('general')}
-                            </button>
+                            <div className="group/row relative [@media(hover:none)]:pe-8">
+                                <button
+                                    type="button"
+                                    onClick={pick(onOpenGeneral)}
+                                    className={cn('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium transition-colors', activeThreadId === null ? 'bg-muted/60' : 'hover:bg-muted/40')}
+                                >
+                                    <MessagesSquare className="size-3.5 text-brand-text" />
+                                    {tThreads('general')}
+                                </button>
+                                <div className="absolute end-1.5 top-1/2 flex -translate-y-1/2 items-center [@media(hover:none)]:end-0">
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button
+                                                aria-label={t('moreForGeneral')}
+                                                variant="ghost"
+                                                size="icon-sm"
+                                                className="bg-background opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 [@media(hover:none)]:bg-transparent [@media(hover:none)]:opacity-100"
+                                            >
+                                                <EllipsisIcon className="size-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end" className="w-auto">
+                                            <TooltipDisabledReason reason={clearLockedReason} side="left" className="flex w-full">
+                                                <DropdownMenuItem variant="destructive" disabled={!!clearLockedReason} onSelect={() => setConfirmingClear(true)} className="w-full">
+                                                    <Trash2Icon />
+                                                    {t('clear')}
+                                                </DropdownMenuItem>
+                                            </TooltipDisabledReason>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </div>
+                            </div>
                         )}
                         {days.map(({ day, entries: dayEntries }) => (
                             <div key={day} className="pb-1">
@@ -137,6 +192,18 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
                         )}
                     </div>
                     {threadArchive.dialogs}
+                    <ConfirmDialog
+                        open={confirmingClear}
+                        onOpenChange={next => !next && !clearing && setConfirmingClear(false)}
+                        title={t('clearConfirm.title')}
+                        description={t('clearConfirm.description', foremanName)}
+                        confirmLabel={t('clearConfirm.confirm')}
+                        pending={clearing}
+                        onConfirm={event => {
+                            event.preventDefault()
+                            void clearGeneral()
+                        }}
+                    />
                 </div>
             </PopoverContent>
         </Popover>

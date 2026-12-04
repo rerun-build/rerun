@@ -49,6 +49,7 @@
     "conversationArchived": "Ce fil est archivé. Restaurez-le pour continuer.",
     "conversationNotArchivable": "Général ne peut être ni archivé ni supprimé.",
     "conversationDeleteEngineOutdated": "Mettez à jour la machine de ce workspace pour supprimer des fils. Vous pouvez les archiver en attendant.",
+    "generalNotClearable": "Seul votre propre Général peut être effacé.",
     "invalidFeatureRequest": "Cette demande n'a pas de titre ou elle est trop longue.",
     "featureRequestsUnavailable": "Les demandes à l'équipe {brand} ne sont pas disponibles sur cette installation.",
     "requestAlreadyAnswered": "Cette demande a déjà reçu une réponse.",

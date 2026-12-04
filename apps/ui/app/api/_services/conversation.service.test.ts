@@ -2,14 +2,14 @@ import { assertAgentAccess, assertSessionInWorkspace, visibleSpaceIds, type Acto
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
-import { cancelRun, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals } from '@/lib/engine/client'
+import { cancelRun, deleteSession, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, supportsSessionArchive } from '@/lib/engine/client'
 import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptEngineSession, cancelSessionRuns, finalizeSession, listAgentConversations, listAgentSessions, listPendingCards, listAgentThreads, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations, SESSION_HISTORY_LIMIT, THREAD_PAGE_SIZE } from './conversation.service'
+import { adoptEngineSession, cancelSessionRuns, clearGeneralConversation, deleteConversation, finalizeSession, listAgentConversations, listAgentSessions, listPendingCards, listAgentThreads, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations, SESSION_HISTORY_LIMIT, THREAD_PAGE_SIZE } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn() }))
@@ -22,7 +22,10 @@ vi.mock('@/app/api/_auth/access', async importOriginal => {
     return { ...actual, assertAgentAccess: vi.fn(), assertSessionInWorkspace: vi.fn(), visibleSpaceIds: vi.fn(actual.visibleSpaceIds) }
 })
 vi.mock('@/app/api/_services/chat.service', () => ({ createSessionRow: vi.fn(), resolveAgentTarget: vi.fn(), getSessionEngineContext: vi.fn(), updateSessionStatus: vi.fn(), lastRunError: vi.fn(), listSessionRuns: vi.fn(), readUsageSeed: vi.fn() }))
-vi.mock('@/lib/engine/client', () => ({ cancelRun: vi.fn(), getSession: vi.fn(), getSessionMessagePage: vi.fn(), getSessionMessages: vi.fn(), listRuns: vi.fn(), listSessions: vi.fn(), listSkillProposals: vi.fn() }))
+vi.mock('@/lib/engine/client', async importOriginal => {
+    const { EngineRequestError } = await importOriginal<typeof import('@/lib/engine/client')>()
+    return { EngineRequestError, cancelRun: vi.fn(), deleteSession: vi.fn(), getSession: vi.fn(), getSessionMessagePage: vi.fn(), getSessionMessages: vi.fn(), listRuns: vi.fn(), listSessions: vi.fn(), listSkillProposals: vi.fn(), supportsSessionArchive: vi.fn() }
+})
 vi.mock('@/lib/chat/engine-history', () => ({ transformEngineMessages: vi.fn() }))
 
 const ctx = { userId: 'admin', role: 'admin', boxScope: 'all', supabase: {}, workspace: { id: 7 } } as unknown as WorkspaceContext
@@ -356,6 +359,86 @@ describe('renameSession', () => {
         vi.mocked(assertSessionInWorkspace).mockRejectedValue(new AuthorizationError('sessionNotFound'))
 
         await expect(renameSession('foreign-session', 'Mine')).rejects.toBeInstanceOf(AuthorizationError)
+
+        expect(db.writes('sessions')).toEqual([])
+    })
+})
+
+describe('clearGeneralConversation', () => {
+    const conn = { baseUrl: 'http://engine', apiKey: 'key' }
+
+    function conversation(kind: 'general' | 'thread', ownerUserId: string | null = 'admin') {
+        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'general-1', agent_id: 'cos-1', engine_session_id: 'engine-general', engine_agent_id: 'foreman', updated_at: '2026-12-04T08:00:00Z', owner_user_id: ownerUserId, archived_at: null })
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { kind }, error: null } as never)
+        vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'cos-1', conn, engineAgentId: 'foreman', engineSessionId: 'engine-general' } as never)
+        vi.mocked(supportsSessionArchive).mockResolvedValue(true)
+        const db = fakeSupabase()
+        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        return db
+    }
+
+    beforeEach(() => vi.clearAllMocks())
+
+    it('deletes what was said on the machine, then the row and its copy for the shipped builds', async () => {
+        const db = conversation('general')
+
+        expect(await clearGeneralConversation('general-1', adminActor)).toBe(true)
+
+        expect(deleteSession).toHaveBeenCalledWith(conn, 'foreman', 'engine-general')
+        expect(db.writes('sessions')).toEqual([{ method: 'delete', payload: undefined, filters: [{ table: 'sessions', method: 'eq', args: ['id', 'general-1'] }] }])
+        expect(db.writes('foreman_conversations').map(write => write.method)).toEqual(['delete'])
+    })
+
+    it('still clears a General the machine no longer holds', async () => {
+        const db = conversation('general')
+        vi.mocked(deleteSession).mockRejectedValue(new EngineRequestError('session not found', 404))
+
+        expect(await clearGeneralConversation('general-1', adminActor)).toBe(true)
+
+        expect(db.writes('sessions').map(write => write.method)).toEqual(['delete'])
+    })
+
+    it('leaves a thread to Delete', async () => {
+        const db = conversation('thread')
+
+        expect(await clearGeneralConversation('general-1', adminActor)).toBe(false)
+
+        expect(deleteSession).not.toHaveBeenCalled()
+        expect(db.writes('sessions')).toEqual([])
+    })
+
+    it('never clears a General every member shares', async () => {
+        const db = conversation('general', null)
+
+        expect(await clearGeneralConversation('general-1', adminActor)).toBe(false)
+
+        expect(deleteSession).not.toHaveBeenCalled()
+        expect(db.writes('sessions')).toEqual([])
+    })
+
+    it('keeps everything on a machine that predates deleting a conversation', async () => {
+        const db = conversation('general')
+        vi.mocked(supportsSessionArchive).mockResolvedValue(false)
+
+        await expect(clearGeneralConversation('general-1', adminActor)).rejects.toMatchObject({ code: 'conversationDeleteEngineOutdated' })
+
+        expect(deleteSession).not.toHaveBeenCalled()
+        expect(db.writes('sessions')).toEqual([])
+    })
+
+    it('reaches nothing of another member', async () => {
+        const db = conversation('general')
+        vi.mocked(assertSessionInWorkspace).mockRejectedValue(new AuthorizationError('sessionNotFound'))
+
+        await expect(clearGeneralConversation('general-1', adminActor)).rejects.toBeInstanceOf(AuthorizationError)
+
+        expect(db.writes('sessions')).toEqual([])
+    })
+
+    it('leaves deleteConversation refusing General', async () => {
+        const db = conversation('general')
+
+        expect(await deleteConversation('general-1', adminActor)).toBe(false)
 
         expect(db.writes('sessions')).toEqual([])
     })

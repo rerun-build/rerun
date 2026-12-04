@@ -18,7 +18,18 @@
     "history": {
         "title": "대화",
         "close": "닫기",
-        "empty": "아직 스레드가 없어요."
+        "empty": "아직 스레드가 없어요.",
+        "moreForGeneral": "일반 더보기",
+        "clear": "대화 비우기",
+        "clearEmpty": "아직 비울 내용이 없어요",
+        "clearBusy": "답변이 끝날 때까지 기다려 주세요",
+        "clearOutdated": "일반을 비우려면 이 워크스페이스의 머신을 업데이트하세요.",
+        "cleared": "일반을 비웠어요",
+        "clearConfirm": {
+            "title": "일반을 비울까요?",
+            "description": "일반의 모든 메시지가 나와 {named, select, yes {{name}} other {Chief of Staff}}에게서 영구적으로 삭제돼요. 스레드는 그대로 남아요.",
+            "confirm": "비우기"
+        }
     },
     "resize": "대화 크기 조절",
     "dock": {

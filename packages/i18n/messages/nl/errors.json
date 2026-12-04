@@ -49,6 +49,7 @@
     "conversationArchived": "Deze thread is gearchiveerd. Zet hem terug om verder te gaan.",
     "conversationNotArchivable": "General kan niet worden gearchiveerd of verwijderd.",
     "conversationDeleteEngineOutdated": "Werk de machine van deze workspace bij om threads te verwijderen. Archiveren kan intussen wel.",
+    "generalNotClearable": "Alleen je eigen General kan worden gewist.",
     "invalidFeatureRequest": "Dit verzoek heeft geen titel of is te lang.",
     "featureRequestsUnavailable": "Verzoeken aan het {brand}-team zijn niet beschikbaar op deze installatie.",
     "requestAlreadyAnswered": "Dit verzoek is al beantwoord.",

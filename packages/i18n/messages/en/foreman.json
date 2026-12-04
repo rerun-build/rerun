@@ -22,6 +22,9 @@
         "threads.untitled": "Title of a thread the person just opened with New conversation, before they wrote anything in it.",
         "header.conversations": "Tooltip and label of the clock button that lists every conversation with the Chief of Staff.",
         "history.title": "Title of the list of every conversation with the Chief of Staff: General and its threads.",
+        "history.clear": "Menu item on General, the person's main conversation with the Chief of Staff: deletes every message of it for good. Its threads stay.",
+        "history.clearConfirm.description": "Shown before clearing General. {named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
+        "history.clearBusy": "Tooltip on the disabled Clear item while the Chief of Staff is still answering in General.",
         "pill.ask": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "teamEmptyState.greeting": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "teamEmptyState.greetingNamed": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used."
@@ -45,7 +48,18 @@
     "history": {
         "title": "Conversations",
         "close": "Close",
-        "empty": "No thread yet."
+        "empty": "No thread yet.",
+        "moreForGeneral": "More for General",
+        "clear": "Clear conversation",
+        "clearEmpty": "Nothing to clear yet",
+        "clearBusy": "Wait until the answer is finished",
+        "clearOutdated": "Update the machine of this workspace to clear General.",
+        "cleared": "General cleared",
+        "clearConfirm": {
+            "title": "Clear General?",
+            "description": "Every message of General is deleted for good, for you and for {named, select, yes {{name}} other {the Chief of Staff}}. Your threads stay.",
+            "confirm": "Clear"
+        }
     },
     "resize": "Resize chat",
     "dock": {

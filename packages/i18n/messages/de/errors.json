@@ -49,6 +49,7 @@
     "conversationArchived": "Dieser Thread ist archiviert. Stelle ihn wieder her, um weiterzumachen.",
     "conversationNotArchivable": "Allgemein kann weder archiviert noch gelöscht werden.",
     "conversationDeleteEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um Threads zu löschen. Bis dahin kannst du sie archivieren.",
+    "generalNotClearable": "Nur dein eigenes Allgemein kann geleert werden.",
     "invalidFeatureRequest": "Dieser Anfrage fehlt ein Titel oder sie ist zu lang.",
     "featureRequestsUnavailable": "Anfragen an das {brand}-Team sind in dieser Installation nicht verfügbar.",
     "requestAlreadyAnswered": "Diese Anfrage wurde bereits beantwortet.",

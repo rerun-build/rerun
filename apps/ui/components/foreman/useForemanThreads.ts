@@ -1,6 +1,6 @@
 'use client'
 
-import type { Conversation } from '@rerun/contracts'
+import type { Conversation, SessionStatus } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
@@ -37,7 +37,8 @@ function historyEntryOf(conversation: Thread): SessionHistoryEntry {
     return { ...threadRowOf(conversation), agentId: conversation.agentId, engineSessionId: conversation.engineSessionId, originAgentName: null, kind: 'thread', archivedAt: conversation.archivedAt ?? null }
 }
 
-export type ForemanThreads = { threads: ThreadRow[]; entries: SessionHistoryEntry[]; archived: SessionHistoryEntry[]; sessionIds: ReadonlySet<string>; refresh: () => void }
+// `general`: this person's General once they spoke in it, null before.
+export type ForemanThreads = { threads: ThreadRow[]; entries: SessionHistoryEntry[]; archived: SessionHistoryEntry[]; sessionIds: ReadonlySet<string>; general: { id: string; status: SessionStatus } | null; refresh: () => void }
 
 /**
  * General's threads, the newest first: as branches of General (`threads`) and as rows of the list of
@@ -88,11 +89,13 @@ export function useForemanThreads(enabled: boolean): ForemanThreads {
     return useMemo(() => {
         const all = conversations.filter(isThread)
         const threads = all.filter(thread => !thread.archivedAt)
+        const general = conversations.find(conversation => conversation.kind === 'general' && conversation.id)
         return {
             threads: threads.map(threadRowOf),
             entries: threads.map(historyEntryOf),
             archived: all.filter(thread => thread.archivedAt).map(historyEntryOf),
             sessionIds: new Set(conversations.flatMap(conversation => conversation.id ?? [])),
+            general: general?.id ? { id: general.id, status: general.status } : null,
             refresh,
         }
     }, [conversations, refresh])

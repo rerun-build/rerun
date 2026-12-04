@@ -582,10 +582,25 @@ export async function restoreConversation(sessionId: string, actor?: Actor): Pro
 // machine holds and the hub does not.
 export async function deleteConversation(sessionId: string, actor?: Actor): Promise<boolean> {
     const session = await assertSessionInWorkspace(sessionId, actor)
-    const supabase = createServiceRoleClient()
-    const { data: row } = await selectMaybeSingle(supabase, 'sessions', ['kind'] as const, { id: session.id })
+    const { data: row } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['kind'] as const, { id: session.id })
     if (row?.kind !== 'thread') return false
-    const ctx = await getSessionEngineContext(session.id, actor)
+    await removeConversation(session.id, actor)
+    return true
+}
+
+// A General held by one member, emptied for good on their word: the machine deletes what was said and
+// the row goes, so the next message opens a new General. One every member shares is never emptied
+// for all of them. Its threads stay.
+export async function clearGeneralConversation(sessionId: string, actor?: Actor): Promise<boolean> {
+    const session = await assertSessionInWorkspace(sessionId, actor)
+    const { data: row } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['kind'] as const, { id: session.id })
+    if (row?.kind !== 'general' || !session.owner_user_id) return false
+    await removeConversation(session.id, actor)
+    return true
+}
+
+async function removeConversation(sessionId: string, actor?: Actor): Promise<void> {
+    const ctx = await getSessionEngineContext(sessionId, actor)
     if (ctx?.engineSessionId) {
         if (!(await supportsSessionArchive(ctx.conn))) throw new ApiError(409, refusal('conversationDeleteEngineOutdated'))
         try {
@@ -594,10 +609,10 @@ export async function deleteConversation(sessionId: string, actor?: Actor): Prom
             if (!(err instanceof EngineRequestError && err.status === 404)) throw err
         }
     }
-    const { error } = await supabase.from('sessions').delete().eq('id', session.id)
-    if (error) throw new Error(`Failed to delete session ${session.id}: ${error.message}`)
-    await supabase.from('foreman_conversations').delete().eq('id', session.id)
-    return true
+    const supabase = createServiceRoleClient()
+    const { error } = await supabase.from('sessions').delete().eq('id', sessionId)
+    if (error) throw new Error(`Failed to delete session ${sessionId}: ${error.message}`)
+    await supabase.from('foreman_conversations').delete().eq('id', sessionId)
 }
 
 // False only when the machine of the workspace answers that it predates deleting a conversation: the

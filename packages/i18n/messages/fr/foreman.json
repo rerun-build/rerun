@@ -18,7 +18,18 @@
     "history": {
         "title": "Conversations",
         "close": "Fermer",
-        "empty": "Aucun fil pour l’instant."
+        "empty": "Aucun fil pour l’instant.",
+        "moreForGeneral": "Plus d’actions pour Général",
+        "clear": "Effacer la conversation",
+        "clearEmpty": "Rien à effacer pour l’instant",
+        "clearBusy": "Attendez la fin de la réponse",
+        "clearOutdated": "Mettez à jour la machine de ce workspace pour effacer Général.",
+        "cleared": "Général effacé",
+        "clearConfirm": {
+            "title": "Effacer Général ?",
+            "description": "Tous les messages de Général sont supprimés définitivement, pour vous et pour {named, select, yes {{name}} other {votre Chief of Staff}}. Vos fils restent.",
+            "confirm": "Effacer"
+        }
     },
     "resize": "Redimensionner le chat",
     "dock": {

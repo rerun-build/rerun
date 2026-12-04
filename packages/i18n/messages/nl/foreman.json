@@ -18,7 +18,18 @@
     "history": {
         "title": "Gesprekken",
         "close": "Sluiten",
-        "empty": "Nog geen thread."
+        "empty": "Nog geen thread.",
+        "moreForGeneral": "Meer voor General",
+        "clear": "Gesprek wissen",
+        "clearEmpty": "Nog niets om te wissen",
+        "clearBusy": "Wacht tot het antwoord klaar is",
+        "clearOutdated": "Werk de machine van deze workspace bij om General te wissen.",
+        "cleared": "General gewist",
+        "clearConfirm": {
+            "title": "General wissen?",
+            "description": "Alle berichten in General worden definitief verwijderd, voor jou en voor {named, select, yes {{name}} other {je Chief of Staff}}. Je threads blijven bestaan.",
+            "confirm": "Wissen"
+        }
     },
     "resize": "Chatgrootte aanpassen",
     "dock": {

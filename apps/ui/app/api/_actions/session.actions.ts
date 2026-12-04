@@ -4,10 +4,10 @@ import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
 import { ApiError } from '@/lib/api-error'
-import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { historyCursorSchema, sessionHistoryFilterSchema, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage } from '@/app/api/_services/conversation.service'
+import { adoptEngineSession, archiveConversation, cancelSessionRuns, clearGeneralConversation, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage } from '@/app/api/_services/conversation.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
     await finalizeSession(sessionId, status, options).catch(() => {})
@@ -55,10 +55,10 @@ export async function listArchivedAgentSessionsAction(agentId: string): Promise<
 
 export type ThreadActionResult = { ok: true } | ActionFailure
 
-// False from the service means General, which is never archived nor deleted.
-async function threadAction(act: () => Promise<boolean>): Promise<ThreadActionResult> {
+// False from the service is `refused`: by default General, which is never archived nor deleted.
+async function threadAction(act: () => Promise<boolean>, refused: ErrorCode = 'conversationNotArchivable'): Promise<ThreadActionResult> {
     try {
-        return (await act()) ? { ok: true } : failure('conversationNotArchivable')
+        return (await act()) ? { ok: true } : failure(refused)
     } catch (err) {
         if (err instanceof ApiError && err.code) return failure(err.code)
         return failureOf(err)
@@ -81,6 +81,10 @@ export async function restoreConversationAction(sessionId: string): Promise<Thre
 
 export async function deleteConversationAction(sessionId: string): Promise<ThreadActionResult> {
     return threadAction(() => deleteConversation(sessionId))
+}
+
+export async function clearGeneralConversationAction(sessionId: string): Promise<ThreadActionResult> {
+    return threadAction(() => clearGeneralConversation(sessionId), 'generalNotClearable')
 }
 
 export async function renameSessionAction(sessionId: string, title: string): Promise<boolean> {

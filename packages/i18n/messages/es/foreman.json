@@ -18,7 +18,18 @@
     "history": {
         "title": "Conversaciones",
         "close": "Cerrar",
-        "empty": "Aún no hay hilos."
+        "empty": "Aún no hay hilos.",
+        "moreForGeneral": "Más para General",
+        "clear": "Vaciar conversación",
+        "clearEmpty": "Aún no hay nada que vaciar",
+        "clearBusy": "Espera a que termine la respuesta",
+        "clearOutdated": "Actualiza la máquina de este workspace para vaciar General.",
+        "cleared": "General vaciado",
+        "clearConfirm": {
+            "title": "¿Vaciar General?",
+            "description": "Todos los mensajes de General se eliminan definitivamente, para ti y para {named, select, yes {{name}} other {tu Chief of Staff}}. Tus hilos se conservan.",
+            "confirm": "Vaciar"
+        }
     },
     "resize": "Cambiar tamaño del chat",
     "dock": {

@@ -114,6 +114,8 @@ type ForemanState = {
     openThread: (sessionId: string) => void
     /** General's id, once the server named it: the one it reopened, or the one a send landed in. */
     setGeneral: (sessionId: string) => void
+    /** General was cleared: the column opens on an empty one, which the next message starts anew. */
+    startGeneralOver: () => void
     setActivity: (activity: OrbActivity) => void
     setEngineRunId: (engineRunId: string | null) => void
     setSurface: (surface: ForemanSurface) => void
@@ -223,6 +225,12 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
         if (get().sessionId !== sessionId) set({ ...CONVERSATION_SWITCH, sessionId, draftId: null })
     },
     setGeneral: sessionId => set({ generalId: sessionId, sessionId }),
+    // A thread on screen stays there: only the General it goes back to is new.
+    startGeneralOver: () => {
+        const { sessionId, generalId } = get()
+        const fresh = freshGeneral()
+        set(sessionId === generalId ? { ...CONVERSATION_SWITCH, ...fresh } : { generalId: fresh.generalId })
+    },
     setActivity: activity => set({ activity }),
     setEngineRunId: engineRunId => set({ engineRunId }),
     setSurface: surface => set({ surface }),

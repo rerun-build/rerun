@@ -49,6 +49,7 @@
     "conversationArchived": "這個討論串已封存。請還原後繼續。",
     "conversationNotArchivable": "一般對話無法封存或刪除。",
     "conversationDeleteEngineOutdated": "請更新這個工作區的機器，才能刪除討論串。在此之前，您可以先將其封存。",
+    "generalNotClearable": "只能清空您自己的一般對話。",
     "invalidFeatureRequest": "此請求缺少標題或內容過長。",
     "featureRequestsUnavailable": "此安裝版本無法向 {brand} 團隊提出請求。",
     "requestAlreadyAnswered": "此請求已經回覆過了。",

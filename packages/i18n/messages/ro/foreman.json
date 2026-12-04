@@ -18,7 +18,18 @@
     "history": {
         "title": "Conversații",
         "close": "Închideți",
-        "empty": "Niciun fir deocamdată."
+        "empty": "Niciun fir deocamdată.",
+        "moreForGeneral": "Mai multe pentru General",
+        "clear": "Șterge conversația",
+        "clearEmpty": "Nu e nimic de șters deocamdată",
+        "clearBusy": "Așteptați să se termine răspunsul",
+        "clearOutdated": "Actualizați mașina acestui spațiu de lucru pentru a șterge General.",
+        "cleared": "General a fost șters",
+        "clearConfirm": {
+            "title": "Ștergeți General?",
+            "description": "Toate mesajele din General sunt șterse definitiv, pentru dvs. și pentru {named, select, yes {{name}} other {Chief of Staff}}. Firele dvs. rămân.",
+            "confirm": "Șterge"
+        }
     },
     "resize": "Redimensionați chatul",
     "dock": {

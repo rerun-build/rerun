@@ -49,6 +49,7 @@
     "conversationArchived": "Este hilo está archivado. Restáuralo para continuar.",
     "conversationNotArchivable": "General no se puede archivar ni eliminar.",
     "conversationDeleteEngineOutdated": "Actualiza la máquina de este workspace para eliminar hilos. Mientras tanto, puedes archivarlos.",
+    "generalNotClearable": "Solo se puede vaciar tu propio General.",
     "invalidFeatureRequest": "A esta solicitud le falta un título o es demasiado larga.",
     "featureRequestsUnavailable": "Las solicitudes al equipo de {brand} no están disponibles en esta instalación.",
     "requestAlreadyAnswered": "Esta solicitud ya fue respondida.",

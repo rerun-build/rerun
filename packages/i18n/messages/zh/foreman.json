@@ -18,7 +18,18 @@
     "history": {
         "title": "对话",
         "close": "关闭",
-        "empty": "还没有对话串。"
+        "empty": "还没有对话串。",
+        "moreForGeneral": "常规的更多操作",
+        "clear": "清空对话",
+        "clearEmpty": "暂无可清空的内容",
+        "clearBusy": "请等待回复完成",
+        "clearOutdated": "请更新此工作区的机器以清空常规。",
+        "cleared": "常规已清空",
+        "clearConfirm": {
+            "title": "清空常规？",
+            "description": "常规中的所有消息将被永久删除，您和 {named, select, yes {{name}} other {Chief of Staff}} 都将看不到。您的对话串会保留。",
+            "confirm": "清空"
+        }
     },
     "resize": "调整聊天大小",
     "dock": {

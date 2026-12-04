@@ -49,6 +49,7 @@
     "conversationArchived": "Bu konu arşivlendi. Devam etmek için geri yükleyin.",
     "conversationNotArchivable": "Genel arşivlenemez veya silinemez.",
     "conversationDeleteEngineOutdated": "Konuları silmek için bu çalışma alanının makinesini güncelleyin. Bu arada onları arşivleyebilirsiniz.",
+    "generalNotClearable": "Yalnızca kendi Genel sohbetiniz temizlenebilir.",
     "invalidFeatureRequest": "Bu talebin başlığı yok ya da çok uzun.",
     "featureRequestsUnavailable": "{brand} ekibine talepler bu kurulumda kullanılamıyor.",
     "requestAlreadyAnswered": "Bu isteğe zaten yanıt verildi.",
