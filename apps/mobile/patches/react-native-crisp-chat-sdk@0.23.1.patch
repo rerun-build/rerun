@@ -1,0 +1,17 @@
+diff --git a/ios/NativeCrispModule.mm b/ios/NativeCrispModule.mm
+index c597d93d2a92983ac640e90569fd4c483fb036d4..1b3375eb343589322d4f43e28e72e597e3d328f0 100644
+--- a/ios/NativeCrispModule.mm
++++ b/ios/NativeCrispModule.mm
+@@ -1,10 +1,11 @@
+ #import "NativeCrispModule.h"
++// The generated Swift header names RCTPromiseResolveBlock: React Native 0.88 no longer brings it in on its own.
++#import <React/RCTBridgeModule.h>
+ #if __has_include(<react_native_crisp_chat_sdk/react_native_crisp_chat_sdk-Swift.h>)
+ #import <react_native_crisp_chat_sdk/react_native_crisp_chat_sdk-Swift.h>
+ #else
+ #import "react_native_crisp_chat_sdk-Swift.h"
+ #endif
+-#import <React/RCTBridgeModule.h>
+ #import <React/RCTUtils.h>
+ 
+ #ifdef RCT_NEW_ARCH_ENABLED

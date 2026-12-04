@@ -10,6 +10,7 @@ import { forgetGoogleAccount } from '@/auth/google'
 import { readOwesSecondStep } from '@/auth/second-step'
 import { bootstrap } from '@/auth/sign-in'
 import { supabase } from '@/auth/supabase'
+import { forgetSupportChat } from '@/components/home/account-actions'
 import { cachedMe, clearLocalCache } from '@/data/local-cache'
 import { forgetPerson, identifyPerson, registerWorkspace } from '@/lib/analytics'
 import { registerDevice, unregisterDevice } from '@/notifications/push'
@@ -96,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 setMe(null)
                 picked.current = null
                 clearLocalCache()
+                forgetSupportChat()
             }
         })
         return () => listener.subscription.unsubscribe()
@@ -197,6 +199,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setMe(null)
         picked.current = null
         clearLocalCache()
+        forgetSupportChat()
         clearWidgets().catch(error => console.warn('[widgets] not cleared', error))
         clearPushPortraits().catch(error => console.warn('[push] portraits not cleared', error))
         try {

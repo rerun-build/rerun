@@ -84,6 +84,8 @@ jest.mock('@/lib/analytics', () => ({ identifyPerson: () => {}, registerWorkspac
 jest.mock('@/notifications/push', () => ({ registerDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device registered with ${accessToken}`), unregisterDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device unregistered with ${accessToken}`) }))
 const mockClearWidgets = jest.fn(async () => {})
 jest.mock('@/widgets/refresh', () => ({ clearWidgets: () => mockClearWidgets() }))
+const mockForgetSupportChat = jest.fn()
+jest.mock('@/components/home/account-actions', () => ({ forgetSupportChat: () => mockForgetSupportChat() }))
 
 function Probe({ onAuth }: { onAuth: (value: ReturnType<typeof useAuth>) => void }) {
     const value = useAuth()
@@ -306,6 +308,16 @@ describe('signing out', () => {
 
         expect(auth.me).toBeNull()
         expect(mockClearWidgets).toHaveBeenCalledTimes(1)
+    })
+
+    it('unbinds the support chat, so the next account on this phone does not read its conversation', async () => {
+        mockForgetSupportChat.mockClear()
+        mockBootstrap.mockResolvedValue(meOf(B))
+        await renderSignedIn()
+
+        await act(() => auth.signOut())
+
+        expect(mockForgetSupportChat).toHaveBeenCalled()
     })
 
     // RER-675: the phone kept ringing for nobody, and its next account got no push for a month.

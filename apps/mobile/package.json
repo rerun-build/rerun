@@ -50,6 +50,7 @@
         "prism-react-renderer": "^2.4.1",
         "react": "19.3.0",
         "react-native": "0.88.1",
+        "react-native-crisp-chat-sdk": "0.23.1",
         "react-native-gesture-handler": "~3.3.0",
         "react-native-passkeys": "0.4.2",
         "react-native-reanimated": "4.7.1",
