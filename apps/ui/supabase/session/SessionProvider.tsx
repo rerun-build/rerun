@@ -78,6 +78,8 @@ export type SessionContextValue = {
     // workspace and again when it is stamped onboarded, rather than streamed: it is only ever read
     // to pre-filter suggestions.
     workspaceAnswers: WorkspaceAnswers | null
+    // Reads them again, for a caller that just changed them server-side. Optional for the labs' fixtures.
+    refreshWorkspaceAnswers?: () => void
     // The caller's role in the tab's workspace, `null` until it is read.
     role: WorkspaceRole | null
     // Whether the caller uses every Box open to the workspace or only the ones named to them,
@@ -114,6 +116,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     const [loadedAnswers, setLoadedAnswers] = useState<{ workspaceId: number; answers: WorkspaceAnswers | null } | null>(null)
     const [loadedRole, setLoadedRole] = useState<{ workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff: boolean } | null>(null)
     const [roleReads, setRoleReads] = useState(0)
+    const [answersReads, setAnswersReads] = useState(0)
     const [workspaces, setWorkspaces] = useState<Workspace[]>([])
     const [session, setSession] = useState<Session | null>(null)
     const [phoneRead, setPhoneRead] = useState<{ userId: string; status: PhoneStatus } | null>(null)
@@ -230,7 +233,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         return () => {
             cancelled = true
         }
-    }, [workspaceId, workspace?.onboarded_at])
+    }, [workspaceId, workspace?.onboarded_at, answersReads])
+    const refreshWorkspaceAnswers = useCallback(() => setAnswersReads(reads => reads + 1), [])
 
     // `is_internal` lets PostHog filter the team out of every funnel, and the $set_once UTMs
     // freeze first-touch attribution on the person even when the event-level cookie is gone.
@@ -482,7 +486,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         router.push(routes.auth)
     }
 
-    return <SessionContext.Provider value={{ user, workspace, workspaceAnswers, role, boxScope, organizationStaff, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading: userLoading || workspaceLoading, signOut, refreshWorkspace: fetchWorkspace, refreshUser: fetchUser }}>{children}</SessionContext.Provider>
+    return <SessionContext.Provider value={{ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading: userLoading || workspaceLoading, signOut, refreshWorkspace: fetchWorkspace, refreshUser: fetchUser }}>{children}</SessionContext.Provider>
 }
 
 // For the render labs, which draw session-bound components with no signed-in user behind them.

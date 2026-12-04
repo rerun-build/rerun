@@ -9,6 +9,7 @@ import { featuresForActor } from '@/lib/workspace/features.server'
 import { foremanEngineBrief } from './engine-brief'
 import { mintForemanHubToken } from './hub-token'
 import type { ForemanState } from './phase'
+import { drawsPlanCard } from './subscription-offer'
 
 type ForemanTurnChoice = Pick<ChatParams, 'connectionId' | 'model' | 'effort' | 'source'> & { greeting?: boolean; typed?: boolean }
 
@@ -20,7 +21,7 @@ export async function foremanTurnParams(ctx: WorkspaceContext, state: ForemanSta
     const allowed = await featuresForActor(actor)
     return {
         ...choice,
-        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn) }), hubToken: mintForemanHubToken(ctx.workspace.id, ctx.userId) ?? undefined },
+        foreman: { ...foremanEngineBrief(state, { greeting, typed, allowed, planCard: allowed.aiProviders && drawsPlanCard(state.client, choice.source), vault: await supportsForemanVault(target.conn), brainSkills: await supportsBrainSkillAudience(target.conn), serviceTarget: await supportsServiceTarget(target.conn) }), hubToken: mintForemanHubToken(ctx.workspace.id, ctx.userId) ?? undefined },
         callableAgentIds: await callableEngineAgentIds(actor),
     }
 }

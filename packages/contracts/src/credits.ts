@@ -5,6 +5,10 @@ export const CREDITS_PER_USD = 100
 
 export const MICROS_PER_CREDIT = 10_000
 
+// Under this share of its credit, a workspace hears that it runs low: the `credit.low` webhook, and the
+// one relaunch of the Chief of Staff's plan card.
+export const LOW_CREDIT_SHARE = 0.2
+
 export const creditsFromUsd = (usd: number) => Math.round(usd * CREDITS_PER_USD)
 
 export const creditsFromMicros = (micros: number) => Math.round(micros / MICROS_PER_CREDIT)

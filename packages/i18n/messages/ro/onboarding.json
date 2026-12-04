@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Abonamentul AI",
             "title": "Conectați abonamentul AI.",
-            "line": "Coworkerii rulează pe abonamentul Claude, ChatGPT sau OpenCode pe care îl plătiți deja. Preferați plata per token? Aduceți o cheie Anthropic, OpenAI, Google sau OpenRouter, ori un model găzduit de dumneavoastră."
+            "line": "Coworkerii rulează pe abonamentul Claude, ChatGPT, SuperGrok sau OpenCode pe care îl plătiți deja. Preferați plata per token? Aduceți o cheie Anthropic, OpenAI, Google sau OpenRouter, ori un model găzduit de dumneavoastră."
         },
         "create": {
             "tab": "Coworkeri",

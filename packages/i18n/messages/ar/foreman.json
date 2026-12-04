@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "اربط اشتراكك في الذكاء الاصطناعي",
-                "description": "Claude أو ChatGPT أو Gemini أو مفتاح API الخاص بك."
+                "description": "Claude أو ChatGPT أو SuperGrok أو مفتاح API الخاص بك."
             },
             "invite": {
                 "title": "ادعُ عضوًا في الفريق",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "ساعدني في إنشاء زميلي الأول",
-            "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT، أو مفتاح API",
+            "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT أو SuperGrok، أو مفتاح API",
             "invite": "ساعدني في دعوة عضو في الفريق إلى مساحة عملي",
             "schedule": "جدول مهمة متكررة لأحد زملائي"
         }
@@ -174,5 +174,17 @@
             "title": "أنشئ زميلًا جديدًا",
             "description": "لمهمة لا يقوم بها أحد في الفريق بعد"
         }
+    },
+    "subscriptionCard": {
+        "title": "شغّل زملاءك على خطتك الخاصة",
+        "creditLeft": "تبقّى {left} من {total} رصيد",
+        "ownPlan": "مع خطتك، لا يكلّف التشغيل أي رصيد",
+        "connect": "ربط",
+        "apiKey": "استخدام مفتاح API",
+        "notNow": "ليس الآن",
+        "connected": "تم ربط {name}",
+        "connectedDetail": "يعمل زملاؤك الآن عليه.",
+        "declined": "ستبقى على أرصدة {brand} حاليًا",
+        "connectLater": "ربط خطة"
     }
 }

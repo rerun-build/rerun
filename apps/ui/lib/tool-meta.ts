@@ -223,6 +223,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
     focus_agent: BotIcon,
     show_agents: UsersIcon,
     open_connector_setup: PlugIcon,
+    offer_subscription: CoinsIcon,
     open_settings: SettingsIcon,
     recenter_board: FocusCenterIcon,
     open_brain_page: BrainIcon,

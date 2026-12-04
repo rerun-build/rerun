@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Ваш AI-план",
             "title": "Підключіть свою AI-підписку.",
-            "line": "Ваші колеги працюють на плані Claude, ChatGPT або OpenCode, за який ви вже платите. Хочете оплату за токени? Додайте ключ Anthropic, OpenAI, Google чи OpenRouter або власну модель."
+            "line": "Ваші колеги працюють на плані Claude, ChatGPT, SuperGrok або OpenCode, за який ви вже платите. Хочете оплату за токени? Додайте ключ Anthropic, OpenAI, Google чи OpenRouter або власну модель."
         },
         "create": {
             "tab": "Колеги",

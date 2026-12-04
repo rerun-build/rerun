@@ -9,7 +9,8 @@ import { KICKOFF_MARKER } from './kickoff-marker'
 import { describeNeed } from './needs'
 import { brandOf, foremanUseCases, isMobileApp } from './phase'
 import type { ForemanState } from './phase'
-import { checklistBlock } from './checklist-block'
+import { checklistBlock, subscriptionRelaunchBlock } from './checklist-block'
+import { offerDeclined } from './subscription-offer'
 
 // One definition of a Box, a SOUL and a skill for both foremen. A second description written beside
 // this one would drift from it, slowly and invisibly.
@@ -193,10 +194,11 @@ const VAULT_ON_PHONE_NOTE = 'They are in the mobile app, which cannot show a for
 
 // The engine foreman only ever runs past the onboarding, so there is no phase block and no intent:
 // the charter, who they are, and the board. `greeting` is the turn the welcome page leaves owed,
-// `typed` a turn whose message they wrote themselves rather than the app.
-export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false, serviceTarget = false }: { greeting?: boolean; vault?: boolean; typed?: boolean; serviceTarget?: boolean } = {}): string {
+// `typed` a turn whose message they wrote themselves rather than the app, `planCard` a turn read where
+// the plan card is drawn (drawsPlanCard).
+export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false, serviceTarget = false, planCard = false }: { greeting?: boolean; vault?: boolean; typed?: boolean; serviceTarget?: boolean; planCard?: boolean } = {}): string {
     const brand = brandOf(state)
-    const blocks = [brandText(engineCharter(state.foreman.name, brand, serviceTarget), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), !state.foreman.name && !state.isMember ? ASK_FOR_A_NAME_NOTE : null, vault ? VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(VAULT_ON_PHONE_NOTE, brand) : null, checklistBlock(state.gettingStarted), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
-
+    const branded = (text: string | null) => (text ? brandText(text, brand) : null)
+    const blocks = [brandText(engineCharter(state.foreman.name, brand, serviceTarget), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), !state.foreman.name && !state.isMember ? ASK_FOR_A_NAME_NOTE : null, vault ? VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(VAULT_ON_PHONE_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
     return blocks.join('\n\n')
 }

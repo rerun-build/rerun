@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "Yapay zeka aboneliğinizi bağlayın",
-                "description": "Claude, ChatGPT, Gemini veya kendi API anahtarınız."
+                "description": "Claude, ChatGPT, SuperGrok veya kendi API anahtarınız."
             },
             "invite": {
                 "title": "Bir ekip arkadaşı davet edin",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "İlk coworker'ımı oluşturmama yardım et",
-            "ai_provider": "Claude veya ChatGPT aboneliğimi ya da bir API anahtarını bağlamama yardım et",
+            "ai_provider": "Claude, ChatGPT veya SuperGrok aboneliğimi ya da bir API anahtarını bağlamama yardım et",
             "invite": "Çalışma alanıma bir ekip arkadaşı davet etmeme yardım et",
             "schedule": "Coworker'larımdan biri için yinelenen bir görev planla"
         }
@@ -174,5 +174,17 @@
             "title": "Yeni bir coworker oluşturun",
             "description": "Ekipte henüz kimsenin yapmadığı bir iş için"
         }
+    },
+    "subscriptionCard": {
+        "title": "Coworker'larınızı kendi planınızla çalıştırın",
+        "creditLeft": "{total} krediden {left} kaldı",
+        "ownPlan": "Planınızla bir çalıştırma kredi harcamaz",
+        "connect": "Bağla",
+        "apiKey": "API anahtarı kullan",
+        "notNow": "Şimdi değil",
+        "connected": "{name} bağlandı",
+        "connectedDetail": "Coworker'larınız artık onunla çalışıyor.",
+        "declined": "Şimdilik {brand} kredileriyle devam",
+        "connectLater": "Plan bağla"
     }
 }

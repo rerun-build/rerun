@@ -2,6 +2,7 @@ import { AGENT_FOCUS_TABS, AGENT_TAB_LABELS, type AgentFocusTab } from '@/lib/bo
 import { FOREMAN_NAME_MAX } from './name'
 import { ACCOUNT_TOOL_DEFS } from '@/lib/mcp/account-tools'
 import { SETTINGS_PANELS, SETTINGS_PANEL_LABELS, type SettingsPanel } from '@/lib/settings/panels'
+import { SUBSCRIPTION_OFFER_MOMENTS } from './subscription-offer'
 
 // Which gestures the Chief of Staff is allowed to make. Pure data, no server import: the engine is
 // briefed with them (./engine-brief), the browser resolves the client tools
@@ -399,6 +400,18 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
                 slug: { type: 'string', description: 'Catalog slug of the connector to point the user at.' },
             },
             required: ['agentId', 'slug'],
+        },
+    },
+    {
+        name: 'offer_subscription',
+        description:
+            'Leave under your message the card that offers to run their coworkers on the AI plan they already pay for, or on an API key, instead of their Rerun credit. It shows what is left of their credit and one Connect row per plan this workspace can use, each opening AI providers on that plan; "Not now" folds it and the conversation goes on. Call it only at the moments your instructions name, once each, and never list the plans in your text: the card knows which ones this workspace has.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                moment: { type: 'string', enum: [...SUBSCRIPTION_OFFER_MOMENTS], description: 'first_coworker right after their first coworker is created, low_credit for the one relaunch when their credit runs low.' },
+            },
+            required: ['moment'],
         },
     },
     {

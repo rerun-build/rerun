@@ -1,3 +1,4 @@
+import { RERUN_BRAND } from '@rerun/contracts'
 import { describe, expect, it, vi } from 'vitest'
 
 
@@ -169,6 +170,25 @@ describe('foremanEngineInstructions and the getting-started checklist', () => {
     it('leads an admin to the next step of a checklist still under way', () => {
         const text = foremanEngineInstructions(stateWith({ gettingStarted: { phone: null, first_agent: true, ai_provider: false, invite: false, schedule: false, payment_method: false } }))
         expect(text).toContain('The next step: plug in their own AI subscription')
+    })
+
+    it('leads past the AI subscription once they said "Not now" to the plan card', () => {
+        const text = foremanEngineInstructions(stateWith({ foreman: { subscriptionOffer: { declined: ['first_coworker'] } }, gettingStarted: { phone: null, first_agent: true, ai_provider: false, invite: false, schedule: false, payment_method: false } }), { planCard: true })
+        expect(text).toContain('The next step: invite a teammate')
+        expect(text).not.toContain('offer_subscription')
+    })
+
+    it('hands over the one relaunch of the plan card when the hub says it is due, only where the card is drawn', () => {
+        expect(foremanEngineInstructions(stateWith({ subscriptionRelaunch: true }), { planCard: true })).toContain('call offer_subscription with moment low_credit')
+        expect(foremanEngineInstructions(stateWith({}), { planCard: true })).not.toContain('moment low_credit')
+        expect(foremanEngineInstructions(stateWith({ subscriptionRelaunch: true }))).not.toContain('offer_subscription')
+    })
+
+    it('names the brand of an organization in the checklist and the relaunch, never Rerun', () => {
+        const brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
+        const text = foremanEngineInstructions(stateWith({ brand, subscriptionRelaunch: true, gettingStarted: { phone: null, first_agent: false, ai_provider: false, invite: false, schedule: false, payment_method: false } }), { planCard: true })
+        expect(text).toContain('their Nordlys credit')
+        expect(text).not.toContain('Rerun credit')
     })
 
     it('says nothing of a checklist it was not handed', () => {

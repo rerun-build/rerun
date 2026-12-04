@@ -222,7 +222,7 @@
         "connect": {
             "tab": "תוכנית ה-AI שלך",
             "title": "חבר את מנוי ה-AI שלך.",
-            "line": "העמיתים שלך רצים על תוכנית Claude, ChatGPT או OpenCode שאתה כבר משלם עליה. מעדיף חיוב לפי טוקן? הבא מפתח של Anthropic, OpenAI, Google או OpenRouter, או מודל שאתה מארח בעצמך."
+            "line": "העמיתים שלך רצים על תוכנית Claude, ChatGPT, SuperGrok או OpenCode שאתה כבר משלם עליה. מעדיף חיוב לפי טוקן? הבא מפתח של Anthropic, OpenAI, Google או OpenRouter, או מודל שאתה מארח בעצמך."
         },
         "create": {
             "tab": "עמיתים",

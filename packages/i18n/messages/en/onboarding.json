@@ -243,7 +243,7 @@
         "connect": {
             "tab": "Your AI plan",
             "title": "Connect your AI subscription.",
-            "line": "Your coworkers run on the Claude, ChatGPT or OpenCode plan you already pay for. Prefer per-token billing? Bring an Anthropic, OpenAI, Google or OpenRouter key, or a model you host yourself."
+            "line": "Your coworkers run on the Claude, ChatGPT, SuperGrok or OpenCode plan you already pay for. Prefer per-token billing? Bring an Anthropic, OpenAI, Google or OpenRouter key, or a model you host yourself."
         },
         "create": {
             "tab": "Coworkers",

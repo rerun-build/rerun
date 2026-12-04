@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Je AI-abonnement",
             "title": "Koppel je AI-abonnement.",
-            "line": "Je coworkers draaien op het Claude-, ChatGPT- of OpenCode-abonnement waar je al voor betaalt. Liever per token betalen? Gebruik een sleutel van Anthropic, OpenAI, Google of OpenRouter, of een model dat je zelf host."
+            "line": "Je coworkers draaien op het Claude-, ChatGPT-, SuperGrok- of OpenCode-abonnement waar je al voor betaalt. Liever per token betalen? Gebruik een sleutel van Anthropic, OpenAI, Google of OpenRouter, of een model dat je zelf host."
         },
         "create": {
             "tab": "Coworkers",

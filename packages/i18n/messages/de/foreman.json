@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "Verbinde dein KI-Abo",
-                "description": "Claude, ChatGPT, Gemini oder dein eigener API-Schlüssel."
+                "description": "Claude, ChatGPT, SuperGrok oder dein eigener API-Schlüssel."
             },
             "invite": {
                 "title": "Lade ein Teammitglied ein",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "Hilf mir, meinen ersten Coworker zu bauen",
-            "ai_provider": "Hilf mir, mein Claude- oder ChatGPT-Abo oder einen API-Schlüssel zu verbinden",
+            "ai_provider": "Hilf mir, mein Claude-, ChatGPT- oder SuperGrok-Abo oder einen API-Schlüssel zu verbinden",
             "invite": "Hilf mir, ein Teammitglied in meinen Workspace einzuladen",
             "schedule": "Plane eine wiederkehrende Aufgabe für einen meiner Coworker"
         }
@@ -174,5 +174,17 @@
             "title": "Einen neuen Coworker bauen",
             "description": "Für eine Aufgabe, die noch niemand im Team macht"
         }
+    },
+    "subscriptionCard": {
+        "title": "Lass deine Coworker mit deinem eigenen Abo laufen",
+        "creditLeft": "{left} von {total} Credits übrig",
+        "ownPlan": "Mit deinem Abo kostet eine Ausführung keine Credits",
+        "connect": "Verbinden",
+        "apiKey": "API-Schlüssel nutzen",
+        "notNow": "Nicht jetzt",
+        "connected": "{name} ist verbunden",
+        "connectedDetail": "Deine Coworker laufen jetzt darauf.",
+        "declined": "Vorerst bleibst du bei den {brand}-Credits",
+        "connectLater": "Abo verbinden"
     }
 }

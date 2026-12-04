@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "לחבר את מנוי ה-AI שלך",
-                "description": "Claude, ChatGPT, Gemini או מפתח API משלך."
+                "description": "Claude, ChatGPT, SuperGrok או מפתח API משלך."
             },
             "invite": {
                 "title": "להזמין חבר צוות",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "תעזור לי ליצור את העמית הראשון שלי",
-            "ai_provider": "תעזור לי לחבר את מנוי ה-Claude או ה-ChatGPT שלי, או מפתח API",
+            "ai_provider": "תעזור לי לחבר את מנוי ה-Claude, ה-ChatGPT או ה-SuperGrok שלי, או מפתח API",
             "invite": "תעזור לי להזמין חבר צוות לסביבת העבודה שלי",
             "schedule": "תתזמן משימה חוזרת לאחד העמיתים שלי"
         }
@@ -174,5 +174,17 @@
             "title": "לבנות עמית חדש",
             "description": "לעבודה שאף אחד בצוות עוד לא עושה"
         }
+    },
+    "subscriptionCard": {
+        "title": "להריץ את העמיתים שלך על התוכנית שלך",
+        "creditLeft": "נותרו {left} מתוך {total} קרדיטים",
+        "ownPlan": "בתוכנית שלך, הרצה לא עולה קרדיט",
+        "connect": "לחבר",
+        "apiKey": "להשתמש במפתח API",
+        "notNow": "לא עכשיו",
+        "connected": "{name} מחובר",
+        "connectedDetail": "העמיתים שלך רצים עליו מעכשיו.",
+        "declined": "בינתיים נשארים עם הקרדיטים של {brand}",
+        "connectLater": "לחבר תוכנית"
     }
 }

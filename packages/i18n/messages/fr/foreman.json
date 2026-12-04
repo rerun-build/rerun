@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "Branchez votre abonnement IA",
-                "description": "Claude, ChatGPT, Gemini ou votre propre clé API."
+                "description": "Claude, ChatGPT, SuperGrok ou votre propre clé API."
             },
             "invite": {
                 "title": "Invitez un coéquipier",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "Aide-moi à créer mon premier coworker",
-            "ai_provider": "Aide-moi à connecter mon abonnement Claude ou ChatGPT, ou une clé API",
+            "ai_provider": "Aide-moi à connecter mon abonnement Claude, ChatGPT ou SuperGrok, ou une clé API",
             "invite": "Aide-moi à inviter un collègue dans mon workspace",
             "schedule": "Planifie une tâche récurrente pour l'un de mes coworkers"
         }
@@ -174,5 +174,17 @@
             "title": "Créer un nouveau coworker",
             "description": "Pour une tâche que personne ne fait encore"
         }
+    },
+    "subscriptionCard": {
+        "title": "Faites tourner vos coworkers sur votre propre abonnement",
+        "creditLeft": "{left} crédits restants sur {total}",
+        "ownPlan": "Avec votre abonnement, un run ne coûte aucun crédit",
+        "connect": "Connecter",
+        "apiKey": "Utiliser une clé API",
+        "notNow": "Pas maintenant",
+        "connected": "{name} est connecté",
+        "connectedDetail": "Vos coworkers tournent désormais dessus.",
+        "declined": "Vous restez sur les crédits {brand} pour l'instant",
+        "connectLater": "Connecter un abonnement"
     }
 }

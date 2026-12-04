@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Votre abonnement IA",
             "title": "Connectez votre abonnement IA.",
-            "line": "Vos coworkers tournent avec l'abonnement Claude, ChatGPT ou OpenCode que vous payez déjà. Vous préférez payer au token ? Apportez une clé Anthropic, OpenAI, Google ou OpenRouter, ou un modèle que vous hébergez."
+            "line": "Vos coworkers tournent avec l'abonnement Claude, ChatGPT, SuperGrok ou OpenCode que vous payez déjà. Vous préférez payer au token ? Apportez une clé Anthropic, OpenAI, Google ou OpenRouter, ou un modèle que vous hébergez."
         },
         "create": {
             "tab": "Coworkers",

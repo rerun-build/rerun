@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Seu plano de IA",
             "title": "Conecte sua assinatura de IA.",
-            "line": "Seus coworkers funcionam com o plano Claude, ChatGPT ou OpenCode que você já paga. Prefere cobrança por token? Use uma chave da Anthropic, OpenAI, Google ou OpenRouter, ou um modelo hospedado por você."
+            "line": "Seus coworkers funcionam com o plano Claude, ChatGPT, SuperGrok ou OpenCode que você já paga. Prefere cobrança por token? Use uma chave da Anthropic, OpenAI, Google ou OpenRouter, ou um modelo hospedado por você."
         },
         "create": {
             "tab": "Coworkers",

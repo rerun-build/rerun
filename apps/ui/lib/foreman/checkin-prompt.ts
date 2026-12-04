@@ -4,6 +4,7 @@ import type { CheckinReason } from '@rerun/contracts'
 
 import { renderBoardMap } from './board-map'
 import { checklistBlock } from './checklist-block'
+import { offerDeclined } from './subscription-offer'
 import { brandOf, type ForemanState } from './phase'
 import { brandText } from '@/lib/brand/text'
 import { RERUN_PRIMER, foremanProfileBlock, identityLine, workspaceLine } from './prompt'
@@ -38,7 +39,7 @@ export function foremanCheckinInstructions(state: ForemanState, reason: CheckinR
         brandText(RERUN_PRIMER, brand),
         `${workspaceLine(state)}${state.language ? ` Its owner reads ${brand.name} in ${state.language}.` : ''}`,
         foremanProfileBlock(state),
-        checklistBlock(state.gettingStarted, { checkin: true }),
+        checklistBlock(state.gettingStarted, { checkin: true, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') }),
         `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: false, hiddenBoxes: state.hiddenBoxes })}`,
     ].filter(Boolean)
     return blocks.join('\n\n')

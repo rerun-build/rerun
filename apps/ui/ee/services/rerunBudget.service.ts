@@ -1,4 +1,4 @@
-import type { RerunTier } from '@rerun/contracts'
+import { LOW_CREDIT_SHARE, type RerunTier } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { billedMicros } from '@/lib/paid-data/pricing'
@@ -123,9 +123,6 @@ export async function recordRerunUsage(params: RerunUsage): Promise<void> {
     await insertRerunUsage(params, true)
     void announceLowCredit(params.workspaceId, params.costMicros)
 }
-
-// Under this share of the month's credit, what is left is worth a warning before it runs out.
-const LOW_CREDIT_SHARE = 0.2
 
 // Told once, on the call that crosses the line: the one before it still had more than the share.
 export function crossesLowCredit(budget: Pick<WorkspaceBudget, 'budgetMicros' | 'usedMicros' | 'topupMicros'>, spentMicros: number): boolean {

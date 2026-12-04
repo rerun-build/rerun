@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Yapay zeka planınız",
             "title": "Yapay zeka aboneliğinizi bağlayın.",
-            "line": "Coworker'larınız zaten ödediğiniz Claude, ChatGPT veya OpenCode planıyla çalışır. Token başına ödemeyi mi tercih edersiniz? Anthropic, OpenAI, Google veya OpenRouter anahtarınızı ya da kendi barındırdığınız bir modeli kullanın."
+            "line": "Coworker'larınız zaten ödediğiniz Claude, ChatGPT, SuperGrok veya OpenCode planıyla çalışır. Token başına ödemeyi mi tercih edersiniz? Anthropic, OpenAI, Google veya OpenRouter anahtarınızı ya da kendi barındırdığınız bir modeli kullanın."
         },
         "create": {
             "tab": "Coworker'lar",

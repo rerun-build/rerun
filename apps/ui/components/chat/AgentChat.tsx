@@ -851,7 +851,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // A Claude or ChatGPT plan already plugged into the Box, the Box default first. A conversation
     // that ran into the Rerun credit while one is there was pinned to Rerun: the way out is to run it
     // on that plan, not to sign in to it again.
-    const { connections, boxDefault } = useWorkspaceConnections()
+    const { connections, boxDefault, grokOffered } = useWorkspaceConnections()
     const ownConnection = useMemo(() => {
         const own = connections.filter(connection => connection.connected && connection.id !== RERUN_CONNECTION_ID)
         return own.find(connection => connection.id === boxDefault?.connectionId) ?? own[0] ?? null
@@ -1307,7 +1307,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                             ) : (
                                 <motion.div key="composer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden pb-px">
                                     <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={{ items: queue, pending: stopping, enqueue: enqueueFromComposer, onSendNow: id => void sendQueuedNow(id), onRemove: removeQueued, onClear: clearQueued }} gate={{ ready: modelReady, onBlocked: blockSend, hint: modelHint }} modelSlot={<ModelSelector agentId={agentId} agentName={agentName} conversationId={conversationId} pickerKey={uid} onPicked={handlePicked} onReadyChange={setModelReady} onOwnConnectionChange={setHasOwnConnection} onConnectionChange={setActiveConnectionId} onRefusedModelChange={setRefusedModel} />} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
-                                    <ComposerSubscriptionCta open={!hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} onClick={connectSubscription} />
+                                    <ComposerSubscriptionCta open={!hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={grokOffered} onClick={connectSubscription} />
                                 </motion.div>
                             )}
                         </AnimatePresence>

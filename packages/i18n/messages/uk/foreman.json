@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "Підключіть ШІ-підписку",
-                "description": "Claude, ChatGPT, Gemini або власний API-ключ."
+                "description": "Claude, ChatGPT, SuperGrok або власний API-ключ."
             },
             "invite": {
                 "title": "Запросіть учасника команди",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "Допоможи мені створити першого колегу",
-            "ai_provider": "Допоможи мені підключити підписку Claude чи ChatGPT або API-ключ",
+            "ai_provider": "Допоможи мені підключити підписку Claude, ChatGPT чи SuperGrok або API-ключ",
             "invite": "Допоможи запросити учасника до мого робочого простору",
             "schedule": "Заплануй регулярне завдання для одного з моїх колег"
         }
@@ -174,5 +174,17 @@
             "title": "Створити нового колегу",
             "description": "Для роботи, якою ще ніхто не займається"
         }
+    },
+    "subscriptionCard": {
+        "title": "Запускайте колег на власному плані",
+        "creditLeft": "Залишилося {left} із {total} кредитів",
+        "ownPlan": "На вашому плані запуск не коштує кредитів",
+        "connect": "Підключити",
+        "apiKey": "Використати API-ключ",
+        "notNow": "Не зараз",
+        "connected": "{name} підключено",
+        "connectedDetail": "Тепер ваші колеги працюють на ньому.",
+        "declined": "Поки що ви на кредитах {brand}",
+        "connectLater": "Підключити план"
     }
 }

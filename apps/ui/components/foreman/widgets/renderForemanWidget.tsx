@@ -5,6 +5,8 @@ import type { ReactNode } from 'react'
 import { type ToolPartLike, UnderText } from '@/components/chat/MessageView'
 import { isAgentShortcutTool, shortcutPicks, type AgentPick } from './agent-picks'
 import { AgentPickerCard } from './AgentPickerCard'
+import { SubscriptionOfferWidget } from './SubscriptionOfferWidget'
+import { isSubscriptionOfferMoment } from '@/lib/foreman/subscription-offer'
 
 // The Chief of Staff's half of MessageView's `renderToolPart`: its agent shortcuts. `undefined` means
 // "not mine", so every other tool keeps its normal collapsed step.
@@ -24,6 +26,15 @@ export function renderForemanWidget(part: ToolPartLike, shortcuts?: AgentShortcu
         return (
             <UnderText>
                 <AgentPickerCard picks={picks} />
+            </UnderText>
+        )
+    }
+    if (part.toolName === 'offer_subscription') {
+        const moment = part.input && typeof part.input === 'object' ? (part.input as { moment?: unknown }).moment : undefined
+        if (part.state === 'output-error' || !isSubscriptionOfferMoment(moment)) return undefined
+        return (
+            <UnderText>
+                <SubscriptionOfferWidget moment={moment} />
             </UnderText>
         )
     }

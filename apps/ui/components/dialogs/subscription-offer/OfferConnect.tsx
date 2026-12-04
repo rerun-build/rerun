@@ -35,7 +35,7 @@ export function OfferConnect({ providers, onPick, onKey, onOpencode }: { provide
     )
 }
 
-const OPENCODE_PLAN = 'OpenCode Go'
+export const OPENCODE_PLAN = 'OpenCode Go'
 
 function PlanTile({ provider, plan, onConnect, className }: { provider: string; plan: string; onConnect: () => void; className?: string }) {
     const t = useTranslations('dialogs.subscriptionOffer')

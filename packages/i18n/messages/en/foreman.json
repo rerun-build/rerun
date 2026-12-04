@@ -6,6 +6,8 @@
         "nudge.more": "Count of other questions waiting besides the one shown.",
         "nudge.answer": "Button: go and answer the question.",
         "nudge.later": "Button: dismiss the card for now.",
+        "subscriptionCard.creditLeft": "{left} and {total} are already formatted numbers of Rerun credits, like \"184\" and \"200\".",
+        "subscriptionCard.connected": "{name} is the AI plan just connected, like \"Claude Pro or Max\" or \"SuperGrok\".",
         "voice.listening": "Space is the keyboard key held down to record.",
         "pill.prompts.lastNight": "Example question typed in the placeholder of the ask field.",
         "routines.options": "Accessible label of the menu button of a routine. {name} is the routine's name.",
@@ -106,7 +108,7 @@
             },
             "ai_provider": {
                 "title": "Plug in your AI subscription",
-                "description": "Claude, ChatGPT, Gemini or your own API key."
+                "description": "Claude, ChatGPT, SuperGrok or your own API key."
             },
             "invite": {
                 "title": "Invite a teammate",
@@ -133,7 +135,7 @@
         },
         "prompts": {
             "first_agent": "Help me create my first coworker",
-            "ai_provider": "Help me connect my Claude or ChatGPT subscription, or an API key",
+            "ai_provider": "Help me connect my Claude, ChatGPT or SuperGrok subscription, or an API key",
             "invite": "Help me invite a teammate to my workspace",
             "schedule": "Schedule a recurring task for one of my coworkers"
         }
@@ -199,5 +201,17 @@
             "title": "Build a new coworker",
             "description": "For a job nobody on the team does yet"
         }
+    },
+    "subscriptionCard": {
+        "title": "Run your coworkers on your own plan",
+        "creditLeft": "{left} of {total} credits left",
+        "ownPlan": "On your plan, a run costs no credit",
+        "connect": "Connect",
+        "apiKey": "Use an API key",
+        "notNow": "Not now",
+        "connected": "{name} is connected",
+        "connectedDetail": "Your coworkers now run on it.",
+        "declined": "Staying on {brand} credits for now",
+        "connectLater": "Connect a plan"
     }
 }

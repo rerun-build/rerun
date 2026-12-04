@@ -222,7 +222,7 @@
         "connect": {
             "tab": "Dein KI-Abo",
             "title": "Verbinde dein KI-Abo.",
-            "line": "Deine Coworker laufen mit dem Claude-, ChatGPT- oder OpenCode-Abo, das du schon bezahlst. Lieber Abrechnung pro Token? Nutze einen Schlüssel von Anthropic, OpenAI, Google oder OpenRouter oder ein selbst gehostetes Modell."
+            "line": "Deine Coworker laufen mit dem Claude-, ChatGPT-, SuperGrok- oder OpenCode-Abo, das du schon bezahlst. Lieber Abrechnung pro Token? Nutze einen Schlüssel von Anthropic, OpenAI, Google oder OpenRouter oder ein selbst gehostetes Modell."
         },
         "create": {
             "tab": "Coworker",

@@ -10,15 +10,16 @@ import { useTranslations } from 'next-intl'
 type ComposerSubscriptionCtaProps = {
     open: boolean
     claudePlanOffered: boolean
+    grokOffered: boolean
     onClick: () => void
 }
 
 // Strip clipped under the composer while the chat runs on Rerun's own models: the one moment where
-// it is worth saying that the Claude or ChatGPT plan the user already pays for can run this agent
+// it is worth saying that the Claude, ChatGPT or SuperGrok plan the user already pays for can run this agent
 // instead. It says nothing about credits, on purpose.
 //
 // Opening and closing goes through grid rows rather than height, so no measurement is needed.
-export function ComposerSubscriptionCta({ open, claudePlanOffered, onClick }: ComposerSubscriptionCtaProps) {
+export function ComposerSubscriptionCta({ open, claudePlanOffered, grokOffered, onClick }: ComposerSubscriptionCtaProps) {
     const t = useTranslations('chat')
     return (
         <div className={cn('-mt-px grid transition-[grid-template-rows] duration-300 ease-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
@@ -28,6 +29,7 @@ export function ComposerSubscriptionCta({ open, claudePlanOffered, onClick }: Co
                     <Stripes className="rounded-b-lg" fade="top" />
                     <ProviderIcon provider="openai" className="relative size-3.5 shrink-0" />
                     {claudePlanOffered && <ProviderIcon provider="claude" className="relative size-3.5 shrink-0" />}
+                    {grokOffered && <ProviderIcon provider="grok" className="relative size-3.5 shrink-0" />}
                     <span className="relative min-w-0 flex-1 truncate text-xs leading-normal text-muted-foreground">{t('composer.subscriptionCta')}</span>
                     <Button size="xs" variant="outline" onClick={onClick} className="relative">
                         {t('actions.connect')}

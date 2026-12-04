@@ -107,6 +107,13 @@ describe('foremanEngineBrief', () => {
         expect(names('web')).toContain('open_vault')
     })
 
+    it('hands the plan card only to a turn read where it is drawn', () => {
+        const kinds = Object.fromEntries(foremanEngineBrief(state, { planCard: true }).tools.map(tool => [tool.name, tool.kind]))
+        expect(kinds.offer_subscription).toBe('intent')
+        expect(brief.tools.map(tool => tool.name)).not.toContain('offer_subscription')
+        expect(foremanCheckinBrief(state, 'pulse').tools.map(tool => tool.name)).not.toContain('offer_subscription')
+    })
+
     it('reads the Vault in a check-in, and changes nothing in it', () => {
         const names = foremanCheckinBrief(state, 'pulse', { vault: true }).tools.map(tool => tool.name)
         expect(names).toContain('list_vault')

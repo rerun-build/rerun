@@ -222,7 +222,7 @@
         "connect": {
             "tab": "AI 요금제",
             "title": "AI 구독을 연결하세요.",
-            "line": "동료는 이미 결제 중인 Claude, ChatGPT, OpenCode 요금제로 일해요. 토큰당 과금을 원하면 Anthropic, OpenAI, Google, OpenRouter 키나 직접 호스팅하는 모델을 연결하세요."
+            "line": "동료는 이미 결제 중인 Claude, ChatGPT, SuperGrok, OpenCode 요금제로 일해요. 토큰당 과금을 원하면 Anthropic, OpenAI, Google, OpenRouter 키나 직접 호스팅하는 모델을 연결하세요."
         },
         "create": {
             "tab": "동료",

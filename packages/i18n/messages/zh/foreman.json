@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "接入您的 AI 订阅",
-                "description": "Claude、ChatGPT、Gemini 或您自己的 API 密钥。"
+                "description": "Claude、ChatGPT、SuperGrok 或您自己的 API 密钥。"
             },
             "invite": {
                 "title": "邀请一位团队成员",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "帮我创建我的第一个同事",
-            "ai_provider": "帮我连接我的 Claude 或 ChatGPT 订阅，或一个 API 密钥",
+            "ai_provider": "帮我连接我的 Claude、ChatGPT 或 SuperGrok 订阅，或一个 API 密钥",
             "invite": "帮我邀请一位团队成员加入我的工作区",
             "schedule": "为我的一位同事安排一项定期任务"
         }
@@ -174,5 +174,17 @@
             "title": "打造一个新同事",
             "description": "用于团队中还没人做的工作"
         }
+    },
+    "subscriptionCard": {
+        "title": "让您的同事使用您自己的套餐运行",
+        "creditLeft": "剩余 {left} / {total} 积分",
+        "ownPlan": "使用您的套餐，一次运行不消耗积分",
+        "connect": "连接",
+        "apiKey": "使用 API 密钥",
+        "notNow": "暂不",
+        "connected": "{name} 已连接",
+        "connectedDetail": "您的同事现在使用它运行。",
+        "declined": "暂时继续使用 {brand} 积分",
+        "connectLater": "连接套餐"
     }
 }

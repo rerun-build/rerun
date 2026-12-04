@@ -5,6 +5,7 @@ import { FULL_ACCESS, type WorkspaceFeature, type WorkspaceFeatures } from '@rer
 import { readAgentPicks } from '@/components/foreman/widgets/agent-picks'
 import { openAgentPick } from '@/components/foreman/widgets/AgentPickerCard'
 import { AGENT_TAB_LABELS, resolveTab } from '@/lib/board/types'
+import { isSubscriptionOfferMoment } from '@/lib/foreman/subscription-offer'
 import { isForemanClientTool, type ForemanClientToolName } from '@/lib/foreman/tool-defs'
 import { SETTINGS_PANEL_LABELS, type SettingsPanel } from '@/lib/settings/panels'
 import { agentTabAllowed } from '@/lib/workspace/feature-tools'
@@ -139,6 +140,11 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             if (!agentId || !slug) return { ok: false, error: 'open_connector_setup needs agentId and slug.' }
             if (!features.connectApps) return { ok: false, error: `Connecting apps ${CLOSED_BY_ORGANIZATION}` }
             return { ok: true, note: `A row leading to the Apps tab is under your message. Tell them to connect ${slug} from there, and do not ask for the credential yourself.` }
+        }
+
+        case 'offer_subscription': {
+            if (!isSubscriptionOfferMoment(arg(input, 'moment'))) return { ok: false, error: 'offer_subscription needs moment: first_coworker or low_credit.' }
+            return { ok: true, note: 'The card is under your message and nothing opened: they pick a plan there or answer "Not now", so do not list the plans yourself.' }
         }
 
         case 'open_vault': {

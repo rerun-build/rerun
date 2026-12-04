@@ -81,7 +81,7 @@
             },
             "ai_provider": {
                 "title": "Conectați abonamentul AI",
-                "description": "Claude, ChatGPT, Gemini sau propria cheie API."
+                "description": "Claude, ChatGPT, SuperGrok sau propria cheie API."
             },
             "invite": {
                 "title": "Invitați un coleg",
@@ -108,7 +108,7 @@
         },
         "prompts": {
             "first_agent": "Ajutați-mă să creez primul meu coworker",
-            "ai_provider": "Ajutați-mă să conectez abonamentul Claude sau ChatGPT, ori o cheie API",
+            "ai_provider": "Ajutați-mă să conectez abonamentul Claude, ChatGPT sau SuperGrok, ori o cheie API",
             "invite": "Ajutați-mă să invit un coleg în spațiul meu de lucru",
             "schedule": "Programați o sarcină recurentă pentru unul dintre coworkerii mei"
         }
@@ -174,5 +174,17 @@
             "title": "Creați un coworker nou",
             "description": "Pentru o sarcină pe care nu o face încă nimeni din echipă"
         }
+    },
+    "subscriptionCard": {
+        "title": "Rulați coworkerii pe propriul abonament",
+        "creditLeft": "{left} din {total} de credite rămase",
+        "ownPlan": "Cu abonamentul dumneavoastră, o rulare nu costă niciun credit",
+        "connect": "Conectați",
+        "apiKey": "Folosiți o cheie API",
+        "notNow": "Nu acum",
+        "connected": "{name} este conectat",
+        "connectedDetail": "Coworkerii rulează acum pe el.",
+        "declined": "Rămâneți deocamdată pe creditele {brand}",
+        "connectLater": "Conectați un abonament"
     }
 }

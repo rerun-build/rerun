@@ -19,6 +19,8 @@ import { progressOf } from '@/lib/onboarding/getting-started'
 import { foremanPhase, type ForemanAnswers, type ForemanState } from './phase'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { sitsInABox } from '@/lib/agents/in-box'
+import { rerunCreditOf } from '@/lib/engine/ai-sources'
+import { subscriptionRelaunchDue } from './subscription-offer'
 
 // The reads behind a phase: the profile the foreman keeps on the workspace, and the two tables the
 // board map is drawn from. Kept apart from the phase rule itself, which is pure and tested as such.
@@ -70,9 +72,12 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
     // The checklist an admin still sees on the board: hidden or finished, it is no longer theirs to walk.
     const items = phase === 'companion' && !reach ? await readGettingStartedItems(ctx.supabase, ctx.workspace.id).catch(() => null) : null
     const gettingStarted = items && !items.has('dismissed') ? progressOf(items, null, { sold: !managed }) : null
+    // Read for an admin only, like the checklist: `items` says whether a plan of their own is plugged in.
+    const subscriptionRelaunch = !!items && subscriptionRelaunchDue(foreman.subscriptionOffer, items.has('ai_provider'), rerunCreditOf(ctx.workspace))
 
     return {
         gettingStarted,
+        subscriptionRelaunch,
         phase,
         answers,
         foreman,

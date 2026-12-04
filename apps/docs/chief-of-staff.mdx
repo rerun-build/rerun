@@ -191,6 +191,7 @@ Ask in plain words. The Chief of Staff does the work itself, then puts a row und
 | **Work on your computer** | Runs a command, reads or writes files, or starts a long job on a computer you linked, named with `#`, once you said yes. See [Computers](/computers) |
 | **Invite your team** | Asks you for the addresses, shows them back, and sends the invitations you confirm. Admins only. See [Teams and workspaces](/teams) |
 | **Open a setting** | Opens the right panel (billing, members, notifications, AI providers, API keys) for you to change it yourself |
+| **Run on your own plan** | Leaves a card to connect your Claude, ChatGPT, SuperGrok or OpenCode plan, or an API key, so your coworkers stop spending Rerun credit. See [Run your coworkers on your own plan](#run-your-coworkers-on-your-own-plan) |
 | **Answer a question about Rerun** | Searches these docs and answers with the link of the passage it used |
 | **Pass a request to the Rerun team** | On Rerun Cloud, when you ask for something Rerun cannot do yet or hit a bug of Rerun, says what works today and drafts a request you send, edit or skip. See [Human in the loop](/agents/human-in-the-loop#the-pauses) |
 
@@ -222,7 +223,7 @@ New workspaces get a **Getting started** checklist in the bottom-left corner of 
 | --- | --- |
 | **Verify your phone number** | Only for an account whose signup asked for one |
 | **Create your first coworker** | A coworker is created in the workspace |
-| **Plug in your AI subscription** | Claude, ChatGPT, Gemini or your own API key is connected |
+| **Plug in your AI subscription** | A Claude, ChatGPT or SuperGrok subscription, or your own API key, is connected |
 | **Invite a teammate** | An invitation is sent, or a second member joins |
 | **Schedule a recurring task** | A coworker gets a scheduled task |
 | **Add a payment method** | A card is added. Nothing is charged today |
@@ -230,6 +231,18 @@ New workspaces get a **Getting started** checklist in the bottom-left corner of 
 Click a step to get it done: the phone opens your account, the payment method opens the card form, the AI subscription and the invitation open their settings panel, and the other steps send a request to the Chief of Staff, who walks you through. Until the list is done or hidden, the Chief of Staff also offers its next step in its chat, one at a time, once it has answered what you asked.
 
 Click **Hide** to put the list away, and bring it back from **Getting started** in the **Help** menu.
+
+### Run your coworkers on your own plan
+
+Right after it creates your first coworker, before that coworker starts its setup, the Chief of Staff leaves a card under its answer. The card shows the Rerun credits you have left and one row per plan this workspace can use: **Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok** and **OpenCode Go**. On your own plan, a run costs no credit.
+
+- **Connect** on a row opens [AI providers](/agents/configure#the-ai-providers-dialog) on that plan. Once it is connected, the card says so.
+- **Use an API key** opens AI providers on its list, where you add a key.
+- **Not now** folds the card. The Chief of Staff stops suggesting it, and offers it one more time only, when less than a fifth of your credit is left.
+
+The card shows in the web and desktop apps. In the mobile app, the Chief of Staff points you to AI providers instead.
+
+The card only lists what your workspace can run: Grok and OpenCode appear where the machine supports them, and a lifetime plan restricted from Claude does not see Claude. Without metered credit, a self-hosted install for example, the card shows no credit meter.
 
 ### The reward
 

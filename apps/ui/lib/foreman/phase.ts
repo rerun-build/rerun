@@ -4,6 +4,7 @@ import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import type { ForemanAgentRow, ForemanSpaceRow } from './board-map'
 import type { GettingStartedProgress } from '@/lib/onboarding/getting-started'
+import type { SubscriptionOfferNotes } from './subscription-offer'
 
 // Where the workspace stands, and therefore whether it has a Chief of Staff to talk to. A workspace
 // that runs is a `companion`: its Chief of Staff is the one on its engine (surface.ts). Any other
@@ -65,6 +66,7 @@ export type ForemanProfile = {
     // Where the trial was started. The app starts every trial without a card, whatever the arm of the
     // trial test, so the test's table leaves those workspaces out.
     trialStartedIn?: ForemanClient
+    subscriptionOffer?: SubscriptionOfferNotes
 }
 
 // What this person asked to have taken off their hands, whichever era their profile was written in.
@@ -141,6 +143,9 @@ export type ForemanState = {
     // The getting-started checklist as it stands, read for an admin of a running workspace while the
     // list is still shown: what the Chief of Staff leads them through, one step at a time.
     gettingStarted?: GettingStartedProgress | null
+    // The Rerun credit fell under its low share after the person said "Not now" to the plan card, and
+    // the one relaunch has not been handed over yet.
+    subscriptionRelaunch?: boolean
 }
 
 export const brandOf = (state: Pick<ForemanState, 'brand'>): Brand => state.brand ?? RERUN_BRAND

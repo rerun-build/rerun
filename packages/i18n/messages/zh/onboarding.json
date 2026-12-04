@@ -222,7 +222,7 @@
         "connect": {
             "tab": "您的 AI 套餐",
             "title": "连接您的 AI 订阅。",
-            "line": "您的同事使用您已经在付费的 Claude、ChatGPT 或 OpenCode 套餐运行。想按 token 计费？也可以使用 Anthropic、OpenAI、Google 或 OpenRouter 的密钥，或自己部署的模型。"
+            "line": "您的同事使用您已经在付费的 Claude、ChatGPT、SuperGrok 或 OpenCode 套餐运行。想按 token 计费？也可以使用 Anthropic、OpenAI、Google 或 OpenRouter 的密钥，或自己部署的模型。"
         },
         "create": {
             "tab": "同事",

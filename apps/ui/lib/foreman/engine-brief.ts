@@ -171,9 +171,10 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
 
 // `allowed`: what the organization that runs the workspace leaves its client; a tool it closed is
 // refused by the hub anyway, so the Chief of Staff is not handed it to offer.
-export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures } & ForemanBoxFeatures = {}): ForemanBrief {
+// `planCard`: the turn is read where the plan card is drawn (drawsPlanCard), so offer_subscription is on the belt.
+export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures; planCard?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
     const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
-    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.planCard && def.name === 'offer_subscription') || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
     return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, options) }
 }

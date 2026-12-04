@@ -222,7 +222,7 @@
         "connect": {
             "tab": "خطتك الذكية",
             "title": "اربط اشتراكك في الذكاء الاصطناعي.",
-            "line": "يعمل زملاؤك بخطة Claude أو ChatGPT أو OpenCode التي تدفع ثمنها أصلًا. تفضّل الدفع بحسب الاستخدام؟ استخدم مفتاح Anthropic أو OpenAI أو Google أو OpenRouter، أو نموذجًا تستضيفه بنفسك."
+            "line": "يعمل زملاؤك بخطة Claude أو ChatGPT أو SuperGrok أو OpenCode التي تدفع ثمنها أصلًا. تفضّل الدفع بحسب الاستخدام؟ استخدم مفتاح Anthropic أو OpenAI أو Google أو OpenRouter، أو نموذجًا تستضيفه بنفسك."
         },
         "create": {
             "tab": "الزملاء",
