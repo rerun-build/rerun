@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { NotificationKind } from '@/lib/engine/types'
 
 import { DEFAULT_NOTIFICATION_PREFS, taskKey, type NotificationPrefs } from './prefs'
-import { computeRecipients, deliveryFor, needsOwnerFollow, reasonFor, recipientReason, wantsIncidentEmail, wantsPush, type RoutedEvent } from './routing'
+import { computeRecipients, deliveryFor, inboxShowsFinishedRuns, needsOwnerFollow, reasonFor, recipientReason, wantsIncidentEmail, wantsPush, type RoutedEvent } from './routing'
 
 type Member = 'you' | 'maya' | 'tom' | 'sarah'
 type Seen = 'sound' | 'toast' | 'inbox' | 'email' | 'none'
@@ -200,5 +200,23 @@ describe('a mention', () => {
 
     it('is read back from the row it is stored on', () => {
         expect(recipientReason({ you: 'mentioned' }, 'you')).toBe('mentioned')
+    })
+})
+
+describe('inboxShowsFinishedRuns', () => {
+    const prefs = (patch: Partial<NotificationPrefs>): NotificationPrefs => ({ ...DEFAULT_NOTIFICATION_PREFS, ...patch })
+
+    it('keeps finished runs out of the inbox only under « Only when I am needed »', () => {
+        expect(inboxShowsFinishedRuns(prefs({ scope: 'everything' }), 'a1')).toBe(true)
+        expect(inboxShowsFinishedRuns(prefs({ scope: 'mine' }), 'a1')).toBe(true)
+        expect(inboxShowsFinishedRuns(prefs({ scope: 'needed' }), 'a1')).toBe(false)
+        expect(inboxShowsFinishedRuns(prefs({ scope: 'nothing' }), 'a1')).toBe(true)
+    })
+
+    it('lets the finished runs of a coworker set to all activity through, and no other', () => {
+        const needed = prefs({ scope: 'needed', coworkers: { a1: { mode: 'everything' }, a2: { mode: 'muted' } } })
+        expect(inboxShowsFinishedRuns(needed, 'a1')).toBe(true)
+        expect(inboxShowsFinishedRuns(needed, 'a2')).toBe(false)
+        expect(inboxShowsFinishedRuns(needed, null)).toBe(false)
     })
 })

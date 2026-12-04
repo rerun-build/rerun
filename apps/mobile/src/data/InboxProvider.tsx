@@ -71,6 +71,8 @@ export function InboxProvider({ children }: { children: ReactNode }) {
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions' }, changed)
                 .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `workspace_id=eq.${workspaceId}` }, changed)
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'session_reads', filter: `user_id=eq.${userId}` }, changed)
+                // The notification settings decide whether a finished run is in the inbox.
+                .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'users', filter: `id=eq.${userId}` }, changed)
         },
         reloadSoon
     )

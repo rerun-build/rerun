@@ -5,6 +5,8 @@ import { useMemo } from 'react'
 import { useForemanThreads } from '@/components/foreman/useForemanThreads'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useMemberProfiles } from '@/hooks/useMemberProfiles'
+import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
 import { useAttentionSessions, type AttentionSession } from '@/hooks/useAttentionSessions'
 import { useUnseenGroups } from '@/hooks/useUnseenGroups'
@@ -23,6 +25,7 @@ export function useInboxItems(): { items: InboxItem[]; sessions: AttentionSessio
     const agents = useBoardStore(s => s.agents)
     const sessions = useAttentionSessions()
     const unseen = useUnseenGroups()
+    const { prefs } = useNotificationPrefs()
     // The Chief of Staff's conversations are the reader's own, and wait on nobody else.
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
     const foremanOnEngine = useForemanStore(s => selectForemanVisible(s) && s.surface === 'engine')
@@ -42,6 +45,7 @@ export function useInboxItems(): { items: InboxItem[]; sessions: AttentionSessio
         const done = unseen.flatMap(group => {
             // A finished run of the Chief of Staff, which sits on no board, is known by its conversation.
             const ofForeman = foremanSessionIds.has(group.latestSessionId)
+            if (!inboxShowsFinishedRuns(prefs, ofForeman ? FOREMAN_AGENT_ID : group.agentId)) return []
             const agentName = ofForeman ? foremanName : names.get(group.agentId)
             if (!agentName) return []
             return [{
@@ -75,7 +79,7 @@ export function useInboxItems(): { items: InboxItem[]; sessions: AttentionSessio
             mention,
         }))
         return [...foreman, ...mentioned, ...attention, ...done]
-    }, [sessions, agents, unseen, foremanEntries, foremanSessionIds, foremanName, mentions, tMention, profileOf])
+    }, [sessions, agents, unseen, prefs, foremanEntries, foremanSessionIds, foremanName, mentions, tMention, profileOf])
 
     return { items, sessions }
 }

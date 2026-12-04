@@ -51,7 +51,8 @@ function relationOf(event: RoutedEvent, memberId: string, prefs: NotificationPre
 }
 
 // Who the notification is about, stored with the row. The scope is not applied here: it says how
-// loud, not whether the row is theirs, so « Nothing » still leaves the row in their inbox.
+// loud, not whether the row is theirs, so « Nothing » still leaves the row in their inbox. The inbox
+// itself leaves out finished runs under « Only when I am needed » (`inboxShowsFinishedRuns`).
 export function reasonFor(event: RoutedEvent, memberId: string, rawPrefs: unknown): NotificationReason | null {
     const prefs = normalizeNotificationPrefs(rawPrefs)
     const rule = coworkerRuleOf(prefs, event.agentId)
@@ -75,6 +76,14 @@ function scopeAllows(prefs: NotificationPrefs, reason: NotificationReason, kind:
     if (prefs.scope === 'nothing') return false
     if (prefs.scope === 'needed') return isUrgentKind(kind)
     return true
+}
+
+// A finished run asks nothing of anyone: under « Only when I am needed » it stays out of the inbox and
+// its badge, unless the coworker is set to « All activity ». « Nothing » keeps the inbox as the place to
+// look, so its finished runs stay there.
+export function inboxShowsFinishedRuns(rawPrefs: unknown, agentId: string | null | undefined): boolean {
+    const prefs = normalizeNotificationPrefs(rawPrefs)
+    return prefs.scope !== 'needed' || coworkerRuleOf(prefs, agentId).mode === 'everything'
 }
 
 export function computeRecipients(event: RoutedEvent, members: RoutedMember[]): NotificationRecipients {

@@ -2,6 +2,8 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { visibleSpaceIds } from '@/app/api/_auth/access'
 import { markSessionsHandled } from '@/app/api/_services/conversation.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
+import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { DEFAULT_NOTIFICATION_PREFS, type NotificationScope } from '@/lib/notifications/prefs'
 import { createClient } from '@/supabase/server'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
@@ -14,6 +16,10 @@ vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn(), NOT_ARCHIVED: { archived_at: { isNull: true } } }))
 vi.mock('@/app/api/_services/mention.service', () => ({ markMentionsRead: vi.fn() }))
+vi.mock('@/app/api/_services/notification-prefs.service', async () => {
+    const { DEFAULT_NOTIFICATION_PREFS } = await import('@/lib/notifications/prefs')
+    return { readNotificationPrefs: vi.fn(async () => DEFAULT_NOTIFICATION_PREFS) }
+})
 vi.mock('@/app/api/_auth/access', async importOriginal => {
     const actual = await importOriginal<typeof import('@/app/api/_auth/access')>()
     return { ...actual, visibleSpaceIds: vi.fn(actual.visibleSpaceIds) }
@@ -96,6 +102,41 @@ describe('listWorkspaceInbox', () => {
 
         expect(await read(false)).toEqual([])
         expect(await read(true)).toEqual([{ id: 'done:s-chief', sessionId: 's-chief', sessionIds: ['s-chief'], agentId: 'foreman', agentName: 'Ada', status: 'done', title: 's-chief title', message: 's-chief done', updatedAt: '2026-10-22T10:00:00.000Z', count: 1 }])
+    })
+
+    it('reads the rule of the Chief of Staff under its address, as its notifications do', async () => {
+        const read = async (coworkers: Record<string, { mode: 'everything' }>) => {
+            callerReturning([{ ...unseenRun('s-chief', '2026-10-22T10:00:00Z'), agent_id: 'chief' }])
+            vi.mocked(readNotificationPrefs).mockResolvedValueOnce({ ...DEFAULT_NOTIFICATION_PREFS, scope: 'needed', coworkers })
+            vi.mocked(selectMaybeSingle).mockResolvedValueOnce({ data: { id: 'chief', name: 'Ada', kind: 'foreman' }, error: null } as never)
+            vi.mocked(selectMany)
+                .mockResolvedValueOnce({ data: [], error: null } as never)
+                .mockResolvedValueOnce({ data: [], error: null } as never)
+            vi.mocked(selectCount).mockResolvedValueOnce({ data: 0, error: null } as never)
+            return (await listWorkspaceInbox(ctx, { foremanRuns: true })).items.map(item => item.id)
+        }
+
+        expect(await read({ foreman: { mode: 'everything' } })).toEqual(['done:s-chief'])
+        expect(await read({ chief: { mode: 'everything' } })).toEqual([])
+    })
+
+    it('keeps the finished runs out under « Only when I am needed », and the requests in', async () => {
+        const read = async (scope: NotificationScope, coworkers = {}) => {
+            callerReturning([unseenRun('s-chat', '2026-10-22T09:00:00Z')])
+            vi.mocked(readNotificationPrefs).mockResolvedValueOnce({ ...DEFAULT_NOTIFICATION_PREFS, scope, coworkers })
+            vi.mocked(selectMany)
+                .mockResolvedValueOnce({ data: [{ id: 'a', name: 'Scout' }], error: null } as never)
+                .mockResolvedValueOnce({ data: [{ id: 's-ask', agent_id: 'a', engine_session_id: 'e-ask', title: 'Leads', status: 'awaiting_question', updated_at: '2026-10-22T11:00:00Z' }], error: null } as never)
+                .mockResolvedValueOnce({ data: [{ agent_id: 'a', engine_session_id: 'e-ask', kind: 'question', message: 'Which list?', metadata: null, recipients: { me: 'mine' } }], error: null } as never)
+            vi.mocked(selectCount).mockResolvedValueOnce({ data: 0, error: null } as never)
+            return (await listWorkspaceInbox(ctx, { foremanRuns: false })).items.map(item => item.id)
+        }
+
+        expect(await read('needed')).toEqual(['s-ask'])
+        expect(await read('needed', { a: { mode: 'everything' } })).toEqual(['s-ask', 'done:s-chat'])
+        expect(await read('mine')).toEqual(['s-ask', 'done:s-chat'])
+        expect(await read('nothing')).toEqual(['s-ask', 'done:s-chat'])
+        expect(readNotificationPrefs).toHaveBeenCalledWith('me')
     })
 
     it('answers empty without reading further when the workspace has no coworker', async () => {

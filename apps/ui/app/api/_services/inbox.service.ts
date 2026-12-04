@@ -2,12 +2,14 @@ import { actorFromContext, keepVisible, visibleSpaceIds } from '@/app/api/_auth/
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { markSessionsHandled, NOT_ARCHIVED } from '@/app/api/_services/conversation.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
+import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import type { Database } from '@/app/api/database.types'
 import { getBrand } from '@/lib/brand/server'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
 import { isScheduledSource } from '@/lib/notifications/prefs'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { groupUnseenRuns } from '@/lib/notifications/unseen-runs'
 import { createClient } from '@/supabase/server'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -44,13 +46,14 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
 
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
-    const [attention, chiefAttention, unseen, running, chiefRunning, tErrors] = await Promise.all([
+    const [attention, chiefAttention, unseen, running, chiefRunning, tErrors, prefs] = await Promise.all([
         agentIds.length ? selectMany(ctx.supabase, 'sessions', ATTENTION_COLUMNS, { agent_id: agentIds, status: [...ATTENTION_STATUSES], ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }, ATTENTION_PAGE) : Promise.resolve(none),
         chief ? selectMany(ctx.supabase, 'sessions', ATTENTION_COLUMNS, { agent_id: chief.id, owner_user_id: ctx.userId, status: [...ATTENTION_STATUSES], ...NOT_ARCHIVED }, { column: 'updated_at', ascending: false }, ATTENTION_PAGE) : Promise.resolve(none),
         asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
         agentIds.length ? selectCount(ctx.supabase, 'sessions', { agent_id: agentIds, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
         chief ? selectCount(ctx.supabase, 'sessions', { agent_id: chief.id, owner_user_id: ctx.userId, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
         Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
+        readNotificationPrefs(ctx.userId),
     ])
     if (attention.error) throw attention.error
     if (chiefAttention.error) throw chiefAttention.error
@@ -75,7 +78,7 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
     // for a label, so it falls back on the slug, as the web does when the name is missing.
     const done: InboxItem[] = groupUnseenRuns(unseen.data ?? []).flatMap(group => {
         const agentName = namesById.get(group.agentId)
-        if (!agentName || (group.agentId === chief?.id && !foremanRuns)) return []
+        if (!agentName || (group.agentId === chief?.id && !foremanRuns) || !inboxShowsFinishedRuns(prefs, addressOf(group.agentId))) return []
         const scheduled = isScheduledSource(group.source) && !!group.slug
         return [{ id: `done:${group.key}`, sessionId: group.latestSessionId, sessionIds: group.sessionIds, agentId: addressOf(group.agentId), agentName, status: 'done' as const, title: scheduled ? group.slug! : group.title, message: scheduled ? null : group.message, updatedAt: new Date(group.at).toISOString(), count: group.count }]
     })
