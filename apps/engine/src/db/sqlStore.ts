@@ -423,9 +423,11 @@ export async function executeStore(client: Client, input: ExecuteInput): Promise
     return { statements: 1, rowsAffected: rs.rowsAffected, lastInsertRowid: rs.lastInsertRowid?.toString() ?? null }
 }
 
-export type SchemaOptions = { maxTables?: number; maxChars?: number; annotate?: (table: string) => string; more?: (count: number) => string }
+export type SchemaOptions = { maxTables?: number; maxChars?: number; annotate?: (table: string) => string; columnsLeftOut?: (count: number) => string }
 
-export function formatSchema(tables: DbTable[], { maxTables, maxChars, annotate, more }: SchemaOptions = {}): string {
+// The budget bounds the columns only: a table past it keeps its name, so the model never
+// proposes a table that already exists (RER-640).
+export function formatSchema(tables: DbTable[], { maxTables, maxChars, annotate, columnsLeftOut }: SchemaOptions = {}): string {
     if (tables.length === 0) return ''
     const kept = maxTables ? tables.slice(0, maxTables) : tables
     const lines = kept.map(t => {
@@ -433,19 +435,18 @@ export function formatSchema(tables: DbTable[], { maxTables, maxChars, annotate,
         const suffix = annotate?.(t.name) ?? ''
         return `${t.name}(${cols.join(', ')})${suffix}`
     })
-    let text = lines.join('\n')
-    let dropped = tables.length - kept.length
-    if (maxChars && text.length > maxChars) {
-        const fitting: string[] = []
+    let fitting = lines
+    if (maxChars && lines.join('\n').length > maxChars) {
+        fitting = []
         let size = 0
         for (const line of lines) {
             if (size + line.length + 1 > maxChars) break
             fitting.push(line)
             size += line.length + 1
         }
-        dropped = tables.length - fitting.length
-        text = fitting.join('\n')
     }
-    if (dropped > 0 && more) text = `${text}\n${more(dropped)}`
-    return text
+    const rest = tables.slice(fitting.length)
+    if (rest.length === 0) return fitting.join('\n')
+    const compact = rest.map(t => `${t.name}${annotate?.(t.name) ?? ''}`)
+    return [...fitting, ...(columnsLeftOut ? [columnsLeftOut(rest.length)] : []), ...compact].join('\n')
 }

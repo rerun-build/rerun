@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = dataDir
 
 const { describe, expect, it } = await import('vitest')
 const { createClient } = await import('@libsql/client')
-const { dropVectorIndex, openStore, listTables, readTableRows, groupTableRows, deleteTableRows, dropTable, executeStore, queryStore, assertNoAttach, assertNoSqlFileAccess, assertReadOnlySql, withBusyRetry } = await import('./sqlStore.js')
+const { dropVectorIndex, openStore, listTables, readTableRows, groupTableRows, deleteTableRows, dropTable, executeStore, queryStore, assertNoAttach, assertNoSqlFileAccess, assertReadOnlySql, withBusyRetry, formatSchema } = await import('./sqlStore.js')
 const { getAgentDb, readAgentDbSchema } = await import('./agentDb.js')
 
 const AGENT = 'agent-data-test'
@@ -262,5 +262,22 @@ CREATE INDEX memories_vec_idx ON memories(libsql_vector_idx(embedding));
         expect(size()).toBe(before)
         expect(Number((await client.execute('SELECT count(*) AS n FROM tool_calls')).rows[0].n)).toBe(39)
         client.close()
+    })
+})
+
+describe('formatSchema', () => {
+    const tables = [
+        { name: 'deals', columns: [{ name: 'id', type: 'INTEGER', pk: true, notnull: false }, { name: 'stage', type: 'TEXT', pk: false, notnull: true }] },
+        { name: 'log', columns: [{ name: 'decision', type: 'TEXT', pk: false, notnull: false }] },
+    ]
+
+    it('leaves a schema within its budget as it is', () => {
+        const budget = { maxTables: 40, maxChars: 4000, columnsLeftOut: (n: number) => `${n} without columns` }
+        expect(formatSchema(tables, budget)).toBe(formatSchema(tables))
+        expect(formatSchema(tables)).toBe('deals(id INTEGER PK, stage TEXT NOT NULL)\nlog(decision TEXT)')
+    })
+
+    it('names a table that does not fit, even when no table fits whole', () => {
+        expect(formatSchema(tables, { maxChars: 10, annotate: name => ` by ${name}`, columnsLeftOut: n => `${n} without columns` })).toBe('2 without columns\ndeals by deals\nlog by log')
     })
 })

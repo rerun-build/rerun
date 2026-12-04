@@ -244,14 +244,16 @@ describe('buildSystemPrompt unattended runs', () => {
 
 describe('buildSystemPrompt shared schema', () => {
     // The shared schema is paid on every run of every agent in the workspace, so it is capped.
-    it('caps the shared schema and points at shared_db_schema for the rest', async () => {
+    it('caps the columns of the shared schema, names every table, and points at shared_db_schema for the rest', async () => {
         const client = await getSharedDb()
         for (let i = 0; i < 45; i++) await client.execute(`CREATE TABLE IF NOT EXISTS t${String(i).padStart(2, '0')} (id INTEGER PRIMARY KEY)`)
 
         const prompt = await buildSystemPrompt(agentWith({ tools: { sharedDb: true } }))
 
         expect(prompt).toContain('<shared_database>')
-        expect(prompt).toMatch(/\.\.\. and \d+ more tables, call shared_db_schema to see them\./)
+        expect(prompt).toMatch(/The \d+ tables below are listed without their columns: call shared_db_schema to see them before you use one\./)
+        expect(prompt).toContain('t39(id INTEGER PK)')
+        expect(prompt).toMatch(/^t44$/m)
     })
 })
 

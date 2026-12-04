@@ -57,11 +57,31 @@ describe('shared database', () => {
         await expect(recordTableOwnership(client, ["SELECT 'CREATE TABLE ghosts' AS note"], 'dave')).resolves.toBeUndefined()
     })
 
-    it('caps the schema it hands to the prompt and says what it left out', async () => {
+    it('keeps the name of every table past the table cap, without its columns', async () => {
         const client = await getSharedDb()
         for (let i = 0; i < 6; i++) await executeStore(client, { sql: `CREATE TABLE IF NOT EXISTS bulk_${i} (x TEXT)`, params: [] })
-        const capped = await readSharedDbSchema({ maxTables: 3, more: n => `... and ${n} more tables` })
-        expect(capped.split('\n')).toHaveLength(4)
-        expect(capped).toMatch(/and \d+ more tables/)
+        const capped = await readSharedDbSchema({ maxTables: 3, columnsLeftOut: n => `${n} tables without columns:` })
+        expect(capped.split('\n')).toEqual(['bulk_0(x TEXT)', 'bulk_1(x TEXT)', 'bulk_2(x TEXT)', '4 tables without columns:', 'bulk_3', 'bulk_4', 'bulk_5', 'leads created by alice'])
+    })
+
+    // RER-640: a decision log 39th in the alphabet fell past 4,000 characters and the Chief of Staff
+    // proposed to create one.
+    it('keeps the name and owner of every table past the character budget', async () => {
+        const client = await getSharedDb()
+        const columns = Array.from({ length: 13 }, (_, i) => `column_${i} TEXT`).join(', ')
+        for (let i = 0; i < 60; i++) await executeStore(client, { sql: `CREATE TABLE IF NOT EXISTS a_${String(i).padStart(2, '0')} (${columns})`, params: [] })
+        const createLog = `CREATE TABLE IF NOT EXISTS log (${columns})`
+        await executeStore(client, { sql: createLog, params: [] })
+        await recordTableOwnership(client, [createLog], 'erin')
+
+        const capped = await readSharedDbSchema({ maxTables: 40, maxChars: 4000, columnsLeftOut: n => `${n} tables without columns:` })
+        const lines = capped.split('\n')
+        const heading = lines.findIndex(line => line.endsWith('tables without columns:'))
+        expect(heading).toBeGreaterThan(0)
+        expect(lines.slice(0, heading).join('\n').length).toBeLessThanOrEqual(4000)
+        expect(lines.slice(heading + 1)).toContain('log created by erin')
+        expect(capped).not.toContain('log(')
+        const tables = await listTables(client, SHARED_HIDDEN_TABLES)
+        for (const { name } of tables) expect(capped).toMatch(new RegExp(`^${name}\\b`, 'm'))
     })
 })
