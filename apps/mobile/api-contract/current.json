@@ -5409,6 +5409,144 @@
                 "x-mobile-api": "listAgentSkills"
             }
         },
+        "/api/v1/agents/{id}/threads": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "before",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "before": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "threads": {
+                                            "items": {
+                                                "properties": {
+                                                    "automationName": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "firstMessage": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "originAgentId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "originAgentName": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "outcome": {
+                                                        "enum": [
+                                                            "done",
+                                                            "nothing",
+                                                            "failed"
+                                                        ],
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "source": {
+                                                        "enum": [
+                                                            "dashboard",
+                                                            "builder",
+                                                            "schedule",
+                                                            "agent",
+                                                            "delegate",
+                                                            "api",
+                                                            "trigger"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "status": {
+                                                        "enum": [
+                                                            "idle",
+                                                            "working",
+                                                            "error",
+                                                            "waiting_human",
+                                                            "awaiting_question",
+                                                            "awaiting_approval",
+                                                            "awaiting_connector",
+                                                            "awaiting_ack"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    },
+                                                    "updatedAt": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "title",
+                                                    "status",
+                                                    "source",
+                                                    "createdAt",
+                                                    "updatedAt",
+                                                    "originAgentId",
+                                                    "originAgentName",
+                                                    "automationName",
+                                                    "outcome",
+                                                    "firstMessage"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "threads",
+                                        "before"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listGeneralThreads"
+            }
+        },
         "/api/v1/agents/{id}/vault": {
             "get": {
                 "parameters": [
@@ -9485,6 +9623,226 @@
                     }
                 },
                 "x-mobile-api": "deleteConversationMessage"
+            }
+        },
+        "/api/v1/conversations/{id}/page": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "before",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "from",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "turns",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "from": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "messages": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "metadata": {
+                                                        "properties": {
+                                                            "attachments": {
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "mediaType": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "path": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "name",
+                                                                        "path",
+                                                                        "mediaType"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "type": "array"
+                                                            },
+                                                            "authorId": {
+                                                                "type": "string"
+                                                            },
+                                                            "createdAt": {
+                                                                "type": "string"
+                                                            },
+                                                            "install": {
+                                                                "properties": {
+                                                                    "agentName": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "agentName"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "relayedBy": {
+                                                                "enum": [
+                                                                    "foreman"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "scheduledRun": {
+                                                                "properties": {
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "slug": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "slug",
+                                                                    "name"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "voice": {
+                                                                "properties": {
+                                                                    "durationMs": {
+                                                                        "type": "number"
+                                                                    },
+                                                                    "peaks": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "src": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "transcript": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "transcript",
+                                                                    "src",
+                                                                    "durationMs"
+                                                                ],
+                                                                "type": "object"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    },
+                                                    "parts": {
+                                                        "items": {
+                                                            "additionalProperties": {},
+                                                            "properties": {
+                                                                "type": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "type"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "role": {
+                                                        "enum": [
+                                                            "user",
+                                                            "assistant"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "role",
+                                                    "parts"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "olderCursor": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "messages",
+                                        "olderCursor",
+                                        "from"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getConversationPage"
             }
         },
         "/api/v1/conversations/{id}/reply": {

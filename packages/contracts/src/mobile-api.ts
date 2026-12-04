@@ -27,7 +27,7 @@ import {
     updateConnectionSchema,
     workspaceDefaultInputSchema,
 } from './connection.js'
-import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationMessageSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
+import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
 import { stickerIconSchema } from './coworker-look.js'
 import { coworkerFilesSchema } from './file.js'
@@ -198,6 +198,8 @@ export const mobileApi = {
     updateAgentKeys: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/keys', body: updateAgentKeysSchema, response: agentKeysListSchema }),
     setPaidDataAlwaysAllow: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/paid-data', body: paidDataAlwaysAllowSchema, response: 'none' }),
     listAgentConversations: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/conversations', response: z.array(conversationSchema) }),
+    // The threads General hangs between its messages, a page at a time from the newest.
+    listGeneralThreads: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/threads', query: generalThreadPageQuerySchema, response: generalThreadPageSchema }),
     getOpenChats: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/open-chats', response: openChatsSchema }),
     changeOpenChats: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/open-chats', body: changeOpenChatsSchema, response: openChatsSchema }),
     cancelSubRun: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/runs/{runId}/tasks/{taskId}/cancel', response: 'none' }),
@@ -218,6 +220,9 @@ export const mobileApi = {
 
     // 304: the transcript the app holds, named by the ETag it sent back, has not changed.
     getConversationMessages: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/messages', response: z.array(conversationMessageSchema), emptyStatus: 304, headers: ['ETag'] }),
+    // A page of the conversation: its last turns, the turns before a message, or what follows one. 404
+    // when the message named is gone; `TRANSCRIPT_UPDATED_AT_HEADER` as on the whole transcript.
+    getConversationPage: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/page', query: conversationPageQuerySchema, response: conversationPageSchema, errors: { 404: hubErrorSchema } }),
     getActiveRun: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/active-run', response: activeRunSchema }),
     // A message of the conversation, by the id the transcript gives it: a reply goes whole. 409 while a
     // reply is running, or when the machine of the workspace predates message edits.

@@ -475,6 +475,16 @@ describe('a coworker in the mobile app', () => {
         ])
     })
 
+    it('lists the threads of its General a page at a time, newest first, General left out', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/threads/route')
+        expect(await expectContract(mobileApi.listGeneralThreads, await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT } }))).toEqual({
+            threads: [{ id: THREAD, title: 'Bakeries in Lyon', status: 'awaiting_question', source: 'dashboard', createdAt: '2026-11-18T09:00:00.000Z', updatedAt: '2026-11-18T09:30:00.000Z', originAgentId: null, originAgentName: null, automationName: null, outcome: null, firstMessage: 'Find bakeries in Lyon' }],
+            before: null,
+        })
+        const older = await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT }, query: { before: '2026-11-18T08:00:00.000Z' } })
+        expect(await expectContract(mobileApi.listGeneralThreads, older)).toEqual({ threads: [], before: null })
+    })
+
     it('lists its files, newest first, without the hidden folders nor the dependencies', async () => {
         const { GET } = await import('@/app/api/v1/agents/[id]/files/route')
         expect(await expectContract(mobileApi.listAgentFiles, await callRoute(GET, mobileApi.listAgentFiles, { params: { id: SCOUT } }))).toEqual({

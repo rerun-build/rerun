@@ -16,9 +16,9 @@ import { cancelRun, deleteSession as deleteEngineSession, deleteSessionMessage, 
 import { ApiError } from '@/lib/api-error'
 import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineSession, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { EMPTY_MESSAGE_PAGE } from '@/lib/engine/message-page'
+import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { sourcesOf, type SessionHistoryFilter } from '@/lib/chat/history-filter'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type SessionKind, type SessionOutcome, type SessionStatus, type ToHandleList } from '@rerun/contracts'
+import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type GeneralThreadPage, type SessionKind, type SessionOutcome, type SessionStatus, type ToHandleList } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -260,6 +260,14 @@ export async function listAgentThreads(agentId: string, actor?: Actor, before?: 
         firstMessage: row.first_message,
     }))
     return { threads, before: rows.length === THREAD_PAGE_SIZE ? rows[rows.length - 1].created_at : null }
+}
+
+// The threads of General as the app reads them, a page at a time, each with the name of the
+// coworker that opened it.
+export async function listGeneralThreads(ctx: WorkspaceContext, agentId: string, before?: string): Promise<GeneralThreadPage> {
+    const page = await listAgentThreads(agentId, actorFromContext(ctx), before)
+    const namesById = await originNames(createServiceRoleClient(), [...new Set(page.threads.map(thread => thread.originAgentId).filter((id): id is string => !!id))])
+    return { threads: page.threads.map(thread => ({ ...thread, originAgentName: thread.originAgentId ? (namesById.get(thread.originAgentId) ?? null) : null })), before: page.before }
 }
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
@@ -662,6 +670,22 @@ export async function readSessionTail(sessionId: string, from: string | null, tu
     if (!ctx || !ctx.engineSessionId) return { messages: [], olderCursor: null, from: null }
     const { conn, engineAgentId, engineSessionId } = ctx
     return readTranscriptTail(query => getSessionMessagePage(conn, engineAgentId, engineSessionId, query), from, turns)
+}
+
+// What the app reads of a conversation a page at a time: the turns before `before`, or what follows
+// `from` (its last `turns` turns when `from` is empty or gone), with the version of the conversation it
+// was read at. Null when the message `before` names is gone.
+export async function readConversationPage(sessionId: string, query: { before?: string; from?: string; turns: number }): Promise<{ page: TranscriptTail; updatedAt: string | null } | null> {
+    const ctx = await getSessionEngineContext(sessionId)
+    if (!ctx || !ctx.engineSessionId) return { page: { messages: [], olderCursor: null, from: null }, updatedAt: ctx?.updatedAt ?? null }
+    const { conn, engineAgentId, engineSessionId, updatedAt } = ctx
+    const readPage = (page: MessagePageQuery) => getSessionMessagePage(conn, engineAgentId, engineSessionId, page)
+    if (query.before) {
+        const engineBefore = engineMessageIdOf(query.before)
+        const page = engineBefore ? await readPage({ turns: query.turns, before: engineBefore }) : null
+        return page && { page: { ...transcriptPageOf(page), from: null }, updatedAt: updatedAt ?? null }
+    }
+    return { page: await readTranscriptTail(readPage, query.from || null, query.turns), updatedAt: updatedAt ?? null }
 }
 
 // What the conversation waits on, read the way the chat would read it when opened: its last turn is

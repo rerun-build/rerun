@@ -124,6 +124,40 @@ export const conversationMessageSchema = z.object({
 })
 export type ConversationMessage = z.infer<typeof conversationMessageSchema>
 
+// A conversation read a page at a time. `before`: the turns before that message, the first the app
+// holds. `from`: what follows that message, the last of the user the app holds, itself included; empty,
+// the last `turns` turns. With neither, the last turns.
+export const conversationPageQuerySchema = z.object({ before: z.string().optional(), from: z.string().optional(), turns: z.string().optional() })
+
+// `olderCursor`: the id of the first message while older ones are left to read, null once the page
+// reaches the start. `from`: the message a `from` read went on from; null when it was gone (deleted,
+// edited) or not asked, and the page then replaces the whole conversation.
+export const conversationPageSchema = z.object({ messages: z.array(conversationMessageSchema), olderCursor: z.string().nullable(), from: z.string().nullable() })
+export type ConversationPage = z.infer<typeof conversationPageSchema>
+
+// A thread General hangs between its messages, by the time it was opened.
+export const generalThreadSchema = z.object({
+    id: z.string(),
+    title: z.string(),
+    status: sessionStatusSchema,
+    source: sessionSourceSchema,
+    createdAt: z.string(),
+    updatedAt: z.string(),
+    originAgentId: z.string().nullable(),
+    originAgentName: z.string().nullable(),
+    automationName: z.string().nullable(),
+    outcome: sessionOutcomeSchema.nullable(),
+    firstMessage: z.string().nullable(),
+})
+export type GeneralThread = z.infer<typeof generalThreadSchema>
+
+export const generalThreadPageQuerySchema = z.object({ before: z.string().optional() })
+
+// The newest threads first. `before` reads the next page, the threads opened at or before it: the one
+// on the edge comes back on both. Null once there is nothing older.
+export const generalThreadPageSchema = z.object({ threads: z.array(generalThreadSchema), before: z.string().nullable() })
+export type GeneralThreadPage = z.infer<typeof generalThreadPageSchema>
+
 // What one row of the Chats screen needs, so the app reads the whole workspace in one request
 // instead of one per agent. `latest` is null for an agent nobody has talked to yet.
 // `generalSessionId` is the coworker's General, the conversation a tap on its row opens: null before

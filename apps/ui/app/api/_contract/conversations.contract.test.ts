@@ -1,9 +1,10 @@
-import { appendAttachmentsRef, buildAttachmentsRef, contextTextPart, CONVERSATION_TITLE_MAX, mobileApi, providerSwitchEntry } from '@rerun/contracts'
+import { appendAttachmentsRef, buildAttachmentsRef, contextTextPart, CONVERSATION_TITLE_MAX, MESSAGE_PAGE_TURNS, mobileApi, providerSwitchEntry, TRANSCRIPT_UPDATED_AT_HEADER } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { EngineRequestError, type BrainPageDetail } from '@/lib/engine/client'
+import { pageOfMessages } from '@/lib/engine/message-page'
 import type { EngineMessage, EngineRun, EngineSkillProposal } from '@/lib/engine/types'
 import { callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
 import { fakeSupabase, keeps, tableResolver, writeMethodOf, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
@@ -19,6 +20,7 @@ const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as 
 
 const engine = vi.hoisted(() => ({
     getSessionMessages: vi.fn<typeof import('@/lib/engine/client').getSessionMessages>(),
+    getSessionMessagePage: vi.fn<typeof import('@/lib/engine/client').getSessionMessagePage>(),
     listRuns: vi.fn<typeof import('@/lib/engine/client').listRuns>(),
     cancelRun: vi.fn<typeof import('@/lib/engine/client').cancelRun>(),
     listSkillProposals: vi.fn<typeof import('@/lib/engine/client').listSkillProposals>(),
@@ -262,6 +264,7 @@ describe('a conversation in the mobile app', () => {
         state.ctx = contractContext(db)
         for (const fn of Object.values(engine)) fn.mockReset()
         engine.getSessionMessages.mockResolvedValue(transcript)
+        engine.getSessionMessagePage.mockImplementation(async (_conn, _agent, _session, query) => pageOfMessages(transcript, query))
         engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done' }), run({ id: 'run-2', status: 'running', startedAt: '2026-11-19T08:38:00.000Z', finishedAt: null })])
         engine.cancelRun.mockResolvedValue()
         engine.listSkillProposals.mockResolvedValue([proposal])
@@ -327,6 +330,46 @@ describe('a conversation in the mobile app', () => {
             expect(again.status).toBe(304)
             expect(await expectContract(mobileApi.getConversationMessages, again)).toBeUndefined()
             expect(again.headers.get('etag')).toBe(etag)
+        })
+    })
+
+    describe('the transcript, a page at a time', () => {
+        it('opens on its last turns, with the version of the conversation it was read at', async () => {
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            const res = await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES } })
+            const page = (await expectContract(mobileApi.getConversationPage, res)) as { messages: { id: string }[]; olderCursor: string | null; from: string | null }
+
+            expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'key' }), 'scout', 'eng-bakeries', { turns: MESSAGE_PAGE_TURNS })
+            expect(engine.getSessionMessages).not.toHaveBeenCalled()
+            expect(page.messages.map(message => message.id)).toEqual(['engine-msg-u1', 'engine-msg-a1', 'engine-msg-a2'])
+            expect(page).toMatchObject({ olderCursor: null, from: null })
+            expect(res.headers.get(TRANSCRIPT_UPDATED_AT_HEADER)).toBe('2026-11-19T08:40:00.000Z')
+        }, 20_000)
+
+        it('reads only what follows the last message of the user the app holds', async () => {
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            const page = (await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES }, query: { from: 'engine-msg-u1' } }))) as { messages: { id: string }[]; from: string | null }
+
+            expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.anything(), 'scout', 'eng-bakeries', { from: 'msg-u1' })
+            expect(page.from).toBe('engine-msg-u1')
+            expect(page.messages.map(message => message.id)).toEqual(['engine-msg-u1', 'engine-msg-a1', 'engine-msg-a2'])
+        })
+
+        it('reads the turns before the first message the app holds, and answers 404 once it is gone', async () => {
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            const page = (await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES }, query: { before: 'engine-msg-a1' } }))) as { messages: { id: string }[]; olderCursor: string | null }
+            expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.anything(), 'scout', 'eng-bakeries', { turns: MESSAGE_PAGE_TURNS, before: 'msg-a1' })
+            expect(page.messages.map(message => message.id)).toEqual(['engine-msg-u1'])
+            expect(page.olderCursor).toBeNull()
+
+            const gone = await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES }, query: { before: 'engine-msg-gone' } })
+            await expectContract(mobileApi.getConversationPage, gone, 404)
+        })
+
+        it('answers 404 for a conversation of another workspace', async () => {
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: ELSEWHERE } }), 404)
+            expect(engine.getSessionMessagePage).not.toHaveBeenCalled()
         })
     })
 
