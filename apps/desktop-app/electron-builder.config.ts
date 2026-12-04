@@ -105,8 +105,10 @@ const config: Configuration = {
     win: {
         target: [{ target: 'nsis', arch: ['x64', 'arm64'] }],
         icon,
-        // The helper of screen control, one per chip, out of the asar: electron-builder signs it with the app.
-        extraResources: [{ from: 'native/win/build/${arch}/rerun-screen-helper.exe', to: 'rerun-screen-helper.exe' }],
+        // The helper of screen control, one per chip, out of the asar. Copied from its folder: electron-builder
+        // only signs an extra resource it copies out of a directory, a `from` naming the file alone ships it
+        // unsigned (0.10.0, 04/12/2026: the signature check of the release refused it).
+        extraResources: [{ from: 'native/win/build/${arch}', to: '.', filter: ['rerun-screen-helper.exe'] }],
         ...(azureSigning ? { azureSignOptions: azureSigning } : {}),
     },
     nsis: {
