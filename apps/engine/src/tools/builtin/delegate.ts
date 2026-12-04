@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { createAgent } from '../../agents/factory.js'
 import { unloadAgent } from '../../agents/registry.js'
 import { deleteAgentIndex } from '../../db/repos/agents.js'
+import { adoptDelegateRuns } from '../../db/repos/runs.js'
 import { createSession } from '../../db/repos/sessions.js'
 import { closeSystemDb } from '../../db/systemDb.js'
 import { closeAgentDb } from '../../db/agentDb.js'
@@ -106,6 +107,7 @@ export function delegateTools(ctx: RunContext): ToolSet {
                         unregisterSubRunStop(current.id)
                         returnWorkspace(child.id)
                         unloadAgent(child.id)
+                        await adoptDelegateRuns(ctx.agent.id, child.id).catch(err => ctx.logger.warn({ delegate: child.id, err: String(err) }, 'delegate runs not kept in usage'))
                         closeSystemDb(child.id)
                         closeAgentDb(child.id)
                         await deleteAgentIndex(child.id).catch(() => {})

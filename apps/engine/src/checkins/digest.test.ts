@@ -38,6 +38,8 @@ beforeAll(async () => {
     seo = (await createAgent({ config: { name: 'SEO watcher' } })).id
     await raw().execute({ sql: 'UPDATE agents SET created_at = ?', args: [iso(now - 40 * DAY)] })
     for (const hours of [1, 2, 3]) await run(invoices, 'error', now - hours * 3_600_000)
+    const { client: invoicesDb } = await getSystemDb(invoices)
+    await invoicesDb.execute({ sql: "INSERT INTO runs (id, agent_id, session_id, status, started_at, trigger_source) VALUES ('delegated-error', ?, 'gone', 'error', ?, 'delegate')", args: [invoices, iso(now - 3_600_000)] })
     await run(invoices, 'done', now - 2 * DAY)
     await run(seo, 'done', now - 20 * DAY)
     const session = await createSession(invoices, 'Chasing', undefined, 'dashboard')

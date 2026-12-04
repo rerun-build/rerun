@@ -2,6 +2,7 @@ import { FOREMAN_AGENT_ID, type CheckinDigest } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { listAgentIndex } from '../db/repos/agents.js'
 import { listMembers } from '../db/repos/members.js'
+import { DELEGATE_RUN_SOURCE } from '../db/repos/runs.js'
 import { getSharedDb, SHARED_HIDDEN_TABLES } from '../db/sharedDb.js'
 import { listTables } from '../db/sqlStore.js'
 import { getSystemDb } from '../db/systemDb.js'
@@ -27,7 +28,7 @@ async function coworkerState(agent: { id: string; name: string; createdAt: strin
     const { client } = await getSystemDb(agent.id)
     const dayAgo = new Date(now - DAY_MS).toISOString()
     const [failed, lastRun, proposals, sessions] = await Promise.all([
-        client.execute({ sql: "SELECT count(*) AS n FROM runs WHERE status = 'error' AND started_at >= ?", args: [dayAgo] }),
+        client.execute({ sql: "SELECT count(*) AS n FROM runs WHERE status = 'error' AND started_at >= ? AND (trigger_source IS NULL OR trigger_source <> ?)", args: [dayAgo, DELEGATE_RUN_SOURCE] }),
         client.execute('SELECT max(started_at) AS at FROM runs'),
         client.execute("SELECT count(*) AS n FROM skill_proposals WHERE status = 'proposed'"),
         client.execute({

@@ -1,4 +1,4 @@
-import { and, desc, eq, getTableColumns, gte, sql } from 'drizzle-orm'
+import { and, desc, eq, getTableColumns, gte, isNull, ne, or, sql } from 'drizzle-orm'
 import type { ContextOccupancy, RunStarter } from '@rerun/contracts'
 import { getSystemDb } from '../systemDb.js'
 import { runs, type RunRow } from '../schema.js'
@@ -52,7 +52,7 @@ export type ListedRun = Omit<RunRow, 'scriptOutput'>
 
 export async function listRunsByAgent(agentId: string, { limit = 50, sessionId, status, triggerSlug }: RunFilter = {}): Promise<ListedRun[]> {
     const { db } = await getSystemDb(agentId)
-    const conditions = [eq(runs.agentId, agentId)]
+    const conditions = [eq(runs.agentId, agentId), or(isNull(runs.triggerSource), ne(runs.triggerSource, DELEGATE_RUN_SOURCE))!]
     if (sessionId) conditions.push(eq(runs.sessionId, sessionId))
     if (status) conditions.push(eq(runs.status, status))
     if (triggerSlug) conditions.push(eq(runs.triggerSlug, triggerSlug))
@@ -151,6 +151,31 @@ export async function finishRun(agentId: string, id: string, usage: UsageTokens 
         reasoningTokens: usage?.reasoningTokens ?? null,
         totalTokens: usage?.totalTokens ?? null,
     }).where(eq(runs.id, id))
+}
+
+// Marks a run copied from a sub-coworker: it counts in Usage, and is never taken for a turn of the
+// coworker itself (its run list, its status, the errors the Chief of Staff reads).
+export const DELEGATE_RUN_SOURCE = 'delegate'
+
+// A delegate's database is deleted with it once its task is over: its runs move to the coworker that
+// delegated, which started them and whose Usage must show what they spent.
+export async function adoptDelegateRuns(parentId: string, delegateId: string): Promise<void> {
+    const { db: delegateDb } = await getSystemDb(delegateId)
+    const delegated = await delegateDb.select().from(runs)
+    if (!delegated.length) return
+    const { db } = await getSystemDb(parentId)
+    const stoppedAt = nowIso()
+    await db
+        .insert(runs)
+        .values(delegated.map(run => ({
+            ...run,
+            agentId: parentId,
+            triggerSource: DELEGATE_RUN_SOURCE,
+            starterKind: 'coworker',
+            starterId: parentId,
+            ...(run.status === 'running' ? { status: 'cancelled', finishedAt: stoppedAt } : {}),
+        })))
+        .onConflictDoNothing()
 }
 
 export async function failRun(agentId: string, id: string, error: string): Promise<void> {

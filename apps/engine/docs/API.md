@@ -1816,7 +1816,9 @@ on a linked computer (see [Script tasks](#script-tasks)).
 
 List runs for an agent, newest first. `?limit=` (default `50`, max `200`), `?session=<sid>`,
 `?status=<status>`, `?triggerSlug=<slug>` (the runs of one schedule or trigger). A script's run also
-carries its `exitCode`; the list never carries what it printed.
+carries its `exitCode`; the list never carries what it printed. The runs of the sub-agents its
+`delegate_tasks` started are kept under the agent, with `triggerSource: "delegate"`, but this list leaves
+them out: it only holds the agent's own turns.
 
 ```json
 { "runs": [ { "id": "...", "agentId": "abc...", "sessionId": "...", "status": "done", "stepCount": 4, "usageJson": "{\"inputTokens\":1200,\"outputTokens\":340}", "provider": "anthropic", "model": "claude-sonnet-4-6", "triggerSource": "schedule", "triggerSlug": "daily-digest", "costMicros": 1830, "inputTokens": 1200, "outputTokens": 340, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 1540, "startedAt": "...", "finishedAt": "...", "error": null } ] }
@@ -1938,7 +1940,8 @@ Starts a check-in now. `202 { "runId", "sessionId" }`, the one already running w
 
 ### `GET /agents/:id/usage?range=24h|7d|30d|all`
 
-Token and cost totals of the agent's `done` runs, per day and model (`range` defaults to `7d`).
+Token and cost totals of the agent's `done` runs, per day and model (`range` defaults to `7d`),
+the runs of the sub-agents its `delegate_tasks` started included.
 
 ```json
 { "buckets": [ { "day": "2026-11-15", "model": "claude-sonnet-4-6", "inputTokens": 12000, "outputTokens": 3400, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 15400, "costMicros": 18300, "runCount": 7 } ] }
@@ -1958,7 +1961,10 @@ starts, or a date that is not one, answers `400 { "error": "invalid usage query"
 a custom endpoint), never `0`. `starterKind` says who started the run (`person`, `coworker`,
 `schedule`, `webhook`, `checkin`, `job`, `api`), from the `starter_kind` and `starter_id` columns of
 `runs` (system.db v9). On an older run it is read from the run's trigger or its session, or `null`
-when nothing says it; `starterName` is the member's name for a `person`.
+when nothing says it; `starterName` is the member's name for a `person`. A sub-agent of
+`delegate_tasks` is deleted once its task is done, its runs are not: they come back under the agent that
+delegated, with `starterKind: "coworker"` and that agent's id as `starterId`. Their conversation went
+with the sub-agent.
 
 ```json
 { "runs": [ { "id": "r1", "agentId": "nova", "status": "done", "startedAt": "2026-11-25T10:00:00.000Z", "finishedAt": "2026-11-25T10:01:00.000Z", "provider": "rerun", "model": "anthropic/claude-sonnet-4.5", "inputTokens": 1200, "outputTokens": 80, "costMicros": 30000, "starterKind": "person", "starterId": "user-1", "starterName": "Noa Levi" } ], "truncated": false }
