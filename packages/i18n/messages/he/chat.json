@@ -236,6 +236,12 @@
         "limitUntilDate": "הגעת למגבלת {plan} · {model} עד {date}, {time}",
         "back": "{plan} התאפס. חזרה ל-{model}."
     },
+    "limitPause": {
+        "resumesAt": "ימשיך ב-{time}",
+        "resumesOn": "ימשיך ב-{date}, {time}",
+        "resuming": "ממשיך עכשיו",
+        "switch": "החלפת מודל"
+    },
     "scheduledRun": {
         "label": "הרצה מתוזמנת",
         "viewPrompt": "להציג את ההנחיה",

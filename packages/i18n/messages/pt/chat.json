@@ -236,6 +236,12 @@
         "limitUntilDate": "Limite do {plan} atingido · {model} até {date}, {time}",
         "back": "{plan} foi redefinido. De volta ao {model}."
     },
+    "limitPause": {
+        "resumesAt": "retoma às {time}",
+        "resumesOn": "retoma em {date}, {time}",
+        "resuming": "retomando agora",
+        "switch": "Trocar de modelo"
+    },
     "scheduledRun": {
         "label": "Execução agendada",
         "viewPrompt": "Ver prompt",

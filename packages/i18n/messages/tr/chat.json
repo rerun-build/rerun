@@ -236,6 +236,12 @@
         "limitUntilDate": "{plan} sınırına ulaşıldı · {date}, {time} saatine kadar {model}",
         "back": "{plan} sıfırlandı. Yine {model} kullanılıyor."
     },
+    "limitPause": {
+        "resumesAt": "{time} saatinde devam eder",
+        "resumesOn": "{date}, {time} tarihinde devam eder",
+        "resuming": "şimdi devam ediyor",
+        "switch": "Modeli değiştir"
+    },
     "scheduledRun": {
         "label": "Zamanlanmış çalıştırma",
         "viewPrompt": "Prompt'u görüntüle",

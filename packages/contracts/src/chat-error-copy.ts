@@ -15,6 +15,7 @@ import {
     stripErrorPrefix,
     type ChatErrorKind,
 } from './chat-error.js'
+import type { Provider } from './agent.js'
 import { modelLabel } from './models.js'
 
 // The Rerun proxy returns 402 { error: 'rerun_budget_exhausted' } when a workspace
@@ -38,6 +39,9 @@ export type SubscriptionLimit = {
     modelName?: string
     resetsAt?: string
 }
+
+// The provider whose mark stands for a plan that ran out, on the web and in the app.
+export const SUBSCRIPTION_PLAN_PROVIDERS = { claude: 'claude', anthropic: 'anthropic', opencode: 'opencode', grok: 'grok', chatgpt: 'openai', openai: 'openai' } as const satisfies Record<NonNullable<SubscriptionLimit['plan']>, Provider>
 
 // Claude appends " · resets 6:50pm (UTC)", Codex ends on "or try again at 4:44 PM.".
 function resetTimeOf(message: string): string | undefined {

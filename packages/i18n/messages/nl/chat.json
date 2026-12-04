@@ -236,6 +236,12 @@
         "limitUntilDate": "Limiet van {plan} bereikt · {model} tot {date}, {time}",
         "back": "{plan} is gereset. Weer op {model}."
     },
+    "limitPause": {
+        "resumesAt": "gaat verder om {time}",
+        "resumesOn": "gaat verder op {date}, {time}",
+        "resuming": "gaat nu verder",
+        "switch": "Ander model kiezen"
+    },
     "scheduledRun": {
         "label": "Geplande run",
         "viewPrompt": "Prompt bekijken",

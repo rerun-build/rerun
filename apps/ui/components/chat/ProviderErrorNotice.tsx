@@ -6,6 +6,7 @@ import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { BorderBeam } from '@rerun/ui'
 import { AlertTriangleIcon, ArchiveIcon, GaugeIcon, InboxIcon, MessagePlusIcon, MessageSquareIcon, PlugIcon, RotateCwIcon, ScrollTextIcon, ServerIcon, SquareIcon, UnplugIcon } from '@/lib/icons'
 import { chatErrorTitle, describeSubscriptionLimit, friendlyError, isAnthropicKeyNotScoped, type ChatErrorCopy, type ChatErrorKind } from '@/lib/chat-error'
+import { SUBSCRIPTION_PLAN_PROVIDERS } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import type { ComponentType } from 'react'
 
@@ -47,6 +48,12 @@ function header(kind: NoticeKind, message: string, fallbackTitle: string, tError
     const plan = describeSubscriptionLimit(message).plan
     if (!plan) return { title, icon: ICONS.usage_limit }
     return { title, icon: PLAN_GLYPHS[plan] }
+}
+
+// The brand mark of the plan a usage limit names, the gauge when it names none.
+export function SubscriptionLimitGlyph({ message, className }: { message: string; className?: string }) {
+    const plan = describeSubscriptionLimit(message).plan
+    return plan ? <ProviderIcon provider={SUBSCRIPTION_PLAN_PROVIDERS[plan]} className={className} /> : <GaugeIcon className={className} />
 }
 
 // The dead end this replaces: a raw provider stack, or "A run is already in flight on this

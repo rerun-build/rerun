@@ -47,9 +47,9 @@ export function ThreadDividerDot() {
     return <span aria-hidden>·</span>
 }
 
-export function ThreadDividerLink({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+export function ThreadDividerLink({ onClick, disabled = false, children }: { onClick: () => void; disabled?: boolean; children: ReactNode }) {
     return (
-        <button type="button" className="underline-offset-2 transition-colors hover:text-foreground hover:underline" onClick={onClick}>
+        <button type="button" disabled={disabled} className="underline-offset-2 transition-colors enabled:hover:text-foreground enabled:hover:underline disabled:pointer-events-none disabled:opacity-60" onClick={onClick}>
             {children}
         </button>
     )

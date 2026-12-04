@@ -236,6 +236,12 @@
         "limitUntilDate": "تم بلوغ حد {plan} · {model} حتى {date}، {time}",
         "back": "تمت إعادة ضبط {plan}. العودة إلى {model}."
     },
+    "limitPause": {
+        "resumesAt": "يستأنف في {time}",
+        "resumesOn": "يستأنف في {date}، {time}",
+        "resuming": "يستأنف الآن",
+        "switch": "تبديل النموذج"
+    },
     "scheduledRun": {
         "label": "تشغيل مجدول",
         "viewPrompt": "عرض التعليمات",

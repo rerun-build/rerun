@@ -236,6 +236,12 @@
         "limitUntilDate": "Limita {plan} atinsă · {model} până pe {date}, {time}",
         "back": "{plan} resetat. Din nou pe {model}."
     },
+    "limitPause": {
+        "resumesAt": "se reia la {time}",
+        "resumesOn": "se reia pe {date}, {time}",
+        "resuming": "se reia acum",
+        "switch": "Schimbă modelul"
+    },
     "scheduledRun": {
         "label": "Rulare programată",
         "viewPrompt": "Vedeți promptul",

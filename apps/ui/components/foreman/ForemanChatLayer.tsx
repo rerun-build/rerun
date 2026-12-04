@@ -17,6 +17,7 @@ import { BudgetExhaustedNotice } from '@rerun/cloud/billing.client'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
+import { LimitPauseDivider } from '@/components/chat/LimitPauseDivider'
 import { ProviderErrorNotice } from '@/components/chat/ProviderErrorNotice'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
@@ -65,6 +66,8 @@ type ForemanChatLayerProps = {
     /** La conversation du serveur est arrivée. Avant, une pile vide ne veut encore rien dire. */
     restored: boolean
     error?: { kind: ChatErrorKind; message: string } | null
+    /** When the run of this conversation, paused on a spent plan, carries on by itself. */
+    limitResumesAt?: string | null
     // What a widget answers with. Without it the widgets render read-only, which is what a
     // transcript replayed outside the live column needs.
     onWidgetAnswer?: AnswerWidget
@@ -120,7 +123,7 @@ type ForemanChatLayerProps = {
  * Le défilement est celui du chat d'un agent : `Conversation` colle au bas et rend le même bouton de
  * retour en bas.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined
@@ -193,7 +196,8 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
 
     let notice: ReactNode = null
-    if (error) {
+    if (error?.kind === 'usage_limit' && limitResumesAt) notice = <LimitPauseDivider message={error.message} resumesAt={limitResumesAt} />
+    else if (error) {
         notice = (
             <Message from="assistant">
                 <MessageContent>

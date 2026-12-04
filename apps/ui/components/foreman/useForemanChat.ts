@@ -403,10 +403,16 @@ export function useForemanChat() {
         void regenerateEngine({ messageId: turnOpenerId(engineLive.current.messages) })
     }, [regenerateEngine])
 
+    // A run paused on its plan carried on by itself: the limit that stopped it is over.
+    const dismissError = useCallback(() => {
+        setRunErrorOf(null)
+        clearEngineError()
+    }, [clearEngineError])
+
     // A stream being chased is not a failure yet: the error only shows once the chase gave up.
     const error = reconnecting ? undefined : chat.error
 
     const older = useMemo(() => ({ olderLeft: conversationWindow.olderLeft, loading: conversationWindow.loadingOlder, failed: conversationWindow.olderFailed, onLoad: conversationWindow.loadOlder, onRetry: conversationWindow.retryOlder }), [conversationWindow.olderLeft, conversationWindow.loadingOlder, conversationWindow.olderFailed, conversationWindow.loadOlder, conversationWindow.retryOlder])
 
-    return { ...chat, older, readHistory, applyHistory, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
+    return { ...chat, older, readHistory, applyHistory, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
 }

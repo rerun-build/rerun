@@ -1,5 +1,9 @@
 {
     "_context": {
+        "limitPause.resumesAt": "Part of a thin line across the chat after '<plan> usage limit reached ·': the AI subscription ran out and the coworker carries on by itself at {time} (e.g. 4:40 PM). Lowercase, no final period.",
+        "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
+        "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on.",
+        "limitPause.switch": "Link on the same line: pick another AI model to carry on now instead of waiting.",
         "messageActions.link": "Short label of a toolbar button that copies a link to a chat message.",
         "computerLink.askedBy": "Title of a card in the chat when an AI coworker ({coworker}) needs the person's own computer and none is linked to Rerun yet.",
         "computerLink.linked": "After the person linked their computer from the chat card. <handle></handle> renders as #handle (e.g. #studio-pc); keep the tag. {coworker} is the AI coworker's name.",
@@ -366,6 +370,12 @@
         "limitUntil": "{plan} limit reached · {model} until {time}",
         "limitUntilDate": "{plan} limit reached · {model} until {date}, {time}",
         "back": "{plan} reset. Back on {model}."
+    },
+    "limitPause": {
+        "resumesAt": "resumes at {time}",
+        "resumesOn": "resumes {date}, {time}",
+        "resuming": "resuming now",
+        "switch": "Switch model"
     },
     "scheduledRun": {
         "label": "Scheduled run",

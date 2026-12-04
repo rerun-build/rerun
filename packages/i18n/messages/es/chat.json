@@ -236,6 +236,12 @@
         "limitUntilDate": "Límite de {plan} alcanzado · {model} hasta el {date}, {time}",
         "back": "{plan} se restableció. De vuelta en {model}."
     },
+    "limitPause": {
+        "resumesAt": "se reanuda a las {time}",
+        "resumesOn": "se reanuda el {date}, {time}",
+        "resuming": "reanudando ahora",
+        "switch": "Cambiar de modelo"
+    },
     "scheduledRun": {
         "label": "Ejecución programada",
         "viewPrompt": "Ver el prompt",

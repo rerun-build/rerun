@@ -13,6 +13,8 @@ import { ChatScreen } from '@/components/chat/ChatScreen'
 import { BudgetExhaustedNotice } from '@rerun/cloud/billing.client'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { ProviderErrorNotice } from '@/components/chat/ProviderErrorNotice'
+import { LimitPauseDivider } from '@/components/chat/LimitPauseDivider'
+import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { ComposerSubscriptionCta } from '@/components/chat/ComposerSubscriptionCta'
 import { InstallGate } from '@/components/chat/InstallGate'
@@ -1088,6 +1090,11 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
 
     const displayedError = runError || (error && !reconnecting) ? unwrapChatError(runError ?? error?.message) : null
     const errorKind = displayedError === null ? null : classifyChatError(displayedError)
+    const limitResumesAt = useSessionLimitPause(sessionId, errorKind === 'usage_limit', () => {
+        replayedRunErrorRef.current = null
+        setRunError(null)
+        clearError()
+    })
     const outOfPaidCredit = useMemo(() => turnRanOutOfPaidCredit(messages), [messages])
 
     // A queue found waiting when the chat opened only stays waiting while the run it was queued
@@ -1253,7 +1260,9 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         </MessageContent>
                                     </Message>
                                 )}
-                                {displayedError !== null && errorKind !== null && (
+                                {displayedError !== null && errorKind === 'usage_limit' && limitResumesAt ? (
+                                    <LimitPauseDivider message={displayedError} resumesAt={limitResumesAt} onSwitchModel={features.modelPicker ? switchModelAndContinue : undefined} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} />
+                                ) : displayedError !== null && errorKind !== null && (
                                     <Message from="assistant">
                                         <MessageContent>{errorKind === 'budget' ? <BudgetExhaustedNotice onConnectProvider={features.aiProviders ? connectProvider : undefined} ownConnection={features.modelPicker ? runOnOwnConnection : undefined} trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} /> : <ProviderErrorNotice kind={errorKind} message={displayedError} onSwitchModel={!features.modelPicker ? undefined : errorKind === 'usage_limit' ? switchModelAndContinue : switchModel} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} onReconnect={features.aiProviders ? reconnectProvider : undefined} onStopRun={handleStop} onContinue={continueInterruptedRun} onRetry={canRetry ? retryLastTurn : undefined} onNewConversation={onNewConversation} onRestore={sessionId ? () => void restoreAndRetry() : undefined} />}</MessageContent>
                                     </Message>

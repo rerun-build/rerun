@@ -236,6 +236,12 @@
         "limitUntilDate": "Ліміт {plan} вичерпано · {model} до {date}, {time}",
         "back": "Ліміт {plan} оновлено. Знову на {model}."
     },
+    "limitPause": {
+        "resumesAt": "продовжить о {time}",
+        "resumesOn": "продовжить {date}, {time}",
+        "resuming": "продовжує зараз",
+        "switch": "Змінити модель"
+    },
     "scheduledRun": {
         "label": "Запланований запуск",
         "viewPrompt": "Переглянути промпт",

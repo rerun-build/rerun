@@ -236,6 +236,12 @@
         "limitUntilDate": "已達 {plan} 上限 · {model} 至 {date} {time}",
         "back": "{plan} 已重置。已切回 {model}。"
     },
+    "limitPause": {
+        "resumesAt": "{time} 恢復",
+        "resumesOn": "{date} {time} 恢復",
+        "resuming": "正在恢復",
+        "switch": "切換模型"
+    },
     "scheduledRun": {
         "label": "排程執行",
         "viewPrompt": "檢視提示詞",

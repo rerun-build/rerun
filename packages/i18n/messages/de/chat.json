@@ -236,6 +236,12 @@
         "limitUntilDate": "{plan}-Limit erreicht · {model} bis {date}, {time}",
         "back": "{plan} ist zurückgesetzt. Wieder auf {model}."
     },
+    "limitPause": {
+        "resumesAt": "geht um {time} weiter",
+        "resumesOn": "geht am {date}, {time} weiter",
+        "resuming": "geht jetzt weiter",
+        "switch": "Modell wechseln"
+    },
     "scheduledRun": {
         "label": "Geplante Ausführung",
         "viewPrompt": "Prompt ansehen",

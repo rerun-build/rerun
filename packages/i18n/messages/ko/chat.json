@@ -236,6 +236,12 @@
         "limitUntilDate": "{plan} 한도 도달 · {date} {time}까지 {model}",
         "back": "{plan} 한도 초기화. 다시 {model} 사용."
     },
+    "limitPause": {
+        "resumesAt": "{time}에 재개",
+        "resumesOn": "{date} {time}에 재개",
+        "resuming": "지금 재개하는 중",
+        "switch": "모델 전환"
+    },
     "scheduledRun": {
         "label": "예약 실행",
         "viewPrompt": "프롬프트 보기",
