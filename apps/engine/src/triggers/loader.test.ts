@@ -40,6 +40,40 @@ describe('trigger files', () => {
         expect(read.enabled).toBe(true)
     })
 
+    it('writes a verification and a delivery header only when given', async () => {
+        await writeTrigger(agentId, { name: 'Subscribr script', body: 'Write it.' })
+        const plain = await readFile(triggerFile(agentId, 'subscribr-script'), 'utf8')
+        expect(plain).not.toContain('verification')
+        expect(plain).not.toContain('deliveryHeader')
+
+        const verification = { mode: 'hmac' as const, secret: 'SUBSCRIBR_SECRET', header: 'X-Subscribr-Signature', prefix: 'sha256=' }
+        await writeTrigger(agentId, { name: 'Subscribr script', body: 'Write it.', verification, deliveryHeader: 'X-Subscribr-Delivery' })
+        const kept = await writeTrigger(agentId, { name: 'Subscribr script', body: 'Write it again.' })
+        expect(kept).toMatchObject({ verification, deliveryHeader: 'X-Subscribr-Delivery' })
+        expect(await readTrigger(agentId, 'subscribr-script')).toMatchObject({ verification, deliveryHeader: 'X-Subscribr-Delivery' })
+
+    })
+
+    it('keeps a block it cannot read through every rewrite, until a verification replaces it', async () => {
+        const verification = { mode: 'hmac' as const, secret: 'SUBSCRIBR_SECRET', header: 'X-Subscribr-Signature', prefix: 'sha256=' }
+        await writeTrigger(agentId, { name: 'Broken check', body: 'Write it.', verification })
+        const raw = await readFile(triggerFile(agentId, 'broken-check'), 'utf8')
+        await writeFile(triggerFile(agentId, 'broken-check'), raw.replace('mode: hmac', 'mode: hmac-sha256'))
+
+        const broken = await readTrigger(agentId, 'broken-check')
+        expect(broken.verification).toBeNull()
+        expect(broken.unreadableVerification).toMatchObject({ mode: 'hmac-sha256', secret: 'SUBSCRIBR_SECRET' })
+
+        await markFired(agentId, 'broken-check', '2026-12-04T10:00:00.000Z')
+        await writeTrigger(agentId, { name: 'Broken check', body: 'Write it again.' })
+        expect(await readFile(triggerFile(agentId, 'broken-check'), 'utf8')).toContain('mode: hmac-sha256')
+        expect((await readTrigger(agentId, 'broken-check')).unreadableVerification).toMatchObject({ mode: 'hmac-sha256' })
+
+        await writeTrigger(agentId, { name: 'Broken check', body: 'Write it again.', verification: null })
+        expect(await readFile(triggerFile(agentId, 'broken-check'), 'utf8')).not.toContain('verification')
+        expect((await readTrigger(agentId, 'broken-check')).unreadableVerification).toBeUndefined()
+    })
+
     it('keeps an effort of its own across an update that names none, and writes none it was not given', async () => {
         await writeTrigger(agentId, { name: 'Stripe refund', body: 'Refund.' })
         expect(await readFile(triggerFile(agentId, 'stripe-refund'), 'utf8')).not.toContain('effort')

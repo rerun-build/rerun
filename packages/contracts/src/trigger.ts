@@ -1,9 +1,22 @@
 import { z } from 'zod'
 import { providerSchema } from './agent.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
+import { vaultEnvKeySchema } from './vault.js'
 
 export const triggerMethodSchema = z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'])
 export type TriggerMethod = z.infer<typeof triggerMethodSchema>
+
+const headerNameSchema = z.string().regex(/^[A-Za-z0-9_-]{1,100}$/, 'must be a header name')
+
+// How a trigger tells its sender from anyone else holding the URL. `secret` names a variable of the
+// coworker's Vault, never a value: the value is read on the box, when the call comes in.
+export const triggerVerificationSchema = z.discriminatedUnion('mode', [
+    // HMAC-SHA256 of the body as it was sent, hex or base64, after `prefix` (`sha256=`).
+    z.object({ mode: z.literal('hmac'), secret: vaultEnvKeySchema, header: headerNameSchema, prefix: z.string().max(40).default('') }),
+    // A shared token in a field of the body (JSON or form), taken out of the payload once checked.
+    z.object({ mode: z.literal('body-token'), secret: vaultEnvKeySchema, field: z.string().min(1).max(100).default('token') }),
+])
+export type TriggerVerification = z.infer<typeof triggerVerificationSchema>
 
 export const triggerSchema = z.object({
     slug: z.string(),
@@ -20,6 +33,12 @@ export const triggerSchema = z.object({
     // As on a routine: null follows the coworker, and an engine older than the field sends none.
     effort: reasoningEffortSchema.nullable().default(null),
     body: z.string().default(''),
+    // An engine older than the fields sends none: the trigger checks nothing beyond its URL.
+    verification: triggerVerificationSchema.nullable().default(null),
+    // The engine sends the block of the file it could not read, so every call is refused; only that
+    // it is there travels further. `false` is that answer read a second time.
+    unreadableVerification: z.unknown().optional().transform(block => block !== undefined && block !== false),
+    deliveryHeader: z.string().nullable().default(null),
     createdAt: z.string(),
 })
 export type Trigger = z.infer<typeof triggerSchema>
@@ -39,6 +58,9 @@ export const createTriggerSchema = z.object({
     model: z.string().nullable().default(null),
     // Left out, a trigger written again under its name keeps the effort it had.
     effort: reasoningEffortSchema.nullable().optional(),
+    verification: triggerVerificationSchema.nullable().optional(),
+    // The header whose value names one delivery: a delivery seen before starts no second run.
+    deliveryHeader: headerNameSchema.nullable().optional(),
 })
 
 // The slug is derived from the name and the public URL is built from the slug, so renaming
@@ -52,10 +74,12 @@ export const updateTriggerSchema = z.object({
     provider: providerSchema.nullable().optional(),
     model: z.string().nullable().optional(),
     effort: reasoningEffortSchema.nullable().optional(),
+    verification: triggerVerificationSchema.nullable().optional(),
+    deliveryHeader: headerNameSchema.nullable().optional(),
 })
 
-// What the UI forwards to the engine when the public URL is called. The caller's headers are
-// deliberately absent: they carry credentials and are trivially spoofed.
+// What the UI forwards to the engine when the public URL is called. The caller's headers only serve
+// the trigger's verification and delivery id: they carry credentials, so they never reach the run.
 export const triggerFireSchema = z.object({
     token: z.string().min(1),
     method: triggerMethodSchema,
@@ -63,5 +87,7 @@ export const triggerFireSchema = z.object({
     contentType: z.string().default(''),
     body: z.string().default(''),
     bodyBytes: z.number().int().nonnegative().default(0),
+    // Lowercased names. A hub older than the field sends none, and a trigger that verifies refuses.
+    headers: z.record(z.string(), z.string()).default({}),
 })
 export type TriggerFireInput = z.infer<typeof triggerFireSchema>

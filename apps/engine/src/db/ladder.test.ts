@@ -152,6 +152,10 @@ describe('sqlite ladders', () => {
               14,
               "audit-events",
             ],
+            [
+              15,
+              "trigger-deliveries",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
@@ -450,6 +454,22 @@ describe('system.db v13 to v14', () => {
         expect(await columns(client, 'audit_events')).toEqual(['id', 'at', 'action', 'actor_kind', 'actor_id', 'actor_name', 'actor_email', 'target', 'before', 'after', 'box', 'source'])
         expect((await client.execute('SELECT count(*) AS n FROM audit_events')).rows[0].n).toBe(1)
         expect((await client.execute('SELECT count(*) AS n FROM members')).rows[0].n).toBe(1)
+    })
+})
+
+describe('system.db v14 to v15', () => {
+    it('adds the deliveries of the triggers, keeps the audit log, and replays without harm', async () => {
+        const client = freshFile('v14-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 14), 'v14-system.db')
+        expect(await sqliteVersion(client)).toBe(14)
+        await client.execute("INSERT INTO audit_events (id, at, action, actor_kind, target, source) VALUES ('e1', '2026-12-03T00:00:00.000Z', 'roleChanged', 'rerun', 'Ben', 'app')")
+        await migrateSystemDb(client, 'v14-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await client.execute("INSERT INTO trigger_deliveries (trigger_slug, delivery_id, received_at) VALUES ('subscribr', 'del_1', '2026-12-04T00:00:00.000Z')")
+        await SYSTEM_DB_MIGRATIONS[14].up(client)
+        expect(await columns(client, 'trigger_deliveries')).toEqual(['trigger_slug', 'delivery_id', 'received_at'])
+        expect((await client.execute('SELECT count(*) AS n FROM trigger_deliveries')).rows[0].n).toBe(1)
+        expect((await client.execute('SELECT count(*) AS n FROM audit_events')).rows[0].n).toBe(1)
     })
 })
 

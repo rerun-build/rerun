@@ -16,11 +16,14 @@ vi.mock('../../runtime/trigger-runner.js', () => ({
 }))
 
 const { describe, expect, it, beforeAll } = await import('vitest')
-const { mkdir } = await import('node:fs/promises')
+const { mkdir, readFile, writeFile } = await import('node:fs/promises')
 const { createServer } = await import('../server.js')
 const { agentConfigSchema } = await import('../../agents/types.js')
 const { writeAgentConfig } = await import('../../agents/config-write.js')
-const { agentDir } = await import('../../config/paths.js')
+const { agentDir, triggerFile } = await import('../../config/paths.js')
+const { migrate } = await import('../../db/migrate.js')
+const { createVaultItem } = await import('../../vault/store.js')
+const { createHmac } = await import('node:crypto')
 
 const id = 'triggerroutes'
 const app = createServer()
@@ -45,7 +48,13 @@ function fire(slug: string, token: string, extra: Record<string, unknown> = {}) 
 beforeAll(async () => {
     await mkdir(agentDir(id), { recursive: true })
     await writeAgentConfig(id, agentConfigSchema.parse({ name: 'triggers' }))
+    await migrate()
+    await createVaultItem({ kind: 'secret', name: 'Subscribr', env: { SUBSCRIBR_SECRET: 'whsec_1', MM_TOKEN: 'mm-token' }, agentIds: [id] })
 })
+
+function signed(body: string, secret = 'whsec_1'): string {
+    return `sha256=${createHmac('sha256', secret).update(body).digest('hex')}`
+}
 
 describe('trigger routes', () => {
     it('creates an enabled POST trigger with its own token', async () => {
@@ -141,5 +150,82 @@ describe('trigger routes', () => {
         expect(res.status).toBe(200)
         expect(await res.json()).toEqual({ deleted: 'delete-hook' })
         expect((await send('GET', '/delete-hook')).status).toBe(404)
+    })
+
+    it('fires a signed call, refuses a badly signed or unsigned one with 404 and no run', async () => {
+        const trigger = await create({ name: 'Signed Hook', body: 'Write the script.', verification: { mode: 'hmac', secret: 'SUBSCRIBR_SECRET', header: 'X-Subscribr-Signature', prefix: 'sha256=' } })
+        expect(trigger).toMatchObject({ verification: { mode: 'hmac', header: 'X-Subscribr-Signature' }, deliveryHeader: null })
+        const body = '{"event":"script.requested", "id":"d1"}'
+        const before = fired.length
+
+        expect((await fire('signed-hook', trigger.token, { body, headers: { 'x-subscribr-signature': signed(body, 'wrong') } })).status).toBe(404)
+        expect((await fire('signed-hook', trigger.token, { body })).status).toBe(404)
+        expect(fired).toHaveLength(before)
+
+        expect((await fire('signed-hook', trigger.token, { body, headers: { 'x-subscribr-signature': signed(body) } })).status).toBe(202)
+        expect(fired).toHaveLength(before + 1)
+        expect(fired.at(-1)?.message).not.toContain('sha256=')
+    })
+
+    it('refuses every call once the Vault variable it names is gone', async () => {
+        const trigger = await create({ name: 'Orphan Hook', body: 'x', verification: { mode: 'hmac', secret: 'NOT_IN_VAULT', header: 'X-Sig' } })
+        const body = '{"a":1}'
+        expect((await fire('orphan-hook', trigger.token, { body, headers: { 'x-sig': signed(body) } })).status).toBe(404)
+    })
+
+    it('starts one run for a delivery sent twice, and a run for each new one', async () => {
+        const trigger = await create({ name: 'Delivered Hook', body: 'x', deliveryHeader: 'X-Subscribr-Delivery' })
+        const before = fired.length
+        const first = await fire('delivered-hook', trigger.token, { headers: { 'x-subscribr-delivery': 'del_1' } })
+        expect(first.status).toBe(202)
+        const again = await fire('delivered-hook', trigger.token, { headers: { 'x-subscribr-delivery': 'del_1' } })
+        expect(again.status).toBe(200)
+        expect(await again.json()).toEqual({ runId: null, sessionId: null, triggerSlug: 'delivered-hook', duplicate: true })
+        expect(fired).toHaveLength(before + 1)
+
+        expect((await fire('delivered-hook', trigger.token, { headers: { 'x-subscribr-delivery': 'del_2' } })).status).toBe(202)
+        expect((await fire('delivered-hook', trigger.token)).status).toBe(202)
+        expect(fired).toHaveLength(before + 3)
+    })
+
+    it('checks the token of the body, then keeps it out of the run', async () => {
+        const trigger = await create({ name: 'Mattermost Hook', body: 'Answer the channel.', verification: { mode: 'body-token', secret: 'MM_TOKEN' } })
+        expect(trigger).toMatchObject({ verification: { mode: 'body-token', field: 'token' } })
+        const before = fired.length
+        expect((await fire('mattermost-hook', trigger.token, { body: '{"token":"nope","text":"hi"}' })).status).toBe(404)
+        expect(fired).toHaveLength(before)
+
+        expect((await fire('mattermost-hook', trigger.token, { body: '{"token":"mm-token","text":"hi"}' })).status).toBe(202)
+        expect(fired.at(-1)?.message).toContain('"text": "hi"')
+        expect(fired.at(-1)?.message).not.toContain('mm-token')
+    })
+
+    it('refuses every call while its verification cannot be read, and keeps the block through a PATCH', async () => {
+        const trigger = await create({ name: 'Hand Edited Hook', body: 'x', verification: { mode: 'hmac', secret: 'SUBSCRIBR_SECRET', header: 'X-Sig' } })
+        const file = triggerFile(id, 'hand-edited-hook')
+        await writeFile(file, (await readFile(file, 'utf8')).replace('mode: hmac', 'mode: hmac-sha256'))
+        const body = '{"a":1}'
+        const before = fired.length
+
+        expect((await fire('hand-edited-hook', trigger.token, { body, headers: { 'x-sig': signed(body) } })).status).toBe(404)
+        expect((await fire('hand-edited-hook', trigger.token)).status).toBe(404)
+        expect(fired).toHaveLength(before)
+
+        await send('PATCH', '/hand-edited-hook', { enabled: true })
+        expect(await readFile(file, 'utf8')).toContain('mode: hmac-sha256')
+        expect((await fire('hand-edited-hook', trigger.token)).status).toBe(404)
+        expect(fired).toHaveLength(before)
+    })
+
+    it('removes the verification and the delivery header with null', async () => {
+        const trigger = await create({ name: 'Loose Hook', body: 'x', verification: { mode: 'body-token', secret: 'MM_TOKEN' }, deliveryHeader: 'X-Id' })
+        const res = await send('PATCH', '/loose-hook', { verification: null, deliveryHeader: null })
+        expect(await res.json()).toMatchObject({ verification: null, deliveryHeader: null })
+        expect((await fire('loose-hook', trigger.token)).status).toBe(202)
+    })
+
+    it('refuses a verification that names no Vault variable or a header that is not one', async () => {
+        expect((await send('POST', '', { name: 'Bad Hook', body: 'x', verification: { mode: 'hmac', secret: 'lower case', header: 'X-Sig' } })).status).toBe(400)
+        expect((await send('POST', '', { name: 'Bad Hook', body: 'x', deliveryHeader: 'X Delivery' })).status).toBe(400)
     })
 })

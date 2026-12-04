@@ -1,7 +1,7 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { asReasoningEffort, providerSchema, triggerMethodSchema, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod } from '@rerun/contracts'
+import { asReasoningEffort, providerSchema, triggerMethodSchema, triggerVerificationSchema, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
 import { triggerFile, triggersDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { newId, nowIso, slugify } from '../lib/ids.js'
@@ -22,6 +22,11 @@ export type Trigger = {
     model: string | null
     // How long the model thinks on this trigger's runs; null follows the agent.
     effort: ReasoningEffort | null
+    verification: TriggerVerification | null
+    // A block the contract refuses, kept as written: the trigger refuses every call, and the next
+    // write of the file keeps it until someone sets a verification again.
+    unreadableVerification?: unknown
+    deliveryHeader: string | null
     body: string
     createdAt: string
 }
@@ -36,6 +41,8 @@ export type TriggerInput = {
     provider?: Provider | null
     model?: string | null
     effort?: ReasoningEffort | null
+    verification?: TriggerVerification | null
+    deliveryHeader?: string | null
 }
 
 const PROVIDERS: Provider[] = providerSchema.options
@@ -68,6 +75,14 @@ function toMethods(value: unknown): TriggerMethod[] {
     return methods.length > 0 ? methods : DEFAULT_METHODS
 }
 
+// A hand-edited block the contract does not accept closes the trigger instead of opening it: read as
+// no block at all, the URL alone would let every call through.
+function toVerification(value: unknown): Pick<Trigger, 'verification' | 'unreadableVerification'> {
+    if (value === undefined || value === null) return { verification: null }
+    const parsed = triggerVerificationSchema.safeParse(value)
+    return parsed.success ? { verification: parsed.data } : { verification: null, unreadableVerification: value }
+}
+
 function toTrigger(slug: string, raw: string): Trigger {
     const parsed = matter(raw)
     const data = parsed.data as Record<string, unknown>
@@ -84,6 +99,8 @@ function toTrigger(slug: string, raw: string): Trigger {
         provider: toProvider(data.provider),
         model: str(data.model),
         effort: asReasoningEffort(data.effort),
+        ...toVerification(data.verification),
+        deliveryHeader: str(data.deliveryHeader),
         body: parsed.content.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     }
@@ -103,6 +120,8 @@ function serialize(trigger: Trigger): string {
         model: trigger.model,
         // Written only when set, so every other trigger keeps the file it had.
         ...(trigger.effort ? { effort: trigger.effort } : {}),
+        ...(trigger.verification ? { verification: trigger.verification } : trigger.unreadableVerification !== undefined ? { verification: trigger.unreadableVerification } : {}),
+        ...(trigger.deliveryHeader ? { deliveryHeader: trigger.deliveryHeader } : {}),
         createdAt: trigger.createdAt,
     })
 }
@@ -174,6 +193,8 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             provider: input.provider !== undefined ? input.provider : (existing?.provider ?? null),
             model: input.model !== undefined ? input.model : (existing?.model ?? null),
             effort: input.effort !== undefined ? input.effort : (existing?.effort ?? null),
+            ...(input.verification !== undefined ? { verification: input.verification } : { verification: existing?.verification ?? null, unreadableVerification: existing?.unreadableVerification }),
+            deliveryHeader: input.deliveryHeader !== undefined ? input.deliveryHeader : (existing?.deliveryHeader ?? null),
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         }

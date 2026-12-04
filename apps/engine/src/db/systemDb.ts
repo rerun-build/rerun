@@ -294,6 +294,18 @@ const RUN_SCRIPT_COLUMNS = ['exit_code INTEGER', 'script_output TEXT']
 // The run of a script routine a job on a linked computer is: that run has no conversation to find it by.
 const REMOTE_JOB_RUN_COLUMNS = ['run_id TEXT']
 
+// The deliveries a trigger already took in, by the id its sender gives each one, so a redelivery
+// starts no second run. One file per coworker, so the slug is enough to tell its triggers apart.
+const TRIGGER_DELIVERIES_DDL = `
+CREATE TABLE IF NOT EXISTS trigger_deliveries (
+    trigger_slug TEXT NOT NULL,
+    delivery_id TEXT NOT NULL,
+    received_at TEXT NOT NULL,
+    PRIMARY KEY (trigger_slug, delivery_id)
+);
+CREATE INDEX IF NOT EXISTS trigger_deliveries_received_idx ON trigger_deliveries(received_at);
+`
+
 // A schema change is a new step at the end, never an edit to a shipped one: see `db/ladder.ts`.
 export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
     {
@@ -400,6 +412,13 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'audit-events',
         up: async client => {
             await client.executeMultiple(AUDIT_EVENTS_DDL)
+        },
+    },
+    {
+        version: 15,
+        id: 'trigger-deliveries',
+        up: async client => {
+            await client.executeMultiple(TRIGGER_DELIVERIES_DDL)
         },
     },
 ]
