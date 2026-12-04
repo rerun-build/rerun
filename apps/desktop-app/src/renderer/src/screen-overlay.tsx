@@ -9,13 +9,16 @@ import type { ScreenOverlayMessage } from '../../shared/ipc-channels'
 import { mount } from './mount'
 import { shellLocal } from './shell-local'
 
-// What a person sees on their Mac while a coworker drives one of its windows. Two windows of the
+// What a person sees on their computer while a coworker drives one of its windows. Two windows of the
 // shell show this page: the banner at the top, the only one that takes clicks (Stop), and the stage
 // over the whole screen, which lets every click through and draws the outline of the window, the
 // coworker's cursor and how to take the screen back.
 
 // Below this width the hint at the bottom of the screen would sit on the work itself.
 const HINT_MIN_WIDTH = 900
+
+// The shortcut that stops the coworker (Control+Alt+Escape), as each system writes its keys.
+const STOP_KEYS = (shellLocal()?.platform ?? 'mac') === 'mac' ? '⌃⌥⎋' : 'Ctrl+Alt+Esc'
 
 function useOverlay(): ScreenOverlayMessage | null {
     const [view, setView] = useState<ScreenOverlayMessage | null>(null)
@@ -63,7 +66,7 @@ function Stage({ view }: { view: ScreenOverlayMessage }) {
             )}
             {showHint && (
                 <p className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-zinc-900/80 px-3 py-1.5 text-xs whitespace-nowrap text-white/80 backdrop-blur">
-                    {t.rich('hint', { keys: () => <kbd className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-sans text-[11px] text-white">⌃⌥⎋</kbd> })}
+                    {t.rich('hint', { keys: () => <kbd className="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 font-sans text-[11px] text-white">{STOP_KEYS}</kbd> })}
                 </p>
             )}
         </div>

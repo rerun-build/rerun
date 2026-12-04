@@ -222,12 +222,12 @@ export type DesktopRemoteComputerState = {
     runningJobs: number
     machine: { hostname: string; os: DesktopShellPlatform; arch: string; suggestedName: string }
     // `remoteScreen` capability: whether coworkers may ask for a window of this screen, switched on only
-    // here, on the computer itself. Null where the app cannot drive the screen (anything but macOS).
+    // here, on the computer itself. Null where the app cannot drive the screen (Linux, or no helper).
     screen?: DesktopRemoteScreenState | null
 }
 
-// What macOS lets the app do for screen control. `granted` false: the person has not turned Rerun on
-// in that list of System Settings yet.
+// What macOS lets the app do for screen control (Windows asks for neither). `granted` false: the person
+// has not turned Rerun on in that list of System Settings yet.
 export type DesktopScreenPermission = 'screenRecording' | 'accessibility'
 
 export type DesktopRemoteScreenState = {

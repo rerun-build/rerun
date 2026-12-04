@@ -4,24 +4,28 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 
-// The native helper that moves the mouse, types and watches the person (`native/mac/screen-helper.swift`).
-// It runs as a child of the app, so macOS asks Rerun, not the helper, for its permissions.
+// The native helper that moves the mouse, types and watches the person: `native/mac/screen-helper.swift`
+// on a Mac, the Rust crate `native/win` on Windows, both speaking the same JSON lines. It runs as a child
+// of the app, so macOS asks Rerun, not the helper, for its permissions. On Windows its points are
+// physical pixels, and `elevated` marks a window run as administrator, which it cannot drive.
 
-export type HelperWindow = { id: string; pid: number; app: string; title: string; x: number; y: number; width: number; height: number }
+export type HelperWindow = { id: string; pid: number; app: string; title: string; x: number; y: number; width: number; height: number; elevated?: boolean }
 
 export type HelperState = { locked: boolean; displayAsleep: boolean; accessibility: boolean }
 
 type Pending = { resolve: (value: Record<string, unknown>) => void; reject: (err: Error) => void; timer: NodeJS.Timeout }
 
 const REQUEST_TIMEOUT_MS = 15_000
-const BINARY = 'rerun-screen-helper'
+const BINARY = process.platform === 'win32' ? 'rerun-screen-helper.exe' : 'rerun-screen-helper'
 
 // Packaged, next to the app's resources; from the sources, where `scripts/build-native.mjs` built it.
 export function helperPath(): string {
-    return app.isPackaged ? join(process.resourcesPath, BINARY) : join(app.getAppPath(), 'native', 'mac', 'build', BINARY)
+    if (app.isPackaged) return join(process.resourcesPath, BINARY)
+    if (process.platform === 'win32') return join(app.getAppPath(), 'native', 'win', 'build', process.arch === 'arm64' ? 'arm64' : 'x64', BINARY)
+    return join(app.getAppPath(), 'native', 'mac', 'build', BINARY)
 }
 
-export const helperAvailable = (): boolean => process.platform === 'darwin' && existsSync(helperPath())
+export const helperAvailable = (): boolean => (process.platform === 'darwin' || process.platform === 'win32') && existsSync(helperPath())
 
 export class ScreenHelper {
     private child: ChildProcessWithoutNullStreams | null = null

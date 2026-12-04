@@ -4,12 +4,13 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { DesktopScreenPermission, RemoteScreenEndReason } from '@rerun/contracts'
+import { shellPlatform } from '../../identity'
 import { ScreenController, ScreenFailure, type ScreenPermissions } from './controller'
 import { helperAvailable, ScreenHelper } from './helper'
 import { hideOverlay, passThroughIds, showOverlay } from './overlay'
 
-// Screen control on this Mac, put together from the controller, the native helper, the system's
-// permissions and the overlay. Only on macOS, and only once the helper ships with the app.
+// Screen control on this computer, put together from the controller, the native helper, the system's
+// permissions and the overlay. On macOS and Windows, once the helper ships with the app.
 
 export const STOP_SHORTCUT = 'Control+Alt+Escape'
 const JPEG_QUALITY = 75
@@ -21,7 +22,9 @@ const SETTINGS_PANES: Record<DesktopScreenPermission, string> = {
 
 export const screenSupported = (): boolean => helperAvailable()
 
+// Windows asks nothing of the app: no permission stands between it and the screen.
 export function screenPermissions(): ScreenPermissions {
+    if (process.platform === 'win32') return { screenRecording: true, accessibility: true }
     if (process.platform !== 'darwin') return { screenRecording: false, accessibility: false }
     return { screenRecording: systemPreferences.getMediaAccessStatus('screen') === 'granted', accessibility: systemPreferences.isTrustedAccessibilityClient(false) }
 }
@@ -39,16 +42,24 @@ export async function openScreenPermission(permission: DesktopScreenPermission):
     await shell.openExternal(SETTINGS_PANES[permission])
 }
 
-// One window alone, by the system's own tool, without its shadow; then scaled down to what the
-// coworker's model reads.
-async function captureWindow(windowId: string, maxWidth: number): Promise<{ jpeg: Buffer; width: number; height: number }> {
+// One window alone, without its shadow: by the system's own tool on a Mac, by the helper on Windows,
+// which writes its pixels as raw BGRA. Then scaled down to what the coworker's model reads.
+async function captureWindow(helper: ScreenHelper, windowId: string, maxWidth: number): Promise<{ jpeg: Buffer; width: number; height: number }> {
     if (!/^\d+$/.test(windowId)) throw new ScreenFailure('invalid', 'Not a window.')
     const dir = await mkdtemp(join(tmpdir(), 'rerun-screen-'))
-    const file = join(dir, 'window.png')
     try {
-        await new Promise<void>((resolve, reject) => execFile('/usr/sbin/screencapture', ['-x', '-o', `-l${windowId}`, '-t', 'png', file], err => (err ? reject(err) : resolve())))
-        const image = nativeImage.createFromBuffer(await readFile(file))
-        if (image.isEmpty()) throw new ScreenFailure('permission', 'Screen Recording is off for Rerun on this Mac.')
+        let image: Electron.NativeImage
+        if (process.platform === 'win32') {
+            const file = join(dir, 'window.bgra')
+            const { width, height } = (await helper.request('capture', { windowId, path: file })) as { width: number; height: number }
+            image = nativeImage.createFromBitmap(await readFile(file), { width, height })
+            if (image.isEmpty()) throw new ScreenFailure('internal', 'The window could not be captured.')
+        } else {
+            const file = join(dir, 'window.png')
+            await new Promise<void>((resolve, reject) => execFile('/usr/sbin/screencapture', ['-x', '-o', `-l${windowId}`, '-t', 'png', file], err => (err ? reject(err) : resolve())))
+            image = nativeImage.createFromBuffer(await readFile(file))
+            if (image.isEmpty()) throw new ScreenFailure('permission', 'Screen Recording is off for Rerun on this Mac.')
+        }
         const size = image.getSize()
         const scaled = size.width > maxWidth ? image.resize({ width: maxWidth, quality: 'good' }) : image
         const { width, height } = scaled.getSize()
@@ -66,9 +77,10 @@ export function screenController(hooks: Hooks): ScreenController {
     if (controller) return controller
     const helper = new ScreenHelper(kind => controller?.human(kind))
     const created = new ScreenController({
+        os: shellPlatform(),
         helper,
         permissions: screenPermissions,
-        capture: captureWindow,
+        capture: (windowId, maxWidth) => captureWindow(helper, windowId, maxWidth),
         overlay: { show: showOverlay, hide: hideOverlay, passThroughIds },
         onEnded: hooks.onEnded,
         onChange: hooks.onChange,

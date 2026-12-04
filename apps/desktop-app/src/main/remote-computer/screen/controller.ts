@@ -1,11 +1,11 @@
 import { randomBytes } from 'node:crypto'
-import { screenAppName, screenKeysLeavingTheWindow, type RemoteErrorCode, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
+import { normalizeScreenCombo, screenAppName, screenKeysLeavingTheWindow, screenKeysRefusal, type RemoteErrorCode, type RemoteOs, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
 import type { ScreenOverlayPhase, ScreenOverlayView } from '../../../shared/ipc-channels'
 import type { HelperState, HelperWindow } from './helper'
 
-// A coworker's session on one window of this Mac: the window the person said yes to in the chat,
+// A coworker's session on one window of this computer: the window the person said yes to in the chat,
 // seen and clicked only there, until the coworker gives it back, the person moves the mouse or types,
-// presses Stop, or the Mac locks, sleeps or is paused. Free of Electron, for the tests: the app hands
+// presses Stop, or the computer locks, sleeps or is paused. Free of Electron, for the tests: the app hands
 // it the helper, the permissions, the capture and the overlay (`./index.ts`).
 
 export class ScreenFailure extends Error {
@@ -20,6 +20,8 @@ export class ScreenFailure extends Error {
 export type ScreenPermissions = { screenRecording: boolean; accessibility: boolean }
 
 export type ScreenDeps = {
+    // The system the keys are read for: Windows has no ⌘, and its ctrl+arrows stay in the window.
+    os: RemoteOs
     helper: { windows(): Promise<HelperWindow[]>; state(): Promise<HelperState>; request(cmd: string, fields?: Record<string, unknown>): Promise<unknown> }
     permissions(): ScreenPermissions
     capture(windowId: string, maxWidth: number): Promise<{ jpeg: Buffer; width: number; height: number }>
@@ -46,9 +48,18 @@ type Session = {
 const OWN_MOUSE_ECHO_MS = 250
 const TYPE_CHUNK = 40
 const POINTER_ACTIONS = new Set<RemoteScreenAction['action']>(['click', 'move', 'drag', 'scroll'])
+const MODIFIERS = new Set(['cmd', 'ctrl', 'alt', 'shift'])
 const ENDED_SHOWN_MS = 2_500
 
-export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({ id: window.id, app: window.app, title: window.title, bounds: { x: window.x, y: window.y, width: window.width, height: window.height } })
+export const screenWindowOf = (window: HelperWindow): RemoteScreenWindow => ({
+    id: window.id,
+    app: window.app,
+    title: window.title,
+    bounds: { x: window.x, y: window.y, width: window.width, height: window.height },
+    ...(window.elevated ? { elevated: true } : {}),
+})
+
+const raiseFields = (window: HelperWindow) => ({ id: window.id, pid: window.pid, title: window.title, x: window.x, y: window.y })
 
 export class ScreenController {
     private session: Session | null = null
@@ -124,13 +135,20 @@ export class ScreenController {
         await this.usable(['screenRecording', 'accessibility'])
         const window = (await this.deps.helper.windows()).find(item => item.id === windowId)
         if (!window) throw new ScreenFailure('not_found', 'That window is not open any more.')
+        if (window.elevated) throw new ScreenFailure('elevated', `The ${screenAppName(window.app)} window runs as administrator: Windows lets no other app click or type in it.`)
         if (other) this.finish('done', false)
         try {
             await this.deps.helper.request('watch', { on: true })
-        } catch {
-            throw new ScreenFailure('permission', 'Accessibility is off for Rerun on this Mac.')
+        } catch (err) {
+            if (this.deps.os === 'mac') throw new ScreenFailure('permission', 'Accessibility is off for Rerun on this Mac.')
+            throw new ScreenFailure('internal', err instanceof Error ? err.message : String(err))
         }
-        await this.deps.helper.request('raise', { pid: window.pid, title: window.title, x: window.x, y: window.y })
+        try {
+            await this.deps.helper.request('raise', raiseFields(window))
+        } catch (err) {
+            void this.deps.helper.request('watch', { on: false }).catch(() => {})
+            throw err
+        }
         const session: Session = { id: randomBytes(8).toString('hex'), computerId, coworker: { id: String(coworker.id).slice(0, 100), name: String(coworker.name).slice(0, 100) }, window, capture: null, cursor: null }
         this.session = session
         if (this.hideTimer) clearTimeout(this.hideTimer)
@@ -173,15 +191,21 @@ export class ScreenController {
         await this.usable(['accessibility'])
         const window = await this.refresh(session)
         if (action.action === 'key') {
-            const leaving = screenKeysLeavingTheWindow(action.keys)
-            if (leaving) throw new ScreenFailure('outside_window', `${leaving} would leave the ${window.app} window.`)
+            const leaving = screenKeysLeavingTheWindow(action.keys, this.deps.os)
+            if (leaving) throw new ScreenFailure('outside_window', screenKeysRefusal(leaving, this.deps.os, window.app))
+            // The helpers press only the last key of a combo: `alt+x+tab` would press Alt+Tab past the check above.
+            const tangled = action.keys
+                .trim()
+                .split(/\s+/)
+                .find(combo => normalizeScreenCombo(combo).split('+').filter(part => part && !MODIFIERS.has(part)).length > 1)
+            if (tangled) throw new ScreenFailure('invalid', `${tangled} names two keys: press one key at a time, with its modifiers ("shift+tab").`)
         }
         const helper = this.deps.helper
         const pointed = (point: { x: number; y: number }) => {
             session.cursor = point
             this.deps.overlay.show(this.view(session, 'driving'))
         }
-        await helper.request('raise', { pid: window.pid, title: window.title, x: window.x, y: window.y })
+        await helper.request('raise', raiseFields(window))
         // The system may echo the coworker's own pointer: the mouse is not the person's then. Typing
         // has no echo, so the person's mouse stops it right away.
         const pointer = POINTER_ACTIONS.has(action.action)
@@ -251,7 +275,7 @@ export class ScreenController {
         this.finish('taken_back', true)
     }
 
-    // Stop on the banner, in the tray or with the shortcut; the Mac locked, slept or was paused.
+    // Stop on the banner, in the tray or with the shortcut; the computer locked, slept or was paused.
     end(reason: Exclude<RemoteScreenEndReason, 'done'>): void {
         if (this.session) this.finish(reason, true)
     }

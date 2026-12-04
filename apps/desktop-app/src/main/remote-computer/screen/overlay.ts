@@ -4,7 +4,7 @@ import { localPageUrl } from '../../local-pages'
 import { PRELOAD_PATH } from '../../main-window'
 import { prepareSession } from '../../session'
 
-// What the person sees on the Mac while a coworker drives a window: a banner at the top with Stop,
+// What the person sees on the computer while a coworker drives a window: a banner at the top with Stop,
 // and over the whole screen, letting every click through, the outline of the chosen window, the
 // coworker's named cursor and how to take the screen back. Both stay above everything and out of
 // every capture.
@@ -70,7 +70,17 @@ function place(view: OverlayView): void {
     banner.setBounds({ x: Math.round(area.x + (area.width - width) / 2), y: display.workArea.y + BANNER_TOP, width, height: BANNER_HEIGHT })
 }
 
-export function showOverlay(view: OverlayView): void {
+// The helper speaks in physical pixels on Windows, where Electron places windows in DIPs: at 150 % a
+// window's outline would be drawn half as big again otherwise.
+function inDips(view: OverlayView): OverlayView {
+    if (process.platform !== 'win32') return view
+    const bounds = screen.screenToDipRect(null, { x: Math.round(view.bounds.x), y: Math.round(view.bounds.y), width: Math.round(view.bounds.width), height: Math.round(view.bounds.height) })
+    const cursor = view.cursor ? screen.screenToDipPoint({ x: Math.round(view.cursor.x), y: Math.round(view.cursor.y) }) : null
+    return { ...view, bounds, cursor }
+}
+
+export function showOverlay(physical: OverlayView): void {
+    const view = inDips(physical)
     current = view
     place(view)
     for (const [part, window] of [['stage', stage], ['banner', banner]] as const) {
@@ -81,8 +91,8 @@ export function showOverlay(view: OverlayView): void {
     }
 }
 
-// The stage lets every click through, so it is never what a click lands on. On macOS its media
-// source id carries its window number: `window:<number>:0`.
+// The stage lets every click through, so it is never what a click lands on. Its media source id carries
+// its window number on macOS and its HWND on Windows, as the helper names windows: `window:<number>:0`.
 export function passThroughIds(): string[] {
     const window = live(stage)
     const number = window?.getMediaSourceId().split(':')[1]

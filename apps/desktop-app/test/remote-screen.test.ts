@@ -1,7 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { RemoteScreenEndReason } from '@rerun/contracts'
+import type { RemoteOs, RemoteScreenEndReason } from '@rerun/contracts'
 import { describe, expect, it, vi } from 'vitest'
 import { ScreenController, ScreenFailure, type ScreenDeps, type ScreenPermissions } from '../src/main/remote-computer/screen/controller'
 import type { HelperState, HelperWindow } from '../src/main/remote-computer/screen/helper'
@@ -14,7 +14,7 @@ const JULIA = { id: 'a1', name: 'Julia' }
 
 type Hit = { id: string; pid: number } | Record<string, never>
 
-function setup(options: { permissions?: Partial<ScreenPermissions>; state?: Partial<HelperState>; windows?: HelperWindow[]; hit?: (x: number, y: number) => Hit; onRequest?: (cmd: string) => void } = {}) {
+function setup(options: { os?: RemoteOs; permissions?: Partial<ScreenPermissions>; state?: Partial<HelperState>; windows?: HelperWindow[]; hit?: (x: number, y: number) => Hit; onRequest?: (cmd: string) => void } = {}) {
     const requests: { cmd: string; fields: Record<string, unknown> }[] = []
     const ended: { computerId: string; session: string; reason: RemoteScreenEndReason }[] = []
     const shown: ScreenOverlayView[] = []
@@ -22,6 +22,7 @@ function setup(options: { permissions?: Partial<ScreenPermissions>; state?: Part
     let windows = options.windows ?? [CHROME, NOTES]
     const shortcut = { register: vi.fn<(onPress: () => void) => void>(), unregister: vi.fn() }
     const deps: ScreenDeps = {
+        os: options.os ?? 'mac',
         helper: {
             windows: async () => windows,
             state: async () => ({ locked: false, displayAsleep: false, accessibility: true, ...options.state }),
@@ -187,6 +188,61 @@ describe('screen control on this Mac', () => {
     it('keeps one coworker at a time on the screen', async () => {
         const { controller } = await begun()
         expect((await failure(controller.handle('c1', 'screen.begin', { windowId: '43', coworker: { id: 'a2', name: 'Max' } }))).code).toBe('busy')
+    })
+})
+
+describe('screen control on a Windows PC', () => {
+    const NOTEPAD: HelperWindow = { id: '3014', pid: 700, app: 'Notepad', title: 'notes.txt', x: 0, y: 0, width: 900, height: 700 }
+    const TASK_MANAGER: HelperWindow = { id: '3020', pid: 4, app: 'Task Manager', title: 'Task Manager', x: 0, y: 0, width: 800, height: 600, elevated: true }
+
+    it('reads the keys for Windows: ctrl+arrows stay in the window, Alt+Tab and the Windows key leave it', async () => {
+        const { controller, session, requests } = await begun(setup({ os: 'win' }))
+        await controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'ctrl+left ctrl+shift+right' } })
+        expect(requests.filter(request => request.cmd === 'key').map(request => request.fields.combo)).toEqual(['ctrl+left', 'ctrl+shift+right'])
+        expect((await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'alt+tab' } }))).code).toBe('outside_window')
+        const windowsKey = await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'cmd+a' } }))
+        expect(windowsKey.code).toBe('outside_window')
+        expect(windowsKey.message).toContain('on Windows, shortcuts take ctrl')
+        expect((await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'ctrl+shift+w' } }))).code).toBe('outside_window')
+        const twoKeys = await failure(controller.handle('c1', 'screen.act', { session, action: { action: 'key', keys: 'ctrl+a alt+x+tab' } }))
+        expect(twoKeys.code).toBe('invalid')
+        expect(twoKeys.message).toContain('names two keys')
+        expect(requests.filter(request => request.cmd === 'key').map(request => request.fields.combo)).toEqual(['ctrl+left', 'ctrl+shift+right'])
+    })
+
+    it('lets go of the watch when Windows keeps another window in front', async () => {
+        const { controller, requests } = setup({ os: 'win', onRequest: cmd => {
+            if (cmd === 'raise') throw new Error('Windows kept another window in front of the Google Chrome window.')
+        } })
+        await expect(controller.handle('c1', 'screen.begin', { windowId: '42', coworker: JULIA })).rejects.toThrow('kept another window in front')
+        expect(requests.filter(request => request.cmd === 'watch').map(request => request.fields.on)).toEqual([true, false])
+        expect(controller.current).toBeNull()
+    })
+
+    it('raises the window by its id', async () => {
+        const { requests } = await begun(setup({ os: 'win', windows: [CHROME, NOTEPAD] }))
+        expect(requests.find(request => request.cmd === 'raise')?.fields).toMatchObject({ id: CHROME.id, pid: CHROME.pid })
+    })
+
+    it('lists a window run as administrator as such, and refuses to begin on it', async () => {
+        const { controller, requests } = setup({ os: 'win', windows: [TASK_MANAGER, NOTEPAD] })
+        const { windows } = (await controller.handle('c1', 'screen.windows', {})) as { windows: { id: string; elevated?: boolean }[] }
+        expect(windows.map(window => [window.id, window.elevated ?? false])).toEqual([
+            ['3020', true],
+            ['3014', false],
+        ])
+        const refused = await failure(controller.handle('c1', 'screen.begin', { windowId: '3020', coworker: JULIA }))
+        expect(refused.code).toBe('elevated')
+        expect(refused.message).toContain('runs as administrator')
+        expect(requests.some(request => request.cmd === 'watch' || request.cmd === 'raise')).toBe(false)
+    })
+
+    it('says why the watch could not start, without naming a Mac permission', async () => {
+        const { controller } = setup({ os: 'win', onRequest: cmd => {
+            if (cmd === 'watch') throw new Error('Windows did not let Rerun watch the mouse and keyboard.')
+        } })
+        const refused = await failure(controller.handle('c1', 'screen.begin', { windowId: '42', coworker: JULIA }))
+        expect(refused.message).toBe('Windows did not let Rerun watch the mouse and keyboard.')
     })
 })
 

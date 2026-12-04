@@ -107,7 +107,7 @@ export type ServerInfo = { current: string | null; defaultServer: string | null;
 
 export type ServerConnectResult = { ok: true } | { ok: false; reason: 'invalid' | 'unreachable' | 'notRerun' | 'tooOld'; version?: string }
 
-// What the overlay of screen control draws while a coworker drives a window of this Mac (main/remote-computer/screen).
+// What the overlay of screen control draws while a coworker drives a window of this computer (main/remote-computer/screen).
 export type ScreenOverlayPhase = 'driving' | 'taken-back' | 'done'
 
 export type ScreenOverlayView = {

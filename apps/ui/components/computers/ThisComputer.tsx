@@ -51,18 +51,19 @@ function PermissionRow({ permission, granted, onOpen }: { permission: (typeof SC
 }
 
 // Screen control is switched on here only, on the computer itself, never from the web: macOS asks for
-// its two permissions, and coworkers are refused until both are on.
+// its two permissions, and coworkers are refused until both are on. Windows asks for none.
 function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
     const t = useTranslations('computers.thisComputer.screen')
     const screen = state.screen
     if (!screen || !shell.setScreen || !desktopShell('remoteScreen')) return null
+    const asksPermissions = state.machine.os === 'mac'
     const missing = SCREEN_PERMISSIONS.some(permission => !screen.permissions[permission])
     return (
         <div className="space-y-2">
             <Field orientation="row" label={t('label')} helperText={t('hint')} htmlFor="computer-screen">
                 <Switch id="computer-screen" checked={screen.enabled} onCheckedChange={enabled => void shell.setScreen?.(enabled)} />
             </Field>
-            {screen.enabled && (
+            {screen.enabled && asksPermissions && (
                 <div className="space-y-1.5">
                     {SCREEN_PERMISSIONS.map(permission => (
                         <PermissionRow key={permission} permission={permission} granted={screen.permissions[permission]} onOpen={() => void shell.openScreenPermission?.(permission)} />

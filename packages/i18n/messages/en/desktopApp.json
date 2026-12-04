@@ -30,7 +30,7 @@
         "dock.collapse": "Item of the right-click menu of the coworker dock (a small bar of coworker avatars on the edge of the screen): folds it into a small tab.",
         "dock.moveLeft": "Item of the right-click menu of the coworker dock: moves the bar to the left edge of the screen.",
         "dock.hide": "Item of the right-click menu of the coworker dock: turns the dock off (it can be turned back on in the settings).",
-        "screen": "A banner on the person's own Mac while an AI coworker (named {coworker}) uses one window of it with their mouse and keyboard. {app} is the app, e.g. Chrome. <keys></keys> is a keyboard shortcut drawn by the app."
+        "screen": "A banner on the person's own computer (a Mac or a Windows PC) while an AI coworker (named {coworker}) uses one window of it with their mouse and keyboard. {app} is the app, e.g. Chrome. <keys></keys> is a keyboard shortcut drawn by the app."
     },
     "menu": {
         "app": {
