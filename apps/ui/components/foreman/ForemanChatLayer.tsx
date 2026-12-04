@@ -4,7 +4,8 @@ import { restoreConversationAction } from '@/app/api/_actions/session.actions'
 import type { UIMessage } from 'ai'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import { useScrollFade } from '@rerun/ui/primitives'
 
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
@@ -88,6 +89,8 @@ type ForemanChatLayerProps = {
     sharedFiles?: FileAccess
     /** Where a table it showed opens: its own card, or the workspace's knowledge base for a shared one. */
     onOpenTable?: (card: TableCard) => void
+    /** Older turns left to read above the last ones it holds, read as the person scrolls up. */
+    older?: { olderLeft: boolean; loading: boolean; failed: boolean; onLoad: () => void; onRetry: () => void }
     /** General's threads, each under the message it was opened after. Only General has them. */
     threads?: ThreadRow[]
     onOpenThread?: (sessionId: string) => void
@@ -109,7 +112,7 @@ type ForemanChatLayerProps = {
  * Le défilement est celui du chat d'un agent : `Conversation` colle au bas et rend le même bouton de
  * retour en bas.
  */
-export function ForemanChatLayer({ messages, streaming, runHeld = false, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined
@@ -133,6 +136,7 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, restore
     const foremanConversationId = useForemanStore(state => state.sessionId)
     const featureRequestConversation = useMemo(() => ({ sessionId: foremanConversationId, scope: 'foreman' as const }), [foremanConversationId])
     const pendingRef = useArriveByTop(conversationRef, onWidgetAnswer && pending ? pending.toolCallId : null)
+    const scrollRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return conversationRef.current?.scrollRef.current ?? null } }), [])
     const engineHitl = onWidgetAnswer && pending && isEngineHitl(pending.toolName) ? pending : null
     const engineHitlKind = engineHitl && hitlKindOf(engineHitl.toolName)
     const pendingCue = useMemo(
@@ -217,7 +221,8 @@ export function ForemanChatLayer({ messages, streaming, runHeld = false, restore
                             )}
                         >
                             {restoring && <ForemanChatSkeleton still={orbPaused} />}
-                            {threadBranches(threadRows.leading)}
+                            {older && <OlderMessagesEdge rootRef={scrollRef} olderLeft={older.olderLeft} loading={older.loading} failed={older.failed} loaded={visible.length} onLoad={older.onLoad} onRetry={older.onRetry} />}
+                            {!older?.olderLeft && threadBranches(threadRows.leading)}
                             {empty && !restoring ? (
                                 <ForemanTeamEmptyStateSlot onSend={onSuggestion} onPrefill={onPrefill} orbPaused={orbPaused} />
                             ) : (

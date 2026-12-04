@@ -14,6 +14,8 @@ import { reReadAgentsChangedBy } from '@/hooks/useAgentContext'
 import { readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useRunReconnect } from '@/hooks/useRunReconnect'
 import { useTranscriptCatchUp } from '@/hooks/useTranscriptCatchUp'
+import { useConversationWindow } from '@/hooks/useConversationWindow'
+import { tailQuery, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
 import { refreshWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { contextStatsOf } from '@/lib/chat/context-stats'
 import { historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
@@ -33,7 +35,7 @@ import type { EngineSkillProposal } from '@/lib/engine/types'
 // The conversation on screen is General or one of its threads, and the chat is keyed on it: switching
 // reads the one that takes the screen from the server, as a reload would.
 
-type RestoredConversation = { sessionId: string; messages: UIMessage[]; usage?: SessionUsageSeed | null; lastError?: string | null; activeRunId?: string | null; proposals?: EngineSkillProposal[] }
+type RestoredConversation = { sessionId: string; messages: UIMessage[]; olderCursor?: string | null; usage?: SessionUsageSeed | null; lastError?: string | null; activeRunId?: string | null; proposals?: EngineSkillProposal[] }
 
 const ENGINE_ROUTE = '/api/chat/foreman/engine'
 
@@ -41,10 +43,16 @@ const ENGINE_ROUTE = '/api/chat/foreman/engine'
 // started for: a read that outlives a switch of thread checks it is still on screen before it writes (RER-654).
 const stillOnScreen = (conversationId: string) => useForemanStore.getState().sessionId === conversationId
 
-async function fetchEngineTranscript(sessionId: string): Promise<UIMessage[]> {
-    const res = await fetch(`${ENGINE_ROUTE}?sessionId=${encodeURIComponent(sessionId)}`)
-    if (!res.ok) return []
-    return ((await res.json()) as { messages?: UIMessage[] }).messages ?? []
+// What a conversation on screen reads once a run moved it, from its last message of the user on.
+async function fetchForemanTail(sessionId: string, from: string | null, turns?: number): Promise<TranscriptTail | null> {
+    const res = await fetch(`${ENGINE_ROUTE}/messages?sessionId=${encodeURIComponent(sessionId)}&${tailQuery(from, turns)}`)
+    return res.ok ? ((await res.json()) as TranscriptTail) : null
+}
+
+async function fetchForemanPage(sessionId: string, before: string): Promise<TranscriptPage> {
+    const res = await fetch(`${ENGINE_ROUTE}/messages?sessionId=${encodeURIComponent(sessionId)}&before=${encodeURIComponent(before)}`)
+    if (!res.ok) throw new Error(`older messages: ${res.status}`)
+    return (await res.json()) as TranscriptPage
 }
 
 export function useForemanChat() {
@@ -130,6 +138,16 @@ export function useForemanChat() {
     const { status, messages } = chat
     const { sendMessage: sendEngineMessage, stop: stopEngineStream, setMessages: setEngineMessages, resumeStream: resumeEngineStream, clearError: clearEngineError, regenerate: regenerateEngine } = engineChat
 
+    // A long conversation holds its last turns, the older ones read as the person scrolls up.
+    const messagesRef = useRef(messages)
+    useEffect(() => {
+        messagesRef.current = messages
+    }, [messages])
+    const fetchTail = useCallback((from: string | null, turns?: number) => fetchForemanTail(sessionId, from, turns), [sessionId])
+    const fetchOlder = useCallback((before: string) => fetchForemanPage(sessionId, before), [sessionId])
+    const conversationWindow = useConversationWindow({ conversationId: sessionId, messages, messagesRef, setMessages: setEngineMessages, fetchTail, fetchOlder })
+    const { readHistory, applyHistory, openOn } = conversationWindow
+
     // A thread left keeps its run on the engine but not its stream: still open, its end would call the
     // `onFinish` of the chat on screen and let go of that one's run (RER-654). Only the HTTP stream closes.
     useEffect(() => () => void stopEngineStream(), [stopEngineStream])
@@ -160,7 +178,7 @@ export function useForemanChat() {
                 // The stream is gone for good: what the run changed after it dropped is in the transcript,
                 // where one turn can take several messages. Nothing comes back once the thread was left.
                 fetchMessages: async () => {
-                    const transcript = await fetchEngineTranscript(conversationId)
+                    const transcript = await readHistory().catch(() => [])
                     const turn = transcript.slice(transcript.findLastIndex(message => message.role === 'user') + 1)
                     reReadAgentsChangedBy(turn.flatMap(message => message.parts))
                     return stillOnScreen(conversationId) ? transcript : []
@@ -173,16 +191,15 @@ export function useForemanChat() {
             }
         },
         resumeStream: resumeEngineStream,
-        setMessages: setEngineMessages as (messages: never[]) => void,
+        setMessages: applyHistory as (messages: never[]) => void,
         clearError: clearEngineError,
     })
 
-    const fetchOpenTranscript = useCallback(() => fetchEngineTranscript(sessionId), [sessionId])
     useTranscriptCatchUp({
         idle: engineChat.status === 'ready' && !reconnecting,
         messages: engineChat.messages,
-        fetchMessages: fetchOpenTranscript,
-        setMessages: setEngineMessages,
+        fetchMessages: readHistory,
+        setMessages: applyHistory,
         row: { table: 'sessions', id: sessionId, channelId: `foreman-transcript-${sessionId}`, enabled: true },
     })
 
@@ -290,7 +307,7 @@ export function useForemanChat() {
         // Read again on each arrival: what the last visit read says nothing of the run holding it now.
         setReadDoneFor(null)
         const general = sessionId === store.generalId
-        const url = general ? ENGINE_ROUTE : `${ENGINE_ROUTE}?sessionId=${encodeURIComponent(sessionId)}`
+        const url = general ? `${ENGINE_ROUTE}?paged=1` : `${ENGINE_ROUTE}?sessionId=${encodeURIComponent(sessionId)}&paged=1`
         void fetch(url)
             .then(res => (res.ok ? (res.json() as Promise<Partial<RestoredConversation> | null>) : null))
             .then(conversation => {
@@ -337,19 +354,19 @@ export function useForemanChat() {
             if (run?.status === 'error' && run.error) setRunError(run.error)
             if (!run || run.status === 'running') await resumeEngineStream().catch(() => {})
             for (let i = 0; i < 5 && mounted.current; i++) {
-                const data = await fetchEngineTranscript(conversationId).catch(() => [])
+                const data = await readHistory().catch(() => [])
                 const live = engineLive.current
                 // A message sent from this tab meanwhile owns the transcript.
                 if (!mounted.current || !stillOnScreen(conversationId) || live.status === 'submitted' || live.status === 'streaming') return
                 if (!needsReconcile(live.messages)) return
                 if (historyCovers(live.messages, data)) {
-                    setEngineMessages(data)
+                    applyHistory(data)
                     return
                 }
                 await sleep(600)
             }
         },
-        [resumeEngineStream, setEngineMessages, setRunError, holdRun]
+        [resumeEngineStream, readHistory, applyHistory, setRunError, holdRun]
     )
 
     useEffect(() => {
@@ -357,6 +374,7 @@ export function useForemanChat() {
         if (!conversation || conversation.sessionId !== sessionId) return
         restored.current = null
         setEngineMessages(conversation.messages)
+        openOn({ olderCursor: conversation.olderCursor ?? null })
         setUsageOf(conversation.usage ? { sessionId, usage: conversation.usage } : null)
         setRunError(conversation.lastError ?? null)
         if (conversation.activeRunId) {
@@ -366,7 +384,7 @@ export function useForemanChat() {
         // Marked here rather than when the fetch resolves: between the two the transcript is in
         // hand but not in the chat, and anything watching for an empty conversation would fire.
         setReadDoneFor(sessionId)
-    }, [sessionId, restoredTick, setEngineMessages, holdRun, attachToRun, setRunError])
+    }, [sessionId, restoredTick, setEngineMessages, openOn, holdRun, attachToRun, setRunError])
 
     const regenerate = useCallback(
         (messageId: string) => {
@@ -386,5 +404,7 @@ export function useForemanChat() {
     // A stream being chased is not a failure yet: the error only shows once the chase gave up.
     const error = reconnecting ? undefined : chat.error
 
-    return { ...chat, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
+    const older = useMemo(() => ({ olderLeft: conversationWindow.olderLeft, loading: conversationWindow.loadingOlder, failed: conversationWindow.olderFailed, onLoad: conversationWindow.loadOlder, onRetry: conversationWindow.retryOlder }), [conversationWindow.olderLeft, conversationWindow.loadingOlder, conversationWindow.olderFailed, conversationWindow.loadOlder, conversationWindow.retryOlder])
+
+    return { ...chat, older, error, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId }
 }

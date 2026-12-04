@@ -68,7 +68,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // In the Simple view's middle the routines are in the panel beside the chat, not in a tab over it.
     const onRoutines = useForemanStore(state => state.tab === 'routines') && !pinned
     const hasCard = useForemanStore(state => state.hasCard)
-    const { messages, sendMessage, status, error, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId } = useForemanChat()
+    const { messages, older, sendMessage, status, error, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId } = useForemanChat()
     const busy = status === 'submitted' || status === 'streaming' || reconnecting
     // As on a coworker's chat: a conversation on screen reads its results, a run that finishes there too.
     const chatOnScreen = (open === true || pinned) && !onRoutines
@@ -512,6 +512,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             <ForemanChatLayer
                                 orbPaused={!open}
                                 messages={messages}
+                                older={older}
                                 streaming={busy}
                                 runHeld={activeRunId !== null}
                                 restored={restoreDone}

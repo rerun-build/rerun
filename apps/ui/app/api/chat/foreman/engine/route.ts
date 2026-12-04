@@ -128,15 +128,18 @@ export async function POST(req: Request): Promise<Response> {
 
 // The conversation the column opens on: this person's General on the engine. With a session id,
 // that conversation, General or a thread, with its transcript and the run still going in it.
+// `paged=1` (the web column) reads its last turns only; the app, which never sends it, the whole of it.
 export async function GET(req: Request): Promise<Response> {
     const ctx = await authorize()
     if (ctx instanceof Response) return ctx
 
     // A transcript that cannot be read, the machine asleep or gone, is not an error the column can
     // act on: it opens empty.
-    const sessionId = new URL(req.url).searchParams.get('sessionId')
+    const params = new URL(req.url).searchParams
+    const sessionId = params.get('sessionId')
+    const options = { paged: params.get('paged') === '1' }
     if (sessionId) {
-        const conversation = await loadForemanConversationById(ctx, sessionId).catch(err => {
+        const conversation = await loadForemanConversationById(ctx, sessionId, options).catch(err => {
             console.error('[foreman] failed to read the engine conversation:', err)
             return null
         })
@@ -144,7 +147,7 @@ export async function GET(req: Request): Promise<Response> {
         return Response.json(conversation ?? { messages: [] })
     }
 
-    const conversation = await loadForemanConversation(ctx).catch(err => {
+    const conversation = await loadForemanConversation(ctx, options).catch(err => {
         console.error('[foreman] failed to read the engine conversation:', err)
         return null
     })

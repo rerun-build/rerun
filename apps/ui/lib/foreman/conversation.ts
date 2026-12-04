@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID, type Conversation, type SessionKind, type SessionSource, type SessionStatus } from '@rerun/contracts'
+import { engineMessageIdOf, FOREMAN_AGENT_ID, MESSAGE_PAGE_TURNS, type Conversation, type SessionKind, type SessionSource, type SessionStatus } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -12,7 +12,10 @@ import { generateSessionTitle } from '@/lib/ai/generate-title'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { openSkillProposal, pendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { cancelRun, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
+import { cancelRun, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
+import { EMPTY_MESSAGE_PAGE } from '@/lib/engine/message-page'
+import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
+import { readTranscriptTail, transcriptPageOf } from '@/lib/chat/transcript-page'
 import type { EngineConnection, EngineSkillProposal } from '@/lib/engine/types'
 import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
@@ -31,7 +34,11 @@ export type ForemanRunState = { usage: SessionUsageSeed | null; lastError: strin
 
 // `proposals`: the skill proposals still waiting in it, handed over with the transcript so the
 // column does not ask for them in a call of its own.
-export type ForemanConversation = { sessionId: string; title: string | null; kind: SessionKind; messages: UIMessage[]; proposals: EngineSkillProposal[] } & ForemanRunState
+// `olderCursor` only on a paged read (the web column): the app still reads the whole conversation.
+export type ForemanConversation = { sessionId: string; title: string | null; kind: SessionKind; messages: UIMessage[]; olderCursor?: string | null; proposals: EngineSkillProposal[] } & ForemanRunState
+
+// A paged read holds the last turns of the conversation, the older ones read as the person scrolls up.
+export type ForemanReadOptions = { paged?: boolean }
 
 const NO_RUN_STATE: ForemanRunState = { usage: null, lastError: null, activeRunId: null }
 
@@ -85,14 +92,14 @@ export async function copyToShippedForemanRow(sessionId: string): Promise<void> 
 
 // The conversation the column opens on: this person's General, the one that never closes. None
 // before they first spoke in it: the client opens on an empty column and names the session itself.
-export async function loadForemanConversation(ctx: WorkspaceContext): Promise<ForemanConversation | null> {
+export async function loadForemanConversation(ctx: WorkspaceContext, options: ForemanReadOptions = {}): Promise<ForemanConversation | null> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ENGINE_CONVERSATION_COLUMNS, { ...(await ownedBy(ctx)), kind: 'general' })
-    return data ? readEngineConversation(ctx, data) : null
+    return data ? readEngineConversation(ctx, data, options) : null
 }
 
 // One conversation of the caller, General or a thread, with what it takes to reopen it. Opening it is
 // reading it: a thread a check-in left waiting for them stops waiting.
-export async function loadForemanConversationById(ctx: WorkspaceContext, sessionId: string): Promise<ForemanConversation | null> {
+export async function loadForemanConversationById(ctx: WorkspaceContext, sessionId: string, options: ForemanReadOptions = {}): Promise<ForemanConversation | null> {
     const supabase = createServiceRoleClient()
     const owner = await ownedBy(ctx)
     const { data } = await selectMaybeSingle(supabase, 'sessions', ENGINE_CONVERSATION_COLUMNS, { ...owner, id: sessionId })
@@ -100,20 +107,20 @@ export async function loadForemanConversationById(ctx: WorkspaceContext, session
     const { data: read, error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('id', sessionId).eq('owner_user_id', ctx.userId).eq('status', 'awaiting_ack').select('id')
     if (error) console.error('[foreman] failed to mark the thread as read', error)
     else if (read?.length) await copyToShippedForemanRow(sessionId)
-    return readEngineConversation(ctx, data)
+    return readEngineConversation(ctx, data, options)
 }
 
-async function readEngineConversation(ctx: WorkspaceContext, data: EngineConversationRow): Promise<ForemanConversation> {
+async function readEngineConversation(ctx: WorkspaceContext, data: EngineConversationRow, { paged = false }: ForemanReadOptions = {}): Promise<ForemanConversation> {
     const base = { sessionId: data.id, title: data.kind === 'general' ? null : data.title, kind: data.kind }
     const conn = await getWorkspaceConnection(ctx.workspace.id)
     // Each part fails on its own: a transcript with no gauge beats no transcript at all, and an
     // engine that predates the foreman's run routes, or its skills, answers 403 to the other reads.
-    const [messages, runState, proposals] = await Promise.all([
-        readEngineTranscript(conn, data.engine_session_id),
+    const [transcript, runState, proposals] = await Promise.all([
+        paged ? readEngineTurns(conn, data.engine_session_id) : readEngineTranscript(conn, data.engine_session_id).then(messages => ({ messages })),
         readRunState(conn, data.engine_session_id).catch(() => NO_RUN_STATE),
         listSkillProposals(conn, FOREMAN_AGENT_ID, data.engine_session_id).catch(() => []),
     ])
-    return { ...base, messages, proposals, ...runState }
+    return { ...base, ...transcript, proposals, ...runState }
 }
 
 const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at', 'archived_at'] as const
@@ -163,6 +170,30 @@ export async function listForemanConversations(ctx: WorkspaceContext, { withArch
 
 async function readEngineTranscript(conn: EngineConnection, engineSessionId: string): Promise<UIMessage[]> {
     return transformEngineMessages(await getSessionMessages(conn, FOREMAN_AGENT_ID, engineSessionId)) as UIMessage[]
+}
+
+async function readEngineTurns(conn: EngineConnection, engineSessionId: string): Promise<{ messages: UIMessage[]; olderCursor: string | null }> {
+    const page = await getSessionMessagePage(conn, FOREMAN_AGENT_ID, engineSessionId, { turns: MESSAGE_PAGE_TURNS })
+    const { messages, olderCursor } = transcriptPageOf(page ?? EMPTY_MESSAGE_PAGE)
+    return { messages: messages as UIMessage[], olderCursor }
+}
+
+// The turns before `before`, the first message the column holds. Null when that message is gone.
+export async function readForemanPage(ctx: WorkspaceContext, sessionId: string, before: string): Promise<TranscriptPage | null> {
+    const session = await engineSessionOf(ctx, sessionId)
+    const engineBefore = engineMessageIdOf(before)
+    if (!session?.engineSessionId || !engineBefore) return null
+    const page = await getSessionMessagePage(await getWorkspaceConnection(ctx.workspace.id), FOREMAN_AGENT_ID, session.engineSessionId, { turns: MESSAGE_PAGE_TURNS, before: engineBefore })
+    return page && transcriptPageOf(page)
+}
+
+// What the column reads once a run moved the conversation: from its last message of the user on.
+export async function readForemanTail(ctx: WorkspaceContext, sessionId: string, from: string | null, turns = MESSAGE_PAGE_TURNS): Promise<TranscriptTail> {
+    const session = await engineSessionOf(ctx, sessionId)
+    if (!session?.engineSessionId) return { messages: [], olderCursor: null, from: null }
+    const engineSessionId = session.engineSessionId
+    const conn = await getWorkspaceConnection(ctx.workspace.id)
+    return readTranscriptTail(query => getSessionMessagePage(conn, FOREMAN_AGENT_ID, engineSessionId, query), from, turns)
 }
 
 async function readRunState(conn: EngineConnection, engineSessionId: string): Promise<ForemanRunState> {
