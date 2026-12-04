@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "Bildirim ayarlarınız kaydedilemedi",
-        "networkError": "Ağ hatası"
+        "networkError": "Ağ hatası",
+        "alerts": {
+            "title": "Şu durumda beni uyar",
+            "detail": "Görebildiğiniz çalıştırmalar üzerinden sayılır.",
+            "kinds": {
+                "failures": {
+                    "label": "Çalıştırmalar başarısız oluyor"
+                },
+                "routine": {
+                    "label": "Bir rutin başarılı olmuyor"
+                },
+                "approvals": {
+                    "label": "Onaylar bekliyor"
+                }
+            },
+            "windowNames": {
+                "1": "1 saat",
+                "24": "24 saat",
+                "168": "7 gün"
+            },
+            "summary": {
+                "failures": "<b>{window}</b> içinde <b>{count, plural, one {# çalıştırma başarısız oluyor} other {# çalıştırma başarısız oluyor}}</b>, <b>{scope}</b> için",
+                "routine": "<b>{count, plural, one {Bir rutin başarısız oluyor} other {Bir rutin art arda # kez başarısız oluyor}}</b>, <b>{scope}</b> için",
+                "approvals": "Bir onay şu süreden uzun bekliyor: <b>{wait}</b>, <b>{scope}</b> için"
+            },
+            "scope": {
+                "every": "Her coworker",
+                "inSentence": "her coworker",
+                "many": "{count, plural, one {# coworker} other {# coworker}}"
+            },
+            "channel": {
+                "app": "Uygulamada",
+                "email": "Uygulama ve e-posta",
+                "appInSentence": "uygulamada",
+                "emailInSentence": "uygulamada ve e-postayla"
+            },
+            "estimate": "{count, plural, =0 {Son 7 günde tetiklenmezdi.} one {Son 7 günde bir kez tetiklenirdi.} other {Son 7 günde # kez tetiklenirdi.}}",
+            "rules": {
+                "add": "Yeni uyarı",
+                "toggle": "Bu uyarıyı aç veya kapat",
+                "fired": "{count, plural, =0 {Bu hafta sessiz} one {Bu hafta bir kez tetiklendi} other {Bu hafta # kez tetiklendi}}",
+                "startTitle": "Birinden başlayın",
+                "startDetail": "Birini seçin, sonra ayarlayın.",
+                "use": "Bu uyarıyı kullan",
+                "limit": "En fazla {max} uyarı ayarlayabilirsiniz. Yenisini eklemek için birini silin."
+            },
+            "values": {
+                "failures": "{count, plural, one {# çalıştırma} other {# çalıştırma}}",
+                "routine": "{count, plural, one {bir rutin başarısız olduğunda} other {bir rutin art arda # kez başarısız olduğunda}}",
+                "approvals": "{count, plural, =24 {1 gün} =48 {2 gün} one {# saat} other {# saat}}"
+            },
+            "sentence": {
+                "failures": "Bana haber verin: <windowToken></windowToken> içinde <countToken></countToken> {count, plural, one {başarısız olduğunda} other {başarısız olduğunda}}, <scopeToken></scopeToken> için, <channelToken></channelToken>.",
+                "routine": "Bana haber verin: <countToken></countToken>, <scopeToken></scopeToken> için, <channelToken></channelToken>.",
+                "approvals": "Bana haber verin: bir onay <countToken></countToken> geçtikten sonra hâlâ beklediğinde, <scopeToken></scopeToken> için, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Siz değiştirdikçe kaydedilir.",
+                "back": "Uyarılar",
+                "delete": "Uyarıyı sil",
+                "confirmTitle": "Bu uyarı silinsin mi?",
+                "confirmDescription": "Bu olduğunda artık haberdar edilmeyeceksiniz."
+            },
+            "loadFailed": "Uyarılarınız yüklenemedi.",
+            "retry": "Yeniden dene"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker bildirimleri",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "Planınız {brand} kredisi içermiyor, bu yüzden coworker'lar {brand} modelleriyle çalışamaz ve potansiyel müşteri, SEO veya sosyal medya verisi satın alamaz. Onları Yapay zeka sağlayıcıları bölümünde kendi yapay zekanızla çalıştırın ya da {brand} kredisi satın alın.",
         "managedCreditOut": "Bu çalışma alanının kredisi bitti. Daha fazlası için {manager} ile iletişime geçin: o zamana kadar zamanlanmış ve tetiklenmiş çalıştırmalar durdurulur, coworker'lar lead, SEO veya sosyal veri satın alamaz.",
         "managedCreditNotGiven": "{manager} bu çalışma alanına kredi vermedi, bu yüzden coworker'lar {manager} modelleriyle çalışamaz ve potansiyel müşteri, SEO veya sosyal medya verisi satın alamaz. Onları Yapay zeka sağlayıcıları bölümünde kendi yapay zekanızla çalıştırın.",
-        "vaultLost": "{app} çalışmayı durdurdu. Coworker'larınızın yeniden kullanabilmesi için Vault'ta yeniden bağlayın."
+        "vaultLost": "{app} çalışmayı durdurdu. Coworker'larınızın yeniden kullanabilmesi için Vault'ta yeniden bağlayın.",
+        "runAlertFailures": "Son {hours, select, 1 {1 saatte} 24 {24 saatte} other {7 günde}} {count, plural, one {# çalıştırma} other {# çalıştırma}} başarısız oldu{agent, select, none {} other {, {agent} üzerinde}}.",
+        "runAlertRoutine": "{count, plural, one {{routine}, {agent} üzerinde başarısız oldu.} other {{routine}, {agent} üzerinde art arda # kez başarısız oldu.}}",
+        "runAlertApprovals": "{count, plural, one {Bir istek} other {# istek}} {hours, plural, =24 {1 gün} =48 {2 gün} one {# saat} other {# saat}} geçtikten sonra hâlâ bekliyor{agent, select, none {} other {, {agent} üzerinde}}."
     }
 }

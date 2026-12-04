@@ -7,8 +7,11 @@
         "title": "電子郵件偏好設定",
         "subtitle": "調整 {brand} 寄給您的電子郵件。無需登入帳號。",
         "subtitleRuns": "選擇是否讓您的同事寄電子郵件給您。無需登入帳號。",
+        "subtitleAlerts": "停止接收您所設提醒的郵件。提醒仍會顯示在應用程式內。無需登入帳號。",
         "invalid": "此取消訂閱連結無效或已過期。",
-        "logIn": "登入以管理您的偏好設定"
+        "logIn": "登入以管理您的偏好設定",
+        "stopAlerts": "停止提醒郵件",
+        "alertsStopped": "已完成。您的提醒現在只會顯示在應用程式內。"
     },
     "publishedView": {
         "protectedTitle": "受保護的頁面",

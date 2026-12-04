@@ -620,10 +620,12 @@
         "title": "通知",
         "tabs": {
             "coworkers": "同事",
+            "alerts": "提醒",
             "account": "账号"
         },
         "descriptions": {
             "coworkers": "哪些事值得打扰您。更改会自动保存。",
+            "alerts": "运行失败或审批积压时通知您。",
             "account": "选择您要接收哪些账号邮件。"
         },
         "pickCoworker": "选择一位同事"

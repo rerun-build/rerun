@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "Kon je meldingsinstellingen niet opslaan",
-        "networkError": "Netwerkfout"
+        "networkError": "Netwerkfout",
+        "alerts": {
+            "title": "Waarschuw me als",
+            "detail": "Geteld op de runs die je kunt zien.",
+            "kinds": {
+                "failures": {
+                    "label": "Runs mislukken"
+                },
+                "routine": {
+                    "label": "Een routine lukt niet"
+                },
+                "approvals": {
+                    "label": "Goedkeuringen wachten"
+                }
+            },
+            "windowNames": {
+                "1": "1 uur",
+                "24": "24 uur",
+                "168": "7 dagen"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# run mislukt} other {# runs mislukken}}</b> binnen <b>{window}</b>, voor <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {Een routine mislukt} other {Een routine mislukt # keer op rij}}</b>, voor <b>{scope}</b>",
+                "approvals": "Een goedkeuring wacht langer dan <b>{wait}</b>, voor <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Elke coworker",
+                "inSentence": "elke coworker",
+                "many": "{count, plural, one {# coworker} other {# coworkers}}"
+            },
+            "channel": {
+                "app": "In de app",
+                "email": "App en e-mail",
+                "appInSentence": "in de app",
+                "emailInSentence": "in de app en per e-mail"
+            },
+            "estimate": "{count, plural, =0 {Zou de afgelopen 7 dagen niet zijn afgegaan.} one {Zou de afgelopen 7 dagen één keer zijn afgegaan.} other {Zou de afgelopen 7 dagen # keer zijn afgegaan.}}",
+            "rules": {
+                "add": "Nieuwe waarschuwing",
+                "toggle": "Deze waarschuwing aan- of uitzetten",
+                "fired": "{count, plural, =0 {Rustig deze week} one {Deze week één keer afgegaan} other {Deze week # keer afgegaan}}",
+                "startTitle": "Begin met één",
+                "startDetail": "Kies er een en pas die aan.",
+                "use": "Deze waarschuwing gebruiken",
+                "limit": "Je kunt tot {max} waarschuwingen instellen. Verwijder er een om een nieuwe toe te voegen."
+            },
+            "values": {
+                "failures": "{count, plural, one {# run} other {# runs}}",
+                "routine": "{count, plural, one {een routine mislukt} other {een routine # keer op rij mislukt}}",
+                "approvals": "{count, plural, =24 {1 dag} =48 {2 dagen} one {# uur} other {# uur}}"
+            },
+            "sentence": {
+                "failures": "Laat het me weten als <countToken></countToken> binnen <windowToken></windowToken> {count, plural, one {mislukt} other {mislukken}}, voor <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Laat het me weten als <countToken></countToken>, voor <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Laat het me weten als een goedkeuring langer dan <countToken></countToken> wacht, voor <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Wordt meteen opgeslagen.",
+                "back": "Waarschuwingen",
+                "delete": "Waarschuwing verwijderen",
+                "confirmTitle": "Deze waarschuwing verwijderen?",
+                "confirmDescription": "Je hoort het dan niet meer als het gebeurt."
+            },
+            "loadFailed": "Je waarschuwingen konden niet worden geladen.",
+            "retry": "Opnieuw proberen"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker-meldingen",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "Je abonnement bevat geen {brand}-credits, dus coworkers kunnen niet op {brand}-modellen draaien en geen leads, SEO- of social-data kopen. Laat ze draaien op je eigen AI via AI-providers, of koop {brand}-credits.",
         "managedCreditOut": "Deze workspace heeft geen tegoed meer. Neem contact op met {manager} voor meer: tot dan zijn geplande en getriggerde runs gepauzeerd, en kunnen coworkers geen leads, SEO- of social-data kopen.",
         "managedCreditNotGiven": "{manager} heeft deze workspace geen credits gegeven, dus coworkers kunnen niet op {manager}-modellen draaien en geen leads, SEO- of social-data kopen. Laat ze draaien op je eigen AI via AI-providers.",
-        "vaultLost": "{app} werkt niet meer. Verbind het opnieuw in de Vault zodat je coworkers het weer kunnen gebruiken."
+        "vaultLost": "{app} werkt niet meer. Verbind het opnieuw in de Vault zodat je coworkers het weer kunnen gebruiken.",
+        "runAlertFailures": "{count, plural, one {# run is} other {# runs zijn}} mislukt in {hours, select, 1 {het afgelopen uur} 24 {de afgelopen 24 uur} other {de afgelopen 7 dagen}}{agent, select, none {} other {, bij {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine} is mislukt bij {agent}.} other {{routine} is # keer op rij mislukt bij {agent}.}}",
+        "runAlertApprovals": "{count, plural, one {Een verzoek wacht} other {# verzoeken wachten}} al langer dan {hours, plural, =24 {1 dag} =48 {2 dagen} one {# uur} other {# uur}}{agent, select, none {} other {, bij {agent}}}."
     }
 }

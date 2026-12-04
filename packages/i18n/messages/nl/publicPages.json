@@ -7,8 +7,11 @@
         "title": "E-mailvoorkeuren",
         "subtitle": "Kies welke e-mails {brand} je stuurt. Inloggen is niet nodig.",
         "subtitleRuns": "Kies of je coworkers je mogen e-mailen. Inloggen is niet nodig.",
+        "subtitleAlerts": "Stop de e-mails van de waarschuwingen die je hebt ingesteld. Ze blijven in de app verschijnen. Inloggen is niet nodig.",
         "invalid": "Deze afmeldlink is ongeldig of verlopen.",
-        "logIn": "Log in om je voorkeuren te beheren"
+        "logIn": "Log in om je voorkeuren te beheren",
+        "stopAlerts": "Stop waarschuwingsmails",
+        "alertsStopped": "Klaar. Je waarschuwingen verschijnen nu alleen in de app."
     },
     "publishedView": {
         "protectedTitle": "Beveiligde pagina",

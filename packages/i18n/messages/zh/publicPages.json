@@ -7,8 +7,11 @@
         "title": "邮件偏好",
         "subtitle": "更新 {brand} 向您发送的邮件。无需登录账号。",
         "subtitleRuns": "选择您的同事是否可以给您发邮件。无需登录账号。",
+        "subtitleAlerts": "停止接收您所设提醒的邮件。提醒仍会显示在应用内。无需登录账号。",
         "invalid": "此退订链接无效或已过期。",
-        "logIn": "登录以管理您的偏好"
+        "logIn": "登录以管理您的偏好",
+        "stopAlerts": "停止提醒邮件",
+        "alertsStopped": "已完成。您的提醒现在只会显示在应用内。"
     },
     "publishedView": {
         "protectedTitle": "受保护的页面",

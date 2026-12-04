@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "Zahlung für {organization} abgelehnt",
         "organizationBillingSuspended": "{organization} ist gesperrt",
         "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
-        "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}"
+        "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}",
+        "runAlert": "Warnung: {sentence}"
     },
     "reasons": {
         "mine": "Du hast diese Ausführung gestartet.",
@@ -353,5 +354,10 @@
             "cannotAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Lösche die Dateien, die sie nicht mehr brauchen."
         },
         "addStorage": "Speicher hinzufügen"
+    },
+    "runAlert": {
+        "body": "Du hast diese Warnung unter Benachrichtigungen, Warnungen eingerichtet. Dort kannst du sie ändern oder ausschalten.",
+        "openRuns": "Ausführungen ansehen",
+        "openRequests": "Ansehen, was wartet"
     }
 }

@@ -171,6 +171,8 @@
     "sendRequestFailed": "לא ניתן היה לשלוח את הבקשה שלך. יש לנסות שוב.",
     "invalidPreferences": "העדפות לא תקינות",
     "updatePreferencesFailed": "עדכון ההעדפות נכשל",
+    "loadRunAlertsFailed": "לא ניתן לטעון את ההתרעות שלך.",
+    "saveRunAlertsFailed": "לא ניתן לשמור את ההתרעות שלך.",
     "linkInvalidOrExpired": "קישור לא תקין או שפג תוקפו",
     "keyNotFound": "המפתח לא נמצא",
     "loadApiKeysFailed": "טעינת מפתחות ה-API נכשלה",

@@ -17,6 +17,8 @@ import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { openMention } from '@/lib/notifications/open-inbox-item'
 import { lostVaultEntryOf } from '@/lib/vault/alert'
+import { openRunAlert } from '@/lib/notifications/open-run-alert'
+import { runAlertOf } from '@/lib/notifications/run-alerts'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { isScheduledSource, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { deliveryFor, recipientReason } from '@/lib/notifications/routing'
@@ -65,10 +67,11 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
     const t = useTranslations('notifications.toast')
     const tNotices = useTranslations('notifications.notices')
     const tMention = useTranslations('notifications.inbox.mention')
-    const copyRef = useRef({ t, tNotices, tMention })
+    const tAlerts = useTranslations('notifications.settings.alerts')
+    const copyRef = useRef({ t, tNotices, tMention, tAlerts })
     useEffect(() => {
-        copyRef.current = { t, tNotices, tMention }
-    }, [t, tNotices, tMention])
+        copyRef.current = { t, tNotices, tMention, tAlerts }
+    }, [t, tNotices, tMention, tAlerts])
 
     useRealtimeSubscription('notifications', {
         channelId: `notifications-ws-${workspaceId}`,
@@ -109,7 +112,10 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             const agent = row.agent_id && !fromForeman ? useBoardStore.getState().agents.find(a => a.id === row.agent_id) : undefined
             // A connection of the Vault that stopped working is about the app, not a coworker.
             const lostEntry = lostVaultEntryOf(row)
-            const agentName = lostEntry ? lostEntry.app : fromForeman ? (useForemanStore.getState().name ?? FOREMAN_DISPLAY_NAME) : (agent?.name ?? copyRef.current.t('coworker'))
+            // An alert the member set is named after its coworker, or its kind when it counts several.
+            const firing = runAlertOf(row)
+            const runAlert = firing ? { ...firing, name: agent?.name ?? copyRef.current.tAlerts(`kinds.${firing.alertKind}.label`) } : null
+            const agentName = runAlert ? runAlert.name : lostEntry ? lostEntry.app : fromForeman ? (useForemanStore.getState().name ?? FOREMAN_DISPLAY_NAME) : (agent?.name ?? copyRef.current.t('coworker'))
             const scheduled = isScheduledSource(row.source)
             const title = scheduled ? copyRef.current.t('scheduledTask', { name: agentName }) : agentName
             const message = noticeText(row, copyRef.current.tNotices)
@@ -117,25 +123,28 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             const status = kind === 'done' ? FINISHED_STATUS : ANNOUNCED_STATUS[kind]
             const shown = normalizeNotificationPrefs(prefsRef.current).toast && !!status
             const scriptSlug = scriptRoutineSlugOf(row.metadata)
-            const openConversation = lostEntry
-                ? vaultRef.current
-                    ? () => useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
+            const openConversation = runAlert
+                ? () => openRunAlert(runAlert)
+                : lostEntry
+                  ? vaultRef.current
+                      ? () => useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId)
+                      : undefined
+                  : row.agent_id || fromForeman
+                    ? () => openConversationFromNotification({ agentId: row.agent_id, engineAgentId: row.engine_agent_id, engineSessionId: row.engine_session_id, engineRunId: row.engine_run_id, scriptSlug })
                     : undefined
-                : row.agent_id || fromForeman
-                  ? () => openConversationFromNotification({ agentId: row.agent_id, engineAgentId: row.engine_agent_id, engineSessionId: row.engine_session_id, engineRunId: row.engine_run_id, scriptSlug })
-                  : undefined
             if (shown && status) {
                 useNotificationsStore.getState().announce({
                     id: row.id,
                     agentId: fromForeman ? null : row.agent_id,
                     status,
-                    headline: kind === 'error' ? errorHeadline(row, tErrorsRef.current) : message,
+                    headline: kind === 'error' && !runAlert ? errorHeadline(row, tErrorsRef.current) : message,
                     message,
                     engineSessionId: row.engine_session_id,
                     engineRunId: row.engine_run_id,
                     scriptSlug,
                     createdAt: row.created_at,
                     ...(lostEntry ? { vaultEntry: lostEntry } : {}),
+                    ...(runAlert ? { runAlert } : {}),
                 })
             }
 

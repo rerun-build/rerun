@@ -171,6 +171,8 @@
     "sendRequestFailed": "تعذّر إرسال طلبك. يُرجى إعادة المحاولة.",
     "invalidPreferences": "تفضيلات غير صالحة",
     "updatePreferencesFailed": "تعذّر تحديث التفضيلات",
+    "loadRunAlertsFailed": "تعذّر تحميل تنبيهاتك.",
+    "saveRunAlertsFailed": "تعذّر حفظ تنبيهاتك.",
     "linkInvalidOrExpired": "رابط غير صالح أو منتهي الصلاحية",
     "keyNotFound": "المفتاح غير موجود",
     "loadApiKeysFailed": "تعذّر تحميل مفاتيح API",

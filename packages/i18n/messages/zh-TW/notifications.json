@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "無法儲存您的通知設定",
-        "networkError": "網路錯誤"
+        "networkError": "網路錯誤",
+        "alerts": {
+            "title": "在以下情況提醒我",
+            "detail": "統計您可見的執行。",
+            "kinds": {
+                "failures": {
+                    "label": "執行失敗"
+                },
+                "routine": {
+                    "label": "例行工作未成功"
+                },
+                "approvals": {
+                    "label": "核准等待中"
+                }
+            },
+            "windowNames": {
+                "1": "1 小時",
+                "24": "24 小時",
+                "168": "7 天"
+            },
+            "summary": {
+                "failures": "在 <b>{window}</b> 內 <b>{count, plural, other {# 次執行失敗}}</b>，範圍：<b>{scope}</b>",
+                "routine": "<b>{count, plural, other {某個例行工作連續失敗 # 次}}</b>，範圍：<b>{scope}</b>",
+                "approvals": "核准等待超過 <b>{wait}</b>，範圍：<b>{scope}</b>"
+            },
+            "scope": {
+                "every": "所有同事",
+                "inSentence": "所有同事",
+                "many": "{count, plural, other {# 位同事}}"
+            },
+            "channel": {
+                "app": "應用程式內",
+                "email": "應用程式內與電子郵件",
+                "appInSentence": "在應用程式內",
+                "emailInSentence": "在應用程式內並以電子郵件"
+            },
+            "estimate": "{count, plural, =0 {過去 7 天內不會觸發。} other {過去 7 天內會觸發 # 次。}}",
+            "rules": {
+                "add": "新增提醒",
+                "toggle": "開啟或關閉此提醒",
+                "fired": "{count, plural, =0 {本週未觸發} other {本週觸發 # 次}}",
+                "startTitle": "先選一個",
+                "startDetail": "選一個，再調整。",
+                "use": "使用此提醒",
+                "limit": "最多可設定 {max} 個提醒。刪除一個後才能再新增。"
+            },
+            "values": {
+                "failures": "{count, plural, other {# 次執行}}",
+                "routine": "{count, plural, other {某個例行工作連續失敗 # 次}}",
+                "approvals": "{count, plural, =24 {1 天} =48 {2 天} other {# 小時}}"
+            },
+            "sentence": {
+                "failures": "當 <countToken></countToken> 在 <windowToken></windowToken> 內{count, plural, other {失敗}}時，針對 <scopeToken></scopeToken>，<channelToken></channelToken>通知我。",
+                "routine": "當 <countToken></countToken> 時，針對 <scopeToken></scopeToken>，<channelToken></channelToken>通知我。",
+                "approvals": "當有核准等待超過 <countToken></countToken> 時，針對 <scopeToken></scopeToken>，<channelToken></channelToken>通知我。"
+            },
+            "editor": {
+                "description": "自動儲存。",
+                "back": "提醒",
+                "delete": "刪除提醒",
+                "confirmTitle": "要刪除此提醒嗎？",
+                "confirmDescription": "之後將不再收到相關通知。"
+            },
+            "loadFailed": "無法載入您的提醒。",
+            "retry": "重試"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "同事通知",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "您的方案不含 {brand} 點數，因此同事無法在 {brand} 模型上執行，也無法購買潛在客戶、SEO 或社群資料。請在 AI 供應商中讓他們使用您自己的 AI，或購買 {brand} 點數。",
         "managedCreditOut": "此工作區的點數已用完。請聯絡 {manager} 取得更多點數：在那之前，排程與觸發執行會暫停，同事也無法購買潛在客戶、SEO 或社群資料。",
         "managedCreditNotGiven": "{manager} 未給此工作區任何點數，因此同事無法在 {manager} 模型上執行，也無法購買潛在客戶、SEO 或社群資料。請在 AI 供應商中讓他們使用您自己的 AI。",
-        "vaultLost": "{app} 已停止運作。請在 Vault 中重新連線，同事才能再次使用。"
+        "vaultLost": "{app} 已停止運作。請在 Vault 中重新連線，同事才能再次使用。",
+        "runAlertFailures": "過去 {hours, select, 1 {1 小時} 24 {24 小時} other {7 天}}內有 {count, plural, other {# 次執行}}失敗{agent, select, none {} other {，涉及 {agent}}}。",
+        "runAlertRoutine": "{count, plural, =1 {{agent} 的 {routine} 失敗。} other {{agent} 的 {routine} 連續失敗 # 次。}}",
+        "runAlertApprovals": "{count, plural, other {有 # 個請求}}已等待超過 {hours, plural, =24 {1 天} =48 {2 天} other {# 小時}}{agent, select, none {} other {，涉及 {agent}}}。"
     }
 }

@@ -171,6 +171,8 @@
     "sendRequestFailed": "No se pudo enviar tu solicitud. Inténtalo de nuevo.",
     "invalidPreferences": "Preferencias no válidas",
     "updatePreferencesFailed": "No se pudieron actualizar las preferencias",
+    "loadRunAlertsFailed": "No se pudieron cargar tus alertas.",
+    "saveRunAlertsFailed": "No se pudieron guardar tus alertas.",
     "linkInvalidOrExpired": "Enlace no válido o caducado",
     "keyNotFound": "Clave no encontrada",
     "loadApiKeysFailed": "No se pudieron cargar las claves API",

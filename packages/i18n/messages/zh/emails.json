@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "{organization} 的付款被拒绝",
         "organizationBillingSuspended": "{organization} 已被暂停",
         "organizationBillingDeletion": "{organization} 及其工作区将于 {date} 删除",
-        "machineDisk": "{level, select, nearlyFull {{workspace} 的磁盘快满了} other {{workspace} 的磁盘已用 {percent}}}"
+        "machineDisk": "{level, select, nearlyFull {{workspace} 的磁盘快满了} other {{workspace} 的磁盘已用 {percent}}}",
+        "runAlert": "提醒：{sentence}"
     },
     "reasons": {
         "mine": "这次运行由您发起。",
@@ -353,5 +354,10 @@
             "cannotAdd": "已用 {used} GB，共 {total} GB。写满后，同事将无法保存工作。请删除他们不再需要的文件。"
         },
         "addStorage": "添加存储"
+    },
+    "runAlert": {
+        "body": "您在“通知”的“提醒”中设置了此提醒。可在那里修改或关闭。",
+        "openRuns": "查看运行",
+        "openRequests": "查看待处理的内容"
     }
 }

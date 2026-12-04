@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "{organization} 결제 실패",
         "organizationBillingSuspended": "{organization} 일시 중지됨",
         "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요",
-        "machineDisk": "{level, select, nearlyFull {워크스페이스 디스크가 거의 가득 찼어요: {workspace}} other {워크스페이스 디스크 사용량 {percent}: {workspace}}}"
+        "machineDisk": "{level, select, nearlyFull {워크스페이스 디스크가 거의 가득 찼어요: {workspace}} other {워크스페이스 디스크 사용량 {percent}: {workspace}}}",
+        "runAlert": "알림: {sentence}"
     },
     "reasons": {
         "mine": "내가 시작한 실행이에요.",
@@ -353,5 +354,10 @@
             "cannotAdd": "전체 {total}GB 중 {used}GB를 사용 중이에요. 가득 차면 동료가 작업을 저장할 수 없어요. 더 이상 필요 없는 파일을 삭제하세요."
         },
         "addStorage": "저장 공간 추가"
+    },
+    "runAlert": {
+        "body": "알림 → 알림 규칙에서 설정한 알림이에요. 그곳에서 바꾸거나 끌 수 있어요.",
+        "openRuns": "실행 보기",
+        "openRequests": "대기 중인 항목 보기"
     }
 }

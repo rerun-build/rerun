@@ -171,6 +171,8 @@
     "sendRequestFailed": "Deine Anfrage konnte nicht gesendet werden. Bitte versuch es erneut.",
     "invalidPreferences": "Ungültige Einstellungen",
     "updatePreferencesFailed": "Einstellungen konnten nicht aktualisiert werden",
+    "loadRunAlertsFailed": "Deine Warnungen konnten nicht geladen werden.",
+    "saveRunAlertsFailed": "Deine Warnungen konnten nicht gespeichert werden.",
     "linkInvalidOrExpired": "Ungültiger oder abgelaufener Link",
     "keyNotFound": "Schlüssel nicht gefunden",
     "loadApiKeysFailed": "API-Schlüssel konnten nicht geladen werden",

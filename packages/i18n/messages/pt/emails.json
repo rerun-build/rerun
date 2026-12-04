@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "Pagamento recusado para {organization}",
         "organizationBillingSuspended": "{organization} está suspensa",
         "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}",
-        "machineDisk": "{level, select, nearlyFull {O disco de {workspace} está quase cheio} other {O disco de {workspace} está {percent} cheio}}"
+        "machineDisk": "{level, select, nearlyFull {O disco de {workspace} está quase cheio} other {O disco de {workspace} está {percent} cheio}}",
+        "runAlert": "Alerta: {sentence}"
     },
     "reasons": {
         "mine": "Você iniciou esta execução.",
@@ -353,5 +354,10 @@
             "cannotAdd": "{used} de {total} GB em uso. Quando encher, seus coworkers não poderão mais salvar o trabalho. Apague os arquivos de que eles não precisam mais."
         },
         "addStorage": "Adicionar armazenamento"
+    },
+    "runAlert": {
+        "body": "Você criou este alerta em Notificações, Alertas. Altere ou desative por lá.",
+        "openRuns": "Ver as execuções",
+        "openRequests": "Ver o que está esperando"
     }
 }

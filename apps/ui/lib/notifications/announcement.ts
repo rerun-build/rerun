@@ -1,4 +1,5 @@
 import type { NotificationKind } from '@/lib/engine/types'
+import type { RunAlertFiring } from '@/lib/notifications/run-alerts'
 import type { LostVaultEntry } from '@/lib/vault/alert'
 import type { WaitingMention } from '@/stores/mentions.store'
 
@@ -28,6 +29,8 @@ export type AnnouncedNotification = {
     mention?: WaitingMention
     /** A connection of the Vault that stopped working: it names the app and opens its entry. */
     vaultEntry?: LostVaultEntry
+    /** An alert the member set: named after its coworker or its kind, it opens what it is about. */
+    runAlert?: RunAlertFiring & { name: string }
 }
 
 export const FINISHED_STATUS = 'done'

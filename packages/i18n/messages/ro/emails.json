@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "Plată refuzată pentru {organization}",
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
-        "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}"
+        "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}",
+        "runAlert": "Alertă: {sentence}"
     },
     "reasons": {
         "mine": "Ați pornit această rulare.",
@@ -353,5 +354,10 @@
             "cannotAdd": "Se folosesc {used} din {total} GB. Odată plin, coworkerii nu își mai pot salva munca. Ștergeți fișierele de care nu mai au nevoie."
         },
         "addStorage": "Adăugați spațiu de stocare"
+    },
+    "runAlert": {
+        "body": "Ați creat această alertă în Notificări, Alerte. Modificați-o sau dezactivați-o acolo.",
+        "openRuns": "Vedeți rulările",
+        "openRequests": "Vedeți ce așteaptă"
     }
 }

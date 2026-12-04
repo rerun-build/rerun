@@ -55,6 +55,8 @@ import { PAID_APP_PARAM, SLOTS_CHECKOUT_PARAM, isAppSlug } from '@/lib/apps/type
 import { usePaidAppsStore } from '@rerun/cloud/apps.client'
 import { RECONNECT_PARAM } from '@/lib/engine/ai-sources'
 import { lostVaultEntryOf, VAULT_ENTRY_PARAM } from '@/lib/vault/alert'
+import { openRunAlert } from '@/lib/notifications/open-run-alert'
+import { runAlertOf } from '@/lib/notifications/run-alerts'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
 import { createClient } from '@/supabase/client'
@@ -344,6 +346,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             if (!data) return
             const lostEntry = lostVaultEntryOf(data)
             if (lostEntry) return vault ? useWorkspaceSettingsStore.getState().openVault(lostEntry.itemId) : undefined
+            const runAlert = runAlertOf(data)
+            if (runAlert) return openRunAlert(runAlert)
             void openConversationFromNotification({ agentId: data.agent_id, engineAgentId: data.engine_agent_id, engineSessionId: data.engine_session_id, engineRunId: data.engine_run_id, scriptSlug: scriptRoutineSlugOf(data.metadata) })
         })
     }, [searchParams, hydrated, features.vault])

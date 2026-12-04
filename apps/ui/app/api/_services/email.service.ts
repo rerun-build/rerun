@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -128,6 +128,31 @@ export async function sendMachineDiskEmail({ to, workspaceName, ...input }: Mach
     )
     if (error) {
         console.error('[email] failed to send machine disk email', error)
+        return { ok: false, error: error.message }
+    }
+    return { ok: true, id: data?.id ?? null }
+}
+
+type RunAlertEmailInput = Omit<RunAlertProps, 'appUrl' | 'brand'> & { to: string; brand: Brand }
+
+// An alert a member set for themselves, and asked to get by email too.
+export async function sendRunAlertEmail({ to, brand, ...input }: RunAlertEmailInput): Promise<SendEmailResult> {
+    const resend = getClient()
+    if (!resend) {
+        console.warn('[email] RESEND_API_KEY missing, skipping run alert email')
+        return { ok: true, id: null }
+    }
+
+    const t = emailTranslator(input.locale, brand.name)
+    const { html, text } = await renderEmail(React.createElement(RunAlert, { ...input, appUrl: brandAppUrl(brand), brand }))
+    const subject = t('subjects.runAlert', { sentence: input.sentence })
+    const delivery = redirectDelivery(to, subject)
+
+    const { data, error } = await sendThrottled(() =>
+        resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, headers: listUnsubscribeHeaders(input.unsubscribeUrl) }),
+    )
+    if (error) {
+        console.error('[email] failed to send run alert email', error)
         return { ok: false, error: error.message }
     }
     return { ok: true, id: data?.id ?? null }

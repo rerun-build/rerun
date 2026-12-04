@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "Benachrichtigungen konnten nicht gespeichert werden",
-        "networkError": "Netzwerkfehler"
+        "networkError": "Netzwerkfehler",
+        "alerts": {
+            "title": "Warne mich, wenn",
+            "detail": "Gezählt wird bei den Ausführungen, die du sehen kannst.",
+            "kinds": {
+                "failures": {
+                    "label": "Ausführungen schlagen fehl"
+                },
+                "routine": {
+                    "label": "Eine Routine gelingt nicht"
+                },
+                "approvals": {
+                    "label": "Freigaben warten"
+                }
+            },
+            "windowNames": {
+                "1": "1 Stunde",
+                "24": "24 Stunden",
+                "168": "7 Tagen"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# Ausführung schlägt fehl} other {# Ausführungen schlagen fehl}}</b> innerhalb von <b>{window}</b>, für <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {Eine Routine schlägt fehl} other {Eine Routine schlägt # Mal in Folge fehl}}</b>, für <b>{scope}</b>",
+                "approvals": "Eine Freigabe wartet länger als <b>{wait}</b>, für <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Jeder Coworker",
+                "inSentence": "jeden Coworker",
+                "many": "{count, plural, one {# Coworker} other {# Coworker}}"
+            },
+            "channel": {
+                "app": "In der App",
+                "email": "App und E-Mail",
+                "appInSentence": "in der App",
+                "emailInSentence": "in der App und per E-Mail"
+            },
+            "estimate": "{count, plural, =0 {Hätte in den letzten 7 Tagen nicht ausgelöst.} one {Hätte in den letzten 7 Tagen einmal ausgelöst.} other {Hätte in den letzten 7 Tagen # Mal ausgelöst.}}",
+            "rules": {
+                "add": "Neue Warnung",
+                "toggle": "Diese Warnung ein- oder ausschalten",
+                "fired": "{count, plural, =0 {Diese Woche ruhig} one {Diese Woche einmal ausgelöst} other {Diese Woche # Mal ausgelöst}}",
+                "startTitle": "Fang mit einer an",
+                "startDetail": "Wähle eine aus und passe sie an.",
+                "use": "Diese Warnung verwenden",
+                "limit": "Du kannst bis zu {max} Warnungen einrichten. Lösche eine, um eine neue hinzuzufügen."
+            },
+            "values": {
+                "failures": "{count, plural, one {# Ausführung} other {# Ausführungen}}",
+                "routine": "{count, plural, one {eine Routine fehlschlägt} other {eine Routine # Mal in Folge fehlschlägt}}",
+                "approvals": "{count, plural, =24 {1 Tag} =48 {2 Tage} one {# Stunde} other {# Stunden}}"
+            },
+            "sentence": {
+                "failures": "Sag mir Bescheid, wenn <countToken></countToken> innerhalb von <windowToken></windowToken> {count, plural, one {fehlschlägt} other {fehlschlagen}}, für <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Sag mir Bescheid, wenn <countToken></countToken>, für <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Sag mir Bescheid, wenn eine Freigabe länger als <countToken></countToken> wartet, für <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Wird automatisch gespeichert.",
+                "back": "Warnungen",
+                "delete": "Warnung löschen",
+                "confirmTitle": "Diese Warnung löschen?",
+                "confirmDescription": "Du erfährst dann nicht mehr, wenn es passiert."
+            },
+            "loadFailed": "Deine Warnungen konnten nicht geladen werden.",
+            "retry": "Erneut versuchen"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker-Benachrichtigungen",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "Dein Tarif enthält kein {brand}-Guthaben, daher können Coworker weder mit {brand}-Modellen laufen noch Leads, SEO- oder Social-Daten kaufen. Lass sie unter KI-Anbieter mit deiner eigenen KI laufen, oder kaufe {brand}-Guthaben.",
         "managedCreditOut": "Das Guthaben dieses Workspace ist aufgebraucht. Wende dich an {manager}, um mehr zu erhalten: Bis dahin sind geplante und ausgelöste Ausführungen pausiert, und Coworker können keine Leads, SEO- oder Social-Daten kaufen.",
         "managedCreditNotGiven": "{manager} hat diesem Workspace kein Guthaben gegeben, daher können Coworker weder mit {manager}-Modellen laufen noch Leads, SEO- oder Social-Daten kaufen. Lass sie unter KI-Anbieter mit deiner eigenen KI laufen.",
-        "vaultLost": "{app} funktioniert nicht mehr. Verbinde es im Vault neu, damit deine Coworker es wieder nutzen können."
+        "vaultLost": "{app} funktioniert nicht mehr. Verbinde es im Vault neu, damit deine Coworker es wieder nutzen können.",
+        "runAlertFailures": "{count, plural, one {# Ausführung ist} other {# Ausführungen sind}} in {hours, select, 1 {der letzten Stunde} 24 {den letzten 24 Stunden} other {den letzten 7 Tagen}} fehlgeschlagen{agent, select, none {} other {, bei {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine} ist bei {agent} fehlgeschlagen.} other {{routine} ist bei {agent} # Mal in Folge fehlgeschlagen.}}",
+        "runAlertApprovals": "{count, plural, one {Eine Anfrage wartet} other {# Anfragen warten}} seit mehr als {hours, plural, =24 {1 Tag} =48 {2 Tagen} one {# Stunde} other {# Stunden}}{agent, select, none {} other {, bei {agent}}}."
     }
 }

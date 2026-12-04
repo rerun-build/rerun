@@ -7,8 +7,11 @@
         "title": "Preferências de e-mail",
         "subtitle": "Escolha quais e-mails o {brand} envia para você. Sem precisar entrar na conta.",
         "subtitleRuns": "Escolha se seus coworkers podem enviar e-mails para você. Sem precisar entrar na conta.",
+        "subtitleAlerts": "Pare de receber os e-mails dos alertas que você criou. Eles continuam aparecendo no app. Sem precisar entrar na conta.",
         "invalid": "Este link de cancelamento é inválido ou expirou.",
-        "logIn": "Entre para gerenciar suas preferências"
+        "logIn": "Entre para gerenciar suas preferências",
+        "stopAlerts": "Parar e-mails de alertas",
+        "alertsStopped": "Pronto. Seus alertas agora aparecem só no app."
     },
     "publishedView": {
         "protectedTitle": "Página protegida",

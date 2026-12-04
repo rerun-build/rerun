@@ -258,6 +258,8 @@
     "sendRequestFailed": "Could not send your request. Please try again.",
     "invalidPreferences": "Invalid preferences",
     "updatePreferencesFailed": "Failed to update preferences",
+    "loadRunAlertsFailed": "Could not load your alerts.",
+    "saveRunAlertsFailed": "Could not save your alerts.",
     "linkInvalidOrExpired": "Invalid or expired link",
     "keyNotFound": "Key not found",
     "loadApiKeysFailed": "Failed to load API keys",

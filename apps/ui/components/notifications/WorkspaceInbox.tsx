@@ -21,6 +21,7 @@ import { ArrowRight } from '@/lib/icons'
 import type { AnnouncedNotification } from '@/lib/notifications/announcement'
 import { openConversationFromNotification } from '@/lib/notifications/open-conversation'
 import { markInboxItemRead, openForemanConversation, openInboxItem, openMention } from '@/lib/notifications/open-inbox-item'
+import { openRunAlert } from '@/lib/notifications/open-run-alert'
 import { reasonSentence } from '@/lib/notifications/reason-copy'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -94,7 +95,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             ...(notification.mention && { actor: { name: notification.mention.authorName, avatarUrl: items.find(item => item.mention?.id === notification.mention?.id)?.actor?.avatarUrl ?? null } }),
             id: notification.id,
             agentId: notification.agentId ?? '',
-            agentName: notification.vaultEntry?.app ?? agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
+            agentName: notification.vaultEntry?.app ?? notification.runAlert?.name ?? agents.find(a => a.id === notification.agentId)?.name ?? t('unknownCoworker'),
             status: notification.status,
             title: notification.mention ? tMentionCopy('title', { name: firstNameOf(notification.mention.authorName) }) : (rowOf(notification)?.title ?? ''),
             message: notification.headline,
@@ -118,6 +119,10 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         if (notification.vaultEntry && vault) {
             show(null)
             return useWorkspaceSettingsStore.getState().openVault(notification.vaultEntry.itemId)
+        }
+        if (notification.runAlert) {
+            show(null)
+            return openRunAlert(notification.runAlert)
         }
         if (notification.agentId && PEEK_STATUSES.has(notification.status)) {
             return show({ peek: { entry: entryOf(notification), target: { agentId: notification.agentId, sessionId: rowOf(notification)?.id ?? null, engineSessionId: notification.engineSessionId }, engineRunId: notification.engineRunId } })

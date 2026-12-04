@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "Pago rechazado para {organization}",
         "organizationBillingSuspended": "{organization} está suspendida",
         "organizationBillingDeletion": "{organization} y sus workspaces se eliminan el {date}",
-        "machineDisk": "{level, select, nearlyFull {El disco de {workspace} está casi lleno} other {El disco de {workspace} está al {percent}}}"
+        "machineDisk": "{level, select, nearlyFull {El disco de {workspace} está casi lleno} other {El disco de {workspace} está al {percent}}}",
+        "runAlert": "Alerta: {sentence}"
     },
     "reasons": {
         "mine": "Tú iniciaste esta ejecución.",
@@ -353,5 +354,10 @@
             "cannotAdd": "{used} de {total} GB en uso. Cuando se llene, tus coworkers ya no podrán guardar su trabajo. Borra los archivos que ya no necesitan."
         },
         "addStorage": "Añadir almacenamiento"
+    },
+    "runAlert": {
+        "body": "Creaste esta alerta en Notificaciones, Alertas. Cámbiala o desactívala allí.",
+        "openRuns": "Ver las ejecuciones",
+        "openRequests": "Ver lo que está esperando"
     }
 }

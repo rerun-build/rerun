@@ -14,7 +14,7 @@ import { ACCOUNT_REFUSED_ERROR_CODE } from '@/lib/notifications/budget-notice'
 import { causeAlertBoard } from '@/lib/og/alert-crew'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { inBatches, selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { adminsToAlert, resolveAlert, sendAlert } from './admin-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
@@ -121,12 +121,6 @@ export async function closeReconnectedAccounts(workspaceId: number, provider?: s
         console.error('[ai-account] failed to close the alerts of a reconnected account', workspaceId, err)
     }
 }
-
-// Every id goes in the URL of its request: a weekend of hourly runs on a signed-out account is
-// hundreds of conversations, more than a gateway lets through in one.
-const IDS_PER_REQUEST = 100
-
-const inBatches = <T>(items: T[]): T[][] => Array.from({ length: Math.ceil(items.length / IDS_PER_REQUEST) }, (_, index) => items.slice(index * IDS_PER_REQUEST, (index + 1) * IDS_PER_REQUEST))
 
 /**
  * An account was connected again: the conversations its refusal stopped leave « To handle ». A

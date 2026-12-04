@@ -620,10 +620,12 @@
         "title": "알림",
         "tabs": {
             "coworkers": "동료",
+            "alerts": "알림 규칙",
             "account": "계정"
         },
         "descriptions": {
             "coworkers": "알림을 받을 만한 일을 고르세요. 바로 저장돼요.",
+            "alerts": "실행이 실패하거나 승인이 쌓이면 알려드려요.",
             "account": "받을 계정 이메일을 고르세요."
         },
         "pickCoworker": "동료 선택"

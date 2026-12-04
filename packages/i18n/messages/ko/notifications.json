@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "알림 설정을 저장하지 못했어요",
-        "networkError": "네트워크 오류"
+        "networkError": "네트워크 오류",
+        "alerts": {
+            "title": "알림 받을 상황",
+            "detail": "내가 볼 수 있는 실행을 기준으로 집계해요.",
+            "kinds": {
+                "failures": {
+                    "label": "실행 실패"
+                },
+                "routine": {
+                    "label": "루틴이 성공하지 못함"
+                },
+                "approvals": {
+                    "label": "승인 대기"
+                }
+            },
+            "windowNames": {
+                "1": "1시간",
+                "24": "24시간",
+                "168": "7일"
+            },
+            "summary": {
+                "failures": "<b>{window}</b> 안에 <b>{count, plural, other {실행 #개 실패}}</b>, <b>{scope}</b> 기준",
+                "routine": "<b>{count, plural, =1 {루틴 실패} other {루틴이 연속 #번 실패}}</b>, <b>{scope}</b> 기준",
+                "approvals": "<b>{wait}</b> 넘게 대기 중인 승인, <b>{scope}</b> 기준"
+            },
+            "scope": {
+                "every": "모든 동료",
+                "inSentence": "모든 동료",
+                "many": "{count, plural, other {동료 #명}}"
+            },
+            "channel": {
+                "app": "앱 내",
+                "email": "앱과 이메일",
+                "appInSentence": "앱에서",
+                "emailInSentence": "앱과 이메일로"
+            },
+            "estimate": "{count, plural, =0 {최근 7일 동안은 알림이 오지 않았을 거예요.} =1 {최근 7일 동안 1번 알림이 왔을 거예요.} other {최근 7일 동안 #번 알림이 왔을 거예요.}}",
+            "rules": {
+                "add": "새 알림 규칙",
+                "toggle": "이 알림 켜기 또는 끄기",
+                "fired": "{count, plural, =0 {이번 주는 조용했어요} =1 {이번 주 1번 알림이 왔어요} other {이번 주 #번 알림이 왔어요}}",
+                "startTitle": "하나로 시작하세요",
+                "startDetail": "하나를 고른 다음 조정하세요.",
+                "use": "이 알림 사용",
+                "limit": "알림은 최대 {max}개까지 설정할 수 있어요. 새로 추가하려면 하나를 삭제하세요."
+            },
+            "values": {
+                "failures": "{count, plural, other {실행 #개}}",
+                "routine": "{count, plural, =1 {루틴이 실패하면} other {루틴이 연속 #번 실패하면}}",
+                "approvals": "{count, plural, =24 {1일} =48 {2일} other {#시간}}"
+            },
+            "sentence": {
+                "failures": "<windowToken></windowToken> 안에 <countToken></countToken> {count, plural, other {실패하면}} <scopeToken></scopeToken> 기준으로 <channelToken></channelToken> 알려주세요.",
+                "routine": "<countToken></countToken> <scopeToken></scopeToken> 기준으로 <channelToken></channelToken> 알려주세요.",
+                "approvals": "승인이 <countToken></countToken> 넘게 대기하면 <scopeToken></scopeToken> 기준으로 <channelToken></channelToken> 알려주세요."
+            },
+            "editor": {
+                "description": "바로 저장돼요.",
+                "back": "알림 규칙",
+                "delete": "알림 규칙 삭제",
+                "confirmTitle": "이 알림 규칙을 삭제할까요?",
+                "confirmDescription": "이 일이 생겨도 더 이상 알려드리지 않아요."
+            },
+            "loadFailed": "알림 규칙을 불러오지 못했어요.",
+            "retry": "다시 시도"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "동료 알림",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "요금제에 {brand} 크레딧이 포함되어 있지 않아, 동료가 {brand} 모델로 실행하거나 리드, SEO, 소셜 데이터를 구매할 수 없어요. AI 제공업체에서 내 AI로 실행하거나 {brand} 크레딧을 구매하세요.",
         "managedCreditOut": "이 워크스페이스의 크레딧이 모두 소진됐어요. 추가 크레딧은 {manager}에 문의하세요. 그때까지 예약 실행과 트리거 실행이 일시 중지되고, 동료가 리드, SEO, 소셜 데이터를 구매할 수 없어요.",
         "managedCreditNotGiven": "{manager}에서 이 워크스페이스에 크레딧을 주지 않아, 동료가 {manager} 모델로 실행하거나 리드, SEO, 소셜 데이터를 구매할 수 없어요. AI 제공업체에서 내 AI로 실행하세요.",
-        "vaultLost": "{app} 앱이 작동을 멈췄어요. 동료가 다시 사용할 수 있도록 Vault에서 다시 연결하세요."
+        "vaultLost": "{app} 앱이 작동을 멈췄어요. 동료가 다시 사용할 수 있도록 Vault에서 다시 연결하세요.",
+        "runAlertFailures": "{agent, select, none {} other {{agent}: }}최근 {hours, select, 1 {1시간} 24 {24시간} other {7일}} 동안 {count, plural, other {실행 #번이 실패했어요}}.",
+        "runAlertRoutine": "{count, plural, =1 {{agent}: “{routine}” 루틴이 실패했어요.} other {{agent}: “{routine}” 루틴이 연속 #번 실패했어요.}}",
+        "runAlertApprovals": "{agent, select, none {} other {{agent}: }}{count, plural, other {요청 #개가}} {hours, plural, =24 {1일} =48 {2일} other {#시간}} 넘게 대기 중이에요."
     }
 }

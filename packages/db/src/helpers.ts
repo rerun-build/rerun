@@ -27,7 +27,8 @@ export type FilterValue<T> =
     | { ilike: string }
     | { notNull: true }
     | { isNull: true }
-    // A jsonb (or array) column holding at least this value: PostgREST `cs`.
+    // A jsonb (or array) column holding at least this value: PostgREST `cs`. supabase-js writes an
+    // array as a Postgres array (`{a,b}`), so a jsonb array is passed as its JSON string.
     | { contains: NonNullable<T> }
 
 // Columns listed inside `or` are combined with OR (the rest of the filters stay ANDed), e.g.
@@ -254,6 +255,12 @@ export async function selectAll<T extends TableName, K extends keyof TableRow<T>
 
     return { data: allData, error: null }
 }
+
+// Every id of an `in` filter goes in the URL of its request: hundreds of them are more than a gateway
+// lets through in one.
+export const IDS_PER_REQUEST = 100
+
+export const inBatches = <T>(items: T[], size: number = IDS_PER_REQUEST): T[][] => Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size))
 
 // `*` by default: a head count selects nothing, and a table without an `id` column (workspace_members,
 // services, ...) answers an error on `id` that every caller would read as a count of zero.

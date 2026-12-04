@@ -19,8 +19,11 @@
         "title": "Email preferences",
         "subtitle": "Update which emails {brand} sends you. No account login needed.",
         "subtitleRuns": "Choose whether your coworkers can email you. No account login needed.",
+        "subtitleAlerts": "Stop the emails of the alerts you set. They keep showing in the app. No account login needed.",
         "invalid": "This unsubscribe link is invalid or has expired.",
-        "logIn": "Log in to manage your preferences"
+        "logIn": "Log in to manage your preferences",
+        "stopAlerts": "Stop alert emails",
+        "alertsStopped": "Done. Your alerts now only show in the app."
     },
     "publishedView": {
         "protectedTitle": "Protected page",

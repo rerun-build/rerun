@@ -620,10 +620,12 @@
         "title": "Notificări",
         "tabs": {
             "coworkers": "Coworkeri",
+            "alerts": "Alerte",
             "account": "Cont"
         },
         "descriptions": {
             "coworkers": "Ce merită să vă întrerupă. Se salvează automat.",
+            "alerts": "Aflați când rulările eșuează sau aprobările se adună.",
             "account": "Alegeți ce e-mailuri de cont primiți."
         },
         "pickCoworker": "Alegeți un coworker"

@@ -4670,6 +4670,7 @@ export type Database = {
           created_at: string
           organization_staff: boolean
           role: Database["public"]["Enums"]["workspace_role"]
+          run_alerts: Json
           user_id: string
           workspace_id: number
         }
@@ -4678,6 +4679,7 @@ export type Database = {
           created_at?: string
           organization_staff?: boolean
           role?: Database["public"]["Enums"]["workspace_role"]
+          run_alerts?: Json
           user_id: string
           workspace_id: number
         }
@@ -4686,6 +4688,7 @@ export type Database = {
           created_at?: string
           organization_staff?: boolean
           role?: Database["public"]["Enums"]["workspace_role"]
+          run_alerts?: Json
           user_id?: string
           workspace_id?: number
         }

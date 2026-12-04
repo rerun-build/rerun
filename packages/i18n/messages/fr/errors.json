@@ -171,6 +171,8 @@
     "sendRequestFailed": "Impossible d'envoyer votre demande. Veuillez réessayer.",
     "invalidPreferences": "Préférences invalides",
     "updatePreferencesFailed": "Impossible de mettre à jour les préférences",
+    "loadRunAlertsFailed": "Impossible de charger vos alertes.",
+    "saveRunAlertsFailed": "Impossible d'enregistrer vos alertes.",
     "linkInvalidOrExpired": "Lien invalide ou expiré",
     "keyNotFound": "Clé introuvable",
     "loadApiKeysFailed": "Impossible de charger les clés API",

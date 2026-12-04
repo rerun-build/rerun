@@ -13,6 +13,8 @@ export { default as OrganizationBilling, organizationBillingSubject } from "../e
 export type { OrganizationBillingKind, OrganizationBillingProps } from "../emails/organization-billing";
 export { default as MachineDisk } from "../emails/machine-disk";
 export type { MachineDiskProps } from "../emails/machine-disk";
+export { default as RunAlert } from "../emails/run-alert";
+export type { RunAlertProps } from "../emails/run-alert";
 
 export { default as AgentNotification, agentNotificationTitle } from "../emails/agent-notification";
 export type { AgentNotificationKind, AgentNotificationProps } from "../emails/agent-notification";

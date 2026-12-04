@@ -114,6 +114,22 @@ A coworker called for you, by the Chief of Staff or by a coworker you asked, eve
 - **Sound**: only when a coworker needs you, a teammate mentions you, or something breaks.
 - **Email**: when a coworker asks a question, needs an approval or an app, or breaks while you are away. A mention is never emailed. Off until you turn it on. One email per incident, never more than 3 a day. A run that goes well is never emailed.
 
+### Alerts
+
+The **Alerts** tab tells you when things pile up rather than at each event: runs that keep failing, a routine that does not succeed, requests left waiting. Each alert is yours, in the workspace you set it in, and counts only the coworkers of the [Boxes](/concepts) you can see. The Chief of Staff is not counted.
+
+Click **New alert** and pick one of three kinds, or one of the suggestions when you have none yet. The alert opens as a sentence: click a value to change it. Changes are saved as you go. You can set up to 20 alerts per workspace.
+
+| Alert | Values | When it goes off |
+| --- | --- | --- |
+| **Runs fail** | 1, 2, 3, 5, 10 or 20 failed runs, within 1 hour, 24 hours or 7 days | When the failed runs within that time reach the number. Then it stays quiet for that same time, so a coworker failing all afternoon is one alert, not one per run |
+| **A routine does not succeed** | It fails once, or 2 or 3 times in a row | When one [scheduled task or trigger](/agents/automations) reaches that many failures in a row. A run that works, a silent success of a script included, starts the count again |
+| **Approvals wait** | More than 1, 2, 4 or 8 hours, 1 day or 2 days | When a question or an approval is still unanswered after that long. Checked every 15 minutes; each request is told about once, and the requests late at the same time come in one alert |
+
+**For** picks **Every coworker** or the ones you tick. The last value picks **in the app** (a toast, the browser notification and the push of your phone) or **in the app and by email**. An alert's email counts in the same 3 emails a day as the others, and its unsubscribe link takes the email off every alert you set; they keep showing in the app.
+
+Under the sentence, **Would have gone off N times in the last 7 days** replays the alert on your coworkers' last week. In the list, each alert says how many times it **Went off this week**, and its switch turns it off without deleting it. The bin at the top of an alert deletes it, after a confirmation. Clicking an alert that went off opens the last failure or the oldest request it is about.
+
 **Account emails** turns **Trial & billing** and **Product updates** on or off. **Trial & billing** includes the alerts sent to admins when something stops coworkers: an AI account that is signed out or a key its provider refuses (one email per account, until it works again), an app or MCP server of the [Vault](/vault#when-a-connection-stops-working) that stopped working (one email per entry, until it works again), Rerun credits that run out, and the disk of the machine once it is 80% full, then 95% full (one email each time the disk crosses the line). They are sent even when **Email** is off. A declined payment is always emailed to admins.
 
 The [desktop app](/desktop-app) shows notifications from your system, and the [iPhone and Android app](/iphone-app) sends push notifications. An approval, a spend or a question can be [answered from the push](/iphone-app#what-you-can-do) without opening the app.

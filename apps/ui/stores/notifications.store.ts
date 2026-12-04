@@ -8,7 +8,10 @@ type NotificationsState = {
     open: boolean
     // Agent the dialog should land on when it opens; null means the global "All agents" view.
     targetAgentId: string | null
+    // An alert that went off opens its rule on the Alerts tab: `alerts` with the id, or the list without.
+    landing: { tab: 'coworkers' } | { tab: 'alerts'; alertId: string | null }
     openNotifications: (agentId?: string) => void
+    openAlerts: (alertId?: string) => void
     setOpen: (open: boolean) => void
     // The one-shot dialog asking to turn on browser notifications. Held back for the whole onboarding
     // funnel: it opens once the team is built, or on the first message sent by a workspace that was
@@ -29,7 +32,9 @@ export const useNotificationsStore = create<NotificationsState>()(
         (set, get) => ({
             open: false,
             targetAgentId: null,
-            openNotifications: agentId => set({ open: true, targetAgentId: agentId ?? null }),
+            landing: { tab: 'coworkers' },
+            openNotifications: agentId => set({ open: true, targetAgentId: agentId ?? null, landing: { tab: 'coworkers' } }),
+            openAlerts: alertId => set({ open: true, targetAgentId: null, landing: { tab: 'alerts', alertId: alertId ?? null } }),
             setOpen: open => set({ open }),
             permissionPromptOpen: false,
             permissionAsked: false,

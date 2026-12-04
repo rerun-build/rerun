@@ -171,6 +171,8 @@
     "sendRequestFailed": "İsteğiniz gönderilemedi. Lütfen tekrar deneyin.",
     "invalidPreferences": "Geçersiz tercihler",
     "updatePreferencesFailed": "Tercihler güncellenemedi",
+    "loadRunAlertsFailed": "Uyarılarınız yüklenemedi.",
+    "saveRunAlertsFailed": "Uyarılarınız kaydedilemedi.",
     "linkInvalidOrExpired": "Bağlantı geçersiz veya süresi dolmuş",
     "keyNotFound": "Anahtar bulunamadı",
     "loadApiKeysFailed": "API anahtarları yüklenemedi",

@@ -171,6 +171,8 @@
     "sendRequestFailed": "Не вдалося надіслати запит. Спробуйте ще раз.",
     "invalidPreferences": "Недійсні налаштування",
     "updatePreferencesFailed": "Не вдалося оновити налаштування",
+    "loadRunAlertsFailed": "Не вдалося завантажити ваші попередження.",
+    "saveRunAlertsFailed": "Не вдалося зберегти ваші попередження.",
     "linkInvalidOrExpired": "Посилання недійсне або застаріло",
     "keyNotFound": "Ключ не знайдено",
     "loadApiKeysFailed": "Не вдалося завантажити API-ключі",

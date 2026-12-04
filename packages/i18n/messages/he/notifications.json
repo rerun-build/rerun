@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "לא ניתן היה לשמור את הגדרות ההתראות שלך",
-        "networkError": "שגיאת רשת"
+        "networkError": "שגיאת רשת",
+        "alerts": {
+            "title": "להתריע לי כאשר",
+            "detail": "נספר לפי ההרצות שגלויות לך.",
+            "kinds": {
+                "failures": {
+                    "label": "הרצות נכשלות"
+                },
+                "routine": {
+                    "label": "שגרה לא מצליחה"
+                },
+                "approvals": {
+                    "label": "אישורים ממתינים"
+                }
+            },
+            "windowNames": {
+                "1": "שעה אחת",
+                "24": "24 שעות",
+                "168": "7 ימים"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {הרצה אחת נכשלת} two {שתי הרצות נכשלות} other {# הרצות נכשלות}}</b> בתוך <b>{window}</b>, עבור <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {שגרה נכשלת} two {שגרה נכשלת פעמיים ברציפות} other {שגרה נכשלת # פעמים ברציפות}}</b>, עבור <b>{scope}</b>",
+                "approvals": "אישור ממתין מעל <b>{wait}</b>, עבור <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "כל העמיתים",
+                "inSentence": "כל העמיתים",
+                "many": "{count, plural, one {עמית אחד} two {שני עמיתים} other {# עמיתים}}"
+            },
+            "channel": {
+                "app": "באפליקציה",
+                "email": "אפליקציה ואימייל",
+                "appInSentence": "באפליקציה",
+                "emailInSentence": "באפליקציה ובאימייל"
+            },
+            "estimate": "{count, plural, =0 {ההתרעה לא הייתה מופעלת ב-7 הימים האחרונים.} one {ההתרעה הייתה מופעלת פעם אחת ב-7 הימים האחרונים.} two {ההתרעה הייתה מופעלת פעמיים ב-7 הימים האחרונים.} other {ההתרעה הייתה מופעלת # פעמים ב-7 הימים האחרונים.}}",
+            "rules": {
+                "add": "התרעה חדשה",
+                "toggle": "להפעיל או לכבות את ההתרעה הזו",
+                "fired": "{count, plural, =0 {שקטה השבוע} one {הופעלה פעם אחת השבוע} two {הופעלה פעמיים השבוע} other {הופעלה # פעמים השבוע}}",
+                "startTitle": "להתחיל עם אחת",
+                "startDetail": "לבחור אחת ואז להתאים אותה.",
+                "use": "להשתמש בהתרעה הזו",
+                "limit": "אפשר להגדיר עד {max} התראות. כדי להוסיף חדשה, יש למחוק אחת."
+            },
+            "values": {
+                "failures": "{count, plural, one {הרצה אחת} two {שתי הרצות} other {# הרצות}}",
+                "routine": "{count, plural, one {שגרה נכשלת} two {שגרה נכשלת פעמיים ברציפות} other {שגרה נכשלת # פעמים ברציפות}}",
+                "approvals": "{count, plural, =24 {יום אחד} =48 {יומיים} one {שעה אחת} two {שעתיים} other {# שעות}}"
+            },
+            "sentence": {
+                "failures": "להודיע לי כאשר <countToken></countToken> {count, plural, one {נכשלת} two {נכשלות} other {נכשלות}} בתוך <windowToken></windowToken>, עבור <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "להודיע לי כאשר <countToken></countToken>, עבור <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "להודיע לי כאשר אישור ממתין מעל <countToken></countToken>, עבור <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "נשמר תוך כדי.",
+                "back": "התרעות",
+                "delete": "למחוק התרעה",
+                "confirmTitle": "למחוק את ההתרעה הזו?",
+                "confirmDescription": "לא תקבל יותר הודעה כשזה יקרה."
+            },
+            "loadFailed": "לא ניתן לטעון את ההתרעות שלך.",
+            "retry": "לנסות שוב"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "התראות של עמיתים",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "המנוי שלך לא כולל קרדיטים של {brand}, ולכן העמיתים לא יכולים לרוץ על מודלים של {brand} ולא לקנות לידים, נתוני SEO או נתונים מרשתות חברתיות. אפשר להריץ אותם על AI משלך בספקי AI, או לקנות קרדיטים של {brand}.",
         "managedCreditOut": "הקרדיטים של סביבת העבודה הזו נגמרו. יש לפנות אל {manager} כדי לקבל עוד: עד אז ההרצות המתוזמנות וההרצות המופעלות מושהות, והעמיתים לא יכולים לקנות נתוני לידים, SEO או רשתות חברתיות.",
         "managedCreditNotGiven": "{manager} לא נתנו קרדיטים לסביבת העבודה הזו, ולכן העמיתים לא יכולים לרוץ על מודלים של {manager} ולא לקנות לידים, נתוני SEO או נתונים מרשתות חברתיות. אפשר להריץ אותם על AI משלך בספקי AI.",
-        "vaultLost": "{app} הפסיק לעבוד. חבר אותו מחדש ב-Vault כדי שהעמיתים שלך יוכלו להשתמש בו שוב."
+        "vaultLost": "{app} הפסיק לעבוד. חבר אותו מחדש ב-Vault כדי שהעמיתים שלך יוכלו להשתמש בו שוב.",
+        "runAlertFailures": "{count, plural, one {הרצה אחת נכשלה} two {שתי הרצות נכשלו} other {# הרצות נכשלו}} {hours, select, 1 {בשעה האחרונה} 24 {ב-24 השעות האחרונות} other {ב-7 הימים האחרונים}}{agent, select, none {} other {, אצל {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine} נכשלה אצל {agent}.} two {{routine} נכשלה פעמיים ברציפות אצל {agent}.} other {{routine} נכשלה # פעמים ברציפות אצל {agent}.}}",
+        "runAlertApprovals": "{count, plural, one {בקשה אחת ממתינה} two {שתי בקשות ממתינות} other {# בקשות ממתינות}} מעל {hours, plural, =24 {יום אחד} =48 {יומיים} one {שעה אחת} two {שעתיים} other {# שעות}}{agent, select, none {} other {, אצל {agent}}}."
     }
 }

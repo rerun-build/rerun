@@ -171,6 +171,8 @@
     "sendRequestFailed": "Kan je verzoek niet versturen. Probeer het opnieuw.",
     "invalidPreferences": "Ongeldige voorkeuren",
     "updatePreferencesFailed": "Kan de voorkeuren niet bijwerken",
+    "loadRunAlertsFailed": "Je waarschuwingen konden niet worden geladen.",
+    "saveRunAlertsFailed": "Je waarschuwingen konden niet worden opgeslagen.",
     "linkInvalidOrExpired": "Ongeldige of verlopen link",
     "keyNotFound": "Sleutel niet gevonden",
     "loadApiKeysFailed": "Kan de API-sleutels niet laden",

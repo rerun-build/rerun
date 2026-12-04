@@ -13,7 +13,7 @@ import { seedSessionTitle } from '@/lib/chat/session-title'
 import type { NotificationPayload } from '@/lib/engine/types'
 import { ACCOUNT_REFUSED_ERROR_CODE, RERUN_BUDGET_ERROR_CODE, suppressesErrorEmail } from '@/lib/notifications/budget-notice'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
-import { ALERT_STATE_OF_KIND, awaitedApp, DAILY_EMAIL_CAP, DAILY_EMAIL_WINDOW_MS, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
+import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
 import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
@@ -28,10 +28,12 @@ import { copyToShippedForemanRow, openForemanRoutineThread } from '@/lib/foreman
 import { isCheckinAnnouncement, openCheckinThread } from '@/lib/foreman/checkin-thread'
 import { generateRunTitle } from '@/lib/ai/generate-run-title'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
 import { ensureSessionRow } from './chat.service'
+import { attempted, sendWithinCap } from './email-cap.service'
 import { recordAgentReply } from './session-preview.service'
+import { alertOnRunEnd } from './run-alert.service'
 import { participantIdOf, recordSessionParticipant, writeNotificationPrefs } from './notification-audience.service'
 import { loadPresence } from './presence.service'
 import { authenticateEngineToken } from './workspace-engine.service'
@@ -44,7 +46,6 @@ import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import { emailTranslator } from '@rerun/emails/i18n'
 
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
-type DispatchInsert = Database['public']['Tables']['notification_email_dispatches']['Insert']
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
 type SessionSource = Database['public']['Enums']['session_source']
 type ServiceRoleClient = ReturnType<typeof createServiceRoleClient>
@@ -85,6 +86,7 @@ export async function recordNotification(token: string, payload: NotificationPay
     }
     if (isQuietCompletion(notification)) {
         if (!engine.isSandbox) await resolveIncidents(supabase, resolvedIncidentKeysFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId }))
+        if (agent) after(() => alertOnRunEnd(engine.workspaceId, { agent, event: notification.event, failed: false, engineSessionId: notification.sessionId ?? null, metadata: notification.metadata ?? null }))
         return { ok: true }
     }
     // What the apps and the notification rules call this coworker.
@@ -121,6 +123,9 @@ export async function recordNotification(token: string, payload: NotificationPay
     const agentId = agent?.id
     const engineSessionId = notification.sessionId
     if (reply && agentId && engineSessionId) after(() => recordAgentReply(agentId, engineSessionId, reply))
+
+    // After the response, like the rest: the alerts a member set count the rows just written.
+    if (agent && isRunCompletion(notification.event) && (notification.kind === 'error' || notification.kind === 'done')) after(() => alertOnRunEnd(engine.workspaceId, { agent, event: notification.event, failed: notification.kind === 'error', engineSessionId: notification.sessionId ?? null, metadata: notification.metadata ?? null }))
 
     // A run of the Chief of Staff says nothing about whether the team the workspace hired is put to use.
     if (!engine.isSandbox && agent?.kind !== 'foreman') await reportChatRun(engine.workspaceId, agent?.id ?? notification.agentId, notification)
@@ -422,32 +427,7 @@ async function emailIncident(supabase: ServiceRoleClient, context: IncidentConte
         })
         return ok
     }
-    if (!(await attempted(() => sendWithinCap(supabase, context, { kind, key, userId, now }, send)))) await dropIncident(supabase, userId, key)
-}
-
-// A person of an organization may have several of its workspaces: the one the notification is in goes
-// with the link.
-function attempted(send: () => Promise<boolean>): Promise<boolean> {
-    return send().catch((err: unknown) => {
-        console.error('[notification] failed to send the incident', err)
-        return false
-    })
-}
-
-// Recorded before it is counted, so two coworkers stopping at once cannot both take the last email of
-// the day, and struck off again when it did not leave.
-async function sendWithinCap(supabase: ServiceRoleClient, context: IncidentContext, { kind, key, userId, now }: Pick<IncidentEmail, 'kind' | 'key' | 'userId' | 'now'>, send: () => Promise<boolean>): Promise<boolean> {
-    const { data: dispatch, error } = await supabase
-        .from('notification_email_dispatches')
-        .insert<DispatchInsert>({ notification_id: context.notificationId, user_id: userId, workspace_id: context.workspaceId, source_key: key, kind, status: 'sent' })
-        .select('id')
-        .single()
-    if (error) throw new Error(error.message)
-
-    const { data: count } = await selectCount(supabase, 'notification_email_dispatches', { user_id: userId, status: 'sent', created_at: { gte: new Date(now.getTime() - DAILY_EMAIL_WINDOW_MS).toISOString() } })
-    const sent = (count ?? 0) <= DAILY_EMAIL_CAP && (await attempted(send))
-    if (!sent) await supabase.from('notification_email_dispatches').delete().eq('id', dispatch.id)
-    return sent
+    if (!(await attempted(() => sendWithinCap(supabase, { notificationId: context.notificationId, workspaceId: context.workspaceId, kind, key, userId, now }, send)))) await dropIncident(supabase, userId, key)
 }
 
 async function resolveIncidents(supabase: ServiceRoleClient, keys: string[]): Promise<void> {

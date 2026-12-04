@@ -7,8 +7,11 @@
         "title": "Preferințe de e-mail",
         "subtitle": "Alegeți ce e-mailuri vă trimite {brand}. Nu este nevoie să vă conectați.",
         "subtitleRuns": "Alegeți dacă coworkerii vă pot trimite e-mailuri. Nu este nevoie să vă conectați.",
+        "subtitleAlerts": "Opriți e-mailurile pentru alertele create de dumneavoastră. Ele rămân afișate în aplicație. Nu este nevoie să vă conectați.",
         "invalid": "Acest link de dezabonare este invalid sau a expirat.",
-        "logIn": "Conectați-vă ca să vă gestionați preferințele"
+        "logIn": "Conectați-vă ca să vă gestionați preferințele",
+        "stopAlerts": "Opriți e-mailurile de alertă",
+        "alertsStopped": "Gata. Alertele dumneavoastră apar acum doar în aplicație."
     },
     "publishedView": {
         "protectedTitle": "Pagină protejată",

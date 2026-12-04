@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "Setările de notificare nu au putut fi salvate",
-        "networkError": "Eroare de rețea"
+        "networkError": "Eroare de rețea",
+        "alerts": {
+            "title": "Anunțați-mă dacă",
+            "detail": "Se numără din rulările pe care le puteți vedea.",
+            "kinds": {
+                "failures": {
+                    "label": "Rulările eșuează"
+                },
+                "routine": {
+                    "label": "O rutină nu reușește"
+                },
+                "approvals": {
+                    "label": "Aprobările așteaptă"
+                }
+            },
+            "windowNames": {
+                "1": "1 oră",
+                "24": "24 de ore",
+                "168": "7 zile"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# rulare eșuează} few {# rulări eșuează} other {# de rulări eșuează}}</b> în <b>{window}</b>, pentru <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {O rutină eșuează} few {O rutină eșuează de # ori la rând} other {O rutină eșuează de # de ori la rând}}</b>, pentru <b>{scope}</b>",
+                "approvals": "O aprobare așteaptă mai mult de <b>{wait}</b>, pentru <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Toți coworkerii",
+                "inSentence": "toți coworkerii",
+                "many": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}"
+            },
+            "channel": {
+                "app": "În aplicație",
+                "email": "Aplicație și e-mail",
+                "appInSentence": "în aplicație",
+                "emailInSentence": "în aplicație și prin e-mail"
+            },
+            "estimate": "{count, plural, =0 {Nu s-ar fi declanșat în ultimele 7 zile.} one {S-ar fi declanșat o dată în ultimele 7 zile.} few {S-ar fi declanșat de # ori în ultimele 7 zile.} other {S-ar fi declanșat de # de ori în ultimele 7 zile.}}",
+            "rules": {
+                "add": "Alertă nouă",
+                "toggle": "Activați sau dezactivați această alertă",
+                "fired": "{count, plural, =0 {Liniște săptămâna aceasta} one {Declanșată o dată săptămâna aceasta} few {Declanșată de # ori săptămâna aceasta} other {Declanșată de # de ori săptămâna aceasta}}",
+                "startTitle": "Începeți cu una",
+                "startDetail": "Alegeți una, apoi ajustați-o.",
+                "use": "Folosiți această alertă",
+                "limit": "Puteți seta până la {max} alerte. Ștergeți una pentru a adăuga alta."
+            },
+            "values": {
+                "failures": "{count, plural, one {# rulare} few {# rulări} other {# de rulări}}",
+                "routine": "{count, plural, one {o rutină eșuează} few {o rutină eșuează de # ori la rând} other {o rutină eșuează de # de ori la rând}}",
+                "approvals": "{count, plural, =24 {1 zi} =48 {2 zile} one {# oră} few {# ore} other {# de ore}}"
+            },
+            "sentence": {
+                "failures": "Anunțați-mă dacă <countToken></countToken> {count, plural, one {eșuează} other {eșuează}} în <windowToken></windowToken>, pentru <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Anunțați-mă dacă <countToken></countToken>, pentru <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Anunțați-mă dacă o aprobare așteaptă mai mult de <countToken></countToken>, pentru <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Se salvează automat.",
+                "back": "Alerte",
+                "delete": "Ștergeți alerta",
+                "confirmTitle": "Ștergeți această alertă?",
+                "confirmDescription": "Nu veți mai fi anunțat când se întâmplă."
+            },
+            "loadFailed": "Alertele dumneavoastră nu au putut fi încărcate.",
+            "retry": "Reîncercați"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "Notificări de la coworkeri",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "Abonamentul nu include credite {brand}, așa că coworkerii nu pot rula pe modelele {brand} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI sau cumpărați credite {brand}.",
         "managedCreditOut": "Acest spațiu de lucru nu mai are credite. Contactați {manager} ca să primiți mai multe: până atunci, rulările programate și declanșate sunt în pauză, iar coworkerii nu pot cumpăra leaduri, date SEO sau de social media.",
         "managedCreditNotGiven": "{manager} nu a alocat credite acestui spațiu de lucru, așa că coworkerii nu pot rula pe modelele {manager} și nici nu pot cumpăra leaduri, date SEO sau de social media. Rulați-i pe propriul AI din Furnizori de AI.",
-        "vaultLost": "{app} nu mai funcționează. Reconectați-l în Vault pentru ca coworkerii dumneavoastră să îl poată folosi din nou."
+        "vaultLost": "{app} nu mai funcționează. Reconectați-l în Vault pentru ca coworkerii dumneavoastră să îl poată folosi din nou.",
+        "runAlertFailures": "{count, plural, one {# rulare a eșuat} few {# rulări au eșuat} other {# de rulări au eșuat}} {hours, select, 1 {în ultima oră} 24 {în ultimele 24 de ore} other {în ultimele 7 zile}}{agent, select, none {} other {, la {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine} a eșuat la {agent}.} few {{routine} a eșuat de # ori la rând la {agent}.} other {{routine} a eșuat de # de ori la rând la {agent}.}}",
+        "runAlertApprovals": "{count, plural, one {O solicitare așteaptă} few {# solicitări așteaptă} other {# de solicitări așteaptă}} de peste {hours, plural, =24 {1 zi} =48 {2 zile} one {# oră} few {# ore} other {# de ore}}{agent, select, none {} other {, la {agent}}}."
     }
 }

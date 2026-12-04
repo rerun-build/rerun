@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "התשלום של {organization} נדחה",
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
-        "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}"
+        "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}",
+        "runAlert": "התרעה: {sentence}"
     },
     "reasons": {
         "mine": "אתה התחלת את ההרצה הזו.",
@@ -353,5 +354,10 @@
             "cannotAdd": "בשימוש {used} מתוך {total} GB. כשהוא יתמלא, העמיתים שלכם לא יוכלו לשמור את העבודה שלהם. מחקו את הקבצים שהם כבר לא צריכים."
         },
         "addStorage": "הוספת אחסון"
+    },
+    "runAlert": {
+        "body": "הגדרת את ההתרעה הזו בהתראות → התרעות. אפשר לשנות או לכבות אותה שם.",
+        "openRuns": "לצפות בהרצות",
+        "openRequests": "לראות מה ממתין"
     }
 }

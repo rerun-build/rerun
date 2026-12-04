@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "Impossible d'enregistrer vos paramètres de notification",
-        "networkError": "Erreur réseau"
+        "networkError": "Erreur réseau",
+        "alerts": {
+            "title": "Me prévenir si",
+            "detail": "Compté sur les exécutions que vous pouvez voir.",
+            "kinds": {
+                "failures": {
+                    "label": "Des exécutions échouent"
+                },
+                "routine": {
+                    "label": "Une routine ne réussit pas"
+                },
+                "approvals": {
+                    "label": "Des validations attendent"
+                }
+            },
+            "windowNames": {
+                "1": "1 heure",
+                "24": "24 heures",
+                "168": "7 jours"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# exécution échoue} other {# exécutions échouent}}</b> en <b>{window}</b>, pour <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {Une routine échoue} other {Une routine échoue # fois de suite}}</b>, pour <b>{scope}</b>",
+                "approvals": "Une validation attend plus de <b>{wait}</b>, pour <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Tous les coworkers",
+                "inSentence": "tous les coworkers",
+                "many": "{count, plural, one {# coworker} other {# coworkers}}"
+            },
+            "channel": {
+                "app": "Dans l'app",
+                "email": "App et e-mail",
+                "appInSentence": "dans l'app",
+                "emailInSentence": "dans l'app et par e-mail"
+            },
+            "estimate": "{count, plural, =0 {Ne se serait pas déclenchée ces 7 derniers jours.} one {Se serait déclenchée une fois ces 7 derniers jours.} other {Se serait déclenchée # fois ces 7 derniers jours.}}",
+            "rules": {
+                "add": "Nouvelle alerte",
+                "toggle": "Activer ou désactiver cette alerte",
+                "fired": "{count, plural, =0 {Silencieuse cette semaine} one {Déclenchée une fois cette semaine} other {Déclenchée # fois cette semaine}}",
+                "startTitle": "Commencez par une",
+                "startDetail": "Choisissez-en une, puis ajustez-la.",
+                "use": "Utiliser cette alerte",
+                "limit": "Vous pouvez définir jusqu'à {max} alertes. Supprimez-en une pour en ajouter une autre."
+            },
+            "values": {
+                "failures": "{count, plural, one {# exécution} other {# exécutions}}",
+                "routine": "{count, plural, one {une routine échoue} other {une routine échoue # fois de suite}}",
+                "approvals": "{count, plural, =24 {1 jour} =48 {2 jours} one {# heure} other {# heures}}"
+            },
+            "sentence": {
+                "failures": "Me prévenir si <countToken></countToken> {count, plural, one {échoue} other {échouent}} en <windowToken></windowToken>, pour <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Me prévenir si <countToken></countToken>, pour <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Me prévenir si une validation attend plus de <countToken></countToken>, pour <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Enregistré au fur et à mesure.",
+                "back": "Alertes",
+                "delete": "Supprimer l'alerte",
+                "confirmTitle": "Supprimer cette alerte ?",
+                "confirmDescription": "Vous ne serez plus prévenu quand cela arrivera."
+            },
+            "loadFailed": "Impossible de charger vos alertes.",
+            "retry": "Réessayer"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "Notifications des coworkers",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "Votre forfait n’inclut aucun crédit {brand}, donc les coworkers ne peuvent ni tourner sur les modèles {brand}, ni acheter de prospects ou de données SEO ou réseaux sociaux. Faites-les tourner sur votre propre IA dans Fournisseurs d’IA, ou achetez des crédits {brand}.",
         "managedCreditOut": "Ce workspace n'a plus de crédits. Contactez {manager} pour en obtenir : d'ici là, les exécutions planifiées et déclenchées sont en pause, et les coworkers ne peuvent pas acheter de leads, de données SEO ou de données sociales.",
         "managedCreditNotGiven": "{manager} n’a donné aucun crédit à ce workspace, donc les coworkers ne peuvent ni tourner sur les modèles {manager}, ni acheter de prospects ou de données SEO ou réseaux sociaux. Faites-les tourner sur votre propre IA dans Fournisseurs d’IA.",
-        "vaultLost": "{app} ne fonctionne plus. Reconnectez-la dans le Vault pour que vos coworkers puissent de nouveau l'utiliser."
+        "vaultLost": "{app} ne fonctionne plus. Reconnectez-la dans le Vault pour que vos coworkers puissent de nouveau l'utiliser.",
+        "runAlertFailures": "{count, plural, one {# exécution a échoué} other {# exécutions ont échoué}} {hours, select, 1 {dans la dernière heure} 24 {dans les dernières 24 heures} other {dans les 7 derniers jours}}{agent, select, none {} other {, sur {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine} a échoué sur {agent}.} other {{routine} a échoué # fois de suite sur {agent}.}}",
+        "runAlertApprovals": "{count, plural, one {Une demande attend} other {# demandes attendent}} depuis plus de {hours, plural, =24 {1 jour} =48 {2 jours} one {# heure} other {# heures}}{agent, select, none {} other {, sur {agent}}}."
     }
 }

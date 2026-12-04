@@ -171,6 +171,8 @@
     "sendRequestFailed": "無法傳送您的請求，請再試一次。",
     "invalidPreferences": "無效的偏好設定",
     "updatePreferencesFailed": "無法更新偏好設定",
+    "loadRunAlertsFailed": "無法載入您的提醒。",
+    "saveRunAlertsFailed": "無法儲存您的提醒。",
     "linkInvalidOrExpired": "連結無效或已過期",
     "keyNotFound": "找不到金鑰",
     "loadApiKeysFailed": "無法載入 API 金鑰",

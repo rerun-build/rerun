@@ -7,8 +7,11 @@
         "title": "이메일 수신 설정",
         "subtitle": "{brand}에서 받을 이메일을 바꾸세요. 로그인할 필요 없어요.",
         "subtitleRuns": "동료가 나에게 이메일을 보낼 수 있는지 선택하세요. 로그인할 필요 없어요.",
+        "subtitleAlerts": "설정한 알림 규칙의 이메일을 중지해요. 앱에는 계속 표시돼요. 로그인할 필요 없어요.",
         "invalid": "잘못되었거나 만료된 수신 거부 링크예요.",
-        "logIn": "로그인해서 설정 관리하기"
+        "logIn": "로그인해서 설정 관리하기",
+        "stopAlerts": "알림 이메일 중지",
+        "alertsStopped": "완료했어요. 이제 알림은 앱에서만 표시돼요."
     },
     "publishedView": {
         "protectedTitle": "보호된 페이지",

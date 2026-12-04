@@ -171,6 +171,8 @@
     "sendRequestFailed": "无法发送您的请求，请重试。",
     "invalidPreferences": "偏好设置无效",
     "updatePreferencesFailed": "无法更新偏好设置",
+    "loadRunAlertsFailed": "无法加载您的提醒。",
+    "saveRunAlertsFailed": "无法保存您的提醒。",
     "linkInvalidOrExpired": "链接无效或已过期",
     "keyNotFound": "未找到密钥",
     "loadApiKeysFailed": "无法加载 API 密钥",

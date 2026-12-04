@@ -171,6 +171,8 @@
     "sendRequestFailed": "요청을 보내지 못했어요. 다시 시도해 주세요.",
     "invalidPreferences": "잘못된 환경설정",
     "updatePreferencesFailed": "환경설정을 업데이트하지 못했어요",
+    "loadRunAlertsFailed": "알림 규칙을 불러오지 못했어요.",
+    "saveRunAlertsFailed": "알림 규칙을 저장하지 못했어요.",
     "linkInvalidOrExpired": "잘못되었거나 만료된 링크",
     "keyNotFound": "키를 찾을 수 없어요",
     "loadApiKeysFailed": "API 키를 불러오지 못했어요",

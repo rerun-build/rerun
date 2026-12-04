@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "Платіж для {organization} відхилено",
         "organizationBillingSuspended": "Організацію {organization} призупинено",
         "organizationBillingDeletion": "{organization} і її робочі простори буде видалено {date}",
-        "machineDisk": "{level, select, nearlyFull {Диск простору {workspace} майже заповнений} other {Диск простору {workspace} заповнено на {percent}}}"
+        "machineDisk": "{level, select, nearlyFull {Диск простору {workspace} майже заповнений} other {Диск простору {workspace} заповнено на {percent}}}",
+        "runAlert": "Попередження: {sentence}"
     },
     "reasons": {
         "mine": "Ви почали цей запуск.",
@@ -353,5 +354,10 @@
             "cannotAdd": "Використано {used} з {total} ГБ. Коли диск заповниться, колеги не зможуть зберігати свою роботу. Видаліть файли, які їм більше не потрібні."
         },
         "addStorage": "Додати сховище"
+    },
+    "runAlert": {
+        "body": "Ви налаштували це попередження в розділі «Сповіщення», «Попередження». Змінити або вимкнути його можна там.",
+        "openRuns": "Переглянути запуски",
+        "openRequests": "Переглянути, що очікує"
     }
 }

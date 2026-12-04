@@ -620,10 +620,12 @@
         "title": "Notifications",
         "tabs": {
             "coworkers": "Coworkers",
+            "alerts": "Alertes",
             "account": "Compte"
         },
         "descriptions": {
             "coworkers": "Ce qui mérite de vous interrompre. Enregistré au fur et à mesure.",
+            "alerts": "Soyez prévenu quand des exécutions échouent ou que des validations s'accumulent.",
             "account": "Choisissez les e-mails de compte que vous recevez."
         },
         "pickCoworker": "Choisir un coworker"

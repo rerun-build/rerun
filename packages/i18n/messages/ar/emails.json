@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "تم رفض الدفع لمنظمة {organization}",
         "organizationBillingSuspended": "تم تعليق {organization}",
         "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}",
-        "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}"
+        "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}",
+        "runAlert": "تنبيه: {sentence}"
     },
     "reasons": {
         "mine": "أنت من بدأ هذا التشغيل.",
@@ -353,5 +354,10 @@
             "cannotAdd": "تم استخدام {used} من {total} غيغابايت. عندما يمتلئ، لن يتمكن زملاؤك من حفظ عملهم. احذف الملفات التي لم يعودوا بحاجة إليها."
         },
         "addStorage": "إضافة مساحة تخزين"
+    },
+    "runAlert": {
+        "body": "ضبطت هذا التنبيه في الإشعارات ← التنبيهات. يمكنك تغييره أو إيقافه من هناك.",
+        "openRuns": "عرض عمليات التشغيل",
+        "openRequests": "عرض ما ينتظر"
     }
 }

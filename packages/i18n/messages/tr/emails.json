@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
-        "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}"
+        "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}",
+        "runAlert": "Uyarı: {sentence}"
     },
     "reasons": {
         "mine": "Bu çalıştırmayı siz başlattınız.",
@@ -353,5 +354,10 @@
             "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Artık ihtiyaç duymadıkları dosyaları silin."
         },
         "addStorage": "Depolama ekle"
+    },
+    "runAlert": {
+        "body": "Bu uyarıyı Bildirimler, Uyarılar bölümünde kurdunuz. Değiştirmek veya kapatmak için oraya gidin.",
+        "openRuns": "Çalıştırmaları gör",
+        "openRequests": "Bekleyenleri gör"
     }
 }

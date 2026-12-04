@@ -171,6 +171,8 @@
     "sendRequestFailed": "Cererea nu a putut fi trimisă. Încercați din nou.",
     "invalidPreferences": "Preferințe invalide",
     "updatePreferencesFailed": "Preferințele nu au putut fi actualizate",
+    "loadRunAlertsFailed": "Alertele dumneavoastră nu au putut fi încărcate.",
+    "saveRunAlertsFailed": "Alertele dumneavoastră nu au putut fi salvate.",
     "linkInvalidOrExpired": "Link invalid sau expirat",
     "keyNotFound": "Cheia nu a fost găsită",
     "loadApiKeysFailed": "Cheile API nu au putut fi încărcate",

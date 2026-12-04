@@ -17,7 +17,7 @@ function sign(payload: string): string {
 
 // What the recipient is asking to stop. Absent means the account categories, which is what every
 // link meant before run notifications carried their own scope, so old tokens keep their behaviour.
-export const UNSUBSCRIBE_SCOPES = ['runs'] as const
+export const UNSUBSCRIBE_SCOPES = ['runs', 'alerts'] as const
 
 export type UnsubscribeScope = (typeof UNSUBSCRIBE_SCOPES)[number]
 

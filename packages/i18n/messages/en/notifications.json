@@ -197,7 +197,72 @@
             }
         },
         "saveFailed": "Could not save your notification settings",
-        "networkError": "Network error"
+        "networkError": "Network error",
+        "alerts": {
+            "title": "Alert me when",
+            "detail": "Counted on the runs you can see.",
+            "kinds": {
+                "failures": {
+                    "label": "Runs fail"
+                },
+                "routine": {
+                    "label": "A routine does not succeed"
+                },
+                "approvals": {
+                    "label": "Approvals wait"
+                }
+            },
+            "windowNames": {
+                "1": "1 hour",
+                "24": "24 hours",
+                "168": "7 days"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, one {# run fails} other {# runs fail}}</b> within <b>{window}</b>, for <b>{scope}</b>",
+                "routine": "<b>{count, plural, one {A routine fails} other {A routine fails # times in a row}}</b>, for <b>{scope}</b>",
+                "approvals": "An approval waits more than <b>{wait}</b>, for <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Every coworker",
+                "inSentence": "every coworker",
+                "many": "{count, plural, one {# coworker} other {# coworkers}}"
+            },
+            "channel": {
+                "app": "In the app",
+                "email": "App and email",
+                "appInSentence": "in the app",
+                "emailInSentence": "in the app and by email"
+            },
+            "estimate": "{count, plural, =0 {Would not have gone off in the last 7 days.} one {Would have gone off once in the last 7 days.} other {Would have gone off # times in the last 7 days.}}",
+            "rules": {
+                "add": "New alert",
+                "toggle": "Turn this alert on or off",
+                "fired": "{count, plural, =0 {Quiet this week} one {Went off once this week} other {Went off # times this week}}",
+                "startTitle": "Start with one",
+                "startDetail": "Pick one, then adjust it.",
+                "use": "Use this alert",
+                "limit": "You can set up to {max} alerts. Delete one to add another."
+            },
+            "values": {
+                "failures": "{count, plural, one {# run} other {# runs}}",
+                "routine": "{count, plural, one {a routine fails} other {a routine fails # times in a row}}",
+                "approvals": "{count, plural, =24 {1 day} =48 {2 days} one {# hour} other {# hours}}"
+            },
+            "sentence": {
+                "failures": "Tell me when <countToken></countToken> {count, plural, one {fails} other {fail}} within <windowToken></windowToken>, for <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Tell me when <countToken></countToken>, for <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Tell me when an approval waits more than <countToken></countToken>, for <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Saved as you go.",
+                "back": "Alerts",
+                "delete": "Delete alert",
+                "confirmTitle": "Delete this alert?",
+                "confirmDescription": "You will no longer be told when it happens."
+            },
+            "loadFailed": "Could not load your alerts.",
+            "retry": "Try again"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "Coworker notifications",
@@ -221,6 +286,9 @@
         "rerunCreditNotIncluded": "Your plan includes no {brand} credits, so coworkers cannot run on {brand} models nor buy leads, SEO or social data. Run them on your own AI in AI providers, or buy {brand} credits.",
         "managedCreditOut": "This workspace is out of credits. Contact {manager} to get more: until then, scheduled and triggered runs are paused, and coworkers cannot buy leads, SEO or social data.",
         "managedCreditNotGiven": "{manager} gave this workspace no credits, so coworkers cannot run on {manager} models nor buy leads, SEO or social data. Run them on your own AI in AI providers.",
-        "vaultLost": "{app} stopped working. Reconnect it in the Vault so your coworkers can use it again."
+        "vaultLost": "{app} stopped working. Reconnect it in the Vault so your coworkers can use it again.",
+        "runAlertFailures": "{count, plural, one {# run} other {# runs}} failed in the last {hours, select, 1 {hour} 24 {24 hours} other {7 days}}{agent, select, none {} other {, on {agent}}}.",
+        "runAlertRoutine": "{count, plural, one {{routine} failed on {agent}.} other {{routine} failed # times in a row on {agent}.}}",
+        "runAlertApprovals": "{count, plural, one {A request has} other {# requests have}} waited more than {hours, plural, =24 {1 day} =48 {2 days} one {# hour} other {# hours}}{agent, select, none {} other {, on {agent}}}."
     }
 }

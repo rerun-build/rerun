@@ -7,8 +7,11 @@
         "title": "Préférences e-mail",
         "subtitle": "Choisissez les e-mails que {brand} vous envoie. Aucune connexion nécessaire.",
         "subtitleRuns": "Choisissez si vos coworkers peuvent vous écrire par e-mail. Aucune connexion nécessaire.",
+        "subtitleAlerts": "Arrêtez les e-mails des alertes que vous avez créées. Elles continuent de s'afficher dans l'app. Aucune connexion nécessaire.",
         "invalid": "Ce lien de désinscription est invalide ou a expiré.",
-        "logIn": "Connectez-vous pour gérer vos préférences"
+        "logIn": "Connectez-vous pour gérer vos préférences",
+        "stopAlerts": "Arrêter les e-mails d'alerte",
+        "alertsStopped": "C'est fait. Vos alertes s'affichent désormais seulement dans l'app."
     },
     "publishedView": {
         "protectedTitle": "Page protégée",

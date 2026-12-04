@@ -167,7 +167,72 @@
             }
         },
         "saveFailed": "تعذر حفظ إعدادات الإشعارات",
-        "networkError": "خطأ في الشبكة"
+        "networkError": "خطأ في الشبكة",
+        "alerts": {
+            "title": "نبّهني عندما",
+            "detail": "تُحتسب على عمليات التشغيل التي يمكنك رؤيتها.",
+            "kinds": {
+                "failures": {
+                    "label": "فشل عمليات التشغيل"
+                },
+                "routine": {
+                    "label": "عدم نجاح روتين"
+                },
+                "approvals": {
+                    "label": "انتظار الموافقات"
+                }
+            },
+            "windowNames": {
+                "1": "ساعة واحدة",
+                "24": "24 ساعة",
+                "168": "7 أيام"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, zero {فشل # عملية تشغيل} one {فشل عملية تشغيل واحدة} two {فشل عمليتي تشغيل} few {فشل # عمليات تشغيل} many {فشل # عملية تشغيل} other {فشل # عملية تشغيل}}</b> خلال <b>{window}</b>، على <b>{scope}</b>",
+                "routine": "<b>{count, plural, zero {يفشل روتين} one {يفشل روتين} two {يفشل روتين مرتين متتاليتين} few {يفشل روتين # مرات متتالية} many {يفشل روتين # مرة متتالية} other {يفشل روتين # مرة متتالية}}</b>، على <b>{scope}</b>",
+                "approvals": "تنتظر موافقة أكثر من <b>{wait}</b>، على <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "كل زميل",
+                "inSentence": "كل زميل",
+                "many": "{count, plural, zero {# زميل} one {زميل واحد} two {زميلين} few {# زملاء} many {# زميلًا} other {# زميل}}"
+            },
+            "channel": {
+                "app": "في التطبيق",
+                "email": "التطبيق والبريد الإلكتروني",
+                "appInSentence": "في التطبيق",
+                "emailInSentence": "في التطبيق وعبر البريد الإلكتروني"
+            },
+            "estimate": "{count, plural, =0 {لم يكن التنبيه ليُطلق خلال آخر 7 أيام.} zero {لم يكن التنبيه ليُطلق خلال آخر 7 أيام.} one {كان التنبيه سيُطلق مرة واحدة خلال آخر 7 أيام.} two {كان التنبيه سيُطلق مرتين خلال آخر 7 أيام.} few {كان التنبيه سيُطلق # مرات خلال آخر 7 أيام.} many {كان التنبيه سيُطلق # مرة خلال آخر 7 أيام.} other {كان التنبيه سيُطلق # مرة خلال آخر 7 أيام.}}",
+            "rules": {
+                "add": "تنبيه جديد",
+                "toggle": "تشغيل هذا التنبيه أو إيقافه",
+                "fired": "{count, plural, =0 {هادئ هذا الأسبوع} zero {هادئ هذا الأسبوع} one {أُطلق مرة واحدة هذا الأسبوع} two {أُطلق مرتين هذا الأسبوع} few {أُطلق # مرات هذا الأسبوع} many {أُطلق # مرة هذا الأسبوع} other {أُطلق # مرة هذا الأسبوع}}",
+                "startTitle": "ابدأ بتنبيه واحد",
+                "startDetail": "اختر واحدًا ثم عدّله.",
+                "use": "استخدم هذا التنبيه",
+                "limit": "يمكنك إعداد ما يصل إلى {max} تنبيهًا. احذف واحدًا لإضافة آخر."
+            },
+            "values": {
+                "failures": "{count, plural, zero {# عملية تشغيل} one {عملية تشغيل واحدة} two {عمليتي تشغيل} few {# عمليات تشغيل} many {# عملية تشغيل} other {# عملية تشغيل}}",
+                "routine": "{count, plural, zero {يفشل روتين} one {يفشل روتين} two {يفشل روتين مرتين متتاليتين} few {يفشل روتين # مرات متتالية} many {يفشل روتين # مرة متتالية} other {يفشل روتين # مرة متتالية}}",
+                "approvals": "{count, plural, =24 {يوم واحد} =48 {يومين} zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}}"
+            },
+            "sentence": {
+                "failures": "أعلمني {count, plural, other {عند فشل}} <countToken></countToken> خلال <windowToken></windowToken>، على <scopeToken></scopeToken>، <channelToken></channelToken>.",
+                "routine": "أعلمني عندما <countToken></countToken>، على <scopeToken></scopeToken>، <channelToken></channelToken>.",
+                "approvals": "أعلمني عندما تنتظر موافقة أكثر من <countToken></countToken>، على <scopeToken></scopeToken>، <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "يُحفظ تلقائيًا.",
+                "back": "التنبيهات",
+                "delete": "حذف التنبيه",
+                "confirmTitle": "حذف هذا التنبيه؟",
+                "confirmDescription": "لن يتم إعلامك عند حدوثه بعد الآن."
+            },
+            "loadFailed": "تعذّر تحميل تنبيهاتك.",
+            "retry": "حاول مرة أخرى"
+        }
     },
     "emailPreferences": {
         "coworkerTitle": "إشعارات الزملاء",
@@ -191,6 +256,9 @@
         "rerunCreditNotIncluded": "لا يتضمن اشتراكك أي رصيد {brand}، لذا لا يستطيع الزملاء العمل على نماذج {brand} ولا شراء العملاء المحتملين أو بيانات SEO أو بيانات التواصل الاجتماعي. شغّلهم على ذكائك الاصطناعي الخاص في مزوّدي الذكاء الاصطناعي، أو اشترِ رصيد {brand}.",
         "managedCreditOut": "نفدت أرصدة مساحة العمل هذه. تواصل مع {manager} للحصول على المزيد: وإلى ذلك الحين، تم إيقاف عمليات التشغيل المجدولة والمُفعَّلة، ولا يستطيع الزملاء شراء بيانات العملاء المحتملين أو SEO أو وسائل التواصل.",
         "managedCreditNotGiven": "لم يمنح {manager} أي رصيد لمساحة العمل هذه، لذا لا يستطيع الزملاء العمل على نماذج {manager} ولا شراء العملاء المحتملين أو بيانات SEO أو بيانات التواصل الاجتماعي. شغّلهم على ذكائك الاصطناعي الخاص في مزوّدي الذكاء الاصطناعي.",
-        "vaultLost": "توقف {app} عن العمل. أعد ربطه في Vault ليستخدمه زملاؤك من جديد."
+        "vaultLost": "توقف {app} عن العمل. أعد ربطه في Vault ليستخدمه زملاؤك من جديد.",
+        "runAlertFailures": "{count, plural, zero {فشلت # عملية تشغيل} one {فشلت عملية تشغيل واحدة} two {فشلت عمليتا تشغيل} few {فشلت # عمليات تشغيل} many {فشلت # عملية تشغيل} other {فشلت # عملية تشغيل}} خلال {hours, select, 1 {الساعة الأخيرة} 24 {آخر 24 ساعة} other {آخر 7 أيام}}{agent, select, none {} other {، لدى {agent}}}.",
+        "runAlertRoutine": "{count, plural, zero {فشل {routine} لدى {agent}.} one {فشل {routine} لدى {agent}.} two {فشل {routine} مرتين متتاليتين لدى {agent}.} few {فشل {routine} # مرات متتالية لدى {agent}.} many {فشل {routine} # مرة متتالية لدى {agent}.} other {فشل {routine} # مرة متتالية لدى {agent}.}}",
+        "runAlertApprovals": "{count, plural, zero {انتظر # طلب} one {انتظر طلب واحد} two {انتظر طلبان} few {انتظرت # طلبات} many {انتظر # طلبًا} other {انتظر # طلب}} أكثر من {hours, plural, =24 {يوم واحد} =48 {يومين} zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}}{agent, select, none {} other {، لدى {agent}}}."
     }
 }

@@ -86,7 +86,8 @@
         "organizationBillingPaymentFailed": "Payment declined for {organization}",
         "organizationBillingSuspended": "{organization} is suspended",
         "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
-        "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}"
+        "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}",
+        "runAlert": "Alert: {sentence}"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -377,5 +378,10 @@
             "cannotAdd": "{used} of {total} GB are in use. Once it is full, your coworkers can no longer save their work. Delete the files they no longer need."
         },
         "addStorage": "Add storage"
+    },
+    "runAlert": {
+        "body": "You set this alert in Notifications, Alerts. Change it or turn it off there.",
+        "openRuns": "See the runs",
+        "openRequests": "See what is waiting"
     }
 }

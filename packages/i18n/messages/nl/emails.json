@@ -62,7 +62,8 @@
         "organizationBillingPaymentFailed": "Betaling geweigerd voor {organization}",
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
-        "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}"
+        "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}",
+        "runAlert": "Waarschuwing: {sentence}"
     },
     "reasons": {
         "mine": "Je hebt deze run gestart.",
@@ -353,5 +354,10 @@
             "cannotAdd": "{used} van {total} GB is in gebruik. Zodra hij vol is, kunnen je coworkers hun werk niet meer opslaan. Verwijder de bestanden die ze niet meer nodig hebben."
         },
         "addStorage": "Opslag toevoegen"
+    },
+    "runAlert": {
+        "body": "Je hebt deze waarschuwing ingesteld onder Meldingen, Waarschuwingen. Pas hem daar aan of zet hem uit.",
+        "openRuns": "Bekijk de runs",
+        "openRequests": "Bekijk wat wacht"
     }
 }
