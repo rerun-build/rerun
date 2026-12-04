@@ -51,6 +51,9 @@ vi.mock('@/lib/workspace/tab-workspace', () => ({
     clearTabWorkspace: () => {
         mocks.tabWorkspace = null
     },
+    rememberHostWorkspace: () => {},
+    forgetHostWorkspace: () => {},
+    readLastHostWorkspace: () => null,
 }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {} }) }))
 vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: () => {} }))

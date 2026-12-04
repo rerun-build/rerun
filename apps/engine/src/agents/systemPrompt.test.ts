@@ -438,7 +438,7 @@ describe('buildSystemPrompt provider notes', () => {
     })
 
     it('leaves the turn order out for an agent with nothing that closes a turn', async () => {
-        const nothingCloses = { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test agent', provider: 'rerun', tools: { askUser: false, requestApproval: false, suggestService: false, requestSecret: false, quickReplies: false, skills: false, paidData: false, browser: false }, selfImprovement: { enabled: false } }) }
+        const nothingCloses = { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test agent', provider: 'rerun', tools: { askUser: false, requestApproval: false, suggestService: false, requestSecret: false, quickReplies: false, skills: false, paidData: false, browser: false, remoteComputers: false }, selfImprovement: { enabled: false } }) }
         const prompt = await buildSystemPrompt(nothingCloses, { source: 'chat' }, 'codex')
         expect(prompt).not.toContain('<turn_order>')
     })

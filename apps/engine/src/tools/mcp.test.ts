@@ -211,7 +211,7 @@ describe('pooled MCP tools', () => {
         expect(stdio.env).not.toHaveProperty('RERUN_API_KEY')
         expect(stdio.env).not.toHaveProperty('RERUN_DATA_DIR')
         expect(byTarget['https://s.example/sse']).toMatchObject({ kind: 'sse', options: undefined })
-        expect(byTarget['https://p.example/mcp']).toMatchObject({ kind: 'http', options: undefined })
+        expect(byTarget['https://p.example/mcp']).toMatchObject({ kind: 'http', options: { fetch: expect.any(Function) } })
         expect(byTarget['https://f.example/events']).toMatchObject({ kind: 'sse', options: { requestInit: { headers: { 'x-k': 'v' } } } })
     })
 
