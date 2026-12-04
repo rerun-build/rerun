@@ -2,6 +2,7 @@
 
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command'
 import { DotSpinner } from '@/components/ui/dot-spinner'
+import { MarqueeText } from '@/components/ui/marquee-text'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { AddProviderItem, SUBSCRIPTION_PROVIDERS, SubscriptionNudge, SubscriptionPitch, type AddableProvider, type SubscriptionProvider } from '@/components/agent/ModelPickerProviders'
 import { useBrand } from '@/components/brand/BrandProvider'
@@ -452,7 +453,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                             <CommandItem className="flex-1" value="workspace default model" data-checked={defaultRow.checked} disabled={Boolean(defaultRow.disabledReason)} onSelect={onPickDefault}>
                                 <span className="flex min-w-0 flex-1 flex-col">
                                     <span className="truncate">{t('workspaceDefault')}</span>
-                                    <span className="truncate text-[11px] text-muted-foreground">{modelLabel(defaultRow.model, brandName)}</span>
+                                    <MarqueeText className="text-[11px] text-muted-foreground">{modelLabel(defaultRow.model, brandName)}</MarqueeText>
                                 </span>
                                 <ModelRowControls star={defaultRow.starred && <CoworkerDefaultStar />} />
                             </CommandItem>
@@ -505,7 +506,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                             }
                             return (
                                 <CommandItem key={m.id} {...itemProps}>
-                                    <span className="min-w-0 flex-1 truncate">{m.label}</span>
+                                    <MarqueeText className="flex-1">{m.label}</MarqueeText>
                                     {effortLabel}
                                     {controls}
                                 </CommandItem>

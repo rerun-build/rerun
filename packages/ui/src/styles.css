@@ -52,6 +52,47 @@ html[data-unattended] *::after {
     100% { background-position: 0% center; }
 }
 
+/* Texte trop long qui défile jusqu'à sa fin puis revient (composant MarqueeText). `data-marquee` n'est
+   posé que si le texte dépasse et que les animations ne sont pas réduites. Il part au survol du texte
+   ou de l'option qui le porte, ou quand le clavier atteint cette option. Une option grisée ne reçoit
+   pas le pointeur : c'est l'enveloppe de TooltipDisabledReason qui compte. cmdk ne compte qu'au focus
+   clavier, car il marque `data-selected` une ligne dès l'ouverture, Radix pose le focus dans la liste
+   quand une ligne grisée y est, et un clic y laisse la ligne survolée une fois la souris partie. Un
+   court délai évite qu'un passage de souris le secoue. Le bord du côté où il reste du texte s'efface. */
+@property --marquee-fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --marquee-fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes marquee-text {
+    0%, 15% { transform: translateX(0); }
+    85%, 100% { transform: translateX(var(--marquee-shift)); }
+}
+
+@keyframes marquee-text-fade {
+    0%, 15% { --marquee-fade-start: 0px; --marquee-fade-end: 12px; }
+    85%, 100% { --marquee-fade-start: 12px; --marquee-fade-end: 0px; }
+}
+
+.marquee-text[data-marquee]:is(:hover, [role="option"]:hover *, [role="option"]:focus-visible *, [data-slot="disabled-reason"]:is(:hover, :focus-visible) *, [cmdk-root]:is(:focus-visible, :has(:focus-visible)) [data-selected="true"] *) {
+    text-overflow: clip;
+    -webkit-mask-image: linear-gradient(var(--marquee-fade-side), transparent, #000 var(--marquee-fade-start), #000 calc(100% - var(--marquee-fade-end)), transparent);
+    mask-image: linear-gradient(var(--marquee-fade-side), transparent, #000 var(--marquee-fade-start), #000 calc(100% - var(--marquee-fade-end)), transparent);
+    animation: marquee-text-fade var(--marquee-duration) ease-in-out 0.4s infinite alternate both;
+}
+
+.marquee-text[data-marquee]:is(:hover, [role="option"]:hover *, [role="option"]:focus-visible *, [data-slot="disabled-reason"]:is(:hover, :focus-visible) *, [cmdk-root]:is(:focus-visible, :has(:focus-visible)) [data-selected="true"] *) > .marquee-text-run {
+    display: inline-block;
+    animation: marquee-text var(--marquee-duration) ease-in-out 0.4s infinite alternate;
+}
+
 /* Bordure conic-gradient masquée (composant BorderBeam).
    L'overlay remplit le parent (qui doit être position:relative) et n'affiche que
    l'anneau de largeur --beam-w grâce au masque content-box / mask-composite. */

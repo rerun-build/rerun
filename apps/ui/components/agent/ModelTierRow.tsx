@@ -1,4 +1,5 @@
 import { IntelligenceLevel } from '@/components/ui/intelligence-level'
+import { MarqueeText } from '@/components/ui/marquee-text'
 import type { ReactNode } from 'react'
 
 type ModelTierRowProps = {
@@ -13,8 +14,8 @@ type ModelTierRowProps = {
 export function ModelTierRow({ label, description, power, trailing }: ModelTierRowProps) {
     return (
         <span className="flex min-w-0 flex-1 items-center gap-2">
-            <span className={description ? 'shrink-0' : 'min-w-0 flex-1 truncate text-start'}>{label}</span>
-            {description && <span className="min-w-0 flex-1 truncate text-start text-xs text-muted-foreground">{description}</span>}
+            {description ? <span className="shrink-0">{label}</span> : <MarqueeText className="flex-1 text-start">{label}</MarqueeText>}
+            {description && <MarqueeText className="flex-1 text-start text-xs text-muted-foreground">{description}</MarqueeText>}
             {trailing}
             <IntelligenceLevel power={power} />
         </span>

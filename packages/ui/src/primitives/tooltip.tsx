@@ -77,7 +77,7 @@ export function TooltipDisabledReason({
 
     return (
         <TooltipLabeled label={reason} side={side}>
-            <span tabIndex={0} className={cn('inline-flex cursor-not-allowed rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50', className)}>
+            <span tabIndex={0} data-slot="disabled-reason" className={cn('inline-flex cursor-not-allowed rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50', className)}>
                 {children}
             </span>
         </TooltipLabeled>
