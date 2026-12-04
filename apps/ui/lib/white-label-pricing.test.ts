@@ -1,4 +1,4 @@
-import { isSelfServeWorkspaceCount, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { isSelfServeWorkspaceCount, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_PRICE_RULE, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelStripeTiers, whiteLabelWorkspaceCents } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 // Every client workspace pays the price the agency's count reaches (RER-434): the landing, the app
@@ -30,6 +30,31 @@ describe('white label pricing', () => {
 
     it('bills under the minimum as the minimum', () => {
         expect(whiteLabelMonthlyCents(1)).toBe(whiteLabelMonthlyCents(5))
+    })
+})
+
+// The landing tells the price as this rule (RER-659), so the rule has to be the formula.
+describe('the price rule', () => {
+    const rule = WHITE_LABEL_PRICE_RULE
+    const drop = (workspaces: number) => whiteLabelWorkspaceCents(workspaces) - whiteLabelWorkspaceCents(workspaces + 1)
+
+    it('reads $20 at 5, $1 less up to $15 at 10, then 10 cents less down to $10 from 60', () => {
+        expect(rule).toEqual({ fromCents: 2000, firstStepCents: 100, breakAt: 10, breakCents: 1500, secondStepCents: 10, floorCents: 1000, floorFrom: 60 })
+    })
+
+    it('is the formula, count by count', () => {
+        expect(whiteLabelWorkspaceCents(WHITE_LABEL_MIN_WORKSPACES)).toBe(rule.fromCents)
+        expect(whiteLabelWorkspaceCents(rule.breakAt)).toBe(rule.breakCents)
+        for (let workspaces = WHITE_LABEL_MIN_WORKSPACES; workspaces < rule.breakAt; workspaces++) expect(drop(workspaces)).toBe(rule.firstStepCents)
+        for (let workspaces = rule.breakAt; workspaces < rule.floorFrom; workspaces++) expect(drop(workspaces)).toBe(rule.secondStepCents)
+        expect(whiteLabelWorkspaceCents(rule.floorFrom - 1)).toBeGreaterThan(rule.floorCents)
+        expect(whiteLabelWorkspaceCents(rule.floorFrom)).toBe(rule.floorCents)
+        expect(whiteLabelWorkspaceCents(rule.floorFrom + 40)).toBe(rule.floorCents)
+    })
+
+    it('bills 15 workspaces $14.50 each, $217.50 a month', () => {
+        expect(whiteLabelWorkspaceCents(15)).toBe(1450)
+        expect(whiteLabelMonthlyCents(15)).toBe(21_750)
     })
 })
 

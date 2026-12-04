@@ -180,12 +180,12 @@
     "pricing": {
         "title": "Preț per spațiu de lucru al clientului.",
         "lead": "Cu cât aveți mai mulți clienți, cu atât fiecare costă mai puțin. Alegeți numărul și începeți: organizația se deschide imediat ce vă abonați.",
-        "costAnswer": "Un preț per spațiu de lucru al clientului și pe lună care scade cu fiecare client adăugat, de la {min} spații de lucru: {tiers}. Fiecare spațiu de lucru plătește prețul pragului atins.",
-        "tier": "{price} de la {count}",
+        "costAnswer": "Un preț per spațiu de lucru al clientului, facturat lunar, de la {min} spații de lucru: {start} fiecare la {min}, cu {firstStep} mai puțin pentru fiecare spațiu de lucru adăugat, până la {breakPrice} la {breakAt}, apoi cu {secondStep} mai puțin pentru fiecare în plus, până la {floor} de la {floorFrom}. Fiecare spațiu de lucru plătește prețul numărului atins: {exampleCount} spații de lucru costă {examplePrice} fiecare, {exampleTotal} pe lună.",
         "card": {
             "title": "White label",
             "line": "Rerun sub marca dumneavoastră, un spațiu de lucru pentru fiecare client.",
             "workspaces": "Spații de lucru client",
+            "rule": "Fiecare spațiu de lucru adăugat scade prețul tuturor: cu {firstStep} mai puțin până la {breakAt} spații de lucru, apoi cu {secondStep} mai puțin, niciodată sub {floor}.",
             "valueText": "{count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}",
             "valueTextAtLeast": "{count, plural, one {#+ spațiu de lucru pentru clienți} few {#+ spații de lucru pentru clienți} other {#+ de spații de lucru pentru clienți}}",
             "perWorkspace": "Per spațiu de lucru",

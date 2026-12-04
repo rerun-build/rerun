@@ -180,12 +180,12 @@
     "pricing": {
         "title": "按客户工作区计价。",
         "lead": "您运营的客户越多，每个客户的成本越低。选好数量即可开始：订阅后您的组织立即开通。",
-        "costAnswer": "按客户工作区和月份计价，每增加一个客户单价都会降低，{min} 个工作区起：{tiers}。所有工作区都按达到的数量对应的价格计费。",
-        "tier": "{count} 个起 {price}",
+        "costAnswer": "按客户工作区计价，按月结算，{min} 个工作区起：{min} 个时每个 {start}，每多一个工作区，单价降低 {firstStep}，直到 {breakAt} 个时的 {breakPrice}，之后每多一个再降低 {secondStep}，从 {floorFrom} 个起降至 {floor}。所有工作区都按达到的数量对应的价格计费：{exampleCount} 个工作区每个 {examplePrice}，每月共 {exampleTotal}。",
         "card": {
             "title": "白标",
             "line": "以您的品牌使用 Rerun，为每位客户提供一个工作区。",
             "workspaces": "客户工作区",
+            "rule": "每多一个工作区，所有工作区的单价都会降低：到 {breakAt} 个工作区为止每个降 {firstStep}，之后每个降 {secondStep}，最低不低于 {floor}。",
             "valueText": "{count, plural, other {# 个客户工作区}}",
             "valueTextAtLeast": "{count, plural, other {# 个及以上客户工作区}}",
             "perWorkspace": "每个客户工作区",

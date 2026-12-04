@@ -7,20 +7,35 @@ export const WHITE_LABEL_MIN_WORKSPACES = 5
 // Bought alone up to here; beyond it, the agency talks to the team first.
 export const WHITE_LABEL_SELF_SERVE_MAX = 60
 
-const FIRST_STEP_END = 10
+const FROM_CENTS = 2000
+const FIRST_STEP_CENTS = 100
+const BREAK_AT = 10
+const BREAK_CENTS = FROM_CENTS - (BREAK_AT - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
+const SECOND_STEP_CENTS = 10
 const FLOOR_CENTS = 1000
+
+// The rule in words' numbers, for the copy that tells it (the landing's FAQ and calculator).
+export const WHITE_LABEL_PRICE_RULE = {
+    fromCents: FROM_CENTS,
+    firstStepCents: FIRST_STEP_CENTS,
+    breakAt: BREAK_AT,
+    breakCents: BREAK_CENTS,
+    secondStepCents: SECOND_STEP_CENTS,
+    floorCents: FLOOR_CENTS,
+    floorFrom: BREAK_AT + (BREAK_CENTS - FLOOR_CENTS) / SECOND_STEP_CENTS,
+} as const
 
 export function whiteLabelWorkspaceCents(workspaces: number): number {
     const count = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES)
-    if (count < FIRST_STEP_END) return 2500 - count * 100
-    return Math.max(FLOOR_CENTS, 1500 - (count - FIRST_STEP_END) * 10)
+    if (count < BREAK_AT) return FROM_CENTS - (count - WHITE_LABEL_MIN_WORKSPACES) * FIRST_STEP_CENTS
+    return Math.max(FLOOR_CENTS, BREAK_CENTS - (count - BREAK_AT) * SECOND_STEP_CENTS)
 }
 
 export function whiteLabelMonthlyCents(workspaces: number): number {
     return Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * whiteLabelWorkspaceCents(workspaces)
 }
 
-// The slider's stops and the FAQ's price list.
+// The slider's stops.
 export const WHITE_LABEL_TIERS: readonly { from: number; cents: number }[] = [5, 10, 20, 30, 40, 50, 60].map(from => ({ from, cents: whiteLabelWorkspaceCents(from) }))
 
 export function whiteLabelTier(workspaces: number): { from: number; cents: number } {

@@ -180,12 +180,12 @@
     "pricing": {
         "title": "고객 워크스페이스당 가격.",
         "lead": "고객이 많을수록 한 곳당 비용은 줄어들어요. 수를 고르고 시작하세요. 구독하는 즉시 조직이 열려요.",
-        "costAnswer": "고객 워크스페이스당 월 가격은 {min}개부터 시작해 고객을 추가할수록 내려가요: {tiers}. 모든 워크스페이스에 도달한 수의 가격이 적용돼요.",
-        "tier": "{count}개부터 {price}",
+        "costAnswer": "고객 워크스페이스당 월 단위로 청구되는 가격이에요. {min}개부터 시작하고, {min}개일 때는 각 {start}에서 출발해요. 워크스페이스를 하나 추가할 때마다 {firstStep}씩 내려가 {breakAt}개일 때 {breakPrice}까지, 그 뒤로는 하나 추가할 때마다 {secondStep}씩 내려가 {floorFrom}개부터 {floor}까지 내려가요. 모든 워크스페이스에 도달한 수의 가격이 적용돼요. {exampleCount}개면 각 {examplePrice}, 한 달 합계: {exampleTotal}.",
         "card": {
             "title": "화이트 라벨",
             "line": "내 브랜드의 Rerun, 고객마다 워크스페이스 하나.",
             "workspaces": "고객 워크스페이스",
+            "rule": "워크스페이스를 하나 추가할 때마다 모든 워크스페이스의 가격이 내려가요. {breakAt}개까지는 {firstStep}씩, 그 뒤로는 {secondStep}씩 내려가고, {floor} 아래로는 내려가지 않아요.",
             "valueText": "{count, plural, other {고객 워크스페이스 #개}}",
             "valueTextAtLeast": "{count, plural, other {고객 워크스페이스 #개 이상}}",
             "perWorkspace": "고객 워크스페이스당",

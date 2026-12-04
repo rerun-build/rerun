@@ -180,12 +180,12 @@
     "pricing": {
         "title": "Prijs per klant-workspace.",
         "lead": "Hoe meer klanten je erop draait, hoe minder elke klant kost. Kies je aantal en begin: je organisatie opent zodra je een abonnement neemt.",
-        "costAnswer": "Een prijs per klant-workspace per maand die daalt met elke klant die je toevoegt, vanaf {min} workspaces: {tiers}. Elke workspace betaalt de prijs van het aantal dat je bereikt.",
-        "tier": "{price} vanaf {count}",
+        "costAnswer": "Een prijs per klant-workspace, maandelijks gefactureerd, vanaf {min} workspaces: {start} per stuk bij {min}, {firstStep} minder voor elke workspace die je toevoegt tot {breakPrice} bij {breakAt}, daarna {secondStep} minder voor elke extra, tot {floor} vanaf {floorFrom}. Elke workspace betaalt de prijs van het aantal dat je bereikt: {exampleCount} workspaces kosten {examplePrice} per stuk, {exampleTotal} per maand.",
         "card": {
             "title": "White label",
             "line": "Rerun onder jouw merk, een workspace voor elk van je klanten.",
             "workspaces": "Klant-workspaces",
+            "rule": "Elke workspace die je toevoegt verlaagt de prijs van allemaal: {firstStep} minder tot {breakAt} workspaces, daarna {secondStep} minder, nooit onder {floor}.",
             "valueText": "{count, plural, one {# klant-workspace} other {# klant-workspaces}}",
             "valueTextAtLeast": "{count, plural, one {#+ klant-workspace} other {#+ klant-workspaces}}",
             "perWorkspace": "Per klant-workspace",

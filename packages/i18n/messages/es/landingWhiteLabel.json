@@ -180,12 +180,12 @@
     "pricing": {
         "title": "Precio por workspace de cliente.",
         "lead": "Cuantos más clientes gestionas, menos cuesta cada uno. Elige tu número y empieza: tu organización se abre en cuanto te suscribes.",
-        "costAnswer": "Un precio por workspace de cliente y por mes que baja con cada cliente que añades, desde {min} workspaces: {tiers}. Cada workspace paga el precio de la cantidad alcanzada.",
-        "tier": "{price} desde {count}",
+        "costAnswer": "Un precio por workspace de cliente, facturado cada mes, desde {min} workspaces: {start} cada uno con {min}, {firstStep} menos por cada workspace que añades hasta {breakPrice} con {breakAt}, y después {secondStep} menos por cada uno más, hasta {floor} desde {floorFrom}. Cada workspace paga el precio de la cantidad alcanzada: {exampleCount} workspaces cuestan {examplePrice} cada uno, {exampleTotal} al mes.",
         "card": {
             "title": "Marca blanca",
             "line": "Rerun con tu marca, un workspace para cada uno de tus clientes.",
             "workspaces": "Workspaces de clientes",
+            "rule": "Cada workspace que añades baja el precio de todos: {firstStep} menos hasta {breakAt} workspaces, luego {secondStep} menos, nunca por debajo de {floor}.",
             "valueText": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
             "valueTextAtLeast": "{count, plural, one {#+ workspace de cliente} other {#+ workspaces de clientes}}",
             "perWorkspace": "Por workspace de cliente",

@@ -180,12 +180,12 @@
     "pricing": {
         "title": "Müşteri çalışma alanı başına fiyat.",
         "lead": "Üzerinde ne kadar çok müşteri yönetirseniz, her biri o kadar az maliyetli olur. Sayınızı seçin ve başlayın: kuruluşunuz abone olur olmaz açılır.",
-        "costAnswer": "Eklediğiniz her müşteriyle düşen, müşteri çalışma alanı başına aylık bir fiyat; en az {min} çalışma alanı: {tiers}. Her çalışma alanı, ulaşılan sayının fiyatını öder.",
-        "tier": "{price} ({count} ve üzeri)",
+        "costAnswer": "Müşteri çalışma alanı başına aylık faturalanan bir fiyat, {min} çalışma alanından başlar: {min} çalışma alanında tanesi {start}, eklediğiniz her çalışma alanı için {firstStep} düşer ve {breakAt} çalışma alanında {breakPrice} olur; sonrasında her ek çalışma alanı için {secondStep} düşer ve {floorFrom} çalışma alanından itibaren {floor} olur. Her çalışma alanı, ulaşılan sayının fiyatını öder: {exampleCount} çalışma alanında her biri {examplePrice}, ayda toplam {exampleTotal}.",
         "card": {
             "title": "Beyaz etiket",
             "line": "Kendi markanızla Rerun, her müşteriniz için bir çalışma alanı.",
             "workspaces": "Müşteri çalışma alanları",
+            "rule": "Eklediğiniz her çalışma alanı hepsinin fiyatını düşürür: {breakAt} çalışma alanına kadar {firstStep}, sonra {secondStep} daha az; fiyat hiçbir zaman {floor} altına inmez.",
             "valueText": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
             "valueTextAtLeast": "{count, plural, one {#+ müşteri çalışma alanı} other {#+ müşteri çalışma alanı}}",
             "perWorkspace": "Müşteri çalışma alanı başına",

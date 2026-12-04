@@ -180,12 +180,12 @@
     "pricing": {
         "title": "依客戶工作區計價。",
         "lead": "使用的客戶越多，每位客戶的成本就越低。選好數量即可開始：訂閱後您的組織立刻開通。",
-        "costAnswer": "每個客戶工作區每月的價格會隨每增加一個客戶而降低，{min} 個工作區起：{tiers}。所有工作區都依達到的數量對應的價格計費。",
-        "tier": "{count} 個起 {price}",
+        "costAnswer": "按客戶工作區計價，按月結算，{min} 個工作區起：{min} 個時每個 {start}，每多一個工作區，單價降低 {firstStep}，直到 {breakAt} 個時的 {breakPrice}，之後每多一個再降低 {secondStep}，從 {floorFrom} 個起降至 {floor}。所有工作區都依達到的數量對應的價格計費：{exampleCount} 個工作區每個 {examplePrice}，每月共 {exampleTotal}。",
         "card": {
             "title": "白牌方案",
             "line": "以您的品牌使用 Rerun，為每位客戶提供一個工作區。",
             "workspaces": "客戶工作區",
+            "rule": "每多一個工作區，所有工作區的單價都會降低：到 {breakAt} 個工作區為止每個降 {firstStep}，之後每個降 {secondStep}，最低不低於 {floor}。",
             "valueText": "{count, plural, other {# 個客戶工作區}}",
             "valueTextAtLeast": "{count, plural, other {# 個以上客戶工作區}}",
             "perWorkspace": "每個客戶工作區",

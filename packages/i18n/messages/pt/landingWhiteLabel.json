@@ -180,12 +180,12 @@
     "pricing": {
         "title": "Preço por workspace de cliente.",
         "lead": "Quanto mais clientes você atende, menos cada um custa. Escolha a quantidade e comece: sua organização abre assim que você assinar.",
-        "costAnswer": "Um preço por workspace de cliente e por mês que cai a cada cliente que você adiciona, a partir de {min} workspaces: {tiers}. Cada workspace paga o preço da quantidade atingida.",
-        "tier": "{price} a partir de {count}",
+        "costAnswer": "Um preço por workspace de cliente, cobrado por mês, a partir de {min} workspaces: {start} cada um com {min}, {firstStep} a menos por cada workspace que você adiciona até {breakPrice} com {breakAt}, depois {secondStep} a menos por cada um a mais, até {floor} a partir de {floorFrom}. Cada workspace paga o preço da quantidade atingida: {exampleCount} workspaces custam {examplePrice} cada, {exampleTotal} por mês.",
         "card": {
             "title": "White label",
             "line": "O Rerun com a sua marca, um workspace para cada cliente.",
             "workspaces": "Workspaces de clientes",
+            "rule": "Cada workspace que você adiciona reduz o preço de todos: {firstStep} a menos até {breakAt} workspaces, depois {secondStep} a menos, nunca abaixo de {floor}.",
             "valueText": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
             "valueTextAtLeast": "{count, plural, one {#+ workspace de cliente} other {#+ workspaces de clientes}}",
             "perWorkspace": "Por workspace de cliente",
