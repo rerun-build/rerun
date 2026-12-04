@@ -68,7 +68,7 @@ func windowAt(_ point: CGPoint, ignore: Set<String>) -> [String: Any] {
     var pid: pid_t = 0
     if AXUIElementCopyElementAtPosition(systemWide, Float(point.x), Float(point.y), &element) == .success, let element, AXUIElementGetPid(element, &pid) == .success {
         let window = topWindow(at: point, ignore: ignore, ownedBy: pid)
-        return ["windowId": (window["windowId"] as? String) ?? "", "pid": Int(pid)]
+        return ["id": (window["id"] as? String) ?? "", "pid": Int(pid)]
     }
     return topWindow(at: point, ignore: ignore, ownedBy: nil)
 }
@@ -83,7 +83,7 @@ func topWindow(at point: CGPoint, ignore: Set<String>, ownedBy owner: pid_t?) ->
         guard let bounds = info[kCGWindowBounds as String] as? [String: Any] else { continue }
         let frame = CGRect(x: (bounds["X"] as? Double) ?? 0, y: (bounds["Y"] as? Double) ?? 0, width: (bounds["Width"] as? Double) ?? 0, height: (bounds["Height"] as? Double) ?? 0)
         guard frame.contains(point) else { continue }
-        return ["windowId": String(number), "pid": Int((info[kCGWindowOwnerPID as String] as? Int32) ?? 0)]
+        return ["id": String(number), "pid": Int((info[kCGWindowOwnerPID as String] as? Int32) ?? 0)]
     }
     return [:]
 }
