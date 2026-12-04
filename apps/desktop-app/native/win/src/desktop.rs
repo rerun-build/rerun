@@ -10,10 +10,10 @@ use windows_sys::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_CLOAKED, DW
 use windows_sys::Win32::Security::{GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TokenIntegrityLevel, TOKEN_MANDATORY_LABEL, TOKEN_QUERY};
 use windows_sys::Win32::Storage::FileSystem::{GetFileVersionInfoSizeW, GetFileVersionInfoW, VerQueryValueW};
 use windows_sys::Win32::System::StationsAndDesktops::{CloseDesktop, GetUserObjectInformationW, OpenInputDesktop, DESKTOP_READOBJECTS, UOI_NAME};
-use windows_sys::Win32::System::Threading::{AttachThreadInput, GetCurrentProcess, GetCurrentProcessId, GetCurrentThreadId, GetProcessTimes, OpenProcess, OpenProcessToken, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
+use windows_sys::Win32::System::Threading::{GetCurrentProcess, GetCurrentProcessId, GetProcessTimes, OpenProcess, OpenProcessToken, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_MENU;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    BringWindowToTop, EnumChildWindows, EnumWindows, GetAncestor, GetClassNameW, GetForegroundWindow, GetLastActivePopup, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, ShowWindow, WindowFromPoint, GA_ROOT, GWL_EXSTYLE, GW_OWNER, SW_RESTORE,
+    EnumChildWindows, EnumWindows, GetAncestor, GetClassNameW, GetForegroundWindow, GetLastActivePopup, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, ShowWindow, WindowFromPoint, GA_ROOT, GWL_EXSTYLE, GW_OWNER, SW_RESTORE,
     WS_EX_TOOLWINDOW,
 };
 
@@ -329,9 +329,9 @@ fn in_front(hwnd: HWND) -> bool {
 }
 
 // Brings the window to the front, or the dialog it last opened, as Alt+Tab does. Windows lets a
-// background process do it only while it shares the input of the window in front, or right after it
-// sent the last input: the first try attaches to the front window's thread, the second taps Alt
-// (tagged, so the watch ignores it) and tries again.
+// background process do it right after it sent the last input: a tap of Alt (tagged, so the watch
+// ignores it), then the window. Never through AttachThreadInput: tied to the input of a front window
+// whose thread does not answer, the helper hung with it, and every request after.
 pub fn raise(window: Window) -> Result<(), String> {
     let hwnd = window.0;
     if let Some(message) = elevated_message(hwnd) {
@@ -345,22 +345,11 @@ pub fn raise(window: Window) -> Result<(), String> {
     }
     let popup = unsafe { GetLastActivePopup(hwnd) };
     let target = if popup.is_null() { hwnd } else { popup };
-    let front = unsafe { GetForegroundWindow() };
-    let own_thread = unsafe { GetCurrentThreadId() };
-    let front_thread = if front.is_null() { 0 } else { unsafe { GetWindowThreadProcessId(front, std::ptr::null_mut()) } };
-    let attached = front_thread != 0 && front_thread != own_thread && unsafe { AttachThreadInput(own_thread, front_thread, 1) } != 0;
-    unsafe {
-        BringWindowToTop(target);
-        SetForegroundWindow(target);
-    }
-    if attached {
-        unsafe { AttachThreadInput(own_thread, front_thread, 0) };
-    }
-    if !in_front(hwnd) {
+    if unsafe { SetForegroundWindow(target) } == 0 || !in_front(hwnd) {
         input::tap(VK_MENU);
         unsafe { SetForegroundWindow(target) };
     }
-    for _ in 0..5 {
+    for _ in 0..10 {
         if in_front(hwnd) {
             return Ok(());
         }
