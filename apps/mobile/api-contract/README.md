@@ -44,7 +44,7 @@ adaptations of `legacy-client.ts` no build left needs.
 ## A build that ships
 
 The release runs `pnpm mobile:contract:check` before it pushes, and CI runs it on every pull request to
-`master`. Each build sent to the stores gets its snapshot, from the commit it was built from:
+`dev` and `master`. Each build sent to the stores gets its snapshot, from the commit it was built from:
 
 ```bash
 pnpm build:contracts && pnpm mobile:contract:snapshot ios 39 --commit <gitCommitHash of the EAS build>

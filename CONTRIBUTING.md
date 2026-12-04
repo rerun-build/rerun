@@ -67,8 +67,8 @@ pnpm mobile:contract:check
 
 CI (`.github/workflows/ci.yml`) runs these, builds the desktop app, applies every migration and the
 seed to an empty database, builds both Docker images and the desktop installers, and tests the
-Android native modules. It runs on every push and pull request to `master` and `staging`. A pull
-request to `dev` does not start it, so run the checks yourself before you open one. A change to what the
+Android native modules. It runs on every pull request to `dev`, `master` and `staging`, and on every push
+to `master` and `staging`. Run the checks yourself before you open one: it reports after you. A change to what the
 mobile app calls (`packages/contracts/src/mobile-api.ts`) regenerates its contract first:
 `pnpm build:contracts && pnpm mobile:contract` (see `apps/mobile/api-contract/README.md`).
 
