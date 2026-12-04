@@ -210,11 +210,23 @@ describe('a suspended organization', () => {
         world.rows('organizations')[0].status = 'suspended'
     })
 
-    it.each(writes)('%s is refused', async name => {
+    // Its keys still read: taking one away is the one change left to its owner.
+    const STILL_OPEN = ['revokeOrganizationApiKeyAction']
+
+    it.each(writes.filter(name => !STILL_OPEN.includes(name)))('%s is refused', async name => {
         const before = snapshot()
         expect(await run(name, CONSOLE[name].args(CLIENT, ADMIN, TEAM_INVITE))).toMatchObject({ ok: false, code: 'organizationSuspended' })
         expect(snapshot()).toBe(before)
         expect(written()).toEqual([])
+    })
+
+    it('still lets an owner revoke an API key, and no one else', async () => {
+        world.rows('organization_api_keys').push({ id: TEAM_INVITE, organization_id: NORDLYS, name: 'CI', key_prefix: 'rko_abc', key_hash: 'hash', access: 'read', created_by: OWNER, created_at: '1', expires_at: null, revoked_at: null, last_used_at: null })
+        signedIn(ADMIN)
+        expect(await run('revokeOrganizationApiKeyAction', [TEAM_INVITE])).toMatchObject({ ok: false, code: 'organizationOwnerOnly' })
+        signedIn(OWNER)
+        expect(await run('revokeOrganizationApiKeyAction', [TEAM_INVITE])).toMatchObject({ ok: true })
+        expect(world.rows('organization_api_keys')[0].revoked_at).toEqual(expect.any(String))
     })
 
     it.each(names.filter(name => CONSOLE[name].reads))('%s still answers', async name => {

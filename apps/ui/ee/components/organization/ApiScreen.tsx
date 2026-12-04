@@ -15,7 +15,7 @@ type ApiKeys = { keys: OrganizationApiKeyEntry[] }
 
 // `origin` is where this page was served, for an organization with no address of its own.
 export function ApiScreen({ initial, origin }: { initial: ApiKeys; origin: string }) {
-    const { brand } = useConsole()
+    const { brand, role } = useConsole()
     const block = useWriteBlock('owner')
     const { data, expect, reload } = useConsoleData<ApiKeys>(initial, listOrganizationApiKeysAction)
     const { submit, change } = useConsoleChange(reload)
@@ -28,6 +28,7 @@ export function ApiScreen({ initial, origin }: { initial: ApiKeys; origin: strin
             serverName={mcpServerName(brand)}
             keys={data.keys}
             block={block}
+            revokeBlock={role === 'owner' ? null : 'ownerOnly'}
             onCreate={input => submit(() => createOrganizationApiKeyAction(input))}
             onRevoke={({ id }) => {
                 const undo = expect(current => ({ keys: current.keys.filter(key => key.id !== id) }))

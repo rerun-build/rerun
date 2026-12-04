@@ -40,6 +40,7 @@ Start from this map, then search: it is never complete.
 | `apps/ui/lib/mcp/api-keys.ts`, `api-keys.actions.ts`, `ee/lib/billing/entitlement.ts` | `api/authentication`, `api/limits`, `snippets/paid-plan-note.mdx` |
 | `apps/ui/lib/triggers/*`, `app/api/t/**` | `api/webhooks`, `agents/automations` |
 | `packages/contracts/src/billing.ts`, `apps/ui/ee/**` | `billing`, `teams` (seats), `templates/selling` |
+| `packages/contracts/src/organization-api.ts`, `apps/ui/ee/lib/organization-api/**` | `api/organization/**`, and `apps/docs/api/organization/openapi.json` written again with `pnpm build:contracts && pnpm organization:openapi` (CI fails on `--check` when it lags behind) |
 | `packages/contracts/src/agent.ts` (capabilities, providers) | `agents/configure`, `api/tools/agents`, `self-host/models` |
 | `packages/contracts/src/chat-hitl.ts`, `apps/engine/src/runtime/notify.ts` | `agents/human-in-the-loop` |
 | `packages/contracts/src/template*.ts`, `apps/ui/lib/templates/**` | `templates/**`, `api/tools/templates`, `api/limits` |

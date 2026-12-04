@@ -32,7 +32,7 @@ import { keyAllows } from '@/lib/mcp/key-access'
 import { randomUuid } from '@/lib/random-uuid'
 import { selectAll } from '@/supabase/supabase-helpers'
 import { OrganizationApiFailure } from './errors'
-import { startWorkspaceSetup } from './setup'
+import { SETUP_STALE_AFTER_MS, startWorkspaceSetup, stoppedSetup } from './setup'
 import { keyReachOf, ORGANIZATION_AUDIT_CALL, runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } from './workspace-tools'
 
 const BY_ORGANIZATION = ORGANIZATION_AUDIT_CALL.by
@@ -79,9 +79,14 @@ async function organizationView(ctx: OrganizationContext): Promise<OrganizationV
     }
 }
 
+// A setup whose task died without ending it (killed, never started) reads as failed once nothing has
+// been written to it for longer than the task can last.
 function setupOf(value: unknown): WorkspaceSetup | null {
     const parsed = workspaceSetupSchema.safeParse(value)
-    return parsed.success ? parsed.data : null
+    if (!parsed.success) return null
+    const setup = parsed.data
+    const ended = setup.status === 'ready' || setup.status === 'failed'
+    return !ended && Date.now() - Date.parse(setup.updatedAt) > SETUP_STALE_AFTER_MS ? stoppedSetup(setup) : setup
 }
 
 function workspaceView(row: OrganizationWorkspaceRow, summary: OrganizationWorkspaceSummary): OrganizationWorkspace {

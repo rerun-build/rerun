@@ -41,13 +41,16 @@ type ApiViewProps = {
     serverName: string
     keys: OrganizationApiKeyEntry[]
     block: WriteBlock | null
+    // Revoking stays open to the owner of a suspended organization, whose keys still read.
+    revokeBlock: WriteBlock | null
     onCreate: (input: NewOrganizationApiKey) => Promise<ConsoleResult<{ key: string }>>
     onRevoke: (key: OrganizationApiKeyEntry) => void
 }
 
-export function ApiView({ restUrl, mcpUrl, serverName, keys, block, onCreate, onRevoke }: ApiViewProps) {
+export function ApiView({ restUrl, mcpUrl, serverName, keys, block, revokeBlock, onCreate, onRevoke }: ApiViewProps) {
     const t = useTranslations('organization.api')
     const blockReason = useBlockReason(block)
+    const revokeReason = useBlockReason(revokeBlock)
     const [creating, setCreating] = useState(false)
     const [revoking, setRevoking] = useState<OrganizationApiKeyEntry | null>(null)
 
@@ -73,7 +76,7 @@ export function ApiView({ restUrl, mcpUrl, serverName, keys, block, onCreate, on
                         </TooltipDisabledReason>
                     }
                 >
-                    {keys.length === 0 ? <p className="py-3 text-sm text-muted-foreground">{t('keys.empty')}</p> : keys.map(apiKey => <KeyRow key={apiKey.id} apiKey={apiKey} reason={blockReason} onRevoke={() => setRevoking(apiKey)} />)}
+                    {keys.length === 0 ? <p className="py-3 text-sm text-muted-foreground">{t('keys.empty')}</p> : keys.map(apiKey => <KeyRow key={apiKey.id} apiKey={apiKey} reason={revokeReason} onRevoke={() => setRevoking(apiKey)} />)}
                 </Section>
             </div>
             <CreateKeyDialog open={creating} onOpenChange={setCreating} mcpUrl={mcpUrl} serverName={serverName} onCreate={onCreate} />

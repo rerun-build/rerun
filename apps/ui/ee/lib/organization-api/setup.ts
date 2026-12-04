@@ -19,6 +19,21 @@ export type WorkspaceSetupPayload = SetupSpec & { organizationId: string; userId
 
 const BOXES_STEP = 'boxes'
 const coworkerStep = (name: string, index: number) => `coworker:${index + 1}:${name}`
+const nameKey = (name: string) => name.trim().toLowerCase()
+
+const COULD_NOT_START = 'The setup could not start. Create the Boxes and coworkers with the API.'
+const STOPPED = 'The setup stopped before this step ended. Create what is missing with the API.'
+const AUTHOR_LEFT = 'The person whose key started this setup left the organization.'
+
+// Three attempts of the task and the waits between them end well inside it: a setup nothing has
+// written to for that long has nobody working on it any more.
+export const SETUP_STALE_AFTER_MS = 60 * 60_000
+
+// A setup as it ends when nobody carries on with it: what did not end is failed, with the reason.
+export function stoppedSetup(setup: WorkspaceSetup, error = STOPPED): WorkspaceSetup {
+    const steps = setup.steps.map(step => (step.status === 'ready' || step.status === 'failed' ? step : { ...step, status: 'failed' as const, error }))
+    return { ...setup, steps, status: steps.every(step => step.status === 'ready') ? 'ready' : 'failed' }
+}
 
 function firstSetup({ boxes, coworkers }: SetupSpec): WorkspaceSetup {
     const steps = [...(boxes.length > 0 ? [BOXES_STEP] : []), ...coworkers.map((coworker, index) => coworkerStep(coworker.name, index))]
@@ -48,7 +63,7 @@ export async function startWorkspaceSetup(ctx: OrganizationContext, workspaceId:
         await triggerTask(WORKSPACE_SETUP_TASK, payload, { idempotencyKey: `workspace-setup:${workspaceId}` })
     } catch (err) {
         console.error('[organization-api] could not start the setup of a workspace', workspaceId, err)
-        await finish(workspaceId, { ...firstSetup(spec), status: 'failed', steps: firstSetup(spec).steps.map(step => ({ ...step, status: 'failed', error: 'The setup could not start. Create the Boxes and coworkers with the API.' })) })
+        await finish(workspaceId, stoppedSetup(firstSetup(spec), COULD_NOT_START))
     }
 }
 
@@ -57,18 +72,33 @@ function errorOf(err: unknown): string {
 }
 
 async function finish(workspaceId: number, setup: WorkspaceSetup): Promise<WorkspaceSetup> {
-    const done: WorkspaceSetup = { ...setup, status: setup.steps.every(step => step.status === 'ready') ? 'ready' : 'failed' }
+    const done = stoppedSetup(setup)
     await writeSetup(workspaceId, done)
     await emitWebhookEvent(workspaceId, { type: done.status === 'ready' ? 'workspace.ready' : 'workspace.setup_failed', dedupKey: `workspace-setup:${workspaceId}:${done.status}`, data: { setup: done } }, { waitForFirstAttempt: true })
     return done
 }
 
-// Each step is written as it ends, and a step already done is not done twice when the task runs again.
+// When the task gave up for good: the setup ends failed and the webhooks hear it, instead of reading
+// `running` for ever. One that already ended is left as it is.
+export async function failWorkspaceSetup(payload: WorkspaceSetupPayload): Promise<void> {
+    const setup = (await readSetup(payload.workspaceId)) ?? firstSetup(payload)
+    if (setup.status === 'ready' || setup.status === 'failed') return
+    await finish(payload.workspaceId, setup)
+}
+
+async function readBoxIds(workspaceId: number): Promise<Map<string, string>> {
+    const { data: spaces } = await selectAll(createServiceRoleClient(), 'spaces', ['id', 'name'] as const, { workspace_id: workspaceId }, { column: 'created_at', ascending: true })
+    return new Map((spaces ?? []).map(space => [nameKey(space.name ?? ''), space.id]))
+}
+
+// Each step is written as it ends. When the task runs again, a step already done is skipped, and one
+// it was stopped in the middle of only makes what is not there yet.
 export async function runWorkspaceSetup(payload: WorkspaceSetupPayload): Promise<WorkspaceSetup> {
     const { workspaceId } = payload
     const setup = (await readSetup(workspaceId)) ?? firstSetup(payload)
     const ctx = await organizationContextFor(payload.organizationId, payload.userId)
-    if (!ctx) return finish(workspaceId, { ...setup, steps: setup.steps.map(step => (step.status === 'ready' ? step : { ...step, status: 'failed', error: 'The person whose key started this setup left the organization.' })) })
+    if (!ctx) return finish(workspaceId, stoppedSetup(setup, AUTHOR_LEFT))
+    const interrupted = new Set(setup.steps.filter(step => step.status === 'running').map(step => step.name))
 
     const steps = new Map(setup.steps.map(step => [step.name, step]))
     const save = async (name: string, change: Partial<WorkspaceSetup['steps'][number]>) => {
@@ -80,23 +110,30 @@ export async function runWorkspaceSetup(payload: WorkspaceSetupPayload): Promise
     if (payload.boxes.length > 0 && steps.get(BOXES_STEP)?.status !== 'ready') {
         await save(BOXES_STEP, { status: 'running', error: undefined })
         try {
-            const out = (await runAccountTool(ctx, 'write', workspaceId, 'create_boxes', { names: payload.boxes.map(box => box.name) })) as { failed?: { name: string; error: string }[] }
+            const made = await readBoxIds(workspaceId)
+            const missing = payload.boxes.map(box => box.name).filter(name => !made.has(nameKey(name)))
+            const out = missing.length > 0 ? ((await runAccountTool(ctx, 'write', workspaceId, 'create_boxes', { names: missing })) as { failed?: { name: string; error: string }[] }) : {}
             await save(BOXES_STEP, out.failed?.length ? { status: 'failed', error: out.failed.map(box => `${box.name}: ${box.error}`).join('; ') } : { status: 'ready' })
         } catch (err) {
             await save(BOXES_STEP, { status: 'failed', error: errorOf(err) })
         }
     }
 
-    const { data: spaces } = await selectAll(createServiceRoleClient(), 'spaces', ['id', 'name'] as const, { workspace_id: workspaceId }, { column: 'created_at', ascending: true })
-    const boxIds = new Map((spaces ?? []).map(space => [(space.name ?? '').trim().toLowerCase(), space.id]))
+    const boxIds = await readBoxIds(workspaceId)
+    const { data: coworkersMade } = interrupted.size > 0 ? await selectAll(createServiceRoleClient(), 'agents', ['name', 'space_id'] as const, { workspace_id: workspaceId, kind: 'coworker' }) : { data: [] }
+    const alreadyMade = (name: string, spaceId: string) => (coworkersMade ?? []).some(agent => agent.space_id === spaceId && nameKey(agent.name) === nameKey(name))
 
     for (const [index, coworker] of payload.coworkers.entries()) {
         const name = coworkerStep(coworker.name, index)
         if (steps.get(name)?.status === 'ready') continue
         const { box, ...args } = coworker
-        const spaceId = boxIds.get(box.trim().toLowerCase())
+        const spaceId = boxIds.get(nameKey(box))
         if (!spaceId) {
             await save(name, { status: 'failed', error: `There is no Box named "${box}" in this workspace.` })
+            continue
+        }
+        if (interrupted.has(name) && alreadyMade(coworker.name, spaceId)) {
+            await save(name, { status: 'ready', error: undefined })
             continue
         }
         await save(name, { status: 'running', error: undefined })

@@ -28,7 +28,7 @@ vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn(async ()
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: async () => null }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
-vi.mock('./setup', () => ({ startWorkspaceSetup: mocks.startSetup }))
+vi.mock('./setup', async importOriginal => ({ ...(await importOriginal<object>()), startWorkspaceSetup: mocks.startSetup }))
 vi.mock('@/app/api/_services/audit.service', () => ({
     recordAudit: mocks.recordAudit,
     withAuditCall: (call: unknown, run: () => Promise<unknown>) => {
@@ -150,5 +150,17 @@ describe('getWorkspace', () => {
     it('reads a workspace of the organization, and none of another', async () => {
         await expect(run('getWorkspace', { params: { workspaceId: String(CLIENT) } })).resolves.toMatchObject({ id: CLIENT, name: 'Acme', setup: null })
         await expect(run('getWorkspace', { params: { workspaceId: String(RIVAL_WORKSPACE) } })).rejects.toMatchObject({ code: 'workspaceNotFound' })
+    })
+
+    it('reads as failed a setup nothing has written to for longer than its task lasts', async () => {
+        const steps = [{ name: 'boxes', status: 'ready' }, { name: 'coworker:1:Ada', status: 'running' }]
+        open({ workspaces: [workspaceRow(CLIENT, { organization_setup: { status: 'running', steps, updatedAt: new Date(Date.now() - 61 * 60_000).toISOString() } })] })
+        await expect(run('getWorkspace', { params: { workspaceId: String(CLIENT) } })).resolves.toMatchObject({
+            setup: { status: 'failed', steps: [{ name: 'boxes', status: 'ready' }, { name: 'coworker:1:Ada', status: 'failed', error: expect.stringContaining('stopped') }] },
+        })
+        expect(world.rows('workspaces')[0].organization_setup).toMatchObject({ status: 'running' })
+
+        open({ workspaces: [workspaceRow(CLIENT, { organization_setup: { status: 'running', steps, updatedAt: new Date(Date.now() - 5 * 60_000).toISOString() } })] })
+        await expect(run('getWorkspace', { params: { workspaceId: String(CLIENT) } })).resolves.toMatchObject({ setup: { status: 'running', steps } })
     })
 })

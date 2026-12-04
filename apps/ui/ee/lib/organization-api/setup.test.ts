@@ -11,7 +11,7 @@ vi.mock('./workspace-tools', () => ({ runAccountTool: mocks.tool }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: mocks.emit }))
 vi.mock('@rerun/cloud/tasks', () => ({ triggerTask: mocks.trigger }))
 
-const { runWorkspaceSetup, startWorkspaceSetup, WORKSPACE_SETUP_TASK } = await import('./setup')
+const { failWorkspaceSetup, runWorkspaceSetup, startWorkspaceSetup, WORKSPACE_SETUP_TASK } = await import('./setup')
 
 const WORKSPACE = 1001
 const ctx = apiCall().ctx
@@ -24,13 +24,17 @@ const stepsOf = () => Object.fromEntries((setupOf()?.steps ?? []).map(step => [s
 const payload = (spec: { boxes?: { name: string }[]; coworkers?: { name: string; box: string; soul?: string }[] }) => ({ boxes: [], coworkers: [], ...spec, organizationId: API_ORGANIZATION, userId: API_USER, workspaceId: WORKSPACE })
 const toolCalls = () => mocks.tool.mock.calls.map(([, , , name, args]) => [name, args])
 
-function open(setup: WorkspaceSetup | null = null, existingBoxes: string[] = []) {
+function open(setup: WorkspaceSetup | null = null, existingBoxes: string[] = [], existingCoworkers: { name: string; box: string }[] = []) {
+    const boxes = existingBoxes.map(name => ({ id: `space-${++spaces}`, workspace_id: WORKSPACE, name, created_at: `2026-12-01T00:00:0${spaces}.000Z` }))
     db = memoryDatabase({
         workspaces: [{ id: WORKSPACE, organization_setup: setup }],
-        spaces: existingBoxes.map(name => ({ id: `space-${++spaces}`, workspace_id: WORKSPACE, name, created_at: `2026-12-01T00:00:0${spaces}.000Z` })),
+        spaces: boxes,
+        agents: existingCoworkers.map((coworker, index) => ({ id: `agent-${index}`, workspace_id: WORKSPACE, kind: 'coworker', name: coworker.name, space_id: boxes.find(box => box.name === coworker.box)?.id ?? null })),
     })
     mocks.db = db
 }
+
+const STOPPED_AT = '2026-12-01T00:00:00.000Z'
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -117,6 +121,35 @@ describe('runWorkspaceSetup', () => {
         expect(done.steps.find(step => step.name === 'coworker:2:Bob')).toEqual({ name: 'coworker:2:Bob', status: 'ready' })
     })
 
+    it('only makes the Boxes that are missing when it was stopped while creating them', async () => {
+        open({ status: 'running', steps: [{ name: 'boxes', status: 'running' }], updatedAt: STOPPED_AT }, ['Sales'])
+        const done = await runWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }, { name: 'Ops' }] }))
+        expect(toolCalls()).toEqual([['create_boxes', { names: ['Ops'] }]])
+        expect(db.rows('spaces').map(space => space.name)).toEqual(['Sales', 'Ops'])
+        expect(done.status).toBe('ready')
+    })
+
+    it('creates no Box when they were all made before it was stopped', async () => {
+        open({ status: 'running', steps: [{ name: 'boxes', status: 'running' }], updatedAt: STOPPED_AT }, ['Sales', 'Ops'])
+        const done = await runWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }, { name: ' ops ' }] }))
+        expect(mocks.tool).not.toHaveBeenCalled()
+        expect(done).toMatchObject({ status: 'ready', steps: [{ name: 'boxes', status: 'ready' }] })
+    })
+
+    it('does not make again the coworker it was stopped on, once that coworker is in its Box', async () => {
+        open({ status: 'running', steps: [{ name: 'coworker:1:Ada', status: 'running' }, { name: 'coworker:2:Bob', status: 'pending' }], updatedAt: STOPPED_AT }, ['Sales'], [{ name: 'Ada', box: 'Sales' }])
+        const done = await runWorkspaceSetup(payload({ coworkers: [{ name: 'Ada', box: 'Sales' }, { name: 'Bob', box: 'Sales' }] }))
+        expect(toolCalls()).toEqual([['create_agent', { name: 'Bob', spaceId: db.rows('spaces')[0].id }]])
+        expect(done.status).toBe('ready')
+    })
+
+    it('makes the coworker it was stopped on when that coworker is not there yet', async () => {
+        open({ status: 'running', steps: [{ name: 'coworker:1:Ada', status: 'running' }], updatedAt: STOPPED_AT }, ['Sales', 'Ops'], [{ name: 'Ada', box: 'Ops' }])
+        const done = await runWorkspaceSetup(payload({ coworkers: [{ name: 'Ada', box: 'Sales' }] }))
+        expect(toolCalls()).toEqual([['create_agent', { name: 'Ada', spaceId: db.rows('spaces')[0].id }]])
+        expect(done.status).toBe('ready')
+    })
+
     it('fails what is left once the person who started it left the organization', async () => {
         mocks.context.mockResolvedValue(null)
         open({ status: 'running', steps: [{ name: 'boxes', status: 'ready' }, { name: 'coworker:1:Ada', status: 'pending' }], updatedAt: '2026-12-01T00:00:00.000Z' })
@@ -124,5 +157,35 @@ describe('runWorkspaceSetup', () => {
         expect(mocks.tool).not.toHaveBeenCalled()
         expect(done).toMatchObject({ status: 'failed', steps: [{ name: 'boxes', status: 'ready' }, { name: 'coworker:1:Ada', status: 'failed', error: expect.stringContaining('left the organization') }] })
         expect(mocks.emit).toHaveBeenCalledWith(WORKSPACE, expect.objectContaining({ type: 'workspace.setup_failed' }), { waitForFirstAttempt: true })
+    })
+})
+
+describe('failWorkspaceSetup', () => {
+    it('ends as failed a setup the task gave up on, and tells the webhooks', async () => {
+        open({ status: 'running', steps: [{ name: 'boxes', status: 'ready' }, { name: 'coworker:1:Ada', status: 'running' }, { name: 'coworker:2:Bob', status: 'pending' }], updatedAt: STOPPED_AT })
+        await failWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }], coworkers: [{ name: 'Ada', box: 'Sales' }, { name: 'Bob', box: 'Sales' }] }))
+        expect(setupOf()).toMatchObject({
+            status: 'failed',
+            steps: [
+                { name: 'boxes', status: 'ready' },
+                { name: 'coworker:1:Ada', status: 'failed', error: expect.stringContaining('stopped') },
+                { name: 'coworker:2:Bob', status: 'failed', error: expect.stringContaining('stopped') },
+            ],
+        })
+        expect(mocks.emit).toHaveBeenCalledExactlyOnceWith(WORKSPACE, expect.objectContaining({ type: 'workspace.setup_failed', dedupKey: `workspace-setup:${WORKSPACE}:failed` }), { waitForFirstAttempt: true })
+    })
+
+    it('ends as ready a setup whose every step was done', async () => {
+        open({ status: 'running', steps: [{ name: 'boxes', status: 'ready' }], updatedAt: STOPPED_AT })
+        await failWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }] }))
+        expect(setupOf()).toMatchObject({ status: 'ready' })
+        expect(mocks.emit).toHaveBeenCalledExactlyOnceWith(WORKSPACE, expect.objectContaining({ type: 'workspace.ready' }), { waitForFirstAttempt: true })
+    })
+
+    it('leaves a setup that already ended as it is', async () => {
+        open({ status: 'failed', steps: [{ name: 'boxes', status: 'failed', error: 'Name taken' }], updatedAt: STOPPED_AT })
+        await failWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }] }))
+        expect(setupOf()).toEqual({ status: 'failed', steps: [{ name: 'boxes', status: 'failed', error: 'Name taken' }], updatedAt: STOPPED_AT })
+        expect(mocks.emit).not.toHaveBeenCalled()
     })
 })

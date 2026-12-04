@@ -427,9 +427,10 @@ export async function createOrganizationApiKeyAction(input: { name: string; acce
     }
 }
 
+// Open to a suspended organization too: a key still reads then, and revoking one only takes access away.
 export async function revokeOrganizationApiKeyAction(keyId: string): Promise<Result> {
     try {
-        const ctx = await requireActiveOrganization('owner')
+        const ctx = await requireOrganizationContext('owner')
         await revokeOrganizationApiKey(ctx, uuidSchema.parse(keyId))
         return { ok: true }
     } catch (err) {

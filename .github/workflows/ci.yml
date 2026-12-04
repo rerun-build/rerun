@@ -25,6 +25,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @rerun/contracts build
+      # The OpenAPI reference of the organization API still says what its registry declares.
+      - run: pnpm organization:openapi --check
       - run: pnpm -r --if-present ts-check
       - run: pnpm --filter rerun lint
       - run: pnpm --filter rerun test

@@ -105,6 +105,8 @@ Each member also takes a `role`, `admin` (runs the workspace) or `member` (uses 
 
 A failed step carries an `error` that says why, and the setup goes on with the next one. A coworker whose `box` names no Box of the workspace fails on its own, the others are still created. When every step is done, `setup.status` is `ready`, or `failed` if any step failed.
 
+A setup never stays `running`. If it stops before its last step, the steps left end `failed` with an `error` that says so, and you get `workspace.setup_failed`. In the rare case where it stops without a word, the API reads it as `failed` once it has made no progress for an hour; no webhook is sent then.
+
 Two ways to know it is done:
 
 <Tabs>

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { TooltipProvider } from '@/components/ui/tooltip'
 
+import { ApiView } from './ApiView'
 import { BrandView } from './BrandView'
 import { CreditView } from './CreditView'
 import { DomainsView } from './DomainsView'
@@ -664,6 +665,27 @@ describe('WorkspaceDetailView', () => {
         }
         await menu('More')
         for (const name of ['Take back', 'Restart', 'Archive', 'Delete']) expect(isOff(item(name)), name).toBe(true)
+    })
+})
+
+describe('ApiView', () => {
+    type View = Parameters<typeof ApiView>[0]
+    const apiKey: View['keys'][number] = { id: 'k1', name: 'CI', prefix: 'rko_abc', access: 'read', createdBy: null, createdAt: '2026-12-01T00:00:00.000Z', expiresAt: null, lastUsedAt: null }
+    const view = (props: Partial<View> = {}) => <ApiView restUrl="https://nordlys.rerun.work/api/organization/v1" mcpUrl="https://nordlys.rerun.work/api/mcp/organization" serverName="nordlys" keys={[apiKey]} block={null} revokeBlock={null} onCreate={async () => ({ ok: true as const, key: 'rko_new' })} onRevoke={noop} {...props} />
+
+    it('lets the owner of a suspended organization revoke a key, and create none', async () => {
+        const onRevoke = vi.fn()
+        await render(view({ block: 'suspended', onRevoke }))
+        expect(await reasonOf(button('Create key'))).toContain('suspended')
+        await click(button('Revoke CI'))
+        await click(lastButton('Revoke'))
+        expect(onRevoke).toHaveBeenCalledExactlyOnceWith(apiKey)
+    })
+
+    it('leaves both to an owner', async () => {
+        await render(view({ block: 'ownerOnly', revokeBlock: 'ownerOnly' }))
+        expect(await reasonOf(button('Create key'))).toBe('Only an owner can do this')
+        expect(await reasonOf(button('Revoke CI'))).toBe('Only an owner can do this')
     })
 })
 
