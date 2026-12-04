@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { findScreenWindow, screenKeysLeavingTheWindow, type RemoteComputerView, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
+import { findScreenWindow, screenKeysLeavingTheWindow, screenKeysRefusal, type RemoteComputerView, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
 import { modelSeesImages } from '../../agents/opencode.js'
 import { productName } from '../../brand/brand.js'
 import { comparableView } from '../../desktop/control.js'
@@ -49,7 +49,7 @@ const screenInput = z.object({
     toX: z.number().int().nonnegative().optional(),
     toY: z.number().int().nonnegative().optional(),
     text: z.string().min(1).max(5000).optional().describe('For type: the text to type'),
-    keys: z.string().min(1).max(100).optional().describe('For key: "Return", "Escape", "cmd+a", "shift+Tab"; several presses separated by a space'),
+    keys: z.string().min(1).max(100).optional().describe('For key: "Return", "Escape", "shift+Tab", "cmd+a" on a Mac and "ctrl+a" on Windows; several presses separated by a space'),
     direction: z.enum(['up', 'down', 'left', 'right']).optional(),
     amount: z.number().int().min(1).max(20).optional(),
     target: z.string().max(80).optional().describe('What you click, as the window writes it ("Generate"), shown to the user'),
@@ -119,6 +119,8 @@ function refusalOf(view: RemoteComputerView, err: RemoteCallError, window?: Remo
             return invalidStep(err.message, window)
         case 'not_found':
             return refusal(view, 'window_closed', `The window was closed on ${name}`, window)
+        case 'elevated':
+            return refusal(view, 'elevated', `${err.message} The user picks a window that does not run as administrator`, window)
         default:
             return refusal(view, err.code, `${name} refused: ${err.message}`, window)
     }
@@ -209,7 +211,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
         if (view.paused) return block(refusal(view, 'paused', `#${view.handle} is paused by its owner`))
         const connection = liveConnection(view.id)
         if (!connection) return block(refusal(view, 'offline', `#${view.handle} is offline`))
-        if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac`))
+        if (!connection.offers('screen')) return block(refusal(view, 'capability_off', `#${view.handle} does not let coworkers use its screen: its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac or a Windows PC`))
 
         let session = screenSessionOf(ctx, view.id)
         if (session?.ended) {
@@ -229,8 +231,8 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
                 return ended({ handle: view.handle, window: { app: grant.window.app, title: grant.window.title ?? '' } }, 'stopped')
             }
             if (input.action === 'done') return { status: 'gave_back', summary: input.summary ?? null }
-            const keys = input.action === 'key' && input.keys ? screenKeysLeavingTheWindow(input.keys) : null
-            if (keys) return refusalOf(view, new RemoteCallError('outside_window', `${keys} would leave the window.`))
+            const keys = input.action === 'key' && input.keys ? screenKeysLeavingTheWindow(input.keys, connection.facts.os) : null
+            if (keys) return refusalOf(view, new RemoteCallError('outside_window', screenKeysRefusal(keys, connection.facts.os)))
             try {
                 const opened = await begin(view, connection, grant)
                 if ('status' in opened) return block(opened)
@@ -249,8 +251,8 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
             await connection.call('screen.end', { session: current.session, reason: 'done' }).catch(() => {})
             return { status: 'gave_back', window: shownWindow(current.window), summary: input.summary ?? null }
         }
-        const leaving = input.action === 'key' && input.keys ? screenKeysLeavingTheWindow(input.keys) : null
-        if (leaving) return refusalOf(view, new RemoteCallError('outside_window', `${leaving} would leave the window.`), current.window)
+        const leaving = input.action === 'key' && input.keys ? screenKeysLeavingTheWindow(input.keys, connection.facts.os) : null
+        if (leaving) return refusalOf(view, new RemoteCallError('outside_window', screenKeysRefusal(leaving, connection.facts.os)), current.window)
         let action: RemoteScreenAction | null = null
         try {
             action = input.action === 'look' ? null : remoteAction(input)

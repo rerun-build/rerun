@@ -94,10 +94,11 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         if (busy) return busy
         const connection = liveConnection(view.id)
         if (!connection) return unavailable({ ...view, online: false }) as string
-        if (!connection.offers('screen')) return `Not asked: ${name} does not let coworkers use its screen. Its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac. Tell the user; do not retry.`
+        if (!connection.offers('screen')) return `Not asked: ${name} does not let coworkers use its screen. Its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac or a Windows PC. Tell the user; do not retry.`
         try {
             const { windows } = await connection.call('screen.windows', { author })
             const window = findScreenWindow(windows, wanted.app, wanted.window)
+            if (window?.elevated) return `Not asked: the ${window.app} window on ${name} runs as administrator, and Windows lets no other app click or type in it. Tell the user to pick another window, or to open that app without administrator rights; do not retry.`
             if (window) return { window: { id: window.id, app: window.app, title: window.title } }
             const open = [...new Set(windows.slice(0, 15).map(item => `${item.app}${item.title ? ` (${item.title})` : ''}`))].join(', ')
             return `Not asked: no ${wanted.app}${wanted.window ? ` window "${wanted.window}"` : ' window'} is open on ${name}.${open ? ` Open windows: ${open}.` : ''} Ask again naming one of them, or tell the user to open it first.`
@@ -209,7 +210,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     paths: jsonTolerantArray(z.array(z.string().min(1).max(4096)).max(20)).optional().describe('The files or folders you will read or write'),
                     screen: z
                         .object({
-                            app: z.string().min(1).max(200).describe('The app, as macOS names it: "Google Chrome", "Figma"'),
+                            app: z.string().min(1).max(200).describe('The app, as the computer names it: "Google Chrome", "Figma"'),
                             window: z.string().max(200).optional().describe('A part of the window title, when the app has several windows: "ChatGPT"'),
                         })
                         .optional()

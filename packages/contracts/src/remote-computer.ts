@@ -106,7 +106,8 @@ export function negotiateRemoteProtocol(peer: { min: number; max: number }, own:
 
 // The screen ones: `locked` and `asleep` are the computer's own state, `permission` a macOS permission
 // the app lacks (the message names it), `outside_window` a point past the chosen window, `taken_back`
-// the person moved the mouse or typed, `no_session` a screen session that ended or never began. An
+// the person moved the mouse or typed, `no_session` a screen session that ended or never began,
+// `elevated` a Windows window run as administrator, which no other app may click or type in. An
 // engine older than a code reads it as `internal`.
 export const REMOTE_ERROR_CODES = [
     'paused',
@@ -128,6 +129,7 @@ export const REMOTE_ERROR_CODES = [
     'outside_window',
     'taken_back',
     'no_session',
+    'elevated',
 ] as const
 export const remoteErrorCodeSchema = z.enum(REMOTE_ERROR_CODES)
 export type RemoteErrorCode = z.infer<typeof remoteErrorCodeSchema>
@@ -193,6 +195,8 @@ export const remoteScreenWindowSchema = z.object({
     app: z.string().max(200),
     title: z.string().max(500),
     bounds: z.object({ x: z.number(), y: z.number(), width: z.number().positive(), height: z.number().positive() }),
+    // Run as administrator on Windows: the computer cannot drive it.
+    elevated: z.boolean().optional(),
 })
 export type RemoteScreenWindow = z.infer<typeof remoteScreenWindowSchema>
 
@@ -206,7 +210,7 @@ const MODIFIER_ALIASES: Record<string, 'cmd' | 'ctrl' | 'alt' | 'shift'> = { cmd
 
 // Keys that leave the chosen window (switch app or Space, quit, hide, open Spotlight or the force
 // quit panel) are refused: the coworker may only act inside the window the person said yes to.
-const KEYS_LEAVING_THE_WINDOW = new Set([
+const MAC_KEYS_LEAVING_THE_WINDOW = new Set([
     'cmd+tab',
     'cmd+shift+tab',
     'cmd+q',
@@ -232,6 +236,13 @@ const KEYS_LEAVING_THE_WINDOW = new Set([
     'f11',
 ])
 
+// On Windows, every combo with the Windows key (normalized `cmd`) leaves the window too: the key
+// alone, Win+D, Win+Tab, Win+L, Win+arrows, Win+number.
+// ctrl+shift+w closes the whole browser window, every tab of the person's; ctrl+shift+q quits Firefox.
+const WIN_KEYS_LEAVING_THE_WINDOW = new Set(['alt+tab', 'alt+shift+tab', 'ctrl+alt+tab', 'alt+f4', 'alt+escape', 'alt+shift+escape', 'ctrl+escape', 'ctrl+shift+escape', 'ctrl+alt+delete', 'ctrl+shift+w', 'ctrl+shift+q'])
+
+const leavesTheWindow = (combo: string, os: RemoteOs): boolean => (os === 'win' ? combo === 'cmd' || combo.startsWith('cmd+') || WIN_KEYS_LEAVING_THE_WINDOW.has(combo) : MAC_KEYS_LEAVING_THE_WINDOW.has(combo))
+
 // The other names the computer's helper accepts for one key (`native/mac/screen-helper.swift`).
 const KEY_ALIASES: Record<string, string> = { esc: 'escape', arrowleft: 'left', arrowright: 'right', arrowup: 'up', arrowdown: 'down', page_up: 'pageup', page_down: 'pagedown', return: 'enter' }
 
@@ -248,15 +259,24 @@ export function normalizeScreenCombo(combo: string): string {
     return [...['cmd', 'ctrl', 'alt', 'shift'].filter(modifier => modifiers.has(modifier)), ...keys].join('+')
 }
 
-// The first combo of `keys` (space separated) that would leave the window, null when none does.
-export function screenKeysLeavingTheWindow(keys: string): string | null {
+// The first combo of `keys` (space separated) that would leave the window on that system, null when
+// none does.
+export function screenKeysLeavingTheWindow(keys: string, os: RemoteOs = 'mac'): string | null {
     return (
         keys
             .trim()
             .split(/\s+/)
             .filter(Boolean)
-            .find(combo => KEYS_LEAVING_THE_WINDOW.has(normalizeScreenCombo(combo))) ?? null
+            .find(combo => leavesTheWindow(normalizeScreenCombo(combo), os)) ?? null
     )
+}
+
+// Why a key press is refused, in the words the coworker reads. A combo with the Windows key on a
+// Windows computer is mostly a coworker writing cmd as on a Mac.
+export function screenKeysRefusal(combo: string, os: RemoteOs, app?: string): string {
+    const window = app ? `the ${app} window` : 'the window'
+    if (os === 'win' && normalizeScreenCombo(combo).split('+').includes('cmd')) return `${combo} uses the Windows key, which leaves ${window}: on Windows, shortcuts take ctrl (ctrl+a, ctrl+c).`
+    return `${combo} would leave ${window}.`
 }
 
 const comparable = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()

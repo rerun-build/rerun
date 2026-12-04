@@ -109,6 +109,11 @@ describe('request_computer_access for the screen', () => {
         await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome' } })).rejects.toThrow(/#studio-pc is locked/)
     })
 
+    it('shows no card for a Windows window run as administrator', async () => {
+        await connect({ facts: { os: 'win' }, handlers: screenHandlers({ 'screen.windows': () => ({ windows: [{ ...NOTES, app: 'Task Manager', title: 'Task Manager', elevated: true }, CHROME] }) }) })
+        await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Task Manager' } })).rejects.toThrow(/Task Manager window on #studio-pc runs as administrator/)
+    })
+
     it('asks for the screen on a card of its own', () => {
         const schema = (remoteComputerTools(newCtx()).request_computer_access as { inputSchema: { safeParse: (v: unknown) => { success: boolean } } }).inputSchema
         expect(schema.safeParse({ computer: 'x', reason: 'y', screen: { app: 'Chrome' }, commands: ['ls'] }).success).toBe(false)
@@ -150,6 +155,22 @@ describe('remote_screen', () => {
         const answer = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'key', keys: 'Command+Tab' })) as { status: string; reason: string }
         expect(answer).toMatchObject({ status: 'refused', reason: 'outside_window' })
         expect(computer.requests.some(request => request.method === 'screen.act')).toBe(false)
+        endRunScreenSessions(ctx)
+    })
+
+    it('reads the keys of a Windows computer: ctrl+arrows type, the Windows key is refused with a hint', async () => {
+        const computer = await connect({ facts: { os: 'win' }, handlers: screenHandlers() })
+        grant()
+        const ctx = newCtx()
+        await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'look' })
+        const word = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'key', keys: 'ctrl+left' })) as { status: string }
+        expect(word.status).toBe('done')
+        const desktop = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'key', keys: 'cmd+a' })) as { status: string; reason: string; message: string }
+        expect(desktop).toMatchObject({ status: 'refused', reason: 'outside_window' })
+        expect(desktop.message).toContain('on Windows, shortcuts take ctrl')
+        const switcher = (await run(ctx, 'remote_screen', { computer: '#studio-pc', action: 'key', keys: 'Alt+Tab' })) as { reason: string }
+        expect(switcher.reason).toBe('outside_window')
+        expect(computer.requests.filter(request => request.method === 'screen.act').map(request => (request.params as { action: unknown }).action)).toEqual([{ action: 'key', keys: 'ctrl+left' }])
         endRunScreenSessions(ctx)
     })
 
