@@ -114,9 +114,27 @@ describe('request_computer_access for the screen', () => {
         await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Task Manager' } })).rejects.toThrow(/Task Manager window on #studio-pc runs as administrator/)
     })
 
-    it('asks for the screen on a card of its own', () => {
+    // RER-767: a model that fills every optional field named a made-up window next to its commands,
+    // and every card for them was refused.
+    it('leaves aside a window named next to commands or paths: the card is for them', async () => {
+        const computer = await connect({ facts: { os: 'win', shell: 'powershell' }, handlers: screenHandlers() })
+        const command = 'Get-ChildItem -Path "$env:LOCALAPPDATA" -Directory -Recurse -Depth 5'
+        for (const screen of [{ app: 'not-used', window: 'not-used' }, { app: ' ', window: ' ' }, { app: 'PowerShell', window: 'Windows PowerShell' }]) {
+            const answer = (await run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', commands: [command], cwd: 'C:\\Users\\lea\\Rerun', paths: [], screen })) as { status: string; note?: string; card: { window?: unknown } }
+            expect(answer.status).toBe('delivered')
+            expect(answer.note).toMatch(/left aside/)
+            expect(answer.card.window).toBeUndefined()
+        }
+        const commandsOnly = (await run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', commands: [command] })) as { note?: string }
+        expect(commandsOnly.note).toBeUndefined()
+        const byPath = (await run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', commands: [], cwd: '', paths: ['D:\\Saves'], screen: { app: 'Explorer' } })) as { card: { window?: unknown } }
+        expect(byPath.card.window).toBeUndefined()
+        expect(computer.requests.map(request => request.method)).not.toContain('screen.windows')
+    })
+
+    it('asks for something: commands, paths or a window', () => {
         const schema = (remoteComputerTools(newCtx()).request_computer_access as { inputSchema: { safeParse: (v: unknown) => { success: boolean } } }).inputSchema
-        expect(schema.safeParse({ computer: 'x', reason: 'y', screen: { app: 'Chrome' }, commands: ['ls'] }).success).toBe(false)
+        expect(schema.safeParse({ computer: 'x', reason: 'y', commands: [], paths: [] }).success).toBe(false)
         expect(schema.safeParse({ computer: 'x', reason: 'y', screen: { app: 'Chrome' } }).success).toBe(true)
     })
 })

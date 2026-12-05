@@ -223,17 +223,16 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                             window: z.string().max(200).optional().describe('A part of the window title, when the app has several windows: "ChatGPT"'),
                         })
                         .optional()
-                        .describe('The one window of the screen you will use, alone on its card: no commands nor paths with it'),
+                        .describe('The one window of the screen you will use, alone on its card: left aside when you name commands or paths'),
                 })
-                .refine(input => (input.commands?.length ?? 0) + (input.paths?.length ?? 0) > 0 || !!input.screen, 'Name the commands, the paths or the window you ask for')
-                .refine(input => !input.screen || (input.commands?.length ?? 0) + (input.paths?.length ?? 0) === 0, 'Ask for the screen on a card of its own'),
+                .refine(input => (input.commands?.length ?? 0) + (input.paths?.length ?? 0) > 0 || !!input.screen, 'Name the commands, the paths or the window you ask for'),
             // The card reads what "Always allow" would keep from here: the program named the way this
             // computer's shell names it, or the folder, and only where the owner's rules are kept at all.
             // The screen never offers it: each session is its own yes.
             execute: async ({ computer, commands = [], paths = [], screen }) => {
                 const { view, known } = await findComputer(computer)
                 // Thrown, as every card that would be of no use: no card shows and the turn goes on.
-                if (screen) {
+                if (screen && commands.length === 0 && paths.length === 0) {
                     if (!view) throw new Error(unknownComputer(computer, known))
                     const checked = await screenCard(view, screen)
                     if (typeof checked === 'string') throw new Error(checked)
@@ -243,7 +242,8 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     const why = view.settings.mode === 'full' ? 'has full access' : 'already lets these through: always allowed by its owner'
                     throw new Error(`Not asked: #${view.handle} ${why}, so they need no yes. Run them now with remote_exec or the remote_file tools, without a card.`)
                 }
-                return { ...hitlAck(ctx.turnOrder), card: { computerId: view?.id ?? null, always: view ? alwaysOffer(view, commands, paths) : null } }
+                const leftAside = screen ? { note: 'The window was left aside: ask for the screen on a card of its own, once this one is answered, if you need it.' } : {}
+                return { ...hitlAck(ctx.turnOrder), ...leftAside, card: { computerId: view?.id ?? null, always: view ? alwaysOffer(view, commands, paths) : null } }
             },
         }),
     }

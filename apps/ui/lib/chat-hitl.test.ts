@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findUnknownPendingCall, hitlVersionOf, withHitlVersion } from '@rerun/contracts'
+import { findUnknownPendingCall, hitlVersionOf, pendingComputerAccess, withHitlVersion } from '@rerun/contracts'
 import { findPendingAlert, findPendingHitl, HITL_CANCELLED, hitlInputIsUsable, hitlKindOf, parseHitlReply, pendingApprovals, pendingComputerLink, serializeComputerLinked, pendingFeatureRequest, serializeFeatureRequestSent, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingSecretVault, pendingServices, pendingServiceTarget, pendingSpend, pendingTakeover, serializeAnswers, serializeApprovalDecisions, serializeMcpSignInResult, serializeSecretResult, serializeServiceSetupResult, serializeSpendDecision, serializeTakeoverResult } from './chat-hitl'
 import { parseAttachments } from './chat/attachments-marker'
 
@@ -113,6 +113,16 @@ describe('withHitlVersion', () => {
         expect(withHitlVersion('request_computer_access', screen)).toEqual({ ...screen, v: 2 })
         const commands = { computer: '#lea-mbp', reason: 'Encode', commands: ['ffmpeg -version'] }
         expect(withHitlVersion('request_computer_access', commands)).toBe(commands)
+        const filled = { ...commands, paths: [], screen: { app: 'not-used', window: 'not-used' } }
+        expect(withHitlVersion('request_computer_access', filled)).toBe(filled)
+    })
+
+    // RER-767: a model that fills every optional field names a window next to its commands.
+    it('reads a card for commands or paths as one, whatever window it also names', () => {
+        const filled = pendingComputerAccess({ computer: '#xmy', reason: 'saves', commands: ['Get-ChildItem'], paths: [], screen: { app: 'PowerShell', window: 'Windows PowerShell' } })
+        expect(filled).toMatchObject({ commands: ['Get-ChildItem'], screen: false, window: null })
+        expect(pendingComputerAccess({ computer: '#xmy', reason: 'saves', paths: ['D:\\Saves'], screen: { app: 'Explorer' } })).toMatchObject({ screen: false, window: null })
+        expect(pendingComputerAccess({ computer: '#lea-mbp', reason: 'x', commands: [], paths: [], screen: { app: 'Google Chrome', window: 'ChatGPT' } })).toMatchObject({ screen: true, window: { app: 'Google Chrome', title: 'ChatGPT' } })
     })
 
     it('leaves string options, other tools and an already versioned input untouched', () => {

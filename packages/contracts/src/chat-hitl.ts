@@ -217,7 +217,7 @@ export function withHitlVersion<T>(toolName: string | undefined, input: T): T {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return input
     const record = input as Record<string, unknown>
     if (kind === 'service') return hitlVersionOf(record) >= SERVICE_TARGET_VERSION || !pendingServiceTarget(record) ? input : ({ ...record, v: SERVICE_TARGET_VERSION } as T)
-    if (kind === 'computer') return hitlVersionOf(record) >= COMPUTER_SCREEN_VERSION || !screenWindowNameOf(record.screen) ? input : ({ ...record, v: COMPUTER_SCREEN_VERSION } as T)
+    if (kind === 'computer') return hitlVersionOf(record) >= COMPUTER_SCREEN_VERSION || !pendingComputerAccess(record).window ? input : ({ ...record, v: COMPUTER_SCREEN_VERSION } as T)
     if (kind === 'secret') return hitlVersionOf(record) >= SECRET_VAULT_VERSION || !pendingSecretVault(record) ? input : ({ ...record, v: SECRET_VAULT_VERSION } as T)
     if (hitlVersionOf(record) >= QUESTION_OPTIONS_VERSION || !questionsCarryOptionObjects(record)) return input
     return { ...record, v: QUESTION_OPTIONS_VERSION } as T
@@ -591,15 +591,20 @@ export function screenWindowNameOf(value: unknown): ScreenWindowName | null {
     return { app: app.trim(), title: typeof window === 'string' && window.trim() ? window.trim() : null }
 }
 
+// A card asks for the screen alone: a window named next to commands or paths is left aside, since a
+// model that fills every optional field names one it never meant to ask for (RER-767).
 export function pendingComputerAccess(input: Record<string, unknown>): ComputerAccessRequest {
-    const window = screenWindowNameOf(input.screen)
+    const commands = stringList(input.commands)
+    const paths = stringList(input.paths)
+    const screenAlone = commands.length === 0 && paths.length === 0
+    const window = screenAlone ? screenWindowNameOf(input.screen) : null
     return {
         computer: computerHandleOf(input.computer) || 'computer',
         reason: typeof input.reason === 'string' ? input.reason : '',
-        commands: stringList(input.commands),
+        commands,
         cwd: typeof input.cwd === 'string' && input.cwd.trim() ? input.cwd.trim() : null,
-        paths: stringList(input.paths),
-        screen: input.screen === true || window !== null,
+        paths,
+        screen: screenAlone && (input.screen === true || window !== null),
         window,
     }
 }

@@ -80,6 +80,14 @@ describe('findComputerGrants', () => {
         ])
     })
 
+    it('grants only the commands of a card that also named a window: a yes to commands never opens the screen', () => {
+        const [grant] = findComputerGrants([call('t1', { computer: 'studio-pc', commands: ['ls'], paths: [], screen: { app: 'PowerShell', window: 'Windows PowerShell' } }), approve('studio-pc')])
+        expect([...grant.commands]).toEqual(['ls'])
+        expect(grant.screen).toBeNull()
+        const byPath = findComputerGrants([call('t1', { computer: 'studio-pc', paths: ['~/Saves'], screen: { app: 'Finder' } }), approve('studio-pc')])
+        expect(byPath.map(grant => grant.screen)).toEqual([null])
+    })
+
     it('reads an older screen card, with no window named, as no screen at all', () => {
         expect(findComputerGrants([call('t1', { computer: 'studio-pc', screen: true }), approve('studio-pc')])).toEqual([])
     })
