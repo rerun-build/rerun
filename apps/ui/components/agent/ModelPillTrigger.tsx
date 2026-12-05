@@ -83,9 +83,10 @@ function MorphingLabel({ confirmation, children }: { confirmation: PillConfirmat
 
     return (
         <>
-            {/* The first measured width lands at once: animated, every chat would open on a shrinking pill. */}
+            {/* The first measured width lands at once: animated, every chat would open on a shrinking pill.
+                The padding gives the usage ring, which overhangs the line by 2px, room inside the clip. */}
             <motion.span
-                className="grid max-w-full items-center overflow-hidden"
+                className="-my-0.5 grid max-w-full items-center overflow-hidden py-0.5"
                 initial={false}
                 animate={{ width: widths ? (shown ? widths.done : widths.model) : 'auto' }}
                 transition={confirmation.key > 0 ? SLIDE : { duration: 0 }}
