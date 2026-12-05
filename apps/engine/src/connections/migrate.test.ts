@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { Provider } from '@rerun/contracts'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-cxmigrate-'))
 
@@ -14,6 +15,9 @@ const { listConnections, unloadConnection } = await import('./registry.js')
 const { toSummary, loadConnectionFromDisk } = await import('./loader.js')
 const { readBoxDefault, writeBoxDefault } = await import('./default.js')
 const { agentsDir } = await import('../config/paths.js')
+const { clearBoxBackups, readBoxBackups, writeBoxBackups } = await import('./backups.js')
+const { listSchedules, writeSchedule } = await import('../schedules/loader.js')
+const { listTriggers, writeTrigger } = await import('../triggers/loader.js')
 
 const CLAUDE_TOKEN = 'sk-ant-oat-shared-by-two-agents'
 
@@ -40,6 +44,7 @@ beforeEach(async () => {
     for (const id of ['alpha', 'beta', 'gamma', RERUN_CONNECTION_ID]) unloadConnection(id)
     await rm(connectionsDir(), { recursive: true, force: true })
     await rm(agentsDir(), { recursive: true, force: true })
+    await clearBoxBackups()
 })
 
 describe('migrateConnections', () => {
@@ -151,6 +156,58 @@ describe('migrateConnections', () => {
 
         expect((await loadConnectionFromDisk(RERUN_CONNECTION_ID)).config.models).toEqual(['rerun-max', 'rerun-fast', 'rerun-smart'])
         expect(await readBoxDefault()).toEqual({ connectionId: RERUN_CONNECTION_ID, model: 'rerun-max' })
+    })
+
+    // Google stopped serving Gemini 4 Argon to new keys and points them to Gemini 4 Carbon (RER-768).
+    it('moves a Google connection and the box default off Gemini 4 Argon', async () => {
+        await mkdir(connectionDir('alpha'), { recursive: true })
+        const google = { name: 'Google', provider: 'google', models: ['gemini-4-argon', 'gemini-3.8-flash'], extraModels: [], createdAt: '2026-12-04T00:00:00.000Z' }
+        await writeFile(connectionConfigPath('alpha'), JSON.stringify(google, null, 4), 'utf8')
+        await writeBoxDefault({ connectionId: 'alpha', model: 'gemini-4-argon' })
+
+        await migrateConnections()
+
+        expect((await loadConnectionFromDisk('alpha')).config.models).toEqual(['gemini-4-carbon', 'gemini-3.8-flash'])
+        expect(await readBoxDefault()).toEqual({ connectionId: 'alpha', model: 'gemini-4-carbon' })
+    })
+
+    async function seedPinnedOn(connection: { provider: Provider; models: string[]; baseUrl?: string }) {
+        await mkdir(connectionDir('alpha'), { recursive: true })
+        await writeFile(connectionConfigPath('alpha'), JSON.stringify({ name: 'Alpha', extraModels: [], createdAt: '2026-12-04T00:00:00.000Z', ...connection }, null, 4), 'utf8')
+        const pin = { connectionId: 'alpha', provider: connection.provider, model: 'gemini-4-argon' }
+        await seedAgent('seo', pin, {})
+        await writeSchedule('seo', { name: 'Weekly ranks', body: 'Check the ranks.', cron: '0 8 * * 1', ...pin })
+        await writeTrigger('seo', { name: 'Inbound', body: 'Answer them.', ...pin })
+        await writeBoxBackups({ backups: [{ connectionId: 'alpha', model: 'gemini-4-argon' }], rerunCreditLastResort: false })
+    }
+
+    async function pinnedModels() {
+        return {
+            agent: (await readConfig('seo')).model,
+            schedule: (await listSchedules('seo'))[0].model,
+            trigger: (await listTriggers('seo'))[0].model,
+            backup: (await readBoxBackups()).backups[0].model,
+        }
+    }
+
+    // A pin is run as written: left on Argon, every run of that coworker or automation still fails.
+    it('moves the coworkers, automations and backups pinned on Gemini 4 Argon', async () => {
+        await seedPinnedOn({ provider: 'google', models: ['gemini-4-argon'] })
+
+        await reconcileConnections()
+
+        const carbon = 'gemini-4-carbon'
+        expect(await pinnedModels()).toEqual({ agent: carbon, schedule: carbon, trigger: carbon, backup: carbon })
+    })
+
+    it('leaves the same id alone on a connection that is not Google', async () => {
+        await seedPinnedOn({ provider: 'custom', baseUrl: 'https://llm.example.com/v1', models: ['gemini-4-argon'] })
+
+        await reconcileConnections()
+
+        const argon = 'gemini-4-argon'
+        expect((await loadConnectionFromDisk('alpha')).config.models).toEqual([argon])
+        expect(await pinnedModels()).toEqual({ agent: argon, schedule: argon, trigger: argon, backup: argon })
     })
 
     it('provisions the keyless Rerun connection', async () => {

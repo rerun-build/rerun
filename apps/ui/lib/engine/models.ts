@@ -153,7 +153,7 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         section: 'api',
         apiKeyUrl: 'https://aistudio.google.com/apikey',
         models: [
-            model('gemini-4-argon', 5),
+            model('gemini-4-carbon', 5),
             model('gemini-3.8-flash', 4),
             model('gemini-3.6-flash', 3),
             model('gemini-3.5-flash-lite', 2),

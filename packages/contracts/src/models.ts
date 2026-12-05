@@ -43,6 +43,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     'gpt-5.4-mini': 400_000,
     'gpt-4o': 128_000,
     'gpt-4o-mini': 128_000,
+    'gemini-4-carbon': 1_000_000,
     'gemini-4-argon': 1_000_000,
     'gemini-3.8-flash': 1_000_000,
     'gemini-3.6-flash': 1_000_000,
@@ -175,6 +176,7 @@ export const MODEL_LABEL: Record<string, string> = {
     'gpt-5.5': 'GPT-5.5',
     'gpt-5.4': 'GPT-5.4',
     'gpt-5.4-mini': 'GPT-5.4 mini',
+    'gemini-4-carbon': 'Gemini 4 Carbon',
     'gemini-4-argon': 'Gemini 4 Argon',
     'gemini-3.8-flash': 'Gemini 3.8 Flash',
     'gemini-3.6-flash': 'Gemini 3.6 Flash',
@@ -227,12 +229,20 @@ export const MODEL_ALIAS: Record<string, string> = {
     'qwen/qwen3.7-max': RERUN_MODEL,
 }
 
-export function canonicalModelId(id: string): string {
-    return MODEL_ALIAS[id] ?? id
+// A model one provider retired in favour of another. Scoped to that provider: the same id on a custom
+// endpoint or an OpenRouter router is whatever that server serves, and moving it would change the
+// model it is sent.
+const PROVIDER_MODEL_ALIAS: Partial<Record<Provider, Record<string, string>>> = {
+    // Google stopped serving Argon to new API keys on 02/12/2026 and points them to Carbon.
+    google: { 'gemini-4-argon': 'gemini-4-carbon' },
+}
+
+export function canonicalModelId(id: string, provider?: Provider | null): string {
+    return (provider ? PROVIDER_MODEL_ALIAS[provider]?.[id] : undefined) ?? MODEL_ALIAS[id] ?? id
 }
 
 // A stored model list read under today's ids. Deduplicated: a list carrying both spellings of the
 // same model collapses to one entry.
-export function canonicalModelIds(ids: string[]): string[] {
-    return [...new Set(ids.map(canonicalModelId))]
+export function canonicalModelIds(ids: string[], provider?: Provider | null): string[] {
+    return [...new Set(ids.map(id => canonicalModelId(id, provider)))]
 }

@@ -102,7 +102,7 @@ async function connectionForCreate(workspaceId: number): Promise<EngineConnectio
 // its next boot; doing it here too is what spares a fleet update, and the engine's own patch moves
 // the box default off the old spelling at the same time.
 function carriesAliasedModel(connection: BoxConnection): boolean {
-    return [...connection.models, ...connection.extraModels].some(id => canonicalModelId(id) !== id)
+    return [...connection.models, ...connection.extraModels].some(id => canonicalModelId(id, connection.provider) !== id)
 }
 
 async function renameAliasedModels(conn: EngineConnection, list: BoxConnectionsList): Promise<BoxConnectionsList> {
@@ -110,7 +110,7 @@ async function renameAliasedModels(conn: EngineConnection, list: BoxConnectionsL
     if (stale.length === 0) return list
     try {
         for (const connection of stale) {
-            await enginePatchConnection(conn, connection.id, { models: canonicalModelIds(connection.models), extraModels: canonicalModelIds(connection.extraModels) })
+            await enginePatchConnection(conn, connection.id, { models: canonicalModelIds(connection.models, connection.provider), extraModels: canonicalModelIds(connection.extraModels, connection.provider) })
         }
         return await engineListConnections(conn)
     } catch {

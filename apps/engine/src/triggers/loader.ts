@@ -242,6 +242,15 @@ export async function clearTriggerModel(agentId: string, slug: string): Promise<
     })
 }
 
+export async function setTriggerModel(agentId: string, slug: string, model: string): Promise<void> {
+    if (!triggerExists(agentId, slug)) return
+    await withTriggerLock(agentId, slug, async () => {
+        const trigger = await readTriggerForUpdate(agentId, slug)
+        trigger.model = model
+        await writeFileAtomic(triggerFile(agentId, slug), serialize(trigger))
+    })
+}
+
 // The counterpart of `setScheduleEnabled`, and for the same reason: the file is written at its own
 // slug, never at the one `writeTrigger` would re-derive from the name. A trigger switched on without
 // a token (one that arrived from an archive) gets one here, so an enabled trigger always has a URL.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_CONNECTION_MODELS, MODEL_CONTEXT_WINDOW, MODEL_LABEL, OPENCODE_SNAPSHOT, isFreeOpencodeModel, providerSchema } from '@rerun/contracts'
+import { DEFAULT_CONNECTION_MODELS, MODEL_CONTEXT_WINDOW, canonicalModelId, MODEL_LABEL, OPENCODE_SNAPSHOT, isFreeOpencodeModel, providerSchema } from '@rerun/contracts'
 import { ENGINE_MODEL_CATALOG, catalogFor } from './models'
 
 describe('ENGINE_MODEL_CATALOG', () => {
@@ -22,6 +22,20 @@ describe('ENGINE_MODEL_CATALOG', () => {
         for (const { models } of ENGINE_MODEL_CATALOG) {
             for (const { id } of models) expect(MODEL_LABEL[id], `label for ${id}`).toBeDefined()
         }
+    })
+
+    // A connection's first model is what it runs when none is named: seeding one the provider retired
+    // fails every run of a freshly connected workspace (RER-768, Gemini 4 Argon).
+    it('seeds no model that has been renamed or retired', () => {
+        for (const [provider, ids] of Object.entries(DEFAULT_CONNECTION_MODELS)) {
+            for (const id of ids) expect(canonicalModelId(id, providerSchema.parse(provider)), `${provider}: ${id}`).toBe(id)
+        }
+    })
+
+    // The same id on a custom endpoint is whatever that server serves: only Google's moved.
+    it('moves a retired Google model on the Google connection only', () => {
+        expect(canonicalModelId('gemini-4-argon', 'google')).toBe('gemini-4-carbon')
+        expect(canonicalModelId('gemini-4-argon', 'custom')).toBe('gemini-4-argon')
     })
 
     it('answers for a provider it has never heard of', () => {
