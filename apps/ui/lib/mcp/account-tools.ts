@@ -183,11 +183,16 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'update_agent',
         description:
-            'Update a coworker. Every field is optional and only what you pass is changed. Use `soul` to rewrite its prompt. Never change `tools` or `selfImprovement` unless the user explicitly asked for that change. To change what it runs on, read list_ai_connections first and pass `connectionId` with `model`, and `effort` for how long it thinks; the response then carries `runsOn`, the connection, model and effort it really resolves to, which is what to report. Renaming moves the handle too: it is re-derived from the new `name`, and every @oldhandle written into the other coworkers (souls, skills, scheduled tasks, memories) is rewritten to the new one. Pass `handle` only to set a call key that differs from the name. Pass `spaceId` to move the coworker to another Box.',
+            'Update a coworker. Every field is optional and only what you pass is changed. Use `soul` to rewrite its prompt. Never change `tools` or `selfImprovement` unless the user explicitly asked for that change. To change what it runs on, read list_ai_connections first and pass `connectionId` with `model`, and `effort` for how long it thinks; the response then carries `runsOn`, the connection, model and effort it really resolves to, which is what to report. Renaming moves the handle too: it is re-derived from the new `name`, and every @oldhandle written into the other coworkers (souls, skills, scheduled tasks, memories) is rewritten to the new one. Pass `handle` only to set a call key that differs from the name. Pass `spaceId` to move the coworker to another Box. Pass `active` only when the user asks to switch the coworker off or back on.',
         inputSchema: {
             type: 'object',
             properties: {
                 agentId: { type: 'string' },
+                active: {
+                    type: 'boolean',
+                    description:
+                        'false switches the coworker off: its runs in flight stop, its routines and triggers pause, and it answers nobody, while its SOUL, skills, memory, files and place on the board are kept. true switches it back on, with exactly the routines that were running, and needs a free coworker slot on the plan. To stop what it is doing right now, use cancel_run instead.',
+                },
                 spaceId: {
                     type: 'string',
                     description:

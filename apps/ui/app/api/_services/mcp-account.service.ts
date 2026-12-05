@@ -1,4 +1,5 @@
 import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
+import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { assertToolAllowed, turnRulesFor } from '@/lib/workspace/features.server'
 import { AccessDeniedError, agentRowIdOfAnyId, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
@@ -573,16 +574,25 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
 
         case 'update_agent': {
             const agentId = requireString(args.agentId, 'agentId')
-            const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+            const active = typeof args.active === 'boolean' ? args.active : undefined
             const soul = typeof args.soul === 'string' ? args.soul : undefined
             if (soul !== undefined && !soul.trim()) throw new Error('soul cannot be empty. Pass the full new system prompt, or leave soul out to keep the current one.')
+            const look = 'look' in args ? readLook(args.look) : undefined
+            if (active !== undefined) await assertAgentInWorkspace(agentId, 'manage', actor)
+            // Switched on first: the target below refuses a coworker that is off. Switched off last,
+            // so the other changes still reach its engine.
+            if (active === true) await activateAgent(agentId)
+            if (active !== undefined && !Object.keys(args).some(key => key !== 'agentId' && key !== 'active')) {
+                if (active === false) await deactivateAgent(agentId)
+                return { agentId, updated: ['active'], active }
+            }
+            const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
 
             // Checked before the rename and the move below: a refused pin or look must leave nothing done.
             const namesEffort = args.effort !== undefined
             const current = namesModelPin(args) || namesEffort ? await engineGetAgent(conn, engineAgentId) : null
             const checked = await checkedModelPin(conn, engineAgentId, args, current)
             const effort = current ? readEffort(args, checked?.pin, coworkerEffortTarget(checked?.pin, current), current.config.model ? current.config.effort : null) : undefined
-            const look = 'look' in args ? readLook(args.look) : undefined
             const patch: EngineAgentConfigPatch & { soul?: string; install?: string } = readConfigPatch(args, checked?.pin)
             if (effort !== undefined) patch.effort = effort
             const description = asString(args.description)
@@ -616,12 +626,15 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
                 }
             }
 
+            if (active === false) await deactivateAgent(agentId)
+
             const identity = rehandled ?? renamed
             const handleMoved = Boolean(rehandled) || Boolean(renamed?.handleChanged)
             const identityUpdated = [...(renamed ? ['name'] : []), ...(handleMoved ? ['handle'] : [])]
             return {
                 agentId,
-                updated: [...identityUpdated, ...Object.keys(patch), ...(moved ? ['spaceId'] : []), ...(look !== undefined ? ['look'] : [])],
+                updated: [...identityUpdated, ...Object.keys(patch), ...(moved ? ['spaceId'] : []), ...(look !== undefined ? ['look'] : []), ...(active !== undefined ? ['active'] : [])],
+                ...(active !== undefined ? { active } : {}),
                 ...(moved?.ok ? { spaceId: requestedSpaceId, position: moved.position } : {}),
                 ...(identity ? { name: identity.name, handle: identity.handle } : {}),
                 ...(patched && current ? { runsOn: projectRunsOn(patched, checked?.connections ?? (await engineListConnections(conn)).connections) } : {}),

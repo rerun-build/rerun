@@ -4627,7 +4627,7 @@
                 }
             },
             "patch": {
-                "description": "Change a coworker: its name, SOUL, model, tools or Box. Takes every argument of the MCP tool update_agent.",
+                "description": "Change a coworker: its name, SOUL, model, tools or Box, or switch it off and on (`active`). Takes every argument of the MCP tool update_agent.",
                 "operationId": "updateCoworker",
                 "parameters": [
                     {
@@ -4695,7 +4695,7 @@
                         ]
                     }
                 ],
-                "summary": "Change a coworker: its name, SOUL, model, tools or Box.",
+                "summary": "Change a coworker: its name, SOUL, model, tools or Box, or switch it off and on (`active`).",
                 "tags": [
                     "coworkers"
                 ],

@@ -526,7 +526,7 @@ export const organizationApi = {
         method: 'PATCH',
         path: '/workspaces/{workspaceId}/coworkers/{coworkerId}',
         access: 'write',
-        description: 'Change a coworker: its name, SOUL, model, tools or Box. Takes every argument of the MCP tool update_agent.',
+        description: 'Change a coworker: its name, SOUL, model, tools or Box, or switch it off and on (`active`). Takes every argument of the MCP tool update_agent.',
         params: coworkerPath,
         body: toolArgumentsSchema,
         response: toolResultSchema,

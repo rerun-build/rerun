@@ -209,7 +209,7 @@ A self-hosted install can allow them with `RERUN_WEBHOOKS_PRIVATE_URLS=on`, to p
 | --- | --- |
 | `coworker.created` | A coworker joins the workspace, built or installed from a template. |
 | `coworker.updated` | Its name, model, soul or Box changes. |
-| `coworker.paused` | A coworker is turned off. |
+| `coworker.paused` | A coworker is turned off: `change.reason` is `manual` when someone switched it off, `plan_limit` when the plan had no slot left for it, `template_revoked` when the template subscription it came from ended. |
 | `coworker.resumed` | A coworker is turned back on. |
 | `coworker.deleted` | A coworker is removed. |
 
