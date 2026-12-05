@@ -460,6 +460,8 @@
         "contextWindowHelper": "In tokens, for models the server does not size itself",
         "vision": "Models see images",
         "visionHelper": "Screenshots and the computer need it",
+        "responsesApi": "Use the Responses API",
+        "responsesApiHelper": "For reasoning models that refuse tools over chat, like GPT on Azure",
         "probe": {
             "unreachableCloud": "Could not reach {host}. It has to be a public address that answers.",
             "unreachableLocal": "Could not reach {host}. Check the server is running and reachable from the engine.",

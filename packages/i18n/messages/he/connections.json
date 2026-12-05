@@ -383,6 +383,8 @@
         "contextWindowHelper": "בטוקנים, למודלים שהשרת לא מגדיר להם גודל בעצמו",
         "vision": "המודלים רואים תמונות",
         "visionHelper": "צילומי מסך והמחשב צריכים את זה",
+        "responsesApi": "שימוש ב-Responses API",
+        "responsesApiHelper": "למודלי היסק שדוחים כלים בצ'אט, כמו GPT ב-Azure",
         "probe": {
             "unreachableCloud": "לא ניתן להגיע אל {host}. זו צריכה להיות כתובת ציבורית שעונה.",
             "unreachableLocal": "לא ניתן להגיע אל {host}. צריך לבדוק שהשרת פועל ונגיש מהמנוע.",

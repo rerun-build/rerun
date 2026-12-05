@@ -383,6 +383,8 @@
         "contextWindowHelper": "بالرموز، للنماذج التي لا يحدد الخادم حجمها",
         "vision": "النماذج ترى الصور",
         "visionHelper": "تحتاجها لقطات الشاشة والكمبيوتر",
+        "responsesApi": "استخدام Responses API",
+        "responsesApiHelper": "لنماذج الاستدلال التي ترفض الأدوات عبر المحادثة، مثل GPT على Azure",
         "probe": {
             "unreachableCloud": "تعذّر الوصول إلى {host}. يجب أن يكون عنوانًا عامًا يستجيب.",
             "unreachableLocal": "تعذّر الوصول إلى {host}. تحقق من أن الخادم يعمل ويمكن للمحرك الوصول إليه.",

@@ -100,6 +100,14 @@ export function CustomEndpointSettings({ connection, onPatch, onBaseUrl, onKeys 
                 <Field orientation="row" label={t('vision')} helperText={t('visionHelper')} htmlFor={`custom-vision-${connection.id}`}>
                     <Switch id={`custom-vision-${connection.id}`} checked={connection.vision === true} onCheckedChange={vision => onPatch({ vision })} className="shrink-0" />
                 </Field>
+                <Field orientation="row" label={t('responsesApi')} helperText={t('responsesApiHelper')} htmlFor={`custom-wire-${connection.id}`}>
+                    <Switch
+                        id={`custom-wire-${connection.id}`}
+                        checked={connection.wire === 'responses'}
+                        onCheckedChange={responses => onPatch({ wire: responses ? 'responses' : 'chat' })}
+                        className="shrink-0"
+                    />
+                </Field>
             </div>
         </DetailBlock>
     )

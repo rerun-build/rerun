@@ -383,6 +383,8 @@
         "contextWindowHelper": "以 token 计，适用于服务器未自行设定大小的模型",
         "vision": "模型可识别图片",
         "visionHelper": "截图和电脑操作需要此功能",
+        "responsesApi": "使用 Responses API",
+        "responsesApiHelper": "适用于在聊天接口中拒绝工具的推理模型，例如 Azure 上的 GPT",
         "probe": {
             "unreachableCloud": "无法连接到 {host}。它必须是一个可以响应的公网地址。",
             "unreachableLocal": "无法连接到 {host}。请检查服务器是否正在运行，且引擎可以访问。",

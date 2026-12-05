@@ -383,6 +383,8 @@
         "contextWindowHelper": "En jetons, pour les modèles dont le serveur n’indique pas la taille",
         "vision": "Les modèles voient les images",
         "visionHelper": "Nécessaire pour les captures d’écran et l’ordinateur",
+        "responsesApi": "Utiliser l’API Responses",
+        "responsesApiHelper": "Pour les modèles de raisonnement qui refusent les outils en chat, comme GPT sur Azure",
         "probe": {
             "unreachableCloud": "Impossible de joindre {host}. Il faut une adresse publique qui répond.",
             "unreachableLocal": "Impossible de joindre {host}. Vérifiez que le serveur tourne et que l’engine peut le joindre.",

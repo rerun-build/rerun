@@ -383,6 +383,8 @@
         "contextWindowHelper": "In tokens, voor modellen waarvan de server de grootte niet zelf opgeeft",
         "vision": "Modellen zien afbeeldingen",
         "visionHelper": "Nodig voor screenshots en de computer",
+        "responsesApi": "De Responses API gebruiken",
+        "responsesApiHelper": "Voor redeneermodellen die tools via chat weigeren, zoals GPT op Azure",
         "probe": {
             "unreachableCloud": "Kon {host} niet bereiken. Het moet een openbaar adres zijn dat antwoordt.",
             "unreachableLocal": "Kon {host} niet bereiken. Controleer of de server draait en bereikbaar is vanaf de engine.",
