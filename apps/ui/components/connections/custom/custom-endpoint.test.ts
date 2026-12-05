@@ -30,9 +30,17 @@ describe('probeProblemMessage', () => {
 
     it('points at the tunnel, not at a key, when a server refuses a request that carried none', () => {
         expect(probeProblemMessage(t, result('unauthorized', '403'), undefined, true, false)).toBe(
-            'The server refused the request without a key (403). Behind a tunnel, Ollama needs --http-host-header localhost:11434 on the tunnel, or paste the key the server expects.'
+            'The server refused the request without a key (403). Behind a tunnel, Ollama needs --http-host-header localhost:11434 on the tunnel. Behind Cloudflare Access, add its service token as headers. Otherwise, paste the key the server expects.'
         )
         expect(probeProblemMessage(t, result('unauthorized', '401 Invalid API key'), undefined, true, true)).toBe('The server turned this key down. Check it was copied in full.')
+    })
+
+    it('names the headers when the request that was refused carried some', () => {
+        expect(probeProblemMessage(t, result('unauthorized', '403 Cloudflare Access'), undefined, true, false, true)).toBe('The server refused the request (403). Check the key and the headers were copied in full.')
+    })
+
+    it('asks for the service token, not for another key, when Cloudflare Access turned a keyed request away', () => {
+        expect(probeProblemMessage(t, result('unauthorized', '403 Cloudflare Access'), undefined, true, true)).toBe('Cloudflare Access turned the request away. Add its service token as headers: CF-Access-Client-Id and CF-Access-Client-Secret.')
     })
 })
 

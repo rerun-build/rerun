@@ -387,12 +387,28 @@
             "unreachableCloud": "無法連線到 {host}。必須是會回應的公開網址。",
             "unreachableLocal": "無法連線到 {host}。請確認伺服器正在執行，且引擎可以連線到它。",
             "unauthorized": "伺服器拒絕了這把金鑰。請確認已完整複製。",
-            "forbiddenNoKey": "伺服器拒絕了沒有金鑰的請求（{status}）。在通道後面，Ollama 需要在通道上加上 --http-host-header localhost:11434，或貼上伺服器需要的金鑰。",
+            "unauthorizedHeaders": "伺服器拒絕了請求（{status}）。請確認金鑰和標頭已完整複製。",
+            "cloudflareAccess": "Cloudflare Access 拒絕了請求。請將它的服務權杖新增為標頭：CF-Access-Client-Id 和 CF-Access-Client-Secret。",
+            "forbiddenNoKey": "伺服器拒絕了沒有金鑰的請求（{status}）。在通道後面，Ollama 需要在通道上加上 --http-host-header localhost:11434。在 Cloudflare Access 後面，請把它的服務權杖新增為標頭。否則，請貼上伺服器需要的金鑰。",
             "notListed": "這個伺服器沒有列出模型。請輸入要執行的模型 ID。",
             "refused": "伺服器拒絕了 {model}：{detail}",
             "refusedPlain": "伺服器拒絕了 {model}。",
             "refusedUnnamedDetail": "伺服器拒絕了這個模型：{detail}",
             "refusedUnnamed": "伺服器拒絕了這個模型。"
+        },
+        "headers": {
+            "add": "新增標頭",
+            "addOne": "新增一個標頭",
+            "title": "標頭",
+            "helper": "隨每個請求送出，例如 Cloudflare Access 服務權杖",
+            "name": "標頭",
+            "value": "值",
+            "saved": "已儲存，輸入即可取代",
+            "saveFailed": "無法儲存這個標頭。",
+            "invalid": "請檢查標頭 {name}：它需要一個由一般字元組成的值，名稱只能由字母、數字和連字號組成，不能重複，且不能是 Authorization、Host 或 Content-Type。",
+            "removeTitle": "移除標頭 {name}？",
+            "removeDescription": "傳送到伺服器的請求將不再帶有它。需要它的伺服器會拒絕這些請求。",
+            "remove": "移除"
         }
     },
     "grok": {

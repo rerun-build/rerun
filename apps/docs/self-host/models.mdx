@@ -60,6 +60,8 @@ A reasoning model's thinking, such as DeepSeek's or Mistral Large's (`mistral-la
 
 The engine is the one that calls the server, so the address has to work from the engine, not from your browser. With the Docker Compose setup, `localhost` inside the engine container is the container itself: Rerun tries `host.docker.internal` for you when `localhost` does not answer. It also tries `https` for an `http` address and adds `/v1` when you left it out, and the address that worked is the one saved. A new address typed in the connection later goes through the same check, and is only kept once the server answers there.
 
+A server behind a gate that wants more than a key, such as Cloudflare Access, takes headers of your own: click **Add headers** under the key and add each one by name and value (`CF-Access-Client-Id` and `CF-Access-Client-Secret` for a Cloudflare service token, see [Behind Cloudflare Access](/agents/configure#behind-cloudflare-access)). Up to 20 headers, stored as secrets: `Authorization` stays the key's, and `Host`, `Content-Type`, `Content-Length`, `Connection`, `Transfer-Encoding`, `Keep-Alive`, `Upgrade` and `Expect` are refused. A value takes plain characters only: a pasted curly quote or a line break is refused.
+
 <Warning>
   Ollama keeps a 4k-token context by default, and a coworker's instructions and tools alone take about 28k. Start Ollama with `OLLAMA_CONTEXT_LENGTH=32768` (or more) or the model reads a cut prompt without saying so. On Linux, also set `OLLAMA_HOST=0.0.0.0` so the engine's container can reach it.
 </Warning>
@@ -68,6 +70,7 @@ In the connection, under **Endpoint**:
 
 - **Context window** is used for models the server does not size itself (Ollama never does). Rerun compacts a conversation before it fills the window, also in the middle of a long run, 128k when nothing is set.
 - **Models see images** stays off by default. Turn it on for a vision model: screenshots and the computer tools need it.
+- **Headers** lists the headers sent with every request, by name only. Type a new value to replace one, add one, or remove it with the bin.
 - Add a model the server serves but does not list by its id.
 
 Small models are uneven at calling tools, which every coworker does all the time. A model of 30B parameters or more, or a hosted one, gives far better results than a 4B one.

@@ -387,12 +387,28 @@
             "unreachableCloud": "לא ניתן להגיע אל {host}. זו צריכה להיות כתובת ציבורית שעונה.",
             "unreachableLocal": "לא ניתן להגיע אל {host}. צריך לבדוק שהשרת פועל ונגיש מהמנוע.",
             "unauthorized": "השרת דחה את המפתח הזה. צריך לבדוק שהוא הועתק במלואו.",
-            "forbiddenNoKey": "השרת דחה את הבקשה בלי מפתח ({status}). מאחורי מנהרה, Ollama צריך את --http-host-header localhost:11434 במנהרה, או להדביק את המפתח שהשרת מצפה לו.",
+            "unauthorizedHeaders": "השרת דחה את הבקשה ({status}). צריך לבדוק שהמפתח והכותרות הועתקו במלואם.",
+            "cloudflareAccess": "Cloudflare Access דחה את הבקשה. צריך להוסיף את אסימון השירות שלו ככותרות: CF-Access-Client-Id ו-CF-Access-Client-Secret.",
+            "forbiddenNoKey": "השרת דחה את הבקשה בלי מפתח ({status}). מאחורי מנהרה, Ollama צריך את --http-host-header localhost:11434 במנהרה. מאחורי Cloudflare Access, צריך להוסיף את אסימון השירות שלו ככותרות. אחרת, צריך להדביק את המפתח שהשרת מצפה לו.",
             "notListed": "השרת הזה לא מציג את המודלים שלו. צריך להקליד את המזהה של המודל להרצה.",
             "refused": "השרת דחה את {model}: {detail}",
             "refusedPlain": "השרת דחה את {model}.",
             "refusedUnnamedDetail": "השרת דחה את המודל הזה: {detail}",
             "refusedUnnamed": "השרת דחה את המודל הזה."
+        },
+        "headers": {
+            "add": "הוספת כותרות",
+            "addOne": "הוספת כותרת",
+            "title": "כותרות",
+            "helper": "נשלחות עם כל בקשה, למשל אסימון שירות של Cloudflare Access",
+            "name": "כותרת",
+            "value": "ערך",
+            "saved": "נשמר, צריך להקליד כדי להחליף",
+            "saveFailed": "לא ניתן היה לשמור את הכותרת.",
+            "invalid": "צריך לבדוק את הכותרת {name}: היא צריכה ערך של תווים פשוטים ושם של אותיות, ספרות ומקפים, שמופיע פעם אחת ושונה מ-Authorization, Host ו-Content-Type.",
+            "removeTitle": "להסיר את הכותרת {name}?",
+            "removeDescription": "הבקשות לשרת יפסיקו לשאת אותה. שרת שזקוק לה ידחה אותן.",
+            "remove": "הסרה"
         }
     },
     "grok": {

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
 import { EngineRequestError } from '@/lib/engine/client'
-import { addAiConnection, updateAiConnection } from './ai-connection.service'
+import { addAiConnection, createAiConnection, probeCustomEndpoint, updateAiConnection, updateAiConnectionKeys } from './ai-connection.service'
 
 type EngineClient = typeof import('@/lib/engine/client')
 
@@ -12,6 +12,8 @@ const engine = vi.hoisted(() => ({
     patchConnection: vi.fn<EngineClient['patchConnection']>(),
     listConnections: vi.fn<EngineClient['listConnections']>(),
     supportsCustomProvider: vi.fn<EngineClient['supportsCustomProvider']>(),
+    supportsCustomHeaders: vi.fn<EngineClient['supportsCustomHeaders']>(),
+    updateConnectionKeys: vi.fn<EngineClient['updateConnectionKeys']>(),
     probeCustomEndpoint: vi.fn<EngineClient['probeCustomEndpoint']>(),
 }))
 
@@ -42,6 +44,7 @@ const custom = (overrides: Partial<BoxConnection> = {}): BoxConnection => ({
     cliModels: null,
     providerModels: null,
     discoveredModels: listed,
+    customHeaders: [],
     ...overrides,
 })
 
@@ -52,6 +55,8 @@ beforeEach(() => {
     engine.patchConnection.mockReset()
     engine.listConnections.mockReset().mockResolvedValue({ connections: [], default: null, backups: { backups: [], rerunCreditLastResort: false } })
     engine.supportsCustomProvider.mockReset().mockResolvedValue(true)
+    engine.supportsCustomHeaders.mockReset().mockResolvedValue(true)
+    engine.updateConnectionKeys.mockReset().mockResolvedValue([])
     engine.probeCustomEndpoint.mockReset().mockResolvedValue(probed())
 })
 
@@ -120,5 +125,53 @@ describe('a custom endpoint address edited after it was added', () => {
         const other = new EngineRequestError('rerun-engine PATCH /connections/conn-custom failed: 400 bad', 400)
         engine.patchConnection.mockRejectedValue(other)
         await expect(updateAiConnection(7, 'conn-custom', { name: 'Ollama 2' })).rejects.toBe(other)
+    })
+})
+
+// Headers of a custom endpoint, a Cloudflare Access service token for one, are keys of the connection.
+describe('the headers of a custom endpoint', () => {
+    const SERVICE_TOKEN = { 'CF-Access-Client-Id': 'id.access', 'CF-Access-Client-Secret': 'secret-value' }
+    const asKeys = { 'CUSTOM_HEADER_CF-Access-Client-Id': 'id.access', 'CUSTOM_HEADER_CF-Access-Client-Secret': 'secret-value' }
+
+    it('go to the probe and are stored as keys of the connection', async () => {
+        await probeCustomEndpoint(7, { baseUrl: ANSWERED, headers: SERVICE_TOKEN })
+        expect(engine.probeCustomEndpoint).toHaveBeenCalledWith(expect.anything(), { baseUrl: ANSWERED, headers: SERVICE_TOKEN })
+        await createAiConnection(7, { name: 'Gated', provider: 'custom', baseUrl: ANSWERED, models: [], extraModels: [], keys: asKeys })
+        expect(engine.createConnection).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ keys: asKeys }))
+    })
+
+    it('refuse a name no request could carry, before the machine is asked', async () => {
+        await expect(probeCustomEndpoint(7, { baseUrl: ANSWERED, headers: { Host: 'x' } })).rejects.toMatchObject({ code: 'customHeaderInvalid', params: { header: 'Host' } })
+        await expect(updateAiConnectionKeys(7, 'conn-custom', { set: { 'CUSTOM_HEADER_bad name': 'x' } })).rejects.toMatchObject({ code: 'customHeaderInvalid' })
+        expect(engine.probeCustomEndpoint).not.toHaveBeenCalled()
+        expect(engine.updateConnectionKeys).not.toHaveBeenCalled()
+    })
+
+    it('wait for an engine that sends them', async () => {
+        engine.supportsCustomHeaders.mockResolvedValue(false)
+        await expect(createAiConnection(7, { name: 'Gated', provider: 'custom', baseUrl: ANSWERED, models: [], extraModels: [], keys: asKeys })).rejects.toMatchObject({ code: 'customHeadersNeedUpdate' })
+        await expect(updateAiConnectionKeys(7, 'conn-custom', { set: { 'CUSTOM_HEADER_CF-Access-Client-Id': 'id' } })).rejects.toMatchObject({ code: 'customHeadersNeedUpdate' })
+        await updateAiConnectionKeys(7, 'conn-custom', { remove: ['CUSTOM_HEADER_CF-Access-Client-Id'] })
+        expect(engine.createConnection).not.toHaveBeenCalled()
+        expect(engine.updateConnectionKeys).toHaveBeenCalledTimes(1)
+    })
+
+    it('are named when an edited address turns the request away with them', async () => {
+        engine.patchConnection.mockRejectedValue(
+            new EngineRequestError(`rerun-engine PATCH /connections/conn-custom failed: 422 ${JSON.stringify({ error: 'custom endpoint did not answer', probe: probed({ models: [], problem: 'unauthorized', detail: '403 Forbidden' }), keyGiven: false, headersGiven: true })}`, 422)
+        )
+        await expect(updateAiConnection(7, 'conn-custom', { baseUrl: 'https://gated.example.com/v1' })).rejects.toMatchObject({ code: 'customUnauthorizedHeaders', params: { status: '403' } })
+    })
+
+    it('are asked for when Cloudflare Access turned away an address edited on a connection that has a key', async () => {
+        engine.patchConnection.mockRejectedValue(
+            new EngineRequestError(`rerun-engine PATCH /connections/conn-custom failed: 422 ${JSON.stringify({ error: 'custom endpoint did not answer', probe: probed({ models: [], problem: 'unauthorized', detail: '403 Cloudflare Access' }), keyGiven: true, headersGiven: false })}`, 422)
+        )
+        await expect(updateAiConnection(7, 'conn-custom', { baseUrl: 'https://gated.example.com/v1' })).rejects.toMatchObject({ code: 'customCloudflareAccess' })
+    })
+
+    it('refuse a value fetch could not send, such as a pasted curly quote', async () => {
+        await expect(updateAiConnectionKeys(7, 'conn-custom', { set: { 'CUSTOM_HEADER_CF-Access-Client-Secret': 'abc’def' } })).rejects.toMatchObject({ code: 'customHeaderInvalid', params: { header: 'CF-Access-Client-Secret' } })
+        expect(engine.updateConnectionKeys).not.toHaveBeenCalled()
     })
 })

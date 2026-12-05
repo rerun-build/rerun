@@ -10,6 +10,7 @@ import { CONNECTION_REVEAL_MS, ConnectionPassed, ConnectionTestSteps, faultyFiel
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { PairRows, type Pair } from '@/components/ui/pair-rows'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { packageOf, type ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
@@ -80,8 +81,6 @@ export function VaultAddSecret({ onAdded }: { onAdded: (itemId: string) => Promi
     )
 }
 
-type Pair = { name: string; value: string }
-
 // What a pasted server says about its target, kept whole so arguments with spaces survive.
 type PastedTarget = { text: string; url?: string; transport: ParsedMcpServer['transport']; command?: string; args: string[] }
 
@@ -137,31 +136,6 @@ function secretsOf(form: VaultMcpForm): { headers: Pair[]; env: Pair[] } {
 }
 
 const inputOf = (form: VaultMcpForm) => ({ name: form.name.trim(), ...whereOf(form), ...secretsOf(form) })
-
-// One line per value the server needs, its name next to a value that stays masked.
-function PairRows({ id, pairs, nameLabel, valueLabel, optional, valuePlaceholder, tint, faulty, onChange }: { id: string; pairs: Pair[]; nameLabel: string; valueLabel: string; optional?: boolean; valuePlaceholder?: string; tint?: string; faulty?: boolean; onChange: (pairs: Pair[]) => void }) {
-    const update = (index: number, patch: Partial<Pair>) => onChange(pairs.map((pair, i) => (i === index ? { ...pair, ...patch } : pair)))
-    return (
-        <div className="space-y-4 sm:space-y-2">
-            {pairs.map((pair, index) => {
-                const first = index === 0
-                return (
-                    <div key={index} className="grid gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]">
-                        <Field label={first ? nameLabel : undefined} htmlFor={`${id}-name-${index}`} optional={first && optional}>
-                            <Input id={`${id}-name-${index}`} aria-label={first ? undefined : nameLabel} className={cn('font-mono', pair.value && tint)} value={pair.name} title={pair.name} onChange={e => update(index, { name: e.target.value })} />
-                        </Field>
-                        <Field label={first ? valueLabel : undefined} htmlFor={`${id}-value-${index}`} optional={first && optional}>
-                            <div className="relative rounded-lg">
-                                <Input id={`${id}-value-${index}`} aria-label={first ? undefined : valueLabel} className={cn(pair.value && tint)} type="password" autoComplete="off" value={pair.value} onChange={e => update(index, { value: e.target.value })} placeholder={valuePlaceholder} />
-                                {faulty && pair.value && <BorderBeam pattern="arcs" tone="red" width={1} outset={1} />}
-                            </div>
-                        </Field>
-                    </div>
-                )
-            })}
-        </div>
-    )
-}
 
 // A custom MCP server: an address (or a command the box starts) and, when it takes a key, the header
 // that carries it. A server with no key signs in from the entry once added. A pasted JSON config can

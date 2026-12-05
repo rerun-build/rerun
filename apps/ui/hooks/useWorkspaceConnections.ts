@@ -5,7 +5,7 @@ import { createAiConnectionAction, deleteAiConnectionAction, listAiConnectionsAc
 import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { connectionMethod, trackAiConnectionConnected, trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { BoxBackupModels, BoxConnection, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
-import { NO_BOX_BACKUPS, type Provider } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, NO_BOX_BACKUPS, type Provider } from '@rerun/contracts'
 import type { AiConnectionSurface } from '@rerun/analytics'
 import { track } from '@rerun/analytics/client'
 import { useCallback, useEffect, useSyncExternalStore } from 'react'
@@ -161,7 +161,8 @@ export function useWorkspaceConnections({ revalidate = false }: { revalidate?: b
         async (id: string, body: { set?: Record<string, string>; remove?: string[] }, surface: AiConnectionSurface) => {
             const provider = snapshot.connections.find(c => c.id === id)?.provider
             const result = await updateAiConnectionKeysAction(id, body)
-            if (provider && body.set) {
+            // A header of a custom endpoint is no new credential.
+            if (provider && body.set && CONNECTION_TOKEN_KEY[provider] in body.set) {
                 if (result.success) trackAiConnectionConnected(provider, body.set, surface)
                 else trackAiConnectionFailed(provider, connectionMethod(provider, body.set), surface, 'rejected', result.error)
             }

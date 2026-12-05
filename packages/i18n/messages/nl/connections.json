@@ -387,12 +387,28 @@
             "unreachableCloud": "Kon {host} niet bereiken. Het moet een openbaar adres zijn dat antwoordt.",
             "unreachableLocal": "Kon {host} niet bereiken. Controleer of de server draait en bereikbaar is vanaf de engine.",
             "unauthorized": "De server weigerde deze sleutel. Controleer of hij volledig is gekopieerd.",
-            "forbiddenNoKey": "De server weigerde het verzoek zonder sleutel ({status}). Achter een tunnel heeft Ollama --http-host-header localhost:11434 op de tunnel nodig, of plak de sleutel die de server verwacht.",
+            "unauthorizedHeaders": "De server weigerde het verzoek ({status}). Controleer of de sleutel en de headers volledig zijn gekopieerd.",
+            "cloudflareAccess": "Cloudflare Access weigerde het verzoek. Voeg zijn servicetoken toe als headers: CF-Access-Client-Id en CF-Access-Client-Secret.",
+            "forbiddenNoKey": "De server weigerde het verzoek zonder sleutel ({status}). Achter een tunnel heeft Ollama --http-host-header localhost:11434 op de tunnel nodig. Achter Cloudflare Access voeg je het service token toe als headers. Plak anders de sleutel die de server verwacht.",
             "notListed": "Deze server vermeldt zijn modellen niet. Typ het id van het model dat moet draaien.",
             "refused": "De server weigerde {model}: {detail}",
             "refusedPlain": "De server weigerde {model}.",
             "refusedUnnamedDetail": "De server weigerde dit model: {detail}",
             "refusedUnnamed": "De server weigerde dit model."
+        },
+        "headers": {
+            "add": "Headers toevoegen",
+            "addOne": "Header toevoegen",
+            "title": "Headers",
+            "helper": "Wordt met elk verzoek meegestuurd, zoals een Cloudflare Access service token",
+            "name": "Header",
+            "value": "Waarde",
+            "saved": "Opgeslagen, typ om te vervangen",
+            "saveFailed": "De header kon niet worden opgeslagen.",
+            "invalid": "Controleer de header {name}: hij heeft een waarde van gewone tekens nodig, en een naam van letters, cijfers en streepjes die één keer voorkomt en niet Authorization, Host of Content-Type is.",
+            "removeTitle": "De header {name} verwijderen?",
+            "removeDescription": "Verzoeken naar de server bevatten hem niet meer. Een server die hem nodig heeft, weigert ze.",
+            "remove": "Verwijderen"
         }
     },
     "grok": {

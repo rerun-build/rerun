@@ -4,6 +4,7 @@ import {
     ENGINE_CAPABILITY_OPENCODE,
     ENGINE_CAPABILITY_GROK,
     ENGINE_CAPABILITY_CUSTOM,
+    ENGINE_CAPABILITY_CUSTOM_HEADERS,
     customProbeResultSchema,
     desktopStatusSchema,
     type CustomProbeInput,
@@ -891,6 +892,10 @@ export async function supportsGrok(conn: EngineConnection): Promise<boolean> {
 
 export async function supportsCustomProvider(conn: EngineConnection): Promise<boolean> {
     return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_CUSTOM)
+}
+
+export async function supportsCustomHeaders(conn: EngineConnection): Promise<boolean> {
+    return (await engineCapabilities(conn)).has(ENGINE_CAPABILITY_CUSTOM_HEADERS)
 }
 
 export async function supportsScheduleRename(conn: EngineConnection): Promise<boolean> {

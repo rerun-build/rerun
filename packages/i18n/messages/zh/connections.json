@@ -387,12 +387,28 @@
             "unreachableCloud": "无法连接到 {host}。它必须是一个可以响应的公网地址。",
             "unreachableLocal": "无法连接到 {host}。请检查服务器是否正在运行，且引擎可以访问。",
             "unauthorized": "服务器拒绝了此密钥。请检查是否完整复制。",
-            "forbiddenNoKey": "服务器拒绝了不带密钥的请求（{status}）。在隧道后面，Ollama 需要在隧道上加 --http-host-header localhost:11434，或者粘贴服务器需要的密钥。",
+            "unauthorizedHeaders": "服务器拒绝了请求（{status}）。请检查密钥和请求头是否完整复制。",
+            "cloudflareAccess": "Cloudflare Access 拒绝了请求。请将它的服务令牌添加为请求头：CF-Access-Client-Id 和 CF-Access-Client-Secret。",
+            "forbiddenNoKey": "服务器拒绝了不带密钥的请求（{status}）。在隧道后面，Ollama 需要在隧道上加 --http-host-header localhost:11434。在 Cloudflare Access 后面，请把它的服务令牌添加为请求头。否则，请粘贴服务器需要的密钥。",
             "notListed": "此服务器未列出其模型。请输入要运行的模型 ID。",
             "refused": "服务器拒绝了 {model}：{detail}",
             "refusedPlain": "服务器拒绝了 {model}。",
             "refusedUnnamedDetail": "服务器拒绝了此模型：{detail}",
             "refusedUnnamed": "服务器拒绝了此模型。"
+        },
+        "headers": {
+            "add": "添加请求头",
+            "addOne": "添加一个请求头",
+            "title": "请求头",
+            "helper": "随每个请求发送，例如 Cloudflare Access 服务令牌",
+            "name": "请求头",
+            "value": "值",
+            "saved": "已保存，输入即可替换",
+            "saveFailed": "无法保存此请求头。",
+            "invalid": "请检查请求头 {name}：它需要一个由普通字符组成的值，名称只能由字母、数字和连字符组成，不能重复，且不能是 Authorization、Host 或 Content-Type。",
+            "removeTitle": "移除请求头 {name}？",
+            "removeDescription": "发往服务器的请求将不再携带它。需要它的服务器会拒绝这些请求。",
+            "remove": "移除"
         }
     },
     "grok": {

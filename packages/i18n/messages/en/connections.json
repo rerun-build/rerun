@@ -464,12 +464,28 @@
             "unreachableCloud": "Could not reach {host}. It has to be a public address that answers.",
             "unreachableLocal": "Could not reach {host}. Check the server is running and reachable from the engine.",
             "unauthorized": "The server turned this key down. Check it was copied in full.",
-            "forbiddenNoKey": "The server refused the request without a key ({status}). Behind a tunnel, Ollama needs --http-host-header localhost:11434 on the tunnel, or paste the key the server expects.",
+            "forbiddenNoKey": "The server refused the request without a key ({status}). Behind a tunnel, Ollama needs --http-host-header localhost:11434 on the tunnel. Behind Cloudflare Access, add its service token as headers. Otherwise, paste the key the server expects.",
             "notListed": "This server does not list its models. Type the id of the one to run.",
             "refused": "The server refused {model}: {detail}",
             "refusedPlain": "The server refused {model}.",
             "refusedUnnamedDetail": "The server refused this model: {detail}",
-            "refusedUnnamed": "The server refused this model."
+            "refusedUnnamed": "The server refused this model.",
+            "unauthorizedHeaders": "The server refused the request ({status}). Check the key and the headers were copied in full.",
+            "cloudflareAccess": "Cloudflare Access turned the request away. Add its service token as headers: CF-Access-Client-Id and CF-Access-Client-Secret."
+        },
+        "headers": {
+            "add": "Add headers",
+            "addOne": "Add a header",
+            "title": "Headers",
+            "helper": "Sent with every request, such as a Cloudflare Access service token",
+            "name": "Header",
+            "value": "Value",
+            "saved": "Saved, type to replace",
+            "saveFailed": "The header could not be saved.",
+            "invalid": "Check the header {name}: it needs a value of plain characters, and a name of letters, digits and dashes, used once and other than Authorization, Host or Content-Type.",
+            "removeTitle": "Remove the {name} header?",
+            "removeDescription": "Requests to the server stop carrying it. A server that needs it will refuse them.",
+            "remove": "Remove"
         }
     },
     "grok": {

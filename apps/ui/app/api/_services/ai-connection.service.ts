@@ -41,6 +41,7 @@ import {
     deleteConnection as engineDeleteConnection,
     getConnectionUsage as engineGetConnectionUsage,
     probeCustomEndpoint as engineProbeCustomEndpoint,
+    supportsCustomHeaders,
     supportsCustomProvider,
     supportsGrok,
     supportsOpencode,
@@ -62,7 +63,7 @@ import { assertPublicUrl } from '@/lib/net/public-fetch'
 import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customProbeResultSchema, probeRefusalStatus, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
@@ -210,6 +211,15 @@ function assertNotPastedGrok(provider: CreateBoxConnectionInput['provider'], { s
 
 type SignInOrigin = { signedIn?: boolean }
 
+// Headers of a custom endpoint are keys of the connection (`CUSTOM_HEADER_<name>`). An engine that
+// does not send them would keep them without a word, so it is asked first.
+async function assertCustomHeaders(conn: EngineConnection, headers: Record<string, string>): Promise<void> {
+    if (Object.keys(headers).length === 0) return
+    const found = customHeadersProblem(headers)
+    if (found) throw new ConnectionInputError('customHeaderInvalid', { header: found.header })
+    if (!(await supportsCustomHeaders(conn))) throw new ConnectionInputError('customHeadersNeedUpdate')
+}
+
 // Throws NoPlanError (capacity.service) when the workspace has no plan: without one there is no machine to hold a
 // credential, whatever the user pastes.
 export async function createAiConnection(workspaceId: number, params: CreateBoxConnectionInput, origin: SignInOrigin = {}): Promise<BoxConnection> {
@@ -219,6 +229,7 @@ export async function createAiConnection(workspaceId: number, params: CreateBoxC
     await assertClaudePlanOffered(workspaceId, params.provider)
     const conn = await connectionForCreate(workspaceId)
     await assertProviderOffered(params.provider, conn)
+    await assertCustomHeaders(conn, customHeadersOf(params.keys ?? {}))
     const keyProblem = await providerKeyProblem(params.provider, params.keys, params.baseUrl)
     if (keyProblem) throw new ConnectionInputError(keyProblem.code, keyProblem.params)
     return engineCreateConnection(conn, params)
@@ -230,6 +241,7 @@ export async function probeCustomEndpoint(workspaceId: number, input: CustomProb
     await assertPublicBaseUrl(input.baseUrl)
     const conn = await connectionForCreate(workspaceId)
     if (!(await supportsCustomProvider(conn))) throw new ConnectionInputError('customNeedsUpdate')
+    await assertCustomHeaders(conn, input.headers ?? {})
     return engineProbeCustomEndpoint(conn, input)
 }
 
@@ -242,19 +254,20 @@ export async function updateAiConnection(workspaceId: number, id: string, patch:
     }
 }
 
-const editedAddressRefusalSchema = z.object({ probe: customProbeResultSchema, model: z.string().optional(), keyGiven: z.boolean().default(true) })
+const editedAddressRefusalSchema = z.object({ probe: customProbeResultSchema, model: z.string().optional(), keyGiven: z.boolean().default(true), headersGiven: z.boolean().default(false) })
 
 // The engine refuses an edited custom endpoint address with what its probe found there, said here
 // the way the form says it at creation.
 function editedAddressRefusal(err: unknown): ConnectionInputError | null {
     if (!(err instanceof EngineRequestError) || err.status !== 422) return null
     const parsed = editedAddressRefusalSchema.safeParse(engineErrorBody(err))
-    return parsed.success ? probeRefusal(parsed.data.probe, parsed.data.model, parsed.data.keyGiven) : null
+    return parsed.success ? probeRefusal(parsed.data.probe, parsed.data.model, { keyGiven: parsed.data.keyGiven, headersGiven: parsed.data.headersGiven }) : null
 }
 
 export async function updateAiConnectionKeys(workspaceId: number, id: string, body: { set?: Record<string, string>; remove?: string[] }, origin: SignInOrigin = {}): Promise<void> {
     assertValidClaudeToken(body.set)
     const conn = await getWorkspaceConnection(workspaceId)
+    await assertCustomHeaders(conn, customHeadersOf(body.set ?? {}))
     if (body.set && Object.keys(body.set).length > 0) {
         const target = (await engineListConnections(conn)).connections.find(c => c.id === id)
         if (target) assertNotPastedGrok(target.provider, origin)
@@ -404,18 +417,20 @@ export async function addAiConnection(workspaceId: number, provider: AddableProv
 // provider). `model` is the one typed after a server that does not list its models.
 async function probedCustomEndpoint(workspaceId: number, baseUrl: string, apiKey: string | undefined, model: string | undefined): Promise<{ baseUrl: string; models: string[] }> {
     const probed = await probeCustomEndpoint(workspaceId, { baseUrl, apiKey: apiKey || undefined, model })
-    const refusal = probeRefusal(probed, model, !!apiKey)
+    const refusal = probeRefusal(probed, model, { keyGiven: !!apiKey, headersGiven: false })
     if (refusal) throw refusal
     return { baseUrl: probed.baseUrl, models: probed.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id) }
 }
 
-function probeRefusal(probed: CustomProbeResult, model: string | undefined, keyGiven: boolean): ConnectionInputError | null {
+function probeRefusal(probed: CustomProbeResult, model: string | undefined, { keyGiven, headersGiven }: { keyGiven: boolean; headersGiven: boolean }): ConnectionInputError | null {
     switch (probed.problem) {
         case null:
             return null
         case 'unreachable':
             return new ConnectionInputError(RERUN_CLOUD ? 'customUnreachableCloud' : 'customUnreachableLocal', { host: hostOf(probed.baseUrl) })
         case 'unauthorized':
+            if (headersGiven) return new ConnectionInputError('customUnauthorizedHeaders', { status: probeRefusalStatus(probed.detail) })
+            if (probed.detail === CLOUDFLARE_ACCESS_DETAIL) return new ConnectionInputError('customCloudflareAccess')
             return keyGiven ? new ConnectionInputError('customUnauthorized') : new ConnectionInputError('customForbiddenNoKey', { status: probeRefusalStatus(probed.detail) })
         case 'not_listed':
             return new ConnectionInputError('customNotListed')

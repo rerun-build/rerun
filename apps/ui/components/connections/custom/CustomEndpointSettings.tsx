@@ -1,6 +1,7 @@
 'use client'
 
 import { DetailBlock } from '@/components/connections/DetailBlock'
+import { CustomHeadersSettings } from '@/components/connections/custom/CustomHeadersSettings'
 import { isHttpUrl } from '@/components/connections/custom/custom-endpoint'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -16,6 +17,7 @@ type CustomEndpointSettingsProps = {
     onPatch: (patch: UpdateBoxConnectionInput) => void
     // Resolves with what went wrong, null once the machine kept the address.
     onBaseUrl: (baseUrl: string) => Promise<string | null>
+    onKeys: (change: { set?: Record<string, string>; remove?: string[] }) => Promise<string | null>
 }
 
 function parseWindow(value: string): number | null | undefined {
@@ -29,7 +31,7 @@ function parseWindow(value: string): number | null | undefined {
 // a value that could not be valid yet is an edit in progress, not something to send. A new address
 // is asked to the server first: what it refuses stays in the field with the reason under it, and the
 // form the machine kept (`https`, `/v1`) replaces what was typed.
-export function CustomEndpointSettings({ connection, onPatch, onBaseUrl }: CustomEndpointSettingsProps) {
+export function CustomEndpointSettings({ connection, onPatch, onBaseUrl, onKeys }: CustomEndpointSettingsProps) {
     const t = useTranslations('connections.custom')
     const locale = useLocale()
     const storedBaseUrl = connection.baseUrl ?? ''
@@ -82,6 +84,7 @@ export function CustomEndpointSettings({ connection, onPatch, onBaseUrl }: Custo
                     />
                     {baseUrlError && !checking && <p className="text-[11px] break-words text-destructive">{baseUrlError}</p>}
                 </div>
+                <CustomHeadersSettings id={connection.id} stored={connection.customHeaders} onKeys={onKeys} />
                 <Input
                     id={`custom-context-${connection.id}`}
                     optional

@@ -7,17 +7,24 @@ import { CustomPresetPicker } from '@/components/connections/custom/CustomPreset
 import { isHttpUrl, presetsFor, probeProblemMessage } from '@/components/connections/custom/custom-endpoint'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { PairRows, type Pair } from '@/components/ui/pair-rows'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { suggestName, uniqueName } from '@/lib/engine/ai-sources'
 import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
-import { CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, type CustomPreset } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, customHeaderKey, customHeadersProblem, type CustomPreset } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useId, useState } from 'react'
 
 type CreateConnectionResult = { success: true; connection: BoxConnection } | { success: false; error?: string; reason?: 'no_plan' }
 
 type Probe = typeof probeCustomEndpointAction
+
+// The lines someone started, a name or a value typed; an untouched one is not a header. Kept as pairs
+// until they are checked, so that two lines of the same name are not merged first.
+function headerPairsOf(rows: Pair[]): [string, string][] {
+    return rows.filter(row => row.name.trim() || row.value.trim()).map(row => [row.name.trim(), row.value.trim()])
+}
 
 type AddCustomProviderPageProps = {
     // The machine's probe; the lab hands in a scripted one.
@@ -40,6 +47,7 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
     const [name, setName] = useState(() => (preset ? uniqueName(preset.label, takenNames) : suggestName('custom', takenNames)))
     const [baseUrl, setBaseUrl] = useState<string>(preset?.baseUrl ?? '')
     const [apiKey, setApiKey] = useState('')
+    const [headerRows, setHeaderRows] = useState<Pair[]>([])
     const [modelId, setModelId] = useState('')
     const [asksModel, setAsksModel] = useState(false)
     const [busy, setBusy] = useState(false)
@@ -63,12 +71,17 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
         try {
             const key = apiKey.trim()
             const model = asksModel ? modelId.trim() : undefined
-            const probed = await probe({ baseUrl: baseUrl.trim(), apiKey: key || undefined, model })
+            const headerPairs = headerPairsOf(headerRows)
+            const headerProblem = customHeadersProblem(headerPairs)
+            if (headerProblem) return setError(t('custom.headers.invalid', { name: headerProblem.header }))
+            const headers = Object.fromEntries(headerPairs)
+            const headersGiven = headerPairs.length > 0
+            const probed = await probe({ baseUrl: baseUrl.trim(), apiKey: key || undefined, model, headers: headersGiven ? headers : undefined })
             if (!probed.success) {
                 setNeedsPlan(probed.reason === 'no_plan')
                 return setError(errorText(probed))
             }
-            const problem = probeProblemMessage(t, probed.result, model, RERUN_CLOUD, !!key)
+            const problem = probeProblemMessage(t, probed.result, model, RERUN_CLOUD, !!key, headersGiven)
             if (probed.result.problem === 'not_listed') setAsksModel(true)
             if (problem) return setError(problem)
 
@@ -78,7 +91,7 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
                 baseUrl: probed.result.baseUrl,
                 models: probed.result.models.slice(0, CUSTOM_MODELS_ON_AT_CONNECT).map(entry => entry.id),
                 extraModels: [],
-                keys: key ? { [CONNECTION_TOKEN_KEY.custom]: key } : {},
+                keys: { ...(key ? { [CONNECTION_TOKEN_KEY.custom]: key } : {}), ...Object.fromEntries(Object.entries(headers).map(([header, value]) => [customHeaderKey(header), value])) },
             })
             setNeedsPlan(!created.success && created.reason === 'no_plan')
             if (created.success) onOpen(created.connection.id)
@@ -117,6 +130,18 @@ export function AddCustomProviderPage({ probe = probeCustomEndpointAction, onCre
                     onChange={e => setApiKey(e.target.value)}
                     placeholder={keyRequired ? t('key.placeholder') : t('custom.keyOptionalPlaceholder')}
                     className="h-8 font-mono text-xs"
+                />
+                <PairRows
+                    id={`${id}-header`}
+                    pairs={headerRows}
+                    nameLabel={t('custom.headers.name')}
+                    valueLabel={t('custom.headers.value')}
+                    namePlaceholder="CF-Access-Client-Id"
+                    size="sm"
+                    onChange={setHeaderRows}
+                    onRemove={index => setHeaderRows(rows => rows.filter((_, i) => i !== index))}
+                    addLabel={headerRows.length > 0 ? t('custom.headers.addOne') : t('custom.headers.add')}
+                    onAdd={() => setHeaderRows(rows => [...rows, { name: '', value: '' }])}
                 />
                 {asksModel && <Input id={`${id}-model`} hideRequired autoFocus label={t('custom.modelId')} value={modelId} onChange={e => setModelId(e.target.value)} placeholder="llama3.3:70b" spellCheck={false} className="h-8 font-mono text-xs" />}
 

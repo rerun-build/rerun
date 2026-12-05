@@ -387,12 +387,28 @@
             "unreachableCloud": "{host} nu a putut fi accesat. Trebuie să fie o adresă publică ce răspunde.",
             "unreachableLocal": "{host} nu a putut fi accesat. Verificați dacă serverul rulează și poate fi accesat de motor.",
             "unauthorized": "Serverul a respins această cheie. Verificați dacă a fost copiată integral.",
-            "forbiddenNoKey": "Serverul a respins cererea fără cheie ({status}). În spatele unui tunel, Ollama are nevoie de --http-host-header localhost:11434 pe tunel, sau lipiți cheia pe care o așteaptă serverul.",
+            "unauthorizedHeaders": "Serverul a respins cererea ({status}). Verificați dacă cheia și anteturile au fost copiate integral.",
+            "cloudflareAccess": "Cloudflare Access a respins cererea. Adăugați tokenul său de serviciu ca anteturi: CF-Access-Client-Id și CF-Access-Client-Secret.",
+            "forbiddenNoKey": "Serverul a respins cererea fără cheie ({status}). În spatele unui tunel, Ollama are nevoie de --http-host-header localhost:11434 pe tunel. În spatele Cloudflare Access, adăugați tokenul său de serviciu ca anteturi. Altfel, lipiți cheia pe care o așteaptă serverul.",
             "notListed": "Acest server nu își listează modelele. Introduceți ID-ul celui de rulat.",
             "refused": "Serverul a refuzat {model}: {detail}",
             "refusedPlain": "Serverul a refuzat {model}.",
             "refusedUnnamedDetail": "Serverul a refuzat acest model: {detail}",
             "refusedUnnamed": "Serverul a refuzat acest model."
+        },
+        "headers": {
+            "add": "Adăugați anteturi",
+            "addOne": "Adăugați un antet",
+            "title": "Anteturi",
+            "helper": "Trimise cu fiecare cerere, de exemplu un token de serviciu Cloudflare Access",
+            "name": "Antet",
+            "value": "Valoare",
+            "saved": "Salvat, tastați pentru a înlocui",
+            "saveFailed": "Antetul nu a putut fi salvat.",
+            "invalid": "Verificați antetul {name}: are nevoie de o valoare din caractere simple, iar numele trebuie să conțină litere, cifre și cratime, să fie folosit o singură dată și să fie diferit de Authorization, Host sau Content-Type.",
+            "removeTitle": "Eliminați antetul {name}?",
+            "removeDescription": "Cererile către server nu îl vor mai conține. Un server care îl necesită le va respinge.",
+            "remove": "Eliminați"
         }
     },
     "grok": {

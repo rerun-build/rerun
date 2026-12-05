@@ -70,6 +70,14 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
 
     const patch = useCallback(async (next: UpdateBoxConnectionInput) => setError(await saveProblem(next)), [saveProblem])
 
+    const saveHeaders = useCallback(
+        async (change: { set?: Record<string, string>; remove?: string[] }) => {
+            const result = await onUpdateKeys(connection.id, change)
+            return result.success ? null : errorText(result, t('custom.headers.saveFailed'))
+        },
+        [connection.id, onUpdateKeys, t, errorText]
+    )
+
     const applyKeys = useCallback(
         async (keys: Record<string, string>) => {
             // A credential replaced by hand carries no refresh material, so whatever an earlier
@@ -115,7 +123,7 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 {isOpenRouter && <BaseUrlField baseUrl={connection.baseUrl ?? ''} onCommit={value => void patch({ baseUrl: value })} />}
                 {isOpenRouter && connection.connected && <CustomModelList models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={catalog.models.map(m => m.id)} />}
                 {isCustom && <CustomModelList hint={t.rich('customModels.serverHint', { mono: chunks => <span className="font-mono">{chunks}</span> })} placeholder={t('customModels.idPlaceholder')} models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={[...connection.models, ...(connection.discoveredModels ?? []).map(m => m.id)]} />}
-                {isCustom && <CustomEndpointSettings key={connection.id} connection={connection} onPatch={next => void patch(next)} onBaseUrl={baseUrl => saveProblem({ baseUrl })} />}
+                {isCustom && <CustomEndpointSettings key={connection.id} connection={connection} onPatch={next => void patch(next)} onBaseUrl={baseUrl => saveProblem({ baseUrl })} onKeys={saveHeaders} />}
                 </fieldset>
             </PanelScroller>
             {connection.id !== RERUN_CONNECTION_ID && (

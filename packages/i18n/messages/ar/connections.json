@@ -387,12 +387,28 @@
             "unreachableCloud": "تعذّر الوصول إلى {host}. يجب أن يكون عنوانًا عامًا يستجيب.",
             "unreachableLocal": "تعذّر الوصول إلى {host}. تحقق من أن الخادم يعمل ويمكن للمحرك الوصول إليه.",
             "unauthorized": "رفض الخادم هذا المفتاح. تحقق من نسخه بالكامل.",
-            "forbiddenNoKey": "رفض الخادم الطلب بدون مفتاح ({status}). خلف نفق، يحتاج Ollama إلى --http-host-header localhost:11434 على النفق، أو الصق المفتاح الذي يتوقعه الخادم.",
+            "unauthorizedHeaders": "رفض الخادم الطلب ({status}). تحقق من نسخ المفتاح والترويسات بالكامل.",
+            "cloudflareAccess": "رفض Cloudflare Access الطلب. أضف رمز الخدمة الخاص به كترويسات: CF-Access-Client-Id و CF-Access-Client-Secret.",
+            "forbiddenNoKey": "رفض الخادم الطلب بدون مفتاح ({status}). خلف نفق، يحتاج Ollama إلى --http-host-header localhost:11434 على النفق. خلف Cloudflare Access، أضف رمز الخدمة الخاص به كترويسات. وإلا فالصق المفتاح الذي يتوقعه الخادم.",
             "notListed": "لا يدرج هذا الخادم نماذجه. اكتب معرّف النموذج المراد تشغيله.",
             "refused": "رفض الخادم {model}: {detail}",
             "refusedPlain": "رفض الخادم {model}.",
             "refusedUnnamedDetail": "رفض الخادم هذا النموذج: {detail}",
             "refusedUnnamed": "رفض الخادم هذا النموذج."
+        },
+        "headers": {
+            "add": "إضافة ترويسات",
+            "addOne": "إضافة ترويسة",
+            "title": "الترويسات",
+            "helper": "تُرسل مع كل طلب، مثل رمز خدمة Cloudflare Access",
+            "name": "الترويسة",
+            "value": "القيمة",
+            "saved": "تم الحفظ، اكتب للاستبدال",
+            "saveFailed": "تعذّر حفظ الترويسة.",
+            "invalid": "تحقق من الترويسة {name}: تحتاج إلى قيمة من أحرف لاتينية عادية، واسم من أحرف وأرقام وشرطات، مستخدم مرة واحدة وغير Authorization أو Host أو Content-Type.",
+            "removeTitle": "إزالة الترويسة {name}؟",
+            "removeDescription": "ستتوقف الطلبات إلى الخادم عن إرسالها. سيرفضها الخادم إذا كان يحتاج إليها.",
+            "remove": "إزالة"
         }
     },
     "grok": {
