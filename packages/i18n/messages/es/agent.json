@@ -240,6 +240,23 @@
         "removeDescription": "El valor se borra del engine. Cualquier servidor que use esta variable deja de funcionar hasta que la vuelvas a definir.",
         "removeAction": "Eliminar"
     },
+    "agentVariables": {
+        "title": "Variables",
+        "hint": "Claves que este coworker guarda en su máquina. Los valores nunca se muestran.",
+        "usedBy": "Usada por {names}",
+        "unused": "Ninguna app la usa",
+        "ownedByApp": "Definida por {app}. Cámbiala desde la pestaña Apps.",
+        "empty": "Aún no hay nada guardado. Una clave que el coworker pide en el chat aparece aquí.",
+        "replaceLabel": "Reemplazar {name}",
+        "placeholder": "Pega el nuevo valor",
+        "replaceHelper": "Sobrescribe el valor en la máquina. Nunca se muestra.",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "removeLabel": "Eliminar {name}",
+        "removeConfirm": "¿Eliminar {name}?",
+        "removeDescription": "El valor se borra de la máquina. Lo que lo usa deja de funcionar hasta que se vuelva a definir.",
+        "removeAction": "Eliminar"
+    },
     "agentPanelTools": {
         "unreachable": "No se pudo contactar con el engine de este coworker.",
         "updateFailed": "No se pudo actualizar",

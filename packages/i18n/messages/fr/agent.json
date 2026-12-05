@@ -240,6 +240,23 @@
         "removeDescription": "La valeur est supprimée de l'engine. Tout serveur qui utilise cette variable cesse de fonctionner jusqu'à ce que vous la redéfinissiez.",
         "removeAction": "Supprimer"
     },
+    "agentVariables": {
+        "title": "Variables",
+        "hint": "Les clés que ce coworker garde sur sa machine. Les valeurs ne sont jamais affichées.",
+        "usedBy": "Utilisée par {names}",
+        "unused": "Utilisée par aucune app",
+        "ownedByApp": "Définie par {app}. Modifiez-la depuis l'onglet Apps.",
+        "empty": "Rien d'enregistré pour l'instant. Une clé que le coworker demande dans le chat arrive ici.",
+        "replaceLabel": "Remplacer {name}",
+        "placeholder": "Collez la nouvelle valeur",
+        "replaceHelper": "Remplace la valeur sur la machine. Elle n'est jamais affichée.",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "removeLabel": "Supprimer {name}",
+        "removeConfirm": "Supprimer {name} ?",
+        "removeDescription": "La valeur est effacée de la machine. Ce qui l'utilise cesse de fonctionner jusqu'à ce qu'elle soit redéfinie.",
+        "removeAction": "Supprimer"
+    },
     "agentPanelTools": {
         "unreachable": "Impossible de joindre l'engine de ce coworker.",
         "updateFailed": "Échec de la mise à jour",

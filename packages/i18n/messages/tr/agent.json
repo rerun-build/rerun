@@ -240,6 +240,23 @@
         "removeDescription": "Değer engine'den silinir. Bu değişkeni kullanan her sunucu, siz yeniden tanımlayana kadar çalışmaz.",
         "removeAction": "Kaldır"
     },
+    "agentVariables": {
+        "title": "Değişkenler",
+        "hint": "Bu coworker'ın makinesinde tuttuğu anahtarlar. Değerler asla gösterilmez.",
+        "usedBy": "{names} tarafından kullanılıyor",
+        "unused": "Hiçbir uygulama kullanmıyor",
+        "ownedByApp": "{app} tarafından ayarlandı. Apps sekmesinden değiştirin.",
+        "empty": "Henüz kayıtlı bir şey yok. Coworker'ın sohbette istediği bir anahtar burada görünür.",
+        "replaceLabel": "{name} değerini değiştir",
+        "placeholder": "Yeni değeri yapıştırın",
+        "replaceHelper": "Makinedeki değerin üzerine yazar. Asla gösterilmez.",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "removeLabel": "{name} sil",
+        "removeConfirm": "{name} silinsin mi?",
+        "removeDescription": "Değer makineden silinir. Onu kullanan her şey, yeniden tanımlanana kadar çalışmaz.",
+        "removeAction": "Sil"
+    },
     "agentPanelTools": {
         "unreachable": "Bu coworker'ın engine'ine erişilemedi.",
         "updateFailed": "Güncellenemedi",

@@ -1,7 +1,9 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { getAgentDetailAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
+import { getAgentDetailAction, listAgentVariablesAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
+import { AgentVariables } from '@/components/agent/AgentVariables'
+import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorShell } from '@/components/ui/panel-editor'
 import { AgentAccessRow } from '@/components/agent/AgentAccessRow'
 import { loadMemberInstructionsAction, saveMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
@@ -12,7 +14,7 @@ import { Field } from '@/components/ui/field'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
-import { SkeletonForm } from '@/components/ui/skeleton'
+import { Skeleton, SkeletonForm } from '@/components/ui/skeleton'
 import { Segmented } from '@/components/ui/segmented'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -38,6 +40,46 @@ type ConfigValues = { soul: string; verbosity: EngineVerbosity; instructions: st
 
 // Le bouton de sauvegarde vit dans le footer sticky, hors du <form> : il le vise par son id.
 const SETTINGS_FORM_ID = 'agent-settings-form'
+
+// `undefined` while the engine answers, `null` when it cannot: an empty state before the answer would
+// claim the coworker keeps nothing. The answer is kept with the coworker it is about, so another
+// coworker's list never shows under this one while its own loads.
+function AgentVariablesSection({ agentId, disabledReason }: { agentId: string; disabledReason?: string }) {
+    const errorText = useErrorText()
+    const [loaded, setLoaded] = useState<{ agentId: string; variables: AgentVariableItem[] | null } | null>(null)
+    const variables = loaded?.agentId === agentId ? loaded.variables : undefined
+
+    const refresh = useCallback(() => listAgentVariablesAction(agentId).then(result => setLoaded({ agentId, variables: result })), [agentId])
+
+    useEffect(() => {
+        let cancelled = false
+        void listAgentVariablesAction(agentId).then(result => {
+            if (!cancelled) setLoaded({ agentId, variables: result })
+        })
+        return () => {
+            cancelled = true
+        }
+    }, [agentId])
+
+    const apply = async (body: { set?: Record<string, string>; remove?: string[] }) => {
+        const result = await updateAgentKeysAction(agentId, body)
+        if (!result.success) return errorText(result)
+        await refresh()
+        return null
+    }
+
+    if (variables === undefined) {
+        return (
+            <div className="flex flex-col gap-1.5">
+                <Skeleton className="h-4 w-16" />
+                <Skeleton className="h-11 w-full rounded-md" />
+                <Skeleton className="h-4 w-56" />
+            </div>
+        )
+    }
+    if (variables === null) return null
+    return <AgentVariables variables={variables} disabledReason={disabledReason} onReplace={(name, value) => apply({ set: { [name]: value } })} onRemove={name => apply({ remove: [name] })} />
+}
 
 export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     const boxManageReason = useBoxManageReason(agent.id)
@@ -216,6 +258,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                         )}
                     </form>
                 </Form>
+
+                {!agent.disabledAt && <AgentVariablesSection agentId={agent.id} disabledReason={manageReason} />}
 
                 {policy.shareable && <SharedLinksSection agentId={agent.id} />}
 

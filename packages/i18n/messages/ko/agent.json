@@ -240,6 +240,23 @@
         "removeDescription": "엔진에서 값이 삭제돼요. 이 변수를 쓰는 서버는 다시 설정할 때까지 작동하지 않아요.",
         "removeAction": "삭제"
     },
+    "agentVariables": {
+        "title": "변수",
+        "hint": "이 동료가 자신의 머신에 보관하는 키예요. 값은 절대 표시되지 않아요.",
+        "usedBy": "{names}에서 사용 중",
+        "unused": "사용하는 앱 없음",
+        "ownedByApp": "{app}에서 설정했습니다. Apps 탭에서 변경하세요.",
+        "empty": "아직 저장된 항목이 없어요. 동료가 채팅에서 요청한 키가 여기에 표시돼요.",
+        "replaceLabel": "{name} 바꾸기",
+        "placeholder": "새 값을 붙여 넣으세요",
+        "replaceHelper": "머신의 값을 덮어써요. 값은 절대 표시되지 않아요.",
+        "save": "저장",
+        "cancel": "취소",
+        "removeLabel": "{name} 삭제",
+        "removeConfirm": "{name}을(를) 삭제할까요?",
+        "removeDescription": "머신에서 값이 지워져요. 이 값을 쓰는 항목은 다시 설정할 때까지 작동하지 않아요.",
+        "removeAction": "삭제"
+    },
     "agentPanelTools": {
         "unreachable": "이 동료의 엔진에 연결할 수 없어요.",
         "updateFailed": "업데이트하지 못했어요",

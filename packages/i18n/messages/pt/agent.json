@@ -240,6 +240,23 @@
         "removeDescription": "O valor é excluído do engine. Qualquer servidor que usa esta variável para de funcionar até você defini-la de novo.",
         "removeAction": "Remover"
     },
+    "agentVariables": {
+        "title": "Variáveis",
+        "hint": "Chaves que este coworker guarda na máquina dele. Os valores nunca são exibidos.",
+        "usedBy": "Usada por {names}",
+        "unused": "Nenhum app usa",
+        "ownedByApp": "Definida por {app}. Altere-a na aba Apps.",
+        "empty": "Nada salvo ainda. Uma chave que o coworker pede no chat aparece aqui.",
+        "replaceLabel": "Substituir {name}",
+        "placeholder": "Cole o novo valor",
+        "replaceHelper": "Substitui o valor na máquina. Ele nunca é exibido.",
+        "save": "Salvar",
+        "cancel": "Cancelar",
+        "removeLabel": "Excluir {name}",
+        "removeConfirm": "Excluir {name}?",
+        "removeDescription": "O valor é apagado da máquina. O que o usa para de funcionar até ele ser definido de novo.",
+        "removeAction": "Excluir"
+    },
     "agentPanelTools": {
         "unreachable": "Não foi possível acessar o engine deste coworker.",
         "updateFailed": "Falha ao atualizar",

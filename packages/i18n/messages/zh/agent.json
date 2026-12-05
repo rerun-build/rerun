@@ -240,6 +240,23 @@
         "removeDescription": "该值将从引擎中删除。使用此变量的服务器会停止工作，直到您重新设置。",
         "removeAction": "移除"
     },
+    "agentVariables": {
+        "title": "变量",
+        "hint": "此同事保存在其机器上的密钥。值永远不会显示。",
+        "usedBy": "由 {names} 使用",
+        "unused": "没有应用使用",
+        "ownedByApp": "由 {app} 设置。请在 Apps 标签页中更改。",
+        "empty": "尚未保存任何内容。同事在聊天中请求的密钥会出现在这里。",
+        "replaceLabel": "替换 {name}",
+        "placeholder": "粘贴新值",
+        "replaceHelper": "覆盖机器上的值。该值永远不会显示。",
+        "save": "保存",
+        "cancel": "取消",
+        "removeLabel": "删除 {name}",
+        "removeConfirm": "删除 {name}？",
+        "removeDescription": "该值将从机器上清除。使用它的内容会停止工作，直到重新设置。",
+        "removeAction": "删除"
+    },
     "agentPanelTools": {
         "unreachable": "无法连接此同事的引擎。",
         "updateFailed": "更新失败",

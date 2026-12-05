@@ -240,6 +240,23 @@
         "removeDescription": "此值會從引擎刪除。使用此變數的伺服器會停止運作，直到您重新設定。",
         "removeAction": "移除"
     },
+    "agentVariables": {
+        "title": "變數",
+        "hint": "這位同事保存在其機器上的金鑰。值永遠不會顯示。",
+        "usedBy": "由 {names} 使用",
+        "unused": "沒有應用程式使用",
+        "ownedByApp": "由 {app} 設定。請在 Apps 分頁中變更。",
+        "empty": "尚未儲存任何內容。同事在聊天中要求的金鑰會出現在這裡。",
+        "replaceLabel": "取代 {name}",
+        "placeholder": "貼上新值",
+        "replaceHelper": "覆寫機器上的值。該值永遠不會顯示。",
+        "save": "儲存",
+        "cancel": "取消",
+        "removeLabel": "刪除 {name}",
+        "removeConfirm": "刪除 {name}？",
+        "removeDescription": "此值會從機器上清除。使用它的項目會停止運作，直到重新設定。",
+        "removeAction": "刪除"
+    },
     "agentPanelTools": {
         "unreachable": "無法連線到這位同事的引擎。",
         "updateFailed": "無法更新",

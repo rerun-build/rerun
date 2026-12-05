@@ -240,6 +240,23 @@
         "removeDescription": "Valoarea este ștearsă de pe motor. Orice server care folosește această variabilă nu mai funcționează până când o setați din nou.",
         "removeAction": "Eliminați"
     },
+    "agentVariables": {
+        "title": "Variabile",
+        "hint": "Cheile pe care acest coworker le păstrează pe mașina sa. Valorile nu sunt afișate niciodată.",
+        "usedBy": "Folosită de {names}",
+        "unused": "Nu e folosită de nicio aplicație",
+        "ownedByApp": "Setată de {app}. Modificați-o din fila Apps.",
+        "empty": "Nimic salvat încă. O cheie pe care coworkerul o cere în chat apare aici.",
+        "replaceLabel": "Înlocuiește {name}",
+        "placeholder": "Lipiți noua valoare",
+        "replaceHelper": "Suprascrie valoarea de pe mașină. Nu este afișată niciodată.",
+        "save": "Salvează",
+        "cancel": "Anulează",
+        "removeLabel": "Șterge {name}",
+        "removeConfirm": "Ștergeți {name}?",
+        "removeDescription": "Valoarea este ștearsă de pe mașină. Ce o folosește nu mai funcționează până când este setată din nou.",
+        "removeAction": "Șterge"
+    },
     "agentPanelTools": {
         "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
         "updateFailed": "Actualizarea a eșuat",

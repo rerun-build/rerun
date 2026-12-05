@@ -240,6 +240,23 @@
         "removeDescription": "De waarde wordt van de engine verwijderd. Elke server die deze variabele gebruikt, werkt niet meer tot je hem opnieuw instelt.",
         "removeAction": "Verwijderen"
     },
+    "agentVariables": {
+        "title": "Variabelen",
+        "hint": "Sleutels die deze coworker op zijn machine bewaart. Waarden worden nooit getoond.",
+        "usedBy": "Gebruikt door {names}",
+        "unused": "Door geen app gebruikt",
+        "ownedByApp": "Ingesteld door {app}. Wijzig dit via het tabblad Apps.",
+        "empty": "Nog niets opgeslagen. Een sleutel die de coworker in de chat vraagt, komt hier terecht.",
+        "replaceLabel": "{name} vervangen",
+        "placeholder": "Plak de nieuwe waarde",
+        "replaceHelper": "Overschrijft de waarde op de machine. Die wordt nooit getoond.",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "removeLabel": "{name} verwijderen",
+        "removeConfirm": "{name} verwijderen?",
+        "removeDescription": "De waarde wordt van de machine gewist. Wat hem gebruikt, werkt niet meer tot hij opnieuw is ingesteld.",
+        "removeAction": "Verwijderen"
+    },
     "agentPanelTools": {
         "unreachable": "Kon de engine van deze coworker niet bereiken.",
         "updateFailed": "Bijwerken mislukt",

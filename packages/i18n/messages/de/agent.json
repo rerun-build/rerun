@@ -240,6 +240,23 @@
         "removeDescription": "Der Wert wird aus der Engine gelöscht. Jeder Server, der diese Variable nutzt, funktioniert nicht mehr, bis du sie neu setzt.",
         "removeAction": "Entfernen"
     },
+    "agentVariables": {
+        "title": "Variablen",
+        "hint": "Schlüssel, die dieser Coworker auf seiner Maschine speichert. Werte werden nie angezeigt.",
+        "usedBy": "Verwendet von {names}",
+        "unused": "Von keiner App verwendet",
+        "ownedByApp": "Von {app} festgelegt. Ändern Sie sie im Tab Apps.",
+        "empty": "Noch nichts gespeichert. Ein Schlüssel, nach dem der Coworker im Chat fragt, landet hier.",
+        "replaceLabel": "{name} ersetzen",
+        "placeholder": "Neuen Wert einfügen",
+        "replaceHelper": "Überschreibt den Wert auf der Maschine. Er wird nie angezeigt.",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "removeLabel": "{name} löschen",
+        "removeConfirm": "{name} löschen?",
+        "removeDescription": "Der Wert wird von der Maschine gelöscht. Was ihn nutzt, funktioniert nicht mehr, bis er neu gesetzt wird.",
+        "removeAction": "Löschen"
+    },
     "agentPanelTools": {
         "unreachable": "Die Engine dieses Coworkers war nicht erreichbar.",
         "updateFailed": "Aktualisierung fehlgeschlagen",

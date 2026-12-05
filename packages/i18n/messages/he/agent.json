@@ -240,6 +240,23 @@
         "removeDescription": "הערך נמחק מהמנוע. כל שרת שמשתמש במשתנה הזה יפסיק לעבוד עד שתגדיר אותו שוב.",
         "removeAction": "להסיר"
     },
+    "agentVariables": {
+        "title": "משתנים",
+        "hint": "המפתחות שהעמית הזה שומר במכונה שלו. הערכים אף פעם לא מוצגים.",
+        "usedBy": "בשימוש של {names}",
+        "unused": "אף אפליקציה לא משתמשת בו",
+        "ownedByApp": "הוגדר על ידי {app}. שנו זאת מהלשונית Apps.",
+        "empty": "עדיין לא נשמר כלום. מפתח שהעמית מבקש בצ'אט יופיע כאן.",
+        "replaceLabel": "החלפת {name}",
+        "placeholder": "הדביקו את הערך החדש",
+        "replaceHelper": "דורס את הערך במכונה. הוא אף פעם לא מוצג.",
+        "save": "שמירה",
+        "cancel": "ביטול",
+        "removeLabel": "מחיקת {name}",
+        "removeConfirm": "למחוק את {name}?",
+        "removeDescription": "הערך נמחק מהמכונה. מה שמשתמש בו יפסיק לעבוד עד שיוגדר שוב.",
+        "removeAction": "מחיקה"
+    },
     "agentPanelTools": {
         "unreachable": "לא הצלחנו להגיע למנוע של העמית הזה.",
         "updateFailed": "העדכון נכשל",

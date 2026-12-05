@@ -176,6 +176,15 @@ That holds everywhere:
   Never paste an API key, a password or a token into the chat. The conversation is stored and sent to the model. If a coworker ever asks you to, refuse and use the masked form instead.
 </Warning>
 
+### Its variables
+
+**Settings** > **General** > **Variables** lists every key the coworker keeps on the machine: those it asked for through the masked form, those you set on one of its MCP servers and those an app wrote. Only the names show, never the values. Under each name, **Used by** names the apps and servers that read it, and **Not used by any app** marks a key nothing reads yet, such as one the coworker asked for to call an API from a script.
+
+- **Replace** (the pencil) opens a masked field: paste the new value and press **Save**. It overwrites the value on the machine.
+- **Delete** (the bin) erases the value from the machine, after you confirm. Whatever reads it stops working until it is set again.
+
+A key an app wrote when you connected it is greyed out too: change it from the **Apps** tab, so the app and its key stay in step. Only a member who manages the coworker can replace or delete a key; the others see the list with both buttons greyed out. Keys of the [Vault](/vault) are not listed here: manage them in the Vault. Deleting a coworker deletes its folder on the machine, and every one of its variables with it.
+
 ## Missing an app
 
 Two ways forward.

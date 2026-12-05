@@ -352,6 +352,23 @@
         "removeDescription": "The value is deleted from the engine. Any server using this variable stops working until you set it again.",
         "removeAction": "Remove"
     },
+    "agentVariables": {
+        "title": "Variables",
+        "hint": "Keys this coworker keeps on its machine. Values are never shown.",
+        "usedBy": "Used by {names}",
+        "unused": "Not used by any app",
+        "ownedByApp": "Set by {app}. Change it from the Apps tab.",
+        "empty": "Nothing saved yet. A key the coworker asks for in the chat lands here.",
+        "replaceLabel": "Replace {name}",
+        "placeholder": "Paste the new value",
+        "replaceHelper": "Overwrites the value on the machine. It is never shown.",
+        "save": "Save",
+        "cancel": "Cancel",
+        "removeLabel": "Delete {name}",
+        "removeConfirm": "Delete {name}?",
+        "removeDescription": "The value is erased from the machine. Whatever uses it stops working until it is set again.",
+        "removeAction": "Delete"
+    },
     "agentPanelTools": {
         "unreachable": "Could not reach the engine for this coworker.",
         "updateFailed": "Failed to update",
