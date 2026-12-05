@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { CHAT_HEADER_HEIGHT } from '@/components/chat/ChatHeader'
 import { Composer } from '@/components/chat/Composer'
+import type { ThreadItem } from '@/components/chat/threads/general-threads'
 import { Transcript } from '@/components/chat/Transcript'
 import { LIFTS_BY_SLIDING, useKeyboardHeight, useKeyboardLift } from '@/lib/keyboard-height'
 import { FrameMonitor } from '@/perf/FrameMonitor'
@@ -18,7 +19,8 @@ import { spacing } from '@/theme/tokens'
 // Dev only: a conversation of 200 messages drawn by the chat's own Transcript, to watch what
 // typing, scrolling and a streamed reply cost. The corner shows the frames missed each second; a run
 // prints how many times each piece redrew and how long the thread took to open.
-//   /lab-perf?messages=200&run=type   messages: how long the thread is; run: type | stream | scroll, started on open
+//   /lab-perf?messages=200&threads=30&run=type   messages: how long the thread is; threads: General's thread rows
+//   hung under its last message; run: type | stream | scroll, started on open
 type Run = 'type' | 'stream' | 'scroll'
 
 const TYPED = 'Can you send the recap to the whole team before noon?'
@@ -28,18 +30,25 @@ const noop = () => {}
 const owner = { kind: 'agent' as const, agentId: 'lab-perf' }
 const noRating = () => null
 const unsigned = () => undefined
-const noThreads = { leading: [], after: new Map() }
+type ThreadRows = { leading: ThreadItem[]; after: Map<number, ThreadItem[]> }
+
+// General's rows as its newest threads draw them: each one a webhook run opened after the last message.
+function generalRows(messages: UIMessage[], count: number): ThreadRows {
+    const threads = Array.from({ length: count }, (_, i): ThreadItem => ({ id: `lab-thread-${i}`, title: `Invoice read: free trial at $0 (${i})`, status: 'idle', source: i % 5 === 0 ? 'schedule' : 'trigger', automationName: 'stripe-sales', outcome: i % 7 === 0 ? 'failed' : null, originAgentName: null, createdAt: new Date(Date.now() - i * 30 * 60_000).toISOString(), firstMessage: null }))
+    return { leading: [], after: count > 0 ? new Map([[messages.length - 1, threads]]) : new Map() }
+}
 const noPaidSources = new Map()
 
-function Thread({ messages, running }: { messages: UIMessage[]; running: boolean }) {
-    return <Transcript messages={messages} from={0} to={messages.length} busy={running} agentId="lab-perf" coworkerName="Pulse" fileOwner={owner} hiddenCallId={null} onStopTask={noop} ratingOf={noRating} onRate={noop} paidSourcesByTurn={noPaidSources} authorOf={unsigned} startedBy={null} threadRows={noThreads} onOpenThread={noop} />
+function Thread({ messages, running, threadRows }: { messages: UIMessage[]; running: boolean; threadRows: ThreadRows }) {
+    return <Transcript messages={messages} from={0} to={messages.length} busy={running} agentId="lab-perf" coworkerName="Pulse" fileOwner={owner} hiddenCallId={null} onStopTask={noop} ratingOf={noRating} onRate={noop} paidSourcesByTurn={noPaidSources} authorOf={unsigned} startedBy={null} threadRows={threadRows} onOpenThread={noop} />
 }
 
 export default function PerfLab() {
-    const params = useLocalSearchParams<{ messages?: string; run?: Run }>()
+    const params = useLocalSearchParams<{ messages?: string; threads?: string; run?: Run }>()
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const [base] = useState(() => longTranscript(Number(params.messages ?? 200)))
+    const [threadRows] = useState(() => generalRows(base, Number(params.threads ?? 0)))
     const [streamed, setStreamed] = useState(0)
     const [draft, setDraft] = useState('')
     const [footerHeight, setFooterHeight] = useState(0)
@@ -105,7 +114,7 @@ export default function PerfLab() {
                     contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end', paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: footerHeight + 32, paddingHorizontal: spacing.xl - 4 }}
                 >
                     <View style={{ gap: spacing.xl }}>
-                        <Thread messages={messages} running={running === 'stream'} />
+                        <Thread messages={messages} running={running === 'stream'} threadRows={threadRows} />
                     </View>
                 </ScrollView>
                 <View onLayout={event => setFooterHeight(event.nativeEvent.layout.height)} style={{ paddingTop: spacing.sm, paddingHorizontal: spacing.md }}>

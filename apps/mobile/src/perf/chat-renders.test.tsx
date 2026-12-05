@@ -1,9 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import type { UIMessage } from 'ai'
 import { Platform } from 'react-native'
+import { useEffect, useMemo, useState } from 'react'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { ConversationPane } from '@/components/chat/ConversationPane'
+import type { ThreadItem } from '@/components/chat/threads/general-threads'
 
 import { longTranscript, withStreamedReply } from './long-transcript'
 import { countRenders, stopCountingRenders, type RenderCounts } from './renders'
@@ -98,6 +100,33 @@ async function openLongConversation(messages = longTranscript()) {
     await act(async () => {})
 }
 
+// General's 30 newest threads, opened after its last message, as the list reads them: new objects at every read.
+function generalThreads(): ThreadItem[] {
+    const after = Date.parse('2026-11-20T00:00:00Z')
+    return Array.from({ length: 30 }, (_, i) => ({ id: `perf-thread-${i}`, title: `Webhook run ${i}`, status: 'idle', source: 'trigger', automationName: 'sales-alerts', outcome: null, originAgentName: null, createdAt: new Date(after - i * 30 * 60_000).toISOString(), firstMessage: null }))
+}
+
+const threadList = { set: (_threads: ThreadItem[]) => {} }
+
+function General() {
+    const [threads, set] = useState(generalThreads)
+    useEffect(() => {
+        threadList.set = set
+    }, [])
+    const threadFeed = useMemo(() => ({ threads, olderLeft: false, loadingOlder: false, loadOlder: async () => {} }), [threads])
+    return <ConversationPane coworker={coworker} makeEndpoints={makeEndpoints} initialSessionId="perf-session" onSessionCreated={noop} models={null} status="idle" onStatusChange={noop} webUrl="https://app.rerun.build" threadFeed={threadFeed} onOpenThread={noop} />
+}
+
+async function openGeneral(messages: UIMessage[]) {
+    mockChat.state = { messages, busy: false, status: 'ready' }
+    await render(
+        <GestureHandlerRootView>
+            <General />
+        </GestureHandlerRootView>,
+    )
+    await act(async () => {})
+}
+
 async function measure(label: string, action: () => Promise<void>): Promise<RenderCounts> {
     const counts = countRenders()
     const startedAt = performance.now()
@@ -137,6 +166,16 @@ describeOnIos('a conversation of 200 messages', () => {
         expect(counts.MessageView ?? 0).toBe(0)
         expect(counts.Markdown ?? 0).toBe(0)
         expect(counts.ConversationPane ?? 0).toBeLessThanOrEqual(1)
+    })
+
+    it('redraws no thread row of General while a reply streams in or its list is read again', async () => {
+        const messages = longTranscript()
+        await openGeneral(messages)
+        const counts = await measure('streaming 10 chunks in General', async () => {
+            for (let chunk = 1; chunk <= 10; chunk++) await act(async () => mockChat.set({ messages: withStreamedReply(messages, chunk * 24), busy: true, status: 'streaming' }))
+            await act(async () => threadList.set(generalThreads()))
+        })
+        expect(counts.ThreadBranch ?? 0).toBe(0)
     })
 
     it('redraws its messages within budget while a reply streams in', async () => {

@@ -50,7 +50,7 @@ export const Transcript = memo(function Transcript({ messages, from, to, busy, a
     // A run touches the turn it answers and the answer before it, whose buttons wait for it to end.
     const turnStart = messages.findLastIndex(message => message.role === 'user')
     const publishedCards = useMemo(() => publishCardsByMessage(messages), [messages])
-    const branches = (rows: ThreadItem[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} onOpen={() => onOpenThread(thread.id)} />)
+    const branches = (rows: ThreadItem[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} onOpen={onOpenThread} />)
     return (
         <>
             {from === 0 && startedBy && <StartedByBanner startedBy={startedBy} />}
