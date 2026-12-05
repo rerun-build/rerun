@@ -9,6 +9,7 @@ import { spentPlanWindow } from '../connections/plan-limits.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { opencodeUserAgent } from '../runtime/build-info.js'
 import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
+import { chatReasoningReplayFetch, chatReasoningReplayMiddleware, MISSING_REASONING } from './chat-reasoning-replay.js'
 import { googleToolSchemaMiddleware } from './google-tool-schema.js'
 import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
 import { opencodeChatReasoningMiddleware } from './opencode-stream.js'
@@ -28,8 +29,14 @@ export function opencodeBehaviour(model: string): OpencodeBehaviour | undefined 
 }
 
 // The behaviours that speak the OpenAI chat format: a tool message is text only, and the model is
-// never sent its reasoning back.
+// sent its reasoning back only when `sendsReasoningBack` says so.
 export const CHAT_FORMAT_PROVIDERS: ReadonlySet<Provider> = new Set(['rerun', 'openrouter', 'custom'])
+
+// OpenCode's chat models get their reasoning back in `reasoning_content`, as OpenCode's own client
+// sends it: some refuse an earlier turn without it (RER-769).
+export function sendsReasoningBack(provider: Provider, model: string): boolean {
+    return provider === 'opencode' && opencodeModel(model)?.wire === 'chat'
+}
 
 // The provider a model behaves like: itself, for OpenCode the one its wire format belongs to, and
 // for Grok OpenAI's, whose Responses API its subscription's proxy speaks.
@@ -155,7 +162,7 @@ export function opencodeLanguageModel(connection: LoadedConnection | null, model
         case 'responses':
             return { model: createOpenAI(options).responses(entry.upstreamId), entry, middleware: [responsesStoreOffMiddleware] }
         case 'chat':
-            return { model: createOpenAI(options).chat(entry.upstreamId), entry, middleware: [openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware] }
+            return { model: createOpenAI({ ...options, fetch: chatReasoningReplayFetch(options.fetch, entry.reasoning ? MISSING_REASONING : undefined) }).chat(entry.upstreamId), entry, middleware: [chatReasoningReplayMiddleware, openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware] }
         case 'google':
             return { model: createGoogleGenerativeAI(options)(entry.upstreamId), entry, middleware: [googleToolSchemaMiddleware] }
     }

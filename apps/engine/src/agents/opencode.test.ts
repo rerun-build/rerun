@@ -8,12 +8,13 @@ process.env.ANTHROPIC_BASE_URL = 'https://gateway.example.com/anthropic'
 process.env.OPENAI_BASE_URL = 'https://gateway.example.com/openai'
 
 const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest')
-const { APICallError, generateText, streamText, tool } = await import('ai')
+const { APICallError, generateText, stepCountIs, streamText, tool } = await import('ai')
 const { z } = await import('zod')
 const { agentConfigSchema, connectionConfigSchema, OPENCODE_SNAPSHOT, OPENCODE_USAGE_URL } = await import('@rerun/contracts')
 const { modelFor, resolveModel } = await import('./providers.js')
 const { behaviourOf, modelSeesImages, opencodeFetch, opencodeVisionModel } = await import('./opencode.js')
 const { findOpencodeUsage, opencodeCost } = await import('./opencode-stream.js')
+const { MISSING_REASONING } = await import('./chat-reasoning-replay.js')
 const { recordPlanLimits, forgetPlanLimits } = await import('../connections/plan-limits.js')
 const { classifyProviderError, RUN_ERROR_CODES } = await import('../runtime/provider-errors.js')
 const { resetOpencodeCatalogForTests } = await import('../connections/opencode-catalog.js')
@@ -131,6 +132,46 @@ describe('resolveModel on OpenCode, one SDK per wire format', () => {
     it('fails plainly on a connection without a key, and on a model OpenCode does not list', () => {
         expect(() => resolveModel(agentOn('go/deepseek-v4-pro', null))).toThrow('This OpenCode connection has no key')
         expect(() => resolveModel(agentOn('go/not-a-model'))).toThrow('OpenCode does not offer go/not-a-model')
+    })
+})
+
+// Reflection Beam refuses any turn of an assistant that comes back without its reasoning:
+// "Missing required parameter: 'messages[2].reasoning_content'" (RER-769).
+describe('a chat model of OpenCode reads its reasoning back', () => {
+    const THOUGHT = 'The user wants a lookup. I will call the tool.'
+
+    it('on the step after a tool call', async () => {
+        streamWith(fixture('chat-go.sse'))
+        const lookup = tool({ description: 'look up', inputSchema: z.object({ q: z.string() }), execute: async () => 'found' })
+        const resolved = resolveModel(agentOn('go/deepseek-v4-pro'), undefined, { lookup }, [], { sessionId: 'session-42' })
+
+        await streamText({ model: resolved.model, prompt: 'hello', tools: { lookup }, stopWhen: stepCountIs(2), maxRetries: 0 }).consumeStream()
+
+        const assistant = sent(1).body.messages.find((message: { role: string }) => message.role === 'assistant')
+        expect(assistant.tool_calls[0].function.name).toBe('lookup')
+        expect(assistant.reasoning_content).toBe(THOUGHT)
+    })
+
+    it('on every earlier turn, and gives a turn that did not reason a stand-in', async () => {
+        streamWith(fixture('chat-go.sse'))
+        const resolved = resolveModel(agentOn('go/deepseek-v4-pro'), undefined, undefined, undefined, { sessionId: 'session-42' })
+
+        await streamText({
+            model: resolved.model,
+            messages: [
+                { role: 'user', content: 'hi' },
+                { role: 'assistant', content: [{ type: 'reasoning', text: 'A greeting.' }, { type: 'text', text: 'Hello!' }] },
+                { role: 'user', content: 'and now?' },
+                { role: 'assistant', content: [{ type: 'text', text: 'Still here.' }] },
+                { role: 'user', content: 'bye' },
+            ],
+            maxRetries: 0,
+        }).consumeStream()
+
+        const assistants = sent().body.messages.filter((message: { role: string }) => message.role === 'assistant')
+        expect(assistants.map((message: { content: string }) => message.content)).toEqual(['Hello!', 'Still here.'])
+        expect(assistants[0].reasoning_content).toBe('A greeting.')
+        expect(assistants[1].reasoning_content).toBe(MISSING_REASONING)
     })
 })
 

@@ -169,6 +169,24 @@ describe('prepareRunHistory', () => {
         expect(await prepareRunHistory(ctx, 'system')).toEqual([{ role: 'assistant', content: [{ type: 'text', text: 'answer' }] }])
     })
 
+    // RER-769: Reflection Beam refuses an earlier turn that comes back without its reasoning.
+    it('keeps the reasoning of stored turns for an OpenCode chat model, still drops a turn left with reasoning alone', async () => {
+        state.rows = [
+            row(0, 'user', [{ type: 'text', text: 'hi' }]),
+            row(1, 'assistant', [{ type: 'reasoning', text: 'A greeting.' }, { type: 'text', text: 'Hello!' }]),
+            row(2, 'user', [{ type: 'text', text: 'again' }]),
+            row(3, 'assistant', [{ type: 'reasoning', text: 'Cut off.' }]),
+            row(4, 'assistant', [{ type: 'reasoning', text: 'Offer replies.' }, { type: 'tool-call', toolCallId: 'q1', toolName: 'suggest_replies', input: { replies: ['Go on'] } }]),
+        ]
+        const { ctx } = context('go/deepseek-v4-pro', { provider: 'opencode' })
+
+        expect(await prepareRunHistory(ctx, 'system')).toEqual([
+            { role: 'user', content: [{ type: 'text', text: 'hi' }] },
+            { role: 'assistant', content: [{ type: 'reasoning', text: 'A greeting.' }, { type: 'text', text: 'Hello!' }] },
+            { role: 'user', content: [{ type: 'text', text: 'again' }] },
+        ])
+    })
+
     // A turn cut off while the model was still thinking: replayed empty, Mistral refuses the whole
     // request ("Assistant message must have either content or tool_calls").
     it('drops a stored turn that held nothing but reasoning', async () => {

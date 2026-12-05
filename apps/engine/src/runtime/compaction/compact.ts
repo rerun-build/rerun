@@ -4,6 +4,7 @@ import { opencodeModel } from '../../connections/opencode-catalog.js'
 import { generateText, type LanguageModelUsage, type ModelMessage } from 'ai'
 import { COMPACTION_FINISH_REASON, isContextPart, modelContextWindow, type Provider } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../../agents/providers.js'
+import { sendsReasoningBack } from '../../agents/opencode.js'
 import { withoutQuickRepliesCalls } from '../../agents/quick-replies-stream.js'
 import { CLI_PROVIDERS } from '../../agents/types.js'
 import { CUSTOM_ENDPOINT_PATIENCE_MS } from '../../agents/custom-endpoint-fetch.js'
@@ -209,13 +210,22 @@ export function compactionThreshold(contextWindow: number, provider: Provider): 
     return CLI_PROVIDERS.has(provider) ? ratio : Math.min(ratio, COMPACTION_MAX_TRIGGER_TOKENS)
 }
 
+// A turn cut off while the model was still thinking goes, even to a model that reads its thoughts
+// back: replayed empty, it is refused ("Assistant message must have either content or tool_calls").
+function holdsOnlyReasoning(message: ModelMessage): boolean {
+    return Array.isArray(message.content) && message.content.every(part => part.type === 'reasoning')
+}
+
 export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string): Promise<ModelMessage[]> {
     const agentId = ctx.agent.id
     const cp = await getLatestCheckpoint(agentId, ctx.sessionId)
     const rows = (await listMessagesAfter(agentId, ctx.sessionId, cp?.throughCreatedAt)).filter(row => row.id !== skipMessageId)
     const priorSummary: ModelMessage | null = cp ? (JSON.parse(cp.summaryJson) as ModelMessage) : null
+    const keepsReasoning = sendsReasoningBack(ctx.provider, ctx.model)
+    const replayed = (message: ModelMessage): ModelMessage => (keepsReasoning && !holdsOnlyReasoning(message) ? message : withoutReasoning(message))
     const live = rows.flatMap(r => {
-        const message = withoutQuickRepliesCalls(withoutReasoning({ role: r.role, content: JSON.parse(r.contentJson) } as ModelMessage))
+        const stored = withoutQuickRepliesCalls({ role: r.role, content: JSON.parse(r.contentJson) } as ModelMessage)
+        const message = stored && replayed(stored)
         if (!message || (Array.isArray(message.content) && message.content.length === 0)) return []
         const spoken = voiceMessageForModel(message)
         return [{ row: r, message: signSenders ? signHistoryMessage(spoken, r) : spoken }]

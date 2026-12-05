@@ -1,6 +1,6 @@
 import type { ModelMessage } from 'ai'
 import { isContextPart } from '@rerun/contracts'
-import { behaviourOf, CHAT_FORMAT_PROVIDERS } from '../../agents/opencode.js'
+import { behaviourOf, CHAT_FORMAT_PROVIDERS, sendsReasoningBack } from '../../agents/opencode.js'
 import { CLI_PROVIDERS } from '../../agents/types.js'
 import type { ModelOverride } from '../../agents/providers.js'
 import { newId } from '../../lib/ids.js'
@@ -68,9 +68,10 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
     const turnIndex = turnIndexOf(initialMessages)
     const behaviour = behaviourOf(ctx.provider, ctx.model)
     const bindsThinking = behaviour === 'anthropic'
-    // The OpenAI chat format has no field for a thought: the model is never sent its reasoning back,
-    // so counting it would compact a run long before it reaches the threshold (RER-314).
-    const asSent = (messages: ModelMessage[]): ModelMessage[] => (CHAT_FORMAT_PROVIDERS.has(behaviour) ? messages.map(withoutReasoning) : messages)
+    // A thought the OpenAI chat format does not send back is not counted, or a run would compact long
+    // before it reaches the threshold (RER-314).
+    const sendsThoughts = !CHAT_FORMAT_PROVIDERS.has(behaviour) || sendsReasoningBack(ctx.provider, ctx.model)
+    const asSent = (messages: ModelMessage[]): ModelMessage[] => (sendsThoughts ? messages : messages.map(withoutReasoning))
 
     let compacted: Compacted | undefined
     // After a summary, done or failed, the next waits for the context to grow by another tail's
