@@ -367,7 +367,7 @@ A check-in of the Chief of Staff keeps its own short list.
 
 On the `claude` and `codex` providers the same families and groups are held back: the bridge only serves the CLI the tools of the list, `tool_search` and `tool_call`. No middleware stands between the CLI and the bridge, so there `tool_call` runs the tool it names itself, and the engine renames the call and its result in the stream it reads back (`mcp__rerun__tool_call` to `mcp__rerun__schedule_create`).
 
-A request never carries more than 128 tools when the engine can help it (`MAX_SENT_TOOLS`): Azure OpenAI and OpenAI's own `/chat/completions`, which a custom endpoint speaks, refuse more. When the list would pass 128, the MCP tools are held back whatever they weigh. A list still above it is logged (`more tools sent than a chat completions provider takes`).
+A request never carries more than 128 tools when the engine can help it (`MAX_SENT_TOOLS`): Azure OpenAI and OpenAI's own `/chat/completions`, which a custom endpoint speaks by default, refuse more. When the list would pass 128, the MCP tools are held back whatever they weigh. A list still above it is logged (`more tools sent than a chat completions provider takes`).
 
 Each run logs what it sent with its usage (`toolsSent`, `toolChars` in `run usage`).
 

@@ -1,5 +1,3 @@
-import type { ModelMessage } from 'ai'
-
 /**
  * A past turn carries its reasoning in the row, but replaying it buys nothing, and a turn cut short
  * persists a thought with no signature, which the provider drops with a warning.
@@ -12,11 +10,12 @@ import type { ModelMessage } from 'ai'
  * that has one as a reference to the item OpenAI stored, and OpenAI refuses a call or a message
  * referenced without the reasoning item that came before it (RER-138).
  */
-export function withoutReasoning(message: ModelMessage): ModelMessage {
-    if (!Array.isArray(message.content)) return message
+// Also run on the prompt a provider is handed (`LanguageModelV3Message`), which has the same shape.
+export function withoutReasoning<Message extends { content: string | ReadonlyArray<{ type: string }> }>(message: Message): Message {
+    if (typeof message.content === 'string') return message
     const content = message.content.filter(part => part.type !== 'reasoning')
     if (content.length === message.content.length) return message
-    return { ...message, content: content.map(part => withoutOpenAiItemId(part)) } as ModelMessage
+    return { ...message, content: content.map(part => withoutOpenAiItemId(part)) }
 }
 
 type PartWithOptions = { providerOptions?: Record<string, Record<string, unknown>> }

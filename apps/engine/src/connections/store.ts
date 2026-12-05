@@ -65,6 +65,7 @@ export async function createConnection(input: CreateConnectionInput, id = newId(
         extraModels: input.extraModels,
         contextWindow: input.contextWindow,
         vision: input.vision,
+        wire: input.wire,
         createdAt: nowIso(),
     })
     assertCustomHasBaseUrl(config)

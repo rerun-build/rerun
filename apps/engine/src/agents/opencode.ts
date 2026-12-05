@@ -129,7 +129,7 @@ const maxOutputTokensMiddleware = (outputLimit: number): LanguageModelMiddleware
 
 // Without it the SDK points back at earlier items by reference (`item_reference`), which only
 // OpenAI's own store can resolve.
-const responsesStoreOffMiddleware: LanguageModelMiddleware = {
+export const responsesStoreOffMiddleware: LanguageModelMiddleware = {
     specificationVersion: 'v3',
     transformParams: async ({ params }) => ({ ...params, providerOptions: { ...params.providerOptions, openai: { ...params.providerOptions?.openai, store: false } } }),
 }

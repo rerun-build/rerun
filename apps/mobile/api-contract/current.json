@@ -6813,6 +6813,13 @@
                                     },
                                     "vision": {
                                         "type": "boolean"
+                                    },
+                                    "wire": {
+                                        "enum": [
+                                            "chat",
+                                            "responses"
+                                        ],
+                                        "type": "string"
                                     }
                                 },
                                 "type": "object"

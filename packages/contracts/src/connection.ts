@@ -4,6 +4,10 @@ import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type 
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 
+// The API a `custom` endpoint is spoken to in. Azure's reasoning models refuse tools over chat
+// completions and take them over Responses.
+const customWireSchema = z.enum(['chat', 'responses'])
+
 // A named credential held by the box rather than by an agent. Agents point at one through
 // `config.connectionId`, so plugging a subscription once is enough for every agent on the box, and
 // a single refresh lineage serves all of them instead of one per agent.
@@ -23,6 +27,8 @@ export const connectionConfigSchema = z.object({
     // endpoint's own listing gives none for; null is how a PATCH clears it.
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
+    // Absent is `chat`, what every endpoint was spoken to in before the choice existed.
+    wire: customWireSchema.optional(),
     createdAt: z.string(),
 })
 export type ConnectionConfig = z.infer<typeof connectionConfigSchema>
@@ -143,6 +149,7 @@ export const createConnectionSchema = z.object({
     extraModels: z.array(z.string()).default([]),
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
+    wire: customWireSchema.optional(),
     keys: z.record(z.string(), z.string()).default({}),
 })
 export type CreateConnectionInput = z.infer<typeof createConnectionSchema>
@@ -156,6 +163,7 @@ export const updateConnectionSchema = z.object({
     extraModels: z.array(z.string()).optional(),
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
+    wire: customWireSchema.optional(),
 })
 export type UpdateConnectionInput = z.infer<typeof updateConnectionSchema>
 

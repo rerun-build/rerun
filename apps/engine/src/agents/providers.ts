@@ -1,4 +1,4 @@
-import { createProviderRegistry, wrapLanguageModel, type LanguageModel, type ToolSet } from 'ai'
+import { createProviderRegistry, wrapLanguageModel, type LanguageModel, type LanguageModelMiddleware, type ToolSet } from 'ai'
 import { createAnthropic } from '@ai-sdk/anthropic'
 import { createOpenAI } from '@ai-sdk/openai'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
@@ -35,13 +35,14 @@ import { cardTagStopHook } from './claude-card-nudge.js'
 import { openrouterReasoningMiddleware, reasoningFetchFor } from './openrouter-reasoning.js'
 import { cacheBreakpointsFetch } from './openrouter-cache.js'
 import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
-import { opencodeLanguageModel } from './opencode.js'
+import { opencodeLanguageModel, responsesStoreOffMiddleware } from './opencode.js'
 import { grokLanguageModel } from './grok.js'
 import { customEndpointFetch } from './custom-endpoint-fetch.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { agentProcessEnv } from './process-env.js'
 import { BRIDGE_SERVER_NAME, CLI_PROVIDERS, type LoadedAgent } from './types.js'
 import { hubCallerHeaders } from '../runtime/hub.js'
+import { withoutReasoning } from '../runtime/replayed-reasoning.js'
 import { COMPACTION_TRIGGER_RATIO } from '../runtime/compaction/config.js'
 import type { StoredScreenshot } from '../runtime/screenshots.js'
 
@@ -445,6 +446,29 @@ function customOptions(agent: LoadedAgent): Parameters<typeof createOpenAI>[0] {
     }
 }
 
+type PromptPart = { type: string; providerOptions?: Record<string, Record<string, unknown> | undefined> }
+
+const isUnreplayableReasoning = (part: PromptPart): boolean => part.type === 'reasoning' && !part.providerOptions?.openai?.reasoningEncryptedContent
+
+// The SDK only asks for the encrypted reasoning on the model ids it knows to reason (`gpt-6.2-sol`,
+// not an Azure deployment named freely nor `model-router`). Without it, the next step points back
+// at the thought by its id alone, which a server keeping nothing (`store: false`) refuses.
+const unreplayableReasoningMiddleware: LanguageModelMiddleware = {
+    specificationVersion: 'v3',
+    transformParams: async ({ params }) => ({
+        ...params,
+        prompt: params.prompt.map(message => (message.role === 'assistant' && message.content.some(isUnreplayableReasoning) ? withoutReasoning(message) : message)),
+    }),
+}
+
+// The reasoning a DeepSeek or a vLLM server streams back over chat comes as `reasoning_content`, read
+// the way OpenCode's chat models are, without asking for it in the request.
+function customLanguageModel(agent: LoadedAgent, model: string): { model: Parameters<typeof wrapLanguageModel>[0]['model']; middleware: LanguageModelMiddleware[] } {
+    const options = customOptions(agent)
+    if (agent.resolved.connection?.config.wire === 'responses') return { model: createOpenAI(options).responses(model), middleware: [responsesStoreOffMiddleware, unreplayableReasoningMiddleware] }
+    return { model: openaiChat(options).languageModel(model), middleware: [openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware] }
+}
+
 function registryFor(agent: LoadedAgent, tools?: ToolSet, mcpServers?: McpServer[], options?: CliModelOptions) {
     const e = connectionEnv(agent)
     return createProviderRegistry({
@@ -455,7 +479,6 @@ function registryFor(agent: LoadedAgent, tools?: ToolSet, mcpServers?: McpServer
         openai: createOpenAI({ apiKey: e.OPENAI_API_KEY }),
         google: createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY ?? e.GOOGLE_API_KEY }),
         openrouter: openaiChat(openrouterCompatibleOptions(agent, 'openrouter')),
-        custom: openaiChat(customOptions(agent)),
     })
 }
 
@@ -482,6 +505,10 @@ export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: T
     if (provider === 'opencode') {
         const opencode = opencodeLanguageModel(agent.resolved.connection, model, oneShotSessionId(agent, options))
         return wrapLanguageModel({ model: opencode.model, middleware: opencode.middleware })
+    }
+    if (provider === 'custom') {
+        const custom = customLanguageModel(agent, model)
+        return wrapLanguageModel({ model: custom.model, middleware: custom.middleware })
     }
     return registryFor(agent, tools, mcpServers, options).languageModel(`${provider}:${model}`)
 }
@@ -529,11 +556,9 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const openrouter = openaiChat({ ...openrouterCompatibleOptions(agent, provider), fetch: provider === 'openrouter' ? cacheBreakpointsFetch(withReasoning) : withReasoning })
         return { model: wrapLanguageModel({ model: openrouter.languageModel(model), middleware: [openrouterStreamRetryMiddleware, openrouterReasoningMiddleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
-    // The reasoning a DeepSeek or a vLLM server streams back comes as `reasoning_content`, read the
-    // way OpenCode's chat models are, without asking for it in the request.
     if (provider === 'custom') {
-        const custom = openaiChat(customOptions(agent))
-        return { model: wrapLanguageModel({ model: custom.languageModel(model), middleware: [openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
+        const custom = customLanguageModel(agent, model)
+        return { model: wrapLanguageModel({ model: custom.model, middleware: [...custom.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
     // Grok runs in Rerun's own loop too, on the Responses API of its subscription's proxy.
     if (provider === 'grok') {

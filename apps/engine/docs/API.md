@@ -585,10 +585,11 @@ the proxy asks for.
 
 ### Custom connections
 
-`provider: "custom"` is any server that speaks the OpenAI chat format: Ollama, LM Studio, vLLM,
-LiteLLM, Groq, Together, Mistral, DeepSeek, a router of your own. `baseUrl` is required (the `/v1`
-root, `/chat/completions` is appended) and the key is optional, stored as `CUSTOM_API_KEY` and sent
-as `Authorization: Bearer`. The connection counts as connected as soon as it has an address.
+`provider: "custom"` is any server that speaks the OpenAI chat format or the Responses API: Ollama,
+LM Studio, vLLM, LiteLLM, Groq, Together, Mistral, DeepSeek, Azure AI Foundry, a router of your own.
+`baseUrl` is required (the `/v1` root, `/chat/completions` or `/responses` is appended) and the key
+is optional, stored as `CUSTOM_API_KEY` and sent as `Authorization: Bearer`. The connection counts as
+connected as soon as it has an address.
 
 Headers of your own go with every request to the server (the model list, the probe, every run), for an
 endpoint behind a gate such as Cloudflare Access (`CF-Access-Client-Id`, `CF-Access-Client-Secret`).
@@ -609,13 +610,18 @@ other than a tab (fetch could not send it).
   the connection's `contextWindow`, then 128k.
 - `vision` (default `false`) says whether the models see images: without it no screenshot is sent
   and the computer tools are not offered.
+- `wire` is the API the server is spoken to in: `chat` (the default, also when absent) or
+  `responses`, for a server whose reasoning models refuse tools over chat (Azure's GPT reasoning
+  models). On `responses` nothing is stored on the server (`store: false`): a thought that comes back
+  encrypted is sent back with the next step, one that comes back without its encrypted content is
+  left out of it.
 - A run that cannot reach the server fails with "Could not reach the custom endpoint at
   host:port (ECONNREFUSED)".
 - A run the server answers with a 402 fails with "Custom endpoint refused the request: " followed by
   the server's own sentence (cut at 500 characters), or by "Payment Required" when it sent none.
 
 ```json
-{ "name": "Ollama", "provider": "custom", "baseUrl": "http://localhost:11434/v1", "models": ["qwen3:4b"], "contextWindow": 32768, "vision": false, "keys": {} }
+{ "name": "Ollama", "provider": "custom", "baseUrl": "http://localhost:11434/v1", "models": ["qwen3:4b"], "contextWindow": 32768, "vision": false, "wire": "chat", "keys": {} }
 ```
 
 ### `POST /connections/probe`

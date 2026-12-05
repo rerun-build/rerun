@@ -46,7 +46,7 @@ vi.mock('ai-sdk-provider-claude-code', async importOriginal => {
 })
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
-const { generateText, tool } = await import('ai')
+const { generateText, stepCountIs, tool } = await import('ai')
 const { z } = await import('zod')
 const { agentConfigSchema, connectionConfigSchema } = await import('@rerun/contracts')
 const { CLAUDE_COMPACTION_ENV, CLAUDE_HARNESS_ENV, CODEX_HARNESS_OVERRIDES, CODEX_ONE_SHOT_INSTRUCTIONS, modelFor, resolveModel } = await import('./providers.js')
@@ -76,6 +76,17 @@ const CHAT_COMPLETION = {
     model: 'm',
     choices: [{ index: 0, message: { role: 'assistant', content: 'hi' }, finish_reason: 'stop' }],
     usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
+}
+
+const RESPONSES_ANSWER = {
+    id: 'resp_1',
+    object: 'response',
+    created_at: 1,
+    model: 'm',
+    status: 'completed',
+    incomplete_details: null,
+    output: [{ type: 'message', id: 'msg_1', role: 'assistant', status: 'completed', content: [{ type: 'output_text', text: 'hi', annotations: [] }] }],
+    usage: { input_tokens: 1, output_tokens: 1, total_tokens: 2 },
 }
 
 const ANTHROPIC_MESSAGE = {
@@ -201,6 +212,80 @@ describe('resolveModel on a custom endpoint', () => {
 
         expect(sent().url).toBe('http://localhost:11434/v1/chat/completions')
         expect(sent().body.reasoning).toBeUndefined()
+    })
+})
+
+// Azure AI Foundry's reasoning models (RER-617): over chat completions they apply their own reasoning
+// effort and refuse any tool alongside it, which a run always has. Over Responses they take both.
+describe('resolveModel on an Azure endpoint serving a reasoning model', () => {
+    const AZURE = 'https://acme.openai.azure.com/openai/v1'
+    const AZURE_REFUSAL = "Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'."
+    const lookup = tool({ description: 'Look a word up', inputSchema: z.object({ word: z.string() }), execute: async () => 'found' })
+
+    beforeEach(() => {
+        fetchMock.mockImplementation(async (url: string | URL, init: RequestInit) => {
+            const body = JSON.parse(String(init.body)) as { tools?: unknown[] }
+            if (String(url).endsWith('/chat/completions') && body.tools?.length) {
+                return new Response(JSON.stringify({ error: { message: AZURE_REFUSAL, type: 'invalid_request_error', code: 'unsupported_parameter' } }), { status: 400, headers: { 'Content-Type': 'application/json' } })
+            }
+            const answer = String(url).endsWith('/responses') ? RESPONSES_ANSWER : CHAT_COMPLETION
+            return new Response(JSON.stringify(answer), { status: 200, headers: { 'Content-Type': 'application/json' } })
+        })
+    })
+
+    it('is refused over chat completions, the API a custom endpoint is spoken to in by default', async () => {
+        const agent = agentOn('custom', 'gpt-6.2-sol', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+
+        await expect(generateText({ model: resolveModel(agent).model, prompt: 'what day is it?', tools: { lookup }, maxRetries: 0 })).rejects.toThrow(AZURE_REFUSAL)
+    })
+
+    it('runs with its tools over the Responses API, kept out of the provider store and at the effort the model picks', async () => {
+        const agent = agentOn('custom', 'gpt-6.2-sol', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE, wire: 'responses' })
+
+        const { text } = await generateText({ model: resolveModel(agent).model, prompt: 'what day is it?', tools: { lookup } })
+
+        const request = sent()
+        expect(text).toBe('hi')
+        expect(request.url).toBe(`${AZURE}/responses`)
+        expect(request.headers.get('authorization')).toBe('Bearer az-key')
+        expect(request.body.model).toBe('gpt-6.2-sol')
+        expect(request.body.tools).toEqual([expect.objectContaining({ type: 'function', name: 'lookup' })])
+        expect(request.body.store).toBe(false)
+        expect(request.body).not.toHaveProperty('reasoning')
+    })
+
+    it('serves the one-shot calls over the Responses API too', async () => {
+        await generateText({ model: modelFor(agentOn('custom', 'gpt-6.2-sol', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE, wire: 'responses' })), prompt: 'summarise' })
+
+        expect(sent().url).toBe(`${AZURE}/responses`)
+    })
+
+    // A step that called a tool, its thought encrypted or not, then the answer the next step gives.
+    const runTwoSteps = async (model: string, encryptedContent: string | null) => {
+        const reasoning = { type: 'reasoning', id: 'rs_1', summary: [], ...(encryptedContent ? { encrypted_content: encryptedContent } : {}) }
+        const toolStep = { ...RESPONSES_ANSWER, output: [reasoning, { type: 'function_call', id: 'fc_1', call_id: 'call_1', name: 'lookup', arguments: '{"word":"day"}', status: 'completed' }] }
+        fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(toolStep), { status: 200, headers: { 'Content-Type': 'application/json' } }))
+        const agent = agentOn('custom', model, { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE, wire: 'responses' })
+
+        await generateText({ model: resolveModel(agent).model, prompt: 'what day is it?', tools: { lookup }, stopWhen: stepCountIs(2) })
+
+        const [, init] = fetchMock.mock.calls[1] as [string | URL, RequestInit]
+        return (JSON.parse(String(init.body)) as { input: Array<Record<string, unknown>> }).input
+    }
+
+    it('leaves out of the next step a thought that came back without its encrypted content, with the ids that point at it', async () => {
+        const input = await runTwoSteps('model-router', null)
+
+        expect(input.some(item => item.type === 'reasoning')).toBe(false)
+        expect(JSON.stringify(input)).not.toContain('rs_1')
+        expect(input.find(item => item.type === 'function_call')).not.toHaveProperty('id')
+        expect(input.find(item => item.type === 'function_call_output')).toMatchObject({ call_id: 'call_1' })
+    })
+
+    it('sends an encrypted thought back to the next step', async () => {
+        const input = await runTwoSteps('gpt-6.2-sol', 'enc-1')
+
+        expect(input).toContainEqual(expect.objectContaining({ type: 'reasoning', id: 'rs_1', encrypted_content: 'enc-1' }))
     })
 })
 
