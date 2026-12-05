@@ -35,6 +35,12 @@
         "asleepAbout": "休眠中 · {about}",
         "you": "您：{message}"
     },
+    "state": {
+        "waiting": "轮到您了",
+        "waitingOn": "轮到您了 · {detail}",
+        "done": "已完成",
+        "doneWith": "已完成 · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "有问题尽管问",

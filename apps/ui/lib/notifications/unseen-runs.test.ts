@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { groupUnseenRuns, unseenCount, unseenGroupLabel, withoutSeenLocally, type UnseenRun } from './unseen-runs'
+import { groupUnseenRuns, unseenCount, unseenCountsByAgent, unseenGroupLabel, withoutSeenLocally, type UnseenRun } from './unseen-runs'
 
 const run = (over: Partial<UnseenRun>): UnseenRun => ({
     session_id: 's1',
@@ -67,5 +67,15 @@ describe('withoutSeenLocally', () => {
 
     it('hides a conversation whose read the server has not stamped yet, whatever its last run', () => {
         expect(withoutSeenLocally([run({ last_at: '2099-01-01T00:00:00Z' })], { s1: Number.POSITIVE_INFINITY })).toEqual([])
+    })
+})
+
+describe('unseenCountsByAgent', () => {
+    it('adds up the runs of each coworker, a row counting at least one', () => {
+        const counts = unseenCountsByAgent([run({ session_id: 's1', run_count: 3 }), run({ session_id: 's2', run_count: 0 }), run({ session_id: 's3', agent_id: 'a2' })])
+        expect([...counts]).toEqual([
+            ['a1', 4],
+            ['a2', 1],
+        ])
     })
 })

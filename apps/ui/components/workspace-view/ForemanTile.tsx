@@ -7,12 +7,17 @@ import { Orb } from '@/components/foreman/Orb'
 import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
 import { CoworkerTile, type CoworkerTileActions } from '@/components/workspace-view/CoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
+import { fetchLiveSessions } from '@/lib/board/live-sessions'
+import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
+import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { foremanOrbState, selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
+import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
 // Its row in the database, which the line under it is read by: the app calls it by its name.
 function useForemanRowId(): string | null {
@@ -29,6 +34,35 @@ function useForemanRowId(): string | null {
         }
     }, [workspaceId])
     return rowId
+}
+
+// Where its own threads stand: waiting on the person, or stopped on an error. Its sessions are not on the
+// board, which only follows the coworkers of a Box, so they are read again whenever one of them changes:
+// the hub writes their status, wherever the run or the answer came from.
+function useForemanThreadsStatus(rowId: string | null): AgentStatus {
+    const [status, setStatus] = useState<AgentStatus>('idle')
+    const [reads, setReads] = useState(0)
+    const readAgain = () => setReads(n => n + 1)
+    useRealtimeSubscription('sessions', {
+        channelId: `foreman-tile-status-${rowId ?? 'none'}`,
+        filter: rowId ? { column: 'agent_id', value: rowId } : undefined,
+        enabled: !!rowId,
+        onInsert: readAgain,
+        onUpdate: readAgain,
+        onDelete: readAgain,
+        onResync: readAgain,
+    })
+    useEffect(() => {
+        if (!rowId) return
+        let alive = true
+        void fetchLiveSessions(createClient(), [rowId]).then(sessions => {
+            if (alive && sessions) setStatus(computeAgentStatus(sessions, true))
+        })
+        return () => {
+            alive = false
+        }
+    }, [rowId, reads])
+    return status
 }
 
 const ACTIONS: CoworkerTileActions = {
@@ -53,8 +87,12 @@ export function ForemanTile({ paused = false }: { paused?: boolean }) {
     const viewerId = useSession().user?.id ?? null
     const rowId = useForemanRowId()
     const preview = useCoworkerPreviewsStore(s => (rowId ? s.byAgent[rowId] : undefined))
+    const unseenRuns = useUnseenRunsStore(s => s.runs)
+    const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
+    const threads = useForemanThreadsStatus(rowId)
+    const status: AgentStatus = activity !== 'idle' ? 'working' : threads
     // Its line until it has said something: what it is for.
-    const agent = useMemo(() => ({ ...base, description: tView('line'), status: activity === 'idle' ? ('idle' as const) : ('working' as const) }), [base, tView, activity])
+    const agent = useMemo(() => ({ ...base, description: tView('line'), status }), [base, tView, status])
     if (!visible) return null
 
     return (
@@ -63,7 +101,8 @@ export function ForemanTile({ paused = false }: { paused?: boolean }) {
             preview={preview}
             viewerId={viewerId}
             selected={open}
-            unseen={false}
+            unseen={unseenCount > 0}
+            unseenCount={unseenCount}
             onOpen={() => useForemanStore.getState().openInCenter()}
             actions={ACTIONS}
             avatar={size => <Orb size={size - 6} state={foremanOrbState({ open, activity })} paused={paused} facing="right" />}

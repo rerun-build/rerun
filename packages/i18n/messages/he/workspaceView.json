@@ -35,6 +35,12 @@
         "asleepAbout": "ישן · {about}",
         "you": "אתה: {message}"
     },
+    "state": {
+        "waiting": "תורך",
+        "waitingOn": "תורך · {detail}",
+        "done": "סיים",
+        "doneWith": "סיים · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "אפשר לשאול כל דבר",

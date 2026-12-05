@@ -52,6 +52,13 @@ export function unseenGroupLabel(group: UnseenGroup, scheduleNames: Map<string, 
 
 export const unseenCount = (runs: UnseenRun[]) => runs.reduce((sum, run) => sum + run.run_count, 0)
 
+// How many runs of each coworker nobody opened yet, keyed by its id: the number on its tile.
+export function unseenCountsByAgent(runs: readonly UnseenRun[]): Map<string, number> {
+    const counts = new Map<string, number>()
+    for (const run of runs) counts.set(run.agent_id, (counts.get(run.agent_id) ?? 0) + Math.max(1, run.run_count))
+    return counts
+}
+
 // A row the user marked seen in this tab stays hidden even if a fetch that started before the write
 // brings it back. Only a run that finished after that moment shows it again.
 export function withoutSeenLocally(runs: UnseenRun[], seenLocally: Record<string, number>): UnseenRun[] {

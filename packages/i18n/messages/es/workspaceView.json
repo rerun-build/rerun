@@ -35,6 +35,12 @@
         "asleepAbout": "Dormido · {about}",
         "you": "Tú: {message}"
     },
+    "state": {
+        "waiting": "Te toca",
+        "waitingOn": "Te toca · {detail}",
+        "done": "Listo",
+        "doneWith": "Listo · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Pregunta lo que quieras",

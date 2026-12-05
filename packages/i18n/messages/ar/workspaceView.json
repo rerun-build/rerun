@@ -35,6 +35,12 @@
         "asleepAbout": "نائم · {about}",
         "you": "أنت: {message}"
     },
+    "state": {
+        "waiting": "دورك",
+        "waitingOn": "دورك · {detail}",
+        "done": "انتهى",
+        "doneWith": "انتهى · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "اسأل عن أي شيء",

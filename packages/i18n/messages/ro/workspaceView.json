@@ -35,6 +35,12 @@
         "asleepAbout": "Inactiv · {about}",
         "you": "Dvs.: {message}"
     },
+    "state": {
+        "waiting": "E rândul dvs.",
+        "waitingOn": "E rândul dvs. · {detail}",
+        "done": "Gata",
+        "doneWith": "Gata · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Întrebați orice",

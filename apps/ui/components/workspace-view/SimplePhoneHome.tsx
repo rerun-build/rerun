@@ -20,6 +20,7 @@ import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { useBoxViewer } from '@/hooks/useBoxAccess'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
+import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { ChevronDownIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { loadGrouping, loadPins, saveGrouping, savePins, togglePin, type ListGrouping } from '@/lib/workspace-view'
@@ -69,7 +70,7 @@ export function SimplePhoneHome() {
     const { pinned, others } = withPinned(listed, pins)
     const recent = useMemo(() => [...others].sort(byRecency), [others])
     const sections = sectionsByBox(others, spaces, tAgent('untitledBox'))
-    const unseenAgents = useMemo(() => new Set(unseenRuns.map(run => run.agent_id)), [unseenRuns])
+    const unseenCounts = useMemo(() => unseenCountsByAgent(unseenRuns), [unseenRuns])
 
     const changePins = useCallback(
         (next: string[]) => {
@@ -96,7 +97,7 @@ export function SimplePhoneHome() {
 
     const tile = ({ agent, latest }: Listed) => (
         <li key={agent.id}>
-            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenAgents.has(agent.id)} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} />
+            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} />
         </li>
     )
 
@@ -135,7 +136,7 @@ export function SimplePhoneHome() {
                     <ul aria-label={t('phone.pinned')} className="grid grid-cols-3 px-3 pt-2 pb-4 min-[480px]:grid-cols-4">
                         {pinned.map(({ agent }) => (
                             <li key={agent.id}>
-                                <PinnedDisc agent={agent} unseen={unseenAgents.has(agent.id) || agent.status === 'waiting_human'} onOpen={() => open(agent.id)} />
+                                <PinnedDisc agent={agent} unseen={unseenCounts.has(agent.id) || agent.status === 'waiting_human'} onOpen={() => open(agent.id)} />
                             </li>
                         ))}
                     </ul>

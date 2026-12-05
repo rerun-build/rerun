@@ -29,7 +29,11 @@
         "checkins.recent": "Heading of the timeline of its past check-ins, on the Check-ins screen of the Chief of Staff's card.",
         "checkins.reasons.pulse": "A line in the list of past check-ins: the daily one found nothing worth saying.",
         "checkins.running": "A line in the list of check-ins: this one is under way right now.",
-        "checkins.stopped": "A line in the list of past check-ins: someone stopped this one before it finished."
+        "checkins.stopped": "A line in the list of past check-ins: someone stopped this one before it finished.",
+        "state.waiting": "Line under a coworker's name, without a detail: it asked the person something and waits for their answer.",
+        "state.waitingOn": "Line under a coworker's name: it waits for the person's answer. {detail} is the title of its conversation or its last message.",
+        "state.done": "Line under a coworker's name, without its last message: it finished a run the person has not opened yet.",
+        "state.doneWith": "Line under a coworker's name: it finished a run the person has not opened yet. {message} is its last message, cut to one line."
     },
     "switch": {
         "label": "View",
@@ -66,6 +70,12 @@
         "asleep": "Asleep",
         "asleepAbout": "Asleep · {about}",
         "you": "You: {message}"
+    },
+    "state": {
+        "waiting": "Your turn",
+        "waitingOn": "Your turn · {detail}",
+        "done": "Done",
+        "doneWith": "Done · {message}"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

@@ -35,6 +35,12 @@
         "asleepAbout": "Спить · {about}",
         "you": "Ви: {message}"
     },
+    "state": {
+        "waiting": "Ваша черга",
+        "waitingOn": "Ваша черга · {detail}",
+        "done": "Готово",
+        "doneWith": "Готово · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Запитайте що завгодно",

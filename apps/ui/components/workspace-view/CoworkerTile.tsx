@@ -1,21 +1,21 @@
 'use client'
 
-import { shortRelativeTime } from '@rerun/i18n/format'
+import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
 import { agentKindPolicy, coworkerLine } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { StatusDot, type StatusDotTone } from '@rerun/ui/primitives'
+import { StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanManageAgent, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent } from '@/lib/board/types'
-import { ArrowRightIcon, CopyPlusIcon, EllipsisIcon, MessageCircle, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon } from '@/lib/icons'
+import { ArrowRightIcon, CopyPlusIcon, EllipsisIcon, MessageCircle, MessageCircleQuestionIcon, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
@@ -42,6 +42,8 @@ type CoworkerTileProps = {
     selected: boolean
     // A run finished that nobody has opened yet.
     unseen: boolean
+    // How many runs finished unopened.
+    unseenCount?: number
     onOpen: () => void
     actions: CoworkerTileActions
     // `large`: the phone's list, at the sizes of the iOS and Android app.
@@ -50,30 +52,53 @@ type CoworkerTileProps = {
     avatar?: (size: number) => ReactNode
 }
 
-/** One coworker in the Simple view's list: its buddy, its name, when it last spoke, and one line of where it stands. */
-export function CoworkerTile({ agent, preview, viewerId, selected, unseen, onOpen, actions, size = 'compact', avatar }: CoworkerTileProps) {
+type TileState = 'working' | 'waiting' | 'error' | 'done' | 'asleep' | 'paused' | 'rest'
+
+function tileState(status: IsoAgent['status'], paused: boolean, unseen: boolean): TileState {
+    if (status === 'waiting_human' && !paused) return 'waiting'
+    if (status === 'error' && !paused) return 'error'
+    if (status === 'working' && !paused) return 'working'
+    if (unseen) return 'done'
+    if (paused) return 'paused'
+    return status === 'offline' ? 'asleep' : 'rest'
+}
+
+function needsYou(state: TileState): boolean {
+    return state === 'waiting' || state === 'done' || state === 'error'
+}
+
+/** One coworker in the Simple view's list: its buddy with a mark on its corner for where it stands, its name, when it last spoke, and one line that says it in words. */
+export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unseenCount = unseen ? 1 : 0, onOpen, actions, size = 'compact', avatar }: CoworkerTileProps) {
     const t = useTranslations('workspaceView')
     const locale = useLocale()
     const paused = !!agent.disabledAt
+    const state = tileState(agent.status, paused, unseenCount > 0)
     const lastMessage = preview?.lastMessage ? { text: preview.lastMessage.text, mine: preview.lastMessage.from === 'user' && preview.lastMessage.authorId === viewerId } : null
-    // The line reads as it does at rest whatever the coworker is doing: the dot alone tells it.
-    const line = coworkerLine({ status: 'idle', paused: false, description: agent.description, latest: preview ? { ...preview, lastMessage } : null }, t)
+    const latest = preview ? { ...preview, lastMessage } : null
+    const atRest = coworkerLine({ status: 'idle', paused: false, description: agent.description, latest }, t)
+    const stated = coworkerLine({ status: agent.status, paused, description: agent.description, latest }, t)
+    const detail = preview?.title?.trim() || atRest.text
     const large = size === 'large'
+
+    const lineText = state === 'waiting' ? (detail ? t('state.waitingOn', { detail }) : t('state.waiting')) : state === 'done' ? (atRest.text ? t('state.doneWith', { message: atRest.text }) : t('state.done')) : state === 'rest' ? atRest.text : stated.text
+    const lineTone = state === 'waiting' ? 'text-attention' : state === 'error' ? 'text-destructive' : state === 'done' ? 'text-foreground' : 'text-muted-foreground'
+    const bold = needsYou(state)
+    const avatarSize = large ? 48 : 36
 
     return (
         <TileMenu agent={agent} actions={actions}>
             <div className={cn('group relative flex items-center rounded-lg transition-colors', selected ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60')}>
                 <button type="button" onClick={onOpen} aria-current={selected ? 'true' : undefined} className={cn('flex min-w-0 flex-1 items-center text-start', large ? 'gap-4 py-[17px] pe-12 ps-5' : 'gap-3 py-2.5 pe-1 ps-2')}>
-                    {avatar ? <span className="flex shrink-0 items-center justify-center">{avatar(large ? 48 : 36)}</span> : <AgentBuddy agentId={agent.id} mood={paused ? 'asleep' : 'idle'} size={large ? 48 : 36} facing="right" className="shrink-0" />}
+                    <span className="relative flex shrink-0 items-center justify-center" style={{ width: avatarSize, height: avatarSize }}>
+                        {avatar ? avatar(avatarSize) : <AgentBuddy agentId={agent.id} mood={paused || state === 'asleep' ? 'asleep' : 'idle'} size={avatarSize} facing="right" />}
+                        <AvatarMark state={state} count={unseenCount} locale={locale} />
+                    </span>
                     <span className={cn('min-w-0 flex-1', large && 'space-y-1')}>
                         <span className="flex items-baseline gap-2">
-                            <span className={cn('min-w-0 flex-1 truncate', large ? 'text-[17px] leading-[22px] font-semibold' : 'text-[15px] leading-5 font-medium')}>{agent.name}</span>
-                            {preview && <span className={cn('shrink-0 tabular-nums group-hover:invisible group-focus-within:invisible', large ? 'text-[15px] text-muted-foreground/60' : 'text-[11px] text-muted-foreground [@media(hover:none)]:invisible')}>{shortRelativeTime(preview.updatedAt, locale)}</span>}
+                            <span className={cn('min-w-0 flex-1 truncate', large ? 'text-[17px] leading-[22px]' : 'text-[15px] leading-5', bold ? 'font-semibold' : 'font-medium')}>{agent.name}</span>
+                            {preview && <span className={cn('shrink-0 tabular-nums group-hover:invisible group-focus-within:invisible', large ? 'text-[15px] text-muted-foreground/60' : 'text-[11px] text-muted-foreground [@media(hover:none)]:invisible', bold && 'font-medium text-foreground')}>{shortRelativeTime(preview.updatedAt, locale)}</span>}
                         </span>
-                        <span className="flex items-center gap-2">
-                            <span className={cn('min-w-0 flex-1 truncate text-muted-foreground', large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{line.text || '\u00a0'}</span>
-                            <CoworkerStatusDot status={paused ? 'paused' : agent.status} unseen={unseen} />
-                        </span>
+                        <span className={cn('block truncate', lineTone, large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{lineText || '\u00a0'}</span>
                     </span>
                 </button>
                 <TileMoreMenu agent={agent} actions={actions} large={large} />
@@ -82,29 +107,36 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, onOpe
     )
 }
 
-type DotStatus = IsoAgent['status'] | 'paused'
+const MAX_COUNT = 99
 
-const DOT: Record<DotStatus, { tone: StatusDotTone; label: 'line.working' | 'line.waiting' | 'line.error' | 'line.asleep' | 'line.paused' } | null> = {
-    working: { tone: 'success', label: 'line.working' },
-    waiting_human: { tone: 'attention', label: 'line.waiting' },
-    error: { tone: 'destructive', label: 'line.error' },
-    offline: { tone: 'muted', label: 'line.asleep' },
-    paused: { tone: 'muted', label: 'line.paused' },
-    idle: null,
-}
-
-// Where the coworker stands, in a dot. A run nobody has opened yet shows while it does nothing: at
-// rest, and in front of the grey of one asleep or paused.
-function CoworkerStatusDot({ status, unseen }: { status: DotStatus; unseen: boolean }) {
-    const t = useTranslations('workspaceView')
-    const dot = unseen && (status === 'offline' || status === 'paused') ? null : DOT[status]
-    if (!dot) return unseen ? <StatusDot tone="brand" /> : null
-    const label = t(dot.label)
-    return (
-        <TooltipLabeled label={label}>
-            <StatusDot tone={dot.tone} pulse={status === 'working'} label={label} />
-        </TooltipLabeled>
-    )
+// On the buddy's corner. The line under the name says the same in words, so a screen reader skips it.
+function AvatarMark({ state, count, locale }: { state: TileState; count: number; locale: string }) {
+    const ring = 'absolute -end-1 -bottom-1 flex items-center justify-center rounded-full ring-2 ring-background'
+    if (state === 'working')
+        return (
+            <span className={cn(ring, 'size-4 bg-background')}>
+                <StatusDot tone="success" pulse />
+            </span>
+        )
+    if (state === 'waiting')
+        return (
+            <span className={cn(ring, 'size-4 bg-attention text-white')}>
+                <MessageCircleQuestionIcon aria-hidden className="size-2.5" />
+            </span>
+        )
+    if (state === 'error')
+        return (
+            <span className={cn(ring, 'size-4 bg-destructive text-white')}>
+                <TriangleAlertIcon aria-hidden className="size-2.5" />
+            </span>
+        )
+    if (state === 'done')
+        return (
+            <span aria-hidden className={cn(ring, 'h-4 min-w-4 bg-brand px-1 text-[10px] leading-none font-semibold text-white tabular-nums')}>
+                {count > MAX_COUNT ? `${formatNumber(MAX_COUNT, locale)}+` : formatNumber(count, locale)}
+            </span>
+        )
+    return null
 }
 
 // The same items in the right-click menu and in the "…" one, each from its own kit.

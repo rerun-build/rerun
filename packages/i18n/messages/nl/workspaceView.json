@@ -35,6 +35,12 @@
         "asleepAbout": "Slaapt · {about}",
         "you": "Jij: {message}"
     },
+    "state": {
+        "waiting": "Jouw beurt",
+        "waitingOn": "Jouw beurt · {detail}",
+        "done": "Klaar",
+        "doneWith": "Klaar · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Vraag wat je wilt",

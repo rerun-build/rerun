@@ -35,6 +35,12 @@
         "asleepAbout": "Endormi · {about}",
         "you": "Vous : {message}"
     },
+    "state": {
+        "waiting": "À vous",
+        "waitingOn": "À vous · {detail}",
+        "done": "Terminé",
+        "doneWith": "Terminé · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Demandez ce que vous voulez",

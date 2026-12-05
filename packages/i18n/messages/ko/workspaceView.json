@@ -35,6 +35,12 @@
         "asleepAbout": "잠자는 중 · {about}",
         "you": "나: {message}"
     },
+    "state": {
+        "waiting": "내 차례",
+        "waitingOn": "내 차례 · {detail}",
+        "done": "완료",
+        "doneWith": "완료 · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "무엇이든 물어보세요",

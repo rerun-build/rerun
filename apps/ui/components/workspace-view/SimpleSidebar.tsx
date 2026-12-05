@@ -27,6 +27,7 @@ import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
 import type { IsoAgent } from '@/lib/board/types'
+import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { loadCollapsedBoxes, saveCollapsedBoxes, sidebarSections } from '@/lib/workspace-view'
 import { BoxIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
@@ -79,7 +80,8 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
         saveCollapsedBoxes(workspaceId, next)
     }
     const [boxDialog, setBoxDialog] = useState<{ kind: BoxDialogKind; boxId: string } | null>(null)
-    const unseenAgents = useMemo(() => new Set(unseenRuns.map(run => run.agent_id)), [unseenRuns])
+    const unseenCounts = useMemo(() => unseenCountsByAgent(unseenRuns), [unseenRuns])
+    const renderTile = (agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => onOpenCoworker(agent.id)} actions={actionsFor(agent.id)} />
     const [listElement, setListElement] = useState<HTMLElement | null>(null)
     const listFade = useScrollFade(listElement)
 
@@ -155,7 +157,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                             collapsed={collapsed}
                             onToggle={toggleBox}
                             onDialog={(kind, boxId) => setBoxDialog({ kind, boxId })}
-                            renderTile={(agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenAgents.has(agent.id)} onOpen={() => onOpenCoworker(agent.id)} actions={actionsFor(agent.id)} />}
+                            renderTile={renderTile}
                         />
                     )}
                 </div>

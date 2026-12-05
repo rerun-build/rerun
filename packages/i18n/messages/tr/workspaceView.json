@@ -35,6 +35,12 @@
         "asleepAbout": "Uykuda · {about}",
         "you": "Siz: {message}"
     },
+    "state": {
+        "waiting": "Sıra sizde",
+        "waitingOn": "Sıra sizde · {detail}",
+        "done": "Bitti",
+        "doneWith": "Bitti · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Ne isterseniz sorun",

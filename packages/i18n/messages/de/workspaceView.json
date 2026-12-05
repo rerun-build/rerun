@@ -35,6 +35,12 @@
         "asleepAbout": "Schläft · {about}",
         "you": "Du: {message}"
     },
+    "state": {
+        "waiting": "Du bist dran",
+        "waitingOn": "Du bist dran · {detail}",
+        "done": "Fertig",
+        "doneWith": "Fertig · {message}"
+    },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
         "line": "Frag mich alles",
