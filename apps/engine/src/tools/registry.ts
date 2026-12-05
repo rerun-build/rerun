@@ -33,14 +33,14 @@ import { reportToMemberTool } from './builtin/checkin.js'
 import { agentFilesTools } from './builtin/agent-files.js'
 import { hasPendingSetup } from '../agents/setup.js'
 import { pooledMcpServers, pooledMcpToolSet } from './mcp-pool.js'
-import { capToolSet, toolResultReadTool } from './builtin/tool-result-file.js'
+import { TOOL_RESULT_READ_TOOL, capToolSet, toolResultReadTool } from './builtin/tool-result-file.js'
 import { mcpToolNameFor } from './mcp.js'
 import { guardText, type UntrustedGuard } from '../security/guard.js'
 import { untrustedSourceOf } from '../security/tool-sources.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog, mcpToolsAreDeferred, type McpCatalogEntry } from './mcp-search.js'
 import { mcpCallTool } from './mcp-wire.js'
 import { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup } from './tool-search.js'
-import { onDemandFamilyNote, type CapabilityKey } from './catalog.js'
+import { familyNote, onDemandFamilyNote, type CapabilityKey } from './catalog.js'
 import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
 import { closeAgentDb } from '../db/agentDb.js'
@@ -48,7 +48,7 @@ import type { RunContext } from '../runtime/context.js'
 import { noComputerLinked } from '../agents/remote-computers-note.js'
 import { agentMcpServers } from '../vault/runtime.js'
 import { remoteComputerTools } from './builtin/remote.js'
-import { remoteComputersEnabled } from '../config/env.js'
+import { deferBuiltinToolsEnabled, remoteComputersEnabled } from '../config/env.js'
 import { readComputers } from '../remote/store.js'
 
 // The engine's own search and call tools: a server's tool of one of these names is not one the model
@@ -118,6 +118,52 @@ function checkinTools(ctx: RunContext): ToolSet {
     return tools
 }
 
+// Without these a run cannot reach the person, ask before acting, or remember: they stay in the list.
+const NEVER_HELD_BACK = new Set<CapabilityKey>(['askUser', 'requestApproval', 'requestSecret', 'notify', 'memory', 'cards'])
+
+// The families marked on demand and the groups of a brief are a fixed choice: an agent with enough
+// switched on (linked computers, a Chief of Staff with the full brief) still passes what a chat
+// completions provider takes, which refuses the whole request. Its largest families then go on demand
+// too, whole, until the list fits. `reserved` keeps room for the MCP search and call tools.
+function holdBackOverflow(tools: ToolSet, onDemand: Map<string, { description: string; names: string[] }>, families: Map<CapabilityKey, string[]>, reserved: number): void {
+    const sentCount = (): number => {
+        const held = new Set([...onDemand.values()].flatMap(group => group.names).filter(name => tools[name]))
+        return Object.keys(tools).length - held.size + (held.size > 0 ? 2 : 0) + reserved
+    }
+    const candidates = [...families].filter(([family]) => !onDemand.has(family) && !NEVER_HELD_BACK.has(family)).sort(([, a], [, b]) => b.length - a.length)
+    for (const [family, names] of candidates) {
+        if (sentCount() <= MAX_SENT_TOOLS) return
+        onDemand.set(family, { description: familyNote(family), names })
+    }
+}
+
+// `RERUN_DEFER_BUILTIN_TOOLS=on` sends a run outside a CLI only the families it cannot do without
+// (NEVER_HELD_BACK); every other family goes on demand, reached through tool_search and tool_call.
+// Each step then carries a short list, which keeps a request under a low per-minute token quota
+// (an Azure deployment of 20,000 tokens a minute refuses a Chief of Staff's ~30,000). The tools
+// outside a family go on demand too, in one group per kind: the Chief of Staff's hub tools ('team')
+// and the rest ('workspace'). The model knows each group from the prompt and reads a tool's schema
+// only when it needs it. Never held back: those families, tool_result_read and a brief's gestures.
+const TEAM_GROUP_NOTE = 'Run the team: create, configure and message coworkers, read their runs, files, tables, skills, schedules, triggers and apps, and manage the workspace, its boxes, members and Vault.'
+const WORKSPACE_GROUP_NOTE = 'More of your own tools that do not belong to a family: agent files, member instructions, feature and computer requests, a pending setup.'
+
+function holdBackAllButCore(ctx: RunContext, tools: ToolSet, onDemand: Map<string, { description: string; names: string[] }>, families: Map<CapabilityKey, string[]>): void {
+    const core = NEVER_HELD_BACK
+    for (const [family, names] of families) if (!onDemand.has(family) && !core.has(family)) onDemand.set(family, { description: familyNote(family), names })
+
+    const held = new Set([...onDemand.values()].flatMap(group => group.names))
+    const kept = new Set([...families].filter(([family]) => core.has(family)).flatMap(([, names]) => names))
+    kept.add(TOOL_RESULT_READ_TOOL)
+    const brief = ctx.agent.brief?.tools ?? []
+    for (const spec of brief) if (spec.kind !== 'hub') kept.add(spec.name)
+    const hubNames = new Set(brief.filter(spec => spec.kind === 'hub').map(spec => spec.name))
+    const rest = Object.keys(tools).filter(name => !held.has(name) && !kept.has(name))
+    const team = rest.filter(name => hubNames.has(name))
+    const other = rest.filter(name => !hubNames.has(name))
+    if (team.length > 0) onDemand.set('team', { description: TEAM_GROUP_NOTE, names: team })
+    if (other.length > 0) onDemand.set('workspace', { description: WORKSPACE_GROUP_NOTE, names: other })
+}
+
 // `heldBackMcp` lists the MCP tools the model is not sent, when the agent's set is too heavy to be,
 // and `heldBackTools` its own tools of the families that are reached on demand.
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
@@ -127,8 +173,10 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const tools: ToolSet = {}
     const bridged = CLI_PROVIDERS.has(ctx.provider)
     const onDemand = new Map<string, { description: string; names: string[] }>()
+    const families = new Map<CapabilityKey, string[]>()
     const add = (family: CapabilityKey, built: ToolSet): void => {
         Object.assign(tools, built)
+        families.set(family, [...(families.get(family) ?? []), ...Object.keys(built)])
         const description = onDemandFamilyNote(family)
         if (description) onDemand.set(family, { description, names: [...(onDemand.get(family)?.names ?? []), ...Object.keys(built)] })
     }
@@ -188,6 +236,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // db_query): one sharing a name would be replaced here without a word.
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
 
+    if (!bridged && deferBuiltinToolsEnabled()) holdBackAllButCore(ctx, tools, onDemand, families)
+    if (!bridged) holdBackOverflow(tools, onDemand, families, agentMcpServers(ctx.agent).length > 0 ? 2 : 0)
     const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!]))))
     const heldOwn = heldToolsOf(heldBackTools).length
     // A card is left as it is: with arguments it does not take it must fail, never show.
