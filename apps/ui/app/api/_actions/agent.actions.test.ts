@@ -43,7 +43,7 @@ vi.mock('@/app/api/_services/notification-audience.service', () => ({ followCowo
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/lib/ai/parse-schedule', () => ({ parseSchedule: vi.fn() }))
-vi.mock('@/lib/services/registry', () => ({ connectorMcpServerNames: () => new Set(), connectorSkillOwners: () => new Map(), connectorSkillSlugs: vi.fn(), readRegistry: vi.fn() }))
+vi.mock('@/lib/services/registry', () => ({ connectorMcpServerNames: () => new Set(), connectorSkillOwners: () => new Map(), connectorSkillSlugs: vi.fn(), readRegistry: vi.fn(), registryFootprint: (entry: { mcpServers: string[]; envKeys: string[]; skills: string[] }) => entry }))
 vi.mock('@/lib/chat/engine-history', () => ({ transformEngineMessages: (messages: unknown[]) => messages }))
 vi.mock('@/lib/engine/client', () => ({
     supportsForemanCoworker: vi.fn(async () => false),
@@ -53,6 +53,7 @@ vi.mock('@/lib/engine/client', () => ({
     runScheduleNow: vi.fn(async () => ({ runId: 'run-1', sessionId: 'es-1' })),
     patchAgent: vi.fn(),
     updateAgentKeys: vi.fn(),
+    getAgentKeys: vi.fn(async () => ({ keys: ['OBLIO_CIF', 'NOTION_TOKEN'], engineKeys: ['RERUN_HUB_TOKEN'] })),
     getSessionMessages: vi.fn(),
     listSchedules: vi.fn(async () => [{ slug: 'daily', name: 'Daily', cron: '0 9 * * *', runAt: null, timezone: 'UTC', enabled: true, lastRunAt: null }]),
     listRuns: vi.fn(async () => []),
@@ -118,12 +119,30 @@ describe('the level each action asks of the Box', () => {
         ])
     })
 
-    it('takes use to read it, to list its routines and to run one now', async () => {
+    it('takes use to read it, to list its routines and its variables and to run one now', async () => {
         await actions.listSkillsAction(AGENT)
         await actions.listAgentRoutinesAction(AGENT)
         await actions.testScheduleAction(AGENT, 'daily')
+        await actions.listAgentVariablesAction(AGENT)
 
-        expect(mocks.resolveAgentTarget.mock.calls).toEqual([[AGENT], [AGENT], [AGENT]])
+        expect(mocks.resolveAgentTarget.mock.calls).toEqual([[AGENT], [AGENT], [AGENT], [AGENT]])
+    })
+
+    it('lists the keys of the coworker with what reads them, never the engine keys', async () => {
+        vi.mocked(engine.getAgent).mockResolvedValueOnce({ config: { mcpServers: [{ name: 'notion', args: [], env: { NOTION_TOKEN: '${NOTION_TOKEN}' }, headers: {} }] } } as never)
+        const { readRegistry } = await import('@/lib/services/registry')
+        vi.mocked(readRegistry).mockResolvedValueOnce({ services: {} })
+
+        await expect(actions.listAgentVariablesAction(AGENT)).resolves.toEqual([
+            { name: 'NOTION_TOKEN', usedBy: ['notion'], app: null },
+            { name: 'OBLIO_CIF', usedBy: [], app: null },
+        ])
+    })
+
+    it('says the variables could not be read, rather than that there are none', async () => {
+        mocks.resolveAgentTarget.mockRejectedValue(new Error('engine unreachable'))
+
+        await expect(actions.listAgentVariablesAction(AGENT)).resolves.toBeNull()
     })
 
     it('reports a member who only uses the Box, without reaching the engine', async () => {

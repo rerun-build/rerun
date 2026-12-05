@@ -86,6 +86,7 @@ import type { CoworkerLook, ReasoningEffort, StatsQuery, UsageTimeRange } from '
 import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, statsQuerySchema } from '@rerun/contracts'
 import { engineSessionOf } from '@/lib/foreman/conversation'
 import { connectorMcpServerNames, connectorSkillOwners, connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
+import { agentVariableUsage, type AgentVariableItem } from '@/lib/services/agent-variables'
 import { TEXT_FILE_PAGE_CHARS } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode, type SuccessResult } from '@/lib/i18n/action-error'
 import { nextRunAt } from '@/lib/schedules/cron'
@@ -246,6 +247,20 @@ export async function getAgentKeysAction(agentId: string): Promise<{ keys: strin
         return await engineGetAgentKeys(conn, engineAgentId)
     } catch {
         return { keys: [], engineKeys: [] }
+    }
+}
+
+// The keys of a coworker's .env for its Settings tab, names only, with what reads each one. Any member
+// who sees its config sees the list; replacing or deleting one still goes through updateAgentKeysAction.
+// Null when the engine cannot be reached, which the tab tells apart from an empty list.
+export async function listAgentVariablesAction(agentId: string): Promise<AgentVariableItem[] | null> {
+    try {
+        await requireCoworkerConfigContext('view')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
+        const [{ keys }, detail, registry] = await Promise.all([engineGetAgentKeys(conn, engineAgentId), engineGetAgent(conn, engineAgentId), readRegistry(conn, engineAgentId)])
+        return agentVariableUsage(keys, detail.config.mcpServers, registry)
+    } catch {
+        return null
     }
 }
 
