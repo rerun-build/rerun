@@ -83,6 +83,7 @@
         "screen": "Tela",
         "screenOn": "Ativado. Um coworker pode usar uma janela deste computador, com o seu aval a cada vez.",
         "screenOff": "Desativada. Só pode ser ativada pelo app do {brand} neste computador.",
+        "screenUnsupported": "Ainda não no Linux. Os coworkers podem usar a tela de um Mac ou de um PC com Windows.",
         "machine": "Máquina",
         "system": "Sistema",
         "processor": "Processador",

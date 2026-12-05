@@ -50,12 +50,18 @@ function PermissionRow({ permission, granted, onOpen }: { permission: (typeof SC
     )
 }
 
-// Screen control is switched on here only, on the computer itself, never from the web: macOS asks for
-// its two permissions, and coworkers are refused until both are on. Windows asks for none.
-function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+// Whether the app this page runs in can switch Screen control on for this computer: an app that ships
+// the native helper, on a Mac or a Windows PC.
+export function canSetScreenHere(state: DesktopRemoteComputerState, shell: RemoteComputerShell): boolean {
+    return !!state.screen && !!shell.setScreen && !!desktopShell('remoteScreen')
+}
+
+// Screen control is switched on only on the computer itself, never from the web: macOS asks for its two
+// permissions, and coworkers are refused until both are on. Windows asks for none.
+export function ScreenControlSetting({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
     const t = useTranslations('computers.thisComputer.screen')
     const screen = state.screen
-    if (!screen || !shell.setScreen || !desktopShell('remoteScreen')) return null
+    if (!screen || !canSetScreenHere(state, shell)) return null
     const asksPermissions = state.machine.os === 'mac'
     const missing = SCREEN_PERMISSIONS.some(permission => !screen.permissions[permission])
     return (

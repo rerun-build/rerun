@@ -26,7 +26,8 @@ import { cn } from '@/lib/utils'
 
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osGlyph, osLabel } from './ComputerBits'
 import { ComputerJobs } from './ComputerJobs'
-import { ThisComputerLinkRow } from './ThisComputer'
+import { remoteComputerShell, useThisComputer } from './link-this-computer'
+import { canSetScreenHere, ScreenControlSetting, ThisComputerLinkRow } from './ThisComputer'
 
 const MODES: RemoteAccessMode[] = ['ask', 'remember', 'full']
 
@@ -326,7 +327,7 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                 )}
 
                 <DetailBlock title={tDetail('screen')}>
-                    <p className="text-xs text-muted-foreground">{computer.capabilities.includes('screen') ? tDetail('screenOn') : tDetail('screenOff')}</p>
+                    <ScreenOfComputer computer={computer} />
                 </DetailBlock>
 
                 {facts && (
@@ -374,6 +375,19 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
             <ConfirmDialog open={confirmRemove} onOpenChange={setConfirmRemove} title={tDetail('removeTitle', { name: computer.name })} description={tDetail('removeBody')} confirmLabel={tDetail('removeConfirm')} pending={removing} onConfirm={() => void remove()} />
         </div>
     )
+}
+
+// The computer the desktop app runs on gets the switch itself: telling its owner to go to the app they
+// are already in leaves them nowhere to click.
+function ScreenOfComputer({ computer }: { computer: ComputerItem }) {
+    const tDetail = useTranslations('computers.detail')
+    const machine = useThisComputer()
+    const shell = remoteComputerShell()
+    if (shell && !machine) return <Skeleton className="h-9 w-full" />
+    const isThisComputer = machine?.links.some(link => link.computerId === computer.id && link.status !== 'revoked') ?? false
+    if (isThisComputer && machine && shell && canSetScreenHere(machine, shell)) return <ScreenControlSetting state={machine} shell={shell} />
+    if (computer.os === 'linux') return <p className="text-xs text-muted-foreground">{tDetail('screenUnsupported')}</p>
+    return <p className="text-xs text-muted-foreground">{computer.capabilities.includes('screen') ? tDetail('screenOn') : tDetail('screenOff')}</p>
 }
 
 function AllowedChip({ icon: Glyph, label, reason, warn, onRemove }: { icon: typeof TerminalIcon; label: string; reason: string | undefined; warn?: boolean; onRemove: () => void }) {

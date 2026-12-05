@@ -83,6 +83,7 @@
         "screen": "Ecran",
         "screenOn": "Activat. Un coworker poate folosi o fereastră a lui, cu acordul dumneavoastră de fiecare dată.",
         "screenOff": "Dezactivat. Poate fi activat doar din aplicația {brand} de pe acest computer.",
+        "screenUnsupported": "Încă nu pe Linux. Coworkerii pot folosi ecranul unui Mac sau al unui PC cu Windows.",
         "machine": "Mașină",
         "system": "Sistem",
         "processor": "Procesor",

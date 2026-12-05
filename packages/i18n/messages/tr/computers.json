@@ -83,6 +83,7 @@
         "screen": "Ekran",
         "screenOn": "Açık. Bir coworker, her seferinde bir onayla, bilgisayarın tek bir penceresini kullanabilir.",
         "screenOff": "Kapalı. Yalnızca bu bilgisayardaki {brand} uygulamasından açılabilir.",
+        "screenUnsupported": "Linux'ta henüz yok. Coworker'lar bir Mac'in veya Windows PC'nin ekranını kullanabilir.",
         "machine": "Makine",
         "system": "Sistem",
         "processor": "İşlemci",

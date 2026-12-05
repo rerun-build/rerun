@@ -83,6 +83,7 @@
         "screen": "Scherm",
         "screenOn": "Aan. Een coworker mag één venster ervan gebruiken, telkens met een ja.",
         "screenOff": "Uit. Kan alleen worden aangezet vanuit de {brand}-app op deze computer.",
+        "screenUnsupported": "Nog niet op Linux. Coworkers kunnen het scherm van een Mac of een Windows-pc gebruiken.",
         "machine": "Machine",
         "system": "Systeem",
         "processor": "Processor",

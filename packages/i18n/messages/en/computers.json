@@ -90,6 +90,7 @@
         "screen": "Screen",
         "screenOn": "On. A coworker may use one window of it, with a yes each time.",
         "screenOff": "Off. It can only be turned on from the {brand} app on this computer.",
+        "screenUnsupported": "Not on Linux yet. Coworkers can use the screen of a Mac or a Windows PC.",
         "machine": "Machine",
         "system": "System",
         "processor": "Processor",

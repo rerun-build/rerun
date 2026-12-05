@@ -83,6 +83,7 @@
         "screen": "화면",
         "screenOn": "켜짐. 동료가 창 하나를 사용할 수 있고, 매번 허용이 필요해요.",
         "screenOff": "꺼짐. 이 컴퓨터의 {brand} 앱에서만 켤 수 있어요.",
+        "screenUnsupported": "Linux에서는 아직 지원하지 않아요. 동료가 Mac이나 Windows PC의 화면을 사용할 수 있어요.",
         "machine": "머신",
         "system": "시스템",
         "processor": "프로세서",

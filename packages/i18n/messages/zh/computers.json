@@ -83,6 +83,7 @@
         "screen": "屏幕",
         "screenOn": "已开启。同事可以使用其中一个窗口，每次都需要您同意。",
         "screenOff": "已关闭。只能在这台电脑的 {brand} 应用中开启。",
+        "screenUnsupported": "Linux 上暂不支持。同事可以使用 Mac 或 Windows 电脑的屏幕。",
         "machine": "机器",
         "system": "系统",
         "processor": "处理器",
