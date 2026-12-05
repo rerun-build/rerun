@@ -905,6 +905,11 @@
             "title": "{name} está volviendo",
             "description": "Tu workspace se está restaurando. {name} despierta con él en uno o dos minutos."
         },
+        "switchedOff": {
+            "title": "{name} está apagado",
+            "nothingLost": "No se ejecuta y no cuesta nada. Su SOUL, sus recuerdos, skills, rutinas y archivos se conservan.",
+            "switchOn": "Encender"
+        },
         "slot": {
             "activateFailed": "No se pudo activar este coworker",
             "backOnline": "{name} vuelve a estar en línea",
@@ -994,6 +999,17 @@
         "saveFailed": "No se pudo guardar",
         "name": "Nombre",
         "inactive": "Este coworker está inactivo, así que su configuración no se puede cargar ni cambiar.",
+        "active": {
+            "onLabel": "Encendido",
+            "offLabel": "Apagado",
+            "onHelper": "Responde, ejecuta sus rutinas y reacciona a sus disparadores.",
+            "offHelper": "No se ejecuta y no cuesta nada. Todo se conserva.",
+            "noFreeSlot": "No queda ningún hueco de coworker en tu plan: apaga otro coworker o mejora tu plan.",
+            "switchedOn": "{name} está encendido",
+            "switchedOff": "{name} está apagado",
+            "switchOnFailed": "No se pudo encender este coworker",
+            "switchOffFailed": "No se pudo apagar este coworker"
+        },
         "soul": {
             "label": "Alma (prompt de sistema)",
             "dialogTitle": "Editar el prompt de sistema",

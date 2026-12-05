@@ -49,9 +49,11 @@ You do not have to write it yourself. A coworker created from a description writ
 
 Click **Save changes** to save the name, the soul and the verbosity. **Delete coworker** removes it for good, after you type its name (click the name to copy it, then paste it); **Delete** in its right-click menu, on the board or in the list of the classic view, does the same. Deleting a coworker first stops its running conversations, and those its calls started on other coworkers, so nothing it set off keeps running after it is gone.
 
-<Shot src="/images/agents/configure/settings" alt="The General settings of Lead Scout: its name, its soul, the verbosity, its access and Save changes" />
+<Shot src="/images/agents/configure/settings" alt="The General settings of Lead Scout: its name, the Switched on switch, its soul, the verbosity, its access and Save changes" />
 
-A coworker your plan no longer covers stays on the board as inactive: it keeps everything, runs nothing, and its settings cannot be changed until the plan covers it again. There is no switch to turn a coworker off by hand.
+The **Switched on** switch, under its name, turns the coworker off and back on. A coworker switched off keeps its soul, its skills, its memory, its files and its place on the board, but runs nothing and costs nothing: its running conversations stop, its scheduled tasks and triggers pause, and nobody can talk to it. Switching it back on restarts exactly the scheduled tasks that were running, and needs a free coworker slot when your plan counts them. You need **Can manage** on its Box. While it is off, its other tabs show **Switch on** instead, and the Chief of Staff or [`update_agent`](/api/tools/agents#update_agent) with `active` do the same.
+
+A coworker your plan no longer covers stays on the board as inactive in the same way: it keeps everything, runs nothing, and its settings cannot be changed until the plan covers it again.
 
 ## Model and provider
 

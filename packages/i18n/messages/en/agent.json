@@ -1017,6 +1017,11 @@
             "title": "{name} is on its way back",
             "description": "Your workspace is being restored. {name} wakes up with it in a minute or two."
         },
+        "switchedOff": {
+            "title": "{name} is switched off",
+            "nothingLost": "It does not run and costs nothing. Its SOUL, memories, skills, routines and files are all kept.",
+            "switchOn": "Switch on"
+        },
         "slot": {
             "activateFailed": "Could not activate this coworker",
             "backOnline": "{name} is back online",
@@ -1106,6 +1111,17 @@
         "saveFailed": "Failed to save",
         "name": "Name",
         "inactive": "This coworker is inactive, so its configuration cannot be loaded or changed.",
+        "active": {
+            "onLabel": "Switched on",
+            "offLabel": "Switched off",
+            "onHelper": "It answers, runs its routines and reacts to its triggers.",
+            "offHelper": "It does not run and costs nothing. Everything is kept.",
+            "noFreeSlot": "No free coworker slot on your plan: switch another coworker off or upgrade.",
+            "switchedOn": "{name} is switched on",
+            "switchedOff": "{name} is switched off",
+            "switchOnFailed": "Could not switch this coworker on",
+            "switchOffFailed": "Could not switch this coworker off"
+        },
         "soul": {
             "label": "Soul (system prompt)",
             "dialogTitle": "Edit the system prompt",

@@ -905,6 +905,11 @@
             "title": "{name} ist auf dem Rückweg",
             "description": "Dein Workspace wird wiederhergestellt. {name} wacht in ein, zwei Minuten mit ihm auf."
         },
+        "switchedOff": {
+            "title": "{name} ist ausgeschaltet",
+            "nothingLost": "Er läuft nicht und kostet nichts. SOUL, Erinnerungen, Skills, Routinen und Dateien bleiben erhalten.",
+            "switchOn": "Einschalten"
+        },
         "slot": {
             "activateFailed": "Dieser Coworker konnte nicht aktiviert werden",
             "backOnline": "{name} ist wieder online",
@@ -994,6 +999,17 @@
         "saveFailed": "Speichern fehlgeschlagen",
         "name": "Name",
         "inactive": "Dieser Coworker ist inaktiv, daher kann seine Konfiguration weder geladen noch geändert werden.",
+        "active": {
+            "onLabel": "Eingeschaltet",
+            "offLabel": "Ausgeschaltet",
+            "onHelper": "Er antwortet, führt seine Routinen aus und reagiert auf seine Trigger.",
+            "offHelper": "Er läuft nicht und kostet nichts. Alles bleibt erhalten.",
+            "noFreeSlot": "Kein freier Coworker-Platz in deinem Plan: Schalte einen anderen Coworker aus oder upgrade.",
+            "switchedOn": "{name} ist eingeschaltet",
+            "switchedOff": "{name} ist ausgeschaltet",
+            "switchOnFailed": "Dieser Coworker konnte nicht eingeschaltet werden",
+            "switchOffFailed": "Dieser Coworker konnte nicht ausgeschaltet werden"
+        },
         "soul": {
             "label": "Soul (System-Prompt)",
             "dialogTitle": "System-Prompt bearbeiten",

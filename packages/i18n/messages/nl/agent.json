@@ -905,6 +905,11 @@
             "title": "{name} is onderweg terug",
             "description": "Je workspace wordt hersteld. {name} wordt er over een minuut of twee mee wakker."
         },
+        "switchedOff": {
+            "title": "{name} staat uit",
+            "nothingLost": "Hij draait niet en kost niets. Zijn SOUL, herinneringen, skills, routines en bestanden blijven allemaal bewaard.",
+            "switchOn": "Aanzetten"
+        },
         "slot": {
             "activateFailed": "Kon deze coworker niet activeren",
             "backOnline": "{name} is weer online",
@@ -994,6 +999,17 @@
         "saveFailed": "Opslaan mislukt",
         "name": "Naam",
         "inactive": "Deze coworker is inactief, dus zijn configuratie kan niet worden geladen of gewijzigd.",
+        "active": {
+            "onLabel": "Aan",
+            "offLabel": "Uit",
+            "onHelper": "Hij antwoordt, voert zijn routines uit en reageert op zijn triggers.",
+            "offHelper": "Hij draait niet en kost niets. Alles blijft bewaard.",
+            "noFreeSlot": "Geen vrije coworker-plek in je abonnement: zet een andere coworker uit of upgrade.",
+            "switchedOn": "{name} staat aan",
+            "switchedOff": "{name} staat uit",
+            "switchOnFailed": "Kan deze coworker niet aanzetten",
+            "switchOffFailed": "Kan deze coworker niet uitzetten"
+        },
         "soul": {
             "label": "Soul (systeemprompt)",
             "dialogTitle": "Systeemprompt bewerken",

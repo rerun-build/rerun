@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { getAgentDetailAction, listAgentVariablesAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
+import { activateAgentAction, deactivateAgentAction, getAgentDetailAction, listAgentVariablesAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
 import { AgentVariables } from '@/components/agent/AgentVariables'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorShell } from '@/components/ui/panel-editor'
@@ -14,16 +14,18 @@ import { Field } from '@/components/ui/field'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
+import { Switch } from '@/components/ui/switch'
 import { Skeleton, SkeletonForm } from '@/components/ui/skeleton'
 import { Segmented } from '@/components/ui/segmented'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useEntitlements } from '@/hooks/useEntitlements'
 import { MEMBER_INSTRUCTIONS_MAX, VERBOSITY_LEVELS, agentKindPolicy } from '@rerun/contracts'
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
 import { useForemanStore } from '@/stores/foreman.store'
-import type { IsoAgent } from '@/lib/board/types'
+import { canSwitchBackOnReason, type IsoAgent } from '@/lib/board/types'
 import type { EngineVerbosity } from '@/lib/engine/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
@@ -31,6 +33,7 @@ import { BellIcon, CheckIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { toast } from 'sonner'
 
 type AgentPanelSettingsProps = {
     agent: IsoAgent
@@ -92,6 +95,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     const canManage = useCanManageAgent(agent.id)
     const manageReason = canManage ? undefined : boxManageReason
     const policy = agentKindPolicy(agent.kind ?? 'coworker')
+    // Switched back on, its configuration becomes readable again: the form is read anew.
+    const switchedOff = Boolean(agent.disabledAt)
     const [name, setName] = useState(agent.name)
     const [loading, setLoading] = useState(true)
     const [saved, setSaved] = useState(false)
@@ -147,7 +152,7 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
             .catch(() => setError(t('unreachable')))
             .finally(() => setLoading(false))
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [agent.id])
+    }, [agent.id, switchedOff])
 
     const handleSave = form.handleSubmit(async ({ soul, verbosity, instructions }) => {
         setError(null)
@@ -203,8 +208,10 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                     />
                 </TooltipDisabledReason>
 
+                {policy.onBoard && canSwitchBackOnReason(agent.disabledReason) && <AgentActiveRow agent={agent} manageReason={manageReason} />}
+
                 {/* Un agent éteint ne répond plus : son détail engine est inatteignable par construction,
-                    pas par panne. Seuls le renommage et la suppression restent utiles ici. */}
+                    pas par panne. Seuls l'interrupteur, le renommage et la suppression restent utiles ici. */}
                 {agent.disabledAt ? <p className="text-xs text-muted-foreground">{t('inactive')}</p> : error && <p className="text-xs text-destructive">{error}</p>}
 
                 <Separator />
@@ -293,5 +300,39 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                 </TooltipDisabledReason>
             </PanelEditorFooter>
         </PanelEditorShell>
+    )
+}
+
+// On or off by hand. Switching back on needs a free slot, the same rule as the overlay of a coworker
+// the plan switched off.
+function AgentActiveRow({ agent, manageReason }: { agent: IsoAgent; manageReason: string | undefined }) {
+    const t = useTranslations('agent.agentPanelSettings.active')
+    const errorText = useErrorText()
+    const { noFreeAgentSlot } = useEntitlements()
+    const localActivateAgent = useBoardStore(s => s._localActivateAgent)
+    const localDeactivateAgent = useBoardStore(s => s._localDeactivateAgent)
+    const [busy, setBusy] = useState(false)
+    const on = !agent.disabledAt
+    const reason = manageReason ?? (!on && noFreeAgentSlot ? t('noFreeSlot') : undefined)
+
+    const toggle = async (next: boolean) => {
+        setBusy(true)
+        const res = next ? await activateAgentAction(agent.id) : await deactivateAgentAction(agent.id)
+        setBusy(false)
+        if (!res.ok) {
+            toast.error(next ? t('switchOnFailed') : t('switchOffFailed'), { description: errorText(res) })
+            return
+        }
+        if (next) localActivateAgent(agent.id)
+        else localDeactivateAgent(agent.id)
+        toast.success(next ? t('switchedOn', { name: agent.name }) : t('switchedOff', { name: agent.name }))
+    }
+
+    return (
+        <Field orientation="row" label={on ? t('onLabel') : t('offLabel')} helperText={on ? t('onHelper') : t('offHelper')} htmlFor={`agent-active-${agent.id}`}>
+            <TooltipDisabledReason reason={reason}>
+                <Switch id={`agent-active-${agent.id}`} checked={on} disabled={busy || Boolean(reason)} onCheckedChange={next => void toggle(next)} className="shrink-0" />
+            </TooltipDisabledReason>
+        </Field>
     )
 }

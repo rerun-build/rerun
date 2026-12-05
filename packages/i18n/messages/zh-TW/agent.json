@@ -905,6 +905,11 @@
             "title": "{name} 正在回來的路上",
             "description": "您的工作區正在還原中。{name} 會在一兩分鐘內隨之醒來。"
         },
+        "switchedOff": {
+            "title": "{name} 已關閉",
+            "nothingLost": "它不會執行，也不會產生任何費用。它的 SOUL、記憶、技能、例行任務和檔案都會保留。",
+            "switchOn": "開啟"
+        },
         "slot": {
             "activateFailed": "無法啟用這位同事",
             "backOnline": "{name} 已重新上線",
@@ -994,6 +999,17 @@
         "saveFailed": "無法儲存",
         "name": "名稱",
         "inactive": "這位同事未啟用，因此無法載入或變更其設定。",
+        "active": {
+            "onLabel": "已開啟",
+            "offLabel": "已關閉",
+            "onHelper": "它會回覆、執行例行任務並回應觸發器。",
+            "offHelper": "它不會執行，也不會產生任何費用。一切都會保留。",
+            "noFreeSlot": "你的方案沒有空餘的同事名額：請關閉另一位同事或升級方案。",
+            "switchedOn": "{name} 已開啟",
+            "switchedOff": "{name} 已關閉",
+            "switchOnFailed": "無法開啟這位同事",
+            "switchOffFailed": "無法關閉這位同事"
+        },
         "soul": {
             "label": "靈魂（系統提示詞）",
             "dialogTitle": "編輯系統提示詞",

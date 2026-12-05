@@ -905,6 +905,11 @@
             "title": "{name} est en train de revenir",
             "description": "Votre workspace est en cours de restauration. {name} se réveille avec lui d'ici une à deux minutes."
         },
+        "switchedOff": {
+            "title": "{name} est éteint",
+            "nothingLost": "Il ne tourne pas et ne coûte rien. Son SOUL, ses souvenirs, ses skills, ses routines et ses fichiers sont tous conservés.",
+            "switchOn": "Allumer"
+        },
         "slot": {
             "activateFailed": "Impossible d'activer ce coworker",
             "backOnline": "{name} est de nouveau en ligne",
@@ -994,6 +999,17 @@
         "saveFailed": "Échec de l'enregistrement",
         "name": "Nom",
         "inactive": "Ce coworker est inactif : sa configuration ne peut être ni chargée ni modifiée.",
+        "active": {
+            "onLabel": "Allumé",
+            "offLabel": "Éteint",
+            "onHelper": "Il répond, lance ses routines et réagit à ses déclencheurs.",
+            "offHelper": "Il ne tourne pas et ne coûte rien. Tout est conservé.",
+            "noFreeSlot": "Aucune place de coworker libre sur votre plan : éteignez un autre coworker ou passez à un plan supérieur.",
+            "switchedOn": "{name} est allumé",
+            "switchedOff": "{name} est éteint",
+            "switchOnFailed": "Impossible d'allumer ce coworker",
+            "switchOffFailed": "Impossible d'éteindre ce coworker"
+        },
         "soul": {
             "label": "Âme (prompt système)",
             "dialogTitle": "Modifier le prompt système",

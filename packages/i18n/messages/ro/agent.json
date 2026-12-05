@@ -905,6 +905,11 @@
             "title": "{name} revine",
             "description": "Spațiul de lucru este în curs de restaurare. {name} se trezește odată cu el în unul sau două minute."
         },
+        "switchedOff": {
+            "title": "{name} este oprit",
+            "nothingLost": "Nu rulează și nu costă nimic. SOUL-ul, amintirile, skill-urile, rutinele și fișierele lui sunt toate păstrate.",
+            "switchOn": "Pornește"
+        },
         "slot": {
             "activateFailed": "Acest coworker nu a putut fi activat",
             "backOnline": "{name} este din nou online",
@@ -994,6 +999,17 @@
         "saveFailed": "Salvarea a eșuat",
         "name": "Nume",
         "inactive": "Acest coworker este inactiv, deci configurația sa nu poate fi încărcată sau modificată.",
+        "active": {
+            "onLabel": "Pornit",
+            "offLabel": "Oprit",
+            "onHelper": "Răspunde, își rulează rutinele și reacționează la declanșatoare.",
+            "offHelper": "Nu rulează și nu costă nimic. Totul este păstrat.",
+            "noFreeSlot": "Nu mai există niciun loc liber de coworker în planul tău: oprește alt coworker sau fă upgrade.",
+            "switchedOn": "{name} este pornit",
+            "switchedOff": "{name} este oprit",
+            "switchOnFailed": "Coworkerul nu a putut fi pornit",
+            "switchOffFailed": "Coworkerul nu a putut fi oprit"
+        },
         "soul": {
             "label": "Suflet (prompt de sistem)",
             "dialogTitle": "Editați promptul de sistem",

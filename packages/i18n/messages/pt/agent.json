@@ -905,6 +905,11 @@
             "title": "{name} está voltando",
             "description": "Seu workspace está sendo restaurado. {name} acorda junto em um ou dois minutos."
         },
+        "switchedOff": {
+            "title": "{name} está desligado",
+            "nothingLost": "Não roda e não custa nada. O SOUL, as memórias, skills, rotinas e arquivos ficam todos guardados.",
+            "switchOn": "Ligar"
+        },
         "slot": {
             "activateFailed": "Não foi possível ativar este coworker",
             "backOnline": "{name} está online de novo",
@@ -994,6 +999,17 @@
         "saveFailed": "Falha ao salvar",
         "name": "Nome",
         "inactive": "Este coworker está inativo, então a configuração dele não pode ser carregada nem alterada.",
+        "active": {
+            "onLabel": "Ligado",
+            "offLabel": "Desligado",
+            "onHelper": "Responde, roda as rotinas e reage aos gatilhos.",
+            "offHelper": "Não roda e não custa nada. Tudo fica guardado.",
+            "noFreeSlot": "Não há vaga de coworker livre no seu plano: desligue outro coworker ou faça upgrade.",
+            "switchedOn": "{name} está ligado",
+            "switchedOff": "{name} está desligado",
+            "switchOnFailed": "Não foi possível ligar este coworker",
+            "switchOffFailed": "Não foi possível desligar este coworker"
+        },
         "soul": {
             "label": "Alma (prompt de sistema)",
             "dialogTitle": "Editar o prompt de sistema",

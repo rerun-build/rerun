@@ -25,7 +25,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 import { create } from 'zustand'
 import type { AgentFocusTab, AgentLink, GridPosition, InteractionMode, IsoAgent, SessionEntry, SessionStatus, SpacePublic } from '../lib/board/types'
 import type { SidebarOrderWrite } from '../lib/workspace-view'
-import { agentFromRow, computeAgentStatus } from '../lib/board/types'
+import { SWITCHED_OFF_BY_HAND, agentFromRow, computeAgentStatus } from '../lib/board/types'
 import { AGENT_SPAN, isPlaced } from '@/lib/board/iso'
 import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
 import type { AgentSchedule } from '@/lib/board/next-runs'
@@ -195,6 +195,7 @@ type BoardState = {
     // L'activation est déjà écrite en base quand ceci est appelé : c'est du repaint immédiat, le
     // realtime repassera derrière avec la même valeur.
     _localActivateAgent: (id: string) => void
+    _localDeactivateAgent: (id: string) => void
     _localUpdateSpace: (id: string, patch: Partial<Pick<SpacePublic, 'col_start' | 'row_start' | 'col_end' | 'row_end'>>) => void
     _setResizingSpaceId: (id: string | null) => void
     renameSpace: (id: string, name: string, viewer: BoxViewer) => void
@@ -991,6 +992,12 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     _localActivateAgent: id => {
         set(state => ({
             agents: state.agents.map(a => (a.id === id ? { ...a, disabledAt: null, disabledReason: null } : a)),
+        }))
+    },
+
+    _localDeactivateAgent: id => {
+        set(state => ({
+            agents: state.agents.map(a => (a.id === id ? { ...a, disabledAt: new Date().toISOString(), disabledReason: SWITCHED_OFF_BY_HAND } : a)),
         }))
     },
 

@@ -13,7 +13,7 @@ import { useEntitlements } from '@/hooks/useEntitlements'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { LoaderIcon, LockIcon } from '@/lib/icons'
-import { isPlanLimited, type IsoAgent } from '@/lib/board/types'
+import { canSwitchBackOnReason, isSwitchedOffByHand, type IsoAgent } from '@/lib/board/types'
 import { useBillingStore } from '@/stores/billing.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -21,9 +21,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-// What a switched-off agent shows instead of its tabs. There is no matching "deactivate": the plan
-// says how many agents run, the user says which ones, and freeing a slot means deleting an agent
-// (Settings stays reachable behind this, which is where that lives).
+// What a switched-off agent shows instead of its tabs. Settings stays reachable behind it: that is
+// where a coworker is switched off by hand, renamed or deleted.
 export function AgentLockedOverlay({ agent }: { agent: IsoAgent }) {
     const { access, keptUntil, paymentFailed, sandboxArchived, manager } = useWorkspaceAccess()
     if (sandboxArchived) return <SandboxArchivedOverlay name={agent.name} keptUntil={keptUntil} />
@@ -111,7 +110,8 @@ function AgentSlotOverlay({ agent }: { agent: IsoAgent }) {
     const canManage = useCanManageAgent(agent.id)
     const [activating, setActivating] = useState(false)
 
-    const fromTemplate = !isPlanLimited(agent)
+    const fromTemplate = !canSwitchBackOnReason(agent.disabledReason)
+    const byHand = isSwitchedOffByHand(agent)
     const manager = useWorkspaceManager()
     const capFixedByHand = noFreeAgentSlot && workspace?.subscription_status !== 'trialing'
 
@@ -131,9 +131,9 @@ function AgentSlotOverlay({ agent }: { agent: IsoAgent }) {
         <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
             <Icon size="lg" icon={LockIcon} className="text-muted-foreground" />
             <div className="space-y-1.5">
-                <p className="text-sm font-medium">{t('slot.inactive', { name: agent.name })}</p>
+                <p className="text-sm font-medium">{byHand ? t('switchedOff.title', { name: agent.name }) : t('slot.inactive', { name: agent.name })}</p>
                 <p className="text-sm text-muted-foreground">
-                    {fromTemplate ? t('slot.templateEnded') : t('slot.nothingLost')}
+                    {fromTemplate ? t('slot.templateEnded') : byHand ? t('switchedOff.nothingLost') : t('slot.nothingLost')}
                 </p>
             </div>
 
@@ -156,7 +156,7 @@ function AgentSlotOverlay({ agent }: { agent: IsoAgent }) {
                 ) : (
                     <TooltipDisabledReason reason={canManage ? undefined : boxManageReason}>
                         <Button size="sm" disabled={activating || !canManage} onClick={handleActivate}>
-                            {activating ? t('slot.activating') : t('slot.activate')}
+                            {activating ? t('slot.activating') : byHand ? t('switchedOff.switchOn') : t('slot.activate')}
                         </Button>
                     </TooltipDisabledReason>
                 ))}

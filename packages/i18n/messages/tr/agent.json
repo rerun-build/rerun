@@ -905,6 +905,11 @@
             "title": "{name} geri dönüyor",
             "description": "Çalışma alanınız geri yükleniyor. {name} bir iki dakika içinde onunla birlikte uyanır."
         },
+        "switchedOff": {
+            "title": "{name} kapalı",
+            "nothingLost": "Çalışmaz ve hiçbir maliyeti olmaz. SOUL'u, anıları, skill'leri, rutinleri ve dosyaları korunur.",
+            "switchOn": "Aç"
+        },
         "slot": {
             "activateFailed": "Bu coworker etkinleştirilemedi",
             "backOnline": "{name} yeniden çevrimiçi",
@@ -994,6 +999,17 @@
         "saveFailed": "Kaydedilemedi",
         "name": "Ad",
         "inactive": "Bu coworker etkin değil, bu yüzden yapılandırması yüklenemez veya değiştirilemez.",
+        "active": {
+            "onLabel": "Açık",
+            "offLabel": "Kapalı",
+            "onHelper": "Yanıt verir, rutinlerini çalıştırır ve tetikleyicilerine tepki verir.",
+            "offHelper": "Çalışmaz ve hiçbir maliyeti olmaz. Her şey korunur.",
+            "noFreeSlot": "Planınızda boş coworker yeri yok: başka bir coworker'ı kapatın veya planınızı yükseltin.",
+            "switchedOn": "{name} açıldı",
+            "switchedOff": "{name} kapatıldı",
+            "switchOnFailed": "Bu coworker açılamadı",
+            "switchOffFailed": "Bu coworker kapatılamadı"
+        },
         "soul": {
             "label": "Soul (sistem prompt'u)",
             "dialogTitle": "Sistem prompt'unu düzenle",

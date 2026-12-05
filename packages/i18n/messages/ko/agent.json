@@ -905,6 +905,11 @@
             "title": "{name}님이 돌아오는 중이에요",
             "description": "워크스페이스를 복원하는 중이에요. 1~2분 안에 {name}님도 함께 깨어나요."
         },
+        "switchedOff": {
+            "title": "{name}이(가) 꺼져 있습니다",
+            "nothingLost": "실행되지 않으며 비용도 들지 않습니다. SOUL, 기억, 스킬, 루틴, 파일은 모두 보관됩니다.",
+            "switchOn": "켜기"
+        },
         "slot": {
             "activateFailed": "이 동료를 활성화할 수 없어요",
             "backOnline": "{name}님이 다시 온라인이에요",
@@ -994,6 +999,17 @@
         "saveFailed": "저장하지 못했어요",
         "name": "이름",
         "inactive": "이 동료는 비활성 상태라 구성을 불러오거나 바꿀 수 없어요.",
+        "active": {
+            "onLabel": "켜짐",
+            "offLabel": "꺼짐",
+            "onHelper": "응답하고, 루틴을 실행하며, 트리거에 반응합니다.",
+            "offHelper": "실행되지 않으며 비용도 들지 않습니다. 모든 것이 보관됩니다.",
+            "noFreeSlot": "플랜에 남은 동료 자리가 없습니다: 다른 동료를 끄거나 업그레이드하세요.",
+            "switchedOn": "{name}이(가) 켜졌습니다",
+            "switchedOff": "{name}이(가) 꺼졌습니다",
+            "switchOnFailed": "이 동료를 켤 수 없습니다",
+            "switchOffFailed": "이 동료를 끌 수 없습니다"
+        },
         "soul": {
             "label": "소울(시스템 프롬프트)",
             "dialogTitle": "시스템 프롬프트 편집",

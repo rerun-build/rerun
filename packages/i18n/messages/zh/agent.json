@@ -905,6 +905,11 @@
             "title": "{name} 正在恢复",
             "description": "您的工作区正在恢复。{name} 会在一两分钟内随之醒来。"
         },
+        "switchedOff": {
+            "title": "{name} 已关闭",
+            "nothingLost": "它不会运行，也不产生任何费用。它的 SOUL、记忆、技能、例行任务和文件都会保留。",
+            "switchOn": "开启"
+        },
         "slot": {
             "activateFailed": "无法激活此同事",
             "backOnline": "{name} 已恢复在线",
@@ -994,6 +999,17 @@
         "saveFailed": "保存失败",
         "name": "名称",
         "inactive": "此同事未激活，因此无法加载或更改其配置。",
+        "active": {
+            "onLabel": "已开启",
+            "offLabel": "已关闭",
+            "onHelper": "它会回复、运行例行任务并响应触发器。",
+            "offHelper": "它不会运行，也不产生任何费用。一切都会保留。",
+            "noFreeSlot": "你的套餐没有空余的同事名额：请关闭另一位同事或升级套餐。",
+            "switchedOn": "{name} 已开启",
+            "switchedOff": "{name} 已关闭",
+            "switchOnFailed": "无法开启这位同事",
+            "switchOffFailed": "无法关闭这位同事"
+        },
         "soul": {
             "label": "灵魂（系统提示词）",
             "dialogTitle": "编辑系统提示词",
