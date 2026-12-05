@@ -1,4 +1,4 @@
-import { CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, customHeadersOf, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
 import type { LoadedConnection } from './types.js'
 
@@ -14,8 +14,29 @@ export function trimBaseUrl(baseUrl: string): string {
     return baseUrl.trim().replace(/\/+$/, '')
 }
 
-function authHeaders(apiKey: string | undefined): Record<string, string> {
-    return apiKey ? { Authorization: `Bearer ${apiKey}` } : {}
+type Credentials = { apiKey?: string; headers?: Record<string, string> }
+
+function requestHeaders({ apiKey, headers }: Credentials): Record<string, string> {
+    return { ...headers, ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}) }
+}
+
+// Cloudflare Access answers a request without its service token with a redirect to its sign-in page:
+// that is a refusal, not an address that does not answer. Any other redirect is not followed, since
+// the hub vetted the typed host only.
+const ACCESS_SIGN_IN_HOST = /(^|\.)cloudflareaccess\.com$/i
+
+function redirectAttempt(response: Response): { status: 'unauthorized' | 'unreachable'; detail: string } {
+    let host = ''
+    try {
+        host = new URL(response.headers.get('location') ?? '', response.url || undefined).hostname
+    } catch {
+        host = ''
+    }
+    return ACCESS_SIGN_IN_HOST.test(host) ? { status: 'unauthorized', detail: CLOUDFLARE_ACCESS_DETAIL } : { status: 'unreachable', detail: 'unexpected redirect' }
+}
+
+function isRedirect(response: Response): boolean {
+    return response.status >= 300 && response.status < 400
 }
 
 function positiveNumber(value: unknown): number | null {
@@ -39,13 +60,14 @@ export function parseModelList(body: unknown): DiscoveredModel[] {
 
 type Attempt = { status: 'ok'; models: DiscoveredModel[] } | { status: 'unreachable'; detail: string } | { status: 'unauthorized'; detail: string } | { status: 'not_listed'; detail: string }
 
-async function listModels(baseUrl: string, apiKey: string | undefined): Promise<Attempt> {
+async function listModels(baseUrl: string, credentials: Credentials): Promise<Attempt> {
     let response: Response
     try {
-        response = await fetch(`${baseUrl}/models`, { headers: authHeaders(apiKey), redirect: 'error', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+        response = await fetch(`${baseUrl}/models`, { headers: requestHeaders(credentials), redirect: 'manual', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
     } catch (err) {
         return { status: 'unreachable', detail: networkDetail(err) }
     }
+    if (isRedirect(response)) return redirectAttempt(response)
     if (response.status === 401 || response.status === 403) return { status: 'unauthorized', detail: `${response.status} ${await bodySnippet(response)}`.trim() }
     if (!response.ok) return { status: 'not_listed', detail: `${response.status} ${await bodySnippet(response)}`.trim() }
     const models = parseModelList(await response.json().catch(() => null))
@@ -54,19 +76,20 @@ async function listModels(baseUrl: string, apiKey: string | undefined): Promise<
 
 type ChatAttempt = { status: 'ok' } | { status: 'unreachable'; detail: string } | { status: 'unauthorized'; detail: string } | { status: 'model_refused'; detail: string }
 
-async function askOneToken(baseUrl: string, apiKey: string | undefined, model: string): Promise<ChatAttempt> {
+async function askOneToken(baseUrl: string, credentials: Credentials, model: string): Promise<ChatAttempt> {
     let response: Response
     try {
         response = await fetch(`${baseUrl}/chat/completions`, {
             method: 'POST',
-            headers: { ...authHeaders(apiKey), 'Content-Type': 'application/json' },
+            headers: { ...requestHeaders(credentials), 'Content-Type': 'application/json' },
             body: JSON.stringify({ model, messages: [{ role: 'user', content: 'Say ok.' }], max_tokens: 1 }),
-            redirect: 'error',
+            redirect: 'manual',
             signal: AbortSignal.timeout(FETCH_TIMEOUT_MS * 3),
         })
     } catch (err) {
         return { status: 'unreachable', detail: networkDetail(err) }
     }
+    if (isRedirect(response)) return redirectAttempt(response)
     if (response.status === 401 || response.status === 403) return { status: 'unauthorized', detail: `${response.status} ${await bodySnippet(response)}`.trim() }
     if (!response.ok) return { status: 'model_refused', detail: `${response.status} ${await bodySnippet(response)}`.trim() }
     return { status: 'ok' }
@@ -114,14 +137,14 @@ export function candidateBaseUrls(baseUrl: string): string[] {
 
 type Outcome = CustomProbeResult & { settled: boolean }
 
-async function probeOne(baseUrl: string, apiKey: string | undefined, model: string | undefined): Promise<Outcome> {
-    const listed = await listModels(baseUrl, apiKey)
+async function probeOne(baseUrl: string, credentials: Credentials, model: string | undefined): Promise<Outcome> {
+    const listed = await listModels(baseUrl, credentials)
     if (listed.status === 'unreachable') return { baseUrl, models: [], problem: 'unreachable', detail: listed.detail, settled: false }
     if (listed.status === 'unauthorized') return { baseUrl, models: [], problem: 'unauthorized', detail: listed.detail, settled: true }
     if (!model) return listed.status === 'ok' ? { baseUrl, models: listed.models, problem: null, detail: null, settled: true } : { baseUrl, models: [], problem: 'not_listed', detail: listed.detail, settled: false }
 
     const listedModels = listed.status === 'ok' ? listed.models : []
-    const chat = await askOneToken(baseUrl, apiKey, model)
+    const chat = await askOneToken(baseUrl, credentials, model)
     if (chat.status === 'ok') {
         const typed = listedModels.find(entry => entry.id === model) ?? { id: model, contextWindow: null }
         return { baseUrl, models: [typed, ...listedModels.filter(entry => entry.id !== model)], problem: null, detail: null, settled: true }
@@ -135,7 +158,7 @@ async function probeOne(baseUrl: string, apiKey: string | undefined, model: stri
 // what the typed address answered is said, unless it did not answer at all: an endpoint that turned
 // the key away is reachable, and saying so beats calling it unreachable.
 export async function probeCustomEndpoint(input: CustomProbeInput): Promise<CustomProbeResult> {
-    const apiKey = input.apiKey || undefined
+    const credentials: Credentials = { apiKey: input.apiKey || undefined, headers: input.headers }
     const typed = trimBaseUrl(input.baseUrl)
     const dead = new Set<string>()
     let answered: CustomProbeResult | null = null
@@ -143,7 +166,7 @@ export async function probeCustomEndpoint(input: CustomProbeInput): Promise<Cust
     for (const baseUrl of candidateBaseUrls(input.baseUrl)) {
         const { hostname, origin } = new URL(baseUrl)
         if (dead.has(hostname) || dead.has(origin)) continue
-        const { settled, ...outcome } = await probeOne(baseUrl, apiKey, input.model)
+        const { settled, ...outcome } = await probeOne(baseUrl, credentials, input.model)
         if (settled) return outcome
         if (outcome.problem === 'unreachable') {
             if (NO_SUCH_HOST.has(outcome.detail ?? '')) dead.add(hostname)
@@ -154,19 +177,20 @@ export async function probeCustomEndpoint(input: CustomProbeInput): Promise<Cust
     return answered ?? unreachable ?? { baseUrl: typed, models: [], problem: 'unreachable', detail: null }
 }
 
-function connectionKey(connection: LoadedConnection): string | undefined {
-    return connection.env[CONNECTION_TOKEN_KEY.custom] || undefined
+function connectionCredentials(connection: LoadedConnection): Credentials {
+    return { apiKey: connection.env[CONNECTION_TOKEN_KEY.custom] || undefined, headers: customHeadersOf(connection.env) }
 }
 
-// An address edited after the connection exists is asked the same as at creation, with the key the
-// connection already holds, before anything is written: kept unchecked, every run would fail on it.
-export async function probeConnectionBaseUrl(connection: LoadedConnection, baseUrl: string): Promise<{ probe: CustomProbeResult; model?: string; keyGiven: boolean }> {
-    const apiKey = connectionKey(connection)
-    const keyGiven = !!apiKey
-    const probe = await probeCustomEndpoint({ baseUrl, apiKey })
+// An address edited after the connection exists is asked the same as at creation, with the key and
+// the headers the connection already holds, before anything is written: kept unchecked, every run
+// would fail on it.
+export async function probeConnectionBaseUrl(connection: LoadedConnection, baseUrl: string): Promise<{ probe: CustomProbeResult; model?: string; keyGiven: boolean; headersGiven: boolean }> {
+    const { apiKey, headers } = connectionCredentials(connection)
+    const given = { keyGiven: !!apiKey, headersGiven: Object.keys(headers ?? {}).length > 0 }
+    const probe = await probeCustomEndpoint({ baseUrl, apiKey, headers })
     const model = connection.config.models[0] ?? connection.config.extraModels[0]
-    if (probe.problem !== 'not_listed' || !model) return { probe, keyGiven }
-    return { probe: await probeCustomEndpoint({ baseUrl, apiKey, model }), model, keyGiven }
+    if (probe.problem !== 'not_listed' || !model) return { probe, ...given }
+    return { probe: await probeCustomEndpoint({ baseUrl, apiKey, headers, model }), model, ...given }
 }
 
 // A connection whose endpoint stopped answering keeps its last reading: its models still run the
@@ -177,7 +201,7 @@ export function refreshCustomCatalog(connection: LoadedConnection): Promise<void
     const baseUrl = connection.config.baseUrl
     if (connection.config.provider !== 'custom' || !baseUrl) return Promise.resolve()
     attemptedAt.set(connection.id, Date.now())
-    const attempt = listModels(trimBaseUrl(baseUrl), connectionKey(connection))
+    const attempt = listModels(trimBaseUrl(baseUrl), connectionCredentials(connection))
         .then(listed => {
             if (listed.status === 'ok') readings.set(connection.id, { models: listed.models, at: Date.now() })
             else logger.warn({ connection: connection.id, status: listed.status, detail: listed.detail }, 'custom endpoint model list failed')

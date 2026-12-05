@@ -20,6 +20,7 @@ const connection = (fields: Pick<BoxConnection, 'id' | 'name' | 'provider' | 'mo
     cliModels: null,
     providerModels: null,
     discoveredModels: null,
+    customHeaders: [],
     ...fields,
 })
 

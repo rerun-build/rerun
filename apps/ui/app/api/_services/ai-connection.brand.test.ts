@@ -26,6 +26,7 @@ const managed: BoxConnection = {
     cliModels: null,
     providerModels: null,
     discoveredModels: null,
+    customHeaders: [],
 }
 
 beforeEach(() => {

@@ -105,8 +105,8 @@ connectionRoutes.patch('/:id', async c => {
     const patch = updateConnectionSchema.parse(await c.req.json())
     const current = await getConnection(id)
     if (current.config.provider === 'custom' && patch.baseUrl && trimBaseUrl(patch.baseUrl) !== trimBaseUrl(current.config.baseUrl ?? '')) {
-        const { probe, model, keyGiven } = await probeConnectionBaseUrl(current, patch.baseUrl)
-        if (probe.problem) return c.json({ error: 'custom endpoint did not answer', probe, model, keyGiven }, 422)
+        const { probe, model, keyGiven, headersGiven } = await probeConnectionBaseUrl(current, patch.baseUrl)
+        if (probe.problem) return c.json({ error: 'custom endpoint did not answer', probe, model, keyGiven, headersGiven }, 422)
         // The form that answered is the one kept (`https`, `/v1`).
         patch.baseUrl = probe.baseUrl
     }

@@ -23,6 +23,7 @@ function codex(cliModels: CliModels | null, extraModels: string[] = []): BoxConn
         cliModels,
         providerModels: null,
         discoveredModels: null,
+        customHeaders: [],
     }
 }
 

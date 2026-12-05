@@ -1,7 +1,7 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CUSTOM_DEFAULT_CONTEXT_WINDOW, connectionConfigSchema } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CUSTOM_DEFAULT_CONTEXT_WINDOW, connectionConfigSchema } from '@rerun/contracts'
 import { candidateBaseUrls, customContextWindow, customDiscoveredModels, parseModelList, probeCustomEndpoint, refreshCustomCatalog, resetCustomCatalogForTests } from './custom-catalog.js'
 import { isConnected, toSummary } from './loader.js'
 import { runContextWindow } from '../runtime/compaction/compact.js'
@@ -151,6 +151,61 @@ describe('probeCustomEndpoint', () => {
         expect(result).toMatchObject({ baseUrl, models: [], problem: 'unreachable', detail: 'ECONNREFUSED' })
         server = createServer()
         await new Promise<void>(done => server.listen(0, '127.0.0.1', done))
+    })
+})
+
+describe('an endpoint behind Cloudflare Access', () => {
+    const SERVICE_TOKEN = { 'CF-Access-Client-Id': 'id.access', 'CF-Access-Client-Secret': 'secret-value' }
+    const gate: Handler = (req, _body, res) => {
+        if (req.headers['cf-access-client-id'] !== 'id.access' || req.headers['cf-access-client-secret'] !== 'secret-value') return json(res, 403, { error: 'Forbidden' })
+        if (req.url === '/v1/models') return json(res, 200, { data: [{ id: 'qwen3:4b' }] })
+        return json(res, 200, { choices: [{ message: { content: 'ok' } }] })
+    }
+
+    it('lists the models with the headers it was given', async () => {
+        handler = gate
+        expect(await probeCustomEndpoint({ baseUrl, headers: SERVICE_TOKEN })).toMatchObject({ problem: null, models: [{ id: 'qwen3:4b' }] })
+    })
+
+    it('says the request was refused without them', async () => {
+        handler = gate
+        const result = await probeCustomEndpoint({ baseUrl })
+        expect(result).toMatchObject({ problem: 'unauthorized' })
+        expect(result.detail).toMatch(/^403/)
+    })
+
+    it('reads the redirect to the Access sign-in page as a refusal, not as an unreachable address', async () => {
+        handler = (_req, _body, res) => {
+            res.writeHead(302, { Location: 'https://team.cloudflareaccess.com/cdn-cgi/access/login/llm.example.com' })
+            res.end()
+        }
+        expect(await probeCustomEndpoint({ baseUrl })).toMatchObject({ baseUrl, problem: 'unauthorized', detail: CLOUDFLARE_ACCESS_DETAIL })
+    })
+
+    it('follows no other redirect', async () => {
+        handler = (_req, _body, res) => {
+            res.writeHead(302, { Location: 'https://elsewhere.example.com/v1/models' })
+            res.end()
+        }
+        expect(await probeCustomEndpoint({ baseUrl })).toMatchObject({ problem: 'unreachable' })
+        expect(seen.every(request => request.url.startsWith('/v1'))).toBe(true)
+    })
+
+    it('sends the stored headers when the box reads the catalog, and lists their names only', async () => {
+        handler = gate
+        const cnx = connection({}, { 'CUSTOM_HEADER_CF-Access-Client-Id': 'id.access', 'CUSTOM_HEADER_CF-Access-Client-Secret': 'secret-value' })
+
+        await refreshCustomCatalog(cnx)
+
+        expect(customDiscoveredModels(cnx.id)).toEqual([{ id: 'qwen3:4b', contextWindow: null }])
+        const summary = toSummary(cnx)
+        expect(summary.customHeaders).toEqual(['CF-Access-Client-Id', 'CF-Access-Client-Secret'])
+        expect(JSON.stringify(summary)).not.toContain('secret-value')
+    })
+
+    it('lists no header on another provider', () => {
+        const other = { id: 'cnx-openai', config: connectionConfigSchema.parse({ name: 'OpenAI', provider: 'openai', createdAt: '2026-11-05T00:00:00.000Z' }), env: { OPENAI_API_KEY: 'k', CUSTOM_HEADER_X: 'v' } }
+        expect(toSummary(other).customHeaders).toEqual([])
     })
 })
 

@@ -63,7 +63,7 @@ version the folder is at against the one this build takes it to.
   "activeRuns": 1,
   "claimedSessions": 1,
   "desktopViewers": 0,
-  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "schedules.weeks", "update.artifact", "connections.opencode", "connections.custom", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "automations.effort", "desktop"],
+  "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "schedules.weeks", "update.artifact", "connections.opencode", "connections.custom", "connections.custom.headers", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "automations.effort", "desktop"],
   "commit": "e70322d",
   "startedAt": "2026-11-16T09:12:03.512Z",
   "layout": "release",
@@ -107,7 +107,7 @@ version the folder is at against the one this build takes it to.
   which is a run in flight with no conversation), `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
-  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.grok`, `vault`, `vault.rename` (a
+  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
@@ -513,12 +513,12 @@ wire format, different host); empty falls back to `https://openrouter.ai/api/v1`
 lists model ids beyond the UI's curated catalog, served through that same connection.
 
 On a `custom` connection, a new `baseUrl` is probed first (`POST /connections/probe`), with the key
-the connection holds and, for a server that does not list its models, its first model. The address
+and the headers the connection holds and, for a server that does not list its models, its first model. The address
 that answered is the one saved. When none does, nothing is written and the answer is `422` with what
 the probe found:
 
 ```json
-{ "error": "custom endpoint did not answer", "probe": { "baseUrl": "https://ollama.example.com/api", "models": [], "problem": "model_refused", "detail": "404 404 page not found" }, "model": "qwen3:4b", "keyGiven": false }
+{ "error": "custom endpoint did not answer", "probe": { "baseUrl": "https://ollama.example.com/api", "models": [], "problem": "model_refused", "detail": "404 404 page not found" }, "model": "qwen3:4b", "keyGiven": false, "headersGiven": false }
 ```
 
 ```json
@@ -590,6 +590,15 @@ LiteLLM, Groq, Together, Mistral, DeepSeek, a router of your own. `baseUrl` is r
 root, `/chat/completions` is appended) and the key is optional, stored as `CUSTOM_API_KEY` and sent
 as `Authorization: Bearer`. The connection counts as connected as soon as it has an address.
 
+Headers of your own go with every request to the server (the model list, the probe, every run), for an
+endpoint behind a gate such as Cloudflare Access (`CF-Access-Client-Id`, `CF-Access-Client-Secret`).
+Each one is a key of the connection, `CUSTOM_HEADER_<name>` (`CUSTOM_HEADER_CF-Access-Client-Id`), set
+in `keys` at creation or through `PATCH /connections/:id/keys`. Their values are never returned:
+`customHeaders` on the summary lists the names only. A name must be an HTTP token, and `Authorization`
+(the key's), `Host`, `Content-Type`, `Content-Length`, `Connection`, `Transfer-Encoding`, `Keep-Alive`,
+`Upgrade` and `Expect` are refused with a `400`, as is a value past Latin-1 or with a control character
+other than a tab (fetch could not send it).
+
 - Requests carry nothing of OpenRouter's dialect (`reasoning`, `usage`, `provider`, `cache_control`,
   `prompt_cache_key`). A `reasoning_content` the server streams back shows as the model's thought.
 - `GET {baseUrl}/models` is read at boot, on `GET /connections` when older than 30 minutes, on
@@ -615,11 +624,13 @@ Asks an endpoint before a connection exists, from the engine rather than the app
 install the server sits on the owner's machine or network, which only the engine reaches.
 
 ```json
-{ "baseUrl": "http://localhost:11434/v1", "apiKey": "optional", "model": "optional" }
+{ "baseUrl": "http://localhost:11434/v1", "apiKey": "optional", "model": "optional", "headers": { "CF-Access-Client-Id": "optional" } }
 ```
 
 Without `model` it reads `GET /models`; with one it also asks that model for one token, for a
-server that does not list its models. Redirects are never followed. When the address as typed does
+server that does not list its models. `headers` (at most 20, named as above) go with every request.
+Redirects are never followed; a redirect to Cloudflare Access's sign-in page (`*.cloudflareaccess.com`)
+reads as `unauthorized` with `403 Cloudflare Access` in `detail`. When the address as typed does
 not answer for real, its near forms on the same host are tried: `host.docker.internal` for a
 loopback address, `https` for a public `http` address (a tunnel that redirects to `https`), and
 `/v1` added when the path lacks it. `baseUrl` in the answer is the address that answered; when none

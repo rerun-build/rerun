@@ -44,6 +44,24 @@ async function silentLister(): Promise<ServerHandle> {
     return { origin: `http://127.0.0.1:${port}`, close: () => new Promise<void>(done => server.close(() => done())) }
 }
 
+// A server behind Cloudflare Access: 403 on any request without its service token.
+async function gated(): Promise<ServerHandle> {
+    const server = createServer((req, res) => {
+        req.resume()
+        req.on('end', () => {
+            if (req.headers['cf-access-client-id'] !== 'id.access' || req.headers['cf-access-client-secret'] !== 'secret-value') {
+                res.writeHead(403, { 'Content-Type': 'text/plain' })
+                return res.end('Forbidden')
+            }
+            res.writeHead(200, { 'Content-Type': 'application/json' })
+            res.end(JSON.stringify({ data: [{ id: 'qwen3.5:4b' }] }))
+        })
+    })
+    await new Promise<void>(done => server.listen(0, '127.0.0.1', done))
+    const { port } = server.address() as { port: number }
+    return { origin: `http://127.0.0.1:${port}`, close: () => new Promise<void>(done => server.close(() => done())) }
+}
+
 async function request(method: string, path: string, body: unknown) {
     return connectionRoutes.request(path, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
 }
@@ -100,5 +118,31 @@ describe('PATCH a custom endpoint base URL', () => {
 
         expect(res.status).toBe(200)
         ollama = await ollamaLike()
+    })
+})
+
+describe('PATCH the address of a custom endpoint behind Cloudflare Access', () => {
+    it('asks the new address with the headers the connection holds', async () => {
+        const gate = await gated()
+        const keys = { 'CUSTOM_HEADER_CF-Access-Client-Id': 'id.access', 'CUSTOM_HEADER_CF-Access-Client-Secret': 'secret-value' }
+        const created = await request('POST', '/', { name: 'Gated', provider: 'custom', baseUrl: `${ollama.origin}/v1`, models: ['qwen3.5:4b'], keys })
+        const summary = (await created.json()) as { id: string; customHeaders: string[] }
+        expect(summary.customHeaders).toEqual(['CF-Access-Client-Id', 'CF-Access-Client-Secret'])
+        expect(JSON.stringify(summary)).not.toContain('secret-value')
+
+        const res = await request('PATCH', `/${summary.id}`, { baseUrl: `${gate.origin}/v1` })
+
+        expect(res.status).toBe(200)
+        expect(await storedBaseUrl(summary.id)).toBe(`${gate.origin}/v1`)
+        await gate.close()
+    })
+
+    it('says it was refused, and that no header was sent, without them', async () => {
+        const gate = await gated()
+        const res = await request('PATCH', `/${connectionId}`, { baseUrl: `${gate.origin}/v1` })
+
+        expect(res.status).toBe(422)
+        expect(await res.json()).toMatchObject({ probe: { problem: 'unauthorized' }, keyGiven: false, headersGiven: false })
+        await gate.close()
     })
 })

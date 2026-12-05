@@ -95,6 +95,10 @@ export const ENGINE_CAPABILITY_GROK = 'connections.grok'
 // The engine runs custom OpenAI-compatible connections and answers `POST /connections/probe`.
 export const ENGINE_CAPABILITY_CUSTOM = 'connections.custom'
 
+// A custom connection sends the headers stored with it (`CUSTOM_HEADER_*`) with every request, and
+// the probe takes `headers`: an older engine would keep them without ever sending them.
+export const ENGINE_CAPABILITY_CUSTOM_HEADERS = 'connections.custom.headers'
+
 // The box keeps the workspace's Vault and answers `/vault`: an account is signed in once and
 // attached to the coworkers that use it. A box without it keeps every connector per coworker.
 export const ENGINE_CAPABILITY_VAULT = 'vault'

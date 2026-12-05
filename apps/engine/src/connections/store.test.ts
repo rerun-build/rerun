@@ -132,4 +132,21 @@ describe('a custom connection', () => {
         const cnx = await createConnection({ name: 'vLLM', provider: 'custom', models: [], baseUrl: 'http://gpu.lan:8000/v1', extraModels: [], contextWindow: 65_536, keys: {} })
         expect((await patchConnection(cnx.id, { contextWindow: null })).config.contextWindow).toBeNull()
     })
+
+    it('keeps its headers as secrets of their own, and refuses a name no request could carry', async () => {
+        const base = { name: 'Gated', provider: 'custom' as const, models: [], baseUrl: 'https://llm.example.com/v1', extraModels: [] }
+        await expect(createConnection({ ...base, keys: { 'CUSTOM_HEADER_Bad Name': 'v' } })).rejects.toMatchObject({ status: 400 })
+        await expect(createConnection({ ...base, keys: { CUSTOM_HEADER_Host: 'v' } })).rejects.toMatchObject({ status: 400 })
+
+        const cnx = await createConnection({ ...base, keys: { 'CUSTOM_HEADER_CF-Access-Client-Id': 'id.access' } })
+        expect(await updateConnectionKeys(cnx.id, { set: { 'CUSTOM_HEADER_CF-Access-Client-Secret': 's' }, remove: [] })).toEqual(['CUSTOM_HEADER_CF-Access-Client-Id', 'CUSTOM_HEADER_CF-Access-Client-Secret'])
+        await expect(updateConnectionKeys(cnx.id, { set: { 'CUSTOM_HEADER_x:y': 'v' }, remove: [] })).rejects.toMatchObject({ status: 400 })
+    })
+
+    it('refuses a header fetch would not send, by its name or by its value', async () => {
+        const cnx = await createConnection({ name: 'Gated', provider: 'custom', models: [], baseUrl: 'https://llm.example.com/v1', extraModels: [], keys: {} })
+        await expect(updateConnectionKeys(cnx.id, { set: { 'CUSTOM_HEADER_Keep-Alive': 'timeout=5' }, remove: [] })).rejects.toMatchObject({ status: 400 })
+        await expect(updateConnectionKeys(cnx.id, { set: { 'CUSTOM_HEADER_CF-Access-Client-Secret': 'abc’def' }, remove: [] })).rejects.toMatchObject({ status: 400 })
+        expect(await updateConnectionKeys(cnx.id, { set: { 'CUSTOM_HEADER_CF-Access-Client-Secret': 'abc-déf' }, remove: [] })).toEqual(['CUSTOM_HEADER_CF-Access-Client-Secret'])
+    })
 })

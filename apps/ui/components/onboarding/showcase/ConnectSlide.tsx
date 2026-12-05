@@ -18,7 +18,7 @@ const noop = () => {}
 function planConnections(now: number): BoxConnection[] {
     const capturedAt = new Date(now).toISOString()
     const resetsAt = new Date(now + RESETS_IN_MS).toISOString()
-    const shared = { models: [], extraModels: [], createdAt: capturedAt, connected: true, credentialRejected: false, cliModels: null, providerModels: null, discoveredModels: null }
+    const shared = { models: [], extraModels: [], createdAt: capturedAt, connected: true, credentialRejected: false, cliModels: null, providerModels: null, discoveredModels: null, customHeaders: [] }
     return [
         {
             ...shared,

@@ -20,6 +20,7 @@ function opencode(overrides: Partial<BoxConnection> = {}): BoxConnection {
         cliModels: null,
         providerModels: null,
         discoveredModels: null,
+        customHeaders: [],
         ...overrides,
     }
 }

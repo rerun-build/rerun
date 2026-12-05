@@ -13,7 +13,7 @@ vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 const { BackupsGroup } = await import('./BackupsGroup')
 
 function connection(id: string, name: string, provider: BoxConnection['provider'], models: string[]): BoxConnection {
-    return { id, name, provider, models, extraModels: [], createdAt: '2026-01-01T00:00:00.000Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null }
+    return { id, name, provider, models, extraModels: [], createdAt: '2026-01-01T00:00:00.000Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null, customHeaders: [] }
 }
 
 const CONNECTIONS = [connection('rerun', 'Rerun', 'rerun', ['rerun-max']), connection('claude', 'Claude', 'claude', ['claude-opus-5-5']), connection('chatgpt', 'ChatGPT', 'codex', ['gpt-6-sol']), connection('opencode', 'OpenCode', 'opencode', ['go/deepseek-v4-pro'])]

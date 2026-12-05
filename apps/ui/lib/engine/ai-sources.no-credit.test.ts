@@ -19,7 +19,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => {
     }
 })
 
-const rerun = { id: RERUN_CONNECTION_ID, name: 'Rerun', provider: 'rerun', models: ['rerun-max'], extraModels: [], createdAt: '2026-11-29T15:19:49.874Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null } as BoxConnection
+const rerun = { id: RERUN_CONNECTION_ID, name: 'Rerun', provider: 'rerun', models: ['rerun-max'], extraModels: [], createdAt: '2026-11-29T15:19:49.874Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null, customHeaders: [] } as BoxConnection
 const claude = { ...rerun, id: 'c1', name: 'Claude', provider: 'claude', models: ['claude-opus-5'] } as BoxConnection
 
 // A lifetime workspace as it stands in production (RER-498): every credit column at 0.

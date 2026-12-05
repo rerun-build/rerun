@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, customHeaderNames, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
 import { connectionConfigPath, connectionEnvPath, connectionsDir } from '../config/paths.js'
 import { readEnvFile } from '../lib/env-file.js'
 import { env } from '../config/env.js'
@@ -56,5 +56,6 @@ export function toSummary(connection: LoadedConnection): ConnectionSummary {
         cliModels: readCliModels(connection.id),
         providerModels: connection.config.provider === 'opencode' ? opencodeProviderModels() : null,
         discoveredModels: connection.config.provider === 'custom' ? customDiscoveredModels(connection.id) : null,
+        customHeaders: connection.config.provider === 'custom' ? customHeaderNames(Object.keys(connection.env)) : [],
     }
 }

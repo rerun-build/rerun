@@ -104,6 +104,9 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     // What a `custom` endpoint listed at `GET /models` when the box last asked. Null on every other
     // provider, before the first answer, and on an engine older than it.
     discoveredModels: z.array(discoveredModelSchema).nullable().default(null),
+    // The names of the headers a `custom` endpoint is sent, never their values. Empty on every other
+    // provider, and on an engine older than them.
+    customHeaders: z.array(z.string()).default([]),
 })
 export type ConnectionSummary = z.infer<typeof connectionSummarySchema>
 

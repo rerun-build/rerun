@@ -35,6 +35,7 @@ const source = (patch: Partial<BoxConnection>): BoxConnection => ({
     cliModels: null,
     providerModels: null,
     discoveredModels: null,
+    customHeaders: [],
     ...patch,
 })
 

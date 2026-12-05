@@ -26,6 +26,7 @@ function plan(windows: PlanLimitWindow[] | null): BoxConnection {
         cliModels: null,
         providerModels: null,
         discoveredModels: null,
+        customHeaders: [],
     }
 }
 

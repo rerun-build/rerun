@@ -39,6 +39,7 @@ function connection(id: string, planPercent: number): BoxConnection {
         cliModels: null,
         providerModels: null,
         discoveredModels: null,
+        customHeaders: [],
     }
 }
 

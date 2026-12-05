@@ -5,6 +5,10 @@ import {
     RERUN_MODEL,
     DEFAULT_CONNECTION_MODELS,
     connectionConfigSchema,
+    CUSTOM_HEADER_KEY_PREFIX,
+    customHeaderProblem,
+    customHeaderValueProblem,
+    isCustomHeaderKey,
     type ConnectionConfig,
     type CreateConnectionInput,
     type UpdateConnectionInput,
@@ -42,6 +46,16 @@ function assertCustomHasBaseUrl(config: ConnectionConfig): void {
     if (config.provider === 'custom' && !config.baseUrl) throw badRequest('A custom connection needs a base URL')
 }
 
+// A header fetch refuses would fail every run of the connection, long after it was saved.
+function assertSendableHeaders(keys: Record<string, string>): void {
+    for (const [key, value] of Object.entries(keys)) {
+        if (!isCustomHeaderKey(key)) continue
+        const name = key.slice(CUSTOM_HEADER_KEY_PREFIX.length)
+        const problem = customHeaderProblem(name) ?? customHeaderValueProblem(value)
+        if (problem) throw badRequest(`The header ${JSON.stringify(name)} cannot be sent (${problem}).`)
+    }
+}
+
 export async function createConnection(input: CreateConnectionInput, id = newId()): Promise<LoadedConnection> {
     const config = connectionConfigSchema.parse({
         name: input.name,
@@ -54,6 +68,7 @@ export async function createConnection(input: CreateConnectionInput, id = newId(
         createdAt: nowIso(),
     })
     assertCustomHasBaseUrl(config)
+    assertSendableHeaders(input.keys)
     // Refused keys must fail before the folder exists, or the box lists a connection nobody created.
     serializeEnv(input.keys)
     await mkdir(connectionDir(id), { recursive: true, mode: 0o700 })
@@ -79,6 +94,7 @@ export async function patchConnection(id: string, patch: UpdateConnectionInput):
 
 export async function updateConnectionKeys(id: string, { set, remove }: UpdateConnectionKeysInput): Promise<string[]> {
     if (id === RERUN_CONNECTION_ID) throw badRequest(productText('The Rerun connection is keyless'))
+    assertSendableHeaders(set)
     return withConnectionLock(id, async () => {
         const path = connectionEnvPath(id)
         const next = await readEnvFile(path)
