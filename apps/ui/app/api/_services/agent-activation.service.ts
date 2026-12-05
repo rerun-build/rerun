@@ -1,9 +1,14 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { agentKindPolicy } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
-import { patchAgent as enginePatchAgent } from '@/lib/engine/client'
+import { templatePurchaseAccess } from '@/lib/templates/entitlement'
+import { cancelRun as engineCancelRun, listRuns as engineListRuns, patchAgent as enginePatchAgent } from '@/lib/engine/client'
+import { SWITCHED_OFF_BY_HAND, canSwitchBackOnReason } from '@/lib/board/types'
+import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectSingle } from '@/supabase/supabase-helpers'
 import { pauseAgentSchedules, resumeAgentSchedules } from './agent.service'
-import { PLAN_LIMIT_REASON, activeAgentLimit, hasFreeAgentSlot, isPlanLimited } from './capacity.service'
+import { PLAN_LIMIT_REASON, activeAgentLimit, hasFreeAgentSlot } from './capacity.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
@@ -78,15 +83,18 @@ export async function reactivateAgentsAfterRestore(workspaceId: number): Promise
 
 export const NO_FREE_SLOT_ERROR = 'No free coworker slot on your plan. Start Pro for unlimited coworkers, or delete a coworker to make room.'
 
-// The only way an agent is ever switched back on. There is no matching "deactivate": the plan
-// decides how many agents run, the user decides which ones, and letting them toggle freely would
-// turn a paid limit into a scheduling game.
+// The only way an agent is ever switched back on, whether the plan or someone switched it off. It
+// always needs a free slot: switching off frees one, and switching back on without one would turn a
+// trial's limit into a scheduling game.
 export async function activateAgent(agentId: string): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data: agent } = await selectSingle(supabase, 'agents', ['workspace_id', 'disabled_at', 'disabled_reason'] as const, { id: agentId })
+    const { data: agent } = await selectSingle(supabase, 'agents', ['workspace_id', 'template_id', 'disabled_at', 'disabled_reason'] as const, { id: agentId })
     if (!agent) throw new AppError('coworkerNotFound')
     if (!agent.disabled_at) return
-    if (!isPlanLimited(agent.disabled_reason)) throw new AppError('templateSubscriptionEnded')
+    if (!canSwitchBackOnReason(agent.disabled_reason)) throw new AppError('templateSubscriptionEnded')
+    // The revocation only flags the coworkers still on: one already off, by hand or for want of a
+    // slot, keeps its own reason when the subscription it came from ends.
+    if (agent.template_id && (await subscriptionEnded(supabase, agent.workspace_id, agent.template_id))) throw new AppError('templateSubscriptionEnded')
     if (!(await hasFreeAgentSlot(agent.workspace_id))) throw new AppError('noFreeCoworkerSlot')
 
     await supabase.from('agents').update<AgentUpdate>({ disabled_at: null, disabled_reason: null }).eq('id', agentId)
@@ -98,14 +106,54 @@ export async function activateAgent(agentId: string): Promise<void> {
     await startAgentOnEngine(agentId)
 }
 
+async function subscriptionEnded(supabase: SupabaseClient<Database>, workspaceId: number, templateId: string): Promise<boolean> {
+    const access = await templatePurchaseAccess(supabase, workspaceId, templateId)
+    return access === 'lapsed' || access === 'refunded'
+}
+
+// Someone switching a coworker off by hand: it keeps its SOUL, skills, files and place on the board,
+// and nothing the plan does switches it back on (wakePlanLimitedAgents reads plan_limit only). The
+// engine is reached before answering, as activateAgent does, so switching it back on right after
+// finds its schedules already recorded. A box that does not answer gets the retried task instead.
+export async function deactivateAgent(agentId: string): Promise<void> {
+    const supabase = createServiceRoleClient()
+    const { data: agent } = await selectSingle(supabase, 'agents', ['kind', 'disabled_at'] as const, { id: agentId })
+    // Only a coworker of the board is switched off: the Chief of Staff has no switch to come back with.
+    if (!agent || !agentKindPolicy(agent.kind).onBoard) throw new AppError('coworkerNotFound')
+    if (agent.disabled_at) return
+
+    await supabase.from('agents').update<AgentUpdate>({ disabled_at: new Date().toISOString(), disabled_reason: SWITCHED_OFF_BY_HAND }).eq('id', agentId)
+    void emitCoworkerChange(agentId, 'coworker.paused', { reason: SWITCHED_OFF_BY_HAND })
+
+    await attempt(`cancel the runs of ${agentId}`, () => cancelRunningRuns(agentId))
+    const paused = await attempt(`pause the schedules of ${agentId}`, () => pauseAgentSchedules(agentId))
+    const flagged = await attempt(`switch off ${agentId}`, () => setEngineAgentEnabled(agentId, false))
+    if (!paused || !flagged) await requestAgentActivationSync([agentId])
+}
+
+async function cancelRunningRuns(agentId: string): Promise<void> {
+    const supabase = createServiceRoleClient()
+    const { data: agent } = await selectSingle(supabase, 'agents', ['engine_agent_id', 'workspace_id'] as const, { id: agentId })
+    const engineAgentId = agent?.engine_agent_id
+    if (!agent || !engineAgentId) return
+
+    const conn = await getWorkspaceConnection(agent.workspace_id)
+    const running = await engineListRuns(conn, engineAgentId, { status: 'running' })
+    for (const run of running) await attempt(`cancel run ${run.id} of ${agentId}`, () => engineCancelRun(conn, engineAgentId, run.id))
+}
+
 // The engine half of a deactivation. Pausing the schedules is what stops an agent from waking
 // itself up; the config flag is what stops its peers from calling it. Both are best-effort per
-// agent: one unreachable box must not leave the rest of the batch running.
-export async function stopAgentsOnEngine(agentIds: string[]): Promise<void> {
+// agent: one unreachable box must not leave the rest of the batch running. Returns the agents left
+// running, for the task to be retried on.
+export async function stopAgentsOnEngine(agentIds: string[]): Promise<string[]> {
+    const failed: string[] = []
     for (const agentId of agentIds) {
-        await attempt(`pause the schedules of ${agentId}`, () => pauseAgentSchedules(agentId))
-        await attempt(`switch off ${agentId}`, () => setEngineAgentEnabled(agentId, false))
+        const paused = await attempt(`pause the schedules of ${agentId}`, () => pauseAgentSchedules(agentId))
+        const flagged = await attempt(`switch off ${agentId}`, () => setEngineAgentEnabled(agentId, false))
+        if (!paused || !flagged) failed.push(agentId)
     }
+    return failed
 }
 
 export async function startAgentOnEngine(agentId: string): Promise<void> {
@@ -115,11 +163,13 @@ export async function startAgentOnEngine(agentId: string): Promise<void> {
 
 // The two engine calls are independent: an engine too old to know the config flag must not cost
 // the agent its schedules, and a box that is asleep must not stop the rest of a batch.
-async function attempt(what: string, run: () => Promise<void>): Promise<void> {
+async function attempt(what: string, run: () => Promise<void>): Promise<boolean> {
     try {
         await run()
+        return true
     } catch (err) {
         console.error(`[activation] failed to ${what}`, err)
+        return false
     }
 }
 

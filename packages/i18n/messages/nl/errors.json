@@ -268,6 +268,7 @@
     "duplicateCoworkerFailed": "Kan deze coworker niet dupliceren",
     "moveCoworkerFailed": "Kan deze coworker niet verplaatsen",
     "activateCoworkerFailed": "Kan deze coworker niet activeren",
+    "deactivateCoworkerFailed": "Kan deze coworker niet uitzetten",
     "updateCoworkerFailed": "Kan de coworker niet bijwerken",
     "updateMcpServersFailed": "Kan de MCP-servers niet bijwerken",
     "updateCoworkerVariablesFailed": "Kan de variabelen van de coworker niet bijwerken",

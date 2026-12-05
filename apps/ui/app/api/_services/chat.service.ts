@@ -12,6 +12,7 @@ import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, ty
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
+import { SWITCHED_OFF_BY_HAND } from '@/lib/board/types'
 import { participantIdOf, recordSessionParticipant, recordSessionRead, type MessageSender } from './notification-audience.service'
 import { recordSentMessage } from './session-preview.service'
 import { findWorkspaceEngine, NoEngineError, type WorkspaceEngine } from './workspace-engine.service'
@@ -65,9 +66,10 @@ async function fetchAgentRow(agentId: string) {
     return data
 }
 
-// An agent is switched off either because the plan has no slot for it or because the template
-// subscription it came from ended, and only one of those the user can fix from here.
+// An agent is switched off because the plan has no slot for it, because someone switched it off, or
+// because the template subscription it came from ended, and only the last one the user cannot undo.
 function disabledMessage(reason: string | null): string {
+    if (reason === SWITCHED_OFF_BY_HAND) return 'This coworker is switched off. Switch it back on from its panel.'
     if (isPlanLimited(reason)) return 'This coworker is inactive: your plan has no free coworker slot. Activate it from the coworker panel.'
     return 'This coworker is disabled: the template subscription it came from has ended.'
 }

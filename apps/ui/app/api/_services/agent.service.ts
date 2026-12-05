@@ -378,21 +378,23 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
 //
 // Only the schedules that were running are recorded, so resuming restores exactly those and leaves
 // whatever the user had switched off themselves switched off.
+// Added to what an earlier pass already recorded: a retry, or a second deactivation before the
+// agent came back, finds those schedules off and must not forget them.
 export async function pauseAgentSchedules(id: string): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data: agent } = await selectSingle(supabase, 'agents', ['engine_agent_id', 'workspace_id'] as const, { id })
+    const { data: agent } = await selectSingle(supabase, 'agents', ['engine_agent_id', 'workspace_id', 'disabled_schedule_slugs'] as const, { id })
     if (!agent?.engine_agent_id) return
 
     const conn = await getWorkspaceConnection(agent.workspace_id)
     const schedules = await listSchedules(conn, agent.engine_agent_id)
-    const paused: string[] = []
+    const paused = new Set(agent.disabled_schedule_slugs)
 
     for (const schedule of schedules.filter(s => s.enabled)) {
         await updateSchedule(conn, agent.engine_agent_id, schedule.slug, { enabled: false })
-        paused.push(schedule.slug)
+        paused.add(schedule.slug)
     }
 
-    await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ disabled_schedule_slugs: paused }).eq('id', id)
+    await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ disabled_schedule_slugs: [...paused] }).eq('id', id)
 }
 
 export async function resumeAgentSchedules(id: string): Promise<void> {

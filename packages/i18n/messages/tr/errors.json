@@ -268,6 +268,7 @@
     "duplicateCoworkerFailed": "Bu coworker çoğaltılamadı",
     "moveCoworkerFailed": "Bu coworker taşınamadı",
     "activateCoworkerFailed": "Bu coworker etkinleştirilemedi",
+    "deactivateCoworkerFailed": "Bu coworker kapatılamadı",
     "updateCoworkerFailed": "Coworker güncellenemedi",
     "updateMcpServersFailed": "MCP sunucuları güncellenemedi",
     "updateCoworkerVariablesFailed": "Coworker değişkenleri güncellenemedi",

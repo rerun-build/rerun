@@ -10,13 +10,9 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 // Boxes are free: they arrange agents on the board and cost nothing. The machine is what still
 // costs money, and a workspace gets exactly one.
 
-// `agents.disabled_reason` records the cause: this one means "there was no slot for it", which a
-// paid plan or a freed slot can fix. The other producer is a template revocation, which cannot.
-export const PLAN_LIMIT_REASON = 'plan_limit'
-
-export function isPlanLimited(disabledReason: string | null): boolean {
-    return disabledReason === null || disabledReason === PLAN_LIMIT_REASON
-}
+// `agents.disabled_reason` records the cause: PLAN_LIMIT_REASON means "there was no slot for it", which a
+// paid plan or a freed slot can fix. A template revocation cannot be undone from here.
+export { PLAN_LIMIT_REASON, isPlanLimitedReason as isPlanLimited } from '@/lib/board/types'
 
 // The snapshotted column is not the answer on its own: a trial is capped below it, and a
 // subscription that is really over collapses it to zero. `past_due` keeps its full allowance: a

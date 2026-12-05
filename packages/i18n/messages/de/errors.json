@@ -268,6 +268,7 @@
     "duplicateCoworkerFailed": "Dieser Coworker konnte nicht dupliziert werden",
     "moveCoworkerFailed": "Dieser Coworker konnte nicht verschoben werden",
     "activateCoworkerFailed": "Dieser Coworker konnte nicht aktiviert werden",
+    "deactivateCoworkerFailed": "Dieser Coworker konnte nicht ausgeschaltet werden",
     "updateCoworkerFailed": "Coworker konnte nicht aktualisiert werden",
     "updateMcpServersFailed": "MCP-Server konnten nicht aktualisiert werden",
     "updateCoworkerVariablesFailed": "Variablen des Coworkers konnten nicht aktualisiert werden",

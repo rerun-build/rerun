@@ -268,6 +268,7 @@
     "duplicateCoworkerFailed": "無法複製這位同事",
     "moveCoworkerFailed": "無法移動這位同事",
     "activateCoworkerFailed": "無法啟用這位同事",
+    "deactivateCoworkerFailed": "無法關閉這位同事",
     "updateCoworkerFailed": "無法更新同事",
     "updateMcpServersFailed": "無法更新 MCP 伺服器",
     "updateCoworkerVariablesFailed": "無法更新同事變數",

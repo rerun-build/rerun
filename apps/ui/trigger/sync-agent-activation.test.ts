@@ -11,7 +11,16 @@ vi.mock('@rerun/cloud/tasks', async importOriginal => ({ ...(await importOrigina
 type Run = (payload: unknown, params: unknown) => Promise<unknown>
 
 describe('syncAgentActivationTask', () => {
-    beforeEach(() => vi.clearAllMocks())
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(stopAgentsOnEngine).mockResolvedValue([])
+    })
+
+    it('throws when an agent is still running on its engine, so Trigger retries the batch', async () => {
+        vi.mocked(stopAgentsOnEngine).mockResolvedValue(['b'])
+
+        await expect(((syncAgentActivationTask as unknown as { run: Run }).run)({ agentIds: ['a', 'b'] }, runContext())).rejects.toThrow('could not stop 1 agent(s) on their engine: b')
+    })
 
     it('stops the agents on their engine', async () => {
         await expect(((syncAgentActivationTask as unknown as { run: Run }).run)({ agentIds: ['a', 'b'] }, runContext())).resolves.toEqual({ agentIds: ['a', 'b'] })

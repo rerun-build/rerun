@@ -114,12 +114,23 @@ export function agentFromRow(row: AgentRowFields): IsoAgent {
     }
 }
 
+// `agents.disabled_reason`: the plan had no slot for it (null is an older row of that same cause),
+// or someone switched it off by hand. A template revocation writes its own reason.
 export const PLAN_LIMIT_REASON = 'plan_limit'
+export const SWITCHED_OFF_BY_HAND = 'manual'
 
-// An agent the user can bring back themselves, as opposed to one held by a template subscription
-// that has ended. Mirrors isPlanLimited on the server.
-export function isPlanLimited(agent: Pick<IsoAgent, 'disabledReason'>): boolean {
-    return agent.disabledReason === null || agent.disabledReason === PLAN_LIMIT_REASON
+export function isPlanLimitedReason(disabledReason: string | null): boolean {
+    return disabledReason === null || disabledReason === PLAN_LIMIT_REASON
+}
+
+// What the user may switch back on themselves, as opposed to one held by a template subscription
+// that has ended.
+export function canSwitchBackOnReason(disabledReason: string | null): boolean {
+    return isPlanLimitedReason(disabledReason) || disabledReason === SWITCHED_OFF_BY_HAND
+}
+
+export function isSwitchedOffByHand(agent: Pick<IsoAgent, 'disabledReason'>): boolean {
+    return agent.disabledReason === SWITCHED_OFF_BY_HAND
 }
 
 // The tabs of the agent side panel. Declared here rather than in AgentPanel so the board store and

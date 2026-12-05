@@ -4,7 +4,7 @@ import { z } from 'zod'
 
 import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunInReach, assertSessionInWorkspace, keepVisible, requireLightSessionActor, runSessionsInReach, visibleAgentIds } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { activateAgent } from '@/app/api/_services/agent-activation.service'
+import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget, resolveRunTarget, sessionRowOf } from '@/app/api/_services/chat.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
@@ -149,6 +149,17 @@ export async function activateAgentAction(agentId: string): Promise<{ ok: true }
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'activateCoworkerFailed')
+    }
+}
+
+// The same ownership path as activateAgentAction: an agent already off is still the caller's to manage.
+export async function deactivateAgentAction(agentId: string): Promise<{ ok: true } | ActionFailure> {
+    try {
+        await assertAgentInWorkspace(agentId, 'manage')
+        await deactivateAgent(agentId)
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err, 'deactivateCoworkerFailed')
     }
 }
 

@@ -268,6 +268,7 @@
     "duplicateCoworkerFailed": "Acest coworker nu a putut fi duplicat",
     "moveCoworkerFailed": "Acest coworker nu a putut fi mutat",
     "activateCoworkerFailed": "Acest coworker nu a putut fi activat",
+    "deactivateCoworkerFailed": "Coworkerul nu a putut fi oprit",
     "updateCoworkerFailed": "Coworkerul nu a putut fi actualizat",
     "updateMcpServersFailed": "Serverele MCP nu au putut fi actualizate",
     "updateCoworkerVariablesFailed": "Variabilele coworkerului nu au putut fi actualizate",

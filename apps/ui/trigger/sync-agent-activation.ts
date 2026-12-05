@@ -21,7 +21,11 @@ export async function syncAgentActivationRun({ agentIds, switchOn }: SyncAgentAc
     const step = switchOn ? 'activation' : 'deactivation'
     logger.log(`agent ${step} starting`, { count: agentIds.length })
     if (switchOn) for (const agentId of agentIds) await startAgentOnEngine(agentId)
-    else await stopAgentsOnEngine(agentIds)
+    else {
+        // The whole batch again on a retry: pausing adds to what was already recorded, and the flag is written as it is.
+        const stillRunning = await stopAgentsOnEngine(agentIds)
+        if (stillRunning.length > 0) throw new Error(`could not stop ${stillRunning.length} agent(s) on their engine: ${stillRunning.join(', ')}`)
+    }
     logger.log(`agent ${step} done`, { count: agentIds.length })
     return { agentIds }
 }

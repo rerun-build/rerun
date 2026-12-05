@@ -30,6 +30,11 @@ export async function templateAccessByWorkspace(supabase: SupabaseClient<Databas
     return new Map((data ?? []).map(row => [row.template_id, accessOf(row.status)]))
 }
 
+export async function templatePurchaseAccess(supabase: SupabaseClient<Database>, workspaceId: number, templateId: string): Promise<PurchaseAccess> {
+    const { data } = await selectMaybeSingle(supabase, 'template_purchases', ['status'] as const, { workspace_id: workspaceId, template_id: templateId })
+    return accessOf(data?.status)
+}
+
 export async function hasTemplateEntitlement(
     supabase: SupabaseClient<Database>,
     workspaceId: number,

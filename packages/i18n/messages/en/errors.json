@@ -356,6 +356,7 @@
     "duplicateCoworkerFailed": "Could not duplicate this coworker",
     "moveCoworkerFailed": "Could not move this coworker",
     "activateCoworkerFailed": "Failed to activate this coworker",
+    "deactivateCoworkerFailed": "Failed to switch off this coworker",
     "updateCoworkerFailed": "Failed to update coworker",
     "updateMcpServersFailed": "Failed to update MCP servers",
     "updateCoworkerVariablesFailed": "Failed to update coworker variables",
