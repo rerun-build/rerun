@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Orb } from '@/components/foreman/Orb'
 import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
@@ -39,9 +39,10 @@ function useForemanRowId(): string | null {
 // Where its own threads stand: waiting on the person, or stopped on an error. Its sessions are not on the
 // board, which only follows the coworkers of a Box, so they are read again whenever one of them changes:
 // the hub writes their status, wherever the run or the answer came from.
-function useForemanThreadsStatus(rowId: string | null): AgentStatus {
+export function useForemanThreadsStatus(rowId: string | null): AgentStatus {
     const [status, setStatus] = useState<AgentStatus>('idle')
     const [reads, setReads] = useState(0)
+    const liveIds = useRef<ReadonlySet<string>>(new Set())
     const readAgain = () => setReads(n => n + 1)
     useRealtimeSubscription('sessions', {
         channelId: `foreman-tile-status-${rowId ?? 'none'}`,
@@ -49,14 +50,20 @@ function useForemanThreadsStatus(rowId: string | null): AgentStatus {
         enabled: !!rowId,
         onInsert: readAgain,
         onUpdate: readAgain,
-        onDelete: readAgain,
+        // A DELETE reaches every tab of every workspace, unfiltered and carrying only its id (RER-796).
+        // An idle session is not in hand, and its going changes nothing shown.
+        onDelete: row => {
+            if (liveIds.current.has(row.id)) readAgain()
+        },
         onResync: readAgain,
     })
     useEffect(() => {
         if (!rowId) return
         let alive = true
         void fetchLiveSessions(createClient(), [rowId]).then(sessions => {
-            if (alive && sessions) setStatus(computeAgentStatus(sessions, true))
+            if (!alive || !sessions) return
+            liveIds.current = new Set(sessions.map(session => session.id))
+            setStatus(computeAgentStatus(sessions, true))
         })
         return () => {
             alive = false
