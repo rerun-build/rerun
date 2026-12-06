@@ -13,8 +13,7 @@ import { loadOrganizationWorkspace, type OrganizationWorkspaceDetail } from '@/e
 import { displayNameOf, readProfile } from '@/lib/auth/user-profile'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { routes } from '@/lib/routes'
-import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
-import { getSessionIdentity, getSessionWorkspace } from '@/supabase/session/getServerSession'
+import { getSessionIdentity } from '@/supabase/session/getServerSession'
 import type { ConsoleViewer } from '@/ee/components/organization/ConsoleProvider'
 
 async function orNotFound<Answer>(reading: Promise<Answer>): Promise<Answer> {
@@ -44,12 +43,6 @@ export const openConsoleOverview = cache(async (): Promise<OrganizationOverview>
 export async function openConsoleViewer(): Promise<ConsoleViewer> {
     const identity = await getSessionIdentity()
     return identity ? { name: displayNameOf(identity), email: realEmail(identity.email), photo: readProfile(identity).avatarUrl } : { name: null, email: null, photo: null }
-}
-
-// « Back to the app » names the workspace `/` opens here: `/` alone sends the team back to the console.
-export async function consoleBackHref(): Promise<string> {
-    const { user } = await getSessionWorkspace()
-    return user ? `${routes.home}?${WORKSPACE_PARAM}=${user.workspace_id}` : routes.home
 }
 
 // What an agency still has to do before its first client arrives.

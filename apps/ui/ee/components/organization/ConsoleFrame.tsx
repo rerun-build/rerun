@@ -29,9 +29,9 @@ const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: Workspace
 // the owners' alone; while the role is read, nobody's.
 const hrefsOf = (hosted: boolean, owner: boolean) => ({ ...CONSOLE_SECTIONS, ...(hosted ? {} : { domains: undefined }), ...(owner ? {} : { billing: undefined }) })
 
-type ConsoleFrameProps = { organization: OrganizationIdentity; hosted: boolean; backHref: string; children: ReactNode }
+type ConsoleFrameProps = { organization: OrganizationIdentity; hosted: boolean; children: ReactNode }
 
-export function ConsoleFrame({ organization, hosted, backHref, children }: ConsoleFrameProps) {
+export function ConsoleFrame({ organization, hosted, children }: ConsoleFrameProps) {
     const { suspended, billingNotice, role, viewer, workspaces, reserveMicros } = useConsole()
     const pathname = usePathname()
     const workspaceId = consoleWorkspaceIdOf(pathname)
@@ -42,7 +42,6 @@ export function ConsoleFrame({ organization, hosted, backHref, children }: Conso
             organization={organization}
             active={consoleSectionOf(pathname)}
             hrefs={hrefsOf(hosted, role === 'owner')}
-            backHref={backHref}
             suspended={suspended}
             billingNotice={billingNotice}
             viewer={viewer}
@@ -74,12 +73,12 @@ export function ConsoleReturn() {
 }
 
 // What stands there while the workspaces are read.
-export function ConsoleLoading({ organization, hosted, backHref }: { organization: OrganizationIdentity; hosted: boolean; backHref: string }) {
+export function ConsoleLoading({ organization, hosted }: { organization: OrganizationIdentity; hosted: boolean }) {
     const pathname = usePathname()
     if (pathname === CONSOLE_NEW_WORKSPACE) return <NewWorkspaceSkeleton />
     const PageSkeleton = consoleWorkspaceIdOf(pathname) === null ? SKELETONS[consoleSectionOf(pathname)] : WorkspaceDetailSkeleton
     return (
-        <OrganizationShell organization={organization} active={consoleSectionOf(pathname)} hrefs={hrefsOf(hosted, false)} backHref={backHref} viewer={null} reserveMicros={null} alerts={0}>
+        <OrganizationShell organization={organization} active={consoleSectionOf(pathname)} hrefs={hrefsOf(hosted, false)} viewer={null} reserveMicros={null} alerts={0}>
             <PageSkeleton />
         </OrganizationShell>
     )

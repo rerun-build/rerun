@@ -9,11 +9,12 @@ import { useEffect, useRef, type ReactNode } from 'react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
+import { TooltipLabeled } from '@/components/ui/tooltip'
 import type { BillingNotice } from '@/ee/lib/organizations/billing-notice'
 import { CONSOLE_HOME, CONSOLE_NEW_WORKSPACE, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
-import { ArrowLeftIcon, ChevronsUpDownIcon, PlusIcon, TriangleAlertIcon } from '@/lib/icons'
+import { ChevronsUpDownIcon, PlusIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import type { ConsoleViewer } from './ConsoleProvider'
@@ -28,7 +29,6 @@ type OrganizationShellProps = {
     active: ConsoleSection
     // The sections it shows: the ones that have a page.
     hrefs: Partial<Record<ConsoleSection, string>>
-    backHref: string
     suspended?: boolean
     billingNotice?: BillingNotice | null
     viewer: ConsoleViewer | null
@@ -40,7 +40,7 @@ type OrganizationShellProps = {
     children: ReactNode
 }
 
-export function OrganizationShell({ organization, active, hrefs, backHref, suspended = false, billingNotice = null, viewer, reserveMicros, alerts, current, children }: OrganizationShellProps) {
+export function OrganizationShell({ organization, active, hrefs, suspended = false, billingNotice = null, viewer, reserveMicros, alerts, current, children }: OrganizationShellProps) {
     const t = useTranslations('organization')
     return (
         <div className="flex h-dvh flex-col bg-background text-foreground">
@@ -60,7 +60,7 @@ export function OrganizationShell({ organization, active, hrefs, backHref, suspe
                             </>
                         )}
                     </div>
-                    <Account hrefs={hrefs} backHref={backHref} viewer={viewer} reserveMicros={reserveMicros} />
+                    <Account hrefs={hrefs} viewer={viewer} reserveMicros={reserveMicros} />
                 </div>
                 <nav aria-label={t('nav.label')}>
                     <HScrollFade fadeClassName="from-background" className="gap-0">
@@ -113,7 +113,7 @@ function WorkspaceSwitcher({ workspace, workspaces }: { workspace: ConsoleWorksp
     )
 }
 
-function Account({ hrefs, backHref, viewer, reserveMicros }: Pick<OrganizationShellProps, 'hrefs' | 'backHref' | 'viewer' | 'reserveMicros'>) {
+function Account({ hrefs, viewer, reserveMicros }: Pick<OrganizationShellProps, 'hrefs' | 'viewer' | 'reserveMicros'>) {
     const t = useTranslations('organization')
     const locale = useLocale()
     const name = viewer?.name ?? viewer?.email ?? ''
@@ -131,25 +131,15 @@ function Account({ hrefs, backHref, viewer, reserveMicros }: Pick<OrganizationSh
                     <PlusIcon />
                 </Link>
             </Button>
-            <DropdownMenu>
-                <DropdownMenuTrigger aria-label={t('nav.account')} className="ms-1 flex size-9 items-center justify-center rounded-full transition-colors hover:bg-muted">
-                    {viewer ? <Face name={name} photo={viewer.photo} className="size-7" /> : <Skeleton className="size-7 rounded-full" />}
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                    {name && (
-                        <>
-                            <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{name}</DropdownMenuLabel>
-                            <DropdownMenuSeparator />
-                        </>
-                    )}
-                    <DropdownMenuItem asChild>
-                        <Link href={backHref}>
-                            <ArrowLeftIcon />
-                            {t('nav.back')}
-                        </Link>
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
+            {viewer && name ? (
+                <TooltipLabeled label={name}>
+                    <span tabIndex={0} role="img" aria-label={name} className="ms-1 flex size-9 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+                        <Face name={name} photo={viewer.photo} className="size-7" />
+                    </span>
+                </TooltipLabeled>
+            ) : (
+                <span className="ms-1 flex size-9 items-center justify-center">{viewer ? <Face name={name} photo={viewer.photo} className="size-7" /> : <Skeleton className="size-7 rounded-full" />}</span>
+            )}
         </div>
     )
 }

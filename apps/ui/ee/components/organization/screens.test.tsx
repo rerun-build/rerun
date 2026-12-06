@@ -139,7 +139,7 @@ function held<Answer>() {
 describe('ConsoleLoading', () => {
     const load = (pathname: string) => {
         place.pathname = pathname
-        return act(async () => root.render(<ConsoleLoading organization={{ name: 'Nordlys', iconUrl: null }} hosted backHref="/" />))
+        return act(async () => root.render(<ConsoleLoading organization={{ name: 'Nordlys', iconUrl: null }} hosted />))
     }
 
     it.each([
