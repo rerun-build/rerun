@@ -402,13 +402,18 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         send(initialMessage)
     })
 
+    // A run the hub could not stop goes on on the machine: the chat follows it again and says so.
+    const stopRun = async () => {
+        if (!(await chat.stop())) Alert.alert(t('stopRunFailed'), tc('tryAgainShortly'))
+    }
+
     const sendQueuedNow = async (id: string) => {
         // A queue found at load and not judged yet (another run held the conversation, or a draft
         // was written) is the person's to send: the tap decides, or the stop would leave nothing behind it.
         if (restoredQueue) restoredJudged.current = { key: restoredKey, kept: true }
         queue.promote(id)
         setStopping(true)
-        await chat.stop()
+        await stopRun()
         setStopping(false)
     }
 
@@ -660,7 +665,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                                 onAnswer={text => send(text)}
                                                 onDismiss={() => {
                                                     setDismissedCallId(pending.toolCallId)
-                                                    chat.stop()
+                                                    void stopRun()
                                                 }}
                                             />
                                         </Animated.View>
@@ -743,7 +748,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         <MentionsReadOnScreen sessionId={chat.sessionId} shown={focused && chat.history === 'ready'} />
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} />
                             </Animated.View>
                         )}
                     </View>

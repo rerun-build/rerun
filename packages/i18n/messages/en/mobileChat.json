@@ -253,6 +253,7 @@
         "openBrowser": "Open browser",
         "retry": "Retry",
         "stopTaskFailed": "Could not stop this task",
+        "stopRunFailed": "Could not stop this run",
         "takeControl": "Take control"
     },
     "queued": {

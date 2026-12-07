@@ -253,6 +253,7 @@
         "openBrowser": "브라우저 열기",
         "retry": "다시 시도",
         "stopTaskFailed": "이 작업을 중지하지 못했어요",
+        "stopRunFailed": "이 실행을 멈추지 못했어요",
         "takeControl": "직접 조작"
     },
     "queued": {

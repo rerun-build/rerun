@@ -253,6 +253,7 @@
         "openBrowser": "לפתוח דפדפן",
         "retry": "לנסות שוב",
         "stopTaskFailed": "לא ניתן היה לעצור את המשימה הזו",
+        "stopRunFailed": "לא הצלחנו לעצור את ההרצה הזו",
         "takeControl": "להשתלט"
     },
     "queued": {

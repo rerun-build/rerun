@@ -253,6 +253,7 @@
         "openBrowser": "فتح المتصفح",
         "retry": "إعادة المحاولة",
         "stopTaskFailed": "تعذّر إيقاف هذه المهمة",
+        "stopRunFailed": "تعذّر إيقاف هذا التشغيل",
         "takeControl": "تولّي التحكم"
     },
     "queued": {

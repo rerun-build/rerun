@@ -253,6 +253,7 @@
         "openBrowser": "Browser öffnen",
         "retry": "Erneut versuchen",
         "stopTaskFailed": "Diese Aufgabe konnte nicht gestoppt werden",
+        "stopRunFailed": "Diese Ausführung konnte nicht gestoppt werden",
         "takeControl": "Steuerung übernehmen"
     },
     "queued": {

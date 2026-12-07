@@ -349,12 +349,21 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         [chat, authorId]
     )
 
-    const stop = useCallback(async () => {
+    // False when the hub could not stop the run: it goes on on the machine, so the conversation follows
+    // it again rather than reading as stopped while it spends.
+    const stop = useCallback(async (): Promise<boolean> => {
         chat.stop()
         const caller = callerRef.current
         const id = sessionRef.current
-        if (caller && id) await endpoints.stop(caller, id, runRef.current).catch(() => {})
-    }, [chat, endpoints])
+        if (!caller || !id) return true
+        try {
+            await endpoints.stop(caller, id, runRef.current)
+            return true
+        } catch {
+            refresh({ resume: true }).catch(() => {})
+            return false
+        }
+    }, [chat, endpoints, refresh])
 
     // Sends the last message again, as the web's Try again does: from the user message that opens the
     // turn, since a turn read back from the hub is one message per step. `replaceFrom` names the message

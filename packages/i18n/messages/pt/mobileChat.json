@@ -253,6 +253,7 @@
         "openBrowser": "Abrir navegador",
         "retry": "Tentar de novo",
         "stopTaskFailed": "Não foi possível parar esta tarefa",
+        "stopRunFailed": "Não foi possível parar esta execução",
         "takeControl": "Assumir o controle"
     },
     "queued": {

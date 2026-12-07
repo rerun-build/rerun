@@ -253,6 +253,7 @@
         "openBrowser": "開啟瀏覽器",
         "retry": "重試",
         "stopTaskFailed": "無法停止此任務",
+        "stopRunFailed": "無法停止這次執行",
         "takeControl": "接手控制"
     },
     "queued": {

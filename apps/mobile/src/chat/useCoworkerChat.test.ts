@@ -80,6 +80,40 @@ async function openConversation(endpoints: ChatEndpoints, initialSessionId: stri
     return rendered
 }
 
+describe('useCoworkerChat stopping a run', () => {
+    beforeEach(() => {
+        mockChat.initialStatus = 'streaming'
+    })
+
+    it('says the run stopped once the hub stopped it', async () => {
+        const endpoints = fakeEndpoints('run-1')
+        const { result } = await openConversation(endpoints)
+
+        let stopped: boolean | undefined
+        await act(async () => {
+            stopped = await result.current.stop()
+        })
+
+        expect(stopped).toBe(true)
+        expect(jest.mocked(endpoints.stop).mock.calls[0].slice(0, 2)).toEqual([{ accessToken: 't', workspaceId: 7 }, 's1'])
+    })
+
+    // The run goes on spending on the machine: the screen follows it again instead of reading as stopped.
+    it('says the run is still going when the hub could not stop it, and follows it again', async () => {
+        const endpoints = fakeEndpoints('run-1')
+        jest.mocked(endpoints.stop).mockRejectedValue(new Error('hub unreachable'))
+        const { result } = await openConversation(endpoints)
+
+        let stopped: boolean | undefined
+        await act(async () => {
+            stopped = await result.current.stop()
+        })
+
+        expect(stopped).toBe(false)
+        expect(endpoints.activeRun).toHaveBeenCalled()
+    })
+})
+
 describe('useCoworkerChat in the background', () => {
     beforeEach(() => {
         mockChat.initialStatus = 'streaming'

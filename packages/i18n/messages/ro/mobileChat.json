@@ -253,6 +253,7 @@
         "openBrowser": "Deschideți browserul",
         "retry": "Reîncercați",
         "stopTaskFailed": "Această sarcină nu a putut fi oprită",
+        "stopRunFailed": "Această rulare nu a putut fi oprită",
         "takeControl": "Preluați controlul"
     },
     "queued": {

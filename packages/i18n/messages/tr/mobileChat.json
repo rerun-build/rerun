@@ -253,6 +253,7 @@
         "openBrowser": "Tarayıcıyı aç",
         "retry": "Yeniden dene",
         "stopTaskFailed": "Bu görev durdurulamadı",
+        "stopRunFailed": "Bu çalışma durdurulamadı",
         "takeControl": "Kontrolü al"
     },
     "queued": {

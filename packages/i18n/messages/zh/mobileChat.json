@@ -253,6 +253,7 @@
         "openBrowser": "打开浏览器",
         "retry": "重试",
         "stopTaskFailed": "无法停止此任务",
+        "stopRunFailed": "无法停止此次运行",
         "takeControl": "接管控制"
     },
     "queued": {

@@ -152,35 +152,7 @@ function App() {
                                             <Stack.Screen name="sign-in" />
                                         </Stack.Protected>
                                         <Stack.Protected guard={__DEV__}>
-                                            <Stack.Screen name="lab" />
-                                            <Stack.Screen name="lab-chat" />
-                                            <Stack.Screen name="lab-perf" />
-                                            <Stack.Screen name="lab-threads" />
-                                            <Stack.Screen name="lab-quote" />
-                                            <Stack.Screen name="lab-message-times" />
-                                            <Stack.Screen name="lab-icons" />
-                                            <Stack.Screen name="lab-controls" />
-                                            <Stack.Screen name="lab-sign-in" />
-                                            <Stack.Screen name="lab-hitl" />
-                                            <Stack.Screen name="lab-screen" />
-                                            <Stack.Screen name="lab-delegate" />
-                                            <Stack.Screen name="lab-steps" />
-                                            <Stack.Screen name="lab-published" />
-                                            <Stack.Screen name="lab-skill" />
-                                            <Stack.Screen name="lab-composer" />
-                                            <Stack.Screen name="lab-foreman" />
-                                            <Stack.Screen name="lab-home" />
-                                            <Stack.Screen name="lab-markdown" />
-                                            <Stack.Screen name="lab-onboarding" />
-                                            <Stack.Screen name="lab-consent" />
-                                            <Stack.Screen name="lab-browser" />
-                                            <Stack.Screen name="lab-splash" options={{ animation: 'none', gestureEnabled: true }} />
-                                            <Stack.Screen name="lab-coworker" />
-                                            <Stack.Screen name="lab-notifications" />
-                                            <Stack.Screen name="lab-widgets" />
-                                            <Stack.Screen name="lab-push-actions" />
-                                            <Stack.Screen name="lab-threads-sheet" options={sheetOptions(scheme, [0.6, 1])} />
-                                            <Stack.Screen name="lab-providers" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="(lab)" />
                                         </Stack.Protected>
                                     </Stack>
                                 </SplitShell>

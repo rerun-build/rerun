@@ -253,6 +253,7 @@
         "openBrowser": "Browser openen",
         "retry": "Opnieuw proberen",
         "stopTaskFailed": "Kon deze taak niet stoppen",
+        "stopRunFailed": "Kan deze run niet stoppen",
         "takeControl": "Overnemen"
     },
     "queued": {
