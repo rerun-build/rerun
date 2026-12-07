@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import type { ComponentProps } from 'react'
-import { Platform } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 
 import { Composer } from './Composer'
 
@@ -97,6 +97,19 @@ describeOnIos('the composer glass', () => {
         const glass = screen.getByTestId('composer-glass')
         await rerender(composer('Hello', true))
         expect(screen.getByTestId('composer-glass')).toBe(glass)
+    })
+})
+
+// Emptied by a send, the field must not keep the height of the lines it held.
+describeOnIos('the composer field height', () => {
+    const composer = (value: string) => <Composer value={value} onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" />
+    const heightOf = () => StyleSheet.flatten(screen.getByTestId('composer-input').props.style).height
+
+    it('goes back to one line once a long message is sent', async () => {
+        const { rerender } = await render(composer('First line\nSecond line\nThird line'))
+        expect(heightOf()).toBeUndefined()
+        await rerender(composer(''))
+        expect(heightOf()).toBeGreaterThan(0)
     })
 })
 
