@@ -1,5 +1,5 @@
 import type { ModelMessage, streamText } from 'ai'
-import type { Provider } from '@rerun/contracts'
+import type { PromptCacheTtl, Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS } from './types.js'
 import { behaviourOf } from './opencode.js'
 import { systemPromptText, type SystemPrompt } from './systemPrompt.js'
@@ -8,11 +8,13 @@ type ProviderOptions = NonNullable<Parameters<typeof streamText>[0]['providerOpt
 type SystemMessage = Extract<ModelMessage, { role: 'system' }>
 
 // An hour rather than the default five minutes: a user who answers between the two would otherwise
-// find the whole conversation gone from the cache, and the longer write only costs on the delta.
-const ephemeral: ProviderOptions = { anthropic: { cacheControl: { type: 'ephemeral', ttl: '1h' } } }
+// find the whole conversation gone from the cache, and the longer write only costs on the delta. A
+// run nobody waits on asks five minutes for its tail alone (`cachesBriefly`): the system blocks are
+// what its coworker's next run reads again, see `withAnthropicCacheBreakpoints`.
+const ephemeral = (ttl: PromptCacheTtl = '1h'): ProviderOptions => ({ anthropic: { cacheControl: { type: 'ephemeral', ttl } } })
 
 // `model` only matters on OpenCode, whose caching is the one of the format the model is served on.
-type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string }
+type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string; ttl?: PromptCacheTtl }
 type CachingOutput = { system?: string | SystemMessage[]; messages: ModelMessage[]; providerOptions?: ProviderOptions }
 
 function systemMessages(system: SystemPrompt, providerOptions?: ProviderOptions): SystemMessage[] {
@@ -24,18 +26,18 @@ function systemMessages(system: SystemPrompt, providerOptions?: ProviderOptions)
  * marker sits on the last message of the request, the latest tool result included. The last message
  * is never an assistant one, so a thinking block never carries it.
  */
-export function withTailBreakpoint(messages: ModelMessage[]): ModelMessage[] {
+export function withTailBreakpoint(messages: ModelMessage[], ttl?: PromptCacheTtl): ModelMessage[] {
     const tail = messages.length - 1
     return messages.map((message, i) => {
         const { anthropic, ...rest } = message.providerOptions ?? {}
-        const options = i === tail ? { ...rest, ...ephemeral } : Object.keys(rest).length ? rest : undefined
+        const options = i === tail ? { ...rest, ...ephemeral(ttl) } : Object.keys(rest).length ? rest : undefined
         return options ? { ...message, providerOptions: options } : anthropic ? { ...message, providerOptions: undefined } : message
     })
 }
 
-export function applyCaching(runProvider: Provider, { system, messages, sessionId, model = '' }: CachingInput): CachingOutput {
+export function applyCaching(runProvider: Provider, { system, messages, sessionId, model = '', ttl }: CachingInput): CachingOutput {
     const provider = behaviourOf(runProvider, model)
-    if (provider === 'anthropic') return { system: systemMessages(system, ephemeral), messages: withTailBreakpoint(messages) }
+    if (provider === 'anthropic') return { system: systemMessages(system, ephemeral()), messages: withTailBreakpoint(messages, ttl) }
 
     // Two system messages on the OpenAI chat format: the hub (for `rerun`) and `cacheBreakpointsFetch`
     // (for an Anthropic model on the user's OpenRouter key) mark each one on the way out. The cache

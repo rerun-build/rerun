@@ -57,7 +57,7 @@ import { MCP_TOOL_CALL_OPTIONS } from '../tools/mcp-pool.js'
 import { HostBreaker } from '../tools/host-breaker.js'
 import { refreshBrand } from '../brand/brand.js'
 import { starterOf } from './run-starter.js'
-import { offersTeamRequests, runsReadOnly, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from './context.js'
+import { cachesBriefly, offersTeamRequests, runsReadOnly, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from './context.js'
 import { partialResultsNote } from './partial-results.js'
 import { diskIsShortNow, MACHINE_BUSY_MESSAGE, machineIsBusy, memoryNoteForTurn, workOomKills } from './resources/monitor.js'
 import { DISK_FULL_MESSAGE, isDiskFullError } from './resources/disk.js'
@@ -625,7 +625,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // off a view of the agent bound to the connection it will actually bill. The connection object
         // itself stays the shared instance, so a token refreshed here is refreshed for everyone.
         const resolved = handover ? handover.to : await servedOpening()
-        agent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId }
+        agent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId, ...(cachesBriefly(trigger) ? { promptCacheTtl: '5m' as const } : {}) }
         ;({ connection, provider, model } = resolved)
         if (connection) tried.add(connection.id)
         const t0 = Date.now()
@@ -722,7 +722,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const turnText = shared ? signText(spoken, author) : spoken
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
 
-        const cached = applyCaching(provider, { system, messages: turnMessages, sessionId, model })
+        const cached = applyCaching(provider, { system, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
         const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages, onSummary: summary => (inRunSummary = summary) })
         logger.debug({ agent: agent.id, provider, prepMs: Date.now() - t0 }, 'run prep done')
 
@@ -791,7 +791,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                 const base = (await compactStep?.({ messages, steps, stepNumber })) ?? messages
                 const step = stepWithScreenshots(base, ctx.screenshots, provider, model, connection)
                 const shown = step.messages ?? base
-                const sent = behaviourOf(provider, model) === 'anthropic' ? withTailBreakpoint(shown) : shown
+                const sent = behaviourOf(provider, model) === 'anthropic' ? withTailBreakpoint(shown, agent.promptCacheTtl) : shown
                 return {
                     ...(sent !== messages ? { messages: sent } : {}),
                     ...(!CLI_PROVIDERS.has(provider) && hitlStepLacksMessage(steps) ? { toolChoice: 'none' as const } : {}),

@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { rerunTierOf, withAnthropicCacheBreakpoints, type RerunTier } from '@rerun/contracts'
+import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, rerunTierOf, withAnthropicCacheBreakpoints, type PromptCacheTtl, type RerunTier } from '@rerun/contracts'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-usage'
@@ -37,11 +37,12 @@ export async function POST(req: Request) {
     // unknown id is what lets a box that has not self-updated keep running the current model, and
     // it is the guard on the shared key too: nothing else can be asked for on it.
     const tier = rerunTierOf(body.model)
+    const cacheTtl = promptCacheTtlOf(req.headers.get(PROMPT_CACHE_TTL_HEADER))
     const model = RERUN_UPSTREAM_MODELS[tier]
     const reasoning = RERUN_TIER_REASONING[tier]
 
     const organizationKey = await organizationModelKeyOf(resolved.workspaceId)
-    if (organizationKey) return withOrganizationKey(req, body, { workspaceId: resolved.workspaceId, tier, rerunModel: model, reasoning, key: organizationKey })
+    if (organizationKey) return withOrganizationKey(req, body, { workspaceId: resolved.workspaceId, tier, rerunModel: model, reasoning, key: organizationKey, cacheTtl })
 
     // The Rerun models spend their own OpenRouter key, apart from the hub's internal one (transcription,
     // re-rank, company analysis) and from the embedding one: it is the only key a signed-up user
@@ -80,7 +81,7 @@ export async function POST(req: Request) {
     const upstream = await meteredFetch(settle)(OPENROUTER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${demoKey}` },
-        body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
+        body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body, cacheTtl), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
         signal: body.stream === true ? req.signal : undefined,
     })
     if (!upstream.ok) after(() => logUpstreamRefusal(upstream.clone(), { workspaceId: budget.workspaceId, engineAgentId, model }))
@@ -89,7 +90,7 @@ export async function POST(req: Request) {
 
 // The workspace of an organization that pays with its own key: its models, its key, its cap, and no
 // credit taken. The credit is not even read, so one never given still runs.
-async function withOrganizationKey(req: Request, body: Record<string, unknown>, call: { workspaceId: number; tier: RerunTier; rerunModel: string; reasoning: { effort: 'low' } | undefined; key: WorkspaceModelKey }): Promise<Response> {
+async function withOrganizationKey(req: Request, body: Record<string, unknown>, call: { workspaceId: number; tier: RerunTier; rerunModel: string; reasoning: { effort: 'low' } | undefined; key: WorkspaceModelKey; cacheTtl: PromptCacheTtl }): Promise<Response> {
     const { workspaceId, tier, key } = call
     // Reads as a workspace out of credit, which the app already words as "ask your organization".
     if (key.monthlyCapMicros !== null && (await organizationKeySpentThisMonth(workspaceId)) >= key.monthlyCapMicros) return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
@@ -107,7 +108,7 @@ async function withOrganizationKey(req: Request, body: Record<string, unknown>, 
     const upstream = await meteredFetch(settle)(OPENROUTER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.key}` },
-        body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
+        body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body, call.cacheTtl), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
         signal: body.stream === true ? req.signal : undefined,
     })
     // A key revoked or out of funds is the organization's to fix: its console says so, until a call goes

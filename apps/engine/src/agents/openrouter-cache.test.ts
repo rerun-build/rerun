@@ -71,6 +71,13 @@ describe('cacheBreakpointsFetch', () => {
         expect(sent?.provider).toEqual({ order: ['anthropic'] })
     })
 
+    it('marks the tail for five minutes when the run asks for it, the system blocks still for an hour', async () => {
+        const res = cacheBreakpointsFetch(async (_input, init) => new Response(init?.body as string), '5m')
+        const sent = JSON.parse(await (await res('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', body: JSON.stringify(chat) })).text()) as { cache_control: unknown; messages: unknown }
+        expect(sent.cache_control).toEqual({ type: 'ephemeral', ttl: '5m' })
+        expect(sent.messages).toEqual(withAnthropicCacheBreakpoints(chat, '5m').messages)
+    })
+
     it('keeps a provider preference the body already carries', async () => {
         const sent = await sentBody({ ...chat, provider: { allow_fallbacks: false } })
         expect(sent?.provider).toEqual({ order: ['anthropic'], allow_fallbacks: false })

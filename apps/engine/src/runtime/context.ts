@@ -28,6 +28,11 @@ export type RunTrigger =
 
 // No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer, or
 // another coworker started the run.
+// A run whose next step follows within minutes and that no one answers afterwards writes a cache that
+// lives five minutes. A job on a linked computer is left out: one run in five there waits more than
+// five minutes between two steps (prod, 06/12/2026), and a write lost after five minutes is paid again.
+export const cachesBriefly = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
+
 export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || trigger.source === 'job' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
 
 // Someone is in the chat and the hub has a team at the other end (Rerun Cloud): the coworker may draft

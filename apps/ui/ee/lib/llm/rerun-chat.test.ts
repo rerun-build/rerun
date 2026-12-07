@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { RERUN_MODEL, RERUN_MODELS } from '@rerun/contracts'
+import { PROMPT_CACHE_TTL_HEADER, RERUN_MODEL, RERUN_MODELS } from '@rerun/contracts'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { getWorkspaceBudgetByEngineKey, hasRemainingBudget, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
@@ -132,6 +132,25 @@ describe('POST /api/llm/chat/completions', () => {
                 expect(sent.messages).toEqual(messages)
             }
         }
+    })
+
+    // A run nobody waits on (a routine, a webhook, a coworker's call) says so in a header: its tail
+    // is cached five minutes, its system blocks keep the hour the coworker's next run reads them in.
+    // Anything else, a box that predates the header included, keeps the hour throughout.
+    it('caches the tail for five minutes when the box asks for it, an hour otherwise', async () => {
+        const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
+        const messages = [{ role: 'system', content: 'stable rules' }, { role: 'user', content: 'hi' }]
+        const sentControl = async (ttl?: string) => {
+            const req = request(RERUN_MODELS.balanced, { messages })
+            if (ttl) req.headers.set(PROMPT_CACHE_TTL_HEADER, ttl)
+            await (await POST(req)).text()
+            const sent = JSON.parse((fetchMock.mock.calls.at(-1)?.[1] as RequestInit).body as string) as { cache_control: unknown; messages: Array<{ content: unknown }> }
+            expect(sent.messages[0].content).toEqual([{ type: 'text', text: 'stable rules', cache_control: { type: 'ephemeral', ttl: '1h' } }])
+            return sent.cache_control
+        }
+        expect(await sentControl('5m')).toEqual({ type: 'ephemeral', ttl: '5m' })
+        expect(await sentControl()).toEqual({ type: 'ephemeral', ttl: '1h' })
+        expect(await sentControl('2d')).toEqual({ type: 'ephemeral', ttl: '1h' })
     })
 
     // A box still on the id Balanced used to be gets the current model rather than a 400, and the

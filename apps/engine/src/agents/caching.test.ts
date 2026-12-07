@@ -44,6 +44,18 @@ describe('applyCaching', () => {
         expect(out.providerOptions).toBeUndefined()
     })
 
+    // A run nobody waits on: nothing reads its tail past the run, and five minutes cost 1.25 times
+    // the input where an hour costs twice. The next run of the coworker reads the system blocks.
+    it('caches the tail for five minutes when the run asks for it, the system blocks for an hour', () => {
+        const five = { anthropic: { cacheControl: { type: 'ephemeral', ttl: '5m' } } }
+        const out = applyCaching('anthropic', { ...input, ttl: '5m' })
+        expect(out.system).toEqual([
+            { role: 'system', content: system.stable, providerOptions: hour },
+            { role: 'system', content: system.volatile, providerOptions: hour },
+        ])
+        expect(out.messages).toEqual([{ role: 'user', content: 'hello', providerOptions: five }])
+    })
+
     it.each(['rerun', 'openrouter', 'openai'] as const)('sends %s the two blocks as two plain system messages, marked on the wire by the hub or the fetch', provider => {
         const out = applyCaching(provider, input)
         expect(out.system).toEqual([
