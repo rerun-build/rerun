@@ -25,7 +25,7 @@ describe.skipIf(!LIVE)('WebGL in the coworker browser', () => {
             await page.goto('about:blank')
             const contexts = await page.evaluate(() => {
                 const renderer = (kind: 'webgl' | 'webgl2') => {
-                    const gl = document.createElement('canvas').getContext(kind)
+                    const gl = document.createElement('canvas').getContext(kind) as WebGLRenderingContext | null
                     if (!gl) return null
                     const info = gl.getExtension('WEBGL_debug_renderer_info')
                     return String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))

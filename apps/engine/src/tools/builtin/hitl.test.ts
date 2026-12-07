@@ -13,7 +13,7 @@ function toolResult(toolCallId: string, output: { type: string; value: string },
 
 const ctxWithCards = (cards: boolean) => ({ agent: { config: { tools: { cards } } } }) as any
 
-function askUserSchema(): z.ZodTypeAny {
+function askUserSchema(): z.ZodType<any> {
     return (askUserTool(ctxWithCards(true)).ask_user as any).inputSchema
 }
 

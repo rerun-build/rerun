@@ -42,7 +42,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
                                 controller.enqueue({
                                     type: 'finish',
                                     finishReason: { unified: 'stop', raw: 'completed' },
-                                    usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 },
+                                    usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } },
                                     providerMetadata: { 'codex-app-server': { threadId: turn.threadId } },
                                 })
                                 controller.close()

@@ -102,7 +102,6 @@ const connectionRoute = await import('./[id]/route')
 const usageRoute = await import('./[id]/usage/route')
 const claudeFinish = await import('./claude/finish/route')
 const codexPoll = await import('./codex/poll/route')
-const { EngineRequestError } = await import('@/lib/engine/client')
 
 const base = 'https://app.rerun.build/api/v1/ai-connections'
 const send = (handler: (req: Request, segment: { params: Promise<Record<string, string>> }) => Promise<Response>, method: string, path = '', body?: object, params: Record<string, string> = {}, headers: Record<string, string> = {}) =>

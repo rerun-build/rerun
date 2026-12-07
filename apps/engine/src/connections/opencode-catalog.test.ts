@@ -156,7 +156,7 @@ describe('opencodePlanLimits', () => {
     const connection = (id = 'oc-1', key: string | null = 'oc_sk_k') => ({
         id,
         config: connectionConfigSchema.parse({ name: 'OpenCode', provider: 'opencode', createdAt: '2026-11-04T00:00:00.000Z' }),
-        env: key ? { OPENCODE_API_KEY: key } : {},
+        env: (key ? { OPENCODE_API_KEY: key } : {}) as Record<string, string>,
     })
 
     afterEach(() => {

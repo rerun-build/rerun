@@ -88,7 +88,7 @@ const linkState = (): WorkerLinkState | undefined =>
 beforeAll(async () => {
     if (!available) return
     port = await freePort()
-    hub = createServer((req, res) => {
+    hub = createServer((_req, res) => {
         res.writeHead(200, { 'content-type': 'application/json' })
         res.end(JSON.stringify({ socketUrl: `ws://127.0.0.1:${port}/remote/ws?ticket=${encodeURIComponent(ticket())}`, computer }))
     })

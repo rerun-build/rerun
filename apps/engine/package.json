@@ -15,7 +15,7 @@
         "build": "tsc",
         "start": "node dist/cli/bin.js run",
         "migrate": "tsx src/cli/bin.ts migrate",
-        "ts-check": "tsc --noEmit",
+        "ts-check": "tsc -p tsconfig.check.json",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage"
     },

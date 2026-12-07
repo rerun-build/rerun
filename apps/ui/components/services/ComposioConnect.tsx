@@ -33,7 +33,7 @@ type ConnectState = 'idle' | 'authorizing' | 'authorized' | 'error'
 // Connect a Composio service: the popup runs Composio's hosted sign-in, the callback verifies
 // the connected account server-side, and here we only drive the popup and react to its result
 // over a same-origin BroadcastChannel (survives COOP-severed openers).
-export function ComposioConnect({ agentId, instanceKey, name, onAuthorized, autoStart, pendingPopup, vaultItemId }: ComposioConnectProps) {
+export function ComposioConnect({ agentId, instanceKey, onAuthorized, autoStart, pendingPopup, vaultItemId }: ComposioConnectProps) {
     const t = useTranslations('services.connect')
     const errorText = useErrorText()
     const thrownText = useThrownText()

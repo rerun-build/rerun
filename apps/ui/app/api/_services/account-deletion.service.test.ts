@@ -26,8 +26,6 @@ type WorkspaceRow = { id: number; name: string; is_sandbox: boolean; stripe_cust
 const SHARED: WorkspaceRow = { id: 1, name: 'Acme', is_sandbox: false, stripe_customer_id: 'cus_acme', stripe_subscription_id: 'sub_acme', subscription_status: 'active' }
 const OWN: WorkspaceRow = { id: 2, name: 'Side project', is_sandbox: false, stripe_customer_id: 'cus_side', stripe_subscription_id: 'sub_side', subscription_status: 'trialing' }
 
-const filtersOn = (calls: readonly SupabaseCall[], column: string) => calls.some(call => (call.method === 'eq' || call.method === 'in') && call.args[0] === column)
-
 type MemberRow = { workspace_id: number; user_id: string; role?: 'admin' | 'member'; organization_staff?: boolean }
 
 function membersMatching(members: MemberRow[], calls: readonly SupabaseCall[]) {

@@ -63,7 +63,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
                     return {
                         stream: new ReadableStream({
                             start(controller) {
-                                for (const part of stream.parts) controller.enqueue(part)
+                                for (const part of stream.parts) controller.enqueue(part as never)
                                 // A provider that wedges never closes its stream: no finish part, no
                                 // error part, no callback of any kind.
                                 if (!stream.hang) controller.close()
@@ -358,7 +358,7 @@ describe('a run always reaches a terminal state', () => {
             stream.parts = parts
             const session = await createSession(id, 'digest')
             const agent = await getAgent(id)
-            const run = await runAgent(agent, session.id, 'Digest: run', undefined, undefined, undefined, { source: 'chat', calledBy })
+            const run = await runAgent(agent, session.id, 'Digest: run', undefined, undefined, undefined, { source: 'chat', calledBy: calledBy === undefined ? undefined : { id: calledBy, name: calledBy, waiting: false, chain: [], reply: false } })
             await vi.waitFor(() => expect(prompts).toHaveLength(1))
             await new Promise(resolve => setTimeout(resolve, 50))
             return { run, agent, sessionId: session.id }

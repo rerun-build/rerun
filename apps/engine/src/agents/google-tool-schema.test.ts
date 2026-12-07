@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { asSchema } from 'ai'
+import { asSchema, type JSONSchema7 } from 'ai'
 import { z } from 'zod'
 import { geminiCompatibleSchema, googleToolSchemaMiddleware } from './google-tool-schema.js'
 
 // Buffer's `create_post`, as its MCP server describes `thumbnailUrl`.
-const BUFFER_THUMBNAIL = { anyOf: [{ type: 'string', format: 'uri' }, { type: 'string', const: '' }] }
+const BUFFER_THUMBNAIL: JSONSchema7 = { anyOf: [{ type: 'string', format: 'uri' }, { type: 'string', const: '' }] }
 
 // `signature` of send_email, reply_to_email and continue_email_thread, as mcp-mail-server@2.1.2 lists it.
-const MAIL_SIGNATURE = {
+const MAIL_SIGNATURE: JSONSchema7 = {
     description: 'Optional signature appended after the new body. Provide text, html, or both.',
     anyOf: [{ required: ['text'] }, { required: ['html'] }],
     type: 'object',
@@ -72,11 +72,11 @@ describe('googleToolSchemaMiddleware', () => {
         const transformed = await googleToolSchemaMiddleware.transformParams!({ type: 'stream', params, model: {} as never })
         expect(transformed.tools?.[0]).toMatchObject({ inputSchema: { properties: { thumbnailUrl: { anyOf: [{ format: 'uri' }, { type: 'string' }] } } } })
         expect(transformed.tools?.[1]).toBe(params.tools[1])
-        expect(params.tools[0].inputSchema.properties.thumbnailUrl).toBe(BUFFER_THUMBNAIL)
+        expect(params.tools[0].inputSchema?.properties.thumbnailUrl).toBe(BUFFER_THUMBNAIL)
     })
 
     it('sends the mail tools to Google without the signature union it refuses', async () => {
-        const inputSchema = { type: 'object' as const, properties: { to: { type: 'string' }, signature: MAIL_SIGNATURE }, required: ['to'] }
+        const inputSchema: JSONSchema7 = { type: 'object', properties: { to: { type: 'string' }, signature: MAIL_SIGNATURE }, required: ['to'] }
         const params = { prompt: [], tools: [{ type: 'function' as const, name: 'email_send_email', inputSchema }] }
         const transformed = await googleToolSchemaMiddleware.transformParams!({ type: 'stream', params, model: {} as never })
         expect(JSON.stringify(transformed.tools)).not.toContain('anyOf')

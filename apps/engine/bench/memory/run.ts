@@ -27,9 +27,10 @@ const { sweepAgentMemories } = await import('../../src/memory/maintenance.js')
 const { computeStrength } = await import('../../src/memory/decay.js')
 const { ftsRecall, vectorRecall, listMemories } = await import('../../src/db/repos/memories.js')
 const { getSystemDb } = await import('../../src/db/systemDb.js')
-const { recallContext } = await import('../../src/agents/systemPrompt.js')
+const { recallMemories, recallSection } = await import('../../src/agents/systemPrompt.js')
 const { runCurator } = await import('../../src/runtime/curator.js')
 type LoadedAgent = import('../../src/agents/types.js').LoadedAgent
+const recallContext = async (agent: LoadedAgent, userText: string) => recallSection(await recallMemories(agent, userText))
 
 let chatCalls = 0
 const realFetch = globalThis.fetch

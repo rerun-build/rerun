@@ -1,6 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { InsertSkillProposal } from '../db/repos/skill-proposals.js'
 import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-reconcile-'))
@@ -154,9 +155,9 @@ describe('reconcileInterruptedRuns', () => {
     it('fails the skill proposal a restart caught being written, and leaves the others alone', async () => {
         const session = await createSession(id, 'writing')
         const base = { sessionId: session.id, runId: null, mode: 'create' as const, slug: null, title: 'Weekly report', summary: 'How it goes out', instruction: 'Send it Monday.' }
-        const writing = await insertSkillProposal(id, { ...base, toolCallId: 'call-writing', fingerprint: 'fp-writing' })
+        const writing = await insertSkillProposal(id, { ...base, toolCallId: 'call-writing', fingerprint: 'fp-writing' } as InsertSkillProposal)
         await transitionSkillProposal(id, writing.id, ['proposed'], 'accepted')
-        const waiting = await insertSkillProposal(id, { ...base, toolCallId: 'call-waiting', fingerprint: 'fp-waiting' })
+        const waiting = await insertSkillProposal(id, { ...base, toolCallId: 'call-waiting', fingerprint: 'fp-waiting' } as InsertSkillProposal)
 
         const result = await reconcileInterruptedRuns()
 

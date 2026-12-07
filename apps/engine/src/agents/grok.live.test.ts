@@ -22,7 +22,7 @@ const { ensureGrokToken, grokAccessToken } = await import('../connections/grok-t
 const { readEnvFile } = await import('../lib/env-file.js')
 const { resolveModel } = await import('./providers.js')
 const { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions } = await import('./reasoning.js')
-const { grokFetch } = await import('./grok.js')
+const { grokFetch } = await import('../connections/grok-proxy.js')
 
 const SOURCE = process.env.GROK_LIVE_ENV ?? ''
 const LIVE = process.env.RERUN_LIVE === '1' && SOURCE.length > 0 && existsSync(SOURCE)

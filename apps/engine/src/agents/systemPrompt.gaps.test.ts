@@ -218,7 +218,7 @@ describe('buildSystemPrompt language', () => {
     })
 
     it('holds on a run no person started', async () => {
-        const prompt = await buildSystemPrompt(agentWith(), { source: 'schedule' })
+        const prompt = await buildSystemPrompt(agentWith(), { source: 'schedule', slug: 'digest', name: 'Digest' })
         expect(prompt).toContain('<language>')
         expect(prompt).toContain('keep the language of the last messages a person wrote in this session')
     })

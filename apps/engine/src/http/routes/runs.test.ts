@@ -55,7 +55,7 @@ async function seedRun(agentId: string, sessionId: string, patch: RunPatch = {})
     return run.id
 }
 
-function api(path: string, init?: RequestInit) {
+async function api(path: string, init?: RequestInit): Promise<Response> {
     return app.request(`/agents/${id}${path}`, init)
 }
 
@@ -195,8 +195,8 @@ describe('GET /agents/:id/runs/:rid', () => {
     it('lists the steps and tool calls of a run', async () => {
         const rid = await seedRun(id, sessionId)
         const createdAt = new Date().toISOString()
-        await insertRunStep(id, { id: 'step-2', runId: rid, agentId: id, sessionId, stepNumber: 2, provider: null, model: null, finishReason: 'stop', inputTokens: null, outputTokens: null, cachedInputTokens: null, reasoningTokens: null, totalTokens: null, toolCallCount: 0, textLength: 0, durationMs: null, createdAt })
-        await insertRunStep(id, { id: 'step-1', runId: rid, agentId: id, sessionId, stepNumber: 1, provider: null, model: null, finishReason: 'tool-calls', inputTokens: null, outputTokens: null, cachedInputTokens: null, reasoningTokens: null, totalTokens: null, toolCallCount: 1, textLength: 0, durationMs: null, createdAt })
+        await insertRunStep(id, { id: 'step-2', runId: rid, agentId: id, sessionId, stepNumber: 2, provider: null, model: null, finishReason: 'stop', inputTokens: null, outputTokens: null, cachedInputTokens: null, cacheWriteTokens: null, reasoningTokens: null, totalTokens: null, costMicros: null, toolCallCount: 0, textLength: 0, durationMs: null, createdAt })
+        await insertRunStep(id, { id: 'step-1', runId: rid, agentId: id, sessionId, stepNumber: 1, provider: null, model: null, finishReason: 'tool-calls', inputTokens: null, outputTokens: null, cachedInputTokens: null, cacheWriteTokens: null, reasoningTokens: null, totalTokens: null, costMicros: null, toolCallCount: 1, textLength: 0, durationMs: null, createdAt })
         await insertToolCall(id, { id: 'call-1', runId: rid, agentId: id, sessionId, stepNumber: 1, toolCallId: 'c1', toolName: 'web_fetch', inputJson: null, resultJson: null, isError: 0, durationMs: 5, createdAt })
 
         const steps = (await (await api(`/runs/${rid}/steps`)).json()) as { steps: { id: string }[] }

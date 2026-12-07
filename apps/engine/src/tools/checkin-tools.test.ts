@@ -104,7 +104,7 @@ const REFUSED_IN_A_CHECKIN = new Set([
 
 async function toolNames(readOnly: boolean, provider = 'rerun'): Promise<string[]> {
     const agent = { ...(await getAgent(FOREMAN_AGENT_ID)), brief }
-    const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: provider as 'rerun', model: 'rerun-max', readOnly })
+    const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: provider as 'rerun', model: 'rerun-max', turnOrder: 'message-first', readOnly })
     await close()
     return Object.keys(tools).sort()
 }

@@ -1,17 +1,15 @@
 {
+    "extends": "../../tsconfig.base.json",
     "compilerOptions": {
         "target": "ES2023",
         "lib": ["ES2023", "DOM", "DOM.Iterable"],
         "module": "ESNext",
         "moduleResolution": "Bundler",
         "jsx": "react-jsx",
-        "strict": true,
-        "skipLibCheck": true,
         "noEmit": true,
         "resolveJsonModule": true,
         "isolatedModules": true,
         "verbatimModuleSyntax": true,
-        "forceConsistentCasingInFileNames": true,
         "types": ["vite/client"],
         "paths": {
             "@rerun/cloud/ui-icons": ["../ui/cloud-oss/ui-icons.ts"],

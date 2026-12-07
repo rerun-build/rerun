@@ -2,6 +2,7 @@ import { mkdtempSync, readdirSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { InsertSkillProposal } from '../db/repos/skill-proposals.js'
 import { vi } from 'vitest'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-apply-proposal-'))
@@ -78,7 +79,7 @@ async function accepted(input: { mode: 'create' | 'edit'; slug: string | null; t
         summary: 'Always end a post with a CTA',
         instruction: 'Every post ends with a call to action.',
         fingerprint: `fp-${seq}`,
-    })
+    } as InsertSkillProposal)
     await transitionSkillProposal(id, row.id, ['proposed'], 'accepted')
     return (await getSkillProposal(id, row.id))!
 }

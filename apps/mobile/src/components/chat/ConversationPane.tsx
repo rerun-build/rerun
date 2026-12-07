@@ -39,7 +39,6 @@ import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
 import { AppText } from '@/components/ui/AppText'
 import { moodOf } from '@/components/ui/CoworkerAvatar'
 import { PillButton } from '@/components/ui/PillButton'
-import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 import { uploadAttachments, type ComposerAttachment } from './attachments'

@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { PHONE_REQUIRED_MESSAGE } from '@/lib/phone/verification'
 import { stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'

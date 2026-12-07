@@ -18,7 +18,7 @@ const app = createServer()
 const clip = `/agents/${id}/files/raw?path=renders/clip.mp4`
 const bytes = Uint8Array.from({ length: 1000 }, (_, index) => index % 256)
 
-function get(range?: string): Promise<Response> {
+async function get(range?: string): Promise<Response> {
     return app.request(clip, range ? { headers: { Range: range } } : undefined)
 }
 

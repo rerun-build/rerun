@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { InsertSkillProposal } from './skill-proposals.js'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-proposal-repo-'))
 process.env.RERUN_DATA_DIR = dataDir
@@ -23,7 +24,7 @@ async function proposal() {
         summary: 'Always end a post with a CTA',
         instruction: 'Every post ends with a call to action.',
         fingerprint: `fp-${seq}`,
-    })
+    } as InsertSkillProposal)
 }
 
 describe('transitionSkillProposal', () => {

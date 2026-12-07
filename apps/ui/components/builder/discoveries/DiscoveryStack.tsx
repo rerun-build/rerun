@@ -82,7 +82,7 @@ export function DiscoveryStack({ entries, still, className }: { entries: Finding
     const cards = [...entries].sort((a, b) => b.arrival - a.arrival)
     const heightOf = (entry: FindingEntry | undefined) => (entry ? (heights[entry.id] ?? 0) : 0)
     const frontHeight = heightOf(cards[0])
-    const offsets = cards.reduce<number[]>((acc, card, index) => [...acc, index ? acc[index - 1] + heightOf(cards[index - 1]) + GAP : 0], [])
+    const offsets = cards.reduce<number[]>((acc, _card, index) => [...acc, index ? acc[index - 1] + heightOf(cards[index - 1]) + GAP : 0], [])
     const expandedHeight = cards.length ? offsets[cards.length - 1] + heightOf(cards.at(-1)) : 0
     const collapsedHeight = frontHeight + PEEK * Math.min(cards.length - 1, BURIED_SHOWN)
     const open = expanded && cards.length > 1

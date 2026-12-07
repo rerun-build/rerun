@@ -1,13 +1,9 @@
 {
     "compilerOptions": {
-        "target": "ESNext",
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext",
         "strict": true,
         "skipLibCheck": true,
-        "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
-        "verbatimModuleSyntax": true,
-        "declaration": true
+        "noUnusedLocals": true,
+        "noUnusedParameters": true
     }
 }

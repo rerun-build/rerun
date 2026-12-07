@@ -30,7 +30,7 @@ vi.mock('../tools/registry.js', async () => {
                 send_email: tool({
                     description: 'Send an email',
                     inputSchema: z.object({ to: z.string() }),
-                    execute: async () => {
+                    execute: async (): Promise<{ sent: boolean }> => {
                         throw new Error('The mailbox refused the address')
                     },
                 }),
@@ -70,7 +70,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
             model: new MockLanguageModelV3({
                 doStream: async () => {
                     const parts = turns.calls++ === 0 ? first : second
-                    return { stream: new ReadableStream({ start: controller => (parts.forEach(part => controller.enqueue(part)), controller.close()) }) }
+                    return { stream: new ReadableStream({ start: controller => (parts.forEach(part => controller.enqueue(part as never)), controller.close()) }) }
                 },
             }),
             close: async () => {},

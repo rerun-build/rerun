@@ -11,7 +11,6 @@ const FAKE_HOME = mkdtempSync(resolve(tmpdir(), 'rerun-cli-update-home-'))
 const RELEASE_ROOT = mkdtempSync(resolve(tmpdir(), 'rerun-cli-update-root-'))
 
 const DROP_CACHES = '/proc/sys/vm/drop_caches'
-const CHROMIUM = '/fake/ms-playwright/chromium/chrome'
 
 type FakeLayout = { kind: 'release' | 'monorepo' | 'image'; root: string; packageDir: string }
 

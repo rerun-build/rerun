@@ -171,7 +171,7 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                         <feGaussianBlur stdDeviation="2" />
                     </filter>
                 </defs>
-                {routes.map(({ link, points, d, length }) => {
+                {routes.map(({ link, d, length }) => {
                     const color = link.color ?? (link.source.containerId ? containerColorById.get(link.source.containerId) : undefined) ?? DEFAULT_COLOR
 
                     // Un lien n'a pas de mise en retrait à lui : il prend celle de ses extrémités. Un

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { vi } from 'vitest'
 
 const tokens = vi.hoisted(() => ({ refreshes: [] as (string | undefined)[], next: 'access-2' }))

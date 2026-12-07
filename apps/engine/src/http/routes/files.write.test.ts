@@ -16,7 +16,7 @@ const { MAX_TEXT_WRITE_CHARS } = await import('@rerun/contracts')
 const id = 'writeagent'
 const app = createServer()
 
-function write(path: string, content: string): Promise<Response> {
+async function write(path: string, content: string): Promise<Response> {
     return app.request(`/agents/${id}/files`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

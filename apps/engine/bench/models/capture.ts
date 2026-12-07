@@ -9,7 +9,7 @@ process.env.RERUN_API_KEY = 'bench'
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
 const { agentConfigSchema } = await import('@rerun/contracts')
-const { buildSystemPrompt } = await import('../../src/agents/systemPrompt.js')
+const { buildSystemPrompt, systemPromptText } = await import('../../src/agents/systemPrompt.js')
 const { buildTools } = await import('../../src/tools/registry.js')
 const { logger } = await import('../../src/lib/logger.js')
 type LoadedAgent = import('../../src/agents/types.js').LoadedAgent
@@ -17,7 +17,7 @@ type LoadedAgent = import('../../src/agents/types.js').LoadedAgent
 async function capture(label: string, soul: string, install: string, setupRequired: boolean) {
     const config = agentConfigSchema.parse({ name: 'Scout', setup: setupRequired ? { required: true } : undefined })
     const agent = { id: `bench-${label}`, config, soul, install, env: {}, resolved: { provider: 'openrouter', model: 'bench', connection: null } } as unknown as LoadedAgent
-    const system = await buildSystemPrompt(agent, { source: 'chat' }, 'openrouter')
+    const system = systemPromptText(await buildSystemPrompt(agent, { source: 'chat' }, 'openrouter'))
     const { tools } = await buildTools({ agent, sessionId: 's', logger, provider: 'openrouter', model: 'bench', callTargets: [] } as never)
     const defs = await Promise.all(
         Object.entries(tools).map(async ([name, t]) => {

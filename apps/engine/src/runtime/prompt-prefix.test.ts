@@ -30,7 +30,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
                         { type: 'text-end', id: '0' },
                         { type: 'finish', finishReason: { unified: 'stop', raw: 'stop' }, usage },
                     ]
-                    return { stream: new ReadableStream({ start: controller => (parts.forEach(part => controller.enqueue(part)), controller.close()) }) }
+                    return { stream: new ReadableStream({ start: controller => (parts.forEach(part => controller.enqueue(part as never)), controller.close()) }) }
                 },
             }),
             close: async () => {},

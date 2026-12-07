@@ -90,7 +90,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
                     return {
                         stream: new ReadableStream({
                             start(controller) {
-                                for (const part of parts) controller.enqueue(part)
+                                for (const part of parts) controller.enqueue(part as never)
                                 controller.close()
                             },
                         }),
@@ -381,7 +381,7 @@ describe('run loop paths', () => {
             )
             const signIn = { request_mcp_sign_in: tool({ description: 'A card.', inputSchema: z.record(z.string(), z.unknown()), execute: async () => ({ status: 'delivered' }) }) }
             const heldBackTools = [heldGroup('trigger', 'Webhook triggers.', own), heldGroup('self', 'Self-improvement.', signIn)]
-            prep.mcp = { tools: { ...own, ...signIn, ...toolSearchTool(heldBackTools), ...toolCallTool(heldBackTools, name => name === 'ask_user') }, heldBackTools }
+            prep.mcp = { tools: { ...own, ...signIn, ...toolSearchTool(heldBackTools), ...toolCallTool(heldBackTools, name => name === 'ask_user', () => false) }, heldBackTools }
         }
 
         const searchThenCreate = () => [

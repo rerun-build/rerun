@@ -35,7 +35,7 @@ export function curatorPrompt({ userText, assistantText, existing, skills }: { u
     return `Review this exchange and decide what is worth remembering for the future.\n\nUser: ${userText}\n\nAssistant: ${assistantText}\n\nReturn a durable memory if a lasting fact emerged, otherwise null. Anything that says how the work is done belongs in a skill, not in memory: a procedure, a checklist, a workflow, an output format, a calibre or length target, a naming or style convention, a rule for a recurring task, or a correction of what the assistant just produced. Return null for all of it, even when it is phrased as a preference, and never fold it into an existing memory through updateId. Memory is the fallback for what no skill governs: standalone facts and standing preferences. If the exchange corrects or refines one of the existing related memories shown to you, update it in place by returning its id rather than storing a duplicate.${skillsBlock}${existingBlock}`
 }
 
-export async function runCurator(agent: LoadedAgent, sessionId: string, userText: string, assistantText: string, override?: ModelOverride): Promise<void> {
+export async function runCurator(agent: LoadedAgent, _sessionId: string, userText: string, assistantText: string, override?: ModelOverride): Promise<void> {
     const cfg = agent.config.selfImprovement
     if (!cfg.autoMemory) return
 

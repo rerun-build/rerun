@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { Brand } from "@rerun/contracts";
 import { Heading, Section, Text } from "@react-email/components";
 import { Bubble } from "./Bubble";

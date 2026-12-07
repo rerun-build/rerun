@@ -384,7 +384,7 @@ describe('what the model is told', () => {
         const a = await createAgent('Archived')
         await createItem(linearItem([a], { label: 'Linear 2', customLabel: 'Acme org' }))
         const registry = registryWithVault(await loaded(a), null)
-        expect(registry?.services.linear.label).toBe('Linear 2')
+        expect(registry?.services?.linear.label).toBe('Linear 2')
         expect(JSON.stringify(registry)).not.toContain('Acme org')
     })
 

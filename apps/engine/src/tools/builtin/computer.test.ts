@@ -124,8 +124,8 @@ function build(ctx: any): Built {
     return built
 }
 
-const act = (built: Built, input: Record<string, unknown>) => (built.tools.computer as any).execute(input, { toolCallId: 'c', messages: [] })
-const openApp = (built: Built, input: Record<string, unknown>) => (built.tools.computer_open_app as any).execute(input, { toolCallId: 'c', messages: [] })
+const act = (built: Built, input: Record<string, unknown>): Promise<any> => (built.tools.computer as any).execute(input, { toolCallId: 'c', messages: [] })
+const openApp = (built: Built, input: Record<string, unknown>): Promise<any> => (built.tools.computer_open_app as any).execute(input, { toolCallId: 'c', messages: [] })
 
 beforeEach(() => {
     state.available = true

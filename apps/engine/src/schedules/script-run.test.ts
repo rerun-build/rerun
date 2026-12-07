@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import type { LoadedAgent } from '../agents/types.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-script-run-'))
 process.env.RERUN_API_KEY = ''
@@ -26,7 +27,7 @@ const { writeSchedule, readSchedule } = await import('./loader.js')
 const { fireScript, runShellCommand, scriptFolderPath, isValidScriptFolder } = await import('./script-run.js')
 const { SCRIPT_OUTPUT_CUT_MARK, SCRIPT_OUTPUT_MAX_CHARS, failureText } = await import('./script-result.js')
 
-const agent = { id: 'scripter', env: {}, hubAgentId: null, config: { tools: { sharedDb: false }, vault: [], mcpServers: [] } } as never
+const agent = { id: 'scripter', env: {}, hubAgentId: null, config: { tools: { sharedDb: false }, vault: [], mcpServers: [] } } as unknown as LoadedAgent
 const env = { PATH: process.env.PATH ?? '/usr/bin:/bin' }
 
 // What the hub hears of a run, beside the "routine created" every new routine sends.

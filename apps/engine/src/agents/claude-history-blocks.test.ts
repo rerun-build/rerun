@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { LanguageModelV3Prompt } from '@ai-sdk/provider'
+import type { createClaudeCode as CreateClaudeCode } from 'ai-sdk-provider-claude-code'
+
+// `@ai-sdk/provider` is a dependency of the SDK, not of the engine: its types are read off the model.
+type LanguageModelV3Prompt = Parameters<ReturnType<ReturnType<typeof CreateClaudeCode>['languageModel']>['doGenerate']>[0]['prompt']
 
 // The SDK is a dependency of the provider, not of the engine: it is reached from the provider's folder.
 const { prompts, sdkPath } = vi.hoisted(() => {
@@ -27,7 +30,7 @@ const { createClaudeCode } = await import('ai-sdk-provider-claude-code')
 
 async function blocksSent(prompt: LanguageModelV3Prompt): Promise<string[]> {
     const model = createClaudeCode({ defaultSettings: { streamingInput: 'always' } }).languageModel('sonnet')
-    await model.doGenerate({ prompt }).catch(() => undefined)
+    await Promise.resolve(model.doGenerate({ prompt })).catch(() => undefined)
     const message = prompts.at(-1) as { message: { content: Array<{ type: string; text?: string }> } }
     return message.message.content.filter(part => part.type === 'text').map(part => part.text ?? '')
 }

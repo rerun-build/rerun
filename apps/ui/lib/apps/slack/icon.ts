@@ -68,7 +68,7 @@ function resolveColorMixes(svg: string): string {
 }
 
 function resolveVariables(svg: string): string {
-    return svg.replace(/var\((--[a-z0-9-]+)\)/g, (whole, name: string) => {
+    return svg.replace(/var\((--[a-z0-9-]+)\)/g, (_whole, name: string) => {
         const value = BUDDY_VARIABLES[name]
         if (!value) throw new Error(`unknown CSS variable in buddy icon: ${name}`)
         return value

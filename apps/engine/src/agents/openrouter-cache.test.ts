@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ANTHROPIC_CACHE_CONTROL, withAnthropicCacheBreakpoints } from '@rerun/contracts'
 import { cacheBreakpointsFetch } from './openrouter-cache.js'
 
-const sentBody = async (body: unknown) => {
+const sentBody = async (body: unknown): Promise<any> => {
     let sent: string | undefined
     const inner = async (_input: unknown, init?: RequestInit) => {
         sent = init?.body as string

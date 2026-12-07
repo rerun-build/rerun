@@ -13,7 +13,7 @@ import { z } from 'zod'
 // read from the socket each time, never from what the hub remembers.
 export const remoteRoutes = new Hono()
 
-remoteRoutes.use('*', async (c, next) => {
+remoteRoutes.use('*', async (_c, next) => {
     if (!remoteComputersEnabled()) throw notFound('remote computers')
     await next()
 })

@@ -61,7 +61,7 @@ type Written = { type: string; data: unknown; transient?: boolean }
 async function foremanToolSet(writes: Written[] = []) {
     const agent = await foremanWithBrief()
     const writer = { write: (part: Written) => writes.push(part), merge: () => {}, onError: undefined }
-    return buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', writer: writer as never })
+    return buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first', writer: writer as never })
 }
 
 function run(tool: unknown, input: unknown) {
@@ -109,7 +109,7 @@ describe('foreman', () => {
 
     it('works the brain as a coworker does when a coworker called it: no deleting, no deciding', async () => {
         const agent = await foremanWithBrief()
-        const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', called: true })
+        const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first', called: true })
         const names = Object.keys(tools)
         await close()
         expect(names).toContain('brain_propose')
@@ -118,7 +118,7 @@ describe('foreman', () => {
 
     it('reaches no other coworker\'s files when a coworker called it', async () => {
         const agent = await getAgent(FOREMAN_AGENT_ID)
-        const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', called: true })
+        const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first', called: true })
         const names = Object.keys(tools)
         await close()
         expect(names.filter(name => name.startsWith('agent_files_'))).toEqual([])
@@ -200,7 +200,7 @@ describe('foreman', () => {
 
     it('never asks for a computer from a delegate nobody reads', async () => {
         const agent = await foremanWithBrief()
-        const { tools, close } = await buildTools({ agent: { ...agent, config: { ...agent.config, ephemeral: true } }, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max' })
+        const { tools, close } = await buildTools({ agent: { ...agent, config: { ...agent.config, ephemeral: true } }, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first' })
         const names = Object.keys(tools)
         await close()
         expect(names).not.toContain('request_computer_link')
@@ -235,7 +235,7 @@ describe('foreman', () => {
 
     it('has no account tool when the hub sent no brief', async () => {
         const agent = await getAgent(FOREMAN_AGENT_ID)
-        const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max' })
+        const { tools, close } = await buildTools({ agent, sessionId: 's1', logger, provider: 'rerun', model: 'rerun-max', turnOrder: 'message-first' })
         await close()
         const names = Object.keys(tools)
         for (const name of ['create_agent', 'list_agents', 'focus_agent']) expect(names).not.toContain(name)

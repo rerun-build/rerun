@@ -477,7 +477,7 @@ describe('a media generation', () => {
                 const body = (polls.shift() ?? { outcome: 'pending', costMicros: 0 }) as { error?: string }
                 return Response.json(body, { status: body.error ? 422 : 200 })
             }
-            return new Response(routes.file ?? MP4, { headers: { 'content-type': 'video/mp4' } })
+            return new Response(new Uint8Array(routes.file ?? MP4), { headers: { 'content-type': 'video/mp4' } })
         })
         globalThis.fetch = fn as unknown as typeof fetch
         return fn

@@ -69,7 +69,7 @@ vi.mock('../agents/providers.js', async importOriginal => {
                     return {
                         stream: new ReadableStream({
                             start(controller) {
-                                for (const part of parts) controller.enqueue(part)
+                                for (const part of parts) controller.enqueue(part as never)
                                 controller.close()
                             },
                         }),

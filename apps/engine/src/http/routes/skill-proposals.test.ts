@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { InsertSkillProposal } from '../../db/repos/skill-proposals.js'
 import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-proposal-routes-'))
@@ -39,7 +40,7 @@ async function proposal() {
         summary: 'Always end a post with a CTA',
         instruction: 'Every post ends with a call to action.',
         fingerprint: `fp-${seq}`,
-    })
+    } as InsertSkillProposal)
 }
 
 beforeAll(async () => {

@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { Brand } from "@rerun/contracts";
 import { AlertMessage } from "../components/AlertMessage";
 import type { HeroScene } from "../assets";

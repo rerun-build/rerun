@@ -1,10 +1,9 @@
 {
+    "extends": "../../tsconfig.base.json",
     "compilerOptions": {
         "target": "ES2017",
         "lib": ["dom", "dom.iterable", "esnext"],
-        "strict": true,
         "noEmit": true,
-        "skipLibCheck": true,
         "esModuleInterop": true,
         "module": "esnext",
         "moduleResolution": "bundler",
@@ -12,7 +11,6 @@
         "isolatedModules": true,
         "verbatimModuleSyntax": true,
         "resolveJsonModule": true,
-        "forceConsistentCasingInFileNames": true,
         "paths": {
             "@rerun/cloud/*": ["../../cloud/packages/cloud/src/*", "../../apps/ui/cloud-oss/*"]
         }

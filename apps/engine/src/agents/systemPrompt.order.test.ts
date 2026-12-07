@@ -167,7 +167,7 @@ describe('the cards that close a turn', () => {
         const agent = agentFor('rerun', CONFIGS.full)
         const withTeam = systemPromptText(await buildSystemPrompt(agent, { source: 'chat', teamRequests: true }, 'rerun'))
         const selfHosted = systemPromptText(await buildSystemPrompt(agent, { source: 'chat' }, 'rerun'))
-        const calledByAnother = systemPromptText(await buildSystemPrompt(agent, { source: 'chat', teamRequests: true, calledBy: 'other-agent' }, 'rerun'))
+        const calledByAnother = systemPromptText(await buildSystemPrompt(agent, { source: 'chat', teamRequests: true, calledBy: { id: 'other-agent', name: 'Other', waiting: false, chain: [], reply: false } }, 'rerun'))
         expect(sectionOf(withTeam, 'rerun_team_requests')).toContain('request_feature')
         expect(sectionOf(selfHosted, 'rerun_team_requests')).toBeNull()
         expect(sectionOf(selfHosted, 'turn_order')).not.toContain('request_feature')

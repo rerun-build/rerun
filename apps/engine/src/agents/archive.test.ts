@@ -266,7 +266,7 @@ describe('buildArchive', () => {
         const found: string[] = []
         await new Promise<void>((done, fail) => {
             stream
-                .pipe(list({ onReadEntry: entry => found.push(entry.path.replace(/^\.\//, '')) }) as never)
+                .pipe(list({ onReadEntry: entry => found.push(entry.path.replace(/^\.\//, '')) }) as unknown as NodeJS.WritableStream)
                 .on('end', done)
                 .on('error', fail)
         })
@@ -293,7 +293,7 @@ describe('buildArchive', () => {
         const { extract } = await import('tar')
         await new Promise<void>((done, fail) => {
             stream
-                .pipe(extract({ cwd: staged }) as never)
+                .pipe(extract({ cwd: staged }) as unknown as NodeJS.WritableStream)
                 .on('finish', done)
                 .on('error', fail)
         })

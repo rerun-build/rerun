@@ -184,7 +184,7 @@ describe('resolveModel on a custom endpoint', () => {
         respondWith(CHAT_COMPLETION)
         const agent = agentOn('custom', 'llama3.3:70b', { CUSTOM_API_KEY: 'lk-1' }, { baseUrl: 'http://ollama.lan:11434/v1/' })
 
-        await generateText({ model: resolveModel(agent).model, prompt: 'hello', providerOptions: applyCaching('custom', { system: 's', messages: [], sessionId: 's1', model: 'llama3.3:70b' }).providerOptions })
+        await generateText({ model: resolveModel(agent).model, prompt: 'hello', providerOptions: applyCaching('custom', { system: { stable: 's', volatile: '' }, messages: [], sessionId: 's1', model: 'llama3.3:70b' }).providerOptions })
 
         const request = sent()
         expect(request.url).toBe('http://ollama.lan:11434/v1/chat/completions')

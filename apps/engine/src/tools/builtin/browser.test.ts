@@ -182,9 +182,10 @@ function fakeRequest(url: string, resourceType: string, { method = 'GET', naviga
     }
 }
 
-async function decide(handler: RouteHandler, url: string, resourceType: string, shape?: RequestShape): Promise<string> {
+// The guard a context is given takes playwright's route; the fake route of these tests carries what it reads.
+async function decide(handler: RouteHandler | ReturnType<typeof publicRequestsOnly>, url: string, resourceType: string, shape?: RequestShape): Promise<string> {
     let outcome = 'none'
-    await handler({
+    await (handler as RouteHandler)({
         request: () => fakeRequest(url, resourceType, shape),
         abort: async code => {
             outcome = code ? `abort:${code}` : 'abort'

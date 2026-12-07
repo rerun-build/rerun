@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { sharedDir } from '../../config/paths.js'
 import { sweepOrphanRowFiles } from '../../db/rowFiles.js'
 import { getSharedDb, readSharedDbSchema, recordTableOwnership, SHARED_HIDDEN_TABLES } from '../../db/sharedDb.js'
-import { assertNoAttach, assertReadOnlySql, executeStore, listTables, serializeRow } from '../../db/sqlStore.js'
+import { assertReadOnlySql, executeStore, listTables, serializeRow } from '../../db/sqlStore.js'
 import type { RunContext } from '../../runtime/context.js'
 
 const MAX_OUTPUT = 50_000

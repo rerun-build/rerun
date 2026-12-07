@@ -70,7 +70,7 @@ describe('web_fetch', () => {
     })
 
     it('refuses a redirect from a public host to a private one, and does not follow it', async () => {
-        const fetchMock = vi.fn(async () => new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' } }))
+        const fetchMock = vi.fn(async (_input: string | URL | Request, _init?: RequestInit) => new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' } }))
         globalThis.fetch = fetchMock as unknown as typeof fetch
         expect(await fetchPage(ctxWith(), 'https://example.com/go')).toBe('Fetch refused: 169.254.169.254 is not a public host (https://example.com/go), only http and https URLs on public hosts are accepted.')
         expect(fetchMock).toHaveBeenCalledOnce()

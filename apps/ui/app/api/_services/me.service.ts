@@ -5,7 +5,6 @@ import { brandSignature, type Signer } from '@/app/api/_auth/signature'
 import { ORGANIZATION_AUTHOR_ID, type Me, type MessageAuthor } from '@rerun/contracts'
 import { getAuthUser } from '@/supabase/session/getServerSession'
 import { supportChatTokenOf } from '@/app/api/_services/support-token.service'
-import type { User } from '@supabase/supabase-js'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 

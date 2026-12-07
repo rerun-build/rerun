@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { Brand } from "@rerun/contracts";
 import { AlertMessage } from "../components/AlertMessage";
 import { emailTranslator, type EmailLocale, type EmailTranslator } from "../i18n";

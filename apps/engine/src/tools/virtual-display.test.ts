@@ -14,7 +14,7 @@ vi.mock('../agents/loader.js', () => ({
     },
 }))
 
-const xvfb = vi.hoisted(() => ({ spawns: [] as Array<{ command: string; args: string[] }>, children: [] as unknown[], next: null as ((child: never) => void) | null }))
+const xvfb = vi.hoisted(() => ({ spawns: [] as Array<{ command: string; args: string[] }>, children: [] as unknown[], next: null as ((child: FakeXvfb) => void) | null }))
 
 vi.mock('node:child_process', () => ({
     spawn: (command: string, args: string[]) => {

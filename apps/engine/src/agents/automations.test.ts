@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { LoadedAgent } from './types.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-au-'))
 
@@ -14,8 +15,8 @@ const { readTrigger } = await import('../triggers/loader.js')
 
 const AGENT_ID = 'automationsagent'
 
-function agentOf(enabled: boolean) {
-    return { id: AGENT_ID, config: agentConfigSchema.parse({ name: 'automations', enabled }), soul: '', install: '', env: {} }
+function agentOf(enabled: boolean): LoadedAgent {
+    return { id: AGENT_ID, config: agentConfigSchema.parse({ name: 'automations', enabled }), soul: '', install: '', env: {}, resolved: { provider: 'rerun', model: 'rerun-max', connection: null } }
 }
 
 async function writeSchedule(slug: string, frontmatter: string): Promise<void> {

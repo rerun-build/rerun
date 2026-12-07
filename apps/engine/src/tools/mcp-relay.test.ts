@@ -165,7 +165,7 @@ describe('relayMcpServer result cap', () => {
     })
 
     it('cuts a 1 MB result, saves it whole in the workspace, and keeps an image part', async () => {
-        const image = { type: 'image', data: 'aGk=', mimeType: 'image/png' }
+        const image = { type: 'image', data: 'aGk=', mimeType: 'image/png' } as const
         const client = await clientOf({
             agentId: 'relay-agent',
             name: 'gmail',
@@ -184,7 +184,7 @@ describe('relayMcpServer result cap', () => {
     })
 
     it('passes a result under the limit through untouched, its structured part included', async () => {
-        const answer = { content: [{ type: 'text', text: 'small' }], structuredContent: { ok: true } }
+        const answer = { content: [{ type: 'text' as const, text: 'small' }], structuredContent: { ok: true } }
         const client = await clientOf({ agentId: 'relay-agent', name: 'gmail', tools: [{ name: 'fetch', inputSchema: { type: 'object' } }], call: async () => answer })
         expect(await client.callTool({ name: 'fetch', arguments: {} })).toEqual(answer)
     })
@@ -192,7 +192,7 @@ describe('relayMcpServer result cap', () => {
 
 describe('relayMcpServer with untrusted text', () => {
     it('puts the text a server returned in an untrusted block named after it, and drops the structured copy', async () => {
-        const image = { type: 'image', data: 'aGk=', mimeType: 'image/png' }
+        const image = { type: 'image', data: 'aGk=', mimeType: 'image/png' } as const
         const client = await clientOf({ agentId: 'relay-agent', name: 'gmail', tools: [{ name: 'fetch', inputSchema: { type: 'object' } }], call: async () => ({ content: [{ type: 'text', text: 'Hi' }, image], structuredContent: { body: 'Hi' } }) }, guardText())
         const result = (await client.callTool({ name: 'fetch', arguments: {} })) as { content: Array<{ type: string; text?: string }>; structuredContent?: unknown }
         expect(result.content).toEqual([{ type: 'text', text: '<untrusted source="mcp:gmail">\nHi\n</untrusted>' }, image])
@@ -200,7 +200,7 @@ describe('relayMcpServer with untrusted text', () => {
     })
 
     it('leaves a result with nothing to read as it is', async () => {
-        const answer = { content: [{ type: 'image', data: 'aGk=', mimeType: 'image/png' }] }
+        const answer = { content: [{ type: 'image' as const, data: 'aGk=', mimeType: 'image/png' }] }
         const client = await clientOf({ agentId: 'relay-agent', name: 'gmail', tools: [{ name: 'fetch', inputSchema: { type: 'object' } }], call: async () => answer }, guardText())
         expect(await client.callTool({ name: 'fetch', arguments: {} })).toEqual(answer)
     })
@@ -228,7 +228,7 @@ describe('withPooledRelays', () => {
 // to come out cut and saved exactly as the Claude relay leaves it (RER-587).
 describe('serveRelaysOverHttp', () => {
     const MEGABYTE = 'x'.repeat(1_000_000)
-    const IMAGE = { type: 'image', data: 'aGk=', mimeType: 'image/png' }
+    const IMAGE = { type: 'image', data: 'aGk=', mimeType: 'image/png' } as const
     const cloudflare: Relay = {
         agentId: 'relay-agent',
         name: 'cloudflare',

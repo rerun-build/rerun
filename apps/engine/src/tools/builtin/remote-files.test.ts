@@ -36,7 +36,7 @@ async function run(name: string, input: Record<string, unknown>): Promise<unknow
     return t.execute(t.inputSchema.parse(input), { toolCallId: 'x', messages: [] })
 }
 
-async function connect(handlers: Parameters<typeof connectFakeComputer>[1]['handlers'] = {}, capabilities: ('shell' | 'files')[] = ['shell', 'files']) {
+async function connect(handlers: NonNullable<Parameters<typeof connectFakeComputer>[1]>['handlers'] = {}, capabilities: ('shell' | 'files')[] = ['shell', 'files']) {
     fake = await connectFakeComputer(`ws://127.0.0.1:${(wss.address() as AddressInfo).port}`, { handlers, capabilities })
     await fake.welcome
     return fake

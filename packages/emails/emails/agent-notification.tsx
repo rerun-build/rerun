@@ -1,4 +1,3 @@
-import * as React from "react";
 import { CoworkerMessage, type CoworkerMessageProps } from "../components/CoworkerMessage";
 import { emailTranslator, type EmailTranslator } from "../i18n";
 

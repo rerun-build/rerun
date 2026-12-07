@@ -12,14 +12,18 @@ const trigger: Trigger = {
     methods: ['POST'],
     lastFiredAt: null,
     fireCount: 0,
+    connectionId: null,
     provider: null,
     model: null,
+    effort: null,
+    verification: null,
+    deliveryHeader: null,
     body: 'Review the incoming commit.',
     createdAt: '2026-08-10T09:00:00.000Z',
 }
 
 function fire(patch: Partial<TriggerFireInput> = {}): TriggerFireInput {
-    return { token: 'tok', method: 'POST', query: '', contentType: 'application/json', body: '', bodyBytes: 0, ...patch }
+    return { token: 'tok', method: 'POST', query: '', contentType: 'application/json', headers: {}, body: '', bodyBytes: 0, ...patch }
 }
 
 const receivedAt = '2026-08-10T09:12:44.113Z'

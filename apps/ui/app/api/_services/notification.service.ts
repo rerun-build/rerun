@@ -341,11 +341,11 @@ async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number,
     const slug = notification.metadata?.scheduleSlug ?? notification.metadata?.triggerSlug
     const event: RoutedEvent = { agentId: agent?.address ?? null, kind: notification.kind, source, authorId, participantIds, taskSlug: typeof slug === 'string' ? slug : null }
     const members = (users ?? []).map(u => ({ id: u.id, prefs: u.email_notification_prefs }))
-    return { event, source, members: await withOwnerFollow(supabase, workspaceId, event, members), conversationId: session?.id ?? null }
+    return { event, source, members: await withOwnerFollow(workspaceId, event, members), conversationId: session?.id ?? null }
 }
 
 // A cron written before authors were recorded reaches the owner, who keeps following it from then on.
-async function withOwnerFollow(supabase: ServiceRoleClient, workspaceId: number, event: RoutedEvent, members: RoutedMember[]): Promise<RoutedMember[]> {
+async function withOwnerFollow(workspaceId: number, event: RoutedEvent, members: RoutedMember[]): Promise<RoutedMember[]> {
     if (!event.agentId || !needsOwnerFollow(event, members)) return members
     try {
         const owner = await resolveWorkspaceOwner(workspaceId)

@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import type { LoadedAgent } from './types.js'
 
 // The paid data rules go to a coworker the hub offers it to; these tests read a workspace that has it.
 const paidData = vi.hoisted(() => ({ offered: true }))
@@ -17,10 +18,11 @@ const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, calledByBl
 // The tests read the prompt as the model does, both blocks joined.
 const buildSystemPrompt = async (...args: Parameters<typeof buildSystemPromptBlocks>) => systemPromptText(await buildSystemPromptBlocks(...args))
 
-const agent = {
+const agent: LoadedAgent = {
     id: 'prompt-agent',
     config: agentConfigSchema.parse({ name: 'Prompt test', provider: 'rerun', tools: { memory: false, db: false, schedule: false } }),
     soul: 'You are a test agent.',
+    install: '',
     env: {},
     resolved: { connection: null, provider: 'rerun', model: 'rerun-max' },
 }

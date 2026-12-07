@@ -126,7 +126,7 @@ const { logger } = await import('../lib/logger.js')
 type Schedule = import('../schedules/loader.js').Schedule
 
 function schedule(slug: string, extra: Partial<Schedule> = {}): Schedule {
-    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, connectionId: null, provider: null, model: null, checkIn: false, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
+    return { slug, name: `Name ${slug}`, description: '', enabled: true, cron: '* * * * *', runAt: null, timezone: null, everyWeeks: null, weeksFrom: null, lastRunAt: null, connectionId: null, provider: null, model: null, effort: null, checkIn: false, kind: 'instruction', script: null, body: `do ${slug}`, createdAt: '2026-01-01T00:00:00.000Z', ...extra }
 }
 
 const flush = async () => {

@@ -25,7 +25,7 @@ function bodyOf(bytes: Uint8Array): ReadableStream<Uint8Array> {
     })
 }
 
-function put(path: string, bytes: Uint8Array): Promise<Response> {
+async function put(path: string, bytes: Uint8Array): Promise<Response> {
     return app.request(path, { method: 'PUT', body: bodyOf(bytes), duplex: 'half' } as RequestInit)
 }
 
