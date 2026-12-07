@@ -21,6 +21,7 @@ import type { WhatsappConnectInput, WhatsappLinkMethod } from '@/components/apps
 import { WhatsappProDialogView, type WhatsappProScreen } from '@/components/dialogs/WhatsappProDialogView'
 import { countryFromLocale } from '@/lib/phone/normalize'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+import { usePaidAppPoll } from '@/components/apps/usePaidAppPoll'
 import { usePaidAppSlots } from '@/components/apps/usePaidAppSlots'
 
 const SLUG = 'whatsapp'
@@ -80,39 +81,34 @@ export function WhatsappProDialog() {
     // The phone links in its own time and only Linkup sees it: asked every few seconds, which also
     // brings the QR code WhatsApp renews while it waits. A failed poll stays silent until the code
     // runs out.
-    useEffect(() => {
-        if (!linkingId) return
-        let active = true
-        const expire = setTimeout(() => setScreen(current => (current.kind === 'link' && current.connectionId === linkingId ? { ...current, expired: true } : current)), lifetimeMs)
-        const tick = async () => {
-            if (!active || inFlight.current) return
+    usePaidAppPoll(linkingId, {
+        intervalMs: POLL_MS,
+        lifetimeMs,
+        onExpired: () => setScreen(current => (current.kind === 'link' && current.connectionId === linkingId ? { ...current, expired: true } : current)),
+        poll: async waiting => {
+            if (!linkingId || inFlight.current) return true
             const result = await check(linkingId).catch(() => null)
-            if (!active || !result) return
+            if (!waiting() || !result) return true
             if (!result.ok) {
-                if (result.reason !== 'refused') return
+                if (result.reason !== 'refused') return true
                 setError(errorText(result))
                 setScreen(current => (current.kind === 'link' ? { ...current, expired: true } : current))
-                return
+                return false
             }
             const outcome = result.value
             if (outcome.status === 'connected') {
                 setScreen({ kind: 'success', label: outcome.label })
                 bumpRevision()
                 void load()
-                return
+                return false
             }
             if (outcome.link) {
                 const fresh = outcome.link
                 setScreen(current => (current.kind === 'link' && current.connectionId === linkingId ? { ...current, link: { ...fresh, pairingCode: fresh.pairingCode ?? current.link?.pairingCode ?? null } } : current))
             }
-        }
-        const timer = setInterval(() => void tick(), POLL_MS)
-        return () => {
-            active = false
-            clearInterval(timer)
-            clearTimeout(expire)
-        }
-    }, [linkingId, lifetimeMs, check, bumpRevision, load, errorText])
+            return true
+        },
+    })
 
     useEffect(() => {
         if (!open) return

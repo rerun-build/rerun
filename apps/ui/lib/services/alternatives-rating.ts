@@ -1,6 +1,7 @@
-import { mapWithConcurrency, sleep } from '@rerun/contracts'
+import { mapWithConcurrency } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
+import { requestDecisions } from '@/lib/ai/decisions'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { ALTERNATIVE_THRESHOLD, MANUAL_ALTERNATIVE_MODEL } from './alternatives'
@@ -18,7 +19,6 @@ import { ALTERNATIVE_THRESHOLD, MANUAL_ALTERNATIVE_MODEL } from './alternatives'
 // The relation is directed: Brevo replaces Mailchimp's transactional connector, not the reverse.
 // Pairs an admin set by hand (`model = 'manual'`) are never touched.
 
-const DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions'
 const MODEL = 'typesafe/jev-1.13'
 // Pairs between this floor and the threshold are kept so a reader can widen its cut-off or queue
 // them for review without a new run. Jev's answer to the same question drifts by about 0.08.
@@ -27,6 +27,9 @@ const PARALLEL_SERVICES = 6
 // Rating the existing catalogue against the added services is one small request per service.
 const PARALLEL_SMALL_REQUESTS = 24
 const MAX_ATTEMPTS = 4
+const RETRY_DELAY_MS = 2000
+// A request carries up to QUESTIONS_PER_REQUEST questions, so it takes far longer than a single one.
+const REQUEST_TIMEOUT_MS = 120_000
 const DESCRIPTION_CHARS = 400
 const QUESTIONS_PER_REQUEST = 50
 
@@ -39,7 +42,6 @@ const RELATION_LEVELS = [
 type CatalogService = { slug: string; name: string; category: string; summary: string; description: string }
 
 type ScoreAnswer = { type: 'score'; score: number; probabilities: Record<string, number>; confidence: number }
-type DecisionsResponse = { answers: Record<string, ScoreAnswer>; usage: { input_tokens: number; cost: number } }
 
 export type RatedCandidate = { slug: string; sameJob: number; partial: number; score: number; confidence: number }
 export type ServiceReport = { slug: string; alternatives: RatedCandidate[]; rejected: RatedCandidate[]; cost: number; tokens: number }
@@ -66,21 +68,6 @@ function describe(service: CatalogService) {
     return { name: service.name, category: service.category, summary: service.summary, description: service.description }
 }
 
-async function decide(state: unknown, questions: Record<string, unknown>, attempt = 1): Promise<DecisionsResponse> {
-    const response = await fetch(DECISIONS_URL, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, state, questions }),
-    })
-    const retryable = response.status === 429 || response.status >= 500
-    if (retryable && attempt < MAX_ATTEMPTS) {
-        await sleep(2000 * attempt)
-        return decide(state, questions, attempt + 1)
-    }
-    if (!response.ok) throw new Error(`Jev ${response.status}: ${await response.text()}`)
-    return (await response.json()) as DecisionsResponse
-}
-
 async function rateBatch(service: CatalogService, candidates: CatalogService[]) {
     const questions = Object.fromEntries(
         candidates.map(candidate => [
@@ -92,7 +79,7 @@ async function rateBatch(service: CatalogService, candidates: CatalogService[]) 
             },
         ]),
     )
-    return decide(describe(service), questions)
+    return requestDecisions<ScoreAnswer>(MODEL, describe(service), questions, { timeoutMs: REQUEST_TIMEOUT_MS, attempts: MAX_ATTEMPTS, retryDelayMs: RETRY_DELAY_MS })
 }
 
 async function rateCandidates(service: CatalogService, candidates: CatalogService[]): Promise<{ rated: RatedCandidate[]; cost: number; tokens: number }> {
@@ -107,8 +94,8 @@ async function rateCandidates(service: CatalogService, candidates: CatalogServic
     })
     return {
         rated: rated.sort((a, b) => b.sameJob - a.sameJob),
-        cost: results.reduce((sum, result) => sum + result.usage.cost, 0),
-        tokens: results.reduce((sum, result) => sum + result.usage.input_tokens, 0),
+        cost: results.reduce((sum, result) => sum + (result.usage?.cost ?? 0), 0),
+        tokens: results.reduce((sum, result) => sum + (result.usage?.input_tokens ?? 0), 0),
     }
 }
 

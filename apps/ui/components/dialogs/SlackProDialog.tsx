@@ -6,10 +6,11 @@ import { toast } from 'sonner'
 import { addCoworkerToSlackAction, connectSlackWorkspaceAction, getAppsOverviewAction, getSlackWorkspaceAction, removeCoworkerFromSlackAction } from '@/app/api/_actions/apps.actions'
 import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
 import type { SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
+import { usePaidAppPoll } from '@/components/apps/usePaidAppPoll'
 import { usePaidAppSlots } from '@/components/apps/usePaidAppSlots'
 import { SlackProDialogView, type SlackProScreen } from '@/components/dialogs/SlackProDialogView'
 import { useErrorText } from '@/hooks/useErrorText'
-import { SLACK_COWORKER_PARAM, SLACK_RESULT_PARAM } from '@/lib/apps/types'
+import { SLACK_ALLOW_LINK_TTL_MS, SLACK_COWORKER_PARAM, SLACK_RESULT_PARAM } from '@/lib/apps/types'
 import { clearSearchParams } from '@/lib/clear-search-params'
 import { isErrorCode } from '@/lib/i18n/action-error'
 import { useBoardStore } from '@/stores/board.store'
@@ -43,7 +44,6 @@ export function SlackProDialog() {
         return apps.ok ? apps.value : null
     }, [errorText])
 
-
     // Back from Slack's allow page, in the tab Slack sent back: how it went, said once.
     useEffect(() => {
         if (!open || typeof window === 'undefined') return
@@ -60,25 +60,21 @@ export function SlackProDialog() {
     const allowingId = allowing?.connectionId ?? null
 
     // Slack answers on its own page, in another tab: the list is read again until the coworker shows
-    // up as allowed.
-    useEffect(() => {
-        if (!allowingId) return
-        let active = true
-        const timer = setInterval(async () => {
+    // up as allowed, for as long as the link it was given still works.
+    usePaidAppPoll(allowingId, {
+        intervalMs: POLL_MS,
+        lifetimeMs: SLACK_ALLOW_LINK_TTL_MS,
+        poll: async waiting => {
             const result = await getAppsOverviewAction(SLUG)
-            if (!active || !result.ok) return
+            if (!waiting() || !result.ok) return true
             setOverview(result.value)
             const row = result.value.connections.find(connection => connection.id === allowingId)
-            if (row?.status === 'connected') {
-                setScreen(current => (current.kind === 'allow' && current.connectionId === allowingId ? { kind: 'success', name: current.name } : current))
-                bumpRevision()
-            }
-        }, POLL_MS)
-        return () => {
-            active = false
-            clearInterval(timer)
-        }
-    }, [allowingId, bumpRevision])
+            if (row?.status !== 'connected') return true
+            setScreen(current => (current.kind === 'allow' && current.connectionId === allowingId ? { kind: 'success', name: current.name } : current))
+            bumpRevision()
+            return false
+        },
+    })
 
     const inSlack = useMemo(() => new Set((overview?.connections ?? []).flatMap(connection => connection.agents.map(agent => agent.id))), [overview])
     const candidates = useMemo(() => agents.filter(agent => !inSlack.has(agent.id)).map(agent => ({ id: agent.id, name: agent.name })), [agents, inSlack])

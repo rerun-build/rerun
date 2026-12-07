@@ -10,11 +10,13 @@ import { countryFromLocale } from '@/components/apps/linkedin-countries'
 import type { ApprovalWait, LinkedinCredentials } from '@/components/apps/LinkedinProViews'
 import { LinkedinProDialogView, type LinkedinProScreen } from '@/components/dialogs/LinkedinProDialogView'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+import { usePaidAppPoll } from '@/components/apps/usePaidAppPoll'
 import { usePaidAppSlots } from '@/components/apps/usePaidAppSlots'
 
 const ACCOUNTS: LinkedinProScreen = { kind: 'accounts' }
 const POLL_MS = 5_000
 const SLOW_AFTER_MS = 3 * 60_000
+const APPROVAL_POLL_LIFETIME_MS = 15 * 60_000
 
 const SLUG = 'linkedin'
 
@@ -60,26 +62,23 @@ export function LinkedinProDialog() {
     const approvalWait: ApprovalWait | null = !approving ? null : slowFor === connectionId ? 'slow' : 'polling'
 
     // The approval in the LinkedIn app is only visible by asking Linkup, so it is asked every few
-    // seconds; a failed poll stays silent, the button surfaces errors once the wait turns slow.
-    useEffect(() => {
-        if (!approving || !connectionId) return
-        let active = true
-        const slow = setTimeout(() => setSlowFor(connectionId), SLOW_AFTER_MS)
-        const tick = async () => {
-            if (!active || inFlight.current) return
+    // seconds; a failed poll stays silent, the button surfaces errors once the wait turns slow. Past
+    // APPROVAL_POLL_LIFETIME_MS only the button asks.
+    usePaidAppPoll(approving ? connectionId : null, {
+        intervalMs: POLL_MS,
+        lifetimeMs: APPROVAL_POLL_LIFETIME_MS,
+        slowAfterMs: SLOW_AFTER_MS,
+        onSlow: () => setSlowFor(connectionId),
+        poll: async waiting => {
+            if (!connectionId || inFlight.current) return true
             const result = await check(connectionId).catch(() => null)
-            if (!active || !result?.ok || result.value.status !== 'connected') return
+            if (!waiting() || !result?.ok || result.value.status !== 'connected') return true
             setScreen({ kind: 'success', label: result.value.label })
             bumpRevision()
             void load()
-        }
-        const timer = setInterval(() => void tick(), POLL_MS)
-        return () => {
-            active = false
-            clearInterval(timer)
-            clearTimeout(slow)
-        }
-    }, [approving, connectionId, check, bumpRevision, load])
+            return false
+        },
+    })
 
     useEffect(() => {
         if (!open) return

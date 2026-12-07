@@ -20,6 +20,8 @@ export function isAppSlug(value: string | null | undefined): value is AppSlug {
 // `slots_session` is the session to settle without waiting for the webhook.
 export const PAID_APP_PARAM = 'app'
 export const SLOTS_CHECKOUT_PARAM = 'slots_session'
+// How long the "Add to Slack" link a coworker is given still lets it in.
+export const SLACK_ALLOW_LINK_TTL_MS = 60 * 60_000
 // Back from Slack's allow page: how it went, and for which coworker.
 export const SLACK_RESULT_PARAM = 'slack_result'
 export const SLACK_COWORKER_PARAM = 'slack_coworker'

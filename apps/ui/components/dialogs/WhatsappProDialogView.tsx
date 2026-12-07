@@ -1,15 +1,12 @@
 'use client'
 
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import type { CountryCode } from 'libphonenumber-js/min'
 import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
 import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
-import { AccountsScreen, AccountsSkeleton, AppIcon, IntroScreen, SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
+import { SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
 import { WhatsappRoutingScreen, type NewSender } from '@/components/apps/WhatsappRoutingScreen'
 import { WHATSAPP_PRESENTATION, WhatsappConnectScreen, WhatsappLinkScreen, type WhatsappConnectInput, type WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'
-import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
-import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { PanelSteps } from '@/components/ui/panel-steps'
+import { PaidAppAccountsStep, PaidAppDialogFrame, isPaidAppIntro } from '@/components/dialogs/PaidAppDialogFrame'
 import { useTranslations } from 'next-intl'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
 
@@ -67,7 +64,7 @@ function nameInLabel(label: string | null): string {
 export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
     const t = useTranslations('dialogs.whatsappPro')
     const { open, onOpenChange, overview, screen, pending, error } = props
-    const intro = screen.kind === 'accounts' && overview !== null && overview.connections.length === 0
+    const intro = screen.kind === 'accounts' && isPaidAppIntro(overview)
     // The intro and the success screen are shown whole, without the header; every other screen goes
     // back from it.
     const header =
@@ -82,78 +79,56 @@ export function WhatsappProDialogView(props: WhatsappProDialogViewProps) {
                 : null
 
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <PanelDialogContent className="sm:h-[min(42rem,88dvh)] sm:max-w-xl">
-                {header ? (
-                    <DialogHeaderBar icon={<AppIcon slug="whatsapp" size="md" />} {...header} page={{ key: screen.kind, depth: SCREEN_DEPTH[screen.kind] }} />
-                ) : (
-                    <DialogHeader className="sr-only">
-                        <DialogTitle>WhatsApp Pro</DialogTitle>
-                        <DialogDescription>{t('connectDescription')}</DialogDescription>
-                    </DialogHeader>
-                )}
-
-                <div className="flex min-h-0 flex-1 flex-col">
-                    <PanelSteps stepKey={screen.kind} depth={SCREEN_DEPTH[screen.kind]}>
-                        {screen.kind === 'accounts' && (
-                            <>
-                                {error && <p className="px-4 pt-3 text-[11px] text-destructive">{error}</p>}
-                                {!overview ? (
-                                    <AccountsSkeleton />
-                                ) : intro ? (
-                                    <IntroScreen presentation={WHATSAPP_PRESENTATION} overview={overview} pending={pending} onConnectStart={props.onConnectStart} onAddSlot={props.onAddSlot} onRemoveSlot={props.onRemoveSlot} />
-                                ) : (
-                                    <AccountsScreen
-                                        overview={overview}
-                                        pending={pending}
-                                        onConnectStart={props.onConnectStart}
-                                        onReconnect={props.onReconnect}
-                                        onDisconnect={props.onDisconnect}
-                                        onAddSlot={props.onAddSlot}
-                                        onRemoveSlot={props.onRemoveSlot}
-                                        onRouting={props.senderRouting?.onOpen}
-                                    />
-                                )}
-                            </>
-                        )}
-                        {screen.kind === 'connect' && (
-                            <WhatsappConnectScreen
-                                defaultCountry={props.defaultCountry}
-                                defaultMethod={props.defaultMethod}
-                                initialPhone={numberInLabel(screen.reconnect?.label)}
-                                pending={pending === 'connect'}
-                                error={error}
-                                onSubmit={props.onSubmitNumber}
-                            />
-                        )}
-                        {screen.kind === 'link' && (
-                            <WhatsappLinkScreen
-                                method={screen.method}
-                                phoneNumber={screen.phoneNumber}
-                                link={screen.link}
-                                expired={screen.expired}
-                                pending={pending === 'connect'}
-                                error={error}
-                                onNewCode={props.onNewCode}
-                                onSwitchMethod={props.onSwitchMethod}
-                            />
-                        )}
-                        {screen.kind === 'routing' && props.senderRouting && (
-                            <WhatsappRoutingScreen
-                                routing={props.senderRouting.view?.connectionId === screen.connectionId ? props.senderRouting.view : null}
-                                defaultCountry={props.defaultCountry}
-                                pending={pending}
-                                error={error}
-                                onAdd={props.senderRouting.onAdd}
-                                onRouteAgent={props.senderRouting.onRouteAgent}
-                                onRemove={props.senderRouting.onRemove}
-                                onUnlisted={props.senderRouting.onUnlisted}
-                            />
-                        )}
-                        {screen.kind === 'success' && <SuccessScreen slug="whatsapp" label={screen.label} onDone={props.onDone} />}
-                    </PanelSteps>
-                </div>
-            </PanelDialogContent>
-        </Dialog>
+        <PaidAppDialogFrame slug="whatsapp" name="WhatsApp Pro" hiddenDescription={t('connectDescription')} open={open} onOpenChange={onOpenChange} header={header} stepKey={screen.kind} depth={SCREEN_DEPTH[screen.kind]}>
+            {screen.kind === 'accounts' && (
+                <PaidAppAccountsStep
+                    presentation={WHATSAPP_PRESENTATION}
+                    overview={overview}
+                    pending={pending}
+                    error={error}
+                    onConnectStart={props.onConnectStart}
+                    onReconnect={props.onReconnect}
+                    onDisconnect={props.onDisconnect}
+                    onAddSlot={props.onAddSlot}
+                    onRemoveSlot={props.onRemoveSlot}
+                    onRouting={props.senderRouting?.onOpen}
+                />
+            )}
+            {screen.kind === 'connect' && (
+                <WhatsappConnectScreen
+                    defaultCountry={props.defaultCountry}
+                    defaultMethod={props.defaultMethod}
+                    initialPhone={numberInLabel(screen.reconnect?.label)}
+                    pending={pending === 'connect'}
+                    error={error}
+                    onSubmit={props.onSubmitNumber}
+                />
+            )}
+            {screen.kind === 'link' && (
+                <WhatsappLinkScreen
+                    method={screen.method}
+                    phoneNumber={screen.phoneNumber}
+                    link={screen.link}
+                    expired={screen.expired}
+                    pending={pending === 'connect'}
+                    error={error}
+                    onNewCode={props.onNewCode}
+                    onSwitchMethod={props.onSwitchMethod}
+                />
+            )}
+            {screen.kind === 'routing' && props.senderRouting && (
+                <WhatsappRoutingScreen
+                    routing={props.senderRouting.view?.connectionId === screen.connectionId ? props.senderRouting.view : null}
+                    defaultCountry={props.defaultCountry}
+                    pending={pending}
+                    error={error}
+                    onAdd={props.senderRouting.onAdd}
+                    onRouteAgent={props.senderRouting.onRouteAgent}
+                    onRemove={props.senderRouting.onRemove}
+                    onUnlisted={props.senderRouting.onUnlisted}
+                />
+            )}
+            {screen.kind === 'success' && <SuccessScreen slug="whatsapp" label={screen.label} onDone={props.onDone} />}
+        </PaidAppDialogFrame>
     )
 }

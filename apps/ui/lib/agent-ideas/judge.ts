@@ -1,3 +1,4 @@
+import { requestDecisions } from '@/lib/ai/decisions'
 import { AGENT_CAPABILITIES } from './capabilities'
 import { CRITERIA, type CompanyDossier, type Criterion, type CriterionScore, type GroundedCandidate, type JudgedCandidate } from './types'
 
@@ -5,12 +6,12 @@ import { CRITERIA, type CompanyDossier, type Criterion, type CriterionScore, typ
 // with calibrated probabilities rather than prose, so two runs and two companies compare, and it
 // has no draft of its own to defend.
 //
-// OpenRouter serves it through its alpha decisions endpoint rather than /chat/completions, hence
-// the hand-written fetch (see lib/company/decide-industry.ts).
-const DECISIONS_URL = 'https://openrouter.ai/api/alpha/decisions'
+// OpenRouter serves it through its alpha decisions endpoint rather than /chat/completions (see
+// lib/ai/decisions.ts).
 const DECISION_MODEL = process.env.RERUN_DECISION_MODEL ?? 'typesafe/jev-1.13'
 const MAX_ATTEMPTS = 3
 const TIMEOUT_MS = 30_000
+const RETRY_DELAY_MS = 1500
 const PARALLEL = 5
 
 // Levels read worst to best. The text of a level is also what the lab shows as the reason an idea
@@ -39,7 +40,6 @@ export const CRITERION_RUBRIC: Record<Criterion, { question: string; levels: [st
 }
 
 type ScoreAnswer = { score?: unknown; probabilities?: unknown; confidence?: unknown }
-type DecisionsResponse = { answers?: Record<string, ScoreAnswer>; usage?: { input_tokens?: number; cost?: number } }
 
 // The expected level under the model's own probabilities, brought to 0..1, rather than its
 // headline score: the scale of that one is the endpoint's business and it is in alpha.
@@ -61,24 +61,6 @@ export function readScore(answer: ScoreAnswer | undefined, levels: number): Crit
     }
 }
 
-async function decide(state: unknown, questions: Record<string, unknown>, attempt = 1): Promise<DecisionsResponse> {
-    const apiKey = process.env.OPENROUTER_API_KEY
-    if (!apiKey) throw new Error('OPENROUTER_API_KEY is not configured')
-
-    const response = await fetch(DECISIONS_URL, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: DECISION_MODEL, state, questions }),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
-    if ((response.status === 429 || response.status >= 500) && attempt < MAX_ATTEMPTS) {
-        await new Promise(resolve => setTimeout(resolve, 1500 * attempt))
-        return decide(state, questions, attempt + 1)
-    }
-    if (!response.ok) throw new Error(`Jev ${response.status}: ${(await response.text()).slice(0, 300)}`)
-    return (await response.json()) as DecisionsResponse
-}
-
 const QUESTIONS = Object.fromEntries(CRITERIA.map(criterion => [criterion, { type: 'score', instructions: CRITERION_RUBRIC[criterion].question, criteria: CRITERION_RUBRIC[criterion].levels }]))
 
 // The judge sees one candidate and the facts it cites, never the whole dossier. Novelty is judged
@@ -98,7 +80,7 @@ function stateFor(candidate: GroundedCandidate, earlier: GroundedCandidate[], do
 }
 
 async function judgeOne(candidate: GroundedCandidate, earlier: GroundedCandidate[], dossier: CompanyDossier): Promise<{ judged: JudgedCandidate; usd: number }> {
-    const response = await decide(stateFor(candidate, earlier, dossier), QUESTIONS)
+    const response = await requestDecisions<ScoreAnswer>(DECISION_MODEL, stateFor(candidate, earlier, dossier), QUESTIONS, { timeoutMs: TIMEOUT_MS, attempts: MAX_ATTEMPTS, retryDelayMs: RETRY_DELAY_MS })
     const scores = Object.fromEntries(
         CRITERIA.map(criterion => {
             const score = readScore(response.answers?.[criterion], CRITERION_RUBRIC[criterion].levels.length)
