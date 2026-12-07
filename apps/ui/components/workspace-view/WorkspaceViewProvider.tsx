@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 
 import { resolveWorkspaceView, type WorkspaceView } from '@/lib/workspace-view'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useWorkspaceViewStore } from '@/stores/workspace-view.store'
@@ -24,13 +25,14 @@ export function useWorkspaceViewPreference(): WorkspaceView | null {
     return chosen ?? initial
 }
 
-/** The frame the workspace is drawn in right now. */
-export function useWorkspaceView(): { view: WorkspaceView } {
+/** The frame the workspace is drawn in right now, and whether this workspace lets anyone pick it. */
+export function useWorkspaceView(): { view: WorkspaceView; canSwitch: boolean } {
     const preference = useWorkspaceViewPreference()
     const { workspace } = useSession()
     const waitlisted = useForemanStore(s => s.waitlisted)
     const placing = useBoardStore(s => s.placement !== null || s.placingAgentId !== null)
     const onboarding = !!workspace && !workspace.onboarded_at && !workspace.is_sandbox
-    const view = resolveWorkspaceView({ preference, onboarding, waitlisted, placing })
-    return { view }
+    const organization = isManagedWorkspace(workspace)
+    const view = resolveWorkspaceView({ organization, preference, onboarding, waitlisted, placing })
+    return { view, canSwitch: !organization }
 }

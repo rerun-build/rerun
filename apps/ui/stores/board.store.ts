@@ -89,8 +89,9 @@ export type CreationRequest =
     | { kind: 'share'; token: string; agentName: string }
     | { kind: 'duplicate'; agentId: string; agentName: string; spaceId?: string | null }
 
-// Where a creation goes: placed by hand on the 3D grid, or put by the server in a Box of the list.
-export type CreationFrame = 'board' | 'list'
+// Where a creation goes: placed by hand on the 3D grid, or put by the server in a Box of the list. A
+// workspace with no board at all (an organization's) has its first Box made by the server too.
+export type CreationFrame = 'board' | 'list' | { boxesOnly: number }
 
 export function placementLabel(queue: PlacementQueue): string {
     return queue.labels[queue.placed.length] ?? queue.labels[queue.labels.length - 1] ?? ''
@@ -380,6 +381,21 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
     }
 }
 
+// Two creations asked together in a workspace without a Box share the one the first of them claims.
+let firstBoxClaim: ReturnType<typeof claimSpaceAction> | null = null
+
+async function createInFirstBox(store: Creator, request: CreationRequest, workspaceId: number): Promise<void> {
+    firstBoxClaim ??= claimSpaceAction({ workspaceId }).finally(() => {
+        firstBoxClaim = null
+    })
+    const claim = await firstBoxClaim.catch(() => null)
+    if (!claim?.ok) {
+        toast.error(translated('builder.boardToasts.addFailed'), claim ? { description: refusalText(claim) } : undefined)
+        return
+    }
+    await createFromSource(store, sourceOf(request), { id: claim.spaceId, workspace_id: workspaceId }, null)
+}
+
 function sourceOf(request: CreationRequest): PlacementSource {
     if (request.kind === 'scratch') return { kind: 'scratch', draft: request.draft }
     if (request.kind === 'template') return { kind: 'template', slug: request.slug, title: request.title, again: request.again }
@@ -393,7 +409,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     // nouvel ordre côté grille, qui ne compare que des valeurs.
     recenterSignal: 0,
     cameraFocus: null,
-    // Outside initialState too: it is the frame on screen, which a workspace switch does not change.
+    // Outside initialState too: HomeContent sets it from the frame on screen and the workspace, and a
+    // reset on a workspace switch must not drop it before that effect runs again.
     creationFrame: 'board',
 
     reset: () => set({ ...initialState }),
@@ -469,7 +486,12 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     // (BoxPickerDialog). A workspace without any Box yet draws its first one on the grid, as the board
     // does: the placement takes the screen, and the list comes back once the Box has landed.
     requestCreation: (request, viewer) => {
-        if (get().creationFrame === 'board' || get().spaces.length === 0) {
+        const frame = get().creationFrame
+        if (typeof frame === 'object' && get().spaces.length === 0) {
+            void createInFirstBox(get(), request, frame.boxesOnly)
+            return
+        }
+        if (frame === 'board' || get().spaces.length === 0) {
             if (request.kind === 'scratch') get().beginAgentPlacement(request.draft, request.spaceId ?? null)
             else if (request.kind === 'template') get().beginTemplatePlacement(request)
             else if (request.kind === 'share') get().beginAgentSharePlacement(request)

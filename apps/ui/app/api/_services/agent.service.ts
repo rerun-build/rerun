@@ -22,6 +22,7 @@ import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { sanitizeIdentifier } from '@/lib/utils'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { duplicateAgentName } from '@/lib/copy-name'
 import { PLAN_LIMIT_REASON, hasFreeAgentSlot } from './capacity.service'
 import { getSpaceConnection } from './space.service'
@@ -106,9 +107,7 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     if (to === 'none') return failure(BOX_NOT_FOUND)
     if (from !== 'manage' || to !== 'manage') return failure(BOX_MANAGE_ONLY)
 
-    // Refused rather than moved unplaced: an unplaced agent leaves the board, and the toolbar badge
-    // that brings it back is a worse place than the one it already had.
-    const position = await findFreeCellInSpace(supabase, spaceId)
+    const position = (await findFreeCellInSpace(supabase, spaceId)) ?? (await cellOutsideTheGrid(supabase, agent.workspace_id))
     if (!position) return failure('boxFull')
 
     const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ space_id: spaceId, col: position.col, row: position.row, sidebar_order: sidebarOrder ?? null }).eq('id', agentId)
@@ -119,6 +118,15 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     await syncCoworkerBoxes(actor.workspaceId)
     void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['box'], box_id: spaceId })
     return { ok: true, position }
+}
+
+// A full Box refuses a move rather than taking the coworker unplaced: on the board an unplaced agent
+// leaves the grid, and the toolbar badge that brings it back is a worse place than the one it had.
+// A workspace an organization runs has no grid to make room on, so there the coworker goes unplaced,
+// as a creation into a full Box already does.
+async function cellOutsideTheGrid(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number): Promise<GridPosition | null> {
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['organization_id'] as const, { id: workspaceId })
+    return isManagedWorkspace(workspace) ? { col: UNPLACED_COL, row: UNPLACED_COL } : null
 }
 
 async function assertCanCreateIn(actor: Actor, workspaceId: number, spaceId: string): Promise<void> {

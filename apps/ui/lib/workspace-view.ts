@@ -32,6 +32,9 @@ export function rememberWorkspaceView(view: WorkspaceView): void {
 }
 
 export type WorkspaceViewContext = {
+    // A workspace an organization runs for its client: the board is Rerun's signature, so it never shows
+    // there, and no one picks a view.
+    organization: boolean
     preference: WorkspaceView | null
     // A workspace still in its onboarding, or one waiting for a machine: the onboarding draws on the
     // board, and a waitlist has nothing to list.
@@ -44,6 +47,7 @@ export type WorkspaceViewContext = {
 // The frame on screen. Anything that needs the grid wins over the preference, which comes back on its
 // own once the grid is no longer needed.
 export function resolveWorkspaceView(context: WorkspaceViewContext): WorkspaceView {
+    if (context.organization) return 'simple'
     if (context.onboarding || context.waitlisted) return 'board'
     if (context.placing) return 'board'
     return context.preference ?? 'board'

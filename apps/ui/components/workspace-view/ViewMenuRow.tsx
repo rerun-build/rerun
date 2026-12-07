@@ -11,7 +11,8 @@ import { useWorkspaceViewStore } from '@/stores/workspace-view.store'
 // the view it switched to.
 export function ViewMenuRow() {
     const t = useTranslations('workspaceView.switch')
-    const { view } = useWorkspaceView()
+    const { view, canSwitch } = useWorkspaceView()
+    if (!canSwitch) return null
     return (
         <div className="flex items-center gap-2 px-1.5 py-1 text-sm text-muted-foreground">
             <LayoutGridIcon className="size-4" />

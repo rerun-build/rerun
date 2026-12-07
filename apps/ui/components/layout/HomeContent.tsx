@@ -99,9 +99,11 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const simple = view === 'simple' && phone === false
     const phoneHome = view === 'simple' && phone === true
     // What is created goes where the frame on screen can show it: on the grid, or into a Box of the list.
+    // A workspace that never shows the grid gets its first Box from the server as well.
+    const boxesOnlyOf = isManagedWorkspace(workspace) ? (workspace?.id ?? null) : null
     useEffect(() => {
-        useBoardStore.getState().setCreationFrame(simple || phoneHome ? 'list' : 'board')
-    }, [simple, phoneHome])
+        useBoardStore.getState().setCreationFrame(boxesOnlyOf !== null ? { boxesOnly: boxesOnlyOf } : simple || phoneHome ? 'list' : 'board')
+    }, [simple, phoneHome, boxesOnlyOf])
     const selectedAgentWorking = useBoardStore(s =>
         s.selectedAgentId !== null &&
         s.agents.some(a => a.id === s.selectedAgentId && a.status === 'working')
