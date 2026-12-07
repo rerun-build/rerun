@@ -170,5 +170,10 @@
         "disk": {
             "body": "전체 {total}GB 중 {used}GB 사용 중. 동료가 더 이상 필요로 하지 않는 파일을 삭제하세요."
         }
+    },
+    "machineRecap": {
+        "title": "머신 포화 누적 {duration}",
+        "details": "최근 24시간 기준{count, plural, =0 {} other { · 작업 #개 실패}}",
+        "dismiss": "닫기"
     }
 }

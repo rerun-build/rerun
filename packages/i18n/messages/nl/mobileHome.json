@@ -170,5 +170,10 @@
         "disk": {
             "body": "{used} van {total} GB gebruikt. Verwijder de bestanden die de coworkers niet meer nodig hebben."
         }
+    },
+    "machineRecap": {
+        "title": "Machine {duration} overbelast",
+        "details": "in de afgelopen 24 uur{count, plural, =0 {} one { · # taak mislukt} other { · # taken mislukt}}",
+        "dismiss": "Sluiten"
     }
 }

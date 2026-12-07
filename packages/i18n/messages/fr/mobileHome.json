@@ -170,5 +170,10 @@
         "disk": {
             "body": "{used} Go utilisés sur {total}. Supprimez les fichiers dont les coworkers n’ont plus besoin."
         }
+    },
+    "machineRecap": {
+        "title": "Machine saturée pendant {duration}",
+        "details": "sur les dernières 24 h{count, plural, =0 {} one { · # tâche a échoué} other { · # tâches ont échoué}}",
+        "dismiss": "Fermer"
     }
 }

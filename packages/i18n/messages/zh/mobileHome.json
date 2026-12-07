@@ -170,5 +170,10 @@
         "disk": {
             "body": "已用 {used} GB，共 {total} GB。删除同事不再需要的文件。"
         }
+    },
+    "machineRecap": {
+        "title": "机器累计饱和 {duration}",
+        "details": "近 24 小时内{count, plural, =0 {} other { · # 个任务失败}}",
+        "dismiss": "关闭"
     }
 }

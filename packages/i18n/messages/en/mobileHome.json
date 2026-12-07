@@ -171,7 +171,10 @@
         "inbox.markLabel": "Label of the button that opens the menu below.",
         "inbox.markRead": "Menu item: marks the notifications that only inform. {count} is how many of them there are.",
         "inbox.clearAll": "Menu item: empties the inbox. {count} is how many requests still wait for an answer among what leaves.",
-        "inbox.clearAllMessage": "{count} is how many requests still wait for an answer."
+        "inbox.clearAllMessage": "{count} is how many requests still wait for an answer.",
+        "machineRecap.title": "Reminder on the Home: the machine of the workspace was saturated this long in total over the last 24 hours. {duration} is a duration such as \"7h 26m\".",
+        "machineRecap.details": "Second line of the reminder on the Home, under \"Machine full 7h 26m\": the period the duration covers, then how many tasks of the coworkers failed while the machine was saturated (nothing when none).",
+        "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away."
     },
     "machine": {
         "saturated": {
@@ -195,5 +198,10 @@
         "disk": {
             "body": "{used} of {total} GB used. Delete the files the coworkers no longer need."
         }
+    },
+    "machineRecap": {
+        "title": "Machine full {duration}",
+        "details": "in the last 24 h{count, plural, =0 {} one { · # task failed} other { · # tasks failed}}",
+        "dismiss": "Dismiss"
     }
 }
