@@ -7,15 +7,14 @@ import { addHardwareReturnListener, addPasteImagesListener } from '@/chat/compos
 import { useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import * as Haptics from '@/lib/haptics'
-import type { Coworker } from '@/mocks/data'
-import type { Model } from '@/mocks/models'
 import { noteRender } from '@/perf/renders'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
+import type { Model } from '@/types/model'
 
 import { AttachmentStrip } from './AttachmentStrip'
 import { imageAttachment, type ComposerAttachment } from './attachments'
-import { AttachMenu, CONTROL, ModelChip, RoundButton, TargetPicker } from './ComposerControls'
+import { AttachMenu, CONTROL, ModelChip, RoundButton } from './ComposerControls'
 import { MentionSuggestions } from './MentionSuggestions'
 import { insertAtCaret, insertMention, insertTrigger, MENTION_TRIGGERS, mentionItems, mentionQueryAt, pickable, type MentionAgent, type MentionComputer, type MentionItem, type MentionPeople, type MentionTrigger } from './mentions'
 import { useAttachmentPicker } from './useAttachmentPicker'
@@ -42,7 +41,6 @@ type ComposerProps = {
     modelOf?: { agentId: string; name: string }
     canAttach?: boolean
     voice?: VoiceSender
-    target?: { coworker: Coworker; choices: Coworker[]; onPick: (id: string) => void }
     // What `@`, `/` and `#` offer, as on the web: with none, a bare symbol says so. `null` while a list
     // is not read yet, or could not be: the symbol then says what it does, not that nothing is there.
     skills?: SkillSummary[] | null
@@ -61,7 +59,7 @@ type ComposerProps = {
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -180,11 +178,6 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
             {/* The glass sits behind the composer rather than around it: laid again, it leaves the field and its focus alone. */}
             <View style={{ borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous', paddingHorizontal: expanded ? spacing.md : spacing.sm, paddingTop: expanded ? spacing.md : spacing.sm, paddingBottom: spacing.sm, gap: spacing.sm }}>
                 <GlassSurface key={theme.scheme} testID="composer-glass" pointerEvents="none" colorScheme={theme.scheme} glassEffectStyle={glass} style={[StyleSheet.absoluteFill, { borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous' }]} />
-                {expanded && target && (
-                    <View style={{ paddingHorizontal: spacing.xs }}>
-                        <TargetPicker target={target.coworker} choices={target.choices} onPick={target.onPick} />
-                    </View>
-                )}
                 {expanded && attachments.length > 0 && <AttachmentStrip attachments={attachments} onRemove={uri => onAttachmentsChange(attachments.filter(attachment => attachment.uri !== uri))} />}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
                     {!expanded && canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}

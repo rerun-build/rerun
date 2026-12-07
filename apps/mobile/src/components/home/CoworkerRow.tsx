@@ -1,3 +1,4 @@
+import type { CoworkerLine } from '@rerun/contracts'
 import { useRef, type ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable'
@@ -7,10 +8,9 @@ import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { Icon } from '@/components/ui/Icon'
 import { UnreadDot } from '@/components/ui/UnreadDot'
-import type { StatusLine } from '@/components/ui/status'
 import * as Haptics from '@/lib/haptics'
 import { useTimeAgo } from '@/lib/time'
-import type { Coworker } from '@/mocks/data'
+import type { Coworker } from '@/types/coworker'
 import { useTheme } from '@/theme/theme'
 import { brand, spacing, withAlpha } from '@/theme/tokens'
 
@@ -28,8 +28,8 @@ const PIN_ACTION_WIDTH = 96
 export type PinControl = { pinned: boolean; onToggle: () => void }
 
 type CoworkerRowProps = {
-    coworker: Pick<Coworker, 'id' | 'kind' | 'name' | 'status'>
-    line: StatusLine
+    coworker: Coworker
+    line: CoworkerLine
     minutesAgo: number | null
     unread: boolean
     // The conversation open beside the list, on a wide window.

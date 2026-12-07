@@ -11,7 +11,7 @@ import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon } from '@/components/ui/Icon'
 import { CircleTrigger, MenuItem, MenuSection, NativeMenu } from '@/components/ui/NativeMenu'
 import { Skeleton } from '@/components/ui/Skeleton'
-import type { Coworker } from '@/mocks/data'
+import type { Coworker } from '@/types/coworker'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
 
@@ -22,14 +22,12 @@ export const CHAT_HEADER_HEIGHT = PILL_HEIGHT + spacing.sm
 const PILL_MAX_WIDTH = 260
 const BADGE = 20
 
-type ChatCoworker = Pick<Coworker, 'id' | 'kind' | 'name' | 'status'>
-
 // What the screen shows: the coworker's General, or one of its threads (`title` null on a new one,
 // `loading` while the hub has not said yet what it is called).
 export type HeaderConversation = { kind: 'general' } | { kind: 'thread'; title: string | null; loading?: boolean }
 
 type ChatHeaderProps = {
-    coworker: ChatCoworker
+    coworker: Coworker
     conversation: HeaderConversation
     running: boolean
     // Absent beside the sidebar of a wide window, where General is the root of its pane.

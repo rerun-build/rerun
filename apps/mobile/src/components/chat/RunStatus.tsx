@@ -4,7 +4,7 @@ import { useTranslations } from 'use-intl'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { TextShimmer } from '@/components/ui/TextShimmer'
-import type { Coworker, RunPhase } from '@/mocks/data'
+import type { Coworker, RunPhase } from '@/types/coworker'
 import { spacing } from '@/theme/tokens'
 
 // Under the last message while a coworker runs: its buddy at work and the phase.

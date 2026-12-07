@@ -1,6 +1,6 @@
-import type { AiConnectionView, AiConnectionsView, ConnectionUsage } from '@rerun/contracts'
+import type { AiConnectionView, AiConnectionsView } from '@rerun/contracts'
 
-// Dev only: what GET /api/v1/ai-connections answers, in the states the lab shows.
+// What GET /api/v1/ai-connections answers, in the states the tests read.
 
 const RERUN: AiConnectionView = {
     id: 'rerun',
@@ -111,35 +111,6 @@ const OPENCODE: AiConnectionView = {
     ],
 }
 
-const apiKey = (provider: 'anthropic' | 'openai' | 'google', name: string, models: [string, string][]): AiConnectionView => ({
-    id: `cnx-${provider}`,
-    name,
-    provider,
-    kind: 'key',
-    status: 'connected',
-    credentialOnFile: true,
-    summary: `API key · ${models.length} models`,
-    isDefault: false,
-    models: models.map(([id, label]) => ({ id, label, enabled: true, locked: false })),
-    baseUrl: '',
-    extraModels: [],
-    planWindows: [],
-})
-
-const ANTHROPIC = apiKey('anthropic', 'Anthropic', [
-    ['claude-opus-5-5', 'Opus 5.5'],
-    ['claude-sonnet-5-5', 'Sonnet 5.5'],
-    ['claude-haiku-5-5', 'Haiku 5.5'],
-])
-const OPENAI = apiKey('openai', 'OpenAI', [
-    ['gpt-6-sol', 'GPT-6 Sol'],
-    ['gpt-6-luna', 'GPT-6 Luna'],
-])
-const GOOGLE = apiKey('google', 'Google', [
-    ['gemini-3.8-pro', 'Gemini 3.8 Pro'],
-    ['gemini-3.8-flash', 'Gemini 3.8 Flash'],
-])
-
 const ADDABLE: AiConnectionsView['addable'] = [
     { provider: 'claude', kind: 'plan', title: 'Claude Pro or Max', hint: 'Sign in with your Claude account', suggestedName: 'Claude', guide: null },
     { provider: 'codex', kind: 'plan', title: 'ChatGPT Plus or Pro', hint: 'Sign in with your ChatGPT account', suggestedName: 'ChatGPT', guide: null },
@@ -214,44 +185,4 @@ export const AI_CONNECTIONS_FULL: AiConnectionsView = {
     default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6', label: 'Sonnet 4.6' },
     credit: CREDIT,
     addable: ADDABLE.map(entry => (entry.provider === 'claude' ? { ...entry, suggestedName: 'Claude 2' } : entry.provider === 'codex' ? { ...entry, suggestedName: 'ChatGPT 2' } : entry.provider === 'openrouter' ? { ...entry, suggestedName: 'OpenRouter 2' } : entry)),
-}
-
-// Every provider plugged in with its own key, no subscription: the App Store screenshot.
-export const AI_CONNECTIONS_KEYS: AiConnectionsView = {
-    connections: [{ ...RERUN, isDefault: false }, { ...ANTHROPIC, isDefault: true }, OPENAI, GOOGLE, OPENROUTER],
-    default: { connectionId: 'cnx-anthropic', model: 'claude-opus-5-5', label: 'Opus 5.5' },
-    credit: CREDIT,
-    addable: ADDABLE.filter(entry => entry.kind === 'key'),
-}
-
-export const AI_CONNECTIONS_RECONNECT: AiConnectionsView = {
-    ...AI_CONNECTIONS_FULL,
-    connections: [
-        { ...RERUN, isDefault: false },
-        { ...CLAUDE, isDefault: true, status: 'reconnect', summary: 'Plan · 5 models', planWindows: [] },
-        CHATGPT,
-        { ...OPENCODE, status: 'reconnect', planWindows: [] },
-        { ...OPENROUTER, status: 'reconnect', credentialOnFile: true },
-    ],
-}
-
-export const AI_CONNECTIONS_CREDIT_USED_UP: AiConnectionsView = {
-    ...AI_CONNECTIONS_RERUN_ONLY,
-    connections: [{ ...RERUN, status: 'credit_used_up', summary: 'Monthly credits used up, back on Nov 1' }],
-    credit: { percent: 100, usedUp: true, backOn: 'on Nov 1' },
-}
-
-// A trial: the premium models are listed but locked, as the hub marks them.
-export const AI_CONNECTIONS_TRIAL: AiConnectionsView = {
-    ...AI_CONNECTIONS_FULL,
-    connections: AI_CONNECTIONS_FULL.connections.map(connection => ({ ...connection, models: connection.models.map(model => ({ ...model, locked: /opus|fable|astra/.test(model.id) })) })),
-}
-
-export const MOCK_USAGE: ConnectionUsage = {
-    agents: [
-        { id: 'agent-scout', name: 'Scout' },
-        { id: 'agent-ledger', name: 'Ledger' },
-    ],
-    automations: [{ agentId: 'agent-scout', kind: 'schedule', slug: 'monday-leads' }],
-    isBoxDefault: true,
 }

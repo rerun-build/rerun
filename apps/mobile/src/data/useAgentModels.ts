@@ -7,7 +7,7 @@ import { fetchAgentModels, modelChip } from '@/api/models'
 import { useAuth } from '@/auth/AuthProvider'
 import { useHub } from '@/data/hub-store'
 import { coworkerScreenPart } from '@/data/local-cache'
-import type { Model } from '@/mocks/models'
+import type { Model } from '@/types/model'
 
 // The model as the coworker's details name it: null while on its way, undefined when the hub
 // names none or could not be read.

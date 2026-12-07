@@ -4,7 +4,7 @@ import { AppText } from '@/components/ui/AppText'
 import { useTheme } from '@/theme/theme'
 import { brand, palette, radius, withAlpha, type ColorScheme } from '@/theme/tokens'
 
-export type BadgeTone = 'brand' | 'green' | 'red' | 'orange' | 'yellow' | 'cyan' | 'neutral'
+type BadgeTone = 'brand' | 'green' | 'red' | 'orange' | 'yellow' | 'cyan' | 'neutral'
 
 // The status colours of the theme, the darker shade in light mode so a text reads on a white card.
 export const TONES: Record<string, Record<ColorScheme, string>> = {

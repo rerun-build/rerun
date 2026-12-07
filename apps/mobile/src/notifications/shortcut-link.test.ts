@@ -38,7 +38,7 @@ describe('a coworker shortcut', () => {
         'rerun://chat/general?workspace=7',
         'rerun://chat/general?to=..%2Fsettings&workspace=7',
         'rerun://coworker/general?to=agent-1&workspace=7',
-        '/lab-icons',
+        '/settings',
     ])('leaves any other link to the router: %s', async path => {
         const { routed, target } = await held(path)
         expect(routed).toBe(path)

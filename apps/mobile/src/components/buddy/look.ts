@@ -13,7 +13,6 @@ export type BuddySticker = { kind: 'icon'; svg: string } | { kind: 'emoji'; emoj
 export type BuddyLook = { eyes?: BuddyEyes; mouth?: BuddyMouth; color?: string; material?: BuddyMaterial; sticker?: BuddySticker }
 
 export const BUDDY_EYES: BuddyEyes[] = ['pill', 'round', 'happy', 'googly', 'visor', 'sleepy', 'wink', 'pixel', 'star', 'heart', 'dot', 'brows', 'cyclops', 'shades', 'glasses', 'sparkle', 'line']
-export const BUDDY_MOODS: BuddyMood[] = ['idle', 'working', 'waiting', 'error', 'asleep']
 
 // Most buddies have no mouth: the eyes carry the face.
 const MOUTH_ODDS: BuddyMouth[] = ['none', 'none', 'none', 'smile', 'open', 'cat', 'flat']

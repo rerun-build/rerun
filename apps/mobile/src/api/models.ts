@@ -1,7 +1,7 @@
 import { mobileApi, type AgentModels, type Provider, type SetAgentModelInput } from '@rerun/contracts'
 
 import { hub } from '@/api/client'
-import type { ModelProvider } from '@/mocks/models'
+import type { ModelProvider } from '@/types/model'
 
 type Caller = { accessToken: string; workspaceId: number }
 

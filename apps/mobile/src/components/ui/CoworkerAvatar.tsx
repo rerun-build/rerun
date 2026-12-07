@@ -1,11 +1,13 @@
+import type { AgentStatus } from '@rerun/contracts'
+
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import type { BuddyMood } from '@/components/buddy/look'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
-import type { Coworker, CoworkerStatus } from '@/mocks/data'
+import type { Coworker } from '@/types/coworker'
 
-const MOOD: Record<CoworkerStatus, BuddyMood> = { idle: 'idle', working: 'working', error: 'error', waiting_human: 'waiting', offline: 'asleep' }
+const MOOD: Record<AgentStatus, BuddyMood> = { idle: 'idle', working: 'working', error: 'error', waiting_human: 'waiting', offline: 'asleep' }
 
-export function moodOf(status: CoworkerStatus): BuddyMood {
+export function moodOf(status: AgentStatus): BuddyMood {
     return MOOD[status]
 }
 

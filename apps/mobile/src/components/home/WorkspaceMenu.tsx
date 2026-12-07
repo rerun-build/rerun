@@ -56,7 +56,7 @@ function useWorkspaces() {
 
 type WorkspaceSwitchProps = { current: WorkspaceSummary | undefined; workspaces: WorkspaceSummary[]; onSwitch: (workspaceId: number) => void }
 
-export function WorkspaceMenuView({ current, workspaces, onSwitch }: WorkspaceSwitchProps) {
+function WorkspaceMenuView({ current, workspaces, onSwitch }: WorkspaceSwitchProps) {
     const theme = useTheme()
     const t = useTranslations('mobileHome')
     const name = workspaceLabel(current, t)

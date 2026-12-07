@@ -1,4 +1,4 @@
-import type { AgentModels, AgentView, CoworkerFiles, InstalledServiceView, RoutineView } from '@rerun/contracts'
+import type { AgentModels, AgentStatus, AgentView, CoworkerFiles, InstalledServiceView, RoutineView } from '@rerun/contracts'
 import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -16,14 +16,13 @@ import { Card, ICON_ROW_INSET, Separator, SettingsRow } from '@/components/ui/Gr
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import type { ShownModel } from '@/data/useAgentModels'
-import type { CoworkerStatus } from '@/mocks/data'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 import { webHost } from '@/config/environment'
 
 const BUDDY_SIZE = 96
 
-export type CoworkerSummary = { id: string; kind?: 'coworker' | 'foreman'; name: string; status: CoworkerStatus; boxName: string | null }
+export type CoworkerSummary = { id: string; kind?: 'coworker' | 'foreman'; name: string; status: AgentStatus; boxName: string | null }
 
 type CoworkerDetailsProps = {
     coworker: CoworkerSummary

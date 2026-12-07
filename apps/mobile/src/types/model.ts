@@ -1,0 +1,4 @@
+// The marks a model shows under: every provider the engine runs draws one of these.
+export type ModelProvider = 'rerun' | 'claude' | 'codex' | 'google' | 'opencode' | 'grok' | 'custom'
+
+export type Model = { id: string; label: string; provider: ModelProvider }

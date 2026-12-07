@@ -1,7 +1,6 @@
-import { byRecency, coworkerLine, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, type AgentConversationsOverview, type AgentStatus, type BoardAgent } from '@rerun/contracts'
+import { byRecency, coworkerLine, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, type AgentConversationsOverview, type AgentStatus, type BoardAgent, type CoworkerLine } from '@rerun/contracts'
 
 import type { GroupMode } from '@/components/home/useGroupMode'
-import type { StatusLine } from '@/components/ui/status'
 import { translatorFor } from '@/i18n/translator'
 
 export type HomeTranslator = ReturnType<typeof translatorFor<'mobileHome'>>
@@ -44,7 +43,7 @@ export function sectionOf(coworker: HomeCoworker): SectionKey {
 export const moodStatus = (coworker: HomeCoworker): AgentStatus => (coworker.paused ? 'offline' : coworker.status)
 
 // The one line under a coworker's name, with the rules the web's list shares.
-export function lineOf(coworker: HomeCoworker, t: HomeTranslator = translatorFor('mobileHome')): StatusLine {
+export function lineOf(coworker: HomeCoworker, t: HomeTranslator = translatorFor('mobileHome')): CoworkerLine {
     return coworkerLine(coworker, t)
 }
 

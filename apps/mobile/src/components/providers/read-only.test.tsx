@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 
 import { AI_PROVIDERS_ADMIN_ONLY } from '@/auth/access'
-import { AI_CONNECTIONS_FULL, AI_CONNECTIONS_RERUN_ONLY } from '@/mocks/aiConnections'
 import { isSwitchDisabled } from '@/test/switch'
 
+import { AI_CONNECTIONS_FULL, AI_CONNECTIONS_RERUN_ONLY } from './__fixtures__/ai-connections'
 import { ConnectionDetail } from './ConnectionDetail'
 import { ProvidersList } from './ProvidersList'
 

@@ -14,9 +14,9 @@ const { join } = require('node:path')
 
 const SRC = join(__dirname, '..')
 
-function linesMatching(pattern: RegExp, skip: (file: string) => boolean = () => false): string[] {
+function linesMatching(pattern: RegExp): string[] {
     return readdirSync(SRC, { recursive: true, encoding: 'utf8' })
-        .filter(file => /\.(ts|tsx)$/.test(file) && !/\.test\.tsx?$/.test(file) && !skip(file))
+        .filter(file => /\.(ts|tsx)$/.test(file) && !/\.test\.tsx?$/.test(file))
         .flatMap(file =>
             readFileSync(join(SRC, file), 'utf8')
                 .split('\n')
@@ -34,10 +34,9 @@ describe('the calls of the app to the hub', () => {
         expect(linesMatching(/['"`]\/api\//)).toEqual([])
     })
 
-    // A page the app opens in a WebView or the browser is an entry of `mobilePages`. The labs only
-    // stand in for what the hub sends, such as the picture of a push notification.
+    // A page the app opens in a WebView or the browser is an entry of `mobilePages`.
     it('open no page of the hub by a path written by hand', () => {
-        expect(linesMatching(/\$\{environment\.apiUrl\}\//, file => file.startsWith('app/(lab)/'))).toEqual([])
+        expect(linesMatching(/\$\{environment\.apiUrl\}\//)).toEqual([])
     })
 })
 

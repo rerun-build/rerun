@@ -1,6 +1,4 @@
-import { MENTION_ROW_PREFIX, NEEDS_YOU_STATUSES, needsYou, type InboxItem, type InboxMention, type InboxStatus } from '@rerun/contracts'
-
-import type { CoworkerStatus } from '@/mocks/data'
+import { MENTION_ROW_PREFIX, NEEDS_YOU_STATUSES, needsYou, type AgentStatus, type InboxItem, type InboxMention, type InboxStatus } from '@rerun/contracts'
 
 export type InboxSectionKey = 'needsYou' | 'headsUps' | 'errors' | 'done'
 
@@ -45,7 +43,7 @@ export function badgeLabel(count: number): string {
     return count > 99 ? '99+' : String(count)
 }
 
-export function moodOfInbox(status: InboxStatus | 'mentioned'): CoworkerStatus {
+export function moodOfInbox(status: InboxStatus | 'mentioned'): AgentStatus {
     if (status === 'error') return 'error'
     if (status === 'done') return 'idle'
     return 'waiting_human'

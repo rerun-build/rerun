@@ -92,8 +92,8 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
     return <AgentModelPicker models={models} failed={failed} lock={lock} workspaceAdmin={workspaceAdmin} onPick={pick} onAddProvider={addProvider} onClose={() => router.back()} />
 }
 
-// What the sheet draws, apart from where its models come from, so the lab shows it on mock data.
-export function AgentModelPicker({ models, failed, lock, workspaceAdmin, onPick, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; lock: ManageLock; workspaceAdmin: boolean; onPick: (choice: SetAgentModelInput) => void; onAddProvider: () => void; onClose: () => void }) {
+// What the sheet draws, apart from where its models come from.
+function AgentModelPicker({ models, failed, lock, workspaceAdmin, onPick, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; lock: ManageLock; workspaceAdmin: boolean; onPick: (choice: SetAgentModelInput) => void; onAddProvider: () => void; onClose: () => void }) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileProviders.modelSheet')

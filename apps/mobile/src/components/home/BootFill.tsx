@@ -25,20 +25,13 @@ function rowStart(index: number, staggered: boolean) {
     return (Math.min(index, SKELETON_ROWS - 1) / (SKELETON_ROWS - 1)) * (1 - ROW_SHARE)
 }
 
-type BootFillOptions = {
-    // Plays again on every mount, for the lab.
-    replay?: boolean
-    // Stretches every duration, to judge the motion slowed down.
-    pace?: number
-}
-
-export function useBootFill(ready: boolean, { replay = false, pace = 1 }: BootFillOptions = {}) {
+export function useBootFill(ready: boolean) {
     const reducedMotion = useReducedMotion()
-    const [armed] = useState(() => replay || !played)
+    const [armed] = useState(() => !played)
     const [done, setDone] = useState(false)
     const playing = armed && ready && !done
     const staggered = !reducedMotion
-    const duration = (staggered ? FILL : REDUCED_FADE) * pace
+    const duration = staggered ? FILL : REDUCED_FADE
     const reveal = useSharedValue(0)
 
     useEffect(() => {
@@ -57,8 +50,8 @@ export function useBootFill(ready: boolean, { replay = false, pace = 1 }: BootFi
             .easing(ROW_EASING)
     }
 
-    const chromeDuration = (staggered ? CHROME_DURATION : REDUCED_FADE) * pace
-    const chromeDelay = staggered ? CHROME_DELAY * pace : 0
+    const chromeDuration = staggered ? CHROME_DURATION : REDUCED_FADE
+    const chromeDelay = staggered ? CHROME_DELAY : 0
     const chromeEntering = () => {
         'worklet'
         const timing = { duration: chromeDuration, easing: EASE_OUT }

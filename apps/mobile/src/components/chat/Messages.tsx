@@ -6,17 +6,14 @@ import Animated, { FadeInDown } from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
-import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
-import type { Coworker } from '@/mocks/data'
 import { EASE_OUT, MOTION } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
-import { brand, radius, spacing, withAlpha } from '@/theme/tokens'
+import { brand, radius, spacing } from '@/theme/tokens'
 
 import type { FileOwner } from '@/api/files'
 import { isImageItem, openViewer, type ViewerItem } from '@/components/viewer/viewer-store'
-import { foremanLabelValues } from '@/data/useForemanName'
 
 import { AuthedImage } from './cards/CardParts'
 import { LinkMessageScope } from './link-origin'
@@ -190,44 +187,6 @@ export function AssistantMessage({ text, showActions, streaming = false, owner =
                     )}
                 </View>
             )}
-        </View>
-    )
-}
-
-export function NeedsYouCard({ question }: { question: string }) {
-    const theme = useTheme()
-    const t = useTranslations('mobileChat.messages')
-    return (
-        <View style={{ gap: spacing.xs, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: withAlpha(theme.info, 0.35), backgroundColor: withAlpha(theme.info, theme.scheme === 'dark' ? 0.1 : 0.06) }}>
-            <AppText variant="caption" tone="waiting" medium>
-                {t('needsYourAnswer')}
-            </AppText>
-            <AppText variant="body">{question}</AppText>
-            <AppText variant="footnote" tone="muted">
-                {t('replyBelow')}
-            </AppText>
-        </View>
-    )
-}
-
-export function EmptyConversation({ coworker }: { coworker: Coworker }) {
-    const t = useTranslations('mobileChat')
-    return (
-        <View style={{ alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl }}>
-            <CoworkerAvatar coworker={coworker} size={96} />
-            <View style={{ alignItems: 'center', gap: 2 }}>
-                <AppText variant="title" numberOfLines={1}>
-                    {coworker.kind === 'foreman' ? t('messages.askRerun', foremanLabelValues(coworker.name)) : coworker.name}
-                </AppText>
-                <AppText variant="callout" tone="muted" numberOfLines={2} style={{ textAlign: 'center' }}>
-                    {coworker.role}
-                </AppText>
-                {coworker.status === 'offline' && (
-                    <AppText variant="footnote" tone="muted" style={{ textAlign: 'center', marginTop: spacing.sm }}>
-                        {t('empty.asleep')}
-                    </AppText>
-                )}
-            </View>
         </View>
     )
 }

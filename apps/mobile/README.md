@@ -87,14 +87,18 @@ End-to-end flows (Maestro) live in `.maestro/`, with their own README.
 
 - `src/perf/chat-renders.test.tsx` opens a conversation of 200 messages and counts what typing,
   scrolling and a streamed reply redraw. Its budgets fail a change that makes the chat redraw more.
-- The **Perf, 200 messages** lab (`/lab-perf`, development builds) lays the same conversation out on
-  the device, with buttons that type, stream and scroll for a few seconds and report what redrew.
 - `EXPO_PUBLIC_PERF=1 pnpm dev:mobile` prints in Metro's log how long a conversation took to open from
   the Home, on the copy kept on the phone and then on the hub's, and every second that missed frames
   on the JavaScript or the UI thread. A counter in the corner shows the same frames on screen.
-- `EXPO_PUBLIC_START_ROUTE=/lab-chat?tabs=3&cycle=1` opens a development build on that route, for a
-  remote simulator to reach a lab without a tap (`cycle=1` moves the chat lab to its next page every
-  few seconds).
+- `EXPO_PUBLIC_START_ROUTE=/settings` opens a development build on that route, for a remote simulator
+  to reach a screen without a tap.
+
+## No lab ships
+
+Expo Router bundles every file of `src/app/`, and a store build opens any of them from a link. A new
+design may be tried in a thin lab screen on its branch, deleted once the design is validated:
+`src/lib/no-lab-routes.test.ts` fails on any `lab*` screen or `(lab)` group under `src/app/`, so a
+lab cannot merge.
 
 ## Rules
 

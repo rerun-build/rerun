@@ -36,7 +36,7 @@ type McpSignInCardProps = {
     onContinue: () => void
 }
 
-export function McpSignInCard({ name, reason, server, loading, busy, error, onSkip, onConnect, onContinue }: McpSignInCardProps) {
+function McpSignInCard({ name, reason, server, loading, busy, error, onSkip, onConnect, onContinue }: McpSignInCardProps) {
     const t = useTranslations('mobileHitl')
     const theme = useTheme()
     const displayName = server?.displayName ?? name

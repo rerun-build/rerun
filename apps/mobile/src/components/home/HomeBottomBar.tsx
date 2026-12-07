@@ -4,7 +4,7 @@ import { HOME_GUTTER } from '@/components/home/CoworkerRow'
 import { SearchBar } from '@/components/home/SearchBar'
 import { spacing } from '@/theme/tokens'
 
-export const BOTTOM_BAR_SIZE = 48
+const BOTTOM_BAR_SIZE = 48
 
 // The bar sits a little into the home indicator's inset, as Grok's does, and never under the edge.
 export function bottomBarInset(bottom: number) {

@@ -1,5 +1,5 @@
 // The iOS launch screen drawn as the Home's first frame: the skeleton
-// rows, at the very place the app draws them (HomeBoot, then the Home itself), in light and dark.
+// rows, at the very place the Home draws them, in light and dark.
 // The app then fills the rows in place instead of cutting from a logo.
 //
 // It replaces what expo-splash-screen puts in SplashScreen.storyboard, so it must be listed before

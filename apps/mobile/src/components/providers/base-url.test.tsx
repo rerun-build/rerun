@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 
-import { AI_CONNECTIONS_FULL } from '@/mocks/aiConnections'
 import type { AiConnectionView } from '@rerun/contracts'
 
+import { AI_CONNECTIONS_FULL } from './__fixtures__/ai-connections'
 import { ConnectionDetail } from './ConnectionDetail'
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => true } }))

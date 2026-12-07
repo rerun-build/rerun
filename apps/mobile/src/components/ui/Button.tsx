@@ -7,7 +7,7 @@ import { ctaRelief, destructiveRelief, solidRelief, subtleRelief } from '@/theme
 import { useTheme } from '@/theme/theme'
 import { controlSize, fonts, spacing, withAlpha, type ControlSize } from '@/theme/tokens'
 
-export type ButtonVariant = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive'
+type ButtonVariant = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive'
 
 type ButtonProps = {
     label: string

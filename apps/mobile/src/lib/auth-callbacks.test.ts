@@ -9,7 +9,7 @@ describe('isAuthCallback', () => {
 
     it('leaves every other link to the router', () => {
         expect(isAuthCallback('rerun://chat/42')).toBe(false)
-        expect(isAuthCallback('/lab-icons')).toBe(false)
+        expect(isAuthCallback('/settings')).toBe(false)
         expect(isAuthCallback('rerun://auth/callback-other')).toBe(false)
         expect(isAuthCallback('exp+rerun://expo-development-client/?url=http%3A%2F%2Flocalhost%3A3102')).toBe(false)
     })
