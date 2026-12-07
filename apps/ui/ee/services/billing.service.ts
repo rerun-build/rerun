@@ -1470,7 +1470,8 @@ export async function findWorkspaceId(subscription: Stripe.Subscription): Promis
 
     const customerId = typeof subscription.customer === 'string' ? subscription.customer : subscription.customer.id
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'workspaces', ['id'] as const, { stripe_customer_id: customerId })
+    const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['id'] as const, { stripe_customer_id: customerId })
+    if (error) throw new Error(`[billing] could not find the workspace of ${subscription.id}: ${error.message}`)
     return data?.id ?? null
 }
 
@@ -1478,10 +1479,12 @@ export async function findWorkspaceId(subscription: Stripe.Subscription): Promis
 // subscriptions — a renewal that failed keeps retrying for days while the user re-subscribes — and
 // all of them resolve to the same workspace here. Only the one it holds may move its status, or a
 // dead sibling's retries flip a paid workspace to past_due, and its cancellation switches the
-// agents off.
+// agents off. A read that fails throws, so Stripe retries the event rather than it being acknowledged
+// as someone else's subscription.
 async function ownsWorkspacePlan(workspaceId: number, subscription: Stripe.Subscription): Promise<boolean> {
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'workspaces', ['stripe_subscription_id', 'organization_id'] as const, { id: workspaceId })
+    const { data, error } = await selectMaybeSingle(supabase, 'workspaces', ['stripe_subscription_id', 'organization_id'] as const, { id: workspaceId })
+    if (error) throw new Error(`[billing] could not read the plan of workspace ${workspaceId}: ${error.message}`)
     // Left over from before its organization took it on: whatever becomes of it, the workspace stays.
     if (isManagedWorkspace(data)) return false
     const owns = isSameSubscription(data?.stripe_subscription_id, subscription.id)
@@ -1680,7 +1683,8 @@ export async function stampFirstPlanPayment(invoice: Stripe.Invoice): Promise<vo
     const { workspaceId, subscription } = paid
 
     const supabase = createServiceRoleClient()
-    const { data: existing } = await selectMaybeSingle(supabase, 'workspaces', ['first_paid_at'] as const, { id: workspaceId })
+    const { data: existing, error: readError } = await selectMaybeSingle(supabase, 'workspaces', ['first_paid_at'] as const, { id: workspaceId })
+    if (readError) throw readError
     if (existing?.first_paid_at) return
 
     const { error } = await supabase.from('workspaces').update<WorkspaceUpdate>({ first_paid_at: new Date().toISOString() }).eq('id', workspaceId)
@@ -1735,7 +1739,8 @@ export async function markSubscriptionPastDue(subscription: Stripe.Subscription,
     if (!workspaceId) return
     if (!(await ownsWorkspacePlan(workspaceId, subscription))) return
     const supabase = createServiceRoleClient()
-    const { data: existing } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'first_paid_at', 'payment_failed_at'] as const, { id: workspaceId })
+    const { data: existing, error: readError } = await selectMaybeSingle(supabase, 'workspaces', ['subscription_status', 'first_paid_at', 'payment_failed_at'] as const, { id: workspaceId })
+    if (readError) throw readError
     const firstAttempt = invoice.attempt_count <= 1
     const startsCountdown = firstAttempt || existing?.subscription_status !== 'past_due' || !existing?.payment_failed_at
     const { error } = await supabase

@@ -22,6 +22,7 @@ const accountsUpdate = (stripe.accounts as unknown as { update: ReturnType<typeo
 
 let existing: { user_id: string; onboarded_at: string | null } | null
 let db: FakeSupabase
+let writeError: { message: string } | null
 
 function account(overrides: Record<string, unknown> = {}): Stripe.Account {
     return {
@@ -40,7 +41,8 @@ function account(overrides: Record<string, unknown> = {}): Stripe.Account {
 beforeEach(() => {
     vi.clearAllMocks()
     existing = { user_id: 'user_1', onboarded_at: null }
-    db = fakeSupabase((table, calls) => (table === 'creator_accounts' && !writeMethodOf(calls) ? { data: existing } : undefined))
+    writeError = null
+    db = fakeSupabase((table, calls) => (table !== 'creator_accounts' ? undefined : writeMethodOf(calls) ? { error: writeError } : { data: existing }))
     vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
 })
 
@@ -89,6 +91,12 @@ describe('syncCreatorAccount', () => {
         expect(accountsUpdate).toHaveBeenCalledWith('acct_1', { capabilities: { transfers: { requested: true } } })
         expect(db.writes('creator_accounts')[0].payload).toMatchObject({ payouts_enabled: false })
     })
+
+    // Stripe only sends an event again when it got an error for it.
+    it('throws when the account cannot be written', async () => {
+        writeError = { message: 'db down' }
+        await expect(syncCreatorAccount(account())).rejects.toThrow('could not sync the creator account acct_1: db down')
+    })
 })
 
 describe('markCreatorAccountDeauthorized', () => {
@@ -103,5 +111,10 @@ describe('markCreatorAccountDeauthorized', () => {
         const [update] = db.writes('creator_accounts')
         expect(update.payload).toEqual({ charges_enabled: false, payouts_enabled: false, disabled_reason: 'deauthorized', updated_at: expect.any(String) })
         expect(update.filters.map(call => call.args)).toEqual([['stripe_account_id', 'acct_1']])
+    })
+
+    it('throws when the account cannot be switched off', async () => {
+        writeError = { message: 'db down' }
+        await expect(markCreatorAccountDeauthorized('acct_1')).rejects.toThrow('could not switch off the creator account acct_1: db down')
     })
 })

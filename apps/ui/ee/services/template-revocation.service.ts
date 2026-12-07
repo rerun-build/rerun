@@ -20,35 +20,39 @@ export function revocationReason(templateId: string): string {
 
 // Everything the webhook must have done before it answers Stripe: one purchase row and one bulk
 // flag, no engine call. The status says why access ended, which the library turns into either
-// "Resubscribe" or a plain "Buy".
+// "Resubscribe" or a plain "Buy". A write that fails throws, so Stripe retries the event instead of
+// leaving the template open.
 export async function revokeTemplateAccess(workspaceId: number, templateId: string, status: 'canceled' | 'refunded' = 'canceled'): Promise<void> {
     const supabase = createServiceRoleClient()
     const now = new Date().toISOString()
 
-    await supabase
+    const purchase = await supabase
         .from('template_purchases')
         .update<PurchaseUpdate>({ status, revoked_at: now, updated_at: now })
         .eq('workspace_id', workspaceId)
         .eq('template_id', templateId)
+    if (purchase.error) throw new Error(`[templates] failed to revoke ${templateId} for workspace ${workspaceId}: ${purchase.error.message}`)
 
-    const { data: revoked } = await supabase
+    const { data: revoked, error } = await supabase
         .from('agents')
         .update<AgentUpdate>({ disabled_at: now, disabled_reason: revocationReason(templateId) })
         .eq('workspace_id', workspaceId)
         .eq('template_id', templateId)
         .is('disabled_at', null)
         .select('id')
+    if (error) throw new Error(`[templates] failed to pause the coworkers of ${templateId} for workspace ${workspaceId}: ${error.message}`)
     for (const agent of revoked ?? []) void emitCoworkerChange(agent.id, 'coworker.paused', { reason: 'template_revoked', template_id: templateId })
 }
 
 // The Trigger task's job: the agents are already flagged, this is what actually stops them.
 export async function pauseTemplateAgentSchedules(workspaceId: number, templateId: string): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data: agents } = await selectMany(supabase, 'agents', ['id'] as const, {
+    const { data: agents, error } = await selectMany(supabase, 'agents', ['id'] as const, {
         workspace_id: workspaceId,
         template_id: templateId,
         disabled_reason: revocationReason(templateId),
     })
+    if (error) throw new Error(`[templates] failed to read the coworkers of ${templateId} for workspace ${workspaceId}: ${error.message}`)
 
     for (const agent of agents ?? []) {
         await pauseAgentSchedules(agent.id)
@@ -62,15 +66,17 @@ export async function reenableAgentsForTemplate(workspaceId: number, templateId:
     const supabase = createServiceRoleClient()
     const reason = revocationReason(templateId)
 
-    const { data: agents } = await selectMany(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, template_id: templateId, disabled_reason: reason })
+    const { data: agents, error: readError } = await selectMany(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, template_id: templateId, disabled_reason: reason })
+    if (readError) throw new Error(`[templates] failed to read the coworkers of ${templateId} for workspace ${workspaceId}: ${readError.message}`)
     if (!agents?.length) return
 
-    await supabase
+    const { error } = await supabase
         .from('agents')
         .update<AgentUpdate>({ disabled_at: null, disabled_reason: null })
         .eq('workspace_id', workspaceId)
         .eq('template_id', templateId)
         .eq('disabled_reason', reason)
+    if (error) throw new Error(`[templates] failed to give back the coworkers of ${templateId} to workspace ${workspaceId}: ${error.message}`)
 
     for (const agent of agents) {
         void emitCoworkerChange(agent.id, 'coworker.resumed', { reason: 'template_purchased', template_id: templateId })

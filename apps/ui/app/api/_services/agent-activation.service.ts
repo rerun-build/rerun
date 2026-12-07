@@ -32,15 +32,17 @@ export async function reconcileAgentActivation(workspaceId: number): Promise<str
     if (limit === null) return []
 
     const supabase = createServiceRoleClient()
-    const { data: active } = await selectAll(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, kind: 'coworker', disabled_at: { isNull: true } }, { column: 'created_at', ascending: true })
+    const { data: active, error: readError } = await selectAll(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, kind: 'coworker', disabled_at: { isNull: true } }, { column: 'created_at', ascending: true })
+    if (readError) throw new Error(`[activation] could not read the coworkers of workspace ${workspaceId}: ${readError.message}`)
 
     const excess = (active ?? []).slice(limit).map(agent => agent.id)
     if (excess.length === 0) return []
 
-    await supabase
+    const { error } = await supabase
         .from('agents')
         .update<AgentUpdate>({ disabled_at: new Date().toISOString(), disabled_reason: PLAN_LIMIT_REASON })
         .in('id', excess)
+    if (error) throw new Error(`[activation] could not switch off ${excess.length} coworkers of workspace ${workspaceId}: ${error.message}`)
 
     for (const agentId of excess) void emitCoworkerChange(agentId, 'coworker.paused', { reason: PLAN_LIMIT_REASON })
     return excess
@@ -55,14 +57,19 @@ export async function wakePlanLimitedAgents(workspaceId: number): Promise<{ woke
     if (limit === 0) return { woken: [], active: [] }
 
     const supabase = createServiceRoleClient()
-    const [{ data: active }, { data: switchedOff }] = await Promise.all([
+    const [{ data: active, error: activeError }, { data: switchedOff, error: switchedOffError }] = await Promise.all([
         selectAll(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, kind: 'coworker', disabled_at: { isNull: true } }),
         selectAll(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, kind: 'coworker', disabled_reason: PLAN_LIMIT_REASON }, { column: 'created_at', ascending: true }),
     ])
+    const readError = activeError ?? switchedOffError
+    if (readError) throw new Error(`[activation] could not read the coworkers of workspace ${workspaceId}: ${readError.message}`)
     const freeSlots = limit === null ? Infinity : Math.max(0, limit - (active ?? []).length)
     const woken = (switchedOff ?? []).slice(0, freeSlots).map(agent => agent.id)
 
-    if (woken.length > 0) await supabase.from('agents').update<AgentUpdate>({ disabled_at: null, disabled_reason: null }).in('id', woken)
+    if (woken.length > 0) {
+        const { error } = await supabase.from('agents').update<AgentUpdate>({ disabled_at: null, disabled_reason: null }).in('id', woken)
+        if (error) throw new Error(`[activation] could not switch back on ${woken.length} coworkers of workspace ${workspaceId}: ${error.message}`)
+    }
     for (const agentId of woken) void emitCoworkerChange(agentId, 'coworker.resumed', { reason: 'plan' })
     return { woken, active: (active ?? []).map(agent => agent.id) }
 }
@@ -97,13 +104,22 @@ export async function activateAgent(agentId: string): Promise<void> {
     if (agent.template_id && (await subscriptionEnded(supabase, agent.workspace_id, agent.template_id))) throw new AppError('templateSubscriptionEnded')
     if (!(await hasFreeAgentSlot(agent.workspace_id))) throw new AppError('noFreeCoworkerSlot')
 
-    await supabase.from('agents').update<AgentUpdate>({ disabled_at: null, disabled_reason: null }).eq('id', agentId)
+    await writeAgentSwitch(agentId, { disabled_at: null, disabled_reason: null })
     void emitCoworkerChange(agentId, 'coworker.resumed', { reason: 'activated' })
 
     // The flag above is what every gate reads, so the agent is usable from here on. Reaching its
     // box can still fail (asleep, updating), and that must not read as a failed activation: the
     // worst case is schedules that stay paused until the next attempt.
     await startAgentOnEngine(agentId)
+}
+
+// The switch someone flipped: a write that did not land says so, instead of the coworker
+// reading as switched while every gate still sees it as it was.
+async function writeAgentSwitch(agentId: string, update: Pick<AgentUpdate, 'disabled_at' | 'disabled_reason'>): Promise<void> {
+    const { error } = await createServiceRoleClient().from('agents').update<AgentUpdate>(update).eq('id', agentId)
+    if (!error) return
+    console.error('[activation] could not switch', agentId, error.message)
+    throw new AppError('generic')
 }
 
 async function subscriptionEnded(supabase: SupabaseClient<Database>, workspaceId: number, templateId: string): Promise<boolean> {
@@ -122,7 +138,7 @@ export async function deactivateAgent(agentId: string): Promise<void> {
     if (!agent || !agentKindPolicy(agent.kind).onBoard) throw new AppError('coworkerNotFound')
     if (agent.disabled_at) return
 
-    await supabase.from('agents').update<AgentUpdate>({ disabled_at: new Date().toISOString(), disabled_reason: SWITCHED_OFF_BY_HAND }).eq('id', agentId)
+    await writeAgentSwitch(agentId, { disabled_at: new Date().toISOString(), disabled_reason: SWITCHED_OFF_BY_HAND })
     void emitCoworkerChange(agentId, 'coworker.paused', { reason: SWITCHED_OFF_BY_HAND })
 
     await attempt(`cancel the runs of ${agentId}`, () => cancelRunningRuns(agentId))

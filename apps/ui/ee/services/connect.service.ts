@@ -170,7 +170,8 @@ async function ensureTransfersRequested(account: Stripe.Account): Promise<Stripe
 // edited by hand in the dashboard still lands on the right row.
 export async function syncCreatorAccount(account: Stripe.Account): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data: existing } = await selectMaybeSingle(supabase, 'creator_accounts', ['user_id', 'onboarded_at'] as const, { stripe_account_id: account.id })
+    const { data: existing, error: readError } = await selectMaybeSingle(supabase, 'creator_accounts', ['user_id', 'onboarded_at'] as const, { stripe_account_id: account.id })
+    if (readError) throw new Error(`[connect] could not read the creator account ${account.id}: ${readError.message}`)
     if (!existing) return
 
     const synced = await ensureTransfersRequested(account)
@@ -187,7 +188,9 @@ export async function syncCreatorAccount(account: Stripe.Account): Promise<void>
     }
     if (detailsSubmitted && !existing.onboarded_at) update.onboarded_at = new Date().toISOString()
 
-    await supabase.from('creator_accounts').update<CreatorAccountUpdate>(update).eq('stripe_account_id', account.id)
+    // Thrown, so Stripe sends the event again: answering 200 would leave the payouts as they were.
+    const { error } = await supabase.from('creator_accounts').update<CreatorAccountUpdate>(update).eq('stripe_account_id', account.id)
+    if (error) throw new Error(`[connect] could not sync the creator account ${account.id}: ${error.message}`)
 }
 
 // A creator who revokes the Rerun app from their Stripe dashboard: the account id is still ours but
@@ -195,7 +198,7 @@ export async function syncCreatorAccount(account: Stripe.Account): Promise<void>
 export async function markCreatorAccountDeauthorized(accountId: string | undefined): Promise<void> {
     if (!accountId) return
     const supabase = createServiceRoleClient()
-    await supabase
+    const { error } = await supabase
         .from('creator_accounts')
         .update<CreatorAccountUpdate>({
             charges_enabled: false,
@@ -204,6 +207,7 @@ export async function markCreatorAccountDeauthorized(accountId: string | undefin
             updated_at: new Date().toISOString(),
         })
         .eq('stripe_account_id', accountId)
+    if (error) throw new Error(`[connect] could not switch off the creator account ${accountId}: ${error.message}`)
 }
 
 // The gate every paid checkout goes through. The message says nothing about the creator's account:

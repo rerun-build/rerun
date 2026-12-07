@@ -96,9 +96,9 @@ const iso = (seconds: number) => new Date(seconds * 1000).toISOString()
 type Row = Record<string, unknown> | null
 
 // Every read of `workspaces` answers the same row: each function only picks the columns it asked for.
-function useDb({ row = null, updateError = null, members = 1, invites = 0 }: { row?: Row; updateError?: unknown; members?: number; invites?: number } = {}) {
+function useDb({ row = null, updateError = null, readError = null, members = 1, invites = 0 }: { row?: Row; updateError?: unknown; readError?: unknown; members?: number; invites?: number } = {}) {
     const fake = fakeSupabase((table, calls) => {
-        if (table === 'workspaces') return writeMethodOf(calls) ? { error: updateError } : { data: row }
+        if (table === 'workspaces') return writeMethodOf(calls) ? { error: updateError } : readError ? { data: null, error: readError } : { data: row }
         if (table === 'workspace_members') return { count: members }
         if (table === 'workspace_invitations') return { count: invites }
         return undefined
@@ -398,6 +398,18 @@ describe('markSubscriptionCanceled', () => {
         await expect(markSubscriptionCanceled(sub())).rejects.toMatchObject({ message: 'db down' })
         expect(m.reportSubscriptionCancelled).not.toHaveBeenCalled()
     })
+    // Read as "not this workspace's subscription", the cancellation would be acknowledged and lost.
+    it('fails when the workspace cannot be read, so Stripe retries', async () => {
+        const db = useDb({ readError: { message: 'db down' } })
+        await expect(markSubscriptionCanceled(sub())).rejects.toThrow('could not read the plan of workspace 7: db down')
+        expect(db.updates()).toEqual([])
+        expect(m.reconcileAgentActivation).not.toHaveBeenCalled()
+    })
+
+    it('fails when the workspace of a customer cannot be looked up', async () => {
+        useDb({ readError: { message: 'db down' } })
+        await expect(markSubscriptionCanceled(sub({ metadata: { plan: 'base' } }))).rejects.toThrow('could not find the workspace of sub_1: db down')
+    })
 })
 
 describe('markSubscriptionPastDue', () => {
@@ -447,6 +459,13 @@ describe('markSubscriptionPastDue', () => {
         expect(db.updates()).toEqual([])
         expect(m.sendPaymentFailedNotice).not.toHaveBeenCalled()
         expect(m.reportTrialPaymentFailed).not.toHaveBeenCalled()
+    })
+
+    it('fails when the workspace cannot be read, without telling anyone', async () => {
+        const db = useDb({ readError: { message: 'db down' } })
+        await expect(markSubscriptionPastDue(sub(), invoice)).rejects.toThrow('db down')
+        expect(db.updates()).toEqual([])
+        expect(m.sendPaymentFailedNotice).not.toHaveBeenCalled()
     })
 
     it('stays silent when Stripe retries the same invoice', async () => {
