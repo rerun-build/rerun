@@ -18,7 +18,7 @@ import type { RunContext } from '../../runtime/context.js'
 import { newId } from '../../lib/ids.js'
 import { createScreenBudget, noScreenshotLeft } from '../../runtime/screen-budget.js'
 import { createScreenshotStore } from '../../runtime/screenshots.js'
-import { publicHttpUrl } from '../url.js'
+import { EngineAddressError, isEngineAddress, publicHttpUrl } from '../url.js'
 import { agentVariables } from '../../agents/process-env.js'
 
 const ACTIONS = ['screenshot', 'left_click', 'right_click', 'double_click', 'mouse_move', 'left_click_drag', 'scroll', 'type', 'key', 'wait'] as const
@@ -298,6 +298,7 @@ export function computerTools(ctx: RunContext): { tools: ToolSet; release: () =>
     const openApp = async (app: DesktopApp, url: string | undefined): Promise<void> => {
         if (app === 'terminal' && !ctx.agent.config.tools.shell) throw new ControlRefusal('The terminal is off for this agent: its shell tool is disabled.')
         if (app === 'files' && !ctx.agent.config.tools.filesystem) throw new ControlRefusal('The file manager is off for this agent: its filesystem tool is disabled.')
+        if (app === 'browser' && url && isEngineAddress(url)) throw new ControlRefusal(new EngineAddressError(url).message)
         if (app === 'browser') holdUntilRelease(await holdBrowser(id, url))
         if (released) throw new ControlRefusal(RUN_OVER)
         await openDesktopApp(id, app)

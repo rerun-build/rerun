@@ -13,7 +13,7 @@ import { memoryIsFull } from '../../runtime/resources/monitor.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { withKeyedLock } from '../../lib/lock.js'
 import { NonPublicHostError, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
-import { assertOpenableUrl, isLoopbackSpelling, publicHttpUrl } from '../url.js'
+import { EngineAddressError, assertOpenableUrl, isEngineAddress, isLoopbackSpelling, publicHttpUrl } from '../url.js'
 import type { RunContext } from '../../runtime/context.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
@@ -89,7 +89,7 @@ export function publicRequestsOnly({ blockHeavyResources = false }: ContextGuard
         const request = route.request()
         const url = request.url()
         if (url.startsWith(EXTENSION_SCHEME)) return route.continue()
-        if (!isHttpUrl(url)) return route.abort('blockedbyclient')
+        if (!isHttpUrl(url) || isEngineAddress(url)) return route.abort('blockedbyclient')
         const reachable = isLoopbackSpelling(url) ? reachesLoopbackOnItsOwn(request) : await allowed(new URL(url).hostname)
         if (!reachable) return route.abort('blockedbyclient')
         if (blockHeavyResources && BLOCKED_RESOURCE_TYPES.has(request.resourceType())) return route.abort()
@@ -238,7 +238,10 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
 }
 
 const navigationFailed = (e: unknown): HostAttempt => ({ text: `Navigation failed: ${(e as Error).message}`, failed: true })
-const navigationRefused = (e: NonPublicHostError, url: string): HostAttempt => ({ text: `Navigation refused: ${e.message} (${url}), only http and https URLs on public hosts or on this machine (127.0.0.1, localhost) are accepted.`, failed: false })
+const navigationRefused = (e: NonPublicHostError, url: string): HostAttempt => ({
+    text: e instanceof EngineAddressError ? `Navigation refused: ${e.message}` : `Navigation refused: ${e.message} (${url}), only http and https URLs on public hosts or on this machine (127.0.0.1, localhost) are accepted.`,
+    failed: false,
+})
 
 const originOf = (url: string): string | null => (URL.canParse(url) ? new URL(url).origin : null)
 const withoutHash = (url: string): string => Object.assign(new URL(url), { hash: '' }).href

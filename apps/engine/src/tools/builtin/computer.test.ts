@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 
+process.env.RERUN_PORT = '3000'
+
 const state = vi.hoisted(() => ({
     available: true,
     calls: [] as Array<[string, ...unknown[]]>,
@@ -611,6 +613,14 @@ describe('computer_open_app', () => {
         expect(state.browserHolds).toBe(1)
         built.release()
         expect(state.browserHolds).toBe(0)
+    })
+
+    it('refuses to open the engine itself in the browser, saying so (RER-782)', async () => {
+        const built = build(ctxWith())
+        expect(await settled(openApp(built, { app: 'browser', url: 'http://127.0.0.1:3000/' }))).toEqual({ status: 'refused', reason: expect.stringContaining('is the Rerun engine of this machine') })
+        expect(state.browserHolds).toBe(0)
+        expect(state.browserUrls).toEqual([])
+        expect(state.apps).toEqual([])
     })
 
     it('takes only an http(s) page for the browser', () => {

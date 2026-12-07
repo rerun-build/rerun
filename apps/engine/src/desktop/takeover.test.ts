@@ -2,6 +2,7 @@ import { EventEmitter } from 'node:events'
 import { vi } from 'vitest'
 
 process.env.RERUN_API_KEY = ''
+process.env.RERUN_PORT = '3000'
 
 // Hosts in these tests are made up: they resolve to a public address, except the ones named private.
 vi.mock('node:dns/promises', () => ({
@@ -101,6 +102,11 @@ describe('takeover', () => {
     it.each(['http://127.0.0.1:8765/', 'http://localhost:8765/', 'http://[::1]:8765/'])('opens the window on an app of the machine itself, %s', async url => {
         await startTakeover('a1', url)
         expect(state.url).toBe(url)
+    })
+
+    it('leaves the window blank rather than on the engine itself (RER-782)', async () => {
+        await startTakeover('a1', 'http://127.0.0.1:3000/')
+        expect(state.url).toBe('about:blank')
     })
 
     it('does not open a tab on a private host in a window already open', async () => {

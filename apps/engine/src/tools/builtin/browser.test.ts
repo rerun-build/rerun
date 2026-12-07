@@ -5,6 +5,7 @@ import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-browser-'))
 process.env.RERUN_API_KEY = ''
+process.env.RERUN_PORT = '3000'
 
 type FakeFrame = { url: () => string; parentFrame: () => FakeFrame | null }
 type FakeRequest = { url: () => string; resourceType: () => string; method: () => string; isNavigationRequest: () => boolean; frame: () => FakeFrame }
@@ -303,6 +304,14 @@ describe('browser_navigate', () => {
         expect(pw.gotos.map(goto => goto.url)).toEqual([url])
     })
 
+    it.each(['http://127.0.0.1:3000/', 'http://localhost:3000/', 'http://[::1]:3000'])('refuses %s, the engine itself, saying it is not the site sought (RER-782)', async url => {
+        const out = await navigate(ctxWith(), { url })
+        expect(out).toMatch(/^Navigation refused: http:\/\/.*:3000 is the Rerun engine of this machine, not an app nor the site you are looking for: it answers Unauthorized to any browser/)
+        expect(out).not.toContain('failed in this run')
+        expect(pw.launches).toEqual([])
+        expect(pw.gotos).toEqual([])
+    })
+
     it('still blocks the images of an app of the machine unless a screenshot is wanted', async () => {
         const from = 'http://127.0.0.1:8765/'
         await navigate(ctxWith(), { url: from })
@@ -372,6 +381,13 @@ describe('browser_navigate', () => {
             expect(await opened('http://localhost:8765/')).toBe('continue')
             expect(await opened('http://[::1]:8765/')).toBe('continue')
             expect(await opened('http://127.0.0.1:8765/', 'https://example.com/')).toBe('continue')
+        })
+
+        it('never opens the engine, from the address bar, a link or the engine page itself (RER-782)', async () => {
+            expect(await opened('http://127.0.0.1:3000/')).toBe('abort:blockedbyclient')
+            expect(await opened('http://localhost:3000/agents', 'https://example.com/')).toBe('abort:blockedbyclient')
+            expect(await decide(guard(), 'http://127.0.0.1:3000/agents', 'fetch', { from: 'http://127.0.0.1:3000/' })).toBe('abort:blockedbyclient')
+            expect(await opened('http://127.0.0.1:8765/')).toBe('continue')
         })
 
         it('lets that app load its own assets and post its own forms', async () => {
