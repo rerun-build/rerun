@@ -108,6 +108,49 @@ describe('useRealtimeSubscription resync', () => {
         expect(onResync).toHaveBeenCalledTimes(1)
     })
 
+    // Realtime restarting rejoins every tab at the same moment (the outage of 25/11).
+    it('spreads the read of a channel that joins again while its tab stayed where it was', async () => {
+        vi.spyOn(Math, 'random').mockReturnValue(1)
+        const onResync = vi.fn()
+        await subscribe(onResync)
+        joined?.('SUBSCRIBED')
+        vi.advanceTimersByTime(500)
+        expect(onResync).toHaveBeenCalledTimes(1)
+        vi.advanceTimersByTime(60_000)
+        joined?.('SUBSCRIBED')
+        vi.advanceTimersByTime(5000)
+        expect(onResync).toHaveBeenCalledTimes(1)
+        vi.advanceTimersByTime(500)
+        expect(onResync).toHaveBeenCalledTimes(2)
+    })
+
+    it('reads at once when the channel joins again because the network of this computer came back', async () => {
+        vi.spyOn(Math, 'random').mockReturnValue(1)
+        const onResync = vi.fn()
+        await subscribe(onResync)
+        joined?.('SUBSCRIBED')
+        vi.advanceTimersByTime(60_000)
+        onResync.mockClear()
+        window.dispatchEvent(new Event('online'))
+        joined?.('SUBSCRIBED')
+        vi.advanceTimersByTime(500)
+        expect(onResync).toHaveBeenCalledTimes(1)
+    })
+
+    it('reads at once when the channel joins again because the person came back to the tab', async () => {
+        vi.spyOn(Math, 'random').mockReturnValue(1)
+        const onResync = vi.fn()
+        await subscribe(onResync)
+        joined?.('SUBSCRIBED')
+        vi.advanceTimersByTime(60_000)
+        onResync.mockClear()
+        showPage('hidden')
+        showPage('visible')
+        joined?.('SUBSCRIBED')
+        vi.advanceTimersByTime(500)
+        expect(onResync).toHaveBeenCalledTimes(1)
+    })
+
     it('stops asking once unmounted', async () => {
         const onResync = vi.fn()
         await subscribe(onResync)

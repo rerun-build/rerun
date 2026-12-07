@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
     rows: {} as Record<string, unknown>,
     urlWorkspace: null as number | null,
     tabWorkspace: null as number | null,
+    subscriptions: {} as Record<string, { onDelete?: (row: { user_id: string; workspace_id: number }) => void }>,
     signOut: vi.fn<(options?: { scope: string }) => Promise<void>>(async () => {}),
     resetCrisp: vi.fn(),
 }))
@@ -56,7 +57,11 @@ vi.mock('@/lib/workspace/tab-workspace', () => ({
     readLastHostWorkspace: () => null,
 }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {} }) }))
-vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: () => {} }))
+vi.mock('@/supabase/useRealtimeSubscription', () => ({
+    useRealtimeSubscription: (table: string, options: (typeof mocks.subscriptions)[string]) => {
+        mocks.subscriptions[table] = options
+    },
+}))
 vi.mock('@/hooks/usePresenceHeartbeat', () => ({ usePresenceHeartbeat: () => {} }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ reset: () => {} }) } }))
@@ -205,6 +210,28 @@ describe('SessionProvider signing out', () => {
         await authEvent('INITIAL_SESSION', 'u1')
         await act(async () => seen.signOut())
         expect(mocks.signOut).toHaveBeenCalledExactlyOnceWith({ scope: 'local' })
+    })
+})
+
+// Realtime sends the DELETE of every workspace's memberships to every tab (RER-796).
+describe('SessionProvider and a membership that goes', () => {
+    async function signedIn() {
+        await mount(INITIAL)
+        await authEvent('INITIAL_SESSION', 'u1')
+        await releaseReads()
+        mocks.reads = []
+    }
+
+    it('reads nothing when it is the membership of someone else', async () => {
+        await signedIn()
+        await act(async () => mocks.subscriptions.workspace_members.onDelete?.({ user_id: 'someone-else', workspace_id: 42 }))
+        expect(mocks.reads).toEqual([])
+    })
+
+    it('reads its workspaces again when it is its own', async () => {
+        await signedIn()
+        await act(async () => mocks.subscriptions.workspace_members.onDelete?.({ user_id: 'u1', workspace_id: 7 }))
+        expect(readTables()).toContain('workspace_members')
     })
 })
 

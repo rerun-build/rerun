@@ -383,7 +383,10 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         onUpdate: row => {
             if (row.workspace_id === workspaceId) setLoadedRole({ workspaceId: row.workspace_id, role: row.role, boxScope: toBoxScope(row.box_scope), organizationStaff: row.organization_staff })
         },
-        onDelete: () => fetchWorkspaces(),
+        // A DELETE reaches every tab of every workspace, unfiltered, with only its primary key (RER-796).
+        onDelete: row => {
+            if (row.user_id === user?.id) void fetchWorkspaces()
+        },
         onResync: () => setRoleReads(reads => reads + 1),
     })
 

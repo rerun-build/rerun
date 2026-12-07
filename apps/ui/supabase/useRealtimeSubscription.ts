@@ -17,6 +17,13 @@ type EventCallbacks<T extends TableName> = {
     onDelete?: (payload: Tables<T>) => void
 }
 
+// When Realtime restarts, the channels of every open tab join again at the same moment: their reads
+// are spread over this long, so they do not all land on the database in the same second.
+const REJOIN_SPREAD_MS = 5000
+// A tab brought back to the foreground, or a network that comes back, rejoins its channels too: that
+// one is this person's doing, and reads at once.
+const RETURN_WINDOW_MS = 10_000
+
 type FilterConfig = { column: string; value: string | number } | { column: string; in: readonly string[] }
 
 // One filter per binding: none for the whole table, several for a list longer than Realtime takes.
@@ -83,11 +90,14 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
             if (!disposed) current = connect()
         })
 
-        const scheduleResync = () => {
+        let joinedOnce = false
+        let returnedAt = 0
+        const scheduleResync = (spreadMs = 0) => {
             if (!callbacksRef.current.onResync) return
             if (resyncTimer) clearTimeout(resyncTimer)
-            resyncTimer = setTimeout(() => callbacksRef.current.onResync?.(), 200)
+            resyncTimer = setTimeout(() => callbacksRef.current.onResync?.(), 200 + Math.random() * spreadMs)
         }
+        const rejoinSpread = () => (Date.now() - returnedAt < RETURN_WINDOW_MS ? 0 : REJOIN_SPREAD_MS)
 
         const connect = (): RealtimeChannel => {
             // Topic unique par connexion : le client browser est un singleton et `channel(topic)`
@@ -150,7 +160,10 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
             recovery.watch(channel)
             channel.subscribe(subStatus => {
                 if (disposed) return
-                if (subStatus === 'SUBSCRIBED') scheduleResync()
+                if (subStatus === 'SUBSCRIBED') {
+                    scheduleResync(joinedOnce ? rejoinSpread() : 0)
+                    joinedOnce = true
+                }
                 recovery.onStatus(channel, subStatus)
             })
 
@@ -162,9 +175,14 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
         // The desktop app's document stays visible in the tray: the window's own state says when it is
         // shown again, and a tab's visibility in a browser.
         const stopWatchingPage = onPageShownOrHidden(shown => {
-            if (shown) scheduleResync()
+            if (!shown) return
+            returnedAt = Date.now()
+            scheduleResync()
         })
-        const onOnline = () => scheduleResync()
+        const onOnline = () => {
+            returnedAt = Date.now()
+            scheduleResync()
+        }
         window.addEventListener('online', onOnline)
 
         return () => {
