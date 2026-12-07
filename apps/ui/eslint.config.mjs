@@ -10,7 +10,6 @@ const MAX_LINES_ERROR = 1000;
 // The files already over MAX_LINES_ERROR, each held at its size of 07/12/2026: it may only shrink. Lower the
 // number when a split makes it shorter, and drop the entry once the file is under MAX_LINES_ERROR.
 const FROZEN_LONG_FILES = {
-  "components/chat/AgentChat.tsx": 1337,
   "lib/apps/linkedin/tools.ts": 1296,
   "app/api/_actions/agent.actions.ts": 1047,
 };

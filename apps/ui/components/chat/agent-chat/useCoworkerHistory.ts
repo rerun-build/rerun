@@ -1,0 +1,164 @@
+'use client'
+
+import { bestEffort, sleep } from '@rerun/contracts'
+import type { UIMessage } from 'ai'
+import { useEffect, useRef, useState, type RefObject } from 'react'
+
+import { fetchSessionActiveRun } from '@/app/api/_actions/session.actions'
+import type { useEngineConversation } from '@/hooks/useEngineConversation'
+import type { useSkillProposals } from '@/hooks/useSkillProposals'
+import { fetchSessionSnapshot } from '@/lib/chat/session-snapshot'
+
+const HISTORY_RETRY_MS = 600
+
+type EngineConversation = ReturnType<typeof useEngineConversation>
+
+type CoworkerHistoryOptions = {
+    active: boolean
+    agentId: string
+    sessionId: string | null
+    // The conversation to show is still being looked up (General's): its history is on its way, not empty.
+    sessionPending: boolean
+    sessionWorking: boolean
+    initialRunId?: string | null
+    sessionIdRef: RefObject<string | null>
+    activeRunIdRef: RefObject<string | null>
+    conversation: Pick<EngineConversation, 'messages' | 'setMessages' | 'status' | 'mountedRef' | 'readHistoryOrNothing' | 'applyHistory' | 'attachToRun' | 'setSeededUsage' | 'conversationWindow'>
+    proposals: Pick<ReturnType<typeof useSkillProposals>, 'seed' | 'refresh'>
+    // A failure the engine read back, shown unless it is over by now.
+    showReplayedRunError: (error: string) => void
+}
+
+/**
+ * What a coworker's conversation reads when it opens: its snapshot (the last turns, the usage of its
+ * last run, its skill proposals, the failure of a run nobody watched), or the run it is opened on, and
+ * any run already in flight, attached to so its stream is replayed.
+ */
+export function useCoworkerHistory({ active, agentId, sessionId, sessionPending, sessionWorking, initialRunId, sessionIdRef, activeRunIdRef, conversation, proposals, showReplayedRunError }: CoworkerHistoryOptions) {
+    const { messages, setMessages, status, mountedRef, readHistoryOrNothing, applyHistory, attachToRun, setSeededUsage, conversationWindow } = conversation
+    const { openOn } = conversationWindow
+
+    const [historyLoading, setHistoryLoading] = useState(false)
+    const historyLoadedRef = useRef<string | null>(null)
+    const [historyReadFor, setHistoryReadFor] = useState<string | null>(null)
+    // The session whose snapshot is on its way: it answers the active-run question too, so the
+    // separate lookup below waits for it instead of racing it.
+    const [snapshotPendingFor, setSnapshotPendingFor] = useState<string | null>(null)
+    const sessionWorkingRef = useRef(sessionWorking)
+    const seedProposalsRef = useRef(proposals.seed)
+    const refreshProposalsRef = useRef(proposals.refresh)
+    useEffect(() => {
+        sessionWorkingRef.current = sessionWorking
+        seedProposalsRef.current = proposals.seed
+        refreshProposalsRef.current = proposals.refresh
+    })
+    const proposalsLoadedRef = useRef<string | null>(null)
+    const [attachRunId, setAttachRunId] = useState<string | null>(initialRunId ?? null)
+    const attachedRunRef = useRef<string | null>(null)
+
+    // The run the engine said holds the conversation when its history was read: what a queue found
+    // waiting at load is judged against, before the board has read its sessions.
+    const [snapshotRun, setSnapshotRun] = useState<{ sessionId: string; runId: string | null } | null>(null)
+    useEffect(() => {
+        if (!active || !sessionId || historyLoadedRef.current === sessionId || messages.length > 0) return
+        // A kickoff conversation: the attach further down owns its first read (retried until the
+        // engine has stored the message, then the replay of the stream).
+        if (initialRunId) return
+        historyLoadedRef.current = sessionId
+        setHistoryLoading(true)
+        setSnapshotPendingFor(sessionId)
+        fetchSessionSnapshot(sessionId)
+            .then(snapshot => {
+                // A run attached while this fetch was in flight: the transcript is the stream's
+                // now, and writing the persisted history back would wipe what it has emitted.
+                if (snapshot.messages.length > 0 && !attachedRunRef.current) {
+                    setMessages(snapshot.messages as UIMessage[])
+                    openOn(snapshot)
+                }
+                if (snapshot.usage) setSeededUsage(snapshot.usage)
+                seedProposalsRef.current(sessionId, snapshot.proposals)
+                proposalsLoadedRef.current = sessionId
+                setSnapshotRun({ sessionId, runId: snapshot.activeRunId ?? null })
+                if (sessionIdRef.current !== sessionId) return
+                // The engine never writes a failure into the transcript, so without this a run that
+                // died before answering leaves the conversation looking like nothing ever happened.
+                if (snapshot.lastError) showReplayedRunError(snapshot.lastError)
+                if (snapshot.activeRunId && sessionWorkingRef.current && !activeRunIdRef.current) setAttachRunId(snapshot.activeRunId)
+            })
+            .catch(() => {})
+            .finally(() => {
+                setHistoryLoading(false)
+                setHistoryReadFor(sessionId)
+                setSnapshotPendingFor(null)
+            })
+    }, [active, sessionId, messages.length, setMessages, initialRunId, showReplayedRunError, openOn, setSeededUsage, sessionIdRef, activeRunIdRef])
+    // From the first frame a conversation is on screen, not once the effect above has asked for its
+    // history: the empty state would flash in between, as if the conversation had nothing in it.
+    const historyAwaited = historyLoading || (messages.length === 0 && (sessionPending || (active && !!sessionId && !initialRunId && historyReadFor !== sessionId)))
+
+    // Run already in flight when the conversation opens: the kickoff started server-side right
+    // after agent creation (see startKickoffAction), or a run a schedule / a trigger / another
+    // agent started on its own. Both attach the same way, only the run id is found differently:
+    // the kickoff hands it over, the others are resolved from the engine below.
+    useEffect(() => {
+        if (initialRunId) setAttachRunId(initialRunId)
+    }, [initialRunId])
+
+    useEffect(() => {
+        if (!active || !sessionId || !sessionWorking || attachRunId || status !== 'ready') return
+        if (snapshotPendingFor === sessionId) return
+        // This chat is streaming its own run: attaching would be reattaching to itself.
+        if (activeRunIdRef.current) return
+        let cancelled = false
+        bestEffort(
+            fetchSessionActiveRun(sessionId).then(runId => {
+                if (!cancelled && runId) setAttachRunId(runId)
+            }),
+            'chat: read the run the session is working on',
+        )
+        return () => {
+            cancelled = true
+        }
+    }, [active, sessionId, sessionWorking, attachRunId, status, snapshotPendingFor, activeRunIdRef])
+
+    // Load the persisted messages (retrying while the engine hasn't written the first one yet),
+    // then replay the run stream from its start via /api/chat/resume, and read the transcript back
+    // once the run is over so nothing the replay got wrong survives it.
+    useEffect(() => {
+        if (!attachRunId || !active || !sessionId || attachedRunRef.current === attachRunId) return
+        attachedRunRef.current = attachRunId
+        historyLoadedRef.current = sessionId
+        activeRunIdRef.current = attachRunId
+        if (proposalsLoadedRef.current !== sessionId) {
+            proposalsLoadedRef.current = sessionId
+            bestEffort(refreshProposalsRef.current(), 'chat: read the skill proposals')
+        }
+        ;(async () => {
+            setHistoryLoading(true)
+            try {
+                for (let i = 0; i < 5; i++) {
+                    const data = await readHistoryOrNothing()
+                    if (data.length > 0) {
+                        if (mountedRef.current) applyHistory(data)
+                        break
+                    }
+                    await sleep(HISTORY_RETRY_MS)
+                }
+            } finally {
+                if (mountedRef.current) setHistoryLoading(false)
+            }
+            if (!mountedRef.current) return
+            // The run id came from a list that may be seconds old, and the history above may already
+            // hold the answer: the engine's status decides whether its stream is replayed. The run this
+            // conversation was opened on already carries its own failure: a schedule opened from the
+            // inbox has no stream left to replay the error through.
+            await attachToRun(agentId, attachRunId, {
+                onRun: run => {
+                    if (run?.status === 'error' && run.error && sessionIdRef.current === sessionId) showReplayedRunError(run.error)
+                },
+            })
+        })()
+    }, [attachRunId, initialRunId, active, sessionId, agentId, attachToRun, readHistoryOrNothing, applyHistory, showReplayedRunError, mountedRef, sessionIdRef, activeRunIdRef])
+
+    return { historyAwaited, attachRunId, snapshotRun }
+}
