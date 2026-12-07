@@ -1,0 +1,116 @@
+import type { Provider } from '@rerun/contracts'
+import { buildBrainSection, buildForemanBrainSection } from '../../brain/prompt.js'
+import { readAgentDbSchema } from '../../db/agentDb.js'
+import { listMembers, type Member } from '../../db/repos/members.js'
+import { readSharedDbSchema } from '../../db/sharedDb.js'
+import { buildMemoryIndex } from '../../memory/index.js'
+import { paidDataOffered } from '../../paid-data/price.js'
+import { offersTeamRequests, runsUnattended, type RunTrigger } from '../../runtime/context.js'
+import { buildScheduleIndex } from '../../schedules/index.js'
+import { buildSkillIndex } from '../../skills/index.js'
+import { runOffersComputer } from '../../tools/builtin/computer.js'
+import { offersTakeover } from '../../tools/builtin/hitl.js'
+import { buildMcpIndex } from '../../tools/mcp-index.js'
+import type { McpCatalogEntry } from '../../tools/mcp-search.js'
+import type { HeldGroup } from '../../tools/tool-search.js'
+import { buildTriggerIndex } from '../../triggers/index.js'
+import { noComputerLinked, remoteComputersNote } from '../remote-computers-note.js'
+import type { TurnOrder } from '../turn-order.js'
+import type { LoadedAgent } from '../types.js'
+import { readOrLeaveOut } from './section.js'
+import { SHARED_SCHEMA_BUDGET } from './sections/shared-database.js'
+
+// `foreman` is the Chief of Staff in a conversation, `checkin` the Chief of Staff woken on its own.
+export type PromptKind = 'coworker' | 'foreman' | 'checkin'
+
+// The tools a run does not send to the model: the MCP tools of a heavy set, and its own tools of the
+// families reached on demand.
+export type HeldBack = { mcp?: McpCatalogEntry[]; tools?: HeldGroup[] }
+
+export type PromptRun = { agent: LoadedAgent; trigger: RunTrigger; provider: Provider; order: TurnOrder; heldBack: Promise<HeldBack> }
+
+// Everything the sections read, computed once per prompt. A store a kind never shows is not read for it.
+export type PromptContext = Omit<PromptRun, 'heldBack'> & {
+    kind: PromptKind
+    tools: LoadedAgent['config']['tools']
+    calledByCoworker: boolean
+    learns: boolean
+    // A sub-coworker talks to the coworker that called it, never to a person.
+    conversational: boolean
+    computer: boolean
+    takeover: boolean
+    paidDataShown: boolean
+    computers: string | null
+    computerLink: boolean
+    teamRequests: boolean
+    skillIndex: string
+    scheduleIndex: string
+    triggerIndex: string
+    memoryIndex: string
+    mcpIndex: string
+    dbSchema: string
+    sharedDbSchema: string
+    brain: string
+    heldTools: HeldGroup[]
+    members: Member[]
+}
+
+export type PromptSection = (ctx: PromptContext) => string
+
+// The Chief of Staff called by a coworker reads the brain as that coworker would.
+function readBrain(kind: PromptKind, agentId: string, calledByCoworker: boolean): Promise<string> {
+    if (kind === 'coworker') return buildBrainSection(calledByCoworker, agentId)
+    return calledByCoworker ? buildBrainSection(true) : buildForemanBrainSection()
+}
+
+export async function readPromptContext(kind: PromptKind, { agent, trigger, provider, order, heldBack }: PromptRun): Promise<PromptContext> {
+    const tools = agent.config.tools
+    const checkin = kind === 'checkin'
+    const calledByCoworker = trigger.source === 'chat' && trigger.calledBy !== undefined
+    const conversational = kind !== 'coworker' || !agent.config.ephemeral
+    const read = <T>(sectionName: string, wanted: boolean, work: () => Promise<T>, fallback: T): Promise<T> => (wanted ? readOrLeaveOut(sectionName, agent.id, work(), fallback) : Promise.resolve(fallback))
+
+    const [skillIndex, scheduleIndex, triggerIndex, memoryIndex, mcpIndex, dbSchema, sharedDbSchema, brain, held, paidDataShown, computers, computerLink, members] = await Promise.all([
+        read('skills', tools.skills, () => buildSkillIndex(agent.id), ''),
+        read('scheduled_tasks', tools.schedule, () => buildScheduleIndex(agent.id), ''),
+        read('webhook_triggers', !checkin && tools.trigger, () => buildTriggerIndex(agent.id), ''),
+        read('memory_index', tools.memory, () => buildMemoryIndex(agent.id), ''),
+        read('connected_services', !checkin, () => heldBack.then(held => buildMcpIndex(agent, provider, held.mcp)), ''),
+        read('database', !checkin && tools.db, () => readAgentDbSchema(agent.id), ''),
+        read('shared_database', tools.sharedDb, () => readSharedDbSchema(SHARED_SCHEMA_BUDGET), ''),
+        read('company_brain', tools.brain, () => readBrain(kind, agent.id, calledByCoworker), ''),
+        read<HeldBack>('tools_on_demand', !checkin, () => heldBack, {}),
+        read('paid_data', !checkin && tools.paidData, paidDataOffered, false),
+        checkin ? null : remoteComputersNote(tools.remoteComputers),
+        checkin || runsUnattended(trigger) ? false : noComputerLinked(tools.remoteComputers),
+        read<Member[]>('member_instructions', checkin, listMembers, []),
+    ])
+
+    return {
+        kind,
+        agent,
+        trigger,
+        provider,
+        order,
+        tools,
+        calledByCoworker,
+        learns: agent.config.selfImprovement.enabled,
+        conversational,
+        computer: runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection),
+        takeover: offersTakeover(agent.config),
+        paidDataShown,
+        computers,
+        computerLink,
+        teamRequests: conversational && offersTeamRequests(trigger),
+        skillIndex,
+        scheduleIndex,
+        triggerIndex,
+        memoryIndex,
+        mcpIndex,
+        dbSchema,
+        sharedDbSchema,
+        brain,
+        heldTools: held.tools ?? [],
+        members,
+    }
+}

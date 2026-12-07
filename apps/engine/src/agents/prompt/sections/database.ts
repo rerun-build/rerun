@@ -1,0 +1,15 @@
+import { productText } from '../../../brand/brand.js'
+import type { PromptSection } from '../context.js'
+import { section } from '../section.js'
+
+const databaseNote = (sharedDb: boolean) =>
+    `${sharedDb ? 'You have a private SQL database that no other coworker can read.' : 'You have one private SQL database, and only one.'} It is the default home for any data you produce, collect, or persist: records, lists, structured or tabular results, extracted facts, intermediate outputs, anything you might later query, filter, count, or update. Reach for the database first (db_query to read, db_execute to write) instead of writing data into files. Do not dump results into a JSON, CSV, Markdown, or text file in your workspace when that data belongs in a table, because anything left in a file is invisible to your db_ tools and hard for the user to query. Files are only for genuine deliverables the user opens (a document, report, PDF, chart, exported dataset, page, or code) and for throwaway scratch a script needs on disk. When a script (Python, Node, shell) stores or reads structured data, it MUST open ${sharedDb ? 'a Rerun database through its environment variable, RERUN_AGENT_DB for this private one and RERUN_SHARED_DB for the shared one' : 'this same database through the RERUN_AGENT_DB environment variable'}, which holds its absolute path (e.g. sqlite3.connect(os.environ["RERUN_AGENT_DB"]) in Python). Never create a .db file of your own anywhere. When you are unsure whether something belongs in the database or in a file, ask the user before choosing.`
+
+const FOREMAN_COWORKER_DATABASES_NOTE =
+    "That private database is yours. Each coworker's own database is another one, reached with coworker_db_query and coworker_db_execute, passing its id: never confuse the two."
+
+export const databaseSection: PromptSection = ({ kind, tools, dbSchema }) => {
+    if (!tools.db) return ''
+    const note = kind === 'coworker' ? productText(databaseNote(tools.sharedDb)) : `${productText(databaseNote(tools.sharedDb))} ${FOREMAN_COWORKER_DATABASES_NOTE}`
+    return section('database', `${note}${dbSchema ? `\n\n${dbSchema}` : ''}`)
+}

@@ -63,6 +63,7 @@ const { contextTextPart } = await import('@rerun/contracts')
 const buildSystemPrompt = async (...args: Parameters<typeof buildSystemPromptBlocks>) => systemPromptText(await buildSystemPromptBlocks(...args))
 const { getSharedDb } = await import('../db/sharedDb.js')
 const { workspaceDir, sharedDir } = await import('../config/paths.js')
+const { logger } = await import('../lib/logger.js')
 
 function agentWith(overrides: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) {
     return {
@@ -141,6 +142,22 @@ describe('buildSystemPrompt state sections', () => {
         expect(prompt).not.toContain('<connected_services>')
         expect(prompt).toMatch(/<database>[\s\S]*ask the user before choosing\.\n<\/database>/)
         expect(prompt).toMatch(/<shared_database>[\s\S]*at the same time\.\n<\/shared_database>/)
+    })
+
+    it('logs each section it leaves out, with its name and the error', async () => {
+        const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined as never)
+        sources.failing = new Set<Source>(['skills', 'memory', 'agentDb', 'mcp'])
+        try {
+            await buildSystemPrompt(agentWith({ tools: everyIndex }))
+            const leftOut = warn.mock.calls.map(([fields]) => fields as unknown as Record<string, unknown>).filter(fields => 'section' in fields)
+            expect(leftOut.map(fields => fields.section).sort()).toEqual(['connected_services', 'database', 'memory_index', 'skills'])
+            for (const fields of leftOut) {
+                expect(fields.agent).toBe('gapsagent')
+                expect(fields.err).toBeInstanceOf(Error)
+            }
+        } finally {
+            warn.mockRestore()
+        }
     })
 
     it('falls back to the default soul when the agent has none', async () => {
@@ -464,6 +481,17 @@ describe('recallContext', () => {
     it('adds nothing when the recall fails', async () => {
         sources.recallFails = true
         expect(await recallContext(agentWith({ tools: { memory: true } }), 'hello')).toBe('')
+    })
+
+    it('logs a recall that fails', async () => {
+        const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined as never)
+        sources.recallFails = true
+        try {
+            await recallContext(agentWith({ tools: { memory: true } }), 'hello')
+            expect(warn).toHaveBeenCalledWith(expect.objectContaining({ section: 'relevant_memories', agent: 'gapsagent', err: expect.any(Error) }), 'system prompt section left out')
+        } finally {
+            warn.mockRestore()
+        }
     })
 
     it('does not search at all without memory or without text', async () => {
