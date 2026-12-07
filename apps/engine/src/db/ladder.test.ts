@@ -562,3 +562,36 @@ describe('brain.db v3 to v4', () => {
         expect((await client.execute('SELECT count(*) AS n FROM brain_chunks')).rows[0].n).toBe(40)
     })
 })
+
+describe('shared.db v0 to v1', () => {
+    it('adds who created each table, keeps the tables the coworkers already made, and replays without harm', async () => {
+        const client = freshFile('v0-shared')
+        await client.execute('CREATE TABLE leads (id INTEGER PRIMARY KEY, name TEXT)')
+        await client.execute("INSERT INTO leads (name) VALUES ('Acme')")
+
+        await migrateSqlite(client, SHARED_DB_MIGRATIONS, 'v0-shared.db')
+        await SHARED_DB_MIGRATIONS[0].up(client)
+
+        expect(await sqliteVersion(client)).toBe(1)
+        expect(await columns(client, '_rerun_shared_tables')).toEqual(['table_name', 'created_by', 'created_at'])
+        expect((await client.execute('SELECT count(*) AS n FROM _rerun_shared_tables')).rows[0].n).toBe(0)
+        expect((await client.execute('SELECT name FROM leads')).rows.map(row => row.name)).toEqual(['Acme'])
+    })
+})
+
+describe('brain.db v0 to v1', () => {
+    it('creates the baseline over a file from before the ladder, keeps its pages, and replays without harm', async () => {
+        const client = freshFile('v0-brain')
+        await client.execute('CREATE TABLE brain_pages (slug TEXT PRIMARY KEY, title TEXT NOT NULL, type TEXT NOT NULL, hash TEXT NOT NULL, updated_at TEXT NOT NULL, updated_by TEXT NOT NULL)')
+        await client.execute("INSERT INTO brain_pages VALUES ('pricing', 'Pricing', 'offering', 'h1', '2026-01-01', 'seed')")
+
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 1), 'v0-brain.db')
+        await BRAIN_DB_MIGRATIONS[0].up(client)
+
+        expect(await sqliteVersion(client)).toBe(1)
+        const tables = (await client.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'brain_%' AND name NOT LIKE '%_fts_%' ORDER BY name")).rows.map(r => String(r.name))
+        expect(tables).toEqual(expect.arrayContaining(['brain_chunks', 'brain_chunks_fts', 'brain_links', 'brain_pages', 'brain_proposals', 'brain_revisions']))
+        expect(await vectorIndexes(client)).toContain('brain_chunks_vec_idx')
+        expect((await client.execute('SELECT slug FROM brain_pages')).rows.map(r => r.slug)).toEqual(['pricing'])
+    })
+})

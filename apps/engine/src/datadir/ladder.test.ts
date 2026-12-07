@@ -9,7 +9,7 @@ const { beforeEach, describe, expect, it } = await import('vitest')
 const { chmod, mkdir, readFile, readdir, rm, stat, symlink, writeFile } = await import('node:fs/promises')
 const { existsSync } = await import('node:fs')
 const { RERUN_CONNECTION_ID } = await import('@rerun/contracts')
-const { agentEnvPath, agentDir, agentsDir, boxBrandPath, boxPlanPath, brainSkillsDir, configPath, connectionsDir, connectionsMigratedPath, dataVersionPath, mcpCredentialsDir, mcpDir, mcpPackagesDir, mcpPendingPath, mcpTokenPath, remoteComputersPath, remoteDir, vaultDir } = await import('../config/paths.js')
+const { agentEnvPath, agentDir, agentsDir, boxBrandPath, boxPlanPath, brainSkillsDir, codexHomeDir, configPath, connectionEnvPath, connectionsDir, connectionsMigratedPath, dataVersionPath, mcpCredentialsDir, mcpDir, mcpPackagesDir, mcpPendingPath, mcpTokenPath, remoteComputersPath, remoteDir, skillsDir, vaultDir, workspaceDir } = await import('../config/paths.js')
 const { writeEnvFile, readEnvFile } = await import('../lib/env-file.js')
 const { raw } = await import('../db/client.js')
 const { buildCommit } = await import('../runtime/build-info.js')
@@ -19,6 +19,9 @@ const { loadConnectionFromDisk } = await import('../connections/loader.js')
 const { DATA_DIR_MIGRATIONS, DATA_DIR_VERSION } = await import('./migrations.js')
 const { migrateDataDir, prepareDataDir } = await import('./ladder.js')
 const { readDataVersion, writeDataVersion } = await import('./version.js')
+const { resetKeyringForTests } = await import('../secrets/keyring.js')
+const { sealContent } = await import('../secrets/seal.js')
+const { randomBytes } = await import('node:crypto')
 
 type Step = (typeof DATA_DIR_MIGRATIONS)[number]
 
@@ -123,6 +126,53 @@ describe('a data-dir from before the ladder', () => {
 
         expect(readDataVersion()).toBe(DATA_DIR_VERSION)
         expect(await readEnvFile(agentEnvPath('alpha'))).toEqual({ ANTHROPIC_API_KEY: 'k' })
+    })
+})
+
+describe('v0 to v1: baseline', () => {
+    type Written = { id: string; config: Record<string, unknown>; env: string }
+
+    async function writtenConnections(): Promise<Written[]> {
+        const ids = (await readdir(connectionsDir(), { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name)
+        return Promise.all(
+            ids.map(async id => ({
+                id,
+                config: JSON.parse(await readFile(resolve(connectionsDir(), id, 'connection.json'), 'utf8')) as Record<string, unknown>,
+                env: await readFile(connectionEnvPath(id), 'utf8'),
+            })),
+        )
+    }
+
+    it('writes each connection, and each agent pointing at its own, as the step shipped', async () => {
+        await mkdir(agentDir('alpha'), { recursive: true })
+        await writeFile(configPath('alpha'), JSON.stringify({ name: 'alpha', provider: 'openrouter', openrouterBaseUrl: 'https://router.example.com/v1', openrouterModels: ['acme/large'] }), 'utf8')
+        await writeEnvFile(agentEnvPath('alpha'), { OPENROUTER_API_KEY: 'or-key', MY_VAR: 'kept' })
+        await mkdir(resolve(agentDir('beta'), '.codex'), { recursive: true })
+        await writeFile(configPath('beta'), JSON.stringify({ name: 'beta', provider: 'codex' }), 'utf8')
+        await writeFile(resolve(agentDir('beta'), '.codex', 'auth.json'), '{"tokens":{}}', 'utf8')
+        await writeEnvFile(agentEnvPath('beta'), { CODEX_OAUTH_TOKEN: 'cx', CODEX_OAUTH_REFRESH_TOKEN: 'cx-r' })
+
+        await migrateDataDir()
+
+        expect(readDataVersion()).toBe(DATA_DIR_VERSION)
+        const byProvider = new Map((await writtenConnections()).map(c => [c.config.provider, c]))
+        const openrouter = byProvider.get('openrouter')!
+        expect(openrouter.config).toMatchObject({ name: 'OpenRouter (alpha)', baseUrl: 'https://router.example.com/v1', extraModels: ['acme/large'] })
+        expect(openrouter.config.models).toHaveLength(18)
+        expect((openrouter.config.models as string[])[0]).toBe('anthropic/claude-fable-5.2')
+        expect(openrouter.env).toBe('OPENROUTER_API_KEY=or-key')
+        const codex = byProvider.get('codex')!
+        expect(codex.config).toMatchObject({ name: 'Codex (beta)', extraModels: [], models: ['gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna'] })
+        expect(codex.env).toBe('CODEX_OAUTH_TOKEN=cx\nCODEX_OAUTH_REFRESH_TOKEN=cx-r')
+        expect(await readFile(resolve(codexHomeDir(codex.id), 'auth.json'), 'utf8')).toBe('{"tokens":{}}')
+
+        const alpha = JSON.parse(await readFile(configPath('alpha'), 'utf8')) as Record<string, unknown>
+        expect(alpha).toMatchObject({ name: 'alpha', kind: 'user', provider: 'openrouter', connectionId: openrouter.id, verbosity: 'normal', pinnedDisplay: null })
+        expect(alpha.openrouterBaseUrl).toBeUndefined()
+        expect((alpha.tools as Record<string, boolean>).remoteComputers).toBe(true)
+        expect((await stat(configPath('alpha'))).mode & 0o777).toBe(0o600)
+        expect(await readEnvFile(agentEnvPath('alpha'))).toEqual({ MY_VAR: 'kept' })
+        expect(JSON.parse(await readFile(configPath('beta'), 'utf8')).connectionId).toBe(codex.id)
     })
 })
 
@@ -261,6 +311,109 @@ describe('v4 to v5: vault', () => {
     })
 })
 
+describe('v5 to v6: vault-adopt', () => {
+    type Item = { id: string; config: Record<string, unknown>; env: string }
+
+    beforeEach(async () => {
+        await rm(vaultDir(), { recursive: true, force: true })
+        await mkdir(vaultDir(), { recursive: true })
+    })
+
+    async function vaultItems(): Promise<Item[]> {
+        const ids = (await readdir(vaultDir(), { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name)
+        return Promise.all(
+            ids.map(async id => ({
+                id,
+                config: JSON.parse(await readFile(resolve(vaultDir(), id, 'item.json'), 'utf8')) as Record<string, unknown>,
+                env: await readFile(resolve(vaultDir(), id, '.env'), 'utf8'),
+            })),
+        )
+    }
+
+    // What a hub from before the Vault left in a coworker's folder: servers in its config, keys in its
+    // `.env`, a token in `mcp/`, a skill, and the registry entry naming all of it.
+    async function coworkerFromV5(id: string, notionKey: string) {
+        const servers = [
+            { name: 'notion', transport: 'http', url: 'https://notion.test/mcp', headers: { Authorization: 'Bearer ${RERUN_SVC_NOTION_KEY}', 'x-rerun-agent': id } },
+            { name: 'linear', transport: 'http', url: 'https://linear.test/mcp' },
+        ]
+        await mkdir(mcpDir(id), { recursive: true })
+        await writeFile(configPath(id), JSON.stringify({ name: id, displayName: id.toUpperCase(), mcpServers: servers }), 'utf8')
+        await writeEnvFile(agentEnvPath(id), { RERUN_SVC_NOTION_KEY: notionKey, MY_VAR: 'kept' })
+        await writeFile(mcpTokenPath(id, 'linear'), JSON.stringify({ accessToken: `lin-${id}`, obtainedAt: 1 }), 'utf8')
+        await mkdir(resolve(skillsDir(id), 'notion-howto'), { recursive: true })
+        await writeFile(resolve(skillsDir(id), 'notion-howto', 'SKILL.md'), '---\nname: Notion how-to\ndescription: Pages and databases\n---\nSearch before you write.\n', 'utf8')
+        await mkdir(resolve(workspaceDir(id), '.rerun'), { recursive: true })
+        const services = {
+            notion: { status: 'active', config: {}, mcpServers: ['notion'], envKeys: ['RERUN_SVC_NOTION_KEY'], skills: ['notion-howto'], installedAt: '2026-10-01T00:00:00.000Z' },
+            linear: { status: 'active', config: {}, mcpServers: ['linear'], envKeys: [], skills: [], oauth: { serverName: 'linear', url: 'https://linear.test/mcp' }, label: 'ops@acme.test' },
+            gmail: { status: 'active', config: {}, mcpServers: [], envKeys: [], skills: [], composio: { toolkit: 'gmail' } },
+        }
+        await writeFile(resolve(workspaceDir(id), '.rerun', 'services.json'), JSON.stringify({ services }), 'utf8')
+    }
+
+    const folderOf = async (id: string) => [await readFile(configPath(id), 'utf8'), await readFile(agentEnvPath(id), 'utf8'), await readFile(mcpTokenPath(id, 'linear'), 'utf8')]
+
+    it('makes an item of every keyed or signed-in app, one for the coworkers keyed alike, and leaves their folders as they were, from v5', async () => {
+        await coworkerFromV5('alpha', 'shared-key')
+        await coworkerFromV5('beta', 'shared-key')
+        const before = [await folderOf('alpha'), await folderOf('beta')]
+        await writeDataVersion(5)
+
+        await migrateDataDir()
+
+        expect(readDataVersion()).toBe(DATA_DIR_VERSION)
+        const items = await vaultItems()
+        const notion = items.filter(item => item.config.slug === 'notion')
+        expect(notion).toHaveLength(1)
+        expect([...(notion[0].config.agentIds as string[])].sort()).toEqual(['alpha', 'beta'])
+        expect(notion[0].config).toMatchObject({ kind: 'service', name: 'notion', status: 'active', sharedWithAll: false, createdBy: null })
+        expect(notion[0].config.label).toBeUndefined()
+        expect(notion[0].config.skills).toEqual([{ slug: 'notion-howto', name: 'Notion how-to', description: 'Pages and databases', body: 'Search before you write.' }])
+        expect((notion[0].config.mcpServers as Array<{ headers: Record<string, string> }>)[0].headers).toEqual({ Authorization: 'Bearer ${RERUN_SVC_NOTION_KEY}', 'x-rerun-agent': '${RERUN_AGENT_ID}' })
+        expect(notion[0].env).toBe('RERUN_SVC_NOTION_KEY=shared-key')
+        expect((await stat(resolve(vaultDir(), notion[0].id, 'item.json'))).mode & 0o777).toBe(0o600)
+
+        const linear = items.filter(item => item.config.slug === 'linear')
+        expect(linear.map(item => item.config.agentIds).sort()).toEqual([['alpha'], ['beta']])
+        for (const item of linear) {
+            const [agentId] = item.config.agentIds as string[]
+            expect(item.config).toMatchObject({ label: 'ops@acme.test', oauth: { serverName: 'linear', url: 'https://linear.test/mcp' } })
+            expect(JSON.parse(await readFile(resolve(vaultDir(), item.id, 'tokens', 'linear.json'), 'utf8'))).toEqual({ accessToken: `lin-${agentId}`, obtainedAt: 1 })
+        }
+        expect(items.filter(item => item.config.slug === 'gmail')).toEqual([])
+
+        const adopted = JSON.parse(await readFile(resolve(vaultDir(), 'adopted.json'), 'utf8')) as { agents: Record<string, Record<string, { itemId: string; installedAt: string | null }>> }
+        expect(adopted.agents.alpha.notion).toEqual({ itemId: notion[0].id, installedAt: '2026-10-01T00:00:00.000Z' })
+        expect(Object.keys(adopted.agents.beta).sort()).toEqual(['linear', 'notion'])
+        expect([await folderOf('alpha'), await folderOf('beta')]).toEqual(before)
+    })
+
+    it('replays without harm', async () => {
+        const step = DATA_DIR_MIGRATIONS.find(s => s.id === 'vault-adopt')!
+        await coworkerFromV5('alpha', 'k')
+        await step.up()
+        const first = await vaultItems()
+        await step.up()
+        expect(await vaultItems()).toEqual(first)
+    })
+
+    it('adopts nothing while the keys it would copy are sealed and the engine holds no key', async () => {
+        await coworkerFromV5('alpha', 'k')
+        await writeFile(agentEnvPath('alpha'), sealContent('RERUN_SVC_NOTION_KEY=k', 'env', { id: '7777777777777777', key: randomBytes(32) }), 'utf8')
+        resetKeyringForTests()
+        await writeDataVersion(5)
+        try {
+            await expect(migrateDataDir()).rejects.toThrow()
+            expect(readDataVersion()).toBe(5)
+            expect(await vaultItems()).toEqual([])
+        } finally {
+            await rm(agentsDir(), { recursive: true, force: true })
+            resetKeyringForTests()
+        }
+    })
+})
+
 describe('v6 to v7: gpt-6-2-models', () => {
     const gpt62 = DATA_DIR_MIGRATIONS.find(s => s.id === 'gpt-6-2-models')!
     const modelsOf = async (id: string) => (await loadConnectionFromDisk(id)).config.models
@@ -298,6 +451,19 @@ describe('v6 to v7: gpt-6-2-models', () => {
         const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], extraModels: [], keys: {} })
         await expect(gpt62.up()).resolves.toBeUndefined()
         expect(await modelsOf(codex.id)).toEqual(['gpt-6-sol', 'gpt-6.2-sol', 'gpt-6.2-astra'])
+    })
+
+    it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
+        const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], extraModels: [], keys: {} })
+        await writeFile(connectionEnvPath(codex.id), sealContent('CODEX_OAUTH_TOKEN=t', 'env', { id: '8888888888888888', key: randomBytes(32) }), 'utf8')
+        resetKeyringForTests()
+        try {
+            await expect(gpt62.up()).resolves.toBeUndefined()
+            expect(JSON.parse(await readFile(resolve(connectionsDir(), codex.id, 'connection.json'), 'utf8')).models).toEqual(['gpt-6-sol'])
+        } finally {
+            await rm(connectionsDir(), { recursive: true, force: true })
+            resetKeyringForTests()
+        }
     })
 })
 

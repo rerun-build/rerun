@@ -145,6 +145,11 @@ Rules:
 1. Any change to what lives on disk is a new step at the end of its ladder.
 2. A shipped step is never edited nor removed. The registry snapshots in `src/datadir/ladder.test.ts`
    and `src/db/ladder.test.ts`, and the per-version `system.db` schema snapshot, fail when one is.
+   Its body lives in `src/datadir/steps/` or `src/db/frozen/`, a copy of what it ran when it shipped:
+   it imports no live module of the engine (only node, packages, the logger and other frozen files),
+   so a later change to a store, a schema or a default never changes what an old data-dir goes
+   through. What it needs of the running engine (the data-dir, `rerun.db`, the keyring) comes in
+   through `StepIo` (`src/datadir/step-io.ts`). `src/datadir/frozen-steps.test.ts` fails otherwise.
 3. A step must be re-runnable (a crash between the step and the version write replays it) and must
    not break the engine still running beside it: `rerun update` migrates before the restart. Add
    first, remove in a later step. One exception so far: `brain.db` step 4 and `system.db` step 12

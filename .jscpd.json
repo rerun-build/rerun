@@ -19,6 +19,8 @@
         "**/apps/mobile/api-contract/**",
         "**/apps/ui/app/render/lab/**",
         "**/apps/ui/lib/hairline/**",
-        "**/supabase/migrations/**"
+        "**/supabase/migrations/**",
+        "**/apps/engine/src/datadir/steps/**",
+        "**/apps/engine/src/db/frozen/**"
     ]
 }

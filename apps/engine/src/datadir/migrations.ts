@@ -1,51 +1,22 @@
-import { existsSync } from 'node:fs'
-import { chmod, lstat, mkdir, readdir, rename, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { migrate } from '../db/migrate.js'
 import { latestVersion } from '../db/ladder.js'
-import { foldAgentKeysIntoConnections, switchOnModels } from '../connections/migrate.js'
-import { agentsDir, boxBrandPath, boxPlanPath, brainSkillsDir, configPath, isPathSegment, mcpCredentialsDir, mcpDir, mcpPackagesDir, remoteComputersPath, remoteDir, vaultDir } from '../config/paths.js'
-import { logger } from '../lib/logger.js'
-import { adoptConnectors } from '../vault/adopt.js'
-
-const isMissing = (err: unknown): boolean => (err as NodeJS.ErrnoException).code === 'ENOENT'
-
-async function listDirOrEmpty(dir: string): Promise<string[]> {
-    try {
-        return await readdir(dir)
-    } catch (err) {
-        if (!isMissing(err)) logger.warn({ dir, err: (err as Error).message }, 'data-dir migration: folder left unread')
-        return []
-    }
-}
-
-// Checked with lstat first: a link planted among the files must never have its target's mode
-// changed. A missing path is nothing to do; any other failure is logged and skipped, so one stray
-// file does not keep the engine from booting.
-async function chmodRegular(path: string, mode: number, kind: 'file' | 'dir'): Promise<void> {
-    try {
-        const info = await lstat(path)
-        if (kind === 'file' ? !info.isFile() : !info.isDirectory()) return
-        await chmod(path, mode)
-    } catch (err) {
-        if (!isMissing(err)) logger.warn({ path, err: (err as Error).message }, 'data-dir migration: mode left as is')
-    }
-}
-
-async function listAgentFolders(): Promise<string[]> {
-    const folders: string[] = []
-    for (const name of await listDirOrEmpty(agentsDir())) {
-        if (!isPathSegment(name)) continue
-        const info = await lstat(resolve(agentsDir(), name)).catch(() => null)
-        if (info?.isDirectory()) folders.push(name)
-    }
-    return folders
-}
+import { forgetStoreCaches, stepIo } from './step-io.js'
+import { baseline } from './steps/01-baseline.js'
+import { boxPlan } from './steps/02-box-plan.js'
+import { mcpPackages } from './steps/03-mcp-packages.js'
+import { secretFileModes } from './steps/04-secret-file-modes.js'
+import { vault } from './steps/05-vault.js'
+import { vaultAdopt } from './steps/06-vault-adopt.js'
+import { gpt62Models } from './steps/07-gpt-6-2-models.js'
+import { remoteComputers } from './steps/08-remote-computers.js'
+import { brainSkills } from './steps/09-brain-skills.js'
+import { boxBrand } from './steps/10-box-brand.js'
+import { mcpCredentials } from './steps/11-mcp-credentials.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
 // come back from before it. `up` must be re-runnable: a crash between the step and the version write
-// replays it on the next boot. Per-agent `system.db` and `shared.db` carry their own ladders.
+// replays it on the next boot. Per-agent `system.db` and `shared.db` carry their own ladders. The bodies
+// are frozen in `steps/`, which never imports the engine's live code (see `steps/io.ts`).
 export type DataDirMigration = { version: number; id: string; up: () => Promise<void> }
 
 export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
@@ -55,8 +26,8 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 1,
         id: 'baseline',
         up: async () => {
-            await migrate()
-            await foldAgentKeysIntoConnections()
+            await baseline(stepIo())
+            forgetStoreCaches()
         },
     },
     {
@@ -65,22 +36,14 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         // from before this step keeps running whatever its agents asked for until the hub says so.
         version: 2,
         id: 'box-plan',
-        up: async () => {
-            const target = boxPlanPath()
-            if (existsSync(target)) return
-            const tmp = `${target}.tmp`
-            await writeFile(tmp, `${JSON.stringify({ premiumModels: true }, null, 4)}\n`, 'utf8')
-            await rename(tmp, target)
-        },
+        up: () => boxPlan(stepIo()),
     },
     {
         // Where the MCP packages an agent launches with `npx` are installed once. An engine from
         // before this step never reads it, and one after it fills it on its own.
         version: 3,
         id: 'mcp-packages',
-        up: async () => {
-            await mkdir(mcpPackagesDir(), { recursive: true })
-        },
+        up: () => mcpPackages(stepIo()),
     },
     {
         // `config.json` (MCP server headers and env) and `mcp/*.json` (OAuth tokens, pending device
@@ -88,16 +51,7 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         // are 0600 since this step; the files already there are brought to the same mode here.
         version: 4,
         id: 'secret-file-modes',
-        up: async () => {
-            for (const id of await listAgentFolders()) {
-                await chmodRegular(configPath(id), 0o600, 'file')
-                const mcp = mcpDir(id)
-                for (const name of await listDirOrEmpty(mcp)) {
-                    if (name.endsWith('.json')) await chmodRegular(resolve(mcp, name), 0o600, 'file')
-                }
-                await chmodRegular(mcp, 0o700, 'dir')
-            }
-        },
+        up: () => secretFileModes(stepIo()),
     },
     {
         // The workspace's Vault: accounts and secrets held once on the box and attached to the
@@ -105,10 +59,7 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         // a rollback leaves every coworker on the connectors in its own folder.
         version: 5,
         id: 'vault',
-        up: async () => {
-            await mkdir(vaultDir(), { recursive: true, mode: 0o700 })
-            await chmodRegular(vaultDir(), 0o700, 'dir')
-        },
+        up: () => vault(stepIo()),
     },
     {
         // Every catalog app a coworker installed in its own folder becomes an item of the Vault
@@ -118,8 +69,8 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 6,
         id: 'vault-adopt',
         up: async () => {
-            await mkdir(vaultDir(), { recursive: true, mode: 0o700 })
-            await adoptConnectors()
+            await vaultAdopt(stepIo())
+            forgetStoreCaches()
         },
     },
     {
@@ -129,11 +80,8 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 7,
         id: 'gpt-6-2-models',
         up: async () => {
-            await switchOnModels({
-                codex: ['gpt-6.2-sol', 'gpt-6.2-astra'],
-                openai: ['gpt-6.2-astra', 'gpt-6.2-sol'],
-                openrouter: ['openai/gpt-6.2-astra', 'openai/gpt-6.2-sol'],
-            })
+            await gpt62Models(stepIo())
+            forgetStoreCaches()
         },
     },
     {
@@ -141,46 +89,28 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         // this step never reads it; one after it fills it as computers connect.
         version: 8,
         id: 'remote-computers',
-        up: async () => {
-            await mkdir(remoteDir(), { recursive: true, mode: 0o700 })
-            await chmodRegular(remoteDir(), 0o700, 'dir')
-            if (existsSync(remoteComputersPath())) return
-            const tmp = `${remoteComputersPath()}.tmp`
-            await writeFile(tmp, `${JSON.stringify({ computers: [] }, null, 4)}\n`, { encoding: 'utf8', mode: 0o600 })
-            await rename(tmp, remoteComputersPath())
-        },
+        up: () => remoteComputers(stepIo()),
     },
     {
         // The skills of the Brain, shared by every coworker of the box, created empty. An engine from
         // before this step never reads it, so its coworkers keep exactly the skills of their own folder.
         version: 9,
         id: 'brain-skills',
-        up: async () => {
-            await mkdir(brainSkillsDir(), { recursive: true })
-        },
+        up: () => brainSkills(stepIo()),
     },
     {
         // The brand the machine runs under, Rerun until the hub says otherwise. An engine from before
         // this step never reads it, and one after it keeps there what the hub answered last.
         version: 10,
         id: 'box-brand',
-        up: async () => {
-            const target = boxBrandPath()
-            if (existsSync(target)) return
-            const tmp = `${target}.tmp`
-            await writeFile(tmp, `${JSON.stringify({ name: 'Rerun', whiteLabel: false, supportEmail: null }, null, 4)}\n`, 'utf8')
-            await rename(tmp, target)
-        },
+        up: () => boxBrand(stepIo()),
     },
     {
         // The credential files of the MCP servers that read a variable as `${file:VAR}`, created
         // empty and closed to anyone but the engine. An engine from before this step never reads it.
         version: 11,
         id: 'mcp-credentials',
-        up: async () => {
-            await mkdir(mcpCredentialsDir(), { recursive: true, mode: 0o700 })
-            await chmodRegular(mcpCredentialsDir(), 0o700, 'dir')
-        },
+        up: () => mcpCredentials(stepIo()),
     },
 ]
 

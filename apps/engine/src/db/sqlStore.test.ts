@@ -7,8 +7,9 @@ process.env.RERUN_DATA_DIR = dataDir
 
 const { describe, expect, it } = await import('vitest')
 const { createClient } = await import('@libsql/client')
-const { dropVectorIndex, openStore, listTables, readTableRows, groupTableRows, deleteTableRows, dropTable, executeStore, queryStore, assertNoAttach, assertNoSqlFileAccess, assertReadOnlySql, withBusyRetry, formatSchema } = await import('./sqlStore.js')
+const { openStore, listTables, readTableRows, groupTableRows, deleteTableRows, dropTable, executeStore, queryStore, assertNoAttach, assertNoSqlFileAccess, assertReadOnlySql, withBusyRetry, formatSchema } = await import('./sqlStore.js')
 const { getAgentDb, readAgentDbSchema } = await import('./agentDb.js')
+const { dropVectorIndex } = await import('./frozen/vector-index.js')
 
 const AGENT = 'agent-data-test'
 
