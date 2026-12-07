@@ -43,21 +43,85 @@ export type Filters<T extends TableName> = {
     or?: OrFilters<T>
 }
 
-// Types pour les jointures
 export type JoinConfig<TJ extends TableName, Cols extends readonly (keyof TableRow<TJ>)[]> = {
     table: TJ
     foreignKey: string
     columns: Cols
 }
 
-// Type final avec jointures typées
 export type WithJoins<T extends TableName, J extends Record<string, JoinConfig<any, any>> = Record<string, never>> = Pick<TableRow<T>, keyof TableRow<T>> & {
     [K in keyof J]: J[K] extends JoinConfig<infer TJ, infer Cols> ? Pick<TableRow<TJ>, Cols[number]> : never
 }
 
-// Type pour les filtres de jointures
-export type JoinFilters<J extends Record<string, JoinConfig<any, any>>> = {
-    [K in keyof J]?: J[K] extends JoinConfig<infer TJ, any> ? Filters<TJ> : never
+type OrderBy<T extends TableName> = { column: keyof TableRow<T>; ascending?: boolean }
+
+type TableWithoutId = { [T in TableName]: 'id' extends keyof TableRow<T> ? never : T }[TableName]
+
+// The primary key of every relation without an `id` column, which a page is ordered by. The map is
+// typed from the Database type, so a new table without an `id` fails the typecheck until it is listed.
+const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & string)[] } = {
+    app_build_days: ['day', 'platform', 'build', 'user_id'],
+    app_connection_agents: ['agent_id', 'connection_id'],
+    app_usage_counters: ['scope', 'action', 'period'],
+    app_webhook_events: ['event_id'],
+    blocked_email_domains: ['domain'],
+    creator_accounts: ['user_id'],
+    desktop_auth_codes: ['code_hash'],
+    email_sign_up_limits: ['scope'],
+    engine_box_metrics: ['host_id', 'box_name', 'sampled_at'],
+    engine_host_metrics: ['host_id', 'sampled_at'],
+    expert_email_opt_outs: ['email'],
+    notification_incidents: ['user_id', 'source_key'],
+    oauth_pending_grants: ['jti'],
+    open_chat_states: ['user_id', 'agent_id'],
+    open_chats: ['user_id', 'session_id'],
+    organization_members: ['organization_id', 'user_id'],
+    phone_sign_in_send_limits: ['scope'],
+    phone_sign_in_sends: ['phone'],
+    published_gate_attempts: ['scope'],
+    referral_codes: ['code'],
+    service_alternatives: ['service_slug', 'alternative_slug'],
+    services: ['slug'],
+    session_participants: ['session_id', 'user_id'],
+    session_reads: ['session_id', 'user_id'],
+    sign_in_codes: ['email'],
+    space_members: ['space_id', 'user_id'],
+    user_phones: ['user_id'],
+    user_presence: ['user_id'],
+    web_search_cache: ['query_key'],
+    workspace_apps: ['workspace_id', 'app_slug'],
+    workspace_getting_started: ['workspace_id', 'item'],
+    workspace_members: ['user_id', 'workspace_id'],
+    workspace_onboarding: ['workspace_id'],
+}
+
+function uniqueKeyOf(table: TableName): readonly string[] {
+    return (PRIMARY_KEYS as Partial<Record<TableName, readonly string[]>>)[table] ?? ['id']
+}
+
+function applyOrder<T extends TableName>(query: any, orderBy: OrderBy<T> | undefined) {
+    return orderBy ? query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true }) : query
+}
+
+// Without a total order Postgres may return the rows of two pages in a different order, so a page
+// read by offset repeats rows of another and skips some, without any error: the caller's order is
+// always followed by the unique key of the table.
+function applyPageOrder<T extends TableName>(query: any, table: T, orderBy: OrderBy<T> | undefined) {
+    query = applyOrder(query, orderBy)
+    for (const column of uniqueKeyOf(table)) {
+        if (column !== orderBy?.column) query = query.order(column, { ascending: true })
+    }
+    return query
+}
+
+function applyRange(query: any, limit: number | undefined, offset: number | undefined) {
+    if (offset !== undefined) return query.range(offset, offset + (limit || 50) - 1)
+    return limit ? query.limit(limit) : query
+}
+
+function joinSelection(selection: readonly PropertyKey[], joins: Record<string, JoinConfig<any, any>>): string {
+    const joined = Object.entries(joins).map(([alias, config]) => `${alias}:${config.foreignKey}(${config.columns.join(',')})`)
+    return [...selection, ...joined].join(',')
 }
 
 // Wrap a value for a PostgREST filter string, quoting when it holds characters that would
@@ -136,105 +200,30 @@ function applyFilters<T extends TableName>(query: any, filters: Filters<T>) {
     return query
 }
 
-function applyJoinFilters<J extends Record<string, JoinConfig<any, any>>>(joinSelections: string[], joins: J, joinFilters?: JoinFilters<J>): string[] {
-    if (!joinFilters) return joinSelections
-
-    return joinSelections.map(selection => {
-        const [alias, rest] = selection.split(':')
-        const filters = joinFilters[alias as keyof J]
-
-        if (!filters || Object.keys(filters).length === 0) return selection
-
-        // Construire les filtres pour cette jointure
-        const filterParts: string[] = []
-        for (const [key, value] of Object.entries(filters)) {
-            if (value === undefined) continue
-
-            if (Array.isArray(value)) {
-                filterParts.push(`${key}.in.(${value.join(',')})`)
-            } else if (typeof value === 'object' && value !== null) {
-                if ('in' in value) {
-                    filterParts.push(`${key}.in.(${(value.in as any[]).join(',')})`)
-                } else if ('eq' in value) {
-                    filterParts.push(`${key}.eq.${value.eq}`)
-                } else if ('neq' in value) {
-                    filterParts.push(`${key}.neq.${value.neq}`)
-                } else if ('gt' in value) {
-                    filterParts.push(`${key}.gt.${value.gt}`)
-                } else if ('gte' in value) {
-                    filterParts.push(`${key}.gte.${value.gte}`)
-                } else if ('lt' in value) {
-                    filterParts.push(`${key}.lt.${value.lt}`)
-                } else if ('lte' in value) {
-                    filterParts.push(`${key}.lte.${value.lte}`)
-                } else if ('like' in value) {
-                    filterParts.push(`${key}.like.${value.like}`)
-                } else if ('ilike' in value) {
-                    filterParts.push(`${key}.ilike.${value.ilike}`)
-                } else if ('contains' in value) {
-                    filterParts.push(`${key}.cs.${JSON.stringify(value.contains)}`)
-                }
-            } else {
-                filterParts.push(`${key}.eq.${value}`)
-            }
-        }
-
-        // Ajouter les filtres à la sélection avec !inner pour forcer une jointure interne
-        if (filterParts.length > 0) {
-            const [tablePart, columnsPart] = rest.split('(')
-            const columns = columnsPart.replace(')', '')
-            // Syntaxe PostgREST correcte pour les filtres de relation
-            return `${alias}:${tablePart}!inner(${columns}).${filterParts.join('.')}`
-        }
-
-        return selection
-    })
-}
-
-export async function selectSingle<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }) {
+export async function selectSingle<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: OrderBy<T>) {
     let query = from(supabase, table).select(selection.join(','))
-    query = applyFilters(query, filters)
-
-    if (orderBy) {
-        query = query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true })
-    }
-
+    query = applyOrder(applyFilters(query, filters), orderBy)
     const { data, error } = await query.single()
     return { data: data as Pick<TableRow<T>, S[number]> | null, error }
 }
 
-export async function selectMaybeSingle<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }) {
+export async function selectMaybeSingle<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: OrderBy<T>) {
     let query = from(supabase, table).select(selection.join(','))
-    query = applyFilters(query, filters)
-
-    if (orderBy) {
-        query = query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true })
-    }
-
+    query = applyOrder(applyFilters(query, filters), orderBy)
     const { data, error } = await query.maybeSingle()
     return { data: data as Pick<TableRow<T>, S[number]> | null, error }
 }
 
-export async function selectMany<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }, limit?: number, offset?: number) {
+export async function selectMany<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: OrderBy<T>, limit?: number, offset?: number) {
     let query = from(supabase, table).select(selection.join(','))
     query = applyFilters(query, filters)
-
-    if (orderBy) {
-        query = query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true })
-    }
-
-    if (offset !== undefined) {
-        const endRange = offset + (limit || 50) - 1
-        query = query.range(offset, endRange)
-    } else if (limit) {
-        query = query.limit(limit)
-    }
-
+    query = offset === undefined ? applyOrder(query, orderBy) : applyPageOrder(query, table, orderBy)
+    query = applyRange(query, limit, offset)
     const { data, error } = await query
     return { data: data as Pick<TableRow<T>, S[number]>[] | null, error }
 }
 
-export async function selectAll<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }) {
+export async function selectAll<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[]>(supabase: SupabaseClient<Database>, table: T, selection: S, filters: Filters<T>, orderBy?: OrderBy<T>) {
     const allData: Pick<TableRow<T>, S[number]>[] = []
     let offset = 0
     const limit = 1000
@@ -246,8 +235,6 @@ export async function selectAll<T extends TableName, K extends keyof TableRow<T>
         if (!data || data.length === 0) break
 
         allData.push(...data)
-
-        // Si on a moins que la limite, on a tout récupéré
         if (data.length < limit) break
 
         offset += limit
@@ -272,107 +259,18 @@ export async function selectCount<T extends TableName>(supabase: SupabaseClient<
     return { data: count as number | null, error }
 }
 
-// ===== FONCTIONS AVEC JOINTURES =====
-
-export async function selectSingleWithJoins<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[], J extends Record<string, JoinConfig<any, any>>>(supabase: SupabaseClient<Database>, table: T, selection: S, joins: J, filters: Filters<T>, joinFilters?: JoinFilters<J>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }) {
-    // Construire la sélection avec jointures
-    let joinSelections = Object.entries(joins).map(([alias, config]) => `${alias}:${config.foreignKey}(${Array.isArray(config.columns) ? config.columns.join(',') : config.columns})`)
-
-    // Appliquer les filtres de jointures
-    joinSelections = applyJoinFilters(joinSelections, joins, joinFilters)
-
-    const fullSelection = [...selection, ...joinSelections].join(',')
-
-    let query = from(supabase, table).select(fullSelection)
-    query = applyFilters(query, filters)
-
-    if (orderBy) {
-        query = query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true })
-    }
-
-    const { data, error } = await query.single()
-    return { data: data as (Pick<TableRow<T>, S[number]> & WithJoins<T, J>) | null, error }
-}
-
-export async function selectMaybeSingleWithJoins<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[], J extends Record<string, JoinConfig<any, any>>>(supabase: SupabaseClient<Database>, table: T, selection: S, joins: J, filters: Filters<T>, joinFilters?: JoinFilters<J>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }) {
-    // Construire la sélection avec jointures
-    let joinSelections = Object.entries(joins).map(([alias, config]) => `${alias}:${config.foreignKey}(${Array.isArray(config.columns) ? config.columns.join(',') : config.columns})`)
-
-    // Appliquer les filtres de jointures
-    joinSelections = applyJoinFilters(joinSelections, joins, joinFilters)
-
-    const fullSelection = [...selection, ...joinSelections].join(',')
-
-    let query = from(supabase, table).select(fullSelection)
-    query = applyFilters(query, filters)
-
-    if (orderBy) {
-        query = query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true })
-    }
-
+export async function selectMaybeSingleWithJoins<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[], J extends Record<string, JoinConfig<any, any>>>(supabase: SupabaseClient<Database>, table: T, selection: S, joins: J, filters: Filters<T>, orderBy?: OrderBy<T>) {
+    let query = from(supabase, table).select(joinSelection(selection, joins))
+    query = applyOrder(applyFilters(query, filters), orderBy)
     const { data, error } = await query.maybeSingle()
     return { data: data as (Pick<TableRow<T>, S[number]> & WithJoins<T, J>) | null, error }
 }
 
-export async function selectManyWithJoins<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[], J extends Record<string, JoinConfig<any, any>>>(supabase: SupabaseClient<Database>, table: T, selection: S, joins: J, filters: Filters<T>, joinFilters?: JoinFilters<J>, orderBy?: { column: keyof TableRow<T>; ascending?: boolean }, limit?: number, offset?: number) {
-    // Construire la sélection avec jointures
-    let joinSelections = Object.entries(joins).map(([alias, config]) => `${alias}:${config.foreignKey}(${Array.isArray(config.columns) ? config.columns.join(',') : config.columns})`)
-
-    // Appliquer les filtres de jointures
-    joinSelections = applyJoinFilters(joinSelections, joins, joinFilters)
-
-    const fullSelection = [...selection, ...joinSelections].join(',')
-
-    let query = from(supabase, table).select(fullSelection)
+export async function selectManyWithJoins<T extends TableName, K extends keyof TableRow<T>, S extends readonly K[], J extends Record<string, JoinConfig<any, any>>>(supabase: SupabaseClient<Database>, table: T, selection: S, joins: J, filters: Filters<T>, orderBy?: OrderBy<T>, limit?: number, offset?: number) {
+    let query = from(supabase, table).select(joinSelection(selection, joins))
     query = applyFilters(query, filters)
-
-    // Appliquer les filtres de jointures directement sur la requête
-    if (joinFilters) {
-        for (const [joinAlias, joinFilter] of Object.entries(joinFilters)) {
-            for (const [column, value] of Object.entries(joinFilter)) {
-                const filterKey = `${joinAlias}.${column}` as any
-                if (Array.isArray(value)) {
-                    query = query.in(filterKey, value)
-                } else if (typeof value === 'object' && value !== null) {
-                    if ('in' in value) {
-                        query = query.in(filterKey, value.in as any[])
-                    } else if ('eq' in value) {
-                        query = query.eq(filterKey, value.eq as any)
-                    } else if ('neq' in value) {
-                        query = query.neq(filterKey, value.neq as any)
-                    } else if ('gt' in value) {
-                        query = query.gt(filterKey, value.gt as any)
-                    } else if ('gte' in value) {
-                        query = query.gte(filterKey, value.gte as any)
-                    } else if ('lt' in value) {
-                        query = query.lt(filterKey, value.lt as any)
-                    } else if ('lte' in value) {
-                        query = query.lte(filterKey, value.lte as any)
-                    } else if ('like' in value) {
-                        query = query.like(filterKey, value.like as string)
-                    } else if ('contains' in value) {
-                        query = query.contains(filterKey, value.contains as any)
-                    } else if ('ilike' in value) {
-                        query = query.ilike(filterKey, value.ilike as string)
-                    }
-                } else {
-                    query = query.eq(filterKey, value as any)
-                }
-            }
-        }
-    }
-
-    if (orderBy) {
-        query = query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true })
-    }
-
-    if (offset !== undefined) {
-        const endRange = offset + (limit || 50) - 1
-        query = query.range(offset, endRange)
-    } else if (limit) {
-        query = query.limit(limit)
-    }
-
+    query = offset === undefined ? applyOrder(query, orderBy) : applyPageOrder(query, table, orderBy)
+    query = applyRange(query, limit, offset)
     const { data, error } = await query
     return { data: data as (Pick<TableRow<T>, S[number]> & WithJoins<T, J>)[] | null, error }
 }

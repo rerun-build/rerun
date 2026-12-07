@@ -5,7 +5,7 @@ The typed access to Rerun's Supabase database:
 | Entry point | What it holds |
 | --- | --- |
 | `@rerun/db/types` | `Database`, the types of every table, view and function (`src/database.types.ts`) |
-| `@rerun/db/helpers` | the typed read helpers: `selectSingle`, `selectMaybeSingle`, `selectMany`, `selectAll`, `selectCount`, and `selectSingleWithJoins`, `selectMaybeSingleWithJoins`, `selectManyWithJoins` |
+| `@rerun/db/helpers` | the typed read helpers: `selectSingle`, `selectMaybeSingle`, `selectMany`, `selectAll`, `selectCount`, and `selectMaybeSingleWithJoins`, `selectManyWithJoins` |
 | `@rerun/db/client` | `createPublicClient()` and `createServiceRoleClient()` for server code outside a request |
 | `@rerun/db` | all of the above, plus the storage layout of the experts' images (`src/experts-storage.ts`) |
 
@@ -34,6 +34,10 @@ The root `CLAUDE.md` ("Supabase") has them in full:
 - Every read goes through the helpers, never a raw `.from(table).select(...)`. Filters are objects
   (`{ id }`, `{ status: 'published' }`, `{ id: { neq: current } }`, an array for `IN`); a null is
   `{ isNull: true }`.
+- A page read by offset (`selectAll`, `selectMany` or `selectManyWithJoins` with an offset) is ordered
+  by the caller's column, then by the table's unique key: `id`, or the primary key listed in
+  `PRIMARY_KEYS` for a table without one. A new table without an `id` fails the typecheck until its key
+  is listed there.
 - Writes stay raw `.from(...)` and carry their payload type
   (`.update<Database['public']['Tables']['agents']['Update']>(...)`).
 - Every client is built with `<Database>`, and a function taking one is typed `SupabaseClient<Database>`.

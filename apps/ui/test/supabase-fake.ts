@@ -102,11 +102,17 @@ export function tableResolver(tables: Record<string, readonly object[]>): Supaba
         const write = calls.find(call => WRITE_METHODS.has(call.method))
         if (write) return { data: write.method === 'delete' ? null : write.args[0] }
         let rows = ((tables[table] ?? []) as Row[]).filter(row => calls.every(call => keeps(row, call)))
-        for (const call of calls.filter(c => c.method === 'order')) {
-            const [column, options] = call.args as [string, { ascending?: boolean } | undefined]
-            const direction = options?.ascending === false ? -1 : 1
-            rows = [...rows].sort((a, b) => (String(a[column]) < String(b[column]) ? -direction : String(a[column]) > String(b[column]) ? direction : 0))
+        // Each further order() breaks the ties of the ones before it, as in SQL.
+        const orders = calls.filter(c => c.method === 'order').map(call => call.args as [string, { ascending?: boolean } | undefined])
+        const compare = (a: Row, b: Row) => {
+            for (const [column, options] of orders) {
+                const direction = options?.ascending === false ? -1 : 1
+                if (String(a[column]) < String(b[column])) return -direction
+                if (String(a[column]) > String(b[column])) return direction
+            }
+            return 0
         }
+        if (orders.length > 0) rows = [...rows].sort(compare)
         const limit = calls.find(call => call.method === 'limit')
         if (limit) rows = rows.slice(0, limit.args[0] as number)
         const count = calls.some(call => call.method === 'select' && (call.args[1] as { count?: string } | undefined)?.count) ? rows.length : null
