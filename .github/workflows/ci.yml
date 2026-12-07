@@ -121,7 +121,7 @@ jobs:
   migrations:
     # Runs in the open source repository only, not in a private clone of it.
     if: github.repository == 'rerun-build/rerun'
-    name: Migrations and seed on a fresh database
+    name: Migrations, seed and row level security tests on a fresh database
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -130,6 +130,8 @@ jobs:
           version: 2.113.0
       - run: supabase db start
       - run: supabase db reset --local
+      # The pgTAP tests of supabase/tests: what each policy lets a member read and write.
+      - run: supabase test db --local
 
   # The desktop app's installers on each system it ships to: a pull request builds them when it touches
   # the app or what goes into it, every push builds them anyway. Unsigned (ad hoc on macOS): the signed

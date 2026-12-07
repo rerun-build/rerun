@@ -10,6 +10,7 @@ Not to be confused with `apps/ui/supabase/`, which holds the application clients
 ```bash
 pnpm db:new add_agent_color     # creates migrations/<timestamp>_add_agent_color.sql
 pnpm db:reset                   # replays every migration, then the seed, on the local stack
+pnpm db:test                    # runs the pgTAP tests of tests/ (what each policy lets a member do)
 ```
 
 To apply the migrations to a hosted Supabase project:

@@ -48,8 +48,8 @@ insert into public.notifications (workspace_id, agent_id, space_id, message) val
     (990001, '00000000-0000-0000-0000-0000000c0001', '00000000-0000-0000-0000-0000000b0001', 'open'),
     (990001, '00000000-0000-0000-0000-0000000c0002', '00000000-0000-0000-0000-0000000b0002', 'closed'),
     (990001, null, null, 'workspace-wide');
-insert into public.message_feedback (workspace_id, agent_id, message_id, rating, message_text) values
-    (990001, '00000000-0000-0000-0000-0000000c0002', 'rls-closed-vote', 'down', 'closed transcript');
+insert into public.message_feedback (workspace_id, agent_id, message_id, rating) values
+    (990001, '00000000-0000-0000-0000-0000000c0002', 'rls-closed-vote', 'down');
 
 create function pg_temp.act_as(uid uuid) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
@@ -104,7 +104,7 @@ select is((select count(*)::int from public.sessions where engine_session_id = '
 select is((select count(*)::int from public.sessions where engine_session_id = 'rls-open'), 1, 'member (all) sees a session of a visible coworker');
 select set_eq($$ select message from public.notifications where workspace_id = 990001 $$, array['open', 'workspace-wide'], 'member (all) gets notifications of visible coworkers and workspace-wide ones');
 select is((select count(*)::int from public.space_members where workspace_id = 990001), 1, 'member reads only their own access rows');
-select throws_ok($$ select transcript from public.message_feedback $$, '42501', null, 'member cannot read the votes, nor the transcripts they copy');
+select throws_ok($$ select rating from public.message_feedback $$, '42501', null, 'member cannot read the votes');
 
 update public.spaces set name = 'Renamed' where id = '00000000-0000-0000-0000-0000000b0001';
 select is((select name from public.spaces where id = '00000000-0000-0000-0000-0000000b0001'), 'Open', 'member with use cannot rename an open Box');

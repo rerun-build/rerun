@@ -66,7 +66,7 @@ pnpm mobile:contract:check
 ```
 
 CI (`.github/workflows/ci.yml`) runs these, builds the desktop app, applies every migration and the
-seed to an empty database, builds both Docker images and the desktop installers, and tests the
+seed to an empty database and runs the row level security tests on it, builds both Docker images and the desktop installers, and tests the
 Android native modules. It runs on every push and pull request to `master` and `staging`. A pull
 request to `dev` does not start it, so run the checks yourself before you open one. A change to what the
 mobile app calls (`packages/contracts/src/mobile-api.ts`) regenerates its contract first:
@@ -90,8 +90,9 @@ mobile app calls (`packages/contracts/src/mobile-api.ts`) regenerates its contra
 through the typed helpers, responsive from the first version, every visible string through the
 language packs, migrations of the engine data-dir.
 
-A schema change is a new migration: `pnpm db:new <name>` creates the file, and `pnpm db:reset`
-replays every migration and the seed on the local stack.
+A schema change is a new migration: `pnpm db:new <name>` creates the file, `pnpm db:reset`
+replays every migration and the seed on the local stack, and `pnpm db:test` runs the row level
+security tests of `supabase/tests` on it.
 
 `@rerun/cloud/*` is the seam where Rerun Cloud plugs in what it runs differently: billing, paid
 apps, its machine pool, push notifications. In this repository it resolves to `apps/ui/cloud-oss/`,
