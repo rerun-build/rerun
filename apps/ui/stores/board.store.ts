@@ -1111,6 +1111,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     },
 
     _realtimeDeleteSpace: id => {
+        if (!get().spaces.some(s => s.id === id)) return
         set(state => ({
             spaces: state.spaces.filter(s => s.id !== id),
             selectedSpaceId: state.selectedSpaceId === id ? null : state.selectedSpaceId,
@@ -1156,6 +1157,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     },
 
     _onAgentDelete: id => {
+        if (!get().agents.some(a => a.id === id)) return
         set(state => ({
             agents: state.agents.filter(a => a.id !== id),
             sessions: state.sessions.filter(s => s.agentId !== id),
@@ -1188,10 +1190,11 @@ export const useBoardStore = create<BoardState>((set, get) => ({
 
     _onSessionDelete: sessionId => {
         const session = get().sessions.find(s => s.id === sessionId)
+        if (!session) return
         set(state => ({
             sessions: state.sessions.filter(s => s.id !== sessionId),
         }))
-        if (session) get()._recomputeAgentStatus(session.agentId)
+        get()._recomputeAgentStatus(session.agentId)
     },
 
     // Missed realtime events cannot be replayed, so a resync takes the live set as the database has

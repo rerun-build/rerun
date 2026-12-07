@@ -19,6 +19,8 @@ export type CoworkerPreview = {
 type CoworkerPreviewsState = {
     workspaceId: number | null
     byAgent: Record<string, CoworkerPreview>
+    // Every coworker the read named, the Chief of Staff's row among them: the ones whose sessions the tab follows.
+    agentIds: readonly string[]
     loaded: boolean
     load: (workspaceId: number) => Promise<void>
     reload: () => Promise<void>
@@ -38,14 +40,17 @@ function previewOf(sessionId: string | null, row: PreviewFields): CoworkerPrevie
 // Parsed rather than compared as text: the sessions channel and PostgREST do not write timestamps alike.
 const isNewer = (candidate: CoworkerPreview, current: CoworkerPreview | undefined) => !current || Date.parse(candidate.updatedAt) >= Date.parse(current.updatedAt)
 
+const sameIds = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id, index) => id === b[index])
+
 export const useCoworkerPreviewsStore = create<CoworkerPreviewsState>((set, get) => ({
     workspaceId: null,
     byAgent: {},
+    agentIds: [],
     loaded: false,
 
     // One row per coworker, read in the database: bounded however many conversations the workspace keeps.
     load: async workspaceId => {
-        if (get().workspaceId !== workspaceId) set({ workspaceId, byAgent: {}, loaded: false })
+        if (get().workspaceId !== workspaceId) set({ workspaceId, byAgent: {}, agentIds: [], loaded: false })
         const { data, error } = await createClient().rpc('coworker_previews', { p_workspace_id: workspaceId })
         // Another workspace was opened while this one was read.
         if (get().workspaceId !== workspaceId) return
@@ -61,7 +66,8 @@ export const useCoworkerPreviewsStore = create<CoworkerPreviewsState>((set, get)
                 const preview = previewOf(row.session_id, row)
                 if (preview && isNewer(preview, byAgent[row.agent_id])) byAgent[row.agent_id] = preview
             }
-            return { byAgent, loaded: true }
+            const agentIds = data.map(row => row.agent_id).sort()
+            return { byAgent, agentIds: sameIds(agentIds, state.agentIds) ? state.agentIds : agentIds, loaded: true }
         })
     },
 
@@ -77,5 +83,5 @@ export const useCoworkerPreviewsStore = create<CoworkerPreviewsState>((set, get)
         set(state => ({ byAgent: { ...state.byAgent, [row.agent_id]: preview } }))
     },
 
-    reset: () => set({ workspaceId: null, byAgent: {}, loaded: false }),
+    reset: () => set({ workspaceId: null, byAgent: {}, agentIds: [], loaded: false }),
 }))

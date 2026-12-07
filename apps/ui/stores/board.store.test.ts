@@ -419,6 +419,17 @@ describe('reconcileBoard', () => {
         expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['scout'])
     })
 
+    // Realtime sends the DELETE of every workspace, with only an id (RER-796).
+    it('changes nothing when a row of another workspace is deleted', () => {
+        loaded([agentRow('scout', 's1', 1)], [spaceRow('s1', 0, 7)])
+        useBoardStore.getState()._onSessionInsert({ id: 'session-1', agentId: 'scout', originAgentId: null, status: 'working', limitResumesAt: null })
+        const before = useBoardStore.getState()
+        before._onSessionDelete('elsewhere')
+        before._onAgentDelete('elsewhere')
+        before._realtimeDeleteSpace('elsewhere')
+        expect(useBoardStore.getState()).toBe(before)
+    })
+
     it('does not bring back a Box deleted while the board was being read', async () => {
         loaded([], [spaceRow('s1', 0, 7), spaceRow('gone', 9, 16)])
         db.rows = { agents: [], spaces: [spaceRow('s1', 0, 7), spaceRow('gone', 9, 16)], space_members: [] }

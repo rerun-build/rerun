@@ -4,6 +4,7 @@ import type { Database, Tables } from '@/app/api/database.types'
 import { onPageShownOrHidden } from '@/lib/desktop-shell/attention'
 import { createChannelRecovery } from '@/supabase/channel-recovery'
 import { createClient } from '@/supabase/client'
+import { realtimeInFilters } from '@rerun/contracts'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { useEffect, useRef } from 'react'
 import { randomUuid } from '@/lib/random-uuid'
@@ -16,13 +17,16 @@ type EventCallbacks<T extends TableName> = {
     onDelete?: (payload: Tables<T>) => void
 }
 
-type FilterConfig = {
-    column: string
-    value: string | number
+type FilterConfig = { column: string; value: string | number } | { column: string; in: readonly string[] }
+
+// One filter per binding: none for the whole table, several for a list longer than Realtime takes.
+function filterStringsOf(filter: FilterConfig | undefined): (string | undefined)[] {
+    if (!filter) return [undefined]
+    return 'in' in filter ? realtimeInFilters(filter.column, filter.in) : [`${filter.column}=eq.${filter.value}`]
 }
 
 type UseRealtimeSubscriptionOptions<T extends TableName> = EventCallbacks<T> & {
-    /** Filtre optionnel pour écouter uniquement les changements d'un enregistrement spécifique */
+    /** Filtre optionnel : une valeur (`value`) ou une liste (`in`). Sans lui, chaque écriture de la table est vérifiée pour cet abonné. */
     filter?: FilterConfig
     /** Activer/désactiver la subscription (default: true) */
     enabled?: boolean
@@ -61,13 +65,14 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
     // Refs pour éviter les re-subscriptions inutiles quand les callbacks changent
     const callbacksRef = useRef({ onInsert, onUpdate, onDelete, onResync })
     callbacksRef.current = { onInsert, onUpdate, onDelete, onResync }
+    const filterKey = filterStringsOf(filter).join('|')
 
     useEffect(() => {
         if (!enabled) return
 
         const supabase = createClient()
 
-        const filterString = filter ? `${filter.column}=eq.${filter.value}` : undefined
+        const filterStrings = filterStringsOf(filter)
 
         let disposed = false
         let resyncTimer: ReturnType<typeof setTimeout> | null = null
@@ -92,37 +97,41 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
             const channel = supabase.channel(`${channelId}:${randomUuid()}`)
 
             // INSERT et UPDATE supportent les filtres
-            if (callbacksRef.current.onInsert) {
-                channel.on<Tables<T>>(
-                    'postgres_changes',
-                    {
-                        event: 'INSERT',
-                        schema: 'public',
-                        table,
-                        filter: filterString,
-                    },
-                    payload => {
-                        callbacksRef.current.onInsert?.(payload.new as Tables<T>)
-                    }
-                )
+            for (const filterString of filterStrings) {
+                if (callbacksRef.current.onInsert) {
+                    channel.on<Tables<T>>(
+                        'postgres_changes',
+                        {
+                            event: 'INSERT',
+                            schema: 'public',
+                            table,
+                            filter: filterString,
+                        },
+                        payload => {
+                            callbacksRef.current.onInsert?.(payload.new as Tables<T>)
+                        }
+                    )
+                }
+
+                if (callbacksRef.current.onUpdate) {
+                    channel.on<Tables<T>>(
+                        'postgres_changes',
+                        {
+                            event: 'UPDATE',
+                            schema: 'public',
+                            table,
+                            filter: filterString,
+                        },
+                        payload => {
+                            callbacksRef.current.onUpdate?.(payload.new as Tables<T>, payload.old as Tables<T>)
+                        }
+                    )
+                }
             }
 
-            if (callbacksRef.current.onUpdate) {
-                channel.on<Tables<T>>(
-                    'postgres_changes',
-                    {
-                        event: 'UPDATE',
-                        schema: 'public',
-                        table,
-                        filter: filterString,
-                    },
-                    payload => {
-                        callbacksRef.current.onUpdate?.(payload.new as Tables<T>, payload.old as Tables<T>)
-                    }
-                )
-            }
-
-            // DELETE ne supporte PAS les filtres - on filtre manuellement côté client
+            // A DELETE cannot be filtered nor checked against row level security: every one of the
+            // table, in every workspace, reaches `onDelete` with only its primary key. The caller
+            // checks that the row is one it holds before doing anything with it (RER-796).
             if (callbacksRef.current.onDelete) {
                 channel.on<Tables<T>>(
                     'postgres_changes',
@@ -130,7 +139,6 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
                         event: 'DELETE',
                         schema: 'public',
                         table,
-                        // Pas de filter ici !
                     },
                     payload => {
                         const oldRecord = payload.old as Tables<T>
@@ -167,5 +175,5 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
             window.removeEventListener('online', onOnline)
             if (current) supabase.removeChannel(current)
         }
-    }, [table, filter?.column, filter?.value, enabled, channelId])
+    }, [table, filterKey, enabled, channelId])
 }
