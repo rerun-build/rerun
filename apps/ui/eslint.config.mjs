@@ -14,7 +14,6 @@ const FROZEN_LONG_FILES = {
   "components/chat/AgentChat.tsx": 1337,
   "stores/board.store.ts": 1324,
   "lib/apps/linkedin/tools.ts": 1296,
-  "app/api/_services/mcp-account.service.ts": 1171,
   "app/api/_actions/agent.actions.ts": 1047,
 };
 const TEST_FILES = ["**/*.test.{ts,tsx,mts,mjs}"];

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { asBoolean, asBooleanRecord, asCsvList, asNumber, asRecordList, asString, asStringArray, asStringList, asStringOrEmpty, clamp, requireAgreement, requireConfirmation, requireString } from './args'
+import { z } from 'zod'
+import { asBoolean, asBooleanRecord, asCsvList, asNumber, asRecordList, asString, asStringArray, asStringList, asStringOrEmpty, clamp, mcpArg, parseArgs, requireAgreement, requireConfirmation, requireString } from './args'
 
 describe('requireString', () => {
     it('returns a non-empty string and names the missing field otherwise', () => {
@@ -94,5 +95,35 @@ describe('asStringList / asCsvList / asRecordList', () => {
     it('keeps the plain objects of a list, never an array nor null', () => {
         expect(asRecordList([{ a: 1 }, null, [1], 'x', { b: 2 }])).toEqual([{ a: 1 }, { b: 2 }])
         expect(asRecordList({ a: 1 })).toBeUndefined()
+    })
+})
+
+describe('parseArgs', () => {
+    const schema = z.object({
+        id: mcpArg.required('id'),
+        name: mcpArg.string(),
+        note: mcpArg.stringOrEmpty(),
+        limit: mcpArg.clamped(20, 100),
+        tags: mcpArg.stringArray(),
+        flag: mcpArg.boolean(),
+        list: mcpArg.read(v => {
+            if (v !== undefined && !Array.isArray(v)) throw new Error('list must be an array.')
+            return (v as unknown[] | undefined) ?? []
+        }),
+    })
+
+    it('reads each argument as its parser does', () => {
+        expect(parseArgs(schema, { id: 'a', name: '', note: '', limit: 500, tags: ['x', '', 3], flag: 'true', extra: 1 })).toEqual({ id: 'a', name: undefined, note: '', limit: 100, tags: ['x'], flag: undefined, list: [] })
+    })
+
+    it("refuses a missing or empty required string with requireString's message", () => {
+        expect(() => parseArgs(schema, {})).toThrow('Missing required argument: id')
+        expect(() => parseArgs(schema, { id: '' })).toThrow('Missing required argument: id')
+        expect(() => parseArgs(schema, { id: 7 })).toThrow('Missing required argument: id')
+    })
+
+    it("turns a reader's Error into the refusal, and reports the first one in the order of the keys", () => {
+        expect(() => parseArgs(schema, { id: 'a', list: 'x' })).toThrow('list must be an array.')
+        expect(() => parseArgs(schema, { list: 'x' })).toThrow('Missing required argument: id')
     })
 })

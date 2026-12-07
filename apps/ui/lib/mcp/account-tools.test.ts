@@ -1,17 +1,25 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ACCOUNT_TOOL_DEFS, ACCOUNT_TOOL_NAMES } from './account-tools'
 
-// The server advertises one static list and dispatches through chained switches. Nothing
-// else ties them together, so a tool declared with no case answers "Unknown tool" to a model that
+// The server advertises one static list and dispatches through handler maps and chained switches. Nothing
+// else ties them together, so a tool declared with no handler answers "Unknown tool" to a model that
 // trusted tools/list, and a name declared twice silently shadows a handler.
 
 const advertisedNames: string[] = ACCOUNT_TOOL_NAMES
 
-const handledNames = ['mcp-account.service.ts', 'mcp-knowledge.service.ts', 'mcp-brain-skills.service.ts', 'mcp-conversations.service.ts', 'mcp-publish.service.ts', 'mcp-library.service.ts', 'mcp-vault.service.ts', 'mcp-shares.service.ts', 'mcp-templates.service.ts'].flatMap(file =>
+const handledBySwitch = ['mcp-account.service.ts', 'mcp-knowledge.service.ts', 'mcp-brain-skills.service.ts', 'mcp-conversations.service.ts', 'mcp-publish.service.ts', 'mcp-library.service.ts', 'mcp-vault.service.ts', 'mcp-shares.service.ts', 'mcp-templates.service.ts'].flatMap(file =>
     [...readFileSync(path.resolve(import.meta.dirname, '../../app/api/_services', file), 'utf8').matchAll(/case '([a-z_]+)':/g)].map(match => match[1]),
 )
+
+const accountToolsDir = path.resolve(import.meta.dirname, '../../app/api/_services/mcp-account')
+// The account server's own tools are entries of a `Record<string, AccountToolHandler>` per family.
+const handledByFamily = readdirSync(accountToolsDir)
+    .filter(file => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+    .flatMap(file => [...readFileSync(path.join(accountToolsDir, file), 'utf8').matchAll(/^ {4}([a-z_]+): async /gm)].map(match => match[1]))
+
+const handledNames = [...handledBySwitch, ...handledByFamily]
 
 describe('account tool defs', () => {
     it('advertises every name once', () => {

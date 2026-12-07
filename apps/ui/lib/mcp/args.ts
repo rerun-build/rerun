@@ -1,11 +1,14 @@
 import { isRecord } from '@rerun/contracts'
+import { z } from 'zod'
 
 // Argument coercion for the MCP servers. A tool call arrives as whatever JSON the calling model
 // decided to send, so every handler reads its arguments through these rather than trusting the
 // shape. Errors are written for that model to read and correct itself.
 
+const missingArgument = (field: string) => `Missing required argument: ${field}`
+
 export function requireString(v: unknown, field: string): string {
-    if (typeof v !== 'string' || !v) throw new Error(`Missing required argument: ${field}`)
+    if (typeof v !== 'string' || !v) throw new Error(missingArgument(field))
     return v
 }
 
@@ -67,4 +70,36 @@ export function requireAgreement(args: Record<string, unknown>, what: string): v
     if (args.confirm !== true) {
         throw new Error(`This sends ${what} out of the workspace, readable by anyone holding the link. Call again with confirm: true once the account owner has agreed.`)
     }
+}
+
+// Zod readers of a tool call's arguments, built on the parsers above so a schema reads an argument the
+// way a handler reading it by hand did: a required string is refused with requireString's message, an
+// optional one is coerced (what the parser cannot read is absent), and `read` hands the value to a
+// reader of its own, whose Error becomes the refusal.
+export const mcpArg = {
+    required: (field: string) => z.string(missingArgument(field)).min(1, missingArgument(field)),
+    string: () => z.unknown().transform(v => asString(v)),
+    stringOrEmpty: () => z.unknown().transform(v => asStringOrEmpty(v)),
+    number: () => z.unknown().transform(v => asNumber(v)),
+    boolean: () => z.unknown().transform(v => asBoolean(v)),
+    stringArray: () => z.unknown().transform(v => asStringArray(v)),
+    clamped: (fallback: number, max: number) => z.unknown().transform(v => clamp(asNumber(v), fallback, max)),
+    read: <T>(reader: (value: unknown) => T) =>
+        z.unknown().transform((v, ctx) => {
+            try {
+                return reader(v)
+            } catch (err) {
+                ctx.addIssue({ code: 'custom', message: err instanceof Error ? err.message : String(err) })
+                return z.NEVER
+            }
+        }),
+}
+
+// The arguments of a tool call read through its schema. Every key of the schema is read, present or
+// not, and the first refusal in the order of those keys is thrown as the Error the calling model reads.
+export function parseArgs<Schema extends z.ZodObject>(schema: Schema, args: Record<string, unknown>): z.output<Schema> {
+    const everyKey = Object.fromEntries(Object.keys(schema.shape).map(key => [key, args[key]]))
+    const parsed = schema.safeParse({ ...args, ...everyKey })
+    if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Invalid arguments.')
+    return parsed.data
 }

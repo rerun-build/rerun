@@ -1,0 +1,122 @@
+import { effortFor, providerSchema, verbositySchema, type ReasoningEffort } from '@rerun/contracts'
+
+import { getAgent as engineGetAgent, supportsAutomationEffort } from '@/lib/engine/client'
+import type { BoxConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineConnection } from '@/lib/engine/types'
+import { asBooleanRecord, asString } from '@/lib/mcp/args'
+import { checkEffort, parseEffort, readEffort, readModelPin, type EffortTarget, type ModelPin } from '@/lib/mcp/model-pin'
+
+import { getWorkspaceConnection, NoEngineError } from '../workspace-engine.service'
+import type { AccountToolContext } from './context'
+
+// The model a call pins and the effort it asks for are read from the raw arguments by lib/mcp/model-pin.ts,
+// where `null`, absent and a value each mean something else.
+
+type ListConnections = AccountToolContext['listConnections']
+
+// Safety and tone settings, read the same way whether they arrive at creation or on an
+// update. Only the keys actually present end up in the patch: an absent key must stay absent
+// or a PATCH would reset the rest of the config to its defaults.
+export function readConfigPatch(args: Record<string, unknown>, pin: ModelPin | undefined): EngineAgentConfigPatch {
+    const patch: EngineAgentConfigPatch = { ...pin }
+    const verbosity = asString(args.verbosity)
+    const tools = asBooleanRecord(args.tools)
+    const selfImprovement = asBooleanRecord(args.selfImprovement)
+
+    if (verbosity !== undefined) {
+        const parsed = verbositySchema.safeParse(verbosity)
+        if (!parsed.success) throw new Error(`Unknown verbosity "${verbosity}". Expected one of: ${verbositySchema.options.join(', ')}`)
+        patch.verbosity = parsed.data
+    }
+    if (tools !== undefined) patch.tools = tools
+    if (selfImprovement !== undefined) patch.selfImprovement = selfImprovement
+    return patch
+}
+
+export function namesModelPin(args: Record<string, unknown>): boolean {
+    return args.connectionId !== undefined || args.provider !== undefined || args.model !== undefined
+}
+
+// A workspace that has not claimed its machine yet has no connection to check a pin against, and
+// the coworker being created is what claims it: the pair is then written as asked.
+function unverifiedModelPin(args: Record<string, unknown>): ModelPin {
+    const provider = asString(args.provider)
+    const parsed = provider === undefined ? null : providerSchema.safeParse(provider)
+    if (parsed && !parsed.success) throw new Error(`Unknown provider "${provider}". Expected one of: ${providerSchema.options.join(', ')}`)
+    return { connectionId: asString(args.connectionId) ?? null, provider: parsed?.data ?? null, model: asString(args.model) ?? null }
+}
+
+export type NewAgentModelPin = { pin: ModelPin; verified: boolean }
+
+export async function newAgentModelPin(workspaceId: number, args: Record<string, unknown>, listConnections: ListConnections): Promise<NewAgentModelPin | undefined> {
+    if (!namesModelPin(args)) return undefined
+    let conn: EngineConnection
+    try {
+        conn = await getWorkspaceConnection(workspaceId)
+    } catch (err) {
+        if (err instanceof NoEngineError) return { pin: unverifiedModelPin(args), verified: false }
+        throw err
+    }
+    const pin = readModelPin(args, (await listConnections(conn)).connections)
+    return pin ? { pin, verified: true } : undefined
+}
+
+// With no machine to check the pair against, the effort is written as asked: a run brings it down to
+// what its model takes.
+export function newAgentEffort(args: Record<string, unknown>, named: NewAgentModelPin | undefined): ReasoningEffort | null | undefined {
+    if (named && !named.verified) return parseEffort(args.effort)
+    return readEffort(args, named?.pin, { provider: named?.pin.provider ?? null, model: named?.pin.model ?? null }, null)
+}
+
+export type CheckedModelPin = { pin: ModelPin; connections: BoxConnection[] }
+
+// The pin of an existing coworker, or of one of its automations. The connection the coworker runs
+// on today is only read when the call names a model and nothing else, which is the one case where
+// it decides the answer.
+export async function checkedModelPin(conn: EngineConnection, engineAgentId: string, args: Record<string, unknown>, listConnections: ListConnections, agent?: EngineAgentDetail | null): Promise<CheckedModelPin | undefined> {
+    if (!namesModelPin(args)) return undefined
+    const { connections } = await listConnections(conn)
+    const modelAlone = typeof args.model === 'string' && typeof args.connectionId !== 'string' && typeof args.provider !== 'string'
+    const current = modelAlone ? (agent ?? (await engineGetAgent(conn, engineAgentId))).resolvedConnectionId : null
+    const pin = readModelPin(args, connections, current)
+    return pin ? { pin, connections } : undefined
+}
+
+// What the coworker runs on once the box has resolved its config, which is the only honest answer
+// to "did the change take": a pin can be written and still lose to something else.
+// `effort` is the level a conversation that picks none runs at, worked out as the engine's `runEffort`
+// does: the saved one goes only with the model it was saved for.
+export function projectRunsOn(detail: EngineAgentDetail, connections: BoxConnection[]) {
+    const provider = detail.resolvedProvider ?? detail.config.provider
+    const model = detail.resolvedModel ?? detail.config.model
+    return {
+        connectionId: detail.resolvedConnectionId,
+        connectionName: connections.find(connection => connection.id === detail.resolvedConnectionId)?.name ?? null,
+        provider,
+        model,
+        effort: effortFor(provider, model, model === detail.config.model ? detail.config.effort : null),
+        followsWorkspaceDefault: detail.config.model === null,
+    }
+}
+
+// The effort a scheduled task or a trigger keeps, checked against the model it will run: the one the
+// call pins, else the one it already has, else its coworker's. Left out, the engine keeps what it had.
+export async function automationEffort(conn: EngineConnection, engineAgentId: string, args: Record<string, unknown>, pin: ModelPin | undefined, current: () => Promise<EffortTarget | null>): Promise<ReasoningEffort | null | undefined> {
+    const effort = parseEffort(args.effort)
+    if (!effort) return effort
+    if (!(await supportsAutomationEffort(conn))) throw new Error('This workspace runs an engine too old to keep an effort on a scheduled task or a trigger: update it first.')
+    const own = pin ?? (await current())
+    if (own?.model) {
+        checkEffort(effort, own)
+    } else {
+        const agent = await engineGetAgent(conn, engineAgentId)
+        checkEffort(effort, { provider: agent.resolvedProvider, model: agent.resolvedModel })
+    }
+    return effort
+}
+
+// The model a coworker's effort is checked against: the one the call pins, else the one it pinned
+// before. One that follows the workspace default has none, and takes no effort of its own.
+export function coworkerEffortTarget(pin: ModelPin | undefined, agent: EngineAgentDetail): EffortTarget {
+    if (pin) return { provider: pin.provider, model: pin.model }
+    return { provider: agent.config.provider ?? agent.resolvedProvider, model: agent.config.model }
+}
