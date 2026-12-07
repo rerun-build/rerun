@@ -128,18 +128,26 @@ async function previewMetaFor(entry: PublishedEntry, request: Request) {
     }
 }
 
+// Passed on as Storage sends it: a file loaded whole for each request is memory the app's server
+// shares with everything else it runs, 25 MB at a time for the largest ones.
+async function streamObject(key: string, headers: Record<string, string>): Promise<Response> {
+    const { data: stream } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key).asStream()
+    if (!stream) return notFound()
+    return new Response(stream, { headers })
+}
+
 async function serveObject(entry: PublishedEntry, request: Request, key: string, contentType: string): Promise<Response> {
     if (isStreamedMedia(contentType)) return streamMedia(entry, request, key, contentType)
-
-    const { data: blob } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key)
-    if (!blob) return notFound()
 
     const html = isHtmlContentType(contentType)
     // A page answers fresh every time: who may open it can change from one request to the next.
     const cacheControl = html ? 'private, no-cache' : entry.access === 'public' ? 'public, max-age=300' : 'private, max-age=300'
     const headers = { ...BASE_HEADERS, 'Content-Type': contentType, 'Cache-Control': cacheControl }
-    if (!html) return new Response(blob.stream(), { headers })
+    if (!html) return streamObject(key, headers)
 
+    // A page is read whole: the badge, the data client and the preview are written into it.
+    const { data: blob } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key)
+    if (!blob) return notFound()
     const source = await blob.text()
     let page = isWhiteLabel(await workspaceBrand(entry.workspace_id)) ? source : injectBadge(source, entry.slug)
     if (parseDataGrants(entry.data_tables).length > 0) page = injectDataClient(page)
@@ -177,19 +185,16 @@ async function serveRaw(entry: PublishedEntry, request: Request): Promise<Respon
 
     if (!download && isStreamedMedia(contentType)) return streamMedia(entry, request, entry.storage_key, contentType)
 
-    const { data: blob } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(entry.storage_key)
-    if (!blob) return notFound()
     // Served from the page's own origin, so a file a browser would run scripts in (HTML, SVG) only
     // ever comes down as an attachment, never as a document of this host.
     const attachment = download || !isInlineSafeContentType(contentType)
     const headers: Record<string, string> = {
         ...BASE_HEADERS,
         'Content-Type': attachment ? 'application/octet-stream' : contentType,
-        'Content-Length': String(blob.size),
         'Cache-Control': entry.access === 'public' ? 'public, max-age=300' : 'private, max-age=300',
     }
     if (attachment) headers['Content-Disposition'] = contentDisposition(name)
-    return new Response(blob.stream(), { headers })
+    return streamObject(entry.storage_key, headers)
 }
 
 async function thumbnailDataUrl(key: string | null): Promise<string | null> {
