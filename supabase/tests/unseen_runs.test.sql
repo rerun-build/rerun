@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(10);
+select plan(11);
 
 -- An admin, a member scoped to `all`, a member scoped to `assigned` with no Box named to them.
 insert into auth.users (id, email) values
@@ -35,7 +35,9 @@ insert into public.sessions (id, agent_id, engine_session_id) values
     ('00000000-0000-0000-0000-00000000c004', '00000000-0000-0000-0000-0000000a0e02', 'ur-closed'),
     ('00000000-0000-0000-0000-00000000c005', '00000000-0000-0000-0000-0000000a0e01', 'ur-no-recipients'),
     ('00000000-0000-0000-0000-00000000c006', '00000000-0000-0000-0000-0000000a0e01', 'ur-member-only'),
-    ('00000000-0000-0000-0000-00000000c007', '00000000-0000-0000-0000-0000000a0e03', 'ur-theirs');
+    ('00000000-0000-0000-0000-00000000c007', '00000000-0000-0000-0000-0000000a0e03', 'ur-theirs'),
+    ('00000000-0000-0000-0000-00000000c008', '00000000-0000-0000-0000-0000000a0e01', 'ur-three-weeks'),
+    ('00000000-0000-0000-0000-00000000c009', '00000000-0000-0000-0000-0000000a0e01', 'ur-two-weeks');
 -- The routine's name the session keeps, for a one-off whose schedule deleted itself after its run.
 update public.sessions set automation_name = 'Daily digest' where id = '00000000-0000-0000-0000-00000000c001';
 
@@ -56,12 +58,19 @@ select pg_temp.done('ur-no-recipients', '00000000-0000-0000-0000-0000000a0e01', 
 select pg_temp.done('ur-member-only', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0001', '{"00000000-0000-0000-0000-00000000e002": "member"}', now() + interval '30 seconds', 'for the member alone');
 select pg_temp.done('ur-member-only', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0001', '{"00000000-0000-0000-0000-00000000e001": "owner"}',
     substring(pg_get_functiondef('public.unseen_runs(integer)'::regprocedure) from 'coalesce\(r\.seen_at, ''([^'']+)''::timestamp')::timestamptz - interval '1 day', 'before the floor');
+-- Two conversations the admin last opened a month ago, each with a run finished since: a run counts
+-- as unseen for 14 days (20261207100000_unseen_runs_bounded).
+select pg_temp.done('ur-three-weeks', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0001', '{"00000000-0000-0000-0000-00000000e001": "owner"}', now() - interval '20 days', 'finished three weeks ago');
+select pg_temp.done('ur-two-weeks', '00000000-0000-0000-0000-0000000a0e01', 990101, '00000000-0000-0000-0000-0000000f0001', '{"00000000-0000-0000-0000-00000000e001": "owner"}', now() - interval '13 days', 'finished under two weeks ago');
 select pg_temp.done('ur-theirs', '00000000-0000-0000-0000-0000000a0e03', 990102, '00000000-0000-0000-0000-0000000f0003', '{"00000000-0000-0000-0000-00000000e001": "owner"}', now() + interval '6 minutes', 'another workspace');
 
 -- The admin looked at `ur-read-after` after its run finished. The trigger stamps every read with
 -- now(); it is held off to place this one in the future.
 alter table public.session_reads disable trigger session_reads_stamp_seen_at;
-insert into public.session_reads (session_id, user_id, seen_at) values ('00000000-0000-0000-0000-00000000c003', '00000000-0000-0000-0000-00000000e001', now() + interval '5 minutes');
+insert into public.session_reads (session_id, user_id, seen_at) values
+    ('00000000-0000-0000-0000-00000000c003', '00000000-0000-0000-0000-00000000e001', now() + interval '5 minutes'),
+    ('00000000-0000-0000-0000-00000000c008', '00000000-0000-0000-0000-00000000e001', now() - interval '30 days'),
+    ('00000000-0000-0000-0000-00000000c009', '00000000-0000-0000-0000-00000000e001', now() - interval '30 days');
 alter table public.session_reads enable trigger session_reads_stamp_seen_at;
 
 create function pg_temp.act_as(uid uuid) returns void language sql as $$
@@ -73,9 +82,10 @@ set local role authenticated;
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e001');
 select results_eq(
     $$ select session_id from public.unseen_runs(990101) $$,
-    $$ values ('00000000-0000-0000-0000-00000000c004'::uuid), ('00000000-0000-0000-0000-00000000c002'::uuid), ('00000000-0000-0000-0000-00000000c001'::uuid) $$,
+    $$ values ('00000000-0000-0000-0000-00000000c004'::uuid), ('00000000-0000-0000-0000-00000000c002'::uuid), ('00000000-0000-0000-0000-00000000c001'::uuid), ('00000000-0000-0000-0000-00000000c009'::uuid) $$,
     'admin: one row per unread conversation, newest first, closed Box included; read since, unaddressed and before the floor left out'
 );
+select is((select count(*)::int from public.unseen_runs(990101) where session_id = '00000000-0000-0000-0000-00000000c008'), 0, 'a run finished more than 14 days ago no longer counts as unseen, even unopened since');
 select results_eq(
     $$ select run_count, message, slug, automation_name from public.unseen_runs(990101) where session_id = '00000000-0000-0000-0000-00000000c001' $$,
     $$ values (2, 'second', 'daily', 'Daily digest') $$,
