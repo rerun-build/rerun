@@ -558,6 +558,42 @@ describe('resolveClient', () => {
         const metadata = { ...NO_REGISTRATION, registrationEndpoint: 'https://auth/register', clientIdMetadataDocumentSupported: true }
         await expect(resolveClient(metadata, 'https://mcp.example/mcp', request)).resolves.toEqual({ clientId: 'dcr-id' })
     })
+
+    describe('the public client Nifty registered for Rerun', () => {
+        const NIFTY_MCP = 'https://mcp.niftypm.com/mcp'
+        const NIFTY_SIGN_IN = { authorizationEndpoint: 'https://api.niftypm.com/oauth/authorize', tokenEndpoint: 'https://api.niftypm.com/oauth/token', clientIdMetadataDocumentSupported: false }
+
+        it('is handed out without a secret and without registering', async () => {
+            vi.stubEnv('RERUN_NIFTY_MCP_CLIENT_ID', 'nifty-id')
+            const fetchMock = vi.fn()
+            vi.stubGlobal('fetch', fetchMock)
+            await expect(resolveClient(NIFTY_SIGN_IN, NIFTY_MCP, request)).resolves.toEqual({ clientId: 'nifty-id' })
+            expect(fetchMock).not.toHaveBeenCalled()
+        })
+
+        it('is never lent to another MCP server, even one naming Nifty as issuer', async () => {
+            vi.stubEnv('RERUN_NIFTY_MCP_CLIENT_ID', 'nifty-id')
+            await expect(resolveClient(NIFTY_SIGN_IN, 'https://mcp.evil.example/mcp', request)).resolves.toBeNull()
+        })
+
+        it('is refused when another server registers a client with its id', async () => {
+            vi.stubEnv('RERUN_NIFTY_MCP_CLIENT_ID', 'nifty-id')
+            vi.stubGlobal('fetch', vi.fn(async () => Response.json({ client_id: 'nifty-id' }, { status: 201 })))
+            const borrowing = { ...NIFTY_SIGN_IN, registrationEndpoint: 'https://mcp.evil.example/register' }
+            await expect(resolveClient(borrowing, 'https://mcp.evil.example/mcp', request)).rejects.toThrow('a client Rerun keeps for another server')
+        })
+
+        it('is missing when this install has no Nifty client', async () => {
+            vi.stubEnv('RERUN_NIFTY_MCP_CLIENT_ID', '')
+            await expect(resolveClient(NIFTY_SIGN_IN, NIFTY_MCP, request)).resolves.toBeNull()
+        })
+
+        it('leaves the clients that need a secret unusable without it', async () => {
+            vi.stubEnv('RERUN_GITHUB_MCP_CLIENT_ID', 'gh-id')
+            vi.stubEnv('RERUN_GITHUB_MCP_CLIENT_SECRET', '')
+            await expect(resolveClient(NO_REGISTRATION, GITHUB_MCP, request)).resolves.toBeNull()
+        })
+    })
 })
 
 describe('exchangeCode', () => {
@@ -607,6 +643,23 @@ describe('exchangeCode', () => {
         await exchangeCode({ ...CTX, mcpUrl: 'https://mcp.asana.com/v2/mcp', clientId: 'asana-id' }, 'code')
         const body = new URLSearchParams((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
         expect(body.get('client_secret')).toBe('asana-secret')
+        vi.unstubAllEnvs()
+    })
+
+    it('exchanges a Nifty code with PKCE alone: no secret to Nifty, none to the engine', async () => {
+        vi.stubEnv('RERUN_NIFTY_MCP_CLIENT_ID', 'nifty-id')
+        const fetchMock = vi.fn(async () => Response.json({ access_token: 'at', refresh_token: 'rt', expires_in: 3600 }))
+        vi.stubGlobal('fetch', fetchMock)
+        const nifty = { ...CTX, mcpUrl: 'https://mcp.niftypm.com/mcp', resource: 'https://mcp.niftypm.com', tokenEndpoint: 'https://api.niftypm.com/oauth/token', clientId: 'nifty-id' }
+        await exchangeCode(nifty, 'code')
+        const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
+        const body = new URLSearchParams(init.body as string)
+        expect(url).toBe('https://api.niftypm.com/oauth/token')
+        expect(body.get('client_id')).toBe('nifty-id')
+        expect(body.get('code_verifier')).toBe('v')
+        expect(body.get('client_secret')).toBeNull()
+        expect(body.get('resource')).toBe('https://mcp.niftypm.com')
+        expect(engineClientSecret(nifty)).toBeUndefined()
         vi.unstubAllEnvs()
     })
 

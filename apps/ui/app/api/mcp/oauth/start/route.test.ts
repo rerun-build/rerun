@@ -423,6 +423,49 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
         })
     })
 
+    describe('for Nifty, whose authorization server registers no client and gave Rerun a public one', () => {
+        const NIFTY_MCP = 'https://mcp.niftypm.com/mcp'
+
+        beforeEach(() => {
+            vi.mocked(getVaultItem).mockResolvedValue({ ...entry, kind: 'mcp', slug: null, oauth: { serverName: 'nifty', url: NIFTY_MCP } } as never)
+            documents = {
+                'https://mcp.niftypm.com/.well-known/oauth-protected-resource': { resource: 'https://mcp.niftypm.com', scopes_supported: ['read', 'write', 'delete'], authorization_servers: ['https://api.niftypm.com'] },
+                'https://api.niftypm.com/.well-known/oauth-authorization-server': {
+                    issuer: 'https://api.niftypm.com',
+                    authorization_endpoint: 'https://api.niftypm.com/oauth/authorize',
+                    token_endpoint: 'https://api.niftypm.com/oauth/token',
+                    code_challenge_methods_supported: ['S256'],
+                    token_endpoint_auth_methods_supported: ['none', 'client_secret_post'],
+                    client_id_metadata_document_supported: false,
+                },
+            }
+        })
+
+        it('has no client to sign in with on an install without the Nifty client', async () => {
+            const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'nifty' })
+
+            expect(res.status).toBe(400)
+            expect(await res.json()).toMatchObject({ code: 'noOAuthClient' })
+        })
+
+        it('signs in with the public client Nifty registered for Rerun, with PKCE and no secret', async () => {
+            vi.stubEnv('RERUN_NIFTY_MCP_CLIENT_ID', 'nifty-id')
+
+            const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'nifty' })
+
+            expect(res.status).toBe(200)
+            const authorize = new URL(((await res.json()) as { authorizationUrl: string }).authorizationUrl)
+            expect(authorize.origin + authorize.pathname).toBe('https://api.niftypm.com/oauth/authorize')
+            expect(authorize.searchParams.get('client_id')).toBe('nifty-id')
+            expect(authorize.searchParams.get('code_challenge_method')).toBe('S256')
+            expect(authorize.searchParams.get('resource')).toBe('https://mcp.niftypm.com')
+            expect(authorize.searchParams.get('scope')?.split(' ')).toEqual(['read', 'write', 'delete'])
+            const context = decodeContext(res.cookies.getAll()[0].value)
+            expect(context).toMatchObject({ clientId: 'nifty-id', tokenEndpoint: 'https://api.niftypm.com/oauth/token', mcpUrl: NIFTY_MCP, resource: 'https://mcp.niftypm.com' })
+            expect(context.clientSecret).toBeUndefined()
+        })
+    })
+
     describe('for ThriveDesk, whose registration only accepts the redirect domains on its own list', () => {
         const THRIVEDESK_MCP = 'https://mcp.thrivedesk.com'
         const THRIVEDESK_REGISTER = 'https://mcp.thrivedesk.com/oauth/register'

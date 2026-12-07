@@ -328,7 +328,8 @@ export async function registerClient(registrationEndpoint: string, redirectUri: 
     return { clientId: data.client_id, clientSecret: data.client_secret }
 }
 
-type PreRegisteredClient = { mcpOrigin: string; clientIdEnv: string; clientSecretEnv: string; engineRefreshes?: boolean; signIn?: SignInEndpoints }
+// A public client has no clientSecretEnv: PKCE proves it at sign-in, and a refresh sends its id alone.
+type PreRegisteredClient = { mcpOrigin: string; clientIdEnv: string; clientSecretEnv?: string; engineRefreshes?: boolean; signIn?: SignInEndpoints }
 
 // For authorization servers offering neither DCR nor Client ID Metadata Documents, an OAuth app
 // registered by Rerun itself. Keyed on the MCP origin rather than the authorization server, so
@@ -396,18 +397,22 @@ const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
             ],
         },
     },
+    // Nifty registers no client on its own and registered a public one for Rerun's address only.
+    { mcpOrigin: 'https://mcp.niftypm.com', clientIdEnv: 'RERUN_NIFTY_MCP_CLIENT_ID' },
 ]
 
 // Their registration endpoint answers every caller with one shared client and keeps its own
 // redirect URIs, echoing ours back without registering it: HeyGen hands out "HeyGen MCP Default".
 const CLIENT_METADATA_DOCUMENT_FIRST = ['https://mcp.heygen.com']
 
-function preRegisteredClient(mcpUrl: string): { clientId: string; clientSecret: string; engineRefreshes: boolean; signIn?: SignInEndpoints } | null {
+function preRegisteredClient(mcpUrl: string): { clientId: string; clientSecret?: string; engineRefreshes: boolean; signIn?: SignInEndpoints } | null {
     const origin = new URL(mcpUrl).origin
     const entry = PRE_REGISTERED_CLIENTS.find(client => client.mcpOrigin === origin)
     const clientId = entry && process.env[entry.clientIdEnv]
-    const clientSecret = entry && process.env[entry.clientSecretEnv]
-    return clientId && clientSecret ? { clientId, clientSecret, engineRefreshes: entry.engineRefreshes === true, signIn: entry.signIn } : null
+    if (!entry || !clientId) return null
+    const clientSecret = entry.clientSecretEnv ? process.env[entry.clientSecretEnv] : undefined
+    if (entry.clientSecretEnv && !clientSecret) return null
+    return { clientId, clientSecret, engineRefreshes: entry.engineRefreshes === true, signIn: entry.signIn }
 }
 
 // Its client id is public, in every authorize URL: a registration of another server must not hand it back.
