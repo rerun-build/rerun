@@ -617,8 +617,12 @@ export async function getSession(conn: EngineConnection, agentId: string, sessio
     return engineSessionSchema.parse(await res.json())
 }
 
+// A long conversation read whole from a busy machine takes a while; a machine that stopped answering
+// must not hold the request for the minutes the network stack waits on its own.
+const TRANSCRIPT_TIMEOUT_MS = 60_000
+
 export async function getSessionMessages(conn: EngineConnection, agentId: string, sessionId: string): Promise<EngineMessage[]> {
-    const res = await fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages`, { headers: buildHeaders(conn) })
+    const res = await fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages`, { headers: buildHeaders(conn), signal: AbortSignal.timeout(TRANSCRIPT_TIMEOUT_MS) })
     if (!res.ok) return []
     return engineMessagesListSchema.parse(await res.json()).messages
 }
@@ -630,7 +634,7 @@ export async function getSessionMessagePage(conn: EngineConnection, agentId: str
     if (!(await supportsMessagePaging(conn))) return pageOfMessages(await getSessionMessages(conn, agentId, sessionId), query)
     const params = new URLSearchParams('from' in query ? { from: query.from } : { turns: String(query.turns), ...(query.before && { before: query.before }) })
     const path = `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages?${params}`
-    const res = await fetchEngine(`${conn.baseUrl}${path}`, { headers: buildHeaders(conn) })
+    const res = await fetchEngine(`${conn.baseUrl}${path}`, { headers: buildHeaders(conn), signal: AbortSignal.timeout(TRANSCRIPT_TIMEOUT_MS) })
     if (!res.ok) {
         const body = await res.text().catch(() => '')
         if (res.status === 404 && body.includes(`"${MESSAGE_NOT_FOUND}"`)) return null
