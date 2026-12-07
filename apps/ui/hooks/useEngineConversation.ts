@@ -207,7 +207,10 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
             if (sendingRef.current || status === 'submitted' || status === 'streaming') return false
             sendingRef.current = true
             lastSentRef.current = null
-            void regenerateChat(options)
+            // A message the chat no longer holds is refused before any request: nothing is in flight.
+            void Promise.resolve(regenerateChat(options)).catch(() => {
+                sendingRef.current = false
+            })
             return true
         },
         [regenerateChat, status]

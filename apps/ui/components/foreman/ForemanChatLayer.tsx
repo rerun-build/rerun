@@ -11,20 +11,15 @@ import { useScrollFade } from '@rerun/ui/primitives'
 import type { ThreadRow } from '@/app/api/_services/conversation.service'
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
-import { Message, MessageContent } from '@/components/ai-elements/message'
 import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
-import { BudgetExhaustedNotice } from '@rerun/cloud/billing.client'
-import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
-import { LimitPauseDivider } from '@/components/chat/LimitPauseDivider'
-import { ProviderErrorNotice } from '@/components/chat/ProviderErrorNotice'
+import { ConversationErrorNotice } from '@/components/chat/ConversationErrorNotice'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import type { FileAccess } from '@/components/chat/FileCard'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
-import { useRerunCredit } from '@/hooks/useRerunCredit'
 import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
@@ -35,7 +30,7 @@ import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
 import { cn } from '@/lib/utils'
-import { isClaudePlanOffered, isLifetimePlan, isSubscriptionEntitled } from '@rerun/cloud/billing'
+import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 import { isKickoffText, stripKickoff } from '@/lib/foreman/kickoff-marker'
@@ -131,8 +126,6 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const tHitlCue = useTranslations('chat.hitlCue')
     const { workspace } = useSession()
     const entitled = isSubscriptionEntitled(workspace?.subscription_status)
-    const manager = useWorkspaceManager()
-    const rerunCredit = useRerunCredit()
     // `Conversation` owns its scroll container: it is fetched through its context, once mounted, so the
     // fade knows what is left above and below.
     const conversationRef = useRef<ConversationHandle | null>(null)
@@ -195,19 +188,9 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const restoring = empty && !restored
     const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
 
-    let notice: ReactNode = null
-    if (error?.kind === 'usage_limit' && limitResumesAt) notice = <LimitPauseDivider message={error.message} resumesAt={limitResumesAt} />
-    else if (error) {
-        notice = (
-            <Message from="assistant">
-                <MessageContent>
-                    {/* No "subscription" cell: there is no Box behind the Foreman, so nowhere to
-                        plug a Claude or ChatGPT plan. */}
-                    {error.kind === 'budget' ? <BudgetExhaustedNotice preTrial={!entitled} trialing={workspace?.subscription_status === 'trialing'} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} /> : <ProviderErrorNotice kind={error.kind} message={error.message} onStopRun={onStop} onRetry={onRetry} onRestore={onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined} />}
-                </MessageContent>
-            </Message>
-        )
-    }
+    // No subscription cell nor model switch: there is no Box behind the Chief of Staff, so nowhere to
+    // plug a Claude or ChatGPT plan into.
+    const notice = error ? <ConversationErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>

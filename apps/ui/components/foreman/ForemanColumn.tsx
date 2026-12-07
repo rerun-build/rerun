@@ -39,6 +39,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
+import { useQueuedFlush } from '@/hooks/useQueuedFlush'
 import { classifyChatError, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
 import type { MessageAction } from '@/lib/chat/message-actions'
@@ -59,6 +60,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 
 const TRANSITION_MS = 300
 
@@ -74,7 +76,15 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // In the Simple view's middle the routines are in the panel beside the chat, not in a tab over it.
     const onRoutines = useForemanStore(state => state.tab === 'routines') && !pinned
     const hasCard = useForemanStore(state => state.hasCard)
-    const { messages, setMessages, readHistory, applyHistory, clearError, older, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId } = useForemanChat()
+    // A send the engine refused because the thread still holds a run is given back: a queued message
+    // goes back to waiting, it left on its own and will leave on its own again; a typed one goes back to
+    // the composer the user is still looking at.
+    const { messages, setMessages, readHistory, applyHistory, clearError, older, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
+        onRefused: ({ text, queued: wasQueued }) => {
+            if (wasQueued) enqueueMessage(text, null, { front: true })
+            else composerRef.current?.restore(text)
+        },
+    })
     const busy = status === 'submitted' || status === 'streaming' || reconnecting
     // As on a coworker's chat: a conversation on screen reads its results, a run that finishes there too.
     const chatOnScreen = (open === true || pinned) && !onRoutines
@@ -182,6 +192,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // Where a coworker's chat names who it is talking to, or the thread it answers in.
     const tAgent = useTranslations('agent.agentSheetChat')
     const tView = useTranslations('workspaceView.foreman')
+    const tChat = useTranslations('chat.agentChat')
     const foremanName = useForemanName()
     const tDetails = useTranslations('workspaceView.details')
     const detailsShown = useDetailsOpen() && pinned && open === true
@@ -191,15 +202,10 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const framedPlaceholder = pinned && threadOnScreen && threadOnScreen.title !== tThreads('untitled') ? tAgent('replyPlaceholder', { title: threadOnScreen.title }) : undefined
 
     const askNotificationPermission = useNotificationsStore(state => state.askPermission)
-    // What the last send carried, and whether it came from the queue: a conversation that refuses
-    // the message has to give it back rather than swallow it.
-    const lastSent = useRef<{ text: string; queued: boolean } | null>(null)
     const send = useCallback(
         (text: string) => {
             if (browserPermission() === 'default') askNotificationPermission()
-            const accepted = sendMessage({ text })
-            if (accepted) lastSent.current = { text, queued: false }
-            return accepted
+            return sendMessage({ text })
         },
         [sendMessage, askNotificationPermission]
     )
@@ -271,46 +277,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         return () => window.removeEventListener('keydown', onKeyDown)
     }, [open])
 
-    // The waiting message leaves as soon as the current turn is done, as in an agent's chat.
+    // The queued message this render already handed over (see useQueuedFlush).
     const flushingRef = useRef<string | null>(null)
-    useEffect(() => {
-        if (status !== 'streaming' && status !== 'submitted') flushingRef.current = null
-    }, [status])
-
-    // `stopping` holds the message until the stop has answered, whichever button asked for it.
-    const canFlush = shouldFlush({ queued, busy: busy || stopping, uploading, status, hasError: displayedError !== null })
-    const [flushRetry, setFlushRetry] = useState(0)
-    useEffect(() => {
-        if (!canFlush || !queued || flushingRef.current) return
-        // A queue found waiting leaves only once kept behind the run still holding its thread, when that
-        // run is over: a chat just back on a thread reads as free before it knows that run.
-        if (restoredQueue && releasedRef.current !== restoredKey) {
-            const kept = restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept
-            if (!kept || !restoreDone || activeRunId !== null) return
-        }
-        // Another tab holds the hand: asked again once its hold runs out, in case that tab is gone.
-        const wait = claimFlush()
-        if (wait > 0) {
-            const timer = setTimeout(() => setFlushRetry(count => count + 1), wait)
-            return () => clearTimeout(timer)
-        }
-        if (!sendMessage({ text: queued.text }, { queued: true })) return
-        flushingRef.current = queued.id
-        lastSent.current = { text: queued.text, queued: true }
-        removeQueued(queued.id)
-    }, [canFlush, queued, restoredQueue, restoredKey, restoreDone, activeRunId, claimFlush, removeQueued, sendMessage, flushRetry])
-
-    // The engine refused the send because the conversation still holds a run. A queued message goes
-    // back to waiting, it left on its own and will leave on its own again; a typed one goes back to
-    // the composer the user is still looking at.
-    useEffect(() => {
-        if (!error || classifyChatError(unwrapChatError(error.message)) !== 'run_in_flight') return
-        const sent = lastSent.current
-        lastSent.current = null
-        if (!sent) return
-        if (sent.queued) enqueueMessage(sent.text, null, { front: true })
-        else composerRef.current?.restore(sent.text)
-    }, [error, enqueueMessage])
 
     // A queue found waiting stays waiting while the run it was queued behind still holds its thread, as
     // in a coworker's chat. Otherwise that run is over: it goes back to the composer as one draft rather
@@ -327,15 +295,35 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         clearQueued()
     }, [open, queuedItems, restoredQueue, restoredKey, busy, stopping, restoreDone, activeRunId, clearQueued])
 
+    // The message first in line leaves once the turn is over, as in a coworker's chat. `stopping` holds
+    // it until the stop has answered, whichever button asked for it, and a run a refused stop left going
+    // holds it until that run is over. A queue found waiting leaves only once kept behind the run still
+    // holding its thread, when that run is over: a chat just back on a thread reads as free before it
+    // knows that run.
+    useQueuedFlush({
+        flushingRef,
+        queued,
+        canFlush: shouldFlush({ queued, busy: busy || stopping || runLeftGoing, uploading, status, hasError: displayedError !== null }),
+        status,
+        mayLeave: () => {
+            if (!restoredQueue || releasedRef.current === restoredKey) return true
+            const kept = restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept
+            return kept && restoreDone && activeRunId === null
+        },
+        claimFlush,
+        send: text => sendMessage({ text }, { queued: true }),
+        onSent: removeQueued,
+    })
+
     const sendQueuedNow = useCallback(
         async (id: string) => {
             if (!queued) return
             // A queue found at load that a draft kept out of the composer: the click lets it go.
             if (restoredQueue) releasedRef.current = restoredKey
             promoteQueued(id)
-            await stop()
+            if (!(await stop())) toast.error(tChat('stopFailed'))
         },
-        [queued, restoredQueue, restoredKey, promoteQueued, stop]
+        [queued, restoredQueue, restoredKey, promoteQueued, stop, tChat]
     )
 
     const queue = useMemo(

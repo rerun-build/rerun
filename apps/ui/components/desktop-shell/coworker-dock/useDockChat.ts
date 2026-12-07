@@ -1,13 +1,12 @@
 'use client'
 
-import { useChat } from '@ai-sdk/react'
-import { DefaultChatTransport, type UIMessage } from 'ai'
+import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { listDockChatsAction } from '@/app/api/_actions/dock-chat.actions'
 import type { DockChat } from '@/app/api/_services/dock-chat.service'
 import { useAgentModel } from '@/hooks/useAgentModel'
-import { lastUserText } from '@/lib/chat-payload'
+import { useEngineConversation, type EngineConversationTransport } from '@/hooks/useEngineConversation'
 import { isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { chatAgentIdOf, dockModelOf, dockPendingRequest, dockTextOf, loadDockChat, resumeApiOf, sendApiOf, sendBodyOf, withoutLastTurn, type DockChatSession } from '@/lib/desktop-shell/dock-chat'
 import { randomUuid } from '@/lib/random-uuid'
@@ -79,50 +78,49 @@ export function useDockChat(entryId: string, revision: string) {
         void refresh()
     }, [refresh])
 
-    const transport = useMemo(
-        () =>
-            new DefaultChatTransport<UIMessage>({
-                api: sendApiOf(entryId),
-                // Read at send time: the conversation and the model picked in it may have changed since.
-                body: () => {
-                    const current = session.current ?? { id: null, kind: 'thread' as const }
-                    return sendBodyOf(entryId, current, dockModelOf(entryId, current.id))
-                },
-                // The engine holds the conversation: only the new message travels.
-                prepareSendMessagesRequest: ({ body, messages }) => ({ body: { ...body, text: lastUserText(messages) } }),
-                prepareReconnectToStreamRequest: () => ({ api: resumeApiOf(entryId, runId.current ?? '') }),
-                fetch: (async (url: string | URL | Request, init?: RequestInit) => {
-                    if (init?.method !== 'POST') return fetch(url, init)
-                    let res: Response
-                    try {
-                        res = await fetch(url, init)
-                    } catch (error) {
-                        settle(false)
-                        throw error
-                    }
-                    if (!res.ok) {
-                        setNotice(res.status === 409 ? 'busy' : 'failed')
-                        settle(false)
-                        return res
-                    }
-                    settle(true)
-                    runId.current = res.headers.get('X-Run-Id')
-                    // A new conversation learns its id here; a General another window opened first takes the message.
-                    const landed = res.headers.get('X-Session-Id')
-                    if (landed && session.current && session.current.id !== landed) {
-                        session.current = { ...session.current, id: landed }
-                        setPicked(landed)
-                    }
+    const transport = useMemo<EngineConversationTransport>(
+        () => ({
+            api: sendApiOf(entryId),
+            // Read at send time: the conversation and the model picked in it may have changed since.
+            body: () => {
+                const current = session.current ?? { id: null, kind: 'thread' as const }
+                return sendBodyOf(entryId, current, dockModelOf(entryId, current.id))
+            },
+            resumeApi: () => resumeApiOf(entryId, runId.current ?? ''),
+            fetch: (async (url: string | URL | Request, init?: RequestInit) => {
+                if (init?.method !== 'POST') return fetch(url, init)
+                let res: Response
+                try {
+                    res = await fetch(url, init)
+                } catch (error) {
+                    settle(false)
+                    throw error
+                }
+                if (!res.ok) {
+                    setNotice(res.status === 409 ? 'busy' : 'failed')
+                    settle(false)
                     return res
-                }) as typeof globalThis.fetch,
-            }),
+                }
+                settle(true)
+                runId.current = res.headers.get('X-Run-Id')
+                // A new conversation learns its id here; a General another window opened first takes the message.
+                const landed = res.headers.get('X-Session-Id')
+                if (landed && session.current && session.current.id !== landed) {
+                    session.current = { ...session.current, id: landed }
+                    setPicked(landed)
+                }
+                return res
+            }) as typeof globalThis.fetch,
+        }),
         [entryId, settle]
     )
 
-    const { messages, status, setMessages, resumeStream, stop, sendMessage } = useChat<UIMessage>({
-        id: `dock-${entryId}`,
+    // The conversation of the app's chat, without its pages, its chase of a dropped stream nor its
+    // catch-up: the card reads its conversation again whenever the main window says it moved.
+    const { messages, status, setMessages, resumeStream, stopStream: stop, send: sendToChat } = useEngineConversation({
+        chatId: `dock-${entryId}`,
+        conversationId: picked ?? null,
         transport,
-        experimental_throttle: 80,
         onFinish: () => void refresh(),
         // A run that broke off after it started says so too, not only a send the route refused.
         onError: () => {
@@ -192,14 +190,18 @@ export function useDockChat(entryId: string, revision: string) {
             const answered = new Promise<boolean>(resolve => {
                 settleSend.current = resolve
             })
-            void sendMessage({ text })
+            // A send already leaving from this card holds this one back, before anything reached the hub.
+            if (!sendToChat({ text })) {
+                settleSend.current = null
+                return false
+            }
             const accepted = await answered
             // Another conversation was opened meanwhile: the one on screen keeps its messages, and the field what is in it.
             if (opening.current !== ticket) return true
             if (!accepted) setMessages(withoutLastTurn)
             return accepted
         },
-        [busy, loading, hasGeneral, isForeman, sendMessage, setMessages]
+        [busy, loading, hasGeneral, isForeman, sendToChat, setMessages]
     )
 
     const pick = useCallback((sessionId: string | null) => setPicked(sessionId), [])

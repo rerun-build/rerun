@@ -11,9 +11,7 @@ import { McpSignInBlock } from '@/components/chat/McpSignInBlock'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { ChatScreen } from '@/components/chat/ChatScreen'
 import { BudgetExhaustedNotice } from '@rerun/cloud/billing.client'
-import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
-import { ProviderErrorNotice } from '@/components/chat/ProviderErrorNotice'
-import { LimitPauseDivider } from '@/components/chat/LimitPauseDivider'
+import { ConversationErrorNotice, useBudgetNotice } from '@/components/chat/ConversationErrorNotice'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { ComposerSubscriptionCta } from '@/components/chat/ComposerSubscriptionCta'
@@ -80,7 +78,7 @@ import { browserPermission } from '@/lib/notifications/browser'
 import { modelContextWindow } from '@/lib/engine/models'
 import { rerunCreditOf } from '@/lib/engine/ai-sources'
 import { toGroup } from '@/lib/engine/model-groups'
-import { isClaudePlanOffered, isLifetimePlan } from '@rerun/cloud/billing'
+import { isClaudePlanOffered } from '@rerun/cloud/billing'
 import { createClient } from '@/supabase/client'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, sleep } from '@rerun/contracts'
@@ -461,7 +459,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // a payment made since must not meet the same notice on the way back.
     const modelsOnOrganizationKey = useModelsOnOrganizationKey()
     const rerunCredit = useMemo(() => rerunCreditOf(workspace, { modelsOnOrganizationKey }), [workspace, modelsOnOrganizationKey])
-    const manager = useWorkspaceManager()
+    const budgetNotice = useBudgetNotice()
     const creditHasRoom = !rerunCredit.paused && rerunCredit.budgetMicros > rerunCredit.usedMicros
     const creditHasRoomRef = useRef(creditHasRoom)
     useEffect(() => {
@@ -1084,16 +1082,18 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     <Message from="assistant">
                                         {/* Paid data only runs on Rerun credit: connecting a Claude or ChatGPT plan would not buy it. */}
                                         <MessageContent>
-                                            <BudgetExhaustedNotice trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} />
+                                            <BudgetExhaustedNotice {...budgetNotice} trialing={budgetNotice.trialing || resumeAfterUpgrade} {...trialUpgrade} />
                                         </MessageContent>
                                     </Message>
                                 )}
-                                {displayedError !== null && errorKind === 'usage_limit' && limitResumesAt ? (
-                                    <LimitPauseDivider message={displayedError} resumesAt={limitResumesAt} onSwitchModel={features.modelPicker ? switchModelAndContinue : undefined} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} />
-                                ) : displayedError !== null && errorKind !== null && (
-                                    <Message from="assistant">
-                                        <MessageContent>{errorKind === 'budget' ? <BudgetExhaustedNotice onConnectProvider={features.aiProviders ? connectProvider : undefined} ownConnection={features.modelPicker ? runOnOwnConnection : undefined} trialing={workspace?.subscription_status === 'trialing' || resumeAfterUpgrade} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} {...trialUpgrade} /> : <ProviderErrorNotice kind={errorKind} message={displayedError} onSwitchModel={!features.modelPicker ? undefined : errorKind === 'usage_limit' ? switchModelAndContinue : switchModel} switchDisabledReason={canPickModel ? undefined : tModels('boxManageReason')} onReconnect={features.aiProviders ? reconnectProvider : undefined} onStopRun={handleStop} onContinue={continueInterruptedRun} onRetry={canRetry ? retryLastTurn : undefined} onNewConversation={onNewConversation} onRestore={sessionId ? () => void restoreAndRetry() : undefined} />}</MessageContent>
-                                    </Message>
+                                {displayedError !== null && errorKind !== null && (
+                                    <ConversationErrorNotice
+                                        error={{ kind: errorKind, message: displayedError }}
+                                        limitResumesAt={limitResumesAt}
+                                        limit={{ onSwitchModel: features.modelPicker ? switchModelAndContinue : undefined, switchDisabledReason: canPickModel ? undefined : tModels('boxManageReason') }}
+                                        budget={{ onConnectProvider: features.aiProviders ? connectProvider : undefined, ownConnection: features.modelPicker ? runOnOwnConnection : undefined, trialing: budgetNotice.trialing || resumeAfterUpgrade, ...trialUpgrade }}
+                                        provider={{ onSwitchModel: !features.modelPicker ? undefined : errorKind === 'usage_limit' ? switchModelAndContinue : switchModel, switchDisabledReason: canPickModel ? undefined : tModels('boxManageReason'), onReconnect: features.aiProviders ? reconnectProvider : undefined, onStopRun: handleStop, onContinue: continueInterruptedRun, onRetry: canRetry ? retryLastTurn : undefined, onNewConversation, onRestore: sessionId ? () => void restoreAndRetry() : undefined }}
+                                    />
                                 )}
                             </ConversationContent>
                         </div>
