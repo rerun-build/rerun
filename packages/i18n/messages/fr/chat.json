@@ -482,14 +482,14 @@
             "cta": "Réactiver"
         },
         "preTrial": {
-            "body": "Vous avez épuisé les {credits} offerts à la création du compte. L'abonnement donne accès à la suite.",
+            "body": "Vous avez épuisé les {credits, plural, one {# crédit} other {# crédits}} offerts à la création du compte. L'abonnement donne accès à la suite.",
             "actionDescription": "Vos coworkers continuent de travailler, résiliable à tout moment."
         },
         "subscribe": {
             "title": "S'abonner maintenant",
             "cta": "S'abonner",
-            "descriptionTrial": "Met fin à votre essai aujourd'hui. {credits} inclus chaque mois.",
-            "description": "{credits} inclus chaque mois."
+            "descriptionTrial": "Met fin à votre essai aujourd'hui. {credits, plural, one {# crédit} other {# crédits}} inclus chaque mois.",
+            "description": "{credits, plural, one {# crédit} other {# crédits}} inclus chaque mois."
         },
         "topUp": {
             "title": "Recharger vos crédits {brand}",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "Ce workspace n'a pas encore de crédits {brand}.",
-            "trial": "Vous avez épuisé les {credits} de votre essai gratuit.",
+            "trial": "Vous avez épuisé les {credits, plural, one {# crédit} other {# crédits}} de votre essai gratuit.",
             "period": "Vous avez épuisé vos crédits {brand} pour cette période."
         },
         "ownConnection": {

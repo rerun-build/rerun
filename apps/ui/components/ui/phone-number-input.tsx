@@ -6,7 +6,7 @@ import { countryDialling, countryFlag, exampleNationalNumber, formatAsTyped, rea
 import { cn } from '@/lib/utils'
 import { useDialogPortalContainer } from '@rerun/ui/forms'
 import { getCountryCallingCode, type CountryCode } from 'libphonenumber-js/min'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
 
 type PhoneNumberInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type'> & {
@@ -36,7 +36,8 @@ export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputPro
     const [dialogProbeRef, portalContainer] = useDialogPortalContainer<HTMLSpanElement>()
     const searching = query !== null
     const currentCode = `+${getCountryCallingCode(country)}`
-    const matches = useMemo(() => (query === null ? [] : searchCountries(query)), [query])
+    const locale = useLocale()
+    const matches = useMemo(() => (query === null ? [] : searchCountries(query, locale)), [query, locale])
 
     useEffect(() => {
         listRef.current?.children[activeIndex]?.scrollIntoView({ block: 'nearest' })

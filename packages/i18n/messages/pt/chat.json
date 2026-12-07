@@ -482,14 +482,14 @@
             "cta": "Reativar"
         },
         "preTrial": {
-            "body": "Você usou todos os {credits} que vêm com uma conta nova. Para continuar, é preciso assinar.",
+            "body": "Você usou todos os {credits, plural, one {# crédito} other {# créditos}} que vêm com uma conta nova. Para continuar, é preciso assinar.",
             "actionDescription": "Seus coworkers continuam trabalhando, cancele quando quiser."
         },
         "subscribe": {
             "title": "Assinar agora",
             "cta": "Assinar",
-            "descriptionTrial": "Encerra seu teste hoje. {credits} incluídos todo mês.",
-            "description": "{credits} incluídos todo mês."
+            "descriptionTrial": "Encerra seu teste hoje. {credits, plural, one {# crédito} other {# créditos}} incluídos todo mês.",
+            "description": "{credits, plural, one {# crédito} other {# créditos}} incluídos todo mês."
         },
         "topUp": {
             "title": "Recarregar seus créditos {brand}",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "Este workspace ainda não tem créditos {brand}.",
-            "trial": "Você usou todos os {credits} do seu teste grátis.",
+            "trial": "Você usou todos os {credits, plural, one {# crédito} other {# créditos}} do seu teste grátis.",
             "period": "Você usou todos os seus créditos {brand} deste período."
         },
         "ownConnection": {

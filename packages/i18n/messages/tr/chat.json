@@ -482,14 +482,14 @@
             "cta": "Devam ettir"
         },
         "preTrial": {
-            "body": "Yeni hesapla gelen kredinin tamamını kullandınız: {credits}. Gerisi abonelikle açılır.",
+            "body": "Yeni hesapla gelen kredinin tamamını kullandınız: {credits, plural, one {# kredi} other {# kredi}}. Gerisi abonelikle açılır.",
             "actionDescription": "Coworker'larınız çalışmaya devam eder, istediğiniz zaman iptal edin."
         },
         "subscribe": {
             "title": "Hemen abone olun",
             "cta": "Abone ol",
-            "descriptionTrial": "Denemeniz bugün sona erer. Her ay dahil: {credits}.",
-            "description": "Her ay dahil: {credits}."
+            "descriptionTrial": "Denemeniz bugün sona erer. Her ay dahil: {credits, plural, one {# kredi} other {# kredi}}.",
+            "description": "Her ay dahil: {credits, plural, one {# kredi} other {# kredi}}."
         },
         "topUp": {
             "title": "{brand} kredilerinizi yükleyin",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "Bu çalışma alanının henüz {brand} kredisi yok.",
-            "trial": "Ücretsiz denemenizin kredisini tamamen kullandınız: {credits}.",
+            "trial": "Ücretsiz denemenizin kredisini tamamen kullandınız: {credits, plural, one {# kredi} other {# kredi}}.",
             "period": "Bu dönemin {brand} kredilerini tamamen kullandınız."
         },
         "ownConnection": {

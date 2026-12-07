@@ -482,14 +482,14 @@
             "cta": "Fortsetzen"
         },
         "preTrial": {
-            "body": "Du hast die {credits} eines neuen Kontos aufgebraucht. Mit einem Abo geht es weiter.",
+            "body": "Du hast die {credits, plural, one {# Credit} other {# Credits}} eines neuen Kontos aufgebraucht. Mit einem Abo geht es weiter.",
             "actionDescription": "Deine Coworker arbeiten weiter, jederzeit kündbar."
         },
         "subscribe": {
             "title": "Jetzt abonnieren",
             "cta": "Abonnieren",
-            "descriptionTrial": "Beendet deine Testphase heute. {credits} jeden Monat inklusive.",
-            "description": "{credits} jeden Monat inklusive."
+            "descriptionTrial": "Beendet deine Testphase heute. {credits, plural, one {# Credit} other {# Credits}} jeden Monat inklusive.",
+            "description": "{credits, plural, one {# Credit} other {# Credits}} jeden Monat inklusive."
         },
         "topUp": {
             "title": "{brand}-Guthaben aufladen",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "Dieser Workspace hat noch kein {brand}-Guthaben.",
-            "trial": "Du hast die {credits} deiner kostenlosen Testphase aufgebraucht.",
+            "trial": "Du hast die {credits, plural, one {# Credit} other {# Credits}} deiner kostenlosen Testphase aufgebraucht.",
             "period": "Du hast dein {brand}-Guthaben für diesen Zeitraum aufgebraucht."
         },
         "ownConnection": {

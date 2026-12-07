@@ -1,14 +1,13 @@
 import { CoinsIcon, CpuIcon, UserPlus, type LucideIcon } from '@/lib/icons'
 
-import { BASE_PLAN_CREDITS, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, creditsLabel } from './plans'
-
-export type ProPerk = { id: string; icon: LucideIcon; title: string; trial: string; pro: string; headline: string }
+// The rows of the comparison and of the notice read their words from the language pack, by id.
+export type ProPerk = { id: 'credits' | 'coworkers' | 'team'; icon: LucideIcon }
 
 // What paying changes, against what the trial gives. Models are not one of them: a trial runs every one.
 export const PRO_PERKS: ProPerk[] = [
-    { id: 'credits', icon: CoinsIcon, title: 'AI usage', trial: `${creditsLabel(TRIAL_CREDITS)}, once`, pro: `${creditsLabel(BASE_PLAN_CREDITS)} every month`, headline: `${BASE_PLAN_CREDITS.toLocaleString('en-US')} credits/mo` },
-    { id: 'coworkers', icon: CpuIcon, title: 'Coworkers', trial: `${TRIAL_ACTIVE_AGENTS} active`, pro: 'Unlimited', headline: 'Unlimited coworkers' },
-    { id: 'team', icon: UserPlus, title: 'Teammates', trial: 'Just you', pro: 'Invite your whole team', headline: 'Invite your team' },
+    { id: 'credits', icon: CoinsIcon },
+    { id: 'coworkers', icon: CpuIcon },
+    { id: 'team', icon: UserPlus },
 ]
 
 export const NOTICE_PERKS = PRO_PERKS.slice(0, 3)

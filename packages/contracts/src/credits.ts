@@ -27,10 +27,7 @@ export function formatCredits(micros: number, locale = 'en'): string {
     return Math.round(value).toLocaleString(locale === 'en' ? 'en-US' : locale)
 }
 
-export function creditsLabel(credits: number): string {
-    return `${credits.toLocaleString('en-US')} ${credits === 1 ? 'credit' : 'credits'}`
-}
-
+// For the text a model reads, in English: what a person reads goes through a plural of the language pack.
 export function formatCreditsLabel(micros: number): string {
     const figure = formatCredits(micros)
     return `${figure} ${figure === '1' || figure === '<1' ? 'credit' : 'credits'}`

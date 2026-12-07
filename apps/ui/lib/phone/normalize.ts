@@ -6,11 +6,20 @@ export type PhoneCountry = { code: CountryCode; name: string; callingCode: strin
 
 const FALLBACK_COUNTRY: CountryCode = 'US'
 
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
+// Named and sorted in the language of the person picking: the browser carries the names of every region
+// in each language. Built once per language.
+const countriesByLocale = new Map<string, PhoneCountry[]>()
 
-export const PHONE_COUNTRIES: PhoneCountry[] = getCountries()
-    .map(code => ({ code, name: regionNames.of(code) ?? code, callingCode: getCountryCallingCode(code) }))
-    .sort((a, b) => a.name.localeCompare(b.name))
+export function phoneCountries(locale = 'en'): PhoneCountry[] {
+    const known = countriesByLocale.get(locale)
+    if (known) return known
+    const regionNames = new Intl.DisplayNames([locale, 'en'], { type: 'region' })
+    const named = getCountries()
+        .map(code => ({ code, name: regionNames.of(code) ?? code, callingCode: getCountryCallingCode(code) }))
+        .sort((a, b) => a.name.localeCompare(b.name, locale))
+    countriesByLocale.set(locale, named)
+    return named
+}
 
 const KNOWN_COUNTRIES = new Set<string>(getCountries())
 
@@ -76,10 +85,12 @@ export function readTypedPhone(input: string, country: CountryCode): { country: 
 }
 
 // Digits search the calling codes, anything else the names, those starting with the query first.
-export function searchCountries(query: string): PhoneCountry[] {
-    const needle = query.replace(/^\+/, '').trim().toLowerCase()
-    if (!needle) return PHONE_COUNTRIES
-    if (/^\d+$/.test(needle)) return PHONE_COUNTRIES.filter(candidate => candidate.callingCode.startsWith(needle))
-    const startsWithNeedle = (candidate: PhoneCountry) => Number(candidate.name.toLowerCase().startsWith(needle))
-    return PHONE_COUNTRIES.filter(candidate => candidate.name.toLowerCase().includes(needle)).sort((a, b) => startsWithNeedle(b) - startsWithNeedle(a))
+export function searchCountries(query: string, locale = 'en'): PhoneCountry[] {
+    const countries = phoneCountries(locale)
+    const needle = query.replace(/^\+/, '').trim().toLocaleLowerCase(locale)
+    if (!needle) return countries
+    if (/^\d+$/.test(needle)) return countries.filter(candidate => candidate.callingCode.startsWith(needle))
+    const nameOf = (candidate: PhoneCountry) => candidate.name.toLocaleLowerCase(locale)
+    const startsWithNeedle = (candidate: PhoneCountry) => Number(nameOf(candidate).startsWith(needle))
+    return countries.filter(candidate => nameOf(candidate).includes(needle)).sort((a, b) => startsWithNeedle(b) - startsWithNeedle(a))
 }

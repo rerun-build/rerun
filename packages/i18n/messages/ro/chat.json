@@ -482,14 +482,14 @@
             "cta": "Reactivați"
         },
         "preTrial": {
-            "body": "Ați consumat {credits} incluse la un cont nou. Abonamentul deblochează restul.",
+            "body": "Ați consumat {credits, plural, one {# credit} few {# credite} other {# de credite}} incluse la un cont nou. Abonamentul deblochează restul.",
             "actionDescription": "Coworkerii continuă să lucreze, anulați oricând."
         },
         "subscribe": {
             "title": "Abonați-vă acum",
             "cta": "Abonați-vă",
-            "descriptionTrial": "Perioada de probă se încheie azi. {credits} incluse în fiecare lună.",
-            "description": "{credits} incluse în fiecare lună."
+            "descriptionTrial": "Perioada de probă se încheie azi. {credits, plural, one {# credit} few {# credite} other {# de credite}} incluse în fiecare lună.",
+            "description": "{credits, plural, one {# credit} few {# credite} other {# de credite}} incluse în fiecare lună."
         },
         "topUp": {
             "title": "Reîncărcați creditele {brand}",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "Acest spațiu de lucru nu are încă credite {brand}.",
-            "trial": "Ați consumat {credits} din perioada de probă gratuită.",
+            "trial": "Ați consumat {credits, plural, one {# credit} few {# credite} other {# de credite}} din perioada de probă gratuită.",
             "period": "Ați consumat creditele {brand} pentru această perioadă."
         },
         "ownConnection": {

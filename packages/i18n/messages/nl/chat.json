@@ -482,14 +482,14 @@
             "cta": "Hervatten"
         },
         "preTrial": {
-            "body": "Je hebt de {credits} van een nieuw account opgebruikt. Met een abonnement krijg je de rest.",
+            "body": "Je hebt de {credits, plural, one {# credit} other {# credits}} van een nieuw account opgebruikt. Met een abonnement krijg je de rest.",
             "actionDescription": "Je coworkers blijven werken, altijd opzegbaar."
         },
         "subscribe": {
             "title": "Nu abonneren",
             "cta": "Abonneren",
-            "descriptionTrial": "Beëindigt je proefperiode vandaag. Elke maand {credits} inbegrepen.",
-            "description": "Elke maand {credits} inbegrepen."
+            "descriptionTrial": "Beëindigt je proefperiode vandaag. Elke maand {credits, plural, one {# credit} other {# credits}} inbegrepen.",
+            "description": "Elke maand {credits, plural, one {# credit} other {# credits}} inbegrepen."
         },
         "topUp": {
             "title": "{brand}-tegoed opwaarderen",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "Deze workspace heeft nog geen {brand}-tegoed.",
-            "trial": "Je hebt de {credits} van je gratis proefperiode opgebruikt.",
+            "trial": "Je hebt de {credits, plural, one {# credit} other {# credits}} van je gratis proefperiode opgebruikt.",
             "period": "Je hebt je {brand}-tegoed voor deze periode opgebruikt."
         },
         "ownConnection": {

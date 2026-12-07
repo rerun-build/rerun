@@ -482,14 +482,14 @@
             "cta": "다시 시작"
         },
         "preTrial": {
-            "body": "새 계정에 주어진 크레딧({credits})을 모두 썼어요. 구독하면 나머지가 열려요.",
+            "body": "새 계정에 주어진 {credits, plural, other {#크레딧}}을 모두 썼어요. 구독하면 나머지가 열려요.",
             "actionDescription": "동료는 계속 일하고, 언제든 취소할 수 있어요."
         },
         "subscribe": {
             "title": "지금 구독",
             "cta": "구독",
-            "descriptionTrial": "오늘 체험이 끝나요. 매달 {credits} 포함.",
-            "description": "매달 {credits} 포함."
+            "descriptionTrial": "오늘 체험이 끝나요. 매달 {credits, plural, other {#크레딧}} 포함.",
+            "description": "매달 {credits, plural, other {#크레딧}} 포함."
         },
         "topUp": {
             "title": "{brand} 크레딧 충전",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "이 워크스페이스에는 아직 {brand} 크레딧이 없어요.",
-            "trial": "무료 체험 크레딧({credits})을 모두 썼어요.",
+            "trial": "무료 체험 {credits, plural, other {#크레딧}}을 모두 썼어요.",
             "period": "이번 기간의 {brand} 크레딧을 모두 썼어요."
         },
         "ownConnection": {

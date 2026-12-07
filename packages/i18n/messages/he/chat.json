@@ -482,14 +482,14 @@
             "cta": "לחדש"
         },
         "preTrial": {
-            "body": "ניצלת את {credits} שמגיעים עם חשבון חדש. מנוי פותח את השאר.",
+            "body": "ניצלת את {credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} שמגיעים עם חשבון חדש. מנוי פותח את השאר.",
             "actionDescription": "העמיתים שלך ממשיכים לעבוד, אפשר לבטל בכל עת."
         },
         "subscribe": {
             "title": "להירשם למנוי עכשיו",
             "cta": "להירשם",
-            "descriptionTrial": "מסיים את תקופת הניסיון היום. {credits} כלולים בכל חודש.",
-            "description": "{credits} כלולים בכל חודש."
+            "descriptionTrial": "מסיים את תקופת הניסיון היום. {credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} כלולים בכל חודש.",
+            "description": "{credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} כלולים בכל חודש."
         },
         "topUp": {
             "title": "להטעין את הקרדיטים של {brand}",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "לסביבת העבודה הזו אין עדיין קרדיטים של {brand}.",
-            "trial": "ניצלת את {credits} של תקופת הניסיון החינמית.",
+            "trial": "ניצלת את {credits, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} של תקופת הניסיון החינמית.",
             "period": "ניצלת את הקרדיטים של {brand} לתקופה הזו."
         },
         "ownConnection": {

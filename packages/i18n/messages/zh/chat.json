@@ -482,14 +482,14 @@
             "cta": "恢复"
         },
         "preTrial": {
-            "body": "您已用完新账号附带的 {credits}。订阅后即可解锁更多。",
+            "body": "您已用完新账号附带的 {credits, plural, other {# 积分}}。订阅后即可解锁更多。",
             "actionDescription": "您的同事会继续工作，可随时取消。"
         },
         "subscribe": {
             "title": "立即订阅",
             "cta": "订阅",
-            "descriptionTrial": "今天结束试用。每月包含 {credits}。",
-            "description": "每月包含 {credits}。"
+            "descriptionTrial": "今天结束试用。每月包含 {credits, plural, other {# 积分}}。",
+            "description": "每月包含 {credits, plural, other {# 积分}}。"
         },
         "topUp": {
             "title": "充值 {brand} 积分",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "此工作区还没有 {brand} 积分。",
-            "trial": "您已用完免费试用的 {credits}。",
+            "trial": "您已用完免费试用的 {credits, plural, other {# 积分}}。",
             "period": "您已用完本周期的 {brand} 积分。"
         },
         "ownConnection": {

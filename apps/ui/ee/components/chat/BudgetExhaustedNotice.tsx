@@ -17,7 +17,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { BorderBeam } from '@rerun/ui'
 import { ArrowRightIcon, CheckIcon, CoinsIcon, CreditCardIcon, KeyIcon, LinkIcon, PauseIcon, Play, ZapOffIcon } from '@/lib/icons'
 import { usd } from '@/ee/components/dialogs/billing/parts'
-import { BASE_PLAN_CREDITS, TRIAL_CREDITS, ZERO_QUANTITIES, creditsLabel, planPriceCents } from '@/ee/lib/billing/plans'
+import { BASE_PLAN_CREDITS, TRIAL_CREDITS, ZERO_QUANTITIES, planPriceCents } from '@/ee/lib/billing/plans'
 import { NOTICE_PERKS } from '@/ee/lib/billing/pro-perks'
 
 type SubscriptionProvider = 'claude' | 'codex'
@@ -102,7 +102,7 @@ export function BudgetExhaustedNotice({
                     <Icon size="sm" tone="red" icon={ZapOffIcon} className="bg-destructive/10 text-foreground" />
                     <span className="font-medium">{t('title')}</span>
                 </div>
-                <p className="text-sm">{t('preTrial.body', { credits: creditsLabel(TRIAL_CREDITS) })}</p>
+                <p className="text-sm">{t('preTrial.body', { credits: TRIAL_CREDITS })}</p>
                 <NoticeActions actions={[{ key: 'trial', leading: <Icon icon={CreditCardIcon} size="sm" />, title: t('subscribe.title'), description: t('preTrial.actionDescription'), cta: t('subscribe.cta'), onClick: () => openBilling(undefined, 'budget_exhausted_pre_trial') }]} />
             </div>
         )
@@ -119,7 +119,7 @@ export function BudgetExhaustedNotice({
               leading: <Icon icon={CreditCardIcon} size="sm" />,
               title: t('subscribe.title'),
               cta: t('subscribe.cta'),
-              description: trialing ? t('subscribe.descriptionTrial', { credits: creditsLabel(BASE_PLAN_CREDITS) }) : t('subscribe.description', { credits: creditsLabel(BASE_PLAN_CREDITS) }),
+              description: trialing ? t('subscribe.descriptionTrial', { credits: BASE_PLAN_CREDITS }) : t('subscribe.description', { credits: BASE_PLAN_CREDITS }),
               onClick: () => openBilling(undefined, trialing ? 'budget_exhausted_trial' : 'budget_exhausted'),
           }
         : {
@@ -130,7 +130,7 @@ export function BudgetExhaustedNotice({
               description: t('topUp.description'),
               onClick: () => openBilling('credit_pack', 'budget_exhausted'),
           }
-    const usedUp = noCredit ? t('usedUp.noCredit') : trialing ? t('usedUp.trial', { credits: creditsLabel(TRIAL_CREDITS) }) : t('usedUp.period')
+    const usedUp = noCredit ? t('usedUp.noCredit') : trialing ? t('usedUp.trial', { credits: TRIAL_CREDITS }) : t('usedUp.period')
 
     return (
         <div className="relative mb-2 space-y-2.5 overflow-hidden rounded-lg px-4 pt-3 pb-4">
@@ -326,7 +326,7 @@ function TrialUpgradeNotice({ coworker, onPaid, resuming, onResumeNow, onConnect
                 {NOTICE_PERKS.map(perk => (
                     <li key={perk.id} className="flex items-center gap-1.5 text-xs">
                         <CheckIcon className="size-3.5 shrink-0 text-success" />
-                        {tPerks(perk.id as 'credits' | 'coworkers' | 'team', { credits: BASE_PLAN_CREDITS })}
+                        {tPerks(perk.id, { credits: BASE_PLAN_CREDITS })}
                     </li>
                 ))}
             </ul>

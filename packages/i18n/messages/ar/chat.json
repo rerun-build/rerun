@@ -482,14 +482,14 @@
             "cta": "استئناف"
         },
         "preTrial": {
-            "body": "لقد استهلكت {credits} المقدَّم مع الحساب الجديد. الاشتراك هو ما يفتح الباقي.",
+            "body": "لقد استهلكت {credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} المقدَّم مع الحساب الجديد. الاشتراك هو ما يفتح الباقي.",
             "actionDescription": "يواصل زملاؤك العمل، ويمكنك الإلغاء في أي وقت."
         },
         "subscribe": {
             "title": "اشترك الآن",
             "cta": "اشتراك",
-            "descriptionTrial": "ينهي فترتك التجريبية اليوم. {credits} مشمول كل شهر.",
-            "description": "{credits} مشمول كل شهر."
+            "descriptionTrial": "ينهي فترتك التجريبية اليوم. {credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} مشمول كل شهر.",
+            "description": "{credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} مشمول كل شهر."
         },
         "topUp": {
             "title": "اشحن رصيد {brand}",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "لا تملك مساحة العمل هذه رصيد {brand} بعد.",
-            "trial": "لقد استهلكت {credits} الخاص بفترتك التجريبية المجانية.",
+            "trial": "لقد استهلكت {credits, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} الخاص بفترتك التجريبية المجانية.",
             "period": "لقد استهلكت رصيد {brand} لهذه الفترة."
         },
         "ownConnection": {

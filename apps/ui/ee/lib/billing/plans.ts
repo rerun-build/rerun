@@ -38,7 +38,6 @@ export {
     ZERO_QUANTITIES,
     creditsFromMicros,
     creditsFromUsd,
-    creditsLabel,
     formatCredits,
     basePriceCents,
     cardlessTrialLine,

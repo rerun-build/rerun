@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { countryDialling, countryFlag, countryFromLocale, countryOfTyped, exampleNationalNumber, formatAsTyped, formatE164, isPhoneCountry, PHONE_COUNTRIES, readTypedPhone, searchCountries, toE164 } from './normalize'
+import { countryDialling, countryFlag, countryFromLocale, countryOfTyped, exampleNationalNumber, formatAsTyped, formatE164, isPhoneCountry, phoneCountries, readTypedPhone, searchCountries, toE164 } from './normalize'
 
 describe('toE164', () => {
     it('reads a national number in the selected country', () => {
@@ -54,11 +54,18 @@ describe('countryFromLocale', () => {
     })
 })
 
-describe('PHONE_COUNTRIES', () => {
+describe('phoneCountries', () => {
     it('lists every country with its name and calling code', () => {
-        expect(PHONE_COUNTRIES.find(country => country.code === 'FR')).toEqual({ code: 'FR', name: 'France', callingCode: '33' })
+        expect(phoneCountries().find(country => country.code === 'FR')).toEqual({ code: 'FR', name: 'France', callingCode: '33' })
         expect(isPhoneCountry('FR')).toBe(true)
         expect(isPhoneCountry('ZZ')).toBe(false)
+    })
+
+    // The picker used to name every country in English, whatever the language of the app.
+    it('names and sorts the countries in the language of the app', () => {
+        expect(phoneCountries('fr').find(country => country.code === 'DE')?.name).toBe('Allemagne')
+        expect(phoneCountries('de').find(country => country.code === 'FR')?.name).toBe('Frankreich')
+        expect(phoneCountries('fr')[0].name.localeCompare(phoneCountries('fr')[1].name, 'fr')).toBeLessThan(0)
     })
 })
 
@@ -121,10 +128,11 @@ describe('searchCountries', () => {
     it('narrows by name, names starting with the query first', () => {
         expect(searchCountries('bel').map(country => country.code)).toEqual(['BY', 'BE', 'BZ'])
         expect(searchCountries('ger')[0].code).toBe('DE')
+        expect(searchCountries('allem', 'fr')[0].code).toBe('DE')
     })
 
     it('lists every country for an empty query', () => {
-        expect(searchCountries('')).toBe(PHONE_COUNTRIES)
+        expect(searchCountries('')).toBe(phoneCountries())
         expect(searchCountries('zzz')).toEqual([])
     })
 })

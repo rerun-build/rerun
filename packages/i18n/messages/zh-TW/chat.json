@@ -482,14 +482,14 @@
             "cta": "恢復"
         },
         "preTrial": {
-            "body": "您已用完新帳號附贈的 {credits}。訂閱後即可解鎖其餘功能。",
+            "body": "您已用完新帳號附贈的 {credits, plural, other {# 點數}}。訂閱後即可解鎖其餘功能。",
             "actionDescription": "您的同事會繼續工作，可隨時取消。"
         },
         "subscribe": {
             "title": "立即訂閱",
             "cta": "訂閱",
-            "descriptionTrial": "今天結束您的試用。每月包含 {credits}。",
-            "description": "每月包含 {credits}。"
+            "descriptionTrial": "今天結束您的試用。每月包含 {credits, plural, other {# 點數}}。",
+            "description": "每月包含 {credits, plural, other {# 點數}}。"
         },
         "topUp": {
             "title": "加購您的 {brand} 點數",
@@ -498,7 +498,7 @@
         },
         "usedUp": {
             "noCredit": "這個工作區還沒有 {brand} 點數。",
-            "trial": "您已用完免費試用的 {credits}。",
+            "trial": "您已用完免費試用的 {credits, plural, other {# 點數}}。",
             "period": "您已用完本期的 {brand} 點數。"
         },
         "ownConnection": {
