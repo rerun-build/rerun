@@ -44,7 +44,7 @@ export default function OrganizationCreditOut({
       </Text>
       <Text style={text.paragraph}>{t("organizationCreditOut.members")}</Text>
       <Section style={cta}>
-        <Button href={consoleUrl}>{t("organizationCreditOut.button")}</Button>
+        <Button brand={brand} href={consoleUrl}>{t("organizationCreditOut.button")}</Button>
       </Section>
     </Layout>
   );

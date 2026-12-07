@@ -44,7 +44,7 @@ export default function WorkspaceInvite({
       </Text>
       <Text style={text.paragraph}>{t("workspaceInvite.pitch")}</Text>
       <Section style={cta}>
-        <Button href={inviteUrl}>{t("workspaceInvite.button", { workspaceName })}</Button>
+        <Button brand={brand} href={inviteUrl}>{t("workspaceInvite.button", { workspaceName })}</Button>
       </Section>
       <Text style={text.footnote}>{t("workspaceInvite.footnote")}</Text>
     </Layout>

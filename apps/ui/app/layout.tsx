@@ -7,6 +7,7 @@ import { brandIcons } from "@/lib/brand/icons";
 import { getBrand } from "@/lib/brand/server";
 import { BrandProvider } from "@/components/brand/BrandProvider";
 import { BrandStyle } from "@/components/brand/BrandStyle";
+import { ThemeSheet } from "@/components/brand/ThemeSheet";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AffiliateTracking } from "@rerun/cloud/support";
@@ -121,6 +122,7 @@ export default async function RootLayout({
     >
       <head>
         <BrandStyle brand={brand} />
+        <ThemeSheet brand={brand} />
       </head>
       <body className="min-h-full flex flex-col">
         {desktopShell && <ShellTitleBar />}

@@ -73,7 +73,7 @@ export default function AgentRecommendations({
       ))}
 
       <Section style={cta}>
-        <Button href={browseUrl}>{t("agentRecommendations.button")}</Button>
+        <Button brand={brand} href={browseUrl}>{t("agentRecommendations.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("agentRecommendations.footnote")}</Text>
     </Layout>

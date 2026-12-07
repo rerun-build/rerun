@@ -5,6 +5,7 @@ import { CREDITS_PER_USD } from './credits.js'
 import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
 import { organizationModelsSchema, updateOrganizationModelsSchema } from './organization-models.js'
 import { workspaceSettingsSchema } from './workspace-features.js'
+import { organizationThemeSchema } from './theme-variables.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
 // from an AI agent, on its clients' workspaces. Every operation is declared once here, and the hub
@@ -92,6 +93,7 @@ export const organizationBrandSchema = z.object({
     termsUrl: z.string().nullable(),
     privacyUrl: z.string().nullable(),
     billingUrl: z.string().nullable(),
+    theme: organizationThemeSchema.nullable(),
 })
 
 export const organizationViewSchema = z.object({
@@ -108,6 +110,9 @@ export type OrganizationView = z.infer<typeof organizationViewSchema>
 
 const httpsUrl = z.string().trim().max(500).url().startsWith('https://')
 
+const THEME_DESCRIPTION =
+    'The full theme: `light` and `dark` map a variable of the app (`background`, `primary`, `radius`, `relief-solid`…) to its value, `fonts` sets `text`, `heading` and `code` (`{ "source": "google", "family": "Fraunces" }`; a font file is uploaded from the console only and kept while its `fileName` is sent again), `css` is added after it as it is, without `@import` nor links to other sites. Every value is checked against its kind. Null goes back to the single `color`.'
+
 export const updateOrganizationBrandSchema = z
     .object({
         name: z.string().trim().min(1).max(40),
@@ -120,6 +125,7 @@ export const updateOrganizationBrandSchema = z
         termsUrl: httpsUrl.nullable(),
         privacyUrl: httpsUrl.nullable(),
         billingUrl: httpsUrl.nullable(),
+        theme: organizationThemeSchema.nullable().describe(THEME_DESCRIPTION),
     })
     .partial()
     .refine(input => Object.keys(input).length > 0, { message: 'Send at least one field' })
@@ -312,7 +318,7 @@ export const organizationApi = {
         path: '/organization/brand',
         access: 'write',
         ownerOnly: true,
-        description: 'Change what the clients read under the brand: the name of the product, its colour, the support address and the links to the docs, terms, privacy and billing pages. Only the fields sent change; null clears one. Owner keys only.',
+        description: 'Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.',
         body: updateOrganizationBrandSchema,
         response: organizationViewSchema,
     }),

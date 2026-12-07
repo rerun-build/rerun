@@ -1,5 +1,5 @@
 import 'server-only'
-import { workspaceSetupSchema, type OrganizationApi, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { EMPTY_THEME, workspaceSetupSchema, type OrganizationApi, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
 import type { z } from 'zod'
 
 import { workspaceActor } from '@/app/api/_auth/access'
@@ -12,6 +12,8 @@ import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorksp
 import { allocateOrganizationCredit, loadOrganizationCredit, reserveBalanceMicros, takeBackOrganizationCredit } from '@/ee/services/organization-credit.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pendingInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { brandSettingsOf, saveOrganizationBrand } from '@/ee/services/organization-settings.service'
+import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
+import { storedTheme } from '@/ee/services/organization-brand.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { createOrganizationWebhook, deleteOrganizationWebhook, listOrganizationWebhooks } from '@/ee/services/organization-webhooks.service'
@@ -73,6 +75,7 @@ async function organizationView(ctx: OrganizationContext): Promise<OrganizationV
             termsUrl: organization.terms_url,
             privacyUrl: organization.privacy_url,
             billingUrl: organization.billing_url,
+            theme: storedTheme(organization.theme),
         },
         workspaces: { used, max: organization.max_workspaces },
         credit: { balanceMicros },
@@ -122,9 +125,12 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     getOrganization: async ({ ctx }) => organizationView(ctx),
 
     updateOrganizationBrand: async ({ ctx }, { body }) => {
-        const fields = brandSettingsOf(ctx.organization).fields
-        const changed = { ...fields, ...Object.fromEntries(Object.entries(body).map(([field, value]) => [field, value ?? ''])) }
-        await saveOrganizationBrand(ctx, changed)
+        const { theme, ...sent } = body
+        if (Object.keys(sent).length > 0) {
+            const fields = brandSettingsOf(ctx.organization).fields
+            await saveOrganizationBrand(ctx, { ...fields, ...Object.fromEntries(Object.entries(sent).map(([field, value]) => [field, value ?? ''])) })
+        }
+        if (theme !== undefined) await saveOrganizationTheme(ctx, theme ?? EMPTY_THEME)
         const { data: organization, error } = await readOrganization(ctx.supabase, ctx.organization.id)
         if (error || !organization) throw new Error(error?.message ?? 'The organization could not be read')
         return organizationView({ ...ctx, organization })

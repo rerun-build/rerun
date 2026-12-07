@@ -72,7 +72,7 @@ export default function CreatorInvite({
       <Text style={text.paragraph}>{t("creatorInvite.sandbox")}</Text>
 
       <Section style={cta}>
-        <Button href={joinUrl}>{t("creatorInvite.button")}</Button>
+        <Button brand={brand} href={joinUrl}>{t("creatorInvite.button")}</Button>
       </Section>
 
       <Text style={text.paragraph}>{t("creatorInvite.conditions")}</Text>

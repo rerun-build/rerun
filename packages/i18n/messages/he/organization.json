@@ -320,6 +320,11 @@
             "dark": "כהה",
             "handle": "הזזת הקו בין העיצוב הבהיר לכהה",
             "handleValue": "{light}% בהיר, {dark}% כהה"
+        },
+        "themeLink": {
+            "title": "ערכת נושא",
+            "description": "כל צבע, גופן ופינה באפליקציה, במצב בהיר וכהה.",
+            "open": "לערוך את ערכת הנושא"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "תצוגה מקדימה של האפליקציה",
-            "auth": "תצוגה מקדימה של דף הכניסה"
+            "auth": "תצוגה מקדימה של דף הכניסה",
+            "components": "תצוגה מקדימה של רכיבי האפליקציה",
+            "dialog": "תצוגה מקדימה של דיאלוג"
         },
         "admin": "מנהל",
         "search": "חיפוש",
@@ -555,7 +562,60 @@
             "echo": "לסנכרן את ה-CRM",
             "vega": "ארבעה לידים חדשים השבוע."
         },
-        "signIn": "כניסה אל {name}"
+        "signIn": "כניסה אל {name}",
+        "components": {
+            "title": "דוח שבועי",
+            "subtitle": "כל חלקי האפליקציה, בערכת הנושא שלך.",
+            "buttons": "כפתורים",
+            "primary": "עמית חדש",
+            "secondary": "משני",
+            "outline": "מסגרת",
+            "ghost": "שקוף",
+            "destructive": "מחיקה",
+            "disabled": "מושבת",
+            "fields": "שדות",
+            "fieldLabel": "שם החברה",
+            "fieldHint": "כפי שהלקוחות שלך רואים אותו.",
+            "fieldValue": "Northwind",
+            "fieldError": "אימייל",
+            "fieldErrorText": "יש להזין כתובת אימייל תקינה",
+            "choices": "בחירות",
+            "day": "יום",
+            "week": "שבוע",
+            "month": "חודש",
+            "toggle": "סיכום יומי",
+            "checkbox": "לשלוח לי עותק",
+            "tabAll": "הכול",
+            "tabMine": "שלי",
+            "cards": "כרטיסים",
+            "cardTitle": "סגירה חודשית",
+            "cardBody": "Ledger התאים 214 עסקאות.",
+            "credit": "קרדיט שנוצל",
+            "statuses": "סטטוסים",
+            "done": "הושלם",
+            "working": "בעבודה",
+            "needsYou": "צריך אותך",
+            "failed": "נכשל",
+            "badge": "חדש",
+            "brandText": "טקסט המותג",
+            "text": "טקסט",
+            "body": "Nova ניסחה את התשובה וממתינה לאישור שלך.",
+            "muted": "עודכן לפני 3 דקות",
+            "code": "npm run report",
+            "alertInfo": "ממתין למנוע",
+            "alertWarning": "איטי כרגע",
+            "alertError": "Gmail מנותק",
+            "alerts": "התראות"
+        },
+        "dialog": {
+            "title": "להזמין חבר צוות",
+            "description": "הוא יקבל אימייל להצטרפות לסביבת העבודה.",
+            "email": "אימייל",
+            "role": "תפקיד",
+            "member": "חבר",
+            "admin": "מנהל",
+            "send": "לשלוח הזמנה"
+        }
     },
     "start": {
         "title": "White label",
@@ -849,5 +909,136 @@
             "none": "ללא תקרה",
             "invalid": "יש להזין סכום גדול מ-0"
         }
+    },
+    "theme": {
+        "title": "ערכת נושא",
+        "back": "מותג",
+        "light": "בהיר",
+        "dark": "כהה",
+        "changed": "שונה",
+        "reset": "לאפס לברירת המחדל",
+        "resetAll": "לאפס את כל ערכת הנושא",
+        "resetAllConfirm": {
+            "title": "לאפס את כל ערכת הנושא?",
+            "description": "כל הצבעים, הגופנים וה-CSS המתקדם חוזרים לברירת המחדל. אצל הלקוחות שלך שום דבר לא משתנה עד שתשמור.",
+            "confirm": "לאפס"
+        },
+        "edit": "לערוך את {name}",
+        "value": "ערך",
+        "valueHint": "צבע hex, או כל צבע CSS כמו oklch(0.6 0.2 260).",
+        "valueInvalid": "ערך שהשדה הזה לא מקבל",
+        "tabs": {
+            "colors": "צבעים",
+            "fonts": "גופנים",
+            "shape": "צורה",
+            "css": "CSS מתקדם"
+        },
+        "groups": {
+            "backgrounds": "רקעים",
+            "text": "טקסט",
+            "borders": "גבולות",
+            "brand": "מותג",
+            "status": "סטטוס",
+            "chat": "צ׳אט",
+            "sidebar": "סרגל צד",
+            "radius": "פינות",
+            "shadows": "צללים"
+        },
+        "variables": {
+            "background": "דף",
+            "card": "כרטיסים",
+            "popover": "תפריטים",
+            "primary": "כפתור ראשי",
+            "secondary": "כפתור משני",
+            "muted": "משטחים שקטים",
+            "accent": "מעבר עכבר",
+            "frame": "מסגרת החלון",
+            "foreground": "טקסט",
+            "card-foreground": "טקסט על כרטיסים",
+            "popover-foreground": "טקסט בתפריטים",
+            "primary-foreground": "טקסט על הכפתור הראשי",
+            "secondary-foreground": "טקסט על כפתורים משניים",
+            "muted-foreground": "טקסט משני",
+            "accent-foreground": "טקסט במעבר עכבר",
+            "border": "גבולות",
+            "input": "שדות",
+            "ring": "טבעת מיקוד",
+            "brand": "מותג",
+            "brand-text": "טקסט המותג",
+            "brand-tint": "גוון המותג",
+            "brand-ink": "טקסט על המותג",
+            "brand-chart": "תרשימים",
+            "success": "הושלם",
+            "warning": "אזהרה",
+            "info": "ממתין",
+            "attention": "צריך אדם",
+            "destructive": "שגיאה",
+            "destructive-foreground": "טקסט על שגיאה",
+            "bubble": "ההודעה שלך",
+            "bubble-ink": "טקסט בהודעה שלך",
+            "sidebar": "סרגל צד",
+            "sidebar-foreground": "טקסט בסרגל הצד",
+            "sidebar-primary": "בחירה בסרגל הצד",
+            "sidebar-primary-foreground": "טקסט על הבחירה",
+            "sidebar-accent": "מעבר עכבר בסרגל הצד",
+            "sidebar-accent-foreground": "טקסט במעבר עכבר בסרגל",
+            "sidebar-border": "גבול סרגל הצד",
+            "radius": "עיגול פינות",
+            "relief-solid": "בליטת כפתורים",
+            "relief-subtle": "בליטת שדות"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# דבר לבדיקה} two {# דברים לבדיקה} other {# דברים לבדיקה}}",
+            "contrast": "{name} קשה לקריאה על {on} ({ratio}:1, מומלץ {least}:1)",
+            "status": "{name} דומה לצבע הסטטוס {status}",
+            "hint": "אפשר לשמור בכל זאת: אלה המלצות."
+        },
+        "fonts": {
+            "text": "טקסט",
+            "heading": "כותרות",
+            "code": "קוד",
+            "googleHint": "גופני Google מועתקים לשרתים שלנו בעת השמירה: הדפדפנים של הלקוחות שלך אף פעם לא פונים ל-Google.",
+            "googlePlaceholder": "חיפוש גופנים",
+            "file": "להעלות גופן",
+            "fileHint": "WOFF2, עד 2MB.",
+            "fallback": "עברית וערבית שומרות על הגופנים שלהן.",
+            "noResults": "אין גופן תואם"
+        },
+        "css": {
+            "title": "CSS מתקדם",
+            "hint": "מתווסף אחרי ערכת הנושא, כמו שהוא. @import וקישורים לאתרים אחרים מוסרים. עד {max, number} תווים.",
+            "risk": "כללים כאן עלולים לשבור את האפליקציה אצל הלקוחות שלך. הקונסולה תמיד נשארת קריאה, כך שאפשר לחזור ולתקן."
+        },
+        "transfer": {
+            "menu": "ייבוא או ייצוא",
+            "importJson": "לייבא ערכת נושא JSON",
+            "pasteShadcn": "להדביק ערכת נושא shadcn",
+            "export": "לייצא כ-JSON",
+            "pasteTitle": "להדביק ערכת נושא shadcn",
+            "pasteDescription": "הבלוקים :root ו-.dark מ-ui.shadcn.com/themes או tweakcn, כמו שהם.",
+            "pasteApply": "להחיל",
+            "pasteInvalid": "לא נמצא בלוק :root או .dark",
+            "importInvalid": "הקובץ הזה אינו ערכת נושא מיוצאת."
+        },
+        "surfaces": {
+            "app": "אפליקציה",
+            "auth": "כניסה",
+            "components": "רכיבים",
+            "dialog": "דיאלוג"
+        },
+        "split": "פיצול",
+        "groupHints": {
+            "backgrounds": "דף, כרטיסים, תפריטים וכפתורים",
+            "text": "כל טקסט, על כל רקע",
+            "borders": "קווים, שדות וטבעת המיקוד",
+            "brand": "הצבע שלך: סימנים, תגיות וקישורים",
+            "status": "הושלם, אזהרה, ממתין, שגיאה",
+            "chat": "בועת ההודעות של הלקוחות שלך",
+            "sidebar": "העמודה בצד האפליקציה",
+            "radius": "כמה עגולה כל פינה",
+            "shadows": "הבליטה של כפתורים ושדות"
+        },
+        "previewTitle": "תצוגה מקדימה",
+        "previewMode": "בהיר או כהה"
     }
 }

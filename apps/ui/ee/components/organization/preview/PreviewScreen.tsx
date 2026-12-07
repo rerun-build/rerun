@@ -1,22 +1,35 @@
 'use client'
 
-import type { Brand } from '@rerun/contracts'
+import type { Brand, OrganizationTheme } from '@rerun/contracts'
 import { useEffect, useState } from 'react'
 
 import { BrandProvider } from '@/components/brand/BrandProvider'
 import { BrandStyle } from '@/components/brand/BrandStyle'
+import { GOOGLE_WEIGHTS, googleFontsCssUrl } from '@/lib/brand/google-fonts'
+import { storageUrlCheck, themeCss } from '@/lib/brand/theme-css'
 import type { PreviewSurface, PreviewTheme } from '@/ee/lib/organizations/console-routes'
 
 import { PREVIEW_READY, readDraftMessage, type BrandDraft } from '../preview-message'
 import { AppPreview } from './AppPreview'
 import { AuthPreview } from './AuthPreview'
+import { ComponentsPreview } from './ComponentsPreview'
+import { DialogPreview } from './DialogPreview'
 import { useFrameTheme } from './useFrameTheme'
 
 // `data-organization-preview`: none of what the app runs around its pages (see AppChrome).
-export function PreviewScreen({ surface, theme, brand: saved }: { surface: PreviewSurface; theme: PreviewTheme; brand: Brand }) {
+// The preview may show what the editor has not saved yet: a font picked from the agency's disk is a
+// blob of this origin, a Google font not copied yet comes from Google, in the agency's browser only.
+// A saved theme holds no blob: the server renders it without reading `window`.
+const allowedStorageUrl = storageUrlCheck(process.env.NEXT_PUBLIC_SUPABASE_URL)
+const allowedPreviewUrl = (url: string) => allowedStorageUrl(url) || (typeof window !== 'undefined' && url.startsWith(`blob:${window.location.origin}/`))
+
+// `savedTheme` is the organization's theme as its clients see it, until the editor sends its draft.
+export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null }: { surface: PreviewSurface; theme: PreviewTheme; brand: Brand; savedTheme?: OrganizationTheme | null }) {
     useFrameTheme(theme)
     const [draft, setDraft] = useState<BrandDraft | null>(null)
-    const brand = { ...saved, ...draft }
+    const { theme: draftTheme, ...draftBrand } = draft ?? {}
+    const brand = { ...saved, ...draftBrand }
+    const worn = draftTheme ?? savedTheme
 
     useEffect(() => {
         const wear = (event: MessageEvent) => {
@@ -33,9 +46,26 @@ export function PreviewScreen({ surface, theme, brand: saved }: { surface: Previ
         <BrandProvider brand={brand}>
             <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.remove('light','dark');document.documentElement.classList.add('${theme}')` }} />
             <BrandStyle brand={brand} />
+            {worn && <style>{themeCss(worn, { allowedUrl: allowedPreviewUrl })}</style>}
+            {worn && <GoogleFonts theme={worn} />}
             <div data-organization-preview="" className="h-dvh overflow-hidden">
-                {surface === 'app' ? <AppPreview brand={brand} /> : <AuthPreview brand={brand} />}
+                {surface === 'app' && <AppPreview brand={brand} />}
+                {surface === 'auth' && <AuthPreview brand={brand} />}
+                {surface === 'components' && <ComponentsPreview />}
+                {surface === 'dialog' && <DialogPreview brand={brand} />}
             </div>
         </BrandProvider>
     )
+}
+
+function GoogleFonts({ theme }: { theme: OrganizationTheme }) {
+    const families = new Set(Object.values(theme.fonts).filter(font => font?.source === 'google' && !font.faces?.length).map(font => font!.family))
+    return [...families].map(family => <GoogleFont key={family} family={family} />)
+}
+
+// The weights the save will ask for, in the same order: Google refuses a weight a family does not have.
+function GoogleFont({ family }: { family: string }) {
+    const [attempt, setAttempt] = useState(0)
+    if (attempt >= GOOGLE_WEIGHTS.length) return null
+    return <link rel="stylesheet" href={googleFontsCssUrl(family, GOOGLE_WEIGHTS[attempt])} onError={() => setAttempt(attempt + 1)} />
 }

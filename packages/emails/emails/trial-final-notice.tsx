@@ -87,7 +87,7 @@ export default function TrialFinalNotice({
       </Section>
 
       <Section style={cta}>
-        <Button href={billingUrl}>
+        <Button brand={brand} href={billingUrl}>
           {hasCard ? t("trialFinalNotice.buttonCard") : t("trialFinalNotice.buttonNoCard")}
         </Button>
       </Section>

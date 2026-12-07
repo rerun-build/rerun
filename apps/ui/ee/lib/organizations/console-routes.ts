@@ -6,6 +6,7 @@ export const CONSOLE_HOME = '/organization'
 export const CONSOLE_SECTIONS: Partial<Record<ConsoleSection, string>> = { workspaces: CONSOLE_HOME, access: `${CONSOLE_HOME}/access`, models: `${CONSOLE_HOME}/models`, credit: `${CONSOLE_HOME}/credit`, team: `${CONSOLE_HOME}/team`, brand: `${CONSOLE_HOME}/brand`, domains: `${CONSOLE_HOME}/domains`, api: `${CONSOLE_HOME}/api`, billing: `${CONSOLE_HOME}/billing` }
 
 export const CONSOLE_NEW_WORKSPACE = `${CONSOLE_HOME}/workspaces/new`
+export const CONSOLE_BRAND_THEME = `${CONSOLE_HOME}/brand/theme`
 
 // An agency's own sign-up, outside the console: whoever opens it has no organization yet.
 export const START_PATH = `${CONSOLE_HOME}/start`
@@ -24,7 +25,7 @@ export function consoleWorkspaceIdOf(pathname: string): number | null {
     return Number.isSafeInteger(id) ? id : null
 }
 
-export const PREVIEW_SURFACES = ['app', 'auth'] as const
+export const PREVIEW_SURFACES = ['app', 'auth', 'components', 'dialog'] as const
 export type PreviewSurface = (typeof PREVIEW_SURFACES)[number]
 export type PreviewTheme = 'light' | 'dark'
 

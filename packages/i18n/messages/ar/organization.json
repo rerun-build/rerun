@@ -320,6 +320,11 @@
             "dark": "داكن",
             "handle": "حرّك الفاصل بين السمة الفاتحة والداكنة",
             "handleValue": "{light}٪ فاتح، {dark}٪ داكن"
+        },
+        "themeLink": {
+            "title": "السمة",
+            "description": "كل لون وخط وزاوية في التطبيق، في الوضعين الفاتح والداكن.",
+            "open": "تعديل السمة"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "معاينة التطبيق",
-            "auth": "معاينة صفحة تسجيل الدخول"
+            "auth": "معاينة صفحة تسجيل الدخول",
+            "components": "معاينة مكونات التطبيق",
+            "dialog": "معاينة نافذة حوارية"
         },
         "admin": "مشرف",
         "search": "بحث",
@@ -555,7 +562,60 @@
             "echo": "مزامنة CRM",
             "vega": "أربعة عملاء محتملين جدد هذا الأسبوع."
         },
-        "signIn": "تسجيل الدخول إلى {name}"
+        "signIn": "تسجيل الدخول إلى {name}",
+        "components": {
+            "title": "التقرير الأسبوعي",
+            "subtitle": "كل عناصر التطبيق، بسمتك.",
+            "buttons": "الأزرار",
+            "primary": "زميل جديد",
+            "secondary": "ثانوي",
+            "outline": "بحدود",
+            "ghost": "شفاف",
+            "destructive": "حذف",
+            "disabled": "معطّل",
+            "fields": "الحقول",
+            "fieldLabel": "اسم الشركة",
+            "fieldHint": "كما يراه عملاؤك.",
+            "fieldValue": "Northwind",
+            "fieldError": "البريد الإلكتروني",
+            "fieldErrorText": "أدخل بريدًا إلكترونيًا صالحًا",
+            "choices": "الخيارات",
+            "day": "يوم",
+            "week": "أسبوع",
+            "month": "شهر",
+            "toggle": "ملخص يومي",
+            "checkbox": "أرسل لي نسخة",
+            "tabAll": "الكل",
+            "tabMine": "لي",
+            "cards": "البطاقات",
+            "cardTitle": "الإقفال الشهري",
+            "cardBody": "طابق Ledger ‏214 معاملة.",
+            "credit": "الرصيد المستخدم",
+            "statuses": "الحالات",
+            "done": "تم",
+            "working": "يعمل",
+            "needsYou": "يحتاج إليك",
+            "failed": "فشل",
+            "badge": "جديد",
+            "brandText": "نص العلامة",
+            "text": "نص",
+            "body": "أعدّ Nova الرد وينتظر موافقتك.",
+            "muted": "حُدّث قبل 3 دقائق",
+            "code": "npm run report",
+            "alertInfo": "في انتظار المحرك",
+            "alertWarning": "بطيء الآن",
+            "alertError": "تم فصل Gmail",
+            "alerts": "التنبيهات"
+        },
+        "dialog": {
+            "title": "دعوة زميل في الفريق",
+            "description": "يصله بريد إلكتروني للانضمام إلى مساحة العمل.",
+            "email": "البريد الإلكتروني",
+            "role": "الدور",
+            "member": "عضو",
+            "admin": "مشرف",
+            "send": "إرسال الدعوة"
+        }
     },
     "start": {
         "title": "White label",
@@ -849,5 +909,136 @@
             "none": "بلا حد",
             "invalid": "أدخل مبلغًا أكبر من 0"
         }
+    },
+    "theme": {
+        "title": "السمة",
+        "back": "العلامة التجارية",
+        "light": "فاتح",
+        "dark": "داكن",
+        "changed": "معدّل",
+        "reset": "استعادة الافتراضي",
+        "resetAll": "إعادة ضبط السمة كلها",
+        "resetAllConfirm": {
+            "title": "إعادة ضبط السمة كلها؟",
+            "description": "تعود كل الألوان والخطوط وCSS المتقدم إلى القيم الافتراضية. لا يتغير شيء لدى عملائك حتى تحفظ.",
+            "confirm": "إعادة ضبط"
+        },
+        "edit": "تعديل {name}",
+        "value": "القيمة",
+        "valueHint": "لون hex، أو أي لون CSS مثل oklch(0.6 0.2 260).",
+        "valueInvalid": "قيمة لا يقبلها هذا الحقل",
+        "tabs": {
+            "colors": "الألوان",
+            "fonts": "الخطوط",
+            "shape": "الشكل",
+            "css": "CSS متقدم"
+        },
+        "groups": {
+            "backgrounds": "الخلفيات",
+            "text": "النص",
+            "borders": "الحدود",
+            "brand": "العلامة",
+            "status": "الحالة",
+            "chat": "المحادثة",
+            "sidebar": "الشريط الجانبي",
+            "radius": "الزوايا",
+            "shadows": "الظلال"
+        },
+        "variables": {
+            "background": "الصفحة",
+            "card": "البطاقات",
+            "popover": "القوائم",
+            "primary": "الزر الرئيسي",
+            "secondary": "الزر الثانوي",
+            "muted": "أسطح هادئة",
+            "accent": "التمرير",
+            "frame": "إطار النافذة",
+            "foreground": "النص",
+            "card-foreground": "النص على البطاقات",
+            "popover-foreground": "النص في القوائم",
+            "primary-foreground": "النص على الزر الرئيسي",
+            "secondary-foreground": "النص على الأزرار الثانوية",
+            "muted-foreground": "النص الثانوي",
+            "accent-foreground": "النص عند التمرير",
+            "border": "الحدود",
+            "input": "الحقول",
+            "ring": "حلقة التركيز",
+            "brand": "العلامة",
+            "brand-text": "نص العلامة",
+            "brand-tint": "العلامة الفاتحة",
+            "brand-ink": "النص على العلامة",
+            "brand-chart": "المخططات",
+            "success": "تم",
+            "warning": "تحذير",
+            "info": "انتظار",
+            "attention": "يحتاج إلى شخص",
+            "destructive": "خطأ",
+            "destructive-foreground": "النص على الخطأ",
+            "bubble": "رسالتك",
+            "bubble-ink": "النص في رسالتك",
+            "sidebar": "الشريط الجانبي",
+            "sidebar-foreground": "نص الشريط الجانبي",
+            "sidebar-primary": "تحديد الشريط الجانبي",
+            "sidebar-primary-foreground": "النص على التحديد",
+            "sidebar-accent": "تمرير الشريط الجانبي",
+            "sidebar-accent-foreground": "النص عند تمرير الشريط",
+            "sidebar-border": "حد الشريط الجانبي",
+            "radius": "استدارة الزوايا",
+            "relief-solid": "بروز الأزرار",
+            "relief-subtle": "بروز الحقول"
+        },
+        "warnings": {
+            "title": "{count, plural, zero {# أشياء للتحقق منها} one {# شيء للتحقق منه} two {# شيئان للتحقق منهما} few {# أشياء للتحقق منها} many {# شيئًا للتحقق منه} other {# شيء للتحقق منه}}",
+            "contrast": "{name} يصعب قراءته على {on} ‏({ratio}:1، والمنصوح به {least}:1)",
+            "status": "{name} يشبه لون الحالة {status}",
+            "hint": "الحفظ ممكن رغم ذلك: هذه مجرد نصائح."
+        },
+        "fonts": {
+            "text": "النص",
+            "heading": "العناوين",
+            "code": "الشيفرة",
+            "googleHint": "تُنسخ خطوط Google إلى خوادمنا عند الحفظ، فلا تتصل متصفحات عملائك بـ Google أبدًا.",
+            "googlePlaceholder": "ابحث عن خط",
+            "file": "رفع خط",
+            "fileHint": "WOFF2، بحد أقصى 2 ميغابايت.",
+            "fallback": "العربية والعبرية تحتفظان بخطيهما.",
+            "noResults": "لا يوجد خط مطابق"
+        },
+        "css": {
+            "title": "CSS متقدم",
+            "hint": "يُضاف بعد السمة كما هو. تُحذف @import والروابط إلى مواقع أخرى. {max, number} حرفًا كحد أقصى.",
+            "risk": "قد تعطّل القواعد هنا التطبيق لدى عملائك. تبقى وحدة التحكم مقروءة دائمًا، فيمكنك العودة وإصلاحها."
+        },
+        "transfer": {
+            "menu": "استيراد أو تصدير",
+            "importJson": "استيراد سمة JSON",
+            "pasteShadcn": "لصق سمة shadcn",
+            "export": "تصدير بصيغة JSON",
+            "pasteTitle": "لصق سمة shadcn",
+            "pasteDescription": "كتلتا :root و.dark من ui.shadcn.com/themes أو tweakcn، كما هما.",
+            "pasteApply": "تطبيق",
+            "pasteInvalid": "لم يُعثر على كتلة :root أو .dark",
+            "importInvalid": "هذا الملف ليس سمة مُصدَّرة."
+        },
+        "surfaces": {
+            "app": "التطبيق",
+            "auth": "تسجيل الدخول",
+            "components": "المكونات",
+            "dialog": "نافذة حوارية"
+        },
+        "split": "تقسيم",
+        "groupHints": {
+            "backgrounds": "الصفحة والبطاقات والقوائم والأزرار",
+            "text": "كل نص، على كل خلفية",
+            "borders": "الخطوط والحقول وحلقة التركيز",
+            "brand": "لونك: الإشارات والشارات والروابط",
+            "status": "تم، تحذير، انتظار، خطأ",
+            "chat": "فقاعة رسائل عملائك",
+            "sidebar": "العمود على جانب التطبيق",
+            "radius": "مدى استدارة كل زاوية",
+            "shadows": "بروز الأزرار والحقول"
+        },
+        "previewTitle": "معاينة",
+        "previewMode": "فاتح أو داكن"
     }
 }

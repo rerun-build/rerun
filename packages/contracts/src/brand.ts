@@ -1,3 +1,5 @@
+import type { BrandTheme } from './theme-variables.js'
+
 // What the product calls itself in front of a reader: Rerun, or the organization that resells it.
 // `organizationId` is what tells them apart: null is Rerun's own brand, with its own pages and offers.
 export type Brand = {
@@ -14,6 +16,8 @@ export type Brand = {
     appUrl: string | null
     // `billing` is where its clients pay it: served with the brand to anyone, shown to the admins of a workspace it runs.
     links: { docs: string | null; terms: string | null; privacy: string | null; billing: string | null }
+    // The organization's full theme, when it set one: served as a stylesheet of its own.
+    theme: BrandTheme | null
 }
 
 export const RERUN_BRAND: Brand = {
@@ -25,6 +29,7 @@ export const RERUN_BRAND: Brand = {
     emailDomain: null,
     appUrl: null,
     links: { docs: null, terms: null, privacy: null, billing: null },
+    theme: null,
 }
 
 // Rerun's own pages, community, offers and programs show on Rerun's brand only.

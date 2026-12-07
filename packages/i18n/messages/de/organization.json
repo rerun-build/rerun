@@ -320,6 +320,11 @@
             "dark": "Dunkel",
             "handle": "Trennlinie zwischen hellem und dunklem Design verschieben",
             "handleValue": "{light} % hell, {dark} % dunkel"
+        },
+        "themeLink": {
+            "title": "Design",
+            "description": "Jede Farbe, Schrift und Ecke der App, in Hell und Dunkel.",
+            "open": "Design bearbeiten"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "Vorschau der App",
-            "auth": "Vorschau der Anmeldeseite"
+            "auth": "Vorschau der Anmeldeseite",
+            "components": "Vorschau der App-Komponenten",
+            "dialog": "Vorschau eines Dialogs"
         },
         "admin": "Admin",
         "search": "Suchen",
@@ -555,7 +562,60 @@
             "echo": "CRM synchronisieren",
             "vega": "Vier neue Leads diese Woche."
         },
-        "signIn": "Bei {name} anmelden"
+        "signIn": "Bei {name} anmelden",
+        "components": {
+            "title": "Wochenbericht",
+            "subtitle": "Jedes Teil der App, in deinem Design.",
+            "buttons": "Buttons",
+            "primary": "Neuer Coworker",
+            "secondary": "Sekundär",
+            "outline": "Umriss",
+            "ghost": "Ghost",
+            "destructive": "Löschen",
+            "disabled": "Deaktiviert",
+            "fields": "Felder",
+            "fieldLabel": "Firmenname",
+            "fieldHint": "So sehen es deine Kunden.",
+            "fieldValue": "Northwind",
+            "fieldError": "E-Mail",
+            "fieldErrorText": "Gib eine gültige E-Mail-Adresse ein",
+            "choices": "Auswahl",
+            "day": "Tag",
+            "week": "Woche",
+            "month": "Monat",
+            "toggle": "Tägliche Zusammenfassung",
+            "checkbox": "Kopie an mich senden",
+            "tabAll": "Alle",
+            "tabMine": "Meine",
+            "cards": "Karten",
+            "cardTitle": "Monatsabschluss",
+            "cardBody": "Ledger hat 214 Buchungen abgeglichen.",
+            "credit": "Verbrauchtes Guthaben",
+            "statuses": "Status",
+            "done": "Erledigt",
+            "working": "In Arbeit",
+            "needsYou": "Braucht dich",
+            "failed": "Fehlgeschlagen",
+            "badge": "Neu",
+            "brandText": "Markentext",
+            "text": "Text",
+            "body": "Nova hat die Antwort entworfen und wartet auf dein Okay.",
+            "muted": "Vor 3 Minuten aktualisiert",
+            "code": "npm run report",
+            "alertInfo": "Warten auf die Engine",
+            "alertWarning": "Gerade langsam",
+            "alertError": "Gmail getrennt",
+            "alerts": "Hinweise"
+        },
+        "dialog": {
+            "title": "Teammitglied einladen",
+            "description": "Die Person bekommt eine E-Mail, um dem Workspace beizutreten.",
+            "email": "E-Mail",
+            "role": "Rolle",
+            "member": "Mitglied",
+            "admin": "Admin",
+            "send": "Einladung senden"
+        }
     },
     "start": {
         "title": "White Label",
@@ -849,5 +909,136 @@
             "none": "Kein Limit",
             "invalid": "Gib einen Betrag über 0 ein"
         }
+    },
+    "theme": {
+        "title": "Design",
+        "back": "Marke",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "changed": "Geändert",
+        "reset": "Auf Standard zurücksetzen",
+        "resetAll": "Ganzes Design zurücksetzen",
+        "resetAllConfirm": {
+            "title": "Ganzes Design zurücksetzen?",
+            "description": "Alle Farben, Schriften und das erweiterte CSS gehen auf die Standardwerte zurück. Für deine Kunden ändert sich nichts, bis du speicherst.",
+            "confirm": "Zurücksetzen"
+        },
+        "edit": "{name} bearbeiten",
+        "value": "Wert",
+        "valueHint": "Eine Hex-Farbe oder jede CSS-Farbe, etwa oklch(0.6 0.2 260).",
+        "valueInvalid": "Kein Wert, den dieses Feld annimmt",
+        "tabs": {
+            "colors": "Farben",
+            "fonts": "Schriften",
+            "shape": "Form",
+            "css": "Erweitertes CSS"
+        },
+        "groups": {
+            "backgrounds": "Hintergründe",
+            "text": "Text",
+            "borders": "Rahmen",
+            "brand": "Marke",
+            "status": "Status",
+            "chat": "Chat",
+            "sidebar": "Seitenleiste",
+            "radius": "Ecken",
+            "shadows": "Schatten"
+        },
+        "variables": {
+            "background": "Seite",
+            "card": "Karten",
+            "popover": "Menüs",
+            "primary": "Haupt-Button",
+            "secondary": "Sekundärer Button",
+            "muted": "Ruhige Flächen",
+            "accent": "Hover",
+            "frame": "Fensterrahmen",
+            "foreground": "Text",
+            "card-foreground": "Text auf Karten",
+            "popover-foreground": "Text in Menüs",
+            "primary-foreground": "Text auf dem Haupt-Button",
+            "secondary-foreground": "Text auf sekundären Buttons",
+            "muted-foreground": "Sekundärer Text",
+            "accent-foreground": "Text beim Hover",
+            "border": "Rahmen",
+            "input": "Felder",
+            "ring": "Fokusring",
+            "brand": "Marke",
+            "brand-text": "Markentext",
+            "brand-tint": "Marke hell",
+            "brand-ink": "Text auf der Marke",
+            "brand-chart": "Diagramme",
+            "success": "Erledigt",
+            "warning": "Warnung",
+            "info": "Wartet",
+            "attention": "Braucht einen Menschen",
+            "destructive": "Fehler",
+            "destructive-foreground": "Text auf einem Fehler",
+            "bubble": "Deine Nachricht",
+            "bubble-ink": "Text in deiner Nachricht",
+            "sidebar": "Seitenleiste",
+            "sidebar-foreground": "Text der Seitenleiste",
+            "sidebar-primary": "Auswahl in der Seitenleiste",
+            "sidebar-primary-foreground": "Text auf der Auswahl",
+            "sidebar-accent": "Hover der Seitenleiste",
+            "sidebar-accent-foreground": "Text beim Hover der Seitenleiste",
+            "sidebar-border": "Rahmen der Seitenleiste",
+            "radius": "Eckenradius",
+            "relief-solid": "Relief der Buttons",
+            "relief-subtle": "Relief der Felder"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# Punkt zu prüfen} other {# Punkte zu prüfen}}",
+            "contrast": "{name} ist auf {on} schlecht lesbar ({ratio}:1, empfohlen {least}:1)",
+            "status": "{name} sieht aus wie die Statusfarbe {status}",
+            "hint": "Speichern geht trotzdem: Das sind Empfehlungen."
+        },
+        "fonts": {
+            "text": "Text",
+            "heading": "Überschriften",
+            "code": "Code",
+            "googleHint": "Google-Schriften werden beim Speichern auf unsere Server kopiert: Die Browser deiner Kunden rufen Google nie auf.",
+            "googlePlaceholder": "Schriften suchen",
+            "file": "Schrift hochladen",
+            "fileHint": "WOFF2, maximal 2 MB.",
+            "fallback": "Arabisch und Hebräisch behalten ihre eigenen Schriften.",
+            "noResults": "Keine passende Schrift"
+        },
+        "css": {
+            "title": "Erweitertes CSS",
+            "hint": "Wird unverändert nach dem Design eingefügt. @import und Links zu anderen Seiten werden entfernt. Höchstens {max, number} Zeichen.",
+            "risk": "Regeln hier können die App für deine Kunden kaputt machen. Die Konsole bleibt immer lesbar, du kannst also zurückkommen und es beheben."
+        },
+        "transfer": {
+            "menu": "Import oder Export",
+            "importJson": "JSON-Design importieren",
+            "pasteShadcn": "shadcn-Design einfügen",
+            "export": "Als JSON exportieren",
+            "pasteTitle": "shadcn-Design einfügen",
+            "pasteDescription": "Die Blöcke :root und .dark von ui.shadcn.com/themes oder tweakcn, unverändert.",
+            "pasteApply": "Anwenden",
+            "pasteInvalid": "Kein :root- oder .dark-Block gefunden",
+            "importInvalid": "Diese Datei ist kein exportiertes Theme."
+        },
+        "surfaces": {
+            "app": "App",
+            "auth": "Anmeldung",
+            "components": "Komponenten",
+            "dialog": "Dialog"
+        },
+        "split": "Geteilt",
+        "groupHints": {
+            "backgrounds": "Seite, Karten, Menüs und Buttons",
+            "text": "Jeder Text, auf jedem Hintergrund",
+            "borders": "Linien, Felder und der Fokusring",
+            "brand": "Deine Farbe: Signale, Badges, Links",
+            "status": "Erledigt, Warnung, wartet, Fehler",
+            "chat": "Die Blase der Nachrichten deiner Kunden",
+            "sidebar": "Die Spalte links in der App",
+            "radius": "Wie rund jede Ecke ist",
+            "shadows": "Das Relief von Buttons und Feldern"
+        },
+        "previewTitle": "Vorschau",
+        "previewMode": "Hell oder dunkel"
     }
 }

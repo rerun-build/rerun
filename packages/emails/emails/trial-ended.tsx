@@ -102,7 +102,7 @@ export default function TrialEnded({
       </Section>
 
       <Section style={cta}>
-        <Button href={billingUrl}>{t("trialEnded.button", { reason })}</Button>
+        <Button brand={brand} href={billingUrl}>{t("trialEnded.button", { reason })}</Button>
       </Section>
       <Text style={text.footnote}>{t("trialEnded.footnote", { keptUntil: keptUntilLabel })}</Text>
     </Layout>

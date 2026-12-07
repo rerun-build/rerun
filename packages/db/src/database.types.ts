@@ -2472,6 +2472,7 @@ export type Database = {
           terms_accepted_at: string | null
           terms_url: string | null
           terms_version: string | null
+          theme: Json | null
           updated_at: string
           workspace_defaults: Json | null
         }
@@ -2506,6 +2507,7 @@ export type Database = {
           terms_accepted_at?: string | null
           terms_url?: string | null
           terms_version?: string | null
+          theme?: Json | null
           updated_at?: string
           workspace_defaults?: Json | null
         }
@@ -2540,6 +2542,7 @@ export type Database = {
           terms_accepted_at?: string | null
           terms_url?: string | null
           terms_version?: string | null
+          theme?: Json | null
           updated_at?: string
           workspace_defaults?: Json | null
         }

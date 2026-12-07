@@ -72,7 +72,7 @@ export default function SandboxIdle({
       </Section>
 
       <Section style={cta}>
-        <Button href={sandboxUrl}>{t("sandboxIdle.button")}</Button>
+        <Button brand={brand} href={sandboxUrl}>{t("sandboxIdle.button")}</Button>
       </Section>
     </Layout>
   );

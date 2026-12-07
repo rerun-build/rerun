@@ -320,6 +320,11 @@
             "dark": "Donker",
             "handle": "Verschuif de scheiding tussen het lichte en het donkere thema",
             "handleValue": "{light}% licht, {dark}% donker"
+        },
+        "themeLink": {
+            "title": "Thema",
+            "description": "Elke kleur, lettertype en hoek van de app, in licht en donker.",
+            "open": "Thema bewerken"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "Voorbeeld van de app",
-            "auth": "Voorbeeld van de inlogpagina"
+            "auth": "Voorbeeld van de inlogpagina",
+            "components": "Voorbeeld van de componenten van de app",
+            "dialog": "Voorbeeld van een dialoogvenster"
         },
         "admin": "Admin",
         "search": "Zoeken",
@@ -555,7 +562,60 @@
             "echo": "CRM synchroniseren",
             "vega": "Vier nieuwe leads deze week."
         },
-        "signIn": "Inloggen bij {name}"
+        "signIn": "Inloggen bij {name}",
+        "components": {
+            "title": "Weekrapport",
+            "subtitle": "Elk onderdeel van de app, in jouw thema.",
+            "buttons": "Knoppen",
+            "primary": "Nieuwe coworker",
+            "secondary": "Secundair",
+            "outline": "Omlijnd",
+            "ghost": "Ghost",
+            "destructive": "Verwijderen",
+            "disabled": "Uitgeschakeld",
+            "fields": "Velden",
+            "fieldLabel": "Bedrijfsnaam",
+            "fieldHint": "Zoals je klanten het zien.",
+            "fieldValue": "Northwind",
+            "fieldError": "E-mail",
+            "fieldErrorText": "Vul een geldig e-mailadres in",
+            "choices": "Keuzes",
+            "day": "Dag",
+            "week": "Week",
+            "month": "Maand",
+            "toggle": "Dagelijkse samenvatting",
+            "checkbox": "Stuur me een kopie",
+            "tabAll": "Alles",
+            "tabMine": "Van mij",
+            "cards": "Kaarten",
+            "cardTitle": "Maandafsluiting",
+            "cardBody": "Ledger heeft 214 transacties afgestemd.",
+            "credit": "Gebruikt tegoed",
+            "statuses": "Statussen",
+            "done": "Klaar",
+            "working": "Aan het werk",
+            "needsYou": "Heeft jou nodig",
+            "failed": "Mislukt",
+            "badge": "Nieuw",
+            "brandText": "Merktekst",
+            "text": "Tekst",
+            "body": "Nova heeft het antwoord opgesteld en wacht op jouw akkoord.",
+            "muted": "3 minuten geleden bijgewerkt",
+            "code": "npm run report",
+            "alertInfo": "Wachten op de engine",
+            "alertWarning": "Nu traag",
+            "alertError": "Gmail is losgekoppeld",
+            "alerts": "Meldingen"
+        },
+        "dialog": {
+            "title": "Teamgenoot uitnodigen",
+            "description": "Diegene krijgt een e-mail om lid te worden van de workspace.",
+            "email": "E-mail",
+            "role": "Rol",
+            "member": "Lid",
+            "admin": "Admin",
+            "send": "Uitnodiging versturen"
+        }
     },
     "start": {
         "title": "White label",
@@ -849,5 +909,136 @@
             "none": "Geen limiet",
             "invalid": "Vul een bedrag boven 0 in"
         }
+    },
+    "theme": {
+        "title": "Thema",
+        "back": "Merk",
+        "light": "Licht",
+        "dark": "Donker",
+        "changed": "Gewijzigd",
+        "reset": "Standaard herstellen",
+        "resetAll": "Heel thema herstellen",
+        "resetAllConfirm": {
+            "title": "Heel thema herstellen?",
+            "description": "Alle kleuren, lettertypen en de geavanceerde CSS gaan terug naar de standaard. Voor je klanten verandert niets tot je opslaat.",
+            "confirm": "Herstellen"
+        },
+        "edit": "{name} bewerken",
+        "value": "Waarde",
+        "valueHint": "Een hexkleur of een andere CSS-kleur, zoals oklch(0.6 0.2 260).",
+        "valueInvalid": "Geen waarde die dit veld accepteert",
+        "tabs": {
+            "colors": "Kleuren",
+            "fonts": "Lettertypen",
+            "shape": "Vorm",
+            "css": "Geavanceerde CSS"
+        },
+        "groups": {
+            "backgrounds": "Achtergronden",
+            "text": "Tekst",
+            "borders": "Randen",
+            "brand": "Merk",
+            "status": "Status",
+            "chat": "Chat",
+            "sidebar": "Zijbalk",
+            "radius": "Hoeken",
+            "shadows": "Schaduwen"
+        },
+        "variables": {
+            "background": "Pagina",
+            "card": "Kaarten",
+            "popover": "Menu's",
+            "primary": "Hoofdknop",
+            "secondary": "Secundaire knop",
+            "muted": "Rustige vlakken",
+            "accent": "Hover",
+            "frame": "Vensterrand",
+            "foreground": "Tekst",
+            "card-foreground": "Tekst op kaarten",
+            "popover-foreground": "Tekst in menu's",
+            "primary-foreground": "Tekst op de hoofdknop",
+            "secondary-foreground": "Tekst op secundaire knoppen",
+            "muted-foreground": "Secundaire tekst",
+            "accent-foreground": "Tekst bij hover",
+            "border": "Randen",
+            "input": "Velden",
+            "ring": "Focusring",
+            "brand": "Merk",
+            "brand-text": "Merktekst",
+            "brand-tint": "Merk licht",
+            "brand-ink": "Tekst op het merk",
+            "brand-chart": "Grafieken",
+            "success": "Klaar",
+            "warning": "Waarschuwing",
+            "info": "Wachten",
+            "attention": "Heeft een mens nodig",
+            "destructive": "Fout",
+            "destructive-foreground": "Tekst op een fout",
+            "bubble": "Jouw bericht",
+            "bubble-ink": "Tekst in jouw bericht",
+            "sidebar": "Zijbalk",
+            "sidebar-foreground": "Tekst van de zijbalk",
+            "sidebar-primary": "Selectie in de zijbalk",
+            "sidebar-primary-foreground": "Tekst op de selectie",
+            "sidebar-accent": "Hover van de zijbalk",
+            "sidebar-accent-foreground": "Tekst bij hover van de zijbalk",
+            "sidebar-border": "Rand van de zijbalk",
+            "radius": "Hoekradius",
+            "relief-solid": "Reliëf van knoppen",
+            "relief-subtle": "Reliëf van velden"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# ding om te controleren} other {# dingen om te controleren}}",
+            "contrast": "{name} leest slecht op {on} ({ratio}:1, {least}:1 aanbevolen)",
+            "status": "{name} lijkt op de statuskleur {status}",
+            "hint": "Opslaan lukt nog steeds: dit is advies."
+        },
+        "fonts": {
+            "text": "Tekst",
+            "heading": "Koppen",
+            "code": "Code",
+            "googleHint": "Google-lettertypen worden bij het opslaan naar onze servers gekopieerd: de browsers van je klanten roepen Google nooit aan.",
+            "googlePlaceholder": "Lettertypen zoeken",
+            "file": "Lettertype uploaden",
+            "fileHint": "WOFF2, maximaal 2 MB.",
+            "fallback": "Arabisch en Hebreeuws houden hun eigen lettertypen.",
+            "noResults": "Geen lettertype gevonden"
+        },
+        "css": {
+            "title": "Geavanceerde CSS",
+            "hint": "Wordt ongewijzigd na het thema toegevoegd. @import en links naar andere sites worden verwijderd. Maximaal {max, number} tekens.",
+            "risk": "Regels hier kunnen de app voor je klanten breken. De console blijft altijd leesbaar, dus je kunt terugkomen en het herstellen."
+        },
+        "transfer": {
+            "menu": "Importeren of exporteren",
+            "importJson": "Een JSON-thema importeren",
+            "pasteShadcn": "Een shadcn-thema plakken",
+            "export": "Exporteren als JSON",
+            "pasteTitle": "Een shadcn-thema plakken",
+            "pasteDescription": "De blokken :root en .dark van ui.shadcn.com/themes of tweakcn, ongewijzigd.",
+            "pasteApply": "Toepassen",
+            "pasteInvalid": "Geen :root- of .dark-blok gevonden",
+            "importInvalid": "Dit bestand is geen geëxporteerd thema."
+        },
+        "surfaces": {
+            "app": "App",
+            "auth": "Inloggen",
+            "components": "Componenten",
+            "dialog": "Dialoogvenster"
+        },
+        "split": "Gesplitst",
+        "groupHints": {
+            "backgrounds": "Pagina, kaarten, menu's en knoppen",
+            "text": "Elke tekst, op elke achtergrond",
+            "borders": "Lijnen, velden en de focusring",
+            "brand": "Jouw kleur: signalen, badges, links",
+            "status": "Klaar, waarschuwing, wachten, fout",
+            "chat": "De bubbel van de berichten van je klanten",
+            "sidebar": "De kolom links in de app",
+            "radius": "Hoe rond elke hoek is",
+            "shadows": "Het reliëf van knoppen en velden"
+        },
+        "previewTitle": "Voorbeeld",
+        "previewMode": "Licht of donker"
     }
 }

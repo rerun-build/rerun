@@ -977,6 +977,405 @@
                                                         "string",
                                                         "null"
                                                     ]
+                                                },
+                                                "theme": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "css": {
+                                                                    "default": "",
+                                                                    "maxLength": 50000,
+                                                                    "type": "string"
+                                                                },
+                                                                "dark": {
+                                                                    "additionalProperties": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "default": {},
+                                                                    "propertyNames": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "type": "object"
+                                                                },
+                                                                "fonts": {
+                                                                    "additionalProperties": false,
+                                                                    "default": {},
+                                                                    "properties": {
+                                                                        "code": {
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 40,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "google",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 1,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "fileName": {
+                                                                                            "maxLength": 200,
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "file",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family",
+                                                                                        "fileName"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "heading": {
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 40,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "google",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 1,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "fileName": {
+                                                                                            "maxLength": 200,
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "file",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family",
+                                                                                        "fileName"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "text": {
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 40,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "google",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 1,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "fileName": {
+                                                                                            "maxLength": 200,
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "file",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family",
+                                                                                        "fileName"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "type": "object"
+                                                                },
+                                                                "light": {
+                                                                    "additionalProperties": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "default": {},
+                                                                    "propertyNames": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "type": "object"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "light",
+                                                                "dark",
+                                                                "fonts",
+                                                                "css"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -987,7 +1386,8 @@
                                                 "docsUrl",
                                                 "termsUrl",
                                                 "privacyUrl",
-                                                "billingUrl"
+                                                "billingUrl",
+                                                "theme"
                                             ],
                                             "type": "object"
                                         },
@@ -1090,7 +1490,7 @@
         },
         "/organization/brand": {
             "patch": {
-                "description": "Change what the clients read under the brand: the name of the product, its colour, the support address and the links to the docs, terms, privacy and billing pages. Only the fields sent change; null clears one. Owner keys only.",
+                "description": "Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.",
                 "operationId": "updateOrganizationBrand",
                 "parameters": [],
                 "requestBody": {
@@ -1178,6 +1578,386 @@
                                                 "type": "null"
                                             }
                                         ]
+                                    },
+                                    "theme": {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "css": {
+                                                        "default": "",
+                                                        "maxLength": 50000,
+                                                        "type": "string"
+                                                    },
+                                                    "dark": {
+                                                        "additionalProperties": {
+                                                            "type": "string"
+                                                        },
+                                                        "default": {},
+                                                        "propertyNames": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "object"
+                                                    },
+                                                    "fonts": {
+                                                        "default": {},
+                                                        "properties": {
+                                                            "code": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "properties": {
+                                                                            "faces": {
+                                                                                "items": {
+                                                                                    "properties": {
+                                                                                        "style": {
+                                                                                            "enum": [
+                                                                                                "normal",
+                                                                                                "italic"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "unicodeRange": {
+                                                                                            "maxLength": 2000,
+                                                                                            "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "url": {
+                                                                                            "maxLength": 500,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "weight": {
+                                                                                            "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "url",
+                                                                                        "weight",
+                                                                                        "style"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                "maxItems": 40,
+                                                                                "type": "array"
+                                                                            },
+                                                                            "family": {
+                                                                                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "source": {
+                                                                                "const": "google",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "source",
+                                                                            "family"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    {
+                                                                        "properties": {
+                                                                            "faces": {
+                                                                                "items": {
+                                                                                    "properties": {
+                                                                                        "style": {
+                                                                                            "enum": [
+                                                                                                "normal",
+                                                                                                "italic"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "unicodeRange": {
+                                                                                            "maxLength": 2000,
+                                                                                            "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "url": {
+                                                                                            "maxLength": 500,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "weight": {
+                                                                                            "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "url",
+                                                                                        "weight",
+                                                                                        "style"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                "maxItems": 1,
+                                                                                "type": "array"
+                                                                            },
+                                                                            "family": {
+                                                                                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "fileName": {
+                                                                                "maxLength": 200,
+                                                                                "minLength": 1,
+                                                                                "type": "string"
+                                                                            },
+                                                                            "source": {
+                                                                                "const": "file",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "source",
+                                                                            "family",
+                                                                            "fileName"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "heading": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "properties": {
+                                                                            "faces": {
+                                                                                "items": {
+                                                                                    "properties": {
+                                                                                        "style": {
+                                                                                            "enum": [
+                                                                                                "normal",
+                                                                                                "italic"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "unicodeRange": {
+                                                                                            "maxLength": 2000,
+                                                                                            "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "url": {
+                                                                                            "maxLength": 500,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "weight": {
+                                                                                            "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "url",
+                                                                                        "weight",
+                                                                                        "style"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                "maxItems": 40,
+                                                                                "type": "array"
+                                                                            },
+                                                                            "family": {
+                                                                                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "source": {
+                                                                                "const": "google",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "source",
+                                                                            "family"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    {
+                                                                        "properties": {
+                                                                            "faces": {
+                                                                                "items": {
+                                                                                    "properties": {
+                                                                                        "style": {
+                                                                                            "enum": [
+                                                                                                "normal",
+                                                                                                "italic"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "unicodeRange": {
+                                                                                            "maxLength": 2000,
+                                                                                            "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "url": {
+                                                                                            "maxLength": 500,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "weight": {
+                                                                                            "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "url",
+                                                                                        "weight",
+                                                                                        "style"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                "maxItems": 1,
+                                                                                "type": "array"
+                                                                            },
+                                                                            "family": {
+                                                                                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "fileName": {
+                                                                                "maxLength": 200,
+                                                                                "minLength": 1,
+                                                                                "type": "string"
+                                                                            },
+                                                                            "source": {
+                                                                                "const": "file",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "source",
+                                                                            "family",
+                                                                            "fileName"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "text": {
+                                                                "oneOf": [
+                                                                    {
+                                                                        "properties": {
+                                                                            "faces": {
+                                                                                "items": {
+                                                                                    "properties": {
+                                                                                        "style": {
+                                                                                            "enum": [
+                                                                                                "normal",
+                                                                                                "italic"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "unicodeRange": {
+                                                                                            "maxLength": 2000,
+                                                                                            "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "url": {
+                                                                                            "maxLength": 500,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "weight": {
+                                                                                            "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "url",
+                                                                                        "weight",
+                                                                                        "style"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                "maxItems": 40,
+                                                                                "type": "array"
+                                                                            },
+                                                                            "family": {
+                                                                                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "source": {
+                                                                                "const": "google",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "source",
+                                                                            "family"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    {
+                                                                        "properties": {
+                                                                            "faces": {
+                                                                                "items": {
+                                                                                    "properties": {
+                                                                                        "style": {
+                                                                                            "enum": [
+                                                                                                "normal",
+                                                                                                "italic"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "unicodeRange": {
+                                                                                            "maxLength": 2000,
+                                                                                            "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "url": {
+                                                                                            "maxLength": 500,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "weight": {
+                                                                                            "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "url",
+                                                                                        "weight",
+                                                                                        "style"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                "maxItems": 1,
+                                                                                "type": "array"
+                                                                            },
+                                                                            "family": {
+                                                                                "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                "type": "string"
+                                                                            },
+                                                                            "fileName": {
+                                                                                "maxLength": 200,
+                                                                                "minLength": 1,
+                                                                                "type": "string"
+                                                                            },
+                                                                            "source": {
+                                                                                "const": "file",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "source",
+                                                                            "family",
+                                                                            "fileName"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    },
+                                                    "light": {
+                                                        "additionalProperties": {
+                                                            "type": "string"
+                                                        },
+                                                        "default": {},
+                                                        "propertyNames": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ],
+                                        "description": "The full theme: `light` and `dark` map a variable of the app (`background`, `primary`, `radius`, `relief-solid`…) to its value, `fonts` sets `text`, `heading` and `code` (`{ \"source\": \"google\", \"family\": \"Fraunces\" }`; a font file is uploaded from the console only and kept while its `fileName` is sent again), `css` is added after it as it is, without `@import` nor links to other sites. Every value is checked against its kind. Null goes back to the single `color`."
                                     }
                                 },
                                 "type": "object"
@@ -1240,6 +2020,405 @@
                                                         "string",
                                                         "null"
                                                     ]
+                                                },
+                                                "theme": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "css": {
+                                                                    "default": "",
+                                                                    "maxLength": 50000,
+                                                                    "type": "string"
+                                                                },
+                                                                "dark": {
+                                                                    "additionalProperties": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "default": {},
+                                                                    "propertyNames": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "type": "object"
+                                                                },
+                                                                "fonts": {
+                                                                    "additionalProperties": false,
+                                                                    "default": {},
+                                                                    "properties": {
+                                                                        "code": {
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 40,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "google",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 1,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "fileName": {
+                                                                                            "maxLength": 200,
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "file",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family",
+                                                                                        "fileName"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "heading": {
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 40,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "google",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 1,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "fileName": {
+                                                                                            "maxLength": 200,
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "file",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family",
+                                                                                        "fileName"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "text": {
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 40,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "google",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "additionalProperties": false,
+                                                                                    "properties": {
+                                                                                        "faces": {
+                                                                                            "items": {
+                                                                                                "additionalProperties": false,
+                                                                                                "properties": {
+                                                                                                    "style": {
+                                                                                                        "enum": [
+                                                                                                            "normal",
+                                                                                                            "italic"
+                                                                                                        ],
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "unicodeRange": {
+                                                                                                        "maxLength": 2000,
+                                                                                                        "pattern": "^[\\sU+0-9A-Fa-f?,-]+$",
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "url": {
+                                                                                                        "maxLength": 500,
+                                                                                                        "type": "string"
+                                                                                                    },
+                                                                                                    "weight": {
+                                                                                                        "pattern": "^\\d{3}( \\d{3})?$",
+                                                                                                        "type": "string"
+                                                                                                    }
+                                                                                                },
+                                                                                                "required": [
+                                                                                                    "url",
+                                                                                                    "weight",
+                                                                                                    "style"
+                                                                                                ],
+                                                                                                "type": "object"
+                                                                                            },
+                                                                                            "maxItems": 1,
+                                                                                            "type": "array"
+                                                                                        },
+                                                                                        "family": {
+                                                                                            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{0,63}$",
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "fileName": {
+                                                                                            "maxLength": 200,
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "source": {
+                                                                                            "const": "file",
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "source",
+                                                                                        "family",
+                                                                                        "fileName"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "type": "object"
+                                                                },
+                                                                "light": {
+                                                                    "additionalProperties": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "default": {},
+                                                                    "propertyNames": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "type": "object"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "light",
+                                                                "dark",
+                                                                "fonts",
+                                                                "css"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -1250,7 +2429,8 @@
                                                 "docsUrl",
                                                 "termsUrl",
                                                 "privacyUrl",
-                                                "billingUrl"
+                                                "billingUrl",
+                                                "theme"
                                             ],
                                             "type": "object"
                                         },
@@ -1339,7 +2519,7 @@
                         ]
                     }
                 ],
-                "summary": "Change what the clients read under the brand: the name of the product, its colour, the support address and the links to the docs, terms, privacy and billing pages.",
+                "summary": "Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme.",
                 "tags": [
                     "organization"
                 ],

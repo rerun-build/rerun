@@ -43,7 +43,7 @@ export default function TeamInvite({
       <Text style={text.paragraph}>{t.rich("teamInvite.firstRun", { agentName, strong })}</Text>
       <Text style={text.paragraph}>{t("teamInvite.access")}</Text>
       <Section style={cta}>
-        <Button href={inviteUrl}>{t("teamInvite.button")}</Button>
+        <Button brand={brand} href={inviteUrl}>{t("teamInvite.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("teamInvite.footnote")}</Text>
     </Layout>

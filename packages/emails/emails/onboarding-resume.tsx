@@ -41,7 +41,7 @@ export default function OnboardingResume({
       <Text style={text.paragraph}>{t("onboardingResume.leftEarly")}</Text>
       <Text style={text.paragraph}>{t("onboardingResume.whyItMatters")}</Text>
       <Section style={cta}>
-        <Button href={resumeUrl}>{t("onboardingResume.button")}</Button>
+        <Button brand={brand} href={resumeUrl}>{t("onboardingResume.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("onboardingResume.footnote")}</Text>
     </Layout>

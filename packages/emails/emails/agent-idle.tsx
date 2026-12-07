@@ -57,7 +57,7 @@ export default function AgentIdle({
       </Section>
 
       <Section style={cta}>
-        <Button href={agentUrl}>{t("agentIdle.button", { agentName })}</Button>
+        <Button brand={brand} href={agentUrl}>{t("agentIdle.button", { agentName })}</Button>
       </Section>
       <Text style={text.footnote}>{t("agentIdle.footnote")}</Text>
     </Layout>

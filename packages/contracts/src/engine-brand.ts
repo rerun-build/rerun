@@ -26,7 +26,7 @@ export type EngineBrand = z.infer<typeof engineBrandSchema>
 export const RERUN_ENGINE_BRAND: EngineBrand = { name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null }
 
 export function engineBrandOf(brand: Brand): EngineBrand {
-    return isWhiteLabel(brand) ? { name: brand.name, whiteLabel: true, supportEmail: brand.supportEmail, color: brand.color, iconUrl: brand.iconUrl } : RERUN_ENGINE_BRAND
+    return isWhiteLabel(brand) ? { name: brand.name, whiteLabel: true, supportEmail: brand.supportEmail, color: brand.theme?.accent ?? brand.color, iconUrl: brand.iconUrl } : RERUN_ENGINE_BRAND
 }
 
 const DOCS_ADDRESS = / \((?:https:\/\/)?docs\.rerun\.build\)/g

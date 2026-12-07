@@ -48,7 +48,7 @@ export default function CreatorPitch({
       </Text>
       <Text style={text.paragraph}>{t("creatorPitch.creator")}</Text>
       <Section style={cta}>
-        <Button href={creatorUrl}>{t("creatorPitch.button")}</Button>
+        <Button brand={brand} href={creatorUrl}>{t("creatorPitch.button")}</Button>
       </Section>
       <Text style={text.footnote}>
         {agentName

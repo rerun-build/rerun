@@ -1,6 +1,6 @@
 'use server'
 
-import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, updateOrganizationModelsSchema, workspaceSettingsSchema, type OrganizationModels, type UpdateOrganizationModels, type WorkspaceSettings } from '@rerun/contracts'
+import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type UpdateOrganizationModels, type WorkspaceSettings } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -18,6 +18,7 @@ import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/or
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess, type WorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 import { brandReachedBy } from '@/ee/services/organization-reach.service'
+import { saveOrganizationTheme, type ThemeFontFiles } from '@/ee/services/organization-theme.service'
 import { openOrganizationWorkspace } from '@/ee/services/organization-staff.service'
 import { acceptTeamInvitation, inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation, setTeamMemberRole, viewTeamInvitation, type OrganizationTeam, type TeamInvitationView } from '@/ee/services/organization-team.service'
 import {
@@ -338,6 +339,22 @@ export async function updateOrganizationBrandAction(formData: FormData): Promise
         const ctx = await requireActiveOrganization('owner')
         await updateOrganizationBrand(ctx, z.instanceof(FormData).parse(formData))
         return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+// `theme`: the theme as JSON; `font-text`, `font-heading`, `font-code`: the font files picked for it.
+export async function saveOrganizationThemeAction(formData: FormData): Promise<Result<{ theme: OrganizationTheme }>> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        const form = z.instanceof(FormData).parse(formData)
+        const files: ThemeFontFiles = {}
+        for (const role of THEME_FONT_ROLES) {
+            const file = form.get(`font-${role}`)
+            if (file instanceof File) files[role] = file
+        }
+        return { ok: true, theme: await saveOrganizationTheme(ctx, JSON.parse(String(form.get('theme') ?? '{}')), files) }
     } catch (err) {
         return refused(err)
     }

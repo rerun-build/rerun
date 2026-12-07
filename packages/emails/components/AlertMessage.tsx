@@ -25,7 +25,7 @@ export function AlertMessage({ hero, heading, body, action, appUrl, unsubscribeU
       <Heading style={text.heading}>{heading}</Heading>
       <Text style={{ ...text.paragraph, margin: 0 }}>{body}</Text>
       <Section style={{ margin: "24px 0 0" }}>
-        <Button href={action.href}>{action.label}</Button>
+        <Button brand={brand} href={action.href}>{action.label}</Button>
       </Section>
     </Layout>
   );

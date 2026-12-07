@@ -58,7 +58,7 @@ export default function AutomateAgent({
       </Text>
 
       <Section style={cta}>
-        <Button href={scheduleUrl}>{t("automateAgent.button")}</Button>
+        <Button brand={brand} href={scheduleUrl}>{t("automateAgent.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("automateAgent.footnote")}</Text>
     </Layout>

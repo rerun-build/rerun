@@ -146,6 +146,26 @@ The screen of your clients' coworkers, where their browser opens, wears your bra
 
 A color that already means something in the app (an error, a coworker waiting for an answer, a coworker at work) only shows on the chat bubble, so a status is never mistaken for your brand.
 
+### Theme
+
+To go further than one color, click **Edit the theme** in **Brand**. The theme dresses everything your clients see in their workspace, in the browser and in the desktop app: it is the same for every workspace of your organization. On the left are its settings, on the right the app itself (its main screen, its components, a dialog and the sign-in page), which follows what you change before you save. Pick light, dark or both side by side above it.
+
+| Tab | What it sets |
+|---|---|
+| **Colors** | Every color of the app, in light and dark: backgrounds, text, borders, your brand, the statuses, the chat bubble and the sidebar. A value is a hex color or any CSS color, such as `oklch(0.6 0.2 260)` |
+| **Fonts** | The font of the text, of the headings and of the code: a Google font, or a WOFF2 file of your own, 2 MB at most |
+| **Shape** | How round the corners are, and the relief of buttons and fields |
+| **Advanced CSS** | Rules of your own, added after the theme as you write them, 50,000 characters at most |
+
+The editor points out a text that reads poorly on its background, and a color that looks like a status. These are advice: you can still save.
+
+- A Google font is copied to Rerun when you save: your clients' browsers never call Google. Arabic and Hebrew text keep the app's own fonts.
+- `@import` and any link to another site are removed from the advanced CSS before it is served. What is left is yours to keep working: a rule there can hide part of the app from your clients.
+- The console never wears the full theme nor the advanced CSS, only your color: if a theme breaks the app, you can always come back and fix it.
+- The menu next to **Save** imports or exports the theme as JSON, takes a theme from [ui.shadcn.com](https://ui.shadcn.com/themes) or tweakcn pasted as it is (its `:root` and `.dark` blocks), and resets the whole theme.
+
+The brand color of the theme also colors the buttons of the emails your clients receive, the color of the installed app, and the screen of their coworkers. Without a theme, the app keeps your single color.
+
 ## Domains
 
 **Domains** shows the address your clients sign in at. Rerun gives you one, under **Included**. An owner can add up to 10 domains of your own.

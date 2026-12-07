@@ -78,7 +78,7 @@ export default function SubscriptionEnding({
       </Section>
 
       <Section style={cta}>
-        <Button href={billingUrl}>{t("subscriptionEnding.button")}</Button>
+        <Button brand={brand} href={billingUrl}>{t("subscriptionEnding.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("subscriptionEnding.footnote", { date: endsLabel })}</Text>
     </Layout>

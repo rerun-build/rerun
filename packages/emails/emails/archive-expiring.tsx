@@ -85,7 +85,7 @@ export default function ArchiveExpiring({
       </Section>
 
       <Section style={cta}>
-        <Button href={billingUrl}>{t("archiveExpiring.button", { kind })}</Button>
+        <Button brand={brand} href={billingUrl}>{t("archiveExpiring.button", { kind })}</Button>
       </Section>
       <Text style={text.footnote}>{t("archiveExpiring.footnote", { kind })}</Text>
     </Layout>

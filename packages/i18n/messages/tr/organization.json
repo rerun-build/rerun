@@ -320,6 +320,11 @@
             "dark": "Koyu",
             "handle": "Açık ve koyu tema arasındaki ayrımı kaydır",
             "handleValue": "%{light} açık, %{dark} koyu"
+        },
+        "themeLink": {
+            "title": "Tema",
+            "description": "Uygulamanın her rengi, yazı tipi ve köşesi, açık ve koyu modda.",
+            "open": "Temayı düzenle"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "Uygulamanın önizlemesi",
-            "auth": "Giriş sayfasının önizlemesi"
+            "auth": "Giriş sayfasının önizlemesi",
+            "components": "Uygulama bileşenlerinin önizlemesi",
+            "dialog": "Bir iletişim kutusunun önizlemesi"
         },
         "admin": "Yönetici",
         "search": "Ara",
@@ -555,7 +562,60 @@
             "echo": "CRM eşitlemesi",
             "vega": "Bu hafta dört yeni müşteri adayı."
         },
-        "signIn": "{name} hesabınızda oturum açın"
+        "signIn": "{name} hesabınızda oturum açın",
+        "components": {
+            "title": "Haftalık rapor",
+            "subtitle": "Uygulamanın her parçası, sizin temanızla.",
+            "buttons": "Düğmeler",
+            "primary": "Yeni coworker",
+            "secondary": "İkincil",
+            "outline": "Çerçeveli",
+            "ghost": "Hayalet",
+            "destructive": "Sil",
+            "disabled": "Devre dışı",
+            "fields": "Alanlar",
+            "fieldLabel": "Şirket adı",
+            "fieldHint": "Müşterileriniz onu böyle görür.",
+            "fieldValue": "Northwind",
+            "fieldError": "E-posta",
+            "fieldErrorText": "Geçerli bir e-posta adresi girin",
+            "choices": "Seçenekler",
+            "day": "Gün",
+            "week": "Hafta",
+            "month": "Ay",
+            "toggle": "Günlük özet",
+            "checkbox": "Bana bir kopya gönder",
+            "tabAll": "Tümü",
+            "tabMine": "Benim",
+            "cards": "Kartlar",
+            "cardTitle": "Aylık kapanış",
+            "cardBody": "Ledger 214 işlemi mutabık kıldı.",
+            "credit": "Kullanılan kredi",
+            "statuses": "Durumlar",
+            "done": "Tamamlandı",
+            "working": "Çalışıyor",
+            "needsYou": "Sizi bekliyor",
+            "failed": "Başarısız",
+            "badge": "Yeni",
+            "brandText": "Marka metni",
+            "text": "Metin",
+            "body": "Nova yanıtı hazırladı ve onayınızı bekliyor.",
+            "muted": "3 dakika önce güncellendi",
+            "code": "npm run report",
+            "alertInfo": "Engine bekleniyor",
+            "alertWarning": "Şu an yavaş",
+            "alertError": "Gmail bağlantısı kesildi",
+            "alerts": "Uyarılar"
+        },
+        "dialog": {
+            "title": "Bir ekip arkadaşını davet edin",
+            "description": "Çalışma alanına katılması için bir e-posta alır.",
+            "email": "E-posta",
+            "role": "Rol",
+            "member": "Üye",
+            "admin": "Yönetici",
+            "send": "Davet gönder"
+        }
     },
     "start": {
         "title": "White label",
@@ -849,5 +909,136 @@
             "none": "Limit yok",
             "invalid": "0'dan büyük bir tutar girin"
         }
+    },
+    "theme": {
+        "title": "Tema",
+        "back": "Marka",
+        "light": "Açık",
+        "dark": "Koyu",
+        "changed": "Değişti",
+        "reset": "Varsayılana sıfırla",
+        "resetAll": "Tüm temayı sıfırla",
+        "resetAllConfirm": {
+            "title": "Tüm tema sıfırlansın mı?",
+            "description": "Tüm renkler, yazı tipleri ve gelişmiş CSS varsayılanlara döner. Siz kaydedene kadar müşterileriniz için hiçbir şey değişmez.",
+            "confirm": "Sıfırla"
+        },
+        "edit": "Düzenle: {name}",
+        "value": "Değer",
+        "valueHint": "Onaltılık bir renk veya oklch(0.6 0.2 260) gibi herhangi bir CSS rengi.",
+        "valueInvalid": "Bu alanın kabul ettiği bir değer değil",
+        "tabs": {
+            "colors": "Renkler",
+            "fonts": "Yazı tipleri",
+            "shape": "Biçim",
+            "css": "Gelişmiş CSS"
+        },
+        "groups": {
+            "backgrounds": "Arka planlar",
+            "text": "Metin",
+            "borders": "Kenarlıklar",
+            "brand": "Marka",
+            "status": "Durum",
+            "chat": "Sohbet",
+            "sidebar": "Kenar çubuğu",
+            "radius": "Köşeler",
+            "shadows": "Gölgeler"
+        },
+        "variables": {
+            "background": "Sayfa",
+            "card": "Kartlar",
+            "popover": "Menüler",
+            "primary": "Ana düğme",
+            "secondary": "İkincil düğme",
+            "muted": "Sakin yüzeyler",
+            "accent": "Üzerine gelme",
+            "frame": "Pencere çerçevesi",
+            "foreground": "Metin",
+            "card-foreground": "Kartlardaki metin",
+            "popover-foreground": "Menülerdeki metin",
+            "primary-foreground": "Ana düğmedeki metin",
+            "secondary-foreground": "İkincil düğmelerdeki metin",
+            "muted-foreground": "İkincil metin",
+            "accent-foreground": "Üzerine gelince metin",
+            "border": "Kenarlıklar",
+            "input": "Alanlar",
+            "ring": "Odak halkası",
+            "brand": "Marka",
+            "brand-text": "Marka metni",
+            "brand-tint": "Marka açık tonu",
+            "brand-ink": "Markanın üzerindeki metin",
+            "brand-chart": "Grafikler",
+            "success": "Tamamlandı",
+            "warning": "Uyarı",
+            "info": "Bekliyor",
+            "attention": "Bir insan gerekiyor",
+            "destructive": "Hata",
+            "destructive-foreground": "Hatanın üzerindeki metin",
+            "bubble": "Sizin mesajınız",
+            "bubble-ink": "Mesajınızdaki metin",
+            "sidebar": "Kenar çubuğu",
+            "sidebar-foreground": "Kenar çubuğu metni",
+            "sidebar-primary": "Kenar çubuğu seçimi",
+            "sidebar-primary-foreground": "Seçimin üzerindeki metin",
+            "sidebar-accent": "Kenar çubuğunda üzerine gelme",
+            "sidebar-accent-foreground": "Kenar çubuğunda üzerine gelince metin",
+            "sidebar-border": "Kenar çubuğu kenarlığı",
+            "radius": "Köşe yarıçapı",
+            "relief-solid": "Düğme kabartması",
+            "relief-subtle": "Alan kabartması"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# şey kontrol edilmeli} other {# şey kontrol edilmeli}}",
+            "contrast": "{name}, {on} üzerinde zor okunuyor ({ratio}:1, önerilen {least}:1)",
+            "status": "{name}, {status} durum rengine benziyor",
+            "hint": "Kaydetme yine de çalışır: bunlar öneridir."
+        },
+        "fonts": {
+            "text": "Metin",
+            "heading": "Başlıklar",
+            "code": "Kod",
+            "googleHint": "Google yazı tipleri kaydettiğinizde sunucularımıza kopyalanır: müşterilerinizin tarayıcıları Google'a hiç bağlanmaz.",
+            "googlePlaceholder": "Yazı tipi ara",
+            "file": "Yazı tipi yükle",
+            "fileHint": "WOFF2, en fazla 2 MB.",
+            "fallback": "Arapça ve İbranice kendi yazı tiplerini korur.",
+            "noResults": "Eşleşen yazı tipi yok"
+        },
+        "css": {
+            "title": "Gelişmiş CSS",
+            "hint": "Temadan sonra olduğu gibi eklenir. @import ve diğer sitelere bağlantılar kaldırılır. En fazla {max, number} karakter.",
+            "risk": "Buradaki kurallar uygulamayı müşterileriniz için bozabilir. Konsol her zaman okunaklı kalır, böylece geri dönüp düzeltebilirsiniz."
+        },
+        "transfer": {
+            "menu": "İçe veya dışa aktar",
+            "importJson": "JSON tema içe aktar",
+            "pasteShadcn": "shadcn teması yapıştır",
+            "export": "JSON olarak dışa aktar",
+            "pasteTitle": "shadcn teması yapıştır",
+            "pasteDescription": "ui.shadcn.com/themes veya tweakcn içindeki :root ve .dark blokları, olduğu gibi.",
+            "pasteApply": "Uygula",
+            "pasteInvalid": ":root veya .dark bloğu bulunamadı",
+            "importInvalid": "Bu dosya dışa aktarılmış bir tema değil."
+        },
+        "surfaces": {
+            "app": "Uygulama",
+            "auth": "Giriş",
+            "components": "Bileşenler",
+            "dialog": "İletişim kutusu"
+        },
+        "split": "Bölünmüş",
+        "groupHints": {
+            "backgrounds": "Sayfa, kartlar, menüler ve düğmeler",
+            "text": "Her metin, her arka planda",
+            "borders": "Çizgiler, alanlar ve odak halkası",
+            "brand": "Sizin renginiz: sinyaller, rozetler, bağlantılar",
+            "status": "Tamamlandı, uyarı, bekliyor, hata",
+            "chat": "Müşterilerinizin mesajlarının balonu",
+            "sidebar": "Uygulamanın solundaki sütun",
+            "radius": "Her köşenin ne kadar yuvarlak olduğu",
+            "shadows": "Düğme ve alanların kabartması"
+        },
+        "previewTitle": "Önizleme",
+        "previewMode": "Açık veya koyu"
     }
 }

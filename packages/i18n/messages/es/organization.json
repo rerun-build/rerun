@@ -320,6 +320,11 @@
             "dark": "Oscuro",
             "handle": "Mover la división entre el tema claro y el oscuro",
             "handleValue": "{light} % claro, {dark} % oscuro"
+        },
+        "themeLink": {
+            "title": "Tema",
+            "description": "Cada color, fuente y esquina de la app, en claro y en oscuro.",
+            "open": "Editar el tema"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "Vista previa de la app",
-            "auth": "Vista previa de la página de inicio de sesión"
+            "auth": "Vista previa de la página de inicio de sesión",
+            "components": "Vista previa de los componentes de la app",
+            "dialog": "Vista previa de un diálogo"
         },
         "admin": "Admin",
         "search": "Buscar",
@@ -555,7 +562,60 @@
             "echo": "Sincronizar el CRM",
             "vega": "Cuatro leads nuevos esta semana."
         },
-        "signIn": "Inicia sesión en {name}"
+        "signIn": "Inicia sesión en {name}",
+        "components": {
+            "title": "Informe semanal",
+            "subtitle": "Cada pieza de la app, con tu tema.",
+            "buttons": "Botones",
+            "primary": "Nuevo coworker",
+            "secondary": "Secundario",
+            "outline": "Contorno",
+            "ghost": "Fantasma",
+            "destructive": "Eliminar",
+            "disabled": "Desactivado",
+            "fields": "Campos",
+            "fieldLabel": "Nombre de la empresa",
+            "fieldHint": "Tal como lo ven tus clientes.",
+            "fieldValue": "Northwind",
+            "fieldError": "Email",
+            "fieldErrorText": "Escribe un email válido",
+            "choices": "Opciones",
+            "day": "Día",
+            "week": "Semana",
+            "month": "Mes",
+            "toggle": "Resumen diario",
+            "checkbox": "Enviarme una copia",
+            "tabAll": "Todos",
+            "tabMine": "Míos",
+            "cards": "Tarjetas",
+            "cardTitle": "Cierre mensual",
+            "cardBody": "Ledger conciliró 214 transacciones.",
+            "credit": "Crédito usado",
+            "statuses": "Estados",
+            "done": "Hecho",
+            "working": "Trabajando",
+            "needsYou": "Te necesita",
+            "failed": "Fallido",
+            "badge": "Nuevo",
+            "brandText": "Texto de marca",
+            "text": "Texto",
+            "body": "Nova redactó la respuesta y espera tu visto bueno.",
+            "muted": "Actualizado hace 3 minutos",
+            "code": "npm run report",
+            "alertInfo": "Esperando al motor",
+            "alertWarning": "Lento ahora mismo",
+            "alertError": "Gmail desconectado",
+            "alerts": "Alertas"
+        },
+        "dialog": {
+            "title": "Invitar a un compañero",
+            "description": "Recibe un email para unirse al workspace.",
+            "email": "Email",
+            "role": "Rol",
+            "member": "Miembro",
+            "admin": "Admin",
+            "send": "Enviar invitación"
+        }
     },
     "start": {
         "title": "White label",
@@ -849,5 +909,136 @@
             "none": "Sin límite",
             "invalid": "Introduce un importe mayor que 0"
         }
+    },
+    "theme": {
+        "title": "Tema",
+        "back": "Marca",
+        "light": "Claro",
+        "dark": "Oscuro",
+        "changed": "Cambiado",
+        "reset": "Restablecer",
+        "resetAll": "Restablecer todo el tema",
+        "resetAllConfirm": {
+            "title": "¿Restablecer todo el tema?",
+            "description": "Todos los colores, las fuentes y el CSS avanzado vuelven a sus valores por defecto. Nada cambia para tus clientes hasta que guardes.",
+            "confirm": "Restablecer"
+        },
+        "edit": "Editar {name}",
+        "value": "Valor",
+        "valueHint": "Un color hexadecimal, o cualquier color CSS como oklch(0.6 0.2 260).",
+        "valueInvalid": "Valor no admitido en este campo",
+        "tabs": {
+            "colors": "Colores",
+            "fonts": "Fuentes",
+            "shape": "Forma",
+            "css": "CSS avanzado"
+        },
+        "groups": {
+            "backgrounds": "Fondos",
+            "text": "Texto",
+            "borders": "Bordes",
+            "brand": "Marca",
+            "status": "Estado",
+            "chat": "Chat",
+            "sidebar": "Barra lateral",
+            "radius": "Esquinas",
+            "shadows": "Sombras"
+        },
+        "variables": {
+            "background": "Página",
+            "card": "Tarjetas",
+            "popover": "Menús",
+            "primary": "Botón principal",
+            "secondary": "Botón secundario",
+            "muted": "Superficies suaves",
+            "accent": "Pasar el cursor",
+            "frame": "Marco de la ventana",
+            "foreground": "Texto",
+            "card-foreground": "Texto en tarjetas",
+            "popover-foreground": "Texto en menús",
+            "primary-foreground": "Texto del botón principal",
+            "secondary-foreground": "Texto de botones secundarios",
+            "muted-foreground": "Texto secundario",
+            "accent-foreground": "Texto al pasar el cursor",
+            "border": "Bordes",
+            "input": "Campos",
+            "ring": "Anillo de foco",
+            "brand": "Marca",
+            "brand-text": "Texto de marca",
+            "brand-tint": "Marca clara",
+            "brand-ink": "Texto sobre la marca",
+            "brand-chart": "Gráficos",
+            "success": "Hecho",
+            "warning": "Aviso",
+            "info": "En espera",
+            "attention": "Necesita a una persona",
+            "destructive": "Error",
+            "destructive-foreground": "Texto sobre un error",
+            "bubble": "Tu mensaje",
+            "bubble-ink": "Texto de tu mensaje",
+            "sidebar": "Barra lateral",
+            "sidebar-foreground": "Texto de la barra lateral",
+            "sidebar-primary": "Selección de la barra lateral",
+            "sidebar-primary-foreground": "Texto sobre la selección",
+            "sidebar-accent": "Cursor sobre la barra lateral",
+            "sidebar-accent-foreground": "Texto con cursor sobre la barra lateral",
+            "sidebar-border": "Borde de la barra lateral",
+            "radius": "Radio de esquina",
+            "relief-solid": "Relieve de botones",
+            "relief-subtle": "Relieve de campos"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# cosa que revisar} other {# cosas que revisar}}",
+            "contrast": "{name} se lee mal sobre {on} ({ratio}:1, se aconseja {least}:1)",
+            "status": "{name} se parece al color de estado {status}",
+            "hint": "Guardar sigue funcionando: son solo consejos."
+        },
+        "fonts": {
+            "text": "Texto",
+            "heading": "Títulos",
+            "code": "Código",
+            "googleHint": "Las fuentes de Google se copian a nuestros servidores al guardar: los navegadores de tus clientes nunca llaman a Google.",
+            "googlePlaceholder": "Buscar fuentes",
+            "file": "Subir una fuente",
+            "fileHint": "WOFF2, 2 MB como máximo.",
+            "fallback": "El árabe y el hebreo conservan sus propias fuentes.",
+            "noResults": "Ninguna fuente coincide"
+        },
+        "css": {
+            "title": "CSS avanzado",
+            "hint": "Se añade después del tema, tal cual. Se eliminan los @import y los enlaces a otros sitios. {max, number} caracteres como máximo.",
+            "risk": "Las reglas de aquí pueden romper la app para tus clientes. La consola siempre sigue legible, así que podrás volver a corregirlo."
+        },
+        "transfer": {
+            "menu": "Importar o exportar",
+            "importJson": "Importar un tema JSON",
+            "pasteShadcn": "Pegar un tema shadcn",
+            "export": "Exportar como JSON",
+            "pasteTitle": "Pegar un tema shadcn",
+            "pasteDescription": "Los bloques :root y .dark de ui.shadcn.com/themes o de tweakcn, tal cual.",
+            "pasteApply": "Aplicar",
+            "pasteInvalid": "No se encontró ningún bloque :root ni .dark",
+            "importInvalid": "Este archivo no es un tema exportado."
+        },
+        "surfaces": {
+            "app": "App",
+            "auth": "Inicio de sesión",
+            "components": "Componentes",
+            "dialog": "Diálogo"
+        },
+        "split": "Dividido",
+        "groupHints": {
+            "backgrounds": "Página, tarjetas, menús y botones",
+            "text": "Cada texto, sobre cada fondo",
+            "borders": "Líneas, campos y anillo de foco",
+            "brand": "Tu color: señales, insignias, enlaces",
+            "status": "Hecho, aviso, en espera, error",
+            "chat": "La burbuja de los mensajes de tus clientes",
+            "sidebar": "La columna a la izquierda de la app",
+            "radius": "Lo redonda que es cada esquina",
+            "shadows": "El relieve de botones y campos"
+        },
+        "previewTitle": "Vista previa",
+        "previewMode": "Claro u oscuro"
     }
 }

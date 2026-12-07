@@ -1,17 +1,19 @@
 // No 'server-only': the emails sent from a Trigger.dev task ask for the brand of their workspace.
+import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { Brand } from '@rerun/contracts'
+import { brandThemeOf, isEmptyTheme, organizationThemeSchema, type Brand, type BrandTheme, type OrganizationTheme } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { keeper } from '@/ee/lib/organizations/keeper'
 import { organizationDefaultOrigin, organizationOrigin } from '@/lib/brand/host'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
+import { THEME_CSS_FORMAT } from '@/lib/brand/theme-css'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url'] as const
+const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'theme'] as const
 
 type BrandRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BRAND_COLUMNS)[number]>
 
@@ -26,7 +28,25 @@ export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: strin
         emailDomain,
         appUrl: organizationOrigin(row.slug, hostname),
         links: { docs: row.docs_url, terms: row.terms_url, privacy: row.privacy_url, billing: row.billing_url },
+        theme: brandThemeOfRow(row.theme),
     }
+}
+
+// The theme as it was written, or null when there is none or it no longer reads: a theme the app
+// cannot check is never served.
+export function storedTheme(value: unknown): OrganizationTheme | null {
+    if (!value) return null
+    const parsed = organizationThemeSchema.safeParse(value)
+    return parsed.success && !isEmptyTheme(parsed.data) ? parsed.data : null
+}
+
+export function themeVersion(theme: OrganizationTheme): string {
+    return createHash('sha256').update(`${THEME_CSS_FORMAT}:${JSON.stringify(theme)}`).digest('hex').slice(0, 12)
+}
+
+function brandThemeOfRow(value: unknown): BrandTheme | null {
+    const theme = storedTheme(value)
+    return theme && brandThemeOf(theme, themeVersion(theme))
 }
 
 export async function brandOfOrganization(supabase: Client, row: Omit<BrandRow, 'status'>): Promise<Brand> {

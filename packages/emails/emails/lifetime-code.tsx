@@ -24,7 +24,7 @@ export default function LifetimeCode({ code, redeemUrl, appUrl, locale, brand }:
         <Text style={codeText}>{code}</Text>
       </Section>
       <Section style={cta}>
-        <Button href={redeemUrl}>{t("lifetimeCode.button")}</Button>
+        <Button brand={brand} href={redeemUrl}>{t("lifetimeCode.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("lifetimeCode.footnote")}</Text>
     </Layout>

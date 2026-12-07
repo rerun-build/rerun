@@ -39,7 +39,7 @@ export default function SignInCode({
       </Section>
       {signInUrl ? (
         <Section style={cta}>
-          <Button href={signInUrl}>{t("signInCode.button")}</Button>
+          <Button brand={brand} href={signInUrl}>{t("signInCode.button")}</Button>
         </Section>
       ) : null}
       <Text style={text.footnote}>

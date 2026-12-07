@@ -72,7 +72,7 @@ export default function TrialStarted({
       </Section>
 
       <Section style={cta}>
-        <Button href={workspaceUrl}>{t("trialStarted.button")}</Button>
+        <Button brand={brand} href={workspaceUrl}>{t("trialStarted.button")}</Button>
       </Section>
       <Text style={text.footnote}>
         {hasCard

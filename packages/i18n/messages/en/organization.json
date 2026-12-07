@@ -386,6 +386,11 @@
             "dark": "Dark",
             "handle": "Move the split between the light and dark themes",
             "handleValue": "{light}% light, {dark}% dark"
+        },
+        "themeLink": {
+            "title": "Theme",
+            "description": "Every color, font and corner of the app, in light and dark.",
+            "open": "Edit the theme"
         }
     },
     "domains": {
@@ -595,7 +600,9 @@
     "preview": {
         "titles": {
             "app": "Preview of the app",
-            "auth": "Preview of the sign-in page"
+            "auth": "Preview of the sign-in page",
+            "components": "Preview of the app's components",
+            "dialog": "Preview of a dialog"
         },
         "admin": "Admin",
         "search": "Search",
@@ -621,7 +628,60 @@
             "echo": "Sync the CRM",
             "vega": "Four new leads this week."
         },
-        "signIn": "Sign in to {name}"
+        "signIn": "Sign in to {name}",
+        "components": {
+            "title": "Weekly report",
+            "subtitle": "Every piece of the app, in your theme.",
+            "buttons": "Buttons",
+            "primary": "New coworker",
+            "secondary": "Secondary",
+            "outline": "Outline",
+            "ghost": "Ghost",
+            "destructive": "Delete",
+            "disabled": "Disabled",
+            "fields": "Fields",
+            "fieldLabel": "Company name",
+            "fieldHint": "As your clients see it.",
+            "fieldValue": "Northwind",
+            "fieldError": "Email",
+            "fieldErrorText": "Enter a valid email address",
+            "choices": "Choices",
+            "day": "Day",
+            "week": "Week",
+            "month": "Month",
+            "toggle": "Daily summary",
+            "checkbox": "Send me a copy",
+            "tabAll": "All",
+            "tabMine": "Mine",
+            "cards": "Cards",
+            "cardTitle": "Monthly close",
+            "cardBody": "Ledger reconciled 214 transactions.",
+            "credit": "Credit used",
+            "statuses": "Statuses",
+            "done": "Done",
+            "working": "At work",
+            "needsYou": "Needs you",
+            "failed": "Failed",
+            "badge": "New",
+            "brandText": "Brand text",
+            "text": "Text",
+            "body": "Nova drafted the reply and is waiting for your go.",
+            "muted": "Updated 3 minutes ago",
+            "code": "npm run report",
+            "alertInfo": "Waiting for the engine",
+            "alertWarning": "Slow right now",
+            "alertError": "Gmail disconnected",
+            "alerts": "Alerts"
+        },
+        "dialog": {
+            "title": "Invite a teammate",
+            "description": "They get an email to join the workspace.",
+            "email": "Email",
+            "role": "Role",
+            "member": "Member",
+            "admin": "Admin",
+            "send": "Send invite"
+        }
     },
     "start": {
         "title": "White label",
@@ -915,5 +975,136 @@
             "none": "No cap",
             "invalid": "Enter an amount above 0"
         }
+    },
+    "theme": {
+        "title": "Theme",
+        "back": "Brand",
+        "light": "Light",
+        "dark": "Dark",
+        "changed": "Changed",
+        "reset": "Reset to default",
+        "resetAll": "Reset the whole theme",
+        "resetAllConfirm": {
+            "title": "Reset the whole theme?",
+            "description": "Every color, font and the advanced CSS go back to the defaults. Nothing changes for your clients until you save.",
+            "confirm": "Reset"
+        },
+        "edit": "Edit {name}",
+        "value": "Value",
+        "valueHint": "A hex color, or any CSS color such as oklch(0.6 0.2 260).",
+        "valueInvalid": "Not a value this field takes",
+        "tabs": {
+            "colors": "Colors",
+            "fonts": "Fonts",
+            "shape": "Shape",
+            "css": "Advanced CSS"
+        },
+        "groups": {
+            "backgrounds": "Backgrounds",
+            "text": "Text",
+            "borders": "Borders",
+            "brand": "Brand",
+            "status": "Status",
+            "chat": "Chat",
+            "sidebar": "Sidebar",
+            "radius": "Corners",
+            "shadows": "Shadows"
+        },
+        "variables": {
+            "background": "Page",
+            "card": "Cards",
+            "popover": "Menus",
+            "primary": "Main button",
+            "secondary": "Secondary button",
+            "muted": "Quiet surfaces",
+            "accent": "Hover",
+            "frame": "Window frame",
+            "foreground": "Text",
+            "card-foreground": "Text on cards",
+            "popover-foreground": "Text in menus",
+            "primary-foreground": "Text on the main button",
+            "secondary-foreground": "Text on secondary buttons",
+            "muted-foreground": "Secondary text",
+            "accent-foreground": "Text on hover",
+            "border": "Borders",
+            "input": "Fields",
+            "ring": "Focus ring",
+            "brand": "Brand",
+            "brand-text": "Brand text",
+            "brand-tint": "Brand light",
+            "brand-ink": "Text on the brand",
+            "brand-chart": "Charts",
+            "success": "Done",
+            "warning": "Warning",
+            "info": "Waiting",
+            "attention": "Needs a person",
+            "destructive": "Error",
+            "destructive-foreground": "Text on an error",
+            "bubble": "Your message",
+            "bubble-ink": "Text in your message",
+            "sidebar": "Sidebar",
+            "sidebar-foreground": "Sidebar text",
+            "sidebar-primary": "Sidebar selection",
+            "sidebar-primary-foreground": "Text on the selection",
+            "sidebar-accent": "Sidebar hover",
+            "sidebar-accent-foreground": "Text on sidebar hover",
+            "sidebar-border": "Sidebar border",
+            "radius": "Corner radius",
+            "relief-solid": "Button relief",
+            "relief-subtle": "Field relief"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# thing to check} other {# things to check}}",
+            "contrast": "{name} reads poorly on {on} ({ratio}:1, {least}:1 advised)",
+            "status": "{name} looks like the status color {status}",
+            "hint": "Saving still works: these are advice."
+        },
+        "fonts": {
+            "text": "Text",
+            "heading": "Headings",
+            "code": "Code",
+            "googleHint": "Google fonts are copied to our servers when you save: your clients' browsers never call Google.",
+            "googlePlaceholder": "Search fonts",
+            "file": "Upload a font",
+            "fileHint": "WOFF2, 2 MB at most.",
+            "fallback": "Arabic and Hebrew keep their own fonts.",
+            "noResults": "No font matches"
+        },
+        "css": {
+            "title": "Advanced CSS",
+            "hint": "Added after the theme, as it is. @import and links to other sites are removed. {max, number} characters at most.",
+            "risk": "Rules here can break the app for your clients. The console always stays readable, so you can come back and fix it."
+        },
+        "transfer": {
+            "menu": "Import or export",
+            "importJson": "Import a JSON theme",
+            "pasteShadcn": "Paste a shadcn theme",
+            "export": "Export as JSON",
+            "pasteTitle": "Paste a shadcn theme",
+            "pasteDescription": "The :root and .dark blocks from ui.shadcn.com/themes or tweakcn, as they are.",
+            "pasteApply": "Apply",
+            "pasteInvalid": "No :root or .dark block found",
+            "importInvalid": "This file is not an exported theme."
+        },
+        "surfaces": {
+            "app": "App",
+            "auth": "Sign-in",
+            "components": "Components",
+            "dialog": "Dialog"
+        },
+        "split": "Split",
+        "groupHints": {
+            "backgrounds": "Page, cards, menus and buttons",
+            "text": "Every text, on each background",
+            "borders": "Lines, fields and the focus ring",
+            "brand": "Your color: signals, badges, links",
+            "status": "Done, warning, waiting, error",
+            "chat": "The bubble of your clients' messages",
+            "sidebar": "The column on the left of the app",
+            "radius": "How round every corner is",
+            "shadows": "The relief of buttons and fields"
+        },
+        "previewTitle": "Preview",
+        "previewMode": "Light or dark"
     }
 }

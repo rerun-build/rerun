@@ -5,14 +5,16 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { LockIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-// A window on a screen of the product, as a client sees it.
-export function Browser({ address, children, className }: { address: string; children: ReactNode; className?: string }) {
+// A window on a screen of the product, as a client sees it. `bar` replaces its address bar.
+export function Browser({ address, bar, children, className }: { address: string; bar?: ReactNode; children: ReactNode; className?: string }) {
     return (
         <div className={cn('flex min-h-0 flex-col overflow-hidden rounded-xl bg-card shadow-md ring-1 ring-border', className)}>
-            <div className="flex h-8 shrink-0 items-center justify-center gap-1.5 border-b border-border px-3 text-[11px] text-muted-foreground">
-                <LockIcon className="size-3 shrink-0" />
-                <span className="truncate">{address}</span>
-            </div>
+            {bar ?? (
+                <div className="flex h-8 shrink-0 items-center justify-center gap-1.5 border-b border-border px-3 text-[11px] text-muted-foreground">
+                    <LockIcon className="size-3 shrink-0" />
+                    <span className="truncate">{address}</span>
+                </div>
+            )}
             {children}
         </div>
     )

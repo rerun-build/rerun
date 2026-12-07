@@ -320,6 +320,11 @@
             "dark": "深色",
             "handle": "移动浅色与深色主题之间的分隔线",
             "handleValue": "浅色 {light}%,深色 {dark}%"
+        },
+        "themeLink": {
+            "title": "主题",
+            "description": "应用的每种颜色、字体和圆角，浅色与深色都能调。",
+            "open": "编辑主题"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "应用预览",
-            "auth": "登录页面预览"
+            "auth": "登录页面预览",
+            "components": "应用组件预览",
+            "dialog": "对话框预览"
         },
         "admin": "管理员",
         "search": "搜索",
@@ -555,7 +562,60 @@
             "echo": "同步 CRM",
             "vega": "本周有四位新的潜在客户。"
         },
-        "signIn": "登录 {name}"
+        "signIn": "登录 {name}",
+        "components": {
+            "title": "周报",
+            "subtitle": "应用的每个部分，都采用您的主题。",
+            "buttons": "按钮",
+            "primary": "新建同事",
+            "secondary": "次要",
+            "outline": "描边",
+            "ghost": "幽灵",
+            "destructive": "删除",
+            "disabled": "已停用",
+            "fields": "输入框",
+            "fieldLabel": "公司名称",
+            "fieldHint": "客户看到的名称。",
+            "fieldValue": "Northwind",
+            "fieldError": "邮箱",
+            "fieldErrorText": "请输入有效的邮箱地址",
+            "choices": "选项",
+            "day": "日",
+            "week": "周",
+            "month": "月",
+            "toggle": "每日摘要",
+            "checkbox": "给我发一份副本",
+            "tabAll": "全部",
+            "tabMine": "我的",
+            "cards": "卡片",
+            "cardTitle": "月度结账",
+            "cardBody": "Ledger 已核对 214 笔交易。",
+            "credit": "已用积分",
+            "statuses": "状态",
+            "done": "已完成",
+            "working": "工作中",
+            "needsYou": "需要您",
+            "failed": "失败",
+            "badge": "新",
+            "brandText": "品牌文字",
+            "text": "文字",
+            "body": "Nova 已起草回复，正等您确认。",
+            "muted": "3 分钟前更新",
+            "code": "npm run report",
+            "alertInfo": "正在等待引擎",
+            "alertWarning": "目前较慢",
+            "alertError": "Gmail 已断开",
+            "alerts": "提示"
+        },
+        "dialog": {
+            "title": "邀请队友",
+            "description": "对方会收到加入工作区的邮件。",
+            "email": "邮箱",
+            "role": "角色",
+            "member": "成员",
+            "admin": "管理员",
+            "send": "发送邀请"
+        }
     },
     "start": {
         "title": "白标",
@@ -849,5 +909,136 @@
             "none": "无上限",
             "invalid": "请输入大于 0 的金额"
         }
+    },
+    "theme": {
+        "title": "主题",
+        "back": "品牌",
+        "light": "浅色",
+        "dark": "深色",
+        "changed": "已更改",
+        "reset": "恢复默认",
+        "resetAll": "重置整个主题",
+        "resetAllConfirm": {
+            "title": "重置整个主题？",
+            "description": "所有颜色、字体和高级 CSS 都会恢复默认值。保存之前，客户那边不会有任何变化。",
+            "confirm": "重置"
+        },
+        "edit": "编辑 {name}",
+        "value": "值",
+        "valueHint": "十六进制颜色，或任意 CSS 颜色，例如 oklch(0.6 0.2 260)。",
+        "valueInvalid": "此字段不接受该值",
+        "tabs": {
+            "colors": "颜色",
+            "fonts": "字体",
+            "shape": "形状",
+            "css": "高级 CSS"
+        },
+        "groups": {
+            "backgrounds": "背景",
+            "text": "文字",
+            "borders": "边框",
+            "brand": "品牌",
+            "status": "状态",
+            "chat": "聊天",
+            "sidebar": "侧边栏",
+            "radius": "圆角",
+            "shadows": "阴影"
+        },
+        "variables": {
+            "background": "页面",
+            "card": "卡片",
+            "popover": "菜单",
+            "primary": "主按钮",
+            "secondary": "次要按钮",
+            "muted": "柔和表面",
+            "accent": "悬停",
+            "frame": "窗口边框",
+            "foreground": "文字",
+            "card-foreground": "卡片上的文字",
+            "popover-foreground": "菜单中的文字",
+            "primary-foreground": "主按钮上的文字",
+            "secondary-foreground": "次要按钮上的文字",
+            "muted-foreground": "次要文字",
+            "accent-foreground": "悬停时的文字",
+            "border": "边框",
+            "input": "输入框",
+            "ring": "焦点环",
+            "brand": "品牌",
+            "brand-text": "品牌文字",
+            "brand-tint": "品牌浅色",
+            "brand-ink": "品牌色上的文字",
+            "brand-chart": "图表",
+            "success": "已完成",
+            "warning": "警告",
+            "info": "等待中",
+            "attention": "需要人工处理",
+            "destructive": "错误",
+            "destructive-foreground": "错误色上的文字",
+            "bubble": "您的消息",
+            "bubble-ink": "您的消息中的文字",
+            "sidebar": "侧边栏",
+            "sidebar-foreground": "侧边栏文字",
+            "sidebar-primary": "侧边栏选中项",
+            "sidebar-primary-foreground": "选中项上的文字",
+            "sidebar-accent": "侧边栏悬停",
+            "sidebar-accent-foreground": "侧边栏悬停时的文字",
+            "sidebar-border": "侧边栏边框",
+            "radius": "圆角半径",
+            "relief-solid": "按钮立体感",
+            "relief-subtle": "输入框立体感"
+        },
+        "warnings": {
+            "title": "{count, plural, other {# 项需要检查}}",
+            "contrast": "{name} 在 {on} 上不易阅读（{ratio}:1，建议 {least}:1）",
+            "status": "{name} 与状态色 {status} 相近",
+            "hint": "仍可保存，这些只是建议。"
+        },
+        "fonts": {
+            "text": "文字",
+            "heading": "标题",
+            "code": "代码",
+            "googleHint": "保存时，Google 字体会复制到我们的服务器，您客户的浏览器不会访问 Google。",
+            "googlePlaceholder": "搜索字体",
+            "file": "上传字体",
+            "fileHint": "WOFF2，最大 2 MB。",
+            "fallback": "阿拉伯语和希伯来语保留自己的字体。",
+            "noResults": "没有匹配的字体"
+        },
+        "css": {
+            "title": "高级 CSS",
+            "hint": "按原样添加在主题之后。@import 和指向其他网站的链接会被移除。最多 {max, number} 个字符。",
+            "risk": "这里的规则可能会让客户的应用出错。控制台始终保持可读，您可以回来修复。"
+        },
+        "transfer": {
+            "menu": "导入或导出",
+            "importJson": "导入 JSON 主题",
+            "pasteShadcn": "粘贴 shadcn 主题",
+            "export": "导出为 JSON",
+            "pasteTitle": "粘贴 shadcn 主题",
+            "pasteDescription": "来自 ui.shadcn.com/themes 或 tweakcn 的 :root 和 .dark 代码块，原样粘贴即可。",
+            "pasteApply": "应用",
+            "pasteInvalid": "未找到 :root 或 .dark 代码块",
+            "importInvalid": "此文件不是导出的主题。"
+        },
+        "surfaces": {
+            "app": "应用",
+            "auth": "登录",
+            "components": "组件",
+            "dialog": "对话框"
+        },
+        "split": "分屏",
+        "groupHints": {
+            "backgrounds": "页面、卡片、菜单和按钮",
+            "text": "每种背景上的所有文字",
+            "borders": "线条、输入框和焦点环",
+            "brand": "您的颜色：提示、徽章、链接",
+            "status": "已完成、警告、等待、错误",
+            "chat": "客户消息的气泡",
+            "sidebar": "应用左侧的栏",
+            "radius": "每个圆角的弧度",
+            "shadows": "按钮和输入框的立体感"
+        },
+        "previewTitle": "预览",
+        "previewMode": "浅色或深色"
     }
 }

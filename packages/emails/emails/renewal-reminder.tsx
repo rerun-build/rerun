@@ -70,7 +70,7 @@ export default function RenewalReminder({
       </Section>
 
       <Section style={cta}>
-        <Button href={billingUrl}>{t("renewalReminder.button")}</Button>
+        <Button brand={brand} href={billingUrl}>{t("renewalReminder.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("renewalReminder.footnote", { date: renewsLabel })}</Text>
     </Layout>

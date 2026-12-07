@@ -34,6 +34,7 @@ describe('the brand of an organization', () => {
             emailDomain: null,
             appUrl: null,
             links: { docs: 'https://docs.nordlys.test', terms: null, privacy: null, billing: 'https://billing.nordlys.test' },
+            theme: null,
         })
     })
 

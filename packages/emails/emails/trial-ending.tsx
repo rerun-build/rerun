@@ -72,7 +72,7 @@ export default function TrialEnding({
       </Section>
 
       <Section style={cta}>
-        <Button href={billingUrl}>{t("trialEnding.button")}</Button>
+        <Button brand={brand} href={billingUrl}>{t("trialEnding.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("trialEnding.footnote", { date: trialEndsLabel })}</Text>
     </Layout>

@@ -18,7 +18,7 @@ export const ORGANIZATION_VIEW: OrganizationView = {
     name: 'Nordlys',
     slug: 'nordlys',
     status: 'active',
-    brand: { name: 'Nordlys', color: null, iconUrl: null, supportEmail: null, docsUrl: null, termsUrl: null, privacyUrl: null, billingUrl: null },
+    brand: { name: 'Nordlys', color: null, iconUrl: null, supportEmail: null, docsUrl: null, termsUrl: null, privacyUrl: null, billingUrl: null, theme: null },
     workspaces: { used: 1, max: 3 },
     credit: { balanceMicros: 0 },
 }

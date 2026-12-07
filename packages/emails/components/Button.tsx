@@ -1,15 +1,28 @@
 import * as React from "react";
 import { Button as REButton } from "@react-email/components";
+import { hexContrast, type Brand } from "@rerun/contracts";
 import { theme } from "../theme";
 
 export interface ButtonProps {
   href: string;
+  // An organization whose theme sets a brand color sends its buttons in it.
+  brand?: Brand;
   children: React.ReactNode;
 }
 
-export function Button({ href, children }: ButtonProps) {
+const WHITE = "#ffffff";
+const INK_MIN_CONTRAST = 4.5;
+
+// Everyone without a theme keeps the white button.
+function accentStyle(accent: string | null | undefined): React.CSSProperties {
+  if (!accent) return button;
+  const ink = hexContrast(accent, WHITE) >= INK_MIN_CONTRAST ? WHITE : theme.surface.page;
+  return { ...button, backgroundColor: accent, color: ink, boxShadow: "0 2px 6px rgba(0, 0, 0, 0.55)" };
+}
+
+export function Button({ href, brand, children }: ButtonProps) {
   return (
-    <REButton href={href} style={button}>
+    <REButton href={href} style={accentStyle(brand?.theme?.accent)}>
       {children}
     </REButton>
   );

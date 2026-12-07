@@ -320,6 +320,11 @@
             "dark": "Întunecat",
             "handle": "Mutați separarea dintre tema luminoasă și cea întunecată",
             "handleValue": "{light}% luminos, {dark}% întunecat"
+        },
+        "themeLink": {
+            "title": "Temă",
+            "description": "Fiecare culoare, font și colț al aplicației, în modul luminos și întunecat.",
+            "open": "Editați tema"
         }
     },
     "domains": {
@@ -529,7 +534,9 @@
     "preview": {
         "titles": {
             "app": "Previzualizarea aplicației",
-            "auth": "Previzualizarea paginii de conectare"
+            "auth": "Previzualizarea paginii de conectare",
+            "components": "Previzualizarea componentelor aplicației",
+            "dialog": "Previzualizarea unei ferestre de dialog"
         },
         "admin": "Administrator",
         "search": "Căutare",
@@ -555,7 +562,60 @@
             "echo": "Sincronizați CRM-ul",
             "vega": "Patru leaduri noi săptămâna aceasta."
         },
-        "signIn": "Conectați-vă la {name}"
+        "signIn": "Conectați-vă la {name}",
+        "components": {
+            "title": "Raport săptămânal",
+            "subtitle": "Fiecare element al aplicației, în tema dumneavoastră.",
+            "buttons": "Butoane",
+            "primary": "Coworker nou",
+            "secondary": "Secundar",
+            "outline": "Contur",
+            "ghost": "Transparent",
+            "destructive": "Ștergeți",
+            "disabled": "Dezactivat",
+            "fields": "Câmpuri",
+            "fieldLabel": "Numele companiei",
+            "fieldHint": "Așa cum îl văd clienții dumneavoastră.",
+            "fieldValue": "Northwind",
+            "fieldError": "E-mail",
+            "fieldErrorText": "Introduceți o adresă de e-mail validă",
+            "choices": "Opțiuni",
+            "day": "Zi",
+            "week": "Săptămână",
+            "month": "Lună",
+            "toggle": "Rezumat zilnic",
+            "checkbox": "Trimiteți-mi o copie",
+            "tabAll": "Toate",
+            "tabMine": "Ale mele",
+            "cards": "Carduri",
+            "cardTitle": "Închiderea lunii",
+            "cardBody": "Ledger a reconciliat 214 tranzacții.",
+            "credit": "Credit folosit",
+            "statuses": "Stări",
+            "done": "Gata",
+            "working": "La lucru",
+            "needsYou": "Are nevoie de dumneavoastră",
+            "failed": "Eșuat",
+            "badge": "Nou",
+            "brandText": "Text de brand",
+            "text": "Text",
+            "body": "Nova a redactat răspunsul și așteaptă aprobarea dumneavoastră.",
+            "muted": "Actualizat acum 3 minute",
+            "code": "npm run report",
+            "alertInfo": "Se așteaptă motorul",
+            "alertWarning": "Lent în acest moment",
+            "alertError": "Gmail deconectat",
+            "alerts": "Alerte"
+        },
+        "dialog": {
+            "title": "Invitați un coleg",
+            "description": "Primește un e-mail pentru a se alătura spațiului de lucru.",
+            "email": "E-mail",
+            "role": "Rol",
+            "member": "Membru",
+            "admin": "Administrator",
+            "send": "Trimiteți invitația"
+        }
     },
     "start": {
         "title": "White label",
@@ -849,5 +909,136 @@
             "none": "Fără plafon",
             "invalid": "Introduceți o sumă mai mare de 0"
         }
+    },
+    "theme": {
+        "title": "Temă",
+        "back": "Brand",
+        "light": "Luminos",
+        "dark": "Întunecat",
+        "changed": "Modificat",
+        "reset": "Reveniți la implicit",
+        "resetAll": "Resetați toată tema",
+        "resetAllConfirm": {
+            "title": "Resetați toată tema?",
+            "description": "Toate culorile, fonturile și CSS-ul avansat revin la valorile implicite. Clienții dumneavoastră nu văd nicio schimbare până când salvați.",
+            "confirm": "Resetați"
+        },
+        "edit": "Editați {name}",
+        "value": "Valoare",
+        "valueHint": "O culoare hex sau orice culoare CSS, de exemplu oklch(0.6 0.2 260).",
+        "valueInvalid": "Valoare neacceptată de acest câmp",
+        "tabs": {
+            "colors": "Culori",
+            "fonts": "Fonturi",
+            "shape": "Formă",
+            "css": "CSS avansat"
+        },
+        "groups": {
+            "backgrounds": "Fundaluri",
+            "text": "Text",
+            "borders": "Borduri",
+            "brand": "Brand",
+            "status": "Stare",
+            "chat": "Chat",
+            "sidebar": "Bară laterală",
+            "radius": "Colțuri",
+            "shadows": "Umbre"
+        },
+        "variables": {
+            "background": "Pagină",
+            "card": "Carduri",
+            "popover": "Meniuri",
+            "primary": "Butonul principal",
+            "secondary": "Butonul secundar",
+            "muted": "Suprafețe discrete",
+            "accent": "Trecere cu cursorul",
+            "frame": "Cadrul ferestrei",
+            "foreground": "Text",
+            "card-foreground": "Text pe carduri",
+            "popover-foreground": "Text în meniuri",
+            "primary-foreground": "Text pe butonul principal",
+            "secondary-foreground": "Text pe butoanele secundare",
+            "muted-foreground": "Text secundar",
+            "accent-foreground": "Text la trecerea cursorului",
+            "border": "Borduri",
+            "input": "Câmpuri",
+            "ring": "Inel de focalizare",
+            "brand": "Brand",
+            "brand-text": "Text de brand",
+            "brand-tint": "Brand deschis",
+            "brand-ink": "Text pe brand",
+            "brand-chart": "Grafice",
+            "success": "Gata",
+            "warning": "Avertisment",
+            "info": "În așteptare",
+            "attention": "Are nevoie de o persoană",
+            "destructive": "Eroare",
+            "destructive-foreground": "Text pe eroare",
+            "bubble": "Mesajul dumneavoastră",
+            "bubble-ink": "Text în mesajul dumneavoastră",
+            "sidebar": "Bară laterală",
+            "sidebar-foreground": "Text în bara laterală",
+            "sidebar-primary": "Selecție în bara laterală",
+            "sidebar-primary-foreground": "Text pe selecție",
+            "sidebar-accent": "Cursor peste bara laterală",
+            "sidebar-accent-foreground": "Text la cursor peste bară",
+            "sidebar-border": "Bordura barei laterale",
+            "radius": "Rotunjirea colțurilor",
+            "relief-solid": "Relief butoane",
+            "relief-subtle": "Relief câmpuri"
+        },
+        "warnings": {
+            "title": "{count, plural, one {# lucru de verificat} few {# lucruri de verificat} other {# de lucruri de verificat}}",
+            "contrast": "{name} se citește greu pe {on} ({ratio}:1, recomandat {least}:1)",
+            "status": "{name} seamănă cu culoarea de stare {status}",
+            "hint": "Puteți salva oricum: sunt doar sfaturi."
+        },
+        "fonts": {
+            "text": "Text",
+            "heading": "Titluri",
+            "code": "Cod",
+            "googleHint": "Fonturile Google sunt copiate pe serverele noastre la salvare: browserele clienților dumneavoastră nu apelează niciodată Google.",
+            "googlePlaceholder": "Căutați fonturi",
+            "file": "Încărcați un font",
+            "fileHint": "WOFF2, cel mult 2 MB.",
+            "fallback": "Arabă și ebraică își păstrează fonturile proprii.",
+            "noResults": "Niciun font nu corespunde"
+        },
+        "css": {
+            "title": "CSS avansat",
+            "hint": "Adăugat după temă, ca atare. @import și linkurile către alte site-uri sunt eliminate. Cel mult {max, number} de caractere.",
+            "risk": "Regulile de aici pot strica aplicația pentru clienții dumneavoastră. Consola rămâne mereu lizibilă, deci puteți reveni și corecta."
+        },
+        "transfer": {
+            "menu": "Import sau export",
+            "importJson": "Importați o temă JSON",
+            "pasteShadcn": "Lipiți o temă shadcn",
+            "export": "Exportați ca JSON",
+            "pasteTitle": "Lipiți o temă shadcn",
+            "pasteDescription": "Blocurile :root și .dark de pe ui.shadcn.com/themes sau tweakcn, ca atare.",
+            "pasteApply": "Aplicați",
+            "pasteInvalid": "Nu s-a găsit niciun bloc :root sau .dark",
+            "importInvalid": "Acest fișier nu este o temă exportată."
+        },
+        "surfaces": {
+            "app": "Aplicație",
+            "auth": "Conectare",
+            "components": "Componente",
+            "dialog": "Dialog"
+        },
+        "split": "Împărțit",
+        "groupHints": {
+            "backgrounds": "Pagină, carduri, meniuri și butoane",
+            "text": "Fiecare text, pe fiecare fundal",
+            "borders": "Linii, câmpuri și inelul de focalizare",
+            "brand": "Culoarea dumneavoastră: semnale, insigne, linkuri",
+            "status": "Gata, avertisment, în așteptare, eroare",
+            "chat": "Bula mesajelor clienților dumneavoastră",
+            "sidebar": "Coloana din stânga aplicației",
+            "radius": "Cât de rotund este fiecare colț",
+            "shadows": "Relieful butoanelor și câmpurilor"
+        },
+        "previewTitle": "Previzualizare",
+        "previewMode": "Luminos sau întunecat"
     }
 }

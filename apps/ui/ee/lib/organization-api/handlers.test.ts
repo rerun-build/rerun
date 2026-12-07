@@ -118,7 +118,7 @@ describe('updateOrganizationBrand', () => {
     it('changes only the fields sent, clears the ones sent as null, and answers the organization as it is now', async () => {
         world.rows('organizations')[0].docs_url = 'https://docs.nordlys.test'
         const view = await run('updateOrganizationBrand', { body: { color: '#112233', supportEmail: null } })
-        expect(view.brand).toEqual({ name: 'Nordlys', color: '#112233', iconUrl: 'https://cdn.test/nordlys.webp', supportEmail: null, docsUrl: 'https://docs.nordlys.test', termsUrl: null, privacyUrl: null, billingUrl: null })
+        expect(view.brand).toEqual({ name: 'Nordlys', color: '#112233', iconUrl: 'https://cdn.test/nordlys.webp', supportEmail: null, docsUrl: 'https://docs.nordlys.test', termsUrl: null, privacyUrl: null, billingUrl: null, theme: null })
         expect(world.rows('organizations').find(row => row.id === NORDLYS)).toMatchObject({ color: '#112233', support_email: null, docs_url: 'https://docs.nordlys.test', name: 'Nordlys' })
     })
 })
