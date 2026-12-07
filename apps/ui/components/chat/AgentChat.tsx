@@ -45,11 +45,11 @@ import { SkeletonChat } from '@/components/ui/skeleton'
 import { cancelRunAction, getRunAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
 import { acknowledgeSessionAlertAction, cancelSessionRunsAction, fetchSessionActiveRun, finalizeSessionAction, restoreConversationAction, runHeldMessageAction } from '@/app/api/_actions/session.actions'
 import { fetchSessionPage, fetchSessionSnapshot, fetchSessionTail } from '@/lib/chat/session-snapshot'
-import { useConversationWindow } from '@/hooks/useConversationWindow'
+import { useEngineConversation, type EngineConversationTransport } from '@/hooks/useEngineConversation'
+import { useQueuedFlush } from '@/hooks/useQueuedFlush'
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import type { ThreadFeed } from '@/hooks/useAgentThreads'
 import { useGeneralWindow } from '@/hooks/useGeneralWindow'
-import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { draftConversationId, readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
 import { useModelsOnOrganizationKey, useWorkspaceFeatures } from '@/components/workspace/workspace-features'
@@ -60,8 +60,6 @@ import { useMemberProfiles } from '@/hooks/useMemberProfiles'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
-import { useRunReconnect } from '@/hooks/useRunReconnect'
-import { useTranscriptCatchUp } from '@/hooks/useTranscriptCatchUp'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useModelPickerStore } from '@/stores/model-picker.store'
@@ -72,16 +70,12 @@ import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
-import { contextStatsOf } from '@/lib/chat/context-stats'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
-import { ReplayChatTransport, withoutStreamedReply } from '@/lib/chat/replay-transport'
 import { turnRanOutOfPaidCredit } from '@/lib/chat/paid-data-credit'
 import { authorIdOf, authorShortName, authorTurnsOf, FORMER_MEMBER } from '@/lib/chat/message-author'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
-import { classifyChatError, installInFlightOf, teammateRunOf, unwrapChatError } from '@/lib/chat-error'
+import { classifyChatError, installInFlightOf, unwrapChatError } from '@/lib/chat-error'
 import { findPendingAlert, findPendingHitl, HITL_CANCELLED, pendingApprovals, pendingFeatureRequest, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingServices, pendingTakeover, serializeApprovalDecisions, serializeSpendDecision, type SpendDecision } from '@/lib/chat-hitl'
-import { lastUserText } from '@/lib/chat-payload'
-import { historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
 import { browserPermission } from '@/lib/notifications/browser'
 import { modelContextWindow } from '@/lib/engine/models'
 import { rerunCreditOf } from '@/lib/engine/ai-sources'
@@ -89,11 +83,9 @@ import { toGroup } from '@/lib/engine/model-groups'
 import { isClaudePlanOffered, isLifetimePlan } from '@rerun/cloud/billing'
 import { createClient } from '@/supabase/client'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { useChat } from '@ai-sdk/react'
-import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, sleep, turnOpenerId } from '@rerun/contracts'
+import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, sleep } from '@rerun/contracts'
 import { track } from '@rerun/analytics/client'
 import { AnimatePresence, motion } from 'motion/react'
-import type { UIMessage } from 'ai'
 import { useTranslations } from 'next-intl'
 import type { KeyboardEvent, ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -263,100 +255,78 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         [agentId]
     )
 
-    // Set once the chat exists, which needs the transport first.
-    const dropStreamedReplyRef = useRef(() => {})
-    const transport = useMemo(
-        () =>
-            new ReplayChatTransport<UIMessage>(dropStreamedReplyRef, {
-                api: '/api/chat',
-                body: () => ({ agentId, sessionId: sessionIdRef.current, connectionId: modelSelectionRef.current.connectionId, model: modelSelectionRef.current.model, effort: modelSelectionRef.current.effort, ...bodyRef.current }),
-                // Send the message being posted, never the transcript: the engine holds the
-                // conversation, and a research session's tool outputs alone blow past the 10MB
-                // body cap the Next proxy enforces on /api/chat.
-                prepareSendMessagesRequest: ({ body, messages }) => ({ body: { ...body, text: lastUserText(messages) } }),
-                fetch: interceptFetch as typeof globalThis.fetch,
-                prepareReconnectToStreamRequest: () => ({
-                    api: `/api/chat/resume?agentId=${encodeURIComponent(agentId)}&runId=${encodeURIComponent(activeRunIdRef.current ?? '')}`,
-                }),
-            }),
+    const transport = useMemo<EngineConversationTransport>(
+        () => ({
+            api: '/api/chat',
+            body: () => ({ agentId, sessionId: sessionIdRef.current, connectionId: modelSelectionRef.current.connectionId, model: modelSelectionRef.current.model, effort: modelSelectionRef.current.effort, ...bodyRef.current }),
+            fetch: interceptFetch as typeof globalThis.fetch,
+            resumeApi: () => `/api/chat/resume?agentId=${encodeURIComponent(agentId)}&runId=${encodeURIComponent(activeRunIdRef.current ?? '')}`,
+        }),
         [agentId, interceptFetch]
     )
-
-    const chatId = `chat-${uid}`
-
-    const completedRef = useRef(false)
-    const mountedRef = useRef(true)
-
-    const {
-        messages,
-        setMessages,
-        sendMessage: sendChatMessage,
-        regenerate,
-        status,
-        error,
-        clearError,
-        resumeStream,
-        stop: stopStream,
-    } = useChat({
-        id: chatId,
-        transport,
-        // A chunk lands far more often than a frame: without this the whole transcript is
-        // reconciled at the rate the tokens arrive, which a long conversation cannot keep up with.
-        experimental_throttle: 80,
-        onFinish: ({ isAbort, isDisconnect, isError }) => {
-            if (!isAbort && !isDisconnect && !isError) {
-                completedRef.current = true
-            }
-            if (!isDisconnect && !isError) void refreshWorkspaceConnections()
-            // An installation ends with the agent calling install_complete, which only the engine
-            // knows about: re-read it rather than infer the end of the setup from the transcript.
-            onRunFinishedRef.current?.()
-        },
-    })
-
-    useEffect(() => {
-        dropStreamedReplyRef.current = () => setMessages(withoutStreamedReply)
-    }, [setMessages])
-
-    const messagesRef = useRef(messages)
-    useEffect(() => {
-        messagesRef.current = messages
-    }, [messages])
 
     // A long conversation holds its last turns, the older ones read as the person scrolls up.
     const conversationRef = useRef<ConversationHandle | null>(null)
     const scrollRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return conversationRef.current?.scrollRef.current ?? null } }), [])
     const fetchTail = useCallback((from: string | null, turns?: number) => (sessionId ? fetchSessionTail(sessionId, from, turns) : Promise.resolve(null)), [sessionId])
     const fetchOlder = useCallback((before: string) => (sessionId ? fetchSessionPage(sessionId, before) : Promise.reject(new Error('No conversation'))), [sessionId])
-    const conversationWindow = useConversationWindow({ conversationId: sessionId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId: focusMessageId })
-    const { readHistory, applyHistory, openOn } = conversationWindow
-    const generalWindow = useGeneralWindow({ messages, messageFeed: conversationWindow, threadFeed, seekId: focusMessageId })
-    const readHistoryOrNothing = useCallback(() => readHistory().catch(() => []), [readHistory])
 
     // The very first message anyone sends is where the browser notification permission is asked
     // for, through the store's one-shot dialog. A run kicked off elsewhere is not a message the
     // user typed, so it stays out of this.
     const askNotificationPermission = useNotificationsStore(state => state.askPermission)
 
-    // Every answer to an interactive block funnels through here, so this is where a duplicate send
-    // is stopped: a second one would start a second run on the same conversation, both replying to
-    // the same history and stepping on each other. Latched on a ref because `status` only flips on
-    // the next render, well after two callbacks fired from the same one have both read it.
-    const sendingRef = useRef(false)
-    useEffect(() => {
-        if (status === 'ready' || status === 'error') sendingRef.current = false
-    }, [status])
+    const conversation = useEngineConversation({
+        chatId: `chat-${uid}`,
+        conversationId: sessionId,
+        transport,
+        // Signed here so the bubble carries its author before the transcript is read back.
+        authorId,
+        model: modelSelection.model,
+        history: { fetchTail, fetchOlder, seekId: focusMessageId },
+        reconnect: ({ readHistoryOrNothing: readTranscript, setRunError: showRunError }) => {
+            const runId = activeRunIdRef.current
+            const sid = sessionIdRef.current
+            if (!runId || !sid) return null
+            return {
+                runId,
+                getRun: () => getRunAction(agentId, runId),
+                fetchMessages: readTranscript,
+                onSettled: async ({ errored, errorText }) => {
+                    // The run's end belongs to the engine's notification: a run that stopped on a card has
+                    // already put the session in `awaiting_*`, and settling here must not close that card.
+                    await finalizeSessionAction(sid, errored ? 'error' : 'idle', { onlyWhileWorking: true }).catch(() => {})
+                    activeRunIdRef.current = null
+                    if (errorText) showRunError(errorText)
+                },
+            }
+        },
+        catchUp: { channelId: `session-transcript-${uid}`, enabled: active },
+        // Scrolling up unsticks the conversation for good, so speaking up has to re-arm the follow:
+        // otherwise the message just sent, and the answer streaming under it, land off-screen.
+        onSent: () => {
+            if (browserPermission() === 'default') askNotificationPermission()
+            conversationRef.current?.scrollToBottom()
+        },
+        // A queued message goes back to waiting rather than into the composer: it left on its own
+        // and it will leave on its own again, without asking the user to press send a second time,
+        // still first in line. So does a message that ran into a teammate's run: it is new to the
+        // agent, and the run holding the conversation is not this person's to stop.
+        onRefused: ({ text, queued: wasQueued, teammateRun }) => {
+            if (wasQueued || teammateRun) enqueueMessage(text, teammateRun?.runId ?? activeRunIdRef.current, { front: wasQueued })
+            else composerRef.current?.restore(text)
+        },
+        onFinish: ({ isDisconnect, isError }) => {
+            if (!isDisconnect && !isError) void refreshWorkspaceConnections()
+            // An installation ends with the agent calling install_complete, which only the engine
+            // knows about: re-read it rather than infer the end of the setup from the transcript.
+            onRunFinishedRef.current?.()
+        },
+    })
+    const { messages, setMessages, status, error, clearError, stopStream, messagesRef, mountedRef, conversationWindow, readHistoryOrNothing, applyHistory, reconnecting, runError, setRunError, setSeededUsage, contextStats, send: sendMessage, regenerate: replayTurn, retryLastTurn, forgetLastSent, stopping, stopRun: stopWith, attachToRun } = conversation
+    const { openOn } = conversationWindow
+    const generalWindow = useGeneralWindow({ messages, messageFeed: conversationWindow, threadFeed, seekId: focusMessageId })
 
-    // What the last send carried. A conversation that refuses the message has to give it back
-    // rather than swallow it, which is what used to happen behind the "already in flight" wall.
-    const lastSentTextRef = useRef<string | null>(null)
-
-    // Whether that last send came from the queue. A refused queued message goes back to waiting,
-    // where a refused typed one goes back to the composer the user is still looking at.
-    const lastSendQueuedRef = useRef(false)
-
-    // Scrolling up unsticks the conversation for good, so speaking up has to re-arm the follow:
-    // otherwise the message just sent, and the answer streaming under it, land off-screen.
     const [scroller, setScroller] = useState<HTMLElement | null>(null)
     const [chatRoot, setChatRoot] = useState<HTMLElement | null>(null)
     useEffect(() => {
@@ -365,23 +335,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     }, [])
     const scrollEdges = useScrollEdges(scroller, { fadeSize: SCROLL_FADE })
     const scrollMask = scrollFadeMask(scrollEdges)
-
-    // Returns whether the message was handed to the SDK: a refused send is not a lost one, and the
-    // queue has to know so it can keep holding what it was about to let go of.
-    const sendMessage = useCallback(
-        (opts: { text: string }, options?: { body?: Record<string, unknown> }): boolean => {
-            if (sendingRef.current || status === 'submitted' || status === 'streaming') return false
-            sendingRef.current = true
-            lastSentTextRef.current = opts.text
-            lastSendQueuedRef.current = options?.body?.queued === true
-            if (browserPermission() === 'default') askNotificationPermission()
-            // Signed here so the bubble carries its author before the transcript is read back.
-            sendChatMessage(authorId ? { ...opts, metadata: { authorId } } : opts, options)
-            conversationRef.current?.scrollToBottom()
-            return true
-        },
-        [sendChatMessage, status, askNotificationPermission, authorId]
-    )
 
     // What the user already typed stays, after the reply: they may have pasted the value first.
     const draftReply = useCallback(
@@ -503,18 +456,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         }
     }, [sessionId, onSessionStatusChange, errorText])
 
-    // Usage of the session's last finished run, fetched on history load so the
-    // context gauge shows immediately when reopening a conversation (the loaded
-    // history messages themselves carry no usage metadata).
-    const [seededUsage, setSeededUsage] = useState<SessionUsageSeed | null>(null)
-
-    const contextStats = useMemo(() => contextStatsOf(messages, seededUsage, modelSelection.model), [messages, modelSelection.model, seededUsage])
-
-    // Terminal run error (e.g. missing API key) surfaced to the user. Kept in its
-    // own state because the reconnect flow clears useChat's internal `error`, and
-    // because a genuine run failure must stay visible (not be swallowed as a drop).
-    const [runError, setRunError] = useState<string | null>(null)
-
     // A failure read back from the engine on reopening, rather than one this tab just streamed. It
     // was reported when it happened, and a budget refusal is over once the credit has room again:
     // a payment made since must not meet the same notice on the way back.
@@ -531,19 +472,15 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         if (creditHasRoomRef.current && classifyChatError(unwrapChatError(error)) === 'budget') return
         replayedRunErrorRef.current = error
         setRunError(error)
-    }, [])
+    }, [setRunError])
 
-    // Clear a previously surfaced run error whenever a fresh turn starts or the
-    // conversation switches, so a stale failure banner never lingers.
+    // Clear a previously surfaced run error whenever a fresh turn starts, so a stale failure banner
+    // never lingers. Another conversation starts without one.
     useEffect(() => {
         if (status !== 'submitted' && status !== 'streaming') return
         setRunError(null)
         replayedRunErrorRef.current = null
-    }, [status])
-
-    useEffect(() => {
-        setRunError(null)
-    }, [sessionId])
+    }, [status, setRunError])
 
     const [historyLoading, setHistoryLoading] = useState(false)
     const historyLoadedRef = useRef<string | null>(null)
@@ -562,10 +499,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const proposalsLoadedRef = useRef<string | null>(null)
     const [attachRunId, setAttachRunId] = useState<string | null>(initialRunId ?? null)
     const attachedRunRef = useRef<string | null>(null)
-
-    useEffect(() => {
-        setSeededUsage(null)
-    }, [sessionId])
 
     // Opening a conversation reads its results, and a run finishing while it is on screen is read too.
     useEffect(() => {
@@ -619,40 +552,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // history: the empty state would flash in between, as if the conversation had nothing in it.
     const historyAwaited = historyLoading || (messages.length === 0 && (sessionPending || (active && !!sessionId && !initialRunId && historyReadFor !== sessionId)))
 
-    const reconnecting = useRunReconnect({
-        error,
-        completedRef,
-        start: () => {
-            const runId = activeRunIdRef.current
-            const sid = sessionIdRef.current
-            if (!runId || !sid) return null
-            return {
-                runId,
-                getRun: () => getRunAction(agentId, runId),
-                fetchMessages: readHistoryOrNothing,
-                onSettled: async ({ errored, errorText }) => {
-                    // The run's end belongs to the engine's notification: a run that stopped on a card has
-                    // already put the session in `awaiting_*`, and settling here must not close that card.
-                    await finalizeSessionAction(sid, errored ? 'error' : 'idle', { onlyWhileWorking: true }).catch(() => {})
-                    activeRunIdRef.current = null
-                    if (errorText) setRunError(errorText)
-                },
-            }
-        },
-        resumeStream,
-        messages,
-        setMessages: applyHistory as (messages: never[]) => void,
-        clearError,
-    })
-
-    useTranscriptCatchUp({
-        idle: status === 'ready' && !reconnecting,
-        messages,
-        fetchMessages: readHistory,
-        setMessages: applyHistory,
-        row: { table: 'sessions', id: sessionId, channelId: `session-transcript-${uid}`, enabled: active },
-    })
-
     // Whether the conversation is busy at all, this tab's own stream included. It decides the
     // loader, whether a message goes out or waits in the queue, and what the send button offers.
     const showLoader = status === 'submitted' || status === 'streaming' || sessionWorking || reconnecting
@@ -660,9 +559,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // The queued message this render already handed over. `status` only flips to `submitted` on the
     // next render, so without this ref the flush effect fires again and sends the message twice.
     const flushingRef = useRef<string | null>(null)
-    useEffect(() => {
-        if (status !== 'ready') flushingRef.current = null
-    }, [status])
 
     const prevStatusRef = useRef(status)
     useEffect(() => {
@@ -682,45 +578,33 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         prevRunErrorRef.current = runError
     }, [runError, agentId])
 
-    useEffect(() => {
-        mountedRef.current = true
-        return () => {
-            mountedRef.current = false
-        }
-    }, [])
-
-    // `stopping` is true from the click to the engine's answer, whichever button asked: the queued
-    // message waits behind it.
-    const [stopping, setStopping] = useState(false)
-
     // Reachable whenever the conversation reads as busy, including after a reload where this tab
     // never streamed anything: without that, a run the provider wedged had no way out at all.
     // Awaited rather than fired and forgotten because `abortRun` frees the engine's session claim
     // before it answers, so this return is what says the next message may go out.
-    const stopRun = useCallback(async (): Promise<boolean> => {
-        setStopping(true)
-        try {
-            stopStream()
-            const runId = activeRunIdRef.current
-            const sid = sessionIdRef.current
-            activeRunIdRef.current = null
-            clearError()
-            if (sid) {
-                onSessionStatusChange?.(sid, 'idle')
-                finalizeSessionAction(sid, 'idle').catch(() => {})
-            }
-            if (runId) {
-                // Covers a run this tab never held the id of: only the engine knows the full list. Awaited
-                // with the stop itself: left running, it lands after a queued message has started its own
-                // run and cancels that one too, so the message never gets an answer.
-                const [, stopped] = await Promise.all([sid ? cancelSessionRunsAction(sid).catch(() => false) : false, cancelRunAction(agentId, runId)])
-                return stopped
-            }
-            return sid ? cancelSessionRunsAction(sid) : false
-        } finally {
-            setStopping(false)
-        }
-    }, [stopStream, agentId, onSessionStatusChange, clearError])
+    const stopRun = useCallback(
+        (): Promise<boolean> =>
+            stopWith(async () => {
+                stopStream()
+                const runId = activeRunIdRef.current
+                const sid = sessionIdRef.current
+                activeRunIdRef.current = null
+                clearError()
+                if (sid) {
+                    onSessionStatusChange?.(sid, 'idle')
+                    finalizeSessionAction(sid, 'idle').catch(() => {})
+                }
+                if (runId) {
+                    // Covers a run this tab never held the id of: only the engine knows the full list. Awaited
+                    // with the stop itself: left running, it lands after a queued message has started its own
+                    // run and cancels that one too, so the message never gets an answer.
+                    const [, stopped] = await Promise.all([sid ? cancelSessionRunsAction(sid).catch(() => false) : false, cancelRunAction(agentId, runId)])
+                    return stopped
+                }
+                return sid ? cancelSessionRunsAction(sid) : false
+            }),
+        [stopWith, stopStream, agentId, onSessionStatusChange, clearError]
+    )
 
     const handleStop = useCallback(() => {
         void stopRun()
@@ -777,33 +661,11 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         if (!error) return
         const inFlight = installInFlightOf(error.message)
         if (!inFlight) return
-        lastSentTextRef.current = null
+        forgetLastSent()
         setMessages([])
         clearError()
         onOpenInstall?.(inFlight.sessionId)
-    }, [error, setMessages, clearError, onOpenInstall])
-
-    // The engine refused the send because the conversation still holds a run. The text would
-    // otherwise be dropped server-side and never seen again.
-    useEffect(() => {
-        if (!error) return
-        if (classifyChatError(unwrapChatError(error.message)) !== 'run_in_flight') return
-        const text = lastSentTextRef.current
-        lastSentTextRef.current = null
-        if (!text) return
-        // A queued message goes back to waiting rather than into the composer: it left on its own
-        // and it will leave on its own again, without asking the user to press send a second time,
-        // still first in line. So does a message that ran into a teammate's run: it is new to the
-        // agent, and the run holding the conversation is not this person's to stop.
-        const teammateRun = teammateRunOf(error.message)
-        if (lastSendQueuedRef.current || teammateRun) {
-            const wasQueued = lastSendQueuedRef.current
-            lastSendQueuedRef.current = false
-            enqueueMessage(text, teammateRun?.runId ?? activeRunIdRef.current, { front: wasQueued })
-            return
-        }
-        composerRef.current?.restore(text)
-    }, [error, enqueueMessage])
+    }, [error, forgetLastSent, setMessages, clearError, onOpenInstall])
 
     // Whether the agent has a usable model (an active provider + a picked model). Reported
     // by the ModelSelector; gates sending so we never silently fall back to an unconfigured
@@ -955,41 +817,16 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             // call twice: the SDK matches streamed `dynamic-tool` parts by type, never the static
             // `tool-<name>` parts the history gave it, so the streamed copies stay "running" for good.
             // Its buffer outlives the run by minutes, so the engine's status is what decides.
-            const run = await getRunAction(agentId, attachRunId).catch(() => null)
-            if (!mountedRef.current) return
             // The run this conversation was opened on already carries its own failure: a schedule
             // opened from the inbox has no stream left to replay the error through.
-            if (run?.status === 'error' && run.error && sessionIdRef.current === sessionId) showReplayedRunError(run.error)
-            if (!run || run.status === 'running') await resumeStream().catch(() => {})
-            // The engine writes the assistant row after its stream closed, so the transcript can lag
-            // the replay by a moment. The live transcript is read after the fetch, once React has
-            // rendered the replay's last write. A send that left from this tab meanwhile owns it.
-            for (let i = 0; i < 5 && mountedRef.current; i++) {
-                const data = await readHistoryOrNothing()
-                if (!mountedRef.current || sendingRef.current) return
-                const live = messagesRef.current
-                if (!needsReconcile(live)) return
-                if (historyCovers(live, data)) {
-                    applyHistory(data)
-                    return
-                }
-                await sleep(HISTORY_RETRY_MS)
-            }
+            await attachToRun(agentId, attachRunId, {
+                onRun: run => {
+                    if (run?.status === 'error' && run.error && sessionIdRef.current === sessionId) showReplayedRunError(run.error)
+                },
+            })
         })()
-    }, [attachRunId, initialRunId, active, sessionId, agentId, resumeStream, readHistoryOrNothing, applyHistory, showReplayedRunError])
+    }, [attachRunId, initialRunId, active, sessionId, agentId, attachToRun, readHistoryOrNothing, applyHistory, showReplayedRunError, mountedRef])
 
-    // A message edited or a reply asked again: the engine drops the message and what followed, and
-    // the message of the user is sent again in its place.
-    const replayTurn = useCallback(
-        (options: { body: { replaceFrom: string } }) => {
-            if (sendingRef.current || status === 'submitted' || status === 'streaming') return
-            sendingRef.current = true
-            lastSentTextRef.current = null
-            lastSendQueuedRef.current = false
-            void regenerate(options)
-        },
-        [regenerate, status]
-    )
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
     const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError })
@@ -1047,15 +884,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         resuming: resumeAfterUpgrade,
         onResumeNow: resumeStalled ? pickTaskBackUp : undefined,
     }
-    // The failed turn's message is already in the conversation, on screen and on the engine:
-    // regenerating from it sends it again without a second bubble, dropping every step that followed.
-    const retryLastTurn = useCallback(() => {
-        if (sendingRef.current || status === 'submitted' || status === 'streaming') return
-        sendingRef.current = true
-        lastSentTextRef.current = null
-        lastSendQueuedRef.current = false
-        void regenerate({ messageId: turnOpenerId(messagesRef.current) })
-    }, [regenerate, status])
     const canRetry = messages.some(message => message.role === 'user')
     // A message sent to an archived thread: restoring it sends that message again.
     const restoreAndRetry = useCallback(async () => {
@@ -1135,27 +963,19 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // frees this tab at once, while the engine is still cancelling the session's runs, the one this
     // message would start included.
     const canFlush = shouldFlush({ queued, busy: showLoader || stopping, uploading, status, hasError: displayedError !== null })
-    const [flushRetry, setFlushRetry] = useState(0)
-    useEffect(() => {
-        if (!canFlush || !queued || flushingRef.current) return
-        if (restoredQueue && !(restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept)) return
-        // Another tab on this conversation may be letting the queue go: one tab does, or the next
-        // message would leave into the run the first one just started. Asked again once its hold
-        // runs out, in case that tab is gone.
-        const wait = claimFlush()
-        if (wait > 0) {
-            const timer = setTimeout(() => setFlushRetry(count => count + 1), wait)
-            return () => clearTimeout(timer)
-        }
-        flushingRef.current = queued.id
-        // Only let go of the message once the send has actually been taken.
-        if (!sendMessage({ text: queued.text }, { body: { queued: true } })) {
-            flushingRef.current = null
-            return
-        }
-        removeQueued(queued.id)
-        onMessageSentRef.current?.()
-    }, [canFlush, queued, restoredQueue, restoredKey, claimFlush, removeQueued, sendMessage, flushRetry])
+    useQueuedFlush({
+        flushingRef,
+        queued,
+        canFlush,
+        status,
+        mayLeave: () => !restoredQueue || (restoredJudgedRef.current?.key === restoredKey && restoredJudgedRef.current.kept),
+        claimFlush,
+        send: text => sendMessage({ text }, { body: { queued: true } }),
+        onSent: id => {
+            removeQueued(id)
+            onMessageSentRef.current?.()
+        },
+    })
 
     // A request for the Rerun team leaves the composer in place: the person may skip it by just
     // going on with the conversation.
