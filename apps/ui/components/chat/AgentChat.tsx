@@ -74,6 +74,7 @@ import { stepGroupShowsActivity } from '@/lib/agent-chat-loader'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import { contextStatsOf } from '@/lib/chat/context-stats'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
+import { ReplayChatTransport, withoutStreamedReply } from '@/lib/chat/replay-transport'
 import { turnRanOutOfPaidCredit } from '@/lib/chat/paid-data-credit'
 import { authorIdOf, authorShortName, authorTurnsOf, FORMER_MEMBER } from '@/lib/chat/message-author'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
@@ -92,7 +93,7 @@ import { useChat } from '@ai-sdk/react'
 import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, turnOpenerId } from '@rerun/contracts'
 import { track } from '@rerun/analytics/client'
 import { AnimatePresence, motion } from 'motion/react'
-import { DefaultChatTransport } from 'ai'
+import type { UIMessage } from 'ai'
 import { useTranslations } from 'next-intl'
 import type { KeyboardEvent, ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -261,9 +262,11 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         [agentId]
     )
 
+    // Set once the chat exists, which needs the transport first.
+    const dropStreamedReplyRef = useRef(() => {})
     const transport = useMemo(
         () =>
-            new DefaultChatTransport({
+            new ReplayChatTransport<UIMessage>(dropStreamedReplyRef, {
                 api: '/api/chat',
                 body: () => ({ agentId, sessionId: sessionIdRef.current, connectionId: modelSelectionRef.current.connectionId, model: modelSelectionRef.current.model, effort: modelSelectionRef.current.effort, ...bodyRef.current }),
                 // Send the message being posted, never the transcript: the engine holds the
@@ -309,6 +312,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             onRunFinishedRef.current?.()
         },
     })
+
+    useEffect(() => {
+        dropStreamedReplyRef.current = () => setMessages(withoutStreamedReply)
+    }, [setMessages])
 
     const messagesRef = useRef(messages)
     useEffect(() => {
@@ -632,6 +639,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             }
         },
         resumeStream,
+        messages,
         setMessages: applyHistory as (messages: never[]) => void,
         clearError,
     })

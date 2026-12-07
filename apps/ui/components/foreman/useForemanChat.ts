@@ -2,7 +2,7 @@
 
 import { useChat } from '@ai-sdk/react'
 import { FOREMAN_AGENT_ID, FOREMAN_INTENT_PART, isToolPart, sleep, toolNameOf, turnOpenerId, type ForemanIntent } from '@rerun/contracts'
-import { DefaultChatTransport, type UIMessage } from 'ai'
+import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { OrbActivity } from '@/components/foreman/Orb'
@@ -19,6 +19,7 @@ import { useConversationWindow } from '@/hooks/useConversationWindow'
 import { tailQuery, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
 import { refreshWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { contextStatsOf } from '@/lib/chat/context-stats'
+import { ReplayChatTransport, withoutStreamedReply } from '@/lib/chat/replay-transport'
 import { historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isSubscriptionEntitled, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -84,9 +85,11 @@ export function useForemanChat() {
     // behind it follows it, as in a coworker's chat.
     const [sentRunOf, setSentRunOf] = useState<{ sessionId: string; runId: string } | null>(null)
     const sentRunId = sentRunOf?.sessionId === sessionId ? sentRunOf.runId : null
+    // Set once the chat exists, which needs the transport first.
+    const dropStreamedReplyRef = useRef(() => {})
     const engineTransport = useMemo(
         () =>
-            new DefaultChatTransport<UIMessage>({
+            new ReplayChatTransport<UIMessage>(dropStreamedReplyRef, {
                 api: '/api/chat/foreman/engine',
                 // Read at send time: the transport lives as long as the conversation, and a model picked in
                 // the composer has to reach the very next message.
@@ -139,6 +142,9 @@ export function useForemanChat() {
     const chat = engineChat
     const { status, messages } = chat
     const { sendMessage: sendEngineMessage, stop: stopEngineStream, setMessages: setEngineMessages, resumeStream: resumeEngineStream, clearError: clearEngineError, regenerate: regenerateEngine } = engineChat
+    useEffect(() => {
+        dropStreamedReplyRef.current = () => setEngineMessages(withoutStreamedReply)
+    }, [setEngineMessages])
 
     // A long conversation holds its last turns, the older ones read as the person scrolls up.
     const messagesRef = useRef(messages)
@@ -193,6 +199,7 @@ export function useForemanChat() {
             }
         },
         resumeStream: resumeEngineStream,
+        messages,
         setMessages: applyHistory as (messages: never[]) => void,
         clearError: clearEngineError,
     })
