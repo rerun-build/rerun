@@ -1,0 +1,159 @@
+import type { AgentFocusTab, InteractionMode } from '@/lib/board/types'
+import type { BoardSlice } from './shared'
+
+// What the board points at: the coworker or the Box selected, the tab or the item a panel must open
+// on, and where the camera goes.
+export type AgentFocusSlice = {
+    mode: InteractionMode
+    selectedAgentId: string | null
+    agentFocusRequest: { agentId: string; tab: AgentFocusTab } | null
+    agentFileFocus: { agentId: string; path: string } | null
+    agentDataFocus: { agentId: string; table: string; view?: string } | null
+    agentSkillFocus: { agentId: string; slug: string } | null
+    agentScheduleFocus: { agentId: string; slug: string } | null
+    justPlacedAgentId: string | null
+    // Which rectangle is lit on the board. A Box has no panel of its own: what it holds, the whole
+    // workspace holds, and that lives in the dialogs of the workspace menu.
+    selectedSpaceId: string | null
+    pendingSelectAgentId: string | null
+    recenterSignal: number
+    cameraFocus: { agentId: string; nonce: number } | null
+
+    selectAgent: (id: string | null) => void
+    openAgentChat: (id: string) => void
+    openAgentFile: (agentId: string, path: string) => void
+    clearAgentFileFocus: () => void
+    openAgentData: (agentId: string, table: string, view?: string) => void
+    clearAgentDataFocus: () => void
+    openAgentSkill: (agentId: string, slug: string) => void
+    clearAgentSkillFocus: () => void
+    openAgentSchedule: (agentId: string, slug: string) => void
+    clearAgentScheduleFocus: () => void
+    openAgentSettings: (id: string) => void
+    openAgentTab: (id: string, tab: AgentFocusTab) => void
+    selectAgentWhenReady: (id: string) => void
+    clearAgentFocus: () => void
+    selectSpace: (id: string | null) => void
+    recenterBoard: () => void
+    // Selects the coworker (on a given tab when asked) and centres the camera on its tile.
+    focusAgentOnBoard: (id: string, tab?: AgentFocusTab) => void
+    setMode: (mode: InteractionMode) => void
+}
+
+export const agentFocusInitialState = {
+    mode: 'select' as InteractionMode,
+    selectedAgentId: null,
+    agentFocusRequest: null,
+    agentFileFocus: null as { agentId: string; path: string } | null,
+    agentDataFocus: null as { agentId: string; table: string; view?: string } | null,
+    agentSkillFocus: null as { agentId: string; slug: string } | null,
+    agentScheduleFocus: null as { agentId: string; slug: string } | null,
+    justPlacedAgentId: null,
+    selectedSpaceId: null,
+    pendingSelectAgentId: null as string | null,
+}
+
+export const createAgentFocusSlice: BoardSlice<AgentFocusSlice> = (set, get) => ({
+    ...agentFocusInitialState,
+    // Outside the initial state on purpose: a counter reset() brought back to 0 would read as a new
+    // order on the grid's side, which only compares values.
+    recenterSignal: 0,
+    cameraFocus: null,
+
+    selectAgent: id => {
+        set(state => ({
+            selectedAgentId: id,
+            agentFileFocus: state.agentFileFocus?.agentId === id ? state.agentFileFocus : null,
+            agentDataFocus: state.agentDataFocus?.agentId === id ? state.agentDataFocus : null,
+            agentSkillFocus: state.agentSkillFocus?.agentId === id ? state.agentSkillFocus : null,
+            agentScheduleFocus: state.agentScheduleFocus?.agentId === id ? state.agentScheduleFocus : null,
+        }))
+    },
+
+    // Selects a coworker and leaves a transient signal so its panel opens on the tab asked for,
+    // whatever tab is active (read and cleared by AgentPanel).
+    openAgentChat: id => {
+        get().openAgentTab(id, 'chat')
+    },
+
+    openAgentSettings: id => {
+        get().openAgentTab(id, 'settings')
+    },
+
+    openAgentTab: (id, tab) => {
+        set({ selectedAgentId: id, selectedSpaceId: null, agentFocusRequest: { agentId: id, tab }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null })
+    },
+
+    // File links in chat address the engine's absolute filesystem. The renderer strips that
+    // prefix and sends the app-level agent id here, so the Files tab can use its authenticated
+    // server actions rather than exposing an engine path to the browser.
+    openAgentFile: (agentId, path) => {
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentFileFocus: { agentId, path } })
+    },
+
+    // Where a table card in chat leads. Same contract as openAgentFile: the panel owns its tabs, so
+    // this is the transient signal asking it to land on the Database tab, on that table.
+    openAgentData: (agentId, table, view) => {
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: null, agentFileFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentDataFocus: { agentId, table, view } })
+    },
+
+    // Where the View of an applied skill proposal leads. The tab still travels through
+    // agentFocusRequest, so this only carries which skill the list must drill into.
+    openAgentSkill: (agentId, slug) => {
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'skills' }, agentFileFocus: null, agentDataFocus: null, agentScheduleFocus: null, agentSkillFocus: { agentId, slug } })
+    },
+
+    // Same contract as openAgentSkill, for the editor of one routine in the Scheduled tab.
+    openAgentSchedule: (agentId, slug) => {
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'scheduled' }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: { agentId, slug } })
+    },
+
+    // A template install answers with the ids created on the server, but the tiles only arrive
+    // through realtime: selecting at once would open the panel on a coworker the store does not know
+    // yet. The id is parked and the realtime insert reads it.
+    selectAgentWhenReady: id => {
+        if (get().agents.some(a => a.id === id)) {
+            get().openAgentChat(id)
+            return
+        }
+        set({ pendingSelectAgentId: id })
+    },
+
+    clearAgentFocus: () => {
+        set({ agentFocusRequest: null })
+    },
+
+    clearAgentFileFocus: () => {
+        set({ agentFileFocus: null })
+    },
+
+    clearAgentDataFocus: () => {
+        set({ agentDataFocus: null })
+    },
+
+    clearAgentSkillFocus: () => {
+        set({ agentSkillFocus: null })
+    },
+
+    clearAgentScheduleFocus: () => {
+        set({ agentScheduleFocus: null })
+    },
+
+    selectSpace: id => {
+        set({ selectedSpaceId: id })
+    },
+
+    setMode: mode => {
+        set({ mode, selectedSpaceId: null })
+    },
+
+    recenterBoard: () => {
+        set(state => ({ recenterSignal: state.recenterSignal + 1 }))
+    },
+
+    focusAgentOnBoard: (id, tab) => {
+        if (tab) get().openAgentTab(id, tab)
+        else get().selectAgent(id)
+        set(state => ({ cameraFocus: { agentId: id, nonce: (state.cameraFocus?.nonce ?? 0) + 1 } }))
+    },
+})

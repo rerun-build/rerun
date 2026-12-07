@@ -60,7 +60,6 @@ export const FROZEN = {
         'apps/ui/lib/foreman/member-turn.ts',
         'apps/ui/lib/notifications/browser.ts',
         'apps/ui/lib/use-copy.ts',
-        'apps/ui/stores/board.store.ts',
         'apps/ui/stores/brain.store.ts',
         'apps/ui/stores/changelog.store.ts',
         'packages/ui/src/experts/HoloExpertCard.tsx',

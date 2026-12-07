@@ -865,3 +865,27 @@ describe('removeAgent', () => {
         expect(useBoardStore.getState().sessions.map(s => s.id)).toEqual(['a'])
     })
 })
+
+describe('reset', () => {
+    it('empties every slice of the board, and keeps the camera counters and the creation frame', () => {
+        useBoardStore.setState({
+            agents: [agent('a1', 's1', 1, 1)],
+            spaces: [space('s1', 0, 9)],
+            hydrated: true,
+            selectedAgentId: 'a1',
+            selectedSpaceId: 's1',
+            startingFirstAgent: true,
+            _movingSpaceId: 's1',
+            recenterSignal: 3,
+            cameraFocus: { agentId: 'a1', nonce: 2 },
+            creationFrame: 'list',
+        })
+        beginTemplate()
+
+        useBoardStore.getState().reset()
+
+        const state = useBoardStore.getState()
+        expect(state).toMatchObject({ agents: [], spaces: [], hydrated: false, selectedAgentId: null, selectedSpaceId: null, placement: null, startingFirstAgent: false, _movingSpaceId: null })
+        expect(state).toMatchObject({ recenterSignal: 3, cameraFocus: { agentId: 'a1', nonce: 2 }, creationFrame: 'list' })
+    })
+})
