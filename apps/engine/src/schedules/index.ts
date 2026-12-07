@@ -1,7 +1,7 @@
 import { scheduleTimingText } from './cron.js'
 import { listSchedules } from './loader.js'
 
-// No next run here: it moves after every fire, and this index sits in the cached system prompt.
+// No next run here: it moves after every fire, and this index goes again to the conversation each time it changes.
 // schedule_list and schedule_get carry it.
 export async function buildScheduleIndex(agentId: string): Promise<string> {
     const schedules = (await listSchedules(agentId)).filter(s => s.enabled).sort((a, b) => a.slug.localeCompare(b.slug))

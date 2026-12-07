@@ -1,5 +1,5 @@
 import type { ModelMessage } from 'ai'
-import { isContextPart } from '@rerun/contracts'
+import { contextTextPart, isContextPart } from '@rerun/contracts'
 import { behaviourOf, CHAT_FORMAT_PROVIDERS, sendsReasoningBack } from '../../agents/opencode.js'
 import { CLI_PROVIDERS } from '../../agents/types.js'
 import type { ModelOverride } from '../../agents/providers.js'
@@ -31,9 +31,16 @@ type Compacted = { summary: ModelMessage; coveredCount: number; keptUntil: numbe
 
 // The latest summary of a run, and the last message it covers: the run's own request, or a tool
 // result whose call ids lead to its stored row.
-export type InRunSummary = { text: string; lastCovered: ModelMessage; coversRequest: boolean }
+export type InRunSummary = { text: string; lastCovered: ModelMessage; coversRequest: boolean; workspaceState?: string }
 
-export type InRunCompactorOptions = { system: string; toolChars: number; override?: ModelOverride; initialMessages: ModelMessage[]; onSummary?: (summary: InRunSummary) => void }
+// `workspaceState` is the whole state of the workspace as the run started (`wholeWorkspaceState`): the
+// turns that carried it may be among those the summary replaces, so it rides with the summary.
+export type InRunCompactorOptions = { system: string; toolChars: number; override?: ModelOverride; initialMessages: ModelMessage[]; workspaceState?: string; onSummary?: (summary: InRunSummary) => void }
+
+function withWorkspaceState(summary: ModelMessage, workspaceState: string | undefined): ModelMessage {
+    if (!workspaceState) return summary
+    return { role: 'user', content: [{ type: 'text', text: String(summary.content) }, contextTextPart(workspaceState)] }
+}
 
 function hasOwnText(message: ModelMessage): boolean {
     if (typeof message.content === 'string') return message.content.trim().length > 0
@@ -67,7 +74,7 @@ function cutIndex(view: ModelMessage[], charsPerToken: number): number {
  * The CLI providers run a whole turn as one step, out of reach of the loop: only the providers whose
  * steps the loop drives (the APIs, OpenCode) can be compacted between two of them.
  */
-export function createInRunCompactor(ctx: RunContext, { system, toolChars, override, initialMessages, onSummary }: InRunCompactorOptions): InRunCompactor | undefined {
+export function createInRunCompactor(ctx: RunContext, { system, toolChars, override, initialMessages, workspaceState, onSummary }: InRunCompactorOptions): InRunCompactor | undefined {
     if (CLI_PROVIDERS.has(ctx.provider)) return undefined
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return undefined
@@ -128,8 +135,8 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
         try {
             const summary = await summarizeMiddle(ctx, override, view.slice(0, cut), threshold)
             await recordCompactionUsage(ctx, stepNumber, summary)
-            compacted = { summary: summaryMessageOf(IN_RUN_SUMMARY_PREAMBLE, summary.text), coveredCount, keptUntil: messages.length }
-            onSummary?.({ text: summary.text, lastCovered: messages[coveredCount - 1], coversRequest: coveredCount - 1 === turnIndex })
+            compacted = { summary: withWorkspaceState(summaryMessageOf(IN_RUN_SUMMARY_PREAMBLE, summary.text), workspaceState), coveredCount, keptUntil: messages.length }
+            onSummary?.({ text: summary.text, lastCovered: messages[coveredCount - 1], coversRequest: coveredCount - 1 === turnIndex, workspaceState })
             const tokensRecovered = Math.max(0, estimate(asSent(view.slice(0, cut))) - estimate([compacted.summary, ...pinned]))
             ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'done', messagesCompacted, tokensRecovered } })
             ctx.logger.info({ agent: ctx.agent.id, session: ctx.sessionId, run: ctx.runId, stepNumber, tokens, messagesCompacted, tokensRecovered, usage: summary.usage }, 'context compacted mid-run')
@@ -169,6 +176,6 @@ async function throughRowOf(agentId: string, sessionId: string, summary: InRunSu
 export async function keepInRunSummary(agentId: string, sessionId: string, summary: InRunSummary, requestRow: MessageRow | undefined): Promise<boolean> {
     const through = await throughRowOf(agentId, sessionId, summary, requestRow)
     if (!through) return false
-    await saveCheckpoint(agentId, sessionId, { summaryMessage: summaryMessageOf(SUMMARY_PREAMBLE, summary.text), throughMessageId: through.id, throughCreatedAt: through.createdAt })
+    await saveCheckpoint(agentId, sessionId, { summaryMessage: withWorkspaceState(summaryMessageOf(SUMMARY_PREAMBLE, summary.text), summary.workspaceState), throughMessageId: through.id, throughCreatedAt: through.createdAt })
     return true
 }

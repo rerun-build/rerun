@@ -95,7 +95,8 @@ describe('a coworker running a command on a linked computer', () => {
         sessionId = await chat('Encode the teaser on #studio-pc')
         const first = model.calls.find(call => call.tools.includes('remote_exec'))!
         expect(first.tools).toEqual(expect.arrayContaining(['remote_computers', 'remote_exec', 'request_computer_access']))
-        const system = first.messages.filter((message: { role: string }) => message.role === 'system').map((message: { content: unknown }) => JSON.stringify(message.content)).join('\n')
+        // The linked computers are part of the state of the workspace, which rides in the turn.
+        const system = first.messages.filter((message: { role: string }) => message.role === 'system' || message.role === 'user').map((message: { content: unknown }) => JSON.stringify(message.content)).join('\n')
         expect(system).toContain('#studio-pc (Studio PC): online, macOS with zsh, working folder /Users/claire/Rerun')
     }, 30_000)
 

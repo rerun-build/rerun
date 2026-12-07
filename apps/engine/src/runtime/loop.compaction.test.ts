@@ -7,9 +7,9 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-loop-compactio
 process.env.RERUN_API_KEY = ''
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
-// Each `dump` result is ~25k estimated tokens against a 60k threshold: the run crosses it on its
+// Each `dump` result is ~22k estimated tokens against a 60k threshold: the run crosses it on its
 // third result, while the tail of 20k can only hold the latest step.
-const DUMP_CHARS = 100_000
+const DUMP_CHARS = 90_000
 
 const { stream, summaries } = vi.hoisted(() => ({
     stream: { turns: [] as unknown[][], calls: [] as Array<Record<string, unknown>> },

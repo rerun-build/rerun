@@ -1,10 +1,11 @@
 {
-    "systemChars": 40634,
+    "systemChars": 41308,
     "toolsChars": 53287,
     "sections": {
         "identity": 693,
         "vocabulary": 1589,
         "environment": 905,
+        "your_workspace": 564,
         "tools_on_demand": 1435,
         "operating_notes": 4315,
         "service_catalog": 2572,
@@ -23,7 +24,8 @@
         "company_brain": 2681,
         "database": 1241,
         "shared_database": 1650,
-        "current_time": 644
+        "current_time": 644,
+        "now": 70
     },
     "tools": {
         "fs_read": 296,

@@ -68,9 +68,8 @@ describe('the prefix a provider caches', () => {
 
     // A memory, a table or a skill written between two turns must not change what the provider
     // already cached: every byte of the first request opens the second one, so the second pays only
-    // for what is new. Today the state of the workspace sits in the system prompt, before the
-    // history, and any write sends the whole conversation back at the price of a cache write.
-    it.fails('opens the next turn with every byte of the previous request, even after a memory is written', async () => {
+    // for what is new. The state of the workspace rides in the turns (`workspace-state.ts`).
+    it('opens the next turn with every byte of the previous request, even after a memory is written', async () => {
         const session = await createSession(id, 'first')
         const first = await runAgent(await getAgent(id), session.id, 'Hello, what can you do?')
         await first.settled
@@ -80,5 +79,17 @@ describe('the prefix a provider caches', () => {
 
         const [before, after] = calls.map(call => withoutCacheMarkers(call.prompt) as unknown[])
         expect(after.slice(0, before.length)).toEqual(before)
+    })
+
+    // A routine opens a session of its own and is its only run: its state stays in the instructions,
+    // which the next run of the coworker reads back from the cache.
+    it('keeps the state of the workspace in the instructions of a routine run', async () => {
+        const session = await createSession(id, 'digest')
+        calls.length = 0
+        const run = await runAgent(await getAgent(id), session.id, 'Write the digest.', undefined, undefined, undefined, { source: 'schedule', slug: 'digest', name: 'Digest' })
+        await run.settled
+        const prompt = calls[0]!.prompt as Array<{ role: string; content: unknown }>
+        expect(JSON.stringify(prompt.filter(message => message.role === 'system'))).toContain('<memory_index>')
+        expect(JSON.stringify(prompt.filter(message => message.role === 'user'))).not.toContain('<workspace_state>')
     })
 })

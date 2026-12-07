@@ -548,7 +548,8 @@ describe('run loop paths', () => {
         expect(stored).toHaveLength(2)
         expect(stored[0]).toEqual({ type: 'text', text: 'remember this' })
         expect(stored[1].providerOptions).toEqual({ rerun: { context: true } })
-        expect(stored[1].text).toMatch(/^<now>\n\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z .*\n<\/now>$/)
+        // A new conversation gets the whole state of the workspace first, then the time of the turn.
+        expect(stored[1].text).toMatch(/^<workspace_state>\nThe current state of your workspace\.\n\n[\s\S]*<current_time>[\s\S]*\n<\/workspace_state>\n\n<now>\n\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z .*\n<\/now>$/)
 
         const prompt = stream.calls[0].prompt as Array<{ role: string; content: Array<{ type: string; text?: string; providerOptions?: unknown }> }>
         const sent = prompt[prompt.length - 1]
@@ -587,7 +588,7 @@ describe('run loop paths', () => {
 
         const stored = JSON.parse((await listMessages(id, sessionId))[0].contentJson) as Array<{ type: string; text: string }>
         expect(stored[0].text).toBe('draft the emails')
-        expect(stored[1].text).toMatch(/^<user>\nYassine: the person you are talking to/)
+        expect(stored[1].text).toMatch(/<\/workspace_state>\n\n<user>\nYassine: the person you are talking to/)
     })
 
     // The recall waits on the hub's embedding, so it runs alongside the preparation, not after it.

@@ -36,8 +36,8 @@ function cardExcerpt(content: string): string {
         .join('\n')
 }
 
-// Lives in the system prompt rather than in the per-turn recall: it changes when a person accepts
-// something, not on every message, so the prompt stays cacheable.
+// Lives in the state of the workspace rather than in the per-turn recall: it changes when a person
+// accepts something, not on every message, so the conversation carries it again only then.
 export async function buildBrainSection(calledByCoworker = false, agentId: string | null = null): Promise<string> {
     const spaceId = agentId ? await agentSpaceId(agentId) : null
     return [BRAIN_NOTE, ...(await brainIndex(calledByCoworker ? EMPTY_WHEN_CALLED : EMPTY_FOR_AGENTS, spaceId))].join('\n\n')

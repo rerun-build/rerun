@@ -197,10 +197,10 @@ function section(tag: string, body: string): string {
 }
 
 /**
- * The system prompt in two blocks, so the provider caches each on its own: `stable` only changes
- * when the agent's configuration does, `volatile` holds what moves between two turns (the indexes,
- * the schemas, the day) and comes last, so a memory written or a table created rewrites the
- * volatile block alone rather than everything after it.
+ * The system prompt in two blocks: `stable` only changes when the agent's configuration does, and is
+ * what the model gets as its instructions. `volatile` holds what moves between two turns (the indexes,
+ * the schemas, the day): the run sends it inside the conversation (`workspaceStateUpdate`), so a
+ * memory written or a table created never changes the start of the request.
  */
 export type SystemPrompt = { stable: string; volatile: string }
 
@@ -209,6 +209,9 @@ export function systemPromptText({ stable, volatile }: SystemPrompt): string {
 }
 
 const joinSections = (parts: string[]) => parts.filter(Boolean).join('\n\n')
+
+const WORKSPACE_STATE_NOTE =
+    'What your workspace holds right now (your skills, routines, triggers, memory index, the company brain, your databases, connected services, variables, linked computers and the day) comes after these instructions, or inside the conversation in a <workspace_state> block attached to a user message. A later <workspace_state> block carries only the sections that changed, and each one replaces the earlier copy of the same name; a section that reads (none now) is empty. Read the latest copy of a section as the truth, whatever an older one said.'
 
 const utcDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const utcTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -220,8 +223,8 @@ function zoneOffset(timeZone: string, now: Date): string {
     return new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' }).formatToParts(now).find(part => part.type === 'timeZoneName')?.value ?? ''
 }
 
-// Day granularity only: the volatile block is cached as a whole, so an hour in here would invalidate
-// it on every single turn instead of once a day. With the workspace's zone, the day is the one of
+// Day granularity only: the state of the workspace is sent again each time it changes, so an hour in
+// here would send it on every single turn instead of once a day. With the workspace's zone, the day is the one of
 // that zone, so it turns at its midnight.
 export function currentTimeNote(now: Date = new Date(), timezone?: string | null): string {
     const zone = validTimeZone(timezone)
@@ -452,18 +455,21 @@ async function buildCheckinPrompt(agent: LoadedAgent, provider: Provider): Promi
         section('vocabulary', productText(FOREMAN_VOCABULARY_NOTE)),
         section('product', brandNote()),
         section('environment', checkinEnvironmentNote(agent.id)),
+        section('your_workspace', WORKSPACE_STATE_NOTE),
         CLI_PROVIDERS.has(provider) ? section('bridged_tools', productText(cliBridgeNote(provider, cfg.web))) : '',
         section('operating_notes', CHECKIN_OPERATING_NOTES),
         section('untrusted_content', UNTRUSTED_CONTENT_NOTE()),
         offersQuickReplies(agent.config) ? section('quick_replies', QUICK_REPLIES_NOTE) : '',
         section('verbosity', verbosityNote(agent.config.verbosity, false)),
+        // In the instructions, never in the state that rides in the turn: the session becomes the thread
+        // of the member the check-in writes to, who must not read what the others asked for.
+        section('member_instructions', checkinMemberInstructionsNote(members)),
     ]
     const volatile = [
         own.skills,
         own.schedules,
         section('company_brain', brain),
         own.memory,
-        section('member_instructions', checkinMemberInstructionsNote(members)),
         cfg.sharedDb ? section('shared_database', `The workspace has one shared SQL database that every coworker reads and writes. You read it here with shared_db_query and shared_db_schema.${sharedDbSchema ? `\n\n${sharedDbSchema}` : ''}`) : '',
         section('current_time', currentTimeNote(undefined, agent.config.timezone)),
     ]
@@ -494,6 +500,7 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
         section('vocabulary', productText(FOREMAN_VOCABULARY_NOTE)),
         section('product', brandNote()),
         section('environment', foremanEnvironmentNote(agent.id, called)),
+        section('your_workspace', WORKSPACE_STATE_NOTE),
         CLI_PROVIDERS.has(provider) ? section('bridged_tools', productText(cliBridgeNote(provider, cfg.web))) : '',
         onDemand,
         section('operating_notes', operating),
@@ -559,6 +566,7 @@ export async function buildSystemPrompt(
         section('vocabulary', productText(vocabularyNote(cfg.hub))),
         section('product', brandNote()),
         section('environment', environmentNote(agent.id, cfg.sharedDb)),
+        section('your_workspace', WORKSPACE_STATE_NOTE),
         CLI_PROVIDERS.has(provider) ? section('bridged_tools', productText(cliBridgeNote(provider, cfg.web))) : '',
         onDemand,
         section('operating_notes', operatingNotes(cfg.skills && agent.config.selfImprovement.enabled)),

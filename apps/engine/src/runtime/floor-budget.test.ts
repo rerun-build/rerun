@@ -47,6 +47,7 @@ const { agentDir } = await import('../config/paths.js')
 const { getAgent } = await import('../agents/registry.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { runAgent } = await import('./loop.js')
+const { contextTexts } = await import('@rerun/contracts')
 
 const SNAPSHOT = resolve(import.meta.dirname, '__fixtures__/floor-budget.json')
 // A section or a tool may grow by this much before the budget fails: the date and a few names move.
@@ -55,16 +56,25 @@ const SLACK_CHARS = 200
 
 type Floor = { systemChars: number; toolsChars: number; sections: Record<string, number>; tools: Record<string, number> }
 
+// What the model reads before the first word of the person: the system prompt, and whatever the engine
+// attached to their message (the state of the workspace, the time).
 function measure(prompt: unknown, tools: unknown[] = []): Floor {
-    const system = (prompt as { role: string; content: unknown }[])
+    const messages = prompt as { role: string; content: unknown }[]
+    const system = messages
         .filter(message => message.role === 'system')
         .map(message => String(message.content))
         .join('\n\n')
-    const sections = Object.fromEntries([...system.matchAll(/<([a-z_]+)>\n[\s\S]*?\n<\/\1>/g)].map(match => [match[1], match[0].length]))
+    // The state of the workspace is counted section by section, as when it sat in the system prompt.
+    const attached = messages
+        .filter(message => message.role === 'user')
+        .flatMap(message => contextTexts(message.content))
+        .join('\n\n')
+        .replace(/<\/?workspace_state>\n?/g, '')
+    const sections = Object.fromEntries([...`${system}\n\n${attached}`.matchAll(/<([a-z_]+)>\n[\s\S]*?\n<\/\1>/g)].map(match => [match[1], match[0].length]))
     const toolSizes = Object.fromEntries(
         (tools as { name: string; description?: string; inputSchema?: unknown }[]).map(tool => [tool.name, JSON.stringify({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema }).length]),
     )
-    return { systemChars: system.length, toolsChars: Object.values(toolSizes).reduce((sum, chars) => sum + chars, 0), sections, tools: toolSizes }
+    return { systemChars: system.length + attached.length, toolsChars: Object.values(toolSizes).reduce((sum, chars) => sum + chars, 0), sections, tools: toolSizes }
 }
 
 const over = (now: number, budget: number | undefined) => budget === undefined || now > budget * (1 + GROWTH) + SLACK_CHARS

@@ -5,6 +5,7 @@ import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, 
 import { billedModel, compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor, keepInRunSummary, type InRunSummary } from './compaction/in-run.js'
+import { wholeWorkspaceState, workspaceStateUpdate } from '../agents/workspace-state.js'
 import { pruneToolOutputs } from './compaction/prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './compaction/repair.js'
 import { approvalSummary, canonicalHitlName, findPendingHitl, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, secretSummary, takeoverSummary, type PendingHitl } from '../tools/builtin/hitl.js'
@@ -672,7 +673,13 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             order,
             toolsP.then(built => ({ mcp: built.heldBackMcp, tools: built.heldBackTools })),
         )
-        const systemText = systemPromptText(system)
+        // In a conversation the state of the workspace rides in the turn, so a change to it never moves
+        // the start of the requests. A run nobody waits on opens a session of its own and is its only
+        // run: its state stays in the system prompt, where the next run of the coworker reads it back
+        // from the cache (a routine run cost 9 % more with it in the turn, 06/12/2026).
+        const stateInSystem = cachesBriefly(trigger)
+        const sentSystem = stateInSystem ? system : { stable: system.stable, volatile: '' }
+        const systemText = systemPromptText(sentSystem)
 
         const pastAuthorIds = await listSessionAuthorIds(agent.id, sessionId).catch(() => [])
         const shared = isSharedConversation(author ? [...pastAuthorIds, author.id] : pastAuthorIds)
@@ -694,7 +701,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                       return undefined
                   })
                 : undefined
-        const stored = await prepareRunHistory(ctx, systemText, runOverride, shared, toolChars, repeatId)
+        const stored = await prepareRunHistory(ctx, systemPromptText(system), runOverride, shared, toolChars, repeatId)
         const history = repairToolPairs(CLI_PROVIDERS.has(provider) ? stored : withToolResultsInToolMessages(stored))
 
         const [memories, mcpServers] = await Promise.all([memoriesP, mcpServersP, cliAuthP])
@@ -709,7 +716,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // of the row and are put back on replay: the signature of a shared conversation
         // (`signHistoryMessage`) and the voice marker turned into prose (`voiceMessageForModel`).
         // A shared conversation already signs each turn with its sender.
-        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), privateSetupBlock(trigger.source === 'chat' ? trigger.privateSetup : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
+        const stateUpdate = stateInSystem ? '' : workspaceStateUpdate(system.volatile, history)
+        const suffix = [stateUpdate, recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), privateSetupBlock(trigger.source === 'chat' ? trigger.privateSetup : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
         const context = suffix ? [contextTextPart(suffix)] : []
         if (!continuing) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
@@ -722,8 +730,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const turnText = shared ? signText(spoken, author) : spoken
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
 
-        const cached = applyCaching(provider, { system, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
-        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages, onSummary: summary => (inRunSummary = summary) })
+        const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
+        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => (inRunSummary = summary) })
         logger.debug({ agent: agent.id, provider, prepMs: Date.now() - t0 }, 'run prep done')
 
         spawnToken = claudeTokenOf(connection)
