@@ -63,7 +63,8 @@
         "selectAllRows": "選取此頁所有資料列",
         "selectRow": "選取資料列",
         "sources": "來源",
-        "resizeColumn": "調整 {column} 的寬度"
+        "resizeColumn": "調整 {column} 的寬度",
+        "openRow": "開啟這一列"
     },
     "cell": {
         "yes": "是",
@@ -98,5 +99,31 @@
         "emptyTitle": "還沒有共用資料表",
         "emptyDescription": "工作區的每位同事都會讀寫這個資料庫。當他們需要共同的紀錄（目錄、佇列、多位同事一起處理的清單），就會在這裡建立資料表，您隨時都能瀏覽。",
         "unreachable": "無法連線到這個工作區的機器。"
+    },
+    "attachments": {
+        "title": "檔案",
+        "privacy": "只有此工作區的成員看得到這些檔案",
+        "summary": "{total} 個中已驗證 {verified} 個 · 僅限成員",
+        "request": "要求檔案",
+        "requestPlaceholder": "輸入需要的檔案名稱",
+        "add": "新增",
+        "upload": "上傳",
+        "drop": "拖放螢幕錄影、照片或 PDF",
+        "browse": "瀏覽",
+        "dropOverlay": "放開即可附加到這一列",
+        "unsupported": "只能將螢幕錄影、照片和 PDF 附加到資料列。",
+        "uploadFailed": "無法上傳此檔案。",
+        "waiting": "等待檔案",
+        "uploading": "上傳中 · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "下載",
+        "remove": "移除",
+        "more": "更多操作",
+        "status": {
+            "requested": "已要求",
+            "received": "已收到",
+            "verified": "已驗證",
+            "change": "變更狀態"
+        }
     }
 }

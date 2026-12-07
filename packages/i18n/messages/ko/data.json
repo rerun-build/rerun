@@ -63,7 +63,8 @@
         "selectAllRows": "이 페이지의 모든 행 선택",
         "selectRow": "행 선택",
         "sources": "출처",
-        "resizeColumn": "{column} 크기 조정"
+        "resizeColumn": "{column} 크기 조정",
+        "openRow": "이 행 열기"
     },
     "cell": {
         "yes": "예",
@@ -98,5 +99,31 @@
         "emptyTitle": "아직 공유 테이블이 없어요",
         "emptyDescription": "워크스페이스의 모든 동료가 이 데이터베이스를 읽고 써요. 공통 기록(카탈로그, 대기열, 여러 동료가 함께 처리하는 목록)이 필요하면 여기에 테이블을 만들고, 언제든 둘러볼 수 있어요.",
         "unreachable": "이 워크스페이스의 머신에 연결할 수 없어요."
+    },
+    "attachments": {
+        "title": "파일",
+        "privacy": "이 워크스페이스 멤버만 이 파일을 볼 수 있어요",
+        "summary": "{total}개 중 {verified}개 확인됨 · 멤버 전용",
+        "request": "파일 요청",
+        "requestPlaceholder": "요청할 파일 이름",
+        "add": "추가",
+        "upload": "업로드",
+        "drop": "화면 녹화, 사진, PDF를 여기에 놓으세요",
+        "browse": "찾아보기",
+        "dropOverlay": "놓아서 이 행에 첨부",
+        "unsupported": "행에는 화면 녹화, 사진, PDF만 첨부할 수 있어요.",
+        "uploadFailed": "이 파일을 업로드하지 못했어요.",
+        "waiting": "파일 대기 중",
+        "uploading": "업로드 중 · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "다운로드",
+        "remove": "제거",
+        "more": "더 보기",
+        "status": {
+            "requested": "요청됨",
+            "received": "받음",
+            "verified": "확인됨",
+            "change": "상태 변경"
+        }
     }
 }

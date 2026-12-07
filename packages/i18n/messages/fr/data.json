@@ -63,7 +63,8 @@
         "selectAllRows": "Sélectionner toutes les lignes de cette page",
         "selectRow": "Sélectionner la ligne",
         "sources": "Sources",
-        "resizeColumn": "Redimensionner {column}"
+        "resizeColumn": "Redimensionner {column}",
+        "openRow": "Ouvrir cette ligne"
     },
     "cell": {
         "yes": "Oui",
@@ -98,5 +99,31 @@
         "emptyTitle": "Aucune table partagée pour l'instant",
         "emptyDescription": "Chaque coworker du workspace lit et écrit dans cette base. Quand ils ont besoin d'un registre commun (un catalogue, une file d'attente, une liste que plusieurs coworkers traitent), ils créent ici des tables que vous pouvez consulter à tout moment.",
         "unreachable": "Impossible de joindre la machine de ce workspace."
+    },
+    "attachments": {
+        "title": "Fichiers",
+        "privacy": "Seuls les membres de ce workspace voient ces fichiers",
+        "summary": "{verified} sur {total} vérifiés · membres uniquement",
+        "request": "Demander un fichier",
+        "requestPlaceholder": "Nommez le fichier à demander",
+        "add": "Ajouter",
+        "upload": "Importer",
+        "drop": "Déposez des enregistrements d'écran, des photos ou des PDF",
+        "browse": "Parcourir",
+        "dropOverlay": "Déposez pour joindre à cette ligne",
+        "unsupported": "Seuls les enregistrements d'écran, les photos et les PDF peuvent être joints à une ligne.",
+        "uploadFailed": "Impossible d'importer ce fichier.",
+        "waiting": "En attente d'un fichier",
+        "uploading": "Import en cours · {percent} %",
+        "fileMeta": "{size} · {name}",
+        "download": "Télécharger",
+        "remove": "Retirer",
+        "more": "Plus d'actions",
+        "status": {
+            "requested": "Demandé",
+            "received": "Reçu",
+            "verified": "Vérifié",
+            "change": "Changer le statut"
+        }
     }
 }

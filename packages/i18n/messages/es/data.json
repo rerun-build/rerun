@@ -63,7 +63,8 @@
         "selectAllRows": "Seleccionar todas las filas de esta página",
         "selectRow": "Seleccionar fila",
         "sources": "Fuentes",
-        "resizeColumn": "Cambiar el tamaño de {column}"
+        "resizeColumn": "Cambiar el tamaño de {column}",
+        "openRow": "Abrir esta fila"
     },
     "cell": {
         "yes": "Sí",
@@ -98,5 +99,31 @@
         "emptyTitle": "Aún no hay tablas compartidas",
         "emptyDescription": "Todos los coworkers del workspace leen y escriben en esta base de datos. Cuando necesitan un registro común (un catálogo, una cola, una lista que varios coworkers trabajan), crean aquí tablas que puedes consultar cuando quieras.",
         "unreachable": "No se pudo contactar con la máquina de este workspace."
+    },
+    "attachments": {
+        "title": "Archivos",
+        "privacy": "Solo los miembros de este workspace ven estos archivos",
+        "summary": "{verified} de {total} verificados · solo miembros",
+        "request": "Pedir un archivo",
+        "requestPlaceholder": "Nombra el archivo que quieres pedir",
+        "add": "Añadir",
+        "upload": "Subir",
+        "drop": "Suelta grabaciones de pantalla, fotos o PDF",
+        "browse": "Explorar",
+        "dropOverlay": "Suelta para adjuntar a esta fila",
+        "unsupported": "Solo se pueden adjuntar a una fila grabaciones de pantalla, fotos y PDF.",
+        "uploadFailed": "No se pudo subir este archivo.",
+        "waiting": "Esperando un archivo",
+        "uploading": "Subiendo · {percent} %",
+        "fileMeta": "{size} · {name}",
+        "download": "Descargar",
+        "remove": "Quitar",
+        "more": "Más acciones",
+        "status": {
+            "requested": "Pedido",
+            "received": "Recibido",
+            "verified": "Verificado",
+            "change": "Cambiar el estado"
+        }
     }
 }

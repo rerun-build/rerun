@@ -63,7 +63,8 @@
         "selectAllRows": "Alle rijen op deze pagina selecteren",
         "selectRow": "Rij selecteren",
         "sources": "Bronnen",
-        "resizeColumn": "Formaat van {column} wijzigen"
+        "resizeColumn": "Formaat van {column} wijzigen",
+        "openRow": "Deze rij openen"
     },
     "cell": {
         "yes": "Ja",
@@ -98,5 +99,31 @@
         "emptyTitle": "Nog geen gedeelde tabellen",
         "emptyDescription": "Elke coworker van de workspace leest en schrijft in deze database. Als ze een gemeenschappelijk overzicht nodig hebben (een catalogus, een wachtrij, een lijst die meerdere coworkers afwerken), maken ze hier tabellen aan die jij altijd kunt bekijken.",
         "unreachable": "Kan de machine van deze workspace niet bereiken."
+    },
+    "attachments": {
+        "title": "Bestanden",
+        "privacy": "Alleen leden van deze workspace zien deze bestanden",
+        "summary": "{verified} van {total} geverifieerd · alleen leden",
+        "request": "Bestand opvragen",
+        "requestPlaceholder": "Noem het gevraagde bestand",
+        "add": "Toevoegen",
+        "upload": "Uploaden",
+        "drop": "Sleep schermopnames, foto's of pdf's hierheen",
+        "browse": "Bladeren",
+        "dropOverlay": "Loslaten om aan deze rij te koppelen",
+        "unsupported": "Aan een rij kun je alleen schermopnames, foto's en pdf's koppelen.",
+        "uploadFailed": "Kan dit bestand niet uploaden.",
+        "waiting": "Wacht op een bestand",
+        "uploading": "Uploaden · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Downloaden",
+        "remove": "Verwijderen",
+        "more": "Meer acties",
+        "status": {
+            "requested": "Gevraagd",
+            "received": "Ontvangen",
+            "verified": "Geverifieerd",
+            "change": "Status wijzigen"
+        }
     }
 }

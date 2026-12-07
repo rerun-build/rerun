@@ -132,3 +132,47 @@ describe('opening a coworker database from its tab', () => {
         expect(mocks.toastError).not.toHaveBeenCalled()
     })
 })
+
+describe('the files of a row', () => {
+    it('opens the sheet of a row from the table, with the files of that row', async () => {
+        const list = vi.fn<NonNullable<DataSource['rowFiles']>['list']>().mockResolvedValue({
+            success: true,
+            files: [
+                {
+                    id: 'f1',
+                    table: 'reels',
+                    rowKey: '1',
+                    label: 'Raw screen recording',
+                    status: 'verified',
+                    file: { path: 'row-files/reels/1/abc-take.mov', name: 'take.mov', size: 2048, mime: 'video/quicktime' },
+                    requestedBy: null,
+                    uploadedBy: { id: 'u1', name: 'Sarah' },
+                    uploadedAt: '2026-12-01T10:00:00.000Z',
+                    createdAt: '2026-12-01T10:00:00.000Z',
+                    updatedAt: '2026-12-01T10:00:00.000Z',
+                },
+            ],
+        })
+        const src: DataSource = {
+            ...source(async () => [{ name: 'reels', columns: [{ name: 'title', type: 'TEXT', pk: false, notnull: false }] }]),
+            readRows: async () => ({ columns: ['title'], rows: [{ __rowid: 1, title: 'Morning routine' }], total: 1 }),
+            rowFiles: {
+                list,
+                request: vi.fn(),
+                attach: vi.fn(),
+                setStatus: vi.fn(),
+                remove: vi.fn(),
+                uploadTarget: { kind: 'agent', agentId: 'a1' },
+                rawUrl: path => `/raw/${path}`,
+            },
+        }
+        await mount(src, { table: 'reels' })
+        const open = container.querySelector<HTMLButtonElement>('button[aria-label="Open this row"]')
+        expect(open).not.toBeNull()
+        await act(async () => open!.click())
+        await settle()
+        expect(list).toHaveBeenCalledWith('reels', '1')
+        expect(document.body.textContent).toContain('Raw screen recording')
+        expect(document.body.textContent).toContain('1 of 1 verified · members only')
+    })
+})

@@ -113,9 +113,11 @@ type LeadSourcesSheetProps = {
     columns: readonly FriendlyColumn[]
     sources: RowSources | null
     tones?: Record<string, BadgeTone>
+    /** Shown under the fields, such as the files of the row. */
+    children?: ReactNode
 }
 
-export function LeadSourcesSheet({ row, onOpenChange, columns, sources, tones }: LeadSourcesSheetProps) {
+export function LeadSourcesSheet({ row, onOpenChange, columns, sources, tones, children }: LeadSourcesSheetProps) {
     const t = useTranslations('data.sources')
     return (
         <Sheet open={row !== null} onOpenChange={onOpenChange}>
@@ -128,8 +130,9 @@ export function LeadSourcesSheet({ row, onOpenChange, columns, sources, tones }:
                                 <div className="flex min-h-5 items-center">{sources && <SourceFacepile sources={sources.sources} size="sm" max={6} />}</div>
                             </SheetDescription>
                         </SheetHeader>
-                        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+                        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4">
                             <LeadFieldList fields={leadFields(row, columns, sources, tones)} />
+                            {children}
                         </div>
                     </>
                 )}

@@ -63,7 +63,8 @@
         "selectAllRows": "Alle Zeilen dieser Seite auswählen",
         "selectRow": "Zeile auswählen",
         "sources": "Quellen",
-        "resizeColumn": "Größe von {column} ändern"
+        "resizeColumn": "Größe von {column} ändern",
+        "openRow": "Diese Zeile öffnen"
     },
     "cell": {
         "yes": "Ja",
@@ -98,5 +99,31 @@
         "emptyTitle": "Noch keine geteilten Tabellen",
         "emptyDescription": "Jeder Coworker des Workspace liest und schreibt diese Datenbank. Brauchen sie einen gemeinsamen Datensatz (einen Katalog, eine Warteschlange, eine Liste, die mehrere Coworker abarbeiten), legen sie hier Tabellen an, die du jederzeit durchsehen kannst.",
         "unreachable": "Die Maschine dieses Workspace war nicht erreichbar."
+    },
+    "attachments": {
+        "title": "Dateien",
+        "privacy": "Nur Mitglieder dieses Workspace sehen diese Dateien",
+        "summary": "{verified} von {total} geprüft · nur für Mitglieder",
+        "request": "Datei anfordern",
+        "requestPlaceholder": "Name der gewünschten Datei",
+        "add": "Hinzufügen",
+        "upload": "Hochladen",
+        "drop": "Bildschirmaufnahmen, Fotos oder PDFs hier ablegen",
+        "browse": "Durchsuchen",
+        "dropOverlay": "Ablegen, um an diese Zeile anzuhängen",
+        "unsupported": "An eine Zeile lassen sich nur Bildschirmaufnahmen, Fotos und PDFs anhängen.",
+        "uploadFailed": "Diese Datei konnte nicht hochgeladen werden.",
+        "waiting": "Wartet auf eine Datei",
+        "uploading": "Wird hochgeladen · {percent} %",
+        "fileMeta": "{size} · {name}",
+        "download": "Herunterladen",
+        "remove": "Entfernen",
+        "more": "Weitere Aktionen",
+        "status": {
+            "requested": "Angefordert",
+            "received": "Erhalten",
+            "verified": "Geprüft",
+            "change": "Status ändern"
+        }
     }
 }

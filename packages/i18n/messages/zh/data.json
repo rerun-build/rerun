@@ -63,7 +63,8 @@
         "selectAllRows": "选择本页所有行",
         "selectRow": "选择行",
         "sources": "来源",
-        "resizeColumn": "调整 {column} 的宽度"
+        "resizeColumn": "调整 {column} 的宽度",
+        "openRow": "打开此行"
     },
     "cell": {
         "yes": "是",
@@ -98,5 +99,31 @@
         "emptyTitle": "暂无共享表格",
         "emptyDescription": "工作区的每位同事都会读写这个数据库。当他们需要共同的记录（目录、队列、多位同事共同处理的清单）时，会在这里创建表格，您可以随时浏览。",
         "unreachable": "无法连接此工作区的机器。"
+    },
+    "attachments": {
+        "title": "文件",
+        "privacy": "只有此工作区的成员能看到这些文件",
+        "summary": "{total} 个中已验证 {verified} 个 · 仅成员可见",
+        "request": "请求文件",
+        "requestPlaceholder": "填写需要的文件名称",
+        "add": "添加",
+        "upload": "上传",
+        "drop": "拖放屏幕录制、照片或 PDF",
+        "browse": "浏览",
+        "dropOverlay": "松开即可附加到此行",
+        "unsupported": "只能将屏幕录制、照片和 PDF 附加到行。",
+        "uploadFailed": "无法上传此文件。",
+        "waiting": "等待文件",
+        "uploading": "正在上传 · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "下载",
+        "remove": "移除",
+        "more": "更多操作",
+        "status": {
+            "requested": "已请求",
+            "received": "已收到",
+            "verified": "已验证",
+            "change": "更改状态"
+        }
     }
 }

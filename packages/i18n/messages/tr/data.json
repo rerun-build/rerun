@@ -63,7 +63,8 @@
         "selectAllRows": "Bu sayfadaki tüm satırları seç",
         "selectRow": "Satırı seç",
         "sources": "Kaynaklar",
-        "resizeColumn": "{column} boyutunu değiştir"
+        "resizeColumn": "{column} boyutunu değiştir",
+        "openRow": "Bu satırı aç"
     },
     "cell": {
         "yes": "Evet",
@@ -98,5 +99,31 @@
         "emptyTitle": "Henüz paylaşılan tablo yok",
         "emptyDescription": "Çalışma alanındaki her coworker bu veritabanını okur ve yazar. Ortak bir kayda (bir katalog, bir kuyruk, birkaç coworker'ın üzerinde çalıştığı bir liste) ihtiyaç duyduklarında burada tablolar oluştururlar, siz de bunlara istediğiniz zaman göz atabilirsiniz.",
         "unreachable": "Bu çalışma alanının makinesine ulaşılamadı."
+    },
+    "attachments": {
+        "title": "Dosyalar",
+        "privacy": "Bu dosyaları yalnızca bu çalışma alanının üyeleri görür",
+        "summary": "{total} dosyadan {verified} tanesi doğrulandı · yalnızca üyeler",
+        "request": "Dosya iste",
+        "requestPlaceholder": "İstenecek dosyanın adını yazın",
+        "add": "Ekle",
+        "upload": "Yükle",
+        "drop": "Ekran kayıtlarını, fotoğrafları veya PDF'leri bırakın",
+        "browse": "Gözat",
+        "dropOverlay": "Bu satıra eklemek için bırakın",
+        "unsupported": "Bir satıra yalnızca ekran kaydı, fotoğraf ve PDF eklenebilir.",
+        "uploadFailed": "Bu dosya yüklenemedi.",
+        "waiting": "Dosya bekleniyor",
+        "uploading": "Yükleniyor · %{percent}",
+        "fileMeta": "{size} · {name}",
+        "download": "İndir",
+        "remove": "Kaldır",
+        "more": "Diğer işlemler",
+        "status": {
+            "requested": "İstendi",
+            "received": "Alındı",
+            "verified": "Doğrulandı",
+            "change": "Durumu değiştir"
+        }
     }
 }

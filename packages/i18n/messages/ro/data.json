@@ -63,7 +63,8 @@
         "selectAllRows": "Selectați toate rândurile de pe această pagină",
         "selectRow": "Selectați rândul",
         "sources": "Surse",
-        "resizeColumn": "Redimensionează {column}"
+        "resizeColumn": "Redimensionează {column}",
+        "openRow": "Deschideți acest rând"
     },
     "cell": {
         "yes": "Da",
@@ -98,5 +99,31 @@
         "emptyTitle": "Încă nu există tabele partajate",
         "emptyDescription": "Toți coworkerii spațiului de lucru citesc și scriu în această bază de date. Când au nevoie de o evidență comună (un catalog, o coadă, o listă prin care trec mai mulți coworkeri), creează aici tabele pe care le puteți consulta oricând.",
         "unreachable": "Mașina acestui spațiu de lucru nu a putut fi accesată."
+    },
+    "attachments": {
+        "title": "Fișiere",
+        "privacy": "Doar membrii acestui spațiu de lucru văd aceste fișiere",
+        "summary": "{verified} din {total} verificate · doar pentru membri",
+        "request": "Solicitați un fișier",
+        "requestPlaceholder": "Numiți fișierul solicitat",
+        "add": "Adăugați",
+        "upload": "Încărcați",
+        "drop": "Plasați aici înregistrări de ecran, fotografii sau PDF-uri",
+        "browse": "Răsfoiți",
+        "dropOverlay": "Plasați pentru a atașa la acest rând",
+        "unsupported": "La un rând se pot atașa doar înregistrări de ecran, fotografii și PDF-uri.",
+        "uploadFailed": "Fișierul nu a putut fi încărcat.",
+        "waiting": "Se așteaptă un fișier",
+        "uploading": "Se încarcă · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Descărcați",
+        "remove": "Eliminați",
+        "more": "Mai multe acțiuni",
+        "status": {
+            "requested": "Solicitat",
+            "received": "Primit",
+            "verified": "Verificat",
+            "change": "Schimbați starea"
+        }
     }
 }

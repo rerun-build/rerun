@@ -7,7 +7,7 @@ import { RowSourcesCell } from '@/components/data/sources/RowSourcesCell'
 import type { RowSources } from '@/components/data/sources/table-sources'
 import { Checkbox } from '@/components/ui/checkbox'
 import { columnLabel, isNumericKind, rowCurrency, type FriendlyColumn } from '@/lib/data/friendly-columns'
-import { ArrowDownIcon, ArrowUpIcon, DatabaseIcon } from '@/lib/icons'
+import { ArrowDownIcon, ArrowUpIcon, DatabaseIcon, PanelRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { clampColumnWidth, TABLE_VIEW_COLUMN_WIDTH } from '@rerun/contracts'
 import type { CellContext } from '@rerun/ui/chat'
@@ -40,6 +40,8 @@ type DataBrowserTableProps = {
     /** Adds the Sources column at the end. It is not a column of the table: never sorted, never saved in a view. */
     showSources?: boolean
     onOpenSources?: (row: DbRow) => void
+    /** Opens the sheet of a row, with its fields and its files, from a button at the end of its first cell. */
+    onOpenRow?: (row: DbRow) => void
     /** Width in pixels of the columns given one, by column name; the others size themselves. */
     widths?: Record<string, number>
     /** While the edge of a header is dragged. */
@@ -66,6 +68,7 @@ export function DataBrowserTable({
     sourcesOf,
     showSources = false,
     onOpenSources,
+    onOpenRow,
     widths = NO_WIDTHS,
     onResize,
     onResizeEnd,
@@ -180,11 +183,22 @@ export function DataBrowserTable({
                                         style={fixedWidth(width)}
                                         className={cn(
                                             'h-9 border-b border-border/70 px-2',
-                                            index === 0 ? firstColumnPadding : 'border-s',
+                                            index === 0 ? cn(firstColumnPadding, 'relative') : 'border-s',
                                             width === undefined && (index === 0 ? 'max-w-64' : 'max-w-72'),
                                         )}
                                     >
                                         <EditableCell {...shared} fillsWidth={width !== undefined} onCommit={key !== null ? text => onEditCell(row.original, column.key, text) : undefined} />
+                                        {index === 0 && key !== null && onOpenRow && (
+                                            <button
+                                                type="button"
+                                                onClick={() => onOpenRow(row.original)}
+                                                aria-label={t('openRow')}
+                                                title={t('openRow')}
+                                                className="absolute end-1 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md border border-border bg-background text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                                            >
+                                                <PanelRightIcon className="size-3.5" />
+                                            </button>
+                                        )}
                                     </td>
                                 )
                             })}

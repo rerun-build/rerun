@@ -79,7 +79,8 @@
         "selectAllRows": "Select all rows on this page",
         "selectRow": "Select row",
         "sources": "Sources",
-        "resizeColumn": "Resize {column}"
+        "resizeColumn": "Resize {column}",
+        "openRow": "Open this row"
     },
     "cell": {
         "yes": "Yes",
@@ -114,5 +115,31 @@
         "emptyTitle": "No shared tables yet",
         "emptyDescription": "Every coworker of the workspace reads and writes this database. When they need a common record (a catalog, a queue, a list several coworkers work through), they create tables here that you can browse anytime.",
         "unreachable": "Could not reach the machine of this workspace."
+    },
+    "attachments": {
+        "title": "Files",
+        "privacy": "Only members of this workspace see these files",
+        "summary": "{verified} of {total} verified · members only",
+        "request": "Request a file",
+        "requestPlaceholder": "Name the file to ask for",
+        "add": "Add",
+        "upload": "Upload",
+        "drop": "Drop screen recordings, photos or PDFs",
+        "browse": "Browse",
+        "dropOverlay": "Drop to attach to this row",
+        "unsupported": "Only screen recordings, photos and PDFs can be attached to a row.",
+        "uploadFailed": "Could not upload this file.",
+        "waiting": "Waiting for a file",
+        "uploading": "Uploading · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Download",
+        "remove": "Remove",
+        "more": "More actions",
+        "status": {
+            "requested": "Requested",
+            "received": "Received",
+            "verified": "Verified",
+            "change": "Change status"
+        }
     }
 }
