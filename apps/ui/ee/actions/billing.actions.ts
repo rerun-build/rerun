@@ -42,6 +42,7 @@ import { changeLifetimeMachine, getLifetimeBillingState, settleLifetimeAddonsChe
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { CANCEL_COMEBACKS, cancelReasonTextSchema, type CancelReason, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
 import { readCancelReason } from '@/ee/lib/billing/read-cancel-reason'
+import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import type { CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { ADDON_MAX_QUANTITIES, BILLING_INTERVALS, MACHINE_SIZES } from '@/ee/lib/billing/plans'
 import { MAX_CREDIT_PACKS_PER_PURCHASE } from '@rerun/contracts'
@@ -57,6 +58,7 @@ const requireBillingAdmin = () => requireAdminContext('adminOnlyBilling')
 // Everything bought or billed. An organization pays for the workspaces it runs: nobody in them buys
 // anything, a direct call included.
 async function requireBuyer(): Promise<WorkspaceContext> {
+    refuseWithoutBilling()
     const ctx = await requireBillingAdmin()
     refuseManagedWorkspace(ctx.workspace)
     return ctx

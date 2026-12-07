@@ -8,6 +8,7 @@ import {
     NO_PLAN_ERROR,
     type TemplateCheckoutOutcome,
 } from '@/ee/services/template-checkout.service'
+import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { templateAccessByWorkspace, type PurchaseAccess } from '@/lib/templates/entitlement'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -24,6 +25,7 @@ export type StartCheckoutResult = ActionResult<{ outcome: TemplateCheckoutOutcom
 
 export async function startTemplateCheckoutAction(slug: string): Promise<StartCheckoutResult> {
     try {
+        refuseWithoutBilling()
         const outcome = await createTemplateCheckoutSession(slugSchema.parse(slug))
         return { ok: true, outcome }
     } catch (err) {

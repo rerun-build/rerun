@@ -270,6 +270,14 @@ of `apps/ui/vitest.config.ts` for the tests. A checkout without `cloud/` builds 
   `cloud/` too when it is there (`cloud/scripts/check.sh`). Run it, never a bare `tsc --noEmit`: a
   public change that breaks the code built on top of it fails there, not on a production build.
 
+`ee/` and `app/(ee)/` are compiled into every build, the open source one included. Nothing switches
+them on by importing them: `@rerun/cloud/billing` does, at run time (`BILLING_ENABLED`), and its
+self-hosted twin `apps/ui/cloud-oss/billing.ts` makes every entry point that sells refuse before it
+reaches Stripe (`apps/ui/ee/sells-nothing.test.ts`). A public file outside `ee/` and `app/(ee)/` does
+not import `@/ee/*` (nor a relative path into them): it goes through `@rerun/cloud/<domain>`, unless it
+is in `EE_IMPORTERS`, the frozen list of the `no-restricted-imports` rule of `apps/ui/eslint.config.mjs`.
+That list can only shrink: a file leaves it once it no longer imports `ee/`, and none is ever added.
+
 # Commits and pull requests
 
 The repository is public: commit messages, pull request titles and descriptions are written in

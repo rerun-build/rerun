@@ -19,6 +19,62 @@ const FROZEN_LONG_FILES = {
 };
 const TEST_FILES = ["**/*.test.{ts,tsx,mts,mjs}"];
 
+// The public files that imported ee/ when the rule below came in. Frozen: this list can only shrink.
+// A file leaves it once it reaches ee/ through @rerun/cloud/<domain>, and no file is ever added.
+const EE_IMPORTERS = [
+  'app/(authflow)/(onboarding)/auth/page.tsx',
+  'app/(dashboard)/layout.tsx',
+  'app/api/_actions/agent.actions.ts',
+  'app/api/_actions/machine.actions.ts',
+  'app/api/_actions/services.actions.ts',
+  'app/api/_actions/workspace-features.actions.ts',
+  'app/api/_auth/expert.ts',
+  'app/api/_services/agent-model.service.ts',
+  'app/api/_services/ai-connection.service.ts',
+  'app/api/_services/ai-status-hub.service.test.ts',
+  'app/api/_services/ai-status-hub.service.ts',
+  'app/api/_services/apps-reconnect.test.ts',
+  'app/api/_services/apps.service.test.ts',
+  'app/api/_services/apps.service.ts',
+  'app/api/_services/machine-disk-alert.service.ts',
+  'app/api/_services/mcp-account.service.ts',
+  'app/api/_services/members.service.audit.test.ts',
+  'app/api/_services/notification.service.routine-push.test.ts',
+  'app/api/_services/run-alert.service.test.ts',
+  'app/api/_services/services.service.ts',
+  'app/api/_services/slack-apps.service.ts',
+  'app/api/_services/user-provisioning.service.ts',
+  'app/api/_services/workspace-deletion.service.test.ts',
+  'app/api/_services/workspace-deletion.service.ts',
+  'app/api/brand/theme/route.ts',
+  'app/api/paid-data/estimate/route.test.ts',
+  'app/api/paid-data/estimate/route.ts',
+  'app/api/paid-data/route.test.ts',
+  'app/api/paid-data/route.ts',
+  'app/api/paid-data/task/route.test.ts',
+  'app/api/paid-data/task/route.ts',
+  'app/api/v1/boxes/[id]/connections/route.ts',
+  'app/api/v1/onboarding/_lib/start-trial.ts',
+  'components/brand/ThemeSheet.tsx',
+  'components/layout/HomeContent.tsx',
+  'components/layout/MachineHealthBanner.tsx',
+  'components/services/ThirdPartyFilter.tsx',
+  'components/workspace-view/SimpleWorkspace.tsx',
+  'lib/apps/notify.ts',
+  'lib/apps/stripe-slots.ts',
+  'lib/apps/trials.ts',
+  'lib/brand/host-paths.ts',
+  'lib/whatsapp/access-ending.ts',
+  'lib/whatsapp/trial-sequence.ts',
+  'supabase/middleware.ts',
+  'trigger/paid-apps.ts',
+  'trigger/settle-paid-generations.test.ts',
+  'trigger/settle-paid-generations.ts',
+];
+
+// A route path is a glob to ESLint: `[id]` would match the letter i or d, `(ee)` could start an extglob.
+const exactPath = (path) => path.replace(/[[\](){}*?!+@]/g, '\\$&');
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -29,6 +85,23 @@ const eslintConfig = defineConfig([
         {
           property: 'randomUUID',
           message: "crypto.randomUUID is undefined outside a secure context (a self-host opened over plain HTTP on a LAN IP). Use randomUuid() from '@/lib/random-uuid'.",
+        },
+      ],
+    },
+  },
+  {
+    ignores: ['ee/**', 'app/\\(ee\\)/**', ...EE_IMPORTERS.map(exactPath)],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(@/|(\\.{1,2}/)+)(ee|\\(ee\\)|app/\\(ee\\))(/|$)',
+              caseSensitive: true,
+              message: "ee/ is compiled into every build and switched on at run time by @rerun/cloud/billing, never by an import. Reach it through @rerun/cloud/<domain> and its cloud-oss twin, or move this file into ee/.",
+            },
+          ],
         },
       ],
     },
