@@ -173,7 +173,7 @@ Each one switches a feature on. Empty means the feature is off, and the rest of 
 
 ## OAuth apps of your own
 
-A few services in the catalog sign in through an OAuth app registered by the install itself. Without its id and secret, that sign-in does not work: GitHub and Asana still connect with a personal access token, Facebook and Typeform do not connect, WordPress.com does not connect from an install on a rented server, whose address it refuses, Dropbox does not connect, since it registers on its own only the clients of its partners, and Nifty, added as an MCP server at `https://mcp.niftypm.com/mcp` and which registers no client on its own either, still connects with a personal access token in an `Authorization: Bearer` header. Nifty's client is public: its id is the only variable, with no secret. See [Services and apps](/self-host/services#oauth-apps-of-your-own).
+A few services in the catalog sign in through an OAuth app registered by the install itself. Without its id and secret, that sign-in does not work: GitHub and Asana still connect with a personal access token, Facebook and Typeform do not connect, WordPress.com does not connect from an install on a rented server, whose address it refuses, Dropbox does not connect, since it registers on its own only the clients of its partners, and Nifty, which registers no client on its own either, still connects with a personal access token. Nifty's client is public: its id is the only variable, with no secret. See [Services and apps](/self-host/services#oauth-apps-of-your-own).
 
 | Variables | Service | Redirect URL to register |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ A few services in the catalog sign in through an OAuth app registered by the ins
 | `RERUN_WORDPRESS_MCP_CLIENT_ID`, `RERUN_WORDPRESS_MCP_CLIENT_SECRET` | WordPress.com, **Connect WordPress.com** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` |
 | `RERUN_DROPBOX_MCP_CLIENT_ID`, `RERUN_DROPBOX_MCP_CLIENT_SECRET` | Dropbox, **Connect Dropbox** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` |
 | `RERUN_XERO_MCP_CLIENT_ID`, `RERUN_XERO_MCP_CLIENT_SECRET` | Xero, **Connect Xero** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` |
-| `RERUN_NIFTY_MCP_CLIENT_ID` | Nifty, its MCP server | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` |
+| `RERUN_NIFTY_MCP_CLIENT_ID` | Nifty, **Sign in with Nifty** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` |
 | `RERUN_FACEBOOK_CLIENT_ID`, `RERUN_FACEBOOK_CLIENT_SECRET` | Facebook, **Connect with Facebook** | `NEXT_PUBLIC_APP_URL/api/oauth/managed/facebook/callback` |
 | `RERUN_TYPEFORM_CLIENT_ID`, `RERUN_TYPEFORM_CLIENT_SECRET` | Typeform, **Connect with Typeform** | `NEXT_PUBLIC_APP_URL/api/oauth/managed/typeform/callback` |
 

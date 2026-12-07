@@ -11,7 +11,7 @@ How a coworker installs and uses an app is the same as on Rerun Cloud. See [Apps
 
 ## The catalog
 
-The database seed carries the whole services catalog: 216 services, each with its manifest, its skills and its icon. The icons are served by the app itself, from `/services/`. The seed also carries the embeddings of every service, so search works from the first start, and the alternatives between services, so a coworker can suggest another one when the first is not connected.
+The database seed carries the whole services catalog: 259 services, each with its manifest, its skills and its icon. The icons are served by the app itself, from `/services/`. The seed also carries the embeddings of every service, so search works from the first start, and the alternatives between services, so a coworker can suggest another one when the first is not connected.
 
 Each service declares how it connects:
 
@@ -75,7 +75,7 @@ A few services sign in through an OAuth app that Rerun Cloud registered with the
 | WordPress.com | **Connect WordPress.com** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` | `RERUN_WORDPRESS_MCP_CLIENT_ID`, `RERUN_WORDPRESS_MCP_CLIENT_SECRET` |
 | Dropbox | **Connect Dropbox** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` | `RERUN_DROPBOX_MCP_CLIENT_ID`, `RERUN_DROPBOX_MCP_CLIENT_SECRET` |
 | Xero | **Connect Xero** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` | `RERUN_XERO_MCP_CLIENT_ID`, `RERUN_XERO_MCP_CLIENT_SECRET` |
-| Nifty | Its MCP server, `https://mcp.niftypm.com/mcp`, added as [any MCP server](#any-mcp-server) | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` | `RERUN_NIFTY_MCP_CLIENT_ID` |
+| Nifty | **Sign in with Nifty** | `NEXT_PUBLIC_APP_URL/api/mcp/oauth/callback` | `RERUN_NIFTY_MCP_CLIENT_ID` |
 | Facebook | **Connect with Facebook** | `NEXT_PUBLIC_APP_URL/api/oauth/managed/facebook/callback` | `RERUN_FACEBOOK_CLIENT_ID`, `RERUN_FACEBOOK_CLIENT_SECRET` |
 | Typeform | **Connect with Typeform** | `NEXT_PUBLIC_APP_URL/api/oauth/managed/typeform/callback` | `RERUN_TYPEFORM_CLIENT_ID`, `RERUN_TYPEFORM_CLIENT_SECRET` |
 
