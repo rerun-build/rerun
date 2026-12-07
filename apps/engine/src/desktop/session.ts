@@ -213,7 +213,8 @@ async function start(agentId: string, { timeZone }: DesktopOptions): Promise<Run
     const children = [
         ...(dressed ? [spawn('openbox', ['--config-file', writeConfig('openbox.xml', openboxConfig())], themed)] : []),
         // -noprimary: only a copy reaches the viewer's clipboard, not every selection made on the screen.
-        spawn('x11vnc', ['-display', display, '-localhost', '-rfbport', String(vncPort), '-forever', '-shared', '-nopw', '-quiet', '-noprimary'], options),
+        // -skip_lockkeys: the viewer already sends the case it wants, a Caps Lock applied here would turn it back.
+        spawn('x11vnc', ['-display', display, '-localhost', '-rfbport', String(vncPort), '-forever', '-shared', '-nopw', '-quiet', '-noprimary', '-skip_lockkeys'], options),
     ]
     for (const child of children) {
         child.once('error', err => logger.warn({ err: String(err), agentId }, 'desktop process failed'))

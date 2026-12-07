@@ -143,6 +143,13 @@ describe('desktop session', () => {
         expect(state.spawns.find(s => s.command === 'x11vnc')!.args).toContain('-noprimary')
     })
 
+    // The viewer already sends the case it wants: a Caps Lock applied on the machine turned it back (RER-831).
+    it('types a capital as a capital, whatever the Caps Lock of the machine', async () => {
+        const session = await freshModule()
+        await session.ensureDesktop('a1')
+        expect(state.spawns.find(s => s.command === 'x11vnc')!.args).toContain('-skip_lockkeys')
+    })
+
     it('starts the screen processes without the engine configuration', async () => {
         vi.stubEnv('RERUN_API_KEY', 'engine-key')
         vi.stubEnv('RERUN_DATA_DIR', '/data')
