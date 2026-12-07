@@ -174,31 +174,21 @@
         "archiveConversation": "أرشفة",
         "archiveFailed": "تعذّرت الأرشفة",
         "back": "رجوع",
-        "closeConversation": "إغلاق المحادثة",
-        "conversationCount": "{count, plural, zero {لا محادثات} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
-        "conversations": "المحادثات",
         "coworkerDetails": "تفاصيل الزميل",
         "deleteConversation": "حذف",
         "deleteFailed": "تعذّر الحذف",
         "deleteMessage": "ستُحذف رسائلها نهائيًا. أرشفها بدلًا من ذلك للاحتفاظ بها.",
         "deleteTitle": "حذف هذه السلسلة؟",
-        "earlier": "سابقًا",
         "general": "عام",
         "identityLabel": "{name}، {title}",
-        "newChat": "محادثة جديدة",
-        "newConversation": "محادثة جديدة",
         "newThread": "سلسلة جديدة",
         "rename": "إعادة تسمية",
         "renameConversation": "إعادة تسمية المحادثة",
         "renameFailed": "تعذّرت إعادة التسمية",
         "save": "حفظ",
-        "sections": {
-            "needs-you": "بانتظارك",
-            "new": "غير مقروءة",
-            "running": "قيد التشغيل"
-        },
-        "threadCount": "{count, plural, zero {لا سلاسل} one {سلسلة واحدة} two {سلسلتان} few {# سلاسل} many {# سلسلة} other {# سلسلة}}",
-        "threads": "السلاسل"
+        "threadActions": "إجراءات السلسلة",
+        "threads": "السلاسل",
+        "threadsWaiting": "السلاسل، {count} بانتظارك"
     },
     "markdown": {
         "code": "شيفرة",
@@ -386,5 +376,17 @@
         "resumesAt": "يستأنف عند {time}",
         "resumesOn": "يستأنف في {date}، {time}",
         "resuming": "يُستأنف الآن"
+    },
+    "threadsSheet": {
+        "close": "إغلاق",
+        "emptyDescription": "تُفتح سلسلة عندما تبدأ واحدة، أو عندما تُسند مهمة روتينية أو زميل آخر عملًا إلى هذا الزميل.",
+        "emptyTitle": "لا سلاسل بعد",
+        "sections": {
+            "needsYou": "بانتظارك",
+            "working": "قيد العمل",
+            "done": "مكتملة"
+        },
+        "showOlder": "عرض السلاسل الأقدم",
+        "title": "السلاسل"
     }
 }

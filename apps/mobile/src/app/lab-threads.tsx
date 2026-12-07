@@ -2,16 +2,13 @@ import { threadsByMessage } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
 import { Fragment, useRef, useState } from 'react'
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native'
-import { useSharedValue } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { useMessageTimes } from '@/chat/useMessageTimes'
-import { CHAT_HEADER_HEIGHT, ChatHeader, type ChatTab } from '@/components/chat/ChatHeader'
+import { CHAT_HEADER_HEIGHT, ChatHeader } from '@/components/chat/ChatHeader'
 import { Composer } from '@/components/chat/Composer'
-import { activePageIndex, conversationPages } from '@/components/chat/conversation-pages'
-import { ConversationPager } from '@/components/chat/ConversationPager'
 import { MessageView } from '@/components/chat/MessageView'
-import type { ThreadItem } from '@/components/chat/threads/general-threads'
+import { waitingThreadCount, type ThreadItem } from '@/components/chat/threads/general-threads'
 import { ThreadBranch } from '@/components/chat/threads/ThreadBranch'
 import { TimedTurns } from '@/components/chat/TimedTurns'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
@@ -21,14 +18,15 @@ import { GENERAL_MESSAGES, GENERAL_THREADS } from '@/mocks/threads'
 import { ThemeScope, useTheme } from '@/theme/theme'
 import { spacing, type ColorScheme } from '@/theme/tokens'
 
-import { MockPane, type LabState } from './lab-foreman'
+import type { LabState } from './lab-foreman'
 
-// Dev only: a coworker's General with its threads hanging between the messages, General pinned first
-// in the header and the pager, the open threads after it. A tap on a thread slides to it.
+// Dev only: a coworker's General with its threads hanging between the messages. A tap on a thread
+// pushes it on top, as in the app; the header's threads button opens the sheet of all of them.
 //   /lab-threads?scheme=dark&general=empty&threads=none
 //   general=empty: General has no message yet, its threads lead. threads=none: General alone, no thread yet.
-const GENERAL_ID = 'lab-general'
 const THREAD_STATES: Record<string, LabState> = { 'th-week': 'running', 'th-approval': 'approval' }
+
+export const openLabThread = (thread: Pick<ThreadItem, 'id' | 'title'>) => router.push({ pathname: '/lab-chat', params: thread.id === 'new' ? { thread: 'new', state: 'empty' } : { thread: '1', title: thread.title, state: THREAD_STATES[thread.id] ?? 'conversation' } })
 
 function GeneralPane({ empty, threads, coworkerName, topInset, onOpenThread }: { empty: boolean; threads: ThreadItem[]; coworkerName: string; topInset: number; onOpenThread: (thread: ThreadItem) => void }) {
     const insets = useSafeAreaInsets()
@@ -67,34 +65,11 @@ function ThreadsLab({ empty, threads }: { empty: boolean; threads: ThreadItem[] 
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const coworker = coworkers.find(candidate => candidate.id === 'agent-pulse')!
-    const threadById = new Map(threads.map(thread => [thread.id, thread]))
-    const [openIds, setOpenIds] = useState(['th-week', 'th-approval'].filter(id => threadById.has(id)))
-    const [activeId, setActiveId] = useState<string | null>(GENERAL_ID)
-    const tabOf = (thread: ThreadItem): ChatTab => ({ id: thread.id, title: thread.title, running: thread.status === 'working', empty: false, status: thread.status, automationName: thread.automationName, updatedAt: thread.createdAt, kind: 'thread' })
-    const general: ChatTab = { id: GENERAL_ID, title: 'General', running: false, empty, kind: 'general' }
-    const tabs = [general, ...openIds.map(id => tabOf(threadById.get(id)!))]
-    const pages = conversationPages(
-        tabs.map(tab => tab.id),
-        {},
-        'draft'
-    )
-    const activeIndex = activePageIndex(pages, activeId)
-    const progress = useSharedValue(activeIndex)
     const topInset = insets.top + CHAT_HEADER_HEIGHT + spacing.lg
-    const openThread = (thread: ThreadItem) => {
-        setOpenIds(current => (current.includes(thread.id) ? current : [...current, thread.id]))
-        setActiveId(thread.id)
-    }
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
-            <ConversationPager
-                pages={pages}
-                activeIndex={activeIndex}
-                progress={progress}
-                onSettle={index => setActiveId(pages[index]?.sessionId ?? null)}
-                renderPage={page => (page.sessionId === GENERAL_ID ? <GeneralPane empty={empty} threads={threads} coworkerName={coworker.name} topInset={topInset} onOpenThread={openThread} /> : <MockPane state={page.sessionId ? (THREAD_STATES[page.sessionId] ?? 'conversation') : 'empty'} topInset={topInset} seeThrough={false} coworkerName={coworker.name} />)}
-            />
-            <ChatHeader coworker={coworker} tabs={tabs} activeId={activeId ?? undefined} progress={progress} allSessions={[general, ...threads.map(tabOf)]} onBack={() => router.back()} onSelect={id => (threadById.has(id) ? openThread(threadById.get(id)!) : setActiveId(id))} onNewSession={() => setActiveId(null)} onOpenDetails={() => router.push('/lab-coworker')} />
+            <GeneralPane empty={empty} threads={threads} coworkerName={coworker.name} topInset={topInset} onOpenThread={openLabThread} />
+            <ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} onBack={() => router.back()} onOpenDetails={() => router.push('/lab-coworker')} threads={{ waiting: waitingThreadCount(threads), onOpen: () => router.push({ pathname: '/lab-threads-sheet', params: { threads: threads.length === 0 ? 'none' : 'all' } }) }} />
         </View>
     )
 }

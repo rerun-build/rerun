@@ -174,31 +174,21 @@
         "archiveConversation": "Arhivați",
         "archiveFailed": "Arhivarea a eșuat",
         "back": "Înapoi",
-        "closeConversation": "Închideți conversația",
-        "conversationCount": "{count, plural, one {# conversație} few {# conversații} other {# de conversații}}",
-        "conversations": "Conversații",
         "coworkerDetails": "Detaliile coworkerului",
         "deleteConversation": "Ștergeți",
         "deleteFailed": "Ștergerea a eșuat",
         "deleteMessage": "Mesajele lui dispar definitiv. Arhivați-l în schimb pentru a le păstra.",
         "deleteTitle": "Ștergeți acest fir?",
-        "earlier": "Mai devreme",
         "general": "General",
         "identityLabel": "{name}, {title}",
-        "newChat": "Chat nou",
-        "newConversation": "Conversație nouă",
         "newThread": "Fir nou",
         "rename": "Redenumiți",
         "renameConversation": "Redenumiți conversația",
         "renameFailed": "Redenumirea a eșuat",
         "save": "Salvați",
-        "sections": {
-            "needs-you": "Vă așteaptă",
-            "new": "Necitite",
-            "running": "În curs"
-        },
-        "threadCount": "{count, plural, one {# fir} few {# fire} other {# de fire}}",
-        "threads": "Fire"
+        "threadActions": "Acțiuni pentru fir",
+        "threads": "Fire",
+        "threadsWaiting": "Fire, {count} vă așteaptă"
     },
     "markdown": {
         "code": "cod",
@@ -386,5 +376,17 @@
         "resumesAt": "se reia la {time}",
         "resumesOn": "se reia pe {date}, {time}",
         "resuming": "se reia acum"
+    },
+    "threadsSheet": {
+        "close": "Închideți",
+        "emptyDescription": "Un fir se deschide când porniți unul sau când o rutină ori alt coworker îi dă de lucru acestui coworker.",
+        "emptyTitle": "Niciun fir deocamdată",
+        "sections": {
+            "needsYou": "Vă așteaptă",
+            "working": "În lucru",
+            "done": "Finalizate"
+        },
+        "showOlder": "Afișați firele mai vechi",
+        "title": "Fire"
     }
 }

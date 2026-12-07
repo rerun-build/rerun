@@ -152,7 +152,7 @@ Every coworker has one **General** conversation. Every other one is a thread: op
 
 The threads you leave open on a coworker, up to 8, are the same on all your devices: one you open or close on your computer is open or closed on your phone the next time you open that coworker, and the other way round. When the conversation you picked last is on another device, the coworker opens on **General** with **Continue** and that conversation's title above the message box: click it to go on where you left off, or **Dismiss** it. They are yours alone: your teammates keep their own.
 
-Rename a thread wherever you use Rerun, and the new name shows on every device. On the web and in the [desktop app](/desktop-app), double-click its tab, or right-click the tab and pick **Rename**; in the coworker's **Threads**, open the **…** menu of its row and pick **Rename**. In the [iPhone and Android app](/iphone-app), pick **Rename** in the speech bubble menu. **General** keeps its name, and a new thread can be renamed once it has its first message.
+Rename a thread wherever you use Rerun, and the new name shows on every device. On the web and in the [desktop app](/desktop-app), double-click its tab, or right-click the tab and pick **Rename**; in the coworker's **Threads**, open the **…** menu of its row and pick **Rename**. In the [iPhone and Android app](/iphone-app), open the thread and pick **Rename** in its **…** menu. **General** keeps its name, and a new thread can be renamed once it has its first message.
 
 ### Archive and delete a thread
 
@@ -166,7 +166,7 @@ The toast at the bottom of the list offers **Undo** for a few seconds. Archived 
 
 **Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
 
-The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the speech bubble menu. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
+The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the **…** menu of an open thread. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
 
 ### Write while it works
 

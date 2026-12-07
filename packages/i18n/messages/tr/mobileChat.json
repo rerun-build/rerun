@@ -174,31 +174,21 @@
         "archiveConversation": "Arşivle",
         "archiveFailed": "Arşivlenemedi",
         "back": "Geri",
-        "closeConversation": "Sohbeti kapat",
-        "conversationCount": "{count, plural, one {# sohbet} other {# sohbet}}",
-        "conversations": "Sohbetler",
         "coworkerDetails": "Coworker ayrıntıları",
         "deleteConversation": "Sil",
         "deleteFailed": "Silinemedi",
         "deleteMessage": "Mesajları kalıcı olarak silinir. Saklamak için bunun yerine arşivleyin.",
         "deleteTitle": "Bu konu silinsin mi?",
-        "earlier": "Daha önce",
         "general": "Genel",
         "identityLabel": "{name}, {title}",
-        "newChat": "Yeni sohbet",
-        "newConversation": "Yeni sohbet",
         "newThread": "Yeni konu",
         "rename": "Yeniden adlandır",
         "renameConversation": "Sohbeti yeniden adlandır",
         "renameFailed": "Yeniden adlandırılamadı",
         "save": "Kaydet",
-        "sections": {
-            "needs-you": "Sizi bekliyor",
-            "new": "Okunmamış",
-            "running": "Çalışıyor"
-        },
-        "threadCount": "{count, plural, one {# konu} other {# konu}}",
-        "threads": "Konular"
+        "threadActions": "Konu işlemleri",
+        "threads": "Konular",
+        "threadsWaiting": "Konular, {count} tanesi sizi bekliyor"
     },
     "markdown": {
         "code": "kod",
@@ -386,5 +376,17 @@
         "resumesAt": "{time} itibarıyla devam eder",
         "resumesOn": "{date}, {time} itibarıyla devam eder",
         "resuming": "şimdi devam ediyor"
+    },
+    "threadsSheet": {
+        "close": "Kapat",
+        "emptyDescription": "Siz bir konu başlattığınızda ya da bir rutin veya başka bir coworker bu coworker'a iş verdiğinde bir konu açılır.",
+        "emptyTitle": "Henüz konu yok",
+        "sections": {
+            "needsYou": "Sizi bekliyor",
+            "working": "Çalışıyor",
+            "done": "Tamamlandı"
+        },
+        "showOlder": "Eski konuları göster",
+        "title": "Konular"
     }
 }

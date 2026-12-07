@@ -174,31 +174,21 @@
         "archiveConversation": "לארכב",
         "archiveFailed": "לא ניתן לארכב",
         "back": "חזרה",
-        "closeConversation": "לסגור את השיחה",
-        "conversationCount": "{count, plural, one {שיחה אחת} two {# שיחות} other {# שיחות}}",
-        "conversations": "שיחות",
         "coworkerDetails": "פרטי העמית",
         "deleteConversation": "למחוק",
         "deleteFailed": "לא ניתן למחוק",
         "deleteMessage": "ההודעות שלו יימחקו לתמיד. כדי לשמור אותן, אפשר להעביר אותו לארכיון במקום.",
         "deleteTitle": "למחוק את השרשור הזה?",
-        "earlier": "קודם",
         "general": "כללי",
         "identityLabel": "{name}, {title}",
-        "newChat": "צ'אט חדש",
-        "newConversation": "שיחה חדשה",
         "newThread": "שרשור חדש",
         "rename": "שינוי שם",
         "renameConversation": "לשנות את שם השיחה",
         "renameFailed": "לא ניתן לשנות את השם",
         "save": "לשמור",
-        "sections": {
-            "needs-you": "מחכה לך",
-            "new": "לא נקראו",
-            "running": "פועל"
-        },
-        "threadCount": "{count, plural, one {שרשור אחד} two {# שרשורים} other {# שרשורים}}",
-        "threads": "שרשורים"
+        "threadActions": "פעולות לשרשור",
+        "threads": "שרשורים",
+        "threadsWaiting": "שרשורים, {count} מחכים לך"
     },
     "markdown": {
         "code": "קוד",
@@ -386,5 +376,17 @@
         "resumesAt": "ממשיך ב-{time}",
         "resumesOn": "ממשיך ב-{date}, {time}",
         "resuming": "ממשיך עכשיו"
+    },
+    "threadsSheet": {
+        "close": "לסגור",
+        "emptyDescription": "שרשור נפתח כשאתה מתחיל אחד, או כששגרה או עמית אחר נותנים לעמית הזה עבודה.",
+        "emptyTitle": "אין עדיין שרשורים",
+        "sections": {
+            "needsYou": "מחכה לך",
+            "working": "בעבודה",
+            "done": "הסתיימו"
+        },
+        "showOlder": "להציג שרשורים ישנים יותר",
+        "title": "שרשורים"
     }
 }

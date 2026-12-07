@@ -174,31 +174,21 @@
         "archiveConversation": "Archiver",
         "archiveFailed": "Impossible d’archiver",
         "back": "Retour",
-        "closeConversation": "Fermer la conversation",
-        "conversationCount": "{count, plural, one {# conversation} other {# conversations}}",
-        "conversations": "Conversations",
         "coworkerDetails": "Détails du coworker",
         "deleteConversation": "Supprimer",
         "deleteFailed": "Impossible de supprimer",
         "deleteMessage": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
         "deleteTitle": "Supprimer ce fil ?",
-        "earlier": "Plus anciennes",
         "general": "Général",
         "identityLabel": "{name}, {title}",
-        "newChat": "Nouvelle discussion",
-        "newConversation": "Nouvelle conversation",
         "newThread": "Nouveau fil",
         "rename": "Renommer",
         "renameConversation": "Renommer la conversation",
         "renameFailed": "Impossible de renommer",
         "save": "Enregistrer",
-        "sections": {
-            "needs-you": "Vous attend",
-            "new": "Non lues",
-            "running": "En cours"
-        },
-        "threadCount": "{count, plural, one {# fil} other {# fils}}",
-        "threads": "Fils"
+        "threadActions": "Actions du fil",
+        "threads": "Fils",
+        "threadsWaiting": "Fils, {count} en attente de votre part"
     },
     "markdown": {
         "code": "code",
@@ -386,5 +376,17 @@
         "resumesAt": "reprise à {time}",
         "resumesOn": "reprise le {date}, {time}",
         "resuming": "reprise en cours"
+    },
+    "threadsSheet": {
+        "close": "Fermer",
+        "emptyDescription": "Un fil s’ouvre quand vous en lancez un, ou quand une routine ou un autre coworker confie du travail à celui-ci.",
+        "emptyTitle": "Aucun fil pour l’instant",
+        "sections": {
+            "needsYou": "Pour vous",
+            "working": "Au travail",
+            "done": "Terminés"
+        },
+        "showOlder": "Voir les fils plus anciens",
+        "title": "Fils"
     }
 }

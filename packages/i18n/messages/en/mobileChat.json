@@ -174,31 +174,21 @@
         "archiveConversation": "Archive",
         "archiveFailed": "Could not archive",
         "back": "Back",
-        "closeConversation": "Close conversation",
-        "conversationCount": "{count, plural, one {# conversation} other {# conversations}}",
-        "conversations": "Conversations",
         "coworkerDetails": "Coworker details",
         "deleteConversation": "Delete",
         "deleteFailed": "Could not delete",
         "deleteMessage": "Its messages are gone for good. Archive it instead to keep them.",
         "deleteTitle": "Delete this thread?",
-        "earlier": "Earlier",
         "general": "General",
         "identityLabel": "{name}, {title}",
-        "newChat": "New chat",
-        "newConversation": "New conversation",
         "newThread": "New thread",
         "rename": "Rename",
         "renameConversation": "Rename conversation",
         "renameFailed": "Could not rename",
         "save": "Save",
-        "sections": {
-            "needs-you": "Needs you",
-            "new": "Unread",
-            "running": "Running"
-        },
-        "threadCount": "{count, plural, one {# thread} other {# threads}}",
-        "threads": "Threads"
+        "threadActions": "Thread actions",
+        "threads": "Threads",
+        "threadsWaiting": "Threads, {count} waiting on you"
     },
     "markdown": {
         "code": "code",
@@ -387,6 +377,18 @@
         "resumesOn": "resumes {date}, {time}",
         "resuming": "resuming now"
     },
+    "threadsSheet": {
+        "close": "Close",
+        "emptyDescription": "A thread opens when you start one, or when a routine or another coworker gives this one some work.",
+        "emptyTitle": "No threads yet",
+        "sections": {
+            "needsYou": "Needs you",
+            "working": "Working",
+            "done": "Done"
+        },
+        "showOlder": "Show older threads",
+        "title": "Threads"
+    },
     "_context": {
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
@@ -398,12 +400,10 @@
         "foreman.away.onboarding.body": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
         "desktop.keys.delete": "The Backspace key of a keyboard, on a button that sends it to a remote screen.",
         "desktop.keys.return": "The Return/Enter key of a keyboard, on a button that sends it to a remote screen.",
-        "header.sections.needs-you": "Section of a menu: conversations waiting on the person.",
         "messages.thinking": "Status shown while the model reasons, before it answers.",
         "messages.compacting": "Status shown while the conversation history is being summarized to save context.",
         "markdown.code": "Fallback label over a code block whose language is unknown.",
         "origins.payload": "The body of an HTTP request a webhook received.",
-        "header.closeConversation": "Menu item: takes the conversation on screen out of the row of open ones. It is not deleted.",
         "header.rename": "Menu item: gives the conversation on screen a new name. Keep it short, it sits in a narrow menu.",
         "header.renameConversation": "Title of the box that gives the conversation on screen a new name.",
         "header.renameFailed": "Title of the alert shown when a conversation could not be renamed.",
@@ -434,6 +434,8 @@
         "composer.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name.",
         "limitPause.resumesAt": "Part of a thin line across the chat after '<plan> usage limit reached ·': the AI subscription ran out and the coworker carries on by itself at {time} (e.g. 4:40 PM). Lowercase, no final period.",
         "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
-        "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on."
+        "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on.",
+        "header.threadsWaiting": "Accessibility label of the button that opens the list of a coworker's threads, with how many need an answer, an approval or a fix from the person.",
+        "threadsSheet.sections.needsYou": "Section of threads waiting on the person: a question, an approval, or a run that failed."
     }
 }

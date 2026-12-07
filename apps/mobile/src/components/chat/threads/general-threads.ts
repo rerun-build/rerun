@@ -1,4 +1,4 @@
-import type { Conversation } from '@rerun/contracts'
+import { needsHuman, type Conversation, type SessionStatus } from '@rerun/contracts'
 
 export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName'> & { id: string; createdAt: string; firstMessage?: string | null }
 
@@ -26,3 +26,30 @@ export function withOlderThreads(held: readonly ThreadItem[], older: readonly Th
     const known = new Set(held.map(thread => thread.id))
     return [...held, ...older.filter(thread => !known.has(thread.id))]
 }
+
+export type ThreadState = 'live' | 'needs' | 'error' | 'done'
+
+export function threadStateOf(status: SessionStatus): ThreadState {
+    if (status === 'working') return 'live'
+    if (status === 'error') return 'error'
+    if (needsHuman(status)) return 'needs'
+    return 'done'
+}
+
+export type ThreadGroupKey = 'needsYou' | 'working' | 'done'
+
+const GROUP_ORDER: ThreadGroupKey[] = ['needsYou', 'working', 'done']
+
+function groupOf(thread: ThreadItem): ThreadGroupKey {
+    const state = threadStateOf(thread.status)
+    if (state === 'needs' || state === 'error') return 'needsYou'
+    return state === 'live' ? 'working' : 'done'
+}
+
+// The Threads sheet: what waits on the person (a question, an approval, a failure), what runs, then
+// the rest, in the order they came. Empty groups are left out.
+export function threadGroups(threads: readonly ThreadItem[]): { key: ThreadGroupKey; threads: ThreadItem[] }[] {
+    return GROUP_ORDER.map(key => ({ key, threads: threads.filter(thread => groupOf(thread) === key) })).filter(group => group.threads.length > 0)
+}
+
+export const waitingThreadCount = (threads: readonly ThreadItem[]) => threads.filter(thread => groupOf(thread) === 'needsYou').length

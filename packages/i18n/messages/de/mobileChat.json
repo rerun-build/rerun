@@ -174,31 +174,21 @@
         "archiveConversation": "Archivieren",
         "archiveFailed": "Archivieren fehlgeschlagen",
         "back": "Zurück",
-        "closeConversation": "Unterhaltung schließen",
-        "conversationCount": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
-        "conversations": "Unterhaltungen",
         "coworkerDetails": "Coworker-Details",
         "deleteConversation": "Löschen",
         "deleteFailed": "Löschen fehlgeschlagen",
         "deleteMessage": "Seine Nachrichten sind dann endgültig weg. Archiviere ihn stattdessen, um sie zu behalten.",
         "deleteTitle": "Diesen Thread löschen?",
-        "earlier": "Früher",
         "general": "Allgemein",
         "identityLabel": "{name}, {title}",
-        "newChat": "Neuer Chat",
-        "newConversation": "Neue Unterhaltung",
         "newThread": "Neuer Thread",
         "rename": "Umbenennen",
         "renameConversation": "Unterhaltung umbenennen",
         "renameFailed": "Umbenennen fehlgeschlagen",
         "save": "Speichern",
-        "sections": {
-            "needs-you": "Braucht dich",
-            "new": "Ungelesen",
-            "running": "Läuft"
-        },
-        "threadCount": "{count, plural, one {# Thread} other {# Threads}}",
-        "threads": "Threads"
+        "threadActions": "Thread-Aktionen",
+        "threads": "Threads",
+        "threadsWaiting": "Threads, {count} warten auf dich"
     },
     "markdown": {
         "code": "Code",
@@ -386,5 +376,17 @@
         "resumesAt": "geht um {time} weiter",
         "resumesOn": "geht am {date}, {time} weiter",
         "resuming": "geht jetzt weiter"
+    },
+    "threadsSheet": {
+        "close": "Schließen",
+        "emptyDescription": "Ein Thread entsteht, wenn du einen startest oder wenn eine Routine oder ein anderer Coworker diesem Coworker Arbeit gibt.",
+        "emptyTitle": "Noch keine Threads",
+        "sections": {
+            "needsYou": "Braucht dich",
+            "working": "In Arbeit",
+            "done": "Erledigt"
+        },
+        "showOlder": "Ältere Threads anzeigen",
+        "title": "Threads"
     }
 }

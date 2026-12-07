@@ -80,7 +80,7 @@ export function MockHome({ pinCount, foremanPinned = false }: { pinCount: number
                         )}
                     </View>
                 )}
-                {!pinnedIds.includes(FOREMAN_AGENT_ID) && <ForemanRow last={{ title: 'Overnight catch-up', running: false }} onPress={() => router.push({ pathname: '/lab-chat', params: { coworker: 'foreman', tabs: '1', state: 'conversation' } })} pin={{ pinned: false, onToggle: () => togglePin(FOREMAN_AGENT_ID) }} />}
+                {!pinnedIds.includes(FOREMAN_AGENT_ID) && <ForemanRow last={{ title: 'Overnight catch-up', running: false }} onPress={() => router.push({ pathname: '/lab-chat', params: { coworker: 'foreman', state: 'conversation' } })} pin={{ pinned: false, onToggle: () => togglePin(FOREMAN_AGENT_ID) }} />}
                 {others.map(coworker => (
                     <CoworkerRow key={coworker.id} coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} line={lineOf(coworker)} minutesAgo={null} unread={coworker.pending > 0} onPress={noop} pin={{ pinned: false, onToggle: () => togglePin(coworker.id) }} />
                 ))}

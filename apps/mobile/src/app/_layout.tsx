@@ -7,7 +7,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AuthProvider, useAuth } from '@/auth/AuthProvider'
 import { BuddyClock } from '@/components/buddy/motion'
-import { LAST_CONVERSATION } from '@/components/chat/ForemanChat'
+import { LAST_CONVERSATION } from '@/components/chat/conversation-pages'
+import { RETURNING } from '@/components/chat/threads/thread-navigation'
 import { SecondFactor } from '@/components/auth/SecondFactor'
 import { AiConsent } from '@/components/consent/AiConsent'
 import { NoPlan } from '@/components/home/NoPlan'
@@ -131,7 +132,7 @@ function App() {
                                         <Stack.Protected guard={signedIn} redirectTo="/sign-in">
                                             {/* Under a conversation, the Home does not draw again until it is back. */}
                                             <Stack.Screen name="index" options={{ freezeOnBlur: true }} />
-                                            <Stack.Screen name="chat/[id]" />
+                                            <Stack.Screen name="chat/[id]" options={({ route }) => ({ animationTypeForReplace: (route.params as { [RETURNING]?: string } | undefined)?.[RETURNING] ? 'pop' : 'push' })} />
                                             <Stack.Screen name="search" options={{ animation: 'fade' }} />
                                             <Stack.Screen name="coworker/[id]/index" />
                                             <Stack.Screen name="coworker/[id]/files" />
@@ -139,6 +140,7 @@ function App() {
                                             <Stack.Screen name="coworker/[id]/routines" />
                                             <Stack.Screen name="coworker/[id]/notifications" />
                                             <Stack.Screen name="inbox" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="threads" options={sheetOptions(scheme, [0.6, 1])} />
                                             <Stack.Screen name="model" options={sheetOptions(scheme, [0.6, 1])} />
                                             <Stack.Screen name="desktop" options={{ presentation: 'fullScreenModal' }} />
                                             <Stack.Screen name="browser" options={{ presentation: 'fullScreenModal' }} />
@@ -177,8 +179,7 @@ function App() {
                                             <Stack.Screen name="lab-notifications" />
                                             <Stack.Screen name="lab-widgets" />
                                             <Stack.Screen name="lab-push-actions" />
-                                            <Stack.Screen name="lab-conversations" />
-                                            <Stack.Screen name="lab-conversations-sheet" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="lab-threads-sheet" options={sheetOptions(scheme, [0.6, 1])} />
                                             <Stack.Screen name="lab-providers" options={sheetOptions(scheme, [1])} />
                                         </Stack.Protected>
                                     </Stack>

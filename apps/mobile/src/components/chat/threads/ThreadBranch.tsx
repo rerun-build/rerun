@@ -1,4 +1,3 @@
-import { needsHuman, type SessionStatus } from '@rerun/contracts'
 import { memo, useId } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Mask, Path, Pattern, Rect, Stop } from 'react-native-svg'
@@ -12,34 +11,25 @@ import { noteRender } from '@/perf/renders'
 import { useTheme } from '@/theme/theme'
 import { brand, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
-import type { ThreadItem } from './general-threads'
+import { threadStateOf, type ThreadItem } from './general-threads'
 
-export type ThreadState = 'live' | 'needs' | 'error' | 'done'
-
-export function threadStateOf(status: SessionStatus): ThreadState {
-    if (status === 'working') return 'live'
-    if (status === 'error') return 'error'
-    if (needsHuman(status)) return 'needs'
-    return 'done'
-}
-
-const STATE_BADGE_TONE = { needs: 'orange', error: 'red' } as const
+export const STATE_BADGE_TONE = { needs: 'orange', error: 'red' } as const
 
 const ROW_HEIGHT = 40
 const CONNECTOR_INSET = 14
 
-const isAutomated = (thread: ThreadItem) => thread.source === 'schedule' || thread.source === 'trigger'
+export const isAutomated = (thread: ThreadItem) => thread.source === 'schedule' || thread.source === 'trigger'
 
 // What stands in for the opening message when the hub never saw one: a run the engine started, a
 // coworker's request, or a thread older than the column that keeps it.
-function genericOpener(thread: ThreadItem, t: ReturnType<typeof useTranslations<'mobileChat.threadBranch.opener'>>): string {
+export function genericOpener(thread: ThreadItem, t: ReturnType<typeof useTranslations<'mobileChat.threadBranch.opener'>>): string {
     if (thread.source === 'schedule') return t('schedule', { name: thread.automationName ?? thread.title })
     if (thread.source === 'trigger') return t('trigger', { name: thread.automationName ?? thread.title })
     if (thread.source === 'agent' || thread.source === 'delegate') return thread.originAgentName ? t('askedBy', { name: thread.originAgentName }) : t('askedByUnknown')
     return t('started')
 }
 
-const minutesSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60_000))
+export const minutesSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60_000))
 
 // The web's `Stripes fade="right"` turned half a turn: the hatch is strongest at the chevron and
 // fades toward the title.

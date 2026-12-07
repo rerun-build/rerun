@@ -1,10 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import type { ReactNode } from 'react'
-import { Platform, StyleSheet } from 'react-native'
 
-import { ChatHeader, type ChatTab } from './ChatHeader'
+import { ChatHeader } from './ChatHeader'
 
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
+jest.mock('@/components/ui/GlassButton', () => {
+    const { Pressable } = jest.requireActual('react-native')
+    return { ...jest.requireActual('@/components/ui/GlassButton'), GlassButton: ({ label, onPress }: { label: string; onPress: () => void }) => <Pressable accessibilityLabel={label} onPress={onPress} /> }
+})
 jest.mock('react-native-svg', () => {
     const Shape = () => null
     return { __esModule: true, default: Shape, Svg: Shape, Path: Shape, G: Shape, Circle: Shape, Rect: Shape, Defs: Shape, LinearGradient: Shape, RadialGradient: Shape, Stop: Shape, Polygon: Shape, Ellipse: Shape, Line: Shape, ClipPath: Shape, Mask: Shape }
@@ -17,70 +20,45 @@ jest.mock('@/components/ui/NativeMenu', () => {
             <Text>{label}</Text>
         </Pressable>
     )
-    return { NativeMenu: Pass, MenuItem: Item, MenuToggle: () => null, MenuSection: Pass, SubMenu: Pass, CircleTrigger: () => null }
+    return { NativeMenu: Pass, MenuItem: Item, MenuSection: Pass, CircleTrigger: () => null }
 })
 
 const coworker = { id: 'pulse', kind: 'coworker' as const, name: 'Support', status: 'idle' as const }
-const tabs: ChatTab[] = [
-    { id: 'g', title: null, running: false, empty: false, kind: 'general' },
-    { id: 't', title: 'Weekly quota failure on the support inbox', running: false, empty: false },
-]
 
-const describeOnIos = Platform.OS === 'ios' ? describe : describe.skip
-
-// The pill hugs the name and the title of the conversation on screen, between a floor and the room the header leaves.
-describeOnIos('the chat header pill', () => {
-    const renderHeader = async (activeId: string) => {
-        await render(<ChatHeader coworker={coworker} tabs={tabs} activeId={activeId} progress={{ value: tabs.findIndex(tab => tab.id === activeId) } as never} allSessions={tabs} onBack={() => {}} onSelect={() => {}} onNewSession={() => {}} />)
-    }
-    const titleArea = () => screen.getByTestId('chat-header-titles')
-    const widthOf = (node: ReturnType<typeof titleArea>) => StyleSheet.flatten(node.props.style).width as number
-
-    const measure = async (text: string, width: number) => {
-        let node = screen.getByText(text).parent
-        while (node && !node.props.onLayout) node = node.parent
-        await fireEvent(node!, 'layout', { nativeEvent: { layout: { width, height: 36, x: 0, y: 0 } } })
-    }
-
-    it('narrows to a short title', async () => {
-        await renderHeader('g')
-        await measure('General', 74)
-        expect(widthOf(titleArea())).toBe(74)
+describe('the header of General', () => {
+    it('opens the threads, saying how many wait on the person', async () => {
+        const open = jest.fn()
+        await render(<ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} onBack={() => {}} threads={{ waiting: 2, onOpen: open }} />)
+        expect(screen.getByText('2')).toBeTruthy()
+        await fireEvent.press(screen.getByLabelText('Threads, 2 waiting on you'))
+        expect(open).toHaveBeenCalledTimes(1)
     })
 
-    it('stops at the room the header leaves for a long one', async () => {
-        await renderHeader('t')
-        await measure('Weekly quota failure on the support inbox', 900)
-        expect(widthOf(titleArea())).toBeLessThan(240)
+    it('shows no count while nothing waits, and no thread actions', async () => {
+        await render(<ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} threads={{ waiting: 0, onOpen: () => {} }} onRenameSession={() => {}} />)
+        expect(screen.getByLabelText('Threads')).toBeTruthy()
+        expect(screen.queryByText('Rename')).toBeNull()
+        expect(screen.getByLabelText('Support, General')).toBeTruthy()
     })
 })
 
-describe('the conversations menu', () => {
-    const renderMenu = (onCloseSession?: () => void, onRenameSession?: () => void) => render(<ChatHeader coworker={coworker} tabs={tabs} activeId="t" progress={{ value: 1 } as never} allSessions={tabs} onBack={() => {}} onSelect={() => {}} onNewSession={() => {}} onCloseSession={onCloseSession} onRenameSession={onRenameSession} />)
-
-    it('closes the thread on screen', async () => {
-        const close = jest.fn()
-        await renderMenu(close)
-        await fireEvent.press(screen.getByText('Close conversation'))
-        expect(close).toHaveBeenCalledTimes(1)
-    })
-
-    it('closes nothing on General nor on the draft', async () => {
-        await renderMenu()
-        expect(screen.queryByText('Close conversation')).toBeNull()
-    })
-
-    it('renames the thread on screen from the row above Close', async () => {
+describe('the header of a thread', () => {
+    it('names the thread beside the coworker and acts on it', async () => {
         const rename = jest.fn()
-        await renderMenu(() => {}, rename)
-        const rows = screen.getAllByText(/^(Rename|Close conversation)$/).map(row => row.props.children)
-        expect(rows).toEqual(['Rename', 'Close conversation'])
+        const archive = jest.fn()
+        await render(<ChatHeader coworker={coworker} conversation={{ kind: 'thread', title: 'Weekly quota failure' }} running={false} onBack={() => {}} onRenameSession={rename} onArchiveSession={archive} onDeleteSession={() => {}} />)
+        expect(screen.getByLabelText('Support, Weekly quota failure')).toBeTruthy()
+        expect(screen.queryByLabelText('Threads')).toBeNull()
         await fireEvent.press(screen.getByText('Rename'))
+        await fireEvent.press(screen.getByText('Archive'))
         expect(rename).toHaveBeenCalledTimes(1)
+        expect(archive).toHaveBeenCalledTimes(1)
+        expect(screen.getByText('Delete')).toBeTruthy()
     })
 
-    it('renames nothing on General nor on the draft', async () => {
-        await renderMenu()
+    it('calls a thread not sent yet a new thread, with nothing to act on', async () => {
+        await render(<ChatHeader coworker={coworker} conversation={{ kind: 'thread', title: null }} running={false} onBack={() => {}} />)
+        expect(screen.getByLabelText('Support, New thread')).toBeTruthy()
         expect(screen.queryByText('Rename')).toBeNull()
     })
 })

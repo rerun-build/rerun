@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router'
 
-import { LAST_CONVERSATION } from '@/components/chat/ForemanChat'
+import { LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { HomeScreen } from '@/components/home/HomeScreen'
 import { useIsSplit } from '@/components/layout/PaneSize'
 

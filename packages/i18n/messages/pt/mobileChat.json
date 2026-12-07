@@ -174,31 +174,21 @@
         "archiveConversation": "Arquivar",
         "archiveFailed": "Não foi possível arquivar",
         "back": "Voltar",
-        "closeConversation": "Fechar conversa",
-        "conversationCount": "{count, plural, one {# conversa} other {# conversas}}",
-        "conversations": "Conversas",
         "coworkerDetails": "Detalhes do coworker",
         "deleteConversation": "Excluir",
         "deleteFailed": "Não foi possível excluir",
         "deleteMessage": "As mensagens dele somem para sempre. Arquive-o em vez disso para mantê-las.",
         "deleteTitle": "Excluir este tópico?",
-        "earlier": "Anteriores",
         "general": "Geral",
         "identityLabel": "{name}, {title}",
-        "newChat": "Novo chat",
-        "newConversation": "Nova conversa",
         "newThread": "Novo tópico",
         "rename": "Renomear",
         "renameConversation": "Renomear conversa",
         "renameFailed": "Não foi possível renomear",
         "save": "Salvar",
-        "sections": {
-            "needs-you": "Precisa de você",
-            "new": "Não lidas",
-            "running": "Em execução"
-        },
-        "threadCount": "{count, plural, one {# tópico} other {# tópicos}}",
-        "threads": "Tópicos"
+        "threadActions": "Ações do tópico",
+        "threads": "Tópicos",
+        "threadsWaiting": "Tópicos, {count} aguardando você"
     },
     "markdown": {
         "code": "código",
@@ -386,5 +376,17 @@
         "resumesAt": "retoma às {time}",
         "resumesOn": "retoma em {date}, {time}",
         "resuming": "retomando agora"
+    },
+    "threadsSheet": {
+        "close": "Fechar",
+        "emptyDescription": "Um tópico abre quando você inicia um, ou quando uma rotina ou outro coworker passa algum trabalho para este.",
+        "emptyTitle": "Nenhum tópico ainda",
+        "sections": {
+            "needsYou": "Precisa de você",
+            "working": "Trabalhando",
+            "done": "Concluídos"
+        },
+        "showOlder": "Mostrar tópicos mais antigos",
+        "title": "Tópicos"
     }
 }

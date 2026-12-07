@@ -5,6 +5,8 @@ export type ConversationPage = { key: string; sessionId: string | null; general?
 // Stands for the General in the route and the active id until its first message gives it a session.
 export const GENERAL_PAGE_ID = 'general'
 export const GENERAL_DRAFT_KEY = 'general:new'
+// Older links and pushes open the Foreman on `last`: its General.
+export const LAST_CONVERSATION = 'last'
 
 // A coworker opens on its General. Its session, when the Home already knows it, rides along so the
 // page mounts on it at once rather than as an empty draft that the list later replaces.

@@ -174,31 +174,21 @@
         "archiveConversation": "归档",
         "archiveFailed": "无法归档",
         "back": "返回",
-        "closeConversation": "关闭对话",
-        "conversationCount": "{count, plural, other {# 个对话}}",
-        "conversations": "对话",
         "coworkerDetails": "同事详情",
         "deleteConversation": "删除",
         "deleteFailed": "无法删除",
         "deleteMessage": "其中的消息将被永久删除。如需保留，请改为归档。",
         "deleteTitle": "删除此话题？",
-        "earlier": "更早",
         "general": "常规",
         "identityLabel": "{name}，{title}",
-        "newChat": "新聊天",
-        "newConversation": "新对话",
         "newThread": "新话题",
         "rename": "重命名",
         "renameConversation": "重命名对话",
         "renameFailed": "无法重命名",
         "save": "保存",
-        "sections": {
-            "needs-you": "需要您处理",
-            "new": "未读",
-            "running": "运行中"
-        },
-        "threadCount": "{count, plural, other {# 个话题}}",
-        "threads": "话题"
+        "threadActions": "话题操作",
+        "threads": "话题",
+        "threadsWaiting": "话题，{count} 个等待您处理"
     },
     "markdown": {
         "code": "代码",
@@ -386,5 +376,17 @@
         "resumesAt": "{time} 恢复",
         "resumesOn": "{date} {time} 恢复",
         "resuming": "正在恢复"
+    },
+    "threadsSheet": {
+        "close": "关闭",
+        "emptyDescription": "您发起话题，或例行任务、其他同事给这位同事分配工作时，就会开启一个话题。",
+        "emptyTitle": "还没有话题",
+        "sections": {
+            "needsYou": "需要您处理",
+            "working": "工作中",
+            "done": "已完成"
+        },
+        "showOlder": "显示更早的话题",
+        "title": "话题"
     }
 }

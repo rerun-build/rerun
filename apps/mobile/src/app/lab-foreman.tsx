@@ -215,7 +215,7 @@ export default function ForemanLab() {
     const { state = 'conversation' } = useLocalSearchParams<{ state?: LabState }>()
     return (
         <View style={{ flex: 1 }}>
-            <MockHome onForeman={() => router.push({ pathname: '/lab-chat', params: { coworker: 'foreman', tabs: '1', state } })} />
+            <MockHome onForeman={() => router.push({ pathname: '/lab-chat', params: { coworker: 'foreman', state } })} />
             <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + spacing.sm }}>
                 <HomeBottomBar onSearch={noop} />
             </View>

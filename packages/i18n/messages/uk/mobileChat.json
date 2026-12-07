@@ -174,31 +174,21 @@
         "archiveConversation": "Архівувати",
         "archiveFailed": "Не вдалося архівувати",
         "back": "Назад",
-        "closeConversation": "Закрити розмову",
-        "conversationCount": "{count, plural, one {# розмова} few {# розмови} many {# розмов} other {# розмови}}",
-        "conversations": "Розмови",
         "coworkerDetails": "Про колегу",
         "deleteConversation": "Видалити",
         "deleteFailed": "Не вдалося видалити",
         "deleteMessage": "Його повідомлення зникнуть назавжди. Щоб зберегти їх, краще архівуйте його.",
         "deleteTitle": "Видалити цей тред?",
-        "earlier": "Раніше",
         "general": "Загальна",
         "identityLabel": "{name}, {title}",
-        "newChat": "Новий чат",
-        "newConversation": "Нова розмова",
         "newThread": "Новий тред",
         "rename": "Перейменувати",
         "renameConversation": "Перейменувати розмову",
         "renameFailed": "Не вдалося перейменувати",
         "save": "Зберегти",
-        "sections": {
-            "needs-you": "Чекають на вас",
-            "new": "Непрочитані",
-            "running": "Виконуються"
-        },
-        "threadCount": "{count, plural, one {# тред} few {# треди} many {# тредів} other {# треду}}",
-        "threads": "Треди"
+        "threadActions": "Дії з тредом",
+        "threads": "Треди",
+        "threadsWaiting": "Треди, на вас чекають: {count}"
     },
     "markdown": {
         "code": "код",
@@ -386,5 +376,17 @@
         "resumesAt": "продовжиться о {time}",
         "resumesOn": "продовжиться {date}, {time}",
         "resuming": "продовжується зараз"
+    },
+    "threadsSheet": {
+        "close": "Закрити",
+        "emptyDescription": "Тред відкривається, коли ви його починаєте або коли рутина чи інший колега дає цьому колезі роботу.",
+        "emptyTitle": "Тредів ще немає",
+        "sections": {
+            "needsYou": "Чекає на вас",
+            "working": "У роботі",
+            "done": "Завершені"
+        },
+        "showOlder": "Показати старіші треди",
+        "title": "Треди"
     }
 }

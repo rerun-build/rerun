@@ -174,31 +174,21 @@
         "archiveConversation": "Archiveren",
         "archiveFailed": "Archiveren mislukt",
         "back": "Terug",
-        "closeConversation": "Gesprek sluiten",
-        "conversationCount": "{count, plural, one {# gesprek} other {# gesprekken}}",
-        "conversations": "Gesprekken",
         "coworkerDetails": "Coworker-details",
         "deleteConversation": "Verwijderen",
         "deleteFailed": "Verwijderen mislukt",
         "deleteMessage": "De berichten zijn dan voorgoed weg. Archiveer hem liever om ze te bewaren.",
         "deleteTitle": "Deze thread verwijderen?",
-        "earlier": "Eerder",
         "general": "Algemeen",
         "identityLabel": "{name}, {title}",
-        "newChat": "Nieuwe chat",
-        "newConversation": "Nieuw gesprek",
         "newThread": "Nieuwe thread",
         "rename": "Naam wijzigen",
         "renameConversation": "Naam van gesprek wijzigen",
         "renameFailed": "Kon de naam niet wijzigen",
         "save": "Opslaan",
-        "sections": {
-            "needs-you": "Wacht op jou",
-            "new": "Ongelezen",
-            "running": "Actief"
-        },
-        "threadCount": "{count, plural, one {# thread} other {# threads}}",
-        "threads": "Threads"
+        "threadActions": "Thread-acties",
+        "threads": "Threads",
+        "threadsWaiting": "Threads, {count} wachten op jou"
     },
     "markdown": {
         "code": "code",
@@ -386,5 +376,17 @@
         "resumesAt": "gaat verder om {time}",
         "resumesOn": "gaat verder op {date}, {time}",
         "resuming": "gaat nu verder"
+    },
+    "threadsSheet": {
+        "close": "Sluiten",
+        "emptyDescription": "Een thread start wanneer jij er een begint, of wanneer een routine of een andere coworker deze coworker werk geeft.",
+        "emptyTitle": "Nog geen threads",
+        "sections": {
+            "needsYou": "Wacht op jou",
+            "working": "Aan het werk",
+            "done": "Klaar"
+        },
+        "showOlder": "Oudere threads tonen",
+        "title": "Threads"
     }
 }
