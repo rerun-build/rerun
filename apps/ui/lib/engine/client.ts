@@ -51,6 +51,11 @@ import {
     ENGINE_CAPABILITY_SERVICE_TARGET,
     engineDbGroupsSchema,
     engineRowUpdateResultSchema,
+    engineRowFileSchema,
+    engineRowFilesSchema,
+    type RowFile,
+    type RowFileCreate,
+    type RowFileUpdate,
     engineTableViewSchema,
     engineTableViewsSchema,
     tableSourcesResultSchema,
@@ -499,6 +504,26 @@ export async function updateDbTableRow(conn: EngineConnection, base: string, tab
 
 export async function insertDbTableRow(conn: EngineConnection, base: string, table: string, values: Record<string, string | number | boolean | null>): Promise<Record<string, unknown>> {
     return request(conn, `${base}/tables/${encodeURIComponent(table)}/rows`, { method: 'POST', body: JSON.stringify({ values }) }, d => engineRowUpdateResultSchema.parse(d).row)
+}
+
+// The files members attach to a row: pieces asked for by name, filled with a file of the folder next
+// to the database, then verified. Removing one deletes its file on the machine.
+const rowFilesPath = (base: string, table: string) => `${base}/tables/${encodeURIComponent(table)}`
+
+export async function listRowFiles(conn: EngineConnection, base: string, table: string, rowid: number | string): Promise<RowFile[]> {
+    return request(conn, `${rowFilesPath(base, table)}/rows/${encodeURIComponent(String(rowid))}/files`, { method: 'GET' }, d => engineRowFilesSchema.parse(d).files)
+}
+
+export async function createRowFile(conn: EngineConnection, base: string, table: string, rowid: number | string, input: RowFileCreate): Promise<RowFile> {
+    return request(conn, `${rowFilesPath(base, table)}/rows/${encodeURIComponent(String(rowid))}/files`, { method: 'POST', body: JSON.stringify(input) }, d => engineRowFileSchema.parse(d).file)
+}
+
+export async function updateRowFile(conn: EngineConnection, base: string, table: string, id: string, input: RowFileUpdate): Promise<RowFile> {
+    return request(conn, `${rowFilesPath(base, table)}/files/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(input) }, d => engineRowFileSchema.parse(d).file)
+}
+
+export async function deleteRowFile(conn: EngineConnection, base: string, table: string, id: string): Promise<void> {
+    await request(conn, `${rowFilesPath(base, table)}/files/${encodeURIComponent(id)}`, { method: 'DELETE' }, () => undefined)
 }
 
 // Where each row's paid data came from. The engine matches the values themselves, so the table the

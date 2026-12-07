@@ -1,7 +1,22 @@
-import { deleteTableViewAction, listTableViewsAction, readTableGroupsAction, readTableSourcesAction, saveTableViewAction, setTableViewWidthAction, updateTableRowAction } from '@/app/api/_actions/data-views.actions'
+import {
+    attachRowFileAction,
+    deleteTableViewAction,
+    listRowFilesAction,
+    listTableViewsAction,
+    readTableGroupsAction,
+    readTableSourcesAction,
+    removeRowFileAction,
+    requestRowFileAction,
+    saveTableViewAction,
+    setRowFileStatusAction,
+    setTableViewWidthAction,
+    updateTableRowAction,
+} from '@/app/api/_actions/data-views.actions'
+import { agentFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
+import type { UploadTarget } from '@/lib/files/upload-url'
 import type { EngineDbRows, EngineDbTable } from '@/lib/engine/types'
 import type { ActionRefusal } from '@/lib/i18n/action-error'
-import type { EngineDbGroup, RowFilter, TableSourcesRequest, TableSourcesResult, TableView, TableViewInput } from '@rerun/contracts'
+import type { EngineDbGroup, RowFile, RowFileStatus, RowFileUpload, RowFilter, TableSourcesRequest, TableSourcesResult, TableView, TableViewInput } from '@rerun/contracts'
 
 export type DataScope = { kind: 'agent'; agentId: string } | { kind: 'shared' }
 
@@ -22,6 +37,18 @@ export type TableListResult = Result<{ tables: EngineDbTable[] }>
 export function tablesOrThrow(result: TableListResult): EngineDbTable[] {
     if (!result.success) throw new Error(result.error)
     return result.tables
+}
+
+/** The files members attach to a row, stored next to its database. */
+export type RowFilesSource = {
+    list: (table: string, rowid: number | string) => Promise<Result<{ files: RowFile[] }>>
+    request: (table: string, rowid: number | string, label: string) => Promise<Result<{ file: RowFile }>>
+    attach: (table: string, rowid: number | string, upload: RowFileUpload, requestId?: string) => Promise<Result<{ file: RowFile }>>
+    setStatus: (table: string, id: string, status: RowFileStatus) => Promise<Result<{ file: RowFile }>>
+    remove: (table: string, id: string) => Promise<Result>
+    /** Where the bytes of a new file are sent, before the piece points at them. */
+    uploadTarget: UploadTarget
+    rawUrl: (path: string) => string
 }
 
 // The browser is handed bound server actions rather than an id and a scope flag, so it stays
@@ -50,12 +77,13 @@ export type DataSource = {
     readSources?: (table: string, rows: TableSourcesRequest['rows']) => Promise<TableSourcesResult | null>
     /** Turns a workspace file path stored in a cell into a URL, for images. Agent databases only. */
     fileUrl?: (path: string) => string | null
+    rowFiles?: RowFilesSource
     unreachableMessage: string
     emptyTitle: string
     emptyDescription: string
 }
 
-export function viewActions(scope: DataScope): Pick<DataSource, 'listViews' | 'saveView' | 'setViewWidth' | 'deleteView' | 'readGroups' | 'updateRow' | 'readSources'> {
+export function viewActions(scope: DataScope): Pick<DataSource, 'listViews' | 'saveView' | 'setViewWidth' | 'deleteView' | 'readGroups' | 'updateRow' | 'readSources' | 'rowFiles'> {
     return {
         listViews: table => listTableViewsAction(scope, table),
         saveView: (table, input, id) => saveTableViewAction(scope, table, input, id),
@@ -64,5 +92,14 @@ export function viewActions(scope: DataScope): Pick<DataSource, 'listViews' | 's
         readGroups: (table, params) => readTableGroupsAction(scope, table, params),
         updateRow: (table, rowid, values) => updateTableRowAction(scope, table, rowid, values),
         readSources: (_table, rows) => readTableSourcesAction(scope, rows),
+        rowFiles: {
+            list: (table, rowid) => listRowFilesAction(scope, table, rowid),
+            request: (table, rowid, label) => requestRowFileAction(scope, table, rowid, label),
+            attach: (table, rowid, upload, requestId) => attachRowFileAction(scope, table, rowid, upload, requestId),
+            setStatus: (table, id, status) => setRowFileStatusAction(scope, table, id, status),
+            remove: (table, id) => removeRowFileAction(scope, table, id),
+            uploadTarget: scope.kind === 'agent' ? { kind: 'agent', agentId: scope.agentId } : { kind: 'shared' },
+            rawUrl: path => (scope.kind === 'agent' ? agentFileRawUrl(scope.agentId, path) : sharedFileRawUrl(path)),
+        },
     }
 }

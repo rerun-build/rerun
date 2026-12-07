@@ -1,11 +1,13 @@
 'use server'
 
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { messageAuthorOf } from '@/app/api/_services/me.service'
 import * as engine from '@/lib/engine/client'
 import type { DataScope } from '@/lib/data/source'
 import type { EngineConnection } from '@/lib/engine/types'
-import type { EngineDbGroup, TableSourcesRequest, TableSourcesResult, TableView, TableViewInput } from '@rerun/contracts'
+import type { EngineDbGroup, RowFile, RowFileAuthor, RowFileStatus, RowFileUpload, TableSourcesRequest, TableSourcesResult, TableView, TableViewInput } from '@rerun/contracts'
 import { refusal, type ActionRefusal, type ErrorCode } from '@/lib/i18n/action-error'
 
 type ActionResult<T = object> = ({ success: true } & T) | ({ success: false } & ActionRefusal)
@@ -90,5 +92,60 @@ export async function readTableSourcesAction(scope: DataScope, rows: TableSource
         return await engine.readTableSources(conn, base, rows)
     } catch {
         return null
+    }
+}
+
+// Who asked for a piece or brought its file is the signed-in member, never what the browser says.
+async function currentAuthor(): Promise<RowFileAuthor> {
+    const author = await messageAuthorOf(await requireWorkspaceContext())
+    return { id: author.id, name: author.name ?? '' }
+}
+
+export async function listRowFilesAction(scope: DataScope, table: string, rowid: number | string): Promise<ActionResult<{ files: RowFile[] }>> {
+    try {
+        const { conn, base } = await resolve(scope)
+        return { success: true, files: await engine.listRowFiles(conn, base, table, rowid) }
+    } catch (err) {
+        return { success: false, ...describe(err, 'readRowFilesFailed') }
+    }
+}
+
+export async function requestRowFileAction(scope: DataScope, table: string, rowid: number | string, label: string): Promise<ActionResult<{ file: RowFile }>> {
+    try {
+        const { conn, base } = await resolve(scope)
+        return { success: true, file: await engine.createRowFile(conn, base, table, rowid, { label, by: await currentAuthor() }) }
+    } catch (err) {
+        return { success: false, ...describe(err, 'saveRowFileFailed') }
+    }
+}
+
+/** Records a file already uploaded to the row's folder: as the file of the piece `requestId`, or as a new piece. */
+export async function attachRowFileAction(scope: DataScope, table: string, rowid: number | string, upload: RowFileUpload, requestId?: string): Promise<ActionResult<{ file: RowFile }>> {
+    try {
+        const { conn, base } = await resolve(scope)
+        const by = await currentAuthor()
+        const file = requestId ? await engine.updateRowFile(conn, base, table, requestId, { file: upload, by }) : await engine.createRowFile(conn, base, table, rowid, { file: upload, by })
+        return { success: true, file }
+    } catch (err) {
+        return { success: false, ...describe(err, 'saveRowFileFailed') }
+    }
+}
+
+export async function setRowFileStatusAction(scope: DataScope, table: string, id: string, status: RowFileStatus): Promise<ActionResult<{ file: RowFile }>> {
+    try {
+        const { conn, base } = await resolve(scope)
+        return { success: true, file: await engine.updateRowFile(conn, base, table, id, { status, by: await currentAuthor() }) }
+    } catch (err) {
+        return { success: false, ...describe(err, 'saveRowFileFailed') }
+    }
+}
+
+export async function removeRowFileAction(scope: DataScope, table: string, id: string): Promise<ActionResult> {
+    try {
+        const { conn, base } = await resolve(scope)
+        await engine.deleteRowFile(conn, base, table, id)
+        return { success: true }
+    } catch (err) {
+        return { success: false, ...describe(err, 'removeRowFileFailed') }
     }
 }
