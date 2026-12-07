@@ -1,10 +1,15 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { vi } from 'vitest'
+
+// The paid data rules go to a coworker the hub offers it to; these tests read a workspace that has it.
+const paidData = vi.hoisted(() => ({ offered: true }))
+vi.mock('../paid-data/price.js', async importOriginal => ({ ...(await importOriginal<typeof import('../paid-data/price.js')>()), paidDataOffered: async () => paidData.offered }))
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-system-prompt-'))
 
-const { afterEach, describe, expect, it, vi } = await import('vitest')
+const { afterEach, describe, expect, it } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
 const { SKILL_STYLE } = await import('../skills/style.js')
 const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, calledByBlock, checkinMemberInstructionsNote, currentTimeNote, memberInstructionsBlock, nowBlock, privateSetupBlock, relayedBlock, userBlock, userLanguageBlock } = await import('./systemPrompt.js')
@@ -579,6 +584,16 @@ describe('paid data section', () => {
         const prompt = await buildSystemPrompt(agentWith({ paidData: true }), { source: 'chat' })
         return prompt.slice(prompt.indexOf('<paid_data>'), prompt.indexOf('</paid_data>'))
     }
+
+    // 6,000 characters every call pays: never for a coworker that has no paid_data tool to read them for.
+    it('is left out when the hub offers no paid data', async () => {
+        paidData.offered = false
+        try {
+            expect(await buildSystemPrompt(agentWith({ paidData: true }), { source: 'chat' })).not.toContain('<paid_data>')
+        } finally {
+            paidData.offered = true
+        }
+    })
 
     it('points the coworker at the catalog tool instead of an index in the description', async () => {
         const section = await paidDataSection()

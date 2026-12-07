@@ -8,6 +8,9 @@ process.env.RERUN_API_KEY = ''
 
 const { vi } = await import('vitest')
 
+// These tests read a workspace the hub offers paid data to.
+vi.mock('../paid-data/price.js', async importOriginal => ({ ...(await importOriginal<typeof import('../paid-data/price.js')>()), paidDataOffered: async () => true }))
+
 type Source = 'skills' | 'schedules' | 'triggers' | 'memory' | 'agentDb' | 'sharedDb' | 'mcp'
 
 const sources = vi.hoisted(() => ({

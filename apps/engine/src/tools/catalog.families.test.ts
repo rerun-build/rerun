@@ -37,7 +37,7 @@ describe('toolCatalog', () => {
     // Measured on a month of tool calls (RER-616): fewer than one run in ten uses one of these.
     it('marks on demand the families few runs use, and no other', () => {
         const onDemand = [...TOOL_KEYS, 'self' as const].filter(family => onDemandFamilyNote(family) !== null)
-        expect(onDemand.sort()).toEqual(['hub', 'paidData', 'schedule', 'self', 'trigger'])
+        expect(onDemand.sort()).toEqual(['aiProviders', 'browser', 'delegate', 'hub', 'notify', 'paidData', 'schedule', 'self', 'trigger', 'vision'])
         expect(onDemandFamilyNote('schedule')).toBe(toolCatalog().find(f => f.family === 'schedule')?.description)
     })
 

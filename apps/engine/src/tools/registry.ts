@@ -118,6 +118,12 @@ function checkinTools(ctx: RunContext): ToolSet {
     return tools
 }
 
+// A coworker reads a skill in a run out of four, and writes one in fewer than one out of two hundred
+// (prod, 06/12/2026): the writing tools are reached on demand.
+const SKILL_READING_TOOLS = new Set(['skill_read', 'skill_read_file', 'skill_list'])
+const SKILL_WRITING_GROUP = 'skillWriting'
+const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skills and their files, and join the skills of the company brain. For when the user asks for a skill or tells you to go ahead.'
+
 // `heldBackMcp` lists the MCP tools the model is not sent, when the agent's set is too heavy to be,
 // and `heldBackTools` its own tools of the families that are reached on demand.
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
@@ -152,7 +158,11 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // Called by a coworker, nobody of the workspace is behind the Chief of Staff: it proposes to the
     // brain as a coworker does, rather than writing it.
     if (cfg.brain) add('brain', ctx.agent.config.kind === 'foreman' && !ctx.called ? foremanBrainTools() : brainTools(ctx))
-    if (cfg.skills) add('skills', skillTools(ctx))
+    if (cfg.skills) {
+        const skills = skillTools(ctx)
+        add('skills', skills)
+        onDemand.set(SKILL_WRITING_GROUP, { description: SKILL_WRITING_DESCRIPTION, names: Object.keys(skills).filter(name => !SKILL_READING_TOOLS.has(name)) })
+    }
     if (cfg.skills && ctx.agent.config.selfImprovement.enabled) add('skills', skillProposeTool(ctx))
     if (ctx.agent.config.selfImprovement.enabled) add('self', selfTools(ctx))
     if (cfg.schedule) add('schedule', scheduleTools(ctx))

@@ -1,3 +1,4 @@
+import { paidDataOffered } from '../paid-data/price.js'
 import { noComputerLinked, remoteComputersNote } from './remote-computers-note.js'
 import { FOREMAN_AGENT_ID, contextTexts, validTimeZone, type MessageAuthor, type Provider, type Verbosity } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
@@ -491,6 +492,8 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
         onDemandSection(heldBack),
     ])
     const computer = runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection)
+    // Its rules weigh 6,000 characters: they go only to the coworkers its tools go to (`paidDataOffered`).
+    const paidDataShown = cfg.paidData && (await paidDataOffered().catch(() => false))
     const takeover = offersTakeover(agent.config)
     const operating = [FOREMAN_OPERATING_NOTES, cfg.skills && learns ? SKILL_PROPOSAL_REMINDER : '', cfg.skills && cfg.memory ? WHERE_IT_BELONGS_NOTE : ''].filter(Boolean).join(' ')
     const foremanComputers = await remoteComputersNote(cfg.remoteComputers)
@@ -505,9 +508,9 @@ async function buildForemanPrompt(agent: LoadedAgent, trigger: RunTrigger, provi
         onDemand,
         section('operating_notes', operating),
         section('untrusted_content', UNTRUSTED_CONTENT_NOTE()),
-        cfg.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, cfg.paidData)) : '',
-        cfg.paidData ? section('paid_data', productText(paidDataNote(agent.config.paidDataAlwaysAllow, cfg.requestApproval))) : '',
-        computer ? section('computer', computerNote(takeover, provider === 'codex', cfg.paidData, cfg.requestSecret)) : '',
+        cfg.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, paidDataShown)) : '',
+        paidDataShown ? section('paid_data', productText(paidDataNote(agent.config.paidDataAlwaysAllow, cfg.requestApproval))) : '',
+        computer ? section('computer', computerNote(takeover, provider === 'codex', paidDataShown, cfg.requestSecret)) : '',
         cfg.cards ? section('showing_files', FOREMAN_SHOWING_FILES_NOTE) : '',
         cfg.cards ? section('chat_cards', cardsNote(cfg.sharedDb, cfg.db || cfg.sharedDb)) : '',
         section('asking_the_user', `${askingNote(cfg, computer)} ${showBeforeAskingNote(cfg.cards)}`),
@@ -554,6 +557,8 @@ export async function buildSystemPrompt(
     ])
 
     const computer = runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection)
+    // Its rules weigh 6,000 characters: they go only to the coworkers its tools go to (`paidDataOffered`).
+    const paidDataShown = cfg.paidData && (await paidDataOffered().catch(() => false))
     const computers = await remoteComputersNote(cfg.remoteComputers)
     const computerLink = !runsUnattended(trigger) && (await noComputerLinked(cfg.remoteComputers))
     const takeover = offersTakeover(agent.config)
@@ -570,11 +575,11 @@ export async function buildSystemPrompt(
         CLI_PROVIDERS.has(provider) ? section('bridged_tools', productText(cliBridgeNote(provider, cfg.web))) : '',
         onDemand,
         section('operating_notes', operatingNotes(cfg.skills && agent.config.selfImprovement.enabled)),
-        hasPendingSetup(agent) ? section('setup', setupNote(cfg.paidData)) : '',
-        cfg.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, cfg.paidData)) : '',
+        hasPendingSetup(agent) ? section('setup', setupNote(paidDataShown)) : '',
+        cfg.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, paidDataShown)) : '',
         cfg.hub ? section('rerun_docs', productText(rerunDocsNote(cfg.web))) : '',
-        cfg.paidData ? section('paid_data', productText(paidDataNote(agent.config.paidDataAlwaysAllow, cfg.requestApproval))) : '',
-        computer ? section('computer', computerNote(takeover, provider === 'codex', cfg.paidData, cfg.requestSecret)) : '',
+        paidDataShown ? section('paid_data', productText(paidDataNote(agent.config.paidDataAlwaysAllow, cfg.requestApproval))) : '',
+        computer ? section('computer', computerNote(takeover, provider === 'codex', paidDataShown, cfg.requestSecret)) : '',
         section('reporting_failures', FAILURE_NOTE),
         section('untrusted_content', UNTRUSTED_CONTENT_NOTE()),
         conversational ? section('what_the_user_sees', `${WHAT_THE_USER_SEES_NOTE} ${showBeforeAskingNote(cfg.cards)}`) : '',

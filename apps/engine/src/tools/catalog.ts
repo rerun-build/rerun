@@ -59,15 +59,15 @@ const FAMILIES: FamilyDef[] = [
     { family: 'self', description: 'Self-improvement: rewrite its own soul, set how long its answers are, install packages, register MCP servers, and auto-curate its memory.', build: selfTools, enabled: c => c.selfImprovement.enabled, onDemand: true },
     { family: 'schedule', description: 'Plan recurring (cron) or one-shot tasks the coworker runs without a user message.', build: scheduleTools, enabled: c => c.tools.schedule, onDemand: true },
     { family: 'trigger', description: 'Expose public webhook URLs that start a run when an external service calls them, with the caller payload attached.', build: triggerTools, enabled: c => c.tools.trigger, onDemand: true },
-    { family: 'delegate', description: 'Spawn an ephemeral sub-coworker to run a self-contained subtask to completion.', build: delegateTools, enabled: c => c.tools.delegate },
+    { family: 'delegate', description: 'Spawn an ephemeral sub-coworker to run a self-contained subtask to completion.', build: delegateTools, enabled: c => c.tools.delegate, onDemand: true },
     { family: 'callAgent', description: 'Message another persistent coworker on this engine, named with @name in the instructions.', build: callAgentTools, enabled: c => c.tools.callAgent },
     { family: 'team', description: 'Read the other coworkers of the workspace: their status, scheduled tasks, triggers and recent runs, without changing anything.', build: teamTools, enabled: c => c.tools.team },
-    { family: 'aiProviders', description: 'See which AI provider and model it runs on, the other providers connected to the workspace, and the Rerun credit or subscription quota left on each.', build: aiStatusTools, enabled: c => c.tools.aiProviders },
-    { family: 'browser', description: 'Navigate JavaScript-heavy or bot-protected pages with a real Chromium browser, capture screenshots, and hand the browser to the user for a sign-in or a captcha.', build: ctx => ({ ...browserTools(ctx), ...(desktopEnabled() ? requestTakeoverTool(ctx) : {}) }), enabled: c => c.tools.browser },
-    { family: 'vision', description: 'Analyze workspace images with the coworker multimodal model.', build: visionTools, enabled: c => c.tools.vision },
+    { family: 'aiProviders', description: 'See which AI provider and model it runs on, the other providers connected to the workspace, and the Rerun credit or subscription quota left on each.', build: aiStatusTools, enabled: c => c.tools.aiProviders, onDemand: true },
+    { family: 'browser', description: 'Navigate JavaScript-heavy or bot-protected pages with a real Chromium browser, capture screenshots, and hand the browser to the user for a sign-in or a captcha.', build: ctx => ({ ...browserTools(ctx), ...(desktopEnabled() ? requestTakeoverTool(ctx) : {}) }), enabled: c => c.tools.browser, onDemand: true },
+    { family: 'vision', description: 'Analyze workspace images with the coworker multimodal model.', build: visionTools, enabled: c => c.tools.vision, onDemand: true },
     { family: 'computer', description: 'See and drive its own computer screen: take screenshots, click, type and scroll in the browser, the file manager and the terminal, while the user watches.', build: ctx => computerTools(ctx).tools, enabled: c => c.tools.computer, hidden: () => !desktopEnabled() },
     { family: 'remoteComputers', description: 'Run commands on the computers people linked to the workspace from the desktop app, each one with their approval.', build: remoteComputerTools, enabled: c => c.tools.remoteComputers, hidden: () => !remoteComputersEnabled() },
-    { family: 'notify', description: 'Notify the user out-of-band (something to see, question, approval request, progress, or completion) without pausing the run.', build: notifyTools, enabled: c => c.tools.notify },
+    { family: 'notify', description: 'Notify the user out-of-band (something to see, question, approval request, progress, or completion) without pausing the run.', build: notifyTools, enabled: c => c.tools.notify, onDemand: true },
     { family: 'hub', description: 'Search, install and manage ready-made services from the Rerun catalog, publish files to public URLs, and search the Rerun documentation.', build: hubTools, enabled: c => c.tools.hub, onDemand: true },
     { family: 'paidData', description: 'Buy live data from a catalog: leads and companies, SEO metrics, Google results and Maps, public profiles and posts on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit, and made-to-order videos, music tracks and images, billed on the workspace Rerun credit once the user approves the spend.', build: paidDataTools, enabled: c => c.tools.paidData, hidden: () => !paidDataOfferedSoFar(), onDemand: true },
     { family: 'cards', description: 'Show a table or a workspace file to the user as a rich card in the conversation.', build: cardTools, enabled: c => c.tools.cards },
@@ -81,6 +81,9 @@ const FAMILIES: FamilyDef[] = [
 const introspectionCtx = { agent: { id: '_catalog', env: {}, soul: '', config: agentConfigSchema.parse({ name: '_catalog' }) }, turnOrder: 'message-first' } as unknown as RunContext
 
 export type ToolInfo = { name: string; description: string }
+// A family is sent on demand when fewer than one run in twenty calls it (prod, 06/12/2026: vision 2.9 %,
+// notify 2.5 %, browser 1.2 %, delegate 0.9 %, aiProviders 0.2 %): its schemas cost every call and
+// every new session, a search costs only the runs that need it.
 export type FamilyInfo = { family: CapabilityKey; description: string; tools: ToolInfo[] }
 export type AgentFamilyInfo = FamilyInfo & { enabled: boolean }
 
