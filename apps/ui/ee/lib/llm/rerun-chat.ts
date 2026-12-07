@@ -1,10 +1,11 @@
 import { after } from 'next/server'
-import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, rerunTierOf, withAnthropicCacheBreakpoints, type PromptCacheTtl, type RerunTier } from '@rerun/contracts'
+import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, rerunTierOf, withAnthropicCacheBreakpoints, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-usage'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
-import { addOrganizationKeySpend, markOrganizationModelKey, organizationKeySpentThisMonth, organizationModelKeyOf, organizationModelOf, type WorkspaceModelKey } from '@/ee/services/organization-models.service'
+import { addWorkspaceKeySpend, markModelKey, openModelKey, workspaceKeySpentThisMonth, workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
+import { routeModel, upstreamModelOf, type WorkspaceModelPlan } from './workspace-model-route'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, RERUN_CREDIT_PAUSED_ERROR, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
@@ -15,6 +16,9 @@ const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
 // of a run reads what the one before it wrote; pinning Anthropic keeps that step on the provider
 // holding the cache.
 const ANTHROPIC_PROVIDER = { provider: { order: ['anthropic'] } }
+
+// A model the workspace's organization does not offer it: refused, never swapped for another.
+export const MODEL_NOT_ALLOWED_ERROR = 'rerun_model_not_allowed'
 
 export async function POST(req: Request) {
     const header = req.headers.get('authorization') ?? ''
@@ -36,13 +40,19 @@ export async function POST(req: Request) {
     // The box names an alias, the hub says what it resolves to. Rewriting rather than refusing an
     // unknown id is what lets a box that has not self-updated keep running the current model, and
     // it is the guard on the shared key too: nothing else can be asked for on it.
-    const tier = rerunTierOf(body.model)
+    let tier = rerunTierOf(body.model)
     const cacheTtl = promptCacheTtlOf(req.headers.get(PROMPT_CACHE_TTL_HEADER))
+
+    // A workspace of an organization picks from its catalogue, allowed entries only.
+    const plan = await workspaceModelPlanOf(resolved.workspaceId)
+    if (plan) {
+        const route = routeModel(plan, body.model)
+        if ('refused' in route) return Response.json({ error: MODEL_NOT_ALLOWED_ERROR }, { status: 403 })
+        if (plan.key) return withModelKey(req, body, { workspaceId: resolved.workspaceId, plan, key: plan.key, entry: route.entry, cacheTtl })
+        if (route.entry.tier) tier = route.entry.tier
+    }
     const model = RERUN_UPSTREAM_MODELS[tier]
     const reasoning = RERUN_TIER_REASONING[tier]
-
-    const organizationKey = await organizationModelKeyOf(resolved.workspaceId)
-    if (organizationKey) return withOrganizationKey(req, body, { workspaceId: resolved.workspaceId, tier, rerunModel: model, reasoning, key: organizationKey, cacheTtl })
 
     // The Rerun models spend their own OpenRouter key, apart from the hub's internal one (transcription,
     // re-rank, company analysis) and from the embedding one: it is the only key a signed-up user
@@ -88,33 +98,36 @@ export async function POST(req: Request) {
     return upstream
 }
 
-// The workspace of an organization that pays with its own key: its models, its key, its cap, and no
-// credit taken. The credit is not even read, so one never given still runs.
-async function withOrganizationKey(req: Request, body: Record<string, unknown>, call: { workspaceId: number; tier: RerunTier; rerunModel: string; reasoning: { effort: 'low' } | undefined; key: WorkspaceModelKey; cacheTtl: PromptCacheTtl }): Promise<Response> {
-    const { workspaceId, tier, key } = call
-    // Reads as a workspace out of credit, which the app already words as "ask your organization".
-    if (key.monthlyCapMicros !== null && (await organizationKeySpentThisMonth(workspaceId)) >= key.monthlyCapMicros) return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+type KeyCall = { workspaceId: number; plan: WorkspaceModelPlan; key: NonNullable<WorkspaceModelPlan['key']>; entry: CatalogEntry; cacheTtl: PromptCacheTtl }
 
-    const model = organizationModelOf(key, tier, call.rerunModel)
+// The workspace of an organization whose models a key pays for, its own or the organization's: the
+// catalogue's model, the key, the cap, and no credit taken. The credit is not even read, so one never
+// given still runs.
+async function withModelKey(req: Request, body: Record<string, unknown>, call: KeyCall): Promise<Response> {
+    const { workspaceId, plan, key, entry } = call
+    // Reads as a workspace out of credit, which the app already words as "ask your organization".
+    if (plan.capMicros !== null && (await workspaceKeySpentThisMonth(workspaceId)) >= plan.capMicros) return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+
+    const model = upstreamModelOf(entry, RERUN_UPSTREAM_MODELS)
     const engineAgentId = req.headers.get('x-rerun-agent')
     const settle = (usage: OpenRouterUsage) => {
         if (typeof usage.cost !== 'number') return
         const costMicros = Math.round(usage.cost * MICROS_PER_USD)
-        addOrganizationKeySpend(workspaceId, costMicros)
-        void recordOrganizationKeyUsage({ workspaceId, engineAgentId, model, tier, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? 0, costMicros }).catch(() => {})
+        addWorkspaceKeySpend(workspaceId, costMicros)
+        void recordOrganizationKeyUsage({ workspaceId, engineAgentId, model, tier: entry.tier, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? 0, costMicros }).catch(() => {})
     }
     // Only Rerun's own tiers keep Rerun's reasoning: a model the organization picked takes what the box sent.
-    const reasoning = model === call.rerunModel ? call.reasoning : undefined
+    const reasoning = entry.tier && model === RERUN_UPSTREAM_MODELS[entry.tier] ? RERUN_TIER_REASONING[entry.tier] : undefined
     const upstream = await meteredFetch(settle)(OPENROUTER_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.key}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${openModelKey(key)}` },
         body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body, call.cacheTtl), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
         signal: body.stream === true ? req.signal : undefined,
     })
-    // A key revoked or out of funds is the organization's to fix: its console says so, until a call goes
-    // through again. Written only when it changes, never on each call.
-    const keyError = upstream.status === 402 ? 'out_of_funds' : upstream.status === 401 ? 'refused' : upstream.ok ? null : key.keyError
-    if (keyError !== key.keyError) after(() => markOrganizationModelKey(key.organizationId, keyError))
+    // A key revoked or out of funds is its holder's to fix: the console says so on the organization's or
+    // the workspace's page, until a call goes through again. Written only when it changes, never on each call.
+    const keyError = upstream.status === 402 ? 'out_of_funds' : upstream.status === 401 ? 'refused' : upstream.ok ? null : key.error
+    if (keyError !== key.error) after(() => markModelKey(key.owner, keyError))
     if (!upstream.ok) after(() => logUpstreamRefusal(upstream.clone(), { workspaceId, engineAgentId, model }))
     return upstream
 }

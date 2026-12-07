@@ -730,5 +730,7 @@
     "featureUnavailable": "Această funcție nu este disponibilă în acest spațiu de lucru.",
     "organizationModelKeyRefused": "OpenRouter nu a acceptat această cheie. Verificați-o și încercați din nou.",
     "organizationModelKeyMissing": "Adăugați o cheie OpenRouter înainte de a o folosi.",
+    "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
+    "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele."
 }

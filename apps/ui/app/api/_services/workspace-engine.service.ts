@@ -80,8 +80,13 @@ export async function ensureWorkspaceEngine(workspaceId: number, { forRestore = 
     }
     const { instance } = claim
 
-    // A restored data-dir carries its own Company Brain.
-    if (!forRestore) await requestCompanyBrainSeed(workspaceId, `brain-seed-${workspaceId}`)
+    // A restored data-dir carries its own Company Brain, and its own default model.
+    if (!forRestore) {
+        await requestCompanyBrainSeed(workspaceId, `brain-seed-${workspaceId}`)
+        // Loaded here rather than at the top: the organization's models read the machine through this file.
+        const { applyWorkspaceDefaultModel } = await import('@/ee/services/organization-workspace-models.service')
+        await applyWorkspaceDefaultModel(workspaceId)
+    }
     return { ok: true, instanceId: instance.id }
 }
 

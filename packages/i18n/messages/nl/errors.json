@@ -730,5 +730,7 @@
     "featureUnavailable": "Dit is niet beschikbaar in deze workspace.",
     "organizationModelKeyRefused": "OpenRouter heeft deze sleutel niet geaccepteerd. Controleer hem en probeer het opnieuw.",
     "organizationModelKeyMissing": "Voeg een OpenRouter-sleutel toe voordat je die gebruikt.",
+    "workspaceModelsNoneAllowed": "Sta minstens één model toe.",
+    "modelNotAllowed": "Je organisatie biedt dit model niet aan in deze workspace.",
     "organizationModelUnknown": "OpenRouter heeft geen model met de naam {model}. Controleer de naam."
 }

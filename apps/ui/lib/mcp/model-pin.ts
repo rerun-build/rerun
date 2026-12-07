@@ -8,8 +8,13 @@ export type ModelPin = { connectionId: string | null; provider: Provider | null;
 
 const FOLLOW: ModelPin = { connectionId: null, provider: null, model: null }
 
+// On the Rerun connection of an organization's workspace, only the models the organization lets it
+// pick: the hub refuses every call of the others.
 export function connectionModels(connection: BoxConnection): string[] {
-    return [...connection.models, ...connection.extraModels]
+    const models = [...connection.models, ...connection.extraModels]
+    if (!connection.organizationCatalog) return models
+    const offered = new Set(connection.organizationCatalog.map(entry => entry.id))
+    return models.filter(id => offered.has(id))
 }
 
 // The id as the connection spells it: a box written by an older build still lists a renamed model

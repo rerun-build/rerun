@@ -1,6 +1,7 @@
 'use server'
 
 import { z } from 'zod'
+import { assertModelOffered } from '@/ee/services/organization-workspace-models.service'
 
 import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunInReach, assertSessionInWorkspace, keepVisible, requireLightSessionActor, runSessionsInReach, visibleAgentIds } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
@@ -212,6 +213,7 @@ export async function updateAgentConfigAction(agentId: string, patch: EngineAgen
         await requireContextWith(agentConfigNeeds(patch))
         const onlyTheModel = Object.keys(patch).every(field => AGENT_MODEL_FIELDS.has(field))
         const { conn, engineAgentId } = onlyTheModel ? await resolveRunTarget(agentId, 'manage') : await resolveAgentTarget(agentId, 'manage')
+        await assertModelOffered(conn.workspaceId, patch)
         await enginePatchAgent(conn, engineAgentId, patch)
         void emitCoworkerChange(agentId, 'coworker.updated', { fields: Object.keys(patch) })
         if (patch.soul !== undefined && conn.workspaceId) void recordAudit(conn.workspaceId, auditByOfCaller(undefined), { action: 'soulChanged', about: { engineAgentId } })

@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { cache } from 'react'
-import { FULL_ACCESS, effectiveWorkspaceFeatures, readWorkspaceSettings, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
+import { FULL_ACCESS, effectiveWorkspaceFeatures, ownWorkspaceSettings, readWorkspaceSettings, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
 
 import { AccessDeniedError, type Actor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -22,7 +22,8 @@ export const workspaceFeaturesOf = cache(async (workspaceId: number): Promise<Wo
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['organization_id', 'organization_settings'] as const, { id: workspaceId })
     if (!workspace?.organization_id) return FULL_ACCESS
-    if (workspace.organization_settings) return effectiveWorkspaceFeatures(readWorkspaceSettings(workspace.organization_settings).features)
+    const own = ownWorkspaceSettings(workspace.organization_settings)
+    if (own) return effectiveWorkspaceFeatures(own.features)
     const { data: organization } = await selectMaybeSingle(supabase, 'organizations', ['workspace_defaults'] as const, { id: workspace.organization_id })
     return effectiveWorkspaceFeatures(readWorkspaceSettings(organization?.workspace_defaults).features)
 })

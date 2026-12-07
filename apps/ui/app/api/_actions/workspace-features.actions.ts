@@ -3,7 +3,7 @@
 import { FULL_ACCESS, type WorkspaceFeatures } from '@rerun/contracts'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { runsOnOrganizationKey } from '@/ee/services/organization-models.service'
+import { runsOnOrganizationKey } from '@/ee/services/organization-workspace-models.service'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 
 // What the organization that runs the workspace set for it: what its client may do, and whether its own

@@ -7,7 +7,7 @@ import { getBrand } from '@/lib/brand/server'
 import { refusal } from '@/lib/i18n/action-error'
 import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchAgent } from '@/lib/engine/client'
 import { brandConnections, creditGatesModels, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
-import { runsOnOrganizationKey } from '@/ee/services/organization-models.service'
+import { assertModelOffered, runsOnOrganizationKey, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { boxDefaultPick, connectionGroups } from '@/lib/engine/model-groups'
 import type { EngineAgentConfigPatch, EngineConnection } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -33,7 +33,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
     const brand = await getBrand()
     const [detail, list, { locale, t }] = await Promise.all([
         engineGetAgent(conn, engineAgentId),
-        listConnections(conn),
+        listConnections(conn).then(list => withOrganizationCatalog(list, ctx.workspace.id)),
         recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id).then(async locale => ({ locale, t: await translatorFor(locale, 'connections', brand.name) })),
     ])
     const groups = connectionGroups(brandConnections(list, brand).connections, t, brand.name)
@@ -60,6 +60,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
 // refuses the field on the Chief of Staff.
 export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choice: SetAgentModelInput): Promise<void> {
     const { conn, engineAgentId } = await targetOf(ctx, agentId, 'manage')
+    await assertModelOffered(ctx.workspace.id, choice)
     await enginePatchAgent(conn, engineAgentId, choice.model === null ? { connectionId: null, provider: null, model: null } : await modelPinOnMachine(conn, choice))
     void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['model'], model: choice.model })
 }

@@ -34,6 +34,13 @@ describe('readModelPin', () => {
         expect(() => readModelPin({ connectionId: 'codex-clem', model: 'claude-opus-5-5' }, WORKSPACE)).toThrow(/does not serve "claude-opus-5-5".*gpt-6-sol/)
     })
 
+    // The organization left Smart out of this workspace: the hub would refuse every call of it.
+    it("refuses a Rerun model the workspace's organization does not offer it", () => {
+        const rerun = { ...connection('rerun', 'Nordlys', 'rerun', ['rerun-max', 'rerun-fast', 'rerun-smart']), extraModels: ['kimi'], organizationCatalog: [{ id: 'rerun-max', label: null, description: null }, { id: 'kimi', label: 'Kimi', description: null }] }
+        expect(readModelPin({ connectionId: 'rerun', model: 'kimi' }, [rerun])).toEqual({ connectionId: 'rerun', provider: 'rerun', model: 'kimi' })
+        expect(() => readModelPin({ connectionId: 'rerun', model: 'rerun-smart' }, [rerun])).toThrow(/does not serve "rerun-smart".*rerun-max, kimi/)
+    })
+
     it('refuses a provider that contradicts the connection', () => {
         expect(() => readModelPin({ connectionId: 'codex-clem', provider: 'claude', model: 'gpt-6-sol' }, WORKSPACE)).toThrow(/is a codex connection, not claude/)
     })

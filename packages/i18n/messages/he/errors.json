@@ -730,5 +730,7 @@
     "featureUnavailable": "האפשרות הזו לא זמינה בסביבת העבודה הזו.",
     "organizationModelKeyRefused": "OpenRouter לא קיבל את המפתח הזה. כדאי לבדוק אותו ולנסות שוב.",
     "organizationModelKeyMissing": "יש להוסיף מפתח OpenRouter לפני השימוש בו.",
+    "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
+    "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם."
 }

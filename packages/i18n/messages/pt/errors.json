@@ -730,5 +730,7 @@
     "featureUnavailable": "Isso não está disponível neste workspace.",
     "organizationModelKeyRefused": "O OpenRouter não aceitou esta chave. Verifique e tente de novo.",
     "organizationModelKeyMissing": "Adicione uma chave do OpenRouter antes de usá-la.",
+    "workspaceModelsNoneAllowed": "Permita pelo menos um modelo.",
+    "modelNotAllowed": "Sua organização não oferece este modelo neste workspace.",
     "organizationModelUnknown": "O OpenRouter não tem nenhum modelo chamado {model}. Verifique o nome."
 }

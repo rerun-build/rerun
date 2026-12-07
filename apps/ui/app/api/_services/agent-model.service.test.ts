@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), p
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('@/lib/engine/client', () => ({ getAgent: mocks.getAgent, listConnections: mocks.listConnections, patchAgent: mocks.patchAgent }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
+// A workspace no organization runs: every Rerun model is offered.
+vi.mock('@/ee/services/organization-workspace-models.service', () => ({ assertModelOffered: vi.fn(async () => {}), runsOnOrganizationKey: vi.fn(async () => false), withOrganizationCatalog: async (list: unknown) => list }))
 // Rerun Cloud's credit, whatever the build resolves @rerun/cloud/billing to.
 vi.mock('@rerun/cloud/billing', async () => ({
     ...(await vi.importActual<object>('@/cloud-oss/billing')),

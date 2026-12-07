@@ -730,5 +730,7 @@
     "featureUnavailable": "Ця функція недоступна в цьому робочому просторі.",
     "organizationModelKeyRefused": "OpenRouter не прийняв цей ключ. Перевірте його та спробуйте ще раз.",
     "organizationModelKeyMissing": "Додайте ключ OpenRouter, перш ніж його використовувати.",
+    "workspaceModelsNoneAllowed": "Дозвольте хоча б одну модель.",
+    "modelNotAllowed": "Ваша організація не пропонує цю модель у цьому робочому просторі.",
     "organizationModelUnknown": "В OpenRouter немає моделі з назвою {model}. Перевірте назву."
 }

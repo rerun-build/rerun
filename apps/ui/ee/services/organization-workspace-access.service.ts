@@ -1,8 +1,8 @@
 import 'server-only'
 
-import { readWorkspaceSettings, workspaceSettingsSchema, type WorkspaceSettings } from '@rerun/contracts'
+import { ownWorkspaceSettings, readWorkspaceSettings, withOrganizationSetting, workspaceSettingsSchema, type WorkspaceSettings } from '@rerun/contracts'
 
-import type { Database } from '@/app/api/database.types'
+import type { Database, Json } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -38,19 +38,21 @@ export async function loadWorkspaceAccess(ctx: OrganizationContext, workspaceId:
     await requireOrganizationWorkspace(ctx, workspaceId)
     const [{ data, error }, defaults] = await Promise.all([selectMaybeSingle(ctx.supabase, 'workspaces', ['organization_settings'] as const, { id: workspaceId }), loadOrganizationDefaults(ctx)])
     if (error) throw new Error(error.message)
-    if (!data?.organization_settings) return { followsDefaults: true, settings: defaults }
     // Read as the hub reads it (`workspaceFeaturesOf`): the console never shows closed what the hub leaves open.
-    return { followsDefaults: false, settings: readWorkspaceSettings(data.organization_settings) }
+    const own = ownWorkspaceSettings(data?.organization_settings)
+    return own ? { followsDefaults: false, settings: own } : { followsDefaults: true, settings: defaults }
 }
 
-// `null` puts the workspace back on the organization's defaults.
+// `null` puts the workspace's access back on the organization's defaults; its models stay as they are.
 export async function saveWorkspaceAccess(ctx: OrganizationContext, workspaceId: number, settings: WorkspaceSettings | null): Promise<WorkspaceAccess> {
     assertWritable(ctx)
     await requireOrganizationWorkspace(ctx, workspaceId)
     const parsed = settings === null ? null : workspaceSettingsSchema.parse(settings)
+    const { data, error: readError } = await selectMaybeSingle(ctx.supabase, 'workspaces', ['organization_settings'] as const, { id: workspaceId })
+    if (readError) throw new Error(readError.message)
     const { error } = await ctx.supabase
         .from('workspaces')
-        .update<Database['public']['Tables']['workspaces']['Update']>({ organization_settings: parsed })
+        .update<Database['public']['Tables']['workspaces']['Update']>({ organization_settings: withOrganizationSetting(data?.organization_settings, 'features', parsed?.features ?? null) as Json | null })
         .eq('id', workspaceId)
         .eq('organization_id', ctx.organization.id)
     if (error) throw new Error(error.message)

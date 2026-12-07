@@ -730,5 +730,7 @@
     "featureUnavailable": "هذه الميزة غير متاحة في مساحة العمل هذه.",
     "organizationModelKeyRefused": "لم يقبل OpenRouter هذا المفتاح. تحقق منه وحاول مرة أخرى.",
     "organizationModelKeyMissing": "أضف مفتاح OpenRouter قبل استخدامه.",
+    "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
+    "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
     "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه."
 }

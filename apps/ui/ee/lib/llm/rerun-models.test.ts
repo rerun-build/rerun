@@ -1,15 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { RERUN_MODELS } from '@rerun/contracts'
+import { normalizeCatalog, RERUN_CATALOG_ENTRIES, RERUN_MODELS } from '@rerun/contracts'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { getWorkspaceBudgetByEngineKey } from '@/ee/services/rerunBudget.service'
-import { organizationModelKeyOf } from '@/ee/services/organization-models.service'
+import { workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
 import { GET } from './rerun-models'
 
 vi.mock('@/ee/services/rerunBudget.service', () => ({ getWorkspaceBudgetByEngineKey: vi.fn() }))
-vi.mock('@/ee/services/organization-models.service', () => ({
-    organizationModelKeyOf: vi.fn(async () => null),
-    organizationModelOf: (key: { tiers: Record<string, string | null | undefined> }, tier: string, rerunModel: string) => key.tiers[tier] ?? rerunModel,
-}))
+vi.mock('@/ee/services/organization-workspace-models.service', () => ({ workspaceModelPlanOf: vi.fn(async () => null) }))
 
 type Budget = Awaited<ReturnType<typeof getWorkspaceBudgetByEngineKey>>
 
@@ -37,10 +34,26 @@ describe('GET /api/llm/models', () => {
         expect((await GET(request(''))).status).toBe(401)
     })
 
+    const KEY = { sealed: 'k', error: null, owner: { holder: 'organization' as const, organizationId: 'org' } }
+    const CATALOG = normalizeCatalog([
+        { ...RERUN_CATALOG_ENTRIES[1]!, model: 'openai/gpt-agency' },
+        { id: 'kimi', name: 'Kimi', description: null, model: 'moonshotai/kimi-k2', contextLength: 262_144, tier: null },
+        { id: 'glm', name: null, description: null, model: 'z-ai/glm-4.6', contextLength: null, tier: null },
+    ])
+
     it("names the organization's model behind a tier it set, Rerun's behind the others", async () => {
-        vi.mocked(organizationModelKeyOf).mockResolvedValueOnce({ organizationId: 'org', key: 'k', keyError: null, tiers: { balanced: 'openai/gpt-agency' }, monthlyCapMicros: null })
+        vi.mocked(workspaceModelPlanOf).mockResolvedValueOnce({ organizationId: 'org', catalog: CATALOG, settings: null, key: KEY, capMicros: null })
         const { models } = await (await GET(request())).json()
         expect(models[RERUN_MODELS.balanced]).toBe('openai/gpt-agency')
         expect(models[RERUN_MODELS.fast]).toBe(RERUN_UPSTREAM_MODELS.fast)
+    })
+
+    // The tiers stay for an engine that predates the catalogue; the catalogue only holds the allowed ones.
+    it('hands the box the models of the catalogue its workspace is allowed, with their label and window', async () => {
+        vi.mocked(workspaceModelPlanOf).mockResolvedValueOnce({ organizationId: 'org', catalog: CATALOG, settings: { allowed: [RERUN_MODELS.balanced, 'kimi'], defaultModel: null, monthlyCapUsd: null }, key: KEY, capMicros: null })
+        const body = await (await GET(request())).json()
+        expect(body.catalog).toEqual([{ id: 'kimi', label: 'Kimi', contextWindow: 262_144 }])
+        expect(body.models).toMatchObject({ kimi: 'moonshotai/kimi-k2', [RERUN_MODELS.smart]: RERUN_UPSTREAM_MODELS.smart })
+        expect(body.models.glm).toBeUndefined()
     })
 })

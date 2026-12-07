@@ -8,9 +8,19 @@ vi.mock('@/supabase/supabase-helpers', () => ({
 }))
 vi.mock('./organization-context.service', () => ({ requireOrganizationWorkspace: vi.fn(async () => {}) }))
 
-const { loadWorkspaceAccess } = await import('./organization-workspace-access.service')
+const { loadWorkspaceAccess, saveWorkspaceAccess } = await import('./organization-workspace-access.service')
 
-const ctx = { organization: { id: 'org', status: 'active' }, supabase: {} } as unknown as Parameters<typeof loadWorkspaceAccess>[0]
+const written: Record<string, unknown>[] = []
+const supabase = {
+    from: () => ({
+        update: (row: Record<string, unknown>) => {
+            written.push(row)
+            const chain = { eq: () => chain, then: (resolve: (value: { error: null }) => void) => resolve({ error: null }) }
+            return chain
+        },
+    }),
+}
+const ctx = { organization: { id: 'org', status: 'active' }, supabase } as unknown as Parameters<typeof loadWorkspaceAccess>[0]
 
 describe('loadWorkspaceAccess', () => {
     it('follows the defaults of the organization while the workspace has no settings of its own', async () => {
@@ -26,5 +36,36 @@ describe('loadWorkspaceAccess', () => {
         rows.workspaces = { organization_settings: { features: { vault: false } } }
 
         expect(await loadWorkspaceAccess(ctx, 1)).toEqual({ followsDefaults: false, settings: { features: { ...FULL_ACCESS, vault: false } } })
+    })
+
+    // Access and Models follow the organization each on their own: models of its own leave the access on the defaults.
+    it('follows the access defaults while the workspace only has models of its own', async () => {
+        rows.organizations = { workspace_defaults: { features: WORKSPACE_ACCESS_PRESETS.useOnly } }
+        rows.workspaces = { organization_settings: { models: { allowed: null, defaultModel: null, monthlyCapUsd: 5 } } }
+
+        expect(await loadWorkspaceAccess(ctx, 1)).toMatchObject({ followsDefaults: true })
+    })
+})
+
+describe('saveWorkspaceAccess', () => {
+    it('keeps the models of the workspace when its access goes back to the defaults', async () => {
+        const models = { allowed: ['rerun-max'], defaultModel: 'rerun-max', monthlyCapUsd: 5 }
+        rows.organizations = { workspace_defaults: null }
+        rows.workspaces = { organization_settings: { features: FULL_ACCESS, models } }
+        written.length = 0
+
+        await saveWorkspaceAccess(ctx, 1, null)
+
+        expect(written[0]).toEqual({ organization_settings: { models } })
+    })
+
+    it('clears the column once nothing of its own is left', async () => {
+        rows.organizations = { workspace_defaults: null }
+        rows.workspaces = { organization_settings: { features: FULL_ACCESS } }
+        written.length = 0
+
+        await saveWorkspaceAccess(ctx, 1, null)
+
+        expect(written[0]).toEqual({ organization_settings: null })
     })
 })

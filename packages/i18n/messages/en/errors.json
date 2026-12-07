@@ -818,5 +818,7 @@
     "featureUnavailable": "This isn't available in this workspace.",
     "organizationModelKeyRefused": "OpenRouter did not accept this key. Check it and try again.",
     "organizationModelKeyMissing": "Add an OpenRouter key before using it.",
+    "workspaceModelsNoneAllowed": "Allow at least one model.",
+    "modelNotAllowed": "Your organization does not offer this model in this workspace.",
     "organizationModelUnknown": "OpenRouter has no model named {model}. Check its name."
 }

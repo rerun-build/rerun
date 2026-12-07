@@ -1,5 +1,6 @@
 import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
+import { withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { assertToolAllowed, turnRulesFor } from '@/lib/workspace/features.server'
 import { AccessDeniedError, agentRowIdOfAnyId, assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, isAdminActor, keepVisible, manageableSpaceIds, spaceAccessMap, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
@@ -168,7 +169,7 @@ function unverifiedModelPin(args: Record<string, unknown>): ModelPin {
 
 // The keyless connection goes by the name of the workspace's brand.
 async function engineListConnections(conn: EngineConnection) {
-    const [list, brand] = await Promise.all([listConnections(conn), connectionBrand(conn)])
+    const [list, brand] = await Promise.all([listConnections(conn).then(list => withOrganizationCatalog(list, conn.workspaceId)), connectionBrand(conn)])
     return brandConnections(list, brand)
 }
 

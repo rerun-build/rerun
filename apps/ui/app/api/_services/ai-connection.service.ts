@@ -32,7 +32,7 @@ import {
     type RerunCredit,
     type SourceCopy,
 } from '@/lib/engine/ai-sources'
-import { runsOnOrganizationKey } from '@/ee/services/organization-models.service'
+import { assertModelOffered, runsOnOrganizationKey, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { type ClaudeOAuthStart, buildClaudeAuthorize, exchangeClaudeCode } from '@/lib/engine/claude-oauth'
 import {
     EngineRequestError,
@@ -123,10 +123,11 @@ async function renameAliasedModels(conn: EngineConnection, list: BoxConnectionsL
 export async function listAiConnections(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<BoxConnectionsList> {
     const conn = await getWorkspaceConnection(workspaceId)
     const [brand, list] = await Promise.all([getBrand(), engineListConnections(conn, {}, { fresh })])
-    return brandConnections(await renameAliasedModels(conn, list), brand)
+    return withOrganizationCatalog(brandConnections(await renameAliasedModels(conn, list), brand), workspaceId)
 }
 
 export async function setWorkspaceDefaultModel(workspaceId: number, pick: BoxDefault | null): Promise<void> {
+    if (pick) await assertModelOffered(workspaceId, pick)
     await engineSetBoxDefault(await getWorkspaceConnection(workspaceId), pick)
 }
 
@@ -496,7 +497,7 @@ function connectionView(source: BoxConnection, list: BoxConnectionsList, credit:
 export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiConnectionsView> {
     const engine = await findWorkspaceEngine(ctx.workspace.id)
     const brand = await getBrand()
-    const list = engine ? brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand) : { connections: [], default: null, backups: NO_BOX_BACKUPS }
+    const list = engine ? await withOrganizationCatalog(brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand), ctx.workspace.id) : { connections: [], default: null, backups: NO_BOX_BACKUPS }
     const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
     const pick = effectiveDefault(list.default)
     const taken = list.connections.map(connection => connection.name)

@@ -113,8 +113,9 @@ export async function grantRerunTopup(workspaceId: number, micros: number): Prom
     return !error
 }
 
-// engineAgentId is the coworker that made the call, null when the box did not say.
-type RerunUsage = { workspaceId: number; engineAgentId?: string | null; model: string; tier: RerunTier; inputTokens: number; outputTokens: number; costMicros: number }
+// engineAgentId is the coworker that made the call, null when the box did not say. A model of an
+// organization's catalogue is no tier: null.
+type RerunUsage = { workspaceId: number; engineAgentId?: string | null; model: string; tier: RerunTier | null; inputTokens: number; outputTokens: number; costMicros: number }
 
 export async function recordRerunUsage(params: RerunUsage): Promise<void> {
     // Spends the month's budget first and falls through to the top-up, which is what keeps a

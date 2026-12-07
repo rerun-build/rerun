@@ -730,5 +730,7 @@
     "featureUnavailable": "此工作區無法使用這項功能。",
     "organizationModelKeyRefused": "OpenRouter 未接受此金鑰。請檢查後再試一次。",
     "organizationModelKeyMissing": "請先新增 OpenRouter 金鑰再使用。",
+    "workspaceModelsNoneAllowed": "請至少允許一個模型。",
+    "modelNotAllowed": "您的組織未在此工作區提供這個模型。",
     "organizationModelUnknown": "OpenRouter 沒有名為 {model} 的模型。請檢查名稱。"
 }

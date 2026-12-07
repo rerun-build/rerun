@@ -730,5 +730,7 @@
     "featureUnavailable": "Bu özellik bu çalışma alanında kullanılamıyor.",
     "organizationModelKeyRefused": "OpenRouter bu anahtarı kabul etmedi. Kontrol edip tekrar deneyin.",
     "organizationModelKeyMissing": "Kullanmadan önce bir OpenRouter anahtarı ekleyin.",
+    "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
+    "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin."
 }

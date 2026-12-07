@@ -1,6 +1,6 @@
 import { BILLING_ENABLED, rerunCreditTotalMicros } from '@rerun/cloud/billing'
 import type { HubRerunCredit } from '@rerun/contracts'
-import { organizationModelKeyOf } from '@/ee/services/organization-models.service'
+import { workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
 import { ensureCurrentPeriod, getWorkspaceBudget, remainingMicros } from '@/ee/services/rerunBudget.service'
 
 export function isAiStatusHubTool(name: string): name is 'rerun_credit' {
@@ -13,7 +13,7 @@ export async function readRerunCredit(workspaceId: number): Promise<{ credit: Hu
     if (!BILLING_ENABLED) return { credit: null }
     const stored = await getWorkspaceBudget(workspaceId)
     if (!stored) return { credit: null }
-    if (stored.managed && (await organizationModelKeyOf(workspaceId))) return { credit: null }
+    if (stored.managed && (await workspaceModelPlanOf(workspaceId))?.key) return { credit: null }
     const budget = await ensureCurrentPeriod(stored)
     return {
         credit: {
