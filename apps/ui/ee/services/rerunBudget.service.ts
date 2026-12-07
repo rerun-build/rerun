@@ -90,7 +90,10 @@ async function stampPeriod(budget: WorkspaceBudget, reset: boolean): Promise<Wor
     const anchor = new Date().toISOString()
     const update: Database['public']['Tables']['workspaces']['Update'] = reset ? { rerun_used_micros: 0, rerun_period_anchor: anchor } : { rerun_period_anchor: anchor }
 
-    await supabase.from('workspaces').update<Database['public']['Tables']['workspaces']['Update']>(update).eq('id', budget.workspaceId)
+    // A failed write still answers with the new month: the next call stamps it again, and refusing
+    // this one would tell the workspace its credit is spent while it is not.
+    const { error } = await supabase.from('workspaces').update<Database['public']['Tables']['workspaces']['Update']>(update).eq('id', budget.workspaceId)
+    if (error) console.error('[credit] failed to stamp the period', budget.workspaceId, error.message)
     return { ...budget, usedMicros: reset ? 0 : budget.usedMicros, periodAnchor: anchor }
 }
 
@@ -117,12 +120,20 @@ export async function grantRerunTopup(workspaceId: number, micros: number): Prom
 // organization's catalogue is no tier: null.
 type RerunUsage = { workspaceId: number; engineAgentId?: string | null; model: string; tier: RerunTier | null; inputTokens: number; outputTokens: number; costMicros: number }
 
+// A debit that did not land still records the call, so what was spent can be found again, then
+// throws: the caller is the one that knows how loud to be.
 export async function recordRerunUsage(params: RerunUsage): Promise<void> {
     // Spends the month's budget first and falls through to the top-up, which is what keeps a
     // signup allowance from being wiped by the plan's budget landing on the row.
-    await createServiceRoleClient().rpc('consume_rerun_credit', { p_workspace_id: params.workspaceId, p_micros: params.costMicros })
+    const debit = await consumeRerunCredit(params.workspaceId, params.costMicros)
     await insertRerunUsage(params, true)
+    if (debit) throw debit
     void announceLowCredit(params.workspaceId, params.costMicros)
+}
+
+async function consumeRerunCredit(workspaceId: number, micros: number): Promise<Error | null> {
+    const { error } = await createServiceRoleClient().rpc('consume_rerun_credit', { p_workspace_id: workspaceId, p_micros: micros })
+    return error ? new Error(`[credit] failed to take ${micros} micros off workspace ${workspaceId}: ${error.message}`) : null
 }
 
 // Told once, on the call that crosses the line: the one before it still had more than the share.
@@ -161,7 +172,7 @@ export async function recordOrganizationKeyUsage(params: RerunUsage): Promise<vo
 }
 
 async function insertRerunUsage(params: RerunUsage, billed: boolean, paidBy: 'rerun' | 'organization' = 'rerun'): Promise<void> {
-    await createServiceRoleClient()
+    const { error } = await createServiceRoleClient()
         .from('rerun_usage_events')
         .insert<Database['public']['Tables']['rerun_usage_events']['Insert']>({
             workspace_id: params.workspaceId,
@@ -174,14 +185,16 @@ async function insertRerunUsage(params: RerunUsage, billed: boolean, paidBy: 're
             output_tokens: params.outputTokens,
             cost_micros: params.costMicros,
         })
+    if (error) throw new Error(`[credit] failed to record the usage of workspace ${params.workspaceId} (${params.costMicros} micros): ${error.message}`)
 }
 
 // A paid data call: what Treg charged us and what the workspace is billed for it, off the same
 // credit as the models. A call nobody was charged for is still recorded, a miss is worth seeing.
 export async function recordPaidDataUsage(event: Database['public']['Tables']['paid_data_events']['Insert']): Promise<void> {
-    const supabase = createServiceRoleClient()
-    if (event.billed_micros) await supabase.rpc('consume_rerun_credit', { p_workspace_id: event.workspace_id, p_micros: event.billed_micros })
-    await supabase.from('paid_data_events').insert<Database['public']['Tables']['paid_data_events']['Insert']>(event)
+    const debit = event.billed_micros ? await consumeRerunCredit(event.workspace_id, event.billed_micros) : null
+    const { error } = await createServiceRoleClient().from('paid_data_events').insert<Database['public']['Tables']['paid_data_events']['Insert']>(event)
+    if (debit) throw debit
+    if (error) throw new Error(`[credit] failed to record the paid data call of workspace ${event.workspace_id}: ${error.message}`)
 }
 
 export type PendingPaidCall = { capability: string; outcome: string; providerCostMicros: number }
@@ -226,14 +239,18 @@ export async function findPaidCall(workspaceId: number, tregCallId: string): Pro
 export async function settlePaidCall(workspaceId: number, tregCallId: string, outcome: 'ok' | 'miss' | 'error', micros: number): Promise<boolean> {
     const supabase = createServiceRoleClient()
     const billed = outcome === 'ok' ? micros : 0
-    const { data } = await supabase
+    const { data, error } = await supabase
         .from('paid_data_events')
         .update<Database['public']['Tables']['paid_data_events']['Update']>({ outcome, billed_micros: billed, ...(outcome === 'ok' ? {} : { provider_cost_micros: 0 }) })
         .eq('workspace_id', workspaceId)
         .eq('treg_call_id', tregCallId)
         .eq('outcome', 'pending')
         .select('id')
+    if (error) console.error('[credit] failed to settle a paid generation', workspaceId, tregCallId, error.message)
     if (!data?.length) return false
-    if (billed) await supabase.rpc('consume_rerun_credit', { p_workspace_id: workspaceId, p_micros: billed })
+    // The row is settled whatever happens next: a debit that fails here is logged, never retried by
+    // a later poll, which would find the row out of `pending`.
+    const debit = billed ? await consumeRerunCredit(workspaceId, billed) : null
+    if (debit) console.error(debit.message, { tregCallId })
     return true
 }

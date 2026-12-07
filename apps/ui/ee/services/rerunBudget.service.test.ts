@@ -14,6 +14,7 @@ function budgetWith(periodAnchor: string | null): WorkspaceBudget {
 
 beforeEach(() => {
     vi.clearAllMocks()
+    eq.mockResolvedValue({ error: null })
     vi.mocked(createServiceRoleClient).mockReturnValue({ from: () => ({ update }) } as never)
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-14T10:00:00.000Z'))
@@ -69,6 +70,18 @@ describe('ensureCurrentPeriod', () => {
 
         expect(update).toHaveBeenCalledWith({ rerun_used_micros: 0, rerun_period_anchor: '2026-09-14T10:00:00.000Z' })
         expect(result.usedMicros).toBe(0)
+    })
+
+    // Refusing the call would tell the workspace its credit is spent: the next call stamps it again.
+    it('logs a new month it could not write, and still answers with it', async () => {
+        eq.mockResolvedValue({ error: { message: 'db down' } })
+        const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        const result = await ensureCurrentPeriod(budgetWith('2026-08-01T10:00:00.000Z'))
+
+        expect(result.usedMicros).toBe(0)
+        expect(logged).toHaveBeenCalledWith('[credit] failed to stamp the period', 42, 'db down')
+        logged.mockRestore()
     })
 
     it('still starts a new month for a workspace of its own with nothing left', async () => {

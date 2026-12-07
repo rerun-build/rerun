@@ -172,6 +172,17 @@ describe('POST /api/llm/chat/completions', () => {
         expect(recordRerunUsage).toHaveBeenLastCalledWith(expect.objectContaining({ engineAgentId: 'prospector' }))
     })
 
+    it('logs a usage that could not be recorded', async () => {
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.001 } }))
+        vi.mocked(recordRerunUsage).mockRejectedValue(new Error('[credit] failed to take 1000 micros off workspace 1: db down'))
+        const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        const response = await POST(request())
+        await response.text()
+        await vi.waitFor(() => expect(logged).toHaveBeenCalledWith('[llm] usage not recorded', '[credit] failed to take 1000 micros off workspace 1: db down'))
+        expect(response.status).toBe(200)
+    })
+
     // A box that gives up on a call (its run stopped, its tool timed out) must not leave OpenRouter
     // generating, and billing, an answer nobody will read.
     it('cancels the upstream stream when the box hangs up', async () => {

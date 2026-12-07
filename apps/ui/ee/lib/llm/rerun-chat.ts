@@ -79,7 +79,7 @@ export async function POST(req: Request) {
             inputTokens: usage.prompt_tokens ?? 0,
             outputTokens: usage.completion_tokens ?? 0,
             costMicros: Math.round(usage.cost * MICROS_PER_USD),
-        }).catch(() => {})
+        }).catch(logUsageFailure)
     }
 
     // The wrapper asks OpenRouter for the real credit cost and reads it back from the last frame,
@@ -114,7 +114,7 @@ async function withModelKey(req: Request, body: Record<string, unknown>, call: K
         if (typeof usage.cost !== 'number') return
         const costMicros = Math.round(usage.cost * MICROS_PER_USD)
         addWorkspaceKeySpend(workspaceId, costMicros)
-        void recordOrganizationKeyUsage({ workspaceId, engineAgentId, model, tier: entry.tier, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? 0, costMicros }).catch(() => {})
+        void recordOrganizationKeyUsage({ workspaceId, engineAgentId, model, tier: entry.tier, inputTokens: usage.prompt_tokens ?? 0, outputTokens: usage.completion_tokens ?? 0, costMicros }).catch(logUsageFailure)
     }
     // Only Rerun's own tiers keep Rerun's reasoning: a model the organization picked takes what the box sent.
     const reasoning = entry.tier && model === RERUN_UPSTREAM_MODELS[entry.tier] ? RERUN_TIER_REASONING[entry.tier] : undefined
@@ -130,6 +130,11 @@ async function withModelKey(req: Request, body: Record<string, unknown>, call: K
     if (keyError !== key.error) after(() => markModelKey(key.owner, keyError))
     if (!upstream.ok) after(() => logUpstreamRefusal(upstream.clone(), { workspaceId, engineAgentId, model }))
     return upstream
+}
+
+// The answer has gone to the box by then: a debit or a record that did not land can only be said here.
+function logUsageFailure(err: unknown): void {
+    console.error('[llm] usage not recorded', err instanceof Error ? err.message : err)
 }
 
 // The box only keeps OpenRouter's top-level message, "Provider returned error", while the reason the
