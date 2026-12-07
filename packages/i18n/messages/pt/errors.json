@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Primeiro confirme que é você com um dos seus métodos.",
     "twoStepLoadFailed": "Não foi possível carregar suas configurações de segurança.",
     "twoStepSetupFailed": "Não foi possível ativar a verificação em duas etapas. Tente de novo.",
+    "twoStepSetupUncertain": "A verificação em duas etapas não foi ativada, mas sua conta ainda pode pedi-la ao entrar. Fale com o suporte antes de sair.",
     "twoStepRemoveFailed": "Não foi possível remover este método.",
     "twoStepCodesFailed": "Não foi possível gerar novos códigos de backup.",
     "twoStepNotYours": "Este método não está na sua conta.",

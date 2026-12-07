@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Confirmez d'abord que c'est vous avec l'une de vos méthodes.",
     "twoStepLoadFailed": "Impossible de charger vos paramètres de sécurité.",
     "twoStepSetupFailed": "Impossible d'activer la validation en deux étapes. Veuillez réessayer.",
+    "twoStepSetupUncertain": "La validation en deux étapes ne s'est pas activée, et votre compte pourrait quand même la demander à la connexion. Contactez le support avant de vous déconnecter.",
     "twoStepRemoveFailed": "Impossible de supprimer cette méthode.",
     "twoStepCodesFailed": "Impossible de générer de nouveaux codes de secours.",
     "twoStepNotYours": "Cette méthode n'est pas liée à votre compte.",

@@ -189,21 +189,45 @@ export async function finishTwoStepSetupAction(params: { factorId: string }): Pr
         firstMethod = hasTwoStep(current.app_metadata) ? null : { client, userId: account.id }
         return { ok: true, codes: await turnOnTwoStep(client, current, record) }
     } catch (err) {
-        if (firstMethod) await undoFirstMethod(firstMethod.client, firstMethod.userId, params.factorId)
+        console.error('[two-step] turning on with the authenticator app failed', err)
+        if (firstMethod && !(await rollBackFirstMethod(firstMethod.client, firstMethod.userId, { factorId: params.factorId }))) return failure('twoStepSetupUncertain')
         return failureOf(err, 'twoStepSetupFailed')
     }
 }
 
 async function deleteRecoveryFactors(client: Awaited<ReturnType<typeof createClient>>, userId: string) {
-    const { data } = await client.auth.mfa.listFactors()
+    const { data, error } = await client.auth.mfa.listFactors()
+    if (error) console.error('[two-step] rollback: recovery factors not listed', userId, error.message)
     for (const factor of data?.all ?? []) {
-        if (factor.friendly_name === TWO_STEP_RECOVERY_FACTOR_NAME) await deleteFactor(userId, factor.id).catch(() => {})
+        if (factor.friendly_name === TWO_STEP_RECOVERY_FACTOR_NAME) await deleteFactor(userId, factor.id).catch(logRollbackFailure('recovery factor left', userId))
     }
 }
 
-async function undoFirstMethod(client: Awaited<ReturnType<typeof createClient>>, userId: string, factorId: string) {
+function logRollbackFailure(what: string, userId: string) {
+    return (err: unknown) => console.error(`[two-step] rollback: ${what}`, userId, err)
+}
+
+// What a first method left behind when turning two-step on failed half way. The flag goes first: an
+// account that asks for a second step it never got its codes for is locked out, while a factor or a
+// passkey left over only shows in its settings. False when the flag may still be on.
+async function rollBackFirstMethod(client: Awaited<ReturnType<typeof createClient>>, userId: string, method: { factorId: string } | { passkeyId: string }): Promise<boolean> {
+    const flagOff = await writeTwoStepFlag(userId, false).then(
+        () => true,
+        err => {
+            logRollbackFailure('flag left on', userId)(err)
+            return false
+        },
+    )
     await deleteRecoveryFactors(client, userId)
-    await deleteFactor(userId, factorId).catch(() => {})
+    if ('factorId' in method) {
+        await deleteFactor(userId, method.factorId).catch(logRollbackFailure('authenticator app left', userId))
+    } else {
+        const { passkeyId } = method
+        await readTwoStep(userId)
+            .then(record => writeTwoStep(userId, { ...record, passkeys: (record.passkeys ?? []).filter(passkey => passkey.id !== passkeyId) }))
+            .catch(logRollbackFailure('passkey left', userId))
+    }
+    return flagOff
 }
 
 // A passkey is set up on the hub's own address only. On an account with two-step already on, from a
@@ -249,16 +273,10 @@ export async function finishPasskeySetupAction(params: { response: RegistrationR
         firstMethod = hasTwoStep(account.app_metadata) ? null : { client, userId: account.id, passkeyId: verified.passkey.id }
         return { ok: true, passkeyId: verified.passkey.id, codes: await turnOnTwoStep(client, account, record) }
     } catch (err) {
-        if (firstMethod) await undoFirstPasskey(firstMethod.client, firstMethod.userId, firstMethod.passkeyId)
+        console.error('[two-step] turning on with a passkey failed', err)
+        if (firstMethod && !(await rollBackFirstMethod(firstMethod.client, firstMethod.userId, { passkeyId: firstMethod.passkeyId }))) return failure('twoStepSetupUncertain')
         return failureOf(err, 'twoStepSetupFailed')
     }
-}
-
-async function undoFirstPasskey(client: Awaited<ReturnType<typeof createClient>>, userId: string, passkeyId: string) {
-    await deleteRecoveryFactors(client, userId)
-    const record = await readTwoStep(userId)
-    await writeTwoStep(userId, { ...record, passkeys: (record.passkeys ?? []).filter(passkey => passkey.id !== passkeyId) }).catch(() => {})
-    await writeTwoStepFlag(userId, false).catch(() => {})
 }
 
 export async function renamePasskeyAction(params: { passkeyId: string; name: string }): Promise<ActionResult> {

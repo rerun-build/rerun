@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Bestätige zuerst mit einer deiner Methoden, dass du es bist.",
     "twoStepLoadFailed": "Deine Sicherheitseinstellungen konnten nicht geladen werden.",
     "twoStepSetupFailed": "Die Bestätigung in zwei Schritten konnte nicht eingeschaltet werden. Bitte versuch es erneut.",
+    "twoStepSetupUncertain": "Die Bestätigung in zwei Schritten wurde nicht eingeschaltet, dein Konto fragt sie bei der Anmeldung aber vielleicht trotzdem ab. Melde dich beim Support, bevor du dich abmeldest.",
     "twoStepRemoveFailed": "Diese Methode konnte nicht entfernt werden.",
     "twoStepCodesFailed": "Neue Backup-Codes konnten nicht erstellt werden.",
     "twoStepNotYours": "Diese Methode gehört nicht zu deinem Konto.",

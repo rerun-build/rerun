@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "먼저 등록한 방법 중 하나로 본인 확인을 해 주세요.",
     "twoStepLoadFailed": "보안 설정을 불러오지 못했어요.",
     "twoStepSetupFailed": "2단계 인증을 켜지 못했어요. 다시 시도해 주세요.",
+    "twoStepSetupUncertain": "2단계 인증을 켜지 못했지만, 로그인할 때 계정에서 여전히 요구할 수 있어요. 로그아웃하기 전에 지원팀에 문의해 주세요.",
     "twoStepRemoveFailed": "이 방법을 삭제하지 못했어요.",
     "twoStepCodesFailed": "새 백업 코드를 만들지 못했어요.",
     "twoStepNotYours": "이 방법은 내 계정에 없어요.",

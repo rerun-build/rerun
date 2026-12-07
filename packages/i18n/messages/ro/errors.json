@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Confirmați mai întâi că sunteți dumneavoastră cu una dintre metode.",
     "twoStepLoadFailed": "Setările de securitate nu au putut fi încărcate.",
     "twoStepSetupFailed": "Verificarea în doi pași nu a putut fi activată. Încercați din nou.",
+    "twoStepSetupUncertain": "Verificarea în doi pași nu a fost activată, dar contul dvs. ar putea să o ceară totuși la conectare. Contactați asistența înainte să vă deconectați.",
     "twoStepRemoveFailed": "Această metodă nu a putut fi eliminată.",
     "twoStepCodesFailed": "Nu s-au putut genera coduri de rezervă noi.",
     "twoStepNotYours": "Această metodă nu aparține contului dumneavoastră.",

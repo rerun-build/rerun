@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Primero confirma que eres tú con uno de tus métodos.",
     "twoStepLoadFailed": "No se pudo cargar tu configuración de seguridad.",
     "twoStepSetupFailed": "No se pudo activar la verificación en dos pasos. Inténtalo de nuevo.",
+    "twoStepSetupUncertain": "La verificación en dos pasos no se activó y es posible que tu cuenta la pida igualmente al iniciar sesión. Contacta con soporte antes de cerrar sesión.",
     "twoStepRemoveFailed": "No se pudo quitar este método.",
     "twoStepCodesFailed": "No se pudieron generar nuevos códigos de respaldo.",
     "twoStepNotYours": "Este método no pertenece a tu cuenta.",

@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Önce yöntemlerinizden biriyle siz olduğunuzu doğrulayın.",
     "twoStepLoadFailed": "Güvenlik ayarlarınız yüklenemedi.",
     "twoStepSetupFailed": "İki adımlı doğrulama açılamadı. Lütfen tekrar deneyin.",
+    "twoStepSetupUncertain": "İki adımlı doğrulama açılamadı, ancak hesabınız girişte yine de bunu isteyebilir. Oturumu kapatmadan önce destekle iletişime geçin.",
     "twoStepRemoveFailed": "Bu yöntem kaldırılamadı.",
     "twoStepCodesFailed": "Yeni yedek kodlar oluşturulamadı.",
     "twoStepNotYours": "Bu yöntem hesabınıza ait değil.",

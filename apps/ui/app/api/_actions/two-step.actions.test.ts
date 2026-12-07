@@ -16,6 +16,9 @@ const auth = vi.hoisted(() => ({
     writes: [] as (TwoStepRecord | null)[],
     flags: [] as boolean[],
     adminDeleteError: null as string | null,
+    twoStepOn: true,
+    signOutFails: false,
+    flagWriteFails: false,
     enrollRecoveryFactor: vi.fn(),
     deviceWrites: [] as { table: string; payload: unknown; filters: unknown[][] }[],
 }))
@@ -26,7 +29,7 @@ function removeFactor(factorId: string) {
 }
 
 const USER_ID = 'user-oren'
-const account = () => ({ id: USER_ID, is_anonymous: false, app_metadata: { two_step: true }, factors: auth.factors.map(factor => ({ ...factor })) })
+const account = () => ({ id: USER_ID, is_anonymous: false, app_metadata: { two_step: auth.twoStepOn }, factors: auth.factors.map(factor => ({ ...factor })) })
 
 const userClient = {
     auth: {
@@ -36,7 +39,10 @@ const userClient = {
             auth.tokenAal = auth.session.aal
             return { data: {}, error: null }
         },
-        signOut: async () => ({ error: null }),
+        signOut: async () => {
+            if (auth.signOutFails) throw new Error('auth server unreachable')
+            return { error: null }
+        },
         mfa: {
             getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: auth.tokenAal }, error: null }),
             listFactors: async () => ({ data: { all: auth.factors }, error: null }),
@@ -88,11 +94,12 @@ vi.mock('@/lib/auth/two-step/store', () => ({
         auth.record = record ?? {}
     },
     writeTwoStepFlag: async (_userId: string, on: boolean) => {
+        if (auth.flagWriteFails && !on) throw new Error('auth server unreachable')
         auth.flags.push(on)
     },
 }))
 
-const { getSecurityAction, removeTwoStepMethodAction, signOutOtherSessionsAction } = await import('./two-step.actions')
+const { finishTwoStepSetupAction, getSecurityAction, removeTwoStepMethodAction, signOutOtherSessionsAction } = await import('./two-step.actions')
 
 const APP: FakeFactor = { id: 'factor-app', friendly_name: 'Authenticator app', factor_type: 'totp', status: 'verified', created_at: '2026-11-27T16:04:34Z' }
 const RECOVERY: FakeFactor = { id: 'factor-recovery', friendly_name: TWO_STEP_RECOVERY_FACTOR_NAME, factor_type: 'totp', status: 'verified', created_at: '2026-11-27T16:06:06Z' }
@@ -107,7 +114,59 @@ beforeEach(() => {
     auth.flags = []
     auth.deviceWrites = []
     auth.adminDeleteError = null
+    auth.twoStepOn = true
+    auth.signOutFails = false
+    auth.flagWriteFails = false
     auth.enrollRecoveryFactor.mockReset().mockResolvedValue({ factorId: 'factor-recovery-2', sealedSecret: 'sealed-2' })
+})
+
+describe('finishTwoStepSetupAction', () => {
+    beforeEach(() => {
+        auth.twoStepOn = false
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+    })
+
+    it('turns two-step on with the first method and hands its backup codes over', async () => {
+        const result = await finishTwoStepSetupAction({ factorId: APP.id })
+
+        expect(result).toMatchObject({ ok: true, codes: expect.any(Array) })
+        expect(auth.flags).toEqual([true])
+    })
+
+    // The flag was already on when the rest failed: left there, the account asks for a second step
+    // whose backup codes nobody ever saw.
+    it('takes the flag and the method back when turning on fails half way', async () => {
+        auth.signOutFails = true
+
+        const result = await finishTwoStepSetupAction({ factorId: APP.id })
+
+        expect(result).toMatchObject({ ok: false })
+        expect(result).not.toMatchObject({ code: 'twoStepSetupUncertain' })
+        expect(auth.flags).toEqual([true, false])
+        expect(auth.factors).toEqual([])
+    })
+
+    it('says so when the flag could not be taken back, rather than a plain failure', async () => {
+        auth.signOutFails = true
+        auth.flagWriteFails = true
+
+        const result = await finishTwoStepSetupAction({ factorId: APP.id })
+
+        expect(result).toMatchObject({ ok: false, code: 'twoStepSetupUncertain' })
+        expect(auth.factors).toEqual([])
+        expect(console.error).toHaveBeenCalledWith('[two-step] rollback: flag left on', USER_ID, expect.any(Error))
+    })
+
+    it('goes on taking back the rest when a factor cannot be removed', async () => {
+        auth.signOutFails = true
+        auth.adminDeleteError = 'auth down'
+
+        const result = await finishTwoStepSetupAction({ factorId: APP.id })
+
+        expect(result).not.toMatchObject({ code: 'twoStepSetupUncertain' })
+        expect(auth.flags).toEqual([true, false])
+        expect(console.error).toHaveBeenCalledWith('[two-step] rollback: authenticator app left', USER_ID, expect.any(Error))
+    })
 })
 
 describe('removeTwoStepMethodAction', () => {

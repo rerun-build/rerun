@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "请先用您的一种验证方式确认是您本人。",
     "twoStepLoadFailed": "无法加载您的安全设置。",
     "twoStepSetupFailed": "无法开启两步验证，请重试。",
+    "twoStepSetupUncertain": "两步验证未能开启，但您的账号登录时仍可能要求验证。请在退出登录前联系支持团队。",
     "twoStepRemoveFailed": "无法移除此验证方式。",
     "twoStepCodesFailed": "无法生成新的备用码。",
     "twoStepNotYours": "此验证方式不属于您的账号。",

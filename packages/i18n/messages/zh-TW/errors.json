@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "請先用您的其中一種驗證方式確認是您本人。",
     "twoStepLoadFailed": "無法載入您的安全性設定。",
     "twoStepSetupFailed": "無法開啟兩步驟驗證，請再試一次。",
+    "twoStepSetupUncertain": "兩步驟驗證未能開啟，但您的帳號登入時仍可能要求驗證。請在登出前聯絡支援團隊。",
     "twoStepRemoveFailed": "無法移除這個驗證方式。",
     "twoStepCodesFailed": "無法產生新的備用碼。",
     "twoStepNotYours": "這個驗證方式不屬於您的帳號。",

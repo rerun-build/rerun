@@ -85,7 +85,8 @@
         "slackLinkExpired": "Shown when someone opens the Slack allow link after it expired or after the coworker was removed.",
         "featureUnavailable": "Refusal of a feature the organization (an agency) that runs the workspace has switched off for its client. The client never learns the agency's settings: say it is not available here.",
         "organizationModelKeyRefused": "An agency pasted an OpenRouter API key that OpenRouter's check refused.",
-        "organizationModelUnknown": "An agency typed the id of an AI model that OpenRouter does not list. {model} is that id, like anthropic/claude-sonnet-4.5: keep it as it is."
+        "organizationModelUnknown": "An agency typed the id of an AI model that OpenRouter does not list. {model} is that id, like anthropic/claude-sonnet-4.5: keep it as it is.",
+        "twoStepSetupUncertain": "Shown when turning two-step verification on failed half way and could not be undone: the account may ask for a second step the person never got backup codes for, so they must reach support before signing out."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -93,6 +94,7 @@
     "twoStepConfirmFirst": "Confirm it's you with one of your methods first.",
     "twoStepLoadFailed": "Could not load your security settings.",
     "twoStepSetupFailed": "Could not turn on two-step verification. Please try again.",
+    "twoStepSetupUncertain": "Two-step verification did not turn on, and your account may still ask for it at sign-in. Contact support before you sign out.",
     "twoStepRemoveFailed": "Could not remove this method.",
     "twoStepCodesFailed": "Could not make new backup codes.",
     "twoStepNotYours": "This method is not on your account.",

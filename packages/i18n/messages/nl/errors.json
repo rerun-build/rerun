@@ -5,6 +5,7 @@
     "twoStepConfirmFirst": "Bevestig eerst met een van je methoden dat jij het bent.",
     "twoStepLoadFailed": "Kan je beveiligingsinstellingen niet laden.",
     "twoStepSetupFailed": "Kan verificatie in twee stappen niet aanzetten. Probeer het opnieuw.",
+    "twoStepSetupUncertain": "Verificatie in twee stappen is niet aangezet, maar je account kan er bij het inloggen toch om vragen. Neem contact op met support voordat je uitlogt.",
     "twoStepRemoveFailed": "Kan deze methode niet verwijderen.",
     "twoStepCodesFailed": "Kan geen nieuwe back-upcodes maken.",
     "twoStepNotYours": "Deze methode hoort niet bij je account.",
