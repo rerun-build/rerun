@@ -7,7 +7,7 @@ import { modelContextWindow } from '@rerun/contracts'
 import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens } from './estimate.js'
 import { tailStartIndex } from './split.js'
-import { pruneToolOutputs } from './prune.js'
+import { pruneToolOutputs, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './repair.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { compactionThreshold } from './compact.js'
@@ -73,6 +73,35 @@ describe('tailStartIndex', () => {
     it('returns 0 when everything fits in the budget', () => {
         const messages = [userText('a'), userText('b')]
         expect(tailStartIndex(messages, 1_000_000)).toBe(0)
+    })
+})
+
+describe('withSavedResultsAsPointers', () => {
+    const page = (path: string, body = 'p'.repeat(5_000)) => `[200] https://example.com\nSaved whole: ${path} (read or grep it)\n\n${body}`
+    const fetched = (id: string, value: string, name = 'web_fetch'): ModelMessage[] => [
+        { role: 'assistant', content: [{ type: 'tool-call', toolCallId: id, toolName: name, input: {} }] } as ModelMessage,
+        { role: 'tool', content: [{ type: 'tool-result', toolCallId: id, toolName: name, output: { type: 'text', value } }] } as ModelMessage,
+    ]
+    const sent = (messages: ModelMessage[]) => JSON.stringify(messages)
+    const everyCopy = { exists: () => true }
+
+    it('keeps whole a result whose copy is gone, and the browser answer with its links and screenshot', () => {
+        const history = [userText('read'), ...fetched('c1', page('.rerun/pages/gone.md')), ...fetched('c2', page('.rerun/pages/b.html'), 'browser_navigate'), userText('next')]
+        expect(sent(withSavedResultsAsPointers(history, { exists: path => path !== '.rerun/pages/gone.md' }).messages)).toBe(sent(history))
+    })
+
+    // A page is saved once per address: its copy is the later read, which the earlier result cannot stand for.
+    it('keeps whole the earlier read of a page read again since', () => {
+        const history = [userText('read'), ...fetched('c1', page('.rerun/pages/a.md', 'old '.repeat(1_000))), userText('again'), ...fetched('c2', page('.rerun/pages/a.md', 'new '.repeat(1_000))), userText('compare')]
+        const out = sent(withSavedResultsAsPointers(history, everyCopy).messages)
+        expect(out).toContain('old old')
+        expect(out).not.toContain('new new')
+    })
+
+    it('leaves the turn a run carries on whole, and counts what the last turn gave up', () => {
+        const history = [userText('read'), ...fetched('c1', page('.rerun/pages/a.md'))]
+        expect(sent(withSavedResultsAsPointers(history, { ...everyCopy, keepLastTurn: true }).messages)).toBe(sent(history))
+        expect(withSavedResultsAsPointers(history, everyCopy).lastTurnChars).toBeGreaterThan(5_000)
     })
 })
 

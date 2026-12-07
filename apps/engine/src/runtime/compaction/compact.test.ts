@@ -88,6 +88,9 @@ vi.mock('../../db/repos/checkpoints.js', () => ({
 
 const { afterEach, describe, expect, it } = await import('vitest')
 const { prepareRunHistory } = await import('./compact.js')
+const { mkdir, writeFile } = await import('node:fs/promises')
+const { join } = await import('node:path')
+const { workspaceDir } = await import('../../config/paths.js')
 
 const CHUNK = 40_000
 
@@ -215,6 +218,28 @@ describe('prepareRunHistory', () => {
         await prepareRunHistory(context().ctx, 'system')
 
         expect(state.prompts).toHaveLength(0)
+    })
+
+    // A page read in an earlier turn is saved whole: the model reads it again from there when it needs
+    // it, rather than every later call paying for it. A result with no copy stays as it came.
+    it('sends the saved results of earlier turns as their pointer, and a result with no copy whole', async () => {
+        const page = `[200] https://example.com\nSaved whole: .rerun/pages/example.md (read or grep it for anything this result leaves out)\n\n${'p'.repeat(5_000)}`
+        await mkdir(join(workspaceDir('compact-agent'), '.rerun/pages'), { recursive: true })
+        await writeFile(join(workspaceDir('compact-agent'), '.rerun/pages/example.md'), 'the page')
+        state.rows = [
+            row(0, 'user', 'read the page'),
+            row(1, 'assistant', [{ type: 'tool-call', toolCallId: 'c1', toolName: 'web_fetch', input: { url: 'https://example.com' } }, { type: 'tool-call', toolCallId: 'c2', toolName: 'db_query', input: { sql: 'select 1' } }]),
+            row(2, 'tool', [
+                { type: 'tool-result', toolCallId: 'c1', toolName: 'web_fetch', output: { type: 'text', value: page } },
+                { type: 'tool-result', toolCallId: 'c2', toolName: 'db_query', output: { type: 'text', value: 'r'.repeat(5_000) } },
+            ]),
+            row(3, 'assistant', 'Read.'),
+        ]
+        const history = JSON.stringify(await prepareRunHistory(context().ctx, 'system'))
+
+        expect(history).not.toContain('p'.repeat(100))
+        expect(history).toContain('the whole page is saved at .rerun/pages/example.md')
+        expect(history).toContain('r'.repeat(5_000))
     })
 
     it('strips the reasoning of stored turns', async () => {

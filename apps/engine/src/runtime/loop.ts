@@ -701,7 +701,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                       return undefined
                   })
                 : undefined
-        const stored = await prepareRunHistory(ctx, systemPromptText(system), runOverride, shared, toolChars, repeatId)
+        const stored = await prepareRunHistory(ctx, systemPromptText(system), runOverride, shared, toolChars, repeatId, continuing)
         const history = repairToolPairs(CLI_PROVIDERS.has(provider) ? stored : withToolResultsInToolMessages(stored))
 
         const [memories, mcpServers] = await Promise.all([memoriesP, mcpServersP, cliAuthP])

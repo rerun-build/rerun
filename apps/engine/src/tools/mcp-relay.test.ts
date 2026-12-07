@@ -150,6 +150,20 @@ describe('relayMcpServer result cap', () => {
         expect((await client.listTools()).tools).toEqual([{ name: 'fetch', inputSchema: { type: 'object' } }])
     })
 
+    // GitHub's server sends a file it reads as an embedded resource: 546,000 characters went through.
+    it('cuts the text of an embedded resource like any other text', async () => {
+        const client = await clientOf({
+            agentId: 'relay-agent',
+            name: 'github',
+            tools: [{ name: 'get_file_contents', inputSchema: { type: 'object' } }],
+            call: async () => ({ content: [{ type: 'text', text: 'successfully downloaded text file' }, { type: 'resource', resource: { uri: 'repo://o/r/contents/big.json', mimeType: 'application/json', text: MEGABYTE } }] }),
+        })
+        const result = (await client.callTool({ name: 'get_file_contents', arguments: {} })) as { content: Array<{ type: string; text?: string }> }
+        expect(result.content.map(part => part.type)).toEqual(['text'])
+        expect(result.content[0].text!.length).toBeLessThan(TOOL_RESULT_CHAR_LIMIT + 1_000)
+        expect(result.content[0].text).toContain('successfully downloaded text file')
+    })
+
     it('cuts a 1 MB result, saves it whole in the workspace, and keeps an image part', async () => {
         const image = { type: 'image', data: 'aGk=', mimeType: 'image/png' }
         const client = await clientOf({

@@ -52,7 +52,15 @@ function withoutOutputSchema(tool: McpTool): McpTool {
     return listed
 }
 
-type ContentPart = { type: string; text?: string }
+type ContentPart = { type: string; text?: string; resource?: { text?: unknown } }
+
+// What the model reads of a part: its text, or the text of the resource it embeds. GitHub's server
+// answers a file read with the file as a resource, up to 546,000 characters in production (06/12/2026).
+function readText(part: ContentPart): string | undefined {
+    if (part.type === 'text') return part.text ?? ''
+    if (part.type === 'resource' && typeof part.resource?.text === 'string') return part.resource.text
+    return undefined
+}
 
 // The same limit as every other tool result: the text the model would read is cut and saved whole,
 // an image it sees as an image stays. Once the text goes through `guard`, the structured part, which
@@ -60,12 +68,12 @@ type ContentPart = { type: string; text?: string }
 async function capRelayedResult(agentId: string, toolName: string, result: McpCallResult, guard?: (text: string) => Promise<string>): Promise<McpCallResult> {
     if (!('content' in result) || !Array.isArray(result.content)) return result
     const content = result.content as ContentPart[]
-    const texts = content.filter(part => part.type === 'text').map(part => part.text ?? '')
+    const texts = content.map(readText).filter((text): text is string => text !== undefined)
     const text = texts.length > 0 ? texts.join('\n') : (JSON.stringify(result.structuredContent ?? '') ?? '')
     const carriesText = texts.length > 0 || result.structuredContent !== undefined
     if (text.length <= TOOL_RESULT_CHAR_LIMIT && (!guard || !carriesText)) return result
     const { structuredContent: _structuredContent, ...rest } = result
-    return { ...rest, content: [{ type: 'text', text: await capToolResult(agentId, toolName, text, guard) }, ...content.filter(part => part.type !== 'text')] } as McpCallResult
+    return { ...rest, content: [{ type: 'text', text: await capToolResult(agentId, toolName, text, guard) }, ...content.filter(part => readText(part) === undefined)] } as McpCallResult
 }
 
 export type HttpRelays = { servers: RunMcpServer[]; close: () => Promise<void> }

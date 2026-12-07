@@ -3,6 +3,9 @@ import type { LoadedConnection } from '../../connections/types.js'
 import { opencodeModel } from '../../connections/opencode-catalog.js'
 import { generateText, type LanguageModelUsage, type ModelMessage } from 'ai'
 import { COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { workspaceDir } from '../../config/paths.js'
 import { modelFor, type ModelOverride } from '../../agents/providers.js'
 import { sendsReasoningBack } from '../../agents/opencode.js'
 import { withoutQuickRepliesCalls } from '../../agents/quick-replies-stream.js'
@@ -22,7 +25,7 @@ import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
 import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
-import { savedPointerOf } from './prune.js'
+import { savedPointerOf, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs } from './repair.js'
 import { tailStartIndex } from './split.js'
 
@@ -242,7 +245,9 @@ async function measuredContextTokens(ctx: RunContext, checkpointCreatedAt: strin
     return (step?.inputTokens ?? 0) + (step?.outputTokens ?? 0)
 }
 
-export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string): Promise<ModelMessage[]> {
+// `system` is the prompt with the state of the workspace: the turn carries that state whole when the
+// history holds none of it. `keepLastTurn` is for a run that carries on a turn it already started.
+export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string, keepLastTurn = false): Promise<ModelMessage[]> {
     const agentId = ctx.agent.id
     const cp = await getLatestCheckpoint(agentId, ctx.sessionId)
     const rows = (await listMessagesAfter(agentId, ctx.sessionId, cp ? { id: cp.throughMessageId, createdAt: cp.throughCreatedAt } : undefined)).filter(row => row.id !== skipMessageId)
@@ -257,13 +262,16 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
         return [{ row: r, message: signSenders ? signHistoryMessage(spoken, r) : spoken }]
     })
     const liveMessages = live.map(entry => entry.message)
-    const working = priorSummary ? [priorSummary, ...liveMessages] : liveMessages
+    const whole = priorSummary ? [priorSummary, ...liveMessages] : liveMessages
+    // The summary reads the results whole; the model reads the earlier ones as their saved copy.
+    const { messages: working, lastTurnChars } = withSavedResultsAsPointers(whole, { exists: path => existsSync(join(workspaceDir(agentId), path)), keepLastTurn })
 
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return working
     const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
-    const measured = await measuredContextTokens(ctx, cp?.createdAt).catch(() => 0)
+    // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.
+    const measured = (await measuredContextTokens(ctx, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
     if (Math.max(measured, estimateTokens(working, system, toolChars, charsPerToken)) < threshold) return working
 
     const offset = priorSummary ? 1 : 0
@@ -275,7 +283,7 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'running' } })
 
     try {
-        const middle = working.slice(0, tailStart)
+        const middle = whole.slice(0, tailStart)
         const tail = working.slice(tailStart)
         const summary = await summarizeMiddle(ctx, override, middle, threshold)
         await recordCompactionUsage(ctx, 0, summary)
