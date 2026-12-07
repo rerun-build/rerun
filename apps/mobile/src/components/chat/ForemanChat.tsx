@@ -1,12 +1,11 @@
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, FOREMAN_KICKOFF_MARKER, hubPath, mobilePages, type ForemanSurface } from '@rerun/contracts'
 import { router } from 'expo-router'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { fetchForemanEngineFiles, fetchForemanState } from '@/api/foreman'
-import { markInboxRead } from '@/api/inbox'
 import { useAuth } from '@/auth/AuthProvider'
 import { takePendingAsk } from '@/chat/pending-ask'
 import { foremanEndpoints } from '@/chat/endpoints'
@@ -23,18 +22,12 @@ import { spacing } from '@/theme/tokens'
 
 import { CHAT_HEADER_HEIGHT, ChatHeader } from './ChatHeader'
 import { CONTROL } from './ComposerControls'
-import { GENERAL_PAGE_ID, generalPaneKey } from './conversation-pages'
-import { stateOf } from './conversation-sections'
 import { BLUR_ABOVE_FOOTER, ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { ResumeChatPill } from './ResumeChatPill'
-import { waitingThreadCount } from './threads/general-threads'
-import { opensGeneral, useThreadNavigation } from './threads/thread-navigation'
-import { useGeneralThreads } from './threads/useGeneralThreads'
-import { useConversationArchive } from './useConversationArchive'
-import { useConversationRename } from './useConversationRename'
+import { opensGeneral } from './threads/thread-navigation'
+import { useConversationPages } from './useConversationPages'
 import { useForemanConversations } from './useCoworkerConversations'
-import { useOpenChats } from './useOpenChats'
 
 const FOREMAN: Omit<ChatCoworker, 'role'> = { id: FOREMAN_AGENT_ID, kind: 'foreman', name: FOREMAN_DISPLAY_NAME, status: 'idle' }
 
@@ -84,28 +77,20 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const foreman = useMemo<ChatCoworker>(() => ({ ...FOREMAN, name: foremanLabel(name), role: t('role') }), [t, name])
     const chatBack = useChatBack()
     const { session, me } = useAuth()
-    const [openedAsGeneral] = useState(() => opensGeneral(sessionId, null))
-    const [ask] = useState(() => (openedAsGeneral ? takePendingAsk() : undefined))
+    const [ask] = useState(() => (opensGeneral(sessionId, null) ? takePendingAsk() : undefined))
     // Where the last visit found the Foreman: the page opens on it.
     const [kept] = useState(() => (me ? cachedForeman(me.workspace.id).read() : null))
     const [surface, setSurface] = useState<SurfaceState>(kept?.surface ?? 'loading')
     const [greetOwed, setGreetOwed] = useState(false)
     const [attempt, setAttempt] = useState(0)
-    const { conversations: listed, loaded: conversationsLoaded, reload: loadConversations } = useForemanConversations()
-    const { titled, rename } = useConversationRename(loadConversations)
-    const conversations = useMemo(() => listed.map(titled), [listed, titled])
+    const list = useForemanConversations()
+    // What the search asked is sent by the pane it opened: mounted again on a General the list names
+    // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
+    const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask) })
+    const { general, conversation } = pages
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     // Read by the pane's endpoints at upload time, long after the render that built them.
     const filesOnEngineRef = useRef(false)
-    const generalId = conversations.find(conversation => conversation.kind === 'general')?.id ?? null
-    const general = openedAsGeneral || (sessionId !== null && sessionId === generalId)
-    const [bornId, setBornId] = useState<string | null>(null)
-    const conversationId = general ? generalId : (sessionId ?? bornId)
-    const conversation = conversationId ? conversations.find(item => item.id === conversationId) : undefined
-    const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(FOREMAN_AGENT_ID, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
-    const threadsCaller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
-    const generalThreads = useGeneralThreads(threadsCaller, FOREMAN_AGENT_ID, conversations)
-    const { openThread, backToGeneral } = useThreadNavigation(FOREMAN_AGENT_ID, generalId)
     const { models } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -117,17 +102,6 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     useEffect(() => {
         latestToken.current = accessToken
     }, [accessToken])
-
-    // On screen is read, as on a coworker's page: only an Unread one, the inbox's read also sends a
-    // waiting conversation back to idle.
-    const unseen = !!conversation && stateOf(conversation) === 'new'
-    useEffect(() => {
-        const token = latestToken.current
-        if (!unseen || !conversationId || !token || !workspaceId) return
-        markInboxRead({ accessToken: token, workspaceId }, [conversationId])
-            .then(loadConversations)
-            .catch(() => {})
-    }, [unseen, conversationId, workspaceId, loadConversations])
 
     useEffect(() => {
         const token = latestToken.current
@@ -165,64 +139,32 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
         }
     }, [surface, workspaceId])
 
-    const threadArchive = useConversationArchive({ onGone: backToGeneral, reload: loadConversations })
-
-    // A new thread born from its first send: the route takes its id, the list names it, and the
-    // person's other devices learn it is the one picked.
-    const onThreadCreated = useCallback(
-        (id: string) => {
-            setBornId(id)
-            pickChat(id)
-            router.setParams({ id })
-            loadConversations()
-        },
-        [pickChat, loadConversations]
-    )
-
-    const [bornGeneralId, setBornGeneralId] = useState<string | null>(null)
-    const onGeneralCreated = useCallback(
-        (id: string) => {
-            setBornGeneralId(id)
-            loadConversations()
-        },
-        [loadConversations]
-    )
-
-    const continueResume = (id: string) => {
-        settleResume()
-        openThread(id)
-    }
-
     // The first words the onboarding left owed, asked for once General is known to be empty.
-    const greeting = greetOwed && conversationsLoaded && !generalId ? FOREMAN_KICKOFF_MARKER : undefined
+    const greeting = greetOwed && list.loaded && !pages.generalId ? FOREMAN_KICKOFF_MARKER : undefined
     const engine = surface === 'engine'
-    const threadId = general ? null : conversationId
-    // What the search asked is sent by the pane it opened: mounted again on a General the list names
-    // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
-    const paneKey = !openedAsGeneral ? 'thread' : ask ? GENERAL_PAGE_ID : generalPaneKey(generalId, bornGeneralId)
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
             {surface === 'loading' && <LoadingConversation />}
-            {engine && (general && !generalId && !conversationsLoaded ? (
+            {engine && (pages.waitingForGeneral ? (
                 <LoadingConversation />
             ) : (
                 <ConversationPane
-                    key={paneKey}
+                    key={pages.paneKey}
                     coworker={foreman}
                     makeEndpoints={() => foremanEndpoints(() => filesOnEngineRef.current, { general })}
-                    initialSessionId={general ? generalId : sessionId}
-                    onSessionCreated={general ? onGeneralCreated : onThreadCreated}
+                    initialSessionId={pages.initialSessionId}
+                    onSessionCreated={pages.onSessionCreated}
                     models={models}
                     status={conversation?.status ?? null}
                     limitResumesAt={conversation?.limitResumesAt ?? null}
-                    onStatusChange={loadConversations}
+                    onStatusChange={list.reload}
                     webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}
                     initialMessage={general ? (ask ?? greeting) : undefined}
                     canAttach={filesOnEngine}
-                    threadFeed={general ? generalThreads : undefined}
-                    onOpenThread={openThread}
-                    aboveComposer={general && resume ? <ResumeChatPill resume={resume} onContinue={continueResume} onDismiss={dismissResume} /> : undefined}
+                    threadFeed={pages.threadFeed}
+                    onOpenThread={pages.openThread}
+                    aboveComposer={pages.resumeOffer ? <ResumeChatPill {...pages.resumeOffer} /> : undefined}
                 />
             ))}
             {(surface === 'onboarding' || surface === 'none') && <Notice title={t(`away.${surface}.title`)} body={t(`away.${surface}.body`, { host: webHost })} />}
@@ -238,14 +180,12 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
             )}
             <ChatHeader
                 coworker={foreman}
-                conversation={general ? { kind: 'general' } : { kind: 'thread', title: conversation?.title ?? null, loading: !!sessionId && !conversation && !conversationsLoaded }}
+                conversation={pages.header}
                 running={conversation?.status === 'working'}
-                onBack={general ? chatBack : backToGeneral}
+                onBack={general ? chatBack : pages.backToGeneral}
                 onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined}
-                threads={general && engine ? { waiting: waitingThreadCount(generalThreads.threads), onOpen: () => router.push({ pathname: '/threads', params: { name: foreman.name } }) } : undefined}
-                onRenameSession={threadId && engine ? () => rename(threadId, conversation?.title ?? null) : undefined}
-                onArchiveSession={threadId && engine ? () => threadArchive.archive(threadId) : undefined}
-                onDeleteSession={threadId && engine ? () => threadArchive.remove(threadId) : undefined}
+                threads={general && engine ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { name: foreman.name } }) } : undefined}
+                {...(engine ? pages.threadActions : undefined)}
             />
         </View>
     )
