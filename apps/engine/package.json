@@ -16,6 +16,7 @@
         "start": "node dist/cli/bin.js run",
         "migrate": "tsx src/cli/bin.ts migrate",
         "ts-check": "tsc -p tsconfig.check.json",
+        "lint": "eslint .",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage"
     },

@@ -56,7 +56,7 @@ workspace: `pnpm docs:media` takes them again on the local stack (see `scripts/d
 
 ```bash
 pnpm -r --if-present ts-check
-pnpm --filter rerun lint
+pnpm lint
 pnpm --filter rerun test
 pnpm --filter rerun-engine test
 pnpm --filter rerun-mobile test
@@ -77,13 +77,35 @@ mobile app calls (`packages/contracts/src/mobile-api.ts`) regenerates its contra
 `pnpm audit:weekly` measures the debt that creeps back between two clean-ups, without blocking anything.
 It runs knip (unused files, exports and dependencies, configured in `knip.json`; with `cloud/` in the
 checkout, what only Rerun Cloud imports is left out), jscpd (copies of 20 lines or more, `.jscpd.json`),
-ESLint (problems per rule, `max-lines` included) and `pnpm outdated -r`, then writes
+ESLint (problems per rule, `max-lines` included, and the size of each frozen list below) and
+`pnpm outdated -r`, then writes
 `.context/audit/weekly-<date>.md` with each number and its change since the previous weekly report there.
 Only the outdated check needs the network, and a tool that fails only fails its own section of the report.
 
 In `apps/ui`, ESLint warns on a file over 600 lines and fails on one over 1000. The files already longer
 are listed in `FROZEN_LONG_FILES` of `apps/ui/eslint.config.mjs`, each held at its current size: lower the
 number when a file gets shorter, never raise it.
+
+### Lint
+
+`pnpm lint` runs the `lint` script of every package. `apps/ui` lints itself with Next's config and
+`apps/mobile` with `expo lint`; the root `eslint.config.mjs` lints the engine, the packages and the desktop
+app (`pnpm exec eslint .` from the root), with typescript-eslint's recommended rules as warnings for now.
+
+Both configs share the repository's own rules (`scripts/lint/repo-rules.mjs`), each one an error:
+
+| Rule | Refuses |
+|---|---|
+| `rerun/no-floating-catch` | a promise left to run with `.catch(() => {})` (or `=> undefined`, `=> null`): use `bestEffort` of `@rerun/contracts` |
+| `rerun/no-raw-supabase-read` | a raw `.from(…).select(…)` in `apps/ui` and the packages: read through the typed helpers |
+| `rerun/no-cross-app-import` | a relative import from one app into another app's source |
+| `rerun/no-cloud-import` | a relative import into the private `cloud/` folder |
+| `rerun/no-next-in-kit` | `next/*` or `next-intl` in `packages/ui` |
+| `rerun/no-lucide-import` | `lucide-react` in `apps/ui`, whose icons come from `@/lib/icons` |
+
+The files that already broke a rule when it came in are listed in `FROZEN` of that file. A list only
+shrinks: fix a file, then take it out of its list. `RERUN_LINT_UNFREEZE=1` lints them too, to find the
+entries that no longer fire.
 
 ## The code
 

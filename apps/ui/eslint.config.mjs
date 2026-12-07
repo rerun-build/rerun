@@ -3,6 +3,8 @@ import { builtinRules } from "eslint/use-at-your-own-risk";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+import { repoRuleConfigs } from "../../scripts/lint/repo-rules.mjs";
+
 const MAX_LINES_WARN = 600;
 const MAX_LINES_ERROR = 1000;
 // The files already over MAX_LINES_ERROR, each held at its size of 07/12/2026: it may only shrink. Lower the
@@ -150,6 +152,8 @@ const eslintConfig = defineConfig([
     files: [file],
     rules: { "file-size/max-lines": ["error", { max }] },
   })),
+  // The rules of CLAUDE.md shared with the root config, each with its frozen list (scripts/lint/repo-rules.mjs).
+  ...repoRuleConfigs("apps/ui"),
   globalIgnores(['lib/hairline/*.js']),
   // Override default ignores of eslint-config-next.
   globalIgnores([

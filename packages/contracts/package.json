@@ -17,7 +17,8 @@
     "scripts": {
         "build": "tsc -p tsconfig.json",
         "dev": "tsc -p tsconfig.json --watch",
-        "clean": "rm -rf dist"
+        "clean": "rm -rf dist",
+        "lint": "eslint ."
     },
     "dependencies": {
         "zod": "^4.6.7"

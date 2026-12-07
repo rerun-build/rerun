@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // `pnpm audit:weekly`: unused files and exports (knip), copies of 20 lines or more (jscpd), the lint problems
-// per rule, and the dependencies behind their latest version, written to `.context/audit/weekly-<date>.md`
-// with the difference from the previous weekly report. Only the outdated check needs the network, and a tool
-// that fails only fails its own section. It never fails on what it finds: it is read by a person or by the
-// agent that turns it into clean-up pull requests.
+// per rule, the size of the frozen lists of the repository's rules, and the dependencies behind their latest
+// version, written to `.context/audit/weekly-<date>.md` with the difference from the previous weekly report.
+// Only the outdated check needs the network, and a tool that fails only fails its own section. It never fails
+// on what it finds: it is read by a person or by the agent that turns it into clean-up pull requests.
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -17,6 +17,7 @@ import {
     renderReport,
     reportName,
     summarizeEslint,
+    summarizeFrozen,
     summarizeJscpd,
     summarizeKnip,
     summarizeOutdated,
@@ -25,7 +26,11 @@ import {
 const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT_DIR = path.join(ROOT, '.context', 'audit')
 const CLOUD_DIR = path.join(ROOT, 'cloud')
-const LINTED_PACKAGES = { 'apps/ui': 'rerun' }
+// apps/ui lints itself with Next's config, the root config lints the engine, the packages and the desktop app.
+const LINT_RUNS = {
+    'apps/ui': ['--filter', 'rerun', 'exec', 'eslint', '.'],
+    'engine, packages, desktop app': ['exec', 'eslint', '.'],
+}
 const MINUTE = 60_000
 const SOURCE_FILE = /\.(tsx?|mts|mjs|js)$/
 const SKIPPED_DIRS = new Set(['node_modules', '.next', 'dist', 'out', '.git', '.turbo'])
@@ -71,13 +76,18 @@ function jscpd() {
 
 function eslint() {
     const resultsByPackage = {}
-    for (const [dir, filter] of Object.entries(LINTED_PACKAGES)) {
-        const output = path.join(scratch, `eslint-${filter}.json`)
+    for (const [index, [scope, args]] of Object.entries(LINT_RUNS).entries()) {
+        const output = path.join(scratch, `eslint-${index}.json`)
         // ESLint exits with 1 when it finds an error: that is a finding, not a failure of the tool.
-        const result = run('pnpm', ['--filter', filter, 'exec', 'eslint', '.', '--format', 'json', '--output-file', output], { okStatuses: [0, 1] })
-        resultsByPackage[dir] = readJson(output, `eslint of ${dir}`, result)
+        const result = run('pnpm', [...args, '--format', 'json', '--output-file', output], { okStatuses: [0, 1] })
+        resultsByPackage[scope] = readJson(output, `eslint of ${scope}`, result)
     }
     return summarizeEslint(resultsByPackage)
+}
+
+async function frozenLists() {
+    const { FROZEN } = await import('./lint/repo-rules.mjs')
+    return summarizeFrozen(FROZEN)
 }
 
 function outdated() {
@@ -87,10 +97,10 @@ function outdated() {
     return summarizeOutdated(parseOutdated(stdout), patched)
 }
 
-function section(title, collect) {
+async function section(title, collect) {
     process.stdout.write(`audit:weekly: ${title}…\n`)
     try {
-        return { title, ...collect() }
+        return { title, ...(await collect()) }
     } catch (error) {
         process.stdout.write(`audit:weekly: ${title} failed: ${error.message}\n`)
         return { title, error: error.message, metrics: {} }
@@ -101,10 +111,11 @@ const now = new Date()
 const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-')
 
 const sections = [
-    section('Unused files, exports and dependencies (knip)', knip),
-    section('Copies (jscpd)', jscpd),
-    section('Lint problems per rule (ESLint)', eslint),
-    section('Dependencies behind their latest version (pnpm outdated)', outdated),
+    await section('Unused files, exports and dependencies (knip)', knip),
+    await section('Copies (jscpd)', jscpd),
+    await section('Lint problems per rule (ESLint)', eslint),
+    await section('Frozen lists of the repository rules (scripts/lint/repo-rules.mjs)', frozenLists),
+    await section('Dependencies behind their latest version (pnpm outdated)', outdated),
 ]
 rmSync(scratch, { recursive: true, force: true })
 

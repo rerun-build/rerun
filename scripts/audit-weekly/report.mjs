@@ -127,6 +127,21 @@ export function summarizeEslint(resultsByPackage) {
     }
 }
 
+// The frozen lists of scripts/lint/repo-rules.mjs: the files still allowed to break a rule of the repository.
+export function summarizeFrozen(frozenByRule) {
+    const rules = Object.entries(frozenByRule).sort(([a], [b]) => a.localeCompare(b))
+    return {
+        metrics: Object.fromEntries(rules.map(([rule, files]) => [`lint.frozen.${rule}`, files.length])),
+        lines: [
+            `${rules.reduce((total, [, files]) => total + files.length, 0)} files still let through by the frozen lists.`,
+            '',
+            '| Rule | Frozen files |',
+            '|---|---|',
+            ...rules.map(([rule, files]) => `| \`${rule}\` | ${files.length} |`),
+        ],
+    }
+}
+
 // `pnpm outdated -r --no-table` (pnpm 8 has no JSON output): blocks of a name, `current => latest` and dependents.
 export function parseOutdated(text) {
     const entries = []

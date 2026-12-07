@@ -30,7 +30,6 @@ export function CardThumb({ src, fileUrl, className }: { src: unknown; fileUrl?:
             </div>
         )
     }
-    // eslint-disable-next-line @next/next/no-img-element -- any host the agent wrote, next/image would need each one allowlisted
     return <img src={url} alt="" loading="lazy" onError={() => setBrokenUrl(url)} className={cn('object-cover', className)} />
 }
 
@@ -42,7 +41,6 @@ export function CardAvatar({ src, fileUrl, name, className }: { src?: unknown; f
     const [brokenUrl, setBrokenUrl] = useState<string | null>(null)
 
     if (url && brokenUrl !== url) {
-        // eslint-disable-next-line @next/next/no-img-element -- any host the agent wrote, next/image would need each one allowlisted
         return <img src={url} alt="" loading="lazy" onError={() => setBrokenUrl(url)} className={cn('shrink-0 rounded-full object-cover', className)} />
     }
     const initials = handleInitialsOf(name)

@@ -12,7 +12,8 @@
     },
     "scripts": {
         "dev": "EMAIL_ASSET_ORIGIN=${EMAIL_ASSET_ORIGIN:-http://localhost:${CONDUCTOR_PORT:-3050}} email dev --dir emails --port 3060",
-        "ts-check": "tsc --noEmit"
+        "ts-check": "tsc --noEmit",
+        "lint": "eslint ."
     },
     "dependencies": {
         "@react-email/components": "^1.0.12",

@@ -8,6 +8,7 @@ import {
     previousReportName,
     renderReport,
     summarizeEslint,
+    summarizeFrozen,
     summarizeJscpd,
     summarizeKnip,
     summarizeOutdated,
@@ -123,6 +124,15 @@ describe('summarizeEslint', () => {
             'eslint.rule.file-size/max-lines': 1,
             'eslint.rule.parse-error': 1,
         })
+    })
+})
+
+describe('summarizeFrozen', () => {
+    it('counts the files each frozen list still lets through', () => {
+        const summary = summarizeFrozen({ 'rerun/no-raw-supabase-read': ['a.ts'], 'rerun/no-floating-catch': ['b.ts', 'c.ts'] })
+        expect(summary.metrics).toEqual({ 'lint.frozen.rerun/no-floating-catch': 2, 'lint.frozen.rerun/no-raw-supabase-read': 1 })
+        expect(summary.lines[0]).toBe('3 files still let through by the frozen lists.')
+        expect(summary.lines).toContain('| `rerun/no-floating-catch` | 2 |')
     })
 })
 

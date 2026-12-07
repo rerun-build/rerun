@@ -1,0 +1,117 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { Linter } from 'eslint'
+import { afterEach, describe, expect, it } from 'vitest'
+
+import { FROZEN, repoRuleConfigs } from './repo-rules.mjs'
+
+const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url))
+
+function problems(file, code) {
+    const linter = new Linter({ cwd: REPO_ROOT })
+    const config = [{ languageOptions: { ecmaVersion: 'latest', sourceType: 'module' } }, ...repoRuleConfigs('.')]
+    return linter.verify(code, config, { filename: path.join(REPO_ROOT, file) }).map(message => message.ruleId)
+}
+
+afterEach(() => {
+    delete process.env.RERUN_LINT_UNFREEZE
+})
+
+describe('rerun/no-floating-catch', () => {
+    const file = 'apps/engine/src/new-file.mjs'
+
+    it.each([
+        'work().catch(() => {})',
+        'work().catch(() => undefined)',
+        'work().catch(() => null)',
+        'work().catch((error) => {})',
+        'void work().catch(() => {})',
+        'client?.work().catch(() => {})',
+    ])('refuses a failure swallowed in the background: %s', code => {
+        expect(problems(file, code)).toEqual(['rerun/no-floating-catch'])
+    })
+
+    it.each([
+        'await work().catch(() => {})',
+        'const result = await work().catch(() => null)',
+        'work().catch(error => console.warn(error))',
+        "bestEffort(work(), 'label')",
+        'work().catch(() => {}).finally(done)',
+    ])('lets through what is awaited, handled or reported: %s', code => {
+        expect(problems(file, code)).toEqual([])
+    })
+
+    it('leaves the tests alone', () => {
+        expect(problems('apps/engine/src/new-file.test.mjs', 'work().catch(() => {})')).toEqual([])
+    })
+})
+
+describe('rerun/no-raw-supabase-read', () => {
+    it('refuses a raw read in apps/ui and in the packages', () => {
+        const read = "supabase.from('agents').select('id').eq('id', id)"
+        expect(problems('apps/ui/lib/new-file.mjs', read)).toEqual(['rerun/no-raw-supabase-read'])
+        expect(problems('packages/db/src/new-file.mjs', read)).toEqual(['rerun/no-raw-supabase-read'])
+    })
+
+    it('lets the returning clause of a write through', () => {
+        expect(problems('apps/ui/lib/new-file.mjs', "supabase.from('agents').insert(row).select('id')")).toEqual([])
+    })
+
+    it('does not apply to the engine', () => {
+        expect(problems('apps/engine/src/new-file.mjs', "db.from('agents').select('id')")).toEqual([])
+    })
+})
+
+describe('rerun/no-cross-app-import and rerun/no-cloud-import', () => {
+    it("refuses a path into another app's source", () => {
+        expect(problems('apps/engine/src/new-file.mjs', "import { x } from '../../ui/lib/x.ts'")).toEqual(['rerun/no-cross-app-import'])
+        expect(problems('packages/ui/src/new-file.mjs', "export * from '../../../apps/ui/lib/x.ts'")).toEqual(['rerun/no-cross-app-import'])
+        expect(problems('apps/desktop-app/src/new-file.mjs', "await import('../../engine/src/x.ts')")).toEqual(['rerun/no-cross-app-import'])
+    })
+
+    it('lets a path inside the same app through, even to a folder named like another app', () => {
+        expect(problems('apps/engine/src/tools/new-file.mjs', "import { x } from '../ui/x.ts'")).toEqual([])
+        expect(problems('apps/engine/src/new-file.mjs', "import { x } from '../../../packages/contracts/src/x.ts'")).toEqual([])
+    })
+
+    it('refuses a relative path into cloud/', () => {
+        expect(problems('packages/db/src/new-file.mjs', "import { x } from '../../../cloud/packages/cloud/src/x.ts'")).toEqual(['rerun/no-cloud-import'])
+        expect(problems('apps/engine/src/new-file.mjs', "import { x } from './cloud/x.ts'")).toEqual([])
+    })
+})
+
+describe('rerun/no-next-in-kit', () => {
+    it('refuses Next and next-intl in @rerun/ui only', () => {
+        expect(problems('packages/ui/src/new-file.mjs', "import Link from 'next/link'")).toEqual(['rerun/no-next-in-kit'])
+        expect(problems('packages/ui/src/new-file.mjs', "import { useTranslations } from 'next-intl'")).toEqual(['rerun/no-next-in-kit'])
+        expect(problems('packages/emails/src/new-file.mjs', "import Link from 'next/link'")).toEqual([])
+    })
+})
+
+describe('the frozen lists', () => {
+    it('let a frozen file through until RERUN_LINT_UNFREEZE=1', () => {
+        const [file] = FROZEN['rerun/no-cross-app-import']
+        const code = "import { x } from '../../engine/src/x.ts'"
+        expect(problems(file, code)).toEqual([])
+        process.env.RERUN_LINT_UNFREEZE = '1'
+        expect(problems(file, code)).toEqual(['rerun/no-cross-app-import'])
+    })
+
+    it('only name files that exist', () => {
+        const missing = Object.values(FROZEN).flat().filter(file => !existsSync(path.join(REPO_ROOT, file)))
+        expect(missing).toEqual([])
+    })
+})
+
+describe('repoRuleConfigs', () => {
+    it("writes apps/ui's globs and frozen files relative to apps/ui", () => {
+        const configs = repoRuleConfigs('apps/ui')
+        expect(configs.map(config => config.name)).not.toContain('rerun/no-next-in-kit')
+        const supabase = configs.find(config => config.name === 'rerun/no-raw-supabase-read')
+        expect(supabase.files).toEqual(['**/*.{js,mjs,cjs,ts,tsx,mts}'])
+        expect(supabase.ignores).toContain('scripts/verify-templates.mts')
+        const lucide = configs.find(config => config.name === 'rerun/no-lucide-import')
+        expect(lucide.ignores).toContain('cloud-oss/icons.ts')
+    })
+})

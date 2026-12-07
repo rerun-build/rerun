@@ -292,7 +292,6 @@ export function HoloExpertCard({ data, className, revealed = true }: { data: Hol
                     <div className="absolute inset-0 flex items-center justify-center">
                         <div className="relative size-24 rounded-full shadow-[0_0_34px_-6px_rgba(183,168,255,0.7)]">
                             {photo ? (
-                                // eslint-disable-next-line @next/next/no-img-element
                                 <img src={photo} alt={name} draggable={false} className="absolute inset-0 size-full rounded-full object-cover" />
                             ) : (
                                 <div className="absolute inset-0 flex items-center justify-center rounded-full bg-white/5 font-heading text-3xl font-semibold text-white/75">

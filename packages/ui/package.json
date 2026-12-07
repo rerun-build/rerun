@@ -59,7 +59,8 @@
         "./styles.css": "./src/styles.css"
     },
     "scripts": {
-        "ts-check": "tsc --noEmit"
+        "ts-check": "tsc --noEmit",
+        "lint": "eslint ."
     },
     "peerDependencies": {
         "@hookform/resolvers": "^5.4.0",

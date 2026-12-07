@@ -55,10 +55,16 @@ importers:
         version: 1.7.0(zod@4.6.7)
       '@react-email/preview-server':
         specifier: 5.2.10
-        version: 5.2.10(react-dom@19.2.4)(react@19.2.4)
+        version: 5.2.10(@babel/core@7.29.7)(react-dom@19.2.4)(react@19.2.4)
       concurrently:
         specifier: ^10.0.4
         version: 10.0.4
+      eslint:
+        specifier: 9.39.4
+        version: 9.39.4
+      eslint-plugin-react-hooks:
+        specifier: 7.1.1
+        version: 7.1.1(eslint@9.39.4)
       jscpd:
         specifier: 5.4.3
         version: 5.4.3
@@ -80,6 +86,9 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
+      typescript-eslint:
+        specifier: 8.60.1
+        version: 8.60.1(eslint@9.39.4)(typescript@5.9.3)
 
   apps/desktop-app:
     dependencies:
@@ -848,7 +857,7 @@ importers:
     devDependencies:
       '@react-email/ui':
         specifier: 6.11.6
-        version: 6.11.6(react-dom@19.2.4)(react@19.2.4)
+        version: 6.11.6(@babel/core@7.29.7)(react-dom@19.2.4)(react@19.2.4)
       '@types/react':
         specifier: ^19
         version: 19.2.16
@@ -8176,7 +8185,7 @@ packages:
       react: 19.2.4
     dev: false
 
-  /@react-email/preview-server@5.2.10(react-dom@19.2.4)(react@19.2.4):
+  /@react-email/preview-server@5.2.10(@babel/core@7.29.7)(react-dom@19.2.4)(react@19.2.4):
     resolution: {integrity: sha512-cYi21KF+Z/HGXT8RpkQMNFFubBafxyoB9Hn/wrslfDNtdoews2MdsDo6XXKkZvDTRG9SxQN3HGk4v4aoQZc20g==}
     deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
     dependencies:
@@ -8326,7 +8335,7 @@ packages:
       react: 19.2.4
     dev: false
 
-  /@react-email/ui@6.11.6(react-dom@19.2.4)(react@19.2.4):
+  /@react-email/ui@6.11.6(@babel/core@7.29.7)(react-dom@19.2.4)(react@19.2.4):
     resolution: {integrity: sha512-Eumv10uOW0l9sWoSpSKYF8J2eNsBUF/l4GlNermcCSUR50uke7d0230YBj52bsxNPIhYQH9bHsNQbFlUFFCdGA==}
     dependencies:
       esbuild: 0.28.2

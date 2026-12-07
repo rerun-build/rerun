@@ -15,7 +15,8 @@
         "./pseudo": "./src/pseudo.ts"
     },
     "scripts": {
-        "ts-check": "tsc --noEmit"
+        "ts-check": "tsc --noEmit",
+        "lint": "eslint ."
     },
     "devDependencies": {
         "typescript": "^5"

@@ -12,7 +12,8 @@
         "./json": "./src/json.ts"
     },
     "scripts": {
-        "ts-check": "tsc --noEmit"
+        "ts-check": "tsc --noEmit",
+        "lint": "eslint ."
     },
     "peerDependencies": {
         "@supabase/supabase-js": "^2.106.1"

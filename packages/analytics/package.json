@@ -11,7 +11,8 @@
         "./experiments": "./src/experiments.ts"
     },
     "scripts": {
-        "ts-check": "tsc --noEmit"
+        "ts-check": "tsc --noEmit",
+        "lint": "eslint ."
     },
     "peerDependencies": {
         "posthog-js": "^1.301.1"
