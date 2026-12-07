@@ -3,17 +3,25 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { patchAgent } from '@/lib/engine/client'
 
-import { readAgentLook, renameAgent, setAgentLook } from './agent.service'
+import { AppError } from '@/lib/i18n/action-error'
+
+import { readAgentLook, renameAgent, setAgentLook, setAgentPicture } from './agent.service'
+import { libraryImageOf } from './coworker-picture.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
-vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), agentRowIdOfAnyId: async (agentId: string) => agentId }))
+vi.mock('@/app/api/_auth/access', async importOriginal => ({
+    ...(await importOriginal<typeof import('@/app/api/_auth/access')>()),
+    agentRowIdOfAnyId: async (agentId: string) => agentId,
+    assertAgentInWorkspace: async (agentId: string) => ({ id: `row-${agentId}`, workspace_id: 7, kind: agentId === 'chief' ? 'foreman' : 'coworker', space_id: null, engine_agent_id: 'engine-agent' }),
+}))
 vi.mock('@/lib/engine/client')
 vi.mock('@/lib/triggers/webhook', () => ({ MAX_TRIGGER_BODY_BYTES: 1, triggerWebhookUrl: vi.fn(async () => 'https://hook') }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ NoEngineError: class NoEngineError extends Error {}, getWorkspaceConnection: vi.fn() }))
-vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), readAgentLook: vi.fn(), renameAgent: vi.fn(), setAgentLook: vi.fn() }))
+vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), readAgentLook: vi.fn(), renameAgent: vi.fn(), setAgentLook: vi.fn(), setAgentPicture: vi.fn() }))
+vi.mock('./coworker-picture.service', () => ({ libraryImageOf: vi.fn() }))
 vi.mock('./agent-setup.service', () => ({ installServiceSlugs: vi.fn() }))
 vi.mock('./services.service', () => ({ listCatalogServices: vi.fn(), listInstalledServices: vi.fn(), searchCatalogServices: vi.fn(), uninstallService: vi.fn() }))
 vi.mock('./mcp-knowledge.service', () => ({ dispatchKnowledgeTool: vi.fn() }))
@@ -112,5 +120,39 @@ describe('update_agent, the look of a coworker', () => {
         await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', name: 'Renamed' })
 
         expect(setAgentLook).not.toHaveBeenCalled()
+    })
+})
+
+describe('update_agent, the picture of a coworker of a white label workspace', () => {
+    const TEAL = { id: 'base-contrast-teal', url: '/coworker-images/contrast/teal.webp' }
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: { baseUrl: 'http://engine', apiKey: null }, engineAgentId: 'engine-agent' })
+    })
+
+    it('puts on an image of the library, and takes it back to its initials on null', async () => {
+        vi.mocked(libraryImageOf).mockResolvedValue(TEAL)
+        await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', imageId: TEAL.id })
+        await dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', imageId: null })
+
+        expect(libraryImageOf).toHaveBeenCalledWith(7, TEAL.id)
+        expect(vi.mocked(setAgentPicture).mock.calls).toEqual([
+            ['row-agent-own', { image: TEAL }],
+            ['row-agent-own', { image: null }],
+        ])
+    })
+
+    it('refuses an image the library does not hold before changing anything', async () => {
+        vi.mocked(libraryImageOf).mockRejectedValue(new AppError('coworkerImageNotFound'))
+        await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'agent-own', name: 'Renamed', imageId: 'gone' })).rejects.toThrow(/no longer in the library/)
+
+        expect(renameAgent).not.toHaveBeenCalled()
+        expect(setAgentPicture).not.toHaveBeenCalled()
+    })
+
+    it('leaves the Chief of Staff’s picture to its agency', async () => {
+        await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'chief', imageId: TEAL.id })).rejects.toThrow(/white label/)
+        expect(setAgentPicture).not.toHaveBeenCalled()
     })
 })

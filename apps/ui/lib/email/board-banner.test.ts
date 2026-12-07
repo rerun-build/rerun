@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
-import { RERUN_BRAND } from '@rerun/contracts'
-import { emailBoardBanner, emailPortrait } from './board-banner'
+import { FOREMAN_AGENT_ID, RERUN_BRAND } from '@rerun/contracts'
+import { alertBanner, emailBoardBanner, emailPortrait } from './board-banner'
 
 function database() {
     return fakeSupabase(table => (table === 'agents' ? { data: [{ id: 'a', name: 'Scout' }] } : undefined))
@@ -54,23 +54,56 @@ describe('emailBoardBanner', () => {
     })
 })
 
+describe('a white label workspace', () => {
+    afterEach(() => vi.restoreAllMocks())
+
+    it('gets no board of buddies on top of its emails', async () => {
+        const fetch = respond({ status: 200 })
+        const agency = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys' }
+        await expect(emailBoardBanner(database().client, 7, 'working', 1_000, agency)).resolves.toBeUndefined()
+        await expect(alertBanner({ kind: 'cause', cause: 'credits', coworkers: [{ name: 'Kai', look: { eyes: 'round', mouth: 'smile', color: '#0f52ff' } }] }, 1_000, agency)).resolves.toBeUndefined()
+        expect(fetch).not.toHaveBeenCalled()
+    })
+})
+
 describe('emailPortrait', () => {
     afterEach(() => vi.restoreAllMocks())
 
+    const COWORKER = { agentId: 'agent-1', name: 'Kai Moreau', look: null }
+    const AGENCY = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', color: '#0e9f8e', chiefOfStaffImageUrl: 'https://cdn.test/chief.webp', appUrl: 'https://agents.nordlys.no' }
+
     it('links the portrait turned towards its bubble, on the side the language reads from', async () => {
         respond({ status: 200 })
-        expect(new URL((await emailPortrait('agent-1', null, 'en', 1_000)) as string).searchParams.get('bare')).toBe('right')
-        expect(new URL((await emailPortrait('agent-1', null, 'ar', 1_000)) as string).searchParams.get('bare')).toBe('left')
+        expect(new URL((await emailPortrait(COWORKER, 'en', 1_000)) as string).searchParams.get('bare')).toBe('right')
+        expect(new URL((await emailPortrait(COWORKER, 'ar', 1_000)) as string).searchParams.get('bare')).toBe('left')
     })
 
     it('is served by the app of the brand the email wears, never by Rerun’s under an organization', async () => {
         respond({ status: 200 })
         const brand = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', appUrl: 'https://agents.nordlys.no' }
-        expect(new URL((await emailPortrait('agent-1', null, 'en', 1_000, brand)) as string).origin).toBe('https://agents.nordlys.no')
+        expect(new URL((await emailPortrait(COWORKER, 'en', 1_000, brand)) as string).origin).toBe('https://agents.nordlys.no')
+    })
+
+    it('is a white label coworker’s picture, made absolute on the brand’s app, never its buddy', async () => {
+        respond({ status: 200 })
+        const look = { eyes: 'round', mouth: 'smile', color: '#0f52ff', image: { id: 'base-contrast-teal', url: '/coworker-images/contrast/teal.webp' } } as const
+        await expect(emailPortrait({ ...COWORKER, look }, 'en', 1_000, AGENCY)).resolves.toBe('https://agents.nordlys.no/coworker-images/contrast/teal.webp')
+    })
+
+    it('is the initials of a white label coworker without a picture, on the organization’s colour', async () => {
+        respond({ status: 200 })
+        const url = new URL((await emailPortrait(COWORKER, 'en', 1_000, AGENCY)) as string)
+        expect(url.pathname).toBe('/og/coworker/initials-KM-0e9f8e')
+        expect(url.searchParams.get('bare')).toBe('right')
+    })
+
+    it('is the agency’s picture for its Chief of Staff', async () => {
+        respond({ status: 200 })
+        await expect(emailPortrait({ agentId: FOREMAN_AGENT_ID, name: 'Chief of Staff', look: null }, 'en', 1_000, AGENCY)).resolves.toBe('https://cdn.test/chief.webp')
     })
 
     it('does without it when the capture fails', async () => {
         respond({ status: 502 })
-        await expect(emailPortrait('agent-1', null, 'en', 1_000)).resolves.toBeUndefined()
+        await expect(emailPortrait(COWORKER, 'en', 1_000)).resolves.toBeUndefined()
     })
 })

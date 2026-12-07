@@ -1,4 +1,4 @@
-import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
+import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerImageRef, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { assertToolAllowed, turnRulesFor } from '@/lib/workspace/features.server'
@@ -65,7 +65,9 @@ import { MAX_TRIGGER_BODY_BYTES, triggerWebhookUrl } from '@/lib/triggers/webhoo
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { changeAgentHandle, createAgent, deleteAgent, moveAgentToBox, readAgentLook, renameAgent, setAgentLook } from './agent.service'
+import { changeAgentHandle, createAgent, deleteAgent, moveAgentToBox, readAgentLook, renameAgent, setAgentLook, setAgentPicture } from './agent.service'
+import { libraryImageOf } from './coworker-picture.service'
+import { AppError } from '@/lib/i18n/action-error'
 import { deleteBox, renameBox } from './box.service'
 import { declareService, installServiceSlugs } from './agent-setup.service'
 import { ensureSessionRow, resolveAgentTarget } from './chat.service'
@@ -379,6 +381,14 @@ function readLook(value: unknown): { look: CoworkerLook | null; keepsSticker: bo
     return { look: parsed.data, keepsSticker }
 }
 
+// `imageId` of update_agent: an image of the library, or null for its initials, checked before any change.
+async function readPicture(agentId: string, imageId: unknown, actor: Actor): Promise<{ agentRowId: string; image: CoworkerImageRef | null }> {
+    if (imageId !== null && typeof imageId !== 'string') throw new Error('imageId must be the id of an image of the organization library, or null for its initials.')
+    const agent = await assertAgentInWorkspace(agentId, 'manage', actor)
+    if (agentKindPolicy(agent.kind).look !== 'buddy') throw new AppError('coworkerImagesWhiteLabelOnly')
+    return { agentRowId: agent.id, image: imageId === null ? null : await libraryImageOf(agent.workspace_id, imageId) }
+}
+
 async function withWornSticker(agentId: string, { look, keepsSticker }: { look: CoworkerLook | null; keepsSticker: boolean }): Promise<CoworkerLook | null> {
     if (!look || !keepsSticker) return look
     const worn = (await readAgentLook(agentId))?.sticker
@@ -544,6 +554,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             const setup = readSetup(args)
             const named = await newAgentModelPin(workspaceId, args)
             const effort = newAgentEffort(args, named)
+            const image = typeof args.imageId === 'string' ? await libraryImageOf(workspaceId, args.imageId) : null
             const agent = await createAgent({
                 name: requireString(args.name, 'name'),
                 description: asString(args.description),
@@ -555,6 +566,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
                 config: { ...readConfigPatch(args, named?.pin), ...(effort !== undefined ? { effort } : {}), ...(setup ? { setup: setup.setup } : {}) },
             })
 
+            if (image) await setAgentPicture(agent.id, { image })
             if (slugs.length > 0) await installServiceSlugs(agent.id, slugs, actor)
 
             // The registry is the only honest answer: the checklist installServiceSlugs
@@ -583,6 +595,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             if (soul !== undefined && !soul.trim()) throw new Error('soul cannot be empty. Pass the full new system prompt, or leave soul out to keep the current one.')
             const look = 'look' in args ? readLook(args.look) : undefined
             if (active !== undefined) await assertAgentInWorkspace(agentId, 'manage', actor)
+            const picture = 'imageId' in args ? await readPicture(agentId, args.imageId, actor) : undefined
             // Switched on first: the target below refuses a coworker that is off. Switched off last,
             // so the other changes still reach its engine.
             if (active === true) await activateAgent(agentId)
@@ -613,6 +626,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
             const renamed = newName ? await renameAgent(agentId, newName) : null
             const rehandled = newHandle ? await changeAgentHandle(agentId, newHandle) : null
             if (look !== undefined) await setAgentLook(agentId, await withWornSticker(agentId, look))
+            if (picture !== undefined) await setAgentPicture(picture.agentRowId, { image: picture.image })
 
             // Resolved only when asked for: resolveSpaceId falls back to the single Box of an
             // account that has one, so calling it blind would move the agent on every update.

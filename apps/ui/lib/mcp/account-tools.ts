@@ -176,6 +176,10 @@ const AGENT_TOOL_DEFS = [
                     description: 'All on by default: the coworker improves its own prompt and installs the tools its work needs. Leave it out unless the user explicitly asks to switch allowSoulEdit or allowToolInstall off.',
                     additionalProperties: { type: 'boolean' },
                 },
+                imageId: {
+                    type: 'string',
+                    description: 'Only in a workspace an organization runs under its own brand: the id of an image of its library (GET /organization/coworker-images of the organization API) the coworker wears instead of a character. Left out, it shows its initials.',
+                },
                 setup: SETUP_PROPERTY,
             },
             required: ['name'],
@@ -216,6 +220,10 @@ const AGENT_TOOL_DEFS = [
                     additionalProperties: { type: 'boolean' },
                 },
                 setup: SETUP_PROPERTY,
+                imageId: {
+                    type: ['string', 'null'],
+                    description: 'Only in a workspace an organization runs under its own brand, where coworkers wear a picture instead of a character: the id of an image of its library (GET /organization/coworker-images of the organization API). null goes back to its initials.',
+                },
                 look: {
                     type: ['object', 'null'],
                     description: `How its buddy looks on the board and everywhere else: the colour of its top, its eyes, its mouth and the material its block is made of (classic, the default, is the plain block), and the sticker printed on its top on the board. Pass null to give it back the look drawn from its id. The color is any #rrggbb; the palette offers ${COWORKER_PALETTE.join(', ')}. Avoid amber, red and cyan: on the board the whole block takes them while it works, breaks or waits.`,

@@ -2,7 +2,7 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { describe, expect, it } from 'vitest'
 
-import { coworkerPortraitUrl, portraitOfSlug } from './coworker-portrait'
+import { coworkerPortraitUrl, portraitOfSlug, whiteLabelPortraitUrl } from './coworker-portrait'
 
 const slugOf = (url: string) => new URL(url).pathname.split('/').at(-1) ?? ''
 
@@ -33,6 +33,30 @@ describe('coworkerPortraitUrl', () => {
 
 describe('portraitOfSlug', () => {
     it.each(['', 'pill', 'pill-smile-0f52ff', 'pill-smile-0f52ff-marble', 'pill-smile-orange-classic', 'pill-smile-FF7A00-classic', 'pill-smile-ff7a0-classic', 'pill-smile-0f52ff-classic-extra', '../board'])('refuses %j', slug => {
+        expect(portraitOfSlug(slug)).toBeNull()
+    })
+})
+
+describe('whiteLabelPortraitUrl', () => {
+    const ORIGIN = 'https://agents.nordlys.no'
+
+    it('is the picture a coworker wears, a base image made absolute on the brand’s app', () => {
+        expect(whiteLabelPortraitUrl({ imageUrl: '/coworker-images/analog/sky.webp', name: 'Kai', color: null }, ORIGIN)).toBe(`${ORIGIN}/coworker-images/analog/sky.webp`)
+        expect(whiteLabelPortraitUrl({ imageUrl: 'https://cdn.test/a.webp', name: 'Kai', color: null }, ORIGIN)).toBe('https://cdn.test/a.webp')
+    })
+
+    it('draws the initials of one without a picture on the organization’s colour, and nothing else of it', () => {
+        const url = whiteLabelPortraitUrl({ imageUrl: null, name: 'Kai Moreau', color: '#0E9F8E' }, ORIGIN)
+        expect(url.startsWith(`${ORIGIN}/og/coworker/initials-KM-0e9f8e?`)).toBe(true)
+        expect(url).not.toContain('Moreau')
+        expect(portraitOfSlug(slugOf(url))).toEqual({ kind: 'initials', letters: 'KM', color: '#0e9f8e' })
+    })
+
+    it('reads back initials that are not in the Latin alphabet, and a brand without a colour', () => {
+        expect(portraitOfSlug(slugOf(whiteLabelPortraitUrl({ imageUrl: null, name: 'Élodie', color: null }, ORIGIN)))).toEqual({ kind: 'initials', letters: 'É', color: null })
+    })
+
+    it.each(['initials', 'initials-KM', 'initials-KMX-0e9f8e', 'initials-K%3C-0e9f8e', 'initials-KM-teal', 'initials-KM-0e9f8e-x', 'initials-%E0-0e9f8e'])('refuses %j', slug => {
         expect(portraitOfSlug(slug)).toBeNull()
     })
 })

@@ -1,9 +1,10 @@
 import 'server-only'
-import { EMPTY_THEME, workspaceSetupSchema, type OrganizationApi, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, parseCoworkerImageLibrary, workspaceSetupSchema, type OrganizationApi, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
 import type { z } from 'zod'
 
 import { workspaceActor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
+import type { Database } from '@/app/api/database.types'
 import { changeMemberBoxScope } from '@/app/api/_services/members.service'
 import { grantSpaceAccess, listSpaceGrants, revokeSpaceAccess } from '@/app/api/_services/space-access.service'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
@@ -11,9 +12,10 @@ import type { OrganizationApiKey } from '@/ee/services/organization-api-keys.ser
 import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorkspace, type OrganizationContext, type OrganizationWorkspaceRow } from '@/ee/services/organization-context.service'
 import { allocateOrganizationCredit, loadOrganizationCredit, reserveBalanceMicros, takeBackOrganizationCredit } from '@/ee/services/organization-credit.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pendingInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
+import { hostCoworkerImage, writeCoworkerImageLibrary } from '@/ee/services/organization-coworker-images.service'
 import { brandSettingsOf, saveOrganizationBrand } from '@/ee/services/organization-settings.service'
 import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
-import { storedTheme } from '@/ee/services/organization-brand.service'
+import { forgetOrganizationBrands, storedTheme } from '@/ee/services/organization-brand.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { checkWorkspaceModelSettings, loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
@@ -121,6 +123,15 @@ async function invitationUrl(ctx: OrganizationContext, workspaceId: number, emai
     return pendingInvitationUrl(ctx, workspaceId, email).catch(() => null)
 }
 
+const libraryOf = (ctx: OrganizationContext) => parseCoworkerImageLibrary(ctx.organization.coworker_images)
+const imageFile = ({ data, contentType }: { data: string; contentType: string }) => ({ bytes: new Uint8Array(Buffer.from(data, 'base64')), type: contentType })
+
+function libraryImage(ctx: OrganizationContext, imageId: string) {
+    const image = libraryOf(ctx).find(candidate => candidate.id === imageId)
+    if (!image) throw new AppError('coworkerImageNotFound')
+    return image
+}
+
 const coworkerTool = (call: OrganizationApiCall, workspaceId: number, name: string, args: Record<string, unknown>) => runAccountTool(call.ctx, call.key.access, workspaceId, name, args) as Promise<Record<string, unknown>>
 
 // The API answers what its schema says, without the catalogue the console draws the section with.
@@ -141,6 +152,39 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
         const { data: organization, error } = await readOrganization(ctx.supabase, ctx.organization.id)
         if (error || !organization) throw new Error(error?.message ?? 'The organization could not be read')
         return organizationView({ ...ctx, organization })
+    },
+
+    listCoworkerImages: async ({ ctx }) => ({ images: libraryOf(ctx), chiefOfStaffImageUrl: ctx.organization.chief_of_staff_image_url }),
+    addCoworkerImage: async ({ ctx }, { body }) => {
+        const library = libraryOf(ctx)
+        if (library.length >= COWORKER_IMAGE_LIMIT) throw new AppError('coworkerImageLimit', { max: COWORKER_IMAGE_LIMIT })
+        const image = { id: randomUuid(), name: body.name, url: await hostCoworkerImage(ctx.supabase, ctx.organization.id, 'library', imageFile(body)) }
+        await writeCoworkerImageLibrary(ctx.supabase, ctx.organization.id, [...library, image])
+        return image
+    },
+    renameCoworkerImage: async ({ ctx }, { params, body }) => {
+        const renamed = { ...libraryImage(ctx, params.imageId), name: body.name }
+        await writeCoworkerImageLibrary(
+            ctx.supabase,
+            ctx.organization.id,
+            libraryOf(ctx).map(image => (image.id === renamed.id ? renamed : image)),
+        )
+        return renamed
+    },
+    removeCoworkerImage: async ({ ctx }, { params }) => {
+        libraryImage(ctx, params.imageId)
+        await writeCoworkerImageLibrary(
+            ctx.supabase,
+            ctx.organization.id,
+            libraryOf(ctx).filter(image => image.id !== params.imageId),
+        )
+    },
+    setChiefOfStaffImage: async ({ ctx }, { body }) => {
+        const url = body.image ? await hostCoworkerImage(ctx.supabase, ctx.organization.id, 'chief-of-staff', imageFile(body.image)) : null
+        const { error } = await ctx.supabase.from('organizations').update<Database['public']['Tables']['organizations']['Update']>({ chief_of_staff_image_url: url }).eq('id', ctx.organization.id)
+        if (error) throw new Error(error.message)
+        forgetOrganizationBrands()
+        return { images: libraryOf(ctx), chiefOfStaffImageUrl: url }
     },
 
     listWorkspaces: async ({ ctx }, { query }) => {

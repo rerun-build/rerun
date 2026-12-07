@@ -2796,6 +2796,481 @@
                 }
             }
         },
+        "/organization/chief-of-staff-image": {
+            "put": {
+                "description": "Set the picture of the Chief of Staff in every workspace of the organization: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square. `image: null` goes back to its initials. Owner keys only.",
+                "operationId": "setChiefOfStaffImage",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "image": {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "contentType": {
+                                                        "enum": [
+                                                            "image/png",
+                                                            "image/jpeg",
+                                                            "image/webp"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "data": {
+                                                        "maxLength": 8000000,
+                                                        "minLength": 1,
+                                                        "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "contentType",
+                                                    "data"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "image"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "chiefOfStaffImageUrl": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "images": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "id": {
+                                                        "maxLength": 64,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "maxLength": 40,
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "maxLength": 500,
+                                                        "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "url",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "images",
+                                        "chiefOfStaffImageUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Set the picture of the Chief of Staff in every workspace of the organization: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square.",
+                "tags": [
+                    "organization"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `set_chief_of_staff_image`.",
+                    "metadata": {
+                        "sidebarTitle": "Set chief of staff image",
+                        "title": "Set chief of staff image"
+                    }
+                }
+            }
+        },
+        "/organization/coworker-images": {
+            "get": {
+                "description": "List the images the clients give their coworkers in place of a character, in the order they are offered, and the picture of the Chief of Staff (null shows its initials). Every organization starts with 20 base images it can rename or remove. An `id` here is what `imageId` of create_agent and update_agent take.",
+                "operationId": "listCoworkerImages",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "chiefOfStaffImageUrl": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "images": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "id": {
+                                                        "maxLength": 64,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "maxLength": 40,
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "maxLength": 500,
+                                                        "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "url",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "images",
+                                        "chiefOfStaffImageUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "List the images the clients give their coworkers in place of a character, in the order they are offered, and the picture of the Chief of Staff (null shows its initials).",
+                "tags": [
+                    "organization"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `list_coworker_images`.",
+                    "metadata": {
+                        "sidebarTitle": "List coworker images",
+                        "title": "List coworker images"
+                    }
+                }
+            },
+            "post": {
+                "description": "Add an image to the library, at its end: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square and resized. 60 images at most. Owner keys only.",
+                "operationId": "addCoworkerImage",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "contentType": {
+                                        "enum": [
+                                            "image/png",
+                                            "image/jpeg",
+                                            "image/webp"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "data": {
+                                        "maxLength": 8000000,
+                                        "minLength": 1,
+                                        "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "maxLength": 40,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "contentType",
+                                    "data",
+                                    "name"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "id": {
+                                            "maxLength": 64,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "maxLength": 40,
+                                            "type": "string"
+                                        },
+                                        "url": {
+                                            "maxLength": 500,
+                                            "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "url",
+                                        "name"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Add an image to the library, at its end: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square and resized.",
+                "tags": [
+                    "organization"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `add_coworker_image`.",
+                    "metadata": {
+                        "sidebarTitle": "Add coworker image",
+                        "title": "Add coworker image"
+                    }
+                }
+            }
+        },
+        "/organization/coworker-images/{imageId}": {
+            "delete": {
+                "description": "Take an image out of the library: it is no longer offered, and the coworkers that wear it keep it. Owner keys only.",
+                "operationId": "removeCoworkerImage",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "imageId",
+                        "required": true,
+                        "schema": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, nothing to answer."
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Take an image out of the library: it is no longer offered, and the coworkers that wear it keep it.",
+                "tags": [
+                    "organization"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `remove_coworker_image`.",
+                    "metadata": {
+                        "sidebarTitle": "Remove coworker image",
+                        "title": "Remove coworker image"
+                    }
+                }
+            },
+            "patch": {
+                "description": "Rename an image of the library. Owner keys only.",
+                "operationId": "renameCoworkerImage",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "imageId",
+                        "required": true,
+                        "schema": {
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "maxLength": 40,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "id": {
+                                            "maxLength": 64,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "maxLength": 40,
+                                            "type": "string"
+                                        },
+                                        "url": {
+                                            "maxLength": 500,
+                                            "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "url",
+                                        "name"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Rename an image of the library.",
+                "tags": [
+                    "organization"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `rename_coworker_image`.",
+                    "metadata": {
+                        "sidebarTitle": "Rename coworker image",
+                        "title": "Rename coworker image"
+                    }
+                }
+            }
+        },
         "/team": {
             "get": {
                 "description": "List the people of your organization (owners and admins) and the invitations still pending.",

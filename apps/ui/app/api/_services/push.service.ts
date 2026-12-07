@@ -4,7 +4,7 @@ import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { coworkerPortraitUrl } from '@/lib/og/coworker-portrait'
+import { coworkerPortraitUrl, whiteLabelPortraitUrl } from '@/lib/og/coworker-portrait'
 import { warmImage } from '@/lib/og/warm'
 import { noticeText } from '@/lib/notifications/notice-copy'
 import { mentionPushCopyOf, pushCopyOf } from '@/lib/notifications/push-copy'
@@ -14,7 +14,7 @@ import { wantsPush, type NotificationRecipients, type RoutedMember } from '@/lib
 import { isApplePushEndpoint, WEB_PUSH_PLATFORM, webPushKeys } from '@/lib/notifications/web-push-config'
 import { conversationUrl } from '@/lib/webhooks/payload'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { ANDROID_PUSH_CHANNELS, FOREMAN_AGENT_ID, parseCoworkerLook, type AndroidPushChannel, type Brand, type PushCategory, type PushData, type PushSender } from '@rerun/contracts'
+import { ANDROID_PUSH_CHANNELS, FOREMAN_AGENT_ID, isWhiteLabel, parseCoworkerLook, type AndroidPushChannel, type Brand, type PushCategory, type PushData, type PushSender } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import webpush from 'web-push'
 
@@ -73,7 +73,7 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
             .map(([userId]) => userId)
         if (!userIds.length) return
         const now = new Date()
-        const portrait = await portraitOf(supabase, context.agentId)
+        const portrait = await portraitOf(supabase, context.agentId, context.agentName, await workspaceBrand(context.workspaceId))
         // Not waited for: the push leaves at once, and the phone asking for the picture joins the capture.
         if (portrait) void warmImage(portrait, PORTRAIT_WARM_MS)
         await Promise.allSettled(userIds.map(userId => pushToUser(supabase, userId, now, context, portrait)))
@@ -82,14 +82,18 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
     }
 }
 
-// The Chief of Staff wears no look: it is drawn as its orb. A look that cannot be read costs
-// the push its own portrait, never the push.
-async function portraitOf(supabase: SupabaseClient<Database>, agentId: string | null): Promise<string | null> {
+// The Chief of Staff wears no look: it is drawn as its orb. In a white label workspace a coworker
+// wears its picture or its initials, and the Chief of Staff its agency's picture. A look that cannot be
+// read costs the push its own portrait, never the push.
+async function portraitOf(supabase: SupabaseClient<Database>, agentId: string | null, name: string, brand: Brand): Promise<string | null> {
     if (!agentId) return null
-    if (agentId === FOREMAN_AGENT_ID) return coworkerPortraitUrl(agentId, null)
+    const whiteLabel = isWhiteLabel(brand)
+    if (agentId === FOREMAN_AGENT_ID) return whiteLabel ? whiteLabelPortraitUrl({ imageUrl: brand.chiefOfStaffImageUrl, name, color: brand.color }, brandAppUrl(brand)) : coworkerPortraitUrl(agentId, null)
     const { data: agent, error } = await selectMaybeSingle(supabase, 'agents', ['look'] as const, { id: agentId })
     if (error) console.error('[push] failed to read the look of a coworker', error)
-    return agent ? coworkerPortraitUrl(agentId, parseCoworkerLook(agent.look)) : null
+    if (!agent) return null
+    const look = parseCoworkerLook(agent.look)
+    return whiteLabel ? whiteLabelPortraitUrl({ imageUrl: look?.image?.url ?? null, name, color: brand.color }, brandAppUrl(brand)) : coworkerPortraitUrl(agentId, look)
 }
 
 async function pushToUser(supabase: SupabaseClient<Database>, userId: string, now: Date, context: PushContext, portrait: string | null): Promise<void> {

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import type { HubMethod } from './hub-endpoint.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
+import { COWORKER_IMAGE_LIMIT, organizationCoworkerImageSchema } from './organization-images.js'
 import { organizationModelsSchema, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, workspaceModelSettingsSchema, workspaceModelsSchema } from './organization-models.js'
 import { workspaceSettingsSchema } from './workspace-features.js'
 import { organizationThemeSchema } from './theme-variables.js'
@@ -339,6 +340,17 @@ const memberPath = { ...workspacePath, userId: z.guid() }
 const invitationPath = { ...workspacePath, invitationId: z.guid() }
 const templatePath = { templateId: z.guid() }
 
+// A picture sent through the API, in base64: the proxy in front of the hub cuts a body past 10 MB,
+// so a file of some 6 MB at most. It is cut to its centred square and resized like an upload.
+export const COWORKER_IMAGE_API_MAX_CHARS = 8_000_000
+const imageUploadSchema = z.object({
+    contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
+    data: z.string().min(1).max(COWORKER_IMAGE_API_MAX_CHARS).regex(/^[A-Za-z0-9+/]+={0,2}$/, 'Send the file in base64, without a data: prefix'),
+})
+
+export const coworkerImagesViewSchema = z.object({ images: z.array(organizationCoworkerImageSchema), chiefOfStaffImageUrl: z.string().nullable() })
+const coworkerImagePath = { imageId: z.string().min(1).max(64) }
+
 type OperationInput = {
     method: HubMethod
     // Under ORGANIZATION_API_BASE, parameters in braces, each declared in `params`.
@@ -386,6 +398,52 @@ export const organizationApi = {
         description: 'Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.',
         body: updateOrganizationBrandSchema,
         response: organizationViewSchema,
+    }),
+
+    listCoworkerImages: operation({
+        method: 'GET',
+        path: '/organization/coworker-images',
+        access: 'read',
+        description: 'List the images the clients give their coworkers in place of a character, in the order they are offered, and the picture of the Chief of Staff (null shows its initials). Every organization starts with 20 base images it can rename or remove. An `id` here is what `imageId` of create_agent and update_agent take.',
+        response: coworkerImagesViewSchema,
+    }),
+    addCoworkerImage: operation({
+        method: 'POST',
+        path: '/organization/coworker-images',
+        access: 'write',
+        ownerOnly: true,
+        description: `Add an image to the library, at its end: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square and resized. ${COWORKER_IMAGE_LIMIT} images at most. Owner keys only.`,
+        body: imageUploadSchema.extend({ name: z.string().trim().max(40) }),
+        response: organizationCoworkerImageSchema,
+        status: 201,
+    }),
+    renameCoworkerImage: operation({
+        method: 'PATCH',
+        path: '/organization/coworker-images/{imageId}',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Rename an image of the library. Owner keys only.',
+        params: coworkerImagePath,
+        body: z.object({ name: z.string().trim().max(40) }),
+        response: organizationCoworkerImageSchema,
+    }),
+    removeCoworkerImage: operation({
+        method: 'DELETE',
+        path: '/organization/coworker-images/{imageId}',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Take an image out of the library: it is no longer offered, and the coworkers that wear it keep it. Owner keys only.',
+        params: coworkerImagePath,
+        response: 'none',
+    }),
+    setChiefOfStaffImage: operation({
+        method: 'PUT',
+        path: '/organization/chief-of-staff-image',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Set the picture of the Chief of Staff in every workspace of the organization: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square. `image: null` goes back to its initials. Owner keys only.',
+        body: z.object({ image: imageUploadSchema.nullable() }),
+        response: coworkerImagesViewSchema,
     }),
 
     listWorkspaces: operation({

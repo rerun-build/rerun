@@ -1,4 +1,4 @@
-import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, FOREMAN_AGENT_ID, type CoworkerLook } from '@rerun/contracts'
+import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, FOREMAN_AGENT_ID, normalizeHex, portraitInitials, type CoworkerLook } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 
 import { APP_URL } from '@/lib/app-url'
@@ -9,7 +9,7 @@ export const PORTRAIT_VERSION = '1'
 // Captured at 2x. A phone crops it to a circle of 64 points at most.
 export const PORTRAIT_SIZE = 128
 
-export type CoworkerPortrait = { kind: 'foreman' } | { kind: 'buddy'; look: Required<Omit<CoworkerLook, 'sticker'>> }
+export type CoworkerPortrait = { kind: 'foreman' } | { kind: 'buddy'; look: Required<Omit<CoworkerLook, 'sticker' | 'image' | 'upload'>> } | { kind: 'initials'; letters: string; color: string | null }
 
 // The address names a look and nothing else: a phone downloads it signed out, so it can carry neither
 // the coworker's id nor its name, and every word of it comes from a closed list.
@@ -37,8 +37,38 @@ export function bareCoworkerPortraitUrl(agentId: string, look: CoworkerLook | nu
     return `${coworkerPortraitUrl(agentId, look, origin)}&${BARE_PARAM}=${facing}`
 }
 
+// A coworker of a white label workspace: the picture it wears, else its initials on its organization's
+// colour. The initials are a letter or two and the colour a hex, nothing that tells who it is.
+export type WhiteLabelArt = { imageUrl: string | null; name: string; color: string | null }
+
+const INITIALS_PREFIX = 'initials'
+const NO_COLOR = 'none'
+
+export function whiteLabelPortraitUrl({ imageUrl, name, color }: WhiteLabelArt, origin: string, facing?: BareSide): string {
+    if (imageUrl) return new URL(imageUrl, `${origin}/`).toString()
+    const letters = encodeURIComponent(portraitInitials(name))
+    const hex = normalizeHex(color)?.slice(1).toLowerCase() ?? NO_COLOR
+    return `${origin}/og/coworker/${INITIALS_PREFIX}-${letters}-${hex}?v=${PORTRAIT_VERSION}${facing ? `&${BARE_PARAM}=${facing}` : ''}`
+}
+
+function initialsOfSlug(slug: string): CoworkerPortrait | null {
+    const [prefix, letters, hex, ...rest] = slug.split('-')
+    if (prefix !== INITIALS_PREFIX || rest.length || !letters || !hex) return null
+    const decoded = (() => {
+        try {
+            return decodeURIComponent(letters)
+        } catch {
+            return ''
+        }
+    })()
+    if (!/^[\p{L}\p{N}?]{1,2}$/u.test(decoded)) return null
+    if (hex !== NO_COLOR && !/^[0-9a-f]{6}$/.test(hex)) return null
+    return { kind: 'initials', letters: decoded, color: hex === NO_COLOR ? null : `#${hex}` }
+}
+
 export function portraitOfSlug(slug: string): CoworkerPortrait | null {
     if (slug === FOREMAN_AGENT_ID) return { kind: 'foreman' }
+    if (slug.startsWith(`${INITIALS_PREFIX}-`)) return initialsOfSlug(slug)
     const [eyesPart, mouthPart, colorPart, materialPart, ...rest] = slug.split('-')
     const eyes = COWORKER_EYES.find(value => value === eyesPart)
     const mouth = COWORKER_MOUTHS.find(value => value === mouthPart)

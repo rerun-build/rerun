@@ -183,6 +183,10 @@ Creates a coworker and places it on the board. It is visible in the app immediat
   The guided setup this coworker runs on the account of whoever installs it from a template. `required` is a boolean and is mandatory inside the object. `prompt` is required when `required` is `true`, and is addressed to the coworker, not to the user.
 </ParamField>
 
+<ParamField body="imageId" type="string">
+  Only in a workspace an [organization](/organizations#coworker-images) runs under its own brand: the id of an image of its library (`GET /organization/coworker-images` of the [organization API](/api/organization/overview)) the coworker wears instead of a character. Left out, it shows its initials. An unknown id is refused before the coworker is created.
+</ParamField>
+
 <Note>
   A coworker created without `tools` and `selfImprovement` gets every capability, which is what a user expects. Switch one off only when the user asked for it, in `tools` or `selfImprovement` rather than with a rule in the soul: a coworker missing its shell or its browser cannot do part of its work, and does not say why.
 </Note>
@@ -262,6 +266,10 @@ Updates a coworker. Every field is optional and only what you pass changes.
   Only when the user explicitly asks to switch `allowSoulEdit` or `allowToolInstall`.
 </ParamField>
 <ParamField body="setup" type="object" />
+
+<ParamField body="imageId" type="string | null">
+  Only in a workspace an [organization](/organizations#coworker-images) runs under its own brand, where coworkers wear a picture instead of a character: the id of an image of its library (`GET /organization/coworker-images` of the [organization API](/api/organization/overview)). `null` goes back to its initials. An unknown id is refused before anything else in the call is written.
+</ParamField>
 
 <ParamField body="look" type="object | null">
   How the coworker's character looks on the board and everywhere else it appears: `{ "eyes", "mouth", "color", "material", "sticker" }`, `material` and `sticker` optional and the other three required. Pass `null` to give it back the look drawn from its id.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { CSSProperties } from 'react'
 
+import { brandPalette } from '@rerun/contracts'
 import { Orb } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 
@@ -35,6 +36,7 @@ export default async function CoworkerPortraitPage({ params, searchParams }: { p
     if (!portrait) notFound()
 
     const bare = bareSideOf((await searchParams)[BARE_PARAM])
+    if (portrait.kind === 'initials') return <InitialsPortrait letters={portrait.letters} color={portrait.color} bare={bare !== null} />
     const color = portrait.kind === 'foreman' ? ORB_COLOR : portrait.look.color
 
     return (
@@ -51,6 +53,23 @@ export default async function CoworkerPortraitPage({ params, searchParams }: { p
                     <AgentBuddy agentId="portrait" look={portrait.look} size={BUDDY_SIZE} animated={false} facing={bare ?? undefined} />
                 </div>
             )}
+            <OgReadyMarker />
+        </main>
+    )
+}
+
+// A coworker of a white label workspace without a picture: its initials on its organization's colour,
+// to the edge for a phone to crop, in a disc alone beside an email's message.
+function InitialsPortrait({ letters, color, bare }: { letters: string; color: string | null; bare: boolean }) {
+    const { brand, brandInk } = brandPalette(color).light
+    return (
+        <main className="flex items-center justify-center overflow-hidden" style={{ width: PORTRAIT_SIZE, height: PORTRAIT_SIZE, background: bare ? 'transparent' : brand }}>
+            <style>{`nextjs-portal{display:none}${bare ? 'html,body{background:transparent!important}' : ''}`}</style>
+            <span className={bare ? 'flex size-full items-center justify-center rounded-full' : 'contents'} style={bare ? { background: brand } : undefined}>
+                <span className="font-semibold" style={{ color: brandInk, fontSize: PORTRAIT_SIZE * 0.4, lineHeight: 1 }}>
+                    {letters}
+                </span>
+            </span>
             <OgReadyMarker />
         </main>
     )
