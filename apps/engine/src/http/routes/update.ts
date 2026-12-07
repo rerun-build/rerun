@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { activeRunCount } from '../../runtime/run-control.js'
+import { holdingCommands, listLeftCommands } from '../../runtime/resources/background-commands.js'
 import { desktopViewerCount } from '../../desktop/session.js'
 import { takeoversInUse } from '../../desktop/takeover.js'
 import { buildCommit } from '../../runtime/build-info.js'
@@ -38,9 +39,11 @@ updateRoutes.post('/', async c => {
     const { force = false, artifact } = parsed.data
 
     const activeRuns = activeRunCount()
+    // Read now rather than from the last sample: a command left running a second ago holds too.
+    const backgroundCommands = holdingCommands(listLeftCommands()).length
     // A restart would cut the screen of whoever is signing in for an agent right now. A browser only
     // kept open for a run's next turn does not hold the update back.
-    if (!force && (activeRuns > 0 || desktopViewerCount() > 0 || takeoversInUse().length > 0)) return c.json({ started: false, reason: 'busy', activeRuns })
+    if (!force && (activeRuns > 0 || backgroundCommands > 0 || desktopViewerCount() > 0 || takeoversInUse().length > 0)) return c.json({ started: false, reason: 'busy', activeRuns, backgroundCommands })
     if (updating) return c.json({ started: false, reason: 'already-updating' })
     updating = true
 

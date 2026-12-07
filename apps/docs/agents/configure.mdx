@@ -294,6 +294,7 @@ echo $! > worker.pid
 [ -f worker.pid ] && kill "$(cat worker.pid)" 2>/dev/null; rm -f worker.pid
 ```
 
+- **A command left running holds the machine for 12 hours.** A command a coworker starts in the background, like the `nohup` above, keeps running after its turn ends. Until it finishes, the machine waits before it restarts its engine for an update or, on Rerun Cloud, for the nightly backup, as it does for a coworker at work. After 12 hours it waits no more: the restart stops the command and the conversation that started it gets a notification naming it. A script that runs longer, or a bot that never stops, should be able to pick up where it left off.
 - **A port is taken for everyone.** A program a coworker starts on a fixed port blocks the same port for the others: pick a free one, or a port per coworker.
 - **A window belongs on its screen.** A command from the coworker's shell has no screen, so a program with a window started there shows nowhere. Launch it from the terminal of its desktop: open its computer, or let it open the terminal with its computer tools, and the window lands on its own screen.
 

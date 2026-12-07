@@ -209,6 +209,8 @@ export const engineHealthSchema = z.object({
     status: z.string(),
     activeAgents: z.number(),
     activeRuns: z.number().optional(),
+    // Commands a coworker left running, which hold a restart back like a run. Absent before RER-780.
+    backgroundCommands: z.number().optional(),
     capabilities: z.array(z.string()).default([]),
     commit: z.string().nullable().optional(),
     startedAt: z.string().nullable().optional(),
@@ -232,6 +234,7 @@ export const engineUpdateResultSchema = z.object({
     started: z.boolean(),
     reason: z.string().optional(),
     activeRuns: z.number().optional(),
+    backgroundCommands: z.number().optional(),
     commit: z.string().nullable().optional(),
     lastUpdate: engineLastUpdateSchema.nullable().optional(),
 })

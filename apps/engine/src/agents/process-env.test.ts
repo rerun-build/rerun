@@ -39,6 +39,11 @@ describe('agentProcessEnv', () => {
         expect(agentProcessEnv(agent({ sharedDb: false }, { PIP_BREAK_SYSTEM_PACKAGES: '0' })).env.PIP_BREAK_SYSTEM_PACKAGES).toBe('0')
     })
 
+    it('names the conversation of the run only for a run', () => {
+        expect(agentProcessEnv(agent({ sharedDb: false })).env.RERUN_SESSION_ID).toBeUndefined()
+        expect(agentProcessEnv({ ...agent({ sharedDb: false }), runClass: 'interactive', runSessionId: 'session-1' }).env.RERUN_SESSION_ID).toBe('session-1')
+    })
+
     it('leaves process.env out, so each caller decides what the process inherits', () => {
         expect(agentProcessEnv(agent({ sharedDb: false })).env.PATH).toBeUndefined()
     })

@@ -170,7 +170,7 @@ export async function acquireMcp(agentId: string, server: McpServer, spawn: McpS
 // Nor the class of the run that asks: a pooled connection serves every run of the coworker, and a
 // spawn that differed between a person's run and a routine would close the one for the other.
 export function agentMcpSpawn(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>): McpSpawn {
-    const { cwd, env } = agentProcessEnv({ ...agent, runClass: undefined }, { vault: false })
+    const { cwd, env } = agentProcessEnv({ ...agent, runClass: undefined, runSessionId: undefined }, { vault: false })
     return { cwd, env: childProcessEnv(env) }
 }
 

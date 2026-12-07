@@ -98,10 +98,10 @@ describe('acquireMcp', () => {
         expect(pooledMcpCount()).toBe(2)
     })
 
-    it('keeps the connection of a coworker between a run a person started and a routine', async () => {
+    it('keeps the connection of a coworker between a run a person started and a routine, in any conversation', async () => {
         const agent = { id: 'a1', env: {}, config: { tools: {} } } as unknown as Parameters<typeof agentMcpSpawn>[0]
-        await acquireMcp('a1', server('gh'), agentMcpSpawn({ ...agent, runClass: 'interactive' } as typeof agent))
-        await acquireMcp('a1', server('gh'), agentMcpSpawn({ ...agent, runClass: 'background' } as typeof agent))
+        await acquireMcp('a1', server('gh'), agentMcpSpawn({ ...agent, runClass: 'interactive', runSessionId: 'session-1' } as typeof agent))
+        await acquireMcp('a1', server('gh'), agentMcpSpawn({ ...agent, runClass: 'background', runSessionId: 'session-2' } as typeof agent))
         await settle()
 
         expect(mcp.connects).toHaveLength(1)

@@ -130,6 +130,7 @@ curl localhost:3000/health
   "status": "ok",
   "activeAgents": 0,
   "activeRuns": 0,
+  "backgroundCommands": 0,
   "claimedSessions": 0,
   "desktopViewers": 0,
   "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "update.artifact", "connections.opencode", "connections.custom", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "desktop"],

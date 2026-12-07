@@ -53,6 +53,9 @@ services:
       - "host.docker.internal:host-gateway"
     # 2 GB of shared memory keeps Chromium from crashing on heavy pages.
     shm_size: 2gb
+    # A command a coworker leaves running is adopted by this init rather than by the engine, which
+    # then sees it hold a restart back, and its finished processes are reaped.
+    init: true
     restart: unless-stopped
 
   # Only with `npx supabase start` on this machine: makes the local Supabase answer on the same

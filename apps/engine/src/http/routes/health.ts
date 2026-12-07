@@ -12,6 +12,7 @@ import { desktopAvailable, desktopViewerCount } from '../../desktop/session.js'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { liveConnectionCount } from '../../remote/registry.js'
 import { machineResources } from '../../runtime/resources/monitor.js'
+import { sampledHoldingCommandCount } from '../../runtime/resources/background-commands.js'
 import { secretsHealth } from '../../secrets/keyring.js'
 
 export const healthRoutes = new Hono()
@@ -32,6 +33,8 @@ healthRoutes.get('/health', c =>
         status: 'ok',
         activeAgents: activeAgentCount(),
         activeRuns: activeRunCount(),
+        // Commands a coworker left running, which hold a restart back like a run (up to 12 h).
+        backgroundCommands: sampledHoldingCommandCount(),
         // Claims and controllers should move together; a gap between them is a leaked conversation.
         claimedSessions: sessionClaimCount(),
         desktopViewers: desktopViewerCount(),

@@ -61,6 +61,7 @@ version the folder is at against the one this build takes it to.
   "status": "ok",
   "activeAgents": 2,
   "activeRuns": 1,
+  "backgroundCommands": 0,
   "claimedSessions": 1,
   "desktopViewers": 0,
   "capabilities": ["files.stream", "foreman.files", "foreman.coworker", "schedules.rename", "schedules.script", "schedules.weeks", "update.artifact", "connections.opencode", "connections.custom", "connections.custom.headers", "connections.grok", "vault", "vault.rename", "vault.instance", "foreman.vault", "foreman.agent", "messages.edit", "mcp.file-secrets", "memories.update", "brain.search", "chat.side-question", "members.instructions", "sessions.archive", "agents.deep-effort", "automations.effort", "desktop"],
@@ -104,7 +105,9 @@ version the folder is at against the one this build takes it to.
 - A route whose write fails for want of space, on a disk that is `tight` or `full`, answers `507` with `{ "error": "...", "code": "disk_full" }`.
 - `activeAgents` are the agents loaded in memory, `activeRuns` the runs in flight, `claimedSessions`
   the conversations holding a run (the two should move together, apart from the script of a routine,
-  which is a run in flight with no conversation), `desktopViewers` the open screen connections.
+  which is a run in flight with no conversation), `backgroundCommands` the commands a coworker left
+  running after its turn (`nohup … &`) and started less than 12 hours ago, which hold an update back like a
+  run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `vault`, `vault.rename` (a
@@ -186,8 +189,9 @@ Both fields are optional. `artifact.url` must be `https`, `sha256` 64 hex charac
 hash; otherwise `400`. Answers:
 
 - `202 { "started": true, "commit": "<current>", "lastUpdate": { ... } }`
-- `200 { "started": false, "reason": "busy", "activeRuns": 1 }` while a run (the script of a routine
-  included), a screen viewer or a browser takeover is live, unless `force` is true
+- `200 { "started": false, "reason": "busy", "activeRuns": 1, "backgroundCommands": 0 }` while a run (the script
+  of a routine included), a command a coworker left running for less than 12 hours, a screen viewer or a
+  browser takeover is live, unless `force` is true
 - `200 { "started": false, "reason": "already-updating" }`
 
 ---

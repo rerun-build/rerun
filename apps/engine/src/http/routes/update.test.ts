@@ -28,9 +28,11 @@ vi.mock('node:child_process', async importOriginal => {
     }
 })
 
+const { execFileSync } = await import('node:child_process')
 const { describe, expect, it } = await import('vitest')
 const { createServer } = await import('../server.js')
 const { registerRunAbort, unregisterRunAbort } = await import('../../runtime/run-control.js')
+const { holdingCommands, listLeftCommands } = await import('../../runtime/resources/background-commands.js')
 const { buildCommit } = await import('../../runtime/build-info.js')
 const { writeLastUpdate } = await import('../../runtime/last-update.js')
 
@@ -44,12 +46,32 @@ function update(body?: string) {
     return app.request('/update', { method: 'POST', headers: { 'content-type': 'application/json' }, body })
 }
 
+// What a coworker's `nohup python3 crawl.py &` leaves once its shell has returned: a real process,
+// adopted by init, that carries the environment of the coworker's run.
+function leaveCommandBehind(): number {
+    const env = { ...process.env, RERUN_AGENT_ID: 'agent-1', RERUN_RUN_CLASS: 'interactive' }
+    return Number(execFileSync('sh', ['-c', 'nohup sleep 120 >/dev/null 2>&1 & echo $!'], { env, encoding: 'utf8' }).trim())
+}
+
 // The route keeps whether an update is running in module state, so these cases run in order.
 describe('POST /update', () => {
+    it.skipIf(!existsSync('/proc/self/stat'))('refuses while a command a coworker left running is still going (RER-780)', async () => {
+        const pid = leaveCommandBehind()
+        try {
+            const res = await update(JSON.stringify({}))
+            expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 0, backgroundCommands: 1 })
+            expect(spawned).toHaveLength(0)
+        } finally {
+            process.kill(pid, 'SIGKILL')
+            // The kill is only delivered: the process lingers until the kernel has run its exit.
+            await vi.waitFor(() => expect(holdingCommands(listLeftCommands())).toEqual([]), { timeout: 5000 })
+        }
+    })
+
     it('refuses while the script of a routine runs', async () => {
         registerRunAbort('script-run', 'agent-1', { script: true })
         const res = await update(JSON.stringify({}))
-        expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 1 })
+        expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 1, backgroundCommands: 0 })
         expect(spawned).toHaveLength(0)
         unregisterRunAbort('script-run')
     })
@@ -58,13 +80,13 @@ describe('POST /update', () => {
         registerRunAbort('busy-run', 'agent-1')
         const res = await update(JSON.stringify({}))
         expect(res.status).toBe(200)
-        expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 1 })
+        expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 1, backgroundCommands: 0 })
         expect(spawned).toHaveLength(0)
     })
 
     it('reads a body that is not JSON as no force', async () => {
         const res = await update('{oops')
-        expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 1 })
+        expect(await res.json()).toEqual({ started: false, reason: 'busy', activeRuns: 1, backgroundCommands: 0 })
         expect(spawned).toHaveLength(0)
     })
 

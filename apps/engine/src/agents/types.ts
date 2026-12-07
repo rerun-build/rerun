@@ -36,6 +36,8 @@ export type LoadedAgent = {
     // Who started the run this view of the agent serves: a person in the chat (`interactive`) or
     // anything else (`background`). Its processes land in the matching cgroup. Set per run, never on disk.
     runClass?: RunClass
+    // The conversation of that run: a command it leaves running is told about there once a restart stops it.
+    runSessionId?: string
 }
 
 export type RunClass = 'interactive' | 'background'

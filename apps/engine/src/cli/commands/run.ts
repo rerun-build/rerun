@@ -36,6 +36,8 @@ import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
 import { dropPreviousReleaseOnceSettled } from '../../runtime/previous-release.js'
 import { enableWorkCgroup } from '../../runtime/resources/cgroups.js'
 import { startResourceMonitor } from '../../runtime/resources/monitor.js'
+import { startLeftCommandWatch } from '../../runtime/resources/background-commands.js'
+import { takeStoppedCommands, tellAboutStoppedCommands } from '../../runtime/resources/stopped-commands.js'
 
 // One ask before anything reads a credential, bounded so a hub down never holds the boot.
 const BOOT_KEY_TIMEOUT_MS = 10_000
@@ -91,6 +93,9 @@ export async function runCommand(): Promise<void> {
     refuseToAnswerWithoutKeyBeyondThisMachine()
     enableWorkCgroup()
     startResourceMonitor()
+    // Read before the watch writes this engine's own list over the previous one's.
+    const stoppedCommands = takeStoppedCommands()
+    startLeftCommandWatch()
     await fetchDataKeys(BOOT_KEY_TIMEOUT_MS)
     const secrets = secretsHealth()
     if (secrets.state === 'locked') logger.warn({ sealedFiles: secrets.sealedFiles, reason: secrets.reason }, 'credentials sealed and no key yet: serving /health, every route that needs a credential answers 503 until the app hands it')
@@ -102,6 +107,7 @@ export async function runCommand(): Promise<void> {
     dropPreviousReleaseOnceSettled(lastUpdate)
     await ensureForeman()
     await reconcileInterruptedRuns()
+    void tellAboutStoppedCommands(stoppedCommands)
     if (await installBrowserInBackground()) logger.info('chromium missing: installing it in the background')
     if (installDesktopInBackground()) logger.info('desktop missing: installing it in the background')
     if (installPipInBackground()) logger.info('pip missing: installing it in the background')

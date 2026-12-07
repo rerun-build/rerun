@@ -115,7 +115,7 @@ export function oomKills(events: string | null): number {
     return Number(events?.match(/^oom_kill (\d+)/m)?.[1] ?? 0)
 }
 
-const environVar = (environ: string | null, name: string): string | null => environ?.split('\0').find(entry => entry.startsWith(`${name}=`))?.slice(name.length + 1) ?? null
+export const environVar = (environ: string | null, name: string): string | null => environ?.split('\0').find(entry => entry.startsWith(`${name}=`))?.slice(name.length + 1) ?? null
 
 // A process belongs to the coworker whose id the engine put in its environment (agentProcessEnv, the
 // browsers): its resident memory is counted for it. Shared pages count twice: an order, not a bill.

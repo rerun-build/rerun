@@ -37,6 +37,7 @@ Everything lives under `RERUN_DATA_DIR` (default `~/.rerun`, `/data` in the Dock
 rerun.db                    agent index (id, name, status), nothing else
 data-version.json           the last step of the data-dir ladder this folder went through
 last-update.json            what the last `rerun update` did, read back by /health
+background-commands.json    the commands coworkers left running, read at the next boot to tell who lost one
 plan.json                   the workspace plan the app last pushed
 brand.json                  the brand the machine runs under (name, color, icon), as the app last answered (Rerun until then)
 engine.key, hub.json        a paired server's own API key and the app it paired with
