@@ -4,97 +4,64 @@ import { isWhiteLabel } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { useErrorText } from '@/hooks/useErrorText'
 import { enterSandboxAction } from '@/app/api/_actions/workspace.actions'
-import { AccountDialog } from '@/components/dialogs/AccountDialog'
-import { AiProvidersDialog } from '@/components/dialogs/AiProvidersDialog'
-import { ApiKeysDialog } from '@/components/dialogs/ApiKeysDialog'
-import { WebhooksDialog } from '@/components/dialogs/webhooks/WebhooksDialog'
-import { ServersDialog } from '@/components/dialogs/ServersDialog'
-import { ADMIN_URL } from '@rerun/cloud/admin'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
-import { SERVERS_ENABLED } from '@rerun/cloud/servers'
-import { CreateWorkspaceDialog } from '@/components/dialogs/CreateWorkspaceDialog'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { CreditMeter, UpgradePill } from '@rerun/cloud/billing.client'
+import { UpgradePill } from '@rerun/cloud/billing.client'
 import { OrganizationMenuItem } from '@rerun/cloud/organizations.client'
-import { ExpertProfileDialog } from '@/components/dialogs/ExpertProfileDialog'
-import { KnowledgeBaseDialog } from '@/components/dialogs/KnowledgeBaseDialog'
-import { AuditLogDialog } from '@/components/audit/AuditLogPanel'
-import { UsageDialog } from '@/components/usage/UsageDialog'
-import { PaidAppDialogs, usePaidAppsStore, AppsMenuSection } from '@rerun/cloud/apps.client'
+import { usePaidAppsStore } from '@rerun/cloud/apps.client'
 import type { AppSlug } from '@rerun/cloud/apps'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
-import { useAppAccounts, useVaultSignedOut } from '@/components/layout/WorkspaceMenuReads'
-import { ComputersDialog } from '@/components/computers/ComputersDialog'
-import { VaultDialog } from '@/components/vault/VaultDialog'
-import { vaultSignedOutCountAction } from '@/app/api/_actions/vault.actions'
-import { WorkspaceMembersDialog } from '@/components/dialogs/WorkspaceMembersDialog'
-import { WorkspaceSettingsDialog } from '@/components/dialogs/WorkspaceSettingsDialog'
-import { ThemeMenuRow } from '@/components/layout/ThemeMenuRow'
-import { ViewMenuRow } from '@/components/workspace-view/ViewMenuRow'
-import { LanguageMenuRow } from '@/components/layout/LanguageMenuRow'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WhatsNewMenuItem } from '@/components/layout/ToolbarActions'
-import { WorkspacePowerDialog, WorkspacePowerMenuItems, type PowerAction } from '@/components/layout/WorkspacePowerControl'
+import type { PowerAction } from '@/components/layout/WorkspacePowerControl'
+import { useVaultSignedOutCount } from '@/components/layout/workspace-menu/useVaultSignedOutCount'
+import { WorkspaceMenuApps } from '@/components/layout/workspace-menu/WorkspaceMenuApps'
+import { WorkspaceMenuBilling } from '@/components/layout/workspace-menu/WorkspaceMenuBilling'
+import { WorkspaceMenuDeveloper } from '@/components/layout/workspace-menu/WorkspaceMenuDeveloper'
+import { WorkspaceMenuDialogs } from '@/components/layout/workspace-menu/WorkspaceMenuDialogs'
+import { WorkspaceMenuFooter } from '@/components/layout/workspace-menu/WorkspaceMenuFooter'
+import { WorkspaceMenuHeader } from '@/components/layout/workspace-menu/WorkspaceMenuHeader'
+import { WorkspaceMenuMachine } from '@/components/layout/workspace-menu/WorkspaceMenuMachine'
+import { WorkspaceMenuRoles } from '@/components/layout/workspace-menu/WorkspaceMenuRoles'
+import { WorkspaceMenuWorkspaces } from '@/components/layout/workspace-menu/WorkspaceMenuWorkspaces'
 import { WorkspaceLogoImage, WorkspacePill } from '@rerun/ui/chrome'
-import { PRICING_ICONS, switchableWorkspaces, WorkspaceSwitchItems } from '@/components/layout/WorkspaceSwitchItems'
-import { Badge, Stripes, useIsMobile } from '@rerun/ui/primitives'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { PRICING_ICONS, switchableWorkspaces } from '@/components/layout/WorkspaceSwitchItems'
+import { Stripes, useIsMobile } from '@rerun/ui/primitives'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { activeAgentLimitFor, BILLING_ENABLED, isLifetimePlan, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { BILLING_ENABLED, isLifetimePlan, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { useBrainProposalCount } from '@/hooks/useBrainProposalCount'
 import { useIsAdmin } from '@/hooks/useIsAdmin'
 import { useIsTemplateAuthor } from '@/hooks/useIsTemplateAuthor'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
-import { useAccountStore } from '@/stores/account.store'
-import { useBillingStore } from '@/stores/billing.store'
-import { useCreatorStore } from '@/stores/creator.store'
 import { useBrainStore } from '@/stores/brain.store'
-import { useNotificationsStore } from '@/stores/notifications.store'
-import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
-import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, ChevronsUpDownIcon, CreditCardIcon, ExternalLinkIcon, FlaskConical, GaugeIcon, GridIcon, IdCardIcon, KeyIcon, LayersIcon, Loader2Icon, LockIcon, LockKeyholeIcon, LogOutIcon, MonitorIcon, PlusIcon, ScrollTextIcon, ServerIcon, SettingsIcon, ShieldCheckIcon, UserPlus, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
-import Link from 'next/link'
-import { Fragment, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { Fragment, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
 
-type SessionWorkspace = NonNullable<ReturnType<typeof useSession>['workspace']>
+// An app joins the Apps section of the menu with its first account: counted by the layout, and again
+// each time the menu opens or a dialog connects or removes one. Kept in this file: its swallowed
+// failures are frozen here by the `rerun/no-floating-catch` ratchet.
+function usePaidAppsCountedByMenu(paidApps: AppSlug[], sandbox: boolean) {
+    const appAccounts = usePaidAppsStore(s => s.accountCounts)
+    const appsRevision = usePaidAppsStore(s => s.revision)
+    const refreshAppAccounts = usePaidAppsStore(s => s.refreshAccountCount)
 
-// A menu entry the caller cannot use yet (a member, or a workspace with no plan): shown disabled, with the reason on hover.
-function DisabledWithReason({ allowed, reason, className = 'flex w-full', children }: { allowed: boolean; reason: string; className?: string; children: ReactNode }) {
-    if (allowed) return <>{children}</>
-    return (
-        <TooltipDisabledReason reason={reason} side="right" className={className}>
-            {children}
-        </TooltipDisabledReason>
-    )
-}
+    useEffect(() => {
+        if (sandbox || appsRevision === 0) return
+        for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
+    }, [paidApps, sandbox, appsRevision, refreshAppAccounts])
 
-function VaultSignedOutDot({ readByMenu, label }: { readByMenu: number | null; label: string }) {
-    return useVaultSignedOut(readByMenu) > 0 ? <span className="ms-auto size-2 rounded-full bg-attention" aria-label={label} /> : null
-}
+    function refreshAppsInMenu() {
+        if (!sandbox) for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
+    }
 
-function MenuApps({ apps, countedByMenu, onOpen }: { apps: AppSlug[]; countedByMenu: Partial<Record<AppSlug, number>>; onOpen: (slug: AppSlug) => void }) {
-    const counts = useAppAccounts(countedByMenu)
-    const shown = apps.filter(slug => (counts[slug] ?? 0) > 0)
-    return shown.length > 0 ? <AppsMenuSection apps={shown} onOpen={onOpen} /> : null
-}
-
-type WorkspaceMenuTranslator = ReturnType<typeof useTranslations<'layout.workspaceMenu'>>
-
-function workspaceSummary(workspace: SessionWorkspace, t: WorkspaceMenuTranslator): string {
-    if (workspace.is_sandbox) return t('summary.sandbox')
-    const trialing = workspace.subscription_status === 'trialing'
-    const agents = trialing ? activeAgentLimitFor(workspace.max_agents, workspace.subscription_status) : workspace.max_agents
-    const seats = workspace.max_seats == null ? t('summary.unlimitedSeats') : t('summary.seats', { count: workspace.max_seats })
-    const limits = agents == null ? t('summary.limitsUnlimited', { seats }) : t('summary.limits', { agents, seats })
-    if (trialing) return t('summary.trial', { limits })
-    return isLifetimePlan(workspace) ? t('summary.lifetime', { limits }) : limits
+    return { appAccounts, refreshAppsInMenu }
 }
 
 // `column`: at the top of the Simple view's list, in the flow, alone: help and the offer sit at its foot.
@@ -107,34 +74,14 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const t = useTranslations('layout.workspaceMenu')
     const errorText = useErrorText()
     const { user, workspace, workspaces, signOut } = useSession()
-    const openBilling = useBillingStore(s => s.openBilling)
     const paidApps = useEnabledPaidApps()
     const openApp = usePaidAppsStore(s => s.openApp)
-    const appAccounts = usePaidAppsStore(s => s.accountCounts)
-    const appsRevision = usePaidAppsStore(s => s.revision)
-    const refreshAppAccounts = usePaidAppsStore(s => s.refreshAccountCount)
-    const openAccount = useAccountStore(s => s.openAccount)
     const isAdmin = useIsAdmin()
     const workspaceAdmin = useIsWorkspaceAdmin()
     const isTemplateAuthor = useIsTemplateAuthor()
-    // In a store rather than here: the return from Stripe's hosted onboarding lands on the home
-    // page and has to reopen this panel on its payouts pane.
-    const openCreator = useCreatorStore(s => s.openCreator)
-    const setCreateTemplateOpen = useCreatorStore(s => s.setCreateOpen)
-    // Held in a store rather than here: the foreman opens these three panels too, from a chat that
-    // does not own this menu.
-    const panel = useWorkspaceSettingsStore(s => s.panel)
-    const openWorkspacePanel = useWorkspaceSettingsStore(s => s.openWorkspacePanel)
-    const setPanel = useWorkspaceSettingsStore(s => s.setPanel)
     const [serversOpen, setServersOpen] = useState(false)
     const [entering, setEntering] = useState(false)
     const [createOpen, setCreateOpen] = useState(false)
-    // The team invite email links straight to this dialog. Read rather than mirrored into state, and
-    // closing drops the param so a refresh does not reopen it.
-    const searchParams = useSearchParams()
-    const router = useRouter()
-    const pathname = usePathname()
-    const membersLinked = searchParams.get('members') === '1'
     const [profileOpen, setProfileOpen] = useState(false)
     // The confirmation cannot live inside the menu: closing the menu would unmount it before it
     // ever opens.
@@ -145,22 +92,11 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     // only once it is on a plan.
     const needsPlan = useNeedsPlanToConnect()
     // Entries of the Vault waiting on a sign-in: the layout's count, read again each time the menu opens.
-    const [vaultSignedOut, setVaultSignedOut] = useState<number | null>(null)
-    const refreshVaultSignedOut = useCallback(() => {
-        void vaultSignedOutCountAction().then(setVaultSignedOut)
-    }, [])
+    const { vaultSignedOut, refreshVaultSignedOut } = useVaultSignedOutCount()
     const credit = useRerunCredit()
-    // A list beside the menu has no room on a phone: there the header unfolds it in place instead.
     const isMobile = useIsMobile()
     const [switching, setSwitching] = useState(false)
-
-    // An app joins the Apps section of the menu with its first account: counted by the layout, and
-    // again each time the menu opens or a dialog connects or removes one.
-    const sandbox = workspace?.is_sandbox ?? true
-    useEffect(() => {
-        if (sandbox || appsRevision === 0) return
-        for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
-    }, [paidApps, sandbox, appsRevision, refreshAppAccounts])
+    const { appAccounts, refreshAppsInMenu } = usePaidAppsCountedByMenu(paidApps, workspace?.is_sandbox ?? true)
 
     if (!workspace) return null
 
@@ -171,6 +107,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const sorted = switchableWorkspaces(workspaces)
     const activeIndex = Math.max(0, sorted.findIndex(w => w.id === workspace.id))
     const activeIcon = PRICING_ICONS[activeIndex % PRICING_ICONS.length]
+    const name = workspace.name || t('defaultName')
 
     // Always through enterSandboxAction, never a plain switch even when the sandbox already exists:
     // the action is a get-or-create that also assigns an engine to a sandbox without one. If the
@@ -187,323 +124,58 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     }
 
     const listInPlace = isMobile && switching
-    const trialing = workspace.subscription_status === 'trialing'
     // Refer a friend lives in the plan dialog, which only a paying Stripe subscriber gets.
     const canRefer = !whiteLabel && !managed && BILLING_ENABLED && !workspace.is_sandbox && workspace.subscription_status === 'active' && !!workspace.stripe_customer_id && !isLifetimePlan(workspace)
     const showCredit = features.billing && !workspace.is_sandbox && !credit.none && (credit.budgetMicros > 0 || managed) && workspace.subscription_status !== 'past_due'
 
-    const apiKeysItem = features.apiKeys && (
-        <DisabledWithReason allowed={workspaceAdmin && !apiPaused} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.apiKeys')}>
-            <DropdownMenuItem
-                disabled={!workspaceAdmin || apiPaused}
-                onSelect={() => (apiEntitled ? openWorkspacePanel('api_keys') : openBilling(undefined, 'api_keys'))}
-                className="w-full gap-2 text-muted-foreground"
-            >
-                <KeyIcon className="size-4" />
-                {t('apiKeys')}
-                {!apiEntitled && !managed && (
-                    <Badge size="xs" tone="brand" glow={false} className="ms-auto font-medium">
-                        PRO
-                    </Badge>
-                )}
-            </DropdownMenuItem>
-        </DisabledWithReason>
-    )
+    const workspacesSection = <WorkspaceMenuWorkspaces managed={managed} onCreate={() => setCreateOpen(true)} />
 
-    const webhooksItem = features.webhooks && (
-        <DisabledWithReason allowed={workspaceAdmin && !apiPaused} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.webhooks')}>
-            <DropdownMenuItem
-                disabled={!workspaceAdmin || apiPaused}
-                onSelect={() => (apiEntitled ? openWorkspacePanel('webhooks') : openBilling(undefined, 'webhooks'))}
-                className="w-full gap-2 text-muted-foreground"
-            >
-                <WebhookIcon className="size-4" />
-                {t('webhooks')}
-                {!apiEntitled && !managed && (
-                    <Badge size="xs" tone="brand" glow={false} className="ms-auto font-medium">
-                        PRO
-                    </Badge>
-                )}
-            </DropdownMenuItem>
-        </DisabledWithReason>
-    )
-
-    const workspacesSection = (
-        <>
-            <WorkspaceSwitchItems />
-            {!managed && (
-                <DropdownMenuItem onSelect={() => setCreateOpen(true)} className="gap-2 text-muted-foreground">
-                    <PlusIcon className="size-4" />
-                    {t('newWorkspace')}
-                </DropdownMenuItem>
-            )}
-        </>
-    )
-
-    const identity = (
-        <div className="flex min-w-0 flex-1 items-center gap-2.5 text-start">
-            <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-8 shrink-0 rounded-full object-cover" />
-            <div className="min-w-0">
-                <div className="truncate text-sm font-medium text-foreground">{workspace.name || t('defaultName')}</div>
-                <div className="truncate text-xs text-muted-foreground">{workspaceSummary(workspace, t)}</div>
-            </div>
-        </div>
-    )
-
-    const identityTrigger = isMobile ? (
-        <DropdownMenuItem
-            aria-expanded={switching}
-            onSelect={event => {
-                event.preventDefault()
-                setSwitching(value => !value)
-            }}
-            className={cn('p-1', switching && 'bg-accent')}
-        >
-            {identity}
-            <ChevronsUpDownIcon className="size-4 text-muted-foreground" />
-        </DropdownMenuItem>
-    ) : (
-        <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="p-1 [&>svg:last-child]:text-muted-foreground">{identity}</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto">{workspacesSection}</DropdownMenuSubContent>
-        </DropdownMenuSub>
-    )
-
-    // A sandbox has no settings, members nor billing of its own, but it runs on a machine of its own,
-    // so it keeps its providers, its knowledge base and the API key the template tools require.
     const headerSection = (
-        <div className="flex flex-col gap-2.5 p-0.5">
-            {identityTrigger}
-            {!listInPlace && (showCredit || !workspace.is_sandbox) && (
-                <div className="flex flex-col gap-2.5 px-1 pb-1">
-                    {showCredit && (
-                        <CreditMeter
-                            usedMicros={credit.usedMicros}
-                            wholeMicros={credit.budgetMicros}
-                            trial={trialing}
-                            onOpen={() => (workspaceAdmin ? openBilling(undefined, 'workspace_menu') : undefined)}
-                            manager={manager}
-                            onAdd={workspaceAdmin && !managed ? () => openBilling(trialing ? undefined : 'credit_pack', 'workspace_menu') : undefined}
-                        />
-                    )}
-                    {!workspace.is_sandbox && (
-                        <div className="flex gap-1.5">
-                            <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.settings')} className="flex flex-1">
-                                <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => openWorkspacePanel('workspace')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                                    <SettingsIcon className="size-3.5" />
-                                    {t('settings')}
-                                </DropdownMenuItem>
-                            </DisabledWithReason>
-                            <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                                <UsersIcon className="size-3.5" />
-                                {t('members')}
-                            </DropdownMenuItem>
-                        </div>
-                    )}
-                </div>
-            )}
-        </div>
+        <WorkspaceMenuHeader
+            workspace={workspace}
+            name={name}
+            activeIcon={activeIcon}
+            isMobile={isMobile}
+            switching={switching}
+            onToggleSwitching={() => setSwitching(value => !value)}
+            listInPlace={listInPlace}
+            workspacesSection={workspacesSection}
+            showCredit={showCredit}
+            credit={credit}
+            workspaceAdmin={workspaceAdmin}
+            manager={manager}
+        />
     )
 
     const workspaceItemsSection = (
         <>
-            {features.brain && (
-                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('knowledge_base')} className="gap-2 text-muted-foreground">
-                        <BrainIcon className="size-4" />
-                        {t('brain')}
-                        {brainProposals > 0 && (
-                            <span className="ms-auto flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] text-white tabular-nums" aria-label={t('brainProposals', { count: brainProposals })}>
-                                {brainProposals}
-                            </span>
-                        )}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.aiProviders && (
-                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('ai_providers')} className="gap-2 text-muted-foreground">
-                        <LockKeyholeIcon className="size-4" />
-                        {t('aiProviders')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.vault && (
-                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('vault')} className="gap-2 text-muted-foreground">
-                        <LockIcon className="size-4" />
-                        {t('vault')}
-                        <Suspense fallback={null}>
-                            <VaultSignedOutDot readByMenu={vaultSignedOut} label={t('vaultSignedOut')} />
-                        </Suspense>
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {!whiteLabel && (
-                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('computers')} className="gap-2 text-muted-foreground">
-                        <MonitorIcon className="size-4" />
-                        {t('computers')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.usage && (
-                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('usage')} className="gap-2 text-muted-foreground">
-                        <BarChart3Icon className="size-4" />
-                        {t('usage')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.auditLog && (
-                <DisabledWithReason allowed={workspaceAdmin && !needsPlan} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.auditLog')}>
-                    <DropdownMenuItem disabled={!workspaceAdmin || needsPlan} onSelect={() => openWorkspacePanel('audit_log')} className="gap-2 text-muted-foreground">
-                        <ScrollTextIcon className="size-4" />
-                        {t('auditLog')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {apiKeysItem}
-            {webhooksItem}
-            {SERVERS_ENABLED && (
-                <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.servers')}>
-                    <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => setServersOpen(true)} className="gap-2 text-muted-foreground">
-                        <ServerIcon className="size-4" />
-                        {t('servers')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {BILLING_ENABLED && !managed && !workspace.is_sandbox && (
-                <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.billing')}>
-                    <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => openBilling()} className="gap-2 text-muted-foreground">
-                        <CreditCardIcon className="size-4" />
-                        {t('billing')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.billing && manager?.billingUrl && (
-                <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.billing')}>
-                    <DropdownMenuItem asChild disabled={!workspaceAdmin} className="w-full gap-2 text-muted-foreground">
-                        <a href={workspaceAdmin ? manager.billingUrl : undefined} target="_blank" rel="noopener noreferrer">
-                            <CreditCardIcon className="size-4" />
-                            {t('billing')}
-                            <ExternalLinkIcon className="ms-auto size-3.5" />
-                        </a>
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {canRefer && (
-                <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.billing')}>
-                    <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => openBilling('referrals', 'invite_friends')} className="gap-2 text-muted-foreground">
-                        <UserPlus className="size-4" />
-                        {t('inviteFriends')}
-                        <Badge size="xs" tone="green" className="ms-auto">
-                            {t('freeMonth')}
-                        </Badge>
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
+            <WorkspaceMenuMachine features={features} whiteLabel={whiteLabel} needsPlan={needsPlan} needsPlanReason={needsPlanReason} workspaceAdmin={workspaceAdmin} brainProposals={brainProposals} vaultSignedOut={vaultSignedOut} />
+            <WorkspaceMenuDeveloper features={features} workspaceAdmin={workspaceAdmin} apiEntitled={apiEntitled} apiPaused={apiPaused} managed={managed} needsPlanReason={needsPlanReason} onOpenServers={() => setServersOpen(true)} />
+            <WorkspaceMenuBilling manager={manager} sandbox={workspace.is_sandbox} workspaceAdmin={workspaceAdmin} billingFeature={features.billing} canRefer={canRefer} />
             <WhatsNewMenuItem />
-            {!workspace.is_sandbox && (
-                <Suspense fallback={null}>
-                    <MenuApps apps={paidApps} countedByMenu={appAccounts} onOpen={slug => openApp(slug)} />
-                </Suspense>
-            )}
+            {!workspace.is_sandbox && <WorkspaceMenuApps apps={paidApps} countedByMenu={appAccounts} onOpen={slug => openApp(slug)} />}
             <OrganizationMenuItem offer={!managed && !workspace.is_sandbox} />
         </>
     )
 
-    const templatesMenu = isTemplateAuthor && !managed && (
-        <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="gap-2 text-muted-foreground">
-                <LayersIcon className="size-4" />
-                {t('templates')}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="min-w-48">
-                <DropdownMenuItem onSelect={() => openCreator()} className="gap-2 text-muted-foreground">
-                    <GridIcon className="size-4" />
-                    {t('myTemplates')}
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setCreateTemplateOpen(true)} className="gap-2 text-muted-foreground">
-                    <PlusIcon className="size-4" />
-                    {t('newTemplate')}
-                </DropdownMenuItem>
-            </DropdownMenuSubContent>
-        </DropdownMenuSub>
+    const showTemplates = isTemplateAuthor && !managed
+    const showExpert = isExpert && !managed
+    const showAdmin = RERUN_CLOUD && isAdmin
+    const rolesSection = (showTemplates || showExpert || showAdmin) && (
+        <WorkspaceMenuRoles
+            showTemplates={showTemplates}
+            showExpert={showExpert}
+            showAdmin={showAdmin}
+            sandbox={workspace.is_sandbox}
+            entering={entering}
+            onEnterSandbox={() => handleEnterSandbox()}
+            hasPublicProfile={Boolean(user?.expert_profile_id)}
+            onOpenProfile={() => setProfileOpen(true)}
+            onPickPower={setPowerAction}
+        />
     )
 
-    const expertMenu = isExpert && !managed && (
-        <DropdownMenuSub>
-            <DropdownMenuSubTrigger className={cn('gap-2', workspace.is_sandbox ? 'text-primary' : 'text-muted-foreground')}>
-                <BadgeCheck className="size-4" />
-                {t('expert')}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="min-w-48">
-                <DropdownMenuItem
-                    disabled={entering || workspace.is_sandbox}
-                    onSelect={() => handleEnterSandbox()}
-                    className={cn('gap-2', workspace.is_sandbox ? 'text-primary' : 'text-primary/90 focus:text-primary')}
-                >
-                    {entering ? <Loader2Icon className="size-4 animate-spin" /> : <FlaskConical className="size-4" />}
-                    <span className="flex-1">{entering ? t('preparingSandbox') : t('sandbox')}</span>
-                </DropdownMenuItem>
-                {user?.expert_profile_id && (
-                    <DropdownMenuItem onSelect={() => setProfileOpen(true)} className="gap-2 text-muted-foreground">
-                        <IdCardIcon className="size-4" />
-                        {t('publicProfile')}
-                    </DropdownMenuItem>
-                )}
-            </DropdownMenuSubContent>
-        </DropdownMenuSub>
-    )
-
-    // The admin panel and the machine controls belong to Rerun Cloud; a self-hosted install has neither.
-    const adminMenu = RERUN_CLOUD && isAdmin && (
-        <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="gap-2 text-muted-foreground">
-                <ShieldCheckIcon className="size-4" />
-                {t('admin')}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="min-w-48">
-                <DropdownMenuItem asChild className="gap-2 text-muted-foreground">
-                    <Link href={`${ADMIN_URL}/admin`}>
-                        <GaugeIcon className="size-4" />
-                        {t('adminPanel')}
-                    </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <WorkspacePowerMenuItems onPick={setPowerAction} />
-            </DropdownMenuSubContent>
-        </DropdownMenuSub>
-    )
-
-    const rolesSection = (templatesMenu || expertMenu || adminMenu) && (
-        <>
-            {templatesMenu}
-            {expertMenu}
-            {adminMenu}
-        </>
-    )
-
-    const footerSection = (
-        <>
-            <ThemeMenuRow />
-            <ViewMenuRow />
-            <LanguageMenuRow />
-            <DropdownMenuItem onSelect={() => useNotificationsStore.getState().openNotifications()} className="gap-2 text-muted-foreground">
-                <BellIcon className="size-4" />
-                {t('notifications')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => openAccount()} className="gap-2 text-muted-foreground">
-                <UserRoundIcon className="size-4" />
-                {t('account')}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={signOut} className="gap-2 text-muted-foreground">
-                <LogOutIcon className="size-4" />
-                {t('signOut')}
-            </DropdownMenuItem>
-        </>
-    )
+    const footerSection = <WorkspaceMenuFooter onSignOut={signOut} />
 
     // From the workspace and what runs on it to the person using it. The other workspaces hang off the header.
     const sections = (listInPlace ? [headerSection, workspacesSection] : [headerSection, workspaceItemsSection, rolesSection, footerSection]).filter(Boolean)
@@ -518,7 +190,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     if (!open) return setSwitching(false)
                     void refreshBrainProposals()
                     refreshVaultSignedOut()
-                    if (!workspace.is_sandbox) for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
+                    refreshAppsInMenu()
                 }}
             >
                 {placement === 'column' ? (
@@ -529,14 +201,14 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                                 <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-6 rounded-md object-cover" />
                                 {brainProposals > 0 && <span className="pointer-events-none absolute -top-0.5 -end-0.5 size-2 rounded-full bg-destructive ring-2 ring-sidebar" />}
                             </span>
-                            <span dir="auto" className="relative truncate">{workspace.name || t('defaultName')}</span>
+                            <span dir="auto" className="relative truncate">{name}</span>
                             <ChevronDownIcon className="relative size-3.5 shrink-0 text-muted-foreground" />
                         </button>
                     </DropdownMenuTrigger>
                 ) : (
                     <div className="relative min-w-0">
                         <DropdownMenuTrigger asChild>
-                            <WorkspacePill className="max-w-full shrink" name={workspace.name || t('defaultName')} iconUrl={workspace.icon_url || activeIcon} fallbackIconUrl={activeIcon} stripes={workspace.is_sandbox} />
+                            <WorkspacePill className="max-w-full shrink" name={name} iconUrl={workspace.icon_url || activeIcon} fallbackIconUrl={activeIcon} stripes={workspace.is_sandbox} />
                         </DropdownMenuTrigger>
                         {brainProposals > 0 && <span className="pointer-events-none absolute top-0.5 end-0.5 size-2 rounded-full bg-destructive ring-2 ring-card" />}
                     </div>
@@ -562,36 +234,23 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                 </>
             )}
 
-            <AccountDialog />
-            <CreateWorkspaceDialog open={createOpen} onOpenChange={setCreateOpen} />
-            <WorkspaceSettingsDialog open={panel === 'workspace'} onOpenChange={open => setPanel(open ? 'workspace' : null)} fallbackIconUrl={activeIcon} />
-            <WorkspaceMembersDialog
-                open={panel === 'members' || membersLinked}
-                onOpenChange={open => {
-                    setPanel(open ? 'members' : null)
-                    if (!open && membersLinked) router.replace(pathname, { scroll: false })
-                }}
+            <WorkspaceMenuDialogs
+                features={features}
+                workspaceName={name}
+                workspaceAdmin={workspaceAdmin}
+                isExpert={isExpert}
+                activeIcon={activeIcon}
+                paidApps={paidApps}
+                createOpen={createOpen}
+                onCreateOpenChange={setCreateOpen}
+                serversOpen={serversOpen}
+                onServersOpenChange={setServersOpen}
+                profileOpen={profileOpen}
+                onProfileOpenChange={setProfileOpen}
+                powerAction={powerAction}
+                onPowerActionChange={setPowerAction}
+                onVaultClosed={refreshVaultSignedOut}
             />
-            {features.apiKeys && <ApiKeysDialog open={panel === 'api_keys'} onOpenChange={open => setPanel(open ? 'api_keys' : null)} />}
-            {features.webhooks && <WebhooksDialog open={panel === 'webhooks'} onOpenChange={open => setPanel(open ? 'webhooks' : null)} />}
-            {SERVERS_ENABLED && <ServersDialog open={serversOpen} onOpenChange={setServersOpen} />}
-            {features.aiProviders && <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />}
-            {features.vault && (
-                <VaultDialog
-                    open={panel === 'vault'}
-                    onOpenChange={open => {
-                        setPanel(open ? 'vault' : null)
-                        if (!open) refreshVaultSignedOut()
-                    }}
-                />
-            )}
-            <ComputersDialog open={panel === 'computers'} onOpenChange={open => setPanel(open ? 'computers' : null)} />
-            {features.usage && <UsageDialog open={panel === 'usage'} onOpenChange={open => setPanel(open ? 'usage' : null)} />}
-            {workspaceAdmin && features.auditLog && <AuditLogDialog open={panel === 'audit_log'} onOpenChange={open => setPanel(open ? 'audit_log' : null)} workspaceName={workspace.name || t('defaultName')} />}
-            {features.brain && <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
-            <PaidAppDialogs apps={paidApps} />
-            <WorkspacePowerDialog action={powerAction} onOpenChange={open => setPowerAction(open ? powerAction : null)} />
-            {isExpert && <ExpertProfileDialog open={profileOpen} onOpenChange={setProfileOpen} />}
         </div>
     )
 }
