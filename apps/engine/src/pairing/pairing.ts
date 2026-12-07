@@ -4,7 +4,9 @@ import { join } from 'node:path'
 
 import { env, setEnv } from '../config/env.js'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 import { buildCommit } from '../runtime/build-info.js'
+import { HUB_ROUTES } from '../runtime/hub-fetch.js'
 
 // A server started from the Servers page of a self-hosted app carries a one-time token
 // (RERUN_PAIR_TOKEN) and the address of that app (RERUN_HUB_URL). It makes up its own key, keeps it
@@ -44,7 +46,7 @@ export function loadPairingIdentity(): void {
 class PairingRefused extends Error {}
 
 async function postPairing(hubUrl: string, token: string): Promise<PairedHub> {
-    const response = await fetch(`${hubUrl.replace(/\/$/, '')}/api/engines/pair`, {
+    const response = await fetch(`${hubUrl.replace(/\/$/, '')}${HUB_ROUTES.enginePair}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, apiKey: env().RERUN_API_KEY, url: process.env.RERUN_PUBLIC_URL || null, version: buildCommit() }),
@@ -65,22 +67,22 @@ export async function pairWithHub(): Promise<void> {
     if (!token || !hubUrl) return
     if (readPairedHub()) return
 
-    for (let attempt = 0; ; attempt++) {
-        try {
-            const paired = await postPairing(hubUrl, token)
-            writeFileSync(pathOf(HUB_FILE), JSON.stringify(paired))
-            setEnv({ RERUN_HUB_BASE_URL: paired.hubUrl })
-            logger.info({ hub: paired.hubUrl, workspaceId: paired.workspaceId }, 'paired with the app: this server now runs the coworkers of its workspace')
-            return
-        } catch (err) {
-            const message = err instanceof Error ? err.message : String(err)
-            const delay = RETRY_DELAYS_MS[attempt]
-            if (err instanceof PairingRefused || delay === undefined) {
-                logger.error({ hub: hubUrl }, `pairing failed: ${message}`)
-                return
-            }
-            logger.warn({ hub: hubUrl, retryInMs: delay }, `pairing not done yet: ${message}`)
-            await new Promise(resolve => setTimeout(resolve, delay))
-        }
+    const messageOf = (err: unknown) => (err instanceof Error ? err.message : String(err))
+    try {
+        await withRetry(
+            async () => {
+                const paired = await postPairing(hubUrl, token)
+                writeFileSync(pathOf(HUB_FILE), JSON.stringify(paired))
+                setEnv({ RERUN_HUB_BASE_URL: paired.hubUrl })
+                logger.info({ hub: paired.hubUrl, workspaceId: paired.workspaceId }, 'paired with the app: this server now runs the coworkers of its workspace')
+            },
+            {
+                delaysMs: RETRY_DELAYS_MS,
+                retryOnError: err => !(err instanceof PairingRefused),
+                onRetryError: (err, delayMs) => logger.warn({ hub: hubUrl, retryInMs: delayMs }, `pairing not done yet: ${messageOf(err)}`),
+            },
+        )
+    } catch (err) {
+        logger.error({ hub: hubUrl }, `pairing failed: ${messageOf(err)}`)
     }
 }

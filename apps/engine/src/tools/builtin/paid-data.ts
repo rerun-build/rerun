@@ -25,8 +25,6 @@ import {
     type RequestSpendInput,
     type SpendQuote,
 } from '@rerun/contracts'
-import { env } from '../../config/env.js'
-import { deadlineSignal } from '../../lib/abort.js'
 import { recordPaidSources } from '../../db/repos/paid-sources.js'
 import { nowIso } from '../../lib/ids.js'
 import { logger } from '../../lib/logger.js'
@@ -35,6 +33,7 @@ import { paidCallVerdict } from '../../paid-data/sources.js'
 import { outlineOf, PAID_ANSWERS_DIR, readPaidAnswer, savePaidAnswer, type FullPaidAnswer } from './paid-data-file.js'
 import { GENERATED_MEDIA_DIR, GENERATION_WAIT_MS, saveGeneratedMedia, waitForGeneration, type HubMedia } from './paid-data-media.js'
 import type { RunContext } from '../../runtime/context.js'
+import { HUB_ROUTES, hubRead, type HubRoute } from '../../runtime/hub-fetch.js'
 import { cardCallTiming } from '../../agents/turn-order.js'
 import { hitlAck } from './hitl.js'
 import { checkSpendConsent, recordSpend, settleSpend } from './spend-consent.js'
@@ -65,17 +64,13 @@ async function readCatalog({ group, capability }: PaidDataCatalogLookup): Promis
 
 type HubAnswer = { status: number; body: Record<string, unknown> | null }
 
-async function postHub(agentId: string, path: string, payload: unknown, timeout: AbortSignal, headers: Record<string, string> = {}): Promise<HubAnswer> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
-    if (!hub || !token) throw new Error(productText('paid data is unavailable: the engine is not linked to a Rerun hub'))
-
-    const res = await fetch(`${hub.replace(/\/$/, '')}${path}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, 'x-rerun-agent': agentId, ...headers },
-        body: JSON.stringify(payload),
-        signal: timeout,
-    })
-    return { status: res.status, body: (await res.json().catch(() => null)) as Record<string, unknown> | null }
+async function postHub(agentId: string, route: HubRoute, payload: unknown, wait: { timeoutMs: number; signal?: AbortSignal }, headers: Record<string, string> = {}): Promise<HubAnswer> {
+    const answer = await hubRead(route, { method: 'POST', headers, body: JSON.stringify(payload) }, { caller: { id: agentId }, ...wait }, async res => ({
+        status: res.status,
+        body: (await res.json().catch(() => null)) as Record<string, unknown> | null,
+    }))
+    if (!answer) throw new Error(productText('paid data is unavailable: the engine is not linked to a Rerun hub'))
+    return answer.value
 }
 
 // The card the user decides on is priced by the hub, not by the model: a failed estimate throws, so
@@ -83,7 +78,7 @@ async function postHub(agentId: string, path: string, payload: unknown, timeout:
 async function requestSpend(ctx: RunContext, input: RequestSpendInput): Promise<ReturnType<typeof hitlAck> & { quote: SpendQuote; priced: string }> {
     const unknown = input.calls.map(call => call.capability).find(capability => !isPaidDataCapability(capability))
     if (unknown !== undefined) throw new Error(`Unknown capability "${unknown}", nothing was asked: pick ids from ${PAID_DATA_CATALOG_TOOL}.`)
-    const { status, body } = await postHub(ctx.agent.id, '/api/paid-data/estimate', { calls: input.calls }, AbortSignal.timeout(ESTIMATE_TIMEOUT_MS))
+    const { status, body } = await postHub(ctx.agent.id, HUB_ROUTES.paidDataEstimate, { calls: input.calls }, { timeoutMs: ESTIMATE_TIMEOUT_MS })
     if (status === 402 && body?.error === CREDIT_PAUSED_ERROR) throw new Error(productText('Could not ask for this spend: the workspace Rerun credit is paused. Tell the user to resume it in Settings before asking again.'))
     if (status !== 200 || !body) throw new Error(`Could not price this spend, nothing was asked: ${String(body?.error ?? `the ${productName()} hub answered ${status}`)}`)
     const estimate = body as unknown as PaidDataEstimate & { remainingMicros?: number }
@@ -175,7 +170,7 @@ async function runPaid(ctx: RunContext, breaker: HostBreaker, capability: string
 
     let answer: HubAnswer
     try {
-        answer = await postHub(ctx.agent.id, '/api/paid-data', { capability, params: parsed.params }, deadlineSignal(PAID_CALL_TIMEOUT_MS, ctx.abortSignal), { [PAID_DATA_FULL_ANSWER_HEADER]: '1' })
+        answer = await postHub(ctx.agent.id, HUB_ROUTES.paidData, { capability, params: parsed.params }, { timeoutMs: PAID_CALL_TIMEOUT_MS, signal: ctx.abortSignal }, { [PAID_DATA_FULL_ANSWER_HEADER]: '1' })
     } catch (e) {
         if (ctx.abortSignal?.aborted) throw e
         return { status: 'failed', billedMicros: 0, message: `Failed: ${(e as Error).message}. Nothing was billed.` }
@@ -233,7 +228,7 @@ async function runGeneration(ctx: RunContext, breaker: HostBreaker, capability: 
 async function makeGeneration(ctx: RunContext, breaker: HostBreaker, capability: string, generation: PaidGeneration, params: Record<string, unknown>, toolCallId: string): Promise<PaidCallOutput> {
     let answer: HubAnswer
     try {
-        answer = await postHub(ctx.agent.id, '/api/paid-data', { capability, params }, deadlineSignal(PAID_CALL_TIMEOUT_MS, ctx.abortSignal))
+        answer = await postHub(ctx.agent.id, HUB_ROUTES.paidData, { capability, params }, { timeoutMs: PAID_CALL_TIMEOUT_MS, signal: ctx.abortSignal })
     } catch (e) {
         if (ctx.abortSignal?.aborted) throw e
         return { status: 'failed', billedMicros: 0, message: `Failed: ${(e as Error).message}. Nothing was billed.` }
@@ -248,7 +243,7 @@ async function makeGeneration(ctx: RunContext, breaker: HostBreaker, capability:
     if (answer.status === 200 && answer.body?.outcome === 'pending') {
         const started = String(answer.body.task ?? '')
         task = started
-        const finished = await waitForGeneration(() => postHub(ctx.agent.id, '/api/paid-data/task', { task: started }, deadlineSignal(ESTIMATE_TIMEOUT_MS * 2, ctx.abortSignal)), ctx.abortSignal)
+        const finished = await waitForGeneration(() => postHub(ctx.agent.id, HUB_ROUTES.paidDataTask, { task: started }, { timeoutMs: ESTIMATE_TIMEOUT_MS * 2, signal: ctx.abortSignal }), ctx.abortSignal)
         if (!finished) {
             return { status: 'pending', billedMicros: 0, servedBy, message: `Still being made after ${GENERATION_WAIT_MS / 60_000} minutes. It is billed if it is made, even after this run, but its file will not reach you. Do not start it again, it would be made and billed twice: tell the user it is late, and go on without it.` }
         }

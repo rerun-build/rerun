@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { productText } from '../../brand/brand.js'
 import { dataDir } from '../../config/paths.js'
 import { logger } from '../../lib/logger.js'
+import { withRetry } from '../../lib/retry.js'
 import { sendNotification, type NotificationInput } from '../notify.js'
 import { bootTimeMs, parseProcStat, startedAtIso, type LeftCommand } from './background-commands.js'
 import { procSource, type ProcSource } from './monitor.js'
@@ -74,15 +75,16 @@ export function stoppedMessage(commands: LeftCommand[], now: Date): string {
 }
 
 // The hub may still be starting when the machine comes back: the notice is sent again a few times.
-const DELIVERY_ATTEMPTS = 3
-const DELIVERY_RETRY_MS = 60_000
+const DELIVERY_RETRY_DELAYS_MS = [60_000, 60_000]
 
 async function deliver(notification: NotificationInput, wait: (ms: number) => Promise<void>): Promise<boolean> {
-    for (let attempt = 1; ; attempt++) {
-        const { delivered, reason } = await sendNotification(notification)
-        if (delivered || reason === 'webhook not configured' || attempt === DELIVERY_ATTEMPTS) return delivered
-        await wait(DELIVERY_RETRY_MS)
-    }
+    const { delivered } = await withRetry(() => sendNotification(notification), {
+        delaysMs: DELIVERY_RETRY_DELAYS_MS,
+        retryWhen: ({ delivered, reason }) => !delivered && reason !== 'webhook not configured',
+        retryOnError: () => false,
+        wait,
+    })
+    return delivered
 }
 
 // One notification per conversation that started a lost command, which the hub sends to the people

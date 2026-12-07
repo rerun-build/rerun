@@ -1,6 +1,8 @@
 import { mkdirSync } from 'node:fs'
 import { createClient, type Client } from '@libsql/client'
+import { sleep } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 
 const pool = new Map<string, Client>()
 const opening = new Map<string, Promise<Client>>()
@@ -81,17 +83,8 @@ const RETRY_DELAYS = [25, 60, 150]
 
 // WAL lets readers and writers overlap, but writers still serialize against each other, which is
 // what a database several agents write to produces all the time.
-export async function withBusyRetry<T>(fn: () => Promise<T>): Promise<T> {
-    for (let attempt = 0; ; attempt++) {
-        try {
-            return await fn()
-        } catch (e) {
-            const message = (e as Error).message ?? ''
-            if (attempt >= RETRY_DELAYS.length || !BUSY.test(message)) throw e
-            const delay = RETRY_DELAYS[attempt] * (1 + Math.random())
-            await new Promise(r => setTimeout(r, delay))
-        }
-    }
+export function withBusyRetry<T>(fn: () => Promise<T>): Promise<T> {
+    return withRetry(fn, { delaysMs: RETRY_DELAYS, retryOnError: e => BUSY.test((e as Error).message ?? ''), wait: delay => sleep(delay * (1 + Math.random())) })
 }
 
 export function serializeValue(value: unknown): unknown {

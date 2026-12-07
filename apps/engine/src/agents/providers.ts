@@ -41,7 +41,7 @@ import { customEndpointFetch } from './custom-endpoint-fetch.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { agentProcessEnv } from './process-env.js'
 import { BRIDGE_SERVER_NAME, CLI_PROVIDERS, type LoadedAgent } from './types.js'
-import { hubCallerHeaders } from '../runtime/hub.js'
+import { HUB_ROUTES, hubBaseUrl, hubCallerHeaders } from '../runtime/hub-fetch.js'
 import { withoutReasoning } from '../runtime/replayed-reasoning.js'
 import { COMPACTION_TRIGGER_RATIO } from '../runtime/compaction/config.js'
 import type { StoredScreenshot } from '../runtime/screenshots.js'
@@ -439,8 +439,7 @@ function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers:
 // pointed their connection at).
 function openrouterCompatibleOptions(agent: LoadedAgent, provider: 'rerun' | 'openrouter'): Parameters<typeof createOpenAI>[0] {
     if (provider === 'rerun') {
-        const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: hubKey } = env()
-        return { apiKey: hubKey ?? '', baseURL: `${(hub ?? '').replace(/\/$/, '')}/api/llm`, headers: { ...hubCallerHeaders(agent), ...(agent.promptCacheTtl ? { [PROMPT_CACHE_TTL_HEADER]: agent.promptCacheTtl } : {}) } }
+        return { apiKey: env().RERUN_API_KEY ?? '', baseURL: `${hubBaseUrl() ?? ''}${HUB_ROUTES.llm}`, headers: { ...hubCallerHeaders(agent), ...(agent.promptCacheTtl ? { [PROMPT_CACHE_TTL_HEADER]: agent.promptCacheTtl } : {}) } }
     }
     return {
         apiKey: connectionEnv(agent).OPENROUTER_API_KEY,

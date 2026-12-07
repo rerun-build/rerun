@@ -1,12 +1,11 @@
 import { APICallError } from 'ai'
+import { RERUN_BUDGET_ERROR_CODE } from '@rerun/contracts'
 
 // In-memory on purpose: a restart or a top-up must not leave schedules paused, and the next
 // successful managed run clears it anyway. After the TTL the next due run is the probe.
 const LATCH_MS = 10 * 60_000
 
 let latchedUntil = 0
-
-export const RERUN_BUDGET_ERROR_CODE = 'rerun_budget_exhausted'
 
 export function armBudgetLatch(now = Date.now()): void {
     latchedUntil = now + LATCH_MS

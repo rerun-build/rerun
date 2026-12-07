@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 import { APICallError, type LanguageModelMiddleware } from 'ai'
-import { classifyProviderError, RUN_ERROR_CODES, STREAM_CUT_RAW_REASON } from '../runtime/provider-errors.js'
+import { RUN_ERROR_CODES } from '@rerun/contracts'
+import { classifyProviderError, STREAM_CUT_RAW_REASON } from '../runtime/provider-errors.js'
 
 type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
 type StreamResult = Awaited<ReturnType<Parameters<WrapStream>[0]['doStream']>>

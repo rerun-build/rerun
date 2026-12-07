@@ -1,7 +1,7 @@
 import type { MessageAuthor } from '@rerun/contracts'
-import { env } from '../config/env.js'
 import { nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
+import { HUB_ROUTES, hubFetch, hubLinked } from './hub-fetch.js'
 
 export type NotificationKind = 'info' | 'question' | 'approval' | 'connector' | 'done' | 'error'
 
@@ -63,12 +63,10 @@ export function authorMetadata(author: MessageAuthor | undefined): { authorId?: 
 const TIMEOUT_MS = 5000
 
 export async function sendNotification(input: NotificationInput): Promise<{ delivered: boolean; reason?: string }> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
-    if (!hub || !token) {
+    if (!hubLinked()) {
         logger.debug({ agent: input.agentId }, 'notification skipped: webhook not configured')
         return { delivered: false, reason: 'webhook not configured' }
     }
-    const url = `${hub.replace(/\/$/, '')}/api/webhooks/engine`
 
     const payload: NotificationPayload = {
         event: input.event ?? 'agent.notification',
@@ -84,15 +82,9 @@ export async function sendNotification(input: NotificationInput): Promise<{ deli
         timestamp: nowIso(),
     }
 
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
     try {
-        const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify(payload),
-            signal: controller.signal,
-        })
+        const res = await hubFetch(HUB_ROUTES.engineWebhook, { method: 'POST', body: JSON.stringify(payload) }, { timeoutMs: TIMEOUT_MS })
+        if (!res) return { delivered: false, reason: 'webhook not configured' }
         if (!res.ok) {
             logger.warn({ agent: input.agentId, status: res.status }, 'notification delivery failed')
             return { delivered: false, reason: `status ${res.status}` }
@@ -101,7 +93,5 @@ export async function sendNotification(input: NotificationInput): Promise<{ deli
     } catch (err) {
         logger.warn({ agent: input.agentId, err: String(err) }, 'notification delivery error')
         return { delivered: false, reason: err instanceof Error ? err.message : String(err) }
-    } finally {
-        clearTimeout(timer)
     }
 }

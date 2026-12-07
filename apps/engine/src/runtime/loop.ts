@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, visibleText, screenAppName, providerSwitchEntry, type ContextOccupancy, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, visibleText, screenAppName, providerSwitchEntry, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, type ContextOccupancy, type MessageAuthor, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
@@ -72,8 +72,8 @@ import { costMicrosFrom } from './step-cost.js'
 import { authorMetadata, sendNotification, type NotificationKind } from './notify.js'
 import { emitRunTerminal } from './run-events.js'
 import { forgetLimitResume, pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from './limit-resume.js'
-import { chatGptWorkspaceError, ClaudeSignInRenewedError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, ProviderStreamCutError, RUN_ERROR_CODES, refusalReason, unreachableEndpointError, type RunErrorCode } from './provider-errors.js'
-import { armBudgetLatch, clearBudgetLatch, RERUN_BUDGET_ERROR_CODE } from './budget-latch.js'
+import { chatGptWorkspaceError, ClaudeSignInRenewedError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, ProviderStreamCutError, refusalReason, unreachableEndpointError } from './provider-errors.js'
+import { armBudgetLatch, clearBudgetLatch } from './budget-latch.js'
 import { agentMcpServers } from '../vault/runtime.js'
 
 // `awaitingHuman`: the turn ended on a card (a question, an approval) and the work it was for has

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { engineDataKeyringSchema, type EngineSecretsHealth, type EngineSecretsState } from '@rerun/contracts'
-import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
+import { HUB_ROUTES, hubRead } from '../runtime/hub-fetch.js'
 import { SealedSecretError, sealedKeyId, secretFileKind, type DataKey } from './seal.js'
 import { listSecretFiles } from './paths.js'
 
@@ -85,30 +85,35 @@ async function setKeys(next: DataKey[]): Promise<void> {
 
 // One ask. The hub's answer is a secret: neither it nor the keys are ever logged.
 export async function fetchDataKeys(timeoutMs: number): Promise<boolean> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
-    if (!hub || !token) {
-        reason = 'no-hub'
-        return false
-    }
-    let res: Response
+    let answer: { value: { ok: boolean; status: number; keyring: unknown } } | null
     try {
-        res = await fetch(`${hub.replace(/\/$/, '')}/api/engines/data-key`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(timeoutMs), cache: 'no-store' })
+        answer = await hubRead(HUB_ROUTES.engineDataKey, { cache: 'no-store' }, { timeoutMs }, async res => {
+            if (!res.ok) {
+                await res.body?.cancel().catch(() => {})
+                return { ok: false, status: res.status, keyring: null }
+            }
+            return { ok: true, status: res.status, keyring: await res.json().catch(() => null) }
+        })
     } catch (err) {
         reason = 'unreachable'
         logger.warn({ err: err instanceof Error ? err.name : 'error' }, 'data key: the app did not answer')
         return false
     }
-    if (res.status === 401) reason = 'unlinked'
-    else if (res.status === 403) reason = 'refused'
-    // A hub from before sealed secrets has no such route: it keeps nothing sealed for this engine.
-    else if (res.status === 404) reason = 'no-key'
-    else if (!res.ok) reason = 'unreachable'
-    if (!res.ok) {
-        await res.body?.cancel().catch(() => {})
-        if (res.status === 403) logger.error('data key: the app refused this engine its key')
+    if (!answer) {
+        reason = 'no-hub'
         return false
     }
-    const parsed = engineDataKeyringSchema.safeParse(await res.json().catch(() => null))
+    const { ok, status, keyring } = answer.value
+    if (status === 401) reason = 'unlinked'
+    else if (status === 403) reason = 'refused'
+    // A hub from before sealed secrets has no such route: it keeps nothing sealed for this engine.
+    else if (status === 404) reason = 'no-key'
+    else if (!ok) reason = 'unreachable'
+    if (!ok) {
+        if (status === 403) logger.error('data key: the app refused this engine its key')
+        return false
+    }
+    const parsed = engineDataKeyringSchema.safeParse(keyring)
     if (!parsed.success) {
         reason = 'unreachable'
         return false

@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { mkdir, rename, writeFile } from 'node:fs/promises'
 import { brandedText, brandDiscretionNote, engineBrandSchema, RERUN_ENGINE_BRAND, type EngineBrand } from '@rerun/contracts'
 import { boxBrandPath, dataDir } from '../config/paths.js'
-import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
+import { HUB_ROUTES, hubRead } from '../runtime/hub-fetch.js'
 
 // One machine is one workspace, so its brand is one value for the whole process. It is asked of the
 // hub rather than pushed by it: a run the hub never starts (a routine, a webhook, a check-in) knows it
@@ -61,11 +61,12 @@ async function keep(next: EngineBrand): Promise<void> {
 }
 
 async function askHub(): Promise<void> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
-    if (!hub || !token) return
-    const res = await fetch(`${hub.replace(/\/$/, '')}/api/engines/brand`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
-    if (!res.ok) throw new Error(`hub answered ${res.status}`)
-    await keep(engineBrandSchema.parse(await res.json()))
+    const answer = await hubRead(HUB_ROUTES.engineBrand, {}, { timeoutMs: FETCH_TIMEOUT_MS }, async res => {
+        if (!res.ok) throw new Error(`hub answered ${res.status}`)
+        return engineBrandSchema.parse(await res.json())
+    })
+    if (!answer) return
+    await keep(answer.value)
     answered = true
 }
 

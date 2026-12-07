@@ -1,6 +1,6 @@
 import type { ScreenRange } from '@rerun/contracts'
 import { productText } from '../brand/brand.js'
-import type { HubCaller } from '../runtime/hub.js'
+import type { HubCaller } from '../runtime/hub-fetch.js'
 import { screenWithHub } from './screen.js'
 import type { UntrustedSourceOf } from './tool-sources.js'
 import { untrusted, type UntrustedSource } from './untrusted.js'

@@ -1,21 +1,6 @@
 import { APICallError, LoadAPIKeyError, RetryError } from 'ai'
-import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, stripErrorPrefix, SUBSCRIPTION_LIMIT, type Provider } from '@rerun/contracts'
-import { isRerunBudgetError, RERUN_BUDGET_ERROR_CODE } from './budget-latch.js'
-
-export const RUN_ERROR_CODES = {
-    usageLimit: 'provider_usage_limit',
-    modelNotInPlan: 'provider_model_not_in_plan',
-    unauthorized: 'provider_unauthorized',
-    authRenewed: 'provider_auth_renewed',
-    overloaded: 'provider_overloaded',
-    contextWindow: 'provider_context_window',
-    turnFailed: 'provider_turn_failed',
-    streamIncomplete: 'provider_stream_incomplete',
-    refused: 'provider_refused',
-    engineRestarted: 'engine_restarted',
-} as const
-
-export type RunErrorCode = (typeof RUN_ERROR_CODES)[keyof typeof RUN_ERROR_CODES] | typeof RERUN_BUDGET_ERROR_CODE
+import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { isRerunBudgetError } from './budget-latch.js'
 
 // The raw finish reason `openrouterStreamRetryMiddleware` puts on a step whose stream was cut and
 // could not be replayed. A finish rather than an error part: `onFinish` is the callback that keeps

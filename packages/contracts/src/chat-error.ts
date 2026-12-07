@@ -1,4 +1,5 @@
 import { ENGINE_SECRETS_LOCKED_CODE } from './engine-data-key.js'
+import { RERUN_BUDGET_ERROR_CODE } from './run-errors.js'
 
 // What the chat can say something useful about. `generic` is the catch-all, and still gets a block
 // of its own rather than the raw provider text.
@@ -151,7 +152,7 @@ export const SESSION_ARCHIVED = 'session_archived'
 const HTTP_402 = /(?<![\w.])402\b/
 
 function isRerunCreditRefusal(m: string): boolean {
-    if (m.includes('rerun_budget_exhausted')) return true
+    if (m.includes(RERUN_BUDGET_ERROR_CODE)) return true
     if (m.includes(CUSTOM_ENDPOINT_REFUSED.toLowerCase())) return false
     return m.includes('payment required') || HTTP_402.test(m)
 }

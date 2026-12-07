@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, rerunTierOf, withAnthropicCacheBreakpoints, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
+import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, rerunTierOf, withAnthropicCacheBreakpoints, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-usage'
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
     const budget = await ensureCurrentPeriod(resolved)
     if (!hasRemainingBudget(budget)) {
         after(() => notifyBudgetExhausted(budget.workspaceId))
-        return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+        return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
     }
 
     const engineAgentId = req.headers.get('x-rerun-agent')
@@ -106,7 +106,7 @@ type KeyCall = { workspaceId: number; plan: WorkspaceModelPlan; key: NonNullable
 async function withModelKey(req: Request, body: Record<string, unknown>, call: KeyCall): Promise<Response> {
     const { workspaceId, plan, key, entry } = call
     // Reads as a workspace out of credit, which the app already words as "ask your organization".
-    if (plan.capMicros !== null && (await workspaceKeySpentThisMonth(workspaceId)) >= plan.capMicros) return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+    if (plan.capMicros !== null && (await workspaceKeySpentThisMonth(workspaceId)) >= plan.capMicros) return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
 
     const model = upstreamModelOf(entry, RERUN_UPSTREAM_MODELS)
     const engineAgentId = req.headers.get('x-rerun-agent')

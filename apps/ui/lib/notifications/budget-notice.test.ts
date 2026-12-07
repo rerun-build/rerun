@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ACCOUNT_REFUSED_ERROR_CODE, ENGINE_RESTARTED_ERROR_CODE, RERUN_BUDGET_ERROR_CODE, decideBudgetNotice, suppressesErrorEmail } from './budget-notice'
+import { RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES } from '@rerun/contracts'
+import { decideBudgetNotice, suppressesErrorEmail } from './budget-notice'
 
 describe('decideBudgetNotice', () => {
     it('inserts and emails a normal workspace on the first notice', () => {
@@ -20,9 +21,9 @@ describe('suppressesErrorEmail', () => {
     it('suppresses an error carrying the budget code', () => {
         expect(suppressesErrorEmail('error', { errorCode: RERUN_BUDGET_ERROR_CODE })).toBe(true)
         // A restart reports every conversation it interrupted at once.
-        expect(suppressesErrorEmail('error', { errorCode: ENGINE_RESTARTED_ERROR_CODE })).toBe(true)
+        expect(suppressesErrorEmail('error', { errorCode: RUN_ERROR_CODES.engineRestarted })).toBe(true)
         // An account turned away has one alert of its own.
-        expect(suppressesErrorEmail('error', { errorCode: ACCOUNT_REFUSED_ERROR_CODE })).toBe(true)
+        expect(suppressesErrorEmail('error', { errorCode: RUN_ERROR_CODES.unauthorized })).toBe(true)
     })
 
     it('leaves other errors alone', () => {

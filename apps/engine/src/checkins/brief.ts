@@ -1,6 +1,6 @@
 import { foremanBriefSchema, type CheckinReason, type ForemanBrief } from '@rerun/contracts'
-import { env } from '../config/env.js'
 import { logger } from '../lib/logger.js'
+import { HUB_ROUTES, hubRead } from '../runtime/hub-fetch.js'
 import { productText } from '../brand/brand.js'
 
 const FETCH_TIMEOUT_MS = 10_000
@@ -14,18 +14,13 @@ Look at how the workspace is doing through what you can read: your memory, your 
 // The instructions and the read-only hub tools of a check-in, with the token that opens those tools
 // on the hub and nothing else. Never throws: the check-in goes on with the text above.
 export async function fetchCheckinBrief(reason: CheckinReason): Promise<ForemanBrief> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
     const fallback: ForemanBrief = { instructions: productText(CHECKIN_FALLBACK_INSTRUCTIONS), tools: [] }
-    if (!hub || !token) return fallback
     try {
-        const res = await fetch(`${hub.replace(/\/$/, '')}/api/foreman/checkin-brief`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({ reason }),
-            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        const answer = await hubRead(HUB_ROUTES.checkinBrief, { method: 'POST', body: JSON.stringify({ reason }) }, { timeoutMs: FETCH_TIMEOUT_MS }, async res => {
+            if (!res.ok) throw new Error(`hub answered ${res.status}`)
+            return foremanBriefSchema.parse(await res.json())
         })
-        if (!res.ok) throw new Error(`hub answered ${res.status}`)
-        return foremanBriefSchema.parse(await res.json())
+        return answer?.value ?? fallback
     } catch (err) {
         logger.warn({ err: String(err) }, 'check-in brief unavailable, running on the fallback')
         return fallback

@@ -1,6 +1,6 @@
 import { after } from 'next/server'
 import { z } from 'zod'
-import { isPaidDataCapability, legacyPaidDataCapability, PAID_DATA_FULL_ANSWER_HEADER, PAID_DATA_ROUTE_MAX_COST_ERROR, PAID_DATA_TOOL, paidGeneration, parsePaidDataParams, type PaidDataCapability } from '@rerun/contracts'
+import { isPaidDataCapability, legacyPaidDataCapability, PAID_DATA_FULL_ANSWER_HEADER, PAID_DATA_ROUTE_MAX_COST_ERROR, PAID_DATA_TOOL, paidGeneration, parsePaidDataParams, RERUN_BUDGET_ERROR_CODE, type PaidDataCapability } from '@rerun/contracts'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, pendingPaidMicros, remainingMicros, RERUN_CREDIT_PAUSED_ERROR, recordPaidDataUsage, type WorkspaceBudget } from '@/ee/services/rerunBudget.service'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
@@ -60,7 +60,7 @@ export async function POST(req: Request): Promise<Response> {
     const budget = await ensureCurrentPeriod(resolved)
     if (!hasRemainingBudget(budget)) {
         after(() => notifyBudgetExhausted(budget.workspaceId))
-        return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+        return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
     }
 
     const engineAgentId = req.headers.get('x-rerun-agent')
@@ -118,7 +118,7 @@ function isProviderUnavailable(call: Pick<TregCall, 'outcome' | 'status'>): bool
 async function generate(capability: PaidDataCapability, params: Record<string, unknown>, budget: WorkspaceBudget, agentId: string | null, startedAt: number): Promise<Response> {
     if (remainingMicros(budget) - (await pendingPaidMicros(budget.workspaceId)) <= 0) {
         after(() => notifyBudgetExhausted(budget.workspaceId))
-        return Response.json({ error: 'rerun_budget_exhausted' }, { status: 402 })
+        return Response.json({ error: RERUN_BUDGET_ERROR_CODE }, { status: 402 })
     }
     const tags = { workspaceId: budget.workspaceId, agentId }
     const call = await startTregGeneration(capability, params, tags)

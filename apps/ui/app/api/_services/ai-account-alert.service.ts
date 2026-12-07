@@ -1,5 +1,5 @@
 import 'server-only'
-import { RERUN_CONNECTION_ID, type Provider } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, RUN_ERROR_CODES, type Provider } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
@@ -10,7 +10,6 @@ import { PLAN_PROVIDERS, planName, RECONNECT_PARAM } from '@/lib/engine/ai-sourc
 import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/client'
 import type { BoxConnection, EngineConnection } from '@/lib/engine/types'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
-import { ACCOUNT_REFUSED_ERROR_CODE } from '@/lib/notifications/budget-notice'
 import { causeAlertBoard } from '@/lib/og/alert-crew'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -160,7 +159,7 @@ export async function releaseSignedOutSessions(workspaceId: number, provider: st
         }
         const refusedHere = (metadata: unknown) => {
             const { errorCode, provider: refusedProvider } = (metadata ?? {}) as { errorCode?: unknown; provider?: unknown }
-            return errorCode === ACCOUNT_REFUSED_ERROR_CODE && (!provider || refusedProvider === provider)
+            return errorCode === RUN_ERROR_CODES.unauthorized && (!provider || refusedProvider === provider)
         }
         const released = stopped.filter(session => {
             const last = lastWord.get(`${session.agent_id}:${session.engine_session_id}`)

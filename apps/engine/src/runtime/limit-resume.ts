@@ -13,7 +13,7 @@ import { logger } from '../lib/logger.js'
 import { offersComputer } from '../tools/builtin/computer.js'
 import type { RunTrigger } from './context.js'
 import type { startHeadlessRun } from './headless-run.js'
-import { RUN_ERROR_CODES } from './provider-errors.js'
+import { RUN_ERROR_CODES } from '@rerun/contracts'
 import { emitRunTerminal } from './run-events.js'
 import { agentHasLiveRun, claimSession, releaseSession, sessionClaim } from './run-control.js'
 

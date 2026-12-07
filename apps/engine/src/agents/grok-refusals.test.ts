@@ -7,9 +7,9 @@ vi.mock('../connections/grok-token.js', () => ({
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { APICallError, generateText, wrapLanguageModel } = await import('ai')
-const { describeSubscriptionLimit } = await import('@rerun/contracts')
+const { describeSubscriptionLimit, RUN_ERROR_CODES } = await import('@rerun/contracts')
 const { grokLanguageModel } = await import('./grok.js')
-const { classifyProviderError, RUN_ERROR_CODES } = await import('../runtime/provider-errors.js')
+const { classifyProviderError } = await import('../runtime/provider-errors.js')
 const { forgetCredentialRejected, isCredentialRejected } = await import('../connections/credential-rejections.js')
 const { forgetPlanLimits, readPlanLimits } = await import('../connections/plan-limits.js')
 

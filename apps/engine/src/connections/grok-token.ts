@@ -2,6 +2,7 @@ import { CONNECTION_TOKEN_KEY, GROK_AUTH_ORIGIN, GROK_OAUTH_CLIENT_ID } from '@r
 import { connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 import { forgetCredentialRejected, recordCredentialRejected } from './credential-rejections.js'
 import { withConnectionLock } from './lock.js'
 import type { LoadedConnection } from './types.js'
@@ -85,23 +86,19 @@ type Posted = { status: number; answer: TokenAnswer } | { status: null }
 
 // Only a network failure, a 429 or a 5xx is tried again: any other answer is xAI's last word.
 async function postRefresh(refreshToken: string): Promise<Posted> {
-    for (let attempt = 0; ; attempt++) {
-        const delay = RETRY_DELAYS_MS[attempt]
-        try {
-            const res = await fetch(TOKEN_URL, {
+    const res = await withRetry(
+        () =>
+            fetch(TOKEN_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
                 body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refreshToken, client_id: GROK_OAUTH_CLIENT_ID }),
                 redirect: 'error',
                 signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-            })
-            const transient = res.status === 429 || res.status >= 500
-            if (!transient || delay === undefined) return { status: res.status, answer: (await res.json().catch(() => ({}))) as TokenAnswer }
-        } catch {
-            if (delay === undefined) return { status: null }
-        }
-        await new Promise(resolve => setTimeout(resolve, delay))
-    }
+            }),
+        { delaysMs: RETRY_DELAYS_MS, retryWhen: res => res.status === 429 || res.status >= 500 },
+    ).catch(() => null)
+    if (!res) return { status: null }
+    return { status: res.status, answer: (await res.json().catch(() => ({}))) as TokenAnswer }
 }
 
 /**

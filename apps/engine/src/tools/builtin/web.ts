@@ -3,13 +3,12 @@ import { dirname } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { resolveInWorkspace } from '../sandbox.js'
-import { env } from '../../config/env.js'
 import { deadlineSignal } from '../../lib/abort.js'
 import { NonPublicHostError, fetchPublic } from '../../lib/public-fetch.js'
 import { PUBLIC_HTTP_URL_MESSAGE, publicHttpUrl } from '../url.js'
 import { HostBreaker, hostOf, isFailureStatus, withHostBreaker, type HostAttempt } from '../host-breaker.js'
 import type { RunContext } from '../../runtime/context.js'
-import { hubCallerHeaders, type HubCaller } from '../../runtime/hub.js'
+import { HUB_ROUTES, hubRead, type HubCaller } from '../../runtime/hub-fetch.js'
 import { pageFacts, stripHtml } from './page-facts.js'
 import { savePage, textExtension } from './page-file.js'
 import { productName, productText } from '../../brand/brand.js'
@@ -43,21 +42,16 @@ function isHtml(res: Response): boolean {
 type SearchResult = { title: string; url: string; snippet: string }
 
 async function searchHub(caller: HubCaller, query: string, maxResults: number): Promise<SearchResult[]> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
-    if (!hub || !token) throw new Error(productText('web search is unavailable: the engine is not linked to a Rerun hub'))
-
-    const res = await fetch(`${hub.replace(/\/$/, '')}/api/search`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...hubCallerHeaders(caller) },
-        body: JSON.stringify({ query, maxResults }),
-        signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS),
+    const answer = await hubRead(HUB_ROUTES.search, { method: 'POST', body: JSON.stringify({ query, maxResults }) }, { caller, timeoutMs: SEARCH_TIMEOUT_MS }, async res => {
+        if (!res.ok) {
+            const body = (await res.json().catch(() => null)) as { error?: string } | null
+            throw new Error(body?.error ?? `the ${productName()} hub answered ${res.status}`)
+        }
+        const data = (await res.json()) as { results?: SearchResult[] }
+        return data.results ?? []
     })
-    if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null
-        throw new Error(body?.error ?? `the ${productName()} hub answered ${res.status}`)
-    }
-    const data = (await res.json()) as { results?: SearchResult[] }
-    return data.results ?? []
+    if (!answer) throw new Error(productText('web search is unavailable: the engine is not linked to a Rerun hub'))
+    return answer.value
 }
 
 function isRefusal(status: number | null): boolean {
@@ -69,19 +63,13 @@ function isRefusal(status: number | null): boolean {
 type HubPage = { markdown: string; rawHtml: string | null }
 
 async function fetchThroughHub(caller: HubCaller, url: string, directStatus: number | null, runSignal?: AbortSignal): Promise<HubPage | null> {
-    const { RERUN_HUB_BASE_URL: hub, RERUN_API_KEY: token } = env()
-    if (!hub || !token) return null
-
     try {
-        const res = await fetch(`${hub.replace(/\/$/, '')}/api/fetch`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...hubCallerHeaders(caller) },
-            body: JSON.stringify({ url, directStatus }),
-            signal: deadlineSignal(HUB_FETCH_TIMEOUT_MS, runSignal),
+        const answer = await hubRead(HUB_ROUTES.fetch, { method: 'POST', body: JSON.stringify({ url, directStatus }) }, { caller, timeoutMs: HUB_FETCH_TIMEOUT_MS, signal: runSignal }, async (res): Promise<HubPage | null> => {
+            if (!res.ok) return null
+            const data = (await res.json()) as { markdown?: string; rawHtml?: string }
+            return data.markdown ? { markdown: data.markdown, rawHtml: data.rawHtml || null } : null
         })
-        if (!res.ok) return null
-        const data = (await res.json()) as { markdown?: string; rawHtml?: string }
-        return data.markdown ? { markdown: data.markdown, rawHtml: data.rawHtml || null } : null
+        return answer?.value ?? null
     } catch (e) {
         if (runSignal?.aborted) throw e
         return null

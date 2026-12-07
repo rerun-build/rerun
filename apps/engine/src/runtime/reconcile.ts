@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, RUN_ERROR_CODES } from '@rerun/contracts'
 import { failInterruptedRuns, SCRIPT_RUN_SESSION_ID, type InterruptedRun } from '../db/repos/runs.js'
 import { listAgentIndex, resetBusyAgents } from '../db/repos/agents.js'
 import { failInterruptedSkillProposals } from '../db/repos/skill-proposals.js'
@@ -6,7 +6,6 @@ import { systemDbExists } from '../db/systemDb.js'
 import { remoteComputersEnabled } from '../config/env.js'
 import { logger } from '../lib/logger.js'
 import { emitRunTerminal, triggerFromRun } from './run-events.js'
-import { RUN_ERROR_CODES } from './provider-errors.js'
 
 // Every interrupted run reaches the hub, however many were in flight: one left out keeps its
 // conversation "working" for good (RER-416). Only those of the window are announced (an inbox row,

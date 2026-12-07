@@ -1,6 +1,7 @@
 import { connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
+import { withRetry } from '../lib/retry.js'
 import { forgetCredentialRejected, isCredentialRejected, recordCredentialRejected } from './credential-rejections.js'
 import { withConnectionLock } from './lock.js'
 import type { LoadedConnection } from './types.js'
@@ -30,23 +31,18 @@ function isTransient(status: number): boolean {
     return status === 429 || status >= 500
 }
 
-async function postRefresh(refreshToken: string): Promise<Response> {
-    for (let attempt = 0; ; attempt++) {
-        const delay = NETWORK_RETRY_DELAYS_MS[attempt]
-        try {
-            const res = await fetch(CLAUDE_OAUTH_TOKEN_URL, {
+function postRefresh(refreshToken: string): Promise<Response> {
+    return withRetry(
+        () =>
+            fetch(CLAUDE_OAUTH_TOKEN_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ grant_type: 'refresh_token', client_id: CLAUDE_OAUTH_CLIENT_ID, refresh_token: refreshToken }),
                 redirect: 'error',
                 signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-            })
-            if (delay === undefined || !isTransient(res.status)) return res
-        } catch (err) {
-            if (delay === undefined) throw err
-        }
-        await new Promise(resolve => setTimeout(resolve, delay))
-    }
+            }),
+        { delaysMs: NETWORK_RETRY_DELAYS_MS, retryWhen: res => isTransient(res.status) },
+    )
 }
 
 async function refresh(connection: LoadedConnection, refreshToken: string): Promise<void> {

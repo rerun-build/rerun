@@ -1,9 +1,8 @@
 import { sendNotification, type NotificationEvent, type NotificationKind } from './notify.js'
-import type { RunErrorCode } from './provider-errors.js'
 import type { RunTrigger } from './context.js'
 import { settleCheckin } from '../checkins/settle.js'
 import { parseCheckinLog } from '../checkins/log.js'
-import type { ScriptNotify } from '@rerun/contracts'
+import type { RunErrorCode, ScriptNotify } from '@rerun/contracts'
 
 const FINAL_TEXT_MAX = 2000
 

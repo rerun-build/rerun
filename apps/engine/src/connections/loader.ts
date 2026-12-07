@@ -3,13 +3,13 @@ import { existsSync } from 'node:fs'
 import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, customHeaderNames, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
 import { connectionConfigPath, connectionEnvPath, connectionsDir } from '../config/paths.js'
 import { readEnvFile } from '../lib/env-file.js'
-import { env } from '../config/env.js'
 import { isCredentialRejected } from './credential-rejections.js'
 import { readCliModels } from './cli-models.js'
 import { readPlanLimits } from './plan-limits.js'
 import { opencodeProviderModels } from './opencode-catalog.js'
 import { customDiscoveredModels } from './custom-catalog.js'
 import { knownRerunCatalog } from '../agents/rerun-upstream.js'
+import { hubLinked } from '../runtime/hub-fetch.js'
 import type { LoadedConnection } from './types.js'
 
 export function connectionExists(id: string): boolean {
@@ -37,10 +37,7 @@ export async function listConnectionIds(): Promise<string[]> {
 // The keyless `rerun` connection is served by the hub, which holds the shared key: it counts as
 // connected when the box knows where to reach the hub and how to authenticate against it.
 export function isConnected(connection: LoadedConnection): boolean {
-    if (connection.id === RERUN_CONNECTION_ID) {
-        const { RERUN_HUB_BASE_URL, RERUN_API_KEY } = env()
-        return !!RERUN_HUB_BASE_URL && !!RERUN_API_KEY
-    }
+    if (connection.id === RERUN_CONNECTION_ID) return hubLinked()
     // A custom endpoint is reached by its address; the key is optional, a local server takes none.
     if (connection.config.provider === 'custom') return !!connection.config.baseUrl
     const key = CONNECTION_TOKEN_KEY[connection.config.provider]
