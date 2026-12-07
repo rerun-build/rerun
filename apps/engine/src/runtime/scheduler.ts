@@ -100,13 +100,15 @@ export async function fireSchedule(agentId: string, schedule: Schedule, opts?: {
     return started
 }
 
-// A routine the Chief of Staff set itself to come back to something: a check-in, under a daily cap.
-// A capped or switched-off occurrence is spent, so it does not fire on every tick. One that only has
-// to wait stays due: for the check-in already running, which would answer in its place without ever
-// reading what was promised, or for the credit or the subscription to come back, like any schedule.
+// A routine the Chief of Staff set itself to come back to something: a check-in. A recurring one
+// is under a daily cap, and a capped or switched-off occurrence is spent, so it does not fire on
+// every tick. One set for a given time is what the person was told to expect: it is never capped,
+// a recurring promise every few minutes would otherwise take the day's check-ins from it (RER-814).
+// One that only has to wait stays due: for the check-in already running, which would answer in its
+// place without ever reading what was promised, or for the credit or the subscription to come back.
 async function firePromise(schedule: Schedule, opts?: { markFired?: boolean; manual?: boolean }): Promise<{ runId: string; sessionId: string }> {
     if (checkinInFlight()) throw checkinBusy()
-    const capped = !opts?.manual && (await promisesInLastDay()) >= PROMISE_DAILY_CAP
+    const capped = !opts?.manual && !schedule.runAt && (await promisesInLastDay()) >= PROMISE_DAILY_CAP
     if (!opts?.manual && !capped) await refuseLatchedCheckin(schedule)
     if (opts?.markFired !== false) await markFired(FOREMAN_AGENT_ID, schedule.slug, nowIso())
     if (capped) throw promiseCapReached()

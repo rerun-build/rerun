@@ -88,8 +88,9 @@ async function launch(reason: CheckinReason, schedule: Promised | undefined, man
     return started
 }
 
-// What its own routines can wake it for in a day, whatever they say: a promise is a check-in, and a
-// check-in costs the workspace a run of the model.
+// What its recurring routines can wake it for in a day, whatever they say: a promise is a check-in,
+// and a check-in costs the workspace a run of the model. One set for a given time counts here but is
+// never held back.
 export const PROMISE_DAILY_CAP = 3
 
 const DAY_MS = 24 * 60 * 60_000

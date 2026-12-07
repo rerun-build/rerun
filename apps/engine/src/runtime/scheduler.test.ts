@@ -392,7 +392,13 @@ describe('fireSchedule on a promise of the Chief of Staff', () => {
         expect(state.sent).toEqual([])
     })
 
-    it('spends the occurrence without waking it once the promises of the day are used up', async () => {
+    it('still wakes it for a promise made for a given time once the promises of the day are used up', async () => {
+        state.promisesToday = 3
+        await fireSchedule('foreman', schedule('come-back', { checkIn: true, cron: null, runAt: '2026-12-06T21:50:00.000Z' }))
+        expect(state.checkins).toEqual([{ reason: 'promise', slug: 'come-back' }])
+    })
+
+    it('spends the occurrence of a recurring promise without waking it once the promises of the day are used up', async () => {
         state.promisesToday = 3
         await expect(fireSchedule('foreman', schedule('come-back', { checkIn: true }))).rejects.toMatchObject({ code: 'promise_cap' })
         expect(state.markFired).toHaveBeenCalledTimes(1)

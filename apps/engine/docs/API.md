@@ -1773,10 +1773,11 @@ Agents can also manage their own schedules at runtime with the `schedule_*` tool
 
 A schedule of the foreman can carry `checkIn: true` in its front matter, which its own `schedule_create`
 sets when it promises to come back to something. Such a schedule fires as a check-in for that
-promise (`reason: "promise"`, see [Check-ins](#check-ins)) rather than as a scheduled run, at most
-three times a day across all of them (an occurrence over the cap is spent without a run; one due
-while another check-in runs, or while the credit or the subscription it runs on is out, stays due); `run`
-fires it whatever the cap says. On any other agent the field means nothing.
+promise (`reason: "promise"`, see [Check-ins](#check-ins)) rather than as a scheduled run. One set
+for a given time (`runAt`) always fires. A recurring one (`cron`) fires at most three times a day
+across all of them, the ones set for a given time included (an occurrence over the cap is spent
+without a run). One due while another check-in runs, or while the credit or the subscription it runs
+on is out, stays due; `run` fires it whatever the cap says. On any other agent the field means nothing.
 
 ---
 
