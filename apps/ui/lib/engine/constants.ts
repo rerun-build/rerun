@@ -4,17 +4,6 @@ import { RERUN_MODELS, type RerunTier } from '@rerun/contracts'
 // addressed by /agents/:id), unlike Hermes which used one port per agent.
 export const ENGINE_DEFAULT_PORT = 3000
 
-// Providers accepted by rerun-engine (docs/API.md POST /agents → config.provider).
-// `rerun` is the zero-friction demo provider: free models routed through the hub
-// (/api/llm), so users can try them without bringing their own key.
-export const ENGINE_PROVIDERS: { id: string; label: string }[] = [
-    { id: 'rerun', label: 'Rerun' },
-    { id: 'anthropic', label: 'Anthropic' },
-    { id: 'openai', label: 'OpenAI' },
-    { id: 'google', label: 'Google' },
-    { id: 'openrouter', label: 'OpenRouter' },
-]
-
 // The models exposed by the `rerun` provider, as the boxes name them. Aliases rather than
 // OpenRouter ids: the hub proxy (app/api/llm/chat/completions) rewrites whatever a box asks for
 // into one of the ids below, so the shared key can never be spent on anything else and a box that

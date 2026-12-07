@@ -25,8 +25,6 @@ const DAY_MS = 86_400_000
 
 const TIER_LABEL: Record<RerunTier, string> = { fast: 'Fast', balanced: 'Balanced', smart: 'Smart' }
 
-export const KIND_LABEL: Record<CreditKind, string> = { ai: 'AI models', data: 'Paid data' }
-
 export function sourceLabel(source: CreditSource): string {
     if (source.kind === 'ai') return `${TIER_LABEL[source.tier]} model`
     const label = paidDataEntry(source.capability).label

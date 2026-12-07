@@ -229,9 +229,6 @@ export function modelPower(id: string | null | undefined): number | undefined {
     return id ? MODEL_POWER[id] : undefined
 }
 
-// Every model id known to the catalog.
-export const ALL_CATALOG_MODEL_IDS: string[] = ENGINE_MODEL_CATALOG.flatMap(p => p.models.map(m => m.id))
-
 const CATALOG_BY_PROVIDER: Record<string, CatalogProvider> = Object.fromEntries(ENGINE_MODEL_CATALOG.map(p => [p.provider, p]))
 
 // The display side of a provider: labels, power ratings, where to get a key. A provider the

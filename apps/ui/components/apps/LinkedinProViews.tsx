@@ -16,7 +16,7 @@ import { AlertCircleIcon, BellRing, LockIcon, MailIcon, SendIcon, ShieldCheckIco
 import { cn } from '@/lib/utils'
 import { LinkedinApproveFigure } from './LinkedinFigure'
 import { LINKUP_COUNTRIES, linkupCountryName } from './linkedin-countries'
-import { AppIcon, StepHero, type AppPresentation } from './PaidAppViews'
+import { StepHero, type AppPresentation } from './PaidAppViews'
 
 export const CODE_LENGTH = 6
 
@@ -25,10 +25,6 @@ export type LinkedinCredentials = { country: string } & ({ email: string; passwo
 // While the LinkedIn app approval is pending: checked on its own every few seconds, then handed
 // back to the person once it has waited long enough to be worth a look at the phone.
 export type ApprovalWait = 'polling' | 'slow'
-
-export function LinkedinIcon(props: { size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' }) {
-    return <AppIcon slug="linkedin" {...props} />
-}
 
 export const LINKEDIN_PRESENTATION: AppPresentation = {
     slug: 'linkedin',

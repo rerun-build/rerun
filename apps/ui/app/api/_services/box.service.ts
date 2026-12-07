@@ -110,50 +110,6 @@ export async function createBoxes(params: { workspaceId: number; userId: string;
     return results
 }
 
-// The same rosace in one round trip, for a build that lays out a whole company at once: the engine
-// is claimed once, the board read once, every rectangle placed in memory against the ones before it,
-// and all of them written in a single insert. All or nothing, unlike createBoxes: one insert either
-// lands every Box or none.
-export async function createBoxesBatch(params: { workspaceId: number; userId: string; actor: Actor; names: string[] }): Promise<ClaimedBox[]> {
-    const { workspaceId, userId, actor, names } = params
-    if (!names.length) return []
-    if (actor.workspaceId !== workspaceId) return names.map(() => failure('boxNotInWorkspace'))
-
-    const engine = await ensureWorkspaceEngine(workspaceId).catch(err => failureOf(err, 'noActivePlan'))
-    if (!engine.ok) return names.map(() => engine)
-
-    const supabase = createServiceRoleClient()
-    const { data: existing } = await selectMany(supabase, 'spaces', SPACE_RECT_COLUMNS, { workspace_id: workspaceId }, OLDEST_FIRST)
-    const placed: { name: string | null; col_start: number; row_start: number; col_end: number; row_end: number }[] = [...(existing ?? [])]
-
-    const rows: Database['public']['Tables']['spaces']['Insert'][] = []
-    for (const proposed of names) {
-        const rect = findRadialRect(placed)
-        const name = await resolveBoxName({ workspaceId, taken: takenNames(placed), proposed })
-        placed.push({ name, col_start: rect.colStart, row_start: rect.rowStart, col_end: rect.colEnd, row_end: rect.rowEnd })
-        rows.push({ workspace_id: workspaceId, name, col_start: rect.colStart, row_start: rect.rowStart, col_end: rect.colEnd, row_end: rect.rowEnd })
-    }
-
-    const { data, error } = await supabase.from('spaces').insert<Database['public']['Tables']['spaces']['Insert']>(rows).select('id, name, col_start, row_start, col_end, row_end')
-    if (error || !data) return names.map(() => (error ? { ok: false as const, error: error.message } : failure('boxesCreateFailed')))
-    try {
-        await grantCreatorManage(actor, data.map(space => space.id))
-    } catch (err) {
-        await supabase.from('spaces').delete().in('id', data.map(space => space.id))
-        return names.map(() => failureOf(err, 'boxesCreateFailed'))
-    }
-
-    await ensureWorkspaceNamed({ workspaceId, userId })
-
-    // Matched by corner rather than by position in the answer: nothing promises an insert returns its
-    // rows in the order it was given them, and two Boxes never share a corner.
-    return rows.map(row => {
-        const created = data.find(space => space.col_start === row.col_start && space.row_start === row.row_start)
-        if (!created) return failure('boxCreateFailed')
-        return { ok: true as const, spaceId: created.id, name: created.name ?? row.name ?? '', colStart: created.col_start, rowStart: created.row_start, colEnd: created.col_end, rowEnd: created.row_end }
-    })
-}
-
 export async function renameBox(actor: Actor, spaceId: string, newName: string): Promise<void> {
     await assertSpaceAccess(spaceId, 'manage', actor)
     const supabase = createServiceRoleClient()

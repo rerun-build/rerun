@@ -4,7 +4,7 @@ import { remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSc
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, renameComputer, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
 import { assertComputersFor, canManageComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
@@ -66,16 +66,6 @@ async function managedComputer(computerId: string): Promise<{ ctx: WorkspaceCont
     if (!computer) throw new AppError('computerNotFound')
     if (!canManageComputer(ctx, computer)) throw new AppError('computersAdminOnly')
     return { ctx, computer }
-}
-
-export async function renameComputerAction(computerId: string, name: string): Promise<{ ok: true } | ActionFailure> {
-    try {
-        const { ctx } = await managedComputer(computerId)
-        await renameComputer(ctx.workspace.id, computerId, name)
-        return { ok: true }
-    } catch (err) {
-        return failureOf(err)
-    }
 }
 
 export async function updateComputerSettingsAction(computerId: string, patch: RemoteComputerSettingsPatch): Promise<{ ok: true } | ActionFailure> {

@@ -3,30 +3,20 @@ import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import {
     engineSecretsHealthSchema,
     machineResourcesSchema,
-    toolsSchema,
-    toolDescriptorSchema,
-    toolFamilySchema,
     toolsListSchema,
-    selfImprovementSchema,
-    mcpServerSchema,
     mcpServerStatusListSchema,
     type McpServerStatus,
-    agentConfigSchema,
     agentDetailSchema,
     activatedAutomationsSchema,
     agentKeysListSchema,
     connectionSummarySchema,
     connectionsListSchema,
-    boxDefaultModelSchema as engineBoxDefaultModelSchema,
     connectionUsageSchema as engineConnectionUsageSchema,
     deleteConnectionResultSchema as engineDeleteConnectionResultSchema,
     sessionSchema,
     sessionsListSchema,
-    messageSchema,
     messagesListSchema,
-    memorySchema,
     memoriesListSchema,
-    fileEntrySchema,
     fileEntriesListSchema,
     fileContentSchema,
     skillSchema,
@@ -37,18 +27,12 @@ import {
     schedulesListSchema,
     triggerSchema,
     triggersListSchema,
-    runSchema,
     runsListSchema,
     runDetailSchema,
-    runResultSchema,
-    runStepSchema,
     runStepsListSchema,
-    toolCallSchema,
     toolCallsListSchema,
 } from '@rerun/contracts'
 import type {
-    Tools,
-    ToolDescriptor,
     ToolFamily,
     SelfImprovement,
     McpServer,
@@ -57,7 +41,6 @@ import type {
     AgentConfig,
     AgentSetup,
     AgentDetail,
-    AgentKeysList,
     Session,
     SessionSource,
     Message,
@@ -79,11 +62,8 @@ import type {
     TriggerMethod,
     Run,
     RunDetail,
-    RunResult,
     RunStep,
-    RunStepsList,
     ToolCall,
-    ToolCallsList,
 } from '@rerun/contracts'
 
 // How to reach a box's engine. Not to be confused with a `BoxConnection`, which is an AI provider
@@ -95,30 +75,20 @@ export type EngineConnection = {
     workspaceId?: number
 }
 
-export const engineToolsSchema = toolsSchema
-export const engineToolDescriptorSchema = toolDescriptorSchema
-export const engineToolFamilySchema = toolFamilySchema
 export const engineToolsListSchema = toolsListSchema
-export const engineSelfImprovementSchema = selfImprovementSchema
-export const engineMcpServerSchema = mcpServerSchema
 export const engineMcpServerStatusListSchema = mcpServerStatusListSchema
-export const engineAgentConfigSchema = agentConfigSchema
 export const engineAgentDetailSchema = agentDetailSchema
 export const engineActivatedAutomationsSchema = activatedAutomationsSchema
 export const engineAgentKeysListSchema = agentKeysListSchema
 export const boxConnectionSchema = connectionSummarySchema
 export const boxConnectionsListSchema = connectionsListSchema
-export const boxDefaultSchema = engineBoxDefaultModelSchema
 export const connectionUsageSchema = engineConnectionUsageSchema
 export const deleteConnectionResultSchema = engineDeleteConnectionResultSchema
 export const engineSessionSchema = sessionSchema
 export const engineSessionsListSchema = sessionsListSchema
-export const engineMessageSchema = messageSchema
 export const engineMessagesListSchema = messagesListSchema
 export const engineDeletedMessagesSchema = z.object({ deletedIds: z.array(z.string()) })
-export const engineMemorySchema = memorySchema
 export const engineMemoriesListSchema = memoriesListSchema
-export const engineFileEntrySchema = fileEntrySchema
 export const engineFileEntriesListSchema = fileEntriesListSchema
 export const engineFileContentSchema = fileContentSchema
 export const engineSkillSchema = skillSchema
@@ -131,22 +101,15 @@ export const engineScheduleSchema = scheduleSchema
 export const engineSchedulesListSchema = schedulesListSchema
 export const engineTriggerSchema = triggerSchema
 export const engineTriggersListSchema = triggersListSchema
-export const engineRunSchema = runSchema
 export const engineRunsListSchema = runsListSchema
 export const engineRunDetailSchema = runDetailSchema
-export const engineRunResultSchema = runResultSchema
-export const engineRunStepSchema = runStepSchema
 export const engineRunStepsListSchema = runStepsListSchema
-export const engineToolCallSchema = toolCallSchema
 export const engineToolCallsListSchema = toolCallsListSchema
 
-export type EngineTools = Tools
-export type EngineToolDescriptor = ToolDescriptor
 export type EngineToolFamily = ToolFamily
 export type EngineSelfImprovement = SelfImprovement
 export type EngineMcpServer = McpServer
 export type EngineMcpServerStatus = McpServerStatus
-export type EngineAgentConfig = AgentConfig
 export type EngineAgentConfigPatch = Partial<Omit<AgentConfig, 'tools' | 'selfImprovement' | 'setup'>> & {
     tools?: Record<string, boolean>
     selfImprovement?: Partial<SelfImprovement>
@@ -154,7 +117,6 @@ export type EngineAgentConfigPatch = Partial<Omit<AgentConfig, 'tools' | 'selfIm
 }
 export type EngineAgentDetail = AgentDetail
 export type EngineAgentSetup = AgentSetup
-export type EngineAgentKeysList = AgentKeysList
 // An AI provider credential held by a box: what an agent points at through `config.connectionId`.
 export type BoxConnection = ConnectionSummary
 export type BoxConnectionUsage = ConnectionUsage
@@ -186,24 +148,19 @@ export type EngineTrigger = Trigger
 export type EngineTriggerMethod = TriggerMethod
 export type EngineRun = Run
 export type EngineRunDetail = RunDetail
-export type EngineRunResult = RunResult
 export type EngineRunStep = RunStep
-export type EngineRunStepsList = RunStepsList
 export type EngineToolCall = ToolCall
-export type EngineToolCallsList = ToolCallsList
 
 export const engineUploadResultSchema = z.object({ path: z.string(), bytes: z.number() })
-export type EngineUploadResult = z.infer<typeof engineUploadResultSchema>
 
 // What the last `rerun update` on a box did; `restarting` is the updater's last word before the
 // service restart kills it, the engine that comes back settles it.
-export const engineLastUpdateSchema = z.object({
+const engineLastUpdateSchema = z.object({
     status: z.enum(['running', 'error', 'restarting', 'success']),
     commit: z.string().nullable(),
     error: z.string().optional(),
     at: z.string(),
 })
-export type EngineLastUpdate = z.infer<typeof engineLastUpdateSchema>
 
 export const engineHealthSchema = z.object({
     status: z.string(),
@@ -241,43 +198,19 @@ export const engineUpdateResultSchema = z.object({
 export type EngineUpdateResult = z.infer<typeof engineUpdateResultSchema>
 
 export {
-    engineDbColumnSchema,
-    engineDbTableSchema,
     engineDbTablesListSchema,
     engineDbRowsSchema,
     engineDeleteRowsResultSchema,
-    engineUsageBucketSchema,
     engineUsageSchema,
     dbQueryResultSchema,
     dbExecuteResultSchema,
 } from '@rerun/contracts'
-export type { EngineDbColumn, EngineDbTable, EngineDbRows, EngineDeleteRowsResult, EngineUsageBucket, DbQueryInput, DbQueryResult, DbExecuteInput, DbExecuteResult } from '@rerun/contracts'
+export type { EngineDbColumn, EngineDbTable, EngineDbRows, EngineUsageBucket, DbQueryInput, DbQueryResult, DbExecuteInput, DbExecuteResult } from '@rerun/contracts'
 
-export { statsPointSchema as engineStatsPointSchema, statsResponseSchema as engineStatsResponseSchema } from '@rerun/contracts'
+export { statsResponseSchema as engineStatsResponseSchema } from '@rerun/contracts'
 export { engineDoctorSchema } from '@rerun/contracts'
-export type { EngineDoctor, EngineDoctorCheck } from '@rerun/contracts'
+export type { EngineDoctor } from '@rerun/contracts'
 export type { StatsPoint as EngineStatsPoint, StatsQuery as EngineStatsQuery } from '@rerun/contracts'
-
-export type CronOutputEntry = {
-    timestamp: string
-    run_time: string
-    size_bytes: number
-}
-
-export type SkillInfo = {
-    id: string
-    description: string
-    category: string
-    platforms?: string[]
-    tags?: string[]
-    enabled: boolean
-}
-
-export type ToolsetInfo = {
-    id: string
-    enabled: boolean
-    heavy: boolean
-}
 
 export type ApprovalChoice = 'once' | 'session' | 'always' | 'deny'
 
