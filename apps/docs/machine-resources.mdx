@@ -32,3 +32,7 @@ To see how full the machine is before a banner shows, open the **Machine** tile 
 A busy or full machine also shows in a conversation: a run that stops on it says **Machine out of memory**, **Machine disk full** or **Machine too busy** rather than a technical error, and offers to try again when the load clears up.
 
 A self-hosted server shows the memory and the processor banners, which its engine measures itself, without a button: there is no machine to buy. It shows neither the disk banners nor **Your machine is saturated**, which come from the host of a Rerun Cloud machine. See [The engine stops answering while coworkers work](/self-host/troubleshooting#the-engine-stops-answering-while-coworkers-work).
+
+## When the machine was full while you were away
+
+A banner shows only while the machine is full. When it stayed saturated for at least 10 minutes over the last 24 hours (counting only stretches of 3 minutes or more), the same place shows a reminder instead, as soon as you open the app or the Home of the mobile app: **Machine full 7h 26m in the last 24 h**, with the number of tasks that failed during it and, on a wide screen of the web app, the day drawn hour by hour. The mobile app shows it without a button. On a workspace that sells machines, an admin gets **Switch to Medium** (or **Switch to Large**), which opens the **Machine** tile of [Billing](/billing#machine-sizes). Dismiss it with the cross: it comes back only if the machine is saturated again. A self-hosted server does not show it, for the same reason as **Your machine is saturated**.

@@ -282,5 +282,10 @@
         },
         "upgrade": "更大的機器",
         "noUpgrade": "請工作區管理員換一台更大的機器。"
+    },
+    "machineRecap": {
+        "summary": "<strong>機器累計飽和 {duration}</strong><extra>（近 24 小時）{count, plural, =0 {} other { · # 個工作失敗}}</extra>",
+        "action": "切換到{size}",
+        "dismiss": "關閉"
     }
 }

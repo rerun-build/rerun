@@ -46,7 +46,10 @@
         "controlCenter.hit.brainSkill": "Where a word was found: a skill of the Brain (the workspace's shared knowledge base). Keep SKILL.md as is.",
         "controlCenter.hit.file": "Where a word was found in a file. {owner} is a coworker's name or the 'shared' text, {folder} a folder path (\"marketing/\"), {line} a line number.",
         "controlCenter.hit.table": "Where a word was found in a database table. {owner} is a coworker's name, {table} the table name, {row} the row number.",
-        "controlCenter.hit.conversation": "Beside a conversation found by its title. {agent} is the coworker's name, {when} how long ago (\"2d ago\")."
+        "controlCenter.hit.conversation": "Beside a conversation found by its title. {agent} is the coworker's name, {when} how long ago (\"2d ago\").",
+        "machineRecap.summary": "One-line reminder at the top of the app: the machine of the workspace was saturated this long in total over the last 24 hours, then how many tasks of the coworkers failed meanwhile (nothing when none). {duration} is a duration such as \"7h 26m\". <strong> is the bold part, <extra> the part hidden on a narrow screen.",
+        "machineRecap.action": "Button for an admin: opens billing on the next machine size. {size} is the name of that size (Medium, Large).",
+        "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away."
     },
     "loading": "Loading...",
     "theme": "Theme",
@@ -331,5 +334,10 @@
         },
         "upgrade": "Larger machine",
         "noUpgrade": "Ask an admin of the workspace for a larger machine."
+    },
+    "machineRecap": {
+        "summary": "<strong>Machine full {duration}</strong><extra> in the last 24 h{count, plural, =0 {} one { · # task failed} other { · # tasks failed}}</extra>",
+        "action": "Switch to {size}",
+        "dismiss": "Dismiss"
     }
 }

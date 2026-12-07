@@ -282,5 +282,10 @@
         },
         "upgrade": "Máquina más grande",
         "noUpgrade": "Pide una máquina más grande a un admin del workspace."
+    },
+    "machineRecap": {
+        "summary": "<strong>Máquina saturada durante {duration}</strong><extra> en las últimas 24 h{count, plural, =0 {} one { · # tarea falló} other { · # tareas fallaron}}</extra>",
+        "action": "Cambiar a {size}",
+        "dismiss": "Cerrar"
     }
 }

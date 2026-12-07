@@ -282,5 +282,10 @@
         },
         "upgrade": "جهاز أكبر",
         "noUpgrade": "اطلب جهازًا أكبر من أحد مسؤولي مساحة العمل."
+    },
+    "machineRecap": {
+        "summary": "<strong>الجهاز مُثقل لمدة {duration}</strong><extra> خلال آخر 24 ساعة{count, plural, =0 {} zero {} one { · فشلت مهمة واحدة} two { · فشلت مهمتان} few { · فشلت # مهام} many { · فشلت # مهمة} other { · فشلت # مهمة}}</extra>",
+        "action": "انتقل إلى {size}",
+        "dismiss": "إغلاق"
     }
 }

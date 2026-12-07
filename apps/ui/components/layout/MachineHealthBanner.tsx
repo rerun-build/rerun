@@ -5,6 +5,7 @@ import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { MachineDiskAlertView, useMachineDiskAlert } from '@/components/layout/MachineDiskBanner'
+import { MachineSaturationRecap } from '@/components/layout/MachineSaturationRecap'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { isStoragePackOffered } from '@/ee/lib/billing/plans'
@@ -19,7 +20,7 @@ export function MachineHealthBanner() {
     const { resources, saturated } = useMachineHealthStore()
     const disk = useMachineDiskAlert()
     const kind = pickMachineAlert(resources, saturated, disk)
-    if (!kind) return null
+    if (!kind) return <MachineSaturationRecap />
     if (kind === 'disk') return disk ? <MachineDiskAlertView alert={disk} cleanedMb={resources?.disk.cleanedMb} /> : null
     return <MachineLoadAlert kind={kind} resources={resources} />
 }
