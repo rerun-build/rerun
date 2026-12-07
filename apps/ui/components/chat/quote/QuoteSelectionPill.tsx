@@ -73,8 +73,14 @@ export function useQuoteSelection({ rootRef, scroller, enabled, onQuote }: UseQu
     useEffect(() => {
         if (!enabled) return
         const onRelease = () => requestAnimationFrame(read)
+        // A key typed in the composer cannot have selected a passage of the thread (RER-766). A mouse
+        // released over the composer can: a selection dragged out of a message ends there.
+        const onKeyRelease = (event: KeyboardEvent) => {
+            if (!isTypingTarget(event.target)) onRelease()
+        }
+        // Every caret move in the composer is a selection change: only a Reply pill on screen needs it.
         const onSelectionChange = () => {
-            if (window.getSelection()?.isCollapsed) setPending(null)
+            if (pendingRef.current && window.getSelection()?.isCollapsed) setPending(null)
         }
         const onKeyDown = (event: KeyboardEvent) => {
             if (!pendingRef.current || event.key.toLowerCase() !== QUOTE_KEY || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return
@@ -83,13 +89,13 @@ export function useQuoteSelection({ rootRef, scroller, enabled, onQuote }: UseQu
         }
         const onScroll = () => setPending(null)
         document.addEventListener('pointerup', onRelease)
-        document.addEventListener('keyup', onRelease)
+        document.addEventListener('keyup', onKeyRelease)
         document.addEventListener('selectionchange', onSelectionChange)
         window.addEventListener('keydown', onKeyDown)
         scroller?.addEventListener('scroll', onScroll, { passive: true })
         return () => {
             document.removeEventListener('pointerup', onRelease)
-            document.removeEventListener('keyup', onRelease)
+            document.removeEventListener('keyup', onKeyRelease)
             document.removeEventListener('selectionchange', onSelectionChange)
             window.removeEventListener('keydown', onKeyDown)
             scroller?.removeEventListener('scroll', onScroll)
