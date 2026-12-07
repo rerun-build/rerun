@@ -117,6 +117,13 @@ export async function passkeySignInOptions(userId: string): Promise<PublicKeyCre
 
 export type PasskeySignIn = { ok: true; accessToken: string; refreshToken: string } | { ok: false; reason: 'refused' | 'too_many' }
 
+// The person only sees "refused": the hub's log keeps which check failed (the origin a phone sent, a
+// spent challenge…), the one way to tell why a device's passkey never passes.
+export function refusedPasskey(userId: string, reason: string): { ok: false; reason: 'refused' } {
+    console.warn('[two-step] passkey refused', { userId, reason })
+    return { ok: false, reason: 'refused' }
+}
+
 // The second step with a passkey: counted with the backup codes, its challenge spent, its signature
 // and counter checked, then the session the client holds is raised to aal2 by the hub's recovery factor.
 export async function signInWithPasskey(client: SupabaseClient<Database>, userId: string, response: AuthenticationResponseJSON): Promise<PasskeySignIn> {
@@ -126,7 +133,9 @@ export async function signInWithPasskey(client: SupabaseClient<Database>, userId
     const record = withoutChallenge(stored)
     if (stored.challenge) await writeTwoStep(userId, record)
     const passkey = record.passkeys?.find(candidate => candidate.credentialId === response.id)
-    if (!expectedChallenge || !passkey || !record.recovery) return { ok: false, reason: 'refused' }
+    if (!record.recovery) return refusedPasskey(userId, 'no recovery factor')
+    if (!expectedChallenge) return refusedPasskey(userId, 'no live challenge')
+    if (!passkey) return refusedPasskey(userId, `unknown credential "${response.id.slice(0, 128)}"`)
 
     const { rpID, origins } = await relyingParty()
     const verification = await verifyAuthenticationResponse({
@@ -136,8 +145,12 @@ export async function signInWithPasskey(client: SupabaseClient<Database>, userId
         expectedRPID: rpID,
         requireUserVerification: false,
         credential: { id: passkey.credentialId, publicKey: Buffer.from(passkey.publicKey, 'base64url'), counter: passkey.counter, transports: passkey.transports },
-    }).catch(() => null)
-    if (!verification?.verified) return { ok: false, reason: 'refused' }
+    }).catch((error: unknown) => {
+        refusedPasskey(userId, error instanceof Error ? error.message : String(error))
+        return null
+    })
+    if (!verification) return { ok: false, reason: 'refused' }
+    if (!verification.verified) return refusedPasskey(userId, 'not verified')
 
     const used = { ...passkey, counter: verification.authenticationInfo.newCounter, lastUsedAt: new Date().toISOString() }
     await writeTwoStep(userId, { ...record, passkeys: record.passkeys!.map(candidate => (candidate.id === passkey.id ? used : candidate)) })

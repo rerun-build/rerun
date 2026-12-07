@@ -93,6 +93,35 @@ describe('signInWithPasskey', () => {
         expect(state.elevate).not.toHaveBeenCalled()
     })
 
+    it('says in the log which check refused the passkey', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+        const refusedFor = (reason: string) => expect(warn).toHaveBeenLastCalledWith('[two-step] passkey refused', { userId: 'u1', reason })
+
+        expect(await signInWithPasskey(client, 'u1', answer)).toEqual({ ok: false, reason: 'refused' })
+        refusedFor('no live challenge')
+
+        await passkeySignInOptions('u1')
+        await signInWithPasskey(client, 'u1', { id: 'someone-else' } as AuthenticationResponseJSON)
+        refusedFor('unknown credential "someone-else"')
+
+        await passkeySignInOptions('u1')
+        delete state.record.recovery
+        await signInWithPasskey(client, 'u1', answer)
+        refusedFor('no recovery factor')
+        state.record.recovery = { factorId: 'recovery', sealedSecret: 'sealed' }
+
+        await passkeySignInOptions('u1')
+        state.verifyAuthentication.mockRejectedValueOnce(new Error('Unexpected response origin "android:apk-key-hash:x"'))
+        await signInWithPasskey(client, 'u1', answer)
+        refusedFor('Unexpected response origin "android:apk-key-hash:x"')
+
+        await passkeySignInOptions('u1')
+        state.verified = false
+        await signInWithPasskey(client, 'u1', answer)
+        refusedFor('not verified')
+        warn.mockRestore()
+    })
+
     it('stops after too many tries, before reading anything', async () => {
         await passkeySignInOptions('u1')
         state.triesLeft = false

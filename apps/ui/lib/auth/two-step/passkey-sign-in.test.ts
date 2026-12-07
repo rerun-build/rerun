@@ -138,6 +138,32 @@ describe('signInWithPasskeyAlone', () => {
         expect(state.elevate).not.toHaveBeenCalled()
     })
 
+    it('says in the log why a passkey of the account was refused, and says nothing of an anonymous one', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+        await signInWithPasskeyAlone(session, answer({ id: 'someone-elses' }))
+        await signInWithPasskeyAlone(session, answer({ userHandle: handleOf('not-an-id') }))
+        expect(warn).not.toHaveBeenCalled()
+
+        state.signedChallenge = Buffer.from('made-up', 'utf8').toString('base64url')
+        await signInWithPasskeyAlone(session, answer())
+        expect(warn).toHaveBeenLastCalledWith('[two-step] passkey refused', { userId: USER_ID, reason: 'Unexpected authentication response challenge' })
+
+        await freshChallenge()
+        state.verified = false
+        await signInWithPasskeyAlone(session, answer())
+        expect(warn).toHaveBeenLastCalledWith('[two-step] passkey refused', { userId: USER_ID, reason: 'not verified' })
+
+        state.verified = true
+        await signInWithPasskeyAlone(session, answer())
+        await signInWithPasskeyAlone(session, answer())
+        expect(warn).toHaveBeenLastCalledWith('[two-step] passkey refused', { userId: USER_ID, reason: 'challenge already spent' })
+
+        state.appMetadata = {}
+        await signInWithPasskeyAlone(session, answer())
+        expect(warn).toHaveBeenLastCalledWith('[two-step] passkey refused', { userId: USER_ID, reason: 'two-step off' })
+        warn.mockRestore()
+    })
+
     it('spends no try of the account on a passkey it does not hold, or a handle anyone could write', async () => {
         await freshChallenge()
         expect(await signInWithPasskeyAlone(session, answer({ id: 'someone-elses' }))).toEqual({ ok: false, reason: 'refused' })
