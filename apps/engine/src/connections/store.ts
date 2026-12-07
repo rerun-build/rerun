@@ -23,11 +23,9 @@ import { connectionExists, loadConnectionFromDisk } from './loader.js'
 import { withConnectionLock } from './lock.js'
 import { forgetCliModels } from './cli-models.js'
 import { forgetPlanLimits } from './plan-limits.js'
-import { forgetOpencodePlanLimitsAttempt } from './opencode-plan-limits.js'
-import { forgetClaudePlanLimitsAttempt } from './claude-plan-limits.js'
+import { forgetPlanLimitAttempts } from './plan-limit-readers.js'
 import { forgetCustomCatalog } from './custom-catalog.js'
 import { forgetGrokTokenState, revokeGrokTokens } from './grok-token.js'
-import { forgetGrokPlanLimitsAttempt } from './grok-plan-limits.js'
 import { forgetGrokModelsAttempt } from './grok-models.js'
 import { getConnection, reloadConnection, unloadConnection } from './registry.js'
 import type { LoadedConnection } from './types.js'
@@ -105,12 +103,10 @@ export async function updateConnectionKeys(id: string, { set, remove }: UpdateCo
         // New keys can be another account altogether, and its plan stands somewhere else.
         forgetPlanLimits(id)
         forgetCliModels(id)
-        forgetOpencodePlanLimitsAttempt(id)
-        forgetClaudePlanLimitsAttempt(id)
+        forgetPlanLimitAttempts(id)
         forgetCustomCatalog(id)
         forgetCredentialRejected(id)
         forgetGrokTokenState(id)
-        forgetGrokPlanLimitsAttempt(id)
         forgetGrokModelsAttempt(id)
         await reloadConnection(id)
         return Object.keys(next).sort()
@@ -143,12 +139,10 @@ export async function deleteConnection(id: string): Promise<void> {
     unloadConnection(id)
     forgetPlanLimits(id)
     forgetCliModels(id)
-    forgetOpencodePlanLimitsAttempt(id)
-    forgetClaudePlanLimitsAttempt(id)
+    forgetPlanLimitAttempts(id)
     forgetCustomCatalog(id)
     forgetCredentialRejected(id)
     forgetGrokTokenState(id)
-    forgetGrokPlanLimitsAttempt(id)
     forgetGrokModelsAttempt(id)
 }
 

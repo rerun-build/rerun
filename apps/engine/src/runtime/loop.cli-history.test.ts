@@ -17,7 +17,7 @@ vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeo
 vi.mock('../tools/registry.js', () => ({ buildTools: async () => ({ tools: {}, close: async () => {} }) }))
 vi.mock('../connections/cli-auth.js', () => ({ ensureCliAuth: async () => () => {} }))
 vi.mock('../connections/codex-auth.js', () => ({ syncCodexAuth: async () => {} }))
-vi.mock('../connections/codex-plan-limits.js', () => ({ refreshCodexPlanLimits: async () => {} }))
+vi.mock('../connections/codex-plan-limits.js', () => ({ codexPlanLimits: { refresh: async () => {}, refreshStale: () => {}, pending: () => undefined, forget: () => {}, lastAttemptAt: () => 0 } }))
 vi.mock('../connections/claude-plan-limits.js', async importOriginal => ({ ...(await importOriginal<typeof import('../connections/claude-plan-limits.js')>()), refreshClaudePlanLimitsAfterRun: async () => {} }))
 vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
 vi.mock('../agents/availability.js', async importOriginal => ({

@@ -20,11 +20,9 @@ import { ensureCliAuth } from '../connections/cli-auth.js'
 import { syncCodexAuth } from '../connections/codex-auth.js'
 import { forgetCredentialRejected, recordCredentialRejected } from '../connections/credential-rejections.js'
 import { recordRefusedModel } from '../connections/cli-models.js'
-import { refreshCodexPlanLimits } from '../connections/codex-plan-limits.js'
 import { armPlanLimitLatch, clearPlanLimitLatch } from '../connections/plan-limits.js'
-import { refreshOpencodePlanLimits } from '../connections/opencode-plan-limits.js'
-import { refreshGrokPlanLimits } from '../connections/grok-plan-limits.js'
 import { refreshClaudePlanLimitsAfterRun } from '../connections/claude-plan-limits.js'
+import { planLimitsReaderOf } from '../connections/plan-limit-readers.js'
 import { behaviourOf } from '../agents/opencode.js'
 import { buildSystemPrompt, calledByBlock, memberInstructionsBlock, nowBlock, recallMemories, recallSection, systemPromptText, privateSetupBlock, relayedBlock, userBlock, userLanguageBlock } from '../agents/systemPrompt.js'
 import { readMemberInstructions } from '../db/repos/members.js'
@@ -370,13 +368,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         await closeModel().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close model failed'))
         await closeRelays().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close mcp relays failed'))
         await closeTools().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close tools failed'))
-        if (provider === 'codex') {
-            await syncCodexAuth(connection).catch(failed('syncing the codex sign-in'))
-            void refreshCodexPlanLimits(connection)
-        }
-        if (provider === 'opencode') void refreshOpencodePlanLimits(connection)
-        if (provider === 'grok') void refreshGrokPlanLimits(connection)
+        if (provider === 'codex') await syncCodexAuth(connection).catch(failed('syncing the codex sign-in'))
         if (provider === 'claude') refreshClaudePlanLimitsAfterRun(connection, startedAt)
+        else void planLimitsReaderOf(provider)?.refresh(connection)
     }
 
     const teardown = async (closing: () => Promise<void>): Promise<boolean> => {

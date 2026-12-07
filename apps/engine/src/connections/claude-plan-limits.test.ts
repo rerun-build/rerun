@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-claude-usage-'))
 
-const { refreshClaudePlanLimits, refreshClaudePlanLimitsAfterRun, refreshStaleClaudePlanLimits, pendingClaudePlanLimits, forgetClaudePlanLimitsAttempt } = await import('./claude-plan-limits.js')
+const { claudePlanLimits, refreshClaudePlanLimitsAfterRun } = await import('./claude-plan-limits.js')
 const { forgetPlanLimits, readPlanLimits, recordPlanLimits } = await import('./plan-limits.js')
 const { forgetCredentialRejected, recordCredentialRejected } = await import('./credential-rejections.js')
 
@@ -41,7 +41,7 @@ beforeEach(() => {
     fetchMock = vi.fn()
     globalThis.fetch = fetchMock as any
     forgetPlanLimits('claude-1')
-    forgetClaudePlanLimitsAttempt('claude-1')
+    claudePlanLimits.forget('claude-1')
     forgetCredentialRejected('claude-1')
 })
 
@@ -50,10 +50,10 @@ afterEach(() => {
     globalThis.fetch = realFetch
 })
 
-describe('refreshClaudePlanLimits', () => {
+describe('claudePlanLimits.refresh', () => {
     it('reads the windows of the plan, the per-model ones included', async () => {
         answer(USAGE_ANSWER)
-        await refreshClaudePlanLimits(signedIn())
+        await claudePlanLimits.refresh(signedIn())
         expect(readPlanLimits('claude-1')?.windows).toEqual([
             { kind: 'session', label: null, usedPercent: 66, resetsAt: '2026-11-18T14:30:00.000000+00:00' },
             { kind: 'weekly', label: null, usedPercent: 80, resetsAt: '2026-11-23T02:59:59.791029+00:00' },
@@ -63,7 +63,7 @@ describe('refreshClaudePlanLimits', () => {
 
     it('asks with the access token of the connection', async () => {
         answer(USAGE_ANSWER)
-        await refreshClaudePlanLimits(signedIn())
+        await claudePlanLimits.refresh(signedIn())
         const [url, init] = fetchMock.mock.calls[0]
         expect(url).toBe('https://api.anthropic.com/api/oauth/usage')
         expect(init.headers).toMatchObject({ Authorization: 'Bearer sk-ant-oat-access', 'anthropic-beta': 'oauth-2025-04-20' })
@@ -71,7 +71,7 @@ describe('refreshClaudePlanLimits', () => {
 
     it('never asks with a pasted token, which lacks the profile scope', async () => {
         answer(USAGE_ANSWER)
-        await refreshClaudePlanLimits(connection({ CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-pasted' }))
+        await claudePlanLimits.refresh(connection({ CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-pasted' }))
         expect(fetchMock).not.toHaveBeenCalled()
     })
 
@@ -80,8 +80,8 @@ describe('refreshClaudePlanLimits', () => {
     it('never asks for a connection already flagged as signed out', async () => {
         answer(USAGE_ANSWER)
         recordCredentialRejected('claude-1')
-        await refreshClaudePlanLimits(signedIn())
-        refreshStaleClaudePlanLimits([signedIn()])
+        await claudePlanLimits.refresh(signedIn())
+        claudePlanLimits.refreshStale([signedIn()])
         expect(fetchMock).not.toHaveBeenCalled()
     })
 
@@ -89,7 +89,7 @@ describe('refreshClaudePlanLimits', () => {
         const windows = [{ kind: 'session' as const, label: null, usedPercent: 40, resetsAt: null }]
         recordPlanLimits('claude-1', windows)
         answer({ error: 'forbidden' }, 403)
-        await refreshClaudePlanLimits(signedIn())
+        await claudePlanLimits.refresh(signedIn())
         expect(readPlanLimits('claude-1')?.windows).toEqual(windows)
     })
 
@@ -97,42 +97,42 @@ describe('refreshClaudePlanLimits', () => {
         const windows = [{ kind: 'session' as const, label: null, usedPercent: 40, resetsAt: null }]
         recordPlanLimits('claude-1', windows)
         answer({ unexpected: true })
-        await refreshClaudePlanLimits(signedIn())
+        await claudePlanLimits.refresh(signedIn())
         expect(readPlanLimits('claude-1')?.windows).toEqual(windows)
     })
 
     it('sends one request for two asks at once', async () => {
         answer(USAGE_ANSWER)
         const cnx = signedIn()
-        const first = refreshClaudePlanLimits(cnx)
-        expect(pendingClaudePlanLimits('claude-1')).toBeDefined()
-        await Promise.all([first, refreshClaudePlanLimits(cnx)])
+        const first = claudePlanLimits.refresh(cnx)
+        expect(claudePlanLimits.pending('claude-1')).toBeDefined()
+        await Promise.all([first, claudePlanLimits.refresh(cnx)])
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 })
 
-describe('refreshStaleClaudePlanLimits', () => {
+describe('claudePlanLimits.refreshStale', () => {
     it('reads a connection whose reading is older than five minutes', async () => {
         answer(USAGE_ANSWER)
         vi.useFakeTimers({ now: Date.now() - 20 * 60_000, toFake: ['Date'] })
         recordPlanLimits('claude-1', [{ kind: 'session', label: null, usedPercent: 40, resetsAt: null }])
         vi.useRealTimers()
-        refreshStaleClaudePlanLimits([signedIn()])
-        await pendingClaudePlanLimits('claude-1')
+        claudePlanLimits.refreshStale([signedIn()])
+        await claudePlanLimits.pending('claude-1')
         expect(readPlanLimits('claude-1')?.windows[0]).toMatchObject({ kind: 'session', usedPercent: 66 })
     })
 
     it('leaves alone a reading a run took a minute ago', () => {
         recordPlanLimits('claude-1', [{ kind: 'session', label: null, usedPercent: 40, resetsAt: null }])
-        refreshStaleClaudePlanLimits([signedIn()])
+        claudePlanLimits.refreshStale([signedIn()])
         expect(fetchMock).not.toHaveBeenCalled()
     })
 
     it('asks again only five minutes after an attempt that read nothing', async () => {
         answer({ error: 'overloaded' }, 529)
-        refreshStaleClaudePlanLimits([signedIn()])
-        await pendingClaudePlanLimits('claude-1')
-        refreshStaleClaudePlanLimits([signedIn()])
+        claudePlanLimits.refreshStale([signedIn()])
+        await claudePlanLimits.pending('claude-1')
+        claudePlanLimits.refreshStale([signedIn()])
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 })
@@ -141,7 +141,7 @@ describe('refreshClaudePlanLimitsAfterRun', () => {
     it('reads after a run that left no reading behind', async () => {
         answer(USAGE_ANSWER)
         refreshClaudePlanLimitsAfterRun(signedIn(), Date.now() - 1000)
-        await pendingClaudePlanLimits('claude-1')
+        await claudePlanLimits.pending('claude-1')
         expect(readPlanLimits('claude-1')?.windows[0]).toMatchObject({ usedPercent: 66 })
     })
 

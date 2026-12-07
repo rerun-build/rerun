@@ -9,13 +9,12 @@ import { dropConnectionBackups, readBoxBackups, writeBoxBackups } from '../../co
 import { servesModel } from '../../connections/resolve.js'
 import { defaultModelOf, repairBoxDefault } from '../../agents/availability.js'
 import { refreshRerunCatalog, rerunCatalog } from '../../agents/rerun-upstream.js'
-import { refreshStaleClaudePlanLimits } from '../../connections/claude-plan-limits.js'
-import { refreshCodexPlanLimits, refreshStaleCodexPlanLimits } from '../../connections/codex-plan-limits.js'
+import { codexPlanLimits } from '../../connections/codex-plan-limits.js'
 import { refreshOpencodeCatalog, refreshStaleOpencodeCatalog } from '../../connections/opencode-catalog.js'
-import { refreshOpencodePlanLimits, refreshStaleOpencodePlanLimits } from '../../connections/opencode-plan-limits.js'
-import { refreshGrokPlanLimits, refreshStaleGrokPlanLimits } from '../../connections/grok-plan-limits.js'
+import { opencodePlanLimits } from '../../connections/opencode-plan-limits.js'
+import { grokPlanLimits } from '../../connections/grok-plan-limits.js'
 import { refreshGrokModels, refreshStaleGrokModels } from '../../connections/grok-models.js'
-import { awaitPendingPlanLimits } from '../../connections/plan-limits-pending.js'
+import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refreshStaleCustomCatalogs, trimBaseUrl } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { sendNotification } from '../../runtime/notify.js'
@@ -42,10 +41,7 @@ connectionRoutes.get('/', async c => {
     // usage it shows is today's. A model picker never asks for it, and only waits on a run's read.
     const fresh = c.req.query('fresh') === '1'
     if (!fresh) await awaitPendingPlanLimits(connections)
-    refreshStaleClaudePlanLimits(connections)
-    refreshStaleCodexPlanLimits(connections)
-    refreshStaleOpencodePlanLimits(connections)
-    refreshStaleGrokPlanLimits(connections)
+    refreshStalePlanLimits(connections)
     if (fresh) await awaitPendingPlanLimits(connections)
     if (connections.some(connection => connection.config.provider === 'opencode')) refreshStaleOpencodeCatalog()
     refreshStaleCustomCatalogs(connections)
@@ -160,10 +156,10 @@ connectionRoutes.delete('/:id', async c => {
 // OpenCode's live catalog says the same of a model it stopped publishing, Grok Build's list of the
 // models the account is served. Nothing to read for the other providers: Claude refuses nothing, a key has no CLI.
 async function readCliModelsBeforeAdopting(connection: LoadedConnection): Promise<void> {
-    if (connection.config.provider === 'codex') await refreshCodexPlanLimits(connection)
-    if (connection.config.provider === 'opencode') await Promise.all([refreshOpencodeCatalog(), refreshOpencodePlanLimits(connection)])
+    if (connection.config.provider === 'codex') await codexPlanLimits.refresh(connection)
+    if (connection.config.provider === 'opencode') await Promise.all([refreshOpencodeCatalog(), opencodePlanLimits.refresh(connection)])
     if (connection.config.provider === 'custom') await refreshCustomCatalog(connection)
-    if (connection.config.provider === 'grok') await Promise.all([refreshGrokModels(connection), refreshGrokPlanLimits(connection)])
+    if (connection.config.provider === 'grok') await Promise.all([refreshGrokModels(connection), grokPlanLimits.refresh(connection)])
 }
 
 // Plugging the first credential into a box is the whole setup, and on its own it changes nothing:

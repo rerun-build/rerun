@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { OPENCODE_SNAPSHOT, connectionConfigSchema, parseOpencodeCatalog } from '@rerun/contracts'
 import { liveOpencodeProviderModels, opencodeModel, opencodeProviderModels, refreshOpencodeCatalog, refreshStaleOpencodeCatalog, resetOpencodeCatalogForTests } from './opencode-catalog.js'
 import { planLimitWindowsFromOpencode, readPlanLimits, forgetPlanLimits } from './plan-limits.js'
-import { refreshOpencodePlanLimits, refreshStaleOpencodePlanLimits, forgetOpencodePlanLimitsAttempt } from './opencode-plan-limits.js'
+import { opencodePlanLimits } from './opencode-plan-limits.js'
 import { runContextWindow } from '../runtime/compaction/compact.js'
 
 const FIXTURES = resolve(import.meta.dirname, '../agents/__fixtures__/opencode')
@@ -152,7 +152,7 @@ describe('planLimitWindowsFromOpencode', () => {
     })
 })
 
-describe('refreshOpencodePlanLimits', () => {
+describe('opencodePlanLimits', () => {
     const connection = (id = 'oc-1', key: string | null = 'oc_sk_k') => ({
         id,
         config: connectionConfigSchema.parse({ name: 'OpenCode', provider: 'opencode', createdAt: '2026-11-04T00:00:00.000Z' }),
@@ -161,12 +161,12 @@ describe('refreshOpencodePlanLimits', () => {
 
     afterEach(() => {
         forgetPlanLimits('oc-1')
-        forgetOpencodePlanLimitsAttempt('oc-1')
+        opencodePlanLimits.forget('oc-1')
     })
 
     it('reads the account usage with the key and records the windows', async () => {
         fetchMock.mockImplementation(async () => Response.json({ usage: { rolling: { status: 'ok', percent: 30 } } }))
-        await refreshOpencodePlanLimits(connection())
+        await opencodePlanLimits.refresh(connection())
         expect(fetchMock.mock.calls[0][0]).toBe('https://opencode.ai/zen/go/v1/usage')
         expect(new Headers((fetchMock.mock.calls[0][1] as RequestInit).headers).get('authorization')).toBe('Bearer oc_sk_k')
         expect(readPlanLimits('oc-1')?.windows).toEqual([{ kind: 'session', label: null, usedPercent: 30, resetsAt: null }])
@@ -174,10 +174,10 @@ describe('refreshOpencodePlanLimits', () => {
 
     it('asks once for two callers, and not at all without a key or for another provider', async () => {
         fetchMock.mockImplementation(async () => Response.json({ usage: {} }))
-        await Promise.all([refreshOpencodePlanLimits(connection()), refreshOpencodePlanLimits(connection())])
+        await Promise.all([opencodePlanLimits.refresh(connection()), opencodePlanLimits.refresh(connection())])
         expect(fetchMock).toHaveBeenCalledTimes(1)
-        await refreshOpencodePlanLimits(connection('oc-2', null))
-        await refreshOpencodePlanLimits(null)
+        await opencodePlanLimits.refresh(connection('oc-2', null))
+        await opencodePlanLimits.refresh(null)
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 
@@ -185,25 +185,25 @@ describe('refreshOpencodePlanLimits', () => {
         fetchMock.mockImplementation(async () => {
             throw new TypeError('fetch failed')
         })
-        await expect(refreshOpencodePlanLimits(connection())).resolves.toBeUndefined()
-        forgetOpencodePlanLimitsAttempt('oc-1')
+        await expect(opencodePlanLimits.refresh(connection())).resolves.toBeUndefined()
+        opencodePlanLimits.forget('oc-1')
         fetchMock.mockImplementation(async () => new Response('not json', { status: 200 }))
-        await refreshOpencodePlanLimits(connection())
+        await opencodePlanLimits.refresh(connection())
         expect(readPlanLimits('oc-1')).toBeNull()
     })
 
     it('reads a stale OpenCode connection in the background, and leaves the others alone', async () => {
         fetchMock.mockImplementation(async () => Response.json({ usage: {} }))
         const claude = { ...connection('cl-1'), config: connectionConfigSchema.parse({ name: 'Claude', provider: 'claude', createdAt: '2026-11-04T00:00:00.000Z' }) }
-        refreshStaleOpencodePlanLimits([claude, connection()])
+        opencodePlanLimits.refreshStale([claude, connection()])
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 
     it('keeps no reading from a refusal, and paces the background reads', async () => {
         fetchMock.mockImplementation(async () => new Response('{}', { status: 403 }))
-        await refreshOpencodePlanLimits(connection())
+        await opencodePlanLimits.refresh(connection())
         expect(readPlanLimits('oc-1')).toBeNull()
-        refreshStaleOpencodePlanLimits([connection()])
+        opencodePlanLimits.refreshStale([connection()])
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 })

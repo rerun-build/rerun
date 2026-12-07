@@ -3,16 +3,12 @@ import { createInterface } from 'node:readline'
 import { CONNECTION_TOKEN_KEY } from '@rerun/contracts'
 import { codexHomeDir } from '../config/paths.js'
 import { childProcessEnv } from '../lib/child-env.js'
-import { logger } from '../lib/logger.js'
 import { repairBoxDefault } from '../agents/availability.js'
 import { codexCommand, codexOffPin, parseCodexVersion } from '../runtime/codex-cli.js'
 import { recordCliModels } from './cli-models.js'
 import { ensureCodexAuth, syncCodexAuth } from './codex-auth.js'
 import { planLimitWindowsFromCodex, recordPlanLimits, type CodexRateLimits } from './plan-limits.js'
-import type { LoadedConnection } from './types.js'
-
-const READ_TIMEOUT_MS = 8000
-const STALE_AFTER_MS = 5 * 60_000
+import { createPlanLimitsReader, PLAN_LIMITS_READ_TIMEOUT_MS } from './plan-limits-reader.js'
 
 const INITIALIZE_ID = 1
 const READ_ID = 2
@@ -27,7 +23,7 @@ type ModelList = { data?: { id?: unknown; hidden?: unknown }[]; nextCursor?: unk
 // limits and the model list the account is offered by this binary, gone. Resolves to null on any
 // failure: a missing gauge is never worth an error. A list that never comes back does not cost the
 // gauge that did: the timer settles whatever arrived.
-export function readCodexSession(connectionId: string, timeoutMs = READ_TIMEOUT_MS): Promise<CodexSession | null> {
+export function readCodexSession(connectionId: string, timeoutMs = PLAN_LIMITS_READ_TIMEOUT_MS): Promise<CodexSession | null> {
     return new Promise(resolve => {
         const { cmd, args } = codexCommand()
         const home = codexHomeDir(connectionId)
@@ -91,17 +87,10 @@ export function readCodexSession(connectionId: string, timeoutMs = READ_TIMEOUT_
     })
 }
 
-const inFlight = new Map<string, Promise<void>>()
-const attemptedAt = new Map<string, number>()
-
-export function refreshCodexPlanLimits(connection: LoadedConnection | null): Promise<void> {
-    if (!connection || connection.config.provider !== 'codex' || !connection.env[CONNECTION_TOKEN_KEY.codex]) return Promise.resolve()
-
-    const pending = inFlight.get(connection.id)
-    if (pending) return pending
-
-    attemptedAt.set(connection.id, Date.now())
-    const task = (async () => {
+export const codexPlanLimits = createPlanLimitsReader({
+    provider: 'codex',
+    canRead: connection => !!connection.env[CONNECTION_TOKEN_KEY.codex],
+    read: async connection => {
         await ensureCodexAuth(connection)
         const session = await readCodexSession(connection.id)
         // The CLI may have rotated the token while it was up, exactly as it does during a run.
@@ -109,24 +98,5 @@ export function refreshCodexPlanLimits(connection: LoadedConnection | null): Pro
         recordPlanLimits(connection.id, planLimitWindowsFromCodex(session?.rateLimits ?? null))
         if (session) recordCliModels(connection.id, session.models, session.version, codexOffPin(session.version))
         await repairBoxDefault(connection)
-    })()
-        .catch(err => logger.warn({ connection: connection.id, err: (err as Error).message }, 'codex plan limits read failed'))
-        .finally(() => inFlight.delete(connection.id))
-
-    inFlight.set(connection.id, task)
-    return task
-}
-
-export function pendingCodexPlanLimits(connectionId: string): Promise<void> | undefined {
-    return inFlight.get(connectionId)
-}
-
-// Called on the paths that must not wait for a process: the caller answers with the reading it
-// has, and the fresh one is there for the next ask. Paced on the last attempt rather than the last
-// reading, so a connection that cannot be read is not respawned on every list.
-export function refreshStaleCodexPlanLimits(connections: LoadedConnection[]): void {
-    for (const connection of connections) {
-        if (Date.now() - (attemptedAt.get(connection.id) ?? 0) < STALE_AFTER_MS) continue
-        void refreshCodexPlanLimits(connection)
-    }
-}
+    },
+})

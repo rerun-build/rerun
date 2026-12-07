@@ -3,14 +3,10 @@ import { z } from 'zod'
 import { PROVIDER_LABELS, RERUN_CONNECTION_ID, creditsFromMicros, type HubRerunCredit, type Provider } from '@rerun/contracts'
 import { isUsable } from '../../agents/availability.js'
 import { answeringModel } from '../../agents/rerun-upstream.js'
-import { refreshStaleClaudePlanLimits } from '../../connections/claude-plan-limits.js'
-import { refreshStaleCodexPlanLimits } from '../../connections/codex-plan-limits.js'
 import { readBoxDefault } from '../../connections/default.js'
 import { toSummary } from '../../connections/loader.js'
-import { refreshStaleOpencodePlanLimits } from '../../connections/opencode-plan-limits.js'
-import { refreshStaleGrokPlanLimits } from '../../connections/grok-plan-limits.js'
 import { isPlanLimitLatched } from '../../connections/plan-limits.js'
-import { awaitPendingPlanLimits } from '../../connections/plan-limits-pending.js'
+import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { listConnections } from '../../connections/registry.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import type { RunContext } from '../../runtime/context.js'
@@ -71,10 +67,7 @@ export function aiStatusTools(ctx: RunContext): ToolSet {
                 const connections = await listConnections()
                 // Deliberately before the wait, like the panel's fresh list: the question is about
                 // the quota, so the coworker waits (capped) for the reading it starts here.
-                refreshStaleClaudePlanLimits(connections)
-                refreshStaleCodexPlanLimits(connections)
-                refreshStaleOpencodePlanLimits(connections)
-                refreshStaleGrokPlanLimits(connections)
+                refreshStalePlanLimits(connections)
                 const [, boxDefault, rerunCredit, answering] = await Promise.all([awaitPendingPlanLimits(connections), readBoxDefault(), readRerunCredit(ctx), answeringModel(ctx.provider, ctx.model)])
                 const current = ctx.agent.resolved.connection
                 return {

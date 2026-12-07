@@ -13,11 +13,15 @@ const pendingReads = vi.hoisted(() => new Map<string, Promise<void>>())
 vi.mock('../../connections/codex-plan-limits.js', async () => {
     const { recordCliModels } = await import('../../connections/cli-models.js')
     return {
-        refreshCodexPlanLimits: async (connection: { id: string } | null) => {
-            if (connection) recordCliModels(connection.id, codexCli.models, '0.166.0', false)
+        codexPlanLimits: {
+            refresh: async (connection: { id: string } | null) => {
+                if (connection) recordCliModels(connection.id, codexCli.models, '0.166.0', false)
+            },
+            refreshStale: () => {},
+            pending: (id: string) => pendingReads.get(id),
+            forget: () => {},
+            lastAttemptAt: () => 0,
         },
-        refreshStaleCodexPlanLimits: () => {},
-        pendingCodexPlanLimits: (id: string) => pendingReads.get(id),
     }
 })
 // OpenCode's live catalog, as the test poses it: null until a reading lands, like on a fresh box.
@@ -47,7 +51,7 @@ vi.mock('../../agents/rerun-upstream.js', () => ({
     },
     answeringModel: async (_provider: string, model: string) => model,
 }))
-vi.mock('../../connections/opencode-plan-limits.js', () => ({ refreshOpencodePlanLimits: async () => {}, refreshStaleOpencodePlanLimits: () => {}, forgetOpencodePlanLimitsAttempt: () => {}, pendingOpencodePlanLimits: () => undefined }))
+vi.mock('../../connections/opencode-plan-limits.js', () => ({ opencodePlanLimits: { refresh: async () => {}, refreshStale: () => {}, forget: () => {}, pending: () => undefined, lastAttemptAt: () => 0 } }))
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { DEFAULT_CONNECTION_MODELS, RERUN_CONNECTION_ID } = await import('@rerun/contracts')
 const { connectionRoutes } = await import('./connections.js')
@@ -414,7 +418,7 @@ describe('plan limits on the list', () => {
     // the next Claude run ended. The list now reads a Claude plan that has not been read for a while.
     it('catches up with Claude usage spent outside Rerun, with no run in between', async () => {
         const { recordPlanLimits } = await import('../../connections/plan-limits.js')
-        const { pendingClaudePlanLimits } = await import('../../connections/claude-plan-limits.js')
+        const { claudePlanLimits } = await import('../../connections/claude-plan-limits.js')
         const res = await post('/', {
             name: 'Claude signed in',
             provider: 'claude',
@@ -431,7 +435,7 @@ describe('plan limits on the list', () => {
             String(input) === 'https://api.anthropic.com/api/oauth/usage' ? new Response(JSON.stringify({ five_hour: { utilization: 66, resets_at: null } })) : realFetch(input, init)) as typeof fetch
         try {
             expect(await planLimitsOf(claude.id)).toMatchObject({ windows: [{ kind: 'session', usedPercent: 40 }] })
-            await pendingClaudePlanLimits(claude.id)
+            await claudePlanLimits.pending(claude.id)
             expect(await planLimitsOf(claude.id)).toMatchObject({ windows: [{ kind: 'session', usedPercent: 66 }] })
         } finally {
             globalThis.fetch = realFetch

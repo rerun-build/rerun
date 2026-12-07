@@ -44,7 +44,7 @@ vi.mock('../connections/cli-auth.js', () => ({
     },
 }))
 vi.mock('../connections/codex-auth.js', () => ({ syncCodexAuth: async () => {} }))
-vi.mock('../connections/codex-plan-limits.js', () => ({ refreshCodexPlanLimits: async () => {} }))
+vi.mock('../connections/codex-plan-limits.js', () => ({ codexPlanLimits: { refresh: async () => {}, refreshStale: () => {}, pending: () => undefined, forget: () => {}, lastAttemptAt: () => 0 } }))
 vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
 vi.mock('../agents/availability.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../agents/availability.js')>()),

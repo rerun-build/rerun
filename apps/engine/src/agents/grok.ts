@@ -6,7 +6,7 @@ import { GROK_MODEL_NOT_IN_PLAN, GROK_NO_SUBSCRIPTION, GROK_PROXY_BASE_URL, GROK
 // spent subscription to the chat, which then names no window it cannot vouch for.
 const GROK_ALLOWANCE_REFUSED = 'Grok usage limit reached'
 import { recordCredentialRejected } from '../connections/credential-rejections.js'
-import { refreshGrokPlanLimits } from '../connections/grok-plan-limits.js'
+import { grokPlanLimits } from '../connections/grok-plan-limits.js'
 import { grokFetch, type GrokRequestContext } from '../connections/grok-proxy.js'
 import { spentPlanWindow } from '../connections/plan-limits.js'
 import type { LoadedConnection } from '../connections/types.js'
@@ -64,7 +64,7 @@ async function rewrittenRefusal(status: number, original: string, { connection, 
         return 'Grok sign-in refused (401): sign in to Grok again in AI providers.'
     }
     if ((status === 402 || status === 403 || status === 429) && ALLOWANCE_REFUSAL.test(original)) {
-        await refreshGrokPlanLimits(connection)
+        await grokPlanLimits.refresh(connection)
         const spent = spentPlanWindow(connection.id)
         if (spent) return weeklyLimit(spent)
         if (NO_SUBSCRIPTION.test(original) && (await accountLacksGrokBuild(connection))) return GROK_NO_SUBSCRIPTION

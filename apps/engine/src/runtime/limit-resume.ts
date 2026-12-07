@@ -1,9 +1,6 @@
 import type { ModelOverride } from '../agents/providers.js'
 import { getAgent } from '../agents/registry.js'
-import { pendingClaudePlanLimits, refreshClaudePlanLimits } from '../connections/claude-plan-limits.js'
-import { refreshCodexPlanLimits } from '../connections/codex-plan-limits.js'
-import { refreshGrokPlanLimits } from '../connections/grok-plan-limits.js'
-import { refreshOpencodePlanLimits } from '../connections/opencode-plan-limits.js'
+import { planLimitsReaderOf } from '../connections/plan-limit-readers.js'
 import { planLimitLatchEndsAt } from '../connections/plan-limits.js'
 import { findConnection } from '../connections/registry.js'
 import type { LoadedConnection } from '../connections/types.js'
@@ -40,18 +37,8 @@ export function withinLimitPause(pausedSince: string, now = Date.now()): boolean
 }
 
 function readPlanLimitsNow(connection: LoadedConnection): Promise<void> {
-    switch (connection.config.provider) {
-        case 'codex':
-            return refreshCodexPlanLimits(connection)
-        case 'opencode':
-            return refreshOpencodePlanLimits(connection)
-        case 'grok':
-            return refreshGrokPlanLimits(connection)
-        case 'claude':
-            return pendingClaudePlanLimits(connection.id) ?? refreshClaudePlanLimits(connection)
-        default:
-            return Promise.resolve()
-    }
+    const reader = planLimitsReaderOf(connection.config.provider)
+    return reader ? (reader.pending(connection.id) ?? reader.refresh(connection)) : Promise.resolve()
 }
 
 // `connectionIds`: every subscription the turn ran out on, the one it asked for and the backups it
