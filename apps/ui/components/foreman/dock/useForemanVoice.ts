@@ -7,18 +7,9 @@ import { toast } from 'sonner'
 import { useThrownText } from '@/hooks/useErrorText'
 import { usePushToTalk } from '@/hooks/usePushToTalk'
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder'
-import { shouldPushToTalk } from '@/lib/foreman/push-to-talk'
+import { holdOnBoard } from '@/lib/foreman/push-to-talk'
 import { transcribeVoiceRecording } from '@/lib/voice/client'
 import { useForemanStore } from '@/stores/foreman.store'
-
-const OVERLAYS = '[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]'
-
-/** On the board, outside anything that would take the key: a field would type the space, a button would be pressed by it. */
-function holdOnBoard(event: KeyboardEvent): boolean {
-    const focused = document.activeElement
-    const focusHeld = focused !== null && focused !== document.body && focused !== document.documentElement
-    return shouldPushToTalk(event, { focusHeld, overlayOpen: document.querySelector(OVERLAYS) !== null })
-}
 
 export type ForemanVoiceStatus = 'idle' | 'listening' | 'transcribing'
 

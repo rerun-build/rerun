@@ -7,7 +7,7 @@ import { usePushToTalk } from '@/hooks/usePushToTalk'
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { handOverQuickAsk, QUICK_ASK_MAX_LENGTH } from '@/lib/desktop-shell/quick-ask'
-import { shouldPushToTalk } from '@/lib/foreman/push-to-talk'
+import { isTalkKey } from '@/lib/foreman/push-to-talk'
 import { CheckIcon, MicIcon, XIcon } from '@/lib/icons'
 import { transcribeVoiceRecording } from '@/lib/voice/client'
 import { Badge } from '@rerun/ui/primitives'
@@ -121,7 +121,7 @@ export function QuickAskComposer() {
 
     usePushToTalk({
         enabled: step === 'text' || (step === 'listening' && mode === 'hold'),
-        accepts: event => !textRef.current && shouldPushToTalk(event, { focusHeld: false, overlayOpen: false }),
+        accepts: event => !textRef.current && isTalkKey(event),
         onStart: () => listen('hold'),
         onRelease: () => void finish(),
         onAbort: abort,

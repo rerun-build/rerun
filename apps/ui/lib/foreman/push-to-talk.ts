@@ -1,15 +1,21 @@
 type KeyLike = Pick<KeyboardEvent, 'code' | 'repeat' | 'metaKey' | 'ctrlKey' | 'altKey' | 'shiftKey' | 'isComposing'>
 
-export type PushToTalkScene = {
-    /** Something on the page holds the focus: a field would type the space, a button or a tile would be pressed by it. */
-    focusHeld: boolean
-    /** A dialog, a menu or a list is open over the board. */
-    overlayOpen: boolean
+/** Whether a key going down is Space pressed to talk: once, on its own, outside a composition. */
+export function isTalkKey(event: KeyLike): boolean {
+    if (event.code !== 'Space' || event.repeat || event.isComposing) return false
+    return !(event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
 }
 
-/** Whether a key going down is Space held to talk, and not Space meant for anything else. */
-export function shouldPushToTalk(event: KeyLike, scene: PushToTalkScene): boolean {
-    if (event.code !== 'Space' || event.repeat || event.isComposing) return false
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return false
-    return !scene.focusHeld && !scene.overlayOpen
+const OVERLAYS = '[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]'
+
+/**
+ * On the board, outside anything that would take the key: a field would type the space, a button
+ * would be pressed by it. It runs on every key of the page, so it reads the page last and only for
+ * Space: the overlay scan walks the whole DOM, a long conversation included (RER-790).
+ */
+export function holdOnBoard(event: KeyboardEvent): boolean {
+    if (!isTalkKey(event)) return false
+    const focused = document.activeElement
+    if (focused !== null && focused !== document.body && focused !== document.documentElement) return false
+    return document.querySelector(OVERLAYS) === null
 }
