@@ -1,4 +1,4 @@
-import { HITL_TOOL_NAMES, hitlInputIsUsable, hitlKindOf, stripBridgePrefix } from '@rerun/contracts'
+import { findPendingHitl, HITL_TOOL_NAMES, type HitlKind } from '@rerun/contracts'
 import type { ChatStatus, UIMessage } from 'ai'
 
 // The requests the engine foreman can stop on: every one a coworker can, each answered by a user
@@ -6,6 +6,8 @@ import type { ChatStatus, UIMessage } from 'ai'
 export type EngineHitlToolName = keyof typeof HITL_TOOL_NAMES
 
 const ENGINE_HITL_TOOLS = new Set<string>(Object.keys(HITL_TOOL_NAMES))
+
+const TOOL_NAME_OF_KIND = Object.fromEntries(Object.entries(HITL_TOOL_NAMES).map(([toolName, kind]) => [kind, toolName])) as Record<HitlKind, EngineHitlToolName>
 
 /** `output` is what the engine added to the card it delivered (the computer card reads its rule from it). */
 export type PendingWidget = { toolName: EngineHitlToolName; toolCallId: string; input: unknown; output?: unknown }
@@ -22,28 +24,13 @@ export function keepsComposer(pending: PendingWidget): boolean {
     return pending.toolName === 'request_feature'
 }
 
-type ToolPart = { type: string; toolCallId?: string; toolName?: string; state?: string; input?: unknown; rawInput?: unknown; output?: unknown }
-
 /**
- * The engine foreman's question, read the way the agent chat reads its pending HITL call: the last
- * message is the assistant's and its last HITL call is still unanswered, since the answer is the
- * user message that would follow it. Claude reaches the call through the bridged MCP server, so its
- * name comes back namespaced.
+ * The engine foreman's question, read by the same rules as a coworker's pending request. The answer
+ * is the user message that would follow it, so a live stream has nothing pending yet.
  */
 export function findPendingEngineHitl(messages: UIMessage[], status: ChatStatus): PendingWidget | null {
     if (status === 'streaming' || status === 'submitted') return null
-    const last = messages[messages.length - 1]
-    if (!last || last.role !== 'assistant') return null
-
-    for (let index = last.parts.length - 1; index >= 0; index--) {
-        const part = last.parts[index] as ToolPart
-        const rawName = part.type === 'dynamic-tool' ? part.toolName : part.type.startsWith('tool-') ? part.type.slice('tool-'.length) : null
-        if (!rawName || !part.toolCallId) continue
-        const kind = hitlKindOf(rawName)
-        if (!kind) continue
-        const input = (part.input ?? part.rawInput ?? {}) as Record<string, unknown>
-        if (!hitlInputIsUsable(kind, input)) return null
-        return { toolName: stripBridgePrefix(rawName) as EngineHitlToolName, toolCallId: part.toolCallId, input, output: part.output }
-    }
-    return null
+    const pending = findPendingHitl(messages)
+    if (!pending) return null
+    return { toolName: TOOL_NAME_OF_KIND[pending.kind], toolCallId: pending.toolCallId, input: pending.input, output: pending.output }
 }

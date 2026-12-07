@@ -54,4 +54,23 @@ describe('findPendingEngineHitl', () => {
     it('ignores a call with nothing to ask', () => {
         expect(findPendingEngineHitl([assistant([{ type: 'tool-ask_user', toolCallId: 'h3', state: 'output-available', input: {} }])], 'ready')).toBeNull()
     })
+
+    it('waits for the stream to end before showing anything', () => {
+        const parts = [{ type: 'tool-ask_user', toolCallId: 'h1', state: 'output-available', input: question }]
+        expect(findPendingEngineHitl([assistant(parts)], 'streaming')).toBeNull()
+        expect(findPendingEngineHitl([assistant(parts)], 'submitted')).toBeNull()
+    })
+
+    it('skips a spend the hub could not price, as a coworker chat does', () => {
+        const spend = { type: 'tool-request_spend', toolCallId: 'h5', state: 'output-available', input: { purpose: 'Find 40 emails in Bordeaux' } }
+        const priced = { status: 'delivered', quote: { totalMicros: 120000, lines: [], creditLeftMicros: 5000000 } }
+        expect(findPendingEngineHitl([assistant([{ ...spend, output: priced }])], 'ready')?.toolName).toBe('request_spend')
+        expect(findPendingEngineHitl([assistant([{ ...spend, output: { type: 'text', value: 'Could not price this.' } }])], 'ready')).toBeNull()
+    })
+
+    it('skips a sign-in the engine refused, as a coworker chat does', () => {
+        const signIn = { type: 'dynamic-tool', toolName: 'mcp__rerun__request_mcp_sign_in', toolCallId: 'h6', input: { name: 'docs' } }
+        expect(findPendingEngineHitl([assistant([{ ...signIn, state: 'output-available', output: { status: 'delivered' } }])], 'ready')?.toolName).toBe('request_mcp_sign_in')
+        expect(findPendingEngineHitl([assistant([{ ...signIn, state: 'output-error', errorText: 'from the Vault' }, { type: 'text', text: 'Sign in from the Vault.' }])], 'ready')).toBeNull()
+    })
 })
