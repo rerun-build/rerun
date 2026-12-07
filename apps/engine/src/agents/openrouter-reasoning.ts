@@ -53,8 +53,6 @@ export function reasoningFetchFor(effort: ReasoningEffort | null): FetchFunction
     }
 }
 
-export const reasoningFetch: FetchFunction = reasoningFetchFor(null)
-
 function reasoningOf(delta: unknown): string | undefined {
     if (!delta || typeof delta !== 'object') return undefined
     const d = delta as { reasoning?: unknown; reasoning_content?: unknown }

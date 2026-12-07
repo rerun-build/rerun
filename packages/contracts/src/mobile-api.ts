@@ -305,7 +305,6 @@ export const mobileApi = {
 } satisfies Record<string, HubEndpoint>
 
 export type MobileApi = typeof mobileApi
-export type MobileEndpointName = keyof MobileApi
 
 // The pages of the hub the app shows rather than calls: the board behind the sign-in, a coworker's
 // screen, and the web app a person can open from a chat.

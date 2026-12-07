@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chunkReasoningDelta, openrouterReasoningMiddleware, reasoningFetch, reasoningFetchFor, responseReasoning } from './openrouter-reasoning.js'
+import { chunkReasoningDelta, openrouterReasoningMiddleware, reasoningFetchFor, responseReasoning } from './openrouter-reasoning.js'
 
 const chunk = (delta: Record<string, unknown>) => ({ type: 'raw', rawValue: { choices: [{ index: 0, delta }] } })
 
@@ -88,6 +88,7 @@ describe('OpenRouter reasoning', () => {
     })
 
     it('asks OpenRouter for the reasoning, without overriding a caller that already did', async () => {
+        const reasoningFetch = reasoningFetchFor(null)
         const sent: string[] = []
         const original = globalThis.fetch
         globalThis.fetch = (async (_input: unknown, init?: { body?: unknown }) => {

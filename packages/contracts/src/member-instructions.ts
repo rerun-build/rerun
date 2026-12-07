@@ -5,7 +5,6 @@ import { z } from 'zod'
 export const MEMBER_INSTRUCTIONS_MAX = 2000
 
 export const memberInstructionsSchema = z.object({ instructions: z.string().nullable() })
-export type MemberInstructions = z.infer<typeof memberInstructionsSchema>
 
 export type ParsedMemberInstructions = { ok: true; instructions: string | null } | { ok: false; reason: 'tooLong' | 'invalid' }
 

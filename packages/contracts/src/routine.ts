@@ -21,4 +21,3 @@ export const routinesViewSchema = z.object({ routines: z.array(routineViewSchema
 export type RoutinesView = z.infer<typeof routinesViewSchema>
 
 export const updateRoutineSchema = z.object({ enabled: z.boolean() })
-export type UpdateRoutineInput = z.infer<typeof updateRoutineSchema>

@@ -152,7 +152,6 @@ export const generalThreadSchema = z.object({
     outcome: sessionOutcomeSchema.nullable(),
     firstMessage: z.string().nullable(),
 })
-export type GeneralThread = z.infer<typeof generalThreadSchema>
 
 export const generalThreadPageQuerySchema = z.object({ before: z.string().optional() })
 
@@ -185,7 +184,6 @@ export const toHandleItemSchema = z.object({
     status: sessionStatusSchema,
     updatedAt: z.string(),
 })
-export type ToHandleItem = z.infer<typeof toHandleItemSchema>
 
 // `total` is what the strip header and the tab badge count. `items` is a bounded page of it: a
 // workspace can sit on thousands of untouched errors, and the list would otherwise run into
@@ -209,7 +207,6 @@ export const conversationReplyResultSchema = z.object({ runId: z.string().nullab
 export type ConversationReplyResult = z.infer<typeof conversationReplyResultSchema>
 
 export const markHandledSchema = z.union([z.object({ sessionIds: z.array(z.string()).min(1) }), z.object({ all: z.literal(true) })])
-export type MarkHandledInput = z.infer<typeof markHandledSchema>
 
 export const inboxStatusSchema = z.enum(['awaiting_question', 'awaiting_approval', 'awaiting_connector', 'waiting_human', 'awaiting_ack', 'error', 'done'])
 export type InboxStatus = z.infer<typeof inboxStatusSchema>

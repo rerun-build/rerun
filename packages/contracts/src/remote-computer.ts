@@ -93,10 +93,8 @@ export const remoteHelloSchema = z.object({
     paused: z.boolean().default(false),
     runningJobs: z.number().int().nonnegative().default(0),
 })
-export type RemoteHello = z.infer<typeof remoteHelloSchema>
 
 export const remoteWelcomeSchema = z.object({ type: z.literal('welcome'), protocol: z.number().int().positive(), computerId: z.string() })
-export type RemoteWelcome = z.infer<typeof remoteWelcomeSchema>
 
 // The highest version both ends speak, null when their ranges do not meet.
 export function negotiateRemoteProtocol(peer: { min: number; max: number }, own: { min: number; max: number } = { min: REMOTE_PROTOCOL_MIN, max: REMOTE_PROTOCOL_MAX }): number | null {
@@ -135,7 +133,6 @@ export const remoteErrorCodeSchema = z.enum(REMOTE_ERROR_CODES)
 export type RemoteErrorCode = z.infer<typeof remoteErrorCodeSchema>
 
 export const remoteErrorSchema = z.object({ code: remoteErrorCodeSchema.catch('internal'), message: z.string().max(4000) })
-export type RemoteError = z.infer<typeof remoteErrorSchema>
 
 export const remoteJobStateSchema = z.enum(['running', 'succeeded', 'failed', 'stopped', 'lost'])
 export type RemoteJobState = z.infer<typeof remoteJobStateSchema>
@@ -364,8 +361,6 @@ export type RemoteMethod = keyof typeof REMOTE_METHODS
 export type RemoteParams<M extends RemoteMethod> = z.input<(typeof REMOTE_METHODS)[M]['params']>
 export type RemoteResult<M extends RemoteMethod> = z.infer<(typeof REMOTE_METHODS)[M]['result']>
 
-export const REMOTE_METHOD_NAMES = Object.keys(REMOTE_METHODS) as RemoteMethod[]
-
 // The capability each method needs on the computer's side.
 export const REMOTE_METHOD_CAPABILITY: Record<RemoteMethod, RemoteCapability | null> = {
     info: null,
@@ -396,7 +391,6 @@ export const remoteResponseFrameSchema = z.discriminatedUnion('ok', [
     z.object({ type: z.literal('res'), id: z.string().max(64), ok: z.literal(true), result: z.unknown() }),
     z.object({ type: z.literal('res'), id: z.string().max(64), ok: z.literal(false), error: remoteErrorSchema }),
 ])
-export type RemoteResponseFrame = z.infer<typeof remoteResponseFrameSchema>
 
 // What the computer tells on its own: a job ended (sent again until the engine acknowledges it), the
 // person paused or resumed the computer, a screen session ended on the computer's side. An engine
@@ -409,9 +403,7 @@ export const remoteEventFrameSchema = z.discriminatedUnion('event', [
 export type RemoteEventFrame = z.infer<typeof remoteEventFrameSchema>
 
 export const remoteAckFrameSchema = z.object({ type: z.literal('ack'), event: z.literal('job.finished'), jobId: z.string().max(64) })
-export type RemoteAckFrame = z.infer<typeof remoteAckFrameSchema>
 
-export const remoteComputerFrameSchema = z.union([remoteHelloSchema, remoteResponseFrameSchema, remoteEventFrameSchema])
 export const remoteEngineFrameSchema = z.union([remoteWelcomeSchema, remoteRequestFrameSchema, remoteAckFrameSchema])
 
 // A text frame read off the socket: null when it is too big, not JSON, or not one of `schema`.

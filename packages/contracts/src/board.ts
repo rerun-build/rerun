@@ -29,7 +29,6 @@ export type WorkspaceSummary = z.infer<typeof workspaceSummarySchema>
 
 // Who sees a Box: every member of the workspace, or only the people named on it.
 export const boxVisibilitySchema = z.enum(['workspace', 'restricted'])
-export type BoxVisibility = z.infer<typeof boxVisibilitySchema>
 
 // The caller's level on a Box and on every coworker in it: `use` talks to them, `manage` changes
 // what they are. A Box the caller cannot reach is never sent. Absent from an older server, where
@@ -73,7 +72,6 @@ export type BoardAgent = z.infer<typeof boardAgentSchema>
 // What each engine answered for its agents on the last poll. `unconfigured` is an agent whose Box
 // has no engine behind it yet.
 export const agentHealthSchema = z.record(z.string(), z.union([agentStatusSchema, z.literal('unconfigured')]))
-export type AgentHealth = z.infer<typeof agentHealthSchema>
 
 export const agentViewSchema = z.object({
     agent: boardAgentSchema,

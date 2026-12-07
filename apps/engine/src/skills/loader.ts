@@ -138,14 +138,6 @@ export async function deleteShelfSkill(shelf: SkillShelf, slug: string): Promise
     await rm(shelfSkillDir(shelf, slug), { recursive: true, force: true })
 }
 
-export function resolveSkillFile(agentId: string, slug: string, path: string): Promise<string> {
-    return resolveShelfSkillFile(agentSkillShelf(agentId), slug, path)
-}
-
-export function listSkillFiles(agentId: string, slug: string): Promise<string[]> {
-    return listShelfSkillFiles(agentSkillShelf(agentId), slug)
-}
-
 export function listSkills(agentId: string): Promise<Skill[]> {
     return listShelfSkills(agentSkillShelf(agentId))
 }

@@ -74,10 +74,8 @@ export const brainSkillShareSchema = z.object({
     author: brainSkillAuthorSchema,
     audience: brainSkillAudienceSchema.optional(),
 })
-export type BrainSkillShare = z.input<typeof brainSkillShareSchema>
 
 export const brainSkillAudienceUpdateSchema = z.object({ audience: brainSkillAudienceSchema })
-export type BrainSkillAudienceUpdate = z.infer<typeof brainSkillAudienceUpdateSchema>
 
 export function brainSkillReadOnlyError(slug: string): string {
     return `Skill "${slug}" is shared from the Brain and is read-only here. Ask a person to change it in the Brain, or create a skill of your own under another name.`

@@ -72,10 +72,6 @@ export function opencodeModelId(plan: OpencodePlan, upstreamId: string): string 
     return `${plan}/${upstreamId}`
 }
 
-export function isOpencodeModelId(id: string): boolean {
-    return OPENCODE_PLANS.some(plan => id.startsWith(`${plan}/`))
-}
-
 export function opencodePlanOf(id: string): OpencodePlan | null {
     return OPENCODE_PLANS.find(plan => id.startsWith(`${plan}/`)) ?? null
 }

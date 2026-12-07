@@ -142,7 +142,6 @@ export const brainProposalInputSchema = z.object({
     // Normalised and capped on arrival rather than here: the schema rides in every coworker's tools.
     tags: z.array(z.string()).nullable(),
 })
-export type BrainProposalInput = z.infer<typeof brainProposalInputSchema>
 
 export const brainProposalStatusSchema = z.enum(['proposed', 'accepted', 'dismissed'])
 export type BrainProposalStatus = z.infer<typeof brainProposalStatusSchema>
@@ -185,7 +184,6 @@ export const brainRevertSchema = z.object({ author: brainAuthorSchema, expectedH
 
 // Null confirms every section of the page.
 export const brainConfirmSectionsSchema = z.object({ headings: z.array(z.string().min(1).max(200)).max(100).nullable() })
-export type BrainConfirmSections = z.infer<typeof brainConfirmSectionsSchema>
 
 export const brainProposalAcceptSchema = z.object({
     decidedBy: brainAuthorSchema,
@@ -277,4 +275,3 @@ export type BrainFilesMetaWrite = z.infer<typeof brainFilesMetaWriteSchema>
 // Which Box each coworker sits in, by engine agent id, as the hub knows it. Sent whole each time:
 // a coworker left out is in no Box.
 export const brainAgentBoxesSchema = z.object({ boxes: z.record(z.string().min(1), z.string().min(1).max(64).nullable()) })
-export type BrainAgentBoxes = z.infer<typeof brainAgentBoxesSchema>

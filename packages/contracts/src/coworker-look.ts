@@ -37,7 +37,6 @@ export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
 // An icon sticker as an SVG document, for a client that cannot load the pack's components (the
 // mobile app). Its lines are drawn in `currentColor`.
 export const stickerIconSchema = z.object({ svg: z.string() })
-export type StickerIcon = z.infer<typeof stickerIconSchema>
 
 // A picture a coworker of a white label workspace wears in place of its buddy: one of its organization's
 // library, or one uploaded for it alone. The address is the organization's bucket (plain http on a local

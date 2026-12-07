@@ -21,7 +21,6 @@ import { englishKitTranslator, type KitTranslator } from '../kit-translator'
 // is still holding them.
 
 export const TOUR_PHASE_KEYS = ['private-server', 'agents', 'bring-your-own-model', 'connectors', 'team'] as const
-export type TourPhaseKey = (typeof TOUR_PHASE_KEYS)[number]
 
 export const LAST_TOUR_PHASE = TOUR_PHASE_KEYS.length - 1
 

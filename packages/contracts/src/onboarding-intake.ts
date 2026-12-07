@@ -23,15 +23,6 @@ export type IntakeDraft = {
 
 export const EMPTY_DRAFT: IntakeDraft = { companyUrl: '', websiteSkipped: false, industry: null, industryLabel: '', position: '', firstName: '' }
 
-// A title that is the question, a line under it that says why it is asked: the only thing that sets
-// a form apart from a conversation.
-export const INTAKE_COPY: Record<IntakeStep, { title: string; description: string }> = {
-    company: { title: 'What is your company website?', description: 'We read it to learn what you sell and who you sell to.' },
-    industry: { title: 'What line of work are you in?', description: 'It decides which teams we draw on your board.' },
-    role: { title: 'And what do you do there?', description: 'It decides who gets built for you first.' },
-    name: { title: 'Last one: your first name?', description: 'So we are not talking to a workspace.' },
-}
-
 /**
  * The questions actually asked. A Google sign-up already carries a first name, and asking someone
  * their own name when it is written in the header is the one question that reads as a form. The
@@ -51,12 +42,6 @@ export function stepAnswered(step: IntakeStep, draft: IntakeDraft): boolean {
     if (step === 'industry') return !!draft.industry || !!draft.industryLabel.trim()
     if (step === 'role') return !!draft.position.trim()
     return !!draft.firstName.trim()
-}
-
-/** The furthest step that can be opened: every step before it is answered. */
-export function furthestReachable(steps: IntakeStep[], draft: IntakeDraft): number {
-    const firstUnanswered = steps.findIndex(step => !stepAnswered(step, draft))
-    return firstUnanswered === -1 ? steps.length - 1 : firstUnanswered
 }
 
 export function toIntake(draft: IntakeDraft, knownFirstName: string | null | undefined, decided: TemplateCategory | null = null): ForemanIntakeRequest {

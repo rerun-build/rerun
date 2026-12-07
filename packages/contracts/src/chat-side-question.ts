@@ -19,13 +19,11 @@ export type SideQuestionRequest = z.infer<typeof sideQuestionRequestSchema>
 
 // What a client sends the hub: the conversation is the hub's row, which the hub maps to the engine's.
 export const hubSideQuestionRequestSchema = sideQuestionRequestSchema.extend({ agentId: z.string().min(1) })
-export type HubSideQuestionRequest = z.infer<typeof hubSideQuestionRequestSchema>
 
 // The Chief of Staff of the caller: no coworker to name.
 export const hubForemanSideQuestionRequestSchema = sideQuestionRequestSchema
 
 export const sideQuestionReplySchema = z.object({ answer: z.string() })
-export type SideQuestionReply = z.infer<typeof sideQuestionReplySchema>
 
 // What a side question that got no answer says, for the composer to explain it.
 export const SIDE_QUESTION_ERRORS = {

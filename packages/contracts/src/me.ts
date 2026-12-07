@@ -30,17 +30,12 @@ export const memberProfileSchema = z.object({
 })
 export type MemberProfile = z.infer<typeof memberProfileSchema>
 
-export const apiErrorSchema = z.object({
-    error: z.string(),
-})
-
 // The app registers its push token on every launch (Expo can rotate it) and drops it on sign-out.
 export const deviceTokenSchema = z.object({
     token: z.string().trim().regex(/^ExponentPushToken\[[\w-]+\]$/).max(256),
     platform: clientPlatformSchema,
     appVersion: z.string().max(64).optional(),
 })
-export type DeviceTokenInput = z.infer<typeof deviceTokenSchema>
 
 // An id the app puts in a route or a hub path: a conversation, a coworker, `new`, `last`, the Foreman.
 // Anything else in a deep link or a push is dropped, it would land in another path of the hub.
@@ -77,7 +72,6 @@ export const PUSH_CATEGORIES = { approval: 'rerun.approval', question: 'rerun.qu
 export type PushCategory = (typeof PUSH_CATEGORIES)[keyof typeof PUSH_CATEGORIES]
 
 export const PUSH_ACTIONS = { approve: 'approve', deny: 'deny', reply: 'reply', open: 'open' } as const
-export type PushAction = (typeof PUSH_ACTIONS)[keyof typeof PUSH_ACTIONS]
 
 // The Android notification channels the app creates before it asks for a token, and the hub names on
 // each Android push. A push naming a channel the phone does not know is dropped, and only the

@@ -19,10 +19,6 @@ export function parseServiceRegistryKey(key: string): { slug: string; instanceId
     return { slug: key.slice(0, at), instanceId }
 }
 
-export function isServiceRegistryKey(key: string): boolean {
-    return key.length > 0 && parseServiceRegistryKey(key).instanceId !== undefined
-}
-
 export const agentServiceStatusSchema = z.enum(['active', 'needs_config', 'needs_auth', 'error'])
 export type AgentServiceStatus = z.infer<typeof agentServiceStatusSchema>
 
@@ -105,7 +101,6 @@ export const connectTargetSchema = z.object({ url: z.string(), returnUrl: z.stri
 export type ConnectTarget = z.infer<typeof connectTargetSchema>
 
 export const signInClaimSchema = z.object({ claim: z.string().min(1).max(64) })
-export type SignInClaim = z.infer<typeof signInClaimSchema>
 
 // A server registered outside the catalog, the agent's own `request_mcp_sign_in` names it. Only a
 // literal http(s) url can go through the browser sign-in.

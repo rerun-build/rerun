@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { MCP_SERVER_NAME_RE, mcpServerNameSchema, mcpServerSchema, strictMcpServerSchema } from './agent.js'
+import { mcpServerNameSchema, mcpServerSchema, strictMcpServerSchema } from './agent.js'
 import { isMcpPlaceholder } from './mcp-placeholder.js'
 import { SERVICE_INSTANCE_ID_RE } from './service.js'
 
@@ -8,7 +8,6 @@ import { SERVICE_INSTANCE_ID_RE } from './service.js'
 // leaves the box: nothing below carries a value, only the names of what is stored.
 
 export const vaultItemKindSchema = z.enum(['service', 'mcp', 'secret'])
-export type VaultItemKind = z.infer<typeof vaultItemKindSchema>
 
 export const vaultItemStatusSchema = z.enum(['active', 'needs_config', 'needs_auth'])
 export type VaultItemStatus = z.infer<typeof vaultItemStatusSchema>
@@ -199,7 +198,6 @@ export type InstanceVaultItemInput = z.input<typeof instanceVaultItemSchema>
 
 // The coworkers that lose an item if it goes: the attached ones, or every one when it is shared.
 export const vaultItemUsageSchema = z.object({ agentIds: z.array(z.string()) })
-export type VaultItemUsage = z.infer<typeof vaultItemUsageSchema>
 
 export const vaultDeleteResultSchema = z.object({ deleted: z.string(), detached: z.array(z.string()) })
 export type VaultDeleteResult = z.infer<typeof vaultDeleteResultSchema>
@@ -230,7 +228,6 @@ export function redactVaultValue(value: string): string {
 }
 
 export const isVaultItemId = (value: string): boolean => VAULT_ITEM_ID_RE.test(value)
-export const isMcpServerName = (value: string): boolean => MCP_SERVER_NAME_RE.test(value)
 
 // An account of an app the user can hand a coworker from the Vault instead of signing in to the app again.
 const vaultAccountSchema = z.object({ id: z.string(), slug: z.string(), label: z.string() })

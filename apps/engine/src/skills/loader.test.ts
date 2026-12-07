@@ -10,14 +10,14 @@ const { existsSync } = await import('node:fs')
 const { mkdir, readFile, readdir, rm, writeFile } = await import('node:fs/promises')
 const { agentDir, skillDir, skillsDir } = await import('../config/paths.js')
 const {
+    agentSkillShelf,
     deleteSkill,
     deleteSkillFile,
-    listSkillFiles,
     listSkillSummaries,
     listSkills,
     parseSkillMarkdown,
     readSkill,
-    resolveSkillFile,
+    resolveShelfSkillFile,
     skillExists,
     writeSkill,
     writeSkillFile,
@@ -36,24 +36,24 @@ beforeEach(async () => {
     await rm(agentDir(id), { recursive: true, force: true })
 })
 
-describe('resolveSkillFile', () => {
+describe('resolveShelfSkillFile', () => {
     it('resolves a path inside the skill folder', async () => {
-        expect(await resolveSkillFile(id, 'research', 'references/api.md')).toBe(resolve(skillsDir(id), 'research/references/api.md'))
+        expect(await resolveShelfSkillFile(agentSkillShelf(id), 'research', 'references/api.md')).toBe(resolve(skillsDir(id), 'research/references/api.md'))
     })
 
     it('lets a path reach a sibling skill but never climb out of skills/', async () => {
-        expect(await resolveSkillFile(id, 'research', '../writing/SKILL.md')).toBe(resolve(skillsDir(id), 'writing/SKILL.md'))
-        await expect(resolveSkillFile(id, 'research', '../../SOUL.md')).rejects.toThrow(/escapes/)
-        await expect(resolveSkillFile(id, '..', 'config.json')).rejects.toThrow(/escapes/)
+        expect(await resolveShelfSkillFile(agentSkillShelf(id), 'research', '../writing/SKILL.md')).toBe(resolve(skillsDir(id), 'writing/SKILL.md'))
+        await expect(resolveShelfSkillFile(agentSkillShelf(id), 'research', '../../SOUL.md')).rejects.toThrow(/escapes/)
+        await expect(resolveShelfSkillFile(agentSkillShelf(id), '..', 'config.json')).rejects.toThrow(/escapes/)
     })
 
     it('never reaches a dotfile of the shelf', async () => {
-        await expect(resolveSkillFile(id, 'research', '../.vault-skills.json')).rejects.toThrow(/escapes/)
-        await expect(resolveSkillFile(id, 'research', '../.staging/x/SKILL.md')).rejects.toThrow(/escapes/)
+        await expect(resolveShelfSkillFile(agentSkillShelf(id), 'research', '../.vault-skills.json')).rejects.toThrow(/escapes/)
+        await expect(resolveShelfSkillFile(agentSkillShelf(id), 'research', '../.staging/x/SKILL.md')).rejects.toThrow(/escapes/)
     })
 
     it('keeps a leading slash inside the skill, since it is joined rather than resolved', async () => {
-        expect(await resolveSkillFile(id, 'research', '/etc/passwd')).toBe(resolve(skillsDir(id), 'research/etc/passwd'))
+        expect(await resolveShelfSkillFile(agentSkillShelf(id), 'research', '/etc/passwd')).toBe(resolve(skillsDir(id), 'research/etc/passwd'))
     })
 })
 
@@ -205,7 +205,7 @@ describe('listing', () => {
         await put('research', '.DS_Store')
         await put('research', 'nested/.DS_Store')
 
-        expect(await listSkillFiles(id, 'research')).toEqual(['a.md', 'b.md', 'references/SKILL.md', 'references/z.md'])
+        expect((await readSkill(id, 'research')).files).toEqual(['a.md', 'b.md', 'references/SKILL.md', 'references/z.md'])
     })
 
     it('stops at 200 files', async () => {
@@ -213,7 +213,7 @@ describe('listing', () => {
         for (let i = 0; i < 120; i++) await put('big', `a/${String(i).padStart(3, '0')}.md`)
         for (let i = 0; i < 120; i++) await put('big', `b/${String(i).padStart(3, '0')}.md`)
 
-        const files = await listSkillFiles(id, 'big')
+        const files = (await readSkill(id, 'big')).files
         expect(files).toHaveLength(200)
         expect(files[0]).toBe('a/000.md')
         expect(files[119]).toBe('a/119.md')

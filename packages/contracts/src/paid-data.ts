@@ -831,10 +831,6 @@ export function paidDataGroupIndex(group: PaidDataGroup, multiplier: PaidDataPri
     return multiplier === null ? `${index}\n${PAID_DATA_PRICES_UNAVAILABLE}` : index
 }
 
-export function paidDataIndex(multiplier: PaidDataPriceMultiplier): string {
-    return PAID_DATA_GROUPS.map(group => paidDataGroupIndex(group, multiplier)).join('\n')
-}
-
 export function paidDataOverview(): string {
     const header = `Paid data catalog: ${PAID_DATA_CAPABILITIES.length} capabilities in ${PAID_DATA_GROUPS.length} groups. Call ${PAID_DATA_CATALOG_TOOL} with a group for what each capability takes and returns, or with a capability id for its full input schema.`
     const groups = PAID_DATA_GROUPS.map(group => `${GROUP_TITLES[group]} (${group}): ${groupCapabilities(group).join(', ')}`)
@@ -891,7 +887,6 @@ export const paidDataCallSchema = z.object({
     capability: z.string().min(1).describe('A capability id from paid_data_catalog, e.g. "tiktok.user.profile".'),
     params: z.record(z.string(), z.unknown()).default({}).describe('The inputs that capability takes, as paid_data_catalog lists them.'),
 })
-export type PaidDataCallInput = z.infer<typeof paidDataCallSchema>
 
 // The tools #1216 shipped, one per capability. Stored conversations still hold calls to them, and
 // an engine not updated yet still sends them to the hub.
@@ -946,7 +941,6 @@ export type RequestSpendInput = z.infer<typeof requestSpendSchema>
 
 // The "Always allow" of a spend card, written on the coworker from the app.
 export const paidDataAlwaysAllowSchema = z.object({ alwaysAllow: z.boolean() })
-export type PaidDataAlwaysAllowInput = z.infer<typeof paidDataAlwaysAllowSchema>
 
 // `units` is what the card counts: calls, rows for a search that returns several, shots for a video.
 export type PaidDataEstimateLine = { capability: PaidDataCapability; count: number; units: number; micros: number }
