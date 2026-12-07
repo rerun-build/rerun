@@ -80,6 +80,7 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     removeOrganizationTeamMemberAction: { args: (_id, person) => [person], min: 'owner', workspace: false },
     loadOrganizationBrandAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     updateOrganizationBrandAction: { args: () => [form()], min: 'owner', workspace: false },
+    saveOrganizationThemeAction: { args: () => [form()], min: 'owner', workspace: false },
     listOrganizationDomainsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     addOrganizationDomainAction: { args: () => ['app.acme.com'], min: 'owner', workspace: false },
     checkOrganizationDomainAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
@@ -104,7 +105,7 @@ const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationIn
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')

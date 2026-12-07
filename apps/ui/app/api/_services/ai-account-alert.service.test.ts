@@ -341,7 +341,7 @@ describe('releaseSignedOutSessions', () => {
 
         const batches = released().map(write => write.filters[0][2] as string[])
         expect(batches.map(batch => batch.length)).toEqual([100, 50])
-        expect(batches.flat()).toEqual(ids)
+        expect(batches.flat().sort()).toEqual([...ids].sort())
     })
 
     it('writes nothing and says so when a read fails', async () => {

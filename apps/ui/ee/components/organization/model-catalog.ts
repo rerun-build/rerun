@@ -4,12 +4,12 @@ import { useTranslations } from 'next-intl'
 import { slugify } from '@/lib/slugify'
 
 // OpenRouter names a model after its vendor ("Anthropic: Claude Sonnet 4.5"): the catalogue keeps the model's own name.
-export function displayNameOf(model: OpenRouterModel): string {
+export function modelDisplayName(model: OpenRouterModel): string {
     return model.name.replace(/^[^:]+:\s*/, '')
 }
 
 export function catalogEntryOf(model: OpenRouterModel, entries: CatalogEntry[]): CatalogEntry {
-    const name = displayNameOf(model)
+    const name = modelDisplayName(model)
     const base = slugify(name, { maxLength: 40 }) || 'model'
     const taken = new Set(entries.map(entry => entry.id))
     let id = base

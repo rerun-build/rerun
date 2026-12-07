@@ -11,7 +11,7 @@ import { GlassCheck } from '@/components/ui/glass-check'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
-import { displayNameOf } from './model-catalog'
+import { modelDisplayName } from './model-catalog'
 
 type OpenRouterListProps = {
     models: OpenRouterModel[]
@@ -34,7 +34,7 @@ function OpenRouterList({ models, added, onPick, className, listClassName }: Ope
                     <CommandItem key={model.id} value={`${model.name} ${model.id}`} onSelect={() => onPick(model)} className="gap-3 py-2 [&>svg:last-child]:hidden">
                         <ModelLogo model={model.id} small />
                         <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="truncate text-sm">{displayNameOf(model)}</span>
+                            <span className="truncate text-sm">{modelDisplayName(model)}</span>
                             <span className="truncate font-mono text-[11px] text-muted-foreground">{model.id}</span>
                         </span>
                         <ModelFacts model={model} className="max-sm:hidden" />
