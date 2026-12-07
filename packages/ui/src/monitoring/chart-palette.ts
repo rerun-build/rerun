@@ -1,9 +1,9 @@
-// Palette catégorielle des séries de graphes, partagée par tous les graphes de monitoring.
-// Volontairement indépendante des tokens --chart-* (qui sont une échelle de gris) : ici il faut des
-// teintes distinctes, choisies au niveau 500 pour rester lisibles sur fond clair comme sur fond sombre.
+// Categorical palette of chart series, shared by all monitoring charts. Deliberately independent of
+// the --chart-* tokens (a grey scale): here we need distinct hues, picked at level 500 to stay
+// readable on both light and dark backgrounds.
 export const CHART_PALETTE = ['#6366f1', '#22c55e', '#f59e0b', '#ec4899', '#06b6d4', '#a855f7', '#ef4444', '#84cc16']
 
-// Séries repliées dans « Other » et valeurs sans groupe connu.
+// Series folded into "Other" and values with no known group.
 export const CHART_FALLBACK_COLOR = '#9ca3af'
 
 export function chartColorAt(index: number): string {

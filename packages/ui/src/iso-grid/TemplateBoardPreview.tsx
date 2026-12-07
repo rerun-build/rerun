@@ -32,13 +32,13 @@ export function TemplateBoardPreview({
     connectors: TemplateConnector[]
     className?: string
     maxZoom?: number
-    // Connecteurs mis en avant : leur tuile porte un halo qui respire. Un slug cité ici mais absent
-    // du board (non placé faute de place, ou pas dans les connecteurs d'un agent) est simplement
-    // ignoré. Défaut: aucun.
+    // Highlighted connectors: their tile carries a breathing halo. A slug listed here but absent from
+    // the board (not placed for lack of room, or not among an agent's connectors) is simply ignored.
+    // Default: none.
     highlightedConnectorSlugs?: readonly string[]
-    // Fait vivre le board : il se pose en cascade, puis chaque agent change d'état à son propre
-    // rythme et allume un de ses câbles quand il travaille. Coûteux en rendus, donc réservé aux
-    // surfaces éphémères (survol) — une vignette capturée ou un panneau permanent le laisse à false.
+    // Brings the board to life: it lands in a cascade, then each agent changes state at its own pace
+    // and lights one of its cables when it works. Costly in renders, so reserved for ephemeral
+    // surfaces (hover): a captured thumbnail or a permanent panel leaves it false.
     alive?: boolean
 }) {
     const { ref, frame } = useRenderedFrame()
@@ -46,9 +46,9 @@ export function TemplateBoardPreview({
     const animated = alive && !reducedMotion
     const onScreen = useOnScreen(ref)
 
-    // Mémoïsé sur le contenu et non sur la référence : un appelant qui écrit sa liste en littéral
-    // inline reconstruirait sinon toute la géométrie à chaque render, et la cascade d'entrée
-    // repartirait de zéro sous ses propres pieds.
+    // Memoised on the content, not the reference: a caller writing its list as an inline literal
+    // would otherwise rebuild the whole geometry on every render, and the entry cascade would restart
+    // from zero under its own feet.
     const highlightedKey = [...(highlightedConnectorSlugs ?? [])].sort().join(',')
     const geometry = useMemo(() => buildTemplateBoard(agents, connectors, new Set(highlightedKey ? highlightedKey.split(',') : [])), [agents, connectors, highlightedKey])
     const { statuses, hotLinks } = useLivingBoard({
@@ -59,8 +59,8 @@ export function TemplateBoardPreview({
         paused: !onScreen,
     })
 
-    // La cascade d'entrée est entièrement portée par le CSS (dropDelay / appearDelay) : toutes les
-    // tiles sont montées d'emblée, aucun timer ne vient les révéler par vagues.
+    // The entry cascade is carried entirely by CSS (dropDelay / appearDelay): all tiles are mounted
+    // at once, no timer reveals them in waves.
     const tiles = useMemo(() => {
         if (!animated) return geometry.tiles
         return geometry.tiles.map(tile => {
@@ -72,8 +72,8 @@ export function TemplateBoardPreview({
 
     const links = useMemo(() => {
         if (!animated) return geometry.links
-        // Un câble par agent qui travaille, pas un seul pour tout le board : plusieurs courants en
-        // même temps, c'est ce qui raconte que ça bosse en parallèle.
+        // One cable per working agent, not a single one for the whole board: several currents at once
+        // is what tells that work happens in parallel.
         const hot = new Set(Object.values(hotLinks).filter((id): id is string => id !== null))
         return geometry.links.map(link => {
             const id = templateLinkId(link.source, link.target)

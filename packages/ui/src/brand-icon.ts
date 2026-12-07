@@ -22,9 +22,9 @@ export function withBrandIconTone(src: string, tone: BrandIconTone): string {
     }
 }
 
-// Un asset ne contraste avec la surface que d'un côté : le mark sombre se blanchit en thème
-// sombre, le mark blanc se noircit en thème clair. Les variables portent l'autre moitié
-// (`none` sur la surface où l'asset se voit déjà, cf. styles.css).
+// An asset only contrasts with the surface on one side: the dark mark is whitened in dark theme, the
+// white mark blackened in light theme. The variables carry the other half (`none` on the surface where
+// the asset already shows, see styles.css).
 export function brandIconFilter(src: string): string | undefined {
     const tone = brandIconToneFromUrl(src)
     if (tone === 'dark') return 'var(--dark-brand-icon-filter)'

@@ -3,16 +3,14 @@ import { DEFAULT_SPAN, TILE_H, TILE_W } from './iso'
 const HALF_W = TILE_W / 2
 const HALF_H = TILE_H / 2
 
-// Coordonnées le long des deux axes iso : u suit l'axe « col », v l'axe « row ». Le centre d'une
-// tile de footprint span ancrée en (col,row) tombe en (col + span/2, row + span/2), et son losange
-// s'étend de span/2 de part et d'autre sur chaque axe. Une arête du losange est donc un u ou un v
-// constant, et son milieu (le centre d'une face) est le point où un segment aligné sur l'autre axe
-// la traverse.
+// Coordinates along the two iso axes: u follows the "col" axis, v the "row" axis. The centre of a tile
+// of footprint span anchored at (col,row) is at (col + span/2, row + span/2), and its diamond extends
+// span/2 on either side along each axis. An edge of the diamond is therefore a constant u or v, and its
+// midpoint (the centre of a face) is where a segment aligned on the other axis crosses it.
 export type TileAxis = { u: number; v: number; half: number }
 export type AxisPoint = { u: number; v: number }
 
-// Typé sur sa forme et non sur Tile : une cellule candidate, qui n'est pas encore une tuile, doit
-// pouvoir être routée.
+// Typed on its shape rather than on Tile: a candidate cell, not yet a tile, must be routable.
 export type AxisTile = { position: { col: number; row: number }; span?: number }
 
 export function tileAxis(tile: AxisTile): TileAxis {
@@ -20,7 +18,7 @@ export function tileAxis(tile: AxisTile): TileAxis {
     return { u: tile.position.col + span / 2, v: tile.position.row + span / 2, half: span / 2 }
 }
 
-// Même convention d'écran que tileBox/ContainerBlock : isoPosition().left + TILE_W/2.
+// Same screen convention as tileBox/ContainerBlock: isoPosition().left + TILE_W/2.
 export function axisToWorld(point: AxisPoint, worldOffset: { left: number; top: number }) {
     return {
         x: (point.u - point.v) * HALF_W + HALF_W + worldOffset.left,
@@ -28,11 +26,10 @@ export function axisToWorld(point: AxisPoint, worldOffset: { left: number; top: 
     }
 }
 
-// Tracé du câble entre deux tiles, en segments alignés sur les axes de la grille. Les extrémités
-// sont posées au milieu d'une face (jamais vers un coin) : un segment ne peut servir de sortie que
-// s'il est assez long pour franchir le losange de sa tile, sinon c'est l'autre segment qui perce
-// le bloc, et il le fait hors du centre de face. On essaie donc le coude simple sur chaque axe,
-// puis, si aucun des deux ne tient, un tracé en Z qui rentre perpendiculairement des deux côtés.
+// Cable path between two tiles, in segments aligned on the grid axes. The ends sit at the middle of a
+// face (never towards a corner): a segment can only serve as an exit if it is long enough to cross its
+// tile's diamond, otherwise the other segment pierces the block, off the face centre. So the simple
+// elbow is tried on each axis, then, if neither fits, a Z path that enters perpendicularly on both sides.
 export function routeLink(source: TileAxis, target: TileAxis): AxisPoint[] {
     const du = target.u - source.u
     const dv = target.v - source.v
@@ -89,8 +86,7 @@ export function dedupe(points: AxisPoint[]) {
     return points.filter((point, index) => index === 0 || point.u !== points[index - 1].u || point.v !== points[index - 1].v)
 }
 
-// L'empreinte d'une tuile en (u,v) : un carré aligné sur les axes, qui se projette exactement sur
-// son losange à l'écran.
+// A tile's footprint at (u,v): an axis-aligned square that projects exactly onto its diamond on screen.
 export type AxisBox = { u0: number; v0: number; u1: number; v1: number }
 
 export function tileAxisBox(tile: AxisTile): AxisBox {
@@ -102,10 +98,10 @@ function axisBoxOf(tile: TileAxis): AxisBox {
     return { u0: tile.u - tile.half, v0: tile.v - tile.half, u1: tile.u + tile.half, v1: tile.v + tile.half }
 }
 
-// Liang-Barsky : le clip paramétrique gère les segments parallèles à une bande sans division par
-// zéro, ce qui est le cas courant ici puisque toute route est alignée sur un axe. `margin` dilate
-// le carré ; à 0 même raser une arête compte, puisqu'un câble posé sur l'arête d'un losange
-// disparaît sous la silhouette du bloc, qui est peinte au-dessus des liens.
+// Liang-Barsky: the parametric clip handles segments parallel to a band without dividing by zero, the
+// common case here since every route is axis-aligned. `margin` grows the square; at 0 even grazing an
+// edge counts, since a cable lying on a diamond's edge disappears under the block's silhouette, which is
+// painted above the links.
 function segmentHitsBox(a: AxisPoint, b: AxisPoint, box: AxisBox, margin = 0): boolean {
     const u0 = box.u0 - margin
     const u1 = box.u1 + margin
@@ -139,27 +135,24 @@ export function routeHitsBox(points: AxisPoint[], box: AxisBox, margin = 0): boo
     return false
 }
 
-// ---------------------------------------------------------------------------
-// Contournement
-// ---------------------------------------------------------------------------
-// Quand le coude de routeLink passe sur une autre tuile, on cherche un chemin (A*) sur le réseau des
-// demi-cellules. Les bords des empreintes tombent sur des entiers, donc une ligne à x,5 longe une
-// tuile sans la toucher et un couloir d'une cellule laisse passer un tracé. Le réseau est stocké en
-// entiers ×2 : aucune coordonnée flottante, et les points rendus restent des multiples de 1/2.
+// Detour: when routeLink's elbow crosses another tile, a path is searched (A*) on the lattice of
+// half-cells. Footprint edges fall on integers, so a line at x.5 runs along a tile without touching it
+// and a one-cell corridor lets a path through. The lattice is stored in integers x2: no floating-point
+// coordinates, and rendered points stay multiples of 1/2.
 
-// Un virage coûte une cellule : entre deux chemins de même longueur, celui qui a le moins de coudes.
+// A turn costs one cell: between two paths of equal length, the one with fewer elbows wins.
 const TURN_COST = 2
-// Un pas dans la bande d'une cellule derrière une tuile (côté nord, plus haut à l'écran) coûte le
-// double : le volume du bloc y est peint par-dessus le sol, et le tracé s'y cacherait.
+// A step in the one-cell band behind a tile (north side, higher on screen) costs double: the block's
+// volume is painted over the floor there, and the path would hide.
 const SHADOW_COST = 1
 const SHADOW_DEPTH = 2
-// Marges de recherche autour des deux tuiles, puis autour de tout le plateau si la première échoue.
+// Search margins around the two tiles, then around the whole board if the first fails.
 const NEAR_MARGIN = 8
 const FAR_MARGIN = 4
 const MAX_NODES = 120_000
 const MAX_EXPANSIONS = 60_000
-// Au-delà, le détour garde le coude : une boucle autour de tout un groupe ne dit plus quelle paire
-// elle relie, un coude qui rase une tuile si.
+// Beyond this, the detour keeps the elbow: a loop around a whole group no longer says which pair it
+// links, an elbow grazing a tile does.
 const MAX_DETOUR_RATIO = 3
 const MAX_DETOUR_EXTRA = 6
 
@@ -175,7 +168,7 @@ type Anchor = { u: number; v: number; dir: number }
 
 const toLattice = (box: AxisBox): LatticeBox => ({ u0: box.u0 * 2, v0: box.v0 * 2, u1: box.u1 * 2, v1: box.v1 * 2 })
 
-// Les milieux des quatre faces, chacun avec la direction qui sort de la tuile.
+// The middles of the four faces, each with the direction leaving the tile.
 function anchorsOf(tile: TileAxis): Anchor[] {
     const u = tile.u * 2
     const v = tile.v * 2
@@ -188,8 +181,8 @@ function anchorsOf(tile: TileAxis): Anchor[] {
     ]
 }
 
-// Le nombre minimal de virages pour aller d'un état orienté vers un point. Un demi-tour ne coûte
-// qu'un virage dans ce réseau (le pas suivant change de direction une fois).
+// Minimum number of turns to go from an oriented state to a point. A U-turn costs only one turn in this
+// lattice (the next step changes direction once).
 function turnsTo(dir: number, du: number, dv: number): number {
     if (du === 0 && dv === 0) return 0
     const alongU = du !== 0 && DIRS[dir][0] === Math.sign(du)
@@ -198,8 +191,8 @@ function turnsTo(dir: number, du: number, dv: number): number {
     return alongU || alongV ? 1 : 2
 }
 
-// Pourquoi une recherche n'a rien rendu : 'exhausted' et 'too-big' laissent sa chance à une zone
-// plus large, 'budget' non, puisqu'une zone plus large coûterait au moins autant.
+// Why a search returned nothing: 'exhausted' and 'too-big' give a wider area its chance, 'budget' does
+// not, since a wider area would cost at least as much.
 type SearchFailure = 'exhausted' | 'too-big' | 'budget'
 
 function search(source: TileAxis, target: TileAxis, boxes: LatticeBox[], obstacles: LatticeBox[], bounds: LatticeBox): AxisPoint[] | SearchFailure {
@@ -226,7 +219,7 @@ function search(source: TileAxis, target: TileAxis, boxes: LatticeBox[], obstacl
 
     const starts = anchorsOf(source).filter(a => inBounds(a.u, a.v))
     const goals = anchorsOf(target).filter(a => inBounds(a.u, a.v))
-    // Les milieux de face sont sur le bord de leur tuile : on les rouvre, ce sont les seules portes.
+    // Face middles sit on their tile's edge: they are reopened, being the only doors.
     for (const a of starts) blocked[cell(a.u, a.v)] = 0
     const goalCells = new Set<number>()
     for (const a of goals) {
@@ -234,8 +227,8 @@ function search(source: TileAxis, target: TileAxis, boxes: LatticeBox[], obstacl
         goalCells.add(cell(a.u, a.v))
     }
 
-    // Distance et virages restants : sans les virages, tout le rectangle entre deux tuiles décalées
-    // sur les deux axes est à égalité, et la recherche le parcourt en entier.
+    // Remaining distance and turns: without the turns, the whole rectangle between two tiles offset on
+    // both axes ties, and the search walks all of it.
     const heuristic = (u: number, v: number, dir: number) => {
         let best = Infinity
         for (const g of goals) {
@@ -286,7 +279,6 @@ function search(source: TileAxis, target: TileAxis, boxes: LatticeBox[], obstacl
     return 'exhausted'
 }
 
-// Le chemin du départ à l'arrivée, réduit à ses coins.
 function trace(end: number, parent: Int32Array, width: number, bounds: LatticeBox): AxisPoint[] {
     const cells: number[] = []
     for (let state = end; state !== -1; state = parent[state]) cells.push(state >> 2)
@@ -316,9 +308,9 @@ function pathLength(points: AxisPoint[]) {
     return total
 }
 
-// Le tracé d'un lien qui ne passe sur aucune des `obstacles` (les autres tuiles du plateau). Le
-// coude de routeLink reste la règle : on ne cherche un détour que s'il touche une tuile, et on y
-// revient si aucun détour raisonnable n'existe.
+// The path of a link that crosses none of the `obstacles` (the board's other tiles). routeLink's elbow
+// remains the rule: a detour is searched only if it touches a tile, and the elbow is used again if no
+// reasonable detour exists.
 export function routeAround(source: TileAxis, target: TileAxis, obstacles: AxisBox[]): AxisPoint[] {
     const direct = dedupe(routeLink(source, target))
     if (!obstacles.some(box => routeHitsBox(direct, box))) return direct
@@ -333,7 +325,6 @@ export function routeAround(source: TileAxis, target: TileAxis, obstacles: AxisB
     return pathLength(detour) <= MAX_DETOUR_RATIO * pathLength(direct) + MAX_DETOUR_EXTRA ? detour : direct
 }
 
-// Tas binaire minimal : la file de priorité de l'A*.
 class MinHeap {
     private states: number[] = []
     private priorities: number[] = []

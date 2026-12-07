@@ -1,6 +1,6 @@
-// Preset « agent » : seul endroit qui mappe un statut d'agent vers un TileStyle. Un agent est
-// dessiné en buddy ; les couleurs et les flags d'effets disent son état, et le buddy en tire son
-// humeur. Les apps l'importent dans leur adaptateur métier.
+// "agent" preset: the only place mapping an agent status to a TileStyle. An agent is drawn as a buddy;
+// the colours and effect flags tell its state, and the buddy derives its mood from them. Apps import it
+// in their business adapter.
 
 import type { CoworkerLook } from "@rerun/contracts";
 
@@ -19,8 +19,8 @@ export type AgentStatus =
   | "offline"
   | "waiting_human";
 
-// Le statut écrit en clair, adressé à l'utilisateur. Vit ici avec les couleurs qu'il nomme : une
-// tuile ne dit son état que par sa teinte, et personne ne devine ce qu'ambre veut dire.
+// The status written out in plain words, addressed to the user. Lives here with the colours it names: a
+// tile only tells its state by its tint, and nobody guesses what amber means.
 export const AGENT_STATUS_LABEL: Record<AgentStatus, string> = {
   idle: "Idle",
   working: "Working",
@@ -31,8 +31,8 @@ export const AGENT_STATUS_LABEL: Record<AgentStatus, string> = {
 
 export const DISABLED_AGENT_LABEL = "Inactive";
 
-// Un agent éteint n'a pas de statut : il ne travaille pas, n'attend rien et n'est pas en erreur.
-// Il se lit donc avant tout le reste, en bloc gris cadenassé.
+// A switched-off agent has no status: it does not work, waits for nothing and is not in error. It is
+// therefore read before anything else, as a grey padlocked block.
 export function disabledAgentTileStyle(label: string): TileStyle {
   return {
     color: "var(--iso-tile-muted)",
@@ -46,9 +46,9 @@ export function disabledAgentTileStyle(label: string): TileStyle {
   };
 }
 
-// `attentionCount` = ce qui attend une réponse humaine sur cet agent (cf. l'onglet « To handle »).
-// Un appelant qui ne le connaît pas (scènes scriptées, aperçus de template) laisse le pictogramme
-// seul plutôt que d'annoncer un zéro.
+// `attentionCount` = what awaits a human answer on this agent (see the "To handle" tab). A caller that
+// does not know it (scripted scenes, template previews) leaves the pictogram alone rather than
+// announcing a zero.
 export function agentTileStyle(
   status: AgentStatus,
   label: string,
@@ -120,10 +120,10 @@ export function agentTileStyle(
               : undefined,
         },
       };
-    // Un agent au repos ne signale rien : il prend la neutre du thème plutôt qu'une couleur, blanc
-    // cassé « chrome » sur fond clair et anthracite sur fond sombre. Sa face pouvant être claire,
-    // son encre suit le thème elle aussi, et son halo de mise en avant est posé à part : le `glow`
-    // n'est une lumière qu'en sombre, en clair c'est une ombre de contact.
+    // An idle agent signals nothing: it takes the theme's neutral rather than a colour, "chrome" off-white on
+    // a light background and anthracite on a dark one. Its face may be light, so its ink follows the theme
+    // too, and its highlight halo is set apart: the `glow` is only a light in dark, in light it is a contact
+    // shadow.
     case "idle":
     default:
       return {
@@ -140,24 +140,24 @@ export function agentTileStyle(
   }
 }
 
-// Preset « connecteur » : une tuile 1×1, basse et sombre, qui ne porte qu'un logo. Elle se lit comme
-// de la plomberie autour des agents, d'où l'absence de label et de glow — la couleur du board est
-// réservée aux statuts. À poser avec `span: 1`.
+// "connector" preset: a 1×1 tile, low and dark, carrying only a logo. It reads as plumbing around the
+// agents, hence no label and no glow: the board's colour is reserved for statuses. To be placed with
+// `span: 1`.
 export function connectorTileStyle(icon: string | null | undefined): TileStyle {
   if (icon == null) return { color: CONNECTOR_COLOR, depth: CONNECTOR_DEPTH };
   return {
     color: CONNECTOR_COLOR,
     depth: CONNECTOR_DEPTH,
     image: icon,
-    // Une icône que son auteur a dessinée pour un fond clair disparaîtrait sur la tuile : on la
-    // passe en silhouette blanche plutôt que de la laisser en pâté noir sur noir.
+    // An icon its author drew for a light background would vanish on the tile: it is turned into a white
+    // silhouette rather than left as a black blob on black.
     imageFilter:
       brandIconToneFromUrl(icon) === "dark" ? DARK_LOGO_FILTER : undefined,
   };
 }
 
-// Les spaces n'ont plus d'identité colorée : elles sont toutes rendues en blanc/neutre (rendu subtil
-// géré par ContainerBlock, qui reconnaît `#ffffff`). Une seule constante, pas de palette ni de cycle.
+// Spaces no longer have a coloured identity: they are all rendered white/neutral (subtle rendering handled
+// by ContainerBlock, which recognises `#ffffff`). A single constant, no palette nor cycle.
 export const SPACE_COLOR = "#ffffff";
 
 // The preset draws the buddy and its mood; the coworker's chosen look rides on top of it.

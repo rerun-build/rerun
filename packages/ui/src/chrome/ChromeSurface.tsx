@@ -8,9 +8,9 @@ import { cn } from '../cn'
 /** `--chrome-size` in px, for the few places that animate to it in JS. */
 export const CHROME_SIZE = 40
 
-// Un bloc tient son élément de bord à la même distance du côté que du haut : un avatar de 24px
-// dans une coque de 40 est à 8px des deux, un glyphe de 16 à 12, un contrôle de 32 à 4. Le texte,
-// qui n'a pas de boîte à centrer, se cale à 16. Chaque valeur compte la bordure de 1px.
+// A block keeps its edge element at the same distance from the side as from the top: a 24px avatar
+// in a 40 shell is 8px from both, a 16 glyph 12, a 32 control 4. Text, which has no box to centre,
+// sits at 16. Every value counts the 1px border.
 export type ChromeInset = 'control' | 'avatar' | 'gauge' | 'icon' | 'text'
 
 const INSET_START: Record<ChromeInset, string> = {

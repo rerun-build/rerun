@@ -10,7 +10,7 @@ import { HEADER_ORB_SIZE } from './constants'
 import { Orb, type OrbActivity } from './Orb'
 import { useKitTranslations } from '../locale'
 
-// Le voile déborde sous la barre et s'évanouit : une coupure nette redeviendrait une barre.
+// The veil extends below the bar and fades out: a sharp cut would turn back into a bar.
 const VEIL_MASK = 'linear-gradient(to bottom, black 55%, transparent)'
 
 export type ForemanAnchor = 'dock-left' | 'dock-right' | 'float'
@@ -20,25 +20,25 @@ const CLOSE_ICONS = { 'dock-left': PanelLeftCloseIcon, 'dock-right': PanelRightC
 export type ForemanHeaderBarProps = {
     anchor: ForemanAnchor
     orbState: OrbActivity
-    /** Gèle l'orbe tant que la colonne est repliée : elle est montée bien avant qu'on l'ouvre. */
+    /** Freezes the orb while the column is collapsed: it is mounted long before anyone opens it. */
     orbPaused?: boolean
     onClose: () => void
-    /** Le tunnel d'onboarding vit dans la colonne : tant qu'il dure, elle ne se referme pas. */
+    /** The onboarding funnel lives in the column: while it lasts, the column does not close. */
     closeDisabledReason?: string
-    /** Sous `md`, quand une grande orbe tient déjà la sheet juste en dessous. */
+    /** Below `md`, when a large orb already fills the sheet just underneath. */
     orbHiddenOnSheet?: boolean
-    /** Docké sur la gouttière de l'app (`bg-frame`), là où le panneau sombre est transparent. */
+    /** Docked on the app gutter (`bg-frame`), where the dark panel is transparent. */
     onGutter?: boolean
     actions?: ReactNode
     tabs?: ReactNode
-    /** Sans elle, la barre n'est pas une poignée : ni grab, ni grabber de sheet. */
+    /** Without it, the bar is not a handle: no grab cursor, no sheet grabber. */
     onDragPointerDown?: (event: PointerEvent<HTMLElement>) => void
     onToggleSheetDetent?: () => void
 }
 
 /**
- * Posé par-dessus la pile, sur un voile flouté qui s'évanouit vers le bas plutôt qu'une barre
- * opaque : les vieux messages continuent de se dissoudre dessous, mais les contrôles se détachent.
+ * Laid over the stack, on a blurred veil that fades out downwards rather than an opaque bar: old
+ * messages keep dissolving underneath, while the controls stand out.
  */
 export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose, closeDisabledReason, orbHiddenOnSheet = false, onGutter = false, actions, tabs, onDragPointerDown, onToggleSheetDetent }: ForemanHeaderBarProps) {
     const t = useKitTranslations()
@@ -46,8 +46,8 @@ export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose,
     const draggable = Boolean(onDragPointerDown)
     const closeButton = (
         <Button variant="ghost" size="icon-sm" aria-label={t('foreman.header.closeChat')} disabled={Boolean(closeDisabledReason)} onClick={onClose}>
-            {/* Replier un panneau latéral ne veut rien dire quand la conversation est
-                une sheet, ni quand elle flotte : là c'est une croix. */}
+            {/* Collapsing a side panel means nothing when the conversation is a sheet, or when it
+                floats: there it is a cross. */}
             <DesktopCloseIcon className="size-3.5 max-md:hidden" />
             <XIcon className="size-3.5 md:hidden" />
         </Button>
@@ -59,7 +59,7 @@ export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose,
                 aria-hidden
                 className={cn(
                     'pointer-events-none absolute inset-x-0 top-0 -bottom-6 -z-10 bg-background/70 backdrop-blur-md',
-                    // Docké en sombre, le panneau est transparent sur la gouttière : un voile couleur page s'y lirait comme une bande.
+                    // Docked in dark mode, the panel is transparent over the gutter: a page-coloured veil would read as a band there.
                     anchor !== 'float' && onGutter && 'dark:md:bg-frame/70'
                 )}
                 style={{ maskImage: VEIL_MASK, WebkitMaskImage: VEIL_MASK }}
@@ -79,8 +79,8 @@ export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose,
             <div className="flex min-h-11 items-center justify-between px-3 py-2">
                 <div className="flex items-center gap-3">
                     {closeDisabledReason ? (
-                        // Pas sur une sheet : un écran tactile n'ouvre pas le tooltip, il ne
-                        // resterait qu'une croix grisée sans raison.
+                        // Not on a sheet: a touch screen does not open the tooltip, it would leave a
+                        // greyed-out cross for no visible reason.
                         <div className="max-md:hidden">
                             <TooltipDisabledReason reason={closeDisabledReason} side="bottom">
                                 {closeButton}
@@ -91,9 +91,9 @@ export function ForemanHeaderBar({ anchor, orbState, orbPaused = false, onClose,
                             {closeButton}
                         </TooltipLabeled>
                     )}
-                    {/* La bête déployée. Elle n'est pas la cible qui referme le chat — le bouton d'à
-                        côté et Escape sont les deux seules sorties, hors tunnel — donc elle reste décorative et hors
-                        de l'ordre de tabulation. */}
+                    {/* The deployed orb. It is not the target that closes the chat (the button next to it
+                        and Escape are the only two exits, outside the funnel), so it stays decorative and
+                        out of the tab order. */}
                     <div className={cn(orbHiddenOnSheet && 'max-md:hidden')}>
                         <Orb size={HEADER_ORB_SIZE} state={orbState} paused={orbPaused} facing="right" />
                     </div>

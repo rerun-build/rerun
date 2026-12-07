@@ -4,9 +4,9 @@ import { cn } from "../cn"
 import { useKitTranslations } from "../locale"
 
 /**
- * L'icône loader du pack Nucleo peint ses arcs avec un gradient `#000` codé en dur :
- * invisible sur fond sombre. On la remplace par la même silhouette (viewBox 18,
- * rayon 7.25, stroke 1.5) en `currentColor`.
+ * The Nucleo pack's loader icon paints its arcs with a hardcoded `#000` gradient: invisible on a dark
+ * background. It is replaced by the same silhouette (viewBox 18, radius 7.25, stroke 1.5) in
+ * `currentColor`.
  */
 function SpinnerIcon({ size = 18, strokeWidth = 1.5, className, ...props }: React.ComponentProps<"svg"> & { size?: number | string }) {
     return (

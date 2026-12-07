@@ -16,15 +16,15 @@ type CanvasViewControlsProps = {
     className?: string
 }
 
-// Assise sur l'inset de la bannière de consentement (0px sans bannière), comme les sheets : en
-// mobile elle est `fixed bottom-0` et recouvrirait la moitié de la pill. En haut, rien à éviter.
+// Sits on the consent banner's inset (0px without a banner), like the sheets: on mobile it is `fixed
+// bottom-0` and would cover half of the pill. At the top, nothing to avoid.
 const PLACEMENT: Record<CanvasViewControlsPlacement, string> = {
     'bottom-right': 'bottom-[calc(1rem+var(--chrome-bottom-inset))] end-4',
     'top-right': 'top-(--chrome-top) end-4',
 }
 
-// Pill verticale (zoom in / zoom out / recentrer) partagée par l'iso board et le dashboard.
-// Même design que ModeSwitcher/WorkspaceSwitcher (beam non animé) ; tooltips instantanés (delay 0).
+// Vertical pill (zoom in / zoom out / recenter) shared by the iso board and the dashboard. Same design
+// as ModeSwitcher/WorkspaceSwitcher (non-animated beam); instant tooltips (delay 0).
 export function CanvasViewControls({ onZoomIn, onZoomOut, onRecenter, placement = 'bottom-right', className }: CanvasViewControlsProps) {
     const t = useKitTranslations()
     return (

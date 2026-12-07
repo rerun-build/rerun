@@ -6,9 +6,9 @@ import { useEffect } from 'react'
 
 import { THEME_COOKIE, THEME_COOKIE_MAX_AGE, type ThemePreference } from './theme-cookie'
 
-// next-themes garde la préférence en localStorage, qui n'est pas partagé entre rerun.build et
-// app.rerun.build. On la recopie dans un cookie de domaine parent : l'autre sous-domaine le reçoit
-// comme `defaultTheme` à sa première visite, et le serveur peut poser la classe dès le SSR.
+// next-themes keeps the preference in localStorage, which is not shared between rerun.build and
+// app.rerun.build. It is copied into a parent-domain cookie: the other subdomain receives it as
+// `defaultTheme` on its first visit, and the server can set the class from SSR.
 function ThemeCookieSync() {
     const { theme } = useTheme()
 
@@ -20,8 +20,8 @@ function ThemeCookieSync() {
     return null
 }
 
-// En local on travaille en dark : `system` renverrait au thème de l'OS, souvent light. `@rerun/ui`
-// n'embarque pas @types/node ; Next inline le littéral au build de chaque app consommatrice.
+// Locally we work in dark: `system` would follow the OS theme, often light. `@rerun/ui` does not ship
+// @types/node; Next inlines the literal at build time in each consuming app.
 declare const process: { env: Record<string, string | undefined> }
 
 const DEFAULT_THEME: ThemePreference = process.env.NODE_ENV === 'development' ? 'dark' : 'system'

@@ -4,20 +4,20 @@ import { BorderBeam } from '../BorderBeam'
 import type { LucideIcon } from '../icons'
 
 type IconBadgeProps = {
-    /** Anneau coloré du BorderBeam. */
+    /** Colored ring of the BorderBeam. */
     tone?: 'brand' | 'white' | 'neutral' | 'green' | 'red' | 'yellow'
-    /** Icône centrée (optionnelle — absente pour un état loading). */
+    /** Centered icon (optional, absent for a loading state). */
     icon?: LucideIcon
-    /** Fait tourner l'anneau (loading). Défaut false (statique). */
+    /** Spins the ring (loading). Default false (static). */
     animated?: boolean
-    /** Glow autour de l'anneau. Défaut true. */
+    /** Glow around the ring. Default true. */
     glow?: boolean
     className?: string
 }
 
 /**
- * Badge rond à icône : anneau BorderBeam + icône centrée.
- * Style partagé entre les checkmarks du pricing et les statuts de tools du chat.
+ * Round icon badge: BorderBeam ring + centered icon.
+ * Style shared between the pricing checkmarks and the chat's tool statuses.
  */
 export function IconBadge({ tone = 'brand', icon: Icon, animated = false, glow = true, className }: IconBadgeProps) {
     return (

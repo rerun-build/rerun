@@ -6,9 +6,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type ScrollFadeOptions = {
     fadeSize?: number
-    /** `x` pour une rangée qui défile à l'horizontale : le fondu se pose alors à gauche et à droite. */
+    /** `x` for a row scrolling horizontally: the fade then sits on the left and right. */
     axis?: 'x' | 'y'
-    /** Recolle le défilement au bas quand le contenu grandit sous un lecteur qui y était déjà. */
+    /** Sticks the scroll back to the bottom when the content grows under a reader who was already there. */
     pinBottom?: boolean
 }
 
@@ -25,15 +25,14 @@ function contentPadding(content: Element | null, axis: 'x' | 'y'): [number, numb
 }
 
 /**
- * Le masque d'un conteneur qui défile : un fondu en haut tant qu'il reste du contenu au-dessus, un
- * autre en bas tant qu'il en reste en dessous, et aucun masque du tout quand tout tient dans la
- * boîte — poser un masque inconditionnel ronge le premier et le dernier élément alors qu'il n'y a
- * rien à dissoudre. Un fondu ne couvre jamais plus que le contenu qui a déjà défilé, la marge
- * intérieure du contenu n'en fait pas partie : une conversation collée en bas qui ne déborde que de
- * son padding laisse son premier message net.
+ * The mask of a scrolling container: a fade at the top while there is content above, another at the
+ * bottom while there is content below, and no mask at all when everything fits in the box (an
+ * unconditional mask eats the first and last items when there is nothing to dissolve). A fade never
+ * covers more than the content that has already scrolled, the content's inner padding is not part of
+ * it: a conversation stuck to the bottom that only overflows by its padding leaves its first message crisp.
  *
- * L'élément est passé en état, pas en ref : il arrive parfois d'une librairie qui possède le
- * conteneur, et un `ref.current` lu une fois au montage manquerait celui qui n'est pas encore là.
+ * The element is passed as state, not as a ref: it sometimes comes from a library that owns the
+ * container, and a `ref.current` read once at mount would miss the one that is not there yet.
  */
 export function useScrollEdges(element: HTMLElement | null, { fadeSize = 24, axis = 'y', pinBottom = false }: ScrollFadeOptions = {}) {
     const atBottomRef = useRef(true)
@@ -58,8 +57,8 @@ export function useScrollEdges(element: HTMLElement | null, { fadeSize = 24, axi
         }
         onResize()
         element.addEventListener('scroll', update, { passive: true })
-        // Le conteneur ET son contenu : le masque se recalcule quand la boîte est redimensionnée
-        // comme quand le contenu grandit dessous, ce que fait une réponse en train de s'écrire.
+        // The container AND its content: the mask is recomputed when the box is resized as well as when the
+        // content grows under it, as a reply being written does.
         const observer = new ResizeObserver(onResize)
         observer.observe(element)
         if (element.firstElementChild) observer.observe(element.firstElementChild)

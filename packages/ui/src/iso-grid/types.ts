@@ -4,55 +4,50 @@ import type { BadgeTone } from '../primitives/badge'
 import type { CanvasViewControlsPlacement } from '../CanvasViewControls'
 import type { ContainerHandle, ContainerSide, PlacementRefusal } from './iso'
 
-// Types canoniques de l'isogrid. Le composant est *générique* : il ne connaît ni « agents » ni
-// « spaces », seulement des Tiles (tuiles posées sur la grille) et des Containers (régions
-// rectangulaires). Les apps consommatrices (ui, landing) gardent leur vocabulaire métier
-// (agent/space) et mappent vers ces types via un petit adaptateur au moment du rendu.
+// Canonical isogrid types. The component is generic: it knows no "agents" or "spaces", only Tiles
+// (blocks placed on the grid) and Containers (rectangular regions). The consuming apps (ui, landing)
+// keep their own vocabulary (agent/space) and map to these types with a small adapter at render time.
 
 export type GridPosition = { col: number; row: number }
 export type WorldOffset = { left: number; top: number }
 
-// 'select' : on sélectionne/déplace des tiles. 'draw' : on dessine un nouveau container.
+// 'select': tiles are selected and moved. 'draw': a new container is drawn.
 export type InteractionMode = 'select' | 'draw'
 
-// ---------------------------------------------------------------------------
-// Style d'une tile
-// ---------------------------------------------------------------------------
-// Tout le rendu d'une tile est piloté par cette config. Un « preset » (cf. presets.ts) n'est
-// qu'un TileStyle entièrement résolu. Les flags d'effets reproduisent le look agent historique.
+// Everything a tile renders comes from this config. A preset (see presets.ts) is just a fully resolved
+// TileStyle. The effect flags reproduce the historical agent look.
 export type TileStyle = {
-    // Couleur de base des trois faces du bloc iso.
+    // Base colour of the three faces of the iso block.
     color: string
-    // Opacité globale du bloc (ex. 0.45 pour « offline »). Défaut: 1.
+    // Opacity of the whole block (e.g. 0.45 for "offline"). Default: 1.
     opacity?: number
-    // Couleur du halo (drop-shadow) quand la tile est levée (survol/sélection/ghost).
+    // Halo colour (drop-shadow) while the tile is raised (hover, selection, ghost).
     glow?: string
-    // Couleur des quatre murs de lumière d'une tile `highlighted`. Par défaut ils reprennent le
-    // `glow`, ce qui ne tient que si celui-ci est une lumière : un glow qui joue le rôle d'une ombre
-    // (tuile claire sur fond clair) doit poser cette couleur à part.
+    // Colour of the four light walls of a `highlighted` tile. Defaults to `glow`, which only works when
+    // the glow is a light: a glow that acts as a shadow (light tile on a light ground) needs its own colour.
     haloColor?: string
-    // 'theme' : le label, les arêtes et les rayures suivent le thème au lieu d'être blancs. Réservé
-    // aux tuiles dont la face peut être claire, où de l'encre blanche disparaîtrait.
+    // 'theme': the label, edges and stripes follow the theme instead of being white. For tiles whose
+    // face can be light, where white ink would vanish.
     ink?: 'theme'
-    // Texte centré sur la face supérieure.
+    // Text centred on the top face.
     label?: string
-    // URL d'un logo affiché au centre de la face supérieure.
+    // URL of a logo shown at the centre of the top face.
     image?: string
-    // Filtre CSS appliqué au logo seul. Les previews l'utilisent uniquement pour les assets
-    // automatiquement classés trop sombres pour leur tuile.
+    // CSS filter applied to the logo only. Previews use it just for assets automatically classed as
+    // too dark for their tile.
     imageFilter?: string
-    // Épaisseur du bloc (hauteur des faces latérales) en px. Défaut: BLOCK_HEIGHT. Plus petit = plus plat.
+    // Thickness of the block (height of the side faces) in px. Default: BLOCK_HEIGHT. Smaller = flatter.
     depth?: number
-    // Effets optionnels (le preset agent les active selon le statut).
-    shimmer?: boolean // sheen animé sur les faces (statut « working »)
-    sheen?: boolean // reflet spéculaire STATIQUE sur la face du dessus (look métal) ; ≠ shimmer
-    stripes?: boolean | 'hover' // rayures diagonales ; 'hover' = uniquement au survol/sélection
-    errorPulse?: boolean // overlay rouge pulsant (statut « error »)
-    pingRings?: boolean // anneaux cyan + halo (statut « waiting_human »)
-    badge?: 'hand' | 'lock' | null // pictogramme au-dessus de la tile
-    // État courant de la tile, écrit en clair. La couleur d'un bloc ne se devine pas : ce texte est
-    // montré dans une pastille au survol, et `pinned` pose en plus une seconde ligne sous le
-    // label, pour un état qui doit se lire sans rien survoler.
+    // Optional effects (the agent preset turns them on according to the status).
+    shimmer?: boolean // animated sheen on the faces ("working" status)
+    sheen?: boolean // STATIC specular highlight on the top face (metal look); not the same as shimmer
+    stripes?: boolean | 'hover' // diagonal stripes; 'hover' = only on hover/selection
+    errorPulse?: boolean // pulsing red overlay ("error" status)
+    pingRings?: boolean // cyan rings + halo ("waiting_human" status)
+    badge?: 'hand' | 'lock' | null // pictogram above the tile
+    // Current state of the tile, in plain words. A block's colour cannot be guessed: this text is shown
+    // in a pill on hover, and `pinned` adds a second line under the label for a state that must be
+    // readable without hovering.
     status?: TileStatus
     // Something this tile is due to do, counted down above it where the hand and the lock sit. A
     // `badge` takes the spot when both are set.
@@ -116,17 +111,16 @@ export type TileStatusLabelKey = 'idle' | 'working' | 'error' | 'offline' | 'wai
 export type TileStatus = {
     label: string
     labelKey?: TileStatusLabelKey
-    // Ton de la pastille de survol. À accorder à `TileStyle.color` : c'est ce qui relie la couleur
-    // du bloc au mot qui la dit.
+    // Tone of the hover pill. Match it to `TileStyle.color`: it ties the block's colour to the word that
+    // names it.
     tone: BadgeTone
     pinned?: TilePinnedStatus
 }
 
 export type TileStatusIcon = 'hand' | 'warning'
 
-// La seconde ligne posée sous le label, sur la face de la tuile. Elle ne reprend pas forcément le
-// mot du survol : la place manque, et un pictogramme suivi d'un nombre en dit plus long qu'une
-// phrase tronquée.
+// The second line under the label, on the tile's face. It does not always repeat the hover word:
+// there is little room, and a pictogram followed by a number says more than a truncated phrase.
 export type TilePinnedStatus = {
     label?: string
     labelKey?: TileStatusLabelKey
@@ -137,39 +131,35 @@ export type TilePinnedStatus = {
 
 export type Tile = {
     id: string
-    position: GridPosition // ancre = cellule nord (coin haut) du footprint
-    span?: number // footprint N×N de la tile (1, 2, 3…) ; défaut DEFAULT_SPAN (=2)
-    containerId?: string // si défini, borne le drag/placement à l'intérieur de ce container
+    position: GridPosition // anchor = north cell (top corner) of the footprint
+    span?: number // N×N footprint of the tile (1, 2, 3…); default DEFAULT_SPAN (=2)
+    containerId?: string // when set, bounds drag/placement to inside this container
     style: TileStyle
-    selectable?: boolean // gate la sélection ; défaut: true si onTileSelect fourni
-    draggable?: boolean // gate le drag ; défaut: true si onTileMove fourni
-    // Mise en avant : un halo de lumière respire autour du bloc, faces latérales comprises. La tile
-    // garde sa couleur, sa hauteur et sa place — c'est une emphase, pas un statut, et elle est
-    // indépendante de la sélection (une tile peut être les deux). Couleur = `style.glow`, sinon la
-    // lumière neutre de la grille.
+    selectable?: boolean // gates selection; default: true when onTileSelect is given
+    draggable?: boolean // gates dragging; default: true when onTileMove is given
+    // Emphasis: a halo of light breathes around the block, side faces included. The tile keeps its
+    // colour, height and place. It is an emphasis, not a status, and independent of selection (a tile can
+    // be both). Colour = `style.glow`, otherwise the grid's neutral light.
     highlighted?: boolean
-    // Mise en retrait : la tile s'efface derrière ce que la scène met en avant, sans bouger ni
-    // changer de couleur. Contraire de `highlighted`, et à ne pas confondre avec `style.opacity`,
-    // qui dit un état de la tile elle-même (hors ligne) : celle-ci dit seulement qu'on regarde
-    // ailleurs, et se rallume dès que ce n'est plus le cas. Les liens qui y touchent suivent.
+    // Pulled back: the tile fades behind what the scene highlights, without moving or changing colour.
+    // The opposite of `highlighted`, not to be confused with `style.opacity`, which states the tile's own
+    // condition (offline): this one only says attention is elsewhere, and lights up again as soon as it
+    // is not. Links touching it follow.
     dimmed?: boolean
-    // La tile vient d'apparaître sur la grille → joue l'animation d'atterrissage (fade + slide down)
-    // une seule fois. L'hôte pose ce flag transitoirement puis le retire (cf. justPlacedAgentId).
+    // The tile has just appeared on the grid: plays the landing animation (fade + slide down) once. The
+    // host sets this flag transiently, then clears it (see justPlacedAgentId).
     justPlaced?: boolean
-    // Retarde l'atterrissage de cette tile (ms), pour poser un board en cascade plutôt que d'un
-    // bloc. Sans effet tant que justPlaced n'est pas posé.
+    // Delays this tile's landing (ms), to lay a board down in a cascade instead of all at once. No effect
+    // unless justPlaced is set.
     dropDelay?: number
-    // Nom accessible (lecteurs d'écran / focus clavier). Construit par l'app depuis son vocabulaire
-    // métier (ex. « nom agent, statut »), car le package ignore la sémantique « agent ».
+    // Accessible name (screen readers, keyboard focus). Built by the app from its own vocabulary (e.g.
+    // "agent name, status"), since the package knows nothing about "agent".
     ariaLabel?: string
 }
 
-// ---------------------------------------------------------------------------
-// Container (région rectangulaire ; anciennement « Space »)
-// ---------------------------------------------------------------------------
-// 'placeholder' = bloc « fantôme » incitatif (pointillés animés, label central) pour un container
-// qui n'existe pas encore. 'loading' = même fantôme mais en cours de création (spinner, non cliquable),
-// le temps que l'espace réel soit inséré. Défaut: 'default'.
+// 'placeholder' = inviting "ghost" block (animated dots, centred label) for a container that does not
+// exist yet. 'loading' = the same ghost while it is being created (spinner, not clickable), until the real
+// space is inserted. Default: 'default'.
 export type ContainerVariant = 'default' | 'placeholder' | 'loading'
 export type ContainerDropStyle = 'fade' | 'draw'
 
@@ -182,13 +172,13 @@ export type Container = {
     col_end: number
     row_end: number
     variant?: ContainerVariant
-    // Texte affiché au centre du variant 'placeholder' (copie métier fournie par l'hôte).
+    // Text shown at the centre of the 'placeholder' variant (product copy supplied by the host).
     placeholderLabel?: string
-    // Invitation posée au centre d'un container bien réel, qui garde son label, ses poignées et ses
-    // « + » : le variant 'placeholder' les retire tous, il ne sert qu'à un container qui n'existe pas.
+    // Invitation placed at the centre of a real container, which keeps its label, handles and "+": the
+    // 'placeholder' variant removes them all, as it is only for a container that does not exist.
     cta?: string
-    // Ce que ce `cta` donne à voir : la pastille fait défiler ces phrases au repos, et ne dit le
-    // `cta` lui-même qu'au survol.
+    // What this `cta` gives to see: the pill cycles through these phrases at rest, and only says the `cta`
+    // itself on hover.
     ctaExamples?: string[]
     // The `cta` is there but closed to this viewer: the pill is muted, and its hover reads `cta`
     // (the reason, from the host) without the arrow of an action.
@@ -196,46 +186,43 @@ export type Container = {
     // The viewer may look at this container, not change it: no resize handles, no grip to move it,
     // and no tile placed or dropped in it (see onTileMoveRefused).
     readOnly?: boolean
-    // Nom accessible du container (lecteurs d'écran / focus clavier), fourni par l'app hôte.
+    // Accessible name of the container (screen readers, keyboard focus), supplied by the host app.
     ariaLabel?: string
-    // Mise en retrait du container entier, empreinte et label debout compris (cf. Tile.dimmed).
+    // Pulls the whole container back, footprint and standing label included (see Tile.dimmed).
     dimmed?: boolean
-    // Le container vient d'apparaître → joue son animation d'entrée une seule fois. Pendant d'un
-    // Tile.justPlaced, mais l'empreinte ne tombe pas du ciel : elle se dessine sur place.
+    // The container has just appeared: plays its entrance animation once. Counterpart of Tile.justPlaced,
+    // but the footprint does not fall from the sky: it is drawn in place.
     justPlaced?: boolean
-    // Retarde cette entrée (ms), pour poser plusieurs containers en cascade. Sans effet tant que
-    // justPlaced n'est pas posé.
+    // Delays this entrance (ms), to lay several containers down in a cascade. No effect unless justPlaced
+    // is set.
     dropDelay?: number
-    // 'fade' (défaut) : l'empreinte s'ouvre depuis son centre. 'draw' : son contour se trace d'abord,
-    // le sol et le label suivent — une scène scriptée qui doit donner à voir la création d'une Box.
+    // 'fade' (default): the footprint opens from its centre. 'draw': its outline is traced first, then the
+    // floor and the label follow. For a scripted scene that must show a Box being created.
     dropStyle?: ContainerDropStyle
-    // Durée de cette entrée (ms). Défaut 380, la valeur du board réel, où une Box créée doit être là
-    // tout de suite ; une scène qui raconte prend le temps qu'elle veut.
+    // Duration of this entrance (ms). Default 380, the real board's value, where a created Box must be
+    // there at once; a scene that tells a story takes as long as it likes.
     dropDuration?: number
-    // Le container est dessiné mais n'existe pas : son contour plein cède la place à un pointillé
-    // qui défile, comme le fantôme d'un container qu'on n'a pas encore créé. Réservé aux aperçus,
-    // où une empreinte rendue comme une vraie se lirait comme une région déjà montée.
+    // The container is drawn but does not exist: its solid outline gives way to a scrolling dotted one,
+    // like the ghost of a container not yet created. For previews only, where a footprint rendered like a
+    // real one would read as a region already set up.
     ghost?: boolean
 }
 
-// ---------------------------------------------------------------------------
-// Liens & toasts (adressés par id de tile, même forme « fil » qu'avant)
-// ---------------------------------------------------------------------------
-// Lien entre deux tiles. 'beam' (défaut) = câble « circuit » animé (appel agent↔agent vivant).
-// 'cable' = petit câble fin et discret, parcouru par une comète de courant intermittente
-// (ex. tile service connectée à un agent).
-// appearDelay retarde le tracé du câble (ms) : il se branche une fois sa tile posée, au lieu
-// d'exister sous elle pendant qu'elle tombe encore.
-// Un lien n'a pas de mise en retrait à lui : il prend celle de ses extrémités (cf. Tile.dimmed), un
-// câble n'étant pas plus présent que le bout le plus effacé auquel il est branché.
-// `color` force la teinte du lien. Par défaut un beam prend celle du container de sa source, ce qui
-// le relie visuellement à la région d'où part l'appel ; une scène dont les containers sont tous
-// blancs (le board du produit les rend ainsi) obtient alors un lien blanc sur fond blanc, et n'a
-// aucun autre moyen de le rattraper.
+// Link between two tiles. 'beam' (default) = animated "circuit" cable (live agent-to-agent call).
+// 'cable' = small, thin, discreet cable run by an intermittent comet of current (e.g. a service tile
+// connected to an agent).
+// appearDelay delays the cable's tracing (ms): it plugs in once its tile has landed, instead of existing
+// under it while it is still falling.
+// A link has no pulling back of its own: it takes that of its ends (see Tile.dimmed), a cable being no
+// more present than the most faded end it is plugged into.
+// `color` forces the link's tint. By default a beam takes the colour of its source's container, which
+// ties it visually to the region the call starts from; a scene whose containers are all white (the
+// product's board renders them so) then gets a white link on a white ground, with no other way to rescue
+// it.
 export type TileLink = { source: string; target: string; variant?: 'beam' | 'cable'; appearDelay?: number; color?: string }
 
-// Bulle affichée au-dessus d'une tile, comme un message entre deux collègues : le nom de celui qui
-// parle, puis le message, et une pointe vers sa tuile. Le rendu et l'expiration vivent dans le package.
+// Bubble shown above a tile, like a message between two colleagues: the speaker's name, then the
+// message, and a tail pointing at its tile. Rendering and expiry live in the package.
 export type TileToast = {
     id: string
     tileId: string
@@ -243,28 +230,22 @@ export type TileToast = {
     author?: string
 }
 
-// ---------------------------------------------------------------------------
-// Géométrie de container (dessin / resize)
-// ---------------------------------------------------------------------------
 export type ContainerRect = { colStart: number; rowStart: number; colEnd: number; rowEnd: number }
-// Les 4 pointes (poignées de resize) et les 4 faces du losange : définies avec la géométrie, dans
-// iso.ts, et réexportées ici pour que les consommateurs n'aient qu'une porte d'entrée.
+// The 4 corners (resize handles) and the 4 faces of the diamond: defined with the geometry, in iso.ts,
+// and re-exported here so consumers have a single entry point.
 export type { ContainerHandle, ContainerSide }
 export type ResizePatch = Partial<Pick<Container, 'col_start' | 'row_start' | 'col_end' | 'row_end'>>
 export type ContainerCellRect = Pick<Container, 'col_start' | 'row_start' | 'col_end' | 'row_end'>
 
-// ---------------------------------------------------------------------------
-// Caméra (cadrage de la vue)
-// ---------------------------------------------------------------------------
 export type IsoCamera = { pan: { x: number; y: number }; zoom: number }
 
-// Ordre de centrer la vue sur une tile. `insetRight` (px écran) est la largeur que l'hôte recouvre
-// sur le bord droit du canvas, un panneau latéral par exemple : la tile se centre dans ce qui reste
-// visible, pas sous le panneau.
+// Order to centre the view on a tile. `insetRight` (screen px) is the width the host covers on the right
+// edge of the canvas, a side panel for instance: the tile is centred in what stays visible, not under
+// the panel.
 export type IsoFocusRequest = { tileId: string; nonce: number; insetRight?: number }
 
-// Ordre de vue venu de l'hôte (le clavier du board) : un zoom d'un cran, ou le cadrage d'un
-// container. `insetRight` a le même sens que dans IsoFocusRequest.
+// View order from the host (the board's keyboard): a one-step zoom, or framing a container.
+// `insetRight` means the same as in IsoFocusRequest.
 export type IsoViewRequest = { nonce: number } & ({ kind: 'zoomIn' | 'zoomOut' } | { kind: 'fitContainer'; containerId: string; insetRight?: number })
 
 export type FrameInset = { left: number; right: number }
@@ -274,100 +255,97 @@ export type IsoGridProps = {
     tiles: Tile[]
     containers: Container[]
     liveLinks?: TileLink[]
-    // Toasts « vivants » ancrés au-dessus de leur tile. Le package gère l'animation et
-    // l'auto-expiration (cf. onToastExpire) ; l'hôte se contente de pousser/purger la liste.
+    // "Live" toasts anchored above their tile. The package handles the animation and auto-expiry (see
+    // onToastExpire); the host just pushes and purges the list.
     toasts?: TileToast[]
 
-    // État contrôlé par l'hôte
     selectedTileId?: string | null
     selectedContainerId?: string | null
     placingTileId?: string | null
-    // Active le mode placement pour une nouvelle tile « draft » (pas encore créée, donc sans id).
-    // Le placement est actif dès que placingTileId OU placing est défini.
+    // Turns on placement mode for a new "draft" tile (not created yet, so without an id). Placement is
+    // on as soon as placingTileId OR placing is set.
     placing?: boolean
-    // Look + footprint du ghost de placement d'un draft.
+    // Look and footprint of a draft's placement ghost.
     placingTile?: { span?: number; style: TileStyle }
-    // Restreint le placement à ce seul container : poser ailleurs est invalide (ghost rouge). Sert
-    // à enchaîner plusieurs placements dans une même région. Défaut: null = n'importe quel container.
+    // Restricts placement to this single container: placing elsewhere is invalid (red ghost). Used to chain
+    // several placements in one region. Default: null = any container.
     placementContainerId?: string | null
-    // Onboarding : borne le ghost de placement à l'intérieur du container cible (il ne peut pas en
-    // sortir, reste donc toujours valide). Défaut: false = placement libre.
+    // Onboarding: bounds the placement ghost inside the target container (it cannot leave it, so it is
+    // always valid). Default: false = free placement.
     clampPlacementToContainer?: boolean
     mode?: InteractionMode
 
-    // Config (les défauts reproduisent le comportement de l'app UI)
     showLinks?: boolean
     worldAnchor?: { left: string; top: string }
     initialPan?: { x: number; y: number }
     initialZoomDesktop?: number
     initialZoomMobile?: number
-    // Cadrage restauré par l'hôte (ex. localStorage). Prioritaire sur initialPan/initialZoom* et
-    // neutralise l'ajustement mobile : c'est un cadrage choisi par l'utilisateur, pas un défaut.
-    // Lu au montage seulement — pour recadrer ensuite, passer par `camera`.
+    // Framing restored by the host (e.g. localStorage). Takes precedence over initialPan/initialZoom* and
+    // disables the mobile adjustment: it is a framing the user chose, not a default.
+    // Read at mount only. To reframe afterwards, go through `camera`.
     initialCamera?: IsoCamera | null
-    // Cadrage **piloté** par l'hôte, relu à chaque changement de valeur : une scène qui change de
-    // plan d'une étape à l'autre le fait par ici. Prioritaire sur initialCamera / initialPan /
-    // initialZoom*, et comme eux il neutralise l'ajustement mobile et fitToContent — l'hôte possède
-    // le cadrage, un ResizeObserver n'a pas à écraser son plan.
+    // Framing **driven** by the host, re-read whenever its value changes: a scene that changes shot from
+    // one step to the next does it here. Takes precedence over initialCamera / initialPan / initialZoom*,
+    // and like them disables the mobile adjustment and fitToContent: the host owns the framing, a
+    // ResizeObserver must not overwrite its shot.
     //
-    // Comparée par **valeur** (zoom, pan.x, pan.y) et non par identité : la recalculer à chaque
-    // render ne déclenche rien. Le premier cadrage se pose sans transition. Le pan est borné à la
-    // zone navigable comme tous les autres chemins de cadrage, le zoom ne l'est pas.
+    // Compared by **value** (zoom, pan.x, pan.y), not identity: recomputing it on every render triggers
+    // nothing. The first framing is set without a transition. The pan is clamped to the navigable area like
+    // every other framing path; the zoom is not.
     //
-    // Un recadrage manuel (bouton « recentrer ») n'est pas rattrapé tant que l'hôte n'envoie pas une
-    // caméra différente, et onCameraChange n'émet pas ce que l'hôte vient lui-même de demander.
+    // A manual reframe (the "recenter" button) is not undone until the host sends a different camera, and
+    // onCameraChange does not emit what the host itself just asked for.
     camera?: IsoCamera | null
-    // Durée (ms) du déplacement joué quand `camera` change. 0 = saut instantané. Ignorée sous
-    // prefers-reduced-motion, où la caméra saute toujours. Défaut: 620.
+    // Duration (ms) of the move played when `camera` changes. 0 = instant jump. Ignored under
+    // prefers-reduced-motion, where the camera always jumps. Default: 620.
     cameraTransitionMs?: number
-    // Cadre le contenu sur la taille réelle du conteneur, au montage puis à chaque redimensionnement,
-    // et plafonne le zoom à initialZoomDesktop. Défaut: false. Remplace initialPan/initialZoom* quand
-    // le conteneur est fluide et qu'aucune valeur fixe ne peut convenir à toutes les largeurs.
-    // Neutralisé par initialCamera et par camera, abandonné dès que l'utilisateur cadre lui-même. Le contenu qui
-    // change ne redéclenche jamais l'ajustement : la caméra ne bouge que si le conteneur bouge.
+    // Fits the content to the container's real size, at mount and on every resize, and caps the zoom at
+    // initialZoomDesktop. Default: false. Replaces initialPan/initialZoom* when the container is fluid and
+    // no fixed value can suit every width. Disabled by initialCamera and camera, dropped as soon as the
+    // user frames the view themselves. Changing content never triggers the fit again: the camera only
+    // moves when the container does.
     fitToContent?: boolean
-    // Recadrage **demandé** par l'hôte : à chaque changement de valeur, la vue refait un
-    // fit-to-content, exactement comme le bouton « recentrer ». Un ordre et non un état, donc un
-    // compteur : deux demandes identiques doivent se jouer deux fois. La valeur au montage est
-    // ignorée, elle écraserait le cadrage restauré par initialCamera.
+    // Reframe **requested** by the host: on every change of value, the view fits to content again, exactly
+    // like the "recenter" button. An order, not a state, hence a counter: two identical requests must play
+    // twice. The value at mount is ignored, it would overwrite the framing restored by initialCamera.
     recenterSignal?: number
-    // Bandes du cadre (px écran) que l'hôte recouvre de son propre calque : le cadrage
-    // (recentrer, fitToContent) les laisse de côté et centre le contenu dans ce qui reste. Un
-    // changement rejoue fitToContent, jamais un recentrage, qui reste un ordre de l'hôte.
+    // Bands of the frame (screen px) that the host covers with its own layer: framing (recenter,
+    // fitToContent) leaves them aside and centres the content in what remains. A change replays
+    // fitToContent, never a recenter, which stays an order from the host.
     frameInset?: FrameInset
-    // Centre la vue sur une tile, zoom relevé à initialZoomDesktop s'il était plus bas. Même contrat
-    // que recenterSignal : un changement de `nonce` déclenche, la valeur au montage est ignorée. Une
-    // tile absente ou non posée ne bouge rien.
+    // Centres the view on a tile, raising the zoom to initialZoomDesktop if it was lower. Same contract as
+    // recenterSignal: a change of `nonce` fires, the value at mount is ignored. A missing or unplaced tile
+    // moves nothing.
     focusRequest?: IsoFocusRequest | null
-    // Zoome d'un cran comme les boutons de la pill, ou cadre un container entier, libellé debout
-    // compris. Même contrat que focusRequest ; un container absent ne bouge rien.
+    // Zooms one step like the pill's buttons, or frames a whole container, standing label included. Same
+    // contract as focusRequest; a missing container moves nothing.
     viewRequest?: IsoViewRequest | null
     mask?: string | false
     drawColor?: string
     canDraw?: boolean
     className?: string
-    // Fige toutes les animations du board. Pour un board que l'hôte sait couvert (panel plein écran,
-    // dialog) ou non regardé (fenêtre sans focus) ; hors viewport et onglet caché, la grille se fige
-    // déjà d'elle-même.
+    // Freezes every animation of the board. For a board the host knows is covered (full-screen panel,
+    // dialog) or unwatched (unfocused window); outside the viewport and with a hidden tab, the grid
+    // already freezes by itself.
     paused?: boolean
     // For a board whose tiles follow their coworkers' runs live: a buddy at rest closes its eyes.
     // Left out by a scene, a capture or a preview, whose moods are staged.
     closesEyesAtRest?: boolean
-    // Pan/zoom au scroll (molette/trackpad) + pan/pinch tactile. Défaut: true (comportement app UI).
-    // Mettre à false pour que la page scrolle normalement par-dessus la grille.
+    // Pan/zoom on scroll (wheel/trackpad) + touch pan/pinch. Default: true (UI app behaviour).
+    // Set to false so the page scrolls normally over the grid.
     scrollGestures?: boolean
-    // Aucun pan ni zoom, ni à la souris ni au doigt : la caméra n'appartient qu'à l'hôte. Implique
-    // scrollGestures false.
+    // No pan or zoom, by mouse or finger: the camera belongs to the host alone. Implies scrollGestures
+    // false.
     locked?: boolean
-    // Affiche le bouton « Recentrer » (fit-to-content) dans le coin du canvas. Défaut: false, pour ne
-    // pas polluer les usages read-only (fonds marketing, previews).
+    // Shows the "Recenter" button (fit-to-content) in the canvas corner. Default: false, so as not to
+    // clutter read-only uses (marketing backgrounds, previews).
     showViewControls?: boolean
-    // Le coin où la pill se pose. Séparé de `showViewControls`, qui commande aussi le serrage des
-    // bornes de navigation sur le contenu et ne doit donc pas servir à la déplacer.
+    // The corner where the pill sits. Separate from `showViewControls`, which also tightens the navigation
+    // bounds around the content and so must not be used to move it.
     viewControlsPlacement?: CanvasViewControlsPlacement
     viewControlsClassName?: string
 
-    // Callbacks interactifs : leur présence active la feature ; les omettre = read-only
+    // Interactive callbacks: their presence turns the feature on; omitting them = read-only
     onTileSelect?: (id: string | null) => void
     onContainerSelect?: (id: string | null) => void
     onConfirmPlacement?: (pos: GridPosition) => void
@@ -383,35 +361,34 @@ export type IsoGridProps = {
     onResizeContainerLocal?: (id: string, patch: ResizePatch) => void
     onResizeContainerCommit?: (id: string) => void
     onResizingContainerChange?: (id: string | null) => void
-    // Déplacement d'un container entier, pris par son sol (appui tenu au doigt). Appelé au drop
-    // seulement, avec son rect d'arrivée, quand il ne chevauche ni un autre container ni une tile
-    // qui n'est pas la sienne. Ses tiles bougent du même delta : l'hôte les translate lui-même, le
-    // package ne fait que le montrer.
+    // Move of a whole container, grabbed by its floor (long press with a finger). Called on drop only,
+    // with its arrival rect, when it overlaps neither another container nor a tile that is not its own.
+    // Its tiles move by the same delta: the host translates them itself, the package only shows it.
     onContainerMove?: (id: string, rect: ContainerCellRect) => void
 
-    // Émissions vers les dialogs/menus possédés par l'app hôte
+    // Emissions toward the dialogs/menus owned by the host app
     onCreateContainerRequest?: (rect: ContainerRect) => void
-    // Ajout d'un container voisin depuis une face du container survolé/sélectionné. Fournir ce
-    // callback fait apparaître un « + » sur chacune des 4 faces.
+    // Adds a neighbouring container from a face of the hovered/selected container. Providing this callback
+    // makes a "+" appear on each of the 4 faces.
     onContainerAdd?: (id: string, side: ContainerSide) => void
-    // Rect que produirait un clic sur ce « + » : sert à en dessiner le fantôme au survol. L'hôte
-    // possède la règle de placement (taille, gap, évitement), le package ne fait que la montrer.
+    // Rect a click on that "+" would produce: used to draw its ghost on hover. The host owns the placement
+    // rule (size, gap, avoidance), the package only shows it.
     containerAddPreview?: (id: string, side: ContainerSide) => ContainerRect | null
-    // Nom accessible des « + » (le package ignore le vocabulaire métier de l'hôte).
+    // Accessible name of the "+" (the package knows nothing of the host's vocabulary).
     containerAddLabel?: string
     onContainerContextMenu?: (id: string, x: number, y: number) => void
 
-    // Pan/zoom courants à chaque changement. Appelé à haute fréquence pendant un geste : l'hôte doit
-    // throttler et ne surtout pas déclencher de setState.
+    // Current pan/zoom on every change. Called at high frequency during a gesture: the host must throttle
+    // and above all not trigger a setState.
     onCameraChange?: (camera: IsoCamera) => void
 
-    // Appelé quand un toast a fini son cycle (entrée → tenue → sortie) → l'hôte le retire de son état.
+    // Called when a toast has finished its cycle (enter, hold, exit): the host removes it from its state.
     onToastExpire?: (id: string) => void
 
-    // Curseurs multijoueurs. Position monde (coords du calque transformé) du pointeur local à
-    // chaque déplacement, null quand il quitte la grille → l'hôte diffuse via Realtime.
+    // Multiplayer cursors. World position (coords of the transformed layer) of the local pointer on every
+    // move, null when it leaves the grid: the host broadcasts via Realtime.
     onPointerWorldMove?: (world: { x: number; y: number } | null) => void
-    // Overlay rendu DANS le calque monde transformé (donc soumis au pan/zoom). Reçoit le zoom
-    // courant pour que l'hôte puisse contre-scaler ses éléments et garder une taille écran constante.
+    // Overlay rendered INSIDE the transformed world layer (so subject to pan/zoom). Receives the current
+    // zoom so the host can counter-scale its elements and keep a constant screen size.
     worldOverlay?: (zoom: number) => ReactNode
 }

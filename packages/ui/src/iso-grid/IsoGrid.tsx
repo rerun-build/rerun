@@ -23,61 +23,62 @@ import { useKitTranslations } from '../locale'
 const DEFAULT_MASK = 'radial-gradient(ellipse 70% 70% at 50% 50%, black 60%, transparent 100%)'
 const DEFAULT_DRAW_COLOR = '#3b82f6'
 
-// Distance écran qu'un appui sur une tile déplaçable doit parcourir pour devenir un drag. En dessous,
-// le relâchement compte comme un clic et sélectionne la tile. Un maintien immobile n'arme jamais rien.
+// How far (screen px) a press on a draggable tile must travel to become a drag. Below that, the release
+// counts as a click and selects the tile. A motionless hold never arms anything.
 const DRAG_THRESHOLD_PX = 4
 
-// Offset monde constant (ne dépend que de constantes) : figé au niveau module pour garder une
-// référence stable entre les renders, sinon il casse la mémoïsation de tous les enfants au hover.
+// Constant world offset (depends only on constants): frozen at module level to keep a stable reference
+// across renders, otherwise it breaks the memoization of every child on hover.
 const CENTER_ISO = isoPosition(GRID_SIZE / 2, GRID_SIZE / 2)
 const WORLD_OFFSET = { left: -CENTER_ISO.left, top: -CENTER_ISO.top }
 
-// Même raison que WORLD_OFFSET : un `= []` en défaut de destructuration crée un tableau neuf à chaque
-// render et casse la mémoïsation des enfants chez tous les consommateurs qui omettent la prop.
+// Same reason as WORLD_OFFSET: a `= []` destructuring default creates a new array on every render and
+// breaks the memoization of children for every consumer that omits the prop.
 const NO_LINKS: TileLink[] = []
 const NO_TOASTS: TileToast[] = []
 
-// Le mouvement du calque monde, partagé par les boutons de cadrage et par la caméra pilotée.
+// The world layer's motion, shared by the framing buttons and the driven camera.
 const CAMERA_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
-// Défaut d'un changement de `camera` : bien plus long qu'un clic sur zoom+, parce que ce n'est pas un
-// ajustement mais un déplacement de scène, que l'œil doit pouvoir suivre d'un plan à l'autre.
+// Default for a `camera` change: much longer than a click on zoom+, since it is a scene move rather
+// than an adjustment, and the eye must be able to follow it from one shot to the next.
 const DEFAULT_CAMERA_TRANSITION_MS = 620
 
-// Demi-étendue (monde) du fond de grille SVG, centré sur l'origine. Dessiné plus grand que la zone
-// navigable pour toujours couvrir le viewport (le pan, lui, est borné au contenu, cf. panBounds).
+// Half-extent (world) of the SVG grid background, centered on the origin. Drawn larger than the
+// navigable area so it always covers the viewport (the pan itself is bounded to the content, see
+// panBounds).
 const SVG_HALF_W = Math.ceil(5000 / TILE_W) * TILE_W
 const SVG_HALF_H = Math.ceil(3000 / TILE_H) * TILE_H
 
-// Épaisseur du trait de sol, exprimée en pixels écran : le calque monde étant mis à l'échelle par
-// `zoom`, une épaisseur en unités monde se rendrait sur un demi-pixel dès qu'on dézoome et le sol
-// disparaîtrait. 0.9 vaut exactement 0.5 unité monde au zoom desktop par défaut (1.8), le rendu
-// historique ; le plancher garantit qu'on ne fait jamais qu'épaissir.
+// Thickness of the floor stroke, in screen pixels: the world layer is scaled by `zoom`, so a thickness
+// in world units would render at half a pixel when zooming out and the floor would vanish. 0.9 is
+// exactly 0.5 world unit at the default desktop zoom (1.8), the historical look; the floor only ever
+// thickens.
 const FLOOR_LINE_PX = 0.9
 const FLOOR_LINE_MIN = 0.5
 
-// Marges (monde) laissées autour du contenu par les deux cadrages. Le bouton « recentrer » respire :
-// c'est un filet de sécurité, pas un cadrage définitif. fitToContent serre au contraire le contenu,
-// puisque le conteneur a été dimensionné pour lui.
+// Margins (world) left around the content by the two framings. The recenter button breathes: it is a
+// safety net, not a final framing. fitToContent instead hugs the content, since the container was sized
+// for it.
 const RECENTER_PADDING = TILE_W * 2
 const NO_INSET: FrameInset = { left: 0, right: 0 }
 const FIT_PADDING = TILE_W / 2
 
-// Un zoom au clavier suit la touche, maintenue elle se répète : il doit finir avant la suivante.
+// A keyboard zoom follows the key and repeats while held: it must finish before the next one.
 const KEY_ZOOM_TRANSITION_MS = 160
 const CONTAINER_FOCUS_MS = 520
 const CONTAINER_FOCUS_MAX_ZOOM = 2.4
 
-// Marge de navigation (monde) autour du contenu : on peut paner « autour » des spaces sans s'égarer
-// dans un vide immense. Plancher minimal pour garder une petite zone jouable même quand la grille est
-// vide ou ne contient qu'un seul space.
+// Navigation margin (world) around the content: one can pan "around" the spaces without getting lost in
+// a huge void. Minimum floor to keep a small playable area even when the grid is empty or holds a
+// single space.
 const NAV_MARGIN_X = 6 * TILE_W
 const NAV_MARGIN_Y = 6 * TILE_H
 const MIN_HALF_W = 1500
 const MIN_HALF_H = 900
 
-// Boîte englobante positionnée (monde) du losange d'une tile (footprint span×span) ancrée en (col,row).
-// Le losange est centré sur l'ancre quel que soit le footprint — c'est ce que peint TileBlock —, donc
-// la boîte part d'une demi-empreinte à gauche d'elle et non d'une demi-cellule.
+// Positioned bounding box (world) of a tile's diamond (span×span footprint) anchored at (col,row). The
+// diamond is centered on the anchor whatever the footprint (that is what TileBlock paints), so the box
+// starts half a footprint to its left, not half a cell.
 function tileBox(col: number, row: number, span: number, worldOffset: { left: number; top: number }) {
     const p = isoPosition(col, row)
     return { left: p.left - (span * TILE_W - TILE_W) / 2 + worldOffset.left, top: p.top + worldOffset.top, width: span * TILE_W, height: span * TILE_H }
@@ -103,8 +104,8 @@ function tileUnderPoint(tiles: Tile[], x: number, y: number) {
 
 type WorldBox = { left: number; right: number; top: number; bottom: number }
 
-// Boîte englobante (monde) du contenu réel : union des footprints des tiles posées et des coins des
-// containers. null si la grille est vide. Sert à borner le pan et à cadrer le recentrage.
+// Bounding box (world) of the real content: union of the placed tiles' footprints and the containers'
+// corners. null if the grid is empty. Used to bound the pan and to frame the recentering.
 function contentWorldBox(tiles: Tile[], containers: Container[], worldOffset: { left: number; top: number }): WorldBox | null {
     let left = Infinity
     let right = -Infinity
@@ -128,7 +129,7 @@ function contentWorldBox(tiles: Tile[], containers: Container[], worldOffset: { 
     return { left, right, top, bottom }
 }
 
-// Boîte englobante (monde) du losange d'un container, sans son libellé debout.
+// Bounding box (world) of a container's diamond, without its standing label.
 function containerWorldBox(c: Container, worldOffset: { left: number; top: number }): WorldBox {
     const colMin = Math.min(c.col_start, c.col_end)
     const colMax = Math.max(c.col_start, c.col_end)
@@ -142,10 +143,10 @@ function containerWorldBox(c: Container, worldOffset: { left: number; top: numbe
     }
 }
 
-// Cadrage qui fait tenir `box` dans `frame` : une seule règle, partagée par le bouton « recentrer »
-// et par l'ajustement automatique de fitToContent. `pad` est la marge (monde) laissée de chaque côté.
-// `inset` : les bandes que l'hôte recouvre, retirées du cadre ; un recouvrement qui mangerait
-// presque toute la largeur est ignoré, il ne resterait rien où cadrer.
+// Framing that fits `box` in `frame`: one rule, shared by the recenter button and fitToContent's
+// auto-fit. `pad` is the margin (world) left on each side. `inset`: the bands the host covers, removed
+// from the frame; an overlap that would eat almost the whole width is ignored, as nothing would be left
+// to frame in.
 function fitCamera(box: WorldBox, frame: { width: number; height: number }, maxZoom: number, pad = RECENTER_PADDING, inset: FrameInset = NO_INSET) {
     const covered = inset.left + inset.right < frame.width * 0.75 ? inset : NO_INSET
     const width = frame.width - covered.left - covered.right
@@ -153,7 +154,7 @@ function fitCamera(box: WorldBox, frame: { width: number; height: number }, maxZ
     return { zoom, pan: { x: -(box.left + box.right) / 2 + (covered.left - covered.right) / 2 / zoom, y: -(box.top + box.bottom) / 2 } }
 }
 
-// La cellule (cell) est-elle à l'intérieur du container (c), éventuellement élargi de `margin` cellules ?
+// Is the cell inside container (c), optionally widened by `margin` cells?
 function containerContainsCell(c: Container, cell: { col: number; row: number }, margin = 0) {
     const colMin = Math.min(c.col_start, c.col_end) - margin
     const colMax = Math.max(c.col_start, c.col_end) + margin
@@ -162,12 +163,12 @@ function containerContainsCell(c: Container, cell: { col: number; row: number },
     return cell.col >= colMin && cell.col <= colMax && cell.row >= rowMin && cell.row <= rowMax
 }
 
-// Les « + » d'ajout sont posés au sol *hors* du container : sans cette marge, partir les chercher
-// sortirait du container et les ferait disparaître sous le pointeur avant qu'on les atteigne.
+// The add "+" buttons sit on the floor outside the container: without this margin, going to reach them
+// would leave the container and make them vanish under the pointer first.
 const ADD_HALO = 2
 
-// La cellule (cell) tombe-t-elle sur une des 4 cellules extrêmes du container, i.e. sur une poignée
-// de resize ? Les noms suivent les pointes du losange à l'écran, pas les axes de la grille.
+// Does the cell fall on one of the container's 4 extreme cells, i.e. a resize handle? Names follow the
+// diamond's points on screen, not the grid axes.
 function handleAtCell(c: Container, cell: { col: number; row: number }): ContainerHandle | null {
     const colStart = Math.min(c.col_start, c.col_end)
     const colEnd = Math.max(c.col_start, c.col_end)
@@ -183,9 +184,9 @@ function handleAtCell(c: Container, cell: { col: number; row: number }): Contain
 
 const spanOf = (t: Tile) => t.span ?? DEFAULT_SPAN
 
-// La boîte de mise en page du canvas, et non sa boîte peinte : sous une mise à l'échelle CSS, la
-// seconde est plus petite que ce que la grille croit avoir pour cadrer, et le board se retrouve
-// zoomé out dans son propre conteneur. Les deux coïncident sans transform.
+// The canvas's layout box, not its painted box: under a CSS scale the latter is smaller than what the
+// grid thinks it has to frame in, and the board ends up zoomed out inside its own container. They
+// coincide without a transform.
 function layoutBox(container: HTMLElement) {
     return { width: container.offsetWidth, height: container.offsetHeight }
 }
@@ -194,7 +195,7 @@ type Cell = { col: number; row: number }
 type CellRange = ReturnType<typeof containerCellRange>
 
 const INVALID_DROP_COLOR = '#ef4444'
-// Le temps que le container et ses tiles finissent de glisser après un drop, refusé ou non.
+// How long the container and its tiles take to finish sliding after a drop, refused or not.
 const SETTLE_MS = 200
 
 const movable = (c: Container) => c.variant !== 'placeholder' && c.variant !== 'loading'
@@ -266,58 +267,58 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         worldOverlay,
     } = props
 
-    // Une interaction est active dès qu'un callback est fourni. Sinon : grille read-only (pan/zoom seuls).
+    // An interaction is active as soon as a callback is provided. Otherwise the grid is read-only
+    // (pan/zoom only).
     const interactive = !!(onTileSelect || onContainerSelect || onTileMove || onConfirmPlacement || onCreateContainerRequest || onContainerAdd || onContainerContextMenu || onTileContextMenu || onResizeContainerLocal || onContainerMove)
 
     const gestures = scrollGestures && !locked
 
     const reducedMotion = usePrefersReducedMotion()
 
-    // Mode placement : une tile existante non placée (placingTileId) OU un nouveau brouillon (placing).
+    // Placement mode: an existing unplaced tile (placingTileId) OR a new draft (placing).
     const placementActive = !!placingTileId || placing
 
-    // Où le placement a le droit d'atterrir : le container imposé par l'hôte quand il y en a un,
-    // sinon n'importe lequel. Un id imposé introuvable ne laisse aucune cible, donc aucun drop
-    // valide — plutôt qu'un placement libre silencieux.
+    // Where placement may land: the container imposed by the host when there is one, otherwise any. An
+    // imposed id that cannot be found leaves no target, hence no valid drop, rather than a silent free
+    // placement.
     const placementTargets = useMemo(() => containers.filter(c => !c.readOnly && (!placementContainerId || c.id === placementContainerId)), [placementContainerId, containers])
 
-    // Footprint + style du ghost de placement.
     const placingTileObj = placingTileId ? tiles.find(t => t.id === placingTileId) : undefined
     const placeSpan = placingTileObj ? spanOf(placingTileObj) : placingTile?.span ?? DEFAULT_SPAN
     const placeStyle = placingTileObj?.style ?? placingTile?.style ?? { color: 'var(--iso-tile-muted)' }
 
     const containerRef = useRef<HTMLDivElement>(null)
     const onScreen = useOnScreen(containerRef)
-    // Un cadrage piloté prime sur un cadrage restauré, qui prime sur les valeurs initiales : dans
-    // les trois cas l'hôte en sait plus que le défaut du package.
+    // A driven framing wins over a restored one, which wins over the initial values: in all three cases
+    // the host knows more than the package default.
     const [zoom, setZoom] = useState(() => camera?.zoom ?? initialCamera?.zoom ?? initialZoomDesktop)
     const zoomRef = useRef(zoom)
     zoomRef.current = zoom
     const [pan, setPan] = useState(() => camera?.pan ?? initialCamera?.pan ?? initialPan)
 
-    // Ce montage est parti d'un cadrage posé par l'hôte, restauré ou piloté. `restored` reste vrai
-    // (il désactive l'ajustement mobile et fitToContent), `restorePending` est consommé dès que le
-    // cadrage a pu être confronté au vrai contenu ou que l'utilisateur reprend la main.
+    // This mount started from a framing set by the host, restored or driven. `restored` stays true (it
+    // disables the mobile adjustment and fitToContent), `restorePending` is consumed once the framing
+    // could be checked against the real content or the user takes over.
     const restoredRef = useRef(!!initialCamera || !!camera)
     const restorePendingRef = useRef(!!initialCamera || !!camera)
-    // L'utilisateur a cadré lui-même : fitToContent lui rend la main définitivement.
+    // The user framed it themselves: fitToContent hands control back for good.
     const userFramedRef = useRef(false)
-    // Le dernier cadrage *demandé* par la prop `camera`, et non l'état interne : c'est lui qui dit
-    // s'il y a quelque chose à jouer. Comparer à l'état relirait la correction du clamp comme un
-    // nouvel ordre.
+    // The last framing *requested* through the `camera` prop, not the internal state: it says whether
+    // there is anything to play. Comparing to the state would read the clamp's correction as a new
+    // order.
     const requestedCameraRef = useRef<IsoCamera | null>(camera)
-    // Ce que l'effet caméra vient de pousser dans l'état, pour ne pas renvoyer à l'hôte l'ordre
-    // qu'il vient de donner : il le connaît déjà, et le lui rendre boucle s'il le persiste.
+    // What the camera effect just pushed into the state, so as not to send the host back the order it
+    // just gave: it already knows it, and handing it back loops if the host persists it.
     const pushedCameraRef = useRef<IsoCamera | null>(null)
     const { animating, durationMs: transitionMs, animate, cancel: cancelAnim } = useTransientTransition()
     const [hoverCell, setHoverCell] = useState<{ col: number; row: number } | null>(null)
     const [hoverTileId, setHoverTileId] = useState<string | null>(null)
-    // Container sous le curseur : il porte les « + » d'ajout de voisin (avec le container sélectionné,
-    // qui est l'équivalent tactile du survol).
+    // Container under the cursor: it carries the add-neighbor "+" buttons (along with the selected
+    // container, which is the touch equivalent of hover).
     const [hoverContainerId, setHoverContainerId] = useState<string | null>(null)
     const [addSide, setAddSide] = useState<{ containerId: string; side: ContainerSide } | null>(null)
-    // Le pointeur est posé sur un « + » : le hit-test racine voit la cellule sous le bouton, qui peut
-    // tomber juste hors du container, et retirerait le bouton sous le doigt.
+    // The pointer is on a "+": the root hit-test sees the cell under the button, which may fall just
+    // outside the container, and would remove the button from under the finger.
     const overAddHandleRef = useRef(false)
     const [isPanning, setIsPanning] = useState(false)
     const panStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 })
@@ -325,20 +326,20 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const [dragState, setDragState] = useState<{ tileId: string; startPos: { col: number; row: number }; span: number; containerId: string | null } | null>(null)
     const [dragGhostCell, setDragGhostCell] = useState<{ col: number; row: number } | null>(null)
 
-    // Appui sur une tile déplaçable, pas encore tranché entre clic et drag. La sélection attend le
-    // relâchement : la sélectionner à l'appui ouvrirait la fiche de l'agent qu'on veut juste déplacer.
+    // Press on a draggable tile, not yet decided between click and drag. Selection waits for the
+    // release: selecting on press would open the card of the agent one just wants to move.
     const pendingDragRef = useRef<{ tileId: string; startPos: { col: number; row: number }; span: number; containerId: string | null; origin: { x: number; y: number }; select: boolean; refused?: boolean } | null>(null)
 
-    // Container en main. `grab` est la cellule prise sous le pointeur, pour que le container ne saute
-    // pas sous la main.
+    // Container in hand. `grab` is the cell taken under the pointer, so the container does not jump
+    // under the hand.
     const [boxDrag, setBoxDrag] = useState<{ containerId: string; grab: Cell; delta: Cell } | null>(null)
-    // Même attente que pendingDragRef : un clic sur la prise sélectionne, seul un geste déplace.
+    // Same wait as pendingDragRef: a click on the handle selects, only a gesture moves.
     const pendingBoxDragRef = useRef<{ containerId: string; grab: Cell; origin: { x: number; y: number } } | null>(null)
     const touchGrabRef = useRef<{ containerId: string; grab: Cell } | null>(null)
     const [hoverGripId, setHoverGripId] = useState<string | null>(null)
     const [settlingContainerId, setSettlingContainerId] = useState<string | null>(null)
     const settleTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-    // Appui tenu sur une prise tactile, en coordonnées du calque monde : l'anneau qui se remplit.
+    // Held press on a touch handle, in world-layer coordinates: the ring that fills up.
     const [holdPoint, setHoldPoint] = useState<{ x: number; y: number } | null>(null)
 
     const handleAddSideHover = useCallback((containerId: string, side: ContainerSide | null) => {
@@ -346,10 +347,10 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         setAddSide(side ? { containerId, side } : null)
     }, [])
 
-    // Une face n'accepte un voisin que si l'hôte sait où le poser : `containerAddPreview` est à la
-    // fois le rect du fantôme et le feu vert de la face. Sans lui, les 4 faces sont ouvertes.
-    // Calculé pour les seuls containers qui portent des marques, et hors du rendu : le tableau garde
-    // son identité pendant un pan, donc les marques ne se re-rendent pas à chaque frame.
+    // A face accepts a neighbor only if the host knows where to put it: `containerAddPreview` is both
+    // the ghost's rect and the face's green light. Without it, all 4 faces are open. Computed only for
+    // containers that carry marks, and outside the render: the array keeps its identity during a pan,
+    // so the marks do not re-render every frame.
     const addSidesByContainer = useMemo(() => {
         const map = new Map<string, readonly ContainerSide[]>()
         for (const id of new Set([hoverContainerId, selectedContainerId])) {
@@ -375,10 +376,10 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const [resizeState, setResizeState] = useState<{ containerId: string; handle: ContainerHandle } | null>(null)
     const [hoverHandle, setHoverHandle] = useState<ContainerHandle | null>(null)
 
-    // Ajuste la valeur initiale du zoom sur mobile sans casser l'hydratation (SSR rend toujours
-    // la valeur desktop, on resserre au montage côté client uniquement). Un cadrage restauré prime :
-    // sinon chaque reload mobile écraserait le zoom sauvegardé tout en gardant le pan. fitToContent
-    // prime aussi : la mesure du conteneur couvre déjà toutes les largeurs, ce palier la fausserait.
+    // Adjusts the initial mobile zoom without breaking hydration (SSR always renders the desktop value,
+    // tightened on mount client-side only). A restored framing wins: otherwise every mobile reload
+    // would overwrite the saved zoom while keeping the pan. fitToContent wins too: the container
+    // measurement already covers every width, this step would skew it.
     useEffect(() => {
         if (restoredRef.current || fitToContent) return
         if (typeof window !== 'undefined' && window.innerWidth < 768) {
@@ -400,11 +401,11 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
 
     const placedTiles = useMemo(() => tiles.filter(t => isPlaced(t.position)), [tiles])
 
-    // Boîte du contenu réel (spaces + agents) et zone navigable dérivée = contenu + marge, avec un
-    // plancher minimal. Le pan est borné à panBounds : on navigue autour du contenu, jamais dans un
-    // vide immense qui ferait perdre l'utilisateur. Réservé au board interactif (showViewControls) ;
-    // les usages read-only (fonds marketing, previews) gardent l'étendue héritée pour ne pas voir leur
-    // cadrage initial déplacé.
+    // Box of the real content (spaces + agents) and the navigable area derived from it = content +
+    // margin, with a minimum floor. The pan is bounded to panBounds: one navigates around the content,
+    // never in a huge void that would lose the user. Reserved for the interactive board
+    // (showViewControls); read-only uses (marketing backgrounds, previews) keep the inherited extent so
+    // their initial framing does not move.
     const contentBox = useMemo(() => contentWorldBox(placedTiles, containers, WORLD_OFFSET), [placedTiles, containers])
     const panBounds = useMemo<WorldBox>(() => {
         if (!showViewControls) return { left: -SVG_HALF_W, right: SVG_HALF_W, top: -SVG_HALF_H, bottom: SVG_HALF_H }
@@ -422,13 +423,13 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const panBoundsRef = useRef(panBounds)
     panBoundsRef.current = panBounds
 
-    // Borne le pan à la zone navigable (contenu + marge) : impossible de scroller dans le vide au-delà.
-    // Si cette zone est plus petite que le viewport (dézoom fort / peu de contenu), on recentre.
+    // Bounds the pan to the navigable area (content + margin): no scrolling into the void beyond. If
+    // that area is smaller than the viewport (strong zoom out / little content), recenter.
     const clampPan = useCallback((p: { x: number; y: number }, z: number) => {
         const container = containerRef.current
         if (!container) return p
         const rect = container.getBoundingClientRect()
-        // Container pas encore mesuré : les bornes s'inversent et clampAxis recentrerait silencieusement.
+        // Container not measured yet: the bounds invert and clampAxis would silently recenter.
         if (rect.width === 0 || rect.height === 0) return p
         const af = anchorFracRef.current
         const anchorX = rect.width * af.x
@@ -453,10 +454,10 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             const mouseX = clientX - rect.left
             const mouseY = clientY - rect.top
 
-            // `clientX` et `rect` sont en pixels écran, la grille raisonne en pixels locaux : si un
-            // ancêtre porte une mise à l'échelle CSS (une maquette réduite dans une dalle), les deux
-            // ne sont plus la même unité et le pointeur tombe à côté des tiles. Le rapport entre la
-            // boîte peinte et la boîte de mise en page donne ce facteur ; il vaut 1 sans transform.
+            // `clientX` and `rect` are in screen pixels, the grid reasons in local pixels: if an
+            // ancestor applies a CSS scale (a shrunken mockup inside a slab), the two are no longer the
+            // same unit and the pointer lands beside the tiles. The ratio between the painted box and
+            // the layout box gives this factor; it is 1 without a transform.
             const scale = container.offsetWidth > 0 ? rect.width / container.offsetWidth : 1
 
             const worldX = (mouseX - cx) / (zoom * scale) - pan.x
@@ -468,7 +469,6 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         [zoom, pan, anchorFrac]
     )
 
-    // Cellule 1×1 sous le curseur (containers : dessin, resize, sélection)
     const getGridCoordsFromClient = useCallback(
         (clientX: number, clientY: number) => {
             const g = getGameCoords(clientX, clientY)
@@ -487,8 +487,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         [getGameCoords]
     )
 
-    // Coordonnées « calque monde » brutes sous le curseur : les valeurs left/top qu'aurait un
-    // enfant du calque transformé pour s'aligner sous le pointeur (gameCoords - centre iso).
+    // Raw "world layer" coordinates under the cursor: the left/top values a child of the transformed
+    // layer would need to line up under the pointer (gameCoords - iso center).
     const getWorldCoords = useCallback(
         (clientX: number, clientY: number) => {
             const g = getGameCoords(clientX, clientY)
@@ -498,9 +498,9 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         [getGameCoords]
     )
 
-    // Ancre d'un footprint span×span centré sur le curseur (hover, drag, placement).
-    // Le décalage de (span-1)/2 tuiles centre le bloc sous le curseur ; pour span=2 →
-    // -TILE_H/2 (comportement historique), span=1 → aucun décalage.
+    // Anchor of a span×span footprint centered on the cursor (hover, drag, placement). The (span-1)/2
+    // tile offset centers the block under the cursor; span=2 gives -TILE_H/2 (historical behavior),
+    // span=1 no offset.
     const getTileAnchorFromClient = useCallback(
         (clientX: number, clientY: number, span = DEFAULT_SPAN) => {
             const g = getGameCoords(clientX, clientY)
@@ -536,7 +536,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     }
     useEffect(() => () => clearTimeout(settleTimerRef.current), [])
 
-    // Fin d'un déplacement à la main. Refusé ou annulé, le container revient en glissant.
+    // End of a hand move. Refused or cancelled, the container slides back.
     const finishBoxDrag = (commit: boolean) => {
         const drop = boxDropRef.current
         setBoxDrag(null)
@@ -547,7 +547,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const finishBoxDragRef = useRef(finishBoxDrag)
     finishBoxDragRef.current = finishBoxDrag
 
-    // Le container dont le sol est sous ce point. Une tile posée dessus reste à elle.
+    // The container whose floor is under this point. A tile placed on it still takes the hit.
     const containerGripAt = (clientX: number, clientY: number, cell: Cell | null) => {
         if (!onContainerMove || locked || mode === 'draw' || !cell) return null
         const c = containers.find(c => movable(c) && containerContainsCell(c, cell))
@@ -557,8 +557,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const containerGripAtRef = useRef(containerGripAt)
     containerGripAtRef.current = containerGripAt
 
-    // Résout un placement depuis un point écran, quel que soit le périphérique d'entrée. La souris
-    // et le tactile partagent ainsi strictement le même centrage, clamp et contrôle de collision.
+    // Resolves a placement from a screen point, whatever the input device. Mouse and touch thus share
+    // exactly the same centering, clamp and collision check.
     const resolvePlacementAtClientPoint = useCallback(
         (clientX: number, clientY: number) => {
             const rawAnchor = getTileAnchorFromClient(clientX, clientY, placeSpan)
@@ -571,26 +571,26 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         [getTileAnchorFromClient, placeSpan, clampPlacementToContainer, placementTargets, tiles, placingTileId, containers]
     )
 
-    // Borne l'ancre pour que tout le footprint span×span tienne dans le container visé. Ce n'est
-    // plus celui d'où la tile vient : tant que la référence était le container de départ, le
-    // fantôme y restait prisonnier et un déplacement vers un autre ne pouvait même pas s'exprimer.
+    // Bounds the anchor so the whole span×span footprint fits in the targeted container. That is no
+    // longer the one the tile comes from: while the reference was the starting container, the ghost
+    // stayed trapped in it and a move to another could not even be expressed.
     const clampAnchorToContainer = (containerId: string | null, span: number, anchor: { col: number; row: number }) => {
         const c = containerId ? containers.find(ct => ct.id === containerId) : null
         if (!c) return anchor
         return clampAnchorToRange(containerCellRange(c), span, anchor)
     }
 
-    // Le container d'arrivée s'annonce pendant le drag, et seulement quand ce n'est pas celui d'où
-    // la tile vient : un repositionnement interne n'a rien à signaler.
+    // The arrival container announces itself during the drag, and only when it is not the one the tile
+    // comes from: an internal reposition has nothing to report.
     const dragOriginContainerId = dragState ? tiles.find(t => t.id === dragState.tileId)?.containerId ?? null : null
     const dragTargetContainerId = dragState && dragState.containerId !== dragOriginContainerId ? dragState.containerId : null
 
-    // Dès que l'utilisateur cadre lui-même, la phase de restauration est close : sans ça, un board
-    // resté vide (contentBox null à vie) garderait le clamp réactif désactivé indéfiniment.
+    // As soon as the user frames the view themselves, the restore phase is over: otherwise a board that
+    // stayed empty (contentBox null forever) would keep the reactive clamp disabled indefinitely.
     const beginGesture = useCallback(() => {
         restorePendingRef.current = false
         userFramedRef.current = true
-        // L'utilisateur reprend la main : plus rien à filtrer, tout ce qui suit lui appartient.
+        // The user takes over: nothing left to filter, everything that follows is theirs.
         pushedCameraRef.current = null
         cancelAnim()
     }, [cancelAnim])
@@ -610,10 +610,9 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             e.preventDefault()
             beginGesture()
             if (e.ctrlKey || e.metaKey) {
-                // Pincement trackpad OU Cmd/Ctrl+molette souris → zoom (feel inchangé)
                 setZoom(z => Math.min(ISO_ZOOM.max, Math.max(ISO_ZOOM.min, z - e.deltaY * 0.001)))
             } else {
-                // Balayage 2 doigts → déplacement fluide 2D (inertie macOS gratuite)
+                // Two-finger swipe: smooth 2D pan (macOS inertia for free)
                 const z = zoomRef.current
                 setPan(p => clampPan({ x: p.x - e.deltaX / z, y: p.y - e.deltaY / z }, z))
             }
@@ -622,10 +621,10 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         return () => container.removeEventListener('wheel', handleWheel)
     }, [gestures, clampPan, beginGesture])
 
-    // Dézoomer agrandit le viewport monde, et le contenu peut bouger (space créé/déplacé/supprimé) :
-    // re-borne le pan pour ne pas laisser un bord vide apparaître ni du contenu devenir injoignable.
-    // Tant qu'un cadrage restauré n'a pas vu de contenu réel, panBounds vaut le plancher MIN_HALF_*
-    // et ramènerait un pan légitimement lointain vers l'origine : on attend contentBox.
+    // Zooming out enlarges the world viewport, and the content can move (space created/moved/deleted):
+    // re-bounds the pan so no empty edge shows and no content becomes unreachable. While a restored
+    // framing has not seen real content, panBounds is the MIN_HALF_* floor and would pull a
+    // legitimately distant pan back to the origin: wait for contentBox.
     useEffect(() => {
         if (restorePendingRef.current) {
             if (!contentBox) return
@@ -637,24 +636,24 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const onCameraChangeRef = useRef(onCameraChange)
     onCameraChangeRef.current = onCameraChange
 
-    // Caméra pilotée : relue à chaque changement de **valeur**. Les dépendances sont scalaires à
-    // dessein — un hôte qui recalcule son cadrage en plein render passe un objet neuf à chaque fois,
-    // et `setPan` avec un objet neuf n'est jamais Object.is-égal : la boucle serait infinie.
+    // Driven camera: re-read on every change of **value**. The dependencies are scalar on purpose: a
+    // host that recomputes its framing mid-render passes a new object each time, and `setPan` with a
+    // new object is never Object.is-equal, so the loop would be infinite.
     useEffect(() => {
         if (!camera) return
-        // Vrai même quand la prop arrive après le montage : l'hôte possède le cadrage, le palier
-        // mobile et fitToContent se retirent pour de bon.
+        // True even when the prop arrives after mount: the host owns the framing, so the mobile step
+        // and fitToContent step aside for good.
         restoredRef.current = true
 
         const previous = requestedCameraRef.current
         requestedCameraRef.current = camera
         if (previous && previous.zoom === camera.zoom && previous.pan.x === camera.pan.x && previous.pan.y === camera.pan.y) return
 
-        // Le zoom n'est pas borné aux ISO_ZOOM du geste : ce sont des limites de manipulation, pas
-        // une contrainte de scène, et un hôte qui demande davantage sait ce qu'il cadre.
+        // The zoom is not bounded to the gesture's ISO_ZOOM: those are manipulation limits, not a scene
+        // constraint, and a host asking for more knows what it frames.
         const nextPan = clampPan(camera.pan, camera.zoom)
-        // Un premier cadrage se pose, il ne se joue pas : glisser depuis un défaut arbitraire
-        // montrerait un plan que la scène n'a jamais eu.
+        // A first framing is placed, not played: sliding from an arbitrary default would show a shot
+        // the scene never had.
         if (previous) animate(cameraTransitionMs)
         pushedCameraRef.current = { pan: nextPan, zoom: camera.zoom }
         setZoom(camera.zoom)
@@ -662,20 +661,21 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [camera?.zoom, camera?.pan.x, camera?.pan.y, cameraTransitionMs, clampPan, animate])
 
-    // Comparé par valeur et jamais consommé : clampPan rend toujours un objet neuf, donc un
-    // changement de zoom fait repasser ici un `pan` de valeur identique, qu'un filtre à usage unique
-    // laisserait fuiter vers l'hôte.
+    // Compared by value and never consumed: clampPan always returns a new object, so a zoom change
+    // makes a `pan` of identical value pass through here again, which a single-use filter would leak to
+    // the host.
     useEffect(() => {
         const pushed = pushedCameraRef.current
         if (pushed && pushed.zoom === zoom && pushed.pan.x === pan.x && pushed.pan.y === pan.y) return
         onCameraChangeRef.current?.({ pan, zoom })
     }, [pan, zoom])
 
-    // Lu par ref : le recouvrement de l'hôte change sans que le recentrage, un ordre, doive se rejouer.
+    // Read through a ref: the host's overlap changes without the recentering, an order, having to
+    // replay.
     const frameInsetRef = useRef(frameInset)
     frameInsetRef.current = frameInset
 
-    // Recentre la vue sur le contenu (fit-to-content) : filet de sécurité quand l'utilisateur s'est perdu.
+    // Recenters the view on the content (fit-to-content): safety net when the user got lost.
     const recenterView = useCallback(() => {
         const container = containerRef.current
         if (!container) return
@@ -692,9 +692,9 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         setPan(clampPan(camera.pan, camera.zoom))
     }, [clampPan, initialZoomDesktop, beginFraming])
 
-    // La valeur du montage fait référence : ce qui déclenche, c'est le changement. Comparé à la
-    // dernière valeur traitée et non aux seules dépendances, parce que recenterView change
-    // d'identité et rejouerait le cadrage sans que l'hôte ait rien demandé.
+    // The mount value is the reference: what triggers is the change. Compared with the last processed
+    // value and not just the dependencies, because recenterView changes identity and would replay the
+    // framing without the host asking for anything.
     const recenterSignalRef = useRef(recenterSignal)
     useEffect(() => {
         if (recenterSignal === recenterSignalRef.current) return
@@ -714,8 +714,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             const rect = layoutBox(container)
             const box = tileBox(tile.position.col, tile.position.row, spanOf(tile), WORLD_OFFSET)
             const nextZoom = Math.max(zoomRef.current, initialZoomDesktop)
-            // Un recouvrement qui mangerait presque tout le canvas ne laisse rien où centrer : on
-            // retombe alors sur le milieu du conteneur.
+            // An overlap that would eat almost the whole canvas leaves nothing to center in: fall back
+            // to the middle of the container.
             const insetRight = request.insetRight && request.insetRight < rect.width * 0.75 ? request.insetRight : 0
             const pan = { x: -(box.left + box.width / 2) - insetRight / 2 / nextZoom, y: -(box.top + box.height / 2) }
             setZoom(nextZoom)
@@ -732,16 +732,15 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     }, [focusRequest, focusTile])
 
     const { left: insetLeft, right: insetRight } = frameInset
-    // Le premier cadrage se pose, les suivants glissent : il n'y a qu'au montage qu'une scène
-    // arrive de nulle part. Après, un recadrage répond toujours à quelque chose que l'utilisateur
-    // vient de voir bouger — un panneau qui s'ouvre et prend sa bande, une fenêtre qu'on
-    // redimensionne — et sauter le zoom et le centre pendant que la cause, elle, glisse, se lit
-    // comme un décrochage. `animate()` n'arme que la transition CSS, sans poser `userFramed` : le
-    // cadrage automatique reste au travail, contrairement à `beginFraming`.
+    // The first framing is placed, later ones slide: only at mount does a scene arrive from nowhere.
+    // Afterwards, a reframe always answers something the user just saw move (a panel opening and taking
+    // its band, a window being resized), and skipping zoom and center while the cause slides reads as a
+    // glitch. `animate()` only arms the CSS transition, without setting `userFramed`: auto-framing
+    // keeps working, unlike `beginFraming`.
     const fittedRef = useRef(false)
-    // Cadrage mesuré sur le conteneur (fitToContent), au montage puis à chaque redimensionnement.
-    // Il ne dépend que de la taille du conteneur : la boîte de contenu est lue par ref, pour qu'un
-    // changement de tuiles — qui raconte une étape — ne déplace jamais la caméra.
+    // Framing measured on the container (fitToContent), at mount then on every resize. It depends only
+    // on the container size: the content box is read through a ref, so a tile change, which tells a
+    // step, never moves the camera.
     useEffect(() => {
         const container = containerRef.current
         if (!fitToContent || !container || restoredRef.current) return
@@ -781,7 +780,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             if (!container || !target) return
             beginFraming(CONTAINER_FOCUS_MS)
             const diamond = containerWorldBox(target, WORLD_OFFSET)
-            // Le libellé se dresse sur l'arête haut-gauche du losange : on lui garde sa hauteur.
+            // The label stands on the diamond's top-left edge: keep its height.
             const box = { ...diamond, top: diamond.top - TILE_W }
             const inset = { left: frameInsetRef.current.left, right: Math.max(frameInsetRef.current.right, insetRight) }
             const camera = fitCamera(box, layoutBox(container), CONTAINER_FOCUS_MAX_ZOOM, TILE_W, inset)
@@ -814,7 +813,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         const cell = getGridCoords(e)
         if (!cell) return
 
-        // Placement d'une tile : elle doit tenir entièrement dans un container et ne pas chevaucher une autre tile.
+        // Placing a tile: it must fit entirely in a container and not overlap another tile.
         if (placementActive && onConfirmPlacement) {
             const placement = resolvePlacementAtClientPoint(e.clientX, e.clientY)
             if (!placement) return
@@ -823,14 +822,13 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             return
         }
 
-        // Pan explicite (molette enfoncée / Alt)
         if (e.button === 1 || e.altKey) {
             startPan(e)
             return
         }
 
-        // Le vrai événement `contextmenu` ouvre le menu Radix dans l'hôte. Ici on empêche seulement
-        // un clic droit sur une cible menuable de démarrer un pan avant l'ouverture du menu.
+        // The real `contextmenu` event opens the Radix menu in the host. Here we only keep a right
+        // click on a menu-able target from starting a pan before the menu opens.
         if (e.button === 2) {
             if (onTileContextMenu) {
                 const t = getTileFromClient(e.clientX, e.clientY, tiles.filter(t => t.selectable !== false))
@@ -844,20 +842,18 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             return
         }
 
-        // Mode dessin de container
         if (mode === 'draw' && onCreateContainerRequest) {
             setDrawStart(cell)
             setDrawEnd(cell)
             return
         }
 
-        // Poignées de resize du container sélectionné
         if (selectedContainerId && onResizeContainerLocal) {
             const c = containers.find(c => c.id === selectedContainerId)
             const handle = c && !c.readOnly ? handleAtCell(c, cell) : null
             if (c && handle) {
-                // Sans capture, un agrandissement qui passe sous le panneau latéral perd ses
-                // pointermove et son pointerup : le container n'est jamais committé.
+                // Without capture, an enlargement that passes under the side panel loses its
+                // pointermove and pointerup: the container is never committed.
                 e.currentTarget.setPointerCapture(e.pointerId)
                 setResizeState({ containerId: c.id, handle })
                 onResizingContainerChange?.(c.id)
@@ -872,7 +868,6 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             return
         }
 
-        // Clic sur une tile → sélection (+ drag si déplaçable)
         const clickedTile = onTileSelect || onTileMove ? getTileFromClient(e.clientX, e.clientY, tiles) : undefined
         if (clickedTile) {
             const canSelect = clickedTile.selectable ?? !!onTileSelect
@@ -881,7 +876,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             // is refused.
             const refusable = !canDrag && clickedTile.draggable === false && !!onTileMove && !!onTileMoveRefused
             if (canDrag || refusable) {
-                // La capture garantit qu'un relâchement hors du board finit quand même dans handlePointerUp.
+                // Capture guarantees a release outside the board still ends in handlePointerUp.
                 e.currentTarget.setPointerCapture(e.pointerId)
                 pendingDragRef.current = {
                     tileId: clickedTile.id,
@@ -901,7 +896,6 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             }
         }
 
-        // Clic sur un container → sélection
         const clickedContainer = onContainerSelect ? containers.find(c => containerContainsCell(c, cell)) : undefined
         if (clickedContainer) {
             onContainerSelect?.(clickedContainer.id)
@@ -909,7 +903,6 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             return
         }
 
-        // Zone vide → désélection + pan
         onTileSelect?.(null)
         onContainerSelect?.(null)
         startPan(e)
@@ -918,7 +911,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
     const handlePointerMove = (e: React.PointerEvent) => {
         if (e.pointerType === 'touch') return
 
-        // Appui pas encore promu en drag : ni hover ni pan tant que le seuil n'est pas franchi.
+        // Press not yet promoted to a drag: no hover nor pan until the threshold is crossed.
         const pending = pendingDragRef.current
         if (pending) {
             if (Math.hypot(e.clientX - pending.origin.x, e.clientY - pending.origin.y) < DRAG_THRESHOLD_PX) return
@@ -959,8 +952,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         setHoverGripId(containerGripAt(e.clientX, e.clientY, cell))
         const hoverSpan = placementActive ? placeSpan : DEFAULT_SPAN
         const anchor = getTileAnchorFromClient(e.clientX, e.clientY, hoverSpan)
-        // Le surlignage de case est peint au-dessus des Box : sous le curseur d'une pastille il la
-        // traverserait.
+        // The cell highlight is painted above the Boxes: under a pill's cursor it would go through it.
         const overPill = !placementActive && e.target instanceof Element && !!e.target.closest('.iso-placeholder-label')
         if (overPill) {
             setHoverCell(null)
@@ -991,10 +983,10 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         if (dragState) {
             const dragAnchor = getTileAnchorFromClient(e.clientX, e.clientY, dragState.span)
             if (!dragAnchor) return
-            // C'est la cellule sous le pointeur qui désigne un container, comme partout ailleurs
-            // ici, et non le footprint, qui chevauche deux containers dès qu'on approche d'un bord.
-            // À défaut, on garde le dernier survolé : repasser par le vide qui sépare deux Box
-            // renverrait sinon le fantôme se coller à celle d'où il vient, le temps d'une cellule.
+            // The cell under the pointer designates a container, as everywhere else here, not the
+            // footprint, which straddles two containers near an edge. Failing that, keep the last
+            // hovered one: passing through the void between two Boxes would otherwise send the ghost to
+            // stick to the one it came from, for one cell.
             const hovered = dragState.containerId && cell ? containers.find(c => containerContainsCell(c, cell)) : undefined
             const containerId = hovered?.id ?? dragState.containerId
             if (containerId !== dragState.containerId) setDragState({ ...dragState, containerId })
@@ -1019,7 +1011,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
         setIsPanning(false)
 
-        // Relâché sans avoir franchi le seuil : c'était un clic. Un pointercancel ne sélectionne rien.
+        // Released without crossing the threshold: it was a click. A pointercancel selects nothing.
         const pending = pendingDragRef.current
         if (pending) {
             pendingDragRef.current = null
@@ -1058,7 +1050,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             const rowStart = Math.min(drawStart.row, drawEnd.row)
             const rowEnd = Math.max(drawStart.row, drawEnd.row)
 
-            // un container doit respecter le même plancher que le resize
+            // A container must respect the same floor as resize
             if (colEnd - colStart >= MIN_CONTAINER_SPAN - 1 && rowEnd - rowStart >= MIN_CONTAINER_SPAN - 1) {
                 onCreateContainerRequest({ colStart, rowStart, colEnd, rowEnd })
             }
@@ -1102,8 +1094,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 setZoom(z => Math.min(ISO_ZOOM.max, Math.max(ISO_ZOOM.min, z * scaleFactor)))
             },
             onTap(clientX: number, clientY: number) {
-                // En placement, le tap remplace le hover/clic de la souris. Un tap invalide garde le
-                // brouillon actif et laisse son ghost rouge visible pour indiquer où réessayer.
+                // In placement, the tap replaces the mouse hover/click. An invalid tap keeps the draft
+                // active and leaves its red ghost visible to show where to retry.
                 if (placementActive && onConfirmPlacement) {
                     const placement = resolvePlacementAtClientPoint(clientX, clientY)
                     if (!placement) return
@@ -1133,7 +1125,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                     onContainerSelect?.(null)
                 }
             },
-            // Au doigt, le sol se prend par un appui tenu, pour ne pas voler le pan.
+            // On touch, the floor is taken by a held press, so as not to steal the pan.
             grabAt(clientX: number, clientY: number) {
                 if (placementActive || boxDragRef.current) return false
                 const cell = getGridCoordsFromClient(clientX, clientY)
@@ -1166,7 +1158,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
 
     useTouchGestures(containerRef, touchCallbacks, gestures)
 
-    // Échap repose le container à sa place.
+    // Escape puts the container back in place.
     const draggingBox = !!boxDrag
     useEffect(() => {
         if (!draggingBox) return
@@ -1184,8 +1176,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             return
         }
 
-        // Ne pas preventDefault sur une cible valide : l'événement doit remonter jusqu'au
-        // ContextMenuTrigger Radix qui possède l'ancre virtuelle au pointeur.
+        // Do not preventDefault on a valid target: the event must bubble up to the Radix
+        // ContextMenuTrigger, which owns the virtual anchor at the pointer.
         if (onTileContextMenu) {
             const tile = getTileFromClient(e.clientX, e.clientY, tiles.filter(tile => tile.selectable !== false))
             if (tile) {
@@ -1202,7 +1194,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             }
         }
 
-        // Le fond ne possède pas de menu applicatif et ne doit pas afficher celui du navigateur.
+        // The background has no application menu and must not show the browser's.
         e.preventDefault()
     }
 
@@ -1210,20 +1202,19 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
 
     const patternPath = `M ${TILE_W / 2} 0 L ${TILE_W} ${TILE_H / 2} L ${TILE_W / 2} ${TILE_H} L 0 ${TILE_H / 2} Z`
 
-    // Un id par grille : `url(#…)` se résout sur le premier élément du document qui porte cet id, donc
-    // un board ouvert par-dessus un autre hériterait de l'épaisseur de trait calculée pour le zoom du
-    // premier.
+    // One id per grid: `url(#…)` resolves to the first element of the document carrying that id, so a
+    // board opened over another would inherit the stroke width computed for the first one's zoom.
     const floorPatternId = `isoTile-${useId()}`
     const svgHalfW = SVG_HALF_W
     const svgHalfH = SVG_HALF_H
 
     const resolvedShowLinks = showLinks ?? liveLinks.length > 0
 
-    // Poignée sous le curseur : celle qu'on drague, sinon celle qu'on survole.
+    // Handle under the cursor: the one being dragged, otherwise the one hovered.
     const engagedHandle = resizeState?.handle ?? hoverHandle
 
-    // Tile sous le curseur. Calculée ici plutôt que dans le rendu de chaque bloc : sa bulle de
-    // statut se rend hors de lui, et n'a donc pas accès au survol local d'un TileBlock.
+    // Tile under the cursor. Computed here rather than in each block's render: its status bubble
+    // renders outside it, and so has no access to a TileBlock's local hover.
     const hoveredTile =
         interactive && !dragState && !boxDrag && !placementActive && hoverCell != null
             ? placedTiles.find(t => t.id === hoverTileId)
@@ -1238,7 +1229,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         : boxDrag
           ? 'cursor-grabbing'
           : engagedHandle
-          ? // À l'écran, les pointes haut/bas du losange se déplacent verticalement, gauche/droite horizontalement.
+          ? // On screen, the top/bottom points of the diamond move vertically, left/right horizontally.
             engagedHandle === 'top' || engagedHandle === 'bottom'
               ? 'cursor-ns-resize'
               : 'cursor-ew-resize'
@@ -1252,7 +1243,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 ? 'cursor-crosshair'
                 : 'cursor-default'
 
-    // Narration des toasts « vivants » pour les lecteurs d'écran (le canvas est purement visuel).
+    // Narration of "live" toasts for screen readers (the canvas is purely visual).
     const latestToast = toasts.length > 0 ? toasts[toasts.length - 1] : null
     const liveMessage = latestToast
         ? (() => {
@@ -1273,7 +1264,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
             data-iso-paused={paused || !onScreen ? '' : undefined}
             className={`absolute inset-0 overflow-hidden select-none ${cursorClass}${className ? ` ${className}` : ''}`}
             style={{
-                // scrollGestures off → on laisse le scroll natif de la page passer par-dessus la grille
+                // scrollGestures off: let the page's native scroll pass over the grid
                 touchAction: gestures ? 'none' : 'auto',
                 ...(mask ? { maskImage: mask, WebkitMaskImage: mask } : {}),
             }}
@@ -1287,8 +1278,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 setHoverCell(null)
                 setHoverContainerId(null)
                 setHoverGripId(null)
-                // Filet : si un « + » a disparu sous le pointeur (container supprimé), sortir du
-                // canvas remet le drapeau à plat plutôt que de figer le survol pour de bon.
+                // Safety net: if a "+" vanished under the pointer (container deleted), leaving the
+                // canvas resets the flag instead of freezing the hover for good.
                 overAddHandleRef.current = false
                 setAddSide(null)
             }}
@@ -1319,7 +1310,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 </svg>
 
                 {boxDrop && (
-                    // La place quittée reste marquée pendant le geste.
+                    // The vacated spot stays marked during the gesture.
                     <ContainerBlock container={{ ...boxDrop.source, id: `${boxDrop.source.id}:origin`, label: null, cta: undefined, ghost: true }} worldOffset={worldOffset} selected={false} still />
                 )}
 
@@ -1433,15 +1424,14 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                     })}
                 </BuddyZoomProvider>
 
-                {/* Ce que dit la couleur du bloc survolé. Rendue en frère des tiles et non dans
-                    TileBlock : le bloc pose son propre contexte d'empilement, la pastille passerait
-                    donc derrière les tuiles qui se tiennent devant lui. Montée en permanence, car
-                    c'est elle qui tient sa sortie — la démonter au départ du curseur la couperait
-                    net. */}
+                {/* What the hovered block's color says. Rendered as a sibling of the tiles and not inside
+                    TileBlock: the block creates its own stacking context, so the pill would go behind the
+                    tiles standing in front of it. Always mounted, since it holds its own exit: unmounting
+                    it when the cursor leaves would cut it short. */}
                 <TileStatusBubble tile={hoveredTile ?? null} worldOffset={worldOffset} reducedMotion={reducedMotion} />
                 <TileResultsCard tile={hoveredTile ?? null} selected={!!hoveredTile && hoveredTile.id === selectedTileId} worldOffset={worldOffset} reducedMotion={reducedMotion} />
 
-                {/* Toasts « vivants » : montrent ce que fait chaque tile (réflexion → action). */}
+                {/* Live toasts: show what each tile is doing (reasoning → action). */}
                 {toasts.map(toast => {
                     const tile = placedTiles.find(t => t.id === toast.tileId)
                     if (!tile) return null
@@ -1449,7 +1439,8 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                 })}
 
                 {holdPoint && (
-                    // Contre-échelle : l'anneau entoure un doigt, il garde sa taille écran à tout zoom.
+                    // Counter-scale: the ring surrounds a finger, so it keeps its screen size at any
+                    // zoom.
                     <div className="absolute pointer-events-none" style={{ left: holdPoint.x, top: holdPoint.y, zIndex: 99999, transform: `scale(${1 / zoom})` }}>
                         <div className="iso-hold-ring" />
                     </div>

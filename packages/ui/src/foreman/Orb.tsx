@@ -22,26 +22,26 @@ const LOOK_Y = 2.2
 const WANDER = 0.5
 
 const DEGREES = Math.PI / 180
-// Jusqu'où la boule se tourne vers ce qu'elle regarde.
+// How far the orb turns toward what it looks at.
 const TURN_TO_X = 42 * DEGREES
 const TURN_TO_Y = 24 * DEGREES
 const NOD_RATE = 7
-// En réflexion la boule fait un tour complet sur elle-même, à l'entrée dans l'état puis de loin en loin.
+// While thinking the orb makes a full turn on itself, on entering the state and then every so often.
 const SPIN_SECONDS = 0.7
 const SPIN_EVERY = 5
-// Au repos et à l'écoute, le regard et la rotation sont lents : 15 et 30 images par seconde suffisent à
-// l'œil, et chaque écriture redessine toute la boule de verre (RER-537). La boule de l'en-tête écoute
-// tant que le panneau est ouvert, c'est-à-dire tout le temps sur le board.
+// At rest and listening, the gaze and the rotation are slow: 15 and 30 frames per second are enough
+// for the eye, and every write redraws the whole glass orb (RER-537). The header orb listens as long
+// as the panel is open, which is all the time on the board.
 const FRAME_MS: Partial<Record<OrbActivity, number>> = { idle: 1000 / 15, listening: 1000 / 30 }
-// Ces cadences tombent pile sur 2 ou 4 images d'un écran à 60 Hz, et le navigateur arrondit l'heure
-// qu'il donne à chaque image : sans cette marge, il manquait souvent un rien et la boule attendait
-// une image de plus (20 et 13 images par seconde au lieu de 30 et 15).
+// These rates land exactly on 2 or 4 frames of a 60 Hz screen, and the browser rounds the time it
+// gives each frame: without this margin it often fell just short and the orb waited one more frame
+// (20 and 13 frames per second instead of 30 and 15).
 const FRAME_SLACK_MS = 4
-// Le plus long écart compté entre deux images quand la boule suit chaque image : au-delà, l'onglet a
-// dormi, et la boule reprendrait d'un bond.
+// The longest gap counted between two frames when the orb follows every frame: beyond it the tab
+// slept, and the orb would resume with a jump.
 const MAX_GAP_MS = 40
 const HALF_FRAME_MS = 1000 / 120
-// En deçà, les yeux et la tête sont revenus à leur place : un pas de plus ne se verrait pas.
+// Below this, the eyes and head are back in place: one more step would not show.
 const SETTLED_LOOK = 0.05
 const SETTLED_ANGLE = 1 * DEGREES
 
@@ -49,30 +49,30 @@ function easeInOut(progress: number) {
     return progress < 0.5 ? 2 * progress * progress : 1 - (-2 * progress + 2) ** 2 / 2
 }
 
-/** Où la bille regarde : une direction normalisée autour de son centre, -1…1 sur chaque axe. */
+/** Where the orb looks: a direction normalised around its centre, -1…1 on each axis. */
 export type OrbGaze = { x: number; y: number }
 
 export type OrbProps = {
     state?: OrbActivity
-    /** Le diamètre de la boule : son ombre et son rebond débordent de cette boîte. */
+    /** The orb's diameter: its shadow and bounce overflow this box. */
     size: number
     onClick?: () => void
     label?: string
-    /** Fige la boule. Deux orbes coexistent le temps d'un fondu, une seule doit bouger. */
+    /** Freezes the orb. Two orbs coexist during a crossfade, only one may move. */
     paused?: boolean
     /**
-     * Ce que la bille regarde, lu à chaque frame : une ref plutôt qu'une valeur, pour suivre un
-     * pointeur sans re-render. `null` rend le regard à sa dérive habituelle.
+     * What the orb looks at, read every frame: a ref rather than a value, to follow a pointer
+     * without re-rendering. `null` gives the gaze back to its usual drift.
      */
     gaze?: RefObject<OrbGaze | null>
-    /** Vers où la bille est tournée au repos : vers ce qu'elle accompagne. */
+    /** Where the orb faces at rest: toward what it accompanies. */
     facing?: ForemanFacing
     className?: string
 }
 
 /**
- * Le Foreman : une boule de verre indigo, deux yeux ronds sur une plaque sombre. Les quatre états ne
- * changent jamais la forme ni la matière, seulement le rythme du rebond, du reflet et du regard.
+ * The Foreman: an indigo glass orb, two round eyes on a dark plate. The four states never change the
+ * shape or the material, only the rhythm of the bounce, the glint and the gaze.
  */
 export function Orb(props: OrbProps) {
     const portraits = useCoworkerPortraits()
@@ -95,21 +95,21 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
     const t = useKitTranslations()
     const reducedMotion = usePrefersReducedMotion()
     const rest = foremanFaceRest(facing)
-    // Un état et non un `useRef` : la racine passe de `button` à `span` quand `onClick` tombe (le
-    // dock, une fois ouvert), React remonte tout le sous-arbre, et l'observer de `useOnScreen` resterait
-    // sur l'ancien span détaché. Un nouvel objet ref par élément relance son effet.
+    // State rather than a `useRef`: the root switches from `button` to `span` when `onClick` goes
+    // away (the dock, once open), React remounts the whole subtree, and the `useOnScreen` observer
+    // would stay on the old detached span. A new ref object per element reruns its effect.
     const [ball, setBall] = useState<HTMLSpanElement | null>(null)
     const ballRef = useMemo(() => ({ current: ball }), [ball])
     const eyesRef = useRef<SVGGElement>(null)
     const tuningRef = useRef<OrbTuning>({ ...ORB_TUNING[state] })
     const faceRef = useRef<SVGGElement>(null)
     const clockRef = useRef({ gaze: 0, lookX: 0, lookY: 0, turn: 0, nod: 0, yaw: rest.yaw, pitch: rest.pitch, spin: 1, spinSide: 1, nextSpin: 0, atRest: true })
-    // Hors de l'écran, personne ne voit son regard dériver : la boucle cesse d'écrire. Elle tournait
-    // jusqu'ici tant que la page vivait — deux `transform` de SVG par image, à six écrans de là.
+    // Offscreen nobody sees its gaze drift: the loop stops writing. It used to run as long as the
+    // page lived (two SVG `transform`s per frame, six screens away).
     const onScreen = useOnScreen(ballRef)
     const still = reducedMotion || paused || !onScreen
 
-    // Rien ne passe par un re-render : la boucle n'écrit qu'un `transform` sur les yeux et le visage.
+    // Nothing goes through a re-render: the loop only writes a `transform` on the eyes and the face.
     const step = (deltaMs: number) => {
         const dt = Math.min(deltaMs / 1000, 0.1)
         const tuning = tuningRef.current
@@ -117,13 +117,13 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
         approachTuning(tuning, ORB_TUNING[state], dt)
         clock.gaze += dt * tuning.gazeRate
 
-        // Le regard balaie deux sinusoïdes incommensurables : une seule ferait un va-et-vient de
-        // métronome, et c'est ce qui trahit tout de suite une boucle.
+        // The gaze sweeps two incommensurable sinusoids: a single one would swing like a metronome,
+        // which gives a loop away at once.
         const wander = (Math.sin(clock.gaze * 1.7) * 0.6 + Math.sin(clock.gaze * 4.3 + 1.1) * 0.4) * WANDER * tuning.gaze
         const lift = (Math.sin(clock.gaze * 1.1 + 2.3) * 0.5 + Math.sin(clock.gaze * 3.1) * 0.3) * WANDER * tuning.gaze * 0.55
 
-        // Un regard posé sur quelque chose garde un reste de dérive, sinon les yeux se figent comme
-        // ceux d'une poupée ; il y va et en revient en douceur plutôt que d'y sauter.
+        // A gaze set on something keeps a trace of drift, otherwise the eyes freeze like a doll's; it
+        // goes there and back smoothly instead of jumping.
         const target = gaze?.current ?? null
         const ease = 1 - Math.exp(-dt * 9)
         clock.lookX += ((target ? target.x * LOOK_X : 0) - clock.lookX) * ease
@@ -131,8 +131,8 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
         const drift = target ? 0.3 : 1
         eyesRef.current?.setAttribute('transform', `translate(${(wander * drift + clock.lookX).toFixed(3)} ${(lift * drift + clock.lookY).toFixed(3)})`)
 
-        // La tête suit les yeux avec un temps de retard : c'est la boule entière qui pivote, les
-        // reflets ne bougent pas, et c'est ce qui la fait lire comme une sphère.
+        // The head follows the eyes a beat late: the whole orb pivots while the glints stay put, which
+        // makes it read as a sphere.
         clock.turn += dt * tuning.turnRate
         clock.nod += dt * NOD_RATE
         const headEase = 1 - Math.exp(-dt * 6)
@@ -159,8 +159,8 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
         faceRef.current?.setAttribute('transform', foremanFacePose(yaw, pitch))
         clock.atRest = false
     }
-    // Un tour entamé en réflexion, ou une tête qui revient de ce qu'elle regardait, finit à pleine
-    // cadence : à 15 images par seconde, il se ferait en quelques sauts.
+    // A turn begun while thinking, or a head coming back from what it was looking at, finishes at
+    // full rate: at 15 frames per second it would take a few jumps.
     const settled = () => {
         const clock = clockRef.current
         return (
@@ -181,15 +181,15 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
         frameMsRef.current = frameMs
     })
 
-    // Une boucle à soi plutôt que `useAnimationFrame` de motion : celle-ci reste inscrite tant que la
-    // boule est montée, et une boule figée, cachée ou hors écran faisait encore produire au navigateur
-    // une image par rafraîchissement d'écran. Celle-ci s'arrête vraiment. Même pas de temps que motion :
-    // 1/60 s à la première image, puis l'écart réel borné entre 1 et 40 ms. Au repos ou à l'écoute, posée et
-    // sans rien à suivre, elle n'avance la boule qu'à la cadence de `FRAME_MS`, du temps cumulé depuis,
-    // et dort entre deux pas : chaque `requestAnimationFrame` fait produire une image au navigateur, et
-    // en demander une à chaque rafraîchissement pour n'en dessiner qu'une sur quatre occupait le main
-    // thread du board au repos (RER-766). Le réveil tombe une demi-image avant le pas suivant, plus tôt
-    // quand le timer est parti trop tard pour l'image visée (main thread chargé, timers de Windows).
+    // Its own loop rather than motion's `useAnimationFrame`: that one stays registered while the orb
+    // is mounted, and a frozen, hidden or offscreen orb still made the browser produce a frame per
+    // screen refresh. This one really stops. Same time step as motion: 1/60 s on the first frame,
+    // then the real gap clamped between 1 and 40 ms. At rest or listening, settled and with nothing
+    // to follow, it only advances the orb at the `FRAME_MS` rate, from the time accumulated since,
+    // and sleeps between steps: every `requestAnimationFrame` makes the browser produce a frame, and
+    // asking for one at every refresh to draw only one in four kept the board's main thread busy at
+    // rest (RER-766). The wake-up lands half a frame before the next step, earlier when the timer
+    // fired too late for the targeted frame (busy main thread, Windows timers).
     useEffect(() => {
         if (still) return
         let frame = 0
@@ -228,7 +228,7 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
         return () => {
             clearTimeout(wake)
             cancelAnimationFrame(frame)
-            // Une boule figée en plein tour resterait sans visage.
+            // An orb frozen mid-turn would be left without a face.
             if (clockRef.current.atRest) return
             const rest = restRef.current
             faceRef.current?.setAttribute('transform', foremanFacePose(rest.yaw, rest.pitch))

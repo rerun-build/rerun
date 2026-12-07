@@ -26,29 +26,29 @@ export type BadgeTone = NonNullable<BorderBeamProps['tone']>
 
 export interface BadgeProps extends VariantProps<typeof badgeVariants> {
     children: ReactNode
-    /** Couleur de l'anneau et du texte. Défaut 'brand'. */
+    /** Color of the ring and the text. Default 'brand'. */
     tone?: BadgeTone
-    /** Forme du BorderBeam. Défaut 'ring'. */
+    /** Shape of the BorderBeam. Default 'ring'. */
     pattern?: BorderBeamProps['pattern']
-    /** Fait tourner l'anneau. Défaut false (statique). */
+    /** Spins the ring. Default false (static). */
     animated?: boolean
-    /** Glow autour de l'anneau. Défaut true. */
+    /** Glow around the ring. Default true. */
     glow?: boolean
-    /** Applique le balayage TextShimmer sur le texte (children string uniquement). Défaut false. */
+    /** Applies the TextShimmer sweep to the text (string children only). Default false. */
     shimmer?: boolean
-    /** Largeur du trough shimmer en px (shimmer only). Défaut 16. */
+    /** Width of the shimmer trough in px (shimmer only). Default 16. */
     spread?: number
-    /** Contenu rendu avant le texte, hors shimmer (facepile, icône…). */
+    /** Content rendered before the text, outside the shimmer (facepile, icon...). */
     leading?: ReactNode
-    /** Contenu rendu après le texte, hors shimmer (flèche, compteur…). */
+    /** Content rendered after the text, outside the shimmer (arrow, counter...). */
     trailing?: ReactNode
     className?: string
 }
 
 /**
- * Pill « themed » : anneau BorderBeam + texte teinté au ton, avec fond soft,
- * transparent ou contrasté pour les médias. Décline les tons du BorderBeam en tailles sm/md/lg. Le shimmer
- * animé (héritage de ShinyText) est optionnel via `shimmer`.
+ * Themed pill: BorderBeam ring + text tinted to the tone, with a soft, transparent or high-contrast
+ * background for media. Turns the BorderBeam tones into sm/md/lg sizes. The animated shimmer (inherited
+ * from ShinyText) is optional via `shimmer`.
  */
 export function Badge({
     children,

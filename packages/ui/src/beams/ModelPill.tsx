@@ -5,11 +5,11 @@ import type { ModelLogoSlug } from './model-logos'
 
 export type ModelPillItem = { name: string; logo: ModelLogoSlug }
 
-// La pastille « une marque, un modèle » : un anneau figé plutôt qu'un faisceau qui tourne, parce
-// qu'elle apparait rarement seule. Douze qui tournent en même temps, c'est un sapin de Noël.
+// The "one brand, one model" pill: a frozen ring rather than a rotating beam, because it is rarely alone.
+// Twelve spinning at once looks like a Christmas tree.
 //
-// Le fond vient de `.model-pill`, déclarée dans les globals des deux apps : un color-mix sur
-// --foreground, donc la pastille suit le thème sans que le package ait à connaitre les tokens.
+// Its background comes from `.model-pill`, declared in both apps' globals: a color-mix on --foreground,
+// so the pill follows the theme without the package needing to know the tokens.
 export function ModelPill({ item, className }: { item: ModelPillItem; className?: string }) {
     const Logo = MODEL_ICONS[item.logo]
     return (

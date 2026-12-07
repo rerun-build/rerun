@@ -1,17 +1,17 @@
-/** La taille de l'orbe parkée dans le coin du board, et celle qu'elle prend en tête du panneau. */
+/** Size of the orb parked in the board corner, and the size it takes at the top of the panel. */
 export const PARKED_ORB_SIZE = 56
 /**
- * Sous `md` l'orbe s'assoit sur la même ligne que le bouton Help (40px) et la barre d'outils (44px
- * de haut) : à 56px elle écrase ses voisines, à 48 elle reste la plus grosse sans les dominer, et
- * c'est encore une cible tactile confortable.
+ * Below `md` the orb sits on the same row as the Help button (40px) and the toolbar (44px high): at
+ * 56px it crushes its neighbours, at 48 it stays the biggest without dominating them, and it is still a
+ * comfortable touch target.
  */
 export const PARKED_ORB_SIZE_MOBILE = 48
 export const HEADER_ORB_SIZE = 30
 /**
- * Et celle qu'elle prend dans la pile, à la place des points du loader, le temps d'un tour. 24px
- * n'est pas arbitraire : la boîte du svg vaut 1,8 fois le diamètre, donc le bloom déborde de 9,6px
- * de chaque côté, et c'est tout ce que le `px-3` de la pile peut absorber sans le raboter.
+ * Size it takes in the stack, in place of the loader dots, for the length of a turn. 24px is not
+ * arbitrary: the svg box is 1.8 times the diameter, so the bloom overflows by 9.6px on each side, which
+ * is all the stack's `px-3` can absorb without clipping it.
  */
 export const LOADER_ORB_SIZE = 24
-/** Et celle de l'orbe d'accueil, qui tient l'écran le temps du premier tour. */
+/** Size of the welcome orb, which holds the screen during the first turn. */
 export const WELCOME_ORB_SIZE = 72

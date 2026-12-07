@@ -24,8 +24,8 @@ function Button({
     }) {
     const Comp = asChild ? Slot.Root : 'button'
 
-    // `outset: 1` = la bordure de 1px que buttonVariants pose sur toutes les variantes : sans lui
-    // l'anneau se dessine à l'intérieur d'elle, en double trait au rayon décalé.
+    // `outset: 1` = the 1px border that buttonVariants puts on every variant: without it the ring is
+    // drawn inside it, as a double line with an offset radius.
     const beamProps: BorderBeamProps | null = highlight ? { tone: 'white', pattern: 'arcs', animated: true, glow: true, outset: 1, ...(highlight === true ? {} : highlight) } : null
 
     if (asChild) {

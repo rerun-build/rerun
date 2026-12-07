@@ -1,32 +1,32 @@
 import type { OrbActivity } from './Orb'
 
 export type OrbTuning = {
-    /** Multiplie les harmoniques du contour : plus c'est haut, plus la bille est molle. */
+    /** Multiplies the outline's harmonics: the higher, the softer the orb. */
     amp: number
-    /** Vitesse d'avancement du contour. */
+    /** Speed at which the outline advances. */
     churn: number
     breathe: number
     breatheRate: number
-    /** Opacité du halo extérieur. */
+    /** Opacity of the outer halo. */
     bloom: number
-    /** Amplitude du regard, en rayons d'oeil. */
+    /** Amplitude of the gaze, in eye radii. */
     gaze: number
-    /** Vitesse de balayage du regard. */
+    /** Speed of the gaze sweep. */
     gazeRate: number
-    /** Ouverture au repos : < 1 = paupière plissée. */
+    /** Opening at rest: < 1 = squinting eyelid. */
     openness: number
-    /** Délai moyen entre deux clignements, en secondes. */
+    /** Average delay between two blinks, in seconds. */
     blinkEvery: number
-    /** De combien la boule pivote sur elle-même en regardant autour d'elle, en degrés. */
+    /** How far the orb pivots on itself while looking around, in degrees. */
     turn: number
-    /** Vitesse de ce balayage. */
+    /** Speed of that sweep. */
     turnRate: number
-    /** Amplitude du hochement, en degrés. */
+    /** Amplitude of the nod, in degrees. */
     nod: number
 }
 
-// Les quatre états ne changent jamais la forme ni les couleurs, seulement le rythme : c'est la même
-// bête qui respire autrement. Un état qui changerait de teinte ferait quatre personnages.
+// The four states never change the shape or the colours, only the rhythm: it is the same creature
+// breathing differently. A state that changed hue would make four characters.
 export const ORB_TUNING: Record<OrbActivity, OrbTuning> = {
     idle: { amp: 1, churn: 0.5, breathe: 0.016, breatheRate: 0.55, bloom: 0.75, gaze: 0.8, gazeRate: 0.35, openness: 1, blinkEvery: 4.6, turn: 16, turnRate: 0.45, nod: 0 },
     listening: { amp: 1.25, churn: 0.95, breathe: 0.034, breatheRate: 1.1, bloom: 1, gaze: 1.5, gazeRate: 0.6, openness: 1.2, blinkEvery: 6.4, turn: 9, turnRate: 0.7, nod: 0 },
@@ -35,8 +35,8 @@ export const ORB_TUNING: Record<OrbActivity, OrbTuning> = {
 }
 
 /**
- * Glisse les réglages courants vers ceux de l'état demandé, sur place. Un changement d'état sec
- * ferait sauter le contour d'une frame à l'autre ; ici la bête accélère.
+ * Eases the current settings toward those of the requested state, in place. A hard state switch
+ * would make the outline jump from one frame to the next; here the creature speeds up.
  */
 export function approachTuning(current: OrbTuning, target: OrbTuning, dt: number) {
     const k = 1 - Math.exp(-dt * 2.6)

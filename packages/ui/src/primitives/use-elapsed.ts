@@ -5,10 +5,9 @@ import { useEffect, useRef, useState } from 'react'
 export { formatElapsed } from '@rerun/contracts'
 
 /**
- * Chrono live : démarre quand `active` passe à true, tick chaque seconde,
- * et fige la durée finale exacte quand `active` repasse à false.
- * Renvoie `undefined` tant que ça n'a jamais tourné (messages historiques
- * déjà terminés au montage → pas de chrono parasite).
+ * Live timer: starts when `active` becomes true, ticks every second, and freezes the exact final
+ * duration when `active` goes back to false. Returns `undefined` until it has ever run (historical
+ * messages already finished at mount: no stray timer).
  */
 export function useElapsed(active: boolean): number | undefined {
     const [seconds, setSeconds] = useState<number | undefined>(undefined)
@@ -19,13 +18,13 @@ export function useElapsed(active: boolean): number | undefined {
             const start = Date.now()
             startRef.current = start
             setSeconds(0)
-            // Tick à 100ms : sous 10s on affiche les dixièmes (effet de vitesse), au-delà
-            // on retombe sur des secondes entières — et comme la valeur ne change plus que
-            // chaque seconde, React déduplique les setState identiques (pas de re-render).
+            // Ticks every 100ms: below 10s tenths are shown (a sense of speed), beyond that it falls back to
+            // whole seconds, and since the value then changes only every second, React dedupes the identical
+            // setState calls (no re-render).
             const id = setInterval(() => setSeconds(tick(start)), 100)
             return () => clearInterval(id)
         }
-        // Figé : durée finale exacte au moment de l'arrêt, conservée à l'écran.
+        // Frozen: exact final duration at the moment of stopping, kept on screen.
         if (startRef.current !== null) {
             setSeconds(Math.max(0.1, tick(startRef.current)))
             startRef.current = null
@@ -35,7 +34,7 @@ export function useElapsed(active: boolean): number | undefined {
     return seconds
 }
 
-/** Dixièmes sous 10s, secondes entières au-delà. */
+/** Tenths below 10s, whole seconds beyond. */
 function tick(start: number): number {
     const e = (Date.now() - start) / 1000
     return e < 10 ? Math.floor(e * 10) / 10 : Math.floor(e)

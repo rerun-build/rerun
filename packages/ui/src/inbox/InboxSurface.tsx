@@ -91,8 +91,8 @@ export type InboxSurfaceProps<T extends InboxEntry> = {
     onMarkAllRead?: () => void
     /** In place of the « Mark all as read » button while there is something to mark: a menu the app brings. */
     markAllControl?: ReactNode
-    /** False retire le bouton Préférences : une vitrine n'a pas de réglages à ouvrir, et le laisser
-     *  désactivé ne fait qu'ajouter un libellé éteint. */
+    /** False removes the Preferences button: a showcase has no settings to open, and leaving it
+     *  disabled only adds a dimmed label. */
     showSettings?: boolean
     /** Without it, Preferences stays on show but disabled, with `settingsDisabledReason` as its tooltip. */
     onOpenSettings?: () => void

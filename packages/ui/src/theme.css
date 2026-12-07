@@ -1,7 +1,7 @@
-/* Thème partagé @rerun/ui : les design tokens shadcn core, source unique pour
-   apps/ui ET cloud/apps/landing. Importé une fois via @rerun/ui/styles.css.
-   Chaque app garde à part ses tokens spécifiques (fonts, sidebar/chart côté ui,
-   tokens côté landing). Ne pas redéfinir ici ce qui diverge entre apps. */
+/* Shared @rerun/ui theme: the shadcn core design tokens, single source for
+   apps/ui AND cloud/apps/landing. Imported once via @rerun/ui/styles.css.
+   Each app keeps its specific tokens apart (fonts, sidebar/chart on the ui side,
+   tokens on the landing side). Do not redefine here what diverges between apps. */
 
 @theme inline {
   --color-background: var(--background);
@@ -37,13 +37,13 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Le clair a sa propre échelle d'élévation, symétrique de celle du sombre : la page
-   est un blanc cassé et card/popover restent en blanc pur pour se détacher dessus.
-   --accent est volontairement un cran sous --muted, sinon les hover:bg-accent posés
-   sur du bg-background ne se voient pas.
-   `.light` répète `:root` pour que l'îlot marche dans les deux sens : les custom properties
-   s'héritent, donc un sous-arbre clair posé dans une page `.dark` doit les redéclarer, exactement
-   comme `.dark` le fait dans une page claire. Même ajout dans styles.css et iso-grid/styles.css. */
+/* Light mode has its own elevation scale, symmetric to the dark one: the page is an off-white and
+   card/popover stay pure white to stand out on it.
+   --accent is deliberately one step below --muted, otherwise hover:bg-accent on a bg-background
+   is invisible.
+   `.light` repeats `:root` so the island works both ways: custom properties are inherited, so a
+   light subtree inside a `.dark` page must redeclare them, exactly as `.dark` does in a light page.
+   Same addition in styles.css and iso-grid/styles.css. */
 :root,
 .light {
   --background: oklch(0.98 0 0);
@@ -80,14 +80,13 @@
   --brand-text: var(--brand);
   --brand-tint: #b7a8ff;
 
-  /* Famille « relief » : lumière venue d'en haut, donc liseré interne clair sur le haut et
-     les deux côtés, voile diffus sous l'arête haute, ombre portée dessous. Tout passe par
-     box-shadow, seule propriété du lot qui s'interpole : un background-image est discret et
-     sauterait en une frame au hover. Trois intensités, indexées sur la taille du bouton et
-     sur son remplissage : `cta` (gros bouton plein de la landing), `solid` (bouton plein de
-     l'app, deux fois plus court : liseré 1px et voile resserrés), `subtle` (remplissages
-     translucides ou clairs, qui ne portent qu'un liseré et une ombre au ras).
-     En clair les remplissages pleins sont quasi noirs et acceptent un voile blanc. */
+  /* "Relief" family: light comes from above, hence a light inner edge on the top and both sides, a
+     diffuse veil under the top edge, a drop shadow below. Everything goes through box-shadow, the
+     only property of the set that interpolates: a background-image is discrete and would jump in
+     one frame on hover. Three intensities, indexed on button size and fill: `cta` (big solid
+     landing button), `solid` (solid app button, half as tall: 1px edge and tighter veil), `subtle`
+     (translucent or light fills, which only carry an edge and a tight shadow).
+     In light mode solid fills are near black and accept a white veil. */
   --relief-cta:
     inset 0 2px 0 0 rgb(255 255 255 / 0.2),
     inset 2px 0 0 0 rgb(255 255 255 / 0.09),
@@ -137,11 +136,11 @@
     0 1px 1px 0 rgb(0 0 0 / 0.06),
     0 3px 8px -4px rgb(0 0 0 / 0.16);
 
-  /* Destructif teinté (remplissage `destructive/10`, donc un rose très clair) : PAS de liseré
-     lumineux ici. Sur un fond déjà presque blanc, la lumière d'en haut n'a nulle part où aller
-     et retombe en bandeau rose pâle sur rose pâle. Le relief vient donc uniquement d'en bas,
-     par une arête et une ombre interne rouges, plus l'ombre portée. Le détourage est laissé à
-     la bordure du variant (`border-destructive/15`), qui tombe pile sur l'arête. */
+  /* Tinted destructive (fill `destructive/10`, so a very light pink): NO light edge here. On an
+     already near-white background, light from above has nowhere to go and ends up as a pale pink
+     band on pale pink. The relief comes only from below, through a red edge and inner shadow, plus
+     the drop shadow. The outline is left to the variant border (`border-destructive/15`), which
+     lands exactly on the edge. */
   --relief-destructive:
     inset 0 -1px 0 0 rgb(150 20 20 / 0.12),
     inset 0 -8px 8px -8px rgb(150 20 20 / 0.1),
@@ -153,9 +152,8 @@
     0 1px 1px 0 rgb(150 20 20 / 0.08),
     0 3px 8px -4px rgb(210 35 35 / 0.2);
 
-  /* Destructif plein : là un remplissage rouge saturé porte une lumière, à condition qu'elle
-     soit ROUGE CLAIR et pas blanche. Un liseré blanc pur sur du rouge fait un reflet plastique
-     et désature l'arête haute. */
+  /* Solid destructive: a saturated red fill does carry a light, provided it is LIGHT RED and not
+     white. A pure white edge on red makes a plastic reflection and desaturates the top edge. */
   --relief-destructive-solid:
     inset 0 1px 0 0 rgb(255 190 190 / 0.5),
     inset 1px 0 0 0 rgb(255 180 180 / 0.2),
@@ -204,11 +202,11 @@
   --brand-text: #b7a8ff;
   --brand-tint: #b7a8ff;
 
-  /* Les remplissages pleins sont blancs en sombre : un voile blanc de plus ne rendrait rien.
-     Le relief vient donc de l'inverse, un voile sombre sur le bas, qui laisse le haut et
-     les côtés en blanc pur. Au hover ce voile s'efface : c'est ce qui fait « s'allumer »
-     le bouton, là où en clair c'est le voile blanc qui se renforce. `subtle` est le seul à
-     garder la polarité du clair, puisqu'il habille un remplissage sombre translucide. */
+  /* Solid fills are white in dark mode: one more white veil would show nothing. The relief comes
+     from the opposite, a dark veil on the bottom, which leaves the top and sides pure white. On
+     hover this veil fades: that is what makes the button "light up", where in light mode the white
+     veil strengthens. `subtle` is the only one that keeps the light polarity, since it dresses a
+     translucent dark fill. */
   --relief-cta:
     inset 0 2px 0 0 rgb(255 255 255 / 0.9),
     inset 2px 0 0 0 rgb(255 255 255 / 0.5),
@@ -264,9 +262,9 @@
     0 1px 2px 0 rgb(0 0 0 / 0.45),
     0 4px 12px -6px rgb(0 0 0 / 0.5);
 
-  /* En sombre le remplissage destructif teinté est un rouge profond, pas un rose délavé : il
-     supporte une lumière, à condition qu'elle soit rouge clair. L'ombre portée vire au rouge
-     pour que le bouton diffuse sa propre couleur au lieu d'un halo gris. */
+  /* In dark mode the tinted destructive fill is a deep red, not a washed-out pink: it supports a
+     light, provided it is light red. The drop shadow turns red so the button spreads its own colour
+     instead of a grey halo. */
   --relief-destructive:
     inset 0 1px 0 0 rgb(255 150 150 / 0.32),
     inset 0 8px 10px -8px rgb(255 130 130 / 0.14),
@@ -298,17 +296,17 @@
     0 5px 14px -6px rgb(245 60 60 / 0.3);
 }
 
-/* Hauteur de la barre de consentement quand elle occupe le bas de l'écran, publiée par
-   CookieBanner sur <html>. Les couches ancrées en bas (bottom sheet, toasts) s'en décalent
-   pour ne jamais passer dessous. Déclarée ici pour que `bottom-[var(--consent-inset)]`
-   ait toujours une valeur, même sans bannière montée. */
+/* Height of the consent bar when it occupies the bottom of the screen, published by CookieBanner
+   on <html>. Layers anchored at the bottom (bottom sheet, toasts) shift away from it so they never
+   pass under it. Declared here so `bottom-[var(--consent-inset)]` always has a value, even with no
+   banner mounted. */
 :root {
   --consent-inset: 0px;
 }
 
-/* Grille du mobilier flottant du board : hauteur d'une coque, taille d'un contrôle posé dedans,
-   écart entre deux blocs voisins, distance au bord de la carte. Les blocs qui se placent les uns
-   par rapport aux autres (orbe Foreman, bannière de pause) calculent dessus. */
+/* Grid of the board's floating furniture: height of a shell, size of a control placed inside it,
+   gap between two neighbouring blocks, distance to the edge of the map. Blocks positioned relative
+   to each other (Foreman orb, pause banner) compute from it. */
 :root {
   --chrome-size: 2.5rem;
   --chrome-control: 2rem;
@@ -316,9 +314,9 @@
   --chrome-edge: 1rem;
 }
 
-/* Installée sur l'écran d'accueil d'un iPhone (black-translucent + viewport-fit=cover), la page passe
-   sous la barre d'état et la barre d'accueil : le mobilier calé sur un bord s'en écarte d'autant.
-   0 dans un navigateur. En bas, `max` et pas `+` : la bannière cookies compte déjà l'inset. */
+/* Installed on an iPhone home screen (black-translucent + viewport-fit=cover), the page goes under
+   the status bar and the home bar: furniture pinned to an edge moves away by as much. 0 in a
+   browser. At the bottom, `max` and not `+`: the cookie banner already counts the inset. */
 :root {
   --chrome-top: calc(var(--chrome-edge) + env(safe-area-inset-top, 0px));
   --chrome-bottom-inset: max(var(--consent-inset), env(safe-area-inset-bottom, 0px));

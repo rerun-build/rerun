@@ -9,15 +9,15 @@ export type WorkspaceLogoImageProps = {
     className?: string
 }
 
-// L'icône peut venir du site de l'entreprise, donc d'un service tiers qui peut cesser de la servir,
-// ou d'un fichier absent du stockage de l'install : une image cassée se voit sur toutes les pages,
-// d'où le repli au premier échec.
+// The icon may come from the company's website, so a third-party service that can stop serving it, or
+// from a file missing from the install's storage: a broken image shows on every page, hence the
+// fallback at the first failure.
 export function WorkspaceLogoImage({ src, fallbackSrc, className }: WorkspaceLogoImageProps) {
     const [failedSrc, setFailedSrc] = useState<string | null>(null)
     const failed = failedSrc === src
 
-    // Rendue côté serveur, une image déjà cassée a fini d'échouer avant que React n'attache ses
-    // écouteurs : son `error` n'arrivera jamais, et seul l'état du noeud le dit.
+    // Rendered on the server, an already broken image has finished failing before React attaches its
+    // listeners: its `error` will never come, and only the node's state tells.
     const catchFailedBeforeHydration = (node: HTMLImageElement | null) => {
         if (node?.complete && node.naturalWidth === 0 && node.getAttribute('src') === src) setFailedSrc(src)
     }

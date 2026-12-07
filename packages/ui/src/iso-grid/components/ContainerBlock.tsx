@@ -9,7 +9,7 @@ type Point = { x: number; y: number };
 
 const HANDLES = ["top", "right", "bottom", "left"] as const;
 
-// Les deux pointes voisines de chaque pointe du losange (cycle top → right → bottom → left).
+// The two neighbouring tips of each diamond tip (cycle top → right → bottom → left).
 const HANDLE_NEIGHBORS: Record<ContainerHandle, readonly [ContainerHandle, ContainerHandle]> = {
   top: ["left", "right"],
   right: ["top", "bottom"],
@@ -18,26 +18,24 @@ const HANDLE_NEIGHBORS: Record<ContainerHandle, readonly [ContainerHandle, Conta
 };
 
 const BRACKET_LEN = 13;
-// Sur un space 1x1, deux bras de longueur fixe couvriraient presque toute l'arête (31.3 unités) et le
-// coin se lirait comme un contour plein : on les borne pour garder un vide au milieu de chaque arête.
+// On a 1x1 space, two arms of fixed length would cover almost the whole edge (31.3 units) and the
+// corner would read as a full outline: they are capped to leave a gap in the middle of each edge.
 const BRACKET_MAX_RATIO = 0.2;
-// Le contour du space sélectionné est déjà un trait blanc plein : un coin posé sur l'arête s'y
-// confondrait. On le rentre plutôt que de le laisser déborder. C'est un écart
-// PERPENDICULAIRE aux arêtes : les pointes du losange n'ayant pas le même angle (26.57° à gauche et à
-// droite, 63.43° en haut et en bas), un décalage constant le long de la bissectrice donnerait des
-// écarts deux fois plus grands en haut et en bas.
+// The outline of the selected space is already a solid white stroke: a corner sitting on the edge
+// would blend into it, so it is pulled inside. The gap is PERPENDICULAR to the edges: the diamond tips
+// do not share one angle (26.57° left and right, 63.43° top and bottom), so a constant offset along
+// the bisector would give gaps twice as large at the top and bottom.
 const BRACKET_GAP = 4.5;
 
-// Le label est un panneau DEBOUT sur l'arête haut-gauche du losange : le plan vertical de la scène
-// iso. rotate(-26.565) skewX(-26.565) = matrix(0.894427, -0.447214, 0, 1.118034) : l'axe x du texte
-// suit l'arête (direction iso 2:-1) et son axe y reste strictement vertical à l'écran, donc les
-// jambages des lettres sont d'aplomb. Le cisaillement que cela induit ne se lit comme de la
-// perspective qu'au-dessus d'une certaine taille : sous ~16px il vire au faux italique, d'où
-// LABEL_FONT_SIZE qui n'est pas négociable à la baisse.
+// The label is a panel STANDING on the top-left edge of the diamond: the vertical plane of the iso
+// scene. rotate(-26.565) skewX(-26.565) = matrix(0.894427, -0.447214, 0, 1.118034): the text x axis
+// follows the edge (iso direction 2:-1) and its y axis stays strictly vertical on screen, so letter
+// stems are upright. The shear this causes only reads as perspective above a certain size: below
+// ~16px it turns into a fake italic, hence LABEL_FONT_SIZE, which must not be lowered.
 const LABEL_STANDING_TRANSFORM = "rotate(-26.565) skewX(-26.565)";
 const LABEL_FONT_SIZE = 18;
-// `along` court le long de l'arête, `above` est une vraie hauteur écran (l'axe y du repère debout est
-// vertical), donc le mot décolle du sol de la même distance sur toute sa longueur.
+// `along` runs along the edge, `above` is a true screen height (the y axis of the standing frame is
+// vertical), so the word lifts off the ground by the same distance along its whole length.
 const LABEL_OFFSET = { along: 7, above: 10 };
 
 function bracketPath(corner: Point, a: Point, b: Point) {
@@ -52,7 +50,7 @@ function bracketPath(corner: Point, a: Point, b: Point) {
 
   const bisectorLen = Math.hypot(ua.x + ub.x, ua.y + ub.y);
   const bisector = { x: (ua.x + ub.x) / bisectorLen, y: (ua.y + ub.y) / bisectorLen };
-  // sin du demi-angle au sommet : la bissectrice et une arête sont toutes deux unitaires.
+  // Sine of the half angle at the apex: the bisector and an edge are both unit vectors.
   const sinHalfAngle = Math.abs(bisector.x * ua.y - bisector.y * ua.x);
   const offset = BRACKET_GAP / sinHalfAngle;
   const tip = {
@@ -64,9 +62,9 @@ function bracketPath(corner: Point, a: Point, b: Point) {
   return { d: `M ${arm(ua)} L ${tip.x},${tip.y} L ${arm(ub)}`, tip };
 }
 
-// La pastille répond à son propre survol, en plus de celui de son hôte : c'est elle qu'on vise, et le
-// survol de la Box seule ne dit pas que le curseur est dessus. Le clic n'est pas retenu ici, il
-// remonte au board qui sélectionne la Box.
+// The pill answers its own hover on top of its host's: it is what the cursor aims at, and hovering
+// the Box alone does not say the cursor is on it. The click is not handled here, it bubbles up to the
+// board, which selects the Box.
 function usePillHover() {
   const [over, setOver] = useState(false);
   return { over, bind: { "data-over": over ? "" : undefined, onPointerEnter: () => setOver(true), onPointerLeave: () => setOver(false) } };
@@ -84,8 +82,8 @@ function textDirection(text: string) {
   return RIGHT_TO_LEFT_SCRIPT.test(text) ? "rtl" : undefined;
 }
 
-// La pastille posée au centre du losange, dont chaque lettre bascule au survol de son hôte : le
-// fantôme d'onboarding, ou une vraie Box qui porte un `cta`.
+// The pill at the centre of the diamond, each letter of which flips when its host is hovered: the
+// onboarding ghost, or a real Box that carries a `cta`.
 function CenterPill({ center, label, hot: hostHot, disabled = false }: { center: Point; label: string; hot?: boolean; disabled?: boolean }) {
   const { over, bind } = usePillHover();
   const hot = hostHot || over;
@@ -124,14 +122,14 @@ function CenterPill({ center, label, hot: hostHot, disabled = false }: { center:
   );
 }
 
-// Chaque pastille tire son propre délai à chaque tour : à période fixe, les Box vides d'un board
-// battraient la mesure ensemble.
+// Each pill draws its own delay on every turn: with a fixed period, the empty Boxes of a board
+// would all tick in unison.
 const CTA_ROLL_MIN_MS = 2400;
 const CTA_ROLL_SPREAD_MS = 3600;
 
-// La pastille d'une vraie Box qui a de quoi tenter : au repos elle fait défiler ses exemples, au
-// survol elle s'arrête sur l'action. `still` fige le défilement et retire les animations, que la
-// pause du board laisserait sinon bloquées sur une ligne invisible.
+// The pill of a real Box with something to offer: at rest it scrolls through its examples, on hover
+// it stops on the action. `still` freezes the scrolling and removes the animations, which the board's
+// pause would otherwise leave stuck on an invisible line.
 function CtaTicker({ center, label, examples, hot: hostHot, still, disabled = false }: { center: Point; label: string; examples: string[]; hot: boolean; still: boolean; disabled?: boolean }) {
   const { over, bind } = usePillHover();
   const hot = hostHot || over;
@@ -198,20 +196,20 @@ type ContainerBlockProps = {
   container: Container;
   worldOffset: { left: number; top: number };
   selected: boolean;
-  // Mis en valeur pendant le placement d'une tile : indique le container que la tile survolée cible.
+  // Highlighted while a tile is being placed: marks the container the hovered tile targets.
   highlighted?: boolean;
-  // Poignée de resize survolée ou en cours de drag.
+  // Resize handle being hovered or dragged.
   activeHandle?: ContainerHandle | null;
   resizing?: boolean;
-  // Le curseur est sur le container : sa pastille `cta` y répond, le wrapper étant transparent au pointeur.
+  // The cursor is on the container: its `cta` pill reacts to it, since the wrapper ignores the pointer.
   hovered?: boolean;
-  // Board en pause, hors écran ou en reduced motion : la pastille `cta` ne défile plus.
+  // Board paused, off screen or in reduced motion: the `cta` pill stops scrolling.
   still?: boolean;
-  // Activation clavier/clic du variant 'placeholder' (le rendre focusable et actionnable au clavier
-  // plutôt que de dépendre du hit-test pointeur de l'IsoGrid).
+  // Keyboard/click activation of the 'placeholder' variant (focusable and operable by keyboard
+  // instead of relying on the IsoGrid pointer hit-test).
   onActivate?: () => void;
-  // Le container change de cellule sous la main de l'utilisateur, ou y revient : il glisse au même
-  // pas que ses tiles au lieu de sauter devant elles.
+  // The container changes cell under the user's hand, or returns to it: it glides at the same pace
+  // as its tiles instead of jumping ahead of them.
   glide?: boolean;
 };
 
@@ -232,10 +230,10 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
 
   const zIndex = Math.min(container.col_start, container.col_end) + Math.min(container.row_start, container.row_end) + 9000;
 
-  // Variant « placeholder » : container fantôme incitatif. La sélection (clic) est gérée par
-  // l'IsoGrid comme tout container ; l'app hôte intercepte l'id pour ouvrir son dialog de création.
+  // 'placeholder' variant: an inviting ghost container. Selection (click) is handled by the IsoGrid
+  // like any container; the host app intercepts the id to open its creation dialog.
   if (container.variant === "placeholder") {
-    // Le losange iso est symétrique : le centre de sa boîte englobante = son centre.
+    // The iso diamond is symmetric: the centre of its bounding box is its centre.
     const center = { x: bounds.width / 2, y: bounds.height / 2 };
     const placeholderLabel = container.placeholderLabel ?? "";
     return (
@@ -288,10 +286,9 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
     );
   }
 
-  // Variant « loading » : même fantôme que le placeholder, mais l'agent est en cours de création
-  // (le temps que l'espace réel soit inséré). Non cliquable (pointer-events none), spinner + label
-  // statique au centre. Réutilise les animations continues du placeholder (pointillés qui défilent,
-  // shine de la pilule).
+  // 'loading' variant: the same ghost as the placeholder, while the agent is being created (until
+  // the real space is inserted). Not clickable (pointer-events none), spinner and static label in the
+  // centre. Reuses the placeholder's continuous animations (scrolling dashes, pill shine).
   if (container.variant === "loading") {
     const center = { x: bounds.width / 2, y: bounds.height / 2 };
     const loadingLabel = container.placeholderLabel ?? "";
@@ -339,24 +336,24 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
     );
   }
 
-  // Space « neutre » : couleur par défaut (#fff dans les données). On la rend bien plus discrète (fond et contour
-  // atténués, proche de la douceur du placeholder d'onboarding) tout en gardant un trait plein —
-  // pour qu'elle se lise comme une space réelle/occupée, pas comme un fantôme pointillé.
+  // "Neutral" space: the default colour (#fff in the data). Rendered much more discreetly (muted fill
+  // and outline, close to the onboarding placeholder) but with a solid stroke, so it reads as a real,
+  // occupied space and not as a dashed ghost.
   const isNeutral = container.color.toLowerCase() === "#ffffff" || container.color.toLowerCase() === "#fff";
-  // Le blanc « neutre » des données disparaîtrait sur un fond clair : on le remplace par l'encre du thème.
+  // The neutral white of the data would vanish on a light background: replaced by the theme ink.
   const ink = isNeutral ? "var(--iso-outline-hot)" : container.color;
   const emphasized = selected || highlighted;
-  // Le contour plein passe la main au pointillé qui défile : c'est lui, et pas une opacité plus
-  // basse, qui dit que l'empreinte n'a pas encore été creusée. Les deux couches sont déjà montées,
-  // donc le passage se fait par une transition et non par un remplacement de nœud.
+  // The solid outline hands over to the scrolling dashes: they, not a lower opacity, say the
+  // footprint has not been dug yet. Both layers are already mounted, so the switch is a transition
+  // and not a node replacement.
   const ghost = !!container.ghost && !emphasized;
 
   const dropDuration = container.dropDuration ?? 380;
   const drawing = !!container.justPlaced && container.dropStyle === "draw";
 
-  // Wrapper focusable : le visuel reste `pointer-events: none` (clic/resize passent par le hit-test
-  // racine de l'IsoGrid), mais l'élément est focusable au clavier et nommé pour les lecteurs d'écran.
-  // Actionnable seulement si l'hôte a fourni onActivate (sinon usage décoratif/read-only).
+  // Focusable wrapper: the visual stays `pointer-events: none` (click/resize go through the IsoGrid
+  // root hit-test), but the element is keyboard focusable and named for screen readers. Actionable
+  // only if the host provided onActivate (otherwise decorative/read-only use).
   return (
     <div
       role={onActivate ? "button" : undefined}
@@ -380,15 +377,15 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
         height: bounds.height,
         zIndex,
         pointerEvents: "none",
-        // Mise en retrait portée par le wrapper : elle emporte le losange, son remplissage et le
-        // label debout d'un coup, là où les poser un par un les ferait s'éteindre séparément.
+        // Dimming lives on the wrapper: it takes the diamond, its fill and the standing label at once,
+        // where setting them one by one would fade them separately.
         opacity: container.dimmed ? ISO_DIM_OPACITY : undefined,
-        // Pas pendant l'entrée : le keyframe pilote déjà l'opacité, et une transition posée dessus
-        // rejouerait un fondu au moment où il rend la main.
+        // Not during the entrance: the keyframe already drives opacity, and a transition on top would
+        // replay a fade the moment it hands control back.
         transition: container.justPlaced ? undefined : `opacity ${ISO_DIM_MS}ms ease${glide ? ", left 150ms ease-out, top 150ms ease-out" : ""}`,
-        // `backwards` : sans lui le container est peint en entier pendant son délai, puis clignote au
-        // départ de l'animation. En style 'draw' le wrapper ne bouge pas : ce sont le contour et le
-        // label qui jouent, et un fade du bloc entier par-dessus écraserait le tracé.
+        // `backwards`: without it the container is fully painted during its delay, then flashes when the
+        // animation starts. In 'draw' style the wrapper does not move: the outline and the label play,
+        // and a fade of the whole block on top would crush the stroke.
         ...(container.justPlaced && !drawing
           ? {
               animation: `iso-container-in ${dropDuration}ms cubic-bezier(0.22, 1, 0.36, 1) ${container.dropDelay ?? 0}ms backwards`,
@@ -415,8 +412,8 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
       <path
         className={drawing ? "iso-space-shape iso-space-draw" : "iso-space-shape"}
         d={path}
-        // Normalise la longueur du losange à 1 : le dash se règle sur la forme sans mesure JS, donc
-        // sans ref ni effet, et le tracé reste correct quelle que soit la taille du container.
+        // Normalises the diamond length to 1: the dash is set on the shape without JS measuring, so no
+        // ref or effect, and the stroke stays correct whatever the container size.
         pathLength={drawing ? 1 : undefined}
         style={{
           stroke: ink,
@@ -443,10 +440,9 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
       {container.label ? (
         <>
           <defs>
-            {/* La bbox d'un <text> SVG va de l'ascendante à la descendante, pas du haut au bas de
-                l'encre : une rampe étalée jusqu'à 1 dépense son dernier tiers dans le vide sous la
-                ligne de base et le fade ne se lit plus. Elle s'arrête donc à 0.72, au bas des
-                glyphes et non sous eux. */}
+            {/* The bbox of an SVG <text> runs from ascent to descent, not from the top to the bottom of
+                the ink: a ramp spread to 1 spends its last third in the empty space below the baseline
+                and the fade stops reading. It ends at 0.72, at the bottom of the glyphs, not below. */}
             <linearGradient id={labelGradientId} gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor={ink} stopOpacity={1} />
               <stop offset="0.72" stopColor={ink} stopOpacity={0.2} />
@@ -469,8 +465,8 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
           </g>
         </>
       ) : null}
-      {/* Toujours monté : un démontage React ne s'anime pas, la sortie de sélection doit pouvoir
-          rejouer la transition à l'envers. */}
+      {/* Always mounted: a React unmount cannot animate, and leaving the selection must be able to
+          play the transition backwards. */}
       <g className="iso-space-handles" data-selected={selected && !container.readOnly ? "" : undefined}>
         <path
           className="iso-space-dash"
@@ -490,8 +486,8 @@ export const ContainerBlock = memo(function ContainerBlock({ container, worldOff
               className="iso-resize-corner"
               style={{ transformOrigin, transitionDelay: `${i * 45}ms` }}
             >
-              {/* Groupe séparé pour le scale de survol : sur le même nœud il se disputerait
-                  `transform` avec l'entrée, et hériterait de son délai de cascade. */}
+              {/* Separate group for the hover scale: on the same node it would fight the entrance over
+                  `transform`, and inherit its cascade delay. */}
               <g
                 className="iso-resize-corner-hit"
                 data-handle={handle}

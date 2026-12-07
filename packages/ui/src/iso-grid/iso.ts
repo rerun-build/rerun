@@ -10,26 +10,24 @@ export const BUDDY_HEIGHT_RATIO = 15 / 80
 // Bounds of the zoom the person drives (buttons, keys, wheel, pinch) and one step of a button or a key.
 export const ISO_ZOOM = { min: 0.3, max: 3, step: 1.2 } as const
 
-// Couleur des quatre murs de lumière d'une tile mise en avant, quand son style n'en impose pas
-// d'autre : la lumière neutre de la grille (violet de marque en clair, blanc en sombre).
+// Colour of the four light walls of a highlighted tile, when its style imposes no other: the grid's
+// neutral light (brand purple in light, white in dark).
 export const ISO_HALO_COLOR = 'var(--iso-halo, #fff)'
 
-// Mise en retrait : ce que la scène laisse derrière quand elle met une région en avant. Assez bas
-// pour qu'il ne reste qu'une trace du plateau autour, assez haut pour que le retour se lise comme un
-// rallumage et non comme une apparition. Une seule valeur pour les trois calques (tiles, containers,
-// liens), sinon la scène s'éteint en trois temps.
+// Dimming: what the scene leaves behind when it brings a region forward. Low enough that only a trace of
+// the board remains around, high enough that the return reads as a relighting and not an appearance.
+// One value for the three layers (tiles, containers, links), otherwise the scene fades out in three steps.
 export const ISO_DIM_OPACITY = 0.1
 export const ISO_DIM_MS = 300
 
-// Une tile occupe un bloc span×span de cellules. Sa position (col,row) est l'ancre = cellule
-// nord (coin haut) du bloc. DEFAULT_SPAN reproduit l'ancien footprint d'agent (2×2).
+// A tile occupies a span×span block of cells. Its position (col,row) is the anchor = north cell (top
+// corner) of the block. DEFAULT_SPAN reproduces the former agent footprint (2×2).
 export const DEFAULT_SPAN = 2
-// Alias rétro-compatible : du code serveur/store consomme encore AGENT_SPAN via @rerun/iso-grid/iso.
+// Backward-compatible alias: server/store code still consumes AGENT_SPAN via @rerun/iso-grid/iso.
 export const AGENT_SPAN = DEFAULT_SPAN
 
-// Sentinelle « non placé ». On ne peut pas se fier à col < 0 : un space peut vivre à des colonnes
-// négatives, donc un agent légitimement placé y a un col négatif. -100000 est hors de portée de
-// toute coordonnée atteignable par pan/zoom.
+// "Unplaced" sentinel. col < 0 cannot be trusted: a space can live at negative columns, so a legitimately
+// placed agent has a negative col there. -100000 is out of reach of any coordinate reachable by pan/zoom.
 export const UNPLACED_COL = -100000
 export function isPlaced(pos: { col: number }) {
     return pos.col > UNPLACED_COL
@@ -85,24 +83,24 @@ export function isoPosition(col: number, row: number) {
     }
 }
 
-// Base de tri des blocs : au-dessus du sol, du losange des containers (9000) et des liens.
+// Sort base of blocks: above the floor, the containers' diamond (9000) and the links.
 export const TILE_Z_BASE = 10001
 
-// z-index d'un bloc ancré en (col,row) : trié sur son coin avant (sud). Une ancre peut être
-// fractionnaire (une affordance posée entre deux cellules) alors que z-index n'accepte qu'un entier :
-// on tronque vers l'arrière, jamais vers l'avant. À profondeur égale c'est le bloc qui doit gagner,
-// il a du volume au-dessus du sol ; arrondir au plus proche ferait repasser un décalque devant lui.
+// z-index of a block anchored at (col,row): sorted on its front (south) corner. An anchor may be
+// fractional (an affordance set between two cells) while z-index only accepts an integer: we truncate
+// backwards, never forwards. At equal depth the block must win, it has volume above the floor; rounding
+// to nearest would bring a decal back in front of it.
 export function tileZ(col: number, row: number, span = 1, base = TILE_Z_BASE) {
     return Math.floor(col + row + 2 * (span - 1) + base)
 }
 
-// La cellule (c,r) est-elle couverte par une tile de footprint `span` ancrée en (col,row) ?
+// Is the cell (c,r) covered by a tile of footprint `span` anchored at (col,row)?
 export function tileCoversCell(col: number, row: number, c: number, r: number, span = DEFAULT_SPAN) {
     return c >= col && c < col + span && r >= row && r < row + span
 }
 
-// Deux tiles (ancres a/b, footprints spanA/spanB) se chevauchent-elles ? Test AABB générique.
-// Pour deux ancres 2×2, se réduit au comportement historique (|dc| < 2 && |dr| < 2).
+// Do two tiles (anchors a/b, footprints spanA/spanB) overlap? Generic AABB test.
+// For two 2×2 anchors, reduces to the historical behaviour (|dc| < 2 && |dr| < 2).
 export function tilesOverlap(a: { col: number; row: number }, b: { col: number; row: number }, spanA = DEFAULT_SPAN, spanB = DEFAULT_SPAN) {
     return a.col < b.col + spanB && b.col < a.col + spanA && a.row < b.row + spanB && b.row < a.row + spanA
 }
@@ -114,8 +112,8 @@ export function screenToGrid(screenX: number, screenY: number) {
     return { col, row }
 }
 
-// Aléatoire déterministe (FNV-1a) seedé sur une chaîne. Les grilles sont prérendues côté serveur,
-// donc un Math.random() au render casserait l'hydratation : tout jitter visuel passe par ici.
+// Deterministic randomness (FNV-1a) seeded on a string. Grids are prerendered on the server, so a
+// Math.random() at render would break hydration: every visual jitter goes through here.
 export function hashUnit(input: string, salt: number) {
     let h = (0x811c9dc5 ^ salt) >>> 0
     for (let i = 0; i < input.length; i++) {
@@ -125,26 +123,25 @@ export function hashUnit(input: string, salt: number) {
     return ((h >>> 0) % 10000) / 10000
 }
 
-// Les 4 faces (arêtes) du losange d'un container, nommées par les deux pointes qu'elles relient.
-// Chacune regarde une direction de grille : 'top-right' → row décroissant, 'bottom-right' → col
-// croissant, 'bottom-left' → row croissant, 'top-left' → col décroissant.
+// The 4 faces (edges) of a container's diamond, named by the two tips they join. Each faces a grid
+// direction: 'top-right' → decreasing row, 'bottom-right' → increasing col, 'bottom-left' → increasing
+// row, 'top-left' → decreasing col.
 export type ContainerSide = 'top-right' | 'bottom-right' | 'bottom-left' | 'top-left'
 
 export const CONTAINER_SIDES: readonly ContainerSide[] = ['top-right', 'bottom-right', 'bottom-left', 'top-left']
 
-// Le rect d'un container, en cellules de grille. Les bornes ne sont pas forcément ordonnées :
-// un container dessiné vers le haut a un col_end plus petit que son col_start.
+// A container's rect, in grid cells. The bounds are not necessarily ordered: a container drawn upwards
+// has a col_end smaller than its col_start.
 export type ContainerCells = { col_start: number; row_start: number; col_end: number; row_end: number }
 
-// Les quatre pointes du losange d'un container, celles qu'on attrape pour le redimensionner.
+// The four tips of a container's diamond, the ones grabbed to resize it.
 export type ContainerHandle = 'top' | 'right' | 'bottom' | 'left'
 
-// Taille minimale d'un container sur chaque axe : le footprint d'une tile par défaut, plus une
-// cellule de jeu de chaque côté. Ce plancher ne contraint pas le placement : une tile peut toucher
-// n'importe quel bord du container.
+// Minimum size of a container on each axis: a default tile's footprint, plus one cell of play on each
+// side. This floor does not constrain placement: a tile may touch any edge of the container.
 export const MIN_CONTAINER_SPAN = DEFAULT_SPAN + 2
 
-// Bornes ordonnées d'un rect. Tout ce qui suit raisonne dessus plutôt que sur col_start/col_end.
+// Ordered bounds of a rect. Everything below reasons on them rather than on col_start/col_end.
 export function containerCellRange(rect: ContainerCells) {
     return {
         colMin: Math.min(rect.col_start, rect.col_end),
@@ -154,7 +151,7 @@ export function containerCellRange(rect: ContainerCells) {
     }
 }
 
-// Borne l'ancre pour que tout le footprint span×span tienne dans les bornes données.
+// Clamps the anchor so the whole span×span footprint fits within the given bounds.
 export function clampAnchorToRange(range: ReturnType<typeof containerCellRange>, span: number, anchor: { col: number; row: number }) {
     return {
         col: Math.max(range.colMin, Math.min(range.colMax - (span - 1), anchor.col)),
@@ -162,7 +159,7 @@ export function clampAnchorToRange(range: ReturnType<typeof containerCellRange>,
     }
 }
 
-// Le footprint span×span ancré en (anchor) tient-il entièrement dans le container ?
+// Does the span×span footprint anchored at (anchor) fit entirely in the container?
 export function containerContainsTile(rect: ContainerCells, anchor: { col: number; row: number }, span: number) {
     const { colMin, colMax, rowMin, rowMax } = containerCellRange(rect)
     return anchor.col >= colMin && anchor.col + (span - 1) <= colMax && anchor.row >= rowMin && anchor.row + (span - 1) <= rowMax
@@ -179,9 +176,9 @@ export function placementRefusal(anchor: { col: number; row: number }, span: num
     return null
 }
 
-// Nouveau rect d'un container dont on tire la poignée `handle` jusqu'à la cellule `cell`. Il
-// enveloppe toujours ses tiles et ne descend jamais sous MIN_CONTAINER_SPAN. C'est le côté tiré
-// qui recule quand le plancher est atteint, l'opposé ne bouge pas.
+// New rect of a container whose handle `handle` is dragged to cell `cell`. It always wraps its tiles and
+// never goes below MIN_CONTAINER_SPAN. The dragged side is the one that backs off when the floor is
+// reached, the opposite one does not move.
 export function resizedContainerRect(rect: ContainerCells, handle: ContainerHandle, cell: { col: number; row: number }, tiles: readonly { col: number; row: number; span: number }[]): ContainerCells {
     const { colMin, colMax, rowMin, rowMax } = containerCellRange(rect)
     let colStart = colMin
@@ -230,9 +227,9 @@ export function resizedContainerRect(rect: ContainerCells, handle: ContainerHand
     return { col_start: low.col, col_end: high.col, row_start: low.row, row_end: high.row }
 }
 
-// Losange positionné d'un container : `bounds` est en coordonnées monde (worldOffset appliqué),
-// `corners` et `path` sont locaux à cette boîte. Partagé par le rendu du container et par les
-// affordances posées sur ses arêtes, pour que la géométrie ne soit calculée qu'à un seul endroit.
+// Positioned diamond of a container: `bounds` is in world coordinates (worldOffset applied), `corners`
+// and `path` are local to this box. Shared by the container's rendering and the affordances set on its
+// edges, so the geometry is computed in one place.
 export function containerDiamond(rect: ContainerCells, worldOffset: { left: number; top: number }) {
     const colStart = Math.min(rect.col_start, rect.col_end)
     const colEnd = Math.max(rect.col_start, rect.col_end)
@@ -263,9 +260,9 @@ export function containerDiamond(rect: ContainerCells, worldOffset: { left: numb
     }
 }
 
-// Milieu d'une face d'un container, en coordonnées de cellule. Une face va de start à end + 1, son
-// milieu est donc (start + end + 1) / 2. Partagé par la marque « + » posée contre la face et par le
-// calcul du rect de la Box voisine, pour que les deux se posent sur le même axe.
+// Middle of a container's face, in cell coordinates. A face runs from start to end + 1, so its middle is
+// (start + end + 1) / 2. Shared by the "+" mark set against the face and by the neighbouring Box rect
+// computation, so both sit on the same axis.
 export function containerFaceCenter(rect: ContainerCells, side: ContainerSide) {
     const colStart = Math.min(rect.col_start, rect.col_end)
     const colEnd = Math.max(rect.col_start, rect.col_end)

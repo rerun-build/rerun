@@ -2,8 +2,8 @@ import { AlertCircleIcon, BellIcon, CheckCircle2Icon, HelpCircleIcon, ShieldChec
 import type { BorderBeamProps } from '../BorderBeam'
 import type { BadgeTone } from '../primitives/badge'
 
-// Clé libre plutôt que `SessionStatus` : les appelants lisent un statut venu du moteur et retombent
-// sur `waiting_human` pour tout ce qu'ils ne connaissent pas.
+// Free key rather than `SessionStatus`: callers read a status coming from the engine and fall back to
+// `waiting_human` for anything they do not know.
 export const ATTENTION_STATUS_META: Record<string, { label: string; icon: LucideIcon; color: string; tint: string; tone: BadgeTone; beam: NonNullable<BorderBeamProps['tone']> }> = {
     error: { label: 'Error', icon: AlertCircleIcon, color: 'text-destructive', tint: 'border-destructive/20 bg-destructive/10 text-destructive', tone: 'red', beam: 'red' },
     awaiting_question: { label: 'Question', icon: HelpCircleIcon, color: 'text-info', tint: 'border-info/20 bg-info/10 text-info', tone: 'cyan', beam: 'cyan' },

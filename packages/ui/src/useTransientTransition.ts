@@ -3,23 +3,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from './motion'
 
-// Active brièvement une transition CSS (le temps d'une action : zoom/recenter, ou un changement de
-// cadrage piloté par l'hôte) puis la coupe. Le pan/drag/molette appelle cancel() pour rester en
-// manipulation directe, sans lag. Respecte prefers-reduced-motion : animate() devient un no-op
-// (changement instantané).
+// Briefly turns on a CSS transition (for the length of one action: zoom/recenter, or a framing change
+// driven by the host) then cuts it. Pan/drag/wheel call cancel() to stay in direct manipulation,
+// without lag. Respects prefers-reduced-motion: animate() becomes a no-op (instant change).
 //
-// La durée demandée est *rendue* par le hook, pour que la règle CSS et le minuteur qui la retire
-// lisent la même valeur : un déplacement de scène dure bien plus longtemps qu'un clic sur zoom+, et
-// les deux passent par ici.
+// The requested duration is *returned* by the hook, so that the CSS rule and the timer that removes it
+// read the same value: a scene move lasts much longer than a click on zoom+, and both go through here.
 
-// Marge entre la fin de la transition CSS et le retrait de la propriété : la retirer pile à
-// l'échéance couperait la dernière frame et ferait sauter le transform à sa valeur finale.
+// Margin between the end of the CSS transition and the removal of the property: removing it exactly at
+// the deadline would cut the last frame and make the transform jump to its final value.
 const RELEASE_SLACK_MS = 40
 
 export function useTransientTransition(defaultMs = 300) {
     const reducedMotion = usePrefersReducedMotion()
-    // null = rien en vol. Un seul état porte le fait d'animer *et* la durée, ils ne peuvent donc pas
-    // diverger d'un render.
+    // null = nothing in flight. A single state carries both the fact of animating *and* the duration,
+    // so they cannot diverge within a render.
     const [durationMs, setDurationMs] = useState<number | null>(null)
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 

@@ -116,19 +116,19 @@ function pickCell(ring: Cell[], anchor: Cell, keepOut: Set<string>, connectorCel
 // template has no state to show, so `status` is only stated by a caller staging a scene of its own.
 export type BoardAgent = Pick<TemplateAgent, 'key' | 'name' | 'connectorSlugs'> & { status?: AgentStatus; look?: CoworkerLook | null }
 
-// L'identité d'un lien telle que TileLinks la reconstruit, pour qu'un appelant puisse en désigner un.
+// The identity of a link as TileLinks rebuilds it, so a caller can point at one.
 export function templateLinkId(source: string, target: string) {
     return `${source}->${target}`
 }
 
-// Le board se pose en deux vagues en cascade : les agents l'un après l'autre, puis les connecteurs,
-// chacun suivi de son câble qui se branche. Un pas fixe seul sonnerait comme un métronome, d'où le
-// jitter — déterministe, car buildTiles tourne aussi au rendu serveur.
+// The board lands in two cascading waves: the agents one after another, then the connectors, each
+// followed by its cable plugging in. A fixed step alone would sound like a metronome, hence the
+// jitter, which is deterministic because buildTiles also runs during server rendering.
 const AGENT_STEP = 110
 const CONNECTOR_GAP = 220
 const CONNECTOR_STEP = 80
 const CONNECTOR_JITTER = 70
-// Le câble se branche quand son connecteur est aux deux tiers de sa chute, pas quand elle démarre.
+// The cable plugs in when its connector is two thirds of the way through its fall, not when it starts.
 const CABLE_LAG = 380
 
 export function buildTemplateBoard(agents: BoardAgent[], connectors: TemplateConnector[], highlightedSlugs: ReadonlySet<string>) {
@@ -139,9 +139,8 @@ export function buildTemplateBoard(agents: BoardAgent[], connectors: TemplateCon
     const linkIdsByAgent = new Map<string, string[]>()
     const dropDelays = new Map<string, number>()
     const appearDelays = new Map<string, number>()
-    // Quand chaque agent peut se mettre au travail : une fois posé, et une fois tous ses câbles
-    // branchés. Sans cette seconde borne un agent partirait en « working » et allumerait un courant
-    // dans un câble encore rentré.
+    // When each agent can start working: once placed, and once all its cables are plugged in. Without
+    // this second bound an agent would go "working" and light a current in a cable still retracted.
     const wakeDelays = new Map<string, number>()
 
     // Every agent footprint grown by one cell: no connector may land there, not even one belonging
@@ -171,8 +170,8 @@ export function buildTemplateBoard(agents: BoardAgent[], connectors: TemplateCon
         y: anchors.reduce((sum, anchor) => sum + agentCenter(anchor).y, 0) / anchors.length,
     }
     const connectorCells = new Set<string>()
-    // Compté à plat sur tout le board : la seconde vague est une seule cascade, pas une cascade par
-    // agent qui repartirait de zéro à chaque fois.
+    // Counted flat across the whole board: the second wave is a single cascade, not one per agent
+    // restarting from zero each time.
     const connectorWave = agents.length * AGENT_STEP + CONNECTOR_GAP
     let connectorIndex = 0
 

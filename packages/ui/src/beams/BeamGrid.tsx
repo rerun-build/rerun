@@ -1,8 +1,8 @@
 import { cn } from '../cn'
 
-// Le papier millimétré sous les faisceaux, masqué en ellipse pour que la grille s'éteigne avant
-// les bords. Le rect déborde largement du viewBox : le motif reste continu quel que soit le
-// cadrage. `id` est obligatoire, deux grilles sur la même page ne peuvent pas partager un pattern.
+// The graph paper under the beams, masked in an ellipse so the grid fades out before the edges. The rect
+// overflows the viewBox widely: the pattern stays continuous whatever the framing. `id` is required, two
+// grids on the same page cannot share a pattern.
 export function BeamGrid({ id, viewW, viewH, grid = 40, className }: { id: string; viewW: number; viewH: number; grid?: number; className?: string }) {
     return (
         <svg

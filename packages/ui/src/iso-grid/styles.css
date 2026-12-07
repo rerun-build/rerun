@@ -1,10 +1,10 @@
-/* Keyframes utilisées par les blocs d'agents de l'isogrid.
-   Importées via @rerun/ui/styles.css (ne pas importer ce fichier directement). */
+/* Keyframes used by the isogrid agent blocks.
+   Imported through @rerun/ui/styles.css (never import this file directly). */
 
-/* Palette de la grille iso. `--iso-glint` est un triplet rgb (pas une couleur) : les couches de
-   lumière s'écrivent `rgb(var(--iso-glint) / .15)` et s'inversent d'un thème à l'autre sans que les
-   alphas ne bougent. Les ombres restent noires dans les deux thèmes, seul leur alpha est réduit en
-   clair. Les composants TSX lisent ces mêmes variables via var(). */
+/* Palette of the iso grid. `--iso-glint` is an rgb triplet (not a colour): light layers are written
+   `rgb(var(--iso-glint) / .15)` and flip between themes without the alphas moving. Shadows stay
+   black in both themes, only their alpha is lowered in light. TSX components read these same
+   variables through var(). */
 :root,
 .light {
     --iso-glint: 0 0 0;
@@ -16,19 +16,18 @@
     --iso-outline-fill: rgba(0, 0, 0, 0.03);
     --iso-outline-hot: #000;
     --iso-tile-muted: #94a3b8;
-    /* Tuile d'un agent au repos. Neutre, et elle s'inverse : blanc cassé « chrome » sur un fond
-       clair, anthracite sur un fond sombre. `ink` et `shadow` sont des triplets rgb (pas des
-       couleurs), pour que les alphas du label, des arêtes et des rayures traversent les deux thèmes
-       sans bouger. Le `glow`, lui, ne suit pas la tuile mais le SOL : une lumière ne se voit que sur
-       un fond sombre, donc en clair il sert d'ombre de contact et pose le bloc au sol. */
+    /* An agent tile at rest. Neutral, and it flips: "chrome" off-white on a light ground, anthracite
+       on a dark one. `ink` and `shadow` are rgb triplets (not colours) so the alphas of the label,
+       edges and stripes carry across both themes unchanged. The `glow` follows the FLOOR, not the
+       tile: a light only shows on a dark ground, so in light it is a contact shadow that sets the
+       block on the floor. */
     --iso-tile-idle: #e6e8ec;
     --iso-tile-idle-ink: 20 22 26;
     --iso-tile-idle-shadow: 255 255 255;
     --iso-tile-idle-glow: rgba(0, 0, 0, 0.3);
-    /* Reflet spéculaire de la face du dessus d'une tuile qui demande `sheen` : une bande étroite le
-       long de l'arête du losange, pas un voile. Statique — le balayage animé (`shimmer`) reste la
-       signature de « working ». Il s'inverse comme le reste : la lumière est douce sur une face
-       sombre, franche sur du chrome. */
+    /* Specular highlight on the top face of a tile that asks for `sheen`: a narrow band along the
+       diamond's edge, not a veil. Static: the animated sweep (`shimmer`) stays the signature of
+       "working". It flips like the rest: soft light on a dark face, sharp on chrome. */
     --iso-tile-sheen: linear-gradient(
         128deg,
         rgba(255, 255, 255, 0.55) 0%,
@@ -37,10 +36,9 @@
         rgba(255, 255, 255, 0.12) 58%,
         rgba(0, 0, 0, 0.16) 100%
     );
-    /* Couleur d'une tile mise en avant. Contrairement aux autres tokens de la grille c'est une
-       couleur entière, pas un triplet : en clair elle prend le violet de la marque, qu'aucun
-       triplet ne peut porter. Du blanc sur un fond clair ne se verrait pas, et l'encre neutre de
-       `--primary` peindrait une ombre plutôt qu'une lumière. */
+    /* Colour of a highlighted tile. Unlike the other grid tokens it is a whole colour, not a triplet:
+       in light it takes the brand violet, which no triplet can carry. White on a light ground would
+       not show, and the neutral ink of `--primary` would paint a shadow instead of a light. */
     --iso-halo: var(--color-brand, #4d34f7);
     /* A buddy at rest. Its body stays dark in both themes, a figurine standing on the board and not
        a piece of the floor: that is what keeps its white face readable. What follows the floor is
@@ -90,14 +88,14 @@
     --iso-buddy-label-shadow: 0 2px 6px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
-/* Les planches avant du halo d'une tile sont posées par-dessus la tuile. En thème sombre elles s'y
-   ajoutent en `screen` : rien n'est recouvert, la tuile s'allume derrière la vitre et son logo reste
-   net. En thème clair la couleur est le violet de la marque, que `screen` délaverait sur un fond
-   déjà clair : les planches avant y restent en peinture normale, où il tient tout seul. */
-/* Encre d'un bloc iso : ce qui est peint PAR-DESSUS ses faces (label, arêtes, rayures). Blanche par
-   défaut, comme elle l'a toujours été — les faces d'un statut sont saturées et sombres. Une tuile qui
-   demande `data-ink="theme"` la fait suivre le thème à la place : sinon un label blanc disparaîtrait
-   sur du blanc cassé. */
+/* The front boards of a tile's halo sit on top of the tile. In dark theme they add to it with
+   `screen`: nothing is covered, the tile lights up behind the glass and its logo stays sharp. In
+   light theme the colour is the brand violet, which `screen` would wash out on an already light
+   ground: the front boards stay in normal paint there, where it holds on its own. */
+/* Ink of an iso block: what is painted OVER its faces (label, edges, stripes). White by default,
+   as it always was, since status faces are saturated and dark. A tile that asks for
+   `data-ink="theme"` makes it follow the theme instead: otherwise a white label would vanish on
+   off-white. */
 .iso-tile {
     --iso-tile-ink: 255 255 255;
     --iso-tile-ink-shadow: 0 0 0;
@@ -116,7 +114,7 @@
     mix-blend-mode: screen;
 }
 
-/* Texte porté par la pilule du placeholder, qui s'inverse avec elle. */
+/* Text carried by the placeholder pill, which flips with it. */
 .iso-pill-text {
     color: color-mix(in oklab, var(--iso-pill-fg) 80%, transparent);
 }
@@ -125,7 +123,7 @@
     color: var(--iso-pill-fg);
 }
 
-/* Parcours de -12 à 0 largeurs de face sur une bande de 15 (voir ShimmerStrip dans TileBlock). */
+/* Runs from -12 to 0 face widths over a 15-wide band (see ShimmerStrip in TileBlock). */
 @keyframes agent-shimmer {
     0% { transform: translateX(-80%); }
     100% { transform: translateX(0); }
@@ -142,8 +140,8 @@
     100% { opacity: 0; transform: scale(1.6); }
 }
 
-/* Respiration d'une tile mise en avant. N'anime que l'opacité : la couche des murs porte un
-   mix-blend-mode, et un keyframe qui toucherait au transform l'isolerait de son fond. */
+/* Breathing of a highlighted tile. Animates opacity only: the walls layer carries a
+   mix-blend-mode, and a keyframe touching transform would isolate it from its background. */
 @keyframes iso-tile-halo {
     0%, 100% { opacity: 0.55; }
     50% { opacity: 1; }
@@ -154,10 +152,10 @@
     50% { opacity: 1; }
 }
 
-/* Atterrissage d'une tile fraîchement placée : elle tombe du haut (fade + slide down) et se pose.
-   Le easing « ease-out » est encodé dans l'espacement des stops (timing linéaire à l'usage) pour
-   éviter le double-ralenti d'un keyframe à 3 arrêts. La matérialisation (opacité + flou + scale)
-   se termine à 50 %, la chute continue jusqu'à 100 %. */
+/* Landing of a freshly placed tile: it falls from above (fade + slide down) and settles. The
+   "ease-out" is encoded in the spacing of the stops (linear timing at use) to avoid the double
+   slowdown of a 3-stop keyframe. The materialisation (opacity + blur + scale) ends at 50%, the
+   fall carries on to 100%. */
 @keyframes agent-drop-in {
     0% { opacity: 0; transform: translateY(-100px) scale(0.92); filter: blur(6px); }
     10% { opacity: 0.3; transform: translateY(-50px) scale(0.94); filter: blur(4.5px); }
@@ -294,9 +292,9 @@
     stroke-width: 16.7%;
 }
 
-/* Un clignement, et rien d'autre : useBuddyBlinks pose data-blink sur le visage le temps de ces
-   0,368 s, toutes les 4,6 s (les 8 % de fin de l'ancien cycle infini, mêmes courbes). Une animation
-   infinie, même immobile, faisait produire une image au navigateur à chaque rafraîchissement. */
+/* One blink and nothing else: useBuddyBlinks sets data-blink on the face for these 0.368 s, every
+   4.6 s (the last 8% of the old infinite cycle, same curves). An infinite animation, even a still
+   one, made the browser produce a frame at every refresh. */
 @keyframes iso-buddy-blink {
     0%, 100% { transform: scaleY(1); }
     37.5% { transform: scaleY(0.08); }
@@ -351,21 +349,21 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     animation: none;
 }
 
-/* Sortie de la pastille de statut (TileStatusBubble) : le miroir d'agent-toast-in, qui la fait
-   monter depuis la tuile. Elle redescend donc vers elle au lieu de s'évaporer vers le haut. */
+/* Exit of the status pill (TileStatusBubble): the mirror of agent-toast-in, which raises it from
+   the tile. It sinks back toward the tile instead of evaporating upward. */
 @keyframes iso-status-out {
     0% { opacity: 1; transform: translateY(0) scale(1); }
     100% { opacity: 0; transform: translateY(4px) scale(0.94); }
 }
 
-/* Anneau de la ligne d'état posée sur la face d'une tuile (TileBlock). Déclaré ici plutôt que
-   repris d'`animate-spin` : Tailwind n'émet ses keyframes que pour les utilitaires qu'il voit
-   dans les sources, et celui-ci est appelé par son nom depuis un style inline. */
+/* Ring of the status line on a tile face (TileBlock). Declared here rather than reusing
+   `animate-spin`: Tailwind only emits keyframes for utilities it sees in the sources, and this one
+   is called by name from an inline style. */
 @keyframes iso-status-spin {
     to { transform: rotate(360deg); }
 }
 
-/* ===== Bulles au-dessus des agents (TileToastBubble) ===== */
+/* ===== Bubbles above agents (TileToastBubble) ===== */
 
 @keyframes agent-toast-in {
     0% { opacity: 0; transform: translateY(6px) scale(0.92); }
@@ -377,33 +375,33 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     100% { opacity: 0; transform: translateY(-5px) scale(0.96); }
 }
 
-/* ===== Comète de courant des liens « cable » (TileLinks) ===== */
+/* ===== Current comet of "cable" links (TileLinks) ===== */
 
-/* Un seul élément par câble, déplacé le long de son chemin. offset-distance se résout en transform,
-   donc l'animation se compose sur le GPU sans jamais repeindre le tracé. La traînée est le dégradé
-   de l'élément lui-même, orienté par offset-rotate ; offset-anchor met la tête en avant. */
+/* One element per cable, moved along its path. offset-distance resolves to a transform, so the
+   animation composites on the GPU without ever repainting the path. The trail is the element's own
+   gradient, oriented by offset-rotate; offset-anchor puts the head in front. */
 @keyframes iso-cable-comet {
     from { offset-distance: 0%; }
     to { offset-distance: 100%; }
 }
 
-/* Éteint la comète pendant sa pause. Le moment de la coupure varie par câble : il est porté par
-   l'easing, pas par les keyframes, pour que tous partagent la même règle. */
+/* Turns the comet off during its pause. The moment of the cut varies per cable: it is carried by
+   the easing, not the keyframes, so they all share the same rule. */
 @keyframes iso-cable-comet-rest {
     from { opacity: 1; }
     to { opacity: 0; }
 }
 
-/* Branchement d'un câble : il se trace depuis l'agent jusqu'à son connecteur. La longueur du tracé
-   est portée par --iso-cable-length, posée en inline (elle dépend de la route du câble). */
+/* Plugging in a cable: it is drawn from the agent to its connector. The path length is carried by
+   --iso-cable-length, set inline (it depends on the cable's route). */
 @keyframes iso-cable-draw {
     from { stroke-dashoffset: var(--iso-cable-length); }
     to { stroke-dashoffset: 0; }
 }
 
-/* Faisceau qui fait le tour d'une tile sélectionnée (BeamRing), et courant pointillé d'un lien
-   « beam » (TileLinks). En CSS plutôt qu'en SMIL <animate> : seule la cascade peut les mettre en
-   pause, via data-iso-paused ou prefers-reduced-motion. pathLength est normalisé à 1 côté BeamRing. */
+/* Beam running around a selected tile (BeamRing), and dashed current of a "beam" link (TileLinks).
+   In CSS rather than SMIL <animate>: only the cascade can pause them, through data-iso-paused or
+   prefers-reduced-motion. pathLength is normalised to 1 in BeamRing. */
 @keyframes iso-beam-run {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
@@ -422,35 +420,35 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     animation: iso-link-current 1.2s linear infinite;
 }
 
-/* Board que personne ne voit (hors écran, couvert par un panel ou une dialog) : tout se fige sur sa
-   frame courante et repart de là. !important pour passer devant les `animation` inline des tiles. */
+/* A board nobody sees (offscreen, covered by a panel or a dialog): everything freezes on its
+   current frame and resumes from there. !important to beat the inline `animation` of the tiles. */
 [data-iso-paused] *,
 [data-iso-paused] *::before,
 [data-iso-paused] *::after {
     animation-play-state: paused !important;
 }
 
-/* Ouverture d'un voile. Sert au calque d'une comète, dont les animations internes portent déjà un
-   fill-mode : y empiler un délai la laisserait garée, allumée, au départ de son câble. */
+/* Fade-in of a veil. Used by a comet's layer, whose inner animations already carry a fill-mode:
+   stacking a delay on it would leave it parked, lit, at the start of its cable. */
 @keyframes iso-appear {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-/* Entrée d'un container. Une empreinte au sol ne tombe pas du ciel comme une tile : elle se dessine
-   sur place, en s'ouvrant depuis son centre. Le scale part de tout près de 1, sinon le losange
-   glisse sous les tiles qu'il contient déjà. */
+/* Entry of a container. A footprint on the floor does not fall from the sky like a tile: it draws
+   itself in place, opening from its centre. The scale starts very close to 1, otherwise the diamond
+   slides under the tiles it already holds. */
 @keyframes iso-container-in {
     0% { opacity: 0; transform: scale(0.94); }
     100% { opacity: 1; transform: scale(1); }
 }
 
-/* Style d'entrée 'draw' : l'empreinte se trace, puis le sol se remplit et le nom se lève. Réservé aux
-   scènes scriptées, où la Box doit se donner à voir en train d'être créée ; sur le board réel une
-   Box qu'on vient de créer doit être là tout de suite, et c'est iso-container-in qui sert.
+/* 'draw' entry style: the footprint is traced, then the floor fills and the name rises. Reserved
+   for scripted scenes, where the Box must be seen being created; on the real board a Box just
+   created must be there at once, and iso-container-in is used instead.
 
-   `pathLength` est normalisé à 1 sur le losange (cf. ContainerBlock), donc le dash se règle sur la
-   forme sans jamais la mesurer : dashoffset 1 = le gap couvre tout, 0 = le trait couvre tout. */
+   `pathLength` is normalised to 1 on the diamond (see ContainerBlock), so the dash is set on the
+   shape without ever measuring it: dashoffset 1 = the gap covers everything, 0 = the stroke does. */
 .iso-space-draw {
     stroke-dasharray: 1;
     animation: iso-container-draw var(--iso-container-draw-duration, 380ms) cubic-bezier(0.22, 1, 0.36, 1) var(--iso-container-draw-delay, 0ms) backwards;
@@ -473,8 +471,8 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
 }
 
 .iso-cable-comet {
-    /* Sans offset-path le sprite resterait figé dans un coin du calque : on ne l'affiche que si le
-       moteur sait le déplacer. Pas de JS, donc pas d'écart d'hydratation. */
+    /* Without offset-path the sprite would stay stuck in a corner of the layer: it only shows if the
+       engine can move it. No JS, so no hydration mismatch. */
     display: none;
     position: absolute;
     top: 0;
@@ -501,14 +499,13 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     .iso-cable-comet { display: block; }
 }
 
-/* ===== Onboarding : bloc « fantôme » incitatif (SpacePlaceholderBlock) ===== */
+/* ===== Onboarding: inviting "ghost" block (SpacePlaceholderBlock) ===== */
 
-/* Contour pointillés : défilement continu de la ligne pointillée */
 @keyframes iso-placeholder-dash {
     to { stroke-dashoffset: -22; }
 }
 
-/* Au hover, seule la path du contour s'agrandit et s'illumine — le reste (label) ne bouge pas. */
+/* On hover only the outline path grows and lights up; the rest (label) does not move. */
 .iso-placeholder-outline {
     fill: var(--iso-outline-fill);
     stroke: var(--iso-outline);
@@ -517,14 +514,13 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     transform-origin: center;
     transition: filter 280ms ease, stroke 280ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* La bordure « s'illumine » : passe à la couleur pleine du thème avec un halo doux et grossit légèrement */
+/* The border "lights up": it takes the theme's full colour with a soft halo and grows slightly. */
 .iso-placeholder:hover .iso-placeholder-outline {
     stroke: var(--iso-outline-hot);
     transform: scale(1.04);
     filter: drop-shadow(0 0 4px rgb(var(--iso-glint) / 0.8)) drop-shadow(0 0 14px rgb(var(--iso-glint) / 0.35));
 }
 
-/* Halo : invisible au repos, s'allume au hover (suit le scale de l'outline) */
 .iso-placeholder-glow {
     stroke: var(--iso-outline-hot);
     opacity: 0;
@@ -538,8 +534,8 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     transform: scale(1.04);
 }
 
-/* Label : pilule contrastée à bordure « shiny » animée (un trait qui parcourt le contour),
-   réalisée par un conic-gradient tournant en couche de fond sous le bloc intérieur. */
+/* Label: contrasted pill with an animated "shiny" border (a streak running around the outline),
+   made by a rotating conic-gradient in a background layer under the inner block. */
 @property --iso-shine-angle {
     syntax: '<angle>';
     initial-value: 0deg;
@@ -553,7 +549,6 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
 .iso-placeholder-label {
     padding: 1px;
     border-radius: 9999px;
-    /* Double shiny : deux segments lumineux diamétralement opposés qui tournent ensemble */
     background: conic-gradient(
         from var(--iso-shine-angle),
         rgb(var(--iso-glint) / 0.12) 0deg,
@@ -570,12 +565,11 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
         0 5px 14px rgb(0 0 0 / calc(0.55 * var(--iso-shadow-alpha))),
         0 12px 32px rgb(0 0 0 / calc(0.45 * var(--iso-shadow-alpha)));
     transition: background 280ms ease, box-shadow 280ms ease, scale 160ms ease;
-    /* Ses ancêtres laissent passer le pointeur : la pastille le reprend, sinon elle n'est jamais survolée. */
+    /* Its ancestors let the pointer through: the pill takes it back, otherwise it is never hovered. */
     pointer-events: auto;
     cursor: pointer;
 }
 
-/* Au hover du placeholder : le shine animé continue, mais plus contrasté + halo discret */
 .iso-placeholder:hover .iso-placeholder-label,
 .iso-placeholder-label[data-hot] {
     background: conic-gradient(
@@ -600,9 +594,8 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     background: var(--iso-pill-bg);
 }
 
-/* Le curseur est sur la pastille elle-même, pas seulement sur sa Box : elle grossit et s'éclaire, ce
-   que le liseré de `data-hot` ne suffit pas à dire. Son fond reste plein, sinon on voit la Box à
-   travers. */
+/* The cursor is on the pill itself, not just on its Box: it grows and brightens, which the edge of
+   `data-hot` does not say enough. Its background stays opaque, otherwise the Box shows through. */
 .iso-placeholder-label[data-over] {
     scale: 1.05;
     box-shadow:
@@ -624,9 +617,9 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     opacity: 0.6;
 }
 
-/* Letter-swap au hover : chaque lettre est doublée verticalement dans une fenêtre
-   masquée d'une ligne de haut ; au hover la colonne glisse d'un cran, en cascade
-   (transition-delay par lettre, posé inline dans SpaceBlock). */
+/* Letter swap on hover: each letter is doubled vertically in a window masked to one line high; on
+   hover the column slides one notch, in a cascade (per-letter transition-delay, set inline in
+   SpaceBlock). */
 .iso-swap-letter {
     display: inline-block;
     height: 1em;
@@ -649,9 +642,9 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     transform: translateY(-50%);
 }
 
-/* Pastille d'une vraie Box : une fenêtre d'une ligne où l'exemple sortant monte pendant que le
-   suivant arrive par le bas. Les deux lignes partagent la même cellule, la largeur suit la ligne
-   courante (posée inline par CtaTicker). */
+/* Pill of a real Box: a one-line window where the outgoing example rises while the next one comes
+   in from below. Both lines share the same cell, the width follows the current line (set inline by
+   CtaTicker). */
 .iso-cta-window {
     display: inline-grid;
     justify-items: start;
@@ -695,10 +688,10 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     transition: none;
 }
 
-/* ===== Sélection d'un space : losange, contours pointillés, coins iso =====
+/* ===== Selection of a space: diamond, dashed outlines, iso corners =====
 
-   Toutes les couches restent montées en permanence : la sélection ne fait que basculer des
-   `data-*`, pour que la sortie rejoue la même transition que l'entrée. */
+   Every layer stays mounted permanently: selecting only flips `data-*` attributes, so the exit
+   replays the same transition as the entry. */
 
 .iso-space-shape {
     transition:
@@ -711,8 +704,8 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     transition: fill-opacity 220ms ease;
 }
 
-/* Deux usages : le contour de survol pendant un placement (`data-on`) et le contour intérieur du
-   space sélectionné (allumé par le groupe parent). */
+/* Two uses: the hover outline during a placement (`data-on`) and the inner outline of the selected
+   space (lit by the parent group). */
 .iso-space-dash {
     stroke: var(--iso-outline-hot);
     opacity: 0;
@@ -723,15 +716,15 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     opacity: 1;
 }
 
-/* Contour d'un container fantôme : le même pointillé, mais il défile. Un trait qui tourne sans fin
-   autour d'une empreinte vide est ce qui la distingue d'une région posée pour de bon (même bande
-   que le placeholder, donc les deux fantômes du board avancent au même pas). */
+/* Outline of a ghost container: the same dashes, but running. A stroke circling endlessly around an
+   empty footprint is what sets it apart from a region placed for good (same band as the
+   placeholder, so the two ghosts of the board advance at the same pace). */
 .iso-space-dash-ghost {
     animation: iso-placeholder-dash 3.2s linear infinite;
 }
 
 .iso-resize-corner {
-    /* Origine posée sur la pointe du losange (inline) : le coin s'allonge sans en décoller. */
+    /* Origin set on the diamond's tip (inline): the corner stretches without lifting off it. */
     transform-box: view-box;
     opacity: 0;
     transform: scale(0.35);
@@ -781,12 +774,12 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     opacity: 0.9;
 }
 
-/* Les deux filtres des coins ne sont posés que pendant que le container est pris, c'est-à-dire la
-   seule fois où un coin est visible : ailleurs ils dessinent du vide. Un board en porte quarante,
-   et un filtre, même sur un noeud transparent, reste une surface de rendu que le navigateur tient,
-   recompose et garde en mémoire — quatre-vingts par page sur la landing, toutes invisibles.
-   L'attribut tombe d'un coup à la désélection alors que le coin met 200 ms à s'effacer : `filter`
-   est dans ses transitions, l'ombre et le flou s'éteignent avec lui au lieu de sauter. */
+/* The two corner filters are only applied while the container is grabbed, the only time a corner is
+   visible: elsewhere they draw nothing. A board carries forty, and a filter, even on a transparent
+   node, remains a render surface the browser holds, recomposites and keeps in memory: eighty per
+   page on the landing, all invisible. The attribute drops at once on deselect while the corner takes
+   200 ms to fade: `filter` is in its transitions, so the shadow and blur fade with it instead of
+   jumping. */
 .iso-space-handles[data-selected] .iso-resize-corner-arm {
     filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / calc(0.6 * var(--iso-shadow-alpha))));
 }
@@ -795,10 +788,10 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     filter: blur(3px);
 }
 
-/* ===== « + » sur les faces d'un container : ajouter un voisin de ce côté-là =====
+/* ===== "+" on the faces of a container: add a neighbour on that side =====
 
-   Un simple glyphe posé au sol contre chaque face, monté seulement pendant le survol/la sélection du
-   container (l'animation d'entrée rejoue donc à chaque apparition). */
+   A plain glyph set on the floor against each face, mounted only while the container is hovered or
+   selected (so the entry animation replays at every appearance). */
 
 @keyframes iso-add-mark-in {
     from { opacity: 0; }
@@ -838,14 +831,14 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     fill: rgb(var(--iso-glint) / 0.12);
 }
 
-/* Fantôme de la Box qui serait créée par un « + » : son contour défile, comme le bloc fantôme de
-   l'onboarding. Un emplacement en attente, pas une sélection. */
+/* Ghost of the Box a "+" would create: its outline runs, like the onboarding ghost block. A pending
+   slot, not a selection. */
 .iso-draw-preview-dash {
     animation: iso-placeholder-dash 3.2s linear infinite;
 }
 
-/* Respect de prefers-reduced-motion : on coupe les animations continues pilotées par classe
-   (les animations inline des tiles sont, elles, gérées côté JS via usePrefersReducedMotion). */
+/* Respect prefers-reduced-motion: continuous class-driven animations are cut (the inline animations
+   of the tiles are handled in JS through usePrefersReducedMotion). */
 @media (prefers-reduced-motion: reduce) {
     .iso-placeholder-outline,
     .iso-placeholder-label,
@@ -857,8 +850,8 @@ html[data-reduce-motion] [data-buddy-alive] .iso-buddy-lids[data-blink] {
     .iso-link-current {
         animation: none;
     }
-    /* Le dash reste posé sur la forme quand l'animation est coupée : sans offset il couvre le
-       losange entier, donc le contour est plein, mais autant ne rien laisser trainer. */
+    /* The dash stays set on the shape when the animation is cut: with no offset it covers the whole
+       diamond, so the outline is solid, but better to leave nothing lingering. */
     .iso-space-draw {
         stroke-dasharray: none;
     }
@@ -897,8 +890,8 @@ html[data-reduce-motion] .iso-cable-comet {
     display: none;
 }
 
-/* Appui tenu sur une prise tactile : l'anneau se referme sur le doigt pendant HOLD_TO_GRAB_MS.
-   Il n'apparaît qu'après un court délai, pour qu'un simple tap ne fasse pas clignoter un cercle. */
+/* Press and hold on a touch handle: the ring closes around the finger during HOLD_TO_GRAB_MS. It
+   only appears after a short delay, so a simple tap does not flash a circle. */
 .iso-hold-ring {
     width: 44px;
     height: 44px;

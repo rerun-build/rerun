@@ -5,22 +5,22 @@ import { DEFAULT_SPAN, ISO_DIM_MS, ISO_DIM_OPACITY, hashUnit, isPlaced } from '.
 import { axisToWorld, routeAround, tileAxis, tileAxisBox, type AxisBox, type AxisPoint } from '../link-route'
 import type { Container, Tile, TileLink, WorldOffset } from '../types'
 
-// Période du motif pointillé du « courant » : longueur du tiret + longueur du vide.
-// Animer le dash-offset sur exactement une période → boucle sans saut visible.
+// Period of the dotted "current" pattern: dash length + gap length. Animating the dash offset over
+// exactly one period loops without a visible jump.
 const DASH = '6 16'
 const DASH_PERIOD = 22
 
 const DEFAULT_COLOR = '#38bdf8'
 
-// Longueur de la comète « cable », proportionnelle au câble mais bornée : sur un lien très long une
-// traînée proportionnelle deviendrait un trait, sur un lien très court elle disparaîtrait.
+// Length of the "cable" comet, proportional to the cable but capped: on a very long link a proportional
+// trail would turn into a line, on a very short one it would vanish.
 const CABLE_TAIL_RATIO = 0.16
 const CABLE_TAIL_MIN = 8
 const CABLE_TAIL_MAX = 26
-// Les sommets du chemin parcouru sont arrondis : offset-rotate suit la tangente, et sur un angle
-// vif la traînée pivoterait d'un coup au lieu de tourner.
+// The vertices of the travelled path are rounded: offset-rotate follows the tangent, and on a sharp
+// angle the trail would swing at once instead of turning.
 const CABLE_CORNER_RADIUS = 5
-// Durée du branchement d'un câble qui porte un appearDelay.
+// Duration of a cable's connect-in when it carries an appearDelay.
 export const CABLE_DRAW_MS = 420
 
 type TileLinksProps = {
@@ -35,9 +35,8 @@ type TileLinksProps = {
 }
 
 type Link = {
-    // La paire nue, source→target. Deux liens de variantes différentes sur la même paire la
-    // partagent : c'est elle qui donne son rythme à la comète, et il ne doit pas dépendre de ce qui
-    // est allumé par-dessus.
+    // The bare pair, source→target. Two links of different variants on the same pair share it: it sets the
+    // comet's rhythm, which must not depend on what is lit on top.
     id: string
     key: string
     source: Tile
@@ -47,8 +46,8 @@ type Link = {
     color?: string
 }
 
-// Chaque câble a sa propre vitesse, sa propre pause et son propre point de départ dans le cycle :
-// deux câbles ne pulsent jamais ensemble et ne se réalignent jamais.
+// Each cable has its own speed, its own pause and its own starting point in the cycle: two cables never
+// pulse together and never realign.
 function cableTiming(id: string) {
     const travel = 1.7 + hashUnit(id, 1) * 1.5
     const rest = 0.5 + hashUnit(id, 2) * 2
@@ -69,15 +68,15 @@ function polylineLength(points: ScreenPoint[]) {
     return total
 }
 
-// Point à `length` de `from` en direction de `to` ; une longueur négative prolonge dans l'autre sens.
+// Point at `length` from `from` towards `to`; a negative length extends the other way.
 function towards(from: ScreenPoint, to: ScreenPoint, length: number): ScreenPoint {
     const d = distance(from, to) || 1
     return { x: from.x + ((to.x - from.x) / d) * length, y: from.y + ((to.y - from.y) / d) * length }
 }
 
-// Chemin parcouru par la comète : le tracé visible prolongé aux deux bouts, pour qu'elle entre et
-// sorte du câble au lieu d'apparaître et de disparaître sur place. Les prolongements rentrent dans
-// les tiles, qui sont peintes au-dessus des liens.
+// Path travelled by the comet: the visible stroke extended at both ends, so it enters and leaves the
+// cable instead of appearing and vanishing in place. The extensions run into the tiles, which are
+// painted above the links.
 function cometPath(points: ScreenPoint[], overshoot: number) {
     const all = [
         towards(points[0], points[1], -overshoot),
@@ -94,10 +93,9 @@ function cometPath(points: ScreenPoint[], overshoot: number) {
 }
 
 export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers, worldOffset, svgHalfW, svgHalfH, reducedMotion }: TileLinksProps) {
-    // Un lien par paire source→target *et par variante* : un câble est une installation, un beam est
-    // l'appel qui y passe, et les deux coexistent sur la même paire — le beam se superpose alors
-    // exactement au tracé du câble, qui reste branché dessous. Le dédoublonnage ne vaut donc que
-    // pour deux liens identiques.
+    // One link per source→target pair *and per variant*: a cable is an installation, a beam is the call
+    // going through it, and both coexist on the same pair: the beam then sits exactly over the cable's path,
+    // which stays plugged in below. So deduplication only applies to two identical links.
     const links = useMemo<Link[]>(() => {
         const tileById = new Map(tiles.map(t => [t.id, t]))
         const byKey = new Map<string, Link>()
@@ -112,7 +110,7 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
             if (!byKey.has(key)) byKey.set(key, { id, key, source, target, variant, appearDelay, color })
         }
         for (const l of liveLinks) add(l.source, l.target, l.variant ?? 'beam', l.appearDelay ?? 0, l.color)
-        // Les câbles d'abord : un beam est peint par-dessus la plomberie qu'il emprunte.
+        // Cables first: a beam is painted over the plumbing it runs through.
         return Array.from(byKey.values()).sort((a, b) => Number(a.variant === 'beam') - Number(b.variant === 'beam'))
     }, [tiles, liveLinks])
 
@@ -122,18 +120,18 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
         return m
     }, [containers])
 
-    // Le tracé ne dépend que de la place des tuiles. `tiles` change d'identité à chaque statut de
-    // coworker : les tracés sont donc gardés tant que cette clé ne bouge pas.
+    // The path only depends on where the tiles are. `tiles` changes identity on every coworker status, so
+    // the paths are kept as long as this key does not move.
     const geometryKey = useMemo(() => tiles.map(tile => `${tile.id}:${tile.position.col}:${tile.position.row}:${tile.span ?? DEFAULT_SPAN}`).join('|'), [tiles])
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- un cache neuf chaque fois que le plateau bouge
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a fresh cache each time the board moves
     const routeCache = useMemo(() => new Map<string, AxisPoint[]>(), [geometryKey])
 
-    // Géométrie écran de chaque lien, dans le repère du SVG (origine décalée de svgHalfW/H). Le calque
-    // des comètes est un frère du SVG calé sur la même origine, donc il partage ces coordonnées.
+    // Screen geometry of each link, in the SVG's frame (origin shifted by svgHalfW/H). The comet layer is a
+    // sibling of the SVG set on the same origin, so it shares these coordinates.
     const routes = useMemo<Route[]>(() => {
         const out: Route[] = []
-        // Un lien contourne les autres tuiles posées : passer sur un coworker brouille la lecture du
-        // plateau. Une même paire garde un seul tracé, que le beam et le câble partagent.
+        // A link goes around the other placed tiles: running over a coworker muddles the reading of the board.
+        // One pair keeps a single path, shared by the beam and the cable.
         let boxById: Map<string, AxisBox> | undefined
         for (const link of links) {
             let route = routeCache.get(link.id)
@@ -174,14 +172,13 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                 {routes.map(({ link, d, length }) => {
                     const color = link.color ?? (link.source.containerId ? containerColorById.get(link.source.containerId) : undefined) ?? DEFAULT_COLOR
 
-                    // Un lien n'a pas de mise en retrait à lui : il prend celle de ses extrémités. Un
-                    // câble laissé allumé vers une tuile effacée se lit comme un branchement en l'air.
+                    // A link has no dimming of its own: it takes its ends'. A cable left lit towards a faded tile reads as
+                    // a plug hanging in the air.
                     const dim = link.source.dimmed || link.target.dimmed
 
-                    // Variante « cable » : petit câble fin et discret, sans marqueur d'extrémité. Le tracé
-                    // vit dans le plan du sol, donc une pastille posée au bout dépasse sous la silhouette
-                    // du bloc dès que le lien arrive sur une face tournée vers la caméra. La comète de
-                    // courant vit dans le calque HTML ci-dessous.
+                    // "cable" variant: small, thin, discreet cable with no end marker. The path lives in the ground plane,
+                    // so a dot at the end would stick out below the block's silhouette as soon as the link reaches a
+                    // camera-facing face. The current comet lives in the HTML layer below.
                     if (link.variant === 'cable') {
                         return (
                             <path
@@ -191,9 +188,8 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                                 strokeWidth={1}
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
-                                // Le câble se trace au lieu d'apparaître. « backwards » le tient
-                                // rentré pendant son attente, et l'absence de « forwards » le rend
-                                // au strokeDashoffset inline (0, soit tracé) une fois fini.
+                                // The cable draws itself instead of appearing. "backwards" keeps it retracted during its wait, and the
+                                // absence of "forwards" hands it back to the inline strokeDashoffset (0, i.e. drawn) once done.
                                 strokeDasharray={link.appearDelay > 0 ? length : undefined}
                                 strokeDashoffset={link.appearDelay > 0 ? 0 : undefined}
                                 style={{
@@ -212,10 +208,9 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                     }
 
                     return (
-                        // Le fondu d'entrée : un beam est monté à l'instant où l'appel commence, et
-                        // il apparaîtrait sinon d'un coup au milieu du plateau. Un beam posé en même
-                        // temps que sa tuile porte le même appearDelay qu'un câble, « backwards » le
-                        // tenant éteint le temps que la tuile finisse de tomber.
+                        // Fade-in: a beam is mounted the instant the call starts, and would otherwise pop in the middle of the
+                        // board. A beam placed together with its tile carries the same appearDelay as a cable, "backwards"
+                        // keeping it off while the tile finishes falling.
                         <g
                             key={link.key}
                             style={{
@@ -224,11 +219,11 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                                 transition: `opacity ${ISO_DIM_MS}ms ease`,
                             }}
                         >
-                            {/* Gaine */}
+                            {/* Sheath */}
                             <path d={d} fill="none" style={{ stroke: 'rgb(var(--iso-glint) / 0.12)' }} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-                            {/* Lueur : couleur du container source, floutée */}
+                            {/* Glow: source container colour, blurred */}
                             <path d={d} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" opacity={0.55} filter="url(#agentlink-glow)" />
-                            {/* Courant : pointillés qui circulent de la source vers la destination */}
+                            {/* Current: dashes flowing from the source to the destination */}
                             {!reducedMotion && (
                                 <path
                                     d={d}
@@ -247,9 +242,9 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                     )
                 })}
             </svg>
-            {/* Comètes de courant : un élément par câble, déplacé le long du chemin via offset-distance.
-                Cette propriété se résout en transform et se compose sur le GPU, là où un stroke-dashoffset
-                animé ferait repeindre le tracé entier à chaque frame. */}
+            {/* Current comets: one element per cable, moved along the path via offset-distance. This property
+                resolves to a transform and composes on the GPU, whereas an animated stroke-dashoffset would repaint
+                the whole path every frame. */}
             {cables.length > 0 && (
                 <div className="absolute pointer-events-none" style={{ left: -svgHalfW, top: -svgHalfH }}>
                     {cables.map(({ link, points, length }) => {
@@ -257,18 +252,15 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                         const { period, travelRatio, phase } = cableTiming(link.id)
                         const tail = Math.min(CABLE_TAIL_MAX, Math.max(CABLE_TAIL_MIN, length * CABLE_TAIL_RATIO))
                         const travel = (travelRatio * 100).toFixed(1)
-                        // Le courant ne circule pas dans un câble pas encore branché. Le délai est
-                        // porté par un voile plutôt que par la comète : ses propres animations ont
-                        // déjà un fill-mode, qui la garerait allumée à l'entrée du câble le temps de
-                        // l'attente. Le voile est statique, donc la comète se positionne toujours
-                        // contre le calque, pas contre lui.
+                        // Current does not flow in a cable not yet plugged in. The delay is carried by a veil rather than by the
+                        // comet: its own animations already have a fill-mode, which would park it lit at the cable's entry during
+                        // the wait. The veil is static, so the comet is always positioned against the layer, not against it.
                         const veil =
                             link.appearDelay > 0 ? { opacity: 0, animation: `iso-appear 200ms ease ${link.appearDelay + CABLE_DRAW_MS}ms forwards` } : undefined
                         return (
                             <div key={link.key} style={veil}>
-                                {/* Un calque à part pour la mise en retrait : le voile porte déjà une
-                                    animation d'opacité, et les deux se multiplient au lieu de se
-                                    disputer la même propriété. */}
+                                {/* A separate layer for the dimming: the veil already carries an opacity animation, and the two
+                                    multiply instead of fighting over the same property. */}
                                 <div style={{ opacity: dim ? ISO_DIM_OPACITY : undefined, transition: `opacity ${ISO_DIM_MS}ms ease` }}>
                                     <div
                                         className="iso-cable-comet"
@@ -277,9 +269,8 @@ export const TileLinks = memo(function TileLinks({ tiles, liveLinks, containers,
                                             offsetPath: `path("${cometPath(points, tail)}")`,
                                             animationDuration: `${period.toFixed(2)}s`,
                                             animationDelay: `-${phase.toFixed(2)}s`,
-                                            // Un seul jeu de keyframes sert tous les câbles : la part voyage /
-                                            // pause, propre à chacun, est portée par l'easing. Le second easing
-                                            // éteint la comète à l'instant où elle finit sa course.
+                                            // One set of keyframes serves every cable: the travel / pause share, specific to each, is carried by the
+                                            // easing. The second easing switches the comet off the instant it ends its run.
                                             animationTimingFunction: `linear(0 0%, 1 ${travel}%, 1 100%), linear(0 0%, 0 ${travel}%, 1 ${travel}%, 1 100%)`,
                                         }}
                                     />

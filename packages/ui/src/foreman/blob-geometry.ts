@@ -1,11 +1,11 @@
-/** Le contour de l'orbe : un cercle dont le rayon est modulé par quelques harmoniques. */
+/** The orb's outline: a circle whose radius is modulated by a few harmonics. */
 export type Harmonic = { freq: number; amp: number; speed: number }
 
 const TAU = Math.PI * 2
 
-// Trois harmoniques : les 8 lobes qui donnent la silhouette en fleur, puis deux fréquences
-// premières entre elles qui la déséquilibrent — sans elles le contour est un rosace parfait qui
-// tourne, et l'oeil lit une rotation au lieu d'une matière molle.
+// Three harmonics: the 8 lobes that give the flower silhouette, then two frequencies prime to each
+// other that unbalance it. Without them the outline is a perfect rosette that spins, and the eye
+// reads a rotation instead of a soft material.
 export const BLOB_HARMONICS: Harmonic[] = [
     { freq: 8, amp: 0.044, speed: 0.55 },
     { freq: 3, amp: 0.022, speed: -0.37 },
@@ -21,8 +21,8 @@ function radiusAt(angle: number, { harmonics, radius, amp, phase }: BlobSample) 
 }
 
 /**
- * Le contour en une chaîne de béziers cubiques fermée (Catmull-Rom converti). Une polyligne de 64
- * points sur un disque de 56px se verrait : ce sont les tangentes qui gardent le galbe.
+ * The outline as a closed chain of cubic Bezier curves (converted Catmull-Rom). A 64-point polyline on a
+ * 56px disc would show: the tangents are what keep the curve.
  */
 export function blobPath(config: BlobSample) {
     const { samples, center } = config
@@ -49,7 +49,7 @@ export function blobPath(config: BlobSample) {
     return `${d} Z`
 }
 
-/** Rapproche `current` de `target` à vitesse constante quelle que soit la cadence d'écran. */
+/** Moves `current` toward `target` at constant speed whatever the screen's frame rate. */
 export function approach(current: number, target: number, dt: number, rate = 3.2) {
     return current + (target - current) * (1 - Math.exp(-dt * rate))
 }

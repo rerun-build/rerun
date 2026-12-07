@@ -12,29 +12,29 @@ import type { Tile } from '../types'
 import { useKitTranslations } from '../../locale'
 import { tileStatusLabel } from '../status-label'
 
-// Croisement du pictogramme et de la pastille de statut (cf. TileStatusBubble, même durée de
-// sortie). Le pictogramme cède la place tout de suite, mais attend que la pastille soit partie pour
-// revenir : sans ce délai on le verrait au travers d'elle pendant qu'elle s'efface.
+// Crossfade between the pictogram and the status bubble (see TileStatusBubble, same exit duration).
+// The pictogram yields at once but waits for the bubble to be gone before coming back: without the
+// delay it would show through the bubble while it fades out.
 const BADGE_FADE_MS = 140
 const BADGE_RETURN_DELAY_MS = 100
 
-// La bande de reflet, au clair d'une face. `shade` est la part de lumière que garde la face sur
-// laquelle elle court : un `filter: brightness()` sur la face assombrissait la bande avec elle, et
-// multiplier le blanc d'autant donne exactement la même image sans surface de rendu à part.
+// The shine band, in a face's own light. `shade` is the share of light the face it runs on keeps: a
+// `filter: brightness()` on the face darkened the band with it, and scaling the white by the same
+// amount gives the exact same image without a separate render surface.
 const shimmerGradient = (shade = 1) => {
     const white = Math.round(255 * shade)
     const sheen = (alpha: number) => `rgba(${white},${white},${white},${alpha})`
     return `linear-gradient(110deg, transparent 10%, ${sheen(0.08)} 20%, ${sheen(0.18)} 35%, ${sheen(0.25)} 50%, ${sheen(0.18)} 65%, ${sheen(0.08)} 80%, transparent 90%)`
 }
 
-// Les deux faces de côté sont la couleur du bloc, assombrie. Un `filter: brightness(k)` donnait le
-// même pixel, au prix d'une surface de rendu par face : trente par page sur la landing, pour deux
-// aplats qu'un mélange de couleurs calcule à l'identique — `color-mix` en sRGB multiplie bien
-// chaque canal par `k` sur une couleur opaque, et celles des tiles le sont toutes.
+// The two side faces are the block's colour, darkened. A `filter: brightness(k)` gave the same pixel at
+// the cost of one render surface per face: thirty per page on the landing, for two flat fills that a
+// colour mix computes identically (`color-mix` in sRGB multiplies each channel by `k` on an opaque
+// colour, and every tile's is).
 const SIDE_SHADE = { left: 0.7, right: 0.5 }
 
 const shaded = (color: string, shade: number) => `color-mix(in srgb, ${color} ${shade * 100}%, #000)`
-// Lignes verticales écran (90°) = diagonale du losange (sommet à sommet) → lit comme diagonal sur la face iso
+// Screen-vertical lines (90°) are the diamond's diagonal (vertex to vertex), so they read as diagonal on the iso face
 const STRIPE_GRADIENT = 'repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgb(var(--iso-tile-ink) / 0.1) 2px, rgb(var(--iso-tile-ink) / 0.1) 3px)'
 
 type TileBlockProps = {
@@ -44,24 +44,24 @@ type TileBlockProps = {
     isDragging?: boolean
     dragPosition?: { col: number; row: number }
     worldOffset: { left: number; top: number }
-    // Mode « ghost » de placement : bloc transparent en lévitation (combine selected + offline).
-    // valid=false → rouge (hors container / collision), valid=true → gris.
+    // Placement "ghost" mode: transparent block levitating (combines selected + offline).
+    // valid=false → red (outside container / collision), valid=true → grey.
     ghost?: { valid: boolean }
-    // Sélection clavier (Enter/Espace) : la sélection souris reste gérée par le hit-test racine de
-    // l'IsoGrid, on n'ajoute donc que le chemin clavier. Passer la référence *stable* du handler.
+    // Keyboard selection (Enter/Space): mouse selection stays with the IsoGrid root hit-test, so only the
+    // keyboard path is added here. Pass the *stable* handler reference.
     onSelect?: (id: string) => void
-    // Coupe les animations continues (shimmer/ping/pulse/badge) quand l'utilisateur a demandé
-    // « réduire les animations » (prefers-reduced-motion).
+    // Stops continuous animations (shimmer/ping/pulse/badge) when the user asked to "reduce motion"
+    // (prefers-reduced-motion).
     reducedMotion?: boolean
     // The board is frozen on its current frame (`data-iso-paused`): what a timer drives must hold too.
     paused?: boolean
     closesEyesAtRest?: boolean
-    // La tile vient d'être posée → joue l'animation d'atterrissage à l'apparition (fade + slide down).
+    // The tile was just placed → plays the landing animation on appearance (fade + slide down).
     justPlaced?: boolean
 }
 
-// Le dégradé fait 3 largeurs de face et se répète : la bande traverse la face 4 fois par cycle.
-// La bande de 15 largeurs (5 copies) est peinte une fois puis déplacée par le compositeur.
+// The gradient is 3 face widths wide and repeats: the band crosses the face 4 times per cycle.
+// The 15-width band (5 copies) is painted once, then moved by the compositor.
 function ShimmerStrip({ animation, shade }: { animation: string | undefined; shade?: number }) {
     return (
         <div
@@ -91,11 +91,11 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
     const renderPos = dragPosition ?? tile.position
     const pos = isoPosition(renderPos.col, renderPos.row)
 
-    // Le ghost emprunte la lévitation/glow du « selected » et la transparence du style « offline ».
+    // The ghost borrows the levitation/glow of "selected" and the transparency of the "offline" style.
     const color = ghost ? (ghost.valid ? 'var(--iso-tile-muted)' : '#ef4444') : s.color
-    // Les deux opacités se multiplient : `style.opacity` dit l'état de la tile (hors ligne), `dimmed`
-    // dit qu'on regarde ailleurs. Une tile hors ligne mise en retrait doit rester la plus effacée
-    // des deux, pas retrouver l'opacité de sa voisine.
+    // The two opacities multiply: `style.opacity` is the tile's state (offline), `dimmed` means attention
+    // is elsewhere. A dimmed offline tile must stay the faintest of the two, not regain its neighbour's
+    // opacity.
     const blockOpacity = ghost ? 0.5 : (s.opacity ?? 1) * (tile.dimmed ? ISO_DIM_OPACITY : 1)
     const restingBuddy = buddy && buddyMood(s) === 'idle'
     const glow = ghost
@@ -106,28 +106,28 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
           ? `color-mix(in srgb, ${buddyColor(tile.id, buddyLook(s))} 60%, transparent)`
           : s.glow ?? 'transparent'
     const glowing = selected || !!ghost
-    // Un buddy sélectionné reste au sol et s'allonge (TileBuddy) : seuls les blocs plats se soulèvent.
+    // A selected buddy stays on the floor and stretches (TileBuddy): only flat blocks lift.
     const lifted = (selected && !buddy) || !!ghost
     const showStripes = s.stripes === true || (s.stripes === 'hover' && (selected || !!hovered)) || !!ghost
-    // Mise en avant, indépendante de la sélection : la tuile reste au sol et garde sa couleur, seul
-    // un halo respire autour d'elle. Un ghost de placement n'est pas un objet du board.
+    // Highlight, independent of selection: the tile stays on the floor and keeps its colour, only a halo
+    // breathes around it. A placement ghost is not a board object.
     const highlighted = !!tile.highlighted && !ghost
     const haloColor = s.haloColor ?? (s.glow && s.glow !== 'transparent' ? s.glow : ISO_HALO_COLOR)
 
     const anim = (value: string) => (reducedMotion ? undefined : value)
     const interactive = !ghost && tile.selectable !== false
-    // Atterrissage à l'apparition : uniquement pour une vraie tile fraîchement posée (jamais le
-    // ghost ni pendant un drag), et coupé sous prefers-reduced-motion. Le keyframe pilote transform/
-    // opacity/filter le temps de la chute puis rend la main aux styles de base (pas de fill-mode).
+    // Landing on appearance: only for a really freshly placed tile (never the ghost nor during a drag), and
+    // off under prefers-reduced-motion. The keyframe drives transform/opacity/filter during the fall then
+    // hands back to the base styles (no fill-mode).
     const dropIn = !!justPlaced && !ghost && !isDragging && !reducedMotion
-    // Un ghost de placement n'a pas d'état à raconter : il n'existe pas encore.
+    // A placement ghost has no state to tell: it does not exist yet.
     const status = ghost ? null : s.status ?? null
     const pinnedStatus = status?.pinned ?? null
-    // Les pings sont finis : ils rejouent quand le compte « to handle » change, via la key des
-    // anneaux. Le churn du store re-render sans remonter le nœud, donc la valeur seule fait foi.
+    // The pings are finite: they replay when the "to handle" count changes, through the rings' key. Store
+    // churn re-renders without remounting the node, so the value alone is authoritative.
     const pingCycle = pinnedStatus?.count ?? 0
     const PinnedIcon = pinnedStatus?.icon === 'hand' ? HandIcon : pinnedStatus?.icon === 'warning' ? TriangleAlertIcon : null
-    // Pendant du TileStatusBubble que l'IsoGrid pose au-dessus de la tile survolée.
+    // Counterpart of the TileStatusBubble that IsoGrid puts above the hovered tile.
     const statusBubbleShowing = !ghost && !!hovered && !!s.status
     const badgeTop = buddy ? buddyBadgeTop(s, span, selected && !ghost) : -18
     // A coworker waiting on you can have finished other work too: the hand moves into the results
@@ -152,9 +152,9 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
             data-ink={ghost ? undefined : s.ink}
             className={`iso-tile absolute focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/70 ${ghost ? 'pointer-events-none' : isDragging ? 'pointer-events-auto cursor-grabbing' : 'pointer-events-auto cursor-pointer'}`}
             style={{
-                // Centrage horizontal du losange : l'ancre (col,row) est le sommet nord du footprint.
-                // AW/2 - TILE_W/2 = (span-1)*TILE_W/2. Pour span=2 ⇒ -TILE_W/2 (look agent inchangé) ;
-                // pour span=1 ⇒ 0, sinon la tuile est décalée d'une demi-cellule et « flotte » hors sol.
+                // Horizontally centres the diamond: the anchor (col,row) is the north vertex of the footprint.
+                // AW/2 - TILE_W/2 = (span-1)*TILE_W/2. For span=2 ⇒ -TILE_W/2 (agent look unchanged); for span=1 ⇒ 0,
+                // otherwise the tile is offset by half a cell and "floats" off the ground.
                 left: pos.left + worldOffset.left - (AW - TILE_W) / 2,
                 top: pos.top + worldOffset.top - blockHeight,
                 width: AW,
@@ -166,35 +166,32 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                     ? 'transform 150ms ease-out, left 150ms cubic-bezier(0.2, 0, 0, 1), top 150ms cubic-bezier(0.2, 0, 0, 1)'
                     : `transform 200ms ease-out, left 150ms ease-out, top 150ms ease-out, opacity ${ISO_DIM_MS}ms ease`,
                 filter: glowing ? `drop-shadow(0 0 8px ${glow}) drop-shadow(0 0 16px ${glow})` : undefined,
-                // Tout dans le raccourci, délai et fill-mode compris : mélanger `animation` et ses
-                // longhands fait râler React dès que la tile perd son `justPlaced` (le raccourci
-                // disparaît, les longhands restent) — et surtout, le survivant s'appliquerait à
-                // l'animation suivante.
+                // Everything in the shorthand, delay and fill-mode included: mixing `animation` and its longhands makes
+                // React complain as soon as the tile loses its `justPlaced` (the shorthand disappears, the longhands
+                // stay), and above all the survivor would apply to the next animation.
                 //
-                // « backwards » n'est pas cosmétique : sans lui la tile est peinte au repos pendant
-                // toute son attente, puis saute 100px plus haut pour retomber. Il tient le keyframe
-                // 0% (invisible, en l'air) le temps du délai et ne survit pas à la fin de
-                // l'animation, donc les transforms de base et de drag reprennent la main ensuite.
+                // "backwards" is not cosmetic: without it the tile is painted at rest during its whole wait, then jumps
+                // 100px higher to fall back. It holds keyframe 0% (invisible, in the air) during the delay and does not
+                // outlive the animation, so the base and drag transforms take over afterwards.
                 animation: dropIn ? `agent-drop-in 1s linear ${tile.dropDelay ?? 0}ms backwards` : undefined,
             }}
         >
             {highlighted && <TileHalo side="back" width={AW} height={AH} depth={blockHeight + rise} offsetTop={-rise} color={haloColor} phase={hashUnit(tile.id, 11)} reducedMotion={reducedMotion} />}
 
-            {/* Badge (ex. main pour « waiting_human »). Il s'efface au survol : la pastille de statut
-                se pose à sa place et dit en toutes lettres ce que le pictogramme suggérait. Le fondu
-                est porté par l'enveloppe, le clignotement restant sur l'élément intérieur — les deux
-                jouent sur l'opacité et se disputeraient le même élément. */}
+            {/* Badge (e.g. the hand for "waiting_human"). It fades out on hover: the status bubble takes its place
+                and spells out what the pictogram hinted at. The fade is on the wrapper, the blinking stays on the
+                inner element: both play on opacity and would fight over the same element. */}
             {s.badge === 'hand' && !waitingWithResults && (
                 <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center" style={{ top: badgeTop, opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms, top 200ms ease-out` }}>
-                    {/* 2.5 itérations : finit pile sur la keyframe 50% (opacité 1 = base), donc le
-                        gel est invisible et aucun fill-mode n'est nécessaire. */}
+                    {/* 2.5 iterations: ends exactly on keyframe 50% (opacity 1 = base), so the freeze is invisible and no
+                        fill-mode is needed. */}
                     <span className="flex" style={{ animation: anim('agent-waiting-dot 1.5s ease-in-out 2.5') }}>
                         <HandIcon className="size-3 text-info" />
                     </span>
                 </div>
             )}
 
-            {/* Badge « lock » : tile éteinte, aucune animation (rien n'est en cours). */}
+            {/* "lock" badge: switched-off tile, no animation (nothing is running). */}
             {s.badge === 'lock' && (
                 <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center" style={{ top: badgeTop, opacity: statusBubbleShowing ? 0 : 1, transition: `opacity ${BADGE_FADE_MS}ms ease ${statusBubbleShowing ? 0 : BADGE_RETURN_DELAY_MS}ms, top 200ms ease-out` }}>
                     <LockIcon className="size-3 text-neutral-400" />
@@ -282,10 +279,9 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                     <line x1={AW / 2} y1={AH + blockHeight} x2={AW} y2={AH / 2 + blockHeight} stroke="rgb(var(--iso-tile-ink) / 0.15)" strokeWidth="1" />
                 </svg>
 
-                {/* Logo couché sur la face supérieure iso : rotateX(60deg) bascule
-                    l'image dans le plan du dessus (raccourci vertical cos(60°)=0.5, soit le ratio 2:1),
-                    rotateZ(-45deg) l'oriente le long des arêtes du losange (base orientée vers la droite).
-                    Le logo « repose » sur la surface au lieu d'être debout en billboard. */}
+                {/* Logo lying on the iso top face: rotateX(60deg) tips the image into the top plane (vertical
+                    foreshortening cos(60°)=0.5, i.e. the 2:1 ratio), rotateZ(-45deg) orients it along the diamond's
+                    edges (base pointing right). The logo "rests" on the surface instead of standing as a billboard. */}
                 {s.image != null && (
                     <div className="absolute left-0 top-0 flex items-center justify-center pointer-events-none select-none" style={{ width: AW, height: AH }}>
                         <img
@@ -303,8 +299,8 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                     </div>
                 )}
 
-                {/* Label centré sur la face supérieure (rendu après les faces pour rester au-dessus),
-                    doublé d'une ligne d'état pour les statuts qui doivent se lire sans survol. */}
+                {/* Label centred on the top face (rendered after the faces to stay above them), with a status line
+                    for statuses that must be readable without hovering. */}
                 {(s.label != null || pinnedStatus) && (
                     <div className="absolute left-0 top-0 flex flex-col items-center justify-center pointer-events-none select-none" style={{ width: AW, height: AH }}>
                         {s.label != null && (
@@ -316,10 +312,9 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                             </span>
                         )}
                         {pinnedStatus && status && (
-                            // Le fond `soft` du Badge n'est qu'une teinte à 12%, invisible sur une face
-                            // déjà colorée ; `media` apporte l'encre blanche, mais son noir à 60% se
-                            // pose comme un deuxième objet sur la tuile. On garde l'encre et on ramène
-                            // le fond à un voile : ce qui dessine la pastille, c'est l'anneau du ton.
+                            // The Badge's `soft` background is only a 12% tint, invisible on an already coloured face; `media`
+                            // brings white ink, but its 60% black sits on the tile like a second object. We keep the ink and
+                            // bring the background down to a veil: what draws the pill is the tone's ring.
                             <Badge tone={status.tone} size="xs" fill="media" animated={false} className="mt-px gap-0.5 bg-black/20 px-1.5 py-px text-[7px]">
                                 {pinnedStatus.spinner && (
                                     <span
@@ -348,19 +343,17 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                         left: 0,
                         clipPath: DIAMOND,
                         backgroundColor: 'rgba(239, 68, 68, 0.3)',
-                        // 4.5 itérations : finit sur la keyframe 50% (opacité 0.5), que `forwards`
-                        // retient — sans lui, retour à l'opacité 1 de base, plus forte que toute
-                        // frame animée.
+                        // 4.5 iterations: ends on keyframe 50% (opacity 0.5), which `forwards` holds; without it, back to the
+                        // base opacity 1, stronger than any animated frame.
                         animation: anim('agent-error-pulse 0.8s ease-in-out 4.5 forwards'),
                         pointerEvents: 'none',
                     }}
                 />
             )}
 
-            {/* Ping rings. `both` n'est pas cosmétique : la keyframe finit à opacité 0 mais la base
-                est 1 — sans forwards l'anneau réapparaîtrait en contour permanent, et le backwards
-                tient le 0% pendant le délai du second anneau. Ordre canonique « durée, délai » pour
-                que le compte d'itérations parse sans ambiguïté. */}
+            {/* Ping rings. `both` is not cosmetic: the keyframe ends at opacity 0 but the base is 1, so without
+                forwards the ring would reappear as a permanent outline, and backwards holds 0% during the second
+                ring's delay. Canonical "duration, delay" order so the iteration count parses unambiguously. */}
             {s.pingRings && (
                 <>
                     <div
@@ -392,8 +385,8 @@ export const TileBlock = memo(function TileBlock({ tile, selected, hovered, isDr
                 </>
             )}
 
-            {/* Les deux planches de devant, peintes en dernier : elles se tiennent entre l'oeil et la
-                tuile, donc les poser sous le bloc revient à ne pas les poser du tout. */}
+            {/* The two front boards, painted last: they stand between the eye and the tile, so putting them under
+                the block is the same as not putting them at all. */}
             {highlighted && <TileHalo side="front" width={AW} height={AH} depth={blockHeight + rise} offsetTop={-rise} color={haloColor} phase={hashUnit(tile.id, 11)} reducedMotion={reducedMotion} />}
         </div>
     )

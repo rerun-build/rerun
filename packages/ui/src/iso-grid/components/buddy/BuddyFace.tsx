@@ -18,9 +18,8 @@ function blinking(y: number) {
     return { className: 'iso-buddy-eyes', style: { transformOrigin: `${CENTER}px ${y}px` } }
 }
 
-// Les paupières d'un œil qui ne cligne que pour un buddy `alive`. Elles portent leur propre classe
-// plutôt que celle ci-dessus : sur un board, un œil globuleux reste fixe, et c'est seul dans une
-// page qu'il prend vie.
+// The eyelids of an eye that only blinks for an `alive` buddy. They carry their own class rather than the
+// one above: on a board a bulging eye stays fixed, and only alone on a page does it come alive.
 function lids(y: number) {
     return { className: 'iso-buddy-lids', style: { transformOrigin: `${CENTER}px ${y}px` } }
 }
@@ -193,8 +192,8 @@ function Eyes({ style, mood, y: baseY, light, uid, lit }: EyesProps) {
             return (
                 <g {...lids(y)}>
                     {solid(paint => <Pair y={y}>{e => <circle cx={e.x} cy={e.y} r={3.6} fill={paint(P.white)} />}</Pair>)}
-                    {/* La pupille glisse dans le blanc de l'œil quand le buddy est `alive`. Elle a
-                        1,9 unité de jeu avant d'en toucher le bord, et le regard en prend 1,1. */}
+                    {/* The pupil slides in the white of the eye when the buddy is `alive`. It has 1.9 units of slack before
+                        touching the edge, and the gaze takes 1.1. */}
                     <g className="iso-buddy-pupils">
                         <Pair y={y}>
                             {e => (

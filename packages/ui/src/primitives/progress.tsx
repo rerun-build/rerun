@@ -20,9 +20,9 @@ export function Progress({ value, size = 'xs', tone = 'brand', label, className 
     const percent = determinate ? Math.min(100, Math.max(0, value)) : 0
     const accent = ACCENTS[tone]
     const fill: CSSProperties = { backgroundImage: `linear-gradient(90deg, color-mix(in oklab, ${accent}, white var(--progress-highlight)), ${accent})` }
-    // Les hachures maison, posées sur le remplissage et éteintes vers la droite : la queue de la barre
-    // est texturée, la tête reste une couleur pleine, ce qui donne à la barre l'air de se solidifier.
-    // Pas de trame par défaut : sur 6 px de haut elle ne donne qu'une poignée de blocs, il faut resserrer.
+    // The house stripes, laid on the fill and fading out to the right: the tail of the bar is
+    // textured, the head stays a solid colour, which makes the bar look like it solidifies.
+    // No default pattern: at 6 px tall it gives only a handful of blocks, so it has to be tightened.
     const stripes = <Stripes fade="right" color="var(--progress-stripe-ink)" band={7} period={15} />
 
     return (
