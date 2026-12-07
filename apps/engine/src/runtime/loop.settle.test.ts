@@ -241,6 +241,31 @@ describe('a run always reaches a terminal state', () => {
         expect(sent[1].metadata).toEqual({ toolName: 'skill_propose', proposalId: 'proposal-1' })
     })
 
+    // A CLI runs its whole turn as one step, so nothing stops it at the card: called by the Chief of
+    // Staff, the coworker reported the card to it, and the hub was told the run was done (RER-772).
+    it('tells the hub about a card even when the model called another tool after it', async () => {
+        const cliCall = (toolCallId: string, toolName: string, input: unknown) => ({ type: 'tool-call', toolCallId, toolName, input: JSON.stringify(input), providerExecuted: true, dynamic: true })
+        const cliResult = (toolCallId: string, toolName: string, result: unknown) => ({ type: 'tool-result', toolCallId, toolName, result, dynamic: true })
+        stream.parts = [
+            { type: 'stream-start', warnings: [] },
+            cliCall('c1', 'mcp__rerun__request_computer_access', { computer: '#studio-pc', commands: ['git status'], reason: 'See what changed' }),
+            cliResult('c1', 'mcp__rerun__request_computer_access', { status: 'delivered' }),
+            cliCall('c2', 'mcp__rerun__call_agent', { agent: 'foreman', message: 'The card is open.' }),
+            cliResult('c2', 'mcp__rerun__call_agent', 'Message dispatched to Chief of Staff.'),
+            { type: 'text-start', id: '0' },
+            { type: 'text-delta', id: '0', delta: 'The card below waits for you.' },
+            { type: 'text-end', id: '0' },
+            { type: 'finish', finishReason: { unified: 'stop' }, usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 } },
+        ]
+
+        const { outcome } = await runToSettlement('check the repo on #studio-pc and tell the Chief of Staff')
+
+        expect(outcome).toMatchObject({ kind: 'done', awaitingHuman: true })
+        await vi.waitFor(() => expect(sent).toHaveLength(1))
+        expect(sent[0]).toMatchObject({ event: 'agent.notification', kind: 'approval', message: 'Run on #studio-pc: git status' })
+        expect(sent[0].metadata).toMatchObject({ toolCallId: 'c1', toolName: 'request_computer_access' })
+    })
+
     it('tells the hub a run started, and who started it', async () => {
         stream.parts = textTurn({ unified: 'stop' })
 

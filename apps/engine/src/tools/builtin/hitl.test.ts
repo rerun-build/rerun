@@ -382,6 +382,32 @@ describe('findPendingHitl', () => {
         const messages = [{ role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c2', toolName: 'fs_read', input: {} }] }] as unknown as ModelMessage[]
         expect(findPendingHitl(messages)).toBeNull()
     })
+
+    // A CLI runs its whole turn as one step: called by the Chief of Staff, the coworker sent its card,
+    // then reported it to the Chief of Staff before writing its message (RER-772).
+    it('looks past the tools a CLI model called after its card', () => {
+        const computerCall = { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'request_computer_access', input: { computer: '#studio-pc', commands: ['git status'] } }] } as unknown as ModelMessage
+        const report = { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c2', toolName: 'mcp__rerun__call_agent', input: { agent: 'foreman', message: 'The card is open.' } }] } as unknown as ModelMessage
+        const message = { role: 'assistant', content: [{ type: 'text', text: 'The card below waits for you.' }] } as unknown as ModelMessage
+        const messages = [computerCall, toolResult('c1', { type: 'json', value: 'delivered' }, 'request_computer_access'), report, toolResult('c2', { type: 'text', value: 'Message dispatched.' }, 'mcp__rerun__call_agent'), message]
+        expect(findPendingHitl(messages)).toMatchObject({ toolCallId: 'c1', toolName: 'request_computer_access' })
+    })
+
+    it('keeps a card the same step also called another tool after', () => {
+        const step = { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'ask_user', input: {} }, { type: 'tool-call', toolCallId: 'c2', toolName: 'shell_exec', input: {} }] } as unknown as ModelMessage
+        expect(findPendingHitl([step])).toMatchObject({ toolCallId: 'c1', toolName: 'ask_user' })
+    })
+
+    it('stops at a card the tool rejected, even after one that went through', () => {
+        const messages = [askUserCall('c1'), toolResult('c1', { type: 'text', value: 'delivered' }), askUserCall('c2'), toolResult('c2', { type: 'error-text', value: 'Invalid input for tool ask_user' })]
+        expect(findPendingHitl(messages)).toBeNull()
+    })
+
+    it('ignores a card of a turn the user already answered', () => {
+        const answer = { role: 'user', content: [{ type: 'text', text: 'example.com' }] } as unknown as ModelMessage
+        const next = { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c2', toolName: 'fs_read', input: {} }, { type: 'text', text: 'Done.' }] } as unknown as ModelMessage
+        expect(findPendingHitl([askUserCall('c1'), toolResult('c1', { type: 'text', value: 'delivered' }), answer, next])).toBeNull()
+    })
 })
 
 describe('lastStepHasHitlCall', () => {

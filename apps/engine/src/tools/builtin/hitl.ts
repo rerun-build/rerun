@@ -14,10 +14,6 @@ export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service
 export type HitlToolName = (typeof HITL_TOOL_NAMES)[number]
 export const HITL_TOOL_SET = new Set<string>(HITL_TOOL_NAMES)
 
-// It closes a turn beside its message or its card: a row in the chat, nothing for the model to
-// read. So it neither turns the message before it into narration nor hides a card.
-export const TRAILING_TOOL_SET = new Set<string>(['skill_propose'])
-
 // Both CLI providers surface Rerun's builtin tools through the bridged `rerun` MCP server, which
 // namespaces them. Claude Code always prefixes `mcp__`; Codex only does when `prefix_mcp_tool_names`
 // is on, so accept the bare form too.
@@ -52,20 +48,22 @@ function rejectedToolCallIds(messages: ModelMessage[]): Set<string> {
     return ids
 }
 
-// A HITL call whose input the model got wrong never reached the user, so the run is not waiting on
-// anyone: treating it as pending would pin an unanswerable form above the composer.
+// The last card of the turn, past whatever the model called after it: a CLI runs its whole turn as
+// one step, so nothing stops it at the card (RER-772). A card before the last user message was
+// answered. A HITL call whose input the model got wrong never reached the user, so the run is not
+// waiting on anyone: treating it as pending would pin an unanswerable form above the composer. It
+// also ends the search: the chat pins the last card of the turn, so a card behind it never shows.
 export function findPendingHitl(messages: ModelMessage[]): PendingHitl | null {
     const rejected = rejectedToolCallIds(messages)
     for (let i = messages.length - 1; i >= 0; i--) {
         const m = messages[i]
+        if (m.role === 'user') return null
         if (!Array.isArray(m.content)) continue
         for (let j = m.content.length - 1; j >= 0; j--) {
             const p = m.content[j] as { type?: string; toolCallId?: string; toolName?: string; input?: unknown }
-            if (p?.type !== 'tool-call' || TRAILING_TOOL_SET.has(canonicalBridgeName(p.toolName))) continue
-            if (isHitlToolName(p.toolName) && p.toolCallId && !rejected.has(p.toolCallId)) {
-                return { toolCallId: p.toolCallId, toolName: canonicalHitlName(p.toolName), input: p.input }
-            }
-            return null
+            if (p?.type !== 'tool-call' || !isHitlToolName(p.toolName) || !p.toolCallId) continue
+            if (rejected.has(p.toolCallId)) return null
+            return { toolCallId: p.toolCallId, toolName: canonicalHitlName(p.toolName), input: p.input }
         }
     }
     return null
