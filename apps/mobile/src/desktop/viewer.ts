@@ -1,8 +1,10 @@
+import { hubPath, mobilePages } from '@rerun/contracts'
+
 import { environment } from '@/config/environment'
 
 // The hub's bare viewer page. The socket goes in the fragment, which no request carries.
 export function viewerUrl(socketUrl: string, mode: 'watch' | 'drive'): string {
-    return `${environment.apiUrl}/desktop-view#socket=${encodeURIComponent(socketUrl)}&mode=${mode}`
+    return `${environment.apiUrl}${hubPath(mobilePages.desktopViewer, {})}#socket=${encodeURIComponent(socketUrl)}&mode=${mode}`
 }
 
 export const typeScript = (text: string) => `window.rerunDesktop && window.rerunDesktop.type(${JSON.stringify(text)}); true;`

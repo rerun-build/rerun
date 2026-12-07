@@ -1,6 +1,6 @@
 import { hubEndpoint, mobileApi } from '@rerun/contracts'
 
-import { ApiError, createApiClient, createHubClient } from '@/api/client'
+import { ApiError, createApiClient, createHubClient, readAnswer } from '@/api/client'
 import { setCurrentLocale, translatorFor } from '@/i18n/translator'
 
 type Call = { url: string; init: RequestInit }
@@ -153,5 +153,20 @@ describe('createHubClient', () => {
         const endpoint = hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}', response: 'none' })
         await expect(hub(endpoint, { params: { id: '' } })).rejects.toThrow('needs id')
         expect(calls).toHaveLength(0)
+    })
+})
+
+describe('readAnswer', () => {
+    it('reads what an upload answers, a field a newer hub adds included', () => {
+        expect(readAnswer(mobileApi.uploadAgentFile, { path: 'chat-uploads/a.png', thumbnail: 'chat-uploads/a.thumb.png' }, undefined)).toEqual({ path: 'chat-uploads/a.png' })
+        expect(readAnswer(mobileApi.transcribeVoice, { text: 'Hello', language: 'en' }, undefined)).toEqual({ text: 'Hello' })
+    })
+
+    it('leaves out of an upload answer what this build cannot read, as for any call', () => {
+        const upload = hubEndpoint({ method: 'POST', path: '/api/files/stream', body: 'bytes', response: mobileApi.listAgents.response, status: 201 })
+        const unreadable = { id: 'a1', name: 'Scout', handle: null, description: null, templateId: null, status: 'hibernating', workspaceId: 7, spaceId: 's1', disabledAt: null, disabledReason: null }
+        const salvaged = jest.fn()
+        expect(readAnswer(upload, [unreadable], salvaged)).toEqual([])
+        expect(salvaged).toHaveBeenCalledWith('POST /api/files/stream', ['0'])
     })
 })

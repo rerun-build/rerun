@@ -1,3 +1,4 @@
+import { hubPath, mobilePages } from '@rerun/contracts'
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { WebView, type WebViewMessageEvent } from 'react-native-webview'
@@ -24,7 +25,7 @@ export function AuthBoard({ height }: { height: number }) {
         <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height }}>
             <Animated.View style={[{ flex: 1 }, fade]}>
                 <WebView
-                    source={{ uri: `${environment.apiUrl}/render/app-auth?theme=${theme.scheme}` }}
+                    source={{ uri: `${environment.apiUrl}${hubPath(mobilePages.authBoard, {}, { theme: theme.scheme })}` }}
                     onLoadStart={() => opacity.set(0)}
                     onMessage={onMessage}
                     scrollEnabled={false}

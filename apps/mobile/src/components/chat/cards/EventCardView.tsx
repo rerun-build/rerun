@@ -1,4 +1,4 @@
-import { brainChangeHeadline, type BrainChange } from '@rerun/contracts'
+import { brainChangeHeadline, type BrainChange, type EventCard } from '@rerun/contracts'
 import { useState, type ReactNode } from 'react'
 import { Alert, View } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -13,7 +13,6 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
-import type { EventCard } from './cards'
 
 const EVENT_TILE = 28
 
@@ -79,10 +78,10 @@ export function EventCardView({ card, coworkerName }: { card: EventCard; coworke
         case 'setup':
             return (
                 <EventRow symbol="badge-check" title={coworkerName ? t('setUp', { name: coworkerName }) : t('setupComplete')} note={card.summary || undefined}>
-                    {(card.schedules > 0 || card.triggers > 0) && (
+                    {(card.schedules.length > 0 || card.triggers.length > 0) && (
                         <View style={{ flexDirection: 'row', gap: spacing.xs, marginTop: spacing.xs }}>
-                            {card.schedules > 0 && <Badge size="xs" label={t('schedules', { count: card.schedules })} tone="green" />}
-                            {card.triggers > 0 && <Badge size="xs" label={t('triggers', { count: card.triggers })} tone="green" />}
+                            {card.schedules.length > 0 && <Badge size="xs" label={t('schedules', { count: card.schedules.length })} tone="green" />}
+                            {card.triggers.length > 0 && <Badge size="xs" label={t('triggers', { count: card.triggers.length })} tone="green" />}
                         </View>
                     )}
                 </EventRow>

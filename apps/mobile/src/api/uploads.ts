@@ -1,6 +1,6 @@
 import { CHAT_ATTACHMENTS_DIR, hubPath, mobileApi, uniqueAttachmentName, type HubPathParams, type HubQueryValues, type HubResponse } from '@rerun/contracts'
 
-import { apiErrorOf, clientHeader, hubHeaders } from '@/api/client'
+import { apiErrorOf, clientHeader, hubHeaders, readUploadAnswer } from '@/api/client'
 import type { FileOwner } from '@/api/files'
 import { environment } from '@/config/environment'
 import { translatorFor } from '@/i18n/translator'
@@ -19,7 +19,7 @@ async function postBytes<E extends UploadEndpoint>(caller: Caller, endpoint: E, 
     const response = await fetch(`${environment.apiUrl}${hubPath(endpoint, {} as HubPathParams<E>, query)}`, { method: 'POST', headers: { ...hubHeaders(clientHeader, caller), 'Content-Type': 'application/octet-stream' }, body })
     const payload: unknown = await response.json().catch(() => null)
     if (!response.ok) throw apiErrorOf(response.status, payload, translatorFor('mobileCommon')('errors.uploadFailed', { status: response.status }))
-    return endpoint.response.parse(payload) as HubResponse<E>
+    return readUploadAnswer(endpoint, payload)
 }
 
 // A photo goes to the coworker's own folder on its machine, under chat-uploads like the web's, and the

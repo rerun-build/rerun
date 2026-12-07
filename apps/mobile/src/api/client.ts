@@ -113,8 +113,11 @@ export function createConditionalReader({ baseUrl, clientHeader, fetch: fetchImp
     }
 }
 
+// A call whose answer is JSON, or nothing the app reads: an upload's included.
+type AnswerEndpoint = HubEndpoint & { response: Exclude<HubEndpoint['response'], 'ui-message-stream' | 'bytes'> }
+
 // A call that answers JSON, or nothing the app reads. Streams and files go through their own paths.
-type JsonEndpoint = HubEndpoint & { response: Exclude<HubEndpoint['response'], 'ui-message-stream' | 'bytes'>; body?: Exclude<HubEndpoint['body'], 'bytes'> }
+type JsonEndpoint = AnswerEndpoint & { body?: Exclude<HubEndpoint['body'], 'bytes'> }
 
 type HubCall<E extends JsonEndpoint> = Pick<ApiRequest, 'accessToken' | 'workspaceId' | 'signal'> &
     ([keyof HubPathParams<E>] extends [never] ? { params?: undefined } : { params: HubPathParams<E> }) &
@@ -150,7 +153,7 @@ export function createHubClient(request: ApiClient, options: HubClientOptions = 
     }
 }
 
-function readAnswer<E extends JsonEndpoint>(endpoint: E, payload: unknown, onSalvage: OnSalvage | undefined): HubResponse<E> {
+export function readAnswer<E extends AnswerEndpoint>(endpoint: E, payload: unknown, onSalvage: OnSalvage | undefined): HubResponse<E> {
     if (typeof endpoint.response === 'string') return undefined as HubResponse<E>
     const { data, dropped } = readSalvaging(endpoint.response as ResponseSchema, payload)
     if (dropped.length) onSalvage?.(`${endpoint.method} ${endpoint.path}`, dropped)
@@ -186,5 +189,9 @@ const salvage: HubClientOptions = {
 }
 
 export const hub = createHubClient(api, salvage)
+
+// The answer of an upload, read as leniently as every other answer of the hub.
+const reportUploadSalvage = reportingOnce(salvage.onSalvage)
+export const readUploadAnswer = <E extends AnswerEndpoint>(endpoint: E, payload: unknown): HubResponse<E> => readAnswer(endpoint, payload, reportUploadSalvage)
 
 export const hubConditional = createConditionalHubReader(createConditionalReader({ baseUrl: environment.apiUrl, clientHeader }), salvage)

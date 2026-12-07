@@ -1,4 +1,4 @@
-import { publishedHostOf, type PublishedAccessMode, type PublishedLink } from '@rerun/contracts'
+import { publishedHostOf, type PublishCard, type PublishedAccessMode, type PublishedLink } from '@rerun/contracts'
 import * as Clipboard from 'expo-clipboard'
 import { useEffect, useState } from 'react'
 import { Alert, View } from 'react-native'
@@ -15,7 +15,6 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { AuthedImage, useCaller } from './CardParts'
-import type { PublishCard } from './cards'
 
 const THUMB = 52
 const ACCESS_BADGE = 22

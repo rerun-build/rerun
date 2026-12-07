@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, isToolPart, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, isToolPart, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -11,7 +11,6 @@ import { noteRender } from '@/perf/renders'
 import { spacing } from '@/theme/tokens'
 
 import { AgentPickerCard, readAgentPicks } from './cards/AgentPickerCard'
-import { cardOf, connectCardOf, eventCardOf, type PublishCard } from './cards/cards'
 import { ConnectCardView } from './cards/ConnectCards'
 import { EventCardView } from './cards/EventCardView'
 import { PublishedCardView } from './cards/PublishedCardView'
@@ -28,7 +27,7 @@ import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
 import { PaidSourcesPill } from './PaidSourcesPill'
 import { CompactionStep, ReasoningStep, StepGroup, toolStatusOf, ToolCallStep, type CompactionData, type StepItem } from './steps/StepGroup'
 import { SubRunBlock, subRunStatus } from './steps/SubRunBlock'
-import { toolSymbolOf } from './steps/toolSymbols'
+import { toolIconOf } from './steps/toolSymbols'
 import { VoiceUserMessage } from './VoiceUserMessage'
 
 type ToolPart = { type: string; toolName?: string; toolCallId?: string; state?: string; errorText?: string; input?: unknown; inputText?: string; output?: unknown }
@@ -208,7 +207,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             const live = orphan.tasks.some(isSubRunLive)
             const node = <SubRunBlock toolName={toolName} state={live ? 'input-available' : 'output-available'} progress={orphan} onStopTask={onStopTask} />
             if (live) addBlock({ key: `d${index}`, node }, index)
-            else addStep({ key: `d${index}`, symbol: toolSymbolOf(toolName), status: 'done', node }, index)
+            else addStep({ key: `d${index}`, symbol: toolIconOf(toolName), status: 'done', node }, index)
             return
         }
         if (part.type === 'data-compaction') {
@@ -236,7 +235,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             addBlock({ key: `n${index}`, node: <ConnectCardView card={connect} agentId={agentId} /> }, index)
             return
         }
-        const card = cardOf(part)
+        const card = chatCardOf(part)
         if (card) {
             const filesOf = agentId ?? FOREMAN_AGENT_ID
             addBlock({ key: `c${index}`, node: card.kind === 'table' ? <TableCardView card={card.card} agentId={filesOf} /> : <FileCardView card={card.card} agentId={filesOf} /> }, index)
@@ -252,10 +251,10 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             const status = subRunStatus(progress, part.state)
             const node = <SubRunBlock toolName={toolName} state={part.state} errorText={part.errorText} progress={progress} onStopTask={onStopTask} />
             if (status === 'running') addBlock({ key: part.toolCallId ?? `s${index}`, node }, index)
-            else addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolSymbolOf(toolName), status, node }, index)
+            else addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status, node }, index)
             return
         }
-        addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolSymbolOf(toolName), status: toolStatusOf(part.state), runningLabel: toolActivityOf(toolName, part.input, tTools) ?? t('runningTool', { tool: toolLabelOf(toolName, part.input, tTools) }), node: <ToolCallStep toolName={toolName} state={part.state} input={part.input} inputText={part.inputText} output={part.output} errorText={part.errorText} /> }, index)
+        addStep({ key: part.toolCallId ?? `s${index}`, symbol: toolIconOf(toolName), status: toolStatusOf(part.state), runningLabel: toolActivityOf(toolName, part.input, tTools) ?? t('runningTool', { tool: toolLabelOf(toolName, part.input, tTools) }), node: <ToolCallStep toolName={toolName} state={part.state} input={part.input} inputText={part.inputText} output={part.output} errorText={part.errorText} /> }, index)
     })
     flushSteps()
     // The coworker stands once in the thread, beside the last steps it took.

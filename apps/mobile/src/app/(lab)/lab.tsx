@@ -499,7 +499,7 @@ export default function Lab() {
                                 <FileCardView card={LAB_FILES} agentId="agent-scout" />
                                 <AlertWidget message="The **Q4 report** is ready in your shared folder." onAcknowledge={async () => {}} />
                                 <EventCardView card={{ kind: 'notification', message: 'The Q4 report is ready in your shared folder.' }} coworkerName="Scout" />
-                                <EventCardView card={{ kind: 'setup', summary: 'I post a digest of new leads every morning at 8.', schedules: 1, triggers: 2 }} coworkerName="Scout" />
+                                <EventCardView card={{ kind: 'setup', summary: 'I post a digest of new leads every morning at 8.', schedules: ['Morning digest'], triggers: ['New lead', 'Form sent'] }} coworkerName="Scout" />
                                 <EventCardView card={{ kind: 'brain-proposal', title: 'Pricing', mode: 'edit' }} coworkerName="Scout" />
                                 <EventCardView card={{ kind: 'brain-change', change: { status: 'saved', slug: 'icp', title: 'Ideal customer', mode: 'create' } }} coworkerName="Scout" />
                                 {LAB_SKILL_STATES.map(status => (

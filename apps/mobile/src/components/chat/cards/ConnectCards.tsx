@@ -1,4 +1,4 @@
-import type { McpRegisterCard, McpServerView, ResolvedService } from '@rerun/contracts'
+import type { ConnectCard, McpRegisterCard, McpServerView, ResolvedService } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'use-intl'
@@ -14,7 +14,6 @@ import { runConnect, runMcpConnect } from '@/lib/oauth-connect'
 import { hostOf } from '@/lib/url'
 
 import { useCaller } from './CardParts'
-import type { ConnectCard } from './cards'
 import { EventRow } from './EventCardView'
 
 // The app's logo in the card's tile, or nothing and the tile keeps its glyph.

@@ -7,7 +7,7 @@ import { spacing } from '@/theme/tokens'
 
 import { StepRow, toolStatusOf, type StepStatus } from './StepGroup'
 import { SubRunTree } from './SubRunTree'
-import { toolSymbolOf } from './toolSymbols'
+import { toolIconOf } from './toolSymbols'
 
 type SubRunBlockProps = { toolName: string; state: string | undefined; errorText?: string; progress: SubRunProgress; onStopTask?: (taskId: string) => void }
 
@@ -30,7 +30,7 @@ export function SubRunBlock({ toolName, state, errorText, progress: reported, on
     const { label, summary } = subRunHeadline(progress, live, toolName, tSubRuns)
     const single = toolName === 'build_team' && progress.tasks.length === 1
     return (
-        <StepRow symbol={toolSymbolOf(toolName)} label={label} detail={summary} status={status} defaultOpen={live && !single}>
+        <StepRow symbol={toolIconOf(toolName)} label={label} detail={summary} status={status} defaultOpen={live && !single}>
             <View style={{ gap: spacing.xs }}>
                 <SubRunTree tasks={progress.tasks} onStopTask={onStopTask} />
                 {errorText ? (

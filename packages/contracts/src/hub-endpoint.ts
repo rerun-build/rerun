@@ -27,6 +27,10 @@ export type HubEndpoint = {
     errors?: Readonly<Partial<Record<number, z.ZodType>>>
 }
 
+// A page of the hub the app opens in a WebView or in the phone's browser rather than calls. A build
+// keeps the path and the query it was compiled with, so the hub keeps serving them as they are.
+export type HubPage = { method: 'GET'; path: `/${string}`; query?: z.ZodObject }
+
 // The body of every failure: the app shows `error` when it has nothing better to say.
 export const hubErrorSchema = z.looseObject({ error: z.string() })
 export type HubError = z.infer<typeof hubErrorSchema>
@@ -41,7 +45,7 @@ export function hubEndpoint<const E extends EndpointInput>(endpoint: E): WithSta
 
 type ParamNames<P extends string> = P extends `${string}{${infer Name}}${infer Rest}` ? Name | ParamNames<Rest> : never
 
-export type HubPathParams<E extends Pick<HubEndpoint, 'path'>> = { [Name in ParamNames<E['path']>]: string }
+export type HubPathParams<E extends { path: string }> = { [Name in ParamNames<E['path']>]: string }
 
 export type HubBody<E extends HubEndpoint> = E['body'] extends z.ZodType ? z.input<E['body']> : E['body'] extends 'bytes' ? Blob : undefined
 
@@ -53,8 +57,8 @@ export type HubQueryValues = Record<string, string | number | boolean | null | u
 
 const PARAM = /\{(\w+)\}/g
 
-// The path of one call, its parameters encoded, and its query without the values left out.
-export function hubPath<E extends HubEndpoint>(endpoint: E, params: HubPathParams<E>, query?: HubQueryValues): string {
+// The path of one call or page, its parameters encoded, and its query without the values left out.
+export function hubPath<E extends HubEndpoint | HubPage>(endpoint: E, params: HubPathParams<E>, query?: HubQueryValues): string {
     const values = params as Record<string, unknown>
     const path = endpoint.path.replace(PARAM, (_, name: string) => {
         const value = values[name]

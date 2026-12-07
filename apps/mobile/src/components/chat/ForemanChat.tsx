@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, FOREMAN_KICKOFF_MARKER, type ForemanSurface } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, FOREMAN_KICKOFF_MARKER, hubPath, mobilePages, type ForemanSurface } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
@@ -217,7 +217,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                     status={conversation?.status ?? null}
                     limitResumesAt={conversation?.limitResumesAt ?? null}
                     onStatusChange={loadConversations}
-                    webUrl={`${environment.apiUrl}/`}
+                    webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}
                     initialMessage={general ? (ask ?? greeting) : undefined}
                     canAttach={filesOnEngine}
                     threadFeed={general ? generalThreads : undefined}

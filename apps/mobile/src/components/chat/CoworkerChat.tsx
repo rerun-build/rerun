@@ -1,4 +1,4 @@
-import type { AgentView } from '@rerun/contracts'
+import { hubPath, mobilePages, type AgentView } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
@@ -137,7 +137,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
                     limitResumesAt={conversation?.limitResumesAt ?? null}
                     updatedAt={conversationsFresh ? (conversation?.updatedAt ?? null) : null}
                     onStatusChange={loadConversations}
-                    webUrl={`${environment.apiUrl}/?agent=${encodeURIComponent(agentId)}`}
+                    webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {}, { agent: agentId })}`}
                     startedBy={startedBy}
                     threadFeed={general ? generalThreads : undefined}
                     onOpenThread={openThread}

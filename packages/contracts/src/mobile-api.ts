@@ -41,7 +41,7 @@ import {
     foremanStateSchema,
     foremanTrialResultSchema,
 } from './foreman.js'
-import { hubEndpoint, hubErrorSchema, type HubEndpoint } from './hub-endpoint.js'
+import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
 import { deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
@@ -306,3 +306,12 @@ export const mobileApi = {
 
 export type MobileApi = typeof mobileApi
 export type MobileEndpointName = keyof MobileApi
+
+// The pages of the hub the app shows rather than calls: the board behind the sign-in, a coworker's
+// screen, and the web app a person can open from a chat.
+export const mobilePages = {
+    authBoard: { method: 'GET', path: '/render/app-auth', query: z.object({ theme: z.enum(['light', 'dark']) }) },
+    // The viewer reads its socket and its mode from the fragment, which no request carries.
+    desktopViewer: { method: 'GET', path: '/desktop-view' },
+    webApp: { method: 'GET', path: '/', query: z.object({ agent: z.string().optional() }) },
+} satisfies Record<string, HubPage>

@@ -13,7 +13,7 @@ import { TextShimmer } from '@/components/ui/TextShimmer'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
-import { toolSymbolOf } from './toolSymbols'
+import { toolIconOf } from './toolSymbols'
 import { formatElapsed, useElapsed } from './useElapsed'
 
 // A mirrored chevron turns the other way to point down.
@@ -265,7 +265,7 @@ export function ToolCallStep({ toolName, state, input, inputText, output, errorT
     const detail = status === 'error' && errorText ? readableToolError(errorText, tTools) : toolHeadline(input, targetAgentId ? agentName?.(targetAgentId) : undefined)
     const hasDetails = Object.keys(args ?? {}).length > 0 || output !== undefined || !!inputText || !!errorText
     return (
-        <StepRow symbol={toolSymbolOf(toolName)} label={toolLabelOf(toolName, input, tTools)} detail={detail} status={status} elapsed={<Elapsed active={status === 'running'} />}>
+        <StepRow symbol={toolIconOf(toolName)} label={toolLabelOf(toolName, input, tTools)} detail={detail} status={status} elapsed={<Elapsed active={status === 'running'} />}>
             {hasDetails ? (
                 <>
                     {state === 'input-streaming' && inputText ? <Section label={t('input')}>{<Mono text={inputText} />}</Section> : null}

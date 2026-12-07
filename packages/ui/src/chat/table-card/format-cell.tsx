@@ -1,4 +1,4 @@
-import { cellText, formatText, isNumericFormat, isTruthyCell } from '@rerun/contracts'
+import { cardToneOf, cellText, formatText, isNumericFormat, isTruthyCell } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 
 import { cn } from '../../cn'
@@ -11,15 +11,8 @@ export { cellText, formatText, isNumericFormat }
 
 export type CellContext = { tones?: Record<string, BadgeTone>; fileUrl?: FileUrl }
 
-const HASHED_TONES: BadgeTone[] = ['brand', 'cyan', 'green', 'orange', 'yellow', 'neutral']
-
-/** The tone the agent gave a value, or a stable one hashed from the value so it never flickers. */
 export function toneOf(value: string, tones?: Record<string, BadgeTone>): BadgeTone {
-    const explicit = tones?.[value]
-    if (explicit) return explicit
-    let hash = 0
-    for (const char of value) hash = (hash * 31 + char.charCodeAt(0)) | 0
-    return HASHED_TONES[Math.abs(hash) % HASHED_TONES.length]
+    return cardToneOf(value, tones)
 }
 
 export function formatCell(value: unknown, format: string | undefined, context: CellContext): ReactNode {

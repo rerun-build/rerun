@@ -19,6 +19,17 @@ export type CardLayout = (typeof CARD_LAYOUTS)[number]
 export const CARD_TONES = ['brand', 'neutral', 'green', 'red', 'orange', 'cyan', 'yellow'] as const
 export type CardTone = (typeof CARD_TONES)[number]
 
+const HASHED_CARD_TONES = ['brand', 'cyan', 'green', 'orange', 'yellow', 'neutral'] as const satisfies readonly CardTone[]
+
+/** The tone the agent gave a value, or a stable one hashed from the value so it never flickers. */
+export function cardToneOf<Tone extends string>(value: string, tones?: Record<string, Tone>): Tone | CardTone {
+    const explicit = tones?.[value]
+    if (explicit) return explicit
+    let hash = 0
+    for (const char of value) hash = (hash * 31 + char.charCodeAt(0)) | 0
+    return HASHED_CARD_TONES[Math.abs(hash) % HASHED_CARD_TONES.length]
+}
+
 export const CARD_FORMATS = ['number', 'percent', 'date', 'datetime', 'rating', 'progress', 'boolean', 'url', 'email', 'tag', 'image'] as const
 export type CardFormat = (typeof CARD_FORMATS)[number] | `currency:${string}`
 

@@ -1,4 +1,4 @@
-import type { AuthorProfile, MessageFeedbackRating, PaidTurnSources } from '@rerun/contracts'
+import { publishCardsByMessage, type AuthorProfile, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Fragment, memo, useMemo, type ReactNode, type RefObject } from 'react'
 import { View, type ViewInstance } from 'react-native'
@@ -6,7 +6,6 @@ import { View, type ViewInstance } from 'react-native'
 import type { FileOwner } from '@/api/files'
 import type { SkillProposals } from '@/chat/useSkillProposals'
 
-import { publishCardsByMessage } from './cards/cards'
 import { MessageView } from './MessageView'
 import { StartedByBanner, type StartedBy } from './origins/StartedByBanner'
 import type { ThreadItem } from './threads/general-threads'

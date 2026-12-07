@@ -1,4 +1,4 @@
-import { cellText, formatText, isNumericFormat, isTruthyCell, type TableCard } from '@rerun/contracts'
+import { cardToneOf, cellText, formatText, isNumericFormat, isTruthyCell, type TableCard } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useState } from 'react'
 import { View } from 'react-native'
@@ -13,7 +13,6 @@ import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 import { AuthedImage, CardFrame } from './CardParts'
-import { toneOf } from './cards'
 
 const COLUMN_WIDTH = 132
 
@@ -29,7 +28,7 @@ function Cell({ value, format, tones, agentId }: { value: unknown; format?: stri
         )
     }
     if (format === 'boolean') return <Icon name={isTruthyCell(value) ? 'check' : 'minus'} size={12} bold color={isTruthyCell(value) ? theme.foreground : theme.mutedForeground} />
-    if (format === 'tag') return <Badge size="xs" label={cellText(value)} tone={toneOf(cellText(value), tones)} />
+    if (format === 'tag') return <Badge size="xs" label={cellText(value)} tone={cardToneOf(cellText(value), tones)} />
     if (format === 'image') return <AuthedImage url={mediaUrl(value, agentId)} style={{ width: 24, height: 24, borderRadius: 4 }} />
     if (format === 'rating') return <AppText variant="footnote">{'★'.repeat(Math.max(0, Math.min(5, Math.round(Number(value)))))}</AppText>
     if (format === 'progress') {
@@ -59,7 +58,7 @@ function ListRows({ card, agentId }: { card: TableCard; agentId: string }) {
                                 <AppText variant="callout" medium numberOfLines={1} style={{ flexShrink: 1 }}>
                                     {title}
                                 </AppText>
-                                {fields.badge && row[fields.badge] != null && <Badge size="xs" label={cellText(row[fields.badge])} tone={toneOf(cellText(row[fields.badge]), card.tones)} />}
+                                {fields.badge && row[fields.badge] != null && <Badge size="xs" label={cellText(row[fields.badge])} tone={cardToneOf(cellText(row[fields.badge]), card.tones)} />}
                             </View>
                             {fields.subtitle && (
                                 <AppText variant="footnote" tone="muted" numberOfLines={1}>
