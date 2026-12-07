@@ -57,6 +57,13 @@ describe('the whole catalog', () => {
         expect(lovable?.authMethods[0].inputs[0].help).toMatch(/Business or Enterprise.*owner or admin.*cannot create a project/)
     })
 
+    // Brevo's MCP server reads a dedicated MCP key (base64 JSON, `eyJ…`); a classic `xkeysib-` key is refused as an unknown session.
+    it('connects Brevo with its MCP key, never hinting at the classic xkeysib- key', () => {
+        const input = catalog.find(manifest => manifest.slug === 'brevo')?.authMethods[0].inputs[0]
+        expect(input).toMatchObject({ key: 'BREVO_MCP_TOKEN', placeholder: 'eyJ…' })
+        expect(input?.help).toMatch(/\*\*Create MCP server API key\*\*.*not the classic `xkeysib-` key/)
+    })
+
     // Intuit's own MCP server answers 403 to every client but its partners, Claude's connector among them.
     it("connects QuickBooks through Composio, never through Intuit's closed MCP server", () => {
         const quickbooks = catalog.find(manifest => manifest.slug === 'intuit')
