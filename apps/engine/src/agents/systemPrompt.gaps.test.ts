@@ -399,6 +399,21 @@ describe('buildSystemPrompt for the foreman', () => {
     it('does not take every unknown name for the Chief of Staff', async () => {
         for (const hub of [true, false]) expect(await vocabularyOf(hub)).toContain('Any other name you do not know may be a person or a Box')
     })
+
+    // New coworker sends what the user typed ("a coworker that…") as the first message of a coworker
+    // with the default soul: it read its own job as a request for a coworker and sent the user to
+    // paste a brief into the Chief of Staff (RER-775).
+    it('takes a first message that describes a coworker as its own job, and sends to the Chief of Staff only for one more', async () => {
+        for (const hub of [true, false]) {
+            const vocabulary = await vocabularyOf(hub)
+            expect(vocabulary).toContain('while your identity says you do not yet have a fixed mission is the user describing you')
+            expect(vocabulary).toContain('Only when they want one more coworker beside you')
+            expect(vocabulary).not.toContain('When the user wants a coworker created')
+            expect(vocabulary).not.toContain('start on it')
+        }
+        const { defaultSoul } = await import('./soul.js')
+        expect(defaultSoul({ name: 'scout', description: '' })).toContain('You do not yet have a fixed mission')
+    })
 })
 
 describe('recallContext', () => {
