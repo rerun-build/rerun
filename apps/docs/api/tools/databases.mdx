@@ -101,3 +101,7 @@ The same three operations, on the database every coworker of the workspace share
 <Warning>
   Every coworker of the workspace sees the result immediately. Prefer `CREATE TABLE IF NOT EXISTS`, extend with `ALTER TABLE ADD COLUMN`, and do not drop a table the coworkers already fill.
 </Warning>
+
+## Files on a row
+
+[Files on a row](/agents/data#files-on-a-row) are listed in a table of the same database, `_rerun_row_files`, which `list_tables` leaves out but `db_query` and `space_db_query` read. The table appears with the first piece a member adds to a row of that database, from the app; until then it does not exist, and the coworker's schema does not mention it. Each line is one piece: `table_name` and `row_key` (the `rowid` of the row), `label`, `status` (`requested`, `received` or `verified`), and `path`, relative to the coworker folder or the shared folder. To ask the members for a piece, insert `table_name`, `row_key`, `label` and `requested_by`; a piece other than `requested` needs a `path`.

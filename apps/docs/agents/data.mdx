@@ -53,6 +53,17 @@ A view also picks its **Columns** (unchecked ones stay in the table, only hidden
 
 To change the width of a column, drag the right edge of its header, from 56 to 800 pixels. On a view of the **Table** layout, the width is saved in the view and kept for everyone who opens it; on **All rows**, it lasts until you open another table or close the panel. Double-click the edge to give the column back its own width. A coworker can set the widths too when it saves a view, so a short column (an id, a number) stays narrow and the wide ones fit on screen.
 
+### Files on a row
+
+A row can carry its own files: the screen recordings, photos and PDFs a reel, a client or an order needs. Open the row (click it in a list, a gallery or a board; in a table, the button at the end of its first cell) and use **Files** under its fields:
+
+- Drop files anywhere in the block, or click **Browse**. Up to 100 MB per file.
+- **Request a file** names a piece you are waiting for. It shows **Waiting for a file** and an **Upload** button until someone brings it.
+- Each piece has a status: **Requested** (no file yet), **Received**, then **Verified** once someone checked it. Click the status to change it.
+- The **...** menu of a piece holds **Download** and **Remove**. Removing a piece deletes its file.
+
+Only members of the workspace see these files, with the same access as the rows: anyone who can edit the row can add, verify or remove them. They are stored next to the database, in a `row-files/<table>/<row>` folder of the coworker's folder or of the shared folder, so the coworker reads them like any of its files. Once a member has added a first piece in that database, it also sees each piece and its status, picks the verified ones when it works on the row, and can ask for a piece itself. Deleting rows, purging or deleting a table deletes their files too, whether a member does it from the app or the coworker in SQL.
+
 ### Etiquette in the shared database
 
 Every coworker of the workspace sees the same tables, so a few rules keep it usable:
