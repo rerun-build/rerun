@@ -1,5 +1,5 @@
-import type { Box } from '@rerun/contracts'
-import { useCallback, useId, useMemo } from 'react'
+import { realtimeInFilters, type Box } from '@rerun/contracts'
+import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
 
 import { fetchBoard, type BoardRead } from '@/api/board'
 import { useAuth } from '@/auth/AuthProvider'
@@ -16,17 +16,6 @@ const boardOf = ({ agents, overview, boxes }: BoardRead, fresh: boolean): Board 
 
 export function boardKey(workspaceId: number) {
     return `board:${workspaceId}`
-}
-
-// Realtime takes at most this many values in an `in` filter; a larger workspace hears every session.
-const FILTERED_AGENTS_MAX = 100
-
-// The sessions of the Home's coworkers only, rather than every session the caller may read: a busy
-// workspace's runs elsewhere no longer wake the Home. A new coworker changes the agents first, which
-// opens a channel that names it.
-export function sessionsFilterOf(agentIds: readonly string[]): string | undefined {
-    if (agentIds.length === 0 || agentIds.length > FILTERED_AGENTS_MAX) return undefined
-    return `agent_id=in.(${[...agentIds].sort().join(',')})`
 }
 
 // The coworkers of the active workspace with their latest conversation, read again whenever an agent
@@ -48,18 +37,29 @@ export function useBoard(): Board & { reload: () => void } {
     // wide window takes over): supabase.channel() hands back the instance of a topic already taken.
     const channelId = useId()
     const agentIds = useMemo(() => read.value?.agents.map(agent => agent.id) ?? [], [read.value])
-    const sessionsFilter = sessionsFilterOf(agentIds)
+    // The sessions of the Home's coworkers only, rather than every session the caller may read: a busy
+    // workspace's runs elsewhere do not wake the Home. A new coworker changes the agents first, which
+    // opens a channel that names it.
+    const sessionFilters = useMemo(() => realtimeInFilters('agent_id', agentIds), [agentIds])
+    const shown = useRef({ agents: new Set<string>(), sessions: new Set<string>() })
+    useEffect(() => {
+        shown.current = { agents: new Set(agentIds), sessions: new Set(read.value?.overview.flatMap(row => [row.latest?.id, row.generalSessionId].filter((id): id is string => !!id)) ?? []) }
+    }, [agentIds, read.value])
     useLiveReload(
-        workspaceId ? `home:${workspaceId}:${userId ?? ''}:${digestOf(sessionsFilter ?? '')}:${channelId}` : null,
+        workspaceId ? `home:${workspaceId}:${userId ?? ''}:${digestOf(sessionFilters.join('|'))}:${channelId}` : null,
         (channel, changed) => {
             channel
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'agents', filter: `workspace_id=eq.${workspaceId}` }, changed)
-                // A delete only carries the primary key, so the workspace filter above never lets one through.
-                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'agents' }, changed)
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions', ...(sessionsFilter ? { filter: sessionsFilter } : {}) }, changed)
-                // As for agents, a delete only carries the primary key: no filter on the coworkers lets one through.
-                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'sessions' }, changed)
+                // A delete only carries the primary key, so no filter lets one through: Realtime sends
+                // every delete of the table, in every workspace, and only one the Home shows reads again.
+                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'agents' }, payload => {
+                    if (shown.current.agents.has(payload.old.id)) changed()
+                })
+                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'sessions' }, payload => {
+                    if (shown.current.sessions.has(payload.old.id)) changed()
+                })
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'spaces', filter: `workspace_id=eq.${workspaceId}` }, changed)
+            for (const filter of sessionFilters) channel.on('postgres_changes', { event: '*', schema: 'public', table: 'sessions', filter }, changed)
             // A Box named to the caller or taken back from them: its coworkers appear or leave the home.
             if (userId) channel.on('postgres_changes', { event: '*', schema: 'public', table: 'space_members', filter: `user_id=eq.${userId}` }, changed)
         },

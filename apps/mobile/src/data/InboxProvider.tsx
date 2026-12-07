@@ -1,4 +1,4 @@
-import type { InboxMention } from '@rerun/contracts'
+import { realtimeInFilters, type InboxMention } from '@rerun/contracts'
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { fetchInbox, fetchInboxMentions, markInboxRead } from '@/api/inbox'
@@ -6,6 +6,8 @@ import { useAuth } from '@/auth/AuthProvider'
 import { inboxCount, mentionRowOf, type InboxRowItem } from '@/components/inbox/inbox'
 import { cachedInbox } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
+import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
+import { digestOf } from '@/lib/digest'
 import { setBadge } from '@/notifications/push'
 
 // `fresh`: read from the hub since the app opened, not the copy the phone kept from the last visit.
@@ -64,11 +66,26 @@ export function InboxProvider({ children }: { children: ReactNode }) {
         }
     }, [accessToken, workspaceId, version])
 
+    // The sessions of the workspace's coworkers and the caller's own with the Chief of Staff, named to
+    // Realtime: unnamed, every session written in any workspace is checked against this phone's access.
+    const agents = useWorkspaceAgents()
+    const sessionFilters = useMemo(() => realtimeInFilters('agent_id', agents?.map(agent => agent.id) ?? []), [agents])
+    const shownSessions = useRef(new Set<string>())
+    useEffect(() => {
+        shownSessions.current = new Set(read?.inbox.state === 'ready' ? read.inbox.items.flatMap(item => [item.sessionId, ...item.sessionIds]) : [])
+    }, [read])
+
     useLiveReload(
-        workspaceId && userId ? `inbox:${workspaceId}:${userId}` : null,
+        workspaceId && userId ? `inbox:${workspaceId}:${userId}:${digestOf(sessionFilters.join('|'))}` : null,
         (channel, changed) => {
+            for (const filter of sessionFilters) channel.on('postgres_changes', { event: '*', schema: 'public', table: 'sessions', filter }, changed)
             channel
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions' }, changed)
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions', filter: `owner_user_id=eq.${userId}` }, changed)
+                // A delete only carries the primary key, so no filter lets one through: Realtime sends
+                // every delete of the table, in every workspace, and only one the inbox shows reads again.
+                .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'sessions' }, payload => {
+                    if (shownSessions.current.has(payload.old.id)) changed()
+                })
                 .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `workspace_id=eq.${workspaceId}` }, changed)
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'session_reads', filter: `user_id=eq.${userId}` }, changed)
                 // The notification settings decide whether a finished run is in the inbox.

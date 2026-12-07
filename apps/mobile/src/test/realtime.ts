@@ -3,14 +3,15 @@
 // Use it from a module mock: `jest.mock('@/auth/supabase', () => ({ supabase: require('@/test/realtime').fakeSupabase }))`.
 
 type ChannelStatus = 'SUBSCRIBED' | 'CLOSED' | 'CHANNEL_ERROR' | 'TIMED_OUT'
-type Binding = { event: string; table: string; filter?: string; callback: () => void }
+type Payload = { old: { id?: string } }
+type Binding = { event: string; table: string; filter?: string; callback: (payload: Payload) => void }
 
 export type FakeChannel = {
     topic: string
     bindings: Binding[]
     removed: boolean
     status: ((status: ChannelStatus) => void) | null
-    on: (type: string, spec: { event: string; table: string; filter?: string }, callback: () => void) => FakeChannel
+    on: (type: string, spec: { event: string; table: string; filter?: string }, callback: (payload: Payload) => void) => FakeChannel
     subscribe: (status?: (status: ChannelStatus) => void) => FakeChannel
 }
 
@@ -52,10 +53,18 @@ export const realtime = {
     live: () => channels.filter(channel => !channel.removed),
     // Every channel still open reports the same status, as when the socket joins again or drops.
     report: (status: ChannelStatus) => realtime.live().forEach(channel => channel.status?.(status)),
+    // A row inserted or updated: the bindings that hear deletes alone stay quiet.
     change: (table: string) =>
         realtime
             .live()
             .flatMap(channel => channel.bindings)
-            .filter(binding => binding.table === table)
-            .forEach(binding => binding.callback()),
+            .filter(binding => binding.table === table && binding.event !== 'DELETE')
+            .forEach(binding => binding.callback({ old: {} })),
+    // A row deleted, in this workspace or any other: Realtime sends it to everyone with only its id.
+    deleted: (table: string, id: string) =>
+        realtime
+            .live()
+            .flatMap(channel => channel.bindings)
+            .filter(binding => binding.table === table && (binding.event === 'DELETE' || binding.event === '*') && !binding.filter)
+            .forEach(binding => binding.callback({ old: { id } })),
 }

@@ -12,6 +12,7 @@ const mockFetchInbox = jest.fn<Promise<Inbox>, []>()
 const mockMarkInboxRead = jest.fn<Promise<void>, [unknown, string[] | 'all']>()
 
 jest.mock('expo-file-system', () => ({ Directory: class {}, File: class {}, Paths: {} }))
+jest.mock('@/api/board', () => ({ fetchBoardAgents: async () => [{ id: 'a2' }, { id: 'a1' }] }))
 jest.mock('@/api/inbox', () => ({ fetchInbox: () => mockFetchInbox(), fetchInboxMentions: async () => [], markInboxRead: (caller: unknown, ids: string[] | 'all') => mockMarkInboxRead(caller, ids) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 't', user: { id: 'u1' } }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }) }))
 jest.mock('@/auth/supabase', () => ({ supabase: require('@/test/realtime').fakeSupabase }))
@@ -70,6 +71,34 @@ describe('InboxProvider', () => {
         await act(async () => jest.advanceTimersByTime(BURST_MS))
 
         expect(result.current.state === 'ready' && result.current.items.map(i => i.id)).toEqual(['one', 'two'])
+    })
+
+    it('hears the sessions of its coworkers and its own with the Chief of Staff, never the whole table', async () => {
+        mockFetchInbox.mockResolvedValue(inboxWith(item('one')))
+        await renderHook(() => useInbox(), { wrapper })
+        await act(async () => {})
+        const heard = realtime
+            .live()
+            .flatMap(channel => channel.bindings)
+            .filter(binding => binding.table === 'sessions' && binding.event === '*')
+            .map(binding => binding.filter)
+        expect(heard.sort()).toEqual(['agent_id=in.(a1,a2)', 'owner_user_id=eq.u1'])
+    })
+
+    // Realtime sends every delete of `sessions`, in every workspace, with only an id.
+    it('reads again for a conversation of its inbox that goes, not for one of another workspace', async () => {
+        mockFetchInbox.mockResolvedValue(inboxWith(item('one')))
+        await renderHook(() => useInbox(), { wrapper })
+        await act(async () => {})
+        const reads = mockFetchInbox.mock.calls.length
+
+        await act(async () => realtime.deleted('sessions', 'elsewhere'))
+        await act(async () => jest.advanceTimersByTime(BURST_MS))
+        expect(mockFetchInbox).toHaveBeenCalledTimes(reads)
+
+        await act(async () => realtime.deleted('sessions', 's-one'))
+        await act(async () => jest.advanceTimersByTime(BURST_MS))
+        expect(mockFetchInbox).toHaveBeenCalledTimes(reads + 1)
     })
 
     it('reads once for a burst of Realtime changes', async () => {

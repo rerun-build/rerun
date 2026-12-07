@@ -7,7 +7,7 @@ import { cachedBoard, clearLocalCache } from '@/data/local-cache'
 import { BURST_MS } from '@/data/useLiveReload'
 import { realtime } from '@/test/realtime'
 
-import { sessionsFilterOf, useBoard } from './useBoard'
+import { useBoard } from './useBoard'
 
 const mockFetchBoard = jest.fn<Promise<BoardRead>, []>()
 
@@ -46,10 +46,48 @@ describe('useBoard', () => {
         expect(sessions).toContainEqual(expect.objectContaining({ event: 'DELETE', filter: undefined }))
     })
 
-    it('hears every session past what one filter can name, and none for an empty board', () => {
-        expect(sessionsFilterOf([])).toBeUndefined()
-        expect(sessionsFilterOf(Array.from({ length: 101 }, (_, index) => `a${index}`))).toBeUndefined()
-        expect(sessionsFilterOf(['b', 'a'])).toBe('agent_id=in.(a,b)')
+    it('names every coworker of a large workspace over several filters, and hears no session for an empty board', async () => {
+        mockFetchBoard.mockResolvedValue(boardWith(...Array.from({ length: 101 }, (_, index) => agent(`a${String(index).padStart(3, '0')}`, 'Scout'))))
+        const large = await renderHook(() => useBoard())
+        await act(async () => {})
+        const heard = () =>
+            realtime
+                .live()
+                .flatMap(channel => channel.bindings)
+                .filter(binding => binding.table === 'sessions' && binding.event === '*')
+        expect(heard()).toHaveLength(2)
+        expect(heard().every(binding => binding.filter?.startsWith('agent_id=in.('))).toBe(true)
+
+        await large.unmount()
+        clearLocalCache()
+        realtime.reset()
+        mockFetchBoard.mockResolvedValue(boardWith())
+        await renderHook(() => useBoard())
+        await act(async () => {})
+        expect(heard()).toHaveLength(0)
+    })
+
+    // Realtime sends every delete of `agents` and `sessions`, in every workspace, with only an id.
+    it('reads the board again for a coworker of its own that goes, not for one of another workspace', async () => {
+        jest.useFakeTimers()
+        mockFetchBoard.mockResolvedValue(boardWith(agent('a1', 'Scout')))
+        await renderHook(() => useBoard())
+        await act(async () => {})
+        expect(mockFetchBoard).toHaveBeenCalledTimes(1)
+
+        await act(async () => {
+            realtime.deleted('agents', 'elsewhere')
+            realtime.deleted('sessions', 'elsewhere')
+            jest.advanceTimersByTime(BURST_MS)
+        })
+        expect(mockFetchBoard).toHaveBeenCalledTimes(1)
+
+        await act(async () => {
+            realtime.deleted('agents', 'a1')
+            jest.advanceTimersByTime(BURST_MS)
+        })
+        expect(mockFetchBoard).toHaveBeenCalledTimes(2)
+        jest.useRealTimers()
     })
 
     // A run moving elsewhere reads the board again: an answer that changed nothing draws nothing.
