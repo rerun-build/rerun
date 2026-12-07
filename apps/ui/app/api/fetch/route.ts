@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { isPublicUrl, scrapePage } from '@/lib/company/firecrawl'
+import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 // Where a coworker's web_fetch falls back once the site refused the box itself. The engine calls it
@@ -14,6 +15,10 @@ const MAX_MARKDOWN = 50_000
 const MAX_RAW_HTML = 1_000_000
 
 const bodySchema = z.object({ url: z.string().url(), directStatus: z.number().int().nullable().default(null) })
+
+// The scraping key is shared by every workspace: a coworker that loops must not spend it. The
+// busiest minute of any workspace over a month stayed at 63 pages.
+const workspaceFetches = minuteWindow(120, key => console.warn('[fetch] a workspace is over its pages of the minute', { workspaceId: key }))
 
 // Kept for diagnosis only: a page that was read is never failed by its own bookkeeping.
 async function recordWebFetch(event: Database['public']['Tables']['web_fetch_events']['Insert']): Promise<void> {
@@ -42,6 +47,9 @@ export async function POST(req: Request): Promise<Response> {
 
     const engine = await authenticateEngineToken(token)
     if (!engine) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+
+    const retryAfter = workspaceFetches.retryAfterSeconds(String(engine.workspaceId))
+    if (retryAfter !== null) return Response.json({ error: tooManyCalls(retryAfter) }, { status: 429, headers: { 'Retry-After': String(retryAfter) } })
 
     const { url, directStatus } = parsed.data
     const startedAt = Date.now()

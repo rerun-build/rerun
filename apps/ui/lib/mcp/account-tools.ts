@@ -9,6 +9,7 @@ import { TEMPLATE_TOOL_DEFS } from './template-tools'
 import { VAULT_TOOL_DEFS } from './vault-tools'
 
 export const MAX_MEMORIES_PER_CALL = 100
+export const MAX_BOXES_PER_CALL = 50
 export const MAX_UPLOAD_MB = 5
 
 // Static MCP tool definitions advertised by the Rerun account server for `tools/list`.
@@ -99,7 +100,7 @@ const AGENT_TOOL_DEFS = [
             'Create one Box per name, in order: a Box is a rectangle on the board that groups the coworkers of a team, a client or a project. It is free and instant, and holds no machine nor data of its own: every coworker of the workspace keeps running on the same machine. The order draws the board: the first name lands at the centre and the ones after it against its faces. The first Box of a workspace also claims its machine, which takes a few seconds. You become a manager of the Boxes you create. The answer gives each Box its spaceId, to pass to create_agent or update_agent.',
         inputSchema: {
             type: 'object',
-            properties: { names: { type: 'array', items: { type: 'string' }, description: 'One name per Box, in the order they should read on the board.' } },
+            properties: { names: { type: 'array', items: { type: 'string' }, maxItems: MAX_BOXES_PER_CALL, description: `One name per Box, in the order they should read on the board, ${MAX_BOXES_PER_CALL} at most in one call.` } },
             required: ['names'],
         },
     },

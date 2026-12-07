@@ -67,6 +67,18 @@ describe('POST /api/hub', () => {
         expect(dispatchAccountTool).not.toHaveBeenCalled()
     })
 
+    // A loop in a coworker's run: held back before it loads the hub, and told to wait.
+    it('holds back a coworker past its calls of the minute, and leaves the others of its workspace alone', async () => {
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'agent-row' }, error: null } as never)
+        const call = (agent: string) => POST(hubRequest({ agent, body: { tool: 'service_search', args: {} } })).then(response => response.json())
+        for (let made = 0; made < 600; made += 1) await call('looping')
+        vi.mocked(dispatchHubTool).mockClear()
+
+        await expect(call('looping')).resolves.toEqual({ error: expect.stringContaining('Too many calls in a minute') })
+        expect(dispatchHubTool).not.toHaveBeenCalled()
+        await expect(call('quiet')).resolves.toEqual({ ok: true })
+    })
+
     it('asks for the calling agent before running anything', async () => {
         const response = await POST(hubRequest())
 

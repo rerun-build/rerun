@@ -12,6 +12,7 @@ import { brandText } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { FOREMAN_READ_TOOL_NAMES } from '@/lib/foreman/engine-brief'
 import { foremanHubTokenRequired, verifyForemanHubToken } from '@/lib/foreman/hub-token'
+import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -28,6 +29,13 @@ export const dynamic = 'force-dynamic'
 // workspace. A turn whose token names a member still acts with that member's access. Its published
 // files belong to its agent row, as a coworker's to its own.
 const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published'])
+
+// A coworker's run calls a tool every few seconds at most: past these, it is a loop, and it is held
+// back before it loads the hub for everyone. Counted per coworker first, so one that loops does not
+// spend the calls of the others, then for the workspace, whose key any coworker could send under
+// another name.
+const coworkerCalls = minuteWindow(600, key => console.warn('[hub] a coworker is over its calls of the minute', { coworker: key }))
+const workspaceCalls = minuteWindow(1200, key => console.warn('[hub] a workspace is over its calls of the minute', { workspaceId: key }))
 
 export async function POST(req: Request): Promise<Response> {
     const header = req.headers.get('authorization') ?? ''
@@ -51,6 +59,10 @@ export async function POST(req: Request): Promise<Response> {
     const tool = typeof body.tool === 'string' ? body.tool : ''
     const args = (body.args ?? {}) as Record<string, unknown>
     if (!tool) return new Response('Missing tool', { status: 400 })
+
+    const retryAfter = coworkerCalls.retryAfterSeconds(`${engine.workspaceId}:${engineAgentId.slice(0, 80)}`) ?? workspaceCalls.retryAfterSeconds(String(engine.workspaceId))
+    // Answered like a tool that failed: the coworker reads why and waits.
+    if (retryAfter !== null) return Response.json({ error: tooManyCalls(retryAfter) })
 
     // The Chief of Staff is known by its fixed id: it speaks for the whole workspace the engine key names.
     const isForeman = engineAgentId === FOREMAN_AGENT_ID

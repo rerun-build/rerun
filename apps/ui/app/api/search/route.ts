@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
+import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { readCachedSearch, searchCacheKey, storeSearch } from '@/lib/search/cache'
 import { searchTheWeb, WEB_SEARCH_PAGE_SIZE } from '@/lib/search/web-search'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -10,6 +11,10 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 export const dynamic = 'force-dynamic'
 
 const bodySchema = z.object({ query: z.string().min(1), maxResults: z.number().int().min(1).max(20).default(5) })
+
+// The search providers' keys are shared by every workspace: a coworker that loops must not spend
+// them. The busiest minute of any workspace over a month stayed at 201 searches.
+const workspaceSearches = minuteWindow(300, key => console.warn('[search] a workspace is over its searches of the minute', { workspaceId: key }))
 
 // Kept for diagnosis only: a search that worked is never failed by its own bookkeeping.
 async function recordWebSearch(event: Database['public']['Tables']['web_search_events']['Insert']): Promise<void> {
@@ -38,6 +43,9 @@ export async function POST(req: Request): Promise<Response> {
 
     const engine = await authenticateEngineToken(token)
     if (!engine) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+
+    const retryAfter = workspaceSearches.retryAfterSeconds(String(engine.workspaceId))
+    if (retryAfter !== null) return Response.json({ error: tooManyCalls(retryAfter) }, { status: 429, headers: { 'Retry-After': String(retryAfter) } })
 
     const { query, maxResults } = parsed.data
     const engineAgentId = req.headers.get('x-rerun-agent')

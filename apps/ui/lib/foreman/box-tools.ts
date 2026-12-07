@@ -2,6 +2,7 @@ import 'server-only'
 
 import { workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { createBoxes, deleteBox, renameBox } from '@/app/api/_services/box.service'
+import { MAX_BOXES_PER_CALL } from '@/lib/mcp/account-tools'
 import { asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 
 // No MCP tool covers the Boxes, but the app's own server actions do: the engine foreman's Box tools
@@ -12,6 +13,7 @@ export async function dispatchBoxTool(ctx: { workspaceId: number; userId: string
         case 'create_boxes': {
             const names = asStringArray(args.names)
             if (!names.length) throw new Error('create_boxes needs at least one name: one per division of the organisation you are laying out.')
+            if (names.length > MAX_BOXES_PER_CALL) throw new Error(`create_boxes takes ${MAX_BOXES_PER_CALL} names at most in one call: send the others in a second one.`)
 
             const results = await createBoxes({ workspaceId: ctx.workspaceId, userId: ctx.userId, actor, names })
             // A Box that failed is reported beside the ones that landed rather than thrown: half an

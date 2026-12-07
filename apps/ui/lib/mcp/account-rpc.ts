@@ -12,6 +12,7 @@ import { mcpServerName } from '@/lib/mcp/connect'
 import { assertImportCall, importToolDefs, isImportKey } from '@/lib/mcp/import-scope'
 import { scopeRefusal, scopedToolDefs, withoutCredentialUrls } from '@/lib/mcp/key-access'
 import { resourceMetadataChallenge } from '@/lib/mcp/oauth-server'
+import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { responseTooLarge, tooLargeMessage } from '@/lib/mcp/truncate'
 import { requestOrigin } from '@/lib/request-host'
 import { toolAllowed } from '@/lib/workspace/feature-tools'
@@ -56,6 +57,9 @@ export function bearerToken(req: Request): string {
     const header = req.headers.get('authorization') ?? ''
     return header.startsWith('Bearer ') ? header.slice(7) : ''
 }
+
+// A script that provisions a workspace calls a few tools a second at most: past this, it is a loop.
+const workspaceCalls = minuteWindow(600, key => console.warn('[mcp-account] a workspace is over its tool calls of the minute', { workspaceId: key }))
 
 // `importOnly` is the URL-borne door, for clients that take nothing but a connector URL: a key in
 // a URL ends up in histories and logs, so that door refuses the long-lived account keys.
@@ -109,6 +113,9 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         if (!actor) return rpcError(id, -32001, CREATOR_LEFT)
         const refusal = scopeRefusal(key, name)
         if (refusal) return rpcError(id, OUT_OF_SCOPE, brandText(refusal, await workspaceBrand(key.workspaceId)))
+        // Answered as a tool that failed, like any other refusal the client's model has to read.
+        const retryAfter = workspaceCalls.retryAfterSeconds(String(key.workspaceId))
+        if (retryAfter !== null) return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: tooManyCalls(retryAfter) }) }], isError: true })
         try {
             if (isImportKey(key)) assertImportCall(key, name, args)
             const out = withoutCredentialUrls(key, name, await withAuditCall({ source: 'api', ...(key.createdByUserId ? {} : { by: { kind: 'apiKey', keyId: key.keyId, name: key.name } }) }, () => dispatchAccountTool(actor, name, args, { actorUserId: key.createdByUserId })))

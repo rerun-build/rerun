@@ -137,6 +137,19 @@ describe('POST /api/search', () => {
         await expect(response.json()).resolves.toEqual({ results: RESULTS })
     })
 
+    it('holds back a workspace past its searches of the minute, before any provider is asked', async () => {
+        vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: 4242, isSandbox: false })
+        for (let made = 0; made < 300; made += 1) await POST(searchRequest())
+        vi.mocked(searchTheWeb).mockClear()
+
+        const response = await POST(searchRequest())
+
+        expect(response.status).toBe(429)
+        expect(Number(response.headers.get('Retry-After'))).toBeGreaterThan(0)
+        await expect(response.json()).resolves.toEqual({ error: expect.stringContaining('Too many calls in a minute') })
+        expect(searchTheWeb).not.toHaveBeenCalled()
+    })
+
     it('keeps neither a failed nor an empty search', async () => {
         vi.mocked(searchTheWeb).mockResolvedValue({ status: 429, ok: false, results: [] })
         await POST(searchRequest())

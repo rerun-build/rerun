@@ -117,4 +117,16 @@ describe('POST /api/fetch', () => {
         expect(response.status).toBe(200)
         await expect(response.json()).resolves.toEqual({ markdown: '# Reviews', rawHtml: '<title>Reviews</title>' })
     })
+
+    it('holds back a workspace past its pages of the minute, before the scraper is asked', async () => {
+        vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: 4242, isSandbox: false })
+        for (let made = 0; made < 120; made += 1) await POST(fetchRequest())
+        vi.mocked(scrapePage).mockClear()
+
+        const response = await POST(fetchRequest())
+
+        expect(response.status).toBe(429)
+        expect(Number(response.headers.get('Retry-After'))).toBeGreaterThan(0)
+        expect(scrapePage).not.toHaveBeenCalled()
+    })
 })

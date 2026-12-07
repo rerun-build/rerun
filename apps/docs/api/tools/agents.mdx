@@ -24,7 +24,7 @@ Takes no arguments.
 Creates one Box per name, in order. A Box is a rectangle on the board that groups the coworkers of a team, a client or a project. It is free and instant, and it holds no machine and no data of its own: every coworker of the workspace keeps running on the same machine.
 
 <ParamField body="names" type="string[]" required>
-  One name per Box, in the order they should read on the board. The first one lands at the centre, the next ones against its sides.
+  One name per Box, in the order they should read on the board, 50 at most in one call. The first one lands at the centre, the next ones against its sides.
 </ParamField>
 
 The first Box of a workspace also claims its machine, which takes a few seconds. You become a manager of the Boxes you create. A Box that could not be created is listed in `failed`, next to the ones that landed.

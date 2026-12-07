@@ -33,6 +33,8 @@ const MEMBER_KEY = 'rk_member-key'
 const ORPHAN_KEY = 'rk_orphan-key'
 const READ_ONLY_KEY = 'rk_read-only-key'
 const CUSTOM_KEY = 'rk_custom-key'
+const LOOPING_KEY = 'rk_looping-key'
+const LOOPING_WORKSPACE_ID = 4242
 const MEMBER_ID = 'user-member'
 const GONE_ID = 'user-gone'
 
@@ -45,6 +47,7 @@ const API_KEYS: Record<string, KeyRow> = {
     [hashApiKey(ORPHAN_KEY)]: { id: 'key-4', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: GONE_ID, scope: 'account' },
     [hashApiKey(READ_ONLY_KEY)]: { id: 'key-5', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'read_only' },
     [hashApiKey(CUSTOM_KEY)]: { id: 'key-6', workspace_id: WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'custom', tool_access: { databases: 'write', coworkers: 'read' } },
+    [hashApiKey(LOOPING_KEY)]: { id: 'key-7', workspace_id: LOOPING_WORKSPACE_ID, revoked_at: null, created_by_user_id: null, scope: 'account' },
 }
 
 const MEMBERS: Record<string, { role: 'admin' | 'member'; box_scope: 'all' | 'assigned' }> = {
@@ -239,6 +242,24 @@ describe('POST /api/mcp/account', () => {
 
         const { result } = (await response.json()) as { result: { structuredContent: { shares: { url: unknown }[] } } }
         expect(result.structuredContent.shares[0].url).toBeNull()
+    })
+
+    // A script gone into a loop: held back as a tool that failed, so its model reads why and waits.
+    it('holds back a workspace past its tool calls of the minute, and leaves the others alone', async () => {
+        vi.mocked(dispatchAccountTool).mockResolvedValue({ agents: [] })
+        const call = async (key: string) => ((await (await POST(mcpRequest(key, toolCall('list_agents', {})))).json()) as { result: { isError?: boolean; content: { text: string }[] } }).result
+        for (let made = 0; made < 600; made += 1) await call(LOOPING_KEY)
+        vi.mocked(dispatchAccountTool).mockClear()
+
+        const refused = await call(LOOPING_KEY)
+
+        expect(refused.isError).toBe(true)
+        expect(JSON.parse(refused.content[0].text)).toEqual({ error: expect.stringContaining('Too many calls in a minute') })
+        expect(dispatchAccountTool).not.toHaveBeenCalled()
+        expect((await call(LIVE_KEY)).isError).toBeUndefined()
+
+        const actual = await vi.importActual<typeof import('@/app/api/_services/mcp-account.service')>('@/app/api/_services/mcp-account.service')
+        vi.mocked(dispatchAccountTool).mockImplementation(actual.dispatchAccountTool)
     })
 
     it('answers space_db_execute on a Box that does not exist with the same tool error', async () => {
