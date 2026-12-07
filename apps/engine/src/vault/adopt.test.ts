@@ -11,12 +11,12 @@ const { mkdir, readFile, readdir, rm, writeFile } = await import('node:fs/promis
 const { existsSync } = await import('node:fs')
 const { createServer } = await import('../http/server.js')
 const { migrate } = await import('../db/migrate.js')
-const { agentDir, agentEnvPath, configPath, mcpTokenPath, vaultDir, workspaceDir } = await import('../config/paths.js')
+const { agentDir, agentEnvPath, configPath, mcpTokenPath, skillDir, vaultDir, workspaceDir } = await import('../config/paths.js')
 const { DATA_DIR_MIGRATIONS } = await import('../datadir/migrations.js')
 const { runDataDirChecks } = await import('../datadir/checks.js')
-const { detachVaultItem, forgetVaultCache, listVaultItems } = await import('./store.js')
+const { deleteVaultItem, detachVaultItem, forgetVaultCache, listVaultItems } = await import('./store.js')
 const { loadVaultToken, saveVaultToken, clearVaultToken } = await import('./tokens.js')
-const { takeNewerAdoptedTokens } = await import('./adopt.js')
+const { adoptConnectors, takeNewerAdoptedTokens } = await import('./adopt.js')
 
 const app = createServer()
 const step = DATA_DIR_MIGRATIONS.find(s => s.id === 'vault-adopt')!
@@ -73,7 +73,11 @@ beforeEach(async () => {
     forgetVaultCache()
 })
 
-describe('v5 to v6: vault-adopt', () => {
+// The frozen data-dir step and the adoption every boot runs (`reconcileVault`) adopt the same way.
+describe.each([
+    { name: 'v5 to v6: vault-adopt', adopt: () => step.up() },
+    { name: 'on boot: adoptConnectors', adopt: () => adoptConnectors() },
+])('$name', ({ adopt }) => {
     it('makes an item of every catalog app of a coworker, attached to it alone, and leaves its folder as it was', async () => {
         const a = await agent('ada')
         await install(a, 'linear', { oauth: { serverName: 'linear', url: 'https://linear.test/mcp' }, label: 'ops@acme.test' }, [server('linear', { headers: { 'x-rerun-agent': a } })], {}, { linear: token('lin-1', 1000) })
@@ -83,7 +87,7 @@ describe('v5 to v6: vault-adopt', () => {
         await install(a, 'linkedin-pro', { app: { appSlug: 'linkedin', serverName: 'linkedin' } }, [server('linkedin')])
         const before = await snapshot(a)
 
-        await step.up()
+        await adopt()
 
         const items = await listVaultItems()
         const bySlug = new Map(items.map(item => [item.config.slug, item]))
@@ -105,9 +109,9 @@ describe('v5 to v6: vault-adopt', () => {
     it('runs twice to the same Vault', async () => {
         const a = await agent('bea')
         await install(a, 'notion', {}, [server('notion')], { RERUN_SVC_NOTION_KEY: 'k' })
-        await step.up()
+        await adopt()
         const first = await listVaultItems()
-        await step.up()
+        await adopt()
         forgetVaultCache()
         expect(await listVaultItems()).toEqual(first)
     })
@@ -120,7 +124,7 @@ describe('v5 to v6: vault-adopt', () => {
         const signedIn = [await agent('c5'), await agent('c6')]
         for (const id of signedIn) await install(id, 'linear', { oauth: { serverName: 'linear', url: 'https://linear.test/mcp' }, label: 'ops@acme.test' }, [server('linear')], {}, { linear: token('same-account', 1) })
 
-        await step.up()
+        await adopt()
 
         const items = await listVaultItems()
         const notion = items.filter(item => item.config.slug === 'notion')
@@ -136,7 +140,7 @@ describe('v5 to v6: vault-adopt', () => {
         const a = await agent('dan')
         await install(a, 'gmail-key', { label: 'perso' }, [server('mail')], { RERUN_SVC_MAIL_KEY: 'one' })
         await install(a, 'gmail-key@k2', { label: 'support', instanceId: 'k2' }, [server('mail-k2')], { RERUN_SVC_MAIL_KEY_K2: 'two' })
-        await step.up()
+        await adopt()
         const items = (await listVaultItems()).filter(item => item.config.agentIds.includes(a))
         expect(items.map(item => [item.config.label, item.config.instanceId ?? null]).sort()).toEqual([
             ['perso', null],
@@ -147,15 +151,70 @@ describe('v5 to v6: vault-adopt', () => {
     it('never undoes a detach, and adopts an app installed again', async () => {
         const a = await agent('eve')
         await install(a, 'notion', {}, [server('notion')], { RERUN_SVC_NOTION_KEY: 'k' })
-        await step.up()
+        await adopt()
         const [item] = await listVaultItems()
         await detachVaultItem(item.id, a)
-        await step.up()
+        await adopt()
         expect((await listVaultItems()).filter(candidate => candidate.config.agentIds.includes(a))).toEqual([])
 
         await install(a, 'notion', { installedAt: '2026-11-13T00:00:00.000Z' }, [server('notion')], { RERUN_SVC_NOTION_KEY: 'k2' })
-        await step.up()
+        await adopt()
         expect((await listVaultItems()).filter(candidate => candidate.config.agentIds.includes(a)).map(candidate => candidate.env)).toEqual([{ RERUN_SVC_NOTION_KEY: 'k2' }])
+    })
+
+    it('adopts the skills an app installed, with a frontmatter YAML refuses, and leaves out one it cannot read', async () => {
+        const a = await agent('ivy')
+        const dir = skillDir(a, 'notion-pages')
+        await mkdir(resolve(dir, 'references'), { recursive: true })
+        await mkdir(resolve(dir, 'node_modules'), { recursive: true })
+        await writeFile(resolve(dir, 'SKILL.md'), ['---', 'name: "Notion pages"', 'description: Reads pages: and writes them', '  back when asked', '# a comment', '---', '', 'Search before you write.', ''].join('\n'))
+        await writeFile(resolve(dir, 'references', 'api.md'), 'GET /pages')
+        await install(a, 'notion', { skills: ['notion-pages', 'never-written'] }, [server('notion')], { RERUN_SVC_NOTION_KEY: 'k' })
+
+        await adopt()
+
+        const [item] = await listVaultItems()
+        expect(item!.config.skills).toEqual([{ slug: 'notion-pages', name: 'Notion pages', description: 'Reads pages: and writes them back when asked', body: 'Search before you write.' }])
+    })
+
+    it('takes the account of a registry key out of the key', async () => {
+        const a = await agent('jon')
+        await install(a, 'notion@a1b2c3', { label: 'second' }, [server('notion-a1b2c3')], { RERUN_SVC_NOTION_KEY_A1B2C3: 'k' })
+        await adopt()
+        const [item] = await listVaultItems()
+        expect(item!.config).toMatchObject({ slug: 'notion', instanceId: 'a1b2c3', label: 'second' })
+    })
+
+    it('leaves in the folder an app whose servers are gone from its config, and one the Vault refuses', async () => {
+        const a = await agent('kim')
+        await install(a, 'notion', {}, [server('notion')], { RERUN_SVC_NOTION_KEY: 'one' })
+        await install(a, 'notion-mirror', { mcpServers: ['notion'], envKeys: ['RERUN_SVC_NOTION_KEY'] }, [server('notion')])
+        await install(a, 'linear', { mcpServers: ['linear', 'linear-gone'] }, [server('linear')], { RERUN_SVC_LINEAR_KEY: 'two' })
+        const before = await snapshot(a)
+
+        await adopt()
+
+        expect((await listVaultItems()).map(item => item.config.slug)).toEqual(['notion'])
+        expect(await snapshot(a)).toEqual(before)
+    })
+
+    it('reads past what it cannot read: a broken registry, a broken token copy, a broken item of the Vault', async () => {
+        const a = await agent('lea')
+        const b = await agent('max')
+        await mkdir(resolve(vaultDir(), 'no-item-json'), { recursive: true })
+        await mkdir(resolve(vaultDir(), 'broken'), { recursive: true })
+        await writeFile(resolve(vaultDir(), 'broken', 'item.json'), '{')
+        await install(a, 'linear', { oauth: { serverName: 'linear', url: 'https://linear.test/mcp' } }, [server('linear')])
+        await mkdir(resolve(agentDir(a), 'mcp'), { recursive: true })
+        await writeFile(mcpTokenPath(a, 'linear'), 'not json')
+        await mkdir(resolve(workspaceDir(b), '.rerun'), { recursive: true })
+        await writeFile(resolve(workspaceDir(b), '.rerun', 'services.json'), '{')
+
+        await adopt()
+
+        const items = await listVaultItems()
+        expect(items.map(item => [item.config.slug, item.config.agentIds])).toEqual([['linear', [a]]])
+        expect(await loadVaultToken(items[0]!.id, 'linear')).toBeNull()
     })
 })
 
@@ -192,5 +251,24 @@ describe('tokens of an adopted item, while the copies last', () => {
         await send('PUT', `/vault/${item.id}/agents/${b}`)
         await saveVaultToken(item.id, 'linear', token('a2', 2000))
         expect(JSON.parse(await readFile(mcpTokenPath(b, 'linear'), 'utf8')).accessToken).toBe('b-own')
+    })
+
+    it("keeps the Vault's token when the copy is gone or unreadable, and passes over an item deleted since", async () => {
+        const a = await agent('ned')
+        await install(a, 'linear', { oauth: { serverName: 'linear', url: 'https://linear.test/mcp' } }, [server('linear')], {}, { linear: token('n1', 1000) })
+        await install(a, 'asana', { oauth: { serverName: 'asana', url: 'https://asana.test/mcp' } }, [server('asana')], {}, { asana: token('s1', 1000) })
+        await step.up()
+        const bySlug = new Map((await listVaultItems()).map(item => [item.config.slug, item]))
+        const linear = bySlug.get('linear')!
+
+        await writeFile(mcpTokenPath(a, 'linear'), 'not json')
+        await takeNewerAdoptedTokens()
+        expect((await loadVaultToken(linear.id, 'linear'))?.accessToken).toBe('n1')
+
+        await rm(mcpTokenPath(a, 'linear'))
+        await deleteVaultItem(bySlug.get('asana')!.id)
+        await takeNewerAdoptedTokens()
+        expect((await loadVaultToken(linear.id, 'linear'))?.accessToken).toBe('n1')
+        expect(existsSync(mcpTokenPath(a, 'linear'))).toBe(false)
     })
 })
