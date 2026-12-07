@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { TEMPLATE_CATEGORIES, TEMPLATE_STATUSES, TEMPLATE_PRICING_MODELS, MIN_TEMPLATE_PRICE_CENTS, MAX_TEMPLATE_PRICE_CENTS, TEMPLATE_TITLE_MAX_LENGTH, TEMPLATE_STORY_MAX_STEPS, TEMPLATE_STORY_STATUSES, TEMPLATE_STORY_CAMERAS, TEMPLATE_STORY_ARTIFACT_TONES, TEMPLATE_STORY_MAX_ACTIONS } from './template-display.js'
 import { triggerMethodSchema } from './trigger.js'
+import { parseCoworkerLook } from './coworker-look.js'
 
 export * from './template-display.js'
 
@@ -84,6 +85,12 @@ export const templateAgentSchema = z.object({
     // Engine TOOL_KEYS values, kept as plain strings so a tool leaving the engine does not
     // make an already published template unparseable.
     tools: z.array(z.string()).default([]),
+    // The face of the coworker it was captured from, for the boards that draw the template. Read
+    // leniently: a look the buddy no longer wears is dropped rather than failing the whole template.
+    look: z
+        .unknown()
+        .transform(value => parseCoworkerLook(value) ?? undefined)
+        .optional(),
 })
 export type TemplateAgent = z.infer<typeof templateAgentSchema>
 

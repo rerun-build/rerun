@@ -13,7 +13,8 @@
         "switch": "{name}，切換工作區",
         "alerts": "{count, plural, other {# 項需要您處理}}",
         "billing": "帳單",
-        "offer": "White Label"
+        "offer": "White Label",
+        "templates": "範本"
     },
     "suspended": {
         "title": "此組織已停權",
@@ -81,7 +82,9 @@
             "description": "立即新增一個：今天依比例收費，且每個工作區都適用新總數的價格。",
             "add": "新增一個工作區，每月多 {amount}"
         },
-        "noCreditHint": "無：他們的同事使用自己的 Claude 或 ChatGPT 執行。"
+        "noCreditHint": "無：他們的同事使用自己的 Claude 或 ChatGPT 執行。",
+        "templates": "範本",
+        "templatesHint": "工作區設定完成後安裝。每個範本都是一份副本。"
     },
     "detail": {
         "open": "開啟",
@@ -98,7 +101,8 @@
         "noCredit": "尚無點數",
         "unspent": "尚未使用",
         "daysLeft": "{days, plural, =0 {剩不到一天} other {約剩 # 天}}",
-        "ownAi": "未給點數：他們的同事使用自己的 AI 執行。"
+        "ownAi": "未給點數：他們的同事使用自己的 AI 執行。",
+        "installTemplate": "安裝範本"
     },
     "people": {
         "you": "您",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "將事件傳送到其他工具"
+            },
+            "rerunTemplates": {
+                "label": "Rerun 範本",
+                "description": "範本庫中 Rerun 的免費範本"
             }
         },
         "lockedByConfig": "同事設定隱藏時無法使用",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "預覽",
         "previewMode": "淺色或深色"
+    },
+    "templates": {
+        "title": "範本",
+        "new": "新增範本",
+        "empty": {
+            "title": "還沒有範本",
+            "description": "將設定好的同事儲存一次，再安裝到每個客戶工作區。"
+        },
+        "board": "{name}，{count, plural, other {# 位同事}}",
+        "noDescription": "沒有說明",
+        "coworkers": "{count, plural, other {# 位同事}}",
+        "installs": "{count, plural, =0 {從未安裝} other {已安裝 # 次}}",
+        "menu": "{name} 的動作",
+        "recapture": "重新儲存",
+        "saved": "已儲存 {name}。從主控台提供給您的客戶。",
+        "recaptureGone": "來源工作區已被刪除",
+        "delete": "刪除",
+        "deleteConfirm": {
+            "title": "要刪除 {name} 嗎？",
+            "description": "客戶將無法再安裝。已安裝的同事維持不變。",
+            "confirm": "刪除範本"
+        },
+        "reach": {
+            "label": "誰可以安裝",
+            "internal": {
+                "label": "內部",
+                "summary": "僅限您的團隊安裝"
+            },
+            "all": {
+                "label": "所有工作區",
+                "summary": "出現在每位客戶的範本庫中"
+            },
+            "chosen": {
+                "label": "指定工作區",
+                "summary": "僅限您挑選的工作區"
+            },
+            "chosenCount": "{count, plural, =0 {沒有工作區} other {# 個工作區}}",
+            "search": "尋找工作區",
+            "noMatch": "沒有符合的工作區",
+            "dialogTitle": "誰可以安裝 {name}",
+            "dialogDescription": "安裝會建立副本：在這裡所做的變更不會影響已安裝的同事。"
+        },
+        "create": {
+            "title": "新增範本",
+            "description": "選擇要複製其同事的工作區。",
+            "name": "名稱",
+            "namePlaceholder": "牙科櫃檯",
+            "summary": "說明",
+            "summaryPlaceholder": "這些同事為客戶做什麼",
+            "source": "來源",
+            "coworkers": "{count, plural, other {# 位同事}}",
+            "continue": "選擇同事"
+        },
+        "install": {
+            "title": "安裝到 {name}",
+            "description": "每個範本都會新增其同事的副本。",
+            "submit": "{count, plural, =0 {安裝} other {安裝 # 個範本}}",
+            "started": "正在安裝到 {name}…",
+            "done": "已在 {name} 安裝 {count, plural, other {# 位同事}}"
+        }
     }
 }

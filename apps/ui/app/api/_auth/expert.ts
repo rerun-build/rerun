@@ -1,5 +1,6 @@
+import { organizationContextFor, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { getServerSession } from '@/supabase/session/getServerSession'
+import { getServerSession, getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { ErrorCode } from '@/lib/i18n/action-error'
 import { AuthorizationError, requireWorkspaceId, workspaceFounderUserId } from './ownership'
@@ -41,6 +42,18 @@ export async function requireExpertUserId(): Promise<string> {
     if (!user?.id) throw new AuthorizationError('notAuthenticated')
     if (!(await isExpertAccount(user.id))) throw new AuthorizationError('expertOnly')
     return user.id
+}
+
+// The other way to author a template: of the team of the organization that runs the workspace open,
+// for that organization alone. Neither reviewed nor sold, so no expert account is needed; a client of
+// the workspace, who is not of the team, is refused like any other account.
+export async function requireOrganizationTemplateAuthor(): Promise<{ ctx: OrganizationContext; workspaceId: number }> {
+    const { user, workspaceRefused, membership } = await getSessionWorkspace()
+    if (workspaceRefused || !user?.id || !user.workspace_id || !membership) throw new AuthorizationError('notAuthorized')
+    const { data: workspace } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['organization_id'] as const, { id: user.workspace_id })
+    const ctx = workspace?.organization_id ? await organizationContextFor(workspace.organization_id, user.id) : null
+    if (!ctx || ctx.organization.status !== 'active') throw new AuthorizationError('notAuthorized')
+    return { ctx, workspaceId: user.workspace_id }
 }
 
 // Who is authoring, and from where. Both halves of the answer travel together because a capture

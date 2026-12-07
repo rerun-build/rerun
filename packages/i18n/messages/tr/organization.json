@@ -13,7 +13,8 @@
         "switch": "{name}, çalışma alanını değiştir",
         "alerts": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
         "billing": "Faturalandırma",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "Şablonlar"
     },
     "suspended": {
         "title": "Bu kuruluş askıya alındı",
@@ -81,7 +82,9 @@
             "description": "Şimdi bir tane ekleyin: bugün orantılı olarak tahsil edilir ve her çalışma alanı yeni toplamın fiyatını alır.",
             "add": "Aylık {amount} daha fazlasına bir çalışma alanı ekle"
         },
-        "noCreditHint": "Yok: coworker'ları kendi Claude veya ChatGPT'leriyle çalışır."
+        "noCreditHint": "Yok: coworker'ları kendi Claude veya ChatGPT'leriyle çalışır.",
+        "templates": "Şablonlar",
+        "templatesHint": "Çalışma alanı kurulduktan sonra yüklenir. Her biri bir kopyadır."
     },
     "detail": {
         "open": "Aç",
@@ -98,7 +101,8 @@
         "noCredit": "Henüz kredi yok",
         "unspent": "Henüz harcanmadı",
         "daysLeft": "{days, plural, =0 {Bir günden az kaldı} one {Yaklaşık # gün kaldı} other {Yaklaşık # gün kaldı}}",
-        "ownAi": "Kredi verilmedi: coworker'ları kendi yapay zekâlarıyla çalışır."
+        "ownAi": "Kredi verilmedi: coworker'ları kendi yapay zekâlarıyla çalışır.",
+        "installTemplate": "Şablon yükle"
     },
     "people": {
         "you": "Siz",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhook'lar",
                 "description": "Olayları başka araçlara gönderme"
+            },
+            "rerunTemplates": {
+                "label": "Rerun şablonları",
+                "description": "Kütüphanedeki ücretsiz Rerun şablonları"
             }
         },
         "lockedByConfig": "Coworker kurulumu gizliyken kapalı",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "Önizleme",
         "previewMode": "Açık veya koyu"
+    },
+    "templates": {
+        "title": "Şablonlar",
+        "new": "Yeni şablon",
+        "empty": {
+            "title": "Henüz şablon yok",
+            "description": "Bir kez kurduğunuz coworker'ları kaydedin, ardından her müşteri çalışma alanına yükleyin."
+        },
+        "board": "{name}, {count, plural, one {# coworker} other {# coworker}}",
+        "noDescription": "Açıklama yok",
+        "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
+        "installs": "{count, plural, =0 {Hiç yüklenmedi} one {Bir kez yüklendi} other {# kez yüklendi}}",
+        "menu": "İşlemler: {name}",
+        "recapture": "Yeniden kaydet",
+        "saved": "{name} kaydedildi. Konsoldan müşterilerinize sunun.",
+        "recaptureGone": "Geldiği çalışma alanı silindi",
+        "delete": "Sil",
+        "deleteConfirm": {
+            "title": "{name} silinsin mi?",
+            "description": "Müşteriler artık bu şablonu yükleyemez. Önceden yüklenmiş coworker'lar olduğu gibi kalır.",
+            "confirm": "Şablonu sil"
+        },
+        "reach": {
+            "label": "Kimler yükleyebilir",
+            "internal": {
+                "label": "Dahili",
+                "summary": "Yalnızca ekibiniz yükler"
+            },
+            "all": {
+                "label": "Tüm çalışma alanları",
+                "summary": "Her müşteri kütüphanesinde"
+            },
+            "chosen": {
+                "label": "Seçilen çalışma alanları",
+                "summary": "Yalnızca seçtikleriniz"
+            },
+            "chosenCount": "{count, plural, =0 {Çalışma alanı yok} one {# çalışma alanı} other {# çalışma alanı}}",
+            "search": "Çalışma alanı ara",
+            "noMatch": "Eşleşen çalışma alanı yok",
+            "dialogTitle": "Kimler yükleyebilir: {name}",
+            "dialogDescription": "Yükleme bir kopya oluşturur: burada yapılan bir değişiklik, önceden yüklenmiş coworker'ları asla etkilemez."
+        },
+        "create": {
+            "title": "Yeni şablon",
+            "description": "Coworker'larını kopyalayacağı çalışma alanını seçin.",
+            "name": "Ad",
+            "namePlaceholder": "Diş kliniği resepsiyonu",
+            "summary": "Açıklama",
+            "summaryPlaceholder": "Bu coworker'ların bir müşteri için yaptıkları",
+            "source": "Kaynak",
+            "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
+            "continue": "Coworker'ları seç"
+        },
+        "install": {
+            "title": "Yükleme hedefi: {name}",
+            "description": "Her şablon, coworker'larının bir kopyasını ekler.",
+            "submit": "{count, plural, =0 {Yükle} one {# şablon yükle} other {# şablon yükle}}",
+            "started": "Yükleniyor: {name}…",
+            "done": "{count, plural, one {# coworker yüklendi} other {# coworker yüklendi}}: {name}"
+        }
     }
 }

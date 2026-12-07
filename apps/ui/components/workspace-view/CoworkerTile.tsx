@@ -15,7 +15,7 @@ import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanManageAgent, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent } from '@/lib/board/types'
-import { ArrowRightIcon, CopyPlusIcon, EllipsisIcon, MessageCircle, MessageCircleQuestionIcon, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon, TriangleAlertIcon } from '@/lib/icons'
+import { ArrowRightIcon, CopyPlusIcon, EllipsisIcon, Library, MessageCircle, MessageCircleQuestionIcon, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
@@ -28,6 +28,8 @@ export type CoworkerTileActions = {
     onOpenCard?: () => void
     // Absent for a coworker whose kind is never copied, moved between Boxes or deleted.
     onDuplicate?: () => void
+    // Only for the team of the organization that runs the workspace.
+    onSaveAsTemplate?: () => void
     onMoveToBox?: (spaceId: string) => void
     onDelete?: () => void
     // On the phone's list, where a coworker is pinned to the top.
@@ -192,7 +194,7 @@ function TileItems({ agent, actions, kit: { Item, Separator, Sub, SubTrigger, Su
                     {actions.pin.pinned ? t('unpin') : t('pin')}
                 </Item>
             )}
-            {(duplicable || movable) && <Separator />}
+            {(duplicable || movable || actions.onSaveAsTemplate) && <Separator />}
             {duplicable && (
                 <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
                     <Item disabled={!canManage} onSelect={actions.onDuplicate} className="w-full gap-2 whitespace-nowrap">
@@ -200,6 +202,12 @@ function TileItems({ agent, actions, kit: { Item, Separator, Sub, SubTrigger, Su
                         {tMenu('duplicate')}
                     </Item>
                 </TooltipDisabledReason>
+            )}
+            {actions.onSaveAsTemplate && (
+                <Item onSelect={actions.onSaveAsTemplate} className="w-full gap-2 whitespace-nowrap">
+                    <Library className="size-4" />
+                    {tMenu('saveAsTemplate')}
+                </Item>
             )}
             {movable && (
                 <Sub>

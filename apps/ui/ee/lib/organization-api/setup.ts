@@ -3,6 +3,7 @@ import { workspaceSetupSchema, type CreateOrganizationWorkspaceInput, type Works
 
 import type { Database, Json } from '@/app/api/database.types'
 import { organizationContextFor, type OrganizationContext } from '@/ee/services/organization-context.service'
+import { installOrganizationTemplates } from '@/ee/services/organization-templates.service'
 import { emitWebhookEvent } from '@/lib/webhooks/emit'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -13,15 +14,17 @@ type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 
 export const WORKSPACE_SETUP_TASK = 'organization-workspace-setup'
 
-type SetupSpec = Pick<CreateOrganizationWorkspaceInput, 'boxes' | 'coworkers'>
+// `templates` may be missing from a payload written before templates could be asked for.
+type SetupSpec = Pick<CreateOrganizationWorkspaceInput, 'boxes' | 'coworkers'> & { templates?: CreateOrganizationWorkspaceInput['templates'] }
 
 export type WorkspaceSetupPayload = SetupSpec & { organizationId: string; userId: string; workspaceId: number }
 
 const BOXES_STEP = 'boxes'
 const coworkerStep = (name: string, index: number) => `coworker:${index + 1}:${name}`
+const templateStep = (id: string, index: number) => `template:${index + 1}:${id}`
 const nameKey = (name: string) => name.trim().toLowerCase()
 
-const COULD_NOT_START = 'The setup could not start. Create the Boxes and coworkers with the API.'
+const COULD_NOT_START = 'The setup could not start. Create the Boxes and coworkers, and install the templates, with the API.'
 const STOPPED = 'The setup stopped before this step ended. Create what is missing with the API.'
 const AUTHOR_LEFT = 'The person whose key started this setup left the organization.'
 
@@ -35,8 +38,8 @@ export function stoppedSetup(setup: WorkspaceSetup, error = STOPPED): WorkspaceS
     return { ...setup, steps, status: steps.every(step => step.status === 'ready') ? 'ready' : 'failed' }
 }
 
-function firstSetup({ boxes, coworkers }: SetupSpec): WorkspaceSetup {
-    const steps = [...(boxes.length > 0 ? [BOXES_STEP] : []), ...coworkers.map((coworker, index) => coworkerStep(coworker.name, index))]
+function firstSetup({ boxes, coworkers, templates = [] }: SetupSpec): WorkspaceSetup {
+    const steps = [...(boxes.length > 0 ? [BOXES_STEP] : []), ...coworkers.map((coworker, index) => coworkerStep(coworker.name, index)), ...templates.map((template, index) => templateStep(template.id, index))]
     return { status: 'pending', steps: steps.map(name => ({ name, status: 'pending' as const })), updatedAt: new Date().toISOString() }
 }
 
@@ -54,7 +57,7 @@ async function readSetup(workspaceId: number): Promise<WorkspaceSetup | null> {
     return parsed.success ? parsed.data : null
 }
 
-// The Boxes and coworkers a creation asked for are made in the background: the first Box claims the
+// The Boxes, coworkers and templates a creation asked for are made in the background: the first Box claims the
 // machine, which takes longer than a request should wait. `setup` says where it stands meanwhile.
 export async function startWorkspaceSetup(ctx: OrganizationContext, workspaceId: number, spec: SetupSpec): Promise<void> {
     await writeSetup(workspaceId, firstSetup(spec))
@@ -139,6 +142,20 @@ export async function runWorkspaceSetup(payload: WorkspaceSetupPayload): Promise
         await save(name, { status: 'running', error: undefined })
         try {
             await runAccountTool(ctx, 'write', workspaceId, 'create_agent', { ...args, spaceId })
+            await save(name, { status: 'ready' })
+        } catch (err) {
+            await save(name, { status: 'failed', error: errorOf(err) })
+        }
+    }
+
+    // Last, so a template can land in a Box made above. Installing again is harmless: a template
+    // already installed answers the coworkers it put there.
+    for (const [index, template] of (payload.templates ?? []).entries()) {
+        const name = templateStep(template.id, index)
+        if (steps.get(name)?.status === 'ready') continue
+        await save(name, { status: 'running', error: undefined })
+        try {
+            await installOrganizationTemplates(ctx, workspaceId, [template])
             await save(name, { status: 'ready' })
         } catch (err) {
             await save(name, { status: 'failed', error: errorOf(err) })

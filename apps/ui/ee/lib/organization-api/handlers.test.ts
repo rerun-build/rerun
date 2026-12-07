@@ -64,7 +64,7 @@ describe('createWorkspace', () => {
         const created = await run('createWorkspace', { body })
         expect(created).toMatchObject({ replayed: false, creditMoved: true, workspace: { name: 'Globex', externalId: 'crm-42', status: 'active', machine: 'none', locale: 'en' } })
         expect(created.members).toEqual([{ email: 'hank@globex.test', inviteUrl: expect.stringContaining('/invite/') }])
-        expect(mocks.startSetup).toHaveBeenCalledExactlyOnceWith(expect.anything(), created.workspace.id, { boxes: [{ name: 'Sales' }], coworkers: [{ name: 'Ada', box: 'Sales' }] })
+        expect(mocks.startSetup).toHaveBeenCalledExactlyOnceWith(expect.anything(), created.workspace.id, { boxes: [{ name: 'Sales' }], coworkers: [{ name: 'Ada', box: 'Sales' }], templates: [] })
     })
 
     it('answers the same workspace again for the same external id, without inviting or setting up twice', async () => {

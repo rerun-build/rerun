@@ -122,6 +122,9 @@
                                                         "publish": {
                                                             "type": "boolean"
                                                         },
+                                                        "rerunTemplates": {
+                                                            "type": "boolean"
+                                                        },
                                                         "routines": {
                                                             "type": "boolean"
                                                         },
@@ -148,6 +151,7 @@
                                                         "usage",
                                                         "auditLog",
                                                         "createCoworkers",
+                                                        "rerunTemplates",
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
@@ -259,6 +263,9 @@
                                                     "publish": {
                                                         "type": "boolean"
                                                     },
+                                                    "rerunTemplates": {
+                                                        "type": "boolean"
+                                                    },
                                                     "routines": {
                                                         "type": "boolean"
                                                     },
@@ -285,6 +292,7 @@
                                                     "usage",
                                                     "auditLog",
                                                     "createCoworkers",
+                                                    "rerunTemplates",
                                                     "computer",
                                                     "connectApps",
                                                     "routines",
@@ -366,6 +374,9 @@
                                                         "publish": {
                                                             "type": "boolean"
                                                         },
+                                                        "rerunTemplates": {
+                                                            "type": "boolean"
+                                                        },
                                                         "routines": {
                                                             "type": "boolean"
                                                         },
@@ -392,6 +403,7 @@
                                                         "usage",
                                                         "auditLog",
                                                         "createCoworkers",
+                                                        "rerunTemplates",
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
@@ -2851,6 +2863,1125 @@
                 }
             }
         },
+        "/templates": {
+            "get": {
+                "description": "List the templates of your organization: their coworkers, who may install them and how many workspaces did.",
+                "operationId": "listTemplates",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "data": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "capturedAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "coworkers": {
+                                                        "items": {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "role": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "role"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "description": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "installCount": {
+                                                        "maximum": 9007199254740991,
+                                                        "minimum": -9007199254740991,
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "reach": {
+                                                        "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                                        "oneOf": [
+                                                            {
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "kind": {
+                                                                        "const": "internal",
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "kind": {
+                                                                        "const": "all",
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "kind": {
+                                                                        "const": "chosen",
+                                                                        "type": "string"
+                                                                    },
+                                                                    "workspaceIds": {
+                                                                        "items": {
+                                                                            "exclusiveMinimum": 0,
+                                                                            "maximum": 9007199254740991,
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "maxItems": 500,
+                                                                        "minItems": 1,
+                                                                        "type": "array"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "kind",
+                                                                    "workspaceIds"
+                                                                ],
+                                                                "type": "object"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "sourceWorkspaceId": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maximum": 9007199254740991,
+                                                                "minimum": -9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "description",
+                                                    "coworkers",
+                                                    "sourceWorkspaceId",
+                                                    "reach",
+                                                    "installCount",
+                                                    "capturedAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "List the templates of your organization: their coworkers, who may install them and how many workspaces did.",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `list_templates`.",
+                    "metadata": {
+                        "sidebarTitle": "List templates",
+                        "title": "List templates"
+                    }
+                }
+            },
+            "post": {
+                "description": "Make a template of coworkers of one of your workspaces: they are captured as they are now (soul, skills, files, schedules, tools), minus their secrets and the files the capture leaves out by default. Never reviewed, never public: only your organization sees it. Internal unless `reach` says otherwise.",
+                "operationId": "createTemplate",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "coworkerIds": {
+                                        "description": "Coworkers of the workspace, captured as they are now: their soul, skills, files, schedules and tools.",
+                                        "items": {
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                            "type": "string"
+                                        },
+                                        "maxItems": 20,
+                                        "minItems": 1,
+                                        "type": "array"
+                                    },
+                                    "description": {
+                                        "default": "",
+                                        "maxLength": 500,
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "maxLength": 50,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "reach": {
+                                        "default": {
+                                            "kind": "internal"
+                                        },
+                                        "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                        "oneOf": [
+                                            {
+                                                "properties": {
+                                                    "kind": {
+                                                        "const": "internal",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "kind"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "kind": {
+                                                        "const": "all",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "kind"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "kind": {
+                                                        "const": "chosen",
+                                                        "type": "string"
+                                                    },
+                                                    "workspaceIds": {
+                                                        "items": {
+                                                            "exclusiveMinimum": 0,
+                                                            "maximum": 9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        "maxItems": 500,
+                                                        "minItems": 1,
+                                                        "type": "array"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "kind",
+                                                    "workspaceIds"
+                                                ],
+                                                "type": "object"
+                                            }
+                                        ]
+                                    },
+                                    "workspaceId": {
+                                        "description": "The workspace of the organization the coworkers are captured from.",
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 9007199254740991,
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "workspaceId",
+                                    "coworkerIds"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "capturedAt": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "role": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "role"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "installCount": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "reach": {
+                                            "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                            "oneOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "internal",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "all",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "chosen",
+                                                            "type": "string"
+                                                        },
+                                                        "workspaceIds": {
+                                                            "items": {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "minItems": 1,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "workspaceIds"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        },
+                                        "sourceWorkspaceId": {
+                                            "anyOf": [
+                                                {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "description",
+                                        "coworkers",
+                                        "sourceWorkspaceId",
+                                        "reach",
+                                        "installCount",
+                                        "capturedAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Make a template of coworkers of one of your workspaces: they are captured as they are now (soul, skills, files, schedules, tools), minus their secrets and the files the capture leaves out by default.",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `create_template`.",
+                    "metadata": {
+                        "sidebarTitle": "Create template",
+                        "title": "Create template"
+                    }
+                }
+            }
+        },
+        "/templates/{templateId}": {
+            "delete": {
+                "description": "Delete a template. The coworkers installed from it stay. Requires confirm: true.",
+                "operationId": "deleteTemplate",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Must be true: the change cannot be undone.",
+                        "in": "query",
+                        "name": "confirm",
+                        "required": true,
+                        "schema": {
+                            "const": true,
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Done, nothing to answer."
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Delete a template.",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `delete_template`.",
+                    "metadata": {
+                        "sidebarTitle": "Delete template",
+                        "title": "Delete template"
+                    }
+                }
+            },
+            "get": {
+                "description": "Read one template of your organization.",
+                "operationId": "getTemplate",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "capturedAt": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "role": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "role"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "installCount": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "reach": {
+                                            "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                            "oneOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "internal",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "all",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "chosen",
+                                                            "type": "string"
+                                                        },
+                                                        "workspaceIds": {
+                                                            "items": {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "minItems": 1,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "workspaceIds"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        },
+                                        "sourceWorkspaceId": {
+                                            "anyOf": [
+                                                {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "description",
+                                        "coworkers",
+                                        "sourceWorkspaceId",
+                                        "reach",
+                                        "installCount",
+                                        "capturedAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read one template of your organization.",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_template`.",
+                    "metadata": {
+                        "sidebarTitle": "Get template",
+                        "title": "Get template"
+                    }
+                }
+            },
+            "patch": {
+                "description": "Rename a template, change its description, or who may install it (`reach`).",
+                "operationId": "updateTemplate",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "description": {
+                                        "maxLength": 500,
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "maxLength": 50,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "reach": {
+                                        "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                        "oneOf": [
+                                            {
+                                                "properties": {
+                                                    "kind": {
+                                                        "const": "internal",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "kind"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "kind": {
+                                                        "const": "all",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "kind"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "kind": {
+                                                        "const": "chosen",
+                                                        "type": "string"
+                                                    },
+                                                    "workspaceIds": {
+                                                        "items": {
+                                                            "exclusiveMinimum": 0,
+                                                            "maximum": 9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        "maxItems": 500,
+                                                        "minItems": 1,
+                                                        "type": "array"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "kind",
+                                                    "workspaceIds"
+                                                ],
+                                                "type": "object"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "capturedAt": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "role": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "role"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "installCount": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "reach": {
+                                            "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                            "oneOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "internal",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "all",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "chosen",
+                                                            "type": "string"
+                                                        },
+                                                        "workspaceIds": {
+                                                            "items": {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "minItems": 1,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "workspaceIds"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        },
+                                        "sourceWorkspaceId": {
+                                            "anyOf": [
+                                                {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "description",
+                                        "coworkers",
+                                        "sourceWorkspaceId",
+                                        "reach",
+                                        "installCount",
+                                        "capturedAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Rename a template, change its description, or who may install it (`reach`).",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `update_template`.",
+                    "metadata": {
+                        "sidebarTitle": "Update template",
+                        "title": "Update template"
+                    }
+                }
+            }
+        },
+        "/templates/{templateId}/capture": {
+            "post": {
+                "description": "Capture the template again: it becomes these coworkers as they are now. The coworkers already installed from it do not change, an installation is a copy.",
+                "operationId": "captureTemplate",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "templateId",
+                        "required": true,
+                        "schema": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "coworkerIds": {
+                                        "description": "Coworkers of the workspace, captured as they are now: their soul, skills, files, schedules and tools.",
+                                        "items": {
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                            "type": "string"
+                                        },
+                                        "maxItems": 20,
+                                        "minItems": 1,
+                                        "type": "array"
+                                    },
+                                    "workspaceId": {
+                                        "description": "Defaults to the workspace it was captured from.",
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 9007199254740991,
+                                        "type": "integer"
+                                    }
+                                },
+                                "required": [
+                                    "coworkerIds"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "capturedAt": {
+                                            "type": "string"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "role": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "role"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "installCount": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "reach": {
+                                            "description": "`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.",
+                                            "oneOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "internal",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "all",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "const": "chosen",
+                                                            "type": "string"
+                                                        },
+                                                        "workspaceIds": {
+                                                            "items": {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "minItems": 1,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "kind",
+                                                        "workspaceIds"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        },
+                                        "sourceWorkspaceId": {
+                                            "anyOf": [
+                                                {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "description",
+                                        "coworkers",
+                                        "sourceWorkspaceId",
+                                        "reach",
+                                        "installCount",
+                                        "capturedAt"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Capture the template again: it becomes these coworkers as they are now.",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `capture_template`.",
+                    "metadata": {
+                        "sidebarTitle": "Capture template",
+                        "title": "Capture template"
+                    }
+                }
+            }
+        },
         "/usage": {
             "get": {
                 "description": "What each workspace spent of its credit since its month began, what it has left and its pace per day.",
@@ -3584,6 +4715,32 @@
                                         "maxLength": 60,
                                         "minLength": 1,
                                         "type": "string"
+                                    },
+                                    "templates": {
+                                        "default": [],
+                                        "description": "Templates of the organization, installed after the Boxes and the coworkers: follow `setup`.",
+                                        "items": {
+                                            "properties": {
+                                                "box": {
+                                                    "description": "The name of the Box its coworkers land in. Defaults to the first Box of the workspace.",
+                                                    "maxLength": 60,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "id": {
+                                                    "description": "A template of the organization.",
+                                                    "format": "uuid",
+                                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 20,
+                                        "type": "array"
                                     }
                                 },
                                 "required": [
@@ -4416,6 +5573,9 @@
                                                         "publish": {
                                                             "type": "boolean"
                                                         },
+                                                        "rerunTemplates": {
+                                                            "type": "boolean"
+                                                        },
                                                         "routines": {
                                                             "type": "boolean"
                                                         },
@@ -4442,6 +5602,7 @@
                                                         "usage",
                                                         "auditLog",
                                                         "createCoworkers",
+                                                        "rerunTemplates",
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
@@ -4567,6 +5728,9 @@
                                                             "publish": {
                                                                 "type": "boolean"
                                                             },
+                                                            "rerunTemplates": {
+                                                                "type": "boolean"
+                                                            },
                                                             "routines": {
                                                                 "type": "boolean"
                                                             },
@@ -4593,6 +5757,7 @@
                                                             "usage",
                                                             "auditLog",
                                                             "createCoworkers",
+                                                            "rerunTemplates",
                                                             "computer",
                                                             "connectApps",
                                                             "routines",
@@ -4682,6 +5847,9 @@
                                                         "publish": {
                                                             "type": "boolean"
                                                         },
+                                                        "rerunTemplates": {
+                                                            "type": "boolean"
+                                                        },
                                                         "routines": {
                                                             "type": "boolean"
                                                         },
@@ -4708,6 +5876,7 @@
                                                         "usage",
                                                         "auditLog",
                                                         "createCoworkers",
+                                                        "rerunTemplates",
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
@@ -6860,6 +8029,136 @@
                 }
             }
         },
+        "/workspaces/{workspaceId}/templates": {
+            "post": {
+                "description": "Install templates of your organization in a workspace, whoever they are offered to: each adds a copy of its coworkers to a Box (the first one unless `box` names another; one is made if the workspace has none). A template already installed there answers the coworkers it put in.",
+                "operationId": "installTemplates",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "templates": {
+                                        "items": {
+                                            "properties": {
+                                                "box": {
+                                                    "description": "The name of the Box its coworkers land in. Defaults to the first Box of the workspace.",
+                                                    "maxLength": 60,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "id": {
+                                                    "description": "A template of the organization.",
+                                                    "format": "uuid",
+                                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 20,
+                                        "minItems": 1,
+                                        "type": "array"
+                                    }
+                                },
+                                "required": [
+                                    "templates"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "installed": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "alreadyInstalled": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "coworkerIds": {
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "templateId": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "templateId",
+                                                    "coworkerIds",
+                                                    "alreadyInstalled"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "installed"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Install templates of your organization in a workspace, whoever they are offered to: each adds a copy of its coworkers to a Box (the first one unless `box` names another; one is made if the workspace has none).",
+                "tags": [
+                    "templates"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `install_templates`.",
+                    "metadata": {
+                        "sidebarTitle": "Install templates",
+                        "title": "Install templates"
+                    }
+                }
+            }
+        },
         "/workspaces/{workspaceId}/tools": {
             "get": {
                 "description": "List the tools of the workspace MCP server that runWorkspaceTool reaches: skills, scheduled tasks, triggers, Vault, Brain, conversations, databases, published pages. A read key sees the read tools only.",
@@ -7276,6 +8575,11 @@
             "name": "coworkers",
             "description": "The coworkers of a client workspace.",
             "x-group": "Coworkers"
+        },
+        {
+            "name": "templates",
+            "description": "The templates of the organization, captured from its coworkers, and their installation in its workspaces.",
+            "x-group": "Templates"
         },
         {
             "name": "workspace-tools",

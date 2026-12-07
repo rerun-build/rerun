@@ -1,0 +1,131 @@
+'use client'
+
+import { ChoiceCards } from '@rerun/ui/forms'
+import { ScrollFade } from '@rerun/ui/primitives'
+import { useTranslations } from 'next-intl'
+import { useState } from 'react'
+
+import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
+import { UsersIcon } from '@/lib/icons'
+
+import { Search } from './parts'
+import { SquareLogo } from './SquareLogo'
+import type { ConsoleWorkspace, TemplateReach, TemplateReachKind } from './types'
+
+const KINDS: TemplateReachKind[] = ['internal', 'all', 'chosen']
+
+type ReachWorkspace = Pick<ConsoleWorkspace, 'id' | 'name' | 'iconUrl'>
+
+export function useReachLabel() {
+    const t = useTranslations('organization.templates.reach')
+    return (reach: TemplateReach) => (reach.kind === 'chosen' ? t('chosenCount', { count: reach.workspaceIds.length }) : t(`${reach.kind}.label`))
+}
+
+type TemplateReachEditorProps = {
+    value: TemplateReach
+    onChange: (reach: TemplateReach) => void
+    workspaces: ReachWorkspace[]
+    disabled?: boolean
+}
+
+// The three cards stacked: the editor lives in a narrow dialog.
+export function TemplateReachEditor({ value, onChange, workspaces, disabled = false }: TemplateReachEditorProps) {
+    const t = useTranslations('organization.templates.reach')
+    const chosen = value.kind === 'chosen' ? value.workspaceIds : []
+    // Kept while another kind is picked, so going back to a list gives it back as it was.
+    const [lastChosen, setLastChosen] = useState(chosen)
+
+    const pickKind = (kind: TemplateReachKind) => {
+        if (value.kind === 'chosen') setLastChosen(value.workspaceIds)
+        onChange(kind === 'chosen' ? { kind, workspaceIds: value.kind === 'chosen' ? value.workspaceIds : lastChosen } : { kind })
+    }
+
+    return (
+        <div className="space-y-3">
+            <ChoiceCards label={t('label')} value={value.kind} onChange={pickKind} disabled={disabled} options={KINDS.map(kind => ({ value: kind, label: t(`${kind}.label`), summary: t(`${kind}.summary`) }))} className="sm:grid-flow-row" />
+            {value.kind === 'chosen' && <WorkspaceChecklist workspaces={workspaces} picked={chosen} disabled={disabled} onChange={workspaceIds => onChange({ kind: 'chosen', workspaceIds })} />}
+        </div>
+    )
+}
+
+function WorkspaceChecklist({ workspaces, picked, disabled, onChange }: { workspaces: ReachWorkspace[]; picked: number[]; disabled: boolean; onChange: (ids: number[]) => void }) {
+    const t = useTranslations('organization.templates.reach')
+    const [query, setQuery] = useState('')
+    const shown = workspaces.filter(workspace => workspace.name.toLowerCase().includes(query.trim().toLowerCase()))
+    const toggle = (id: number, on: boolean) => onChange(on ? [...picked, id] : picked.filter(other => other !== id))
+
+    return (
+        <div className="overflow-hidden rounded-lg ring-1 ring-border">
+            {workspaces.length > 6 && (
+                <div className="border-b border-border p-2">
+                    <Search label={t('search')} value={query} onChange={setQuery} />
+                </div>
+            )}
+            <ScrollFade className="max-h-60">
+                <ul className="divide-y divide-border">
+                    {shown.map(workspace => {
+                        const id = `reach-${workspace.id}`
+                        return (
+                            <li key={workspace.id}>
+                                <label htmlFor={id} className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-muted/50">
+                                    <SquareLogo name={workspace.name} iconUrl={workspace.iconUrl} className="size-6 rounded-md" />
+                                    <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
+                                    <Checkbox id={id} size="sm" disabled={disabled} checked={picked.includes(workspace.id)} onCheckedChange={on => toggle(workspace.id, on === true)} />
+                                </label>
+                            </li>
+                        )
+                    })}
+                    {shown.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted-foreground">{t('noMatch')}</li>}
+                </ul>
+            </ScrollFade>
+        </div>
+    )
+}
+
+type TemplateReachDialogProps = {
+    template: { name: string; reach: TemplateReach } | null
+    workspaces: ReachWorkspace[]
+    onOpenChange: (open: boolean) => void
+    onSave: (reach: TemplateReach) => void
+}
+
+export function TemplateReachDialog({ template, workspaces, onOpenChange, onSave }: TemplateReachDialogProps) {
+    return (
+        <Dialog open={!!template} onOpenChange={onOpenChange}>
+            {/* Focus would land on the first card, which then reads as picked. */}
+            <DialogContent className="sm:max-w-md" onOpenAutoFocus={event => event.preventDefault()}>
+                {template && <ReachForm key={template.name} template={template} workspaces={workspaces} onClose={() => onOpenChange(false)} onSave={onSave} />}
+            </DialogContent>
+        </Dialog>
+    )
+}
+
+function ReachForm({ template, workspaces, onClose, onSave }: { template: { name: string; reach: TemplateReach }; workspaces: ReachWorkspace[]; onClose: () => void; onSave: (reach: TemplateReach) => void }) {
+    const t = useTranslations('organization.templates.reach')
+    const tCommon = useTranslations('common')
+    const [reach, setReach] = useState(template.reach)
+    const empty = reach.kind === 'chosen' && reach.workspaceIds.length === 0
+    return (
+        <>
+            <DialogHeaderBar icon={UsersIcon} title={t('dialogTitle', { name: template.name })} description={t('dialogDescription')} />
+            <TemplateReachEditor value={reach} onChange={setReach} workspaces={workspaces} />
+            <DialogFooter>
+                <Button variant="outline" onClick={onClose}>
+                    {tCommon('cancel')}
+                </Button>
+                <Button
+                    disabled={empty}
+                    onClick={() => {
+                        onSave(reach)
+                        onClose()
+                    }}
+                >
+                    {tCommon('save')}
+                </Button>
+            </DialogFooter>
+        </>
+    )
+}

@@ -13,7 +13,8 @@
         "switch": "{name}，切换工作区",
         "alerts": "{count, plural, other {# 项需要您处理}}",
         "billing": "账单",
-        "offer": "白标"
+        "offer": "白标",
+        "templates": "模板"
     },
     "suspended": {
         "title": "此组织已被暂停",
@@ -81,7 +82,9 @@
             "description": "现在添加一个：今天按比例收费，所有工作区都按新总数的价格计费。",
             "add": "添加一个工作区，每月多付 {amount}"
         },
-        "noCreditHint": "无：他们的同事使用自己的 Claude 或 ChatGPT 运行。"
+        "noCreditHint": "无：他们的同事使用自己的 Claude 或 ChatGPT 运行。",
+        "templates": "模板",
+        "templatesHint": "工作区设置完成后安装。每个模板都是一份副本。"
     },
     "detail": {
         "open": "打开",
@@ -98,7 +101,8 @@
         "noCredit": "还没有积分",
         "unspent": "尚未消费",
         "daysLeft": "{days, plural, =0 {剩余不到一天} other {约剩 # 天}}",
-        "ownAi": "未分配积分：他们的同事使用自己的 AI 运行。"
+        "ownAi": "未分配积分：他们的同事使用自己的 AI 运行。",
+        "installTemplate": "安装模板"
     },
     "people": {
         "you": "您",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhook",
                 "description": "向其他工具发送事件"
+            },
+            "rerunTemplates": {
+                "label": "Rerun 模板",
+                "description": "模板库中 Rerun 的免费模板"
             }
         },
         "lockedByConfig": "同事配置隐藏时不可用",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "预览",
         "previewMode": "浅色或深色"
+    },
+    "templates": {
+        "title": "模板",
+        "new": "新建模板",
+        "empty": {
+            "title": "还没有模板",
+            "description": "把设置好的同事保存一次，然后安装到每个客户工作区。"
+        },
+        "board": "{name}，{count, plural, other {# 位同事}}",
+        "noDescription": "无描述",
+        "coworkers": "{count, plural, other {# 位同事}}",
+        "installs": "{count, plural, =0 {从未安装} other {已安装 # 次}}",
+        "menu": "{name} 的操作",
+        "recapture": "重新保存",
+        "saved": "{name} 已保存。在控制台中将其提供给您的客户。",
+        "recaptureGone": "其来源工作区已被删除",
+        "delete": "删除",
+        "deleteConfirm": {
+            "title": "删除 {name}？",
+            "description": "客户将无法再安装它。已安装的同事保持不变。",
+            "confirm": "删除模板"
+        },
+        "reach": {
+            "label": "谁可以安装",
+            "internal": {
+                "label": "内部",
+                "summary": "仅您的团队可以安装"
+            },
+            "all": {
+                "label": "所有工作区",
+                "summary": "出现在每个客户的模板库中"
+            },
+            "chosen": {
+                "label": "指定工作区",
+                "summary": "仅限您选择的工作区"
+            },
+            "chosenCount": "{count, plural, =0 {无工作区} other {# 个工作区}}",
+            "search": "搜索工作区",
+            "noMatch": "没有匹配的工作区",
+            "dialogTitle": "谁可以安装 {name}",
+            "dialogDescription": "安装会创建副本：此处的更改不会影响已安装的同事。"
+        },
+        "create": {
+            "title": "新建模板",
+            "description": "选择要复制其同事的工作区。",
+            "name": "名称",
+            "namePlaceholder": "牙科前台",
+            "summary": "描述",
+            "summaryPlaceholder": "这些同事为客户做什么",
+            "source": "来源",
+            "coworkers": "{count, plural, other {# 位同事}}",
+            "continue": "选择同事"
+        },
+        "install": {
+            "title": "安装到 {name}",
+            "description": "每个模板都会添加其同事的副本。",
+            "submit": "{count, plural, =0 {安装} other {安装 # 个模板}}",
+            "started": "正在安装到 {name}…",
+            "done": "已在 {name} 中安装 {count, plural, other {# 位同事}}"
+        }
     }
 }

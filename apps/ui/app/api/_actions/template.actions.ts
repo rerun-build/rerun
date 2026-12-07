@@ -11,6 +11,8 @@ import { loadCreatorDirectory, loadLibraryCreators } from '@/lib/templates/libra
 import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryCreator, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
 import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/install'
 import { assertTemplateInstallable } from '@/lib/templates/install-guard'
+import { isInLibraryScope, libraryRowsInScope, sessionLibraryScope } from '@/lib/templates/library-scope'
+import { ORGANIZATION_REACH_COLUMNS } from '@/lib/templates/organization-reach'
 import type { GridPosition } from '@/lib/board/types'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { createClient } from '@/supabase/server'
@@ -42,14 +44,14 @@ export async function listLibraryTemplatesAction(): Promise<LibraryTemplate[]> {
     // works the same for them as for anybody else.
     const statuses: TemplateStatus[] = isAdmin ? ['published', 'unlisted', 'in_review', 'draft'] : ['published']
 
-    // Two reads rather than one: the filters are AND-ed dimension by dimension, so "published, or
-    // mine whatever its status" has no single-filter form. Merged on the id, listed first wins.
+    // The library of this workspace, then the author's own work whatever its status (never an
+    // organization's template: those stay in their organization). Merged on the id, listed first wins.
     const [listed, mine] = await Promise.all([
-        selectMany(supabase, 'templates', LIBRARY_COLUMNS, { status: statuses, show_in_library: true }, order),
-        user?.id ? selectMany(supabase, 'templates', LIBRARY_COLUMNS, { creator_id: user.id }, order) : Promise.resolve({ data: [] }),
+        sessionLibraryScope(supabase).then(scope => libraryRowsInScope(supabase, scope, statuses)),
+        user?.id ? selectMany(supabase, 'templates', LIBRARY_COLUMNS, { creator_id: user.id, organization_id: { isNull: true } }, order) : Promise.resolve({ data: [] }),
     ])
     const byId = new Map<string, LibraryRow>()
-    for (const row of [...((listed.data ?? []) as LibraryRow[]), ...((mine.data ?? []) as LibraryRow[])]) byId.set(row.id, row)
+    for (const row of [...listed, ...((mine.data ?? []) as LibraryRow[])]) byId.set(row.id, row)
     const rows = [...byId.values()]
     const creators = await loadLibraryCreators(supabase, rows.flatMap(row => (row.creator_id ? [row.creator_id] : [])))
     const templates = toLibraryTemplates(rows, user?.id, access, creators)
@@ -82,8 +84,11 @@ export async function getSharedTemplateAction(slug: string): Promise<LibraryTemp
     const isAdmin = (await getAdminEmail()) !== null
     const { user, workspace } = await getServerSession()
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'templates', LIBRARY_COLUMNS, { slug: parsed.data })
+    const { data } = await selectMaybeSingle(supabase, 'templates', [...LIBRARY_COLUMNS, ...ORGANIZATION_REACH_COLUMNS] as const, { slug: parsed.data })
     if (!data) return null
+    // An organization's template is only ever found from the workspaces it is offered to, and Rerun's
+    // own are gone where the organization switched them off.
+    if ((data.organization_id || !isAdmin) && !isInLibraryScope(data, await sessionLibraryScope(supabase))) return null
     const row = data as LibraryRow
     const isMine = !!user?.id && row.creator_id === user.id
     if (!isAdmin && !isMine && !isPublicStatus(row.status as TemplateStatus)) return null
@@ -117,7 +122,7 @@ export async function installTemplateAction(input: { slug: string; spaceId: stri
         const supabase = createServiceRoleClient()
 
         const [{ user }, adminEmail] = await Promise.all([getServerSession(), getAdminEmail()])
-        await assertTemplateInstallable(supabase, slug, { workspaceId: workspace_id, userId: user?.id ?? null, isPlatformAdmin: adminEmail !== null })
+        await assertTemplateInstallable(supabase, slug, { workspaceId: workspace_id, userId: user?.id ?? null, isPlatformAdmin: adminEmail !== null, organizationStaff: actor.kind === 'user' && !!actor.organizationStaff })
 
         const outcome = await installTemplate(supabase, slug, { workspaceId: workspace_id, spaceId, actor, positions, again })
         return { ok: true, ...outcome }

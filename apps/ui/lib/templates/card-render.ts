@@ -93,7 +93,7 @@ async function writeCards(supabase: SupabaseClient<Database>, row: TemplateCardR
 export async function captureTemplateCard(slug: string): Promise<TemplateCardRender> {
     const supabase = createServiceRoleClient()
 
-    const { data: row, error } = await selectMaybeSingle(supabase, 'templates', CARD_COLUMNS, { slug })
+    const { data: row, error } = await selectMaybeSingle(supabase, 'templates', CARD_COLUMNS, { slug, organization_id: { isNull: true } })
     if (error) throw new Error(error.message)
     if (!row) throw new Error(`No template found with slug "${slug}"`)
 

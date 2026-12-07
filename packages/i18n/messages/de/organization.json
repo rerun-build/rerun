@@ -13,7 +13,8 @@
         "switch": "{name}, Workspace wechseln",
         "alerts": "{count, plural, one {# braucht dich} other {# brauchen dich}}",
         "billing": "Abrechnung",
-        "offer": "White Label"
+        "offer": "White Label",
+        "templates": "Vorlagen"
     },
     "suspended": {
         "title": "Diese Organisation ist gesperrt",
@@ -81,7 +82,9 @@
             "description": "Füge jetzt einen hinzu: Er wird heute anteilig berechnet, und jeder Workspace behält den Preis der neuen Gesamtzahl.",
             "add": "Workspace für {amount} mehr pro Monat hinzufügen"
         },
-        "noCreditHint": "Keins: Ihre Coworker laufen mit ihrem eigenen Claude oder ChatGPT."
+        "noCreditHint": "Keins: Ihre Coworker laufen mit ihrem eigenen Claude oder ChatGPT.",
+        "templates": "Vorlagen",
+        "templatesHint": "Werden installiert, sobald der Workspace eingerichtet ist. Jede ist eine Kopie."
     },
     "detail": {
         "open": "Öffnen",
@@ -98,7 +101,8 @@
         "noCredit": "Noch kein Guthaben",
         "unspent": "Noch nicht verbraucht",
         "daysLeft": "{days, plural, =0 {Noch weniger als ein Tag} one {Noch etwa # Tag} other {Noch etwa # Tage}}",
-        "ownAi": "Kein Guthaben gegeben: Ihre Coworker laufen mit ihrer eigenen KI."
+        "ownAi": "Kein Guthaben gegeben: Ihre Coworker laufen mit ihrer eigenen KI.",
+        "installTemplate": "Vorlage installieren"
     },
     "people": {
         "you": "Du",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "Ereignisse an andere Tools senden"
+            },
+            "rerunTemplates": {
+                "label": "Rerun-Vorlagen",
+                "description": "Kostenlose Vorlagen von Rerun in der Bibliothek"
             }
         },
         "lockedByConfig": "Aus, solange die Coworker-Einrichtung ausgeblendet ist",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "Vorschau",
         "previewMode": "Hell oder dunkel"
+    },
+    "templates": {
+        "title": "Vorlagen",
+        "new": "Neue Vorlage",
+        "empty": {
+            "title": "Noch keine Vorlage",
+            "description": "Halte Coworker fest, die du einmal eingerichtet hast, und installiere sie dann in jedem Kunden-Workspace."
+        },
+        "board": "{name}, {count, plural, one {# Coworker} other {# Coworker}}",
+        "noDescription": "Keine Beschreibung",
+        "coworkers": "{count, plural, one {# Coworker} other {# Coworker}}",
+        "installs": "{count, plural, =0 {Nie installiert} one {Einmal installiert} other {# Mal installiert}}",
+        "menu": "Aktionen für {name}",
+        "recapture": "Erneut festhalten",
+        "saved": "{name} gespeichert. Biete sie deinen Kunden über die Konsole an.",
+        "recaptureGone": "Der Workspace, aus dem sie stammt, wurde gelöscht",
+        "delete": "Löschen",
+        "deleteConfirm": {
+            "title": "{name} löschen?",
+            "description": "Kunden können sie nicht mehr installieren. Bereits installierte Coworker bleiben, wie sie sind.",
+            "confirm": "Vorlage löschen"
+        },
+        "reach": {
+            "label": "Wer sie installieren kann",
+            "internal": {
+                "label": "Intern",
+                "summary": "Nur dein Team installiert sie"
+            },
+            "all": {
+                "label": "Alle Workspaces",
+                "summary": "In jeder Kundenbibliothek"
+            },
+            "chosen": {
+                "label": "Ausgewählte Workspaces",
+                "summary": "Nur die, die du auswählst"
+            },
+            "chosenCount": "{count, plural, =0 {Kein Workspace} one {# Workspace} other {# Workspaces}}",
+            "search": "Workspaces suchen",
+            "noMatch": "Kein Workspace passt",
+            "dialogTitle": "Wer {name} installieren kann",
+            "dialogDescription": "Installieren erstellt eine Kopie: Eine Änderung hier betrifft nie bereits installierte Coworker."
+        },
+        "create": {
+            "title": "Neue Vorlage",
+            "description": "Wähle den Workspace, dessen Coworker sie kopiert.",
+            "name": "Name",
+            "namePlaceholder": "Empfang einer Zahnarztpraxis",
+            "summary": "Beschreibung",
+            "summaryPlaceholder": "Was diese Coworker für einen Kunden tun",
+            "source": "Festgehalten aus",
+            "coworkers": "{count, plural, one {# Coworker} other {# Coworker}}",
+            "continue": "Coworker auswählen"
+        },
+        "install": {
+            "title": "In {name} installieren",
+            "description": "Jede Vorlage fügt eine Kopie ihrer Coworker hinzu.",
+            "submit": "{count, plural, =0 {Installieren} one {# Vorlage installieren} other {# Vorlagen installieren}}",
+            "started": "Wird in {name} installiert…",
+            "done": "{count, plural, one {# Coworker installiert} other {# Coworker installiert}} in {name}"
+        }
     }
 }

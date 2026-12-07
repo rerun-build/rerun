@@ -8,8 +8,10 @@ import { installAgentShare, type AgentShareInstallOutcome } from '@/lib/agents/s
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/install'
 import { templateAccessByWorkspace } from '@/lib/templates/entitlement'
-import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toLibraryTemplates, type LibraryTemplate } from '@/lib/templates/library'
+import { isInLibraryScope, libraryRowsInScope, libraryScopeOf } from '@/lib/templates/library-scope'
+import { ORGANIZATION_REACH_COLUMNS } from '@/lib/templates/organization-reach'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { startAgentSetup } from './setup-handoff'
 
 // The gestures of the Chief of Staff that reach for the library and the company website: reading a
@@ -27,6 +29,11 @@ const TEMPLATE_LIMIT = 8
 // `actor` is whose access an install runs with: the member behind a foreman turn, or, left out, the
 // workspace itself.
 export type WorkspaceActor = Pick<WorkspaceContext, 'supabase' | 'userId'> & { workspace: Pick<WorkspaceContext['workspace'], 'id'>; actor?: Actor }
+
+// The member behind the turn, never the account owner the tools otherwise act as: an organization's
+// internal templates are for its team, whoever made the workspace.
+const isStaff = (ctx: WorkspaceActor) => ctx.actor?.kind === 'user' && !!ctx.actor.organizationStaff
+const memberOf = (ctx: WorkspaceActor) => (ctx.actor?.kind === 'user' ? ctx.actor.userId : null)
 
 function brief(template: LibraryTemplate): TemplateBrief {
     return {
@@ -46,9 +53,11 @@ async function listTemplates(ctx: WorkspaceActor, args: Record<string, unknown>)
     const category = asString(args.category)
     const query = asString(args.query)?.toLowerCase()
 
-    const [{ data }, access] = await Promise.all([selectMany(ctx.supabase, 'templates', LIBRARY_COLUMNS, { status: 'published', show_in_library: true }, { column: 'published_at', ascending: false }), templateAccessByWorkspace(ctx.supabase, ctx.workspace.id)])
+    // The library of this workspace as its organization set it, read for the member behind the turn.
+    const scope = await libraryScopeOf(ctx.supabase, { workspaceId: ctx.workspace.id, organizationStaff: isStaff(ctx), userId: memberOf(ctx) })
+    const [rows, access] = await Promise.all([libraryRowsInScope(ctx.supabase, scope), templateAccessByWorkspace(ctx.supabase, ctx.workspace.id)])
 
-    const templates = toLibraryTemplates((data ?? []) as LibraryRow[], ctx.userId, access)
+    const templates = toLibraryTemplates(rows, ctx.userId, access)
         .filter(template => template.owned && template.archiveAgentNames.length > 0)
         .filter(template => (category ? template.category === category : true))
         .filter(template => (query ? `${template.title} ${template.tagline} ${template.tags.join(' ')}`.toLowerCase().includes(query) : true))
@@ -66,8 +75,9 @@ async function installFromLibrary(ctx: WorkspaceActor, args: Record<string, unkn
     const { data: space } = await selectMaybeSingle(ctx.supabase, 'spaces', ['id'] as const, { id: boxId, workspace_id: ctx.workspace.id })
     if (!space) throw new Error(`No Box with id ${boxId} in this workspace.`)
 
-    const { data: template } = await selectMaybeSingle(ctx.supabase, 'templates', ['pricing_model'] as const, { slug })
-    if (!template) throw new Error(`No template found with slug "${slug}"`)
+    // Only a template of the library this workspace sees: an organization's never leaves it.
+    const [{ data: template }, scope] = await Promise.all([selectMaybeSingle(ctx.supabase, 'templates', ['pricing_model', ...ORGANIZATION_REACH_COLUMNS] as const, { slug }), libraryScopeOf(ctx.supabase, { workspaceId: ctx.workspace.id, organizationStaff: isStaff(ctx), userId: memberOf(ctx) })])
+    if (!template || !isInLibraryScope(template, scope)) throw new Error(`No template found with slug "${slug}"`)
     if (template.pricing_model !== 'free') throw new Error(`"${slug}" is a paid template. Build the coworkers yourself with create_agent instead of installing it.`)
 
     // Reported whole: a template that lands three agents out of four is a sentence the foreman has

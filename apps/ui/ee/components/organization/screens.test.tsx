@@ -108,7 +108,7 @@ const inConsole = (node: ReactNode, { role = 'owner', suspended = false, shown =
 }
 
 const USAGE = Promise.resolve(null)
-const detail = (overrides: Partial<OrganizationWorkspaceDetail> = {}, options: Console = {}) => inConsole(<WorkspaceDetailScreen initial={{ workspace: workspace(overrides) }} initialPeople={people()} usage={USAGE} />, options)
+const detail = (overrides: Partial<OrganizationWorkspaceDetail> = {}, options: Console = {}) => inConsole(<WorkspaceDetailScreen initial={{ workspace: workspace(overrides) }} initialPeople={people()} usage={USAGE} templates={[]} />, options)
 
 const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
 const named = (name: string) => (candidate: HTMLButtonElement) => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name
@@ -194,7 +194,7 @@ describe('WorkspacesScreen', () => {
 
 describe('NewWorkspaceScreen', () => {
     const create = async (options?: Console, credits?: string) => {
-        await inConsole(<NewWorkspaceScreen email="" />, options)
+        await inConsole(<NewWorkspaceScreen email="" templates={[]} />, options)
         await type('#new-workspace-name', 'Globex')
         await type('#new-workspace-email', 'Hank@Globex.test')
         if (credits) await click(button(credits))

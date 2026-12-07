@@ -35,6 +35,7 @@ import { randomUuid } from '@/lib/random-uuid'
 import { selectAll } from '@/supabase/supabase-helpers'
 import { OrganizationApiFailure } from './errors'
 import { SETUP_STALE_AFTER_MS, startWorkspaceSetup, stoppedSetup } from './setup'
+import { createOrganizationTemplate, deleteOrganizationTemplate, installOrganizationTemplates, listOrganizationTemplates, loadOrganizationTemplate, recaptureOrganizationTemplate, toApiTemplate, updateOrganizationTemplate } from '@/ee/services/organization-templates.service'
 import { keyReachOf, ORGANIZATION_AUDIT_CALL, runAccountTool, WORKSPACE_TOOL_DEFS, workspaceToolAccess } from './workspace-tools'
 
 const BY_ORGANIZATION = ORGANIZATION_AUDIT_CALL.by
@@ -152,7 +153,7 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     createWorkspace: async ({ ctx }, { body }) => {
         const created = await createOrganizationWorkspaceFor(ctx, { name: body.name, locale: body.locale, externalId: body.externalId ?? null, members: body.members }, body.credits ? { credits: body.credits, requestId: randomUuid() } : null)
-        if (!created.replayed && (body.boxes.length > 0 || body.coworkers.length > 0)) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: body.boxes, coworkers: body.coworkers })
+        if (!created.replayed && (body.boxes.length > 0 || body.coworkers.length > 0 || body.templates.length > 0)) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: body.boxes, coworkers: body.coworkers, templates: body.templates })
         const members = await Promise.all(created.invited.map(async email => ({ email, inviteUrl: await invitationUrl(ctx, created.workspaceId, email) })))
         return { workspace: await readWorkspace(ctx, created.workspaceId), members, replayed: created.replayed, creditMoved: !created.creditFailed }
     },
@@ -248,6 +249,25 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     createCoworker: async (call, { params, body }) => coworkerTool(call, params.workspaceId, 'create_agent', body),
     updateCoworker: async (call, { params, body }) => coworkerTool(call, params.workspaceId, 'update_agent', { ...body, agentId: params.coworkerId }),
     deleteCoworker: async (call, { params }) => coworkerTool(call, params.workspaceId, 'delete_agent', { agentId: params.coworkerId, confirm: true }),
+
+    listTemplates: async ({ ctx }) => ({ data: (await listOrganizationTemplates(ctx)).map(toApiTemplate) }),
+
+    getTemplate: async ({ ctx }, { params }) => toApiTemplate(await loadOrganizationTemplate(ctx, params.templateId)),
+
+    createTemplate: async ({ ctx }, { body }) => {
+        const { coworkerIds, workspaceId, ...template } = body
+        return toApiTemplate(await createOrganizationTemplate(ctx, { ...template, capture: { workspaceId, coworkerIds } }))
+    },
+
+    captureTemplate: async ({ ctx }, { params, body }) => toApiTemplate(await recaptureOrganizationTemplate(ctx, params.templateId, body)),
+
+    updateTemplate: async ({ ctx }, { params, body }) => toApiTemplate(await updateOrganizationTemplate(ctx, params.templateId, body)),
+
+    deleteTemplate: async ({ ctx }, { params }) => {
+        await deleteOrganizationTemplate(ctx, params.templateId)
+    },
+
+    installTemplates: async ({ ctx }, { params, body }) => ({ installed: await installOrganizationTemplates(ctx, params.workspaceId, body.templates) }),
 
     listWorkspaceTools: async ({ ctx, key }, { params }) => {
         await requireOrganizationWorkspace(ctx, params.workspaceId)

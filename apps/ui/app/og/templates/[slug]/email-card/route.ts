@@ -13,7 +13,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     const { format, fresh } = readOgRequest(req)
 
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'templates', STAMP_COLUMNS, { slug })
+    const { data } = await selectMaybeSingle(supabase, 'templates', STAMP_COLUMNS, { slug, organization_id: { isNull: true } })
     if (!data) return ogFallbackResponse(req)
 
     const version = `${OG_VERSION}.${templateCardStamp(data)}`

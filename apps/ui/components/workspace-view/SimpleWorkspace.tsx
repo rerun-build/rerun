@@ -15,6 +15,7 @@ import { SimpleDetailsPane } from '@/components/workspace-view/SimpleDetailsPane
 import { SimpleSidebar } from '@/components/workspace-view/SimpleSidebar'
 import { useDetailsBesideChat, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
+import { SaveAsTemplateDialog, useCanSaveAsTemplate } from '@/ee/components/templates/SaveAsTemplate'
 import { useAgentSheetView, type AgentSheetRequest } from '@/hooks/useAgentSheetView'
 import { useBoxViewer } from '@/hooks/useBoxAccess'
 import { cn } from '@/lib/utils'
@@ -70,6 +71,8 @@ export function SimpleWorkspace() {
     const [newThreadFor, setNewThreadFor] = useState<string | null>(null)
     const [openSessionRequest, setOpenSessionRequest] = useState<{ sessionId: string; title: string; runId: string | null } | null>(null)
     const [deleteAgentId, setDeleteAgentId] = useState<string | null>(null)
+    const [templateAgentId, setTemplateAgentId] = useState<string | null>(null)
+    const canSaveAsTemplate = useCanSaveAsTemplate()
     const [shareOpen, setShareOpen] = useState(false)
     const besideChat = useDetailsBesideChat()
     const detailsOpen = useDetailsOpen()
@@ -150,8 +153,9 @@ export function SimpleWorkspace() {
             },
             onMoveToBox: spaceId => useBoardStore.getState().moveAgentToBox(agentId, spaceId, viewer),
             onDelete: () => setDeleteAgentId(agentId),
+            ...(canSaveAsTemplate ? { onSaveAsTemplate: () => setTemplateAgentId(agentId) } : {}),
         }),
-        [openCoworker, viewer]
+        [openCoworker, viewer, canSaveAsTemplate]
     )
 
     const consumeNewThread = useCallback(() => setNewThreadFor(null), [])
@@ -207,6 +211,7 @@ export function SimpleWorkspace() {
                     }}
                 />
             )}
+            <SaveAsTemplateDialog agentId={templateAgentId} onClose={() => setTemplateAgentId(null)} />
             <AgentDesktopView />
         </div>
     )

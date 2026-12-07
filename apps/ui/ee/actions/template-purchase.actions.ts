@@ -48,7 +48,7 @@ export async function getTemplateAccessAction(slug: string): Promise<ActionResul
         const workspaceId = await requireWorkspaceId()
         const supabase = createServiceRoleClient()
 
-        const { data: template } = await selectMaybeSingle(supabase, 'templates', ['id', 'pricing_model'] as const, { slug: slugSchema.parse(slug) })
+        const { data: template } = await selectMaybeSingle(supabase, 'templates', ['id', 'pricing_model'] as const, { slug: slugSchema.parse(slug), organization_id: { isNull: true } })
         if (!template) return failure('templateNotFoundDot')
         if (template.pricing_model === 'free') return { ok: true, access: 'active' }
 

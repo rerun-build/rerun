@@ -5,6 +5,7 @@ import { WorkspaceDetailScreen } from '@/ee/components/organization/WorkspaceDet
 import { openConsole, openConsoleWorkspace } from '@/ee/lib/organizations/console.server'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
 import { listOrganizationWorkspaceMembers } from '@/ee/services/organization-members.service'
+import { pickableTemplates } from '@/ee/services/organization-templates.service'
 
 type WorkspacePageProps = { params: Promise<{ id: string }> }
 
@@ -22,6 +23,6 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
         console.error('[organizations] could not read the usage of a workspace', workspace.id, err)
         return null
     })
-    const people = await listOrganizationWorkspaceMembers(ctx, workspace.id)
-    return <WorkspaceDetailScreen key={workspace.id} initial={{ workspace }} initialPeople={people} usage={usage} />
+    const [people, templates] = await Promise.all([listOrganizationWorkspaceMembers(ctx, workspace.id), pickableTemplates(ctx)])
+    return <WorkspaceDetailScreen key={workspace.id} initial={{ workspace }} initialPeople={people} usage={usage} templates={templates} />
 }

@@ -197,6 +197,68 @@ export const newCoworkerSchema = z
     })
     .describe('Every other argument of the MCP tool create_agent is accepted too.')
 
+// Who may install a template of the organization: its own team only, every one of its workspaces, or
+// a few of them. Its team installs any of them anywhere in the organization.
+export const ORGANIZATION_TEMPLATE_REACHES = ['internal', 'all', 'chosen'] as const
+export type OrganizationTemplateReachKind = (typeof ORGANIZATION_TEMPLATE_REACHES)[number]
+
+export const organizationTemplateReachSchema = z
+    .discriminatedUnion('kind', [
+        z.object({ kind: z.literal('internal') }),
+        z.object({ kind: z.literal('all') }),
+        z.object({ kind: z.literal('chosen'), workspaceIds: z.array(organizationWorkspaceIdSchema).min(1).max(500) }),
+    ])
+    .describe('`internal`: your team only; `all`: every workspace of the organization finds it in its library; `chosen`: only `workspaceIds`.')
+export type OrganizationTemplateReach = z.infer<typeof organizationTemplateReachSchema>
+
+export const organizationTemplateSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    description: z.string(),
+    coworkers: z.array(z.object({ name: z.string(), role: z.string() })),
+    // The workspace it was captured from, null once that workspace is deleted.
+    sourceWorkspaceId: z.number().int().nullable(),
+    reach: organizationTemplateReachSchema,
+    // Workspaces that have coworkers installed from it.
+    installCount: z.number().int(),
+    capturedAt: z.string(),
+})
+export type OrganizationTemplate = z.infer<typeof organizationTemplateSchema>
+
+export const templateNameSchema = z.string().trim().min(1).max(50)
+export const templateDescriptionSchema = z.string().trim().max(500)
+const coworkerIdsSchema = z.array(z.guid()).min(1).max(20).describe('Coworkers of the workspace, captured as they are now: their soul, skills, files, schedules and tools.')
+
+export const createOrganizationTemplateSchema = z.object({
+    name: templateNameSchema,
+    description: templateDescriptionSchema.default(''),
+    workspaceId: organizationWorkspaceIdSchema.describe('The workspace of the organization the coworkers are captured from.'),
+    coworkerIds: coworkerIdsSchema,
+    reach: organizationTemplateReachSchema.default({ kind: 'internal' }),
+})
+export type CreateOrganizationTemplateInput = z.infer<typeof createOrganizationTemplateSchema>
+
+export const captureOrganizationTemplateSchema = z.object({
+    workspaceId: organizationWorkspaceIdSchema.optional().describe('Defaults to the workspace it was captured from.'),
+    coworkerIds: coworkerIdsSchema,
+})
+
+export const updateOrganizationTemplateSchema = z
+    .object({ name: templateNameSchema, description: templateDescriptionSchema, reach: organizationTemplateReachSchema })
+    .partial()
+    .refine(input => Object.keys(input).length > 0, { message: 'Send at least one field' })
+
+export const templateToInstallSchema = z.object({
+    id: z.guid().describe('A template of the organization.'),
+    box: z.string().trim().min(1).max(60).optional().describe('The name of the Box its coworkers land in. Defaults to the first Box of the workspace.'),
+})
+
+export const installOrganizationTemplatesSchema = z.object({ templates: z.array(templateToInstallSchema).min(1).max(20) })
+
+export const installedOrganizationTemplatesSchema = z.object({
+    installed: z.array(z.object({ templateId: z.string(), coworkerIds: z.array(z.string()), alreadyInstalled: z.boolean() })),
+})
+
 export const createOrganizationWorkspaceSchema = z.object({
     name: z.string().trim().min(1).max(60),
     locale: z.string().max(10).optional().describe('The language of the workspace, as a language code (`fr`, `es`, `zh-TW`…). Defaults to English.'),
@@ -205,6 +267,7 @@ export const createOrganizationWorkspaceSchema = z.object({
     members: z.array(newWorkspaceMemberSchema).max(50).default([]),
     boxes: z.array(newBoxSchema).max(20).default([]).describe('Created once the machine of the workspace is up: follow `setup`.'),
     coworkers: z.array(newCoworkerSchema).max(50).default([]).describe('Created in their Box once the Boxes are up: follow `setup`.'),
+    templates: z.array(templateToInstallSchema).max(20).default([]).describe('Templates of the organization, installed after the Boxes and the coworkers: follow `setup`.'),
 })
 export type CreateOrganizationWorkspaceInput = z.infer<typeof createOrganizationWorkspaceSchema>
 
@@ -273,6 +336,7 @@ const coworkerPath = { ...workspacePath, coworkerId: z.guid() }
 const boxPath = { ...workspacePath, boxId: z.guid() }
 const memberPath = { ...workspacePath, userId: z.guid() }
 const invitationPath = { ...workspacePath, invitationId: z.guid() }
+const templatePath = { templateId: z.guid() }
 
 type OperationInput = {
     method: HubMethod
@@ -547,6 +611,69 @@ export const organizationApi = {
         query: z.object({ confirm: confirmation }),
         response: toolResultSchema,
         accountTool: 'delete_agent',
+    }),
+
+    listTemplates: operation({
+        method: 'GET',
+        path: '/templates',
+        access: 'read',
+        description: 'List the templates of your organization: their coworkers, who may install them and how many workspaces did.',
+        response: z.object({ data: z.array(organizationTemplateSchema) }),
+    }),
+    getTemplate: operation({
+        method: 'GET',
+        path: '/templates/{templateId}',
+        access: 'read',
+        description: 'Read one template of your organization.',
+        params: templatePath,
+        response: organizationTemplateSchema,
+    }),
+    createTemplate: operation({
+        method: 'POST',
+        path: '/templates',
+        access: 'write',
+        description:
+            'Make a template of coworkers of one of your workspaces: they are captured as they are now (soul, skills, files, schedules, tools), minus their secrets and the files the capture leaves out by default. Never reviewed, never public: only your organization sees it. Internal unless `reach` says otherwise.',
+        body: createOrganizationTemplateSchema,
+        response: organizationTemplateSchema,
+        status: 201,
+    }),
+    captureTemplate: operation({
+        method: 'POST',
+        path: '/templates/{templateId}/capture',
+        access: 'write',
+        description: 'Capture the template again: it becomes these coworkers as they are now. The coworkers already installed from it do not change, an installation is a copy.',
+        params: templatePath,
+        body: captureOrganizationTemplateSchema,
+        response: organizationTemplateSchema,
+    }),
+    updateTemplate: operation({
+        method: 'PATCH',
+        path: '/templates/{templateId}',
+        access: 'write',
+        description: 'Rename a template, change its description, or who may install it (`reach`).',
+        params: templatePath,
+        body: updateOrganizationTemplateSchema,
+        response: organizationTemplateSchema,
+    }),
+    deleteTemplate: operation({
+        method: 'DELETE',
+        path: '/templates/{templateId}',
+        access: 'write',
+        description: 'Delete a template. The coworkers installed from it stay. Requires confirm: true.',
+        params: templatePath,
+        query: z.object({ confirm: confirmation }),
+        response: 'none',
+    }),
+    installTemplates: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/templates',
+        access: 'write',
+        description:
+            'Install templates of your organization in a workspace, whoever they are offered to: each adds a copy of its coworkers to a Box (the first one unless `box` names another; one is made if the workspace has none). A template already installed there answers the coworkers it put in.',
+        params: workspacePath,
+        body: installOrganizationTemplatesSchema,
+        response: installedOrganizationTemplatesSchema,
     }),
 
     listWorkspaceTools: operation({

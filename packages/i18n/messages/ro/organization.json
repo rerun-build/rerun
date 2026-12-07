@@ -13,7 +13,8 @@
         "switch": "{name}, schimbați spațiul de lucru",
         "alerts": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
         "billing": "Facturare",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "Șabloane"
     },
     "suspended": {
         "title": "Această organizație este suspendată",
@@ -81,7 +82,9 @@
             "description": "Adăugați unul acum: se facturează astăzi, proporțional, și fiecare spațiu de lucru primește prețul noului total.",
             "add": "Adăugați un spațiu de lucru pentru încă {amount} pe lună"
         },
-        "noCreditHint": "Fără: coworkerii lor rulează pe propriul Claude sau ChatGPT."
+        "noCreditHint": "Fără: coworkerii lor rulează pe propriul Claude sau ChatGPT.",
+        "templates": "Șabloane",
+        "templatesHint": "Se instalează după ce spațiul de lucru este configurat. Fiecare este o copie."
     },
     "detail": {
         "open": "Deschideți",
@@ -98,7 +101,8 @@
         "noCredit": "Niciun credit deocamdată",
         "unspent": "Necheltuit deocamdată",
         "daysLeft": "{days, plural, =0 {Mai puțin de o zi rămasă} one {Mai este aproximativ # zi} few {Mai sunt aproximativ # zile} other {Mai sunt aproximativ # de zile}}",
-        "ownAi": "Fără credit acordat: coworkerii lor rulează pe propriul AI."
+        "ownAi": "Fără credit acordat: coworkerii lor rulează pe propriul AI.",
+        "installTemplate": "Instalați un șablon"
     },
     "people": {
         "you": "Dumneavoastră",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhookuri",
                 "description": "Trimiteți evenimente către alte instrumente"
+            },
+            "rerunTemplates": {
+                "label": "Șabloane Rerun",
+                "description": "Șabloanele gratuite Rerun din bibliotecă"
             }
         },
         "lockedByConfig": "Dezactivat cât timp configurarea coworkerilor este ascunsă",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "Previzualizare",
         "previewMode": "Luminos sau întunecat"
+    },
+    "templates": {
+        "title": "Șabloane",
+        "new": "Șablon nou",
+        "empty": {
+            "title": "Niciun șablon deocamdată",
+            "description": "Salvați coworkerii configurați o dată, apoi instalați-i în fiecare spațiu de lucru al clienților."
+        },
+        "board": "{name}, {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "noDescription": "Fără descriere",
+        "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "installs": "{count, plural, =0 {Nu a fost instalat niciodată} one {Instalat o dată} few {Instalat de # ori} other {Instalat de # de ori}}",
+        "menu": "Acțiuni pentru {name}",
+        "recapture": "Capturați din nou",
+        "saved": "Șablonul {name} a fost salvat. Oferiți-l clienților din consolă.",
+        "recaptureGone": "Spațiul de lucru din care provine a fost șters",
+        "delete": "Ștergeți",
+        "deleteConfirm": {
+            "title": "Ștergeți {name}?",
+            "description": "Clienții nu îl vor mai putea instala. Coworkerii deja instalați rămân neschimbați.",
+            "confirm": "Ștergeți șablonul"
+        },
+        "reach": {
+            "label": "Cine îl poate instala",
+            "internal": {
+                "label": "Intern",
+                "summary": "Doar echipa dumneavoastră îl instalează"
+            },
+            "all": {
+                "label": "Toate spațiile de lucru",
+                "summary": "În biblioteca fiecărui client"
+            },
+            "chosen": {
+                "label": "Spații de lucru alese",
+                "summary": "Doar cele pe care le alegeți"
+            },
+            "chosenCount": "{count, plural, =0 {Niciun spațiu de lucru} one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}}",
+            "search": "Căutați spații de lucru",
+            "noMatch": "Niciun spațiu de lucru corespunzător",
+            "dialogTitle": "Cine poate instala {name}",
+            "dialogDescription": "Instalarea creează o copie: o modificare aici nu afectează niciodată coworkerii deja instalați."
+        },
+        "create": {
+            "title": "Șablon nou",
+            "description": "Alegeți spațiul de lucru ai cărui coworkeri îi copiază.",
+            "name": "Nume",
+            "namePlaceholder": "Recepție cabinet stomatologic",
+            "summary": "Descriere",
+            "summaryPlaceholder": "Ce fac acești coworkeri pentru un client",
+            "source": "Capturat din",
+            "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+            "continue": "Alegeți coworkerii"
+        },
+        "install": {
+            "title": "Instalați în {name}",
+            "description": "Fiecare șablon adaugă o copie a coworkerilor săi.",
+            "submit": "{count, plural, =0 {Instalați} one {Instalați # șablon} few {Instalați # șabloane} other {Instalați # de șabloane}}",
+            "started": "Se instalează în {name}…",
+            "done": "{count, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în {name}"
+        }
     }
 }

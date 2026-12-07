@@ -24,7 +24,7 @@ export default async function TemplateOgRenderPage({ params }: { params: Promise
     const { slug } = await params
 
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'templates', RENDER_COLUMNS, { slug })
+    const { data } = await selectMaybeSingle(supabase, 'templates', RENDER_COLUMNS, { slug, organization_id: { isNull: true } })
     if (!data) notFound()
 
     return (

@@ -1,17 +1,17 @@
 ---
 title: "Provision a client in one call"
-description: "Create a client's workspace with its people, its Boxes and its coworkers in one request, then know when it is ready."
+description: "Create a client's workspace with its people, its Boxes, its coworkers and your templates in one request, then know when it is ready."
 ---
 
-One `POST /workspaces` creates the workspace of a new client, invites its people, gives it credit, and asks for its Boxes and coworkers. The workspace and the invitations exist when the call answers. The Boxes and coworkers come a little later, once the machine of the workspace is up: you follow them in `setup`, or a webhook tells you.
+One `POST /workspaces` creates the workspace of a new client, invites its people, gives it credit, and asks for its Boxes, its coworkers and the [templates](/api/organization/overview#templates) of yours to install. The workspace and the invitations exist when the call answers. The Boxes, coworkers and templates come a little later, once the machine of the workspace is up: you follow them in `setup`, or a webhook tells you.
 
 ```mermaid
 sequenceDiagram
   participant Y as Your backend
   participant R as Rerun
-  Y->>R: POST /workspaces (members, boxes, coworkers)
+  Y->>R: POST /workspaces (members, boxes, coworkers, templates)
   R-->>Y: 201, the workspace with setup: pending
-  Note over R: the machine starts, then the Boxes, then each coworker
+  Note over R: the machine starts, then the Boxes, each coworker, each template
   R-->>Y: webhook workspace.ready (or workspace.setup_failed)
   Y->>R: GET /workspaces/{workspaceId}
   R-->>Y: setup: ready
@@ -37,7 +37,8 @@ curl https://app.rerun.build/api/organization/v1/workspaces \
     "coworkers": [
       { "name": "Nora", "box": "Sales", "soul": "You follow up every quote Acme Bakery sends within two days." },
       { "name": "Sam", "box": "Support", "soul": "You answer the support inbox of Acme Bakery." }
-    ]
+    ],
+    "templates": [{ "id": "6f1c2a4e-9b7d-4e2a-8c51-3d0f7a9e2b10", "box": "Sales" }]
   }'
 ```
 
@@ -50,6 +51,7 @@ curl https://app.rerun.build/api/organization/v1/workspaces \
 | `members` | Up to 50 people to invite, see [Invite without an email](#invite-without-an-email) |
 | `boxes` | Up to 20 Boxes, by name, 1 to 60 characters each, in the order they read on the board |
 | `coworkers` | Up to 50 coworkers. Each one needs a `name` and the `box` it goes in, by the name of a Box of `boxes` or of one the workspace already has. `soul` (up to 50,000 characters) is who the coworker is. Every other argument of [`create_agent`](/api/tools/agents#create_agent) is accepted too |
+| `templates` | Up to 20 [templates](/api/organization/overview#templates) of your organization, by `id`, from [List templates](/api/organization/reference/templates/list-templates). `box` names the Box their coworkers go in; without it they go in the first Box, made if there is none. Each one adds a copy of its coworkers, whoever the template is offered to |
 
 The call answers `201`:
 
@@ -102,8 +104,9 @@ Each member also takes a `role`, `admin` (runs the workspace) or `member` (uses 
 
 - `boxes` creates every Box of `boxes` at once. The first Box also claims the machine of the workspace, which takes a few seconds.
 - `coworker:<n>:<name>` creates one coworker in its Box, in the order you sent them.
+- `template:<n>:<id>` installs one template, after the Boxes and the coworkers, in the order you sent them.
 
-A failed step carries an `error` that says why, and the setup goes on with the next one. A coworker whose `box` names no Box of the workspace fails on its own, the others are still created. When every step is done, `setup.status` is `ready`, or `failed` if any step failed.
+A failed step carries an `error` that says why, and the setup goes on with the next one. A coworker whose `box` names no Box of the workspace fails on its own, the others are still created; so does a template that is not one of yours. When every step is done, `setup.status` is `ready`, or `failed` if any step failed.
 
 A setup never stays `running`. If it stops before its last step, the steps left end `failed` with an `error` that says so, and you get `workspace.setup_failed`. In the rare case where it stops without a word, the API reads it as `failed` once it has made no progress for an hour; no webhook is sent then.
 
@@ -155,14 +158,15 @@ Two ways to know it is done:
   </Tab>
 </Tabs>
 
-A workspace you created without `boxes` nor `coworkers` has `setup: null`: there is nothing to wait for.
+A workspace you created without `boxes`, `coworkers` nor `templates` has `setup: null`: there is nothing to wait for.
 
 ## 3. Fix a failed step
 
 A failed setup leaves what worked in place. Create what is missing yourself, with the same key:
 
 - the Boxes: [Create Boxes](/api/organization/reference/boxes/create-boxes);
-- a coworker: [Create coworker](/api/organization/reference/coworkers/create-coworker), with the `spaceId` of its Box from [List Boxes](/api/organization/reference/boxes/list-boxes).
+- a coworker: [Create coworker](/api/organization/reference/coworkers/create-coworker), with the `spaceId` of its Box from [List Boxes](/api/organization/reference/boxes/list-boxes);
+- a template: [Install templates](/api/organization/reference/templates/install-templates). A template already installed in the workspace answers the coworkers it put there, so sending it again is harmless.
 
 The setup runs with the rights of the person who created the key. If they leave your team before it ends, the steps not done yet fail with that reason.
 

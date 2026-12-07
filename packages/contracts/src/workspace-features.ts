@@ -2,7 +2,8 @@ import { z } from 'zod'
 
 import { isRecord } from './record.js'
 
-// What an organization may switch off in the workspaces it runs for its clients. A switched-off feature
+// What an organization may switch off in the workspaces it runs for its clients. `rerunTemplates` is the
+// library of Rerun's own free templates, next to the ones the organization offers. A switched-off feature
 // is gone for every account of the client: hidden in the app, refused by the hub. The organization's
 // own team and its API key are never held back: they set up what the client does not see. A workspace
 // outside any organization has every feature, always.
@@ -17,6 +18,7 @@ export const WORKSPACE_FEATURES = [
     'usage',
     'auditLog',
     'createCoworkers',
+    'rerunTemplates',
     'computer',
     'connectApps',
     'routines',
@@ -34,7 +36,7 @@ export type CoworkerConfigAccess = (typeof COWORKER_CONFIG_ACCESS)[number]
 
 export const WORKSPACE_FEATURE_GROUPS = {
     workspace: ['billing', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage', 'auditLog'],
-    coworkers: ['createCoworkers', 'computer', 'connectApps', 'routines'],
+    coworkers: ['createCoworkers', 'rerunTemplates', 'computer', 'connectApps', 'routines'],
     sharing: ['shareLinks', 'publish', 'apiKeys', 'webhooks'],
 } as const satisfies Record<string, readonly WorkspaceFeature[]>
 

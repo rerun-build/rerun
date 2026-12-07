@@ -25,7 +25,7 @@ export default async function TemplateEmailCardRenderPage({ params }: { params: 
     const { slug } = await params
 
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'templates', LIBRARY_COLUMNS, { slug })
+    const { data } = await selectMaybeSingle(supabase, 'templates', LIBRARY_COLUMNS, { slug, organization_id: { isNull: true } })
     if (!data) notFound()
 
     const row = data as unknown as LibraryRow

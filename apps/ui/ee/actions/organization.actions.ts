@@ -31,6 +31,7 @@ import {
     type CreatedWorkspace,
     type OrganizationWorkspaceDetail,
 } from '@/ee/services/organization-workspaces.service'
+import { startWorkspaceSetup } from '@/ee/lib/organization-api/setup'
 import { hostOrganizationId } from '@/lib/brand/request-site'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
@@ -85,11 +86,15 @@ export async function loadOrganizationWorkspaceAction(workspaceId: number): Prom
     }
 }
 
-// name, adminEmail, locale and the logo of a workspace form (iconFile, logoFile or logoLink).
-export async function createOrganizationWorkspaceAction(formData: FormData, starting?: { credits: number; requestId: string }): Promise<Result<CreatedWorkspace>> {
+// name, adminEmail, locale and the logo of a workspace form (iconFile, logoFile or logoLink). The
+// templates are installed by the setup, in the background, once the workspace exists.
+export async function createOrganizationWorkspaceAction(formData: FormData, starting?: { credits: number; requestId: string }, templateIds: string[] = []): Promise<Result<CreatedWorkspace>> {
     try {
         const ctx = await requireActiveOrganization()
-        return { ok: true, ...(await createOrganizationWorkspace(ctx, z.instanceof(FormData).parse(formData), startingCreditSchema.parse(starting) ?? null)) }
+        const templates = z.array(uuidSchema).max(20).parse(templateIds)
+        const created = await createOrganizationWorkspace(ctx, z.instanceof(FormData).parse(formData), startingCreditSchema.parse(starting) ?? null)
+        if (templates.length > 0) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: [], coworkers: [], templates: templates.map(id => ({ id })) })
+        return { ok: true, ...created }
     } catch (err) {
         return refused(err, 'createWorkspaceFailed')
     }

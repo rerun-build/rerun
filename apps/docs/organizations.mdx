@@ -34,7 +34,7 @@ Back from Stripe, your organization opens in a few seconds and you land in its c
 
 Your team runs everything from the console. Signing in at your organization's address, your team lands in it. From a workspace, click the workspace pill in the top left corner, then **Organization**. Only the people of your team see that entry.
 
-The console has nine sections: **Workspaces**, **Access**, **Models**, **Credit**, **Brand**, **Domains**, **Team**, **API** and, for owners, **Billing**. The credit you can still give shows at the top, with **+** to create a workspace. To work in a workspace, open its page and click **Open**. In the page of a workspace, the name at the top changes it for another.
+The console has ten sections: **Workspaces**, **Templates**, **Access**, **Models**, **Credit**, **Brand**, **Domains**, **Team**, **API** and, for owners, **Billing**. The credit you can still give shows at the top, with **+** to create a workspace. To work in a workspace, open its page and click **Open**. In the page of a workspace, the name at the top changes it for another.
 
 Until you have a client, the console lists what is left to do: set your brand, connect your domain, create your first workspace and invite your team.
 
@@ -100,6 +100,38 @@ The **...** menu holds the rest:
 ### Members of a workspace
 
 You invite and remove the members of a workspace under **People**, on its page in the console. Its own admins can invite people and change their role from inside the workspace. Removing someone is yours: in the workspace, **Remove** is off and says to ask you.
+
+## Templates
+
+A template copies coworkers you set up once, to install them in your clients' workspaces. It is yours alone: Rerun never reviews it, it has no price, and nobody outside your organization finds it, not in Rerun's library, not on rerun.build, not by its address.
+
+### Make a template
+
+In **Templates**, click **New template**. Give it a **Name** and, if you like, a **Description**, pick the workspace it is **Captured from**, then click **Choose coworkers**. Tick the coworkers of a Box, check what each one brings (its soul, skills, files, schedules and tools; secrets never travel), and capture them. A new template is **Internal**.
+
+From inside one of your workspaces, your team can also open the **...** menu of a coworker and click **Save as template**: the same capture, from that coworker. Your clients never see that entry.
+
+**Capture again**, in the **...** menu of a template, replaces what it holds with its coworkers as they are now, from the workspace it came from. **Delete** removes the template. Either way, the coworkers already installed from it do not change: an installation is a copy.
+
+### Who can install it
+
+The button under each template says who can install it. Click it to change:
+
+| Choice | Who finds it |
+|---|---|
+| **Internal** | Your team only |
+| **All workspaces** | Every workspace of your organization, in its library |
+| **Chosen workspaces** | Only the workspaces you tick |
+
+Your team installs any of your templates in any of your workspaces, whatever this says.
+
+### Install a template
+
+- In the page of a workspace, click **Install template**, tick the templates and click **Install**. Their coworkers land in the first Box of the workspace, made if there is none.
+- In **New workspace**, tick **Templates**: they are installed once the workspace is set up.
+- Your clients install the templates you offer them from their own library, next to Rerun's free templates unless you turn off **Rerun templates** on [Access](#access).
+
+The [API](/api/organization/overview#templates) does all of this too.
 
 ## Credit
 
@@ -225,7 +257,7 @@ What belongs to Rerun's own customers does not show in a workspace you run: plan
 Three shortcuts at the top fill the switches at once: **Full access**, **Standard** (no billing, AI providers, API keys or webhooks) and **Use only** (your clients talk to their coworkers and nothing else). Then turn each feature on or off:
 
 - **Workspace**: Billing, AI providers, Model choice, Invite people, Brain, Vault, Usage, Audit log.
-- **Building**: Create coworkers, Computer (the screen, files and terminal of a coworker), Apps, Routines.
+- **Building**: Create coworkers, Rerun templates (Rerun's free templates in their library, next to [yours](#templates)), Computer (the screen, files and terminal of a coworker), Apps, Routines.
 - **Sharing and developers**: Share links, Published pages, API keys, Webhooks.
 
 What you turn off is off for the coworkers of the workspace too, not only for the people who talk to them: with **Published pages** off a coworker cannot publish a file, and with **Apps** off it cannot find or install an app, even in a routine your team set up. Otherwise a client would only have to ask a coworker to do it for them.

@@ -13,7 +13,8 @@
         "switch": "{name}, cambiar de workspace",
         "alerts": "{count, plural, one {# te necesita} other {# te necesitan}}",
         "billing": "Facturación",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "Plantillas"
     },
     "suspended": {
         "title": "Esta organización está suspendida",
@@ -81,7 +82,9 @@
             "description": "Añade uno ahora: se cobra hoy, de forma proporcional, y todos los workspaces mantienen el precio del nuevo total.",
             "add": "Añadir un workspace por {amount} más al mes"
         },
-        "noCreditHint": "Ninguno: sus coworkers funcionan con su propio Claude o ChatGPT."
+        "noCreditHint": "Ninguno: sus coworkers funcionan con su propio Claude o ChatGPT.",
+        "templates": "Plantillas",
+        "templatesHint": "Se instalan cuando el workspace está listo. Cada una es una copia."
     },
     "detail": {
         "open": "Abrir",
@@ -98,7 +101,8 @@
         "noCredit": "Aún sin crédito",
         "unspent": "Aún sin gastar",
         "daysLeft": "{days, plural, =0 {Queda menos de un día} one {Queda # día, más o menos} other {Quedan unos # días}}",
-        "ownAi": "Sin crédito dado: sus coworkers funcionan con su propia IA."
+        "ownAi": "Sin crédito dado: sus coworkers funcionan con su propia IA.",
+        "installTemplate": "Instalar plantilla"
     },
     "people": {
         "you": "Tú",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "Enviar eventos a otras herramientas"
+            },
+            "rerunTemplates": {
+                "label": "Plantillas de Rerun",
+                "description": "Plantillas gratuitas de Rerun en la biblioteca"
             }
         },
         "lockedByConfig": "Desactivado mientras la configuración de coworkers esté oculta",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "Vista previa",
         "previewMode": "Claro u oscuro"
+    },
+    "templates": {
+        "title": "Plantillas",
+        "new": "Nueva plantilla",
+        "empty": {
+            "title": "Aún no hay plantillas",
+            "description": "Captura coworkers que configuras una vez y luego instálalos en cada workspace de cliente."
+        },
+        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
+        "noDescription": "Sin descripción",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "installs": "{count, plural, =0 {Nunca instalada} one {Instalada una vez} other {Instalada # veces}}",
+        "menu": "Acciones para {name}",
+        "recapture": "Capturar de nuevo",
+        "saved": "{name} guardada. Ofrécela a tus clientes desde la consola.",
+        "recaptureGone": "Se eliminó el workspace de origen",
+        "delete": "Eliminar",
+        "deleteConfirm": {
+            "title": "¿Eliminar {name}?",
+            "description": "Los clientes ya no podrán instalarla. Los coworkers ya instalados se quedan como están.",
+            "confirm": "Eliminar plantilla"
+        },
+        "reach": {
+            "label": "Quién puede instalarla",
+            "internal": {
+                "label": "Interna",
+                "summary": "Solo tu equipo la instala"
+            },
+            "all": {
+                "label": "Todos los workspaces",
+                "summary": "En la biblioteca de cada cliente"
+            },
+            "chosen": {
+                "label": "Workspaces elegidos",
+                "summary": "Solo los que elijas"
+            },
+            "chosenCount": "{count, plural, =0 {Ningún workspace} one {# workspace} other {# workspaces}}",
+            "search": "Buscar workspaces",
+            "noMatch": "Ningún workspace coincide",
+            "dialogTitle": "Quién puede instalar {name}",
+            "dialogDescription": "Instalar crea una copia: un cambio aquí nunca afecta a los coworkers ya instalados."
+        },
+        "create": {
+            "title": "Nueva plantilla",
+            "description": "Elige el workspace cuyos coworkers copia.",
+            "name": "Nombre",
+            "namePlaceholder": "Recepción de clínica dental",
+            "summary": "Descripción",
+            "summaryPlaceholder": "Lo que estos coworkers hacen para un cliente",
+            "source": "Capturada de",
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "continue": "Elegir coworkers"
+        },
+        "install": {
+            "title": "Instalar en {name}",
+            "description": "Cada plantilla añade una copia de sus coworkers.",
+            "submit": "{count, plural, =0 {Instalar} one {Instalar # plantilla} other {Instalar # plantillas}}",
+            "started": "Instalando en {name}…",
+            "done": "{count, plural, one {# coworker instalado} other {# coworkers instalados}} en {name}"
+        }
     }
 }

@@ -34,6 +34,7 @@
         "settings": "Settings",
         "share": "Share",
         "duplicate": "Duplicate",
+        "saveAsTemplate": "Save as template",
         "moveToBox": "Move to Box",
         "noOtherBox": "No other Box you manage",
         "delete": "Delete",

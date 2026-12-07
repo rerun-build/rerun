@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { isSetupAnswered, type AgentArchivePlan } from '@rerun/contracts'
+import { isSetupAnswered, parseCoworkerLook, type AgentArchivePlan } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { patchAgent, planAgentArchive } from '@/lib/engine/client'
@@ -90,26 +90,31 @@ export type CaptureOutcome = { captured: number; warnings: string[] }
 // The runtime half of a capture writes the archive; the editorial half rewrites the `agents`
 // and `connectors` jsonb the public page already renders, so nothing about the landing has to
 // change and the admin stops hand-authoring what the folder already knows.
+// `replace`: the selection becomes the whole template (an organization's capture), instead of being
+// merged into the coworkers it already holds (an author's or the admin's).
 export async function captureAgents(
     supabase: SupabaseClient<Database>,
     slug: string,
     spaceId: string,
     selections: CaptureSelection[],
+    options: { replace?: boolean } = {},
 ): Promise<CaptureOutcome> {
     const conn = await getSpaceConnection(spaceId)
     const { data: template } = await selectSingle(supabase, 'templates', ['id', 'slug', 'agents', 'agent_archives'] as const, { slug })
     if (!template) throw new AppError('templateSlugNotFound', { slug })
 
-    const agents = agentsFromRow.parse(template.agents)
-    const archives = archivesFromRow.parse(template.agent_archives)
+    const previous = archivesFromRow.parse(template.agent_archives)
+    const agents = options.replace ? [] : agentsFromRow.parse(template.agents)
+    const archives = options.replace ? [] : previous
 
     // The engine id addresses a folder on the box, so it is resolved from the rows of this space
     // rather than taken from the caller: a forged one would archive an agent nothing here owns.
-    const { data: sourceRows } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id'] as const, {
+    const { data: sourceRows } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'look'] as const, {
         id: { in: selections.map(selection => selection.agentRowId) },
         space_id: spaceId,
     })
     const engineIds = new Map((sourceRows ?? []).flatMap(row => (row.engine_agent_id ? [[row.id, row.engine_agent_id] as const] : [])))
+    const looks = new Map((sourceRows ?? []).map(row => [row.id, parseCoworkerLook(row.look) ?? undefined]))
     // Resolved for the whole selection before the first upload: failing halfway would leave an
     // archive in the bucket that the row never gets to point at.
     if (selections.some(selection => !engineIds.has(selection.agentRowId))) {
@@ -144,7 +149,7 @@ export async function captureAgents(
         const key = previousArchive?.agentKey ?? agentKeyFromName(plan.displayName || plan.name, agents.map(a => a.key))
         const existingIndex = agents.findIndex(agent => agent.key === key)
         const connectorSkills = connectorSkillSlugs(await readRegistry(conn, engineAgentId))
-        const projected = projectAgent(plan, key, connectorSkills, existingIndex >= 0 ? agents[existingIndex] : undefined)
+        const projected = { ...projectAgent(plan, key, connectorSkills, existingIndex >= 0 ? agents[existingIndex] : undefined), look: looks.get(selection.agentRowId) }
 
         if (existingIndex >= 0) agents[existingIndex] = projected
         else agents.push(projected)
@@ -191,6 +196,12 @@ export async function captureAgents(
         })
         .eq('id', template.id)
     if (error) throw new Error(error.message)
+
+    // Removed once the row no longer points at them: the old copy stays whole until the new one is saved.
+    if (options.replace) {
+        const kept = new Set(archives.map(entry => entry.path))
+        await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, previous.map(entry => entry.path).filter(path => !kept.has(path))).catch(() => {})
+    }
 
     await pingTemplateRevalidate(template.slug, null, [])
     return { captured, warnings }

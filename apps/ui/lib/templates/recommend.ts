@@ -27,7 +27,7 @@ const MAX_CONNECTORS = 4
 // `unlisted` exists precisely so a template appears in no listing, and an email nobody asked for is
 // a listing. `show_in_library` is the right second gate: the call to action opens the in-app
 // library, so what the marketplace shows has no say here.
-const RECOMMEND_FILTERS: Filters<'templates'> = { status: ['published'], show_in_library: true }
+const RECOMMEND_FILTERS: Filters<'templates'> = { status: ['published'], show_in_library: true, organization_id: { isNull: true } }
 
 const RECOMMEND_COLUMNS = ['slug', 'title', 'tagline', 'category', 'featured', 'published_at', 'connectors', 'agents', 'agent_archives', 'setup_minutes', 'pricing_model', 'updated_at', 'card_image_dark_url'] as const
 

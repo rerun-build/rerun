@@ -30,10 +30,11 @@ import { Browser, ScaledFrame } from './Browser'
 import { SeatsDialog } from './SeatsDialog'
 import { isEmail, wholeCredits } from './input'
 import { SquareLogo } from './SquareLogo'
+import { TemplateChecklist, type PickableTemplate } from './TemplatePicker'
 import type { ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 
-export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null }
+export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null; templateIds: string[] }
 
 export type AddPlace = { seats: number; floor: number; onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>; onChange: (seats: number) => Promise<ConsoleResult> }
 
@@ -50,10 +51,12 @@ type NewWorkspaceViewProps = {
     // At the maximum, for an organization that pays on its own: one more place, bought from here.
     addPlace?: AddPlace | null
     block: WriteBlock | null
+    // The agency's templates, installed in it once it is set up.
+    templates?: PickableTemplate[]
     onCreate: (workspace: NewWorkspace) => Promise<ConsoleResult<CreatedWorkspace>>
 }
 
-export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, addPlace = null, block, onCreate }: NewWorkspaceViewProps) {
+export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, addPlace = null, block, templates = [], onCreate }: NewWorkspaceViewProps) {
     const t = useTranslations('organization.create')
     const tWorkspaces = useTranslations('organization.workspaces')
     const errorText = useErrorText()
@@ -65,6 +68,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
     const [logo, setLogo] = useState<{ file: File; url: string } | null>(null)
     const [logoTooLarge, setLogoTooLarge] = useState(false)
     const [picked, setPicked] = useState<number | null>(null)
+    const [templateIds, setTemplateIds] = useState<string[]>([])
     const [requestId] = useState(() => randomUuid())
     const [error, setError] = useState<string | null>(null)
     const [creating, setCreating] = useState(false)
@@ -93,7 +97,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
         creatingNow.current = true
         setCreating(true)
         setError(null)
-        const result = await onCreate({ name: name.trim(), adminEmail, logo: logo?.file ?? null, starting: credits > 0 ? { credits, requestId } : null })
+        const result = await onCreate({ name: name.trim(), adminEmail, logo: logo?.file ?? null, starting: credits > 0 ? { credits, requestId } : null, templateIds })
         creatingNow.current = false
         setCreating(false)
         if (result.ok) setCreated(result)
@@ -157,6 +161,11 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                                 <Field label={t('email')} htmlFor="new-workspace-email" error={emailLeft && email && !isEmail(adminEmail) ? t('emailInvalid') : undefined}>
                                     <Input id="new-workspace-email" type="email" required placeholder={t('emailPlaceholder')} value={email} onBlur={() => setEmailLeft(true)} onChange={event => setEmail(event.target.value)} />
                                 </Field>
+                                {templates.length > 0 && (
+                                    <Field label={t('templates')} optional helperText={t('templatesHint')}>
+                                        <TemplateChecklist templates={templates} picked={templateIds} onChange={setTemplateIds} />
+                                    </Field>
+                                )}
                                 <StartingCreditField credits={credits} reserve={reserve} onPick={setPicked} />
                                 {error && <p className="text-sm text-destructive">{error}</p>}
                             </form>

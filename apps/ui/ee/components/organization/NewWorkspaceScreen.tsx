@@ -9,22 +9,23 @@ import { runOrganizationSeatsChange } from '@/ee/lib/billing/plan-payment'
 
 import { useCanAddPlace, useConsole, useWriteBlock } from './ConsoleProvider'
 import { NewWorkspaceView, type NewWorkspace } from './NewWorkspaceView'
+import type { PickableTemplate } from './TemplatePicker'
 import { useConsoleChange } from './useConsoleChange'
 
-export function NewWorkspaceScreen({ email }: { email: string }) {
+export function NewWorkspaceScreen({ email, templates }: { email: string; templates: PickableTemplate[] }) {
     const locale = useLocale()
     const { brand, placesTaken, maxWorkspaces, reserveMicros, reload } = useConsole()
     const block = useWriteBlock()
     const canAddPlace = useCanAddPlace()
     const { submit } = useConsoleChange(reload)
 
-    const create = ({ name, adminEmail, logo, starting }: NewWorkspace) => {
+    const create = ({ name, adminEmail, logo, starting, templateIds }: NewWorkspace) => {
         const form = new FormData()
         form.append('name', name)
         form.append('adminEmail', adminEmail)
         if (isStableLocale(locale)) form.append('locale', locale)
         if (logo) form.append('logoFile', logo)
-        return submit(() => createOrganizationWorkspaceAction(form, starting ?? undefined))
+        return submit(() => createOrganizationWorkspaceAction(form, starting ?? undefined, templateIds))
     }
 
     return (
@@ -35,6 +36,7 @@ export function NewWorkspaceScreen({ email }: { email: string }) {
             limitReached={placesTaken >= maxWorkspaces ? maxWorkspaces : null}
             addPlace={canAddPlace ? { seats: maxWorkspaces, floor: placesTaken, onQuote: quoteOrganizationSeatsAction, onChange: seats => submit(() => runOrganizationSeatsChange(seats)) } : null}
             block={block}
+            templates={templates}
             onCreate={create}
         />
     )

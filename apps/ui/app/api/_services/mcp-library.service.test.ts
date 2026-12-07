@@ -7,8 +7,8 @@ const mocks = vi.hoisted(() => ({
     templateAccessByWorkspace: vi.fn(),
     installTemplate: vi.fn(),
     assertTemplateInstallable: vi.fn(),
-    selectMany: vi.fn(),
-    selectMaybeSingle: vi.fn(),
+    libraryScopeOf: vi.fn(),
+    libraryRowsInScope: vi.fn(),
     dispatchVaultTool: vi.fn(),
 }))
 
@@ -21,24 +21,23 @@ vi.mock('@/lib/templates/library', () => ({
     toLibraryTemplates: (rows: Record<string, unknown>[]) => rows.map(row => ({ tags: [], connectors: [], pricing: { model: 'free', amountCents: 0, currency: 'usd' }, setupMinutes: 5, featured: false, owned: true, archiveAgentNames: ['Scout'], ...row })),
 }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({ service: true }) }))
-vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: mocks.selectMany, selectMaybeSingle: mocks.selectMaybeSingle }))
+vi.mock('@/lib/templates/library-scope', () => ({ libraryScopeOf: mocks.libraryScopeOf, libraryRowsInScope: mocks.libraryRowsInScope }))
 vi.mock('./mcp-vault.service', () => ({ dispatchVaultTool: mocks.dispatchVaultTool }))
 
 const { dispatchLibraryTool } = await import('./mcp-library.service')
 
 const MEMBER: Actor = { kind: 'user', userId: 'u-ada', workspaceId: 7, role: 'member', boxScope: 'all' }
+const SCOPE = { workspaceId: 7, organizationId: null, organizationStaff: false, rerunTemplates: true }
 
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.templateAccessByWorkspace.mockResolvedValue(new Map())
-    mocks.selectMaybeSingle.mockResolvedValue({ data: { organization_id: null } })
-    mocks.selectMany.mockResolvedValue({
-        data: [
-            { slug: 'linkedin-ghostwriter', title: 'LinkedIn ghostwriter', tagline: 'Posts every week', category: 'creators' },
-            { slug: 'crm', title: 'CRM', tagline: 'Leads', category: 'sales', featured: true, owned: false, pricing: { model: 'one_time', amountCents: 4900, currency: 'usd' } },
-            { slug: 'editorial', title: 'Editorial only', tagline: '', category: 'sales', archiveAgentNames: [] },
-        ],
-    })
+    mocks.libraryScopeOf.mockResolvedValue(SCOPE)
+    mocks.libraryRowsInScope.mockResolvedValue([
+        { slug: 'linkedin-ghostwriter', title: 'LinkedIn ghostwriter', tagline: 'Posts every week', category: 'creators' },
+        { slug: 'crm', title: 'CRM', tagline: 'Leads', category: 'sales', featured: true, owned: false, pricing: { model: 'one_time', amountCents: 4900, currency: 'usd' } },
+        { slug: 'editorial', title: 'Editorial only', tagline: '', category: 'sales', archiveAgentNames: [] },
+    ])
 })
 
 describe('search_template_library', () => {
@@ -49,7 +48,8 @@ describe('search_template_library', () => {
             { slug: 'crm', owned: false },
             { slug: 'linkedin-ghostwriter', owned: true },
         ])
-        expect(mocks.selectMany).toHaveBeenCalledWith({ service: true }, 'templates', ['slug'], { status: 'published', show_in_library: true }, { column: 'published_at', ascending: false })
+        expect(mocks.libraryScopeOf).toHaveBeenCalledWith({ service: true }, { workspaceId: 7, organizationStaff: false, userId: 'u-ada' })
+        expect(mocks.libraryRowsInScope).toHaveBeenCalledWith({ service: true }, SCOPE)
     })
 
     it('filters by words and category', async () => {
@@ -58,7 +58,7 @@ describe('search_template_library', () => {
     })
 
     it('shows a workspace an organization manages only what it already holds', async () => {
-        mocks.selectMaybeSingle.mockResolvedValue({ data: { organization_id: 'org-1' } })
+        mocks.libraryScopeOf.mockResolvedValue({ ...SCOPE, organizationId: 'org-1' })
         await expect(dispatchLibraryTool(MEMBER, 'search_template_library', {})).resolves.toMatchObject({ total: 1, templates: [{ slug: 'linkedin-ghostwriter' }] })
     })
 })
@@ -68,7 +68,7 @@ describe('install_template', () => {
         mocks.installTemplate.mockResolvedValue({ imported: 2, inactive: 0, agentIds: ['a1', 'a2'], failed: [], warnings: [], alreadyInstalled: false })
         await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'box-sales' })).resolves.toEqual({ installed: 2, inactive: 0, agentIds: ['a1', 'a2'] })
         expect(mocks.assertSpaceAccess).toHaveBeenCalledWith('box-sales', 'manage', MEMBER)
-        expect(mocks.assertTemplateInstallable).toHaveBeenCalledWith({ service: true }, 'crm', { workspaceId: 7, userId: 'u-ada', isPlatformAdmin: false })
+        expect(mocks.assertTemplateInstallable).toHaveBeenCalledWith({ service: true }, 'crm', { workspaceId: 7, userId: 'u-ada', isPlatformAdmin: false, organizationStaff: false })
         expect(mocks.installTemplate).toHaveBeenCalledWith({ service: true }, 'crm', { workspaceId: 7, spaceId: 'box-sales', actor: MEMBER })
     })
 

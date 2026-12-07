@@ -61,11 +61,11 @@ describe('the protocol', () => {
 })
 
 describe('tools/list', () => {
-    it('lists every operation and the workspace tools once, without the templates', async () => {
+    it('lists every operation and the workspace tools once, with the templates of the organization and not those of the library', async () => {
         const names = (await toolsOf()).map(tool => tool.name)
         expect(new Set(names).size).toBe(names.length)
-        expect(names).toEqual(expect.arrayContaining(['get_organization', 'create_workspace', 'create_coworker', 'update_organization_brand', 'invite_team_member', 'list_skills', 'upsert_skill']))
-        for (const absent of ['list_workspace_tools', 'run_workspace_tool', 'create_agent', 'list_agents', 'list_spaces', 'list_templates', 'create_template', 'install_template', 'search_template_library']) expect(names).not.toContain(absent)
+        expect(names).toEqual(expect.arrayContaining(['get_organization', 'create_workspace', 'create_coworker', 'update_organization_brand', 'invite_team_member', 'list_skills', 'upsert_skill', 'list_templates', 'create_template', 'capture_template', 'install_templates']))
+        for (const absent of ['list_workspace_tools', 'run_workspace_tool', 'create_agent', 'list_agents', 'list_spaces', 'install_template', 'search_template_library']) expect(names).not.toContain(absent)
     })
 
     it('lists a workspace tool an operation serves under the same name as that operation', async () => {
@@ -140,7 +140,7 @@ describe('tools/call', () => {
     })
 
     it('knows no tool outside its list', async () => {
-        for (const name of ['run_workspace_tool', 'list_templates', 'nothing']) {
+        for (const name of ['run_workspace_tool', 'search_template_library', 'nothing']) {
             const result = await callTool(name, { workspaceId: 4 })
             expect(result.isError, name).toBe(true)
             expect(JSON.parse(result.content[0].text), name).toMatchObject({ error: { code: 'not_found' } })

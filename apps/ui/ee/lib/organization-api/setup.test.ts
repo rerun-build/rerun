@@ -4,12 +4,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { memoryDatabase, type MemoryDatabase } from '@/ee/test/memory-database'
 import { API_ORGANIZATION, API_USER, apiCall } from '@/ee/test/organization-api-call'
 
-const mocks = vi.hoisted(() => ({ db: null as unknown as { client: unknown }, context: vi.fn(), tool: vi.fn(), emit: vi.fn(), trigger: vi.fn() }))
+const mocks = vi.hoisted(() => ({ db: null as unknown as { client: unknown }, context: vi.fn(), tool: vi.fn(), emit: vi.fn(), trigger: vi.fn(), install: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.db.client }))
 vi.mock('@/ee/services/organization-context.service', () => ({ organizationContextFor: mocks.context }))
 vi.mock('./workspace-tools', () => ({ runAccountTool: mocks.tool }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: mocks.emit }))
 vi.mock('@rerun/cloud/tasks', () => ({ triggerTask: mocks.trigger }))
+vi.mock('@/ee/services/organization-templates.service', () => ({ installOrganizationTemplates: mocks.install }))
 
 const { failWorkspaceSetup, runWorkspaceSetup, startWorkspaceSetup, WORKSPACE_SETUP_TASK } = await import('./setup')
 
@@ -21,7 +22,7 @@ let spaces = 0
 
 const setupOf = () => db.rows('workspaces')[0].organization_setup as WorkspaceSetup | null
 const stepsOf = () => Object.fromEntries((setupOf()?.steps ?? []).map(step => [step.name, step.status]))
-const payload = (spec: { boxes?: { name: string }[]; coworkers?: { name: string; box: string; soul?: string }[] }) => ({ boxes: [], coworkers: [], ...spec, organizationId: API_ORGANIZATION, userId: API_USER, workspaceId: WORKSPACE })
+const payload = (spec: { boxes?: { name: string }[]; coworkers?: { name: string; box: string; soul?: string }[]; templates?: { id: string; box?: string }[] }) => ({ boxes: [], coworkers: [], ...spec, organizationId: API_ORGANIZATION, userId: API_USER, workspaceId: WORKSPACE })
 const toolCalls = () => mocks.tool.mock.calls.map(([, , , name, args]) => [name, args])
 
 function open(setup: WorkspaceSetup | null = null, existingBoxes: string[] = [], existingCoworkers: { name: string; box: string }[] = []) {
@@ -42,6 +43,7 @@ beforeEach(() => {
     mocks.context.mockResolvedValue(ctx)
     mocks.emit.mockResolvedValue(undefined)
     mocks.trigger.mockResolvedValue({ id: 'run_1' })
+    mocks.install.mockResolvedValue([])
     mocks.tool.mockImplementation(async (_ctx: unknown, _access: unknown, workspaceId: number, name: string, args: { names?: string[] }) => {
         if (name === 'create_boxes') {
             for (const box of args.names ?? []) db.rows('spaces').push({ id: `space-${++spaces}`, workspace_id: workspaceId, name: box, created_at: new Date(Date.now() + spaces).toISOString() })
@@ -157,6 +159,42 @@ describe('runWorkspaceSetup', () => {
         expect(mocks.tool).not.toHaveBeenCalled()
         expect(done).toMatchObject({ status: 'failed', steps: [{ name: 'boxes', status: 'ready' }, { name: 'coworker:1:Ada', status: 'failed', error: expect.stringContaining('left the organization') }] })
         expect(mocks.emit).toHaveBeenCalledWith(WORKSPACE, expect.objectContaining({ type: 'workspace.setup_failed' }), { waitForFirstAttempt: true })
+    })
+})
+
+const DESK = '11111111-1111-4111-8111-111111111111'
+const LISTING = '22222222-2222-4222-8222-222222222222'
+
+describe('the templates of a setup', () => {
+    it('writes a step for each template, after the Boxes and the coworkers', async () => {
+        await startWorkspaceSetup(ctx, WORKSPACE, { boxes: [{ name: 'Sales' }], coworkers: [{ name: 'Ada', box: 'Sales' }], templates: [{ id: DESK }] })
+        expect(setupOf()?.steps.map(step => step.name)).toEqual(['boxes', 'coworker:1:Ada', `template:1:${DESK}`])
+    })
+
+    it('installs each template once the Boxes are made, in the Box it names', async () => {
+        await runWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }], templates: [{ id: DESK }, { id: LISTING, box: 'Sales' }] }))
+        expect(mocks.install.mock.calls.map(([, workspaceId, templates]) => [workspaceId, templates])).toEqual([
+            [WORKSPACE, [{ id: DESK }]],
+            [WORKSPACE, [{ id: LISTING, box: 'Sales' }]],
+        ])
+        expect(stepsOf()).toEqual({ boxes: 'ready', [`template:1:${DESK}`]: 'ready', [`template:2:${LISTING}`]: 'ready' })
+        expect(setupOf()?.status).toBe('ready')
+    })
+
+    it('fails the step of a template that could not install, with its reason, and goes on', async () => {
+        mocks.install.mockRejectedValueOnce(new Error('Template not found.'))
+        await runWorkspaceSetup(payload({ templates: [{ id: DESK }, { id: LISTING }] }))
+        expect(setupOf()?.steps).toEqual([
+            { name: `template:1:${DESK}`, status: 'failed', error: 'Template not found.' },
+            { name: `template:2:${LISTING}`, status: 'ready' },
+        ])
+        expect(setupOf()?.status).toBe('failed')
+    })
+
+    it('reads a payload written before templates could be asked for', async () => {
+        await runWorkspaceSetup(payload({ boxes: [{ name: 'Sales' }] }))
+        expect(mocks.install).not.toHaveBeenCalled()
+        expect(stepsOf()).toEqual({ boxes: 'ready' })
     })
 })
 

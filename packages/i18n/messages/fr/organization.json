@@ -13,7 +13,8 @@
         "switch": "{name}, changer de workspace",
         "alerts": "{count, plural, one {# a besoin de vous} other {# ont besoin de vous}}",
         "billing": "Facturation",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "Templates"
     },
     "suspended": {
         "title": "Cette organisation est suspendue",
@@ -81,7 +82,9 @@
             "description": "Ajoutez-en un maintenant : il est facturé aujourd’hui, au prorata, et chaque workspace garde le prix du nouveau total.",
             "add": "Ajouter un workspace pour {amount} de plus par mois"
         },
-        "noCreditHint": "Aucun : leurs coworkers tournent sur leur propre Claude ou ChatGPT."
+        "noCreditHint": "Aucun : leurs coworkers tournent sur leur propre Claude ou ChatGPT.",
+        "templates": "Templates",
+        "templatesHint": "Installés une fois le workspace prêt. Chacun est une copie."
     },
     "detail": {
         "open": "Ouvrir",
@@ -98,7 +101,8 @@
         "noCredit": "Pas encore de crédit",
         "unspent": "Pas encore dépensé",
         "daysLeft": "{days, plural, =0 {Moins d’un jour restant} one {Environ # jour restant} other {Environ # jours restants}}",
-        "ownAi": "Aucun crédit donné : leurs coworkers tournent sur leur propre IA."
+        "ownAi": "Aucun crédit donné : leurs coworkers tournent sur leur propre IA.",
+        "installTemplate": "Installer un template"
     },
     "people": {
         "you": "Vous",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "Envoyer des événements à d’autres outils"
+            },
+            "rerunTemplates": {
+                "label": "Templates Rerun",
+                "description": "Templates gratuits de Rerun dans la bibliothèque"
             }
         },
         "lockedByConfig": "Désactivé tant que la configuration des coworkers est masquée",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "Aperçu",
         "previewMode": "Clair ou sombre"
+    },
+    "templates": {
+        "title": "Templates",
+        "new": "Nouveau template",
+        "empty": {
+            "title": "Pas encore de template",
+            "description": "Capturez des coworkers configurés une fois, puis installez-les dans chaque workspace client."
+        },
+        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
+        "noDescription": "Aucune description",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "installs": "{count, plural, =0 {Jamais installé} one {Installé une fois} other {Installé # fois}}",
+        "menu": "Actions pour {name}",
+        "recapture": "Capturer à nouveau",
+        "saved": "{name} enregistré. Proposez-le à vos clients depuis la console.",
+        "recaptureGone": "Le workspace d’origine a été supprimé",
+        "delete": "Supprimer",
+        "deleteConfirm": {
+            "title": "Supprimer {name} ?",
+            "description": "Les clients ne pourront plus l’installer. Les coworkers déjà installés restent tels quels.",
+            "confirm": "Supprimer le template"
+        },
+        "reach": {
+            "label": "Qui peut l’installer",
+            "internal": {
+                "label": "Interne",
+                "summary": "Seule votre équipe l’installe"
+            },
+            "all": {
+                "label": "Tous les workspaces",
+                "summary": "Dans la bibliothèque de chaque client"
+            },
+            "chosen": {
+                "label": "Workspaces choisis",
+                "summary": "Seulement ceux que vous choisissez"
+            },
+            "chosenCount": "{count, plural, =0 {Aucun workspace} one {# workspace} other {# workspaces}}",
+            "search": "Rechercher un workspace",
+            "noMatch": "Aucun workspace ne correspond",
+            "dialogTitle": "Qui peut installer {name}",
+            "dialogDescription": "Installer crée une copie : une modification ici ne touche jamais les coworkers déjà installés."
+        },
+        "create": {
+            "title": "Nouveau template",
+            "description": "Choisissez le workspace dont il copie les coworkers.",
+            "name": "Nom",
+            "namePlaceholder": "Accueil de cabinet dentaire",
+            "summary": "Description",
+            "summaryPlaceholder": "Ce que ces coworkers font pour un client",
+            "source": "Capturé depuis",
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "continue": "Choisir les coworkers"
+        },
+        "install": {
+            "title": "Installer dans {name}",
+            "description": "Chaque template ajoute une copie de ses coworkers.",
+            "submit": "{count, plural, =0 {Installer} one {Installer # template} other {Installer # templates}}",
+            "started": "Installation dans {name}…",
+            "done": "{count, plural, one {# coworker installé} other {# coworkers installés}} dans {name}"
+        }
     }
 }

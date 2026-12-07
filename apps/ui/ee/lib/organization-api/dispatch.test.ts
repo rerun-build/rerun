@@ -59,7 +59,7 @@ describe('the parts of a call', () => {
         expect(handlers.listWorkspaces.mock.calls[0][1].query).toEqual({ limit: 50 })
         const log = vi.spyOn(console, 'error').mockImplementation(() => {})
         await runOrganizationOperation(apiCall(), 'createWorkspace', { params: {}, query: {}, body: { name: ' Acme ' } }).catch(() => {})
-        expect(handlers.createWorkspace.mock.calls[0][1].body).toEqual({ name: 'Acme', members: [], boxes: [], coworkers: [] })
+        expect(handlers.createWorkspace.mock.calls[0][1].body).toEqual({ name: 'Acme', members: [], boxes: [], coworkers: [], templates: [] })
         log.mockRestore()
     })
 

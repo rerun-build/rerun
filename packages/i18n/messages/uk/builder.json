@@ -6,6 +6,7 @@
         "settings": "Налаштування",
         "share": "Поділитися",
         "duplicate": "Дублювати",
+        "saveAsTemplate": "Зберегти як шаблон",
         "moveToBox": "Перемістити до Box",
         "noOtherBox": "Немає інших ваших Box",
         "delete": "Видалити",
@@ -65,21 +66,33 @@
             "synthesis": "Складаємо все докупи…"
         },
         "cards": {
-            "identity": { "title": "Ми вас знайшли" },
-            "audience": { "title": "Кому ви продаєте" },
-            "tools": { "title": "Помічені інструменти" },
+            "identity": {
+                "title": "Ми вас знайшли"
+            },
+            "audience": {
+                "title": "Кому ви продаєте"
+            },
+            "tools": {
+                "title": "Помічені інструменти"
+            },
             "mail": {
                 "title": "Ваша пошта",
                 "runsOn": "Пошта працює на <b>{provider}</b>"
             },
-            "social": { "title": "Де вас видно" },
-            "brand": { "title": "Ваш бренд" },
+            "social": {
+                "title": "Де вас видно"
+            },
+            "brand": {
+                "title": "Ваш бренд"
+            },
             "registry": {
                 "title": "За документами",
                 "since": "З <b>{year}</b> року",
                 "people": "Працівників: <b>{headcount}</b>"
             },
-            "person": { "title": "Це ви, {firstName}?" },
+            "person": {
+                "title": "Це ви, {firstName}?"
+            },
             "linkedin": {
                 "title": "Ваша сторінка в LinkedIn",
                 "followers": "підписників",
@@ -89,9 +102,15 @@
                 "title": "Що кажуть клієнти",
                 "count": "Відгуків у Google: <n>{count}</n>"
             },
-            "products": { "title": "Що ви продаєте" },
-            "competitors": { "title": "Ваші конкуренти" },
-            "customers": { "title": "Хто вже купує" },
+            "products": {
+                "title": "Що ви продаєте"
+            },
+            "competitors": {
+                "title": "Ваші конкуренти"
+            },
+            "customers": {
+                "title": "Хто вже купує"
+            },
             "brain": {
                 "title": "Company Brain",
                 "pages": "{count, plural, one {# сторінка, яку колеги читають} few {# сторінки, які колеги читають} many {# сторінок, які колеги читають} other {# сторінки, які колеги читають}} перед початком роботи",

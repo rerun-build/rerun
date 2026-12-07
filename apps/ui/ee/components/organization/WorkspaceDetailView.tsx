@@ -6,7 +6,7 @@ import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { ExternalLinkIcon, PlusIcon, RotateCwIcon } from '@/lib/icons'
+import { ExternalLinkIcon, Library, PlusIcon, RotateCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { DISK_CRITICAL, isQuiet } from './console-alerts'
@@ -16,6 +16,7 @@ import { InviteDialog } from './InviteDialog'
 import { ClientBoard, Dot, Page, Section } from './parts'
 import { InvitationList, PeopleList, PeopleSkeleton } from './PeopleList'
 import { SquareLogo } from './SquareLogo'
+import { InstallTemplatesDialog, type PickableTemplate } from './TemplatePicker'
 import { isBusy, isOpenable, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type CreditTransfer, type InviteAnswer, type WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import type { BuyCredit } from './BuyCreditDialog'
@@ -57,6 +58,9 @@ type WorkspaceDetailViewProps = {
     onArchive: () => void
     onRestore: () => void
     onDelete: () => void
+    // The agency's templates this workspace may receive. Without them, nothing to install.
+    templates?: PickableTemplate[]
+    onInstallTemplates?: (templateIds: string[]) => void
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
@@ -65,6 +69,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
     const blockReason = useBlockReason(block)
     const [inviting, setInviting] = useState(false)
     const [takingBack, setTakingBack] = useState(false)
+    const [installing, setInstalling] = useState(false)
     const { name, status } = workspace
     const unavailable = isOpenable(status) ? undefined : isBusy(status) ? t('detail.notReady') : t('detail.archived')
     const adminCount = members.filter(member => member.role === 'admin').length
@@ -80,7 +85,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                 <header className="flex flex-wrap items-center gap-4">
                     <SquareLogo name={name} iconUrl={workspace.iconUrl} className="size-14 rounded-2xl" />
                     <h1 className="line-clamp-2 min-w-0 flex-1 basis-40 text-2xl font-medium tracking-tight text-balance break-words">{name}</h1>
-                    <Actions {...props} blockReason={blockReason} unavailable={unavailable} onStartTakeBack={() => setTakingBack(true)} />
+                    <Actions {...props} blockReason={blockReason} unavailable={unavailable} onStartTakeBack={() => setTakingBack(true)} onStartInstall={() => setInstalling(true)} />
                 </header>
                 <div className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl ring-1 ring-border lg:grid-cols-[minmax(0,1fr)_20rem]">
                     {settingUp ? (
@@ -141,12 +146,13 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                 ]}
                 onInvite={onInvite}
             />
+            {props.onInstallTemplates && <InstallTemplatesDialog open={installing} onOpenChange={setInstalling} workspaceName={name} templates={props.templates ?? []} onInstall={props.onInstallTemplates} />}
             <CreditTransferDialog direction={takingBack ? 'takeBack' : null} onOpenChange={setTakingBack} reserveMicros={reserveMicros} workspaces={[workspace]} fixedWorkspaceId={workspace.id} onSubmit={onTakeBack} />
         </Page>
     )
 }
 
-function Actions({ workspace, machine, pending, blockReason, unavailable, onOpenWorkspace, onRestart, onArchive, onRestore, onDelete, onStartTakeBack }: WorkspaceDetailViewProps & { blockReason?: string; unavailable?: string; onStartTakeBack: () => void }) {
+function Actions({ workspace, machine, pending, blockReason, unavailable, onOpenWorkspace, onRestart, onArchive, onRestore, onDelete, onStartTakeBack, templates = [], onInstallTemplates, onStartInstall }: WorkspaceDetailViewProps & { blockReason?: string; unavailable?: string; onStartTakeBack: () => void; onStartInstall: () => void }) {
     const t = useTranslations('organization')
     const { name, status, creditMicros } = workspace
     const archived = !isOpenable(status) && status !== 'archiving'
@@ -159,6 +165,14 @@ function Actions({ workspace, machine, pending, blockReason, unavailable, onOpen
     const restorable = archived && status !== 'restoring'
     return (
         <div className="flex shrink-0 gap-2">
+            {onInstallTemplates && templates.length > 0 && !restorable && (
+                <TooltipDisabledReason reason={blockReason ?? unavailable}>
+                    <Button variant="outline" disabled={!!blockReason || !!unavailable} onClick={onStartInstall}>
+                        <Library />
+                        {t('detail.installTemplate')}
+                    </Button>
+                </TooltipDisabledReason>
+            )}
             <WorkspaceMenu name={name} archived={archived} busy={pending === 'restart' || pending === 'archive' || pending === 'delete'} reasons={reasons} onRestart={onRestart} onTakeBack={onStartTakeBack} onArchive={onArchive} onDelete={onDelete} />
             {restorable ? (
                 <TooltipDisabledReason reason={lifecycle}>

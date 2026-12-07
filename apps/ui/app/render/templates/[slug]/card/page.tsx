@@ -41,7 +41,7 @@ export default async function TemplateCardRenderPage({ params, searchParams }: {
     const [{ slug }, search] = await Promise.all([params, searchParams])
 
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'templates', RENDER_COLUMNS, { slug })
+    const { data } = await selectMaybeSingle(supabase, 'templates', RENDER_COLUMNS, { slug, organization_id: { isNull: true } })
     if (!data) notFound()
 
     const agents = agentsFromRow.parse(data.agents)

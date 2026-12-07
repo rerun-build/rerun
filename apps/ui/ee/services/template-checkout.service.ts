@@ -31,7 +31,7 @@ export async function createTemplateCheckoutSession(slug: string): Promise<Templ
     refuseManagedWorkspace(current)
     const supabase = createServiceRoleClient()
 
-    const { data: template } = await selectMaybeSingle(supabase, 'templates', CHECKOUT_COLUMNS, { slug })
+    const { data: template } = await selectMaybeSingle(supabase, 'templates', CHECKOUT_COLUMNS, { slug, organization_id: { isNull: true } })
     if (!template || !isPublicStatus(template.status as TemplateStatus)) throw new AppError('templateUnavailable')
 
     if (template.pricing_model === 'free') return { kind: 'free' }

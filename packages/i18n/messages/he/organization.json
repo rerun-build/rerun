@@ -13,7 +13,8 @@
         "switch": "{name}, להחליף סביבת עבודה",
         "alerts": "{count, plural, one {דבר אחד מחכה לך} two {# דברים מחכים לך} other {# דברים מחכים לך}}",
         "billing": "חיובים",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "תבניות"
     },
     "suspended": {
         "title": "הארגון הזה מושעה",
@@ -81,7 +82,9 @@
             "description": "אפשר להוסיף אחת עכשיו: היא מחויבת היום באופן יחסי, וכל סביבת עבודה מקבלת את המחיר של הסכום החדש.",
             "add": "להוסיף סביבת עבודה ב-{amount} נוספים לחודש"
         },
-        "noCreditHint": "ללא: העמיתים שלהם רצים על Claude או ChatGPT משלהם."
+        "noCreditHint": "ללא: העמיתים שלהם רצים על Claude או ChatGPT משלהם.",
+        "templates": "תבניות",
+        "templatesHint": "מותקנות אחרי שסביבת העבודה מוכנה. כל אחת היא עותק."
     },
     "detail": {
         "open": "לפתוח",
@@ -98,7 +101,8 @@
         "noCredit": "עדיין אין קרדיט",
         "unspent": "עדיין לא נוצל",
         "daysLeft": "{days, plural, =0 {נשאר פחות מיום} one {נשאר בערך יום אחד} two {נשארו בערך יומיים} other {נשארו בערך # ימים}}",
-        "ownAi": "לא ניתן קרדיט: העמיתים שלהם רצים על AI משלהם."
+        "ownAi": "לא ניתן קרדיט: העמיתים שלהם רצים על AI משלהם.",
+        "installTemplate": "להתקין תבנית"
     },
     "people": {
         "you": "אתה",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "שליחת אירועים לכלים אחרים"
+            },
+            "rerunTemplates": {
+                "label": "תבניות Rerun",
+                "description": "תבניות חינמיות של Rerun בספרייה"
             }
         },
         "lockedByConfig": "כבוי כל עוד הגדרת העמיתים מוסתרת",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "תצוגה מקדימה",
         "previewMode": "בהיר או כהה"
+    },
+    "templates": {
+        "title": "תבניות",
+        "new": "תבנית חדשה",
+        "empty": {
+            "title": "עדיין אין תבניות",
+            "description": "אפשר לשמור עמיתים שהגדרת פעם אחת, ואז להתקין אותם בכל סביבת עבודה של לקוח."
+        },
+        "board": "{name}, {count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
+        "noDescription": "אין תיאור",
+        "coworkers": "{count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
+        "installs": "{count, plural, =0 {לא הותקנה אף פעם} one {הותקנה פעם אחת} two {הותקנה פעמיים} other {הותקנה # פעמים}}",
+        "menu": "פעולות עבור {name}",
+        "recapture": "ללכוד מחדש",
+        "saved": "התבנית {name} נשמרה. אפשר להציע אותה ללקוחות שלך מהקונסולה.",
+        "recaptureGone": "סביבת העבודה שממנה היא הגיעה נמחקה",
+        "delete": "למחוק",
+        "deleteConfirm": {
+            "title": "למחוק את {name}?",
+            "description": "לקוחות לא יוכלו להתקין אותה יותר. עמיתים שכבר הותקנו נשארים כמו שהם.",
+            "confirm": "למחוק את התבנית"
+        },
+        "reach": {
+            "label": "מי יכול להתקין אותה",
+            "internal": {
+                "label": "פנימי",
+                "summary": "רק הצוות שלך מתקין אותה"
+            },
+            "all": {
+                "label": "כל סביבות העבודה",
+                "summary": "בספרייה של כל לקוח"
+            },
+            "chosen": {
+                "label": "סביבות עבודה נבחרות",
+                "summary": "רק אלה שבחרת"
+            },
+            "chosenCount": "{count, plural, =0 {אין סביבות עבודה} one {סביבת עבודה אחת} two {# סביבות עבודה} other {# סביבות עבודה}}",
+            "search": "חיפוש סביבות עבודה",
+            "noMatch": "אין סביבת עבודה תואמת",
+            "dialogTitle": "מי יכול להתקין את {name}",
+            "dialogDescription": "ההתקנה יוצרת עותק: שינוי כאן אף פעם לא משפיע על עמיתים שכבר הותקנו."
+        },
+        "create": {
+            "title": "תבנית חדשה",
+            "description": "יש לבחור את סביבת העבודה שאת העמיתים שלה היא מעתיקה.",
+            "name": "שם",
+            "namePlaceholder": "קבלה במרפאת שיניים",
+            "summary": "תיאור",
+            "summaryPlaceholder": "מה העמיתים האלה עושים בשביל לקוח",
+            "source": "נלכדה מתוך",
+            "coworkers": "{count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
+            "continue": "לבחור עמיתים"
+        },
+        "install": {
+            "title": "להתקין ב-{name}",
+            "description": "כל תבנית מוסיפה עותק של העמיתים שלה.",
+            "submit": "{count, plural, =0 {להתקין} one {להתקין תבנית אחת} two {להתקין # תבניות} other {להתקין # תבניות}}",
+            "started": "ההתקנה ב-{name} מתבצעת…",
+            "done": "{count, plural, one {עמית אחד הותקן} two {# עמיתים הותקנו} other {# עמיתים הותקנו}} ב-{name}"
+        }
     }
 }

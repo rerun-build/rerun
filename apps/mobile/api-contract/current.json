@@ -8323,6 +8323,9 @@
                                                         "publish": {
                                                             "type": "boolean"
                                                         },
+                                                        "rerunTemplates": {
+                                                            "type": "boolean"
+                                                        },
                                                         "routines": {
                                                             "type": "boolean"
                                                         },
@@ -8349,6 +8352,7 @@
                                                         "usage",
                                                         "auditLog",
                                                         "createCoworkers",
+                                                        "rerunTemplates",
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
@@ -11047,6 +11051,9 @@
                                                         "publish": {
                                                             "type": "boolean"
                                                         },
+                                                        "rerunTemplates": {
+                                                            "type": "boolean"
+                                                        },
                                                         "routines": {
                                                             "type": "boolean"
                                                         },
@@ -11073,6 +11080,7 @@
                                                         "usage",
                                                         "auditLog",
                                                         "createCoworkers",
+                                                        "rerunTemplates",
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
@@ -12521,6 +12529,9 @@
                                                     "publish": {
                                                         "type": "boolean"
                                                     },
+                                                    "rerunTemplates": {
+                                                        "type": "boolean"
+                                                    },
                                                     "routines": {
                                                         "type": "boolean"
                                                     },
@@ -12547,6 +12558,7 @@
                                                     "usage",
                                                     "auditLog",
                                                     "createCoworkers",
+                                                    "rerunTemplates",
                                                     "computer",
                                                     "connectApps",
                                                     "routines",

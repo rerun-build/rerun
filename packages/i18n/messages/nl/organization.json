@@ -13,7 +13,8 @@
         "switch": "{name}, workspace wisselen",
         "alerts": "{count, plural, one {# heeft je nodig} other {# hebben je nodig}}",
         "billing": "Facturatie",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "Templates"
     },
     "suspended": {
         "title": "Deze organisatie is opgeschort",
@@ -81,7 +82,9 @@
             "description": "Voeg er nu een toe: die wordt vandaag naar rato in rekening gebracht, en elke workspace krijgt de prijs van het nieuwe totaal.",
             "add": "Een workspace toevoegen voor {amount} extra per maand"
         },
-        "noCreditHint": "Geen: hun coworkers draaien op hun eigen Claude of ChatGPT."
+        "noCreditHint": "Geen: hun coworkers draaien op hun eigen Claude of ChatGPT.",
+        "templates": "Templates",
+        "templatesHint": "Geïnstalleerd zodra de workspace klaarstaat. Elke template is een kopie."
     },
     "detail": {
         "open": "Openen",
@@ -98,7 +101,8 @@
         "noCredit": "Nog geen tegoed",
         "unspent": "Nog niets uitgegeven",
         "daysLeft": "{days, plural, =0 {Minder dan een dag over} one {Nog ongeveer # dag} other {Nog ongeveer # dagen}}",
-        "ownAi": "Geen tegoed gegeven: hun coworkers draaien op hun eigen AI."
+        "ownAi": "Geen tegoed gegeven: hun coworkers draaien op hun eigen AI.",
+        "installTemplate": "Template installeren"
     },
     "people": {
         "you": "Jij",
@@ -850,6 +854,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "Gebeurtenissen naar andere tools sturen"
+            },
+            "rerunTemplates": {
+                "label": "Rerun-templates",
+                "description": "Gratis templates van Rerun in de bibliotheek"
             }
         },
         "lockedByConfig": "Uit zolang de coworker-instellingen verborgen zijn",
@@ -1040,5 +1048,65 @@
         },
         "previewTitle": "Voorbeeld",
         "previewMode": "Licht of donker"
+    },
+    "templates": {
+        "title": "Templates",
+        "new": "Nieuwe template",
+        "empty": {
+            "title": "Nog geen template",
+            "description": "Leg coworkers vast die je één keer hebt ingesteld en installeer ze daarna in elke klantworkspace."
+        },
+        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
+        "noDescription": "Geen beschrijving",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "installs": "{count, plural, =0 {Nooit geïnstalleerd} one {Eén keer geïnstalleerd} other {# keer geïnstalleerd}}",
+        "menu": "Acties voor {name}",
+        "recapture": "Opnieuw vastleggen",
+        "saved": "{name} opgeslagen. Bied hem je klanten aan vanuit de console.",
+        "recaptureGone": "De workspace waar hij vandaan kwam is verwijderd",
+        "delete": "Verwijderen",
+        "deleteConfirm": {
+            "title": "{name} verwijderen?",
+            "description": "Klanten kunnen hem niet meer installeren. Coworkers die al geïnstalleerd zijn, blijven zoals ze zijn.",
+            "confirm": "Template verwijderen"
+        },
+        "reach": {
+            "label": "Wie hem kan installeren",
+            "internal": {
+                "label": "Intern",
+                "summary": "Alleen je team installeert hem"
+            },
+            "all": {
+                "label": "Alle workspaces",
+                "summary": "In de bibliotheek van elke klant"
+            },
+            "chosen": {
+                "label": "Gekozen workspaces",
+                "summary": "Alleen de workspaces die je kiest"
+            },
+            "chosenCount": "{count, plural, =0 {Geen workspace} one {# workspace} other {# workspaces}}",
+            "search": "Workspaces zoeken",
+            "noMatch": "Geen workspace gevonden",
+            "dialogTitle": "Wie {name} kan installeren",
+            "dialogDescription": "Installeren maakt een kopie: een wijziging hier raakt nooit coworkers die al geïnstalleerd zijn."
+        },
+        "create": {
+            "title": "Nieuwe template",
+            "description": "Kies de workspace waarvan hij de coworkers kopieert.",
+            "name": "Naam",
+            "namePlaceholder": "Receptie tandartspraktijk",
+            "summary": "Beschrijving",
+            "summaryPlaceholder": "Wat deze coworkers voor een klant doen",
+            "source": "Vastgelegd uit",
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "continue": "Coworkers kiezen"
+        },
+        "install": {
+            "title": "Installeren in {name}",
+            "description": "Elke template voegt een kopie van zijn coworkers toe.",
+            "submit": "{count, plural, =0 {Installeren} one {# template installeren} other {# templates installeren}}",
+            "started": "Installeren in {name}…",
+            "done": "{count, plural, one {# coworker geïnstalleerd} other {# coworkers geïnstalleerd}} in {name}"
+        }
     }
 }

@@ -15,6 +15,8 @@ const RERUN_KEYS = [
     /^emails\.creatorInvite\./,
     /^errors\.(machineBelongsToCloud|serversManagedByCloud|templateAuthoringExpertOnly)$/,
     /^kit\.experts\./,
+    // The agency's console names Rerun's own templates, next to the agency's: its brand would say the opposite.
+    /^organization\.access\.features\.rerunTemplates\./,
     /^templates\.(expert|payouts|pricing|revenue)\./,
     /^templates\.library\.empty\./,
 ]

@@ -100,11 +100,16 @@ function useNear<Element extends HTMLElement>() {
 
 export function ClientBoard({ workspace, maxZoom = 0.9, className }: { workspace: ConsoleWorkspace; maxZoom?: number; className?: string }) {
     const t = useTranslations('organization.workspaces')
+    return <CoworkersBoard coworkers={workspace.coworkers} label={t('board', { name: workspace.name, count: workspace.coworkerCount })} maxZoom={maxZoom} className={className} />
+}
+
+type BoardCoworker = Pick<ConsoleWorkspace['coworkers'][number], 'id' | 'name' | 'look'> & { status?: ConsoleWorkspace['coworkers'][number]['status'] }
+
+export function CoworkersBoard({ coworkers, label, maxZoom = 0.9, className }: { coworkers: BoardCoworker[]; label: string; maxZoom?: number; className?: string }) {
     const { ref, near } = useNear<HTMLDivElement>()
-    const { coworkers } = workspace
     const agents = useMemo<BoardAgent[]>(() => coworkers.map(({ id, name, look, status }) => ({ key: id, name, look, status, connectorSlugs: [] })), [coworkers])
     return (
-        <div ref={ref} role="img" aria-label={t('board', { name: workspace.name, count: workspace.coworkerCount })} className={cn('relative overflow-hidden bg-background', className)}>
+        <div ref={ref} role="img" aria-label={label} className={cn('relative overflow-hidden bg-background', className)}>
             <div inert className="size-full">
                 {near && <TemplateBoardPreview agents={agents} connectors={[]} maxZoom={maxZoom} className="pointer-events-none size-full" />}
             </div>

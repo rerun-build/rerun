@@ -9,7 +9,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     const { format, fresh } = readOgRequest(req)
 
     const supabase = createServiceRoleClient()
-    const { data } = await selectMaybeSingle(supabase, 'templates', ['updated_at'] as const, { slug })
+    const { data } = await selectMaybeSingle(supabase, 'templates', ['updated_at'] as const, { slug, organization_id: { isNull: true } })
     if (!data) return ogFallbackResponse(req)
 
     // The version travels in the captured URL, so it is part of the cache key on both sides: editing

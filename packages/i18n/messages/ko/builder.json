@@ -6,6 +6,7 @@
         "settings": "설정",
         "share": "공유",
         "duplicate": "복제",
+        "saveAsTemplate": "템플릿으로 저장",
         "moveToBox": "Box로 이동",
         "noOtherBox": "관리하는 다른 Box가 없어요",
         "delete": "삭제",

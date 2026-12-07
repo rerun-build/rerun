@@ -65,7 +65,7 @@ curl -s https://app.rerun.build/api/mcp/organization \
 `tools/list` answers two kinds of tools, filtered by the key:
 
 - **One tool per operation of the API**, named after it in snake case: [Create workspace](/api/organization/reference/workspaces/create-workspace) is `create_workspace`, [Allocate credit](/api/organization/reference/credit/allocate-credit) is `allocate_credit`. Its arguments are the path parameters, the query and the body of the operation, in one object. Each page of the [reference](/api/organization/overview#reference) names its tool. Only [List workspace tools](/api/organization/reference/workspace-tools/list-workspace-tools) and [Run workspace tool](/api/organization/reference/workspace-tools/run-workspace-tool) have none: here, each workspace tool is a tool of its own.
-- **Every tool of the [workspace MCP server](/api/introduction#tool-index)**, with one more required argument, `workspaceId`, the client's workspace it runs in, by its id from `list_workspaces`. The tools that create, read, change and delete Boxes and coworkers are listed once, as operations (`create_boxes`, `list_coworkers`, `create_coworker`…). The template tools are not part of it.
+- **Every tool of the [workspace MCP server](/api/introduction#tool-index)**, with one more required argument, `workspaceId`, the client's workspace it runs in, by its id from `list_workspaces`. The tools that create, read, change and delete Boxes and coworkers are listed once, as operations (`create_boxes`, `list_coworkers`, `create_coworker`…). The tools of Rerun's template library are not part of it: your own templates are operations (`list_templates`, `create_template`, `install_templates`…).
 
 The workspace tools it lists:
 

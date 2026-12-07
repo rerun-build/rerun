@@ -79,7 +79,8 @@
         "switch": "{name}, change workspace",
         "alerts": "{count, plural, one {# needs you} other {# need you}}",
         "billing": "Billing",
-        "offer": "White label"
+        "offer": "White label",
+        "templates": "Templates"
     },
     "suspended": {
         "title": "This organization is suspended",
@@ -147,7 +148,9 @@
             "description": "Add one now: it is charged today, prorated, and every workspace keeps the price of the new total.",
             "add": "Add a workspace for {amount} more per month"
         },
-        "noCreditHint": "None: their coworkers run on their own Claude or ChatGPT."
+        "noCreditHint": "None: their coworkers run on their own Claude or ChatGPT.",
+        "templates": "Templates",
+        "templatesHint": "Installed once the workspace is set up. Each one is a copy."
     },
     "detail": {
         "open": "Open",
@@ -164,7 +167,8 @@
         "noCredit": "No credit yet",
         "unspent": "Not spent yet",
         "daysLeft": "{days, plural, =0 {Less than a day left} one {About # day left} other {About # days left}}",
-        "ownAi": "No credit given: their coworkers run on their own AI."
+        "ownAi": "No credit given: their coworkers run on their own AI.",
+        "installTemplate": "Install template"
     },
     "people": {
         "you": "You",
@@ -916,6 +920,10 @@
             "webhooks": {
                 "label": "Webhooks",
                 "description": "Send events to other tools"
+            },
+            "rerunTemplates": {
+                "label": "Rerun templates",
+                "description": "Free templates of Rerun in the library"
             }
         },
         "lockedByConfig": "Off while coworker setup is hidden",
@@ -1106,5 +1114,65 @@
         },
         "previewTitle": "Preview",
         "previewMode": "Light or dark"
+    },
+    "templates": {
+        "title": "Templates",
+        "new": "New template",
+        "empty": {
+            "title": "No template yet",
+            "description": "Capture coworkers you set up once, then install them in every client workspace."
+        },
+        "board": "{name}, {count, plural, one {# coworker} other {# coworkers}}",
+        "noDescription": "No description",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "installs": "{count, plural, =0 {Never installed} one {Installed once} other {Installed # times}}",
+        "menu": "Actions for {name}",
+        "recapture": "Capture again",
+        "saved": "{name} saved. Offer it to your clients from the console.",
+        "recaptureGone": "The workspace it came from was deleted",
+        "delete": "Delete",
+        "deleteConfirm": {
+            "title": "Delete {name}?",
+            "description": "Clients can no longer install it. Coworkers already installed stay as they are.",
+            "confirm": "Delete template"
+        },
+        "reach": {
+            "label": "Who can install it",
+            "internal": {
+                "label": "Internal",
+                "summary": "Only your team installs it"
+            },
+            "all": {
+                "label": "All workspaces",
+                "summary": "In every client library"
+            },
+            "chosen": {
+                "label": "Chosen workspaces",
+                "summary": "Only the ones you pick"
+            },
+            "chosenCount": "{count, plural, =0 {No workspace} one {# workspace} other {# workspaces}}",
+            "search": "Search workspaces",
+            "noMatch": "No workspace matches",
+            "dialogTitle": "Who can install {name}",
+            "dialogDescription": "Installing makes a copy: a change here never touches coworkers already installed."
+        },
+        "create": {
+            "title": "New template",
+            "description": "Pick the workspace whose coworkers it copies.",
+            "name": "Name",
+            "namePlaceholder": "Dental front desk",
+            "summary": "Description",
+            "summaryPlaceholder": "What these coworkers do for a client",
+            "source": "Captured from",
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "continue": "Choose coworkers"
+        },
+        "install": {
+            "title": "Install in {name}",
+            "description": "Each template adds a copy of its coworkers.",
+            "submit": "{count, plural, =0 {Install} one {Install # template} other {Install # templates}}",
+            "started": "Installing in {name}…",
+            "done": "{count, plural, one {# coworker installed} other {# coworkers installed}} in {name}"
+        }
     }
 }

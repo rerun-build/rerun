@@ -1,9 +1,11 @@
+import type { OrganizationTemplateReach, OrganizationTemplateReachKind } from '@rerun/contracts'
+
 import type { OrganizationMachineState, OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import type { OrganizationCoworker } from '@/ee/services/organization-workspaces.service'
 import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services/organization-credit.service'
 import type { Refusal } from '@/hooks/useErrorText'
 
-export type ConsoleSection = 'workspaces' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing'
+export type ConsoleSection = 'workspaces' | 'templates' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing'
 
 export type OrganizationRole = 'owner' | 'admin'
 
@@ -66,6 +68,23 @@ export type ConsoleEmailDomain = { domain: string; address: string; status: 'pen
 
 // `address` is what the emails leave from today, `available` whether a domain of their own may be added here.
 export type ConsoleEmailSending = { domain: ConsoleEmailDomain | null; address: string; available: boolean }
+
+// Who may install a template of the agency: its own team only, every client workspace, or a few.
+export type TemplateReach = OrganizationTemplateReach
+
+export type TemplateReachKind = OrganizationTemplateReachKind
+
+export type ConsoleTemplate = {
+    id: string
+    name: string
+    description: string
+    coworkers: Pick<OrganizationCoworker, 'id' | 'name' | 'look'>[]
+    // The workspace it was captured from, gone when that workspace was deleted since.
+    source: { id: number; name: string } | null
+    reach: TemplateReach
+    installCount: number
+    capturedAt: string
+}
 
 // One word for where a workspace stands: what its organization did to it, then its machine, then its
 // credit. `provisioning` until someone uses it, which is what takes it a machine. One never given credit

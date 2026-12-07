@@ -3709,6 +3709,9 @@ export type Database = {
           meta_description: string | null
           meta_title: string | null
           og_image_url: string | null
+          organization_id: string | null
+          organization_reach: string | null
+          organization_workspace_ids: number[]
           price_amount_cents: number
           price_currency: string
           price_synced_at: string | null
@@ -3720,6 +3723,7 @@ export type Database = {
           show_in_library: boolean
           show_in_marketplace: boolean
           slug: string
+          source_workspace_id: number | null
           status: Database["public"]["Enums"]["template_status"]
           story: Json
           stripe_price_id: string | null
@@ -3750,6 +3754,9 @@ export type Database = {
           meta_description?: string | null
           meta_title?: string | null
           og_image_url?: string | null
+          organization_id?: string | null
+          organization_reach?: string | null
+          organization_workspace_ids?: number[]
           price_amount_cents?: number
           price_currency?: string
           price_synced_at?: string | null
@@ -3761,6 +3768,7 @@ export type Database = {
           show_in_library?: boolean
           show_in_marketplace?: boolean
           slug: string
+          source_workspace_id?: number | null
           status?: Database["public"]["Enums"]["template_status"]
           story?: Json
           stripe_price_id?: string | null
@@ -3791,6 +3799,9 @@ export type Database = {
           meta_description?: string | null
           meta_title?: string | null
           og_image_url?: string | null
+          organization_id?: string | null
+          organization_reach?: string | null
+          organization_workspace_ids?: number[]
           price_amount_cents?: number
           price_currency?: string
           price_synced_at?: string | null
@@ -3802,6 +3813,7 @@ export type Database = {
           show_in_library?: boolean
           show_in_marketplace?: boolean
           slug?: string
+          source_workspace_id?: number | null
           status?: Database["public"]["Enums"]["template_status"]
           story?: Json
           stripe_price_id?: string | null
@@ -3819,6 +3831,20 @@ export type Database = {
             columns: ["creator_id"]
             isOneToOne: false
             referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "templates_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "templates_source_workspace_id_fkey"
+            columns: ["source_workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]

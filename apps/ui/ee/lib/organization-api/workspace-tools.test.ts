@@ -27,7 +27,7 @@ beforeEach(() => {
 })
 
 describe('the workspace tools an organization reaches', () => {
-    it('leave the templates out', () => {
+    it('leave the template library and its authoring out', () => {
         const names = WORKSPACE_TOOL_DEFS.map(def => def.name)
         expect(names).toEqual(expect.arrayContaining(['list_skills', 'upsert_skill', 'create_agent', 'list_triggers']))
         for (const template of ['list_templates', 'create_template', 'install_template', 'search_template_library']) expect(names).not.toContain(template)

@@ -27,6 +27,7 @@ const TAGS = [
     { name: 'members', label: 'Members', description: 'The people of a client workspace and their pending invitations.' },
     { name: 'boxes', label: 'Boxes', description: 'The Boxes of a client workspace and who reaches each one.' },
     { name: 'coworkers', label: 'Coworkers', description: 'The coworkers of a client workspace.' },
+    { name: 'templates', label: 'Templates', description: 'The templates of the organization, captured from its coworkers, and their installation in its workspaces.' },
     { name: 'workspace-tools', label: 'Workspace tools', description: 'Every other tool of the workspace MCP server, run in a client workspace.' },
     { name: 'credit', label: 'Credit and usage', description: 'The reserve of the organization, the credit it gives its workspaces and what they spend.' },
     { name: 'webhooks', label: 'Webhooks', description: 'Endpoints that hear the events of every workspace the organization runs.' },
