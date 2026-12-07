@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "Inițiale",
+        "upload": "Încărcați",
+        "replaceUpload": "Înlocuiți",
+        "uploaded": "Imaginea dvs."
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "Nicio rulare încă",

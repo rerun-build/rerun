@@ -13,7 +13,8 @@ import {
 import { removeCoworkerSlackApps } from '@/lib/apps/slack/connections'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
-import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook } from '@rerun/contracts'
+import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import type { GridPosition } from '@/lib/board/types'
 import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
@@ -206,7 +207,7 @@ export async function createAgent(params: CreateAgentParams) {
             row: cell ? cell.row : UNPLACED_COL,
             disabled_at: enabled ? null : new Date().toISOString(),
             disabled_reason: enabled ? null : PLAN_LIMIT_REASON,
-            look: look ?? null,
+            look: look ? withoutPicture(look) : null,
         })
         .select()
         .single()
@@ -442,12 +443,36 @@ export async function renameAgent(id: string, newName: string) {
     return { name: newName, handle, handleChanged: handle !== agent.handle }
 }
 
-// Null gives the buddy back the look hashed from its id.
-export async function setAgentLook(id: string, look: CoworkerLook | null) {
+async function writeAgentLook(id: string, look: CoworkerLook | null) {
     const supabase = createServiceRoleClient()
     const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ look }).eq('id', id)
     if (error) throw new Error(`Failed to set the look of agent: ${error.message}`)
+    return supabase
+}
+
+function withoutPicture(look: CoworkerLook): CoworkerLook {
+    const buddy = { ...look }
+    delete buddy.image
+    delete buddy.upload
+    return buddy
+}
+
+// Null gives the buddy back the look hashed from its id. The picture it wears in a white label
+// workspace is the hub's to set (setAgentPicture): a look sent from anywhere else keeps it.
+export async function setAgentLook(id: string, look: CoworkerLook | null) {
+    const worn = await readAgentLook(id)
+    const picture = { ...(worn?.image && { image: worn.image }), ...(worn?.upload && { upload: worn.upload }) }
+    const next = Object.keys(picture).length > 0 ? { ...withoutPicture(look ?? hashedBuddyLook(id)), ...picture } : look && withoutPicture(look)
+    const supabase = await writeAgentLook(id, next)
     await followCoworkerInSlack(supabase, id, { look: true }).catch(err => console.warn('[apps:slack] the Slack icon keeps the old look for now', err instanceof Error ? err.message : err))
+}
+
+// What a coworker of a white label workspace wears: `image` null shows its initials. An `upload` sent
+// replaces the one kept for it; left out, the kept one stays.
+export async function setAgentPicture(id: string, { image, upload }: { image: CoworkerImageRef | null; upload?: CoworkerImageRef }) {
+    const worn = (await readAgentLook(id)) ?? hashedBuddyLook(id)
+    const kept = upload ?? worn.upload
+    await writeAgentLook(id, { ...withoutPicture(worn), ...(image && { image }), ...(kept && { upload: kept }) })
 }
 
 export async function readAgentLook(id: string): Promise<CoworkerLook | null> {

@@ -1396,6 +1396,25 @@
                                                         ],
                                                         "type": "string"
                                                     },
+                                                    "image": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "maxLength": 500,
+                                                                "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ],
+                                                        "type": "object"
+                                                    },
                                                     "material": {
                                                         "enum": [
                                                             "classic",
@@ -1483,6 +1502,25 @@
                                                                 "type": "object"
                                                             }
                                                         ]
+                                                    },
+                                                    "upload": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "maxLength": 500,
+                                                                "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ],
+                                                        "type": "object"
                                                     }
                                                 },
                                                 "required": [
@@ -1588,6 +1626,25 @@
                                                 ],
                                                 "type": "string"
                                             },
+                                            "image": {
+                                                "properties": {
+                                                    "id": {
+                                                        "maxLength": 64,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "maxLength": 500,
+                                                        "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "url"
+                                                ],
+                                                "type": "object"
+                                            },
                                             "material": {
                                                 "enum": [
                                                     "classic",
@@ -1675,6 +1732,25 @@
                                                         "type": "object"
                                                     }
                                                 ]
+                                            },
+                                            "upload": {
+                                                "properties": {
+                                                    "id": {
+                                                        "maxLength": 64,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "maxLength": 500,
+                                                        "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "url"
+                                                ],
+                                                "type": "object"
                                             }
                                         },
                                         "required": [
@@ -2026,6 +2102,25 @@
                                                             ],
                                                             "type": "string"
                                                         },
+                                                        "image": {
+                                                            "properties": {
+                                                                "id": {
+                                                                    "maxLength": 64,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "url": {
+                                                                    "maxLength": 500,
+                                                                    "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "url"
+                                                            ],
+                                                            "type": "object"
+                                                        },
                                                         "material": {
                                                             "enum": [
                                                                 "classic",
@@ -2113,6 +2208,25 @@
                                                                     "type": "object"
                                                                 }
                                                             ]
+                                                        },
+                                                        "upload": {
+                                                            "properties": {
+                                                                "id": {
+                                                                    "maxLength": 64,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "url": {
+                                                                    "maxLength": 500,
+                                                                    "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "url"
+                                                            ],
+                                                            "type": "object"
                                                         }
                                                     },
                                                     "required": [
@@ -2632,6 +2746,25 @@
                                                 ],
                                                 "type": "string"
                                             },
+                                            "image": {
+                                                "properties": {
+                                                    "id": {
+                                                        "maxLength": 64,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "maxLength": 500,
+                                                        "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "url"
+                                                ],
+                                                "type": "object"
+                                            },
                                             "material": {
                                                 "enum": [
                                                     "classic",
@@ -2719,6 +2852,25 @@
                                                         "type": "object"
                                                     }
                                                 ]
+                                            },
+                                            "upload": {
+                                                "properties": {
+                                                    "id": {
+                                                        "maxLength": 64,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "maxLength": 500,
+                                                        "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "url"
+                                                ],
+                                                "type": "object"
                                             }
                                         },
                                         "required": [

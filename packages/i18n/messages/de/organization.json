@@ -325,6 +325,28 @@
             "handle": "Trennlinie zwischen hellem und dunklem Design verschieben",
             "handleValue": "{light} % hell, {dark} % dunkel"
         },
+        "images": {
+            "title": "Coworker-Bilder",
+            "hint": "Deine Kunden wählen für jeden Coworker eines davon aus. Quadratische Bilder funktionieren am besten: Wir schneiden sie zu und ändern ihre Größe.",
+            "add": "Bilder hinzufügen",
+            "drop": "Bilder ablegen, um sie hinzuzufügen",
+            "emptyTitle": "Noch keine Bilder",
+            "emptyHint": "Lege PNG-, JPEG- oder WebP-Dateien hier ab oder klicke, um sie auszuwählen.",
+            "name": "Bildname",
+            "namePlaceholder": "Name",
+            "remove": "{name} entfernen",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Wird in jedem Workspace angezeigt, den du betreibst.",
+            "chiefOfStaffInitials": "Ohne Bild zeigt er seine Initialen.",
+            "upload": "Hochladen",
+            "replace": "Ersetzen",
+            "useInitials": "Initialen verwenden",
+            "problems": {
+                "type": "{name} ist kein PNG-, JPEG- oder WebP-Bild.",
+                "tooLarge": "{name} ist größer als {max} MB."
+            }
+        },
         "themeLink": {
             "title": "Design",
             "description": "Jede Farbe, Schrift und Ecke der App, in Hell und Dunkel.",

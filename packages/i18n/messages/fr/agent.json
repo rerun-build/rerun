@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "Initiales",
+        "upload": "Importer",
+        "replaceUpload": "Remplacer",
+        "uploaded": "Votre image"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "Aucune exécution pour l'instant",

@@ -325,6 +325,28 @@
             "handle": "Açık ve koyu tema arasındaki ayrımı kaydır",
             "handleValue": "%{light} açık, %{dark} koyu"
         },
+        "images": {
+            "title": "Coworker görselleri",
+            "hint": "Müşterileriniz her coworker için bunlardan birini seçer. Kare görseller en iyi sonucu verir: görselleri kırpar ve yeniden boyutlandırırız.",
+            "add": "Görsel ekle",
+            "drop": "Eklemek için görselleri bırakın",
+            "emptyTitle": "Henüz görsel yok",
+            "emptyHint": "PNG, JPEG veya WebP dosyalarını buraya bırakın ya da seçmek için tıklayın.",
+            "name": "Görsel adı",
+            "namePlaceholder": "Ad",
+            "remove": "{name} öğesini kaldır",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Yönettiğiniz her çalışma alanında gösterilir.",
+            "chiefOfStaffInitials": "Görsel yoksa baş harflerini gösterir.",
+            "upload": "Yükle",
+            "replace": "Değiştir",
+            "useInitials": "Baş harfleri kullan",
+            "problems": {
+                "type": "{name} bir PNG, JPEG veya WebP görseli değil.",
+                "tooLarge": "{name} {max} MB sınırını aşıyor."
+            }
+        },
         "themeLink": {
             "title": "Tema",
             "description": "Uygulamanın her rengi, yazı tipi ve köşesi, açık ve koyu modda.",

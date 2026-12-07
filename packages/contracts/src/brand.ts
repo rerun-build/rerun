@@ -9,6 +9,8 @@ export type Brand = {
     iconUrl: string | null
     // Null is the neutral palette for an organization, Rerun's indigo for Rerun.
     color: string | null
+    // The picture of its Chief of Staff in place of the orb. Null shows its initials, and Rerun keeps its orb.
+    chiefOfStaffImageUrl: string | null
     supportEmail: string | null
     // The domain of its own its emails leave from, once Resend verified it.
     emailDomain: string | null
@@ -25,6 +27,7 @@ export const RERUN_BRAND: Brand = {
     name: 'Rerun',
     iconUrl: null,
     color: null,
+    chiefOfStaffImageUrl: null,
     supportEmail: null,
     emailDomain: null,
     appUrl: null,

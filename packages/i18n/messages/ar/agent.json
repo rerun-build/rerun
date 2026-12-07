@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "الأحرف الأولى",
+        "upload": "رفع",
+        "replaceUpload": "استبدال",
+        "uploaded": "صورتك"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "لا توجد عمليات تشغيل بعد",

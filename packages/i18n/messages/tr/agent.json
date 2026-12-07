@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "Baş harfler",
+        "upload": "Yükle",
+        "replaceUpload": "Değiştir",
+        "uploaded": "Görseliniz"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "Henüz çalıştırma yok",

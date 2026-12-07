@@ -391,6 +391,28 @@
             "handle": "Move the split between the light and dark themes",
             "handleValue": "{light}% light, {dark}% dark"
         },
+        "images": {
+            "title": "Coworker images",
+            "hint": "Your clients pick one of these for each coworker. Square images work best: we crop and resize them.",
+            "add": "Add images",
+            "drop": "Drop images to add them",
+            "emptyTitle": "No images yet",
+            "emptyHint": "Drop PNG, JPEG or WebP files here, or click to choose them.",
+            "name": "Image name",
+            "namePlaceholder": "Name",
+            "remove": "Remove {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Shown in every workspace you run.",
+            "chiefOfStaffInitials": "Without an image, it shows its initials.",
+            "upload": "Upload",
+            "replace": "Replace",
+            "useInitials": "Use initials",
+            "problems": {
+                "type": "{name} is not a PNG, JPEG or WebP image.",
+                "tooLarge": "{name} is over {max} MB."
+            }
+        },
         "themeLink": {
             "title": "Theme",
             "description": "Every color, font and corner of the app, in light and dark.",

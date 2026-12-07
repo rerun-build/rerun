@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "縮寫",
+        "upload": "上傳",
+        "replaceUpload": "更換",
+        "uploaded": "您的圖片"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "還沒有執行記錄",

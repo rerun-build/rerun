@@ -325,6 +325,28 @@
             "handle": "移動淺色與深色主題之間的分隔線",
             "handleValue": "淺色 {light}%,深色 {dark}%"
         },
+        "images": {
+            "title": "同事圖片",
+            "hint": "您的客戶會為每位同事從中選擇一張。方形圖片效果最佳：我們會自動裁切並調整大小。",
+            "add": "新增圖片",
+            "drop": "拖放圖片即可新增",
+            "emptyTitle": "尚無圖片",
+            "emptyHint": "將 PNG、JPEG 或 WebP 檔案拖曳到此處，或點擊選取。",
+            "name": "圖片名稱",
+            "namePlaceholder": "名稱",
+            "remove": "移除 {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "顯示在您營運的每個工作區中。",
+            "chiefOfStaffInitials": "沒有圖片時，會顯示其縮寫。",
+            "upload": "上傳",
+            "replace": "更換",
+            "useInitials": "使用縮寫",
+            "problems": {
+                "type": "{name} 不是 PNG、JPEG 或 WebP 圖片。",
+                "tooLarge": "{name} 超過 {max} MB。"
+            }
+        },
         "themeLink": {
             "title": "主題",
             "description": "應用程式的每種顏色、字型和圓角，淺色與深色都能調整。",

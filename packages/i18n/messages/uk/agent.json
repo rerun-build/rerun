@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "Ініціали",
+        "upload": "Завантажити",
+        "replaceUpload": "Замінити",
+        "uploaded": "Ваше зображення"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "Запусків ще немає",

@@ -325,6 +325,28 @@
             "handle": "Déplacer la séparation entre le thème clair et le thème sombre",
             "handleValue": "{light} % clair, {dark} % sombre"
         },
+        "images": {
+            "title": "Images des coworkers",
+            "hint": "Vos clients en choisissent une pour chaque coworker. Les images carrées donnent le meilleur résultat : nous les recadrons et les redimensionnons.",
+            "add": "Ajouter des images",
+            "drop": "Déposez des images pour les ajouter",
+            "emptyTitle": "Aucune image pour l’instant",
+            "emptyHint": "Déposez des fichiers PNG, JPEG ou WebP ici, ou cliquez pour les choisir.",
+            "name": "Nom de l’image",
+            "namePlaceholder": "Nom",
+            "remove": "Retirer {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Affiché dans chaque workspace que vous gérez.",
+            "chiefOfStaffInitials": "Sans image, il affiche ses initiales.",
+            "upload": "Importer",
+            "replace": "Remplacer",
+            "useInitials": "Utiliser les initiales",
+            "problems": {
+                "type": "{name} n’est pas une image PNG, JPEG ou WebP.",
+                "tooLarge": "{name} dépasse {max} Mo."
+            }
+        },
         "themeLink": {
             "title": "Thème",
             "description": "Chaque couleur, police et angle de l’app, en clair et en sombre.",

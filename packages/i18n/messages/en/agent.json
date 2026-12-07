@@ -1249,6 +1249,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "Initials",
+        "upload": "Upload",
+        "replaceUpload": "Replace",
+        "uploaded": "Your image"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "No runs yet",

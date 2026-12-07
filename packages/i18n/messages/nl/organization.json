@@ -325,6 +325,28 @@
             "handle": "Verschuif de scheiding tussen het lichte en het donkere thema",
             "handleValue": "{light}% licht, {dark}% donker"
         },
+        "images": {
+            "title": "Coworker-afbeeldingen",
+            "hint": "Je klanten kiezen er een voor elke coworker. Vierkante afbeeldingen werken het best: we snijden ze bij en passen het formaat aan.",
+            "add": "Afbeeldingen toevoegen",
+            "drop": "Sleep afbeeldingen hierheen om ze toe te voegen",
+            "emptyTitle": "Nog geen afbeeldingen",
+            "emptyHint": "Sleep PNG-, JPEG- of WebP-bestanden hierheen of klik om ze te kiezen.",
+            "name": "Naam van afbeelding",
+            "namePlaceholder": "Naam",
+            "remove": "{name} verwijderen",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Te zien in elke workspace die je beheert.",
+            "chiefOfStaffInitials": "Zonder afbeelding toont hij zijn initialen.",
+            "upload": "Uploaden",
+            "replace": "Vervangen",
+            "useInitials": "Initialen gebruiken",
+            "problems": {
+                "type": "{name} is geen PNG-, JPEG- of WebP-afbeelding.",
+                "tooLarge": "{name} is groter dan {max} MB."
+            }
+        },
         "themeLink": {
             "title": "Thema",
             "description": "Elke kleur, lettertype en hoek van de app, in licht en donker.",

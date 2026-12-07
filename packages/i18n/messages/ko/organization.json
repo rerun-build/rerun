@@ -325,6 +325,28 @@
             "handle": "라이트 테마와 다크 테마 사이의 구분선 이동",
             "handleValue": "라이트 {light}%, 다크 {dark}%"
         },
+        "images": {
+            "title": "동료 이미지",
+            "hint": "고객이 동료마다 이 중 하나를 골라요. 정사각형 이미지가 가장 좋아요. 이미지는 자동으로 자르고 크기를 조정해요.",
+            "add": "이미지 추가",
+            "drop": "이미지를 놓아서 추가하세요",
+            "emptyTitle": "아직 이미지가 없어요",
+            "emptyHint": "PNG, JPEG, WebP 파일을 여기에 놓거나 클릭해서 선택하세요.",
+            "name": "이미지 이름",
+            "namePlaceholder": "이름",
+            "remove": "{name} 제거",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "운영하는 모든 워크스페이스에 표시돼요.",
+            "chiefOfStaffInitials": "이미지가 없으면 이니셜이 표시돼요.",
+            "upload": "업로드",
+            "replace": "바꾸기",
+            "useInitials": "이니셜 사용",
+            "problems": {
+                "type": "PNG, JPEG, WebP 이미지가 아니에요: {name}",
+                "tooLarge": "{max}MB를 넘어요: {name}"
+            }
+        },
         "themeLink": {
             "title": "테마",
             "description": "앱의 모든 색상, 글꼴, 모서리를 라이트와 다크로 설정해요.",

@@ -325,6 +325,28 @@
             "handle": "Mover la división entre el tema claro y el oscuro",
             "handleValue": "{light} % claro, {dark} % oscuro"
         },
+        "images": {
+            "title": "Imágenes de coworkers",
+            "hint": "Tus clientes eligen una para cada coworker. Las imágenes cuadradas funcionan mejor: las recortamos y les cambiamos el tamaño.",
+            "add": "Añadir imágenes",
+            "drop": "Suelta imágenes para añadirlas",
+            "emptyTitle": "Aún no hay imágenes",
+            "emptyHint": "Suelta aquí archivos PNG, JPEG o WebP, o haz clic para elegirlos.",
+            "name": "Nombre de la imagen",
+            "namePlaceholder": "Nombre",
+            "remove": "Quitar {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Se muestra en cada workspace que gestionas.",
+            "chiefOfStaffInitials": "Sin imagen, muestra sus iniciales.",
+            "upload": "Subir",
+            "replace": "Reemplazar",
+            "useInitials": "Usar iniciales",
+            "problems": {
+                "type": "{name} no es una imagen PNG, JPEG o WebP.",
+                "tooLarge": "{name} supera los {max} MB."
+            }
+        },
         "themeLink": {
             "title": "Tema",
             "description": "Cada color, fuente y esquina de la app, en claro y en oscuro.",

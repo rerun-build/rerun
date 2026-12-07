@@ -26,6 +26,8 @@ export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
         max_workspaces: 3,
         icon_url: 'https://cdn.test/nordlys.webp',
         color: '#0a7d5a',
+        chief_of_staff_image_url: null,
+        coworker_images: [],
         support_email: 'help@nordlys.test',
         docs_url: null,
         terms_url: null,

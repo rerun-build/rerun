@@ -2445,7 +2445,9 @@ export type Database = {
           billing: string
           billing_url: string | null
           cancel_at: string | null
+          chief_of_staff_image_url: string | null
           color: string | null
+          coworker_images: Json
           created_at: string
           current_period_end: string | null
           deletion_notice_at: string | null
@@ -2481,7 +2483,9 @@ export type Database = {
           billing?: string
           billing_url?: string | null
           cancel_at?: string | null
+          chief_of_staff_image_url?: string | null
           color?: string | null
+          coworker_images?: Json
           created_at?: string
           current_period_end?: string | null
           deletion_notice_at?: string | null
@@ -2517,7 +2521,9 @@ export type Database = {
           billing?: string
           billing_url?: string | null
           cancel_at?: string | null
+          chief_of_staff_image_url?: string | null
           color?: string | null
+          coworker_images?: Json
           created_at?: string
           current_period_end?: string | null
           deletion_notice_at?: string | null

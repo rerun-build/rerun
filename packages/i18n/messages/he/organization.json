@@ -325,6 +325,28 @@
             "handle": "הזזת הקו בין העיצוב הבהיר לכהה",
             "handleValue": "{light}% בהיר, {dark}% כהה"
         },
+        "images": {
+            "title": "תמונות עמיתים",
+            "hint": "הלקוחות שלך בוחרים אחת מהן לכל עמית. תמונות ריבועיות עובדות הכי טוב: אנחנו חותכים אותן ומשנים את גודלן.",
+            "add": "להוסיף תמונות",
+            "drop": "אפשר לגרור תמונות כדי להוסיף אותן",
+            "emptyTitle": "אין עדיין תמונות",
+            "emptyHint": "יש לגרור לכאן קובצי PNG, JPEG או WebP, או ללחוץ כדי לבחור אותם.",
+            "name": "שם התמונה",
+            "namePlaceholder": "שם",
+            "remove": "להסיר את {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "מוצג בכל סביבת עבודה שאתם מפעילים.",
+            "chiefOfStaffInitials": "בלי תמונה, יוצגו ראשי התיבות שלו.",
+            "upload": "להעלות",
+            "replace": "להחליף",
+            "useInitials": "להשתמש בראשי תיבות",
+            "problems": {
+                "type": "{name} אינו קובץ תמונה מסוג PNG, JPEG או WebP.",
+                "tooLarge": "{name} גדול מ-{max}MB."
+            }
+        },
         "themeLink": {
             "title": "ערכת נושא",
             "description": "כל צבע, גופן ופינה באפליקציה, במצב בהיר וכהה.",

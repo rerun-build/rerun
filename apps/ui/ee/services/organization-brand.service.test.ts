@@ -30,6 +30,7 @@ describe('the brand of an organization', () => {
             name: 'Nordlys',
             iconUrl: 'https://cdn.test/nordlys.webp',
             color: '#0a7d5a',
+            chiefOfStaffImageUrl: null,
             supportEmail: 'help@nordlys.test',
             emailDomain: null,
             appUrl: null,

@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "Initialen",
+        "upload": "Uploaden",
+        "replaceUpload": "Vervangen",
+        "uploaded": "Jouw afbeelding"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "Nog geen runs",

@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "이니셜",
+        "upload": "업로드",
+        "replaceUpload": "바꾸기",
+        "uploaded": "내 이미지"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "아직 실행이 없어요",

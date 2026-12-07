@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "首字母",
+        "upload": "上传",
+        "replaceUpload": "替换",
+        "uploaded": "您的图片"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "还没有运行",

@@ -325,6 +325,28 @@
             "handle": "حرّك الفاصل بين السمة الفاتحة والداكنة",
             "handleValue": "{light}٪ فاتح، {dark}٪ داكن"
         },
+        "images": {
+            "title": "صور الزملاء",
+            "hint": "يختار عملاؤك واحدة منها لكل زميل. الصور المربعة هي الأفضل: نقصّها ونغيّر حجمها.",
+            "add": "إضافة صور",
+            "drop": "أفلت الصور لإضافتها",
+            "emptyTitle": "لا توجد صور بعد",
+            "emptyHint": "أفلت ملفات PNG أو JPEG أو WebP هنا، أو انقر لاختيارها.",
+            "name": "اسم الصورة",
+            "namePlaceholder": "الاسم",
+            "remove": "إزالة {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "تظهر في كل مساحة عمل تديرها.",
+            "chiefOfStaffInitials": "بدون صورة، تظهر الأحرف الأولى منه.",
+            "upload": "رفع",
+            "replace": "استبدال",
+            "useInitials": "استخدام الأحرف الأولى",
+            "problems": {
+                "type": "{name} ليست صورة PNG أو JPEG أو WebP.",
+                "tooLarge": "{name} أكبر من {max} ميغابايت."
+            }
+        },
         "themeLink": {
             "title": "السمة",
             "description": "كل لون وخط وزاوية في التطبيق، في الوضعين الفاتح والداكن.",

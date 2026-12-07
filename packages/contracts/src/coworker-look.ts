@@ -39,12 +39,27 @@ export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
 export const stickerIconSchema = z.object({ svg: z.string() })
 export type StickerIcon = z.infer<typeof stickerIconSchema>
 
+// A picture a coworker of a white label workspace wears in place of its buddy: one of its organization's
+// library, or one uploaded for it alone. The address is the organization's bucket (plain http on a local
+// stack), or a base image the app serves itself under /coworker-images/. Only the hub writes it.
+export const coworkerImageSchema = z.object({
+    id: z.string().min(1).max(64),
+    url: z
+        .string()
+        .max(500)
+        .regex(/^(https?:\/\/|\/coworker-images\/)[^\s"'<>()]+$/),
+})
+export type CoworkerImageRef = z.infer<typeof coworkerImageSchema>
+
 export const coworkerLookSchema = z.object({
     eyes: z.enum(COWORKER_EYES),
     mouth: z.enum(COWORKER_MOUTHS),
     color: coworkerColorSchema,
     material: z.enum(COWORKER_MATERIALS).optional(),
     sticker: coworkerStickerSchema.optional(),
+    // What it wears in a white label workspace, and the picture uploaded for it, kept to be picked again.
+    image: coworkerImageSchema.optional(),
+    upload: coworkerImageSchema.optional(),
 })
 export type CoworkerLook = z.infer<typeof coworkerLookSchema>
 

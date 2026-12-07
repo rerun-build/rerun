@@ -325,6 +325,28 @@
             "handle": "移动浅色与深色主题之间的分隔线",
             "handleValue": "浅色 {light}%,深色 {dark}%"
         },
+        "images": {
+            "title": "同事图片",
+            "hint": "您的客户会为每位同事从中选择一张。方形图片效果最佳：我们会自动裁剪并调整大小。",
+            "add": "添加图片",
+            "drop": "拖放图片即可添加",
+            "emptyTitle": "还没有图片",
+            "emptyHint": "将 PNG、JPEG 或 WebP 文件拖到此处，或点击选择。",
+            "name": "图片名称",
+            "namePlaceholder": "名称",
+            "remove": "移除 {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "显示在您运营的每个工作区中。",
+            "chiefOfStaffInitials": "没有图片时，显示其首字母。",
+            "upload": "上传",
+            "replace": "替换",
+            "useInitials": "使用首字母",
+            "problems": {
+                "type": "{name} 不是 PNG、JPEG 或 WebP 图片。",
+                "tooLarge": "{name} 超过 {max} MB。"
+            }
+        },
         "themeLink": {
             "title": "主题",
             "description": "应用的每种颜色、字体和圆角，浅色与深色都能调。",

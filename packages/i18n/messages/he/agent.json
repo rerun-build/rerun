@@ -1137,6 +1137,12 @@
             }
         }
     },
+    "coworkerImage": {
+        "initials": "ראשי תיבות",
+        "upload": "להעלות",
+        "replaceUpload": "להחליף",
+        "uploaded": "התמונה שלך"
+    },
     "agentPanelLogs": {
         "empty": {
             "title": "עדיין אין הרצות",
