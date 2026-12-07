@@ -46,7 +46,8 @@ export const workspaceFeaturesSchema = z.object({
 })
 export type WorkspaceFeatures = z.infer<typeof workspaceFeaturesSchema>
 
-// One schema for everything an organization sets on a workspace; the models join it later.
+// What an organization sets on the access of a workspace. A workspace stores it under `features` of
+// `organization_settings`, next to its `models`: each part absent follows the organization on its own.
 export const workspaceSettingsSchema = z.object({ features: workspaceFeaturesSchema })
 export type WorkspaceSettings = z.infer<typeof workspaceSettingsSchema>
 
@@ -87,4 +88,18 @@ export function readWorkspaceSettings(stored: unknown, fallback: WorkspaceSettin
     const coworkerConfig = COWORKER_CONFIG_ACCESS.find(access => access === features.coworkerConfig)
     if (coworkerConfig) merged.coworkerConfig = coworkerConfig
     return { features: merged }
+}
+
+// The access a workspace has of its own, null while it follows its organization's defaults.
+export function ownWorkspaceSettings(stored: unknown): WorkspaceSettings | null {
+    return isRecord(stored) && isRecord(stored.features) ? readWorkspaceSettings(stored) : null
+}
+
+// `organization_settings` with one part set, or taken away (null) so it follows the organization again.
+// Null when nothing of its own is left.
+export function withOrganizationSetting(stored: unknown, part: 'features' | 'models', value: unknown): Record<string, unknown> | null {
+    const next: Record<string, unknown> = { ...(isRecord(stored) ? stored : {}) }
+    if (value === null) delete next[part]
+    else next[part] = value
+    return Object.keys(next).length ? next : null
 }

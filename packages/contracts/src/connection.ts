@@ -93,6 +93,11 @@ export function opencodeServesModel(provider: Provider, providerModels: Provider
 export const discoveredModelSchema = z.object({ id: z.string(), contextWindow: z.number().nullable() })
 export type DiscoveredModel = z.infer<typeof discoveredModelSchema>
 
+// One model of an organization's catalogue a workspace may pick on the Rerun connection, as the
+// organization named it. A null label or description is Rerun's own for a tier.
+export const organizationCatalogModelSchema = z.object({ id: z.string(), label: z.string().nullable(), description: z.string().nullable() })
+export type OrganizationCatalogModel = z.infer<typeof organizationCatalogModelSchema>
+
 export const connectionSummarySchema = connectionConfigSchema.extend({
     id: z.string(),
     // Whether the credential behind it is present. The value itself is never returned.
@@ -113,6 +118,9 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     // The names of the headers a `custom` endpoint is sent, never their values. Empty on every other
     // provider, and on an engine older than them.
     customHeaders: z.array(z.string()).default([]),
+    // Set by the hub, never the engine, on the Rerun connection of an organization's workspace: the
+    // models it may pick, in the organization's order. A picker lists these and nothing else.
+    organizationCatalog: z.array(organizationCatalogModelSchema).optional(),
 })
 export type ConnectionSummary = z.infer<typeof connectionSummarySchema>
 

@@ -97,7 +97,11 @@ export function rerunTierOf(model: unknown): RerunTier {
 
 // What the hub answers a box on GET /api/llm/models: by alias, the model that serves it for this
 // workspace today. Some models need a turn ordered their own way, and only the hub knows which runs.
-export const rerunUpstreamModelsSchema = z.object({ models: z.record(z.string(), z.string()) })
+// `catalog`: the models an organization's workspace may run on top of the tiers, with what the box needs
+// to run them (their label, the window compaction works against). An engine that predates it drops it.
+export const rerunCatalogModelSchema = z.object({ id: z.string(), label: z.string(), contextWindow: z.number().int().positive().nullable() })
+export type RerunCatalogModel = z.infer<typeof rerunCatalogModelSchema>
+export const rerunUpstreamModelsSchema = z.object({ models: z.record(z.string(), z.string()), catalog: z.array(rerunCatalogModelSchema).optional() })
 export type RerunUpstreamModels = z.infer<typeof rerunUpstreamModelsSchema>
 
 // What a provider runs when it is picked as a fallback rather than chosen. Mid-tier on purpose: a

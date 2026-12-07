@@ -2454,6 +2454,7 @@ export type Database = {
           icon_url: string | null
           id: string
           max_workspaces: number
+          model_catalog: Json | null
           model_key_error: string | null
           model_key_hint: string | null
           model_key_sealed: string | null
@@ -2489,6 +2490,7 @@ export type Database = {
           icon_url?: string | null
           id?: string
           max_workspaces?: number
+          model_catalog?: Json | null
           model_key_error?: string | null
           model_key_hint?: string | null
           model_key_sealed?: string | null
@@ -2524,6 +2526,7 @@ export type Database = {
           icon_url?: string | null
           id?: string
           max_workspaces?: number
+          model_catalog?: Json | null
           model_key_error?: string | null
           model_key_hint?: string | null
           model_key_sealed?: string | null
@@ -4853,6 +4856,9 @@ export type Database = {
           max_agents: number | null
           max_seats: number | null
           model_access: string | null
+          model_key_error: string | null
+          model_key_hint: string | null
+          model_key_sealed: string | null
           name: string | null
           onboarded_at: string | null
           organization_archived_at: string | null
@@ -4902,6 +4908,9 @@ export type Database = {
           max_agents?: number | null
           max_seats?: number | null
           model_access?: string | null
+          model_key_error?: string | null
+          model_key_hint?: string | null
+          model_key_sealed?: string | null
           name?: string | null
           onboarded_at?: string | null
           organization_archived_at?: string | null
@@ -4951,6 +4960,9 @@ export type Database = {
           max_agents?: number | null
           max_seats?: number | null
           model_access?: string | null
+          model_key_error?: string | null
+          model_key_hint?: string | null
+          model_key_sealed?: string | null
           name?: string | null
           onboarded_at?: string | null
           organization_archived_at?: string | null
