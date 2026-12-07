@@ -1,7 +1,7 @@
 'use client'
 
 import { BorderBeam } from '@rerun/ui'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { ScrollFade, Skeleton } from '@rerun/ui/primitives'
 import { CoworkerPortrait, PortraitFace, initialsOf, type PortraitArt } from '@rerun/ui/inbox'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils'
 export type LibraryImage = PortraitArt & { id: string; name: string }
 
 const IMAGE_ACCEPT = 'image/png,image/jpeg,image/webp'
+const LOADING_TILES = 10
 
 type CoworkerImagePickerProps = {
     name: string
@@ -22,6 +23,8 @@ type CoworkerImagePickerProps = {
     // What it wears now; null is its initials.
     selectedId: string | null
     disabled?: boolean
+    // The library is still on its way: its tiles wait in place.
+    loading?: boolean
     onPick: (id: string | null) => void
     onUpload: (file: File) => void
 }
@@ -51,7 +54,7 @@ function UploadTile({ disabled, onUpload, label }: { disabled?: boolean; onUploa
 // The image a coworker of a white label workspace wears, where a Rerun workspace dresses its buddy:
 // one grid under its portrait, its initials first, then the library and an upload. A long library
 // scrolls under the portrait, which stays in view.
-export function CoworkerImagePicker({ name, library, uploaded, selectedId, disabled, onPick, onUpload }: CoworkerImagePickerProps) {
+export function CoworkerImagePicker({ name, library, uploaded, selectedId, disabled, loading, onPick, onUpload }: CoworkerImagePickerProps) {
     const t = useTranslations('agent.coworkerImage')
     const choices = uploaded ? [uploaded, ...library] : library
     const worn = choices.find(choice => choice.id === selectedId)
@@ -72,6 +75,7 @@ export function CoworkerImagePicker({ name, library, uploaded, selectedId, disab
                             </span>
                         </Choice>
                     ))}
+                    {loading && Array.from({ length: LOADING_TILES }, (_, index) => <Skeleton key={index} className="aspect-square rounded-xl" />)}
                     <UploadTile disabled={disabled} onUpload={onUpload} label={uploaded ? t('replaceUpload') : t('upload')} />
                 </div>
             </ScrollFade>

@@ -8,7 +8,7 @@ import { BRAND_ICON_ACCEPT, BRAND_ICON_MIN, brandProblems } from '@/ee/component
 import type { BrandFields } from '@/ee/components/organization/types'
 import { forgetOrganizationBrands } from '@/ee/services/organization-brand.service'
 import { readOrganization, type OrganizationContext, type OrganizationRow } from '@/ee/services/organization-context.service'
-import { hostCoworkerImage, imageFileOf } from '@/ee/services/organization-coworker-images.service'
+import { isHostedOrganizationImage, type OrganizationImageFolder } from '@/ee/services/organization-coworker-images.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { randomUuid } from '@/lib/random-uuid'
 import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
@@ -49,38 +49,35 @@ function fieldsOf(formData: FormData): BrandFields {
 }
 
 // The library as the page left it: `coworkerImages` lists `{ id, name }` in order, an id of the saved
-// library or `new-…` with its file in `coworkerImage:<id>`. `chiefOfStaffImage` is a file, or
-// `initials` to go back to them.
-const libraryDraftSchema = z.array(z.object({ id: z.string().min(1).max(64), name: z.string().trim().max(40) })).max(COWORKER_IMAGE_LIMIT)
+// library, or a new one with the `url` uploadOrganizationCoworkerImageAction hosted it at.
+// `chiefOfStaffImage` is such a url, or `initials` to go back to them.
+const libraryDraftSchema = z.array(z.object({ id: z.string().min(1).max(64), name: z.string().trim().max(40), url: z.string().max(500).optional() })).max(COWORKER_IMAGE_LIMIT)
 
-async function coworkerImagesOf(ctx: OrganizationContext, formData: FormData): Promise<Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url'>> {
-    const { supabase, organization } = ctx
+function coworkerImagesOf({ supabase, organization }: OrganizationContext, formData: FormData): Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url'> {
+    const hosted = (folder: OrganizationImageFolder, url: string) => {
+        if (!isHostedOrganizationImage(supabase, organization.id, folder, url)) throw new AppError('invalidRequest')
+        return url
+    }
     const changes: Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url'> = {}
     const library = formData.get('coworkerImages')
     if (typeof library === 'string') {
         const saved = new Map(parseCoworkerImageLibrary(organization.coworker_images).map(image => [image.id, image]))
-        const images: OrganizationCoworkerImage[] = []
-        for (const { id, name } of libraryDraftSchema.parse(JSON.parse(library))) {
+        changes.coworker_images = libraryDraftSchema.parse(JSON.parse(library)).flatMap(({ id, name, url }): OrganizationCoworkerImage[] => {
             const kept = saved.get(id)
-            const file = formData.get(`coworkerImage:${id}`)
-            if (kept) images.push({ ...kept, name })
-            else if (file instanceof File) images.push({ id: randomUuid(), name, url: await hostCoworkerImage(supabase, organization.id, 'library', await imageFileOf(file)) })
-        }
-        changes.coworker_images = images
+            if (kept) return [{ ...kept, name }]
+            return url ? [{ id: randomUuid(), name, url: hosted('library', url) }] : []
+        })
     }
     const chiefOfStaff = formData.get('chiefOfStaffImage')
     if (chiefOfStaff === 'initials') changes.chief_of_staff_image_url = null
-    else if (chiefOfStaff instanceof File) changes.chief_of_staff_image_url = await hostCoworkerImage(supabase, organization.id, 'chief-of-staff', await imageFileOf(chiefOfStaff))
+    else if (typeof chiefOfStaff === 'string' && chiefOfStaff) changes.chief_of_staff_image_url = hosted('chief-of-staff', chiefOfStaff)
     return changes
 }
 
 // The fields of the page, `icon` when another one was picked, and the coworker images.
 export async function updateOrganizationBrand(ctx: OrganizationContext, formData: FormData): Promise<void> {
     const icon = formData.get('icon')
-    const fields = fieldsOf(formData)
-    // Before any image is stored for a save that would be refused.
-    if (Object.keys(brandProblems(fields)).length > 0) throw new AppError('brandInvalid')
-    await saveOrganizationBrand(ctx, fields, icon instanceof File ? icon : null, await coworkerImagesOf(ctx, formData))
+    await saveOrganizationBrand(ctx, fieldsOf(formData), icon instanceof File ? icon : null, coworkerImagesOf(ctx, formData))
 }
 
 // Every field, an empty one cleared: what the console's page and the API both write.

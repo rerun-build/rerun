@@ -56,6 +56,12 @@ describe('whiteLabelPortraitUrl', () => {
         expect(portraitOfSlug(slugOf(whiteLabelPortraitUrl({ imageUrl: null, name: 'Élodie', color: null }, ORIGIN)))).toEqual({ kind: 'initials', letters: 'É', color: null })
     })
 
+    it('leaves out a word that opens on an emoji or a sign, so the address still reads back', () => {
+        expect(portraitOfSlug(slugOf(whiteLabelPortraitUrl({ imageUrl: null, name: '🚀 Launch', color: null }, ORIGIN)))).toEqual({ kind: 'initials', letters: 'L', color: null })
+        expect(portraitOfSlug(slugOf(whiteLabelPortraitUrl({ imageUrl: null, name: '(Sales) Bot', color: null }, ORIGIN)))).toEqual({ kind: 'initials', letters: 'B', color: null })
+        expect(portraitOfSlug(slugOf(whiteLabelPortraitUrl({ imageUrl: null, name: '🚀', color: null }, ORIGIN)))).toEqual({ kind: 'initials', letters: '?', color: null })
+    })
+
     it.each(['initials', 'initials-KM', 'initials-KMX-0e9f8e', 'initials-K%3C-0e9f8e', 'initials-KM-teal', 'initials-KM-0e9f8e-x', 'initials-%E0-0e9f8e'])('refuses %j', slug => {
         expect(portraitOfSlug(slug)).toBeNull()
     })

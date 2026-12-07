@@ -40,7 +40,7 @@ function UseCaseCard({ useCase, selected, onSelect }: { useCase: UseCase; select
             <span dir="auto" className="mt-1.5 line-clamp-2 min-h-[2lh] text-[13px] leading-snug text-muted-foreground rtl:text-right">{useCase.summary}</span>
             <span className="mt-auto flex items-center justify-between gap-3 pt-4">
                 <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                    <AgentBuddy agentId={useCase.agent.key} size={22} animated={false} facing="right" className="shrink-0" />
+                    <AgentBuddy agentId={useCase.agent.key} name={useCase.agent.name} size={22} animated={false} facing="right" className="shrink-0" />
                     <span dir="auto" className="truncate">{useCase.agent.name}</span>
                 </span>
                 {useCase.connectors.length > 0 && <TemplateConnectorLogos connectors={useCase.connectors} />}

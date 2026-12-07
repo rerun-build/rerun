@@ -127,6 +127,7 @@ function CoworkerImageEditor({ agent }: { agent: IsoAgent }) {
             uploaded={uploaded && { id: uploaded.id, name: agent.name, imageUrl: uploaded.url }}
             selectedId={worn?.id ?? null}
             disabled={library === null || uploading}
+            loading={library === null}
             onPick={id => {
                 const chosen = id === null ? null : choices.find(choice => choice.id === id)
                 if (chosen !== undefined) wearAgentImage(agent.id, chosen && { id: chosen.id, url: chosen.url })

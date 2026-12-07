@@ -19,6 +19,7 @@ import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults
 import { loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
+import { hostCoworkerImage, imageFileOf, ORGANIZATION_IMAGE_FOLDERS } from '@/ee/services/organization-coworker-images.service'
 import { brandReachedBy } from '@/ee/services/organization-reach.service'
 import { saveOrganizationTheme, type ThemeFontFiles } from '@/ee/services/organization-theme.service'
 import { openOrganizationWorkspace } from '@/ee/services/organization-staff.service'
@@ -346,6 +347,21 @@ export async function updateOrganizationBrandAction(formData: FormData): Promise
         const ctx = await requireActiveOrganization('owner')
         await updateOrganizationBrand(ctx, z.instanceof(FormData).parse(formData))
         return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+// One picture of the Brand page at a time, before the save that names it: every picture of a save in
+// a single body would pass the 10 MB the proxy lets through. `image` is the file, `folder` where it goes.
+export async function uploadOrganizationCoworkerImageAction(formData: FormData): Promise<Result<{ url: string }>> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        const form = z.instanceof(FormData).parse(formData)
+        const folder = z.enum(ORGANIZATION_IMAGE_FOLDERS).parse(form.get('folder'))
+        const file = form.get('image')
+        if (!(file instanceof File)) throw new AppError('chooseImage')
+        return { ok: true, url: await hostCoworkerImage(ctx.supabase, ctx.organization.id, folder, await imageFileOf(file)) }
     } catch (err) {
         return refused(err)
     }

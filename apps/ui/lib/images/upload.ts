@@ -30,7 +30,7 @@ export async function uploadPublicImage(
     const { default: sharp } = await import('sharp')
     const pipeline = sharp(Buffer.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)))
         .rotate()
-        .resize(maxSize, maxSize, crop === 'square' ? { fit: 'cover', position: 'attention' } : { fit: 'inside', withoutEnlargement: true })
+        .resize(maxSize, maxSize, crop === 'square' ? { fit: 'cover', position: 'centre' } : { fit: 'inside', withoutEnlargement: true })
     const webp = await (sharpen ? pipeline.sharpen({ sigma: 0.6 }) : pipeline).webp({ quality: 82, effort: 6 }).toBuffer()
 
     const path = `${folder}/${randomUuid()}.webp`

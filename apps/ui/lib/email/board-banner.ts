@@ -6,6 +6,7 @@ import { localeDirection, type Locale } from '@rerun/i18n'
 import { SCENE_HEIGHT, SCENE_WIDTH } from '@rerun/emails'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
+import { emailPictureUrl } from '@/lib/email/coworker-picture'
 import type { AlertBoard } from '@/lib/og/alert-board'
 import { alertBoardUrl, boardImageUrl } from '@/lib/og/board-image'
 import { bareCoworkerPortraitUrl, whiteLabelPortraitUrl } from '@/lib/og/coworker-portrait'
@@ -56,8 +57,12 @@ export async function alertBanner(board: AlertBoard | null | Promise<AlertBoard 
  */
 export async function emailPortrait(coworker: { agentId: string; name: string; look: CoworkerLook | null }, locale: Locale, timeoutMs: number, brand: Brand = RERUN_BRAND): Promise<string | undefined> {
     const facing = localeDirection(locale) === 'rtl' ? 'left' : 'right'
-    const url = isWhiteLabel(brand)
-        ? whiteLabelPortraitUrl({ imageUrl: coworker.agentId === FOREMAN_AGENT_ID ? brand.chiefOfStaffImageUrl : (coworker.look?.image?.url ?? null), name: coworker.name, color: brand.color }, brandAppUrl(brand), facing)
-        : bareCoworkerPortraitUrl(coworker.agentId, coworker.look, facing, brandAppUrl(brand))
+    const origin = brandAppUrl(brand)
+    const picture = coworker.agentId === FOREMAN_AGENT_ID ? brand.chiefOfStaffImageUrl : (coworker.look?.image?.url ?? null)
+    const url = !isWhiteLabel(brand)
+        ? bareCoworkerPortraitUrl(coworker.agentId, coworker.look, facing, origin)
+        : picture
+          ? emailPictureUrl(picture, origin)
+          : whiteLabelPortraitUrl({ imageUrl: null, name: coworker.name, color: brand.color }, origin, facing)
     return (await warmImage(url, timeoutMs)) ? url : undefined
 }

@@ -84,10 +84,10 @@ describe('emailPortrait', () => {
         expect(new URL((await emailPortrait(COWORKER, 'en', 1_000, brand)) as string).origin).toBe('https://agents.nordlys.no')
     })
 
-    it('is a white label coworker’s picture, made absolute on the brand’s app, never its buddy', async () => {
+    it('is a white label coworker’s picture as a PNG disc of the brand’s app, never its buddy', async () => {
         respond({ status: 200 })
         const look = { eyes: 'round', mouth: 'smile', color: '#0f52ff', image: { id: 'base-contrast-teal', url: '/coworker-images/contrast/teal.webp' } } as const
-        await expect(emailPortrait({ ...COWORKER, look }, 'en', 1_000, AGENCY)).resolves.toBe('https://agents.nordlys.no/coworker-images/contrast/teal.webp')
+        await expect(emailPortrait({ ...COWORKER, look }, 'en', 1_000, AGENCY)).resolves.toBe('https://agents.nordlys.no/email/coworker?src=%2Fcoworker-images%2Fcontrast%2Fteal.webp&v=1')
     })
 
     it('is the initials of a white label coworker without a picture, on the organization’s colour', async () => {
@@ -99,7 +99,7 @@ describe('emailPortrait', () => {
 
     it('is the agency’s picture for its Chief of Staff', async () => {
         respond({ status: 200 })
-        await expect(emailPortrait({ agentId: FOREMAN_AGENT_ID, name: 'Chief of Staff', look: null }, 'en', 1_000, AGENCY)).resolves.toBe('https://cdn.test/chief.webp')
+        await expect(emailPortrait({ agentId: FOREMAN_AGENT_ID, name: 'Chief of Staff', look: null }, 'en', 1_000, AGENCY)).resolves.toBe('https://agents.nordlys.no/email/coworker?src=https%3A%2F%2Fcdn.test%2Fchief.webp&v=1')
     })
 
     it('does without it when the capture fails', async () => {

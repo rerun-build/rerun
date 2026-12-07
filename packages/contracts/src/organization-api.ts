@@ -342,13 +342,13 @@ const templatePath = { templateId: z.guid() }
 
 // A picture sent through the API, in base64: the proxy in front of the hub cuts a body past 10 MB,
 // so a file of some 6 MB at most. It is cut to its centred square and resized like an upload.
-export const COWORKER_IMAGE_API_MAX_CHARS = 8_000_000
+const COWORKER_IMAGE_API_MAX_CHARS = 8_000_000
 const imageUploadSchema = z.object({
     contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
     data: z.string().min(1).max(COWORKER_IMAGE_API_MAX_CHARS).regex(/^[A-Za-z0-9+/]+={0,2}$/, 'Send the file in base64, without a data: prefix'),
 })
 
-export const coworkerImagesViewSchema = z.object({ images: z.array(organizationCoworkerImageSchema), chiefOfStaffImageUrl: z.string().nullable() })
+const coworkerImagesViewSchema = z.object({ images: z.array(organizationCoworkerImageSchema), chiefOfStaffImageUrl: z.string().nullable() })
 const coworkerImagePath = { imageId: z.string().min(1).max(64) }
 
 type OperationInput = {

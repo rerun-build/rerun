@@ -17,6 +17,18 @@ const SIDE = 256
 
 export type ImageFile = { bytes: Uint8Array; type: string }
 
+// Where the Brand page puts a picture before the save that names it.
+export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff'] as const
+export type OrganizationImageFolder = (typeof ORGANIZATION_IMAGE_FOLDERS)[number]
+
+// A picture hosted for this organization in that folder, and nothing else: what a save may name.
+export function isHostedOrganizationImage(supabase: Client, organizationId: string, folder: OrganizationImageFolder, url: string): boolean {
+    // Storage drops a trailing slash from a path: the prefix is read off a file of the folder.
+    const prefix = supabase.storage.from(BUCKET).getPublicUrl(`${organizationId}/${folder}/x.webp`).data.publicUrl.slice(0, -'x.webp'.length)
+    const rest = url.startsWith(prefix) ? url.slice(prefix.length) : ''
+    return /^[\w-]+\.webp$/.test(rest)
+}
+
 export async function imageFileOf(file: File): Promise<ImageFile> {
     return { bytes: new Uint8Array(await file.arrayBuffer()), type: file.type }
 }

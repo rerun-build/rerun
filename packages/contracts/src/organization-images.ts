@@ -31,12 +31,13 @@ export function parseCoworkerImageLibrary(value: unknown): OrganizationCoworkerI
 }
 
 // What a coworker without a picture shows: the first letter of its first and last words (« Chief of
-// Staff » is CS, not CO), or the first one alone where two would not fit.
+// Staff » is CS, not CO), or the first one alone where two would not fit. A word that opens on an
+// emoji or a sign does not count: the portrait of a push or an email draws letters and digits only.
 export function portraitInitials(name: string, letters: 1 | 2 = 2): string {
     const firsts = name
         .split(/[\s@._-]+/)
-        .filter(Boolean)
-        .map(part => Array.from(part)[0]?.toUpperCase() ?? '')
+        .filter(part => /^[\p{L}\p{N}]/u.test(part))
+        .map(part => Array.from(part)[0].toUpperCase())
     const shown = letters === 1 || firsts.length < 2 ? firsts.slice(0, 1) : [firsts[0], firsts[firsts.length - 1]]
     return shown.join('') || '?'
 }
