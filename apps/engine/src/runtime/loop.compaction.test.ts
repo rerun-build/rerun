@@ -94,6 +94,8 @@ const { listRunSteps } = await import('../db/repos/telemetry.js')
 const { getRun } = await import('../db/repos/runs.js')
 const { runAgent } = await import('./loop.js')
 const { IN_RUN_SUMMARY_PREAMBLE } = await import('./compaction/in-run.js')
+const { SUMMARY_PREAMBLE } = await import('./compaction/compact.js')
+const { getLatestCheckpoint } = await import('../db/repos/checkpoints.js')
 
 const id = 'compactagent'
 const usage = { inputTokens: { total: 3, noCache: 3, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 2, text: 2, reasoning: 0 } }
@@ -170,6 +172,33 @@ describe('compaction in the middle of a run', () => {
         const run = await getRun(id, started.runId)
         expect(run?.costMicros).toBe(2000)
         expect(run?.inputTokens).toBe(12)
+    })
+
+    // The summary taken in the middle of a run used to die with it: the next turn reloaded the
+    // whole run, crossed the threshold again and paid for another summary of the same history.
+    it('starts the next turn from the summary of the run, without reloading what it covered', async () => {
+        stream.turns = [dumpTurn('call-1'), dumpTurn('call-2'), dumpTurn('call-3'), textTurn('All dumped.')]
+        stream.calls = []
+        summaries.length = 0
+        const session = await createSession(id, 'dump everything')
+        const first = await runAgent(await getAgent(id), session.id, 'dump everything')
+        expect(await first.settled).toEqual({ kind: 'done' })
+
+        const checkpoint = await getLatestCheckpoint(id, session.id)
+        expect(checkpoint?.summaryJson).toContain(SUMMARY_PREAMBLE)
+        expect(checkpoint?.summaryJson).toContain('RUN SUMMARY')
+        expect(checkpoint?.summaryJson).not.toContain(IN_RUN_SUMMARY_PREAMBLE)
+
+        stream.turns = [textTurn('Done.')]
+        const second = await runAgent(await getAgent(id), session.id, 'and now?')
+        expect(await second.settled).toEqual({ kind: 'done' })
+        const prompt = JSON.stringify(stream.calls.at(-1)?.prompt)
+        expect(prompt).toContain('RUN SUMMARY')
+        expect(prompt).toContain('"toolCallId":"call-3"')
+        expect(prompt).toContain('All dumped.')
+        expect(prompt).not.toContain('"toolCallId":"call-1"')
+        expect(prompt).not.toContain('"toolCallId":"call-2"')
+        expect(summaries).toHaveLength(1)
     })
 
     // RER-278: the Anthropic API refuses a thought whose start of conversation the summary replaced.

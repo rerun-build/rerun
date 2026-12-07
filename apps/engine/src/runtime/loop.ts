@@ -4,7 +4,7 @@ import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
 import { compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
-import { createInRunCompactor } from './compaction/in-run.js'
+import { createInRunCompactor, keepInRunSummary, type InRunSummary } from './compaction/in-run.js'
 import { pruneToolOutputs } from './compaction/prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './compaction/repair.js'
 import { approvalSummary, canonicalHitlName, findPendingHitl, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, secretSummary, takeoverSummary, type PendingHitl } from '../tools/builtin/hitl.js'
@@ -339,7 +339,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     let closeTools = async (): Promise<void> => {}
     let closeModel = async (): Promise<void> => {}
     let closeRelays = async (): Promise<void> => {}
-    let appendP: Promise<unknown> = Promise.resolve()
+    let appendP: Promise<MessageRow | void> = Promise.resolve()
+    let inRunSummary: InRunSummary | undefined
     let contextUsage: (() => ContextOccupancy | undefined) | undefined
     let quickReplies: (() => QuickRepliesCapture | undefined) | undefined
     let cliAuthP: Promise<() => void> | undefined
@@ -446,6 +447,12 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             const rows = await storeMessages(messages)
             const answerRow = rows.findLast(row => row.role === 'assistant')
             pending = findPendingHitl(messages)
+            // A turn that ends on a card still waits on its request: a summary saved as answered would
+            // tell the model, once the card is answered, that the work is already done.
+            if (inRunSummary && !pending) {
+                const requestRow = (await appendP.catch(() => undefined)) ?? undefined
+                await keepInRunSummary(agent.id, sessionId, inRunSummary, requestRow).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'keeping the summary of the run failed'))
+            }
             const sidecar = await storeSwitches(rows)
             // A turn that ends on a card ignores the replies: the card already says how to answer.
             const replies = quickReplies?.()
@@ -716,7 +723,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
 
         const cached = applyCaching(provider, { system, messages: turnMessages, sessionId, model })
-        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages })
+        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages, onSummary: summary => (inRunSummary = summary) })
         logger.debug({ agent: agent.id, provider, prepMs: Date.now() - t0 }, 'run prep done')
 
         spawnToken = claudeTokenOf(connection)

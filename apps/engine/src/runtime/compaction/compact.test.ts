@@ -13,7 +13,7 @@ const { SUMMARY } = vi.hoisted(() => ({ SUMMARY: '## Historical Task Snapshot\nC
 const state = vi.hoisted(() => ({
     rows: [] as Row[],
     checkpoint: null as null | { summaryJson: string; throughCreatedAt: string },
-    afterArgs: [] as Array<string | undefined>,
+    afterArgs: [] as Array<{ id: string; createdAt: string } | undefined>,
     saved: [] as unknown[],
     summary: `  ${SUMMARY}  ` as string | Error,
     prompts: [] as Array<Record<string, unknown>>,
@@ -66,7 +66,7 @@ vi.mock('../../connections/cli-auth.js', () => ({
     },
 }))
 vi.mock('../../db/repos/messages.js', () => ({
-    listMessagesAfter: async (_agentId: string, _sessionId: string, after?: string) => {
+    listMessagesAfter: async (_agentId: string, _sessionId: string, after?: { id: string; createdAt: string }) => {
         state.afterArgs.push(after)
         return state.rows
     },
@@ -286,13 +286,13 @@ describe('prepareRunHistory', () => {
 
     it('reads only past the last checkpoint and puts its summary first', async () => {
         const prior = { role: 'user', content: 'EARLIER SUMMARY' }
-        state.checkpoint = { summaryJson: JSON.stringify(prior), throughCreatedAt: '2025-12-31T00:00:00.000Z' }
+        state.checkpoint = { summaryJson: JSON.stringify(prior), throughMessageId: 'm-through', throughCreatedAt: '2025-12-31T00:00:00.000Z' } as never
         state.rows = [row(0, 'user', 'next')]
         const { ctx } = context()
 
         const history = await prepareRunHistory(ctx, 'system')
 
-        expect(state.afterArgs).toEqual(['2025-12-31T00:00:00.000Z'])
+        expect(state.afterArgs).toEqual([{ id: 'm-through', createdAt: '2025-12-31T00:00:00.000Z' }])
         expect(history).toEqual([prior, { role: 'user', content: 'next' }])
     })
 

@@ -32,7 +32,7 @@ export function sideQuestionPrompt(transcript: string, question: string): string
 // after it, then what its live run has done in its turn so far.
 export async function conversationSoFar(agentId: string, sessionId: string): Promise<ModelMessage[]> {
     const checkpoint = await getLatestCheckpoint(agentId, sessionId)
-    const rows = await listMessagesAfter(agentId, sessionId, checkpoint?.throughCreatedAt)
+    const rows = await listMessagesAfter(agentId, sessionId, checkpoint ? { id: checkpoint.throughMessageId, createdAt: checkpoint.throughCreatedAt } : undefined)
     const stored = rows.map(row => voiceMessageForModel({ role: row.role, content: JSON.parse(row.contentJson) } as ModelMessage))
     const summary = checkpoint ? [JSON.parse(checkpoint.summaryJson) as ModelMessage] : []
     return [...summary, ...stored, ...liveTurnOf(sessionId)]

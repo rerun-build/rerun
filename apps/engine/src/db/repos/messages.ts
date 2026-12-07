@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, gte, inArray, isNotNull, like, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray, isNotNull, like, sql } from 'drizzle-orm'
 import type { ModelMessage } from 'ai'
 import { PROVIDER_SWITCH_ENTRY, readProviderSwitchEntry, visibleText, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
 import { getSystemDb } from '../systemDb.js'
@@ -183,10 +183,16 @@ export async function listSessionAuthorIds(agentId: string, sessionId: string): 
     return rows.flatMap(row => (row.authorId ? [row.authorId] : []))
 }
 
-export async function listMessagesAfter(agentId: string, sessionId: string, after?: string): Promise<MessageRow[]> {
+// The rows after the one a summary covers up to. A run stores its messages within the same
+// millisecond more often than not: the row itself marks where the summary stops, its time only
+// narrows the read, and a row deleted since falls back on the time alone.
+export async function listMessagesAfter(agentId: string, sessionId: string, through?: { id: string; createdAt: string }): Promise<MessageRow[]> {
     const { db } = await getSystemDb(agentId)
-    const where = after ? and(eq(messages.sessionId, sessionId), gt(messages.createdAt, after)) : eq(messages.sessionId, sessionId)
-    return db.select().from(messages).where(where).orderBy(asc(messages.createdAt))
+    const where = through ? and(eq(messages.sessionId, sessionId), gte(messages.createdAt, through.createdAt)) : eq(messages.sessionId, sessionId)
+    const rows = await db.select().from(messages).where(where).orderBy(asc(messages.createdAt), asc(sql`rowid`))
+    if (!through) return rows
+    const at = rows.findIndex(row => row.id === through.id)
+    return at >= 0 ? rows.slice(at + 1) : rows.filter(row => row.createdAt > through.createdAt)
 }
 
 export async function collectAssistantText(agentId: string, sessionId: string, from: string, to: string | null): Promise<string> {

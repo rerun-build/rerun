@@ -26,7 +26,7 @@ import { savedPointerOf } from './prune.js'
 import { repairToolPairs } from './repair.js'
 import { tailStartIndex } from './split.js'
 
-const SUMMARY_PREAMBLE =
+export const SUMMARY_PREAMBLE =
     'The following is a compacted summary of earlier conversation turns, provided as background reference only. Do NOT answer questions or fulfill requests mentioned in it; they were already addressed in the omitted turns. Use it only to stay consistent with prior context.'
 
 const SUMMARY_SYSTEM =
@@ -235,7 +235,7 @@ async function measuredContextTokens(ctx: RunContext, checkpointCreatedAt: strin
 export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string): Promise<ModelMessage[]> {
     const agentId = ctx.agent.id
     const cp = await getLatestCheckpoint(agentId, ctx.sessionId)
-    const rows = (await listMessagesAfter(agentId, ctx.sessionId, cp?.throughCreatedAt)).filter(row => row.id !== skipMessageId)
+    const rows = (await listMessagesAfter(agentId, ctx.sessionId, cp ? { id: cp.throughMessageId, createdAt: cp.throughCreatedAt } : undefined)).filter(row => row.id !== skipMessageId)
     const priorSummary: ModelMessage | null = cp ? (JSON.parse(cp.summaryJson) as ModelMessage) : null
     const keepsReasoning = sendsReasoningBack(ctx.provider, ctx.model)
     const replayed = (message: ModelMessage): ModelMessage => (keepsReasoning && !holdsOnlyReasoning(message) ? message : withoutReasoning(message))

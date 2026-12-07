@@ -6,7 +6,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-message-page-'
 process.env.RERUN_API_KEY = ''
 
 const { beforeEach, describe, expect, it, vi } = await import('vitest')
-const { appendMessage, listMessageTurns, listMessages, listMessagesFrom } = await import('./messages.js')
+const { appendMessage, listMessageTurns, listMessages, listMessagesAfter, listMessagesFrom } = await import('./messages.js')
 
 const agent = 'pageagent'
 let session = ''
@@ -31,6 +31,17 @@ beforeEach(async () => {
 })
 
 const idsOf = (rows: { id: string }[]) => rows.map(row => row.id)
+
+describe('listMessagesAfter', () => {
+    // A summary that stops at a row of the run must not drop the rows written in its millisecond.
+    it('returns every row after the one a summary stops at, those of the same millisecond included', async () => {
+        expect(idsOf(await listMessagesAfter(agent, session, { id: ids.result, createdAt: '2026-12-03T10:00:00.000Z' }))).toEqual([ids.answer, ids.third, ids.thirdReply])
+    })
+
+    it('falls back on the time alone when that row is gone', async () => {
+        expect(await listMessagesAfter(agent, session, { id: 'deleted', createdAt: '2026-12-03T10:00:00.000Z' })).toEqual([])
+    })
+})
 
 describe('listMessages', () => {
     it('keeps the order rows were written in when they share a millisecond', async () => {
