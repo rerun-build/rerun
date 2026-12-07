@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import '../lib/process-report.js'
+import { errorMessage } from '@rerun/contracts'
 import { runCommand } from './commands/run.js'
 import { migrateCommand } from './commands/migrate.js'
 import { agentCommand } from './commands/agent.js'
@@ -97,6 +98,6 @@ async function main() {
 }
 
 main().catch(err => {
-    process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`)
+    process.stderr.write(`${errorMessage(err)}\n`)
     process.exitCode = 1
 })

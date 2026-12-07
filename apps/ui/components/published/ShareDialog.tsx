@@ -18,6 +18,7 @@ import { useAwaitedThumbnail } from '@/hooks/useAwaitedThumbnail'
 import type { AccessChange } from '@/lib/services/publish'
 import type { PublishedAccess } from '@/lib/published/access'
 import { rendersAsPage } from '@/lib/published/host'
+import { useCopy } from '@/lib/use-copy'
 import { publishedHostOf } from '@rerun/contracts'
 import type { PublishedFile } from '@/lib/services/types'
 import { CheckIcon, ChevronDownIcon, LinkIcon, Share2Icon, Trash2Icon, XIcon } from '@/lib/icons'
@@ -310,15 +311,12 @@ function InviteDetail({ invited, disabled, onSave }: { invited: string[]; disabl
 
 export function CopyLinkButton({ url, label, variant = 'outline', size }: { url: string | null; label?: string; variant?: 'outline' | 'ghost'; size?: 'sm' }) {
     const t = useTranslations('published.share')
-    const [copied, setCopied] = useState(false)
-    const copy = () => {
-        if (!url) return
-        void navigator.clipboard.writeText(url)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1500)
+    const { copied, copy } = useCopy(1500)
+    const copyUrl = () => {
+        if (url) copy(url)
     }
     return (
-        <Button variant={variant} size={size} onClick={copy} disabled={!url} className="shrink-0">
+        <Button variant={variant} size={size} onClick={copyUrl} disabled={!url} className="shrink-0">
             {copied ? <CheckIcon /> : <LinkIcon />}
             {copied ? t('copied') : (label ?? t('copyLink'))}
         </Button>

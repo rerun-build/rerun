@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
@@ -40,7 +41,7 @@ export async function suggestAgents(supabase: SupabaseClient<Database>, workspac
             emit({ type: 'done', step: id, durationMs: Date.now() - stepStartedAt, output } as SuggestEvent)
             return output.data
         } catch (error) {
-            emit({ type: 'error', step: id, durationMs: Date.now() - stepStartedAt, error: error instanceof Error ? error.message : String(error) })
+            emit({ type: 'error', step: id, durationMs: Date.now() - stepStartedAt, error: errorMessage(error) })
             throw error
         }
     }

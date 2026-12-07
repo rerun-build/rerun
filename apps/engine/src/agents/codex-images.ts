@@ -1,8 +1,9 @@
 import type { LanguageModelMiddleware } from 'ai'
 import { copyFile, mkdir, stat, writeFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
-import type { FileCard } from '@rerun/contracts'
+import { isRecord, type FileCard } from '@rerun/contracts'
 import { workspaceDir } from '../config/paths.js'
+import { parseJsonOr } from '../lib/json.js'
 
 // Codex's own image tool, named by the provider patch. Codex writes the picture under the
 // connection's CODEX_HOME, a folder the chat cannot reach, and tells the model it is "already
@@ -22,21 +23,9 @@ type ImageGenerationItem = {
 
 type ToolPart = { type: string; id?: string; toolCallId?: string; toolName?: string; delta?: string; input?: string; result?: unknown; preliminary?: boolean; isError?: boolean }
 
-function record(value: unknown): Record<string, unknown> | null {
-    return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null
-}
-
 function imageItem(value: unknown): ImageGenerationItem | null {
-    let parsed: unknown = value
-    if (typeof value === 'string') {
-        try {
-            parsed = JSON.parse(value)
-        } catch {
-            return null
-        }
-    }
-    const item = record(parsed)
-    if (!item || typeof item.id !== 'string') return null
+    const item = typeof value === 'string' ? parseJsonOr(value, null) : value
+    if (!isRecord(item) || typeof item.id !== 'string') return null
     return item as ImageGenerationItem
 }
 
@@ -44,10 +33,9 @@ const imageInput = (item: ImageGenerationItem | null): string => JSON.stringify(
 
 function failureText(failure: unknown): string {
     if (typeof failure === 'string' && failure) return failure
-    const detail = record(failure)
-    if (detail && typeof detail.message === 'string') return detail.message
-    if (detail) {
-        const [kind] = Object.keys(detail)
+    if (isRecord(failure) && typeof failure.message === 'string') return failure.message
+    if (isRecord(failure)) {
+        const [kind] = Object.keys(failure)
         if (kind) return kind.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()
     }
     return 'Image generation failed'

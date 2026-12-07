@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { errorMessage } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { getAppOrigin } from '@/lib/app-origin'
 import { getBrand } from '@/lib/brand/server'
@@ -146,7 +147,7 @@ export async function signInWithPasskey(client: SupabaseClient<Database>, userId
         requireUserVerification: false,
         credential: { id: passkey.credentialId, publicKey: Buffer.from(passkey.publicKey, 'base64url'), counter: passkey.counter, transports: passkey.transports },
     }).catch((error: unknown) => {
-        refusedPasskey(userId, error instanceof Error ? error.message : String(error))
+        refusedPasskey(userId, errorMessage(error))
         return null
     })
     if (!verification) return { ok: false, reason: 'refused' }

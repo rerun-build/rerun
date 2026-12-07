@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { connectorSkillReadOnlyError, RERUN_CONNECTION_ID, RUN_ERROR_CODES } from '@rerun/contracts'
+import { connectorSkillReadOnlyError, errorMessage, RERUN_CONNECTION_ID, RUN_ERROR_CODES } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { isUsable, resolveRunModel, type RunModel } from '../agents/availability.js'
 import { pickBackup } from '../agents/backups.js'
@@ -144,7 +144,7 @@ export async function applySkillProposal(agent: LoadedAgent, row: SkillProposalR
         await writeSkillFolder(agent.id, { slug, name, description, body, files: [] })
         await transitionSkillProposal(agent.id, row.id, ['accepted'], 'applied', { appliedSlug: slug, error: null })
     } catch (err) {
-        const error = err instanceof Error ? err.message : String(err)
+        const error = errorMessage(err)
         logger.warn({ err: error, agent: agent.id, proposal: row.id }, 'skill proposal apply failed')
         await transitionSkillProposal(agent.id, row.id, ['accepted'], 'failed', { error })
     }

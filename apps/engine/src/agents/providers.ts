@@ -17,7 +17,7 @@ import type { ContextOccupancy, McpServer, Provider, ReasoningEffort } from '@re
 import { env } from '../config/env.js'
 import { codexHasAgentsSwitch, codexPath } from '../runtime/codex-cli.js'
 import { codexHomeDir } from '../config/paths.js'
-import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, errorMessage, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf } from '@rerun/contracts'
 import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import { newId } from '../lib/ids.js'
 import { resolveTransport } from '../tools/mcp.js'
@@ -197,7 +197,7 @@ export function claudeBridgeHandler(bridged: BridgedTool, screenshots?: Screensh
             const screenshot = typeof id === 'string' ? screenshots?.(id) : undefined
             return { content: [{ type: 'text', text }, ...(screenshot ? [{ type: 'image' as const, data: screenshot.image.toString('base64'), mimeType: screenshot.mediaType }] : [])] }
         } catch (error) {
-            return bridgeError(error instanceof Error ? error.message : String(error))
+            return bridgeError(errorMessage(error))
         }
     }
 }

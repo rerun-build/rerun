@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { queue, task } from '@trigger.dev/sdk/v3'
 import { taskLogger as logger } from '@rerun/cloud/tasks'
@@ -119,7 +121,7 @@ export async function exploreCompanyRun({ workspaceId, url }: ExploreCompanyPayl
         await writing
         return synthesis ? { ...synthesis, catalog } : null
     } catch (error) {
-        logger.error('company explore: failed', { workspaceId, url, error: error instanceof Error ? error.message : String(error) })
+        logger.error('company explore: failed', { workspaceId, url, error: errorMessage(error) })
         await writing.catch(() => {})
         await writeCompanyFindings(supabase, workspaceId, { ...row, status: 'failed', pending: [] })
         return null

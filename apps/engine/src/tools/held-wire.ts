@@ -1,6 +1,7 @@
 import { jsonSchema, tool, type LanguageModelMiddleware, type Tool } from 'ai'
 import { z } from 'zod'
 import { isRecord } from '@rerun/contracts'
+import { parseJsonOr } from '../lib/json.js'
 import { loopToolNameFor } from '../runtime/tool-repair.js'
 import { canonicalBridgeName } from './builtin/hitl.js'
 
@@ -47,11 +48,7 @@ function heldCallOf(input: unknown, held: Record<string, true>): HeldCall | null
 }
 
 export function parsedInput(input: string | undefined): unknown {
-    try {
-        return JSON.parse(input ?? '')
-    } catch {
-        return null
-    }
+    return parseJsonOr(input ?? '', null)
 }
 
 export function heldCallMiddleware(wires: HeldWire[]): LanguageModelMiddleware {

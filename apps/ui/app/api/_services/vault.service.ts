@@ -2,7 +2,7 @@ import 'server-only'
 
 import { after } from 'next/server'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type UpdateVaultItemHealthInput, type VaultConflict, type VaultItemHealth, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type UpdateVaultItemHealthInput, type VaultConflict, type VaultItemHealth, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
 
 import { AccessDeniedError, assertAgentAccess, isAdminActor, manageableSpaceIds, requireLightSessionActor, visibleSpaceIds, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -463,7 +463,7 @@ async function composioVerdict(item: VaultItemSummary): Promise<TestVerdict | nu
         return { outcome: 'refused', problem: 'rejected', host: null, error: `Composio account ${account.status}` }
     } catch (err) {
         if (err instanceof ComposioApiError && err.status === 404) return { outcome: 'refused', problem: 'rejected', host: null, error: 'Composio account not found' }
-        return { outcome: 'outage', host: null, error: err instanceof Error ? err.message : String(err) }
+        return { outcome: 'outage', host: null, error: errorMessage(err) }
     }
 }
 

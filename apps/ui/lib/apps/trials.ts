@@ -1,4 +1,5 @@
 // No 'server-only': swept hourly from Trigger.dev.
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { stripe } from '@/ee/lib/billing/stripe'
@@ -117,7 +118,7 @@ export async function sweepSubscriberTrials(supabase: Client, now: Date): Promis
                 if (outcome === 'nothing_to_charge') report.free++
             }
         } catch (err) {
-            report.failed.push(`${row.workspace_id}: ${err instanceof Error ? err.message : String(err)}`)
+            report.failed.push(`${row.workspace_id}: ${errorMessage(err)}`)
         }
     }
     return report

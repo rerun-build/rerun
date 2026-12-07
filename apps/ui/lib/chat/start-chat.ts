@@ -1,4 +1,4 @@
-import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, parseApprovalDecisions, type MessageAuthor } from '@rerun/contracts'
+import { ORGANIZATION_AUTHOR_ID, SESSION_ARCHIVED, parseApprovalDecisions, sleep, type MessageAuthor } from '@rerun/contracts'
 
 import { recordAudit, type AuditAuthor, type AuditBy } from '@/app/api/_services/audit.service'
 import { offersTeamRequests } from '@/lib/brand/connection'
@@ -20,7 +20,7 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
     for (const delay of delays ?? []) {
         if (res.status !== 409 || (await refusedAsArchived(res))) break
         await res.body?.cancel().catch(() => {})
-        await new Promise(resolve => setTimeout(resolve, delay))
+        await sleep(delay)
         res = await chat(conn, engineAgentId, params)
     }
     // Every answer to a card goes through here, from the web, the app and the API alike.

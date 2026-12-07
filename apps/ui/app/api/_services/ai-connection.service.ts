@@ -63,7 +63,7 @@ import { assertPublicUrl } from '@/lib/net/public-fetch'
 import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
@@ -188,7 +188,6 @@ export async function listAiConnectionsWithOffers(workspaceId: number, { fresh =
     ])
     return { ...list, opencodeOffered, customOffered, grokOffered }
 }
-
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
 async function assertClaudePlanOffered(workspaceId: number, provider: CreateBoxConnectionInput['provider']): Promise<void> {
@@ -428,7 +427,7 @@ function probeRefusal(probed: CustomProbeResult, model: string | undefined, { ke
         case null:
             return null
         case 'unreachable':
-            return new ConnectionInputError(RERUN_CLOUD ? 'customUnreachableCloud' : 'customUnreachableLocal', { host: hostOf(probed.baseUrl) })
+            return new ConnectionInputError(RERUN_CLOUD ? 'customUnreachableCloud' : 'customUnreachableLocal', { host: urlHost(probed.baseUrl) ?? probed.baseUrl })
         case 'unauthorized':
             if (headersGiven) return new ConnectionInputError('customUnauthorizedHeaders', { status: probeRefusalStatus(probed.detail) })
             if (probed.detail === CLOUDFLARE_ACCESS_DETAIL) return new ConnectionInputError('customCloudflareAccess')
@@ -437,14 +436,6 @@ function probeRefusal(probed: CustomProbeResult, model: string | undefined, { ke
             return new ConnectionInputError('customNotListed')
         case 'model_refused':
             return probed.detail ? new ConnectionInputError('customModelRefused', { model: model ?? '', detail: probed.detail }) : new ConnectionInputError('customModelRefusedPlain', { model: model ?? '' })
-    }
-}
-
-function hostOf(baseUrl: string): string {
-    try {
-        return new URL(baseUrl).host
-    } catch {
-        return baseUrl
     }
 }
 

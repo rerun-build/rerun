@@ -1,4 +1,4 @@
-import type { AuthorProfile } from '@rerun/contracts'
+import { handleInitialsOf, type AuthorProfile } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { useState } from 'react'
 import { View } from 'react-native'
@@ -10,15 +10,6 @@ const SIZE = 28
 
 // The web's `CardAvatar` tints: the initials sit on one of five, hashed from the name.
 const TINTS = [brand.base, '#0891b2', '#16a34a', '#ea580c', '#db2777']
-
-function initialsOf(name: string): string {
-    return name
-        .split(/[\s@._-]+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(part => part[0]?.toUpperCase())
-        .join('')
-}
 
 function tintOf(name: string): string {
     let hash = 0
@@ -34,7 +25,7 @@ export function AuthorAvatar({ author, size = SIZE }: { author: AuthorProfile; s
     const tint = tintOf(author.name)
     return (
         <View style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: withAlpha(tint, 0.15) }}>
-            <AppText style={{ fontFamily: fonts.medium, fontSize: 11, lineHeight: 14, color: tint }}>{initialsOf(author.name)}</AppText>
+            <AppText style={{ fontFamily: fonts.medium, fontSize: 11, lineHeight: 14, color: tint }}>{handleInitialsOf(author.name)}</AppText>
         </View>
     )
 }

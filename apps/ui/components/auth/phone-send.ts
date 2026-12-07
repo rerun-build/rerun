@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import type { PhoneActionRefusal, PhoneSendActionResult } from '@/app/api/_actions/phone.actions'
 import type { PhoneCodeRequest } from '@/components/auth/PhoneCodeForm'
 import { CaptchaError } from '@/components/auth/captcha/captcha-error'
@@ -30,7 +32,7 @@ export async function sendPhoneCode(context: PhoneVerificationContext, request: 
         result = await send()
     } catch (error) {
         if (error instanceof CaptchaError) failed(error.analytics)
-        else failed({ reason: 'client_error', message: (error instanceof Error ? error.message : String(error)).slice(0, MESSAGE_LIMIT) })
+        else failed({ reason: 'client_error', message: errorMessage(error).slice(0, MESSAGE_LIMIT) })
         throw error
     }
     if (!result.ok) {

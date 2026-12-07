@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { agentKindPolicy, ENGINE_MESSAGE_ID_PREFIX, FOREMAN_AGENT_ID, memberHandlesOf, mentionedHandles, stripQuote, visibleText, type InboxMention, type MentionMember, type MessageAuthor } from '@rerun/contracts'
+import { agentKindPolicy, ENGINE_MESSAGE_ID_PREFIX, FOREMAN_AGENT_ID, memberHandlesOf, mentionedHandles, sleep, stripQuote, visibleText, type InboxMention, type MentionMember, type MessageAuthor } from '@rerun/contracts'
 
 import { actorFromContext, assertAgentAccess, type AccessedAgent } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -72,7 +72,7 @@ function storedTurnText(contentJson: string): string | null {
 // holding the text just sent is the message the mention points to.
 async function findMessageId(target: AgentChatTarget, engineSessionId: string, authorId: string, text: string): Promise<string | null> {
     for (const delay of MESSAGE_LOOKUP_DELAYS_MS) {
-        await new Promise(resolve => setTimeout(resolve, delay))
+        await sleep(delay)
         const messages = await getSessionMessages(target.conn, target.engineAgentId, engineSessionId).catch(() => [])
         const sent = messages.findLast(message => message.role === 'user' && message.authorId === authorId && storedTurnText(message.contentJson) === text)
         if (sent) return `${ENGINE_MESSAGE_ID_PREFIX}${sent.id}`

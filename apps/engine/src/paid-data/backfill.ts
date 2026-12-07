@@ -3,6 +3,7 @@ import { basename, resolve, sep } from 'node:path'
 import type { Client, Row } from '@libsql/client'
 import { capabilityOfCall, isPaidDataTool, PAID_DATA_TOOL, parseHubOutput, stripBridgePrefix } from '@rerun/contracts'
 import { workspaceDir } from '../config/paths.js'
+import { parseJsonOr } from '../lib/json.js'
 import { logger } from '../lib/logger.js'
 import { paidCallVerdict } from './sources.js'
 import { writePaidSources } from './store.js'
@@ -14,12 +15,7 @@ const BACKFILL_DONE_KEY = 'paid_backfill'
 type RecordedPaidOutput = { status?: unknown; servedBy?: unknown; saved?: unknown; result?: unknown }
 
 function parseJson(text: unknown): unknown {
-    if (typeof text !== 'string') return null
-    try {
-        return JSON.parse(text)
-    } catch {
-        return null
-    }
+    return typeof text === 'string' ? parseJsonOr(text, null) : null
 }
 
 // The whole answer of a call too big for its tool result, while the workspace still keeps it.

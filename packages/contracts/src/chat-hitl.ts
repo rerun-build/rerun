@@ -4,7 +4,7 @@
 import { z } from 'zod'
 
 import { appendAttachmentsRef, attachmentDisplayName, buildAttachmentsRef, parseAttachments } from './chat-attachments.js'
-import { stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
+import { isToolPart, stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
 import type { TakeoverResult } from './desktop.js'
 import { readSpendQuote } from './paid-data.js'
 
@@ -413,8 +413,7 @@ export function findPendingHitl(messages: readonly { role: string; parts: readon
     if (!last || last.role !== 'assistant') return null
     for (let index = last.parts.length - 1; index >= 0; index--) {
         const part = last.parts[index] as HitlPart
-        const toolName = part.toolName ?? (part.type.startsWith('tool-') ? part.type.slice('tool-'.length) : '')
-        const kind = hitlKindOf(toolName)
+        const kind = hitlKindOf(toolNameOf(part))
         if (!kind || !part.toolCallId) continue
         // A call rejected by input validation keeps its payload in `rawInput`, the AI SDK moving it
         // out of `input`. Recover it so the form still holds the real questions, and skip the call
@@ -451,9 +450,8 @@ export function findUnknownPendingCall(messages: readonly { role: string; parts:
     if (!last || last.role !== 'assistant') return null
     for (let index = last.parts.length - 1; index >= 0; index--) {
         const part = last.parts[index] as HitlPart & { state?: string }
-        const isCall = part.type === 'dynamic-tool' || part.type.startsWith('tool-')
-        if (!isCall) continue
-        const toolName = stripBridgePrefix(part.toolName ?? part.type.slice('tool-'.length))
+        if (!isToolPart(part)) continue
+        const toolName = toolNameOf(part)
         if (!part.toolCallId || hitlKindOf(toolName) || part.output !== undefined || part.state === 'output-available' || part.state === 'output-error') return null
         return { toolCallId: part.toolCallId, toolName, input: (part.input ?? part.rawInput ?? {}) as Record<string, unknown> }
     }

@@ -1,17 +1,9 @@
 'use client'
 
+import { initialsOf } from '@rerun/contracts'
 import { useState } from 'react'
 
 import { cn } from '../cn'
-
-const initialsOf = (name: string) =>
-    name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(word => word.charAt(0))
-        .join('')
-        .toUpperCase()
 
 // A person of the workspace, round where a coworker is a buddy: their photo, or their initials in sky,
 // the tint of a mention of a person.

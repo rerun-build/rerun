@@ -3,7 +3,7 @@
 The types, zod schemas and small pure helpers that more than one side of Rerun has to agree on: an
 agent and its capabilities, a chat message and its cards, a run, a schedule, a trigger, a template,
 the plans and prices (`src/billing.ts`), the API the mobile app calls, and generic helpers such as
-`sleep` or the name of a tool part. One file per domain under `src/`, all re-exported by `src/index.ts`.
+`sleep`, the message of an error or the name of a tool part. One file per domain under `src/`, all re-exported by `src/index.ts`.
 
 ## The mobile API
 

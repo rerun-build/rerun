@@ -1,5 +1,5 @@
 import type { ModelMessage } from 'ai'
-import { buildJobEndMessage, type RemoteJob } from '@rerun/contracts'
+import { buildJobEndMessage, sleep, type RemoteJob } from '@rerun/contracts'
 import { agentExists } from '../agents/loader.js'
 import { env } from '../config/env.js'
 import { signatureOf, signedWith } from '../lib/signed-ticket.js'
@@ -98,7 +98,7 @@ async function wakeWhenFree(context: JobContext, message: string, trigger: { com
     const deadline = Date.now() + (deps.giveUpMs ?? GIVE_UP_MS)
     while (await conversationBusy(context.agentId, context.sessionId)) {
         if (Date.now() > deadline) return logger.warn({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation stayed busy')
-        await new Promise(resolve => setTimeout(resolve, deps.pollMs ?? POLL_MS))
+        await sleep(deps.pollMs ?? POLL_MS)
     }
     if (!agentExists(context.agentId)) return
     if (isArchived(await getSession(context.agentId, context.sessionId))) return logger.info({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation is archived')

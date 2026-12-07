@@ -2,6 +2,7 @@ import { isUuid } from '@rerun/contracts'
 import { tool, type ModelMessage, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { productText } from '../../brand/brand.js'
+import { decodeJsonString } from '../../lib/json.js'
 import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming, type TurnOrder } from '../../agents/turn-order.js'
 import type { AgentConfig } from '../../agents/types.js'
@@ -127,14 +128,7 @@ function hitlTool<S extends z.ZodTypeAny>(order: TurnOrder, description: string,
 }
 
 export function jsonTolerantArray<S extends z.ZodTypeAny>(schema: S) {
-    return z.preprocess(v => {
-        if (typeof v !== 'string') return v
-        try {
-            return JSON.parse(v)
-        } catch {
-            return v
-        }
-    }, schema)
+    return z.preprocess(decodeJsonString, schema)
 }
 
 // Several models serialise an omitted optional field as an explicit `null`, which `.optional()`
@@ -144,15 +138,7 @@ function nullTolerantOptional<S extends z.ZodTypeAny>(schema: S) {
 }
 
 export function approvalSummary(input: Record<string, unknown> | undefined): string {
-    const approvals = (() => {
-        const value = input?.approvals
-        if (typeof value !== 'string') return value
-        try {
-            return JSON.parse(value)
-        } catch {
-            return value
-        }
-    })() as Array<{ action?: unknown }> | undefined
+    const approvals = decodeJsonString(input?.approvals) as Array<{ action?: unknown }> | undefined
 
     if (Array.isArray(approvals) && approvals.length > 0) {
         const first = String(approvals[0]?.action ?? 'The coworker requests approval')
@@ -164,15 +150,7 @@ export function approvalSummary(input: Record<string, unknown> | undefined): str
 }
 
 export function secretSummary(input: Record<string, unknown> | undefined): string {
-    const secrets = (() => {
-        const value = input?.secrets
-        if (typeof value !== 'string') return value
-        try {
-            return JSON.parse(value)
-        } catch {
-            return value
-        }
-    })() as Array<{ key?: unknown; label?: unknown }> | undefined
+    const secrets = decodeJsonString(input?.secrets) as Array<{ key?: unknown; label?: unknown }> | undefined
 
     if (Array.isArray(secrets) && secrets.length > 0) {
         const first = String(secrets[0]?.label ?? secrets[0]?.key ?? 'a credential')

@@ -1,6 +1,6 @@
 'use client'
 
-import type { DesktopRemoteComputerState } from '@rerun/contracts'
+import { errorMessage, type DesktopRemoteComputerState } from '@rerun/contracts'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -20,7 +20,7 @@ export function remoteComputerShell(): RemoteComputerShell | null {
 const DESKTOP_REFUSALS: Record<string, ErrorCode> = { 'No server': 'desktopNoServer', 'Invalid token': 'desktopInvalidToken' }
 
 export function desktopRefusal(err: unknown): Refusal {
-    const message = err instanceof Error ? err.message : String(err)
+    const message = errorMessage(err)
     const known = Object.keys(DESKTOP_REFUSALS).find(text => message === text || message.endsWith(`Error: ${text}`))
     return { error: message, code: known ? DESKTOP_REFUSALS[known] : undefined }
 }

@@ -6,6 +6,7 @@ import { Field } from '@/components/ui/field'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { CheckIcon, CopyIcon, Loader2Icon, RotateCwIcon } from '@/lib/icons'
 import { triggerPath } from '@/lib/triggers/trigger-path'
+import { useCopy } from '@/lib/use-copy'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -37,18 +38,9 @@ type TriggerUrlFieldProps = {
 
 export function TriggerUrlField({ agentId, slug, token, verified = false, rotating, onRotate, rotateDisabledReason }: TriggerUrlFieldProps) {
     const t = useTranslations('agent.triggerUrlField')
-    const [copied, setCopied] = useState(false)
+    const { copied, copy: copyText } = useCopy()
     const url = useTriggerUrl(agentId, slug, token)
-
-    function copy() {
-        navigator.clipboard
-            .writeText(url)
-            .then(() => {
-                setCopied(true)
-                setTimeout(() => setCopied(false), 1200)
-            })
-            .catch(() => {})
-    }
+    const copy = () => copyText(url)
 
     // A trigger copied from an archive arrives without a secret. Its URL would end on an empty
     // segment that answers 404 to every caller, so none is shown until a rotation issues one.

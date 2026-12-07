@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/icon'
 import { CheckIcon, ChevronRightIcon, CopyIcon, WebhookIcon } from '@/lib/icons'
 import { type TriggerPayload } from '@/lib/triggers/trigger-payload'
 import { formatBytes } from '@/lib/files/format'
+import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
 import { formatDate } from '@rerun/i18n/format'
 import { Badge, type BadgeTone } from '@rerun/ui/primitives'
@@ -99,18 +100,9 @@ function formatReceivedAt(iso: string, locale: string): string {
 
 function CopyPayloadButton({ text }: { text: string }) {
     const t = useTranslations('chat.actions')
-    const [copied, setCopied] = useState(false)
+    const { copied, copy } = useCopy(1500)
     return (
-        <button
-            type="button"
-            className="flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-            onClick={() => {
-                navigator.clipboard.writeText(text).then(() => {
-                    setCopied(true)
-                    setTimeout(() => setCopied(false), 1500)
-                })
-            }}
-        >
+        <button type="button" className="flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-foreground" onClick={() => copy(text)}>
             {copied ? <CheckIcon className="size-3" /> : <CopyIcon className="size-3" />}
             {copied ? t('copied') : t('copy')}
         </button>

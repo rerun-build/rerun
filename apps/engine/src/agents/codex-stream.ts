@@ -1,5 +1,6 @@
-import { modelContextWindow, type ContextOccupancy } from '@rerun/contracts'
+import { isRecord, modelContextWindow, type ContextOccupancy } from '@rerun/contracts'
 import type { LanguageModelMiddleware } from 'ai'
+import { parseJsonOr } from '../lib/json.js'
 import { canonicalBridgeName } from '../tools/builtin/hitl.js'
 
 type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
@@ -15,39 +16,25 @@ type McpToolCallEnvelope = {
     result?: unknown
 }
 
-function record(value: unknown): Record<string, unknown> | null {
-    return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null
-}
-
 function mcpEnvelope(value: unknown): McpToolCallEnvelope | null {
-    const item = record(value)
-    if (!item || typeof item.type !== 'string' || item.type.replace(/[^a-z]/gi, '').toLowerCase() !== 'mcptoolcall') return null
-    return item as McpToolCallEnvelope
-}
-
-function parseJson(value: string): unknown {
-    try {
-        return JSON.parse(value)
-    } catch {
-        return undefined
-    }
+    if (!isRecord(value) || typeof value.type !== 'string' || value.type.replace(/[^a-z]/gi, '').toLowerCase() !== 'mcptoolcall') return null
+    return value as McpToolCallEnvelope
 }
 
 function normalizeToolInput(input: string): string {
-    const envelope = mcpEnvelope(parseJson(input))
+    const envelope = mcpEnvelope(parseJsonOr(input, undefined))
     return envelope ? JSON.stringify(envelope.arguments ?? {}) : input
 }
 
 function unwrapMcpResult(value: unknown): unknown {
-    const result = record(value)
-    if (!result) return value ?? {}
-    if (result.structuredContent !== null && result.structuredContent !== undefined) return result.structuredContent
+    if (!isRecord(value)) return value ?? {}
+    if (value.structuredContent !== null && value.structuredContent !== undefined) return value.structuredContent
 
-    const content = result.content
+    const content = value.content
     if (!Array.isArray(content) || content.length !== 1) return value
-    const only = record(content[0])
-    if (!only || only.type !== 'text' || typeof only.text !== 'string') return value
-    const parsed = parseJson(only.text)
+    const only = content[0]
+    if (!isRecord(only) || only.type !== 'text' || typeof only.text !== 'string') return value
+    const parsed = parseJsonOr(only.text, undefined)
     return parsed === undefined || parsed === null ? only.text : parsed
 }
 
@@ -124,8 +111,8 @@ export function codexContextCapture(model: string): CodexContextCapture {
 
     const capture = (part: StreamPart): void => {
         if (part.type !== 'finish' || !maxTokens) return
-        const latestCall = record(part.usage.raw)
-        if (typeof latestCall?.inputTokens !== 'number' || typeof latestCall.outputTokens !== 'number') return
+        const latestCall = part.usage.raw
+        if (!isRecord(latestCall) || typeof latestCall.inputTokens !== 'number' || typeof latestCall.outputTokens !== 'number') return
         snapshot = { usedTokens: latestCall.inputTokens + latestCall.outputTokens, maxTokens }
     }
 

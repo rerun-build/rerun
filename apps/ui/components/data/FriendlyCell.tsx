@@ -1,8 +1,8 @@
 'use client'
 
+import { initialsOf } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 
-import { initialsOf } from '@/lib/naming/initials'
 import { absoluteDate, capitalize, domainOf, externalHref, isEmpty, parseJson, plainValue, relativeDate, truthy, type ColumnKind, type FriendlyColumn } from '@/lib/data/friendly-columns'
 import {
     AlignLeftIcon,

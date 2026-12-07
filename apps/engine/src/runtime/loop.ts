@@ -1,6 +1,7 @@
 import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
 import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, visibleText, screenAppName, providerSwitchEntry, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, type ContextOccupancy, type MessageAuthor, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
+import { decodeJsonString } from '../lib/json.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
@@ -153,17 +154,8 @@ function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
     })
 }
 
-function coerceJsonArray(value: unknown): unknown {
-    if (typeof value !== 'string') return value
-    try {
-        return JSON.parse(value)
-    } catch {
-        return value
-    }
-}
-
 function questionSummary(input: Record<string, unknown> | undefined): string {
-    const questions = coerceJsonArray(input?.questions) as Array<{ question?: unknown }> | undefined
+    const questions = decodeJsonString(input?.questions) as Array<{ question?: unknown }> | undefined
     if (Array.isArray(questions) && questions.length > 0) {
         const first = String(questions[0]?.question ?? 'The coworker has a question')
         return questions.length > 1 ? `${first} (+${questions.length - 1} more)` : first
@@ -172,7 +164,7 @@ function questionSummary(input: Record<string, unknown> | undefined): string {
 }
 
 function serviceSummary(input: Record<string, unknown> | undefined): string {
-    const services = coerceJsonArray(input?.services) as Array<{ slug?: unknown }> | undefined
+    const services = decodeJsonString(input?.services) as Array<{ slug?: unknown }> | undefined
     if (Array.isArray(services) && services.length > 0) {
         const first = String(services[0]?.slug ?? 'an app')
         return services.length > 1 ? `Set up ${first} (+${services.length - 1} more)` : `Set up ${first}`

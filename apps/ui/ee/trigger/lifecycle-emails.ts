@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { logger, queue, schedules, task } from '@trigger.dev/sdk/v3'
 import { pickLifecycleEmail, type LifecycleCandidate } from '@/ee/lib/lifecycle/decide'
 import { loadLifecycleContext } from '@/ee/lib/lifecycle/discovery'
@@ -46,7 +47,7 @@ async function sweep(payload: SweepPayload) {
                 now,
             })
         } catch (err) {
-            result = { sent: false, reason: err instanceof Error ? err.message : String(err) }
+            result = { sent: false, reason: errorMessage(err) }
         }
 
         if (result.sent) sent++

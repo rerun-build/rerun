@@ -1,5 +1,7 @@
 'use client'
 
+import { initialsOf } from '@rerun/contracts'
+
 import { useBrand } from '@/components/brand/BrandProvider'
 import { appIconUrl } from '@/lib/brand/icons'
 import type { LibraryCreator } from '@/lib/templates/library'
@@ -22,16 +24,7 @@ export function TemplateCreatorAvatar({ creator, size, className }: { creator: L
     }
     return (
         <span className={cn('inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground ring-1 ring-border', className)} style={{ ...style, fontSize: size * 0.38 }}>
-            {initials(creator.name)}
+            {initialsOf(creator.name)}
         </span>
     )
-}
-
-function initials(name: string) {
-    return name
-        .split(/\s+/)
-        .map(part => part[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase()
 }

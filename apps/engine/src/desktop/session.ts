@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, resolve } from 'node:path'
 import { connect } from 'node:net'
-import type { EngineBrand } from '@rerun/contracts'
+import { sleep, type EngineBrand } from '@rerun/contracts'
 import { readAgentConfig } from '../agents/loader.js'
 import { boxBrand, onBrandChange, refreshBrand } from '../brand/brand.js'
 import { desktopEnabled, env } from '../config/env.js'
@@ -97,7 +97,7 @@ function vncAnswers(port: number): Promise<boolean> {
 async function settles(condition: () => Promise<boolean>, timeoutMs: number): Promise<boolean> {
     for (let waited = 0; waited <= timeoutMs; waited += VNC_READY_POLL_MS) {
         if (await condition()) return true
-        await new Promise(next => setTimeout(next, VNC_READY_POLL_MS))
+        await sleep(VNC_READY_POLL_MS)
     }
     return false
 }

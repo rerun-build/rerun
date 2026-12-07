@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { logger, queue, schedules, task } from '@trigger.dev/sdk/v3'
 import { updateConnection } from '@/lib/apps/connections'
@@ -54,7 +55,7 @@ async function resumeRecovered(supabase: SupabaseClient<Database>, accounts: Lin
         try {
             await linkupApp(connection.app_slug).profile(connection.provider_account_id)
         } catch (err) {
-            logger.log('paid apps: account listed as connected still refuses a call', { connection: connection.id, error: err instanceof Error ? err.message : String(err) })
+            logger.log('paid apps: account listed as connected still refuses a call', { connection: connection.id, error: errorMessage(err) })
             continue
         }
         resumed.push(connection.id)
@@ -96,7 +97,7 @@ async function reconcile({ dryRun = false }: ReconcilePayload) {
                 // An abandoned reconnect goes back to waiting for one; a first connection never was.
                 if (verdict.reason === 'stale_connect') await updateConnection(supabase, row.id, row.label ? { status: 'needs_reconnect' } : { status: 'deleted' })
             } catch (err) {
-                failed.push(`${verdict.accountId}: ${err instanceof Error ? err.message : String(err)}`)
+                failed.push(`${verdict.accountId}: ${errorMessage(err)}`)
             }
         }
 

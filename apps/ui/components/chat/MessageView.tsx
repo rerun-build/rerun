@@ -45,7 +45,6 @@ import type { HitlCallPart, ScreenSessionState } from '@/lib/chat/hitl-receipts'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import { parseInstallMessage } from '@/lib/chat/install-marker'
 import type { RawUrlFor } from '@/lib/files/raw-url'
-import { stripBridgePrefix } from '@/lib/chat/bridge-name'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import { isSubRunLive, pairSubRuns, SUB_RUN_TOOL_NAMES } from '@/lib/chat/sub-run-progress'
 import type { EngineSkillProposal } from '@/lib/engine/types'
@@ -54,7 +53,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, skillProposalIdOf, startedComputerJobOf, toolActivityOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, skillProposalIdOf, startedComputerJobOf, toolActivityOf, toolNameOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -257,8 +256,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
             }
             if (part.type.startsWith('tool-') || part.type === 'dynamic-tool') {
                 const toolPart = part as { toolCallId: string; state: string; toolName?: string; input?: unknown; inputText?: string; output?: unknown; errorText?: string; type: string; approval?: { id: string } }
-                // Claude reaches the builtins through the bridged `rerun` MCP server, which namespaces them.
-                const toolName = stripBridgePrefix(toolPart.toolName ?? toolPart.type.replace(/^tool-/, ''))
+                const toolName = toolNameOf(toolPart)
                 const key = toolPart.toolCallId
                 const custom = renderToolPart?.({ toolName, toolCallId: key, state: toolPart.state, input: toolPart.input, output: toolPart.output, errorText: toolPart.errorText })
                 if (custom === null) return null

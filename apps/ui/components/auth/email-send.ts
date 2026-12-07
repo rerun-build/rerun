@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import { CaptchaError } from '@/components/auth/captcha/captcha-error'
 import { detectInAppBrowser } from '@/lib/in-app-browser'
 import { track } from '@rerun/analytics/client'
@@ -17,7 +19,7 @@ export class EmailSendError extends Error {
 function failure(error: unknown) {
     if (error instanceof CaptchaError) return error.analytics
     if (error instanceof EmailSendError) return { reason: error.reason }
-    return { reason: 'client_error', message: (error instanceof Error ? error.message : String(error)).slice(0, MESSAGE_LIMIT) }
+    return { reason: 'client_error', message: errorMessage(error).slice(0, MESSAGE_LIMIT) }
 }
 
 // Every "Send code" by email that sends nothing ends in `email_verification_failed`, whether the

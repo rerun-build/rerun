@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { getAgent } from '../../agents/registry.js'
@@ -141,7 +141,7 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                 } catch (err) {
                     // A run that never started emits no completion event of its own, so the session
                     // just mirrored on the hub would stay `working` forever.
-                    const reason = err instanceof Error ? err.message : String(err)
+                    const reason = errorMessage(err)
                     endSubRun(progress, reason)
                     emit()
                     await sendNotification({
@@ -171,7 +171,7 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     emit()
                     return outcome.stopReason === undefined ? outcome.text || '(the coworker returned no text)' : `(error calling ${calledAs}: ${renderSubRunOutcome(outcome, progress)})`
                 } catch (err) {
-                    const reason = err instanceof Error ? err.message : String(err)
+                    const reason = errorMessage(err)
                     endSubRun(progress, reason)
                     emit()
                     return `(error calling ${calledAs}: ${reason})`

@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import { COLLECTOR_IDS, type CollectorId } from './catalog'
 import { catalogCollector } from './catalog-collector'
 import { dnsCollector } from './dns'
@@ -67,7 +69,7 @@ export async function exploreCompany(input: ExploreInput, enabled: ReadonlySet<C
             return output.data
         } catch (error) {
             if (error instanceof CollectorSkipped) emit({ type: 'skipped', id: collector.id, reason: error.message })
-            else emit({ type: 'error', id: collector.id, durationMs: Date.now() - collectorStartedAt, error: error instanceof Error ? error.message : String(error) })
+            else emit({ type: 'error', id: collector.id, durationMs: Date.now() - collectorStartedAt, error: errorMessage(error) })
             return null
         }
     }

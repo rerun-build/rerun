@@ -1,4 +1,4 @@
-import { ENGINE_SESSION_NOT_FOUND, SIDE_QUESTION_ERRORS, sideQuestionRequestSchema } from '@rerun/contracts'
+import { ENGINE_SESSION_NOT_FOUND, errorMessage, SIDE_QUESTION_ERRORS, sideQuestionRequestSchema } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { getAgent } from '../../agents/registry.js'
 import { getSession } from '../../db/repos/sessions.js'
@@ -21,7 +21,7 @@ sideQuestionRoutes.post('/side-question', async c => {
         return c.json({ answer })
     } catch (err) {
         const code = err instanceof SideQuestionFailure ? err.code : SIDE_QUESTION_ERRORS.failed
-        logger.warn({ agent: agentId, session: body.sessionId, code, err: err instanceof Error ? err.message : String(err) }, 'side question failed')
+        logger.warn({ agent: agentId, session: body.sessionId, code, err: errorMessage(err) }, 'side question failed')
         return c.json({ error: err instanceof Error ? err.message : 'side question failed', code }, FAILURE_STATUS[code] ?? 502)
     }
 })

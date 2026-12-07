@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { CheckIcon, ChevronRightIcon, CopyIcon, ExternalLinkIcon, TriangleAlertIcon } from '@/lib/icons'
+import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
 
 import { CHATGPT_SECURITY_URL, STUCK_AFTER_MS } from './chatgpt-setup'
@@ -158,14 +159,9 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
 
 function CopyAdminMessage() {
     const t = useTranslations('connections.chatgpt')
-    const [copied, setCopied] = useState(false)
-    const copy = () => {
-        void navigator.clipboard.writeText(t('adminMessage'))
-        setCopied(true)
-        setTimeout(() => setCopied(false), 2000)
-    }
+    const { copied, copy } = useCopy(2000)
     return (
-        <button type="button" onClick={copy} className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-2 hover:underline">
+        <button type="button" onClick={() => copy(t('adminMessage'))} className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-2 hover:underline">
             {copied ? <CheckIcon className="size-3" /> : <CopyIcon className="size-3" />}
             {copied ? t('copied') : t('copyMessage')}
         </button>

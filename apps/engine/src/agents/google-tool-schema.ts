@@ -1,3 +1,4 @@
+import { isRecord } from '@rerun/contracts'
 import type { LanguageModelMiddleware } from 'ai'
 import { constraintNote } from '../tools/mcp-schema.js'
 
@@ -5,12 +6,8 @@ type Schema = Record<string, unknown>
 
 const isUsableEnumValue = (value: unknown): value is string => typeof value === 'string' && value !== ''
 
-function isSchema(value: unknown): value is Schema {
-    return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
-
 function requiredOnlyUnionNote(key: string, value: unknown): string | null {
-    if ((key !== 'anyOf' && key !== 'oneOf') || !Array.isArray(value) || !value.every(isSchema)) return null
+    if ((key !== 'anyOf' && key !== 'oneOf') || !Array.isArray(value) || !value.every(isRecord)) return null
     return constraintNote(key, value)
 }
 
@@ -25,7 +22,7 @@ function requiredOnlyUnionNote(key: string, value: unknown): string | null {
 // against the tool's own schema, and the MCP server its own.
 export function geminiCompatibleSchema(schema: unknown): unknown {
     if (Array.isArray(schema)) return schema.map(geminiCompatibleSchema)
-    if (!isSchema(schema)) return schema
+    if (!isRecord(schema)) return schema
 
     const result: Schema = {}
     const notes: string[] = []
@@ -48,7 +45,7 @@ export function geminiCompatibleSchema(schema: unknown): unknown {
 }
 
 function mapValues(value: unknown): unknown {
-    if (!isSchema(value)) return value
+    if (!isRecord(value)) return value
     return Object.fromEntries(Object.entries(value).map(([name, schema]) => [name, geminiCompatibleSchema(schema)]))
 }
 

@@ -1,4 +1,4 @@
-import { mapWithConcurrency } from '@rerun/contracts'
+import { errorMessage, mapWithConcurrency } from '@rerun/contracts'
 import { firecrawl } from '../firecrawl'
 import { linkedinPeople, socialProfiles, type SocialProfiles } from './social'
 import type { Collector } from './types'
@@ -149,7 +149,7 @@ export const siteCollector: Collector<'site'> = {
                 const markdown = page.data?.markdown?.trim()
                 return markdown ? { category, url, title: page.data?.metadata?.title ?? null, markdown: markdown.slice(0, MAX_PAGE_MARKDOWN) } : null
             } catch (error) {
-                failedPages.push({ url, error: error instanceof Error ? error.message : String(error) })
+                failedPages.push({ url, error: errorMessage(error) })
                 return null
             }
         })

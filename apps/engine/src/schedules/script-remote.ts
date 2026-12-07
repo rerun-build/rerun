@@ -1,4 +1,4 @@
-import { SCRIPT_DEFAULT_TIMEOUT_SEC, SCRIPT_TIMEOUT_EXIT_CODE, type RemoteComputerView, type RemoteJob, type ScheduleScript } from '@rerun/contracts'
+import { errorMessage, SCRIPT_DEFAULT_TIMEOUT_SEC, SCRIPT_TIMEOUT_EXIT_CODE, type RemoteComputerView, type RemoteJob, type ScheduleScript } from '@rerun/contracts'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { productName } from '../brand/brand.js'
@@ -107,7 +107,7 @@ export function computerRefusal(view: RemoteComputerView, command: string): stri
 }
 
 function callFailureText(view: RemoteComputerView, err: unknown): string {
-    if (!(err instanceof RemoteCallError)) return err instanceof Error ? err.message : String(err)
+    if (!(err instanceof RemoteCallError)) return errorMessage(err)
     if (err.code === 'disconnected') return `#${view.handle} went offline before it started the command.`
     return `#${view.handle} refused or failed: ${err.message}`
 }

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { BrainPage } from '@rerun/contracts'
+import { errorMessage, type BrainPage } from '@rerun/contracts'
 
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
@@ -29,7 +29,7 @@ async function readBrain(workspaceId: number): Promise<BrainRead> {
         const pages = await Promise.all(summaries.map(async summary => (await readBrainPage(engine.conn, summary.slug)).page))
         return { pages, warning: pages.length ? null : 'Le brain de ce workspace est vide.' }
     } catch (error) {
-        const message = error instanceof Error ? error.message : String(error)
+        const message = errorMessage(error)
         return { pages: [], warning: `Brain injoignable (${message}) : le dossier vient de Supabase seul.` }
     }
 }

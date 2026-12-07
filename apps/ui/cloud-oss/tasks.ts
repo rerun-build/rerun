@@ -2,6 +2,7 @@
 // started at most once per idempotency key while the process lives, and the nightly purge runs on
 // a cron of its own. A restart drops what was in flight, which every task here can afford: each
 // is asked again by the screen or the flow that needs it.
+import { errorMessage, sleep } from '@rerun/contracts'
 import type { AnyTask, TaskOutput } from '@trigger.dev/sdk/v3'
 import { Cron } from 'croner'
 
@@ -41,7 +42,7 @@ function start(id: string, payload: unknown, idempotencyKey?: string): Promise<u
     const loader = RUNNERS[id]
     if (!loader) return Promise.reject(new Error(`No task "${id}" in this build`))
     const output = loader().then(run => run(payload as never))
-    output.catch(error => log('error', `${id} failed`, { error: error instanceof Error ? error.message : String(error) }))
+    output.catch(error => log('error', `${id} failed`, { error: errorMessage(error) }))
     if (key) runs.set(key, { output, startedAt: now })
     return output
 }
@@ -60,7 +61,7 @@ export async function triggerTaskAndWait<Task extends AnyTask>(id: string, paylo
 }
 
 export function waitMinutes(minutes: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, minutes * 60_000))
+    return sleep(minutes * 60_000)
 }
 
 export async function globalIdempotencyKey(key: string): Promise<string> {
@@ -80,7 +81,7 @@ export function startBackgroundSchedules(): void {
     started.rerunSchedulesStarted = true
     for (const schedule of SCHEDULES) {
         new Cron(schedule.pattern, { protect: true }, () => {
-            schedule.run().catch(error => log('error', 'scheduled task failed', { error: error instanceof Error ? error.message : String(error) }))
+            schedule.run().catch(error => log('error', 'scheduled task failed', { error: errorMessage(error) }))
         })
     }
 }

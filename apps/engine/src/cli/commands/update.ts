@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { spawn } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, readlinkSync, renameSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -34,7 +35,7 @@ import {
 const CLI_ENTRY = fileURLToPath(new URL('../bin.js', import.meta.url))
 
 const continuing = (what: string, err: unknown): void => {
-    process.stdout.write(`${what} failed (continuing): ${err instanceof Error ? err.message : String(err)}\n`)
+    process.stdout.write(`${what} failed (continuing): ${errorMessage(err)}\n`)
 }
 
 async function browserInstalled(): Promise<boolean> {
@@ -350,7 +351,7 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
         try {
             requireFreeSpace(releasesDir(root), artifact.bytes)
         } catch (err) {
-            process.stdout.write(`${err instanceof Error ? err.message : String(err)}, freeing regenerable space\n`)
+            process.stdout.write(`${errorMessage(err)}, freeing regenerable space\n`)
             freeRegenerableSpace(root)
             requireFreeSpace(releasesDir(root), artifact.bytes)
         }
@@ -416,7 +417,7 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
         writeLastUpdate({ status: 'restarting', commit: artifact.commit })
     } catch (err) {
         rmSync(tmp, { recursive: true, force: true })
-        writeLastUpdate({ status: 'error', commit: artifact.commit, error: err instanceof Error ? err.message : String(err) })
+        writeLastUpdate({ status: 'error', commit: artifact.commit, error: errorMessage(err) })
         throw err
     }
     finishUpdate(noRestart)

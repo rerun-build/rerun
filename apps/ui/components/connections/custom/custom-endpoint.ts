@@ -1,4 +1,4 @@
-import { CLOUDFLARE_ACCESS_DETAIL, CUSTOM_PRESETS, probeRefusalStatus, type CustomPreset, type CustomProbeResult } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CUSTOM_PRESETS, probeRefusalStatus, urlHost, type CustomPreset, type CustomProbeResult } from '@rerun/contracts'
 import type { useTranslations } from 'next-intl'
 
 type ConnectionsT = ReturnType<typeof useTranslations<'connections'>>
@@ -9,14 +9,6 @@ export function presetsFor(cloud: boolean): readonly CustomPreset[] {
     return cloud ? CUSTOM_PRESETS.filter(preset => !preset.local) : CUSTOM_PRESETS
 }
 
-function hostOf(baseUrl: string): string {
-    try {
-        return new URL(baseUrl).host
-    } catch {
-        return baseUrl
-    }
-}
-
 // What the form says under the button when the endpoint did not take the connection. Null when it did.
 // A refusal of a request that carried no key is no key problem: Ollama behind a tunnel refuses any
 // address but its own until the tunnel sends it `localhost` as the host.
@@ -25,7 +17,7 @@ export function probeProblemMessage(t: ConnectionsT, result: CustomProbeResult, 
         case null:
             return null
         case 'unreachable':
-            return t(cloud ? 'custom.probe.unreachableCloud' : 'custom.probe.unreachableLocal', { host: hostOf(result.baseUrl) })
+            return t(cloud ? 'custom.probe.unreachableCloud' : 'custom.probe.unreachableLocal', { host: urlHost(result.baseUrl) ?? result.baseUrl })
         case 'unauthorized':
             if (headersGiven) return t('custom.probe.unauthorizedHeaders', { status: probeRefusalStatus(result.detail) })
             if (result.detail === CLOUDFLARE_ACCESS_DETAIL) return t('custom.probe.cloudflareAccess')

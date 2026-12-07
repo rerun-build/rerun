@@ -1,5 +1,6 @@
+import { isToolPart, toolNameOf } from '@rerun/contracts'
+
 import { AGENT_TAB_LABELS, resolveTab, type AgentFocusTab } from '@/lib/board/types'
-import { stripBridgePrefix } from '@/lib/chat/bridge-name'
 
 export type AgentPick = { agentId: string; tab: AgentFocusTab | null; conversationId: string | null; runId: string | null }
 
@@ -47,9 +48,9 @@ export function planAgentShortcuts(messages: readonly ShortcutMessage[]): Map<st
         if (message.role !== 'assistant') continue
         let merged: AgentPick[] | null = null
         for (const part of message.parts) {
-            if (!part.type.startsWith('tool-') && part.type !== 'dynamic-tool') continue
+            if (!isToolPart(part)) continue
             const toolPart = part as ShortcutToolPart
-            const toolName = stripBridgePrefix(toolPart.toolName ?? toolPart.type.replace(/^tool-/, ''))
+            const toolName = toolNameOf(toolPart)
             if (!isAgentShortcutTool(toolName) || toolPart.state === 'output-error') continue
             const picks = shortcutPicks(toolName, toolPart.input)
             if (merged) {

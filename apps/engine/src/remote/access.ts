@@ -1,5 +1,6 @@
 import { computerCardFacts, computerHandleOf, normalizeRemotePath, parseComputerAccessDecision, parseHitlReply, pendingComputerAccess, resolveRemotePath, stripBridgePrefix, type RemoteFacts, type ScreenWindowName } from '@rerun/contracts'
 import { extractText, listMessages } from '../db/repos/messages.js'
+import { parseJsonOr } from '../lib/json.js'
 import { canonicalHitlName } from '../tools/builtin/hitl.js'
 import type { RunContext } from '../runtime/context.js'
 
@@ -30,25 +31,17 @@ export function folderKey(cwd: string | null | undefined, facts: RemoteFacts | n
     return normalizeRemotePath(resolveRemotePath(folder, facts.workDir, facts.os, facts.homeDir), facts.os, facts.homeDir)
 }
 
-function parseContent(json: string): unknown {
-    try {
-        return JSON.parse(json)
-    } catch {
-        return null
-    }
-}
-
 function accessRequestIn(content: unknown): ContentPart | null {
     if (!Array.isArray(content)) return null
     return (content as ContentPart[]).findLast(part => part?.type === 'tool-call' && !!part.toolCallId && canonicalHitlName(part.toolName) === 'request_computer_access') ?? null
 }
 
-const isHitlReply = (message: StoredMessage) => parseHitlReply(extractText(parseContent(message.contentJson))) !== null
+const isHitlReply = (message: StoredMessage) => parseHitlReply(extractText(parseJsonOr(message.contentJson, null))) !== null
 
 // The window the engine found open for a card, read from the card's own answer.
 function cardWindowId(messages: StoredMessage[], toolCallId: string): string | null {
     for (const message of messages) {
-        const content = parseContent(message.contentJson)
+        const content = parseJsonOr(message.contentJson, null)
         if (!Array.isArray(content)) continue
         const result = (content as ContentPart[]).find(part => part?.type === 'tool-result' && part.toolCallId === toolCallId)
         if (result) return computerCardFacts(result.output?.type === 'json' ? result.output.value : result.output).window?.id ?? null
@@ -59,7 +52,7 @@ function cardWindowId(messages: StoredMessage[], toolCallId: string): string | n
 function screenSessionOver(messages: StoredMessage[]): boolean {
     return messages.some(message => {
         if (message.role !== 'tool') return false
-        const content = parseContent(message.contentJson)
+        const content = parseJsonOr(message.contentJson, null)
         if (!Array.isArray(content)) return false
         return (content as ContentPart[]).some(part => {
             if (part?.type !== 'tool-result' || stripBridgePrefix(part.toolName ?? '') !== SCREEN_TOOL || part.output?.type !== 'json') return false
@@ -79,11 +72,11 @@ export function findComputerGrants(messages: StoredMessage[]): ComputerGrant[] {
     let latestScreenSeen = false
     for (let i = messages.length - 1; i >= 0; i--) {
         if (messages[i].role !== 'assistant') continue
-        const call = accessRequestIn(parseContent(messages[i].contentJson))
+        const call = accessRequestIn(parseJsonOr(messages[i].contentJson, null))
         if (!call) continue
         const after = messages.slice(i + 1)
         const [reply, ...afterReply] = after.filter(message => message.role === 'user')
-        const decision = reply ? parseComputerAccessDecision(extractText(parseContent(reply.contentJson))) : null
+        const decision = reply ? parseComputerAccessDecision(extractText(parseJsonOr(reply.contentJson, null))) : null
         const request = pendingComputerAccess((call.input ?? {}) as Record<string, unknown>)
         const isLatest = !latestSeen
         latestSeen = true

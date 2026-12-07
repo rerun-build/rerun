@@ -21,6 +21,7 @@
 //
 // The hosted screenshot service cannot see a laptop, which is what the preflight below is about.
 
+import { errorMessage } from '@rerun/contracts'
 import { Constants, type Database } from '@rerun/db/types'
 import { selectAll } from '@rerun/db/helpers'
 import { captureTemplateCard } from '../lib/templates/card-render'
@@ -87,7 +88,7 @@ await mapWithConcurrency(targets, concurrency, async target => {
         const { urls } = await captureTemplateCard(target.slug)
         console.log(`  ok    ${label} ${urls.dark ?? '—'}`)
     } catch (err) {
-        const message = err instanceof Error ? err.message : String(err)
+        const message = errorMessage(err)
         failures.push(target.slug)
         console.log(`  FAIL  ${label} ${message}`)
     }

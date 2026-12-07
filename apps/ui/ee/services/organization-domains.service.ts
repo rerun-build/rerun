@@ -1,4 +1,5 @@
 // No 'server-only': the hourly check is a Trigger.dev task.
+import { errorMessage } from '@rerun/contracts'
 import { randomBytes } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -149,7 +150,7 @@ export async function checkOrganizationDomains(supabase: Client, dns: DnsResolve
             if (status === 'active' && row.status !== 'active') sweep.activated.push(row.hostname)
             if (status === 'error' && row.status === 'active') sweep.lost.push(row.hostname)
         } catch (err) {
-            sweep.failed.push(`${row.hostname}: ${err instanceof Error ? err.message : String(err)}`)
+            sweep.failed.push(`${row.hostname}: ${errorMessage(err)}`)
         }
     }
     return sweep

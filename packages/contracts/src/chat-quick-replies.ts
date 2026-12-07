@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { stripBridgePrefix } from './chat-tool-name.js'
+import { toolNameOf } from './chat-tool-name.js'
 
 export const QUICK_REPLIES_TOOL = 'suggest_replies'
 export const QUICK_REPLIES_MAX = 3
@@ -71,8 +71,7 @@ export function quickReplyPromisesValue(reply: string): boolean {
 type QuickRepliesPart = { type: string; toolName?: string; state?: string; input?: unknown }
 
 function isQuickRepliesPart(part: QuickRepliesPart): boolean {
-    const name = part.toolName ?? (part.type.startsWith('tool-') ? part.type.slice('tool-'.length) : '')
-    return stripBridgePrefix(name) === QUICK_REPLIES_TOOL
+    return toolNameOf(part) === QUICK_REPLIES_TOOL
 }
 
 // The last valid call wins: a refused call the model corrected right after leaves its first try in

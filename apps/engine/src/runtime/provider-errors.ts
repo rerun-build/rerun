@@ -1,5 +1,6 @@
 import { APICallError, LoadAPIKeyError, RetryError } from 'ai'
-import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { parseJsonOr } from '../lib/json.js'
 import { isRerunBudgetError } from './budget-latch.js'
 
 // The raw finish reason `openrouterStreamRetryMiddleware` puts on a step whose stream was cut and
@@ -76,7 +77,7 @@ export function unreachableEndpointError(baseUrl: string | undefined, error: unk
     const cause = RetryError.isInstance(error) ? error.lastError : error
     const code = UNREACHABLE.exec(errorText(cause))?.[1] ?? UNREACHABLE.exec(errorText((cause as { cause?: unknown })?.cause))?.[1]
     if (!code) return null
-    return new CustomEndpointUnreachableError(hostOf(baseUrl), code)
+    return new CustomEndpointUnreachableError(baseUrl ? (urlHost(baseUrl) ?? baseUrl) : 'its address', code)
 }
 
 // undici gave up waiting for a model: for its headers, or for the next piece of its body. The SDK
@@ -88,14 +89,6 @@ export function isFetchTimeout(error: unknown): boolean {
     return FETCH_TIMED_OUT.test(errorText(cause)) || FETCH_TIMED_OUT.test(errorText((cause as { cause?: unknown })?.cause))
 }
 
-function hostOf(baseUrl: string | undefined): string {
-    if (!baseUrl) return 'its address'
-    try {
-        return new URL(baseUrl).host
-    } catch {
-        return baseUrl
-    }
-}
 
 function serialized(value: unknown): string {
     try {
@@ -122,24 +115,16 @@ export function errorMessageOf(error: unknown): string {
     return serialized(error)
 }
 
-function parseJson(text: string): unknown {
-    try {
-        return JSON.parse(text)
-    } catch {
-        return null
-    }
-}
-
 // OpenRouter answers a refusal with its own "Provider returned error" and puts what the model provider
 // said in `error.metadata.raw`, often a JSON body of its own. The SDK's parsed `data` drops `metadata`,
 // so it is read from the raw response body. Mistral puts its `message` at the root of the body, where
 // the SDK does not look either.
 export function upstreamReason(error: unknown): string | null {
     if (!APICallError.isInstance(error) || !error.responseBody) return null
-    const body = parseJson(error.responseBody) as { error?: { message?: unknown; metadata?: { raw?: unknown } }; message?: unknown } | null
+    const body = parseJsonOr(error.responseBody, null) as { error?: { message?: unknown; metadata?: { raw?: unknown } }; message?: unknown } | null
     const raw = body?.error?.metadata?.raw
     if (typeof raw === 'string') {
-        const nested = parseJson(raw) as { message?: unknown; error?: { message?: unknown } } | null
+        const nested = parseJsonOr(raw, null) as { message?: unknown; error?: { message?: unknown } } | null
         const message = nested?.message ?? nested?.error?.message
         return typeof message === 'string' ? message : raw
     }
@@ -161,7 +146,7 @@ export function refusalReason(error: unknown): string | null {
 function providerErrorCodeOf(error: unknown): string | null {
     const cause = RetryError.isInstance(error) ? error.lastError : error
     if (APICallError.isInstance(cause)) {
-        const body = (cause.data ?? (cause.responseBody ? parseJson(cause.responseBody) : null)) as { error?: { code?: unknown } } | null
+        const body = (cause.data ?? (cause.responseBody ? parseJsonOr(cause.responseBody, null) : null)) as { error?: { code?: unknown } } | null
         return typeof body?.error?.code === 'string' ? body.error.code : null
     }
     if (cause instanceof Error || typeof cause !== 'object' || cause === null) return null

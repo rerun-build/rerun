@@ -1,5 +1,6 @@
 import { formatCreditsLabel, parseHitlReply, parseSpendDecision, readSpendQuote } from '@rerun/contracts'
 import { extractText, listMessages } from '../../db/repos/messages.js'
+import { parseJsonOr } from '../../lib/json.js'
 import { canonicalHitlName } from './hitl.js'
 import type { RunContext } from '../../runtime/context.js'
 import { productText } from '../../brand/brand.js'
@@ -38,14 +39,6 @@ export function spentAgainst(approvalId: string): number {
     return spentByApproval.get(approvalId) ?? 0
 }
 
-function parseContent(json: string): unknown {
-    try {
-        return JSON.parse(json)
-    } catch {
-        return null
-    }
-}
-
 type ContentPart = { type?: string; toolCallId?: string; toolName?: string; output?: { type?: string; value?: unknown } }
 
 function spendRequestIn(content: unknown): string | null {
@@ -56,7 +49,7 @@ function spendRequestIn(content: unknown): string | null {
 
 function quotedMicros(messages: StoredMessage[], toolCallId: string): number {
     for (const message of messages) {
-        const content = parseContent(message.contentJson)
+        const content = parseJsonOr(message.contentJson, null)
         if (!Array.isArray(content)) continue
         const result = (content as ContentPart[]).find(part => part?.type === 'tool-result' && part.toolCallId === toolCallId)
         if (result) return result.output?.type === 'json' ? (readSpendQuote(result.output.value)?.totalMicros ?? 0) : 0
@@ -64,7 +57,7 @@ function quotedMicros(messages: StoredMessage[], toolCallId: string): number {
     return 0
 }
 
-const isHitlReply = (message: StoredMessage) => parseHitlReply(extractText(parseContent(message.contentJson))) !== null
+const isHitlReply = (message: StoredMessage) => parseHitlReply(extractText(parseJsonOr(message.contentJson, null))) !== null
 
 // The latest request_spend of the session, and whether the user approved it. Only the latest counts:
 // a newer request the user declined or has not answered yet closes whatever an older one opened.
@@ -73,11 +66,11 @@ const isHitlReply = (message: StoredMessage) => parseHitlReply(extractText(parse
 export function findSpendApproval(messages: StoredMessage[]): SpendApproval | null {
     for (let i = messages.length - 1; i >= 0; i--) {
         if (messages[i].role !== 'assistant') continue
-        const toolCallId = spendRequestIn(parseContent(messages[i].contentJson))
+        const toolCallId = spendRequestIn(parseJsonOr(messages[i].contentJson, null))
         if (!toolCallId) continue
 
         const [reply, ...afterReply] = messages.slice(i + 1).filter(message => message.role === 'user')
-        const decision = reply ? parseSpendDecision(extractText(parseContent(reply.contentJson))) : null
+        const decision = reply ? parseSpendDecision(extractText(parseJsonOr(reply.contentJson, null))) : null
         if (decision?.decision !== 'approved') return null
         if (afterReply.some(message => !isHitlReply(message))) return null
 

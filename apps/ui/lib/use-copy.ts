@@ -6,7 +6,7 @@ const CONFIRMATION_MS = 1200
 
 // Copy to the clipboard with the short "copied" confirmation the copy buttons share. The timer is
 // cleared on unmount: a dialog closed right after a copy would otherwise set state on a dead node.
-export function useCopy(): { copied: boolean; copy: (value: string) => void } {
+export function useCopy(confirmationMs = CONFIRMATION_MS): { copied: boolean; copy: (value: string) => void } {
     const [copied, setCopied] = useState(false)
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -20,10 +20,10 @@ export function useCopy(): { copied: boolean; copy: (value: string) => void } {
             .then(() => {
                 setCopied(true)
                 if (timer.current) clearTimeout(timer.current)
-                timer.current = setTimeout(() => setCopied(false), CONFIRMATION_MS)
+                timer.current = setTimeout(() => setCopied(false), confirmationMs)
             })
             .catch(() => {})
-    }, [])
+    }, [confirmationMs])
 
     return { copied, copy }
 }

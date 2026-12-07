@@ -3,6 +3,7 @@ import { ImageResponse } from 'next/og'
 import type { ReactNode } from 'react'
 
 import { badgeFromType, markdownToPlainText } from '@rerun/ui/experts/options'
+import { initialsFromName } from '@rerun/ui/experts/types'
 import { MARK_PATH } from '@rerun/ui/logo'
 import { brandIconDataUrl } from '@/lib/og/brand-icon'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -66,13 +67,6 @@ function clampInt(raw: string | null, fallback: number, min: number, max: number
     const n = Number(raw)
     if (!Number.isFinite(n)) return fallback
     return Math.min(max, Math.max(min, Math.round(n)))
-}
-
-function initials(name: string): string {
-    const parts = name.trim().split(/\s+/).filter(Boolean)
-    if (parts.length === 0) return '★'
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
 }
 
 function truncate(text: string, max: number): string {
@@ -285,7 +279,7 @@ function CardImage({ data, photoDataUrl, brandIcon, s }: { data: ExpertCard; pho
                         <img src={photoDataUrl} alt="" width={96 * s} height={96 * s} style={{ borderRadius: 9999, objectFit: 'cover' }} />
                     ) : (
                         <span style={{ fontFamily: 'Inter', fontSize: 30 * s, fontWeight: 600, color: 'rgba(255,255,255,0.75)' }}>
-                            {initials(data.name)}
+                            {data.name.trim() ? initialsFromName(data.name) : '★'}
                         </span>
                     )}
                 </div>

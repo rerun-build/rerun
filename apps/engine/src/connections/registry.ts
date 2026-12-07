@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import { notFound } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 import { clearAgentCache } from '../agents/registry.js'
@@ -39,7 +41,7 @@ async function readableConnection(id: string): Promise<LoadedConnection | null> 
         // Sealed and no key to open it: leaving it out would quietly move every run on it to another
         // connection, the Rerun credit included.
         if (error instanceof SealedSecretError) throw error
-        if (!unreadable.has(id)) logger.warn({ connection: id, err: error instanceof Error ? error.message : String(error) }, 'connection left out: this engine cannot read it')
+        if (!unreadable.has(id)) logger.warn({ connection: id, err: errorMessage(error) }, 'connection left out: this engine cannot read it')
         unreadable.add(id)
         return null
     }

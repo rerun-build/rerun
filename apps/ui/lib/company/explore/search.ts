@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import { firecrawl } from '../firecrawl'
 import { domainLabel } from './social'
 import type { Collector } from './types'
@@ -28,7 +30,7 @@ export const searchCollector: Collector<'search'> = {
                     const results = (body.data?.web ?? []).map(result => ({ url: result.url, title: result.title ?? '', description: result.description ?? '' }))
                     return { kind, query, results }
                 } catch (error) {
-                    return { kind, query, results: [], error: error instanceof Error ? error.message : String(error) }
+                    return { kind, query, results: [], error: errorMessage(error) }
                 }
             })
         )

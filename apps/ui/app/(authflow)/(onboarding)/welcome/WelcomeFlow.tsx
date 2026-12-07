@@ -21,7 +21,7 @@ import { rememberWorkspaceView, type WorkspaceView } from '@/lib/workspace-view'
 import { track } from '@rerun/analytics/client'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { OnboardingTrialStep } from '@rerun/cloud/billing.client'
-import type { TemplateCategory } from '@rerun/contracts'
+import { sleep, type TemplateCategory } from '@rerun/contracts'
 import { PhoneStep } from '@/components/onboarding/welcome/PhoneStep'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
@@ -140,7 +140,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
         const deadline = Date.now() + ENGINE_PATIENCE_MS
         while (live() && !(await welcomeEngineAnswersAction().catch(() => false))) {
             if (Date.now() > deadline) return setEngine({ done: ['trial', 'machine'], ready: false, failed: true })
-            await new Promise(resolve => setTimeout(resolve, ENGINE_POLL_MS))
+            await sleep(ENGINE_POLL_MS)
         }
         if (!live()) return
         const finished = await finishWelcomeAction().catch(() => null)

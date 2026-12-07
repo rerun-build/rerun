@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { accessSync, constants, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { totalmem } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -138,7 +139,7 @@ export function setupWorkCgroup({
         try {
             io.write(join(parent, 'cgroup.subtree_control'), CONTROLLERS.map(controller => `+${controller}`).join(' '))
         } catch (err) {
-            return { ok: false, reason: `controllers not enabled: ${err instanceof Error ? err.message : String(err)}` }
+            return { ok: false, reason: `controllers not enabled: ${errorMessage(err)}` }
         }
     }
 

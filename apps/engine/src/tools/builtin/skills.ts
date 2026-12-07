@@ -3,7 +3,7 @@ import { cp, lstat, readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../skills/frontmatter.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
 import { brainSkillExists, brainSkillShelf, brainSkillUsableBy, joinBrainSkill, listBrainSkillSummariesFor, listUsableSkillSummaries, shareAgentSkillToBrain } from '../../skills/brain.js'
@@ -16,10 +16,6 @@ import { skillDir, workspaceDir } from '../../config/paths.js'
 import { connectorSkillOwners } from '../../services/registry.js'
 import { slugify } from '../../lib/ids.js'
 import type { RunContext } from '../../runtime/context.js'
-
-function describeError(err: unknown): string {
-    return err instanceof Error ? err.message : String(err)
-}
 
 export function skillTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
@@ -148,7 +144,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                     const continuation = page.nextOffset === null ? 'End of file.' : `Call skill_read_file again with offset ${page.nextOffset} to continue.`
                     return `[Reading ${path}: ${range} of ${page.totalChars}. ${continuation}]\n\n${page.content}`
                 } catch (err) {
-                    return `Could not read ${path} in ${slug}: ${describeError(err)}`
+                    return `Could not read ${path} in ${slug}: ${errorMessage(err)}`
                 }
             },
         }),
@@ -168,7 +164,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                     await writeSkillFile(id, slug, path, content)
                     return `Wrote ${path} in skill ${slug}`
                 } catch (err) {
-                    return `Could not write ${path} in ${slug}: ${describeError(err)}`
+                    return `Could not write ${path} in ${slug}: ${errorMessage(err)}`
                 }
             },
         }),
@@ -183,7 +179,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                     await deleteSkillFile(id, slug, path)
                     return `Deleted ${path} from skill ${slug}`
                 } catch (err) {
-                    return `Could not delete ${path} in ${slug}: ${describeError(err)}`
+                    return `Could not delete ${path} in ${slug}: ${errorMessage(err)}`
                 }
             },
         }),

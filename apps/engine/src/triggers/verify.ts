@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import type { TriggerFireInput, TriggerVerification } from '@rerun/contracts'
+import { isRecord, type TriggerFireInput, type TriggerVerification } from '@rerun/contracts'
+import { parseJsonOr } from '../lib/json.js'
 
 export function tokenMatches(given: string, expected: string): boolean {
     const a = Buffer.from(given, 'utf8')
@@ -29,12 +30,8 @@ function readBodyFields(fire: TriggerFireInput): BodyFields | null {
     const raw = fire.body.trim()
     if (!raw) return null
     if (fire.contentType.includes('x-www-form-urlencoded')) return { kind: 'form', data: new URLSearchParams(raw) }
-    try {
-        const parsed: unknown = JSON.parse(raw)
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? { kind: 'json', data: parsed as Record<string, unknown> } : null
-    } catch {
-        return null
-    }
+    const parsed = parseJsonOr(raw, null)
+    return isRecord(parsed) ? { kind: 'json', data: parsed } : null
 }
 
 function bodyToken(fields: BodyFields, field: string): string {

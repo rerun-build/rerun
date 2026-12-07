@@ -1,4 +1,4 @@
-import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, customHeadersOf, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, customHeadersOf, errorMessage, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
 import type { LoadedConnection } from './types.js'
 
@@ -104,7 +104,7 @@ function networkDetail(err: unknown): string {
     const cause = (err as { cause?: { code?: unknown } })?.cause
     if (typeof cause?.code === 'string') return cause.code
     if ((err as { name?: unknown })?.name === 'TimeoutError') return 'timed out'
-    return err instanceof Error ? err.message : String(err)
+    return errorMessage(err)
 }
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '0.0.0.0'])

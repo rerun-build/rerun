@@ -3,7 +3,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { APP_INFO } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS, APP_SLUGS } from '@/lib/apps/types'
-import { reportAdConversion } from '@rerun/contracts'
+import { errorMessage, reportAdConversion } from '@rerun/contracts'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
 import { useLocale, useTranslations } from 'next-intl'
@@ -34,7 +34,7 @@ import { PerksComparison } from './PerksComparison'
 import { checkoutCopy, longDate, nextInvoiceDate, shortDate, type BillingTranslator, type CheckoutContext } from './checkout-copy'
 import { BilledFlow, CardOnFile, Headline, IntervalToggle, PayFooter, PayHeader, PlanCard, RightTitle, SuccessPanel, SummaryRows, TermsConsent, TestimonialStrip, Timeline, UsdFlow, usd } from './parts'
 import { StripeCheckoutProvider, StripePaymentFields } from './StripeCheckout'
-import { PaneError, PaneSkeleton, SubscribePane, errorMessage, type PaneCopy } from './SubscribeCheckout'
+import { PaneError, PaneSkeleton, SubscribePane, type PaneCopy } from './SubscribeCheckout'
 import { usePlanQuote } from './usePlanQuote'
 
 // The yearly price is what the dialog opens on, as designed; the toggle is one click away. Not during

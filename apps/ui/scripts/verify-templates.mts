@@ -4,7 +4,7 @@
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '../app/api/database.types'
-import { templateDocumentSchema, type TemplateAgent, type TemplateDocument } from '@rerun/contracts'
+import { errorMessage, templateDocumentSchema, type TemplateAgent, type TemplateDocument } from '@rerun/contracts'
 import { AGENT_ARCHIVE_BUCKET, archivePath, type TemplateAgentArchive } from '../lib/templates/archives'
 import { removeCapturedAgent } from '../lib/templates/capture'
 import { rowToDocument, TEMPLATE_DOC_COLUMNS, type TemplateRow } from '../lib/templates/document'
@@ -111,7 +111,7 @@ async function main() {
         rowToDocument(stillReadable as unknown as TemplateRow)
         roundTrips = true
     } catch (err) {
-        console.log(`        ${err instanceof Error ? err.message : String(err)}`)
+        console.log(`        ${errorMessage(err)}`)
     }
     check('the stored row round-trips through rowToDocument', roundTrips)
 

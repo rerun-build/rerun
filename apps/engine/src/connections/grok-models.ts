@@ -1,4 +1,4 @@
-import { GROK_PROXY_BASE_URL } from '@rerun/contracts'
+import { errorMessage, GROK_PROXY_BASE_URL } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
 import { recordCliModels } from './cli-models.js'
 import { grokFetch } from './grok-proxy.js'
@@ -39,7 +39,7 @@ export function refreshGrokModels(connection: LoadedConnection | null): Promise<
         }
         recordCliModels(connection.id, grokChatModels(await response.json().catch(() => null)), null, false)
     })()
-        .catch(err => logger.warn({ connection: connection.id, err: err instanceof Error ? err.message : String(err) }, 'grok model list read failed'))
+        .catch(err => logger.warn({ connection: connection.id, err: errorMessage(err) }, 'grok model list read failed'))
         .finally(() => inFlight.delete(connection.id))
 
     inFlight.set(connection.id, task)

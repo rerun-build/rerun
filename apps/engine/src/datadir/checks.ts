@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { createClient } from '@libsql/client'
-import { FOREMAN_AGENT_ID, RERUN_CONNECTION_ID, type EngineDoctor, type EngineDoctorCheck } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, RERUN_CONNECTION_ID, type EngineDoctor, type EngineDoctorCheck } from '@rerun/contracts'
 import { dbPath, sharedDbPath, systemDbPath } from '../config/paths.js'
 import { listAgentIndex } from '../db/repos/agents.js'
 import { sqliteVersion } from '../db/ladder.js'
@@ -20,7 +20,7 @@ async function check(name: string, run: () => Promise<string | undefined>): Prom
         const detail = await run()
         return detail ? { name, ok: true, detail } : { name, ok: true }
     } catch (err) {
-        return { name, ok: false, detail: err instanceof Error ? err.message : String(err) }
+        return { name, ok: false, detail: errorMessage(err) }
     }
 }
 

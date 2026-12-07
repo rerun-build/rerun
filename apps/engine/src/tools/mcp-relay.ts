@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { randomBytes } from 'node:crypto'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -39,7 +40,7 @@ function relayServer(relay: PooledMcp, callOptions: RequestOptions, guard?: Guar
             const shown = guard ? (text: string) => guard(`mcp:${relay.name}`, text) : undefined
             return await capRelayedResult(relay.agentId, mcpToolNameFor('claude', relay.name, request.params.name), result, shown)
         } catch (error) {
-            return { isError: true, content: [{ type: 'text' as const, text: error instanceof Error ? error.message : String(error) }] }
+            return { isError: true, content: [{ type: 'text' as const, text: errorMessage(error) }] }
         }
     })
     return server

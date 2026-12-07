@@ -1,5 +1,7 @@
 'use client'
 
+import { errorMessage, sleep } from '@rerun/contracts'
+
 import { useErrorText } from '@/hooks/useErrorText'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
@@ -40,10 +42,6 @@ export type SubscribeFooter = (submit: SubscribeSubmit) => ReactNode
 
 function defaultFooter({ consent, ...submit }: SubscribeSubmit) {
     return <PayFooter {...submit}>{consent}</PayFooter>
-}
-
-export function errorMessage(error: unknown, fallback: string): string {
-    return error instanceof Error ? error.message : fallback
 }
 
 // --- A new subscription: the plan Checkout, the card form in this column ---
@@ -262,7 +260,7 @@ async function awaitOutcome(sessionId: string): Promise<'entitled' | 'trial_refu
     while (Date.now() < deadline) {
         const result = await readCheckoutOutcomeAction(sessionId)
         if (result.ok && result.outcome.state !== 'pending') return result.outcome.state
-        await new Promise(resolve => setTimeout(resolve, OUTCOME_POLL_MS))
+        await sleep(OUTCOME_POLL_MS)
     }
     return 'pending'
 }

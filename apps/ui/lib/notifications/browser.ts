@@ -1,6 +1,6 @@
 'use client'
 
-import type { DesktopShellApi } from '@rerun/contracts'
+import { sleep, type DesktopShellApi } from '@rerun/contracts'
 import { pageAttention } from '@/lib/desktop-shell/attention'
 import { desktopShell } from '@/lib/desktop-shell/client'
 
@@ -156,7 +156,7 @@ export function playNotificationSoundOnce(notificationId: string): void {
                 if (!lock || claimed(notificationId)) return
                 markClaimed(notificationId)
                 playNotificationSound()
-                await new Promise(resolve => setTimeout(resolve, CLAIM_HOLD_MS))
+                await sleep(CLAIM_HOLD_MS)
             })
             .catch(() => {})
         return

@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { rm } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
@@ -123,7 +124,7 @@ export function delegateTools(ctx: RunContext): ToolSet {
                         try {
                             results[index] = await runOne(index)
                         } catch (err) {
-                            const reason = err instanceof Error ? err.message : String(err)
+                            const reason = errorMessage(err)
                             endSubRun(progress[index], reason)
                             emit()
                             results[index] = `(error: ${reason})`

@@ -1,5 +1,6 @@
 // The message that goes out a day before a cancelled subscription, paid or still in trial, reaches
 // its end. No 'server-only', like the rest of this folder: a Trigger.dev task runs it.
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -76,7 +77,7 @@ export async function sweepAccessEnding(supabase: SupabaseClient<Database>, now:
             if (result.sent) report.sent.push(workspace.id)
             else if (result.reason !== 'duplicate') report.skipped.push(`${workspace.id}: ${result.reason}`)
         } catch (err) {
-            report.skipped.push(`${workspace.id}: ${err instanceof Error ? err.message : String(err)}`)
+            report.skipped.push(`${workspace.id}: ${errorMessage(err)}`)
         }
     }
 

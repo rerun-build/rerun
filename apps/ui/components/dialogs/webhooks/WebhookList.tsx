@@ -1,5 +1,6 @@
 'use client'
 
+import { urlHost } from '@rerun/contracts'
 import { Badge, Skeleton, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
@@ -10,14 +11,6 @@ import { useWorkspaceCoworkers } from './CoworkerSelect'
 import { WebhookBlock } from './WebhookBlock'
 
 const HEALTH_TONE: Record<WebhookHealth | 'paused', BadgeTone> = { ok: 'green', failing: 'red', never: 'neutral', paused: 'neutral' }
-
-function hostOf(url: string): string {
-    try {
-        return new URL(url).host
-    } catch {
-        return url
-    }
-}
 
 function HealthBadge({ webhook }: { webhook: Pick<WebhookView, 'enabled' | 'health'> }) {
     const t = useTranslations('dialogs.webhooks.health')
@@ -55,7 +48,7 @@ export function WebhookList({ webhooks, onOpen, onToggle }: { webhooks: WebhookV
                                 <span className="truncate text-sm">{webhook.name}</span>
                                 <HealthBadge webhook={webhook} />
                             </div>
-                            <span className="block truncate font-mono text-[11px] text-muted-foreground">{t('rowSummary', { host: hostOf(webhook.url), count: webhook.events.length, coworkers: namesOf(webhook.agentIds) })}</span>
+                            <span className="block truncate font-mono text-[11px] text-muted-foreground">{t('rowSummary', { host: urlHost(webhook.url) ?? webhook.url, count: webhook.events.length, coworkers: namesOf(webhook.agentIds) })}</span>
                         </button>
                         <Switch checked={webhook.enabled} onCheckedChange={enabled => onToggle(webhook, enabled)} aria-label={t('toggle', { name: webhook.name })} className="shrink-0" />
                     </div>

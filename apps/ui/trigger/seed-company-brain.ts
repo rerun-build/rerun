@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { task } from '@trigger.dev/sdk/v3'
 
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
@@ -85,7 +86,7 @@ export async function seedCompanyBrainRun({ workspaceId, exploreKey }: SeedCompa
                 attempt: attempt + 1,
                 waitMinutes,
                 status: error instanceof EngineRequestError ? error.status : null,
-                error: error instanceof Error ? error.message : String(error),
+                error: errorMessage(error),
             })
             await waitFor(waitMinutes)
         }

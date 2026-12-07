@@ -1,5 +1,5 @@
 import { generateText, type ModelMessage } from 'ai'
-import { RUN_ERROR_CODES, SIDE_QUESTION_ERRORS, type SideQuestionError } from '@rerun/contracts'
+import { errorMessage, RUN_ERROR_CODES, SIDE_QUESTION_ERRORS, type SideQuestionError } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { resolveRunModel } from '../agents/availability.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
@@ -57,7 +57,7 @@ export class SideQuestionFailure extends Error {
         readonly code: SideQuestionError,
         cause: unknown,
     ) {
-        super(cause instanceof Error ? cause.message : String(cause), { cause })
+        super(errorMessage(cause), { cause })
     }
 }
 

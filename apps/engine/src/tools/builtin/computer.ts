@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { tool, type ToolSet } from 'ai'
-import { desktopAppSchema, type DesktopApp } from '@rerun/contracts'
+import { desktopAppSchema, errorMessage, type DesktopApp } from '@rerun/contracts'
 import { z } from 'zod'
 import type { LoadedConnection } from '../../connections/types.js'
 import type { AgentConfig } from '../../agents/types.js'
@@ -180,7 +180,7 @@ async function perform(agent: RunContext['agent'], control: ScreenControl, input
 const settleAfter = (action: Action): number => (action === 'screenshot' || action === 'wait' ? 0 : SETTLE_MS)
 
 function stoppedPartway(err: unknown, action: Action, step: number, steps: number): Error {
-    const reason = err instanceof Error ? err.message : String(err)
+    const reason = errorMessage(err)
     const message = `${reason} Stopped at ${action}, step ${step} of ${steps}: the steps before it went through, do not redo them. Take a screenshot to see where that left you.`
     return err instanceof ControlRefusal ? new ControlRefusal(message) : new Error(message)
 }
@@ -290,7 +290,7 @@ export function computerTools(ctx: RunContext): { tools: ToolSet; release: () =>
             } catch (err) {
                 if (signal?.aborted) throw err
                 if (err instanceof ControlRefusal) return refused(err.message)
-                return { status: 'failed' as const, reason: err instanceof Error ? err.message : String(err) }
+                return { status: 'failed' as const, reason: errorMessage(err) }
             }
         })
     }

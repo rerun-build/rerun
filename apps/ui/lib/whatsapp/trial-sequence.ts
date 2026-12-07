@@ -1,6 +1,7 @@
 // The WhatsApp sequence between the start and the end of a trial: one message a day at most, in
 // the voice of a coworker, to bring its owner back to what their coworkers are doing. No
 // 'server-only', like the rest of this folder: a Trigger.dev task runs it.
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -255,7 +256,7 @@ export async function sweepTrialSequence(supabase: Client, now: Date, only?: num
             if ('sent' in outcome) report.sent.push({ workspaceId: workspace.id, key: outcome.sent })
             else report.skipped.push(`${workspace.id}: ${outcome.skipped}`)
         } catch (err) {
-            report.skipped.push(`${workspace.id}: ${err instanceof Error ? err.message : String(err)}`)
+            report.skipped.push(`${workspace.id}: ${errorMessage(err)}`)
         }
     }
 

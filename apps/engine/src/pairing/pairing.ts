@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -67,7 +68,6 @@ export async function pairWithHub(): Promise<void> {
     if (!token || !hubUrl) return
     if (readPairedHub()) return
 
-    const messageOf = (err: unknown) => (err instanceof Error ? err.message : String(err))
     try {
         await withRetry(
             async () => {
@@ -79,10 +79,10 @@ export async function pairWithHub(): Promise<void> {
             {
                 delaysMs: RETRY_DELAYS_MS,
                 retryOnError: err => !(err instanceof PairingRefused),
-                onRetryError: (err, delayMs) => logger.warn({ hub: hubUrl, retryInMs: delayMs }, `pairing not done yet: ${messageOf(err)}`),
+                onRetryError: (err, delayMs) => logger.warn({ hub: hubUrl, retryInMs: delayMs }, `pairing not done yet: ${errorMessage(err)}`),
             },
         )
     } catch (err) {
-        logger.error({ hub: hubUrl }, `pairing failed: ${messageOf(err)}`)
+        logger.error({ hub: hubUrl }, `pairing failed: ${errorMessage(err)}`)
     }
 }

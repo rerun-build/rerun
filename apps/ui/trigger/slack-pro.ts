@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { logger, queue, schedules } from '@trigger.dev/sdk/v3'
 import type { Database } from '@/app/api/database.types'
@@ -28,7 +29,7 @@ async function rotateTokens(supabase: Client): Promise<{ rotated: number; dead: 
         } catch (err) {
             if (err instanceof SlackConfigTokenMissing) report.dead.push(workspaceId)
             else report.failed.push(workspaceId)
-            logger.warn('slack pro: configuration token did not rotate', { workspaceId, error: err instanceof Error ? err.message : String(err) })
+            logger.warn('slack pro: configuration token did not rotate', { workspaceId, error: errorMessage(err) })
         }
     }
     return report
@@ -45,7 +46,7 @@ async function checkBots(supabase: Client): Promise<string[]> {
             botToken = openAppSecrets(connection.provider_credentials)?.botToken
         } catch (err) {
             // Secrets that do not open say nothing of the bot: the coworker is left as it is.
-            logger.warn('slack pro: the secrets of a coworker do not open', { connection: connection.id, error: err instanceof Error ? err.message : String(err) })
+            logger.warn('slack pro: the secrets of a coworker do not open', { connection: connection.id, error: errorMessage(err) })
             continue
         }
         try {
@@ -79,7 +80,7 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
             released.push(row)
         } catch (err) {
             report.failed.push(row.id)
-            logger.warn('slack pro: an addition nobody allowed keeps its slot', { connection: row.id, error: err instanceof Error ? err.message : String(err) })
+            logger.warn('slack pro: an addition nobody allowed keeps its slot', { connection: row.id, error: errorMessage(err) })
         }
     }
     for (const row of [...(leftovers ?? []), ...released]) {
@@ -88,7 +89,7 @@ async function cleanUp(supabase: Client, now: Date): Promise<{ removed: string[]
             report.removed.push(row.id)
         } catch (err) {
             report.failed.push(row.id)
-            logger.warn('slack pro: an app is still in Slack', { connection: row.id, error: err instanceof Error ? err.message : String(err) })
+            logger.warn('slack pro: an app is still in Slack', { connection: row.id, error: errorMessage(err) })
         }
     }
     return report
@@ -119,7 +120,7 @@ export const slackProDailySchedule = schedules.task({
         const signedOut = await checkBots(supabase)
         const cleanup = await cleanUp(supabase, now)
         const purgedDeliveries = await purgeDeliveries(supabase, now).catch(err => {
-            logger.warn('slack pro: the old deliveries were not purged', { error: err instanceof Error ? err.message : String(err) })
+            logger.warn('slack pro: the old deliveries were not purged', { error: errorMessage(err) })
             return 0
         })
         const report = { tokens, signedOut, cleanup, purgedDeliveries }

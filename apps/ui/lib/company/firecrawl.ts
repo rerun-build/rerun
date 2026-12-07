@@ -1,4 +1,4 @@
-import { platformHost } from '@rerun/contracts'
+import { platformHost, sleep } from '@rerun/contracts'
 
 import { normalizeDomain } from '@/lib/services/brand-icon'
 
@@ -94,7 +94,7 @@ export async function scrapePage(url: string): Promise<PageScrape | null> {
 export async function requestFirecrawlPastRateLimit(path: string, body: Record<string, unknown>, apiKey: string, timeoutMs: number): Promise<Response> {
     const res = await requestFirecrawl(path, body, apiKey, timeoutMs)
     if (res.status !== 429) return res
-    await new Promise(resolve => setTimeout(resolve, RATE_LIMIT_RETRY_MS))
+    await sleep(RATE_LIMIT_RETRY_MS)
     return requestFirecrawl(path, body, apiKey, timeoutMs)
 }
 

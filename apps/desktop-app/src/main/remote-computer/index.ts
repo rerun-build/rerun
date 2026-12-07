@@ -1,7 +1,7 @@
 import { app, BrowserWindow, dialog, net, powerSaveBlocker, type MenuItemConstructorOptions } from 'electron'
 import { arch, homedir, hostname } from 'node:os'
 import { join } from 'node:path'
-import { REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
+import { errorMessage, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
 import { IPC, IPC_EVENTS } from '../../shared/ipc-channels'
 import type { WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../../shared/remote-worker'
 import { shellPlatform } from '../identity'
@@ -51,7 +51,7 @@ function answerScreen(id: string, computerId: string, method: string, params: Re
         .then(result => host.post({ type: 'screen.answer', id, result }))
         .catch((err: unknown) => {
             const code: RemoteErrorCode = err instanceof ScreenFailure ? err.code : 'internal'
-            host.post({ type: 'screen.answer', id, error: { code, message: err instanceof Error ? err.message : String(err) } })
+            host.post({ type: 'screen.answer', id, error: { code, message: errorMessage(err) } })
         })
 }
 

@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { constants } from 'node:os'
 import { resolve, sep } from 'node:path'
-import { SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
+import { errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
 import { agentProcessEnv } from '../agents/process-env.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { sharedDir } from '../config/paths.js'
@@ -134,7 +134,7 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
 
     const execute = script.runsOn ? runOnComputer(agent, schedule.body, script, { runId: run.id, slug: schedule.slug, name: schedule.name, abort: signal }) : runOnWorkspaceMachine(agent, schedule.body, script, signal)
     const settled = execute
-        .catch((err: unknown) => failure(err instanceof Error ? err.message : String(err)))
+        .catch((err: unknown) => failure(errorMessage(err)))
         .then(async result => {
             await settleAndAnnounce(agent.id, run.id, { ...schedule, script }, result)
             if (result.cancelled) return

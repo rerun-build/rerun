@@ -1,5 +1,6 @@
 'use client'
 
+import { handleInitialsOf } from '@rerun/contracts'
 import { useState } from 'react'
 
 import { cn } from '../../cn'
@@ -44,12 +45,7 @@ export function CardAvatar({ src, fileUrl, name, className }: { src?: unknown; f
         // eslint-disable-next-line @next/next/no-img-element -- any host the agent wrote, next/image would need each one allowlisted
         return <img src={url} alt="" loading="lazy" onError={() => setBrokenUrl(url)} className={cn('shrink-0 rounded-full object-cover', className)} />
     }
-    const initials = name
-        .split(/[\s@._-]+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(part => part[0]?.toUpperCase())
-        .join('')
+    const initials = handleInitialsOf(name)
     let hash = 0
     for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) | 0
     return <div className={cn('flex shrink-0 items-center justify-center rounded-full text-[11px] font-medium', AVATAR_TINTS[Math.abs(hash) % AVATAR_TINTS.length], className)}>{initials}</div>

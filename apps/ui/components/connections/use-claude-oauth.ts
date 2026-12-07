@@ -5,7 +5,7 @@ import { exchangeClaudeSubscriptionAction, startClaudeOAuthAction } from '@/app/
 import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
 import { trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { AiConnectionSurface } from '@rerun/analytics'
-import { claudeTokenIssue } from '@rerun/contracts'
+import { claudeTokenIssue, sleep } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
 
@@ -47,7 +47,7 @@ export function useClaudeOAuth(onKeys: KeysHandler, surface: AiConnectionSurface
         if (openingRef.current) return
         openingRef.current = true
         setOpening(true)
-        const lock = new Promise(resolve => setTimeout(resolve, OPEN_LOCK_MS))
+        const lock = sleep(OPEN_LOCK_MS)
         setError(null)
         setConnected(false)
         try {

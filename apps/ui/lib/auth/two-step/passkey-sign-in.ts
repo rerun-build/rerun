@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { errorMessage } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { openSessionFor, type OpenedSession } from '@/lib/auth/open-session'
 import { claimAttempt } from '@/lib/rate-limit/attempts'
@@ -84,7 +85,7 @@ export async function signInWithPasskeyAlone(session: SupabaseClient<Database>, 
         requireUserVerification: true,
         credential: { id: passkey.credentialId, publicKey: Buffer.from(passkey.publicKey, 'base64url'), counter: passkey.counter, transports: passkey.transports },
     }).catch((error: unknown) => {
-        refusedPasskey(userId, error instanceof Error ? error.message : String(error))
+        refusedPasskey(userId, errorMessage(error))
         return null
     })
     if (!verification) return refused

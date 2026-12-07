@@ -1,3 +1,4 @@
+import { sleep } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { openSecret, sealSecret } from '@/lib/auth/two-step/seal'
@@ -57,8 +58,6 @@ async function swap(supabase: Client, workspaceId: number, expected: string, nex
     if (error) throw new Error(error.message)
     return (data?.length ?? 0) > 0
 }
-
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 // The daily task rotates whatever is left, so a Slack nobody adds a coworker to for weeks keeps a
 // refresh token Slack has seen within the day.

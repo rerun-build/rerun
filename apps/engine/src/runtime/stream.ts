@@ -1,3 +1,4 @@
+import { errorMessage } from '@rerun/contracts'
 import { createUIMessageStream, createUIMessageStreamResponse, type UIMessageStreamWriter } from 'ai'
 import { registerRunStream, subscribeRunStream } from './run-streams.js'
 
@@ -8,7 +9,7 @@ const HEARTBEAT_MS = 15_000
 export function registerRun(runId: string, execute: (writer: UIMessageStreamWriter) => Promise<void>): Response {
     const stream = createUIMessageStream({
         execute: ({ writer }) => execute(writer),
-        onError: error => (error instanceof Error ? error.message : String(error)),
+        onError: error => errorMessage(error),
     })
     const base = createUIMessageStreamResponse({ stream })
     if (base.body) registerRunStream(runId, base.body)

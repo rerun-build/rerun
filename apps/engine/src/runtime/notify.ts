@@ -1,4 +1,4 @@
-import type { MessageAuthor } from '@rerun/contracts'
+import { errorMessage, type MessageAuthor } from '@rerun/contracts'
 import { nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { HUB_ROUTES, hubFetch, hubLinked } from './hub-fetch.js'
@@ -92,6 +92,6 @@ export async function sendNotification(input: NotificationInput): Promise<{ deli
         return { delivered: true }
     } catch (err) {
         logger.warn({ agent: input.agentId, err: String(err) }, 'notification delivery error')
-        return { delivered: false, reason: err instanceof Error ? err.message : String(err) }
+        return { delivered: false, reason: errorMessage(err) }
     }
 }

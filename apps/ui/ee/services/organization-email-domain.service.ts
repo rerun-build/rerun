@@ -1,4 +1,5 @@
 // No 'server-only': the hourly check is a Trigger.dev task.
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { GetDomainResponseSuccess, Resend } from 'resend'
 
@@ -195,7 +196,7 @@ export async function checkOrganizationEmailDomains(supabase: Client): Promise<E
             if (status === 'verified' && row.status !== 'verified') sweep.verified.push(row.domain)
             if (status !== 'verified' && row.status === 'verified') sweep.lost.push(row.domain)
         } catch (err) {
-            sweep.failed.push(`${row.domain}: ${err instanceof Error ? err.message : String(err)}`)
+            sweep.failed.push(`${row.domain}: ${errorMessage(err)}`)
         }
     }
     return sweep

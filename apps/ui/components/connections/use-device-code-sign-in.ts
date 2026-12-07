@@ -1,8 +1,11 @@
 'use client'
 
+import { sleep } from '@rerun/contracts'
+
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
 import { trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
+import { useCopy } from '@/lib/use-copy'
 import type { AiConnectionSurface } from '@rerun/analytics'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -63,7 +66,7 @@ export function useDeviceCodeSignIn<Code extends DeviceCode, Approval>(options: 
     const [connected, setConnected] = useState(false)
     const [expired, setExpired] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const [copied, setCopied] = useState(false)
+    const { copied, copy: copyText } = useCopy(COPIED_MS)
     const [startedAt, setStartedAt] = useState(0)
     const [now, setNow] = useState(0)
     const [opening, setOpening] = useState(false)
@@ -78,7 +81,7 @@ export function useDeviceCodeSignIn<Code extends DeviceCode, Approval>(options: 
         if (openingRef.current) return
         openingRef.current = true
         setOpening(true)
-        const lock = new Promise(resolve => setTimeout(resolve, OPEN_LOCK_MS))
+        const lock = sleep(OPEN_LOCK_MS)
         const { provider, surface } = optionsRef.current
         setError(null)
         setExpired(false)
@@ -107,11 +110,8 @@ export function useDeviceCodeSignIn<Code extends DeviceCode, Approval>(options: 
     }, [t, errorText])
 
     const copy = useCallback(() => {
-        if (!pending) return
-        void navigator.clipboard.writeText(pending.userCode)
-        setCopied(true)
-        setTimeout(() => setCopied(false), COPIED_MS)
-    }, [pending])
+        if (pending) copyText(pending.userCode)
+    }, [pending, copyText])
 
     useEffect(() => {
         if (!pending) return

@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import { stripe } from '@/ee/lib/billing/stripe'
 
 const SETTLED_SUBSCRIPTION_STATUSES = new Set(['canceled', 'incomplete_expired'])
@@ -23,6 +25,6 @@ export async function stopBilling(customerId: string | null, { keep }: { keep?: 
         }
         return null
     } catch (err) {
-        return err instanceof Error ? err.message : String(err)
+        return errorMessage(err)
     }
 }

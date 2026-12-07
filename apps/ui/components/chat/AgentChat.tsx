@@ -90,7 +90,7 @@ import { isClaudePlanOffered, isLifetimePlan } from '@rerun/cloud/billing'
 import { createClient } from '@/supabase/client'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { useChat } from '@ai-sdk/react'
-import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, turnOpenerId } from '@rerun/contracts'
+import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, RERUN_CONNECTION_ID, runUsesScreen, screenSite, sleep, turnOpenerId } from '@rerun/contracts'
 import { track } from '@rerun/analytics/client'
 import { AnimatePresence, motion } from 'motion/react'
 import type { UIMessage } from 'ai'
@@ -103,6 +103,7 @@ import { toast } from 'sonner'
 const SCROLL_FADE = 32
 // Stripe's webhook lands in seconds; past this, the notice offers to resume by hand.
 const RESUME_STALL_MS = 30_000
+const HISTORY_RETRY_MS = 600
 
 export type AgentChatSessionInsert = {
     id: string
@@ -934,7 +935,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
             proposalsLoadedRef.current = sessionId
             refreshProposalsRef.current().catch(() => {})
         }
-        const wait = () => new Promise(r => setTimeout(r, 600))
         ;(async () => {
             setHistoryLoading(true)
             try {
@@ -944,7 +944,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         if (mountedRef.current) applyHistory(data)
                         break
                     }
-                    await wait()
+                    await sleep(HISTORY_RETRY_MS)
                 }
             } finally {
                 if (mountedRef.current) setHistoryLoading(false)
@@ -973,7 +973,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                     applyHistory(data)
                     return
                 }
-                await wait()
+                await sleep(HISTORY_RETRY_MS)
             }
         })()
     }, [attachRunId, initialRunId, active, sessionId, agentId, resumeStream, readHistoryOrNothing, applyHistory, showReplayedRunError])
