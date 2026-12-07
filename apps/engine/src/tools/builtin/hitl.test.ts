@@ -1,10 +1,7 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import type { ModelMessage } from 'ai'
 import { HITL_ACK, HITL_ACK_CALL_FIRST, approvalSummary, askUserTool, findPendingHitl, hitlAck, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, lastStepHasHitlCall, mcpSignInTool, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, secretSummary, suggestServiceTool, takeoverSummary } from './hitl.js'
-
-const knownAgents = vi.hoisted(() => new Set(['agent-1', 'agent-2']))
-vi.mock('../../agents/loader.js', () => ({ agentExists: (id: string) => knownAgents.has(id) }))
 
 function askUserCall(toolCallId: string, toolName = 'ask_user'): ModelMessage {
     return { role: 'assistant', content: [{ type: 'tool-call', toolCallId, toolName, input: { questions: [{ question: 'Which domain?' }] } }] } as unknown as ModelMessage
@@ -206,23 +203,24 @@ describe('suggest_service input schema', () => {
         expect(suggestServiceSchema().parse(input)).toEqual({ services: [{ slug: 'whatsapp-pro' }] })
     })
 
-    it('refuses a coworker the member in front of the Chief of Staff cannot reach, before any card shows', async () => {
-        const suggest = (callableAgentIds?: string[]) => suggestServiceTool({ turnOrder: 'message-first', callableAgentIds, agent: { config: { kind: 'foreman' } } } as any).suggest_service as any
-        const call = (agentId: string, callableAgentIds?: string[]) => suggest(callableAgentIds).execute({ services: [{ slug: 'whatsapp-pro' }], agentId }, {})
+    // The card is read by the hub, which knows a coworker by the id get_team_status, list_agents and
+    // list_vault give: an engine id passed here would only load a card the hub cannot find.
+    it('takes the hub id of a coworker, the one get_team_status gives, and refuses its engine id', async () => {
+        const suggest = suggestServiceTool({ turnOrder: 'message-first', agent: { config: { kind: 'foreman' } } } as any).suggest_service as any
+        const call = (agentId: string) => suggest.execute({ services: [{ slug: 'google-search-console' }], agentId }, {})
 
-        await expect(call('nova')).rejects.toThrow('No coworker this member can reach has the id "nova"')
-        await expect(call('agent-2', ['agent-1'])).rejects.toThrow('get_team_status')
+        await expect(call('8afe9c32-cad1-46bd-b850-fbfbcbe947bf')).resolves.toEqual(hitlAck('message-first'))
+        await expect(call('agent-1')).rejects.toThrow('get_team_status')
+        await expect(call('x1frgp59b4516kn1s2xjx')).rejects.toThrow('not its engine id')
         await expect(call('foreman')).rejects.toThrow('leave agentId out')
-        await expect(call('agent-1', ['agent-1'])).resolves.toEqual(hitlAck('message-first'))
-        await expect(call('agent-2')).resolves.toEqual(hitlAck('message-first'))
-        await expect(suggest().execute({ services: [{ slug: 'whatsapp-pro' }] }, {})).resolves.toEqual(hitlAck('message-first'))
+        await expect(suggest.execute({ services: [{ slug: 'google-search-console' }] }, {})).resolves.toEqual(hitlAck('message-first'))
     })
 
     it('refuses the computer on a card the Chief of Staff sends for a coworker', async () => {
         const suggest = suggestServiceTool({ turnOrder: 'message-first', agent: { config: { kind: 'foreman' } } } as any, true).suggest_service as any
         const services = [{ slug: 'whatsapp-pro', computer: { site: 'WhatsApp Web' } }]
 
-        await expect(suggest.execute({ services, agentId: 'agent-1' }, {})).rejects.toThrow('without the computer field')
+        await expect(suggest.execute({ services, agentId: '8afe9c32-cad1-46bd-b850-fbfbcbe947bf' }, {})).rejects.toThrow('without the computer field')
         await expect(suggest.execute({ services }, {})).resolves.toEqual(hitlAck('message-first'))
     })
 })

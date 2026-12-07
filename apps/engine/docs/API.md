@@ -123,7 +123,7 @@ version the folder is at against the one this build takes it to.
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
-  its card connects the apps to), and `desktop`
+  its card connects the apps to, the hub's id that `get_team_status` gives), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,

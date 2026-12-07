@@ -1,7 +1,6 @@
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { isUuid } from '@rerun/contracts'
 import { tool, type ModelMessage, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { agentExists } from '../../agents/loader.js'
 import { productText } from '../../brand/brand.js'
 import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming, type TurnOrder } from '../../agents/turn-order.js'
@@ -254,7 +253,7 @@ export function requestApprovalTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet
 }
 
 // `computer`: the agent has a computer of its own, so a card may offer a site on it beside the app.
-export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder' | 'callableAgentIds'> & { agent?: Pick<RunContext['agent'], 'config'> }, computer = false): ToolSet {
+export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?: Pick<RunContext['agent'], 'config'> }, computer = false): ToolSet {
     const foreman = ctx.agent?.config.kind === 'foreman'
     const service = z.object({
         slug: z.string().min(1).describe('Exact catalog slug from rerun_hub_service_search / rerun_hub_service_details.'),
@@ -269,7 +268,7 @@ export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder' | 'callable
     const input = foreman
         ? z.object({
               services,
-              agentId: nullTolerantOptional(z.string().min(1)).describe('The id of the coworker these apps are for, when they are for one of them rather than for you: the card connects them to that coworker. Leave out the computer field then: it offers your computer, not theirs.'),
+              agentId: nullTolerantOptional(z.string().min(1)).describe('The id get_team_status or list_agents gives for the coworker these apps are for, when they are for one of them rather than for you: the card connects them to that coworker. Leave out the computer field then: it offers your computer, not theirs.'),
           })
         : z.object({ services })
     return {
@@ -280,18 +279,18 @@ export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder' | 'callable
             parsed => {
                 const agentId = 'agentId' in parsed && typeof parsed.agentId === 'string' ? parsed.agentId : null
                 if (!agentId) return null
-                if (!coworkerInReach(agentId, ctx.callableAgentIds)) return `No coworker this member can reach has the id "${agentId}": read the ids with get_team_status and call suggest_service again with the right one, or leave agentId out for an app of your own.`
+                if (!namesACoworker(agentId)) return `"${agentId}" is not a coworker's id: name the coworker by the id get_team_status or list_agents gives (a UUID), not its engine id, and call suggest_service again with it, or leave agentId out for an app of your own.`
                 return parsed.services.some(item => 'computer' in item && item.computer) ? 'A card for a coworker (agentId) offers its apps only: call suggest_service again without the computer field, and do not offer your computer in your message.' : null
             },
         ),
     }
 }
 
-// The card connects the apps to that coworker as the member in front of it: an id the model made up,
-// or one in a Box they cannot open, would only load a card where every app reads as unknown.
-function coworkerInReach(agentId: string, callableAgentIds: string[] | undefined): boolean {
-    if (agentId === FOREMAN_AGENT_ID || !agentExists(agentId)) return false
-    return !callableAgentIds || callableAgentIds.includes(agentId)
+// The card is read by the hub, which knows a coworker by its row id (what get_team_status, list_agents
+// and list_vault give) and checks there that the member in front of it reaches that coworker. An engine
+// id would load a card the hub cannot find.
+function namesACoworker(agentId: string): boolean {
+    return isUuid(agentId)
 }
 
 const SECRET_KEY = z.string().regex(/^[A-Z][A-Z0-9_]*$/)

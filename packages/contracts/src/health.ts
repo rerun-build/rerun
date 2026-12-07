@@ -166,7 +166,7 @@ export const ENGINE_CAPABILITY_AUTOMATION_EFFORT = 'automations.effort'
 export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
 
 // The Chief of Staff's suggest_service keeps an `agentId`, the coworker its card connects the apps to,
-// and refuses one that names no coworker the member reaches. An older box drops the field, and the card
+// and refuses one that is not the hub's id of a coworker. An older box drops the field, and the card
 // connects the apps to the Chief of Staff itself.
 export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
 
