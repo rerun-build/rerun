@@ -24,10 +24,13 @@ export async function appendMessage(agentId: string, sessionId: string, message:
         authorName: author?.name ?? null,
         authorVia: author?.via ?? null,
     }
-    const { db, client } = await getSystemDb(agentId)
-    await db.insert(messages).values(row)
+    const { db } = await getSystemDb(agentId)
+    const insertRow = db.insert(messages).values(row)
     const text = extractText(message.content)
-    if (text) await client.execute({ sql: 'INSERT INTO messages_fts(content, message_id) VALUES (?, ?)', args: [text, row.id] })
+    // One batch is one transaction: a row the index never heard of would be a message no search
+    // finds, which its caller cannot even tell since the call failed.
+    if (text) await db.batch([insertRow, db.run(sql`INSERT INTO messages_fts(content, message_id) VALUES (${text}, ${row.id})`)])
+    else await insertRow
     return row
 }
 

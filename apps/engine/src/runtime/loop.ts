@@ -353,6 +353,16 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     setRunProgress(run.id, () => streamed.messages())
     const oomKillsAtStart = workOomKills()
 
+    // The end of a run writes what the user will read back and what says the run is over: a write
+    // that fails there leaves an answer missing or a run `running` until the next boot, so it is
+    // never dropped without a line.
+    const failed =
+        (what: string, level: 'warn' | 'error' = 'warn') =>
+        (err: unknown): undefined => {
+            logger[level]({ err, agent: agent.id, run: run.id, session: sessionId }, `${what} failed`)
+            return undefined
+        }
+
     // The CLI process owns the bridged MCP server that calls back into `tools`, so it goes down
     // first. Codex's own token refresh only lands in auth.json once it has exited, hence the sync
     // last. Every teardown path below funnels through this.
@@ -361,7 +371,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         await closeRelays().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close mcp relays failed'))
         await closeTools().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close tools failed'))
         if (provider === 'codex') {
-            await syncCodexAuth(connection).catch(() => {})
+            await syncCodexAuth(connection).catch(failed('syncing the codex sign-in'))
             void refreshCodexPlanLimits(connection)
         }
         if (provider === 'opencode') void refreshOpencodePlanLimits(connection)
@@ -390,7 +400,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const storeMessages = async (messages: ModelMessage[]): Promise<MessageRow[]> => {
         const rows: MessageRow[] = []
         for (const message of messages) {
-            const row = await appendMessage(agent.id, sessionId, message).catch(() => undefined)
+            const row = await appendMessage(agent.id, sessionId, message).catch(failed(`storing the ${message.role} message`, 'error'))
             if (row) rows.push(row)
         }
         // The turn is in the transcript now: a side question asked before the run lets go of the
@@ -408,7 +418,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         return sidecar
     }
     const writeSidecar = async (sidecar: Map<string, unknown[]>): Promise<void> => {
-        for (const [rowId, calls] of sidecar) await setMessageToolCalls(agent.id, rowId, calls).catch(() => {})
+        for (const [rowId, calls] of sidecar) await setMessageToolCalls(agent.id, rowId, calls).catch(failed('storing the calls beside a message'))
     }
 
     // The subscription is out and a backup is free: the run goes on there instead of failing. The
@@ -462,8 +472,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             // A check-in's thread holds its read-only prompt: a reply in the thread it opened starts
             // a new one, on the chat's brief.
             if (provider === 'codex') await (readOnly ? Promise.resolve(forgetCodexThread(agent.id, sessionId)) : keepCodexThread()).catch(() => forgetCodexThread(agent.id, sessionId))
-            await finishRun(agent.id, run.id, settlement.usage, steps, settlement.costMicros, contextUsage?.()).catch(() => {})
-            await touchSession(agent.id, sessionId).catch(() => {})
+            await finishRun(agent.id, run.id, settlement.usage, steps, settlement.costMicros, contextUsage?.()).catch(failed('finishing the run', 'error'))
+            await touchSession(agent.id, sessionId).catch(failed('touching the session'))
             text = settlement.text
             usage = settlement.usage
             costMicros = settlement.costMicros
@@ -476,8 +486,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             forgetCodexThread(agent.id, sessionId)
             const stoppedBy = trigger.source === 'chat' && trigger.calledBy !== undefined ? 'the user or the calling coworker' : 'the user'
             await writeSidecar(await storeSwitches(await storeMessages(stoppedTurn(streamed.messages(), stoppedBy))))
-            if (partialResults.length) await appendMessage(agent.id, sessionId, { role: 'assistant', content: partialResultsNote(partialResults) }).catch(() => {})
-            await cancelRun(agent.id, run.id).catch(() => {})
+            if (partialResults.length) await appendMessage(agent.id, sessionId, { role: 'assistant', content: partialResultsNote(partialResults) }).catch(failed('storing the partial results note'))
+            await cancelRun(agent.id, run.id).catch(failed('cancelling the run', 'error'))
             outcome = { kind: 'cancelled' }
         } else {
             const renewed = settlement.errorCode === RUN_ERROR_CODES.unauthorized && provider === 'claude' && claudeTokenOutlived(connection, spawnToken)
@@ -516,14 +526,14 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             // Credits or a spend cap that ran out do not come back with the plan's window.
             const since = resume?.pausedSince ?? nowIso()
             if (errorCode === RUN_ERROR_CODES.usageLimit && !outOfCredits && connection && connection.id !== RERUN_CONNECTION_ID && !controller.signal.aborted && pausesOnLimit(trigger) && withinLimitPause(since)) pausedSince = since
-            await failRun(agent.id, run.id, errorMessage).catch(() => {})
+            await failRun(agent.id, run.id, errorMessage).catch(failed('failing the run', 'error'))
             outcome = { kind: 'error', error: errorMessage, errorCode }
         }
         const memoryNote = memoryNoteForTurn(provider, oomKillsAtStart)
-        if (memoryNote) await appendMessage(agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(() => {})
+        if (memoryNote) await appendMessage(agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(failed('storing the memory note'))
         resolveStored()
 
-        await setAgentStatus(agent.id, 'idle').catch(() => {})
+        await setAgentStatus(agent.id, 'idle').catch(failed('setting the agent idle'))
         // Codex only writes its rotated token to auth.json once the CLI has exited, so the next run
         // must not be able to start before this returns. Capped rather than awaited outright: a
         // teardown that hangs used to be enough to keep the whole conversation busy forever.
@@ -760,7 +770,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                       teardown,
                       betweenStretches: async () => {
                           logger.info({ agent: agent.id, run: run.id, provider }, 'screenshots of the stretch used up, carrying on in a new session')
-                          if (provider === 'codex') await syncCodexAuth(connection).catch(() => {})
+                          if (provider === 'codex') await syncCodexAuth(connection).catch(failed('syncing the codex sign-in'))
                           await cliAuthP?.then(release => release())
                           if (settled) return
                           cliAuthP = ensureCliAuth(provider, connection)
