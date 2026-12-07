@@ -22,7 +22,9 @@ import { KnowledgeBaseDialog } from '@/components/dialogs/KnowledgeBaseDialog'
 import { AuditLogDialog } from '@/components/audit/AuditLogPanel'
 import { UsageDialog } from '@/components/usage/UsageDialog'
 import { PaidAppDialogs, usePaidAppsStore, AppsMenuSection } from '@rerun/cloud/apps.client'
+import type { AppSlug } from '@rerun/cloud/apps'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
+import { useAppAccounts, useVaultSignedOut } from '@/components/layout/WorkspaceMenuReads'
 import { ComputersDialog } from '@/components/computers/ComputersDialog'
 import { VaultDialog } from '@/components/vault/VaultDialog'
 import { vaultSignedOutCountAction } from '@/app/api/_actions/vault.actions'
@@ -56,7 +58,7 @@ import { BadgeCheck, BarChart3Icon, BellIcon, BrainIcon, ChevronDownIcon, Chevro
 import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 import Link from 'next/link'
-import { Fragment, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { Fragment, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
@@ -71,6 +73,16 @@ function DisabledWithReason({ allowed, reason, className = 'flex w-full', childr
             {children}
         </TooltipDisabledReason>
     )
+}
+
+function VaultSignedOutDot({ readByMenu, label }: { readByMenu: number | null; label: string }) {
+    return useVaultSignedOut(readByMenu) > 0 ? <span className="ms-auto size-2 rounded-full bg-attention" aria-label={label} /> : null
+}
+
+function MenuApps({ apps, countedByMenu, onOpen }: { apps: AppSlug[]; countedByMenu: Partial<Record<AppSlug, number>>; onOpen: (slug: AppSlug) => void }) {
+    const counts = useAppAccounts(countedByMenu)
+    const shown = apps.filter(slug => (counts[slug] ?? 0) > 0)
+    return shown.length > 0 ? <AppsMenuSection apps={shown} onOpen={onOpen} /> : null
 }
 
 type WorkspaceMenuTranslator = ReturnType<typeof useTranslations<'layout.workspaceMenu'>>
@@ -132,25 +144,23 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     // Brain, AI providers and the Vault all live on the workspace's machine, and a workspace gets one
     // only once it is on a plan.
     const needsPlan = useNeedsPlanToConnect()
-    // Entries of the Vault waiting on a sign-in: read on mount and each time the menu opens.
-    const [vaultSignedOut, setVaultSignedOut] = useState(0)
+    // Entries of the Vault waiting on a sign-in: the layout's count, read again each time the menu opens.
+    const [vaultSignedOut, setVaultSignedOut] = useState<number | null>(null)
     const refreshVaultSignedOut = useCallback(() => {
         void vaultSignedOutCountAction().then(setVaultSignedOut)
     }, [])
-    useEffect(refreshVaultSignedOut, [refreshVaultSignedOut])
     const credit = useRerunCredit()
     // A list beside the menu has no room on a phone: there the header unfolds it in place instead.
     const isMobile = useIsMobile()
     const [switching, setSwitching] = useState(false)
 
-    // An app joins the Apps section of the menu with its first account: counted on mount and again
-    // each time a dialog connects or removes one.
+    // An app joins the Apps section of the menu with its first account: counted by the layout, and
+    // again each time the menu opens or a dialog connects or removes one.
     const sandbox = workspace?.is_sandbox ?? true
     useEffect(() => {
-        if (sandbox) return
+        if (sandbox || appsRevision === 0) return
         for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
     }, [paidApps, sandbox, appsRevision, refreshAppAccounts])
-    const appsInMenu = paidApps.filter(slug => (appAccounts[slug] ?? 0) > 0)
 
     if (!workspace) return null
 
@@ -323,7 +333,9 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('vault')} className="gap-2 text-muted-foreground">
                         <LockIcon className="size-4" />
                         {t('vault')}
-                        {vaultSignedOut > 0 && <span className="ms-auto size-2 rounded-full bg-attention" aria-label={t('vaultSignedOut')} />}
+                        <Suspense fallback={null}>
+                            <VaultSignedOutDot readByMenu={vaultSignedOut} label={t('vaultSignedOut')} />
+                        </Suspense>
                     </DropdownMenuItem>
                 </DisabledWithReason>
             )}
@@ -392,7 +404,11 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                 </DisabledWithReason>
             )}
             <WhatsNewMenuItem />
-            {!workspace.is_sandbox && appsInMenu.length > 0 && <AppsMenuSection apps={appsInMenu} onOpen={slug => openApp(slug)} />}
+            {!workspace.is_sandbox && (
+                <Suspense fallback={null}>
+                    <MenuApps apps={paidApps} countedByMenu={appAccounts} onOpen={slug => openApp(slug)} />
+                </Suspense>
+            )}
             <OrganizationMenuItem offer={!managed && !workspace.is_sandbox} />
         </>
     )
