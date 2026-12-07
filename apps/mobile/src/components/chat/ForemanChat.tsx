@@ -22,11 +22,12 @@ import { spacing } from '@/theme/tokens'
 
 import { CHAT_HEADER_HEIGHT, ChatHeader } from './ChatHeader'
 import { CONTROL } from './ComposerControls'
-import { BLUR_ABOVE_FOOTER, ConversationPane, type ChatCoworker } from './ConversationPane'
+import { ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { ResumeChatPill } from './ResumeChatPill'
 import { opensGeneral } from './threads/thread-navigation'
 import { useConversationPages } from './useConversationPages'
+import { BLUR_ABOVE_FOOTER } from './useThreadScroll'
 import { useForemanConversations } from './useCoworkerConversations'
 
 const FOREMAN: Omit<ChatCoworker, 'role'> = { id: FOREMAN_AGENT_ID, kind: 'foreman', name: FOREMAN_DISPLAY_NAME, status: 'idle' }
