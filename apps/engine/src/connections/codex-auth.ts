@@ -67,11 +67,13 @@ async function refresh(connection: LoadedConnection, refreshToken: string): Prom
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ grant_type: 'refresh_token', client_id: CODEX_OAUTH_CLIENT_ID, refresh_token: refreshToken }),
     })
-    const data = (await res.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; id_token?: string }
+    const data = (await res.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; id_token?: string; error?: string | { code?: string } }
     if (!res.ok || !data.access_token) {
         // Same reading as claude-token.ts: a 400/401 is a refresh token OpenAI no longer honours.
         const dead = res.status === 400 || res.status === 401
-        logger[dead ? 'error' : 'warn']({ connection: connection.id, status: res.status, hasAccessToken: !!data.access_token }, 'codex token refresh failed')
+        // OpenAI's code tells refresh_token_reused from refresh_token_expired and refresh_token_invalidated.
+        const code = typeof data.error === 'string' ? data.error : data.error?.code
+        logger[dead ? 'error' : 'warn']({ connection: connection.id, status: res.status, code, hasAccessToken: !!data.access_token }, 'codex token refresh failed')
         if (dead) recordCredentialRejected(connection.id)
         return
     }
@@ -87,21 +89,41 @@ async function refresh(connection: LoadedConnection, refreshToken: string): Prom
     logger.info({ connection: connection.id, rotatedRefreshToken: !!data.refresh_token }, 'codex token refreshed')
 }
 
-// The access token is a JWT; its `exp` claim is the only expiry the token endpoint gives us.
-export function jwtExpiresAt(jwt: string): number | undefined {
+function jwtTime(jwt: string, claim: 'exp' | 'iat'): number | undefined {
     const payload = jwt.split('.')[1]
     if (!payload) return undefined
     try {
-        const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { exp?: unknown }
-        return typeof claims.exp === 'number' ? claims.exp * 1000 : undefined
+        const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as Record<string, unknown>
+        const seconds = claims[claim]
+        return typeof seconds === 'number' ? seconds * 1000 : undefined
     } catch {
         return undefined
     }
 }
 
+// The access token is a JWT; its `exp` claim is the only expiry the token endpoint gives us.
+export function jwtExpiresAt(jwt: string): number | undefined {
+    return jwtTime(jwt, 'exp')
+}
+
+// An auth.json left older than the .env (a write that failed after the engine refreshed) must never
+// pull the connection back onto a refresh token OpenAI already consumed.
+function issuedLater(candidate: string, current: string | undefined): boolean {
+    if (!current) return true
+    for (const claim of ['iat', 'exp'] as const) {
+        const candidateAt = jwtTime(candidate, claim)
+        const currentAt = jwtTime(current, claim)
+        if (candidateAt !== undefined && currentAt !== undefined) return candidateAt > currentAt
+    }
+    return true
+}
+
 // Refresh the access token if it is about to lapse, then materialise `$CODEX_HOME/auth.json` so the
 // CLI picks it up. Refreshing here rather than leaving it to the CLI keeps the .env authoritative
-// for as long as possible; syncCodexAuth reconciles whatever the CLI rotates mid-run.
+// for as long as possible. A CLI still running on this connection may have rotated the token since
+// the .env was written, or while our own refresh was in flight, so auth.json is read back before the
+// refresh and again right before the write: rewriting it from the .env would hand every process the
+// refresh token OpenAI just consumed (RER-788).
 export async function ensureCodexAuth(connection: LoadedConnection | null): Promise<void> {
     if (!connection) return
     if (!connection.env[TOKEN_KEY]) {
@@ -113,10 +135,12 @@ export async function ensureCodexAuth(connection: LoadedConnection | null): Prom
     if (pending) return pending
 
     const task = (async () => {
+        await syncCodexAuth(connection)
         const refreshToken = connection.env[REFRESH_KEY]
         const expiresAt = Number(connection.env[EXPIRES_KEY])
         const stale = !Number.isFinite(expiresAt) || expiresAt - Date.now() <= REFRESH_SKEW_MS
         if (refreshToken && stale) await refresh(connection, refreshToken)
+        await syncCodexAuth(connection)
         await writeAuthFile(connection)
     })()
         .catch(err => logger.warn({ connection: connection.id, err: (err as Error).message }, 'codex auth prep failed'))
@@ -140,6 +164,7 @@ export async function syncCodexAuth(connection: LoadedConnection | null): Promis
         return
     }
     if (!tokens?.access_token || tokens.access_token === connection.env[TOKEN_KEY]) return
+    if (!issuedLater(tokens.access_token, connection.env[TOKEN_KEY])) return
 
     await persistTokens(connection, {
         [TOKEN_KEY]: tokens.access_token,
@@ -148,5 +173,7 @@ export async function syncCodexAuth(connection: LoadedConnection | null): Promis
         ...(tokens.account_id ? { [ACCOUNT_KEY]: tokens.account_id } : {}),
         [EXPIRES_KEY]: String(jwtExpiresAt(tokens.access_token) ?? Date.now() + 3_600_000),
     })
+    // OpenAI issued the CLI a new pair, so the sign-in is alive whatever our own refresh was told.
+    forgetCredentialRejected(connection.id)
     logger.info({ connection: connection.id }, 'codex token rotated by the CLI, synced back')
 }

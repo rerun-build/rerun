@@ -156,9 +156,49 @@ describe('ensureCodexAuth refresh', () => {
         const live = connection({ ...STALE_ENV })
 
         await ensureCodexAuth(live)
-        await ensureCodexAuth(connection({ ...STALE_ENV }))
+        live.env.CODEX_OAUTH_EXPIRES_AT = String(Date.now())
+        await ensureCodexAuth(live)
 
         expect(fetchMock).toHaveBeenCalledTimes(2)
+    })
+
+    it('refreshes from the token a CLI rotated, not from the one the .env still holds', async () => {
+        const now = Math.floor(Date.now() / 1000)
+        await mkdir(codexHomeDir(CONNECTION_ID), { recursive: true })
+        await writeFile(
+            codexAuthPath(CONNECTION_ID),
+            JSON.stringify({ OPENAI_API_KEY: null, tokens: { id_token: 'id-cli', access_token: jwt({ iat: now, exp: now + 120 }), refresh_token: 'refresh-cli', account_id: null }, last_refresh: new Date().toISOString() }),
+            'utf8',
+        )
+        answer(200, { access_token: jwt({ exp: 1_900_000_000 }), refresh_token: 'refresh-next' })
+        const live = connection({ ...STALE_ENV })
+
+        await ensureCodexAuth(live)
+
+        const [, init] = fetchMock.mock.calls[0] as [string, RequestInit]
+        expect(JSON.parse(init.body as string)).toMatchObject({ refresh_token: 'refresh-cli' })
+        expect(live.env.CODEX_OAUTH_REFRESH_TOKEN).toBe('refresh-next')
+        expect((await authFile()).tokens.refresh_token).toBe('refresh-next')
+    })
+
+    it('keeps the pair a CLI rotated while the engine refresh was in flight, and does not flag the connection', async () => {
+        const now = Math.floor(Date.now() / 1000)
+        fetchMock.mockImplementation(async () => {
+            await mkdir(codexHomeDir(CONNECTION_ID), { recursive: true })
+            await writeFile(
+                codexAuthPath(CONNECTION_ID),
+                JSON.stringify({ OPENAI_API_KEY: null, tokens: { id_token: 'id-cli', access_token: jwt({ iat: now, exp: now + 3600 }), refresh_token: 'refresh-cli', account_id: null }, last_refresh: new Date().toISOString() }),
+                'utf8',
+            )
+            return new Response(JSON.stringify({ error: { code: 'refresh_token_reused' } }), { status: 401, headers: { 'Content-Type': 'application/json' } })
+        })
+        const live = connection({ ...STALE_ENV })
+
+        await ensureCodexAuth(live)
+
+        expect((await authFile()).tokens.refresh_token).toBe('refresh-cli')
+        expect(live.env.CODEX_OAUTH_REFRESH_TOKEN).toBe('refresh-cli')
+        expect(isCredentialRejected(CONNECTION_ID)).toBe(false)
     })
 
     it('swallows a failure to write auth.json, so the run goes on and reports the CLI error instead', async () => {
