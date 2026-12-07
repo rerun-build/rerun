@@ -1,4 +1,4 @@
-import { cliUnavailableReason, inPlanOrder, inTierOrder, isHiddenModel, livePlanWindows, modelDescription, type SourceCopy } from '@/lib/engine/ai-sources'
+import { cliUnavailableReason, inPlanOrder, inTierOrder, isHiddenModel, livePlanWindows, modelDescription, organizationModels, type SourceCopy } from '@/lib/engine/ai-sources'
 import { modelLabel, modelPower } from '@/lib/engine/models'
 import type { BoxConnection, BoxDefault, EngineProvider } from '@/lib/engine/types'
 import { RERUN_CONNECTION_ID, type PlanLimitWindow } from '@rerun/contracts'
@@ -34,6 +34,11 @@ export function pinFirst<T>(items: T[], match: (item: T) => boolean): T[] {
 // A connection with no credential is dropped rather than shown greyed out: the connections tab is
 // where you fix that, and a picker offering a model that cannot run is a trap.
 export function toGroup(connection: BoxConnection, t: SourceCopy, brandName?: string): ConnectionGroup {
+    const organization = organizationModels(connection, brandName)
+    if (organization) {
+        const models = organization.map(model => ({ id: model.id, label: model.label, power: model.power, description: model.description ?? modelDescription(connection, model.id, t) }))
+        return { connectionId: connection.id, label: connection.name, provider: connection.provider, models, defaultModel: models.find(model => model.id === connection.models[0])?.id ?? models[0]?.id ?? '', planWindows: livePlanWindows(connection) }
+    }
     const offered = connection.models.filter(id => !isHiddenModel(connection.id, id))
     const catalog = offered.map(id => ({
         id,
@@ -51,6 +56,13 @@ export function toGroup(connection: BoxConnection, t: SourceCopy, brandName?: st
     return { connectionId: connection.id, label: connection.name, provider: connection.provider, models, defaultModel, planWindows: livePlanWindows(connection) }
 }
 
+
+// The name a picker shows for a model outside its list (the button, the default row): its row's, which
+// carries the names an organization gave its catalogue, else the catalog's.
+export function pickedModelLabel(groups: Pick<ConnectionGroup, 'connectionId' | 'models'>[], connectionId: string | null | undefined, model: string, brandName?: string): string {
+    const rows = groups.filter(group => !connectionId || group.connectionId === connectionId).flatMap(group => group.models)
+    return rows.find(row => row.id === model)?.label ?? modelLabel(model, brandName)
+}
 
 // Why the subscription behind the pair the next turn bills refuses its model, when it does: a
 // ChatGPT plan without it answers with a 400, so the composer holds the message back instead.

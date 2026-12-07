@@ -20,10 +20,9 @@ import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableMo
 import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { SuccessResult } from '@/lib/i18n/action-error'
-import { refusedModelReason } from '@/lib/engine/model-groups'
+import { pickedModelLabel, refusedModelReason } from '@/lib/engine/model-groups'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { creditGatesModels, pillUsage } from '@/lib/engine/ai-sources'
-import { modelLabel } from '@/lib/engine/models'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { CheckIcon, ChevronDownIcon, Settings2Icon, StarIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -216,7 +215,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     // A pick the subscription refuses is kept, not swapped behind the user's back: the message is
     // held and the picker offers the models the plan does serve.
     const refusedReason = refusedModelReason(active, model)
-    const modelText = model ? modelLabel(model, brandName) : t('select')
+    const modelText = model ? pickedModelLabel(availableGroups, connectionId, model, brandName) : t('select')
     const refusedMessage = refusedReason ? t(canSetDefault ? 'refused' : 'refusedLocked', { model: modelText, reason: refusedReason }) : null
 
     // A pin or an override that no longer resolves (a template just imported, a connection removed)
@@ -457,7 +456,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                             <CommandItem className="flex-1" value="workspace default model" data-checked={defaultRow.checked} disabled={Boolean(defaultRow.disabledReason)} onSelect={onPickDefault}>
                                 <span className="flex min-w-0 flex-1 flex-col">
                                     <span className="truncate">{t('workspaceDefault')}</span>
-                                    <MarqueeText className="text-[11px] text-muted-foreground">{modelLabel(defaultRow.model, brandName)}</MarqueeText>
+                                    <MarqueeText className="text-[11px] text-muted-foreground">{pickedModelLabel(groups, null, defaultRow.model, brandName)}</MarqueeText>
                                 </span>
                                 <ModelRowControls star={defaultRow.starred && <CoworkerDefaultStar />} />
                             </CommandItem>

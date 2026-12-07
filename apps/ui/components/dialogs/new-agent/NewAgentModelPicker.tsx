@@ -6,8 +6,7 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
-import { boxDefaultPick, connectionGroups, type ConnectionGroup } from '@/lib/engine/model-groups'
-import { modelLabel } from '@/lib/engine/models'
+import { boxDefaultPick, connectionGroups, pickedModelLabel, type ConnectionGroup } from '@/lib/engine/model-groups'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -36,7 +35,7 @@ export function NewAgentModelPicker({ value, onChange }: { value: PinnedModel | 
     const workspaceDefault = boxDefaultPick(boxDefault, groups)
     const shown = value ?? workspaceDefault
     const provider = groups.find(group => group.connectionId === shown?.connectionId)?.provider
-    const name = shown ? modelLabel(shown.model, brandName) : tPicker('workspaceDefault')
+    const name = shown ? pickedModelLabel(groups, shown.connectionId, shown.model, brandName) : tPicker('workspaceDefault')
     const label = value?.effort ? tPicker('pillWithEffort', { model: name, effort: tPicker(REASONING_EFFORT_KEY[value.effort]) }) : name
 
     // A plan's limits move with every run: opening the list is the moment someone is about to read them.

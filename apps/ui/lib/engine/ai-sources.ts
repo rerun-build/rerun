@@ -193,7 +193,17 @@ function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
     return catalogFor(source.provider, brandName).models
 }
 
+// The models an organization lets its workspace pick on the Rerun connection, among those its box runs
+// (an engine that predates the catalogue runs the tiers alone), named as the organization named them.
+export function organizationModels(source: Pick<BoxConnection, 'id' | 'models' | 'extraModels' | 'organizationCatalog'>, brandName?: string): (CatalogModel & { description: string | null })[] | null {
+    if (source.id !== RERUN_CONNECTION_ID || !source.organizationCatalog) return null
+    const runs = new Set([...source.models, ...source.extraModels])
+    return source.organizationCatalog.filter(entry => runs.has(entry.id)).map(entry => ({ id: entry.id, label: entry.label ?? modelLabel(entry.id, brandName), power: modelPower(entry.id), description: entry.description }))
+}
+
 export function offeredModels(source: BoxConnection, brandName?: string): CatalogModel[] {
+    const organization = organizationModels(source, brandName)
+    if (organization) return organization
     const catalog = catalogOf(source, brandName)
     const catalogIds = new Set(catalog.map(m => m.id))
     // A model the connection still offers that the catalog no longer lists (retired between two
