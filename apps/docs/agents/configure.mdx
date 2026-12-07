@@ -206,7 +206,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 
 See [Human in the loop](/agents/human-in-the-loop) for the families that pause the run.
 
-A coworker that calls the same tool in a loop is held back for the rest of the minute, and reads how many seconds to wait before its next call. Each minute, a workspace makes at most 300 web searches and 120 page reads through the hub (the second try for a site that refused the machine itself), and each coworker at most 600 calls to the hub's tools, 1,200 for the whole workspace.
+A coworker that calls the same tool in a loop is held back for the rest of the minute. Each minute, a workspace makes at most 300 web searches, and each coworker at most 600 calls to the hub's tools, 1,200 for the whole workspace: past them, the call fails and says how many seconds to wait. A workspace also gets at most 120 page reads a minute through the hub, the second try for a site that refused the machine itself: past them, the page keeps the answer the site gave the machine.
 
 ### Paid data
 
