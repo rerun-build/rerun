@@ -1,5 +1,7 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
+import { sharedDir } from '../../config/paths.js'
+import { sweepOrphanRowFiles } from '../../db/rowFiles.js'
 import { getSharedDb, readSharedDbSchema, recordTableOwnership, SHARED_HIDDEN_TABLES } from '../../db/sharedDb.js'
 import { assertNoAttach, assertReadOnlySql, executeStore, listTables, serializeRow } from '../../db/sqlStore.js'
 import type { RunContext } from '../../runtime/context.js'
@@ -63,6 +65,7 @@ export function sharedDbTools(ctx: RunContext): ToolSet {
                 try {
                     const client = await getSharedDb()
                     const result = await executeStore(client, { sql, params, statements })
+                    await sweepOrphanRowFiles(client, sharedDir())
                     await recordTableOwnership(client, statements?.map(s => s.sql) ?? (sql ? [sql] : []), agentName)
                     const lastId = result.lastInsertRowid !== null ? `, lastInsertRowid=${result.lastInsertRowid}` : ''
                     return `OK, ${result.statements} statement(s), ${result.rowsAffected} row(s) affected${lastId}`

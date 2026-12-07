@@ -71,11 +71,14 @@ export function createServer(): Hono {
                 if (!agentExists(id)) throw notFound('agent')
                 return getAgentDb(id)
             },
-            AGENT_HIDDEN_TABLES,
-            c => {
-                const id = c.req.param('id')!
-                if (!agentExists(id)) throw notFound('agent')
-                return [id]
+            {
+                hidden: AGENT_HIDDEN_TABLES,
+                sourceAgentIds: c => {
+                    const id = c.req.param('id')!
+                    if (!agentExists(id)) throw notFound('agent')
+                    return [id]
+                },
+                filesRoot: c => workspaceDir(c.req.param('id')!),
             }
         )
     )
@@ -97,7 +100,7 @@ export function createServer(): Hono {
         })
     )
     api.route('/shared/files', createFilesRouter(() => sharedDir(), sharedFileMetaHooks))
-    api.route('/shared/data', createDataRouter(() => getSharedDb(), SHARED_HIDDEN_TABLES, () => listAgentIdsOnDisk()))
+    api.route('/shared/data', createDataRouter(() => getSharedDb(), { hidden: SHARED_HIDDEN_TABLES, sourceAgentIds: () => listAgentIdsOnDisk(), filesRoot: () => sharedDir() }))
     api.route('/usage', workspaceUsageRoutes)
     api.route('/audit', auditRoutes)
     api.route('/search', searchRoutes)

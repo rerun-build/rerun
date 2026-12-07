@@ -2,10 +2,11 @@ import { Hono } from 'hono'
 import type { Context } from 'hono'
 import type { Client } from '@libsql/client'
 import { z } from 'zod'
-import { dbExecuteSchema, dbQuerySchema, rowFilterSchema, rowInsertSchema, rowUpdateSchema, tableSourcesRequestSchema, tableSourcesResultSchema, tableViewInputSchema, viewColumnWidthSchema } from '@rerun/contracts'
+import { dbExecuteSchema, dbQuerySchema, rowFileCreateSchema, rowFileUpdateSchema, rowFilterSchema, rowInsertSchema, rowUpdateSchema, tableSourcesRequestSchema, tableSourcesResultSchema, tableViewInputSchema, viewColumnWidthSchema } from '@rerun/contracts'
 import { deleteTableRows, dropTable, executeStore, exportTableRows, groupTableRows, insertTableRow, listTables, listTablesWithRowCounts, purgeTable, queryStore, readTableRows, updateTableRow } from '../../db/sqlStore.js'
 import { deleteTableViews, deleteView, listViews, saveView, setViewWidth } from '../../db/tableViews.js'
 import { lookupPaidSources } from '../../db/repos/paid-sources.js'
+import { createRowFile, deleteRowFile, deleteRowFilesOf, listRowFiles, removeRowFileBytes, sweepOrphanRowFiles, updateRowFile } from '../../db/rowFiles.js'
 
 const MAX_GROUPS = 50
 
@@ -31,8 +32,15 @@ function toCsvValue(value: unknown): string {
     return str
 }
 
-// `sourceAgentIds` names the agents whose paid data calls the rows of this database can come from.
-export function createDataRouter(getClient: (c: Context) => Promise<Client>, hidden: string[] = [], sourceAgentIds?: (c: Context) => string[] | Promise<string[]>): Hono {
+type DataRouterOptions = {
+    hidden?: string[]
+    /** The agents whose paid data calls the rows of this database can come from. */
+    sourceAgentIds?: (c: Context) => string[] | Promise<string[]>
+    /** The folder the files attached to the rows of this database sit in. */
+    filesRoot: (c: Context) => string
+}
+
+export function createDataRouter(getClient: (c: Context) => Promise<Client>, { hidden = [], sourceAgentIds, filesRoot }: DataRouterOptions): Hono {
     const routes = new Hono()
 
     if (sourceAgentIds) {
@@ -61,7 +69,9 @@ export function createDataRouter(getClient: (c: Context) => Promise<Client>, hid
         const client = await getClient(c)
         const input = dbExecuteSchema.parse(await c.req.json())
         try {
-            return c.json(await executeStore(client, input))
+            const result = await executeStore(client, input)
+            await sweepOrphanRowFiles(client, filesRoot(c))
+            return c.json(result)
         } catch (err) {
             return c.json({ error: err instanceof Error ? err.message : 'Execution failed' }, 400)
         }
@@ -123,6 +133,44 @@ export function createDataRouter(getClient: (c: Context) => Promise<Client>, hid
         }
     })
 
+    routes.get('/tables/:name/rows/:rowid/files', async c => {
+        const client = await getClient(c)
+        return c.json({ files: await listRowFiles(client, c.req.param('name')!, c.req.param('rowid')!) })
+    })
+
+    routes.post('/tables/:name/rows/:rowid/files', async c => {
+        const client = await getClient(c)
+        const input = rowFileCreateSchema.parse(await c.req.json())
+        try {
+            return c.json({ file: await createRowFile(client, c.req.param('name')!, c.req.param('rowid')!, input, filesRoot(c), hidden) }, 201)
+        } catch (err) {
+            return failure(c, err, 'Could not add the file')
+        }
+    })
+
+    routes.patch('/tables/:name/files/:fileId', async c => {
+        const client = await getClient(c)
+        const input = rowFileUpdateSchema.parse(await c.req.json())
+        try {
+            const { file, replaced } = await updateRowFile(client, c.req.param('name')!, c.req.param('fileId')!, input, filesRoot(c))
+            if (replaced) await removeRowFileBytes(filesRoot(c), [replaced])
+            return c.json({ file })
+        } catch (err) {
+            return failure(c, err, 'Could not update the file')
+        }
+    })
+
+    routes.delete('/tables/:name/files/:fileId', async c => {
+        const client = await getClient(c)
+        try {
+            const path = await deleteRowFile(client, c.req.param('name')!, c.req.param('fileId')!)
+            if (path) await removeRowFileBytes(filesRoot(c), [path])
+            return c.body(null, 204)
+        } catch (err) {
+            return failure(c, err, 'Could not remove the file')
+        }
+    })
+
     routes.get('/tables/:name/views', async c => {
         const client = await getClient(c)
         try {
@@ -176,12 +224,17 @@ export function createDataRouter(getClient: (c: Context) => Promise<Client>, hid
         const rowids = Array.isArray(body.rowids)
             ? body.rowids.filter((v): v is number | string => typeof v === 'number' || typeof v === 'string')
             : []
-        return c.json(await deleteTableRows(client, name, rowids, hidden))
+        const result = await deleteTableRows(client, name, rowids, hidden)
+        await removeRowFileBytes(filesRoot(c), await deleteRowFilesOf(client, name, rowids))
+        return c.json(result)
     })
 
     routes.post('/tables/:name/purge', async c => {
         const client = await getClient(c)
-        return c.json(await purgeTable(client, c.req.param('name')!, hidden))
+        const name = c.req.param('name')!
+        const result = await purgeTable(client, name, hidden)
+        await removeRowFileBytes(filesRoot(c), await deleteRowFilesOf(client, name))
+        return c.json(result)
     })
 
     routes.delete('/tables/:name', async c => {
@@ -189,6 +242,7 @@ export function createDataRouter(getClient: (c: Context) => Promise<Client>, hid
         const name = c.req.param('name')!
         await dropTable(client, name, hidden)
         await deleteTableViews(client, name)
+        await removeRowFileBytes(filesRoot(c), await deleteRowFilesOf(client, name))
         return c.body(null, 204)
     })
 

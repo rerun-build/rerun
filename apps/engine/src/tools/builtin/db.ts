@@ -1,6 +1,8 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
+import { workspaceDir } from '../../config/paths.js'
 import { getAgentDb, readAgentDbSchema } from '../../db/agentDb.js'
+import { sweepOrphanRowFiles } from '../../db/rowFiles.js'
 import { assertNoAttach, executeStore, serializeRow } from '../../db/sqlStore.js'
 import type { RunContext } from '../../runtime/context.js'
 
@@ -44,7 +46,9 @@ export function dbTools(ctx: RunContext): ToolSet {
             }),
             execute: async ({ sql, params, statements }) => {
                 try {
-                    const result = await executeStore(await getAgentDb(id), { sql, params, statements })
+                    const client = await getAgentDb(id)
+                    const result = await executeStore(client, { sql, params, statements })
+                    await sweepOrphanRowFiles(client, workspaceDir(id))
                     const lastId = result.lastInsertRowid !== null ? `, lastInsertRowid=${result.lastInsertRowid}` : ''
                     return `OK, ${result.statements} statement(s), ${result.rowsAffected} row(s) affected${lastId}`
                 } catch (e) {

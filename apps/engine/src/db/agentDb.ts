@@ -2,11 +2,12 @@ import { existsSync } from 'node:fs'
 import type { Client } from '@libsql/client'
 import { agentDataDir, agentDataDbPath } from '../config/paths.js'
 import { checkpointStore, closeStore, formatSchema, listTables, openStore } from './sqlStore.js'
+import { ROW_FILES_TABLE, rowFilesNote } from './rowFiles.js'
 import { VIEWS_TABLE, viewNamesByTable } from './tableViews.js'
 
 const storeKey = (id: string) => `agent:${id}`
 
-export const AGENT_HIDDEN_TABLES = [VIEWS_TABLE]
+export const AGENT_HIDDEN_TABLES = [VIEWS_TABLE, ROW_FILES_TABLE]
 
 export function getAgentDb(id: string): Promise<Client> {
     return openStore(storeKey(id), agentDataDbPath(id), agentDataDir(id))
@@ -35,8 +36,8 @@ export async function listAgentDbTables(id: string) {
 export async function readAgentDbSchema(id: string): Promise<string> {
     if (!agentDbExists(id)) return ''
     const client = await getAgentDb(id)
-    const [tables, views] = await Promise.all([listTables(client, AGENT_HIDDEN_TABLES), viewNamesByTable(client)])
-    return formatSchema(tables, { annotate: name => viewsNote(views.get(name)) })
+    const [tables, views, files] = await Promise.all([listTables(client, AGENT_HIDDEN_TABLES), viewNamesByTable(client), rowFilesNote(client, 'your workspace folder')])
+    return [formatSchema(tables, { annotate: name => viewsNote(views.get(name)) }), files].filter(Boolean).join('\n')
 }
 
 function viewsNote(views: string[] | undefined): string {

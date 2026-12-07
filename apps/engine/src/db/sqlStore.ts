@@ -315,6 +315,13 @@ export async function updateTableRow(
     return serializeRow(read.columns, row)
 }
 
+export async function requireRow(client: Client, table: string, rowid: number | string, hidden: string[] = []): Promise<void> {
+    await requireTable(client, table, hidden)
+    if (!(await tableHasRowid(client, table))) throw new Error(`Table has no rowid: ${table}`)
+    const rs = await client.execute({ sql: `SELECT 1 FROM ${quoteIdent(table)} WHERE rowid = ?`, args: [rowid] })
+    if (rs.rows.length === 0) throw new Error('Row not found.')
+}
+
 export async function insertTableRow(client: Client, table: string, values: Record<string, SqlParam>, hidden: string[] = []): Promise<Record<string, unknown>> {
     await requireTable(client, table, hidden)
     if (!(await tableHasRowid(client, table))) throw new Error(`Table has no rowid: ${table}`)
