@@ -2,10 +2,11 @@ name: Screen helper (Windows)
 
 # The native helper a coworker drives a window of a Windows PC through (apps/desktop-app/native/win):
 # built for both chips, linted, then driven on the runner's own desktop (Notepad, Edge). The main CI
-# only runs towards master and staging; this one runs on every pull request that touches the helper.
+# Like the main CI, only on pull requests to master and staging, and only when they touch the helper.
 
 on:
   pull_request:
+    branches: [master, staging]
     paths:
       - apps/desktop-app/native/win/**
       - apps/desktop-app/scripts/build-native.mjs
