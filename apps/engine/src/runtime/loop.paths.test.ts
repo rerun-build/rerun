@@ -545,11 +545,14 @@ describe('run loop paths', () => {
         const { sessionId } = await run('remember this')
 
         const stored = JSON.parse((await listMessages(id, sessionId))[0].contentJson) as Array<{ type: string; text: string; providerOptions?: unknown }>
-        expect(stored).toHaveLength(2)
-        expect(stored[0]).toEqual({ type: 'text', text: 'remember this' })
-        expect(stored[1].providerOptions).toEqual({ rerun: { context: true } })
-        // A new conversation gets the whole state of the workspace first, then the time of the turn.
-        expect(stored[1].text).toMatch(/^<workspace_state>\nThe current state of your workspace\.\n\n[\s\S]*<current_time>[\s\S]*\n<\/workspace_state>\n\n<now>\n\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z .*\n<\/now>$/)
+        expect(stored).toHaveLength(3)
+        // A new conversation gets the whole state of the workspace before the user's words, so what the
+        // model reads last is what the person wrote, then the time of the turn after them.
+        expect(stored[0].providerOptions).toEqual({ rerun: { context: true } })
+        expect(stored[0].text).toMatch(/^<workspace_state>\nThe current state of your workspace\. It is attached to the message for you, the user did not write it: .*\n\n[\s\S]*<current_time>[\s\S]*\n<\/workspace_state>$/)
+        expect(stored[1]).toEqual({ type: 'text', text: 'remember this' })
+        expect(stored[2].providerOptions).toEqual({ rerun: { context: true } })
+        expect(stored[2].text).toMatch(/^<now>\n\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z .*\n<\/now>$/)
 
         const prompt = stream.calls[0].prompt as Array<{ role: string; content: Array<{ type: string; text?: string; providerOptions?: unknown }> }>
         const sent = prompt[prompt.length - 1]
@@ -566,14 +569,14 @@ describe('run loop paths', () => {
         const { sessionId } = await run(voice)
 
         const stored = JSON.parse((await listMessages(id, sessionId))[0].contentJson) as Array<{ text: string }>
-        expect(stored[0].text).toBe(voice)
+        expect(stored[1].text).toBe(voice)
 
         type Sent = Array<{ role: string; content: Array<{ type: string; text?: string }> }>
         const firstSent = (stream.calls[0].prompt as Sent).at(-1)!
-        expect(firstSent.content[0].text).not.toContain('<voice')
-        expect(firstSent.content[0].text).toContain('Okay, these drafts are too technical.')
-        expect(firstSent.content[0].text).toContain('already its transcript')
-        expect(firstSent.content[0].text).toContain('chat-uploads/mx4r7ps3-skmow4-voice.m4a')
+        expect(firstSent.content[1].text).not.toContain('<voice')
+        expect(firstSent.content[1].text).toContain('Okay, these drafts are too technical.')
+        expect(firstSent.content[1].text).toContain('already its transcript')
+        expect(firstSent.content[1].text).toContain('chat-uploads/mx4r7ps3-skmow4-voice.m4a')
 
         const agent = await getAgent(id)
         await (await runAgent(agent, sessionId, 'thanks')).settled
@@ -587,8 +590,8 @@ describe('run loop paths', () => {
         const { sessionId } = await run('draft the emails', { trigger: { source: 'chat', author: { id: 'u1', name: 'Yassine' } } })
 
         const stored = JSON.parse((await listMessages(id, sessionId))[0].contentJson) as Array<{ type: string; text: string }>
-        expect(stored[0].text).toBe('draft the emails')
-        expect(stored[1].text).toMatch(/<\/workspace_state>\n\n<user>\nYassine: the person you are talking to/)
+        expect(stored[1].text).toBe('draft the emails')
+        expect(stored[2].text).toMatch(/^<user>\nYassine: the person you are talking to/)
     })
 
     // The recall waits on the hub's embedding, so it runs alongside the preparation, not after it.

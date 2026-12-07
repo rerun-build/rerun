@@ -42,7 +42,9 @@ const tables = {
 }
 
 const BRUNO_ASKED = "@bruno can you check the 3 deals before Friday's call?"
-const turn = (id: string, text: string) => ({ id, role: 'user', authorId: 'user-alice', contentJson: JSON.stringify([{ type: 'text', text }]), createdAt: '2026-12-01T10:01:00Z' })
+// The engine stores the state of the workspace before the words of a turn.
+const STATE_PART = { type: 'text', text: '<workspace_state>\n<skills>\n(none now)\n</skills>\n</workspace_state>', providerOptions: { rerun: { context: true } } }
+const turn = (id: string, text: string) => ({ id, role: 'user', authorId: 'user-alice', contentJson: JSON.stringify([STATE_PART, { type: 'text', text }]), createdAt: '2026-12-01T10:01:00Z' })
 const EARLIER = [turn('40', 'older'), { id: '41', role: 'assistant', authorId: null, contentJson: '"ok"', createdAt: '2026-12-01T10:00:01Z' }]
 
 // The lookup of the message waits on the engine: the timers run at once.

@@ -1,4 +1,4 @@
-import type { MessageAuthor } from '@rerun/contracts'
+import { isContextPart, type MessageAuthor } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 
 type AuthoredRow = { role: string; authorId: string | null; authorName: string | null }
@@ -17,8 +17,8 @@ export function signText(text: string, author: Pick<MessageAuthor, 'name'> | nul
     return author?.name ? `${senderTag(author.name)}\n${text}` : text
 }
 
-// The words the person typed are the first text part: the context the engine appended after them
-// is not theirs. Every rewrite of a turn goes through here, so the turn sent and its replay are
+// The words the person typed are the first text part that is not context: the state of the
+// workspace the engine puts before them and the context it appends after them are not theirs. Every rewrite of a turn goes through here, so the turn sent and its replay are
 // rewritten in the same place.
 export function rewriteUserWords(message: ModelMessage, rewrite: (text: string) => string): ModelMessage {
     if (message.role !== 'user') return message
@@ -26,7 +26,7 @@ export function rewriteUserWords(message: ModelMessage, rewrite: (text: string) 
         const text = rewrite(message.content)
         return text === message.content ? message : { ...message, content: text }
     }
-    const first = message.content.findIndex(part => part.type === 'text')
+    const first = message.content.findIndex(part => part.type === 'text' && !isContextPart(part))
     if (first < 0) return message
     const part = message.content[first]
     if (part.type !== 'text') return message

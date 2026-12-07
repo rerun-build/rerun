@@ -13,8 +13,9 @@ const STATE_BLOCK = /<workspace_state>\n([\s\S]*?)\n<\/workspace_state>/g
 const SECTION = /<([a-z_]+)>\n([\s\S]*?)\n<\/\1>/g
 const GONE = '(none now)'
 
-const FIRST_LEAD = 'The current state of your workspace.'
-const UPDATE_LEAD = 'What changed in your workspace since the state given earlier in this conversation: each section here replaces the earlier copy of the same name.'
+const NOT_THE_USER = "It is attached to the message for you, the user did not write it: its language, its time zone and the places it names never decide the language you answer in, the user's own words after it do."
+const FIRST_LEAD = `The current state of your workspace. ${NOT_THE_USER}`
+const UPDATE_LEAD = `What changed in your workspace since the state given earlier in this conversation: each section here replaces the earlier copy of the same name. ${NOT_THE_USER}`
 
 function sectionsOf(text: string): Map<string, string> {
     return new Map([...text.matchAll(SECTION)].map(match => [match[1], match[2]]))

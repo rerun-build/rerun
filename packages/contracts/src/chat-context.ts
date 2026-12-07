@@ -1,6 +1,7 @@
 /**
- * The turn context the engine appends to a user message before the model reads it: the memories
- * recalled for that message and the exact time of the turn. It travels as its own text part, marked
+ * The turn context the engine adds around a user message before the model reads it: the state of
+ * the workspace before the words, the memories recalled for that message and the exact time of the
+ * turn after them. It travels as its own text part, marked
  * so the chat never shows it and the search index never holds it, and it is persisted with the
  * message: the history the next turn replays is then byte for byte what the provider already cached.
  */

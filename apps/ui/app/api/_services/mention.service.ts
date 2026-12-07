@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { agentKindPolicy, ENGINE_MESSAGE_ID_PREFIX, FOREMAN_AGENT_ID, memberHandlesOf, mentionedHandles, stripQuote, type InboxMention, type MentionMember, type MessageAuthor } from '@rerun/contracts'
+import { agentKindPolicy, ENGINE_MESSAGE_ID_PREFIX, FOREMAN_AGENT_ID, memberHandlesOf, mentionedHandles, stripQuote, visibleText, type InboxMention, type MentionMember, type MessageAuthor } from '@rerun/contracts'
 
 import { actorFromContext, assertAgentAccess, type AccessedAgent } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -58,13 +58,10 @@ export async function listMentionMembers(ctx: WorkspaceContext, agentId: string)
 
 const MESSAGE_LOOKUP_DELAYS_MS = [500, 1000, 2000, 4000, 8000]
 
-// The text the engine stored a turn with: its first part, as the engine itself reads it back.
+// The words the engine stored a turn with, without the context it added around them.
 function storedTurnText(contentJson: string): string | null {
     try {
-        const content: unknown = JSON.parse(contentJson)
-        if (typeof content === 'string') return content
-        const first = Array.isArray(content) ? (content[0] as { type?: unknown; text?: unknown } | undefined) : undefined
-        return first?.type === 'text' && typeof first.text === 'string' ? first.text : null
+        return visibleText(JSON.parse(contentJson), '')
     } catch {
         return null
     }

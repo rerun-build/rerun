@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, screenAppName, providerSwitchEntry, type ContextOccupancy, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, visibleText, screenAppName, providerSwitchEntry, type ContextOccupancy, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
@@ -117,9 +117,8 @@ function continuationTurn(history: ModelMessage[]): ModelMessage[] {
     return [...history, { role: 'user', content: [contextTextPart(CONTINUE_AFTER_STOP)] }]
 }
 
-function storedTurnText(row: MessageRow): string | undefined {
-    const [first] = JSON.parse(row.contentJson) as Array<{ type?: string; text?: string }>
-    return first?.type === 'text' ? first.text : undefined
+function storedTurnText(row: MessageRow): string {
+    return visibleText(JSON.parse(row.contentJson), '')
 }
 
 // The user's turn is stored before the model is called and stays there when the call fails with
@@ -717,18 +716,21 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // (`signHistoryMessage`) and the voice marker turned into prose (`voiceMessageForModel`).
         // A shared conversation already signs each turn with its sender.
         const stateUpdate = stateInSystem ? '' : workspaceStateUpdate(system.volatile, history)
-        const suffix = [stateUpdate, recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), privateSetupBlock(trigger.source === 'chat' ? trigger.privateSetup : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
-        const context = suffix ? [contextTextPart(suffix)] : []
+        const suffix = [recall, shared ? '' : userBlock(author?.name), shared ? '' : await memberInstructionsP, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(trigger.source === 'chat' ? trigger.userLanguage : undefined), privateSetupBlock(trigger.source === 'chat' ? trigger.privateSetup : undefined), nowBlock(undefined, agent.config.timezone)].filter(Boolean).join('\n\n')
+        // The state goes before the user's words and the rest after them: what the model reads last
+        // before it answers is what the person wrote, or it takes the state's language for theirs.
+        const before = stateUpdate ? [contextTextPart(stateUpdate)] : []
+        const after = suffix ? [contextTextPart(suffix)] : []
         if (!continuing) {
             const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
-            appendP = replaced.then(() => appendMessage(agent.id, sessionId, { role: 'user', content: [{ type: 'text', text: userText }, ...context] }, author))
+            appendP = replaced.then(() => appendMessage(agent.id, sessionId, { role: 'user', content: [...before, { type: 'text', text: userText }, ...after] }, author))
             appendP.catch(err => logger.error({ err: String(err), agent: agent.id }, 'append user message failed'))
         }
         ctx.userTurnStored = appendP.catch(() => {})
 
         const spoken = voiceTextForModel(userText)
         const turnText = shared ? signText(spoken, author) : spoken
-        const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, { role: 'user', content: [{ type: 'text', text: turnText }, ...context] }]
+        const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, { role: 'user', content: [...before, { type: 'text', text: turnText }, ...after] }]
 
         const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
         const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => (inRunSummary = summary) })

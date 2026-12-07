@@ -47,6 +47,15 @@ describe('signHistoryMessage', () => {
         })
     })
 
+    it('signs the words of a turn whose workspace state comes before them', () => {
+        const state = { type: 'text' as const, text: '<workspace_state>\n<skills>\n(none now)\n</skills>\n</workspace_state>', providerOptions: { rerun: { context: true } } }
+        const turn = { role: 'user' as const, content: [state, { type: 'text' as const, text: 'hello' }] }
+        expect(signHistoryMessage(turn, { role: 'user', authorId: 'u1', authorName: 'Marie' })).toEqual({
+            role: 'user',
+            content: [state, { type: 'text', text: '<sender>Marie</sender>\nhello' }],
+        })
+    })
+
     it('never signs what the agent said, nor an unsigned message', () => {
         const answer = { role: 'assistant' as const, content: 'done' }
         expect(signHistoryMessage(answer, { role: 'assistant', authorId: null, authorName: null })).toBe(answer)

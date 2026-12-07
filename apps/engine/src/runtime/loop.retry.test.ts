@@ -3,6 +3,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { isContextPart } from '@rerun/contracts'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-retry-'))
 process.env.RERUN_API_KEY = ''
@@ -49,7 +50,10 @@ const says = (content: string) => [delta({ delta: { role: 'assistant', content }
 // LM Studio streams its refusal: a 200 whose only event is the error, the text the chat shows.
 const refuses = [event({ error: { message: LM_STUDIO_CONTEXT_ERROR } }), 'data: [DONE]\n\n']
 
-const textOf = (content: unknown): string => (typeof content === 'string' ? content : Array.isArray(content) ? ((content[0] as { text?: string } | undefined)?.text ?? '') : '')
+// The words of a turn: a stored row marks its context parts, the request sent to the provider no
+// longer does, and its workspace state comes before the words.
+const isWords = (part: { type?: string; text?: string } | undefined) => part?.type === 'text' && !isContextPart(part) && !part.text?.startsWith('<workspace_state>')
+const textOf = (content: unknown): string => (typeof content === 'string' ? content : Array.isArray(content) ? ((content as Array<{ type?: string; text?: string }>).find(isWords)?.text ?? '') : '')
 const userTurnsSent = (request: (typeof requests)[number]) => request.messages.filter(m => m.role === 'user').map(m => textOf(m.content))
 const storedTurns = async (sessionId: string) => (await listMessages(id, sessionId)).map(row => ({ role: row.role, text: textOf(JSON.parse(row.contentJson)), authorId: row.authorId }))
 
