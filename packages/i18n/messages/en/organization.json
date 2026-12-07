@@ -957,31 +957,88 @@
             "label": "Key",
             "replace": "New key",
             "current": "Key ending in {hint}",
-            "helper": "Checked with OpenRouter, then kept encrypted. It never reaches your clients.",
             "save": "Save key",
             "remove": "Remove key",
-            "removeConfirm": {
-                "title": "Remove your OpenRouter key?",
-                "description": "Every workspace goes back to your credit. One with no credit stops."
+            "organization": {
+                "helper": "Checked with OpenRouter, then kept encrypted. It never reaches your clients.",
+                "refused": "OpenRouter refused your key: your clients' coworkers are stopped. Paste a new one.",
+                "outOfFunds": "Your OpenRouter key is out of funds: your clients' coworkers are stopped until you add some.",
+                "removeConfirm": {
+                    "title": "Remove your OpenRouter key?",
+                    "description": "Every workspace without a key of its own goes back to your credit. One with no credit stops."
+                }
+            },
+            "workspace": {
+                "helper": "This workspace's spend goes on this key instead of yours. Kept encrypted, never shown to the client.",
+                "refused": "OpenRouter refused this workspace's key: its coworkers are stopped. Paste a new one.",
+                "outOfFunds": "This workspace's key is out of funds: its coworkers are stopped until you add some.",
+                "removeConfirm": {
+                    "title": "Remove this workspace's key?",
+                    "description": "It goes back to your key, or to your credit without one."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter refused your key: your clients' coworkers are stopped. Paste a new one.",
-            "outOfFunds": "Your OpenRouter key is out of funds: your clients' coworkers are stopped until you add some."
-        },
         "tiers": {
-            "title": "Models",
-            "hint": "The OpenRouter model behind each level your clients pick. Left empty, the default model stays.",
             "fast": "Fast",
             "balanced": "Balanced",
-            "smart": "Smart"
+            "smart": "Smart",
+            "descriptions": {
+                "fast": "Quick answers and simple tasks",
+                "balanced": "Most of the work, at a fair price",
+                "smart": "Long, hard tasks"
+            }
         },
         "cap": {
             "title": "Monthly cap",
-            "label": "Per workspace, in dollars",
-            "helper": "A workspace that spends this much of your key in a calendar month stops until the next one.",
             "none": "No cap",
-            "invalid": "Enter an amount above 0"
+            "invalid": "Enter an amount above 0",
+            "defaultLabel": "Per workspace by default, in dollars",
+            "defaultHelper": "A workspace that spends this much in a calendar month stops until the next one. Each workspace can have its own."
+        },
+        "catalog": {
+            "title": "Catalog",
+            "hint": "The models your clients pick from. The first three are the built-in levels: they keep their alias, so coworkers set on them keep running.",
+            "lockedHint": "On your credit, your clients pick from the three built-in levels.",
+            "needsKey": "Your own catalog runs on your OpenRouter key",
+            "add": "Add a model",
+            "search": "Search {count, number} OpenRouter models",
+            "searchEmpty": "No OpenRouter model matches",
+            "facts": "{context} · {input} in · {output} out per 1M",
+            "context": "{context} context",
+            "level": "Built-in",
+            "noDescription": "No description",
+            "edit": "Edit {name}",
+            "remove": "Remove {name}",
+            "removeShort": "Remove",
+            "done": "Done",
+            "alias": "Alias {id}",
+            "changeModel": "Change model",
+            "useBuiltInModel": "Use the built-in model",
+            "name": "Name",
+            "description": "Short description",
+            "descriptionPlaceholder": "What it is good at"
+        },
+        "workspace": {
+            "title": "Models",
+            "useDefaults": "Use your defaults",
+            "useDefaultsHint": "Set on the <link>Models</link> page",
+            "discard": "Discard",
+            "allowedCount": "{count, number} of {total, number} allowed",
+            "allow": "Allow {name}",
+            "default": "Default",
+            "makeDefault": "Make default",
+            "cap": "Monthly cap, in dollars",
+            "capHelper": "Its coworkers stop once it is reached, until next month.",
+            "capFollows": "Your default cap.",
+            "capInvalid": "Enter an amount above 0",
+            "noCap": "No cap",
+            "spentLabel": "This month",
+            "spentOf": "{spent} of {cap}",
+            "key": {
+                "title": "Its own OpenRouter key",
+                "onOwn": "This workspace runs on its own key.",
+                "onOrganization": "Without one, it runs on your key, or on your credit."
+            }
         }
     },
     "theme": {

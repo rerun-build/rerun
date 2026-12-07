@@ -891,31 +891,88 @@
             "label": "密钥",
             "replace": "新密钥",
             "current": "密钥尾号 {hint}",
-            "helper": "经 OpenRouter 验证后加密保存，绝不会传给您的客户。",
             "save": "保存密钥",
             "remove": "删除密钥",
-            "removeConfirm": {
-                "title": "删除您的 OpenRouter 密钥？",
-                "description": "所有工作区将改回使用您的积分。没有积分的工作区会停止工作。"
+            "organization": {
+                "helper": "经 OpenRouter 验证后加密保存，绝不会传给您的客户。",
+                "refused": "OpenRouter 拒绝了您的密钥：您客户的同事已停止工作。请粘贴新的密钥。",
+                "outOfFunds": "您的 OpenRouter 密钥余额已用完：在您充值之前，您客户的同事将停止工作。",
+                "removeConfirm": {
+                    "title": "删除您的 OpenRouter 密钥？",
+                    "description": "没有自有密钥的工作区将改回使用您的积分。没有积分的工作区会停止工作。"
+                }
+            },
+            "workspace": {
+                "helper": "此工作区的费用由这个密钥支付，而不是您的密钥。加密保存，绝不会向客户显示。",
+                "refused": "OpenRouter 拒绝了此工作区的密钥：其同事已停止工作。请粘贴新的密钥。",
+                "outOfFunds": "此工作区的密钥余额已用完：在您充值之前，其同事将停止工作。",
+                "removeConfirm": {
+                    "title": "删除此工作区的密钥？",
+                    "description": "它将改回使用您的密钥；您没有密钥时，则使用您的积分。"
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter 拒绝了您的密钥：您客户的同事已停止工作。请粘贴新的密钥。",
-            "outOfFunds": "您的 OpenRouter 密钥余额已用完：在您充值之前，您客户的同事将停止工作。"
-        },
         "tiers": {
-            "title": "模型",
-            "hint": "客户所选各档位背后的 OpenRouter 模型。留空则沿用默认模型。",
             "fast": "快速",
             "balanced": "均衡",
-            "smart": "智能"
+            "smart": "智能",
+            "descriptions": {
+                "fast": "快速回答和简单任务",
+                "balanced": "适合大部分工作，价格合理",
+                "smart": "耗时长、难度高的任务"
+            }
         },
         "cap": {
             "title": "每月上限",
-            "label": "每个工作区，以美元计",
-            "helper": "工作区在一个自然月内用您的密钥花费达到此金额后，将停止工作至下个月。",
             "none": "无上限",
-            "invalid": "请输入大于 0 的金额"
+            "invalid": "请输入大于 0 的金额",
+            "defaultLabel": "每个工作区的默认值，以美元计",
+            "defaultHelper": "工作区在一个自然月内花费达到此金额后，将停止工作至下个月。每个工作区都可以单独设置。"
+        },
+        "catalog": {
+            "title": "模型目录",
+            "hint": "您的客户可从中选择的模型。前三个是内置档位：它们保留别名，因此使用这些档位的同事会继续运行。",
+            "lockedHint": "使用您的积分时，客户可从三个内置档位中选择。",
+            "needsKey": "自定义目录需要使用您的 OpenRouter 密钥",
+            "add": "添加模型",
+            "search": "搜索 {count, number} 个 OpenRouter 模型",
+            "searchEmpty": "没有匹配的 OpenRouter 模型",
+            "facts": "{context} · 每百万 token 输入 {input} · 输出 {output}",
+            "context": "{context} 上下文",
+            "level": "内置",
+            "noDescription": "无描述",
+            "edit": "编辑 {name}",
+            "remove": "移除 {name}",
+            "removeShort": "移除",
+            "done": "完成",
+            "alias": "别名 {id}",
+            "changeModel": "更换模型",
+            "useBuiltInModel": "使用内置模型",
+            "name": "名称",
+            "description": "简短描述",
+            "descriptionPlaceholder": "它擅长什么"
+        },
+        "workspace": {
+            "title": "模型",
+            "useDefaults": "使用您的默认设置",
+            "useDefaultsHint": "在<link>模型</link>页面中设置",
+            "discard": "放弃更改",
+            "allowedCount": "已允许 {count, number} / {total, number} 个",
+            "allow": "允许 {name}",
+            "default": "默认",
+            "makeDefault": "设为默认",
+            "cap": "每月上限，以美元计",
+            "capHelper": "达到上限后，其同事将停止工作至下个月。",
+            "capFollows": "您的默认上限。",
+            "capInvalid": "请输入大于 0 的金额",
+            "noCap": "无上限",
+            "spentLabel": "本月",
+            "spentOf": "{spent} / {cap}",
+            "key": {
+                "title": "自有 OpenRouter 密钥",
+                "onOwn": "此工作区使用自有密钥运行。",
+                "onOrganization": "没有自有密钥时，它使用您的密钥或您的积分运行。"
+            }
         }
     },
     "theme": {

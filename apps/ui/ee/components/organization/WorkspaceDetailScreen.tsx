@@ -41,6 +41,7 @@ import { useTakeBackNotice } from './useTakeBackNotice'
 import { useBuyCredit } from './useBuyCredit'
 import type { PickableTemplate } from './TemplatePicker'
 import { WorkspaceDetailView, type DetailAction } from './WorkspaceDetailView'
+import { WorkspaceModels } from './WorkspaceModels'
 import { WorkspaceUsage } from './WorkspaceUsage'
 
 type Loaded = { workspace: OrganizationWorkspaceDetail }
@@ -123,6 +124,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
             reserveMicros={reserveMicros}
             machine={consoleMachineOf(workspace)}
             access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
+            models={<ModelsOfWorkspace workspaceId={workspace.id} />}
             usage={
                 <Suspense fallback={<WorkspaceUsage balance={null} usage={null} />}>
                     <SpentCredit usage={usage} usedMicros={workspace.usedMicros} leftMicros={workspace.leftMicros} />
@@ -175,4 +177,9 @@ function SpentCredit({ usage, usedMicros, leftMicros }: { usage: Promise<CreditU
 
 function AccessOfWorkspace({ workspaceId, block }: { workspaceId: number; block: WriteBlock | null }) {
     return <WorkspaceAccess workspaceId={workspaceId} blockReason={useBlockReason(block)} />
+}
+
+// Its models spend the organization's money: owners only, like the Models page.
+function ModelsOfWorkspace({ workspaceId }: { workspaceId: number }) {
+    return <WorkspaceModels workspaceId={workspaceId} blockReason={useBlockReason(useWriteBlock('owner'))} />
 }

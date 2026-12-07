@@ -891,31 +891,88 @@
             "label": "Clave",
             "replace": "Nueva clave",
             "current": "Clave que termina en {hint}",
-            "helper": "Verificada con OpenRouter y guardada cifrada. Nunca llega a tus clientes.",
             "save": "Guardar clave",
             "remove": "Eliminar clave",
-            "removeConfirm": {
-                "title": "¿Eliminar tu clave de OpenRouter?",
-                "description": "Todos los workspaces vuelven a usar tu crédito. Uno sin crédito se detiene."
+            "organization": {
+                "helper": "Verificada con OpenRouter y guardada cifrada. Nunca llega a tus clientes.",
+                "refused": "OpenRouter rechazó tu clave: los coworkers de tus clientes están detenidos. Pega una nueva.",
+                "outOfFunds": "Tu clave de OpenRouter se quedó sin fondos: los coworkers de tus clientes están detenidos hasta que añadas más.",
+                "removeConfirm": {
+                    "title": "¿Eliminar tu clave de OpenRouter?",
+                    "description": "Cada workspace sin clave propia vuelve a usar tu crédito. Uno sin crédito se detiene."
+                }
+            },
+            "workspace": {
+                "helper": "El gasto de este workspace va a esta clave en lugar de la tuya. Guardada cifrada, nunca se muestra al cliente.",
+                "refused": "OpenRouter rechazó la clave de este workspace: sus coworkers están detenidos. Pega una nueva.",
+                "outOfFunds": "La clave de este workspace se quedó sin fondos: sus coworkers están detenidos hasta que añadas más.",
+                "removeConfirm": {
+                    "title": "¿Eliminar la clave de este workspace?",
+                    "description": "Vuelve a usar tu clave, o tu crédito si no tienes una."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter rechazó tu clave: los coworkers de tus clientes están detenidos. Pega una nueva.",
-            "outOfFunds": "Tu clave de OpenRouter se quedó sin fondos: los coworkers de tus clientes están detenidos hasta que añadas más."
-        },
         "tiers": {
-            "title": "Modelos",
-            "hint": "El modelo de OpenRouter detrás de cada nivel que eligen tus clientes. Si lo dejas vacío, se mantiene el modelo predeterminado.",
             "fast": "Rápido",
             "balanced": "Equilibrado",
-            "smart": "Inteligente"
+            "smart": "Inteligente",
+            "descriptions": {
+                "fast": "Respuestas rápidas y tareas simples",
+                "balanced": "La mayor parte del trabajo, a buen precio",
+                "smart": "Tareas largas y difíciles"
+            }
         },
         "cap": {
             "title": "Límite mensual",
-            "label": "Por workspace, en dólares",
-            "helper": "Un workspace que gasta este importe de tu clave en un mes natural se detiene hasta el siguiente.",
             "none": "Sin límite",
-            "invalid": "Introduce un importe mayor que 0"
+            "invalid": "Introduce un importe mayor que 0",
+            "defaultLabel": "Por workspace por defecto, en dólares",
+            "defaultHelper": "Un workspace que gasta este importe en un mes natural se detiene hasta el siguiente. Cada workspace puede tener el suyo."
+        },
+        "catalog": {
+            "title": "Catálogo",
+            "hint": "Los modelos entre los que eligen tus clientes. Los tres primeros son los niveles integrados: conservan su alias, así que los coworkers configurados con ellos siguen funcionando.",
+            "lockedHint": "Con tu crédito, tus clientes eligen entre los tres niveles integrados.",
+            "needsKey": "Tu propio catálogo funciona con tu clave de OpenRouter",
+            "add": "Añadir un modelo",
+            "search": "Buscar entre {count, number} modelos de OpenRouter",
+            "searchEmpty": "Ningún modelo de OpenRouter coincide",
+            "facts": "{context} · {input} entrada · {output} salida por 1 M",
+            "context": "Contexto de {context}",
+            "level": "Integrado",
+            "noDescription": "Sin descripción",
+            "edit": "Editar {name}",
+            "remove": "Eliminar {name}",
+            "removeShort": "Eliminar",
+            "done": "Listo",
+            "alias": "Alias {id}",
+            "changeModel": "Cambiar modelo",
+            "useBuiltInModel": "Usar el modelo integrado",
+            "name": "Nombre",
+            "description": "Descripción corta",
+            "descriptionPlaceholder": "En qué destaca"
+        },
+        "workspace": {
+            "title": "Modelos",
+            "useDefaults": "Usar tus valores predeterminados",
+            "useDefaultsHint": "Definidos en la página <link>Modelos</link>",
+            "discard": "Descartar",
+            "allowedCount": "{count, number} de {total, number} permitidos",
+            "allow": "Permitir {name}",
+            "default": "Predeterminado",
+            "makeDefault": "Hacer predeterminado",
+            "cap": "Límite mensual, en dólares",
+            "capHelper": "Sus coworkers se detienen al alcanzarlo, hasta el mes siguiente.",
+            "capFollows": "Tu límite predeterminado.",
+            "capInvalid": "Introduce un importe mayor que 0",
+            "noCap": "Sin límite",
+            "spentLabel": "Este mes",
+            "spentOf": "{spent} de {cap}",
+            "key": {
+                "title": "Su propia clave de OpenRouter",
+                "onOwn": "Este workspace usa su propia clave.",
+                "onOrganization": "Sin ella, usa tu clave o tu crédito."
+            }
         }
     },
     "theme": {

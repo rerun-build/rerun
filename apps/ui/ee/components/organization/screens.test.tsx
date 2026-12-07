@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, RERUN_BRAND } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, RERUN_BRAND, RERUN_CATALOG_ENTRIES } from '@rerun/contracts'
 import { act, Suspense, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -15,7 +15,7 @@ const actions = vi.hoisted(() => Object.fromEntries(
         'removeOrganizationWorkspaceMemberAction', 'revokeOrganizationWorkspaceInvitationAction', 'setOrganizationWorkspaceMemberRoleAction', 'loadOrganizationCreditAction', 'allocateOrganizationCreditAction',
         'takeBackOrganizationCreditAction', 'listOrganizationTeamAction', 'inviteOrganizationTeamMemberAction', 'revokeOrganizationTeamInvitationAction', 'setOrganizationTeamRoleAction', 'removeOrganizationTeamMemberAction',
         'loadOrganizationBrandAction', 'updateOrganizationBrandAction', 'listOrganizationDomainsAction', 'addOrganizationDomainAction', 'checkOrganizationDomainAction', 'removeOrganizationDomainAction',
-        'buyOrganizationCreditAction', 'confirmOrganizationCreditCheckoutAction', 'loadWorkspaceAccessAction', 'saveWorkspaceAccessAction',
+        'buyOrganizationCreditAction', 'confirmOrganizationCreditCheckoutAction', 'loadWorkspaceAccessAction', 'saveWorkspaceAccessAction', 'loadWorkspaceModelsAction', 'saveWorkspaceModelsAction',
     ].map(name => [name, vi.fn()]),
 ))
 const place = vi.hoisted(() => ({ pathname: '/organization', search: new URLSearchParams() }))
@@ -56,6 +56,11 @@ beforeEach(() => {
     actions.loadOrganizationCreditAction.mockImplementation(async () => ({ ok: true, ...credit() }))
     actions.listOrganizationTeamAction.mockImplementation(async () => ({ ok: true, ...team() }))
     actions.loadWorkspaceAccessAction.mockImplementation(async () => ({ ok: true, access: { followsDefaults: true, settings: DEFAULT_WORKSPACE_SETTINGS } }))
+    actions.loadWorkspaceModelsAction.mockImplementation(async () => ({
+        ok: true,
+        models: { settings: null, keyHint: null, keyError: null, spentThisMonthUsd: 0, catalog: RERUN_CATALOG_ENTRIES, defaultCapUsd: null, onKey: false },
+        rerunModels: { fast: 'openai/fast', balanced: 'anthropic/balanced', smart: 'openai/smart' },
+    }))
     place.pathname = '/organization'
     place.search = new URLSearchParams()
     sessionStorage.clear()

@@ -891,31 +891,88 @@
             "label": "Clé",
             "replace": "Nouvelle clé",
             "current": "Clé se terminant par {hint}",
-            "helper": "Vérifiée auprès d’OpenRouter, puis conservée chiffrée. Elle n’arrive jamais jusqu’à vos clients.",
             "save": "Enregistrer la clé",
             "remove": "Supprimer la clé",
-            "removeConfirm": {
-                "title": "Supprimer votre clé OpenRouter ?",
-                "description": "Tous les workspaces repassent sur votre crédit. Un workspace sans crédit s’arrête."
+            "organization": {
+                "helper": "Vérifiée auprès d’OpenRouter, puis conservée chiffrée. Elle n’arrive jamais jusqu’à vos clients.",
+                "refused": "OpenRouter a refusé votre clé : les coworkers de vos clients sont à l’arrêt. Collez-en une nouvelle.",
+                "outOfFunds": "Votre clé OpenRouter n’a plus de fonds : les coworkers de vos clients sont à l’arrêt jusqu’à ce que vous en ajoutiez.",
+                "removeConfirm": {
+                    "title": "Supprimer votre clé OpenRouter ?",
+                    "description": "Tout workspace sans clé à lui repasse sur votre crédit. Un workspace sans crédit s’arrête."
+                }
+            },
+            "workspace": {
+                "helper": "Les dépenses de ce workspace passent sur cette clé au lieu de la vôtre. Conservée chiffrée, jamais montrée au client.",
+                "refused": "OpenRouter a refusé la clé de ce workspace : ses coworkers sont à l’arrêt. Collez-en une nouvelle.",
+                "outOfFunds": "La clé de ce workspace n’a plus de fonds : ses coworkers sont à l’arrêt jusqu’à ce que vous en ajoutiez.",
+                "removeConfirm": {
+                    "title": "Supprimer la clé de ce workspace ?",
+                    "description": "Il repasse sur votre clé, ou sur votre crédit si vous n’en avez pas."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter a refusé votre clé : les coworkers de vos clients sont à l’arrêt. Collez-en une nouvelle.",
-            "outOfFunds": "Votre clé OpenRouter n’a plus de fonds : les coworkers de vos clients sont à l’arrêt jusqu’à ce que vous en ajoutiez."
-        },
         "tiers": {
-            "title": "Modèles",
-            "hint": "Le modèle OpenRouter derrière chaque niveau que choisissent vos clients. Laissé vide, le modèle par défaut reste.",
             "fast": "Rapide",
             "balanced": "Équilibré",
-            "smart": "Intelligent"
+            "smart": "Intelligent",
+            "descriptions": {
+                "fast": "Réponses rapides et tâches simples",
+                "balanced": "L’essentiel du travail, à un prix juste",
+                "smart": "Tâches longues et difficiles"
+            }
         },
         "cap": {
             "title": "Plafond mensuel",
-            "label": "Par workspace, en dollars",
-            "helper": "Un workspace qui dépense ce montant sur votre clé au cours d’un mois civil s’arrête jusqu’au mois suivant.",
             "none": "Aucun plafond",
-            "invalid": "Saisissez un montant supérieur à 0"
+            "invalid": "Saisissez un montant supérieur à 0",
+            "defaultLabel": "Par workspace par défaut, en dollars",
+            "defaultHelper": "Un workspace qui dépense ce montant au cours d’un mois civil s’arrête jusqu’au mois suivant. Chaque workspace peut avoir le sien."
+        },
+        "catalog": {
+            "title": "Catalogue",
+            "hint": "Les modèles parmi lesquels vos clients choisissent. Les trois premiers sont les niveaux intégrés : ils gardent leur alias, donc les coworkers réglés dessus continuent de tourner.",
+            "lockedHint": "Sur votre crédit, vos clients choisissent parmi les trois niveaux intégrés.",
+            "needsKey": "Votre propre catalogue fonctionne avec votre clé OpenRouter",
+            "add": "Ajouter un modèle",
+            "search": "Rechercher parmi {count, number} modèles OpenRouter",
+            "searchEmpty": "Aucun modèle OpenRouter ne correspond",
+            "facts": "{context} · {input} entrée · {output} sortie par 1 M",
+            "context": "Contexte de {context}",
+            "level": "Intégré",
+            "noDescription": "Aucune description",
+            "edit": "Modifier {name}",
+            "remove": "Supprimer {name}",
+            "removeShort": "Supprimer",
+            "done": "Terminé",
+            "alias": "Alias {id}",
+            "changeModel": "Changer de modèle",
+            "useBuiltInModel": "Utiliser le modèle intégré",
+            "name": "Nom",
+            "description": "Description courte",
+            "descriptionPlaceholder": "Ce qu’il fait bien"
+        },
+        "workspace": {
+            "title": "Modèles",
+            "useDefaults": "Utiliser vos réglages par défaut",
+            "useDefaultsHint": "Définis sur la page <link>Modèles</link>",
+            "discard": "Annuler",
+            "allowedCount": "{count, number} sur {total, number} autorisés",
+            "allow": "Autoriser {name}",
+            "default": "Par défaut",
+            "makeDefault": "Définir par défaut",
+            "cap": "Plafond mensuel, en dollars",
+            "capHelper": "Ses coworkers s’arrêtent une fois le plafond atteint, jusqu’au mois suivant.",
+            "capFollows": "Votre plafond par défaut.",
+            "capInvalid": "Saisissez un montant supérieur à 0",
+            "noCap": "Aucun plafond",
+            "spentLabel": "Ce mois-ci",
+            "spentOf": "{spent} sur {cap}",
+            "key": {
+                "title": "Sa propre clé OpenRouter",
+                "onOwn": "Ce workspace fonctionne avec sa propre clé.",
+                "onOrganization": "Sans clé, il fonctionne avec la vôtre, ou avec votre crédit."
+            }
         }
     },
     "theme": {

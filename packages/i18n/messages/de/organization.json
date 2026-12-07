@@ -891,31 +891,88 @@
             "label": "Schlüssel",
             "replace": "Neuer Schlüssel",
             "current": "Schlüssel endet auf {hint}",
-            "helper": "Bei OpenRouter geprüft, dann verschlüsselt gespeichert. Er erreicht deine Kunden nie.",
             "save": "Schlüssel speichern",
             "remove": "Schlüssel entfernen",
-            "removeConfirm": {
-                "title": "Deinen OpenRouter-Schlüssel entfernen?",
-                "description": "Jeder Workspace nutzt wieder dein Guthaben. Einer ohne Guthaben stoppt."
+            "organization": {
+                "helper": "Bei OpenRouter geprüft, dann verschlüsselt gespeichert. Er erreicht deine Kunden nie.",
+                "refused": "OpenRouter hat deinen Schlüssel abgelehnt: Die Coworker deiner Kunden sind gestoppt. Füge einen neuen ein.",
+                "outOfFunds": "Dein OpenRouter-Schlüssel hat kein Guthaben mehr: Die Coworker deiner Kunden sind gestoppt, bis du es auflädst.",
+                "removeConfirm": {
+                    "title": "Deinen OpenRouter-Schlüssel entfernen?",
+                    "description": "Jeder Workspace ohne eigenen Schlüssel nutzt wieder dein Guthaben. Einer ohne Guthaben stoppt."
+                }
+            },
+            "workspace": {
+                "helper": "Die Ausgaben dieses Workspace laufen über diesen Schlüssel statt über deinen. Verschlüsselt gespeichert, dem Kunden nie angezeigt.",
+                "refused": "OpenRouter hat den Schlüssel dieses Workspace abgelehnt: Seine Coworker sind gestoppt. Füge einen neuen ein.",
+                "outOfFunds": "Der Schlüssel dieses Workspace hat kein Guthaben mehr: Seine Coworker sind gestoppt, bis du es auflädst.",
+                "removeConfirm": {
+                    "title": "Schlüssel dieses Workspace entfernen?",
+                    "description": "Er nutzt wieder deinen Schlüssel oder, ohne ihn, dein Guthaben."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter hat deinen Schlüssel abgelehnt: Die Coworker deiner Kunden sind gestoppt. Füge einen neuen ein.",
-            "outOfFunds": "Dein OpenRouter-Schlüssel hat kein Guthaben mehr: Die Coworker deiner Kunden sind gestoppt, bis du es auflädst."
-        },
         "tiers": {
-            "title": "Modelle",
-            "hint": "Das OpenRouter-Modell hinter jeder Stufe, die deine Kunden wählen. Bleibt das Feld leer, gilt das Standardmodell.",
             "fast": "Schnell",
             "balanced": "Ausgewogen",
-            "smart": "Intelligent"
+            "smart": "Intelligent",
+            "descriptions": {
+                "fast": "Schnelle Antworten und einfache Aufgaben",
+                "balanced": "Der Großteil der Arbeit, zu fairem Preis",
+                "smart": "Lange, schwierige Aufgaben"
+            }
         },
         "cap": {
             "title": "Monatliches Limit",
-            "label": "Pro Workspace, in Dollar",
-            "helper": "Ein Workspace, der in einem Kalendermonat so viel über deinen Schlüssel ausgibt, stoppt bis zum nächsten.",
             "none": "Kein Limit",
-            "invalid": "Gib einen Betrag über 0 ein"
+            "invalid": "Gib einen Betrag über 0 ein",
+            "defaultLabel": "Standard pro Workspace, in Dollar",
+            "defaultHelper": "Ein Workspace, der in einem Kalendermonat so viel ausgibt, stoppt bis zum nächsten. Jeder Workspace kann ein eigenes haben."
+        },
+        "catalog": {
+            "title": "Katalog",
+            "hint": "Die Modelle, aus denen deine Kunden wählen. Die ersten drei sind die eingebauten Stufen: Sie behalten ihren Alias, damit Coworker, die darauf eingestellt sind, weiterlaufen.",
+            "lockedHint": "Mit deinem Guthaben wählen deine Kunden aus den drei eingebauten Stufen.",
+            "needsKey": "Dein eigener Katalog läuft über deinen OpenRouter-Schlüssel",
+            "add": "Modell hinzufügen",
+            "search": "{count, number} OpenRouter-Modelle durchsuchen",
+            "searchEmpty": "Kein OpenRouter-Modell passt",
+            "facts": "{context} · {input} ein · {output} aus pro 1 Mio.",
+            "context": "{context} Kontext",
+            "level": "Eingebaut",
+            "noDescription": "Keine Beschreibung",
+            "edit": "{name} bearbeiten",
+            "remove": "{name} entfernen",
+            "removeShort": "Entfernen",
+            "done": "Fertig",
+            "alias": "Alias {id}",
+            "changeModel": "Modell wechseln",
+            "useBuiltInModel": "Eingebautes Modell nutzen",
+            "name": "Name",
+            "description": "Kurzbeschreibung",
+            "descriptionPlaceholder": "Wofür es gut ist"
+        },
+        "workspace": {
+            "title": "Modelle",
+            "useDefaults": "Deine Standards verwenden",
+            "useDefaultsHint": "Festgelegt auf der Seite <link>Modelle</link>",
+            "discard": "Verwerfen",
+            "allowedCount": "{count, number} von {total, number} erlaubt",
+            "allow": "{name} erlauben",
+            "default": "Standard",
+            "makeDefault": "Als Standard festlegen",
+            "cap": "Monatliches Limit, in Dollar",
+            "capHelper": "Seine Coworker stoppen, sobald es erreicht ist, bis zum nächsten Monat.",
+            "capFollows": "Dein Standardlimit.",
+            "capInvalid": "Gib einen Betrag über 0 ein",
+            "noCap": "Kein Limit",
+            "spentLabel": "Diesen Monat",
+            "spentOf": "{spent} von {cap}",
+            "key": {
+                "title": "Eigener OpenRouter-Schlüssel",
+                "onOwn": "Dieser Workspace läuft über seinen eigenen Schlüssel.",
+                "onOrganization": "Ohne ihn läuft er über deinen Schlüssel oder dein Guthaben."
+            }
         }
     },
     "theme": {

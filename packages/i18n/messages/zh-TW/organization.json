@@ -891,31 +891,88 @@
             "label": "金鑰",
             "replace": "新金鑰",
             "current": "金鑰末碼 {hint}",
-            "helper": "經 OpenRouter 驗證後加密儲存，絕不會傳給您的客戶。",
             "save": "儲存金鑰",
             "remove": "移除金鑰",
-            "removeConfirm": {
-                "title": "移除您的 OpenRouter 金鑰？",
-                "description": "所有工作區將改回使用您的點數。沒有點數的工作區會停止運作。"
+            "organization": {
+                "helper": "經 OpenRouter 驗證後加密儲存，絕不會傳給您的客戶。",
+                "refused": "OpenRouter 拒絕了您的金鑰：您客戶的同事已停止運作。請貼上新的金鑰。",
+                "outOfFunds": "您的 OpenRouter 金鑰餘額已用完：在您儲值之前，您客戶的同事將停止運作。",
+                "removeConfirm": {
+                    "title": "移除您的 OpenRouter 金鑰？",
+                    "description": "沒有自有金鑰的工作區將改回使用您的點數。沒有點數的工作區會停止運作。"
+                }
+            },
+            "workspace": {
+                "helper": "此工作區的花費由這組金鑰支付，而非您的金鑰。加密儲存，絕不會向客戶顯示。",
+                "refused": "OpenRouter 拒絕了此工作區的金鑰：其同事已停止運作。請貼上新的金鑰。",
+                "outOfFunds": "此工作區的金鑰餘額已用完：在您儲值之前，其同事將停止運作。",
+                "removeConfirm": {
+                    "title": "移除此工作區的金鑰？",
+                    "description": "它將改回使用您的金鑰；若您沒有金鑰，則使用您的點數。"
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter 拒絕了您的金鑰：您客戶的同事已停止運作。請貼上新的金鑰。",
-            "outOfFunds": "您的 OpenRouter 金鑰餘額已用完：在您儲值之前，您客戶的同事將停止運作。"
-        },
         "tiers": {
-            "title": "模型",
-            "hint": "客戶所選各等級背後的 OpenRouter 模型。留空則沿用預設模型。",
             "fast": "快速",
             "balanced": "平衡",
-            "smart": "智慧"
+            "smart": "智慧",
+            "descriptions": {
+                "fast": "快速回答與簡單任務",
+                "balanced": "適合大部分工作，價格合理",
+                "smart": "耗時長、難度高的任務"
+            }
         },
         "cap": {
             "title": "每月上限",
-            "label": "每個工作區，以美元計",
-            "helper": "工作區在一個日曆月內用您的金鑰花費達到此金額後，將停止運作至下個月。",
             "none": "無上限",
-            "invalid": "請輸入大於 0 的金額"
+            "invalid": "請輸入大於 0 的金額",
+            "defaultLabel": "每個工作區的預設值，以美元計",
+            "defaultHelper": "工作區在一個日曆月內花費達到此金額後，將停止運作至下個月。每個工作區都可以另外設定。"
+        },
+        "catalog": {
+            "title": "模型目錄",
+            "hint": "您的客戶可從中選擇的模型。前三個是內建等級：它們會保留別名，因此設定使用這些等級的同事會繼續運作。",
+            "lockedHint": "使用您的點數時，客戶可從三個內建等級中選擇。",
+            "needsKey": "自訂目錄需要使用您的 OpenRouter 金鑰",
+            "add": "新增模型",
+            "search": "搜尋 {count, number} 個 OpenRouter 模型",
+            "searchEmpty": "沒有符合的 OpenRouter 模型",
+            "facts": "{context} · 每百萬 token 輸入 {input} · 輸出 {output}",
+            "context": "{context} 上下文",
+            "level": "內建",
+            "noDescription": "沒有說明",
+            "edit": "編輯 {name}",
+            "remove": "移除 {name}",
+            "removeShort": "移除",
+            "done": "完成",
+            "alias": "別名 {id}",
+            "changeModel": "更換模型",
+            "useBuiltInModel": "使用內建模型",
+            "name": "名稱",
+            "description": "簡短說明",
+            "descriptionPlaceholder": "它擅長什麼"
+        },
+        "workspace": {
+            "title": "模型",
+            "useDefaults": "使用您的預設設定",
+            "useDefaultsHint": "在<link>模型</link>頁面設定",
+            "discard": "捨棄變更",
+            "allowedCount": "已允許 {count, number} / {total, number} 個",
+            "allow": "允許 {name}",
+            "default": "預設",
+            "makeDefault": "設為預設",
+            "cap": "每月上限，以美元計",
+            "capHelper": "達到上限後，其同事將停止運作至下個月。",
+            "capFollows": "您的預設上限。",
+            "capInvalid": "請輸入大於 0 的金額",
+            "noCap": "無上限",
+            "spentLabel": "本月",
+            "spentOf": "{spent} / {cap}",
+            "key": {
+                "title": "自有 OpenRouter 金鑰",
+                "onOwn": "此工作區使用自有金鑰運作。",
+                "onOrganization": "若沒有自有金鑰，則使用您的金鑰或您的點數運作。"
+            }
         }
     },
     "theme": {

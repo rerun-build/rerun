@@ -891,31 +891,88 @@
             "label": "Sleutel",
             "replace": "Nieuwe sleutel",
             "current": "Sleutel eindigend op {hint}",
-            "helper": "Gecontroleerd bij OpenRouter en daarna versleuteld bewaard. Hij komt nooit bij je klanten.",
             "save": "Sleutel opslaan",
             "remove": "Sleutel verwijderen",
-            "removeConfirm": {
-                "title": "Je OpenRouter-sleutel verwijderen?",
-                "description": "Elke workspace gebruikt weer je tegoed. Een workspace zonder tegoed stopt."
+            "organization": {
+                "helper": "Gecontroleerd bij OpenRouter en daarna versleuteld bewaard. Hij komt nooit bij je klanten.",
+                "refused": "OpenRouter heeft je sleutel geweigerd: de coworkers van je klanten zijn gestopt. Plak een nieuwe.",
+                "outOfFunds": "Je OpenRouter-sleutel heeft geen tegoed meer: de coworkers van je klanten staan stil tot je het aanvult.",
+                "removeConfirm": {
+                    "title": "Je OpenRouter-sleutel verwijderen?",
+                    "description": "Elke workspace zonder eigen sleutel gebruikt weer je tegoed. Een workspace zonder tegoed stopt."
+                }
+            },
+            "workspace": {
+                "helper": "De kosten van deze workspace gaan naar deze sleutel in plaats van de jouwe. Versleuteld bewaard, nooit zichtbaar voor de klant.",
+                "refused": "OpenRouter heeft de sleutel van deze workspace geweigerd: de coworkers ervan zijn gestopt. Plak een nieuwe.",
+                "outOfFunds": "De sleutel van deze workspace heeft geen tegoed meer: de coworkers ervan staan stil tot je het aanvult.",
+                "removeConfirm": {
+                    "title": "Sleutel van deze workspace verwijderen?",
+                    "description": "Hij gebruikt weer je sleutel, of zonder sleutel je tegoed."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter heeft je sleutel geweigerd: de coworkers van je klanten zijn gestopt. Plak een nieuwe.",
-            "outOfFunds": "Je OpenRouter-sleutel heeft geen tegoed meer: de coworkers van je klanten staan stil tot je het aanvult."
-        },
         "tiers": {
-            "title": "Modellen",
-            "hint": "Het OpenRouter-model achter elk niveau dat je klanten kiezen. Leeg gelaten blijft het standaardmodel.",
             "fast": "Snel",
             "balanced": "Gebalanceerd",
-            "smart": "Slim"
+            "smart": "Slim",
+            "descriptions": {
+                "fast": "Snelle antwoorden en eenvoudige taken",
+                "balanced": "Het meeste werk, voor een eerlijke prijs",
+                "smart": "Lange, moeilijke taken"
+            }
         },
         "cap": {
             "title": "Maandlimiet",
-            "label": "Per workspace, in dollars",
-            "helper": "Een workspace die in een kalendermaand zoveel van je sleutel uitgeeft, stopt tot de volgende.",
             "none": "Geen limiet",
-            "invalid": "Vul een bedrag boven 0 in"
+            "invalid": "Vul een bedrag boven 0 in",
+            "defaultLabel": "Standaard per workspace, in dollars",
+            "defaultHelper": "Een workspace die in een kalendermaand zoveel uitgeeft, stopt tot de volgende. Elke workspace kan een eigen limiet hebben."
+        },
+        "catalog": {
+            "title": "Catalogus",
+            "hint": "De modellen waaruit je klanten kiezen. De eerste drie zijn de ingebouwde niveaus: ze houden hun alias, zodat coworkers die erop staan blijven werken.",
+            "lockedHint": "Op je tegoed kiezen je klanten uit de drie ingebouwde niveaus.",
+            "needsKey": "Je eigen catalogus draait op je OpenRouter-sleutel",
+            "add": "Model toevoegen",
+            "search": "Zoek in {count, number} OpenRouter-modellen",
+            "searchEmpty": "Geen OpenRouter-model gevonden",
+            "facts": "{context} · {input} in · {output} uit per 1 mln",
+            "context": "{context} context",
+            "level": "Ingebouwd",
+            "noDescription": "Geen beschrijving",
+            "edit": "{name} bewerken",
+            "remove": "{name} verwijderen",
+            "removeShort": "Verwijderen",
+            "done": "Klaar",
+            "alias": "Alias {id}",
+            "changeModel": "Model wijzigen",
+            "useBuiltInModel": "Ingebouwd model gebruiken",
+            "name": "Naam",
+            "description": "Korte beschrijving",
+            "descriptionPlaceholder": "Waar het goed in is"
+        },
+        "workspace": {
+            "title": "Modellen",
+            "useDefaults": "Je standaarden gebruiken",
+            "useDefaultsHint": "Ingesteld op de pagina <link>Modellen</link>",
+            "discard": "Verwerpen",
+            "allowedCount": "{count, number} van {total, number} toegestaan",
+            "allow": "{name} toestaan",
+            "default": "Standaard",
+            "makeDefault": "Als standaard instellen",
+            "cap": "Maandlimiet, in dollars",
+            "capHelper": "De coworkers stoppen zodra die bereikt is, tot volgende maand.",
+            "capFollows": "Je standaardlimiet.",
+            "capInvalid": "Vul een bedrag boven 0 in",
+            "noCap": "Geen limiet",
+            "spentLabel": "Deze maand",
+            "spentOf": "{spent} van {cap}",
+            "key": {
+                "title": "Eigen OpenRouter-sleutel",
+                "onOwn": "Deze workspace draait op een eigen sleutel.",
+                "onOrganization": "Zonder eigen sleutel draait hij op je sleutel, of op je tegoed."
+            }
         }
     },
     "theme": {

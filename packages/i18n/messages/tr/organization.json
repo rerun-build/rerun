@@ -891,31 +891,88 @@
             "label": "Anahtar",
             "replace": "Yeni anahtar",
             "current": "Sonu {hint} ile biten anahtar",
-            "helper": "OpenRouter ile doğrulanır, ardından şifreli saklanır. Müşterilerinize asla ulaşmaz.",
             "save": "Anahtarı kaydet",
             "remove": "Anahtarı kaldır",
-            "removeConfirm": {
-                "title": "OpenRouter anahtarınız kaldırılsın mı?",
-                "description": "Tüm çalışma alanları kredinize geri döner. Kredisi olmayan çalışma alanı durur."
+            "organization": {
+                "helper": "OpenRouter ile doğrulanır, ardından şifreli saklanır. Müşterilerinize asla ulaşmaz.",
+                "refused": "OpenRouter anahtarınızı reddetti: müşterilerinizin coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",
+                "outOfFunds": "OpenRouter anahtarınızın bakiyesi bitti: bakiye ekleyene kadar müşterilerinizin coworker'ları durduruldu.",
+                "removeConfirm": {
+                    "title": "OpenRouter anahtarınız kaldırılsın mı?",
+                    "description": "Kendi anahtarı olmayan her çalışma alanı kredinize geri döner. Kredisi olmayan çalışma alanı durur."
+                }
+            },
+            "workspace": {
+                "helper": "Bu çalışma alanının harcaması sizin anahtarınız yerine bu anahtardan karşılanır. Şifreli saklanır, müşteriye asla gösterilmez.",
+                "refused": "OpenRouter bu çalışma alanının anahtarını reddetti: coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",
+                "outOfFunds": "Bu çalışma alanının anahtarının bakiyesi bitti: bakiye ekleyene kadar coworker'ları durduruldu.",
+                "removeConfirm": {
+                    "title": "Bu çalışma alanının anahtarı kaldırılsın mı?",
+                    "description": "Çalışma alanı anahtarınıza, anahtarınız yoksa kredinize geri döner."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter anahtarınızı reddetti: müşterilerinizin coworker'ları durduruldu. Yeni bir anahtar yapıştırın.",
-            "outOfFunds": "OpenRouter anahtarınızın bakiyesi bitti: bakiye ekleyene kadar müşterilerinizin coworker'ları durduruldu."
-        },
         "tiers": {
-            "title": "Modeller",
-            "hint": "Müşterilerinizin seçtiği her seviyenin arkasındaki OpenRouter modeli. Boş bırakılırsa varsayılan model kalır.",
             "fast": "Hızlı",
             "balanced": "Dengeli",
-            "smart": "Akıllı"
+            "smart": "Akıllı",
+            "descriptions": {
+                "fast": "Hızlı yanıtlar ve basit görevler",
+                "balanced": "İşin çoğu, makul bir fiyata",
+                "smart": "Uzun ve zor görevler"
+            }
         },
         "cap": {
             "title": "Aylık limit",
-            "label": "Çalışma alanı başına, dolar cinsinden",
-            "helper": "Bir takvim ayında anahtarınızdan bu kadar harcayan çalışma alanı, sonraki aya kadar durur.",
             "none": "Limit yok",
-            "invalid": "0'dan büyük bir tutar girin"
+            "invalid": "0'dan büyük bir tutar girin",
+            "defaultLabel": "Varsayılan olarak çalışma alanı başına, dolar cinsinden",
+            "defaultHelper": "Bir takvim ayında bu kadar harcayan çalışma alanı, sonraki aya kadar durur. Her çalışma alanının kendi limiti olabilir."
+        },
+        "catalog": {
+            "title": "Katalog",
+            "hint": "Müşterilerinizin seçtiği modeller. İlk üçü yerleşik seviyelerdir: takma adlarını korurlar, böylece bunlara ayarlı coworker'lar çalışmaya devam eder.",
+            "lockedHint": "Krediniz kullanılırken müşterileriniz üç yerleşik seviye arasından seçer.",
+            "needsKey": "Kendi kataloğunuz OpenRouter anahtarınızla çalışır",
+            "add": "Model ekle",
+            "search": "{count, number} OpenRouter modelinde ara",
+            "searchEmpty": "Eşleşen OpenRouter modeli yok",
+            "facts": "{context} · giriş {input} · çıkış {output}, 1M token başına",
+            "context": "{context} bağlam",
+            "level": "Yerleşik",
+            "noDescription": "Açıklama yok",
+            "edit": "Düzenle: {name}",
+            "remove": "Kaldır: {name}",
+            "removeShort": "Kaldır",
+            "done": "Bitti",
+            "alias": "Takma ad: {id}",
+            "changeModel": "Modeli değiştir",
+            "useBuiltInModel": "Yerleşik modeli kullan",
+            "name": "Ad",
+            "description": "Kısa açıklama",
+            "descriptionPlaceholder": "En iyi olduğu iş"
+        },
+        "workspace": {
+            "title": "Modeller",
+            "useDefaults": "Varsayılanlarınızı kullanın",
+            "useDefaultsHint": "<link>Modeller</link> sayfasında ayarlanır",
+            "discard": "Vazgeç",
+            "allowedCount": "{count, number} / {total, number} izinli",
+            "allow": "İzin ver: {name}",
+            "default": "Varsayılan",
+            "makeDefault": "Varsayılan yap",
+            "cap": "Aylık limit, dolar cinsinden",
+            "capHelper": "Limite ulaşıldığında coworker'ları sonraki aya kadar durur.",
+            "capFollows": "Varsayılan limitiniz.",
+            "capInvalid": "0'dan büyük bir tutar girin",
+            "noCap": "Limit yok",
+            "spentLabel": "Bu ay",
+            "spentOf": "{spent} / {cap}",
+            "key": {
+                "title": "Kendi OpenRouter anahtarı",
+                "onOwn": "Bu çalışma alanı kendi anahtarıyla çalışır.",
+                "onOrganization": "Anahtarı yoksa sizin anahtarınızla veya kredinizle çalışır."
+            }
         }
     },
     "theme": {

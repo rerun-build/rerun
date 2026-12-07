@@ -1,17 +1,20 @@
 'use client'
 
-import type { OrganizationModels, RerunTier } from '@rerun/contracts'
+import type { OpenRouterModel, OrganizationModels, RerunTier } from '@rerun/contracts'
 
 import { loadOrganizationModelsAction, saveOrganizationModelsAction } from '@/ee/actions/organization.actions'
 
 import { useWriteBlock } from './ConsoleProvider'
-import { ModelsView } from './ModelsView'
+import { ModelsCatalogView } from './ModelsCatalogView'
+import { useBlockReason } from './useBlockReason'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 
-export function ModelsScreen({ initial, rerunModels }: { initial: { models: OrganizationModels }; rerunModels: Record<RerunTier, string> }) {
-    const block = useWriteBlock('owner')
+type ModelsScreenProps = { initial: { models: OrganizationModels }; rerunModels: Record<RerunTier, string>; openRouterModels: OpenRouterModel[] }
+
+export function ModelsScreen({ initial, rerunModels, openRouterModels }: ModelsScreenProps) {
+    const blockReason = useBlockReason(useWriteBlock('owner'))
     const { data, reload } = useConsoleData(initial, loadOrganizationModelsAction)
     const { submit } = useConsoleChange(reload)
-    return <ModelsView models={data.models} rerunModels={rerunModels} block={block} onSave={change => submit(() => saveOrganizationModelsAction(change))} />
+    return <ModelsCatalogView models={data.models} rerunModels={rerunModels} openRouterModels={openRouterModels} blockReason={blockReason} onSave={change => submit(() => saveOrganizationModelsAction(change))} />
 }

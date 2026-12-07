@@ -891,31 +891,88 @@
             "label": "Cheie",
             "replace": "Cheie nouă",
             "current": "Cheie care se termină în {hint}",
-            "helper": "Verificată la OpenRouter, apoi păstrată criptat. Nu ajunge niciodată la clienții dumneavoastră.",
             "save": "Salvați cheia",
             "remove": "Eliminați cheia",
-            "removeConfirm": {
-                "title": "Eliminați cheia OpenRouter?",
-                "description": "Toate spațiile de lucru revin la creditul dumneavoastră. Unul fără credit se oprește."
+            "organization": {
+                "helper": "Verificată la OpenRouter, apoi păstrată criptat. Nu ajunge niciodată la clienții dumneavoastră.",
+                "refused": "OpenRouter a refuzat cheia dumneavoastră: coworkerii clienților sunt opriți. Lipiți una nouă.",
+                "outOfFunds": "Cheia dumneavoastră OpenRouter nu mai are fonduri: coworkerii clienților sunt opriți până când adăugați fonduri.",
+                "removeConfirm": {
+                    "title": "Eliminați cheia OpenRouter?",
+                    "description": "Fiecare spațiu de lucru fără cheie proprie revine la creditul dumneavoastră. Unul fără credit se oprește."
+                }
+            },
+            "workspace": {
+                "helper": "Cheltuielile acestui spațiu de lucru trec pe această cheie, nu pe a dumneavoastră. Păstrată criptat, nu este arătată niciodată clientului.",
+                "refused": "OpenRouter a refuzat cheia acestui spațiu de lucru: coworkerii lui sunt opriți. Lipiți una nouă.",
+                "outOfFunds": "Cheia acestui spațiu de lucru nu mai are fonduri: coworkerii lui sunt opriți până când adăugați fonduri.",
+                "removeConfirm": {
+                    "title": "Eliminați cheia acestui spațiu de lucru?",
+                    "description": "Revine la cheia dumneavoastră sau, fără ea, la creditul dumneavoastră."
+                }
             }
         },
-        "keyError": {
-            "refused": "OpenRouter a refuzat cheia dumneavoastră: coworkerii clienților sunt opriți. Lipiți una nouă.",
-            "outOfFunds": "Cheia dumneavoastră OpenRouter nu mai are fonduri: coworkerii clienților sunt opriți până când adăugați fonduri."
-        },
         "tiers": {
-            "title": "Modele",
-            "hint": "Modelul OpenRouter din spatele fiecărui nivel ales de clienți. Lăsat gol, rămâne modelul implicit.",
             "fast": "Rapid",
             "balanced": "Echilibrat",
-            "smart": "Inteligent"
+            "smart": "Inteligent",
+            "descriptions": {
+                "fast": "Răspunsuri rapide și sarcini simple",
+                "balanced": "Majoritatea muncii, la un preț corect",
+                "smart": "Sarcini lungi și dificile"
+            }
         },
         "cap": {
             "title": "Plafon lunar",
-            "label": "Per spațiu de lucru, în dolari",
-            "helper": "Un spațiu de lucru care cheltuie această sumă din cheia dumneavoastră într-o lună calendaristică se oprește până luna următoare.",
             "none": "Fără plafon",
-            "invalid": "Introduceți o sumă mai mare de 0"
+            "invalid": "Introduceți o sumă mai mare de 0",
+            "defaultLabel": "Implicit per spațiu de lucru, în dolari",
+            "defaultHelper": "Un spațiu de lucru care cheltuie această sumă într-o lună calendaristică se oprește până luna următoare. Fiecare spațiu de lucru poate avea propriul plafon."
+        },
+        "catalog": {
+            "title": "Catalog",
+            "hint": "Modelele din care aleg clienții dumneavoastră. Primele trei sunt nivelurile integrate: își păstrează aliasul, astfel coworkerii setați pe ele continuă să funcționeze.",
+            "lockedHint": "Pe creditul dumneavoastră, clienții aleg dintre cele trei niveluri integrate.",
+            "needsKey": "Catalogul propriu funcționează cu cheia dumneavoastră OpenRouter",
+            "add": "Adăugați un model",
+            "search": "Căutați printre modelele OpenRouter ({count, number})",
+            "searchEmpty": "Niciun model OpenRouter nu corespunde",
+            "facts": "{context} · {input} intrare · {output} ieșire per 1 mil.",
+            "context": "Context {context}",
+            "level": "Integrat",
+            "noDescription": "Fără descriere",
+            "edit": "Editați {name}",
+            "remove": "Eliminați {name}",
+            "removeShort": "Eliminați",
+            "done": "Gata",
+            "alias": "Alias {id}",
+            "changeModel": "Schimbați modelul",
+            "useBuiltInModel": "Folosiți modelul integrat",
+            "name": "Nume",
+            "description": "Descriere scurtă",
+            "descriptionPlaceholder": "La ce se pricepe"
+        },
+        "workspace": {
+            "title": "Modele",
+            "useDefaults": "Folosiți setările implicite",
+            "useDefaultsHint": "Stabilite pe pagina <link>Modele</link>",
+            "discard": "Renunțați",
+            "allowedCount": "{count, number} din {total, number} permise",
+            "allow": "Permiteți {name}",
+            "default": "Implicit",
+            "makeDefault": "Setați ca implicit",
+            "cap": "Plafon lunar, în dolari",
+            "capHelper": "Coworkerii lui se opresc când este atins, până luna următoare.",
+            "capFollows": "Plafonul dumneavoastră implicit.",
+            "capInvalid": "Introduceți o sumă mai mare de 0",
+            "noCap": "Fără plafon",
+            "spentLabel": "Luna aceasta",
+            "spentOf": "{spent} din {cap}",
+            "key": {
+                "title": "Cheie OpenRouter proprie",
+                "onOwn": "Acest spațiu de lucru funcționează cu propria cheie.",
+                "onOrganization": "Fără ea, funcționează cu cheia sau cu creditul dumneavoastră."
+            }
         }
     },
     "theme": {
