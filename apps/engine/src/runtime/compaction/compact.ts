@@ -2,7 +2,7 @@ import { customContextWindow } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { opencodeModel } from '../../connections/opencode-catalog.js'
 import { generateText, type LanguageModelUsage, type ModelMessage } from 'ai'
-import { COMPACTION_FINISH_REASON, isContextPart, modelContextWindow, type ContextOccupancy, type Provider } from '@rerun/contracts'
+import { COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../../agents/providers.js'
 import { sendsReasoningBack } from '../../agents/opencode.js'
 import { withoutQuickRepliesCalls } from '../../agents/quick-replies-stream.js'
@@ -20,7 +20,7 @@ import { signHistoryMessage } from '../message-authors.js'
 import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
-import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
+import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { savedPointerOf } from './prune.js'
 import { repairToolPairs } from './repair.js'
@@ -149,7 +149,7 @@ export async function summarizeMiddle(ctx: RunContext, override: ModelOverride |
             generateText({
                 model: modelFor(ctx.agent, override, undefined, undefined, { sessionId: ctx.sessionId }),
                 system: SUMMARY_SYSTEM,
-                prompt: `<transcript>\n${serializeForSummary(middle, summaryInputBudgetChars(threshold, modelCharsPerToken(ctx.model)))}\n</transcript>\n\n${SUMMARY_REQUEST}`,
+                prompt: `<transcript>\n${serializeForSummary(middle, summaryInputBudgetChars(threshold, modelCharsPerToken(billedModel(ctx.provider, ctx.model))))}\n</transcript>\n\n${SUMMARY_REQUEST}`,
                 // No temperature: the reasoning models refuse any but their own (RER-719).
                 maxOutputTokens: summaryOutputTokens(threshold),
                 abortSignal: signal,
@@ -206,9 +206,19 @@ export function runContextWindow(model: string, provider: Provider, connection?:
     return modelContextWindow(model, provider)
 }
 
-export function compactionThreshold(contextWindow: number, provider: Provider): number {
+// The model a run is billed for. A box provisioned before the `rerun-max` alias still names the id
+// it had then, which the hub serves as Balanced: it is counted and priced as Balanced.
+export function billedModel(provider: Provider, model: string): string {
+    return provider === 'rerun' ? RERUN_MODELS[rerunTierOf(model)] : model
+}
+
+// A subscription bills no price step: only a model paid by the token is held under it, and the
+// summary it reads stays under it too (`summaryInputTokens`).
+export function compactionThreshold(contextWindow: number, provider: Provider, model?: string): number {
     const ratio = contextWindow * COMPACTION_TRIGGER_RATIO
-    return CLI_PROVIDERS.has(provider) ? ratio : Math.min(ratio, COMPACTION_MAX_TRIGGER_TOKENS)
+    if (CLI_PROVIDERS.has(provider)) return ratio
+    const step = modelPriceStep(model && billedModel(provider, model))
+    return Math.min(ratio, COMPACTION_MAX_TRIGGER_TOKENS, step ? step - COMPACTION_PRICE_STEP_MARGIN_TOKENS : Infinity)
 }
 
 // A turn cut off while the model was still thinking goes, even to a model that reads its thoughts
@@ -251,8 +261,8 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
 
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return working
-    const threshold = compactionThreshold(contextWindow, ctx.provider)
-    const charsPerToken = modelCharsPerToken(ctx.model)
+    const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
+    const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     const measured = await measuredContextTokens(ctx, cp?.createdAt).catch(() => 0)
     if (Math.max(measured, estimateTokens(working, system, toolChars, charsPerToken)) < threshold) return working
 

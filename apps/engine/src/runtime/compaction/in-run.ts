@@ -9,7 +9,7 @@ import type { MessageRow } from '../../db/schema.js'
 import { newId } from '../../lib/ids.js'
 import type { RunContext } from '../context.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
-import { compactionThreshold, recordCompactionUsage, runContextWindow, summarizeMiddle, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
+import { billedModel, compactionThreshold, recordCompactionUsage, runContextWindow, summarizeMiddle, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
 import { COMPACTION_TAIL_TOKEN_BUDGET } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { repairToolPairs } from './repair.js'
@@ -71,8 +71,8 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
     if (CLI_PROVIDERS.has(ctx.provider)) return undefined
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return undefined
-    const threshold = compactionThreshold(contextWindow, ctx.provider)
-    const charsPerToken = modelCharsPerToken(ctx.model)
+    const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
+    const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     const estimate = (messages: ModelMessage[], withPrompt = false) => estimateTokens(messages, withPrompt ? system : undefined, withPrompt ? toolChars : 0, charsPerToken)
     const turnIndex = turnIndexOf(initialMessages)
     const behaviour = behaviourOf(ctx.provider, ctx.model)

@@ -123,6 +123,20 @@ const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
     grok: () => 256_000,
 }
 
+// Past this many tokens of prompt, cache reads included, the model bills every token of the call at a
+// higher rate: Haiku 5.5 five times over (a 93K read cost $0.00093, a 103K one $0.0052, 06/12/2026).
+// A Rerun tier follows the model the hub resolves it to (`RERUN_UPSTREAM_MODELS` in apps/ui), like
+// its window: when the hub swaps that model, this line moves with it.
+export const MODEL_PRICE_STEP_TOKENS: Record<string, number> = {
+    'anthropic/claude-haiku-5.5': 100_000,
+    'claude-haiku-5-5': 100_000,
+    'rerun-max': 100_000,
+}
+
+export function modelPriceStep(id: string | null | undefined): number | undefined {
+    return id ? MODEL_PRICE_STEP_TOKENS[id] : undefined
+}
+
 // `provider` is widened to string because the chat gauge reads it back off message metadata,
 // where it survives as a plain string.
 export function modelContextWindow(id: string | null | undefined, provider?: string | null): number | undefined {

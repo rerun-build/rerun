@@ -49,6 +49,17 @@ describe('compactionThreshold', () => {
         expect(compactionThreshold(272_000, 'codex')).toBe(204_000)
         expect(compactionThreshold(200_000, 'claude')).toBe(150_000)
     })
+
+    // Haiku 5.5 bills every token of a call five times over past 100K of prompt.
+    it('holds a model paid by the token under its price step, never a subscription', () => {
+        expect(compactionThreshold(922_000, 'rerun', 'rerun-max')).toBe(90_000)
+        expect(compactionThreshold(1_000_000, 'openrouter', 'anthropic/claude-haiku-5.5')).toBe(90_000)
+        expect(compactionThreshold(1_000_000, 'anthropic', 'claude-haiku-5-5')).toBe(90_000)
+        expect(compactionThreshold(200_000, 'claude', 'claude-haiku-5-5')).toBe(150_000)
+        expect(compactionThreshold(1_000_000, 'openrouter', 'anthropic/claude-sonnet-5.5')).toBe(COMPACTION_MAX_TRIGGER_TOKENS)
+        // A box provisioned before the alias names the id it had then: the hub serves it as Balanced.
+        expect(compactionThreshold(922_000, 'rerun', 'qwen/qwen3.7-max')).toBe(90_000)
+    })
 })
 
 describe('tailStartIndex', () => {
