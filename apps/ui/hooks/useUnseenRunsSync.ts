@@ -14,18 +14,21 @@ export function useUnseenRunsSync(workspaceId: number | undefined, userId: strin
     }, [workspaceId, userId])
 
     useEffect(() => {
-        const refresh = () => void useUnseenRunsStore.getState().refresh()
-        window.addEventListener('focus', refresh)
-        return () => window.removeEventListener('focus', refresh)
+        const onFocus = () => useUnseenRunsStore.getState().refreshOnFocus()
+        window.addEventListener('focus', onFocus)
+        return () => window.removeEventListener('focus', onFocus)
     }, [])
 
-    const refresh = () => void useUnseenRunsStore.getState().refresh()
+    // A read recorded in another tab or on the phone; this tab's own already left the list.
+    const onRead = (read: { session_id: string; seen_at: string }) => {
+        if (!useUnseenRunsStore.getState().recordedHere(read)) void useUnseenRunsStore.getState().refresh()
+    }
     useRealtimeSubscription('session_reads', {
         channelId: `session-reads-${userId}`,
         filter: userId ? { column: 'user_id', value: userId } : undefined,
         enabled: !!userId && !!workspaceId,
-        onInsert: refresh,
-        onUpdate: refresh,
-        onResync: refresh,
+        onInsert: onRead,
+        onUpdate: onRead,
+        onResync: () => useUnseenRunsStore.getState().refreshSoon(),
     })
 }

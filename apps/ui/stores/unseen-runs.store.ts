@@ -15,12 +15,24 @@ type UnseenRunsState = {
     viewing: Record<string, number>
     hydrate: (workspaceId: number, userId: string) => void
     refresh: () => Promise<void>
+    // For what several signals ask at the same moment (the window focused, its channel joined again): one read.
+    refreshSoon: () => void
+    // A window focused again with its channel up all along already has what Realtime brought: read
+    // again only when the last read is not recent.
+    refreshOnFocus: () => void
+    // The echo of a read this tab recorded itself: the list already left it out.
+    recordedHere: (read: { session_id: string; seen_at: string }) => boolean
     markSeen: (sessionIds: string[]) => Promise<void>
     view: (sessionId: string) => () => void
 }
 
+const SOON_MS = 300
+const FOCUS_MAX_AGE_MS = 10_000
+
 let refreshing: Promise<void> | null = null
 let refreshAgain = false
+let soonTimer: ReturnType<typeof setTimeout> | null = null
+let loadedAt = 0
 
 export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
     workspaceId: null,
@@ -45,6 +57,7 @@ export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
                 if (workspaceId === null) return
                 const { data, error } = await createClient().rpc('unseen_runs', { p_workspace_id: workspaceId })
                 if (error || !data || get().workspaceId !== workspaceId) continue
+                loadedAt = Date.now()
                 const runs = withoutSeenLocally(data, get().seenLocally)
                 set({ runs })
                 const onScreen = runs.filter(run => get().viewing[run.session_id] && isTabVisible()).map(run => run.session_id)
@@ -54,6 +67,20 @@ export const useUnseenRunsStore = create<UnseenRunsState>()((set, get) => ({
             refreshing = null
         })
         return refreshing
+    },
+    refreshSoon: () => {
+        if (soonTimer) clearTimeout(soonTimer)
+        soonTimer = setTimeout(() => {
+            soonTimer = null
+            void get().refresh()
+        }, SOON_MS)
+    },
+    refreshOnFocus: () => {
+        if (Date.now() - loadedAt > FOCUS_MAX_AGE_MS) get().refreshSoon()
+    },
+    recordedHere: read => {
+        const seenAt = get().seenLocally[read.session_id]
+        return seenAt === Number.POSITIVE_INFINITY || seenAt === new Date(read.seen_at).getTime()
     },
     markSeen: async sessionIds => {
         const { userId, runs } = get()
