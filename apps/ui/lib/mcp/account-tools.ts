@@ -499,14 +499,14 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'send_message',
         description:
-            'Talk to a coworker and get its answer. This is how you test an agent: no scheduled task needed. The call waits up to `waitSeconds` for the run to finish and returns the final text; if the coworker is still working when that runs out it returns status "running" with a runId, and the run carries on — poll get_run for the result. Pass `sessionId` to continue an earlier conversation instead of starting a fresh one. The answer names the conversation twice: `sessionId` is the engine id, the one to pass back here to continue it; `conversationId` is the conversation as the app knows it, null when the app could not record it. With agentId "' + FOREMAN_AGENT_ID + '" the message goes to the Chief of Staff, in a conversation of the member who created this key that nobody else reads: there `sessionId` and `conversationId` are the same id, and the Chief of Staff acts with that member\'s rights.',
+            'Talk to a coworker and get its answer. This is how you test an agent: no scheduled task needed. The call waits up to `waitSeconds` for the run to finish and returns the final text; if the coworker is still working when that runs out it returns status "running" with a runId, and the run carries on — poll get_run for the result. A call cut on your side does not take the message back: the run still goes on, and list_runs finds it. Pass `sessionId` to continue an earlier conversation instead of starting a fresh one. The answer names the conversation twice: `sessionId` is the engine id, the one to pass back here to continue it; `conversationId` is the conversation as the app knows it, null when the app could not record it. With agentId "' + FOREMAN_AGENT_ID + '" the message goes to the Chief of Staff, in a conversation of the member who created this key that nobody else reads: there `sessionId` and `conversationId` are the same id, and the Chief of Staff acts with that member\'s rights.',
         inputSchema: {
             type: 'object',
             properties: {
                 agentId: { type: 'string', description: `A coworker's id, or "${FOREMAN_AGENT_ID}" for the Chief of Staff.` },
                 message: { type: 'string' },
                 sessionId: { type: 'string', description: 'Continue this conversation. Omit to start a new one.' },
-                waitSeconds: { type: 'number', description: 'How long to wait for the answer. Default 120, max 600.' },
+                waitSeconds: { type: 'number', description: 'How long to wait for the answer. Default 120, max 150.' },
             },
             required: ['agentId', 'message'],
         },

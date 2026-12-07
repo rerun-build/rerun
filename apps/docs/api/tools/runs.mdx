@@ -20,10 +20,12 @@ Talks to a coworker and waits for its answer.
 </ParamField>
 
 <ParamField body="waitSeconds" type="number">
-  How long to wait for the answer, in seconds. Default `120`, between `1` and `600`.
+  How long to wait for the answer, in seconds. Default `120`, between `1` and `150`.
 </ParamField>
 
 If the coworker is still working when the wait runs out, the call returns `status: "running"` with a `runId`, a `note`, and the run carries on in the background. Poll `get_run` for the result.
+
+The wait stops at 150 seconds so the answer arrives before your client gives up: Claude (claude.ai and Desktop) drops a tool call after 240 seconds. A call your client cut short does not take the message back: the run still goes on, and `list_runs` finds it.
 
 The conversation shows up in the coworker chat in the app, like one you started there. A switched-off coworker refuses the message with the reason.
 

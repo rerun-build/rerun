@@ -265,7 +265,10 @@ function readSetup(args: Record<string, unknown>): { setup: Partial<EngineAgentS
 
 const RUN_POLL_INTERVAL_MS = 2000
 const DEFAULT_WAIT_SECONDS = 120
-const MAX_WAIT_SECONDS = 600
+// Under the shortest caller's give-up, the Chief of Staff's hub call at 180 s (Claude's connectors wait
+// 240 s), with room for the last run read: waited any longer, the answer and its run id reach nobody,
+// while the run carries on (RER-816).
+const MAX_WAIT_SECONDS = 150
 
 function parseTriggerMethod(value: string): EngineTriggerMethod {
     const parsed = triggerMethodSchema.safeParse(value.toUpperCase())

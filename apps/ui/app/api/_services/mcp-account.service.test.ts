@@ -1,6 +1,6 @@
 import { workspaceActor } from '@/app/api/_auth/access'
 import { MAX_TEXT_WRITE_CHARS } from '@rerun/contracts'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { agentFilesBase, chat as engineChat, createMemory, getAgent, getRun, importSkill, listConnections, listRuns, listSchedules, listSkills, listTriggers, patchAgent, uploadFile, writeFileText } from '@/lib/engine/client'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
@@ -300,6 +300,49 @@ describe('dispatchAccountTool', () => {
             vi.mocked(ensureSessionRow).mockResolvedValue(null)
 
             await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'send_message', { agentId: 'agent-own', message: 'Hello' })).resolves.toMatchObject({ sessionId: 'enginesession123', conversationId: null })
+        })
+    })
+
+    // RER-816: Claude's hosted connectors drop a tool call at 240 s, the Chief of Staff's hub call at 180 s.
+    // A run of 310 s held the answer past them, so the caller never got the run id of a message the
+    // Chief of Staff had carried out in full.
+    describe('send_message within the shortest tool call timeout of its callers', () => {
+        const CALLER_TIMEOUT_MS = 180_000
+        const RUN_MS = 310_000
+        const member = { kind: 'user', userId: 'u-member', workspaceId: WORKSPACE_ID, role: 'admin', boxScope: 'all' } as const
+
+        beforeEach(() => {
+            vi.useFakeTimers()
+            const startedAt = Date.now()
+            vi.mocked(getRun).mockImplementation(async (_conn, _agent, runId) => ({ id: runId, sessionId: 'enginesession123', status: Date.now() - startedAt >= RUN_MS ? 'done' : 'running', output: null }) as never)
+            vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'eng-own' } as never)
+            vi.mocked(engineChat).mockResolvedValue(new Response(null, { status: 200, headers: { 'x-run-id': 'run-1', 'x-session-id': 'enginesession123' } }))
+            vi.mocked(ensureSessionRow).mockResolvedValue(null)
+            vi.mocked(sendForemanTurnAsMember).mockResolvedValue({ target: { conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'foreman' }, runId: 'run-cos', conversationId: 'conv-1' } as never)
+        })
+
+        afterEach(() => {
+            vi.useRealTimers()
+        })
+
+        async function answerWithinCallerTimeout(args: Record<string, unknown>, actor: Parameters<typeof dispatchAccountTool>[0]) {
+            let answer: unknown
+            const call = dispatchAccountTool(actor, 'send_message', args).then(out => {
+                answer = out
+            })
+            await vi.advanceTimersByTimeAsync(CALLER_TIMEOUT_MS - 1)
+            const answeredInTime = answer
+            await vi.runAllTimersAsync()
+            await call
+            return answeredInTime
+        }
+
+        it('answers the Chief of Staff run id and its status before the client gives up, whatever wait was asked', async () => {
+            await expect(answerWithinCallerTimeout({ agentId: 'foreman', message: 'weekly cleanup', waitSeconds: 600 }, member)).resolves.toMatchObject({ runId: 'run-cos', status: 'running', conversationId: 'conv-1', note: expect.stringContaining('get_run') })
+        })
+
+        it("answers a coworker's run id and its status before the client gives up, whatever wait was asked", async () => {
+            await expect(answerWithinCallerTimeout({ agentId: 'agent-own', message: 'weekly cleanup', waitSeconds: 600 }, workspaceActor(WORKSPACE_ID))).resolves.toMatchObject({ runId: 'run-1', status: 'running', sessionId: 'enginesession123', note: expect.stringContaining('get_run') })
         })
     })
 
