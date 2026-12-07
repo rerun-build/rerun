@@ -26,7 +26,7 @@ export function isTemplateCheckoutSession(session: Stripe.Checkout.Session): boo
 }
 
 // current_period_end moved from the subscription to its items in recent API versions. Shared with
-// billing.service.ts rather than written twice: the fallback is the kind of detail that rots when
+// ee/services/billing rather than written twice: the fallback is the kind of detail that rots when
 // it is duplicated. With add-ons, item[0] is not guaranteed to be the base item (a freshly added
 // add-on can sit first), so prefer the base item and fall back to the latest item end.
 export function subscriptionPeriodEndIso(subscription: Stripe.Subscription): string | null {

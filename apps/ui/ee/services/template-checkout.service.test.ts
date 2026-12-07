@@ -6,7 +6,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
-import { ensureStripeCustomer } from './billing.service'
+import { ensureStripeCustomer } from './billing'
 import { requirePayoutReadyAccount } from './connect.service'
 import { confirmTemplateCheckoutSession, createTemplateCheckoutSession, NO_PLAN_ERROR } from './template-checkout.service'
 import { recordTemplatePurchase } from './template-purchase.service'
@@ -21,7 +21,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
 })
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: vi.fn().mockResolvedValue('https://app.rerun.test') }))
-vi.mock('./billing.service', () => ({ ensureStripeCustomer: vi.fn() }))
+vi.mock('./billing', () => ({ ensureStripeCustomer: vi.fn() }))
 vi.mock('./connect.service', () => ({ requirePayoutReadyAccount: vi.fn() }))
 vi.mock('./template-purchase.service', () => ({ recordTemplatePurchase: vi.fn() }))
 

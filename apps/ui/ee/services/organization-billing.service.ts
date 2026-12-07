@@ -18,7 +18,7 @@ import {
     type OrganizationBillingStatus,
 } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME, START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
-import { savedCard, updateWithPayment, type SavedCard } from '@/ee/services/billing.service'
+import { savedCard, updateWithPayment, type SavedCard } from '@/ee/services/billing'
 import { noticeOrganizationPaymentFailed, noticeOrganizationSuspended } from '@/ee/services/organization-billing-notices.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { subscriptionColumns } from '@/ee/services/organization-signup.service'

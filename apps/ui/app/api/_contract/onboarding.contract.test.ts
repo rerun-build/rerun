@@ -28,7 +28,7 @@ const provider = vi.hoisted(() => ({
     supportsForemanFiles: vi.fn<typeof import('@/lib/engine/client').supportsForemanFiles>(),
     scrapeCompanySite: vi.fn<typeof import('@/lib/company/firecrawl').scrapeCompanySite>(),
     analyzeCompany: vi.fn<typeof import('@/lib/company/analyze').analyzeCompany>(),
-    startCardlessTrial: vi.fn<typeof import('@/ee/services/billing.service').startCardlessTrial>(),
+    startCardlessTrial: vi.fn<typeof import('@/ee/services/billing').startCardlessTrial>(),
     updateUserById: vi.fn(async (_id: string, _attributes: { user_metadata: Record<string, string> }) => ({ data: { user: null }, error: null })),
     fetch: vi.fn<typeof fetch>(),
 }))
@@ -71,9 +71,9 @@ vi.mock('@/lib/company/firecrawl', async importOriginal => ({ ...(await importOr
 vi.mock('@/lib/company/analyze', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/company/analyze')>()), analyzeCompany: provider.analyzeCompany }))
 // The real one creates the Stripe customer and subscription, then applies it to the workspace through
 // the whole billing webhook path: it has its own tests. Its refusals are thrown below as it throws them.
-vi.mock('@/ee/services/billing.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/services/billing.service')>()), startCardlessTrial: provider.startCardlessTrial }))
+vi.mock('@/ee/services/billing', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/services/billing')>()), startCardlessTrial: provider.startCardlessTrial }))
 
-const { ENGINE_WAITLIST_MESSAGE } = await import('@/ee/services/billing.service')
+const { ENGINE_WAITLIST_MESSAGE } = await import('@/ee/services/billing')
 
 const FRESH_WORKSPACE: WorkspaceContext['workspace'] = { ...CONTRACT_WORKSPACE, onboarded_at: null, subscription_status: null }
 

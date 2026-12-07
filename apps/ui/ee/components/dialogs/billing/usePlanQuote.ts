@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import { previewPlanChangeAction } from '@/ee/actions/billing.actions'
-import type { PlanQuote, PlanSelection } from '@/ee/services/billing.service'
+import type { PlanQuote, PlanSelection } from '@/ee/services/billing'
 
 const QUOTE_DEBOUNCE_MS = 250
 

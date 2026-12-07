@@ -7,7 +7,7 @@ import {
     markSubscriptionPastDue,
     PLAN_CARD_SETUP_KIND,
     stampFirstPlanPayment,
-} from '@/ee/services/billing.service'
+} from '@/ee/services/billing'
 import { reportPlanInvoicePaid, reportSubscriptionCancelRequested } from '@/ee/services/billing-analytics.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'

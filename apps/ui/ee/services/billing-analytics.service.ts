@@ -7,7 +7,7 @@ import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import type { BillingPeriod, SubscriptionLifecycleProps } from '@rerun/analytics'
 import { foremanClientSchema, type ForemanClient } from '@rerun/contracts'
 import type Stripe from 'stripe'
-import { findWorkspaceId } from './billing.service'
+import { findWorkspaceId } from './billing'
 
 // PostHog reporters for the Stripe subscription lifecycle. Everything here is best effort: a
 // capture failure must never 500 the webhook into a Stripe retry loop, so every reporter swallows

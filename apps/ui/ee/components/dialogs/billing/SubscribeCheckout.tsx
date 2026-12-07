@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
 import { acceptPlanTermsAction, createPlanCheckoutAction, readCheckoutOutcomeAction, updatePlanCheckoutAction } from '@/ee/actions/billing.actions'
-import type { FullPlanSelection } from '@/ee/services/billing.service'
+import type { FullPlanSelection } from '@/ee/services/billing'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TRIAL_DAYS, planPriceCents, trialEndDate } from '@/ee/lib/billing/plans'
 

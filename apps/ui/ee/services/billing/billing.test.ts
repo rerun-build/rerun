@@ -35,7 +35,7 @@ import {
     syncStripeCustomerEmail,
     removeTaxId,
     saveBusinessDetails,
-} from './billing.service'
+} from '@/ee/services/billing'
 
 // Hoisted so the portal tests, which reload the service to reset its cached configuration id, still
 // reach the same spies.
@@ -75,7 +75,7 @@ vi.mock('@/app/api/_services/agent-activation.service', () => ({ reconcileAgentA
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: m.requestAgentActivationSync }))
 vi.mock('@/ee/lib/lifecycle/trial-receipt', () => ({ sendTrialStartedReceipt: m.sendTrialStartedReceipt }))
 vi.mock('@/ee/lib/lifecycle/payment-failed-notice', () => ({ sendPaymentFailedNotice: m.sendPaymentFailedNotice }))
-vi.mock('./billing-analytics.service', () => ({
+vi.mock('../billing-analytics.service', () => ({
     reportSubscriptionCancelled: m.reportSubscriptionCancelled,
     reportSubscriptionTransition: m.reportSubscriptionTransition,
     reportTrialConverted: m.reportTrialConverted,

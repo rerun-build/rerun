@@ -18,7 +18,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { machineColumns, planItemChanges, withinHeldMachine } from '@/ee/lib/billing/plan-items'
 import { applyMachineSize, readMachine } from '@rerun/cloud/engines'
-import { assertMachineFits, businessDetailsOf, ensureStripeCustomer, findWorkspaceId, PLAN_PAYMENT_METHOD_TYPES, readNextInvoice, updateWithPayment, type BusinessDetails } from './billing.service'
+import { assertMachineFits, businessDetailsOf, ensureStripeCustomer, findWorkspaceId, PLAN_PAYMENT_METHOD_TYPES, readNextInvoice, updateWithPayment, type BusinessDetails } from './billing'
 
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 

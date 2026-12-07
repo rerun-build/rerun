@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
-import type { SavedCard } from '@/ee/services/billing.service'
+import type { SavedCard } from '@/ee/services/billing'
 import { CreditCardIcon, InfoIcon, MinusIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 

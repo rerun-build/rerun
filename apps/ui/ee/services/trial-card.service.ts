@@ -5,7 +5,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { isTrialCardReuseBlocked, ownsTrialClaim, TRIAL_BLOCKED_CARD_REUSE } from '@/ee/lib/billing/trial-card'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { checkoutPaymentMethodId, findWorkspaceId } from './billing.service'
+import { checkoutPaymentMethodId, findWorkspaceId } from './billing'
 import { reportTrialSkippedForCardReuse } from './billing-analytics.service'
 import type Stripe from 'stripe'
 

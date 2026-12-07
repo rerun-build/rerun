@@ -34,7 +34,7 @@ import {
     type CancelFlowState,
     type CheckoutOutcome,
     type SubscriptionState,
-} from '@/ee/services/billing.service'
+} from '@/ee/services/billing'
 import { loadCancelFlowActivity, type CancelFlowActivity } from '@/ee/services/cancel-flow-activity.service'
 import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPurchase, settleCreditInvoice, type CreditPurchaseResult, type CreditQuote } from '@/ee/services/credit-purchase.service'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'

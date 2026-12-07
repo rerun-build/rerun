@@ -9,7 +9,7 @@ import { MICROS_PER_USD, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { creditPackOncePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
-import { assertPaymentAwaitsConfirmation, ensureStripeCustomer, savedCard, type SavedCard } from './billing.service'
+import { assertPaymentAwaitsConfirmation, ensureStripeCustomer, savedCard, type SavedCard } from './billing'
 
 // Rerun credit bought once: it lands in `rerun_topup_micros`, which no renewal resets. With a card
 // on file and an address to tax, the card is charged from the dialog through a one-off invoice; a

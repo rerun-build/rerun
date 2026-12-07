@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { Skeleton } from '@/components/ui/skeleton'
 import { REFERRAL_MILESTONES, type ReferralFriend, type ReferralOverview, type ReferralStatus } from '@/ee/lib/billing/referral'
-import type { SubscriptionState } from '@/ee/services/billing.service'
+import type { SubscriptionState } from '@/ee/services/billing'
 import { CheckIcon, CopyIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'

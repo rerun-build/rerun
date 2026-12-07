@@ -1,7 +1,7 @@
 // The one lifecycle email the sweeper does not own. A receipt that lands fifteen minutes after the
 // fact is a worse receipt, so this goes out inline from the billing service.
 //
-// No 'server-only': billing.service.ts is a Next module, but this file also has to stay importable
+// No 'server-only': ee/services/billing is a Next module, but this file also has to stay importable
 // from the sweeper's bundle so both paths share the same guards.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'

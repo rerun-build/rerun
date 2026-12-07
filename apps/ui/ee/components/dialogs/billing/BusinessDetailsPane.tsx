@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { removeTaxIdAction, saveBusinessDetailsAction } from '@/ee/actions/billing.actions'
 import { TAX_ID_STATUS_BADGE, taxIdPlaceholder, taxIdTypeLabel, taxIdTypesFor, type TaxIdStatus, type TaxIdType } from '@/ee/lib/billing/tax-id'
-import type { BusinessDetails } from '@/ee/services/billing.service'
+import type { BusinessDetails } from '@/ee/services/billing'
 
 import { PayFooter } from './parts'
 

@@ -1,7 +1,7 @@
 import { MICROS_PER_CREDIT } from '@rerun/contracts'
 
 import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, planDiscountCents, planPriceCents, type AddonQuantities, type BillingInterval } from '@/ee/lib/billing/plans'
-import type { SubscriptionState } from '@/ee/services/billing.service'
+import type { SubscriptionState } from '@/ee/services/billing'
 
 // The state the billing home opens on, the first that applies: what needs the user goes before what
 // only informs them.

@@ -22,7 +22,7 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     },
     subscriptionOfInvoice: async () => mocks.stripe.subscriptions.retrieve('sub_1'),
 }))
-vi.mock('@/ee/services/billing.service', () => ({ updateWithPayment: mocks.updateWithPayment, savedCard: () => null }))
+vi.mock('@/ee/services/billing', () => ({ updateWithPayment: mocks.updateWithPayment, savedCard: () => null }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationBillingEmail: mocks.sendEmail }))
 vi.mock('@/lib/email/recipient', async () => {
     const { EMAILS } = await import('@/ee/test/organization-world')

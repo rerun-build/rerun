@@ -1,6 +1,6 @@
 import { abandonCreditInvoiceAction, buyCreditAction, changeLifetimeMachineAction, changePlanAction, settleCreditInvoiceAction } from '@/ee/actions/billing.actions'
 import { changeOrganizationSeatsAction } from '@/ee/actions/organization-billing.actions'
-import type { PlanSelection } from '@/ee/services/billing.service'
+import type { PlanSelection } from '@/ee/services/billing'
 import type { LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { stripeBrowser } from '@/ee/lib/billing/stripe-client'
 import { randomUuid } from '@/lib/random-uuid'

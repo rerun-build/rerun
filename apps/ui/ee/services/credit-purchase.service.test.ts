@@ -4,15 +4,15 @@ import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
-import { assertPaymentAwaitsConfirmation, ensureStripeCustomer } from './billing.service'
+import { assertPaymentAwaitsConfirmation, ensureStripeCustomer } from './billing'
 import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPurchase, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase, settleCreditInvoice } from './credit-purchase.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: vi.fn().mockResolvedValue('https://app.rerun.test') }))
-vi.mock('./billing.service', async importOriginal => ({
-    savedCard: (await importOriginal<typeof import('./billing.service')>()).savedCard,
+vi.mock('./billing', async importOriginal => ({
+    savedCard: (await importOriginal<typeof import('./billing')>()).savedCard,
     ensureStripeCustomer: vi.fn(),
     assertPaymentAwaitsConfirmation: vi.fn(),
 }))

@@ -1,7 +1,7 @@
 'use client'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import type { CancelFlowState } from '@/ee/services/billing.service'
+import type { CancelFlowState } from '@/ee/services/billing'
 import type { CancelFlowActivity } from '@/ee/services/cancel-flow-activity.service'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

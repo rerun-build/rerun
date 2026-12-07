@@ -12,7 +12,7 @@ vi.mock('@rerun/cloud/billing', async () => ({
         return billing.enabled
     },
 }))
-vi.mock('@/ee/services/billing.service', () => ({
+vi.mock('@/ee/services/billing', () => ({
     ENGINE_WAITLIST_MESSAGE: 'Every machine is taken right now.',
     startCardlessTrial: (...args: unknown[]) => startCardlessTrial(...args),
 }))

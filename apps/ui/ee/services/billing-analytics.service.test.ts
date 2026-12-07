@@ -7,7 +7,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { reportSubscriptionTransition, reportTrialConverted } from './billing-analytics.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('./billing.service', () => ({ findWorkspaceId: vi.fn() }))
+vi.mock('./billing', () => ({ findWorkspaceId: vi.fn() }))
 vi.mock('@rerun/analytics/server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/analytics/server')>()), captureServer: vi.fn() }))
 
 const WORKSPACE_ID = 42

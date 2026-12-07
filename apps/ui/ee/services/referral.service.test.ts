@@ -19,7 +19,7 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     stripe: (await import('@/ee/test/stripe-fake')).fakeStripe(),
 }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: m.createServiceRoleClient }))
-vi.mock('@/ee/services/billing.service', () => ({ paidPlanInvoiceWorkspace: m.paidPlanInvoiceWorkspace }))
+vi.mock('@/ee/services/billing', () => ({ paidPlanInvoiceWorkspace: m.paidPlanInvoiceWorkspace }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.build' }))
 
 const REFEREE_WS = 20

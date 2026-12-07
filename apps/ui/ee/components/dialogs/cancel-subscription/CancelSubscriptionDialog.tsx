@@ -3,7 +3,7 @@
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { cancelSubscriptionAction, checkCancelReasonAction, claimRetentionOfferAction, getCancelFlowActivityAction, getCancelFlowStateAction, requestRenewalReminderAction, resumeSubscriptionAction } from '@/ee/actions/billing.actions'
-import type { CancelFlowState } from '@/ee/services/billing.service'
+import type { CancelFlowState } from '@/ee/services/billing'
 import type { CancelFlowActivity } from '@/ee/services/cancel-flow-activity.service'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'

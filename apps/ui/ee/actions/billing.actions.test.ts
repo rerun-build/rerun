@@ -3,7 +3,7 @@ import { createTranslator } from 'use-intl'
 import frenchErrors from '@rerun/i18n/messages/fr/errors.json'
 
 import { requireAdminContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
-import * as billing from '@/ee/services/billing.service'
+import * as billing from '@/ee/services/billing'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { stripe } from '@/ee/lib/billing/stripe'
 import {
@@ -25,7 +25,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: vi.fn(), requireWorkspaceId: vi.fn() }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: async () => ({ workspace: { id: 42, organization_id: null } }) }))
 vi.mock('@/app/api/_services/getting-started.service', () => ({ markPaymentMethodAdded: vi.fn() }))
-vi.mock('@/ee/services/billing.service', () => ({
+vi.mock('@/ee/services/billing', () => ({
     PLAN_CARD_SETUP_KIND: 'plan_card_setup',
     acceptPlanTerms: vi.fn(),
     changePlan: vi.fn(),

@@ -7,7 +7,7 @@ import { applyLifetimeAddonsSubscription, changeLifetimeMachine, createLifetimeA
 const m = vi.hoisted(() => ({ createServiceRoleClient: vi.fn(), findWorkspaceId: vi.fn(), syncWorkspaceAppSlots: vi.fn(), ensureStripeCustomer: vi.fn(), readNextInvoice: vi.fn(), updateWithPayment: vi.fn(), assertMachineFits: vi.fn(), readMachine: vi.fn(), applyMachineSize: vi.fn() }))
 
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: m.createServiceRoleClient }))
-vi.mock('./billing.service', () => ({
+vi.mock('./billing', () => ({
     findWorkspaceId: m.findWorkspaceId,
     ensureStripeCustomer: m.ensureStripeCustomer,
     readNextInvoice: m.readNextInvoice,

@@ -7,7 +7,7 @@ import {
     markSubscriptionCanceled,
     markSubscriptionPastDue,
     stampFirstPlanPayment,
-} from '@/ee/services/billing.service'
+} from '@/ee/services/billing'
 import { reportPlanInvoicePaid, reportSubscriptionCancelRequested } from '@/ee/services/billing-analytics.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
@@ -27,7 +27,7 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     stripe: (await import('@/ee/test/stripe-fake')).fakeStripe(),
     subscriptionOfInvoice: vi.fn(),
 }))
-vi.mock('@/ee/services/billing.service', () => ({
+vi.mock('@/ee/services/billing', () => ({
     PLAN_CARD_SETUP_KIND: 'plan_card_setup',
     adoptCheckoutPaymentMethodAsDefault: vi.fn(),
     applyCardSetupSession: vi.fn(),

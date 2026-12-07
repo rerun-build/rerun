@@ -12,7 +12,7 @@ import { toast } from 'sonner'
 
 import { confirmCardSetupAction, createPlanCardSetupAction, resumeSubscriptionAction } from '@/ee/actions/billing.actions'
 import { runPlanChange } from '@/ee/lib/billing/plan-payment'
-import type { FullPlanSelection, SubscriptionState } from '@/ee/services/billing.service'
+import type { FullPlanSelection, SubscriptionState } from '@/ee/services/billing'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'

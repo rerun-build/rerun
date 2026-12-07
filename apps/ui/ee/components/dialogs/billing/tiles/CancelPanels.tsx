@@ -10,7 +10,7 @@ import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import type { CancelFlowHeader } from '../../cancel-subscription/CancelFlow'
 import { CancelFlowLoader } from '../../cancel-subscription/CancelSubscriptionDialog'
 import type { CancelStep } from '../../cancel-subscription/cancel-flow-copy'
-import type { CancelFlowState } from '@/ee/services/billing.service'
+import type { CancelFlowState } from '@/ee/services/billing'
 import { billingDate, Panel } from './bits'
 import type { PanelProps } from './views'
 

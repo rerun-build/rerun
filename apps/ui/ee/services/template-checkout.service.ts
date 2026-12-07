@@ -11,7 +11,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { AppError } from '@/lib/i18n/action-error'
-import { ensureStripeCustomer } from './billing.service'
+import { ensureStripeCustomer } from './billing'
 import { requirePayoutReadyAccount } from './connect.service'
 import { recordTemplatePurchase } from './template-purchase.service'
 

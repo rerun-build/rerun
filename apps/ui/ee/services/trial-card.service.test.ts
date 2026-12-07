@@ -6,12 +6,12 @@ import { TRIAL_BLOCKED_CARD_REUSE } from '@/ee/lib/billing/trial-card'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { reportTrialSkippedForCardReuse } from './billing-analytics.service'
-import { checkoutPaymentMethodId, findWorkspaceId } from './billing.service'
+import { checkoutPaymentMethodId, findWorkspaceId } from './billing'
 import { enforceTrialCardClaim } from './trial-card.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('./billing.service', () => ({ findWorkspaceId: vi.fn(), checkoutPaymentMethodId: vi.fn() }))
+vi.mock('./billing', () => ({ findWorkspaceId: vi.fn(), checkoutPaymentMethodId: vi.fn() }))
 vi.mock('./billing-analytics.service', () => ({ reportTrialSkippedForCardReuse: vi.fn() }))
 
 const WORKSPACE_ID = 42

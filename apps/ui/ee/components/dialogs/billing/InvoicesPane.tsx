@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 import { listInvoicesAction } from '@/ee/actions/billing.actions'
-import type { InvoiceSummary } from '@/ee/services/billing.service'
+import type { InvoiceSummary } from '@/ee/services/billing'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ExternalLinkIcon } from '@/lib/icons'
 

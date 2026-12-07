@@ -36,7 +36,7 @@ const { startTemplateCheckoutAction } = await import('./template-purchase.action
 const { createWorkspaceAction } = await import('@/app/api/_actions/workspace.actions')
 const { listChangelogAction } = await import('@/app/api/_actions/changelog.actions')
 const { startAppTrial } = await import('@/app/api/v1/onboarding/_lib/start-trial')
-const { ensureStripeCustomer, startCardlessTrial } = await import('@/ee/services/billing.service')
+const { ensureStripeCustomer, startCardlessTrial } = await import('@/ee/services/billing')
 
 type Action = (...args: unknown[]) => Promise<unknown>
 const actionsOf = (module: object, except: string[] = []) => Object.entries(module).filter(([name, value]) => typeof value === 'function' && name.endsWith('Action') && !except.includes(name)) as [string, Action][]

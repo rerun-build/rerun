@@ -1,5 +1,5 @@
 import type { ReferralOverview } from '@/ee/lib/billing/referral'
-import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing.service'
+import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing'
 import type { AppSlug } from '@/lib/apps/types'
 
 import type { AppSlotsState } from '../AppsSection'

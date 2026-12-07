@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
-import type { SubscriptionState } from '@/ee/services/billing.service'
+import type { SubscriptionState } from '@/ee/services/billing'
 
 import { PlanPanel } from './PlanPanel'
 import type { TilesData } from './views'

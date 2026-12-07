@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { getLifetimeBillingStateAction, getSubscriptionStateAction } from '@/ee/actions/billing.actions'
-import type { SubscriptionState } from '@/ee/services/billing.service'
+import type { SubscriptionState } from '@/ee/services/billing'
 import type { LifetimeBillingState } from '@/ee/services/lifetime-addons.service'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { Button } from '@/components/ui/button'
