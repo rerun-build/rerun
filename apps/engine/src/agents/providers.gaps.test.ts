@@ -453,6 +453,19 @@ describe('resolveModel on the codex subscription', () => {
         expect(codexAppServerCalls.map(call => call.defaultSettings.sandboxPolicy)).toEqual(['danger-full-access', 'read-only'])
     })
 
+    it('lets a check-in call the Rerun tools, and declines anything else Codex asks to do there', async () => {
+        resolveModel(agentOn('codex', 'gpt-5.5', { CODEX_OAUTH_TOKEN: 't' }))
+        resolveModel(agentOn('codex', 'gpt-5.5', { CODEX_OAUTH_TOKEN: 't' }), undefined, undefined, [], { readOnly: true })
+        const [conversation, checkin] = codexAppServerCalls.map(call => call.defaultSettings)
+        expect(conversation).toMatchObject({ approvalPolicy: 'never', autoApprove: true })
+        expect(checkin).toMatchObject({ approvalPolicy: 'on-request', autoApprove: false })
+        const elicitation = (kind: string, serverName = 'rerun') => ({ id: 1, method: 'mcpServer/elicitation/request' as const, params: { threadId: 't', serverName, _meta: { codex_approval_kind: kind } } })
+        await expect(checkin.serverRequests.onMcpElicitation(elicitation('mcp_tool_call'))).resolves.toEqual({ action: 'accept', content: {} })
+        await expect(checkin.serverRequests.onMcpElicitation(elicitation('other'))).resolves.toBeUndefined()
+        await expect(checkin.serverRequests.onMcpElicitation(elicitation('mcp_tool_call', 'other'))).resolves.toBeUndefined()
+        expect(checkin.serverRequests.onCommandExecutionApproval).toBeUndefined()
+    })
+
     it('keeps the web search off for an agent without the web', () => {
         const agent = agentOn('codex', 'gpt-5.5', { CODEX_OAUTH_TOKEN: 't' })
         agent.config.tools.web = false

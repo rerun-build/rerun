@@ -389,15 +389,25 @@ function codexExecProvider(agent: LoadedAgent) {
     })
 }
 
+// A check-in runs in Codex's read-only sandbox, where a call to a Rerun tool needs an approval: with
+// `never` Codex declines every one and the check-in reads nothing (RER-814). Only the tool calls are
+// approved, a command or a file change Codex asks for stays declined.
+const CODEX_READ_ONLY_APPROVALS: Pick<CodexAppServerSettings, 'approvalPolicy' | 'sandboxPolicy' | 'autoApprove' | 'serverRequests'> = {
+    approvalPolicy: 'on-request',
+    sandboxPolicy: 'read-only',
+    autoApprove: false,
+    serverRequests: {
+        onMcpElicitation: async request => (request.params.serverName === BRIDGE_SERVER_NAME && request.params._meta?.codex_approval_kind === 'mcp_tool_call' ? { action: 'accept', content: {} } : undefined),
+    },
+}
+
 // The chat/run transport. Only the app-server emits real text deltas — exec returns the whole turn
 // as a single chunk, which would leave the chat blank for the length of an agentic loop.
 function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpServer[] = [], options: CliModelOptions = {}) {
     return createCodexAppServer({
         defaultSettings: {
             ...codexShared(agent),
-            approvalPolicy: 'never',
-            sandboxPolicy: options.readOnly ? 'read-only' : 'danger-full-access',
-            autoApprove: true,
+            ...(options.readOnly ? CODEX_READ_ONLY_APPROVALS : { approvalPolicy: 'never', sandboxPolicy: 'danger-full-access', autoApprove: true }),
             // A thread written to disk, so the next message can resume it: the run passes its id
             // back (see `codexThreadToResume`), and Codex keys OpenAI's prompt cache on it.
             threadMode: 'persistent',
