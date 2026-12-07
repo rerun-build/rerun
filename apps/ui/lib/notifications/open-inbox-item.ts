@@ -23,7 +23,7 @@ export function openInboxItem(item: Pick<InboxItem, 'id' | 'agentId' | 'latestSe
 export function markInboxItemRead(item: Pick<InboxItem, 'id' | 'sessionIds' | 'mention'>): void {
     if (item.mention) return useMentionsStore.getState().markRead([item.mention.id])
     if (item.sessionIds) void useUnseenRunsStore.getState().markSeen(item.sessionIds)
-    else useBoardStore.getState().setSessionStatus(item.id, 'idle')
+    else useBoardStore.getState().markSessionsHandled([item.id])
 }
 
 // The Chief of Staff has no tile on the board: its conversation opens in its column.

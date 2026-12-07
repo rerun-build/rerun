@@ -55,7 +55,6 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
     const [history, setHistory] = useState<SessionHistoryEntry[] | null>(null)
     const [adopting, setAdopting] = useState<string | null>(null)
     const attention = useAttentionSessions(agentId)
-    const setSessionStatus = useBoardStore(s => s.setSessionStatus)
     const markSessionsHandled = useBoardStore(s => s.markSessionsHandled)
     // What runs right now comes from the board's live statuses, not from the history.
     const sessions = useBoardStore(s => s.sessions)
@@ -230,7 +229,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                     {(filter === 'all' || filter === 'needs') &&
                         inboxItems.map(item => (
                             <InboxThreadActions key={item.id} value={inboxActions}>
-                                <InboxRow item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => setSessionStatus(item.id, 'idle')} Menu={InboxThreadMenu} />
+                                <InboxRow item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => markSessionsHandled([item.id])} Menu={InboxThreadMenu} />
                             </InboxThreadActions>
                         ))}
                     {filter === 'needs' && inboxItems.length === 0 && <p className="px-3 py-6 text-center text-xs text-muted-foreground">{t('emptyNeeds')}</p>}

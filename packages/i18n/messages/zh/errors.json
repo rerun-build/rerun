@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "此请求已被回复。",
     "coworkerStillWorking": "同事仍在工作，请稍后重试。",
     "coworkerSwitchedOff": "这位同事已关闭，无法运行。",
+    "coworkerSwitchedOffByHand": "这位同事已关闭。请在它的面板中重新开启。",
+    "coworkerInactiveNoSlot": "这位同事处于停用状态：您的套餐没有空闲的同事名额。请在同事面板中启用它。",
     "heldMessageRunFailed": "无法运行这条消息，请稍后重试。",
     "accountNotFound": "未找到账户",
     "templateNotFound": "未找到模板",

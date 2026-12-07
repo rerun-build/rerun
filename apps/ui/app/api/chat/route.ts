@@ -11,6 +11,7 @@ import { sendTurn } from '@/lib/chat/send-turn'
 import { supportsMessageEdit } from '@/lib/engine/client'
 import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { isConversationId } from '@/lib/chat/conversation-id'
+import { agentTargetRefusal, COWORKER_UNAVAILABLE } from '@/lib/chat/agent-target-refusal'
 import { installSessionTitle, parseInstallMessage } from '@/lib/chat/install-marker'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { preferredLanguage } from '@/lib/foreman/language'
@@ -113,10 +114,13 @@ export async function POST(request: Request) {
 
     // The Chief of Staff is talked to on its own route, which writes its brief and keeps each
     // member's conversations apart.
-    const target = await resolveAgentTarget(agentId, 'use', actor).catch(() => null)
-    if (!target || target.engineAgentId === FOREMAN_AGENT_ID) {
-        return Response.json({ error: 'Coworker not configured or not found' }, { status: 400 })
+    let target: Awaited<ReturnType<typeof resolveAgentTarget>>
+    try {
+        target = await resolveAgentTarget(agentId, 'use', actor)
+    } catch (err) {
+        return agentTargetRefusal(err)
     }
+    if (target.engineAgentId === FOREMAN_AGENT_ID) return Response.json({ error: COWORKER_UNAVAILABLE }, { status: 400 })
     // An older engine drops `replaceFrom` and only appends: the edit would show, then the old
     // messages would come back with the next reload.
     if (replaceFrom && !(await supportsMessageEdit(target.conn))) {

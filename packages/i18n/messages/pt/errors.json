@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "Este pedido já foi respondido.",
     "coworkerStillWorking": "O coworker ainda está trabalhando. Tente novamente em instantes.",
     "coworkerSwitchedOff": "Este coworker está desligado e não pode trabalhar.",
+    "coworkerSwitchedOffByHand": "Este coworker está desligado. Ligue-o de novo pelo painel dele.",
+    "coworkerInactiveNoSlot": "Este coworker está inativo: seu plano não tem vaga livre para coworkers. Ative-o pelo painel dele.",
     "heldMessageRunFailed": "Não foi possível executar esta mensagem. Tente novamente em instantes.",
     "accountNotFound": "Conta não encontrada",
     "templateNotFound": "Template não encontrado",

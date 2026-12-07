@@ -86,7 +86,9 @@
         "featureUnavailable": "Refusal of a feature the organization (an agency) that runs the workspace has switched off for its client. The client never learns the agency's settings: say it is not available here.",
         "organizationModelKeyRefused": "An agency pasted an OpenRouter API key that OpenRouter's check refused.",
         "organizationModelUnknown": "An agency typed the id of an AI model that OpenRouter does not list. {model} is that id, like anthropic/claude-sonnet-4.5: keep it as it is.",
-        "twoStepSetupUncertain": "Shown when turning two-step verification on failed half way and could not be undone: the account may ask for a second step the person never got backup codes for, so they must reach support before signing out."
+        "twoStepSetupUncertain": "Shown when turning two-step verification on failed half way and could not be undone: the account may ask for a second step the person never got backup codes for, so they must reach support before signing out.",
+        "coworkerSwitchedOffByHand": "Shown in the chat when someone sends a message to a coworker a member switched off by hand.",
+        "coworkerInactiveNoSlot": "Shown in the chat when someone sends a message to a coworker the plan switched off because it has no free coworker slot."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -145,6 +147,8 @@
     "requestAlreadyAnswered": "This request was already answered.",
     "coworkerStillWorking": "The coworker is still working. Try again in a moment.",
     "coworkerSwitchedOff": "This coworker is switched off and cannot run.",
+    "coworkerSwitchedOffByHand": "This coworker is switched off. Switch it back on from its panel.",
+    "coworkerInactiveNoSlot": "This coworker is inactive: your plan has no free coworker slot. Activate it from the coworker panel.",
     "heldMessageRunFailed": "Could not run this message. Try again in a moment.",
     "accountNotFound": "Account not found",
     "templateNotFound": "Template not found",

@@ -31,7 +31,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { BellIcon, CheckIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
@@ -134,25 +134,39 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
         renameAgent(agent.id, trimmed)
     }, [name, agent.id, agent.name, agent.kind, renameAgent, errorText])
 
+    const showConfig = useEffectEvent((detail: Awaited<ReturnType<typeof getAgentDetailAction>>, instructions: Awaited<ReturnType<typeof loadMemberInstructionsAction>> | null) => {
+        if (!detail) {
+            setError(t('unreachable'))
+            return
+        }
+        setOwnInstructions(instructions !== null)
+        form.reset({
+            soul: detail.soul,
+            verbosity: detail.config.verbosity,
+            instructions: instructions?.instructions ?? '',
+        })
+    })
+    const showUnreachable = useEffectEvent(() => setError(t('unreachable')))
+
+    // What a coworker read before the panel moved to another one never lands in this form: saved, it
+    // would write the first one's soul onto the second.
     useEffect(() => {
+        let current = true
         setLoading(true)
         Promise.all([getAgentDetailAction(agent.id), agent.kind === 'foreman' ? loadMemberInstructionsAction() : null])
             .then(([detail, instructions]) => {
-                if (!detail) {
-                    setError(t('unreachable'))
-                    return
-                }
-                setOwnInstructions(instructions !== null)
-                form.reset({
-                    soul: detail.soul,
-                    verbosity: detail.config.verbosity,
-                    instructions: instructions?.instructions ?? '',
-                })
+                if (current) showConfig(detail, instructions)
             })
-            .catch(() => setError(t('unreachable')))
-            .finally(() => setLoading(false))
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [agent.id, switchedOff])
+            .catch(() => {
+                if (current) showUnreachable()
+            })
+            .finally(() => {
+                if (current) setLoading(false)
+            })
+        return () => {
+            current = false
+        }
+    }, [agent.id, agent.kind, switchedOff])
 
     const handleSave = form.handleSubmit(async ({ soul, verbosity, instructions }) => {
         setError(null)

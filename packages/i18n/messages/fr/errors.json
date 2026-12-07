@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "Cette demande a déjà reçu une réponse.",
     "coworkerStillWorking": "Le coworker travaille encore. Réessayez dans un instant.",
     "coworkerSwitchedOff": "Ce coworker est éteint et ne peut pas travailler.",
+    "coworkerSwitchedOffByHand": "Ce coworker est éteint. Rallumez-le depuis son panneau.",
+    "coworkerInactiveNoSlot": "Ce coworker est inactif : votre offre n'a plus de place libre pour un coworker. Activez-le depuis son panneau.",
     "heldMessageRunFailed": "Impossible de lancer ce message. Réessayez dans un instant.",
     "accountNotFound": "Compte introuvable",
     "templateNotFound": "Template introuvable",

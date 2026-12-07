@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "Dit verzoek is al beantwoord.",
     "coworkerStillWorking": "De coworker is nog bezig. Probeer het zo opnieuw.",
     "coworkerSwitchedOff": "Deze coworker staat uit en kan niet werken.",
+    "coworkerSwitchedOffByHand": "Deze coworker staat uit. Zet hem weer aan vanuit zijn paneel.",
+    "coworkerInactiveNoSlot": "Deze coworker is inactief: je abonnement heeft geen vrije plek voor een coworker. Activeer hem vanuit zijn paneel.",
     "heldMessageRunFailed": "Dit bericht kon niet worden uitgevoerd. Probeer het zo opnieuw.",
     "accountNotFound": "Account niet gevonden",
     "templateNotFound": "Template niet gevonden",

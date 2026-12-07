@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "Această cerere a primit deja un răspuns.",
     "coworkerStillWorking": "Coworkerul încă lucrează. Încercați din nou în câteva momente.",
     "coworkerSwitchedOff": "Acest coworker este oprit și nu poate lucra.",
+    "coworkerSwitchedOffByHand": "Acest coworker este oprit. Porniți-l din nou din panoul lui.",
+    "coworkerInactiveNoSlot": "Acest coworker este inactiv: planul dumneavoastră nu mai are niciun loc liber pentru coworkeri. Activați-l din panoul coworkerului.",
     "heldMessageRunFailed": "Mesajul nu a putut fi rulat. Încercați din nou în câteva momente.",
     "accountNotFound": "Contul nu a fost găsit",
     "templateNotFound": "Șablonul nu a fost găsit",

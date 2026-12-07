@@ -6,7 +6,7 @@ import { seedSessionTitle } from '@/lib/chat/session-title'
 import { parseTriggerTarget } from '@/lib/triggers/trigger-path'
 import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeldMessage } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
-import { refusal } from '@/lib/i18n/action-error'
+import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
 import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, type Usage } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -68,10 +68,10 @@ async function fetchAgentRow(agentId: string) {
 
 // An agent is switched off because the plan has no slot for it, because someone switched it off, or
 // because the template subscription it came from ended, and only the last one the user cannot undo.
-function disabledMessage(reason: string | null): string {
-    if (reason === SWITCHED_OFF_BY_HAND) return 'This coworker is switched off. Switch it back on from its panel.'
-    if (isPlanLimited(reason)) return 'This coworker is inactive: your plan has no free coworker slot. Activate it from the coworker panel.'
-    return 'This coworker is disabled: the template subscription it came from has ended.'
+function disabledError(reason: string | null): AppError {
+    if (reason === SWITCHED_OFF_BY_HAND) return new AppError('coworkerSwitchedOffByHand')
+    if (isPlanLimited(reason)) return new AppError('coworkerInactiveNoSlot')
+    return new AppError('templateSubscriptionEnded')
 }
 
 function buildTarget(row: NonNullable<Awaited<ReturnType<typeof fetchAgentRow>>>, engine: WorkspaceEngine | null): AgentChatTarget {
@@ -80,7 +80,7 @@ function buildTarget(row: NonNullable<Awaited<ReturnType<typeof fetchAgentRow>>>
     // that was asleep when that ran would otherwise still answer.
     // Only a coworker of the board takes a plan slot or comes from a template: a mark an older hub left
     // on the Chief of Staff's row never switches it off.
-    if (row.disabled_at && agentKindPolicy(row.kind).onBoard) throw new Error(disabledMessage(row.disabled_reason))
+    if (row.disabled_at && agentKindPolicy(row.kind).onBoard) throw disabledError(row.disabled_reason)
     if (!row.engine_agent_id) throw new Error('Coworker not configured or not found')
 
     if (!engine) throw new NoEngineError()

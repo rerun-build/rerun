@@ -141,7 +141,10 @@ describe('resolveAgentTarget', () => {
         await expect(resolveAgentTarget('a1', 'use', workspaceActor(1))).rejects.toThrow(/no free coworker slot/)
 
         row = { ...row, disabled_reason: 'template_revoked' }
-        await expect(resolveAgentTarget('a1', 'use', workspaceActor(1))).rejects.toThrow(/template subscription it came from has ended/)
+        await expect(resolveAgentTarget('a1', 'use', workspaceActor(1))).rejects.toMatchObject({ code: 'templateSubscriptionEnded' })
+
+        row = { ...row, disabled_reason: 'manual' }
+        await expect(resolveAgentTarget('a1', 'use', workspaceActor(1))).rejects.toMatchObject({ code: 'coworkerSwitchedOffByHand' })
     })
 
     it('refuses an agent the engine does not know yet', async () => {

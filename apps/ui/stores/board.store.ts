@@ -271,6 +271,11 @@ const kickoffsInFlight = new Map<string, Promise<KickoffResult>>()
 const LOOK_SAVE_DELAY_MS = 400
 const pendingLookSaves = new Map<string, { timer: ReturnType<typeof setTimeout>; previous: CoworkerLook | null }>()
 
+// A Box resized on the board is drawn at its new size while the hand moves: the size it had when the
+// drag started is the one a failed save puts back.
+type BoxRect = Pick<SpacePublic, 'col_start' | 'row_start' | 'col_end' | 'row_end'>
+const resizeOrigins = new Map<string, BoxRect>()
+
 function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
     const inFlight = kickoffsInFlight.get(pending.agentId)
     if (inFlight) return inFlight
@@ -747,12 +752,17 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     },
 
     renameAgent: (id, name) => {
+        const previous = get().agents.find(a => a.id === id)?.name
         set(state => ({
             agents: state.agents.map(a => (a.id === id ? { ...a, name } : a)),
         }))
         renameAgentAction(id, name)
             .then(res => set(state => ({ agents: state.agents.map(a => (a.id === id ? { ...a, handle: res.handle } : a)) })))
-            .catch(() => {})
+            .catch(() => {
+                // A name typed again in the meantime is the one to keep.
+                if (previous !== undefined) set(state => ({ agents: state.agents.map(a => (a.id === id && a.name === name ? { ...a, name: previous } : a)) }))
+                toast.error(translated('builder.boardToasts.renameAgentFailed'), { description: translated('builder.boardToasts.checkConnection') })
+            })
     },
 
     setAgentLook: (id, look) => {
@@ -808,6 +818,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         })
     },
 
+    // The chat moving its own conversation along: unconditional, unlike a « Mark as read », which goes
+    // through markSessionsHandled and never overwrites a conversation that started working again.
     setSessionStatus: (sessionId, status) => {
         supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status }).eq('id', sessionId).then()
         const session = get().sessions.find(s => s.id === sessionId)
@@ -830,19 +842,30 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         const ids = sessionIds.filter(id => !kept.has(id))
         if (ids.length === 0) return
 
+        const cleared = new Set(ids)
+        const before = new Map(targets.map(s => [s.id, s.status]))
+        const agentIds = new Set(targets.map(s => s.agentId))
+        const recompute = () => {
+            for (const agentId of agentIds) get()._recomputeAgentStatus(agentId)
+        }
+
         supabase
             .from('sessions')
             .update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' })
             .in('id', ids)
             .in('status', [...statuses])
-            .then()
+            .then(({ error }) => {
+                if (!error) return
+                // Only what this call cleared goes back: a conversation that moved on since keeps its state.
+                set(state => ({ sessions: state.sessions.map(s => (before.has(s.id) && s.status === 'idle' ? { ...s, status: before.get(s.id)! } : s)) }))
+                recompute()
+                toast.error(translated('builder.boardToasts.markReadFailed'), { description: translated('builder.boardToasts.checkConnection') })
+            })
 
-        const cleared = new Set(ids)
-        const agentIds = new Set(targets.map(s => s.agentId))
         set(state => ({
             sessions: state.sessions.map(s => (cleared.has(s.id) ? { ...s, status: 'idle' as SessionStatus } : s)),
         }))
-        for (const agentId of agentIds) get()._recomputeAgentStatus(agentId)
+        recompute()
     },
 
     setLiveLinks: links => {
@@ -985,10 +1008,23 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             refuseUnmanagedBox()
             return
         }
+        const current = get().spaces.find(s => s.id === id)
+        const origin = current && { ...current, ...resizeOrigins.get(id) }
+        resizeOrigins.delete(id)
         set(state => ({
             spaces: state.spaces.map(s => (s.id === id ? { ...s, ...patch } : s)),
         }))
-        supabase.from('spaces').update<Database['public']['Tables']['spaces']['Update']>(patch).eq('id', id).then()
+        supabase
+            .from('spaces')
+            .update<Database['public']['Tables']['spaces']['Update']>(patch)
+            .eq('id', id)
+            .then(({ error }) => {
+                if (!error) return
+                const keys = Object.keys(patch) as (keyof typeof patch)[]
+                // A Box changed again in the meantime keeps what it was changed to.
+                if (origin) set(state => ({ spaces: state.spaces.map(s => (s.id === id && keys.every(key => s[key] === patch[key]) ? { ...s, ...Object.fromEntries(keys.map(key => [key, origin[key]])) } : s)) }))
+                toast.error(translated('builder.boardToasts.resizeBoxFailed'), { description: translated('builder.boardToasts.checkConnection') })
+            })
     },
 
     // Un agent est dessiné à ses propres col/row, pas relativement à sa Box : la déplacer, c'est
@@ -1059,6 +1095,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     },
 
     _setResizingSpaceId: id => {
+        const space = id ? get().spaces.find(s => s.id === id) : undefined
+        if (space) resizeOrigins.set(space.id, { col_start: space.col_start, row_start: space.row_start, col_end: space.col_end, row_end: space.row_end })
         set({ _resizingSpaceId: id })
     },
 
@@ -1067,7 +1105,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             refuseUnmanagedBox()
             return
         }
-        renameSpaceAction(id, name).catch(() => {})
+        // The name on the board only changes once the row does, through realtime: a refusal leaves it as it was.
+        renameSpaceAction(id, name).catch(() => toast.error(translated('builder.boardToasts.renameBoxFailed'), { description: translated('builder.boardToasts.checkConnection') }))
     },
 
     deleteSpace: (id, viewer) => {

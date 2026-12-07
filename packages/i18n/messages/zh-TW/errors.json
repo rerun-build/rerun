@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "此請求已經回覆過了。",
     "coworkerStillWorking": "同事仍在工作中，請稍後再試。",
     "coworkerSwitchedOff": "這位同事已關閉，無法執行。",
+    "coworkerSwitchedOffByHand": "這位同事已關閉。請在它的面板中重新開啟。",
+    "coworkerInactiveNoSlot": "這位同事處於停用狀態：您的方案沒有空的同事名額。請在同事面板中啟用它。",
     "heldMessageRunFailed": "無法執行這則訊息，請稍後再試。",
     "accountNotFound": "找不到帳號",
     "templateNotFound": "找不到範本",

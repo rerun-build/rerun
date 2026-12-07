@@ -56,6 +56,8 @@
     "requestAlreadyAnswered": "כבר ניתנה תשובה לבקשה הזו.",
     "coworkerStillWorking": "העמית עדיין עובד. יש לנסות שוב בעוד רגע.",
     "coworkerSwitchedOff": "העמית הזה כבוי ואינו יכול לעבוד.",
+    "coworkerSwitchedOffByHand": "העמית הזה כבוי. אפשר להפעיל אותו מחדש מהחלונית שלו.",
+    "coworkerInactiveNoSlot": "העמית הזה לא פעיל: אין משבצת עמית פנויה בתוכנית שלך. אפשר להפעיל אותו מחלונית העמית.",
     "heldMessageRunFailed": "לא ניתן להריץ את ההודעה הזו. יש לנסות שוב בעוד רגע.",
     "accountNotFound": "החשבון לא נמצא",
     "templateNotFound": "התבנית לא נמצאה",

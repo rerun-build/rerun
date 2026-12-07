@@ -9,9 +9,11 @@ import * as engine from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AppError } from '@/lib/i18n/action-error'
 import { POST } from './route'
 
 vi.mock('@/lib/i18n/request-locale', () => ({ requestTimeZone: vi.fn(async () => 'Europe/Paris') }))
+vi.mock('next-intl/server', () => ({ getTranslations: vi.fn(async () => (key: string) => `fr:${key}`) }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn().mockResolvedValue({ userId: 'me', workspace: { id: 7 }, authUser: { app_metadata: {}, user_metadata: {} } }) }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ name: 'Nordlys' }) }))
 vi.mock('@/lib/services/embed', () => ({ embedTextShared: vi.fn().mockResolvedValue(null) }))
@@ -57,6 +59,27 @@ describe('POST /api/chat', () => {
 
     afterEach(() => {
         vi.useRealTimers()
+    })
+
+    // A coworker switched off, or inactive for want of a slot, says so in the person's language rather
+    // than passing for one that does not exist.
+    it('answers why the coworker cannot be talked to', async () => {
+        vi.mocked(resolveAgentTarget).mockRejectedValue(new AppError('coworkerInactiveNoSlot'))
+
+        const response = await POST(request({}))
+
+        expect(response.status).toBe(400)
+        expect(await response.json()).toEqual({ error: 'fr:coworkerInactiveNoSlot', code: 'coworkerInactiveNoSlot' })
+        expect(engine.chat).not.toHaveBeenCalled()
+    })
+
+    it('answers a coworker out of reach as one that does not exist', async () => {
+        vi.mocked(resolveAgentTarget).mockRejectedValue(new AuthorizationError('coworkerNotFound'))
+
+        const response = await POST(request({}))
+
+        expect(response.status).toBe(400)
+        expect(await response.json()).toEqual({ error: 'Coworker not configured or not found' })
     })
 
     it('answers not found, without a lookup, for an engine session id sent as the conversation', async () => {

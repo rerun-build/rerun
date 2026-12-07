@@ -5,6 +5,7 @@ import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { isConversationId } from '@/lib/chat/conversation-id'
+import { agentTargetRefusal, COWORKER_UNAVAILABLE } from '@/lib/chat/agent-target-refusal'
 import { answerOnTheSide, sideQuestionError } from '@/lib/chat/side-question.server'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 
@@ -22,8 +23,13 @@ export async function POST(request: Request) {
     if (!parsed.success) return Response.json({ error: 'Invalid request body' }, { status: 400 })
     const { agentId, sessionId, question, connectionId, model } = parsed.data
 
-    const target = await resolveAgentTarget(agentId, 'use', actor).catch(() => null)
-    if (!target || target.engineAgentId === FOREMAN_AGENT_ID) return Response.json({ error: 'Coworker not configured or not found' }, { status: 400 })
+    let target: Awaited<ReturnType<typeof resolveAgentTarget>>
+    try {
+        target = await resolveAgentTarget(agentId, 'use', actor)
+    } catch (err) {
+        return agentTargetRefusal(err)
+    }
+    if (target.engineAgentId === FOREMAN_AGENT_ID) return Response.json({ error: COWORKER_UNAVAILABLE }, { status: 400 })
 
     let engineSessionId: string | undefined
     if (sessionId) {
