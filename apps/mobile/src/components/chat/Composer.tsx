@@ -53,9 +53,6 @@ type ComposerProps = {
     // The symbols this composer serves: the Chief of Staff has no skill, so no `/`.
     triggers?: readonly MentionTrigger[]
     autoFocus?: boolean
-    // False while its page waits beside the one on screen. iOS draws no glass on a view set up off
-    // screen, and never draws it later: the glass is laid again each time the composer comes on screen.
-    onScreen?: boolean
     // The web's `/btw`: from the + menu or typed at the start of the field, the composer asks on the side.
     side?: { mode: boolean; enter: () => void }
     ref?: Ref<ComposerHandle>
@@ -64,12 +61,10 @@ type ComposerProps = {
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, onScreen = true, side, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, target, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
-    const [arrivals, setArrivals] = useState({ onScreen, count: 0 })
-    if (arrivals.onScreen !== onScreen) setArrivals({ onScreen, count: arrivals.count + (onScreen ? 1 : 0) })
     const [focused, setFocused] = useState(Boolean(autoFocus))
     const input = useRef<TextInputInstance>(null)
     useImperativeHandle(ref, () => ({ focus: () => input.current?.focus() }), [])
@@ -184,7 +179,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
             {mention && suggestionsShown && <MentionSuggestions trigger={mention.trigger} items={suggestions} listRead={listRead} people={mention.trigger === '@' ? mentionPeople : null} onPick={pickMention} />}
             {/* The glass sits behind the composer rather than around it: laid again, it leaves the field and its focus alone. */}
             <View style={{ borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous', paddingHorizontal: expanded ? spacing.md : spacing.sm, paddingTop: expanded ? spacing.md : spacing.sm, paddingBottom: spacing.sm, gap: spacing.sm }}>
-                <GlassSurface key={`${theme.scheme}:${arrivals.count}`} testID="composer-glass" pointerEvents="none" colorScheme={theme.scheme} glassEffectStyle={glass} style={[StyleSheet.absoluteFill, { borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous' }]} />
+                <GlassSurface key={theme.scheme} testID="composer-glass" pointerEvents="none" colorScheme={theme.scheme} glassEffectStyle={glass} style={[StyleSheet.absoluteFill, { borderRadius: expanded ? radius.xl : radius.pill, borderCurve: 'continuous' }]} />
                 {expanded && target && (
                     <View style={{ paddingHorizontal: spacing.xs }}>
                         <TargetPicker target={target.coworker} choices={target.choices} onPick={target.onPick} />

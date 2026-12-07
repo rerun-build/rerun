@@ -80,26 +80,6 @@ describeOnIos('Composer on an iPad hardware keyboard', () => {
     })
 })
 
-// iOS draws no glass on a view set up off screen (a page of the pager beside the one shown): the glass is
-// laid again when the composer comes on screen, and only then.
-describeOnIos('the composer glass', () => {
-    const composer = (value: string, onScreen: boolean) => <Composer value={value} onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" onScreen={onScreen} />
-
-    it('is laid again when its page comes on screen', async () => {
-        const { rerender } = await render(composer('', false))
-        const offScreen = screen.getByTestId('composer-glass')
-        await rerender(composer('', true))
-        expect(screen.getByTestId('composer-glass')).not.toBe(offScreen)
-    })
-
-    it('stays the same while someone types or the page stays on screen', async () => {
-        const { rerender } = await render(composer('', true))
-        const glass = screen.getByTestId('composer-glass')
-        await rerender(composer('Hello', true))
-        expect(screen.getByTestId('composer-glass')).toBe(glass)
-    })
-})
-
 // Emptied by a send, the field must not keep the height of the lines it held.
 describeOnIos('the composer field height', () => {
     const composer = (value: string) => <Composer value={value} onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" />

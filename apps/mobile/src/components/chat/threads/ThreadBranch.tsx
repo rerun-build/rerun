@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Mask, Path, Pattern, Rect, Stop } from 'react-native-svg'
 import { useTranslations } from 'use-intl'
 
+import { minutesSince } from '@/components/home/board'
 import { AppText } from '@/components/ui/AppText'
 import { Badge, TONES } from '@/components/ui/Badge'
 import { Icon } from '@/components/ui/Icon'
@@ -28,8 +29,6 @@ export function genericOpener(thread: ThreadItem, t: ReturnType<typeof useTransl
     if (thread.source === 'agent' || thread.source === 'delegate') return thread.originAgentName ? t('askedBy', { name: thread.originAgentName }) : t('askedByUnknown')
     return t('started')
 }
-
-export const minutesSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60_000))
 
 // The web's `Stripes fade="right"` turned half a turn: the hatch is strongest at the chevron and
 // fades toward the title.
@@ -105,7 +104,7 @@ export const ThreadBranch = memo(function ThreadBranch({ thread, onOpen }: Threa
                         </View>
                     )}
                     <AppText variant="caption" tone="muted" style={{ fontVariant: ['tabular-nums'] }}>
-                        {timeAgo(minutesSince(thread.createdAt))}
+                        {timeAgo(minutesSince(thread.createdAt) ?? 0)}
                     </AppText>
                     <Icon name="chevron-right" size={11} bold color={theme.mutedForeground} />
                 </Pressable>

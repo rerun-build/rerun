@@ -23,6 +23,7 @@ import { spacing } from '@/theme/tokens'
 
 import { CHAT_HEADER_HEIGHT, ChatHeader } from './ChatHeader'
 import { CONTROL } from './ComposerControls'
+import { GENERAL_PAGE_ID, generalPaneKey } from './conversation-pages'
 import { stateOf } from './conversation-sections'
 import { BLUR_ABOVE_FOOTER, ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
@@ -101,7 +102,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const [bornId, setBornId] = useState<string | null>(null)
     const conversationId = general ? generalId : (sessionId ?? bornId)
     const conversation = conversationId ? conversations.find(item => item.id === conversationId) : undefined
-    const { resume, dismiss: dismissResume, settle: settleResume } = useOpenChats(FOREMAN_AGENT_ID, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
+    const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(FOREMAN_AGENT_ID, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
     const threadsCaller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
     const generalThreads = useGeneralThreads(threadsCaller, FOREMAN_AGENT_ID, conversations)
     const { openThread, backToGeneral } = useThreadNavigation(FOREMAN_AGENT_ID, generalId)
@@ -166,17 +167,26 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
 
     const threadArchive = useConversationArchive({ onGone: backToGeneral, reload: loadConversations })
 
-    // A new thread born from its first send: the route takes its id, the list names it.
+    // A new thread born from its first send: the route takes its id, the list names it, and the
+    // person's other devices learn it is the one picked.
     const onThreadCreated = useCallback(
         (id: string) => {
             setBornId(id)
+            pickChat(id)
             router.setParams({ id })
+            loadConversations()
+        },
+        [pickChat, loadConversations]
+    )
+
+    const [bornGeneralId, setBornGeneralId] = useState<string | null>(null)
+    const onGeneralCreated = useCallback(
+        (id: string) => {
+            setBornGeneralId(id)
             loadConversations()
         },
         [loadConversations]
     )
-
-    const onGeneralCreated = useCallback(() => loadConversations(), [loadConversations])
 
     const continueResume = (id: string) => {
         settleResume()
@@ -187,6 +197,9 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const greeting = greetOwed && conversationsLoaded && !generalId ? FOREMAN_KICKOFF_MARKER : undefined
     const engine = surface === 'engine'
     const threadId = general ? null : conversationId
+    // What the search asked is sent by the pane it opened: mounted again on a General the list names
+    // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
+    const paneKey = !openedAsGeneral ? 'thread' : ask ? GENERAL_PAGE_ID : generalPaneKey(generalId, bornGeneralId)
 
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
@@ -195,6 +208,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                 <LoadingConversation />
             ) : (
                 <ConversationPane
+                    key={paneKey}
                     coworker={foreman}
                     makeEndpoints={() => foremanEndpoints(() => filesOnEngineRef.current, { general })}
                     initialSessionId={general ? generalId : sessionId}

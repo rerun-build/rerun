@@ -110,8 +110,6 @@ type ConversationPaneProps = {
     onStatusChange: () => void
     // Where the conversation opens on the web, which draws every block.
     webUrl: string
-    // False on the pager's neighbouring pages, mounted but off screen.
-    onScreen?: boolean
     // The coworker that opened this conversation on this one, when it was not a person.
     startedBy?: StartedBy | null
     // Sent once the conversation's history is in, the text someone asked from the search.
@@ -138,7 +136,7 @@ export function ConversationPane(props: ConversationPaneProps) {
     )
 }
 
-function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, limitResumesAt = null, updatedAt = null, onStatusChange, webUrl, onScreen = true, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
+function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, limitResumesAt = null, updatedAt = null, onStatusChange, webUrl, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
     noteRender('ConversationPane')
     const { session, me } = useAuth()
     const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
@@ -151,6 +149,16 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const scroll = useRef<ScrollViewInstance>(null)
     // The transcript a conversation opens on is shown already at its end; only what comes after scrolls.
     const shownTranscript = useRef(false)
+    // Covered by another screen (a thread pushed on its General, a sheet, the coworker's screen opened
+    // full size), the conversation is off screen: it lets go of the live screen, as the web hides its
+    // thumbnail, marks nothing as seen, and reads its transcript again on the way back if it moved.
+    const [focused, setFocused] = useState(true)
+    useFocusEffect(
+        useCallback(() => {
+            setFocused(true)
+            return () => setFocused(false)
+        }, [])
+    )
     const [endpoints] = useState(makeEndpoints)
     // A message the engine refused while a run held the conversation waits behind it, as on the web:
     // first in line when it came from the queue, behind what already waits when it was typed. And
@@ -161,7 +169,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         endpoints,
         initialSessionId,
         knownUpdatedAt: updatedAt,
-        onScreen,
+        onScreen: focused,
         seekId: focusMessageId,
         onSessionCreated,
         onRefused: (text, behindRunId) => queueRef.current?.enqueue(text, behindRunId, { front: queuedSendRef.current }),
@@ -221,15 +229,6 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const [viewport, setViewport] = useState(0)
     const [threadTop, setThreadTop] = useState(0)
     const [screenBox, setScreenBox] = useState<{ y: number; height: number } | null>(null)
-    // The full screen opened over the conversation drives the coworker's screen: the thread lets go
-    // of its own connection meanwhile, as the web hides its thumbnail.
-    const [focused, setFocused] = useState(true)
-    useFocusEffect(
-        useCallback(() => {
-            setFocused(true)
-            return () => setFocused(false)
-        }, [])
-    )
     const [footerHeight, setFooterHeight] = useState(0)
 
     const keyboard = useKeyboardHeight()
@@ -293,7 +292,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(chat.messages), [chat.messages])
     // The live screen stands in for the run's status while the run works on it.
     const screenShown = chat.history === 'ready' && ((chat.busy && runOnScreen) || !!takeoverPending)
-    const screen = useAgentScreen(coworker.id, screenShown && onScreen && focused)
+    const screen = useAgentScreen(coworker.id, screenShown && focused)
     const screenUnavailable = screen.status === 'error' || screen.status === 'disconnected'
     const screenInThread = screenShown && (!screenUnavailable || !!takeoverPending)
     const visibleTop = scrollTop + raisedAtRest + insets.top + CHAT_HEADER_HEIGHT + SEEN_BAND
@@ -308,13 +307,13 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // shows them from the phone until the transcript comes back.
     const sessionId = chat.sessionId
     useEffect(() => {
-        if (onScreen && chat.fresh) endTiming('chat fresh', `${chat.messages.length} messages`)
-    }, [onScreen, chat.fresh, chat.messages.length])
+        if (focused && chat.fresh) endTiming('chat fresh', `${chat.messages.length} messages`)
+    }, [focused, chat.fresh, chat.messages.length])
     useEffect(() => {
-        if (!onScreen) return
+        if (!focused) return
         setConversationOnScreen(sessionId)
         return () => setConversationOnScreen(null)
-    }, [sessionId, onScreen])
+    }, [sessionId, focused])
 
     // A field in a waiting block sits above the composer: once the keyboard is up, the block's own
     // buttons are scrolled back into view.
@@ -611,7 +610,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             setViewport(event.nativeEvent.layout.height)
                         }}
                         onContentSizeChange={(_, height) => {
-                            if (onScreen && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
+                            if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
                             metrics.current = { ...metrics.current, content: height }
                             if (stuck.current) scroll.current?.scrollToEnd({ animated: shownTranscript.current })
                             else if (restoring.current !== null && chat.history === 'ready' && metrics.current.viewport > 0) {
@@ -741,10 +740,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                 <SideQuestionStrip name={coworker.name} onExit={side.exit} />
                             </Animated.View>
                         )}
-                        <MentionsReadOnScreen sessionId={chat.sessionId} shown={onScreen && chat.history === 'ready'} />
+                        <MentionsReadOnScreen sessionId={chat.sessionId} shown={focused && chat.history === 'ready'} />
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId && onScreen} onScreen={onScreen} side={messageActions.editingId ? undefined : side} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={chat.stop} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} />
                             </Animated.View>
                         )}
                     </View>

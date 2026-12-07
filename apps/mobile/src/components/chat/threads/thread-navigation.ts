@@ -61,5 +61,5 @@ export function useThreadNavigation(agentId: string, generalId: string | null) {
         router.replace({ ...general, params: { ...general.params, [RETURNING]: '1' } })
     }, [navigation, agentId, generalId])
 
-    return { openThread, newThread: () => openThread(NEW_THREAD), backToGeneral }
+    return { openThread, backToGeneral }
 }

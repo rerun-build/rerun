@@ -8,3 +8,10 @@ export const LAST_CONVERSATION = 'last'
 export function generalHref(agentId: string, generalSessionId: string | null | undefined) {
     return { pathname: '/chat/[id]' as const, params: { id: GENERAL_PAGE_ID, to: agentId, ...(generalSessionId ? { general: generalSessionId } : {}) } }
 }
+
+// The key of the General's pane. A General the list names without this pane having created it (it was
+// born on another device) mounts the pane again, on that session; one born from this pane's first send
+// keeps its pane, and the run it is streaming.
+export function generalPaneKey(generalId: string | null, bornHere: string | null): string {
+    return generalId && generalId !== bornHere ? generalId : GENERAL_PAGE_ID
+}

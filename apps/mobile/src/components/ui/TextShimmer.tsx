@@ -3,6 +3,7 @@ import { StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
+import { READING_SIGN } from '@/lib/reading-direction'
 import { useTheme } from '@/theme/theme'
 
 import { MaskedView } from './MaskedView'
@@ -29,7 +30,7 @@ export function TextShimmer({ children, active = true, style }: { children: Text
         return () => cancelAnimation(progress)
     }, [sweeping, width, progress])
 
-    const band = useAnimatedStyle(() => ({ transform: [{ translateX: -BAND_WIDTH + progress.value * (width + BAND_WIDTH) }] }))
+    const band = useAnimatedStyle(() => ({ transform: [{ translateX: READING_SIGN * (-BAND_WIDTH + progress.value * (width + BAND_WIDTH)) }] }))
 
     if (!sweeping) return <View style={style}>{children}</View>
 

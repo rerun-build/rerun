@@ -122,22 +122,6 @@ describe('the conversations left open on a coworker', () => {
         expect(result.current.openIds).toEqual([B, A])
     })
 
-    it('closes a conversation onto its neighbour, and drops the offer of it', async () => {
-        keep([A, B])
-        mockFetch.mockResolvedValue(answer([A, B], B))
-        const { result } = await open()
-        await settled()
-        let next: string | null = null
-        await act(async () => {
-            next = result.current.close(B)
-        })
-        expect(next).toBe(A)
-        expect(result.current.openIds).toEqual([A])
-        expect(result.current.resume).toBeNull()
-        await act(async () => onAppState('background'))
-        expect(mockChange.mock.calls[0][2].changes).toEqual([{ type: 'close', sessionId: B }])
-    })
-
     it('works offline, and owes the hub what changed', async () => {
         keep([A])
         mockFetch.mockRejectedValue(new Error('offline'))

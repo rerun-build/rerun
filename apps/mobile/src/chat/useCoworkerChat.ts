@@ -27,8 +27,9 @@ const OLDER_RETRY_MS = 5_000
 // so it can wait for that run rather than vanish. `onRunStarted` names the run a send started.
 // `knownUpdatedAt`: the version of the conversation in the list the app holds. A transcript kept at
 // that same version is the hub's own: the conversation opens on it ready to act on.
-// `onScreen`: false for a page kept beside the one shown, which reads its transcript again only once
-// it comes back on screen, when the app left meanwhile or the list names another version than the one read.
+// `onScreen`: false while another screen covers the conversation (a thread pushed on its General, a
+// sheet), which reads its transcript again only once it is back on screen, when the app left meanwhile
+// or the list names another version than the one read.
 // A conversation read a page at a time (`endpoints.page`) holds its last turns and reads the older ones
 // with `loadOlder`; `seekId`, a message a link opened it on, is read back to.
 export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, seekId, onSessionCreated, onRefused, onRunStarted }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; seekId?: string; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void; onRunStarted?: (runId: string) => void }) {
@@ -181,8 +182,8 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     useEffect(() => {
         busyRef.current = busy
     }, [busy])
-    // Back from the background, only the page on screen reads again at once; one kept beside it does
-    // when it is shown. So does one whose conversation moved while it was kept: nothing else reads it.
+    // Back from the background, only the conversation on screen reads again at once; a covered one
+    // does when it is shown. So does one whose conversation moved while it was covered: nothing else reads it.
     const onScreenRef = useRef(onScreen)
     const staleRef = useRef(false)
 

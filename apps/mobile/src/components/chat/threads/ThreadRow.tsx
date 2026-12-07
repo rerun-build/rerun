@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
+import { minutesSince } from '@/components/home/board'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
 import { Icon } from '@/components/ui/Icon'
@@ -9,7 +10,7 @@ import { useTheme } from '@/theme/theme'
 import { brand, radius, spacing } from '@/theme/tokens'
 
 import { threadStateOf, type ThreadItem } from './general-threads'
-import { genericOpener, isAutomated, minutesSince, STATE_BADGE_TONE } from './ThreadBranch'
+import { genericOpener, isAutomated, STATE_BADGE_TONE } from './ThreadBranch'
 
 const LEAD = 20
 
@@ -36,7 +37,7 @@ export function ThreadRow({ thread, onOpen }: { thread: ThreadItem; onOpen: (thr
                     {badge && <Badge size="xs" tone={badge.tone} label={badge.label} />}
                     <View style={{ flex: 1 }} />
                     <AppText variant="footnote" tone="muted" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
-                        {timeAgo(minutesSince(thread.createdAt))}
+                        {timeAgo(minutesSince(thread.createdAt) ?? 0)}
                     </AppText>
                 </View>
                 <AppText variant="footnote" tone="muted" numberOfLines={1} maxFontSizeMultiplier={1.4}>

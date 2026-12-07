@@ -1,4 +1,4 @@
-import { afterClosing, arrive, isRefusedStatus, MAX_OPEN_CHATS, OpenChatsSync, type ArrivalKind, type ResumeChat } from '@rerun/contracts'
+import { arrive, isRefusedStatus, MAX_OPEN_CHATS, OpenChatsSync, type ArrivalKind, type ResumeChat } from '@rerun/contracts'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
@@ -141,17 +141,6 @@ export function useOpenChats(agentId: string, { openedOn, activeId }: OpenChatsO
         [entry]
     )
 
-    // The conversation that takes its place: the next one, the last one, or General (null).
-    const close = useCallback(
-        (id: string): string | null => {
-            setOpenIds(openIds.filter(other => other !== id))
-            setResume(current => (current?.sessionId === id ? null : current))
-            entry?.sync.record({ type: 'close', sessionId: id })
-            return afterClosing(openIds, id)
-        },
-        [entry, openIds]
-    )
-
     const dismiss = useCallback(() => {
         if (resume) entry?.sync.dismiss(resume.changedAt)
         setResume(null)
@@ -159,5 +148,5 @@ export function useOpenChats(agentId: string, { openedOn, activeId }: OpenChatsO
 
     const settle = useCallback(() => setResume(null), [])
 
-    return { openIds, resume, select, close, dismiss, settle }
+    return { openIds, resume, select, dismiss, settle }
 }

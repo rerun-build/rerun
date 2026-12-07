@@ -16,6 +16,7 @@ import { useTheme } from '@/theme/theme'
 
 import { ChatHeader } from './ChatHeader'
 import { ConversationPagePlaceholder } from './ConversationSkeleton'
+import { generalPaneKey } from './conversation-pages'
 import { stateOf } from './conversation-sections'
 import { ConversationPane, type ChatCoworker } from './ConversationPane'
 import type { StartedBy } from './origins/StartedByBanner'
@@ -61,7 +62,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
     const [bornId, setBornId] = useState<string | null>(null)
     const conversationId = general ? generalId : (sessionId ?? bornId)
     const conversation = conversationId ? conversations.find(item => item.id === conversationId) : undefined
-    const { resume, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
+    const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
     const generalThreads = useGeneralThreads(caller, agentId, conversations)
     const { openThread, backToGeneral } = useThreadNavigation(agentId, generalId)
 
@@ -91,17 +92,26 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
 
     const threadArchive = useConversationArchive({ onGone: backToGeneral, reload: loadConversations })
 
-    // A new thread born from its first send: the route takes its id, the list names it.
+    // A new thread born from its first send: the route takes its id, the list names it, and the
+    // person's other devices learn it is the one picked.
     const onThreadCreated = useCallback(
         (id: string) => {
             setBornId(id)
+            pickChat(id)
             router.setParams({ id })
+            loadConversations()
+        },
+        [pickChat, loadConversations]
+    )
+
+    const [bornGeneralId, setBornGeneralId] = useState<string | null>(null)
+    const onGeneralCreated = useCallback(
+        (id: string) => {
+            setBornGeneralId(id)
             loadConversations()
         },
         [loadConversations]
     )
-
-    const onGeneralCreated = useCallback(() => loadConversations(), [loadConversations])
 
     const continueResume = (id: string) => {
         settleResume()
@@ -117,6 +127,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
                 <ConversationPagePlaceholder />
             ) : (
                 <ConversationPane
+                    key={openedAsGeneral ? generalPaneKey(generalId, bornGeneralId) : 'thread'}
                     coworker={coworker}
                     makeEndpoints={() => coworkerEndpoints(agentId, { general })}
                     initialSessionId={general ? generalId : sessionId}
