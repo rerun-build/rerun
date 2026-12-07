@@ -482,17 +482,37 @@ function customLanguageModel(agent: LoadedAgent, model: string): { model: Parame
     return { model: openaiChat(options).languageModel(model), middleware: [openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware] }
 }
 
-function registryFor(agent: LoadedAgent, tools?: ToolSet, mcpServers?: McpServer[], options?: CliModelOptions) {
+// Only the provider the call names is built. Nothing is kept from one call to the next, since a
+// provider holds the token and the variables it was built with.
+function registryProvider(agent: LoadedAgent, provider: Provider, tools?: ToolSet, mcpServers?: McpServer[], options?: CliModelOptions) {
     const e = connectionEnv(agent)
-    return createProviderRegistry({
-        rerun: openaiChat(openrouterCompatibleOptions(agent, 'rerun')),
-        anthropic: createAnthropic({ apiKey: e.ANTHROPIC_API_KEY }),
-        claude: claudeProvider(agent, tools, mcpServers, undefined, options),
-        codex: codexExecProvider(agent),
-        openai: createOpenAI({ apiKey: e.OPENAI_API_KEY }),
-        google: createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY ?? e.GOOGLE_API_KEY }),
-        openrouter: openaiChat(openrouterCompatibleOptions(agent, 'openrouter')),
-    })
+    switch (provider) {
+        case 'rerun':
+            return openaiChat(openrouterCompatibleOptions(agent, 'rerun'))
+        case 'anthropic':
+            return createAnthropic({ apiKey: e.ANTHROPIC_API_KEY })
+        case 'claude':
+            return claudeProvider(agent, tools, mcpServers, undefined, options)
+        case 'codex':
+            return codexExecProvider(agent)
+        case 'openai':
+            return createOpenAI({ apiKey: e.OPENAI_API_KEY })
+        case 'google':
+            return createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY ?? e.GOOGLE_API_KEY })
+        case 'openrouter':
+            return openaiChat(openrouterCompatibleOptions(agent, 'openrouter'))
+        default:
+            return null
+    }
+}
+
+function registryFor(agent: LoadedAgent, provider: Provider, tools?: ToolSet, mcpServers?: McpServer[], options?: CliModelOptions) {
+    // Every call used to build the Claude CLI provider, which creates the coworker's folders: a call
+    // on any provider still does, for the tools that write there without creating them.
+    agentProcessEnv(agent)
+    const built = registryProvider(agent, provider, tools, mcpServers, options)
+    const providers: Record<string, NonNullable<typeof built>> = built ? { [provider]: built } : {}
+    return createProviderRegistry(providers)
 }
 
 // A run's model, as asked for. The provider is the connection's — the override only ever names a
@@ -523,7 +543,7 @@ export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: T
         const custom = customLanguageModel(agent, model)
         return wrapLanguageModel({ model: custom.model, middleware: custom.middleware })
     }
-    return registryFor(agent, tools, mcpServers, options).languageModel(`${provider}:${model}`)
+    return registryFor(agent, provider, tools, mcpServers, options).languageModel(`${provider}:${model}`)
 }
 
 // A model plus whatever has to be torn down once the run is over. Only the Codex app-server holds a
@@ -579,5 +599,5 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         return { model: wrapLanguageModel({ model: grok.model, middleware: [...grok.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
     const middleware = provider === 'google' ? [googleToolSchemaMiddleware, replies.middleware, cardTags, guard] : [replies.middleware, cardTags, guard]
-    return { model: wrapLanguageModel({ model: registryFor(agent, tools, mcpServers).languageModel(`${provider}:${model}`), middleware }), close: noClose, quickReplies: replies.read }
+    return { model: wrapLanguageModel({ model: registryFor(agent, provider, tools, mcpServers).languageModel(`${provider}:${model}`), middleware }), close: noClose, quickReplies: replies.read }
 }

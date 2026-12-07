@@ -1,0 +1,62 @@
+import type { Provider } from '@rerun/contracts'
+import { refreshClaudePlanLimitsAfterRun } from '../connections/claude-plan-limits.js'
+import { claudeTokenOutlived } from '../connections/claude-token.js'
+import { syncCodexAuth } from '../connections/codex-auth.js'
+import type { LoadedConnection } from '../connections/types.js'
+import { CLI_PROVIDERS } from './types.js'
+
+// How a run reaches the MCP servers of the coworker through the engine's connections, whose relay
+// cuts and saves a long result: Claude takes the relay in process, Codex over loopback HTTP. The
+// providers of Rerun's own loop call the servers through the tools and need no relay.
+type McpRelay = 'none' | 'in-process' | 'loopback-http'
+
+// What a run does differently on each provider. A provider with no entry of its own runs in Rerun's
+// own loop on an API key, and takes the defaults.
+type ProviderRuntime = {
+    // A local CLI runs the whole agentic loop: Rerun's tools reach it bridged, its turn is one step.
+    cli: boolean
+    mcpRelay: McpRelay
+    // Codex keeps a thread on disk the next message of the conversation resumes.
+    keepsThread: boolean
+    // The keyless Rerun connection, billed on the workspace's Rerun credit.
+    billsRerunCredit: boolean
+    // A server its owner runs at an address of their own, which may well be out of reach.
+    ownEndpoint: boolean
+    // The account's answer to a real request outranks the list of models it gave.
+    refusesUnlistedModels: boolean
+    // Run once the CLI process is gone: Codex only writes its rotated token to auth.json on exit.
+    syncAuthAfterExit?: (connection: LoadedConnection | null) => Promise<void>
+    // A 401 on a sign-in the engine renewed under the run only interrupted it.
+    signInOutlived?: (connection: LoadedConnection | null, spawnToken: string | undefined) => boolean
+    // Absent, the plan limits are read again through the provider's reader, if it has one.
+    refreshPlanLimitsAfterRun?: (connection: LoadedConnection | null, runStartedAt: number) => void
+}
+
+const API_KEY_RUNTIME: Omit<ProviderRuntime, 'cli'> = {
+    mcpRelay: 'none',
+    keepsThread: false,
+    billsRerunCredit: false,
+    ownEndpoint: false,
+    refusesUnlistedModels: false,
+}
+
+const OWN_RUNTIMES: Partial<Record<Provider, Partial<ProviderRuntime>>> = {
+    claude: {
+        mcpRelay: 'in-process',
+        signInOutlived: (connection, spawnToken) => claudeTokenOutlived(connection, spawnToken),
+        refreshPlanLimitsAfterRun: (connection, runStartedAt) => refreshClaudePlanLimitsAfterRun(connection, runStartedAt),
+    },
+    codex: {
+        mcpRelay: 'loopback-http',
+        keepsThread: true,
+        refusesUnlistedModels: true,
+        syncAuthAfterExit: connection => syncCodexAuth(connection),
+    },
+    grok: { refusesUnlistedModels: true },
+    rerun: { billsRerunCredit: true },
+    custom: { ownEndpoint: true },
+}
+
+export function providerRuntime(provider: Provider): ProviderRuntime {
+    return { ...API_KEY_RUNTIME, cli: CLI_PROVIDERS.has(provider), ...OWN_RUNTIMES[provider] }
+}

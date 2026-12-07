@@ -2,8 +2,8 @@ import { generateText, type ModelMessage } from 'ai'
 import { errorMessage, RUN_ERROR_CODES, SIDE_QUESTION_ERRORS, type SideQuestionError } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { resolveRunModel } from '../agents/availability.js'
+import { providerRuntime } from '../agents/provider-registry.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
-import { syncCodexAuth } from '../connections/codex-auth.js'
 import { getLatestCheckpoint } from '../db/repos/checkpoints.js'
 import { listMessagesAfter } from '../db/repos/messages.js'
 import { deadlineSignal, raceAbort } from '../lib/abort.js'
@@ -102,6 +102,7 @@ export async function answerSideQuestion(agent: LoadedAgent, input: SideQuestion
         throw new SideQuestionFailure(failureCode(asker, err), err)
     } finally {
         release()
-        if (provider === 'codex') await syncCodexAuth(connection).catch(err => logger.warn({ err, agent: agent.id }, 'syncing the codex sign-in failed'))
+        const { syncAuthAfterExit } = providerRuntime(provider)
+        if (syncAuthAfterExit) await syncAuthAfterExit(connection).catch(err => logger.warn({ err, agent: agent.id }, 'syncing the codex sign-in failed'))
     }
 }

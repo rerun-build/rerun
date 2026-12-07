@@ -1,0 +1,37 @@
+import type { ContextOccupancy, ProviderSwitch } from '@rerun/contracts'
+import type { RunModel } from '../../agents/availability.js'
+import type { ModelOverride } from '../../agents/providers.js'
+import type { QuickRepliesCapture } from '../../agents/quick-replies-stream.js'
+import type { LoadedAgent } from '../../agents/types.js'
+import type { MessageRow } from '../../db/schema.js'
+import type { InRunSummary } from '../compaction/in-run.js'
+
+// Everything one attempt of a run changes as it goes, in one place: the preparation fills it, the
+// stream callbacks move it on, and the end of the run reads it back. A backup taking over gets an
+// attempt, and a state, of its own.
+export type AttemptState = {
+    // The agent bound to the connection the attempt bills, once the preparation chose it.
+    agent: LoadedAgent
+    runOverride: ModelOverride | undefined
+    connection: RunModel['connection']
+    provider: RunModel['provider']
+    model: string
+    providerSwitch: ProviderSwitch | undefined
+    // The switch lines not stored yet beside a message of the run.
+    unstoredSwitches: ProviderSwitch[]
+    closeTools: () => Promise<void>
+    closeModel: () => Promise<void>
+    closeRelays: () => Promise<void>
+    // The user's turn, written while the model already answers.
+    appendP: Promise<MessageRow | void>
+    inRunSummary: InRunSummary | undefined
+    contextUsage: (() => ContextOccupancy | undefined) | undefined
+    quickReplies: (() => QuickRepliesCapture | undefined) | undefined
+    // The sign-in lease of a CLI provider, given back once its process is gone.
+    cliAuthP: Promise<() => void> | undefined
+    // The Claude token the CLI was spawned with.
+    spawnToken: string | undefined
+    codexThreadId: string | undefined
+    steps: number
+    settled: boolean
+}

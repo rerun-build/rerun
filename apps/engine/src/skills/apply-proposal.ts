@@ -3,11 +3,11 @@ import { engineSlug, connectorSkillReadOnlyError, errorMessage, RERUN_CONNECTION
 import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { isUsable, resolveRunModel, type RunModel } from '../agents/availability.js'
 import { pickBackup } from '../agents/backups.js'
+import { providerRuntime } from '../agents/provider-registry.js'
 import { armPlanLimitLatch, isPlanLimitLatched } from '../connections/plan-limits.js'
 import { isBudgetLatched } from '../runtime/budget-latch.js'
 import { classifyProviderError } from '../runtime/provider-errors.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
-import { syncCodexAuth } from '../connections/codex-auth.js'
 import { generateStructured } from '../agents/structured.js'
 import { connectorSkillOwners } from '../services/registry.js'
 import { readSkill, skillExists, writeSkillFolder, type SkillSummary } from './loader.js'
@@ -108,7 +108,8 @@ async function draftOn(writer: LoadedAgent, row: SkillProposalRow, abortSignal: 
         return await draft(writer, row, abortSignal)
     } finally {
         release()
-        if (provider === 'codex') await syncCodexAuth(connection).catch(() => {})
+        const { syncAuthAfterExit } = providerRuntime(provider)
+        if (syncAuthAfterExit) await syncAuthAfterExit(connection).catch(() => {})
     }
 }
 
