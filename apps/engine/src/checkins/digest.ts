@@ -79,7 +79,7 @@ async function foremanHistory(now: number) {
 // out rather than failing the pulse.
 export async function buildDigest(now = Date.now()): Promise<CheckinDigest> {
     const coworkers = (await listAgentIndex()).filter(agent => agent.id !== FOREMAN_AGENT_ID)
-    const states = (await Promise.all(coworkers.map(agent => coworkerState(agent, now).catch(err => (logger.warn({ err: String(err), agent: agent.id }, 'pulse could not read a coworker'), null))))).filter((state): state is CoworkerState => state !== null)
+    const states = (await Promise.all(coworkers.map(agent => coworkerState(agent, now).catch(err => (logger.warn({ err, agent: agent.id }, 'pulse could not read a coworker'), null))))).filter((state): state is CoworkerState => state !== null)
     const [history, unused, vault] = await Promise.all([foremanHistory(now), neverUsed(coworkers.map(agent => agent.id)), listVaultItems().catch(() => [])])
     const idle = (state: CoworkerState) => (daysBetween(state.createdAt, now) ?? 0) >= INACTIVE_AFTER_DAYS && (daysBetween(state.lastRunAt, now) ?? Infinity) >= INACTIVE_AFTER_DAYS
     return {

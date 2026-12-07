@@ -95,7 +95,7 @@ export function forgetScreenSession(session: ScreenSession): void {
 function endOnComputer(session: ScreenSession, reason: 'done' | 'stopped'): void {
     const connection = liveConnection(session.computerId)
     if (!connection) return
-    void connection.call('screen.end', { session: session.session, reason }).catch(err => logger.warn({ err: String(err), computerId: session.computerId }, 'screen session not ended on the computer'))
+    void connection.call('screen.end', { session: session.session, reason }).catch(err => logger.warn({ err, computerId: session.computerId }, 'screen session not ended on the computer'))
 }
 
 // Stop in the chat: every window a coworker drives in that conversation is let go at once, and a yes

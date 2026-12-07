@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { bestEffort, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { automationModel } from '../agents/availability.js'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
@@ -75,7 +75,7 @@ export async function fireSchedule(agentId: string, schedule: Schedule, opts?: {
             try {
                 if (await deleteFiredOneOff(agentId, schedule, firedAt)) logger.info({ agent: agentId, schedule: schedule.slug }, 'one-off schedule deleted after its run')
             } catch (err) {
-                logger.warn({ agent: agentId, schedule: schedule.slug, err: String(err) }, 'one-off schedule delete failed')
+                logger.warn({ agent: agentId, schedule: schedule.slug, err }, 'one-off schedule delete failed')
             }
         })
         .finally(() => inFlight.delete(key))
@@ -118,7 +118,7 @@ function tellSkip(agentId: string, schedule: Schedule, code: string): void {
     const key = `${agentId}:${schedule.slug}`
     if (toldSkips.get(key) === occurrence) return
     toldSkips.set(key, occurrence)
-    void sendNotification({ event: 'agent.schedule.skipped', kind: 'info', agentId, message: code, title: schedule.name, source: 'schedule', metadata: { scheduleSlug: schedule.slug, reason: code, occurrence } }).catch(() => {})
+    bestEffort(sendNotification({ event: 'agent.schedule.skipped', kind: 'info', agentId, message: code, title: schedule.name, source: 'schedule', metadata: { scheduleSlug: schedule.slug, reason: code, occurrence } }), 'schedule skip notification failed', { agent: agentId, schedule: schedule.slug })
 }
 
 async function fire(agentId: string, schedule: Schedule): Promise<void> {
@@ -132,7 +132,7 @@ async function fire(agentId: string, schedule: Schedule): Promise<void> {
             tellSkip(agentId, schedule, code)
             return
         }
-        logger.error({ agent: agentId, schedule: schedule.slug, err: String(err) }, 'scheduled run failed')
+        logger.error({ agent: agentId, schedule: schedule.slug, err }, 'scheduled run failed')
     }
 }
 
@@ -142,10 +142,10 @@ async function tick(): Promise<void> {
     try {
         agentIds = await listAgentIdsOnDisk()
     } catch (err) {
-        logger.error({ err: String(err) }, 'scheduler tick failed to list agents')
+        logger.error({ err }, 'scheduler tick failed to list agents')
         return
     }
-    void announcePendingCheckins().catch(err => logger.warn({ err: String(err) }, 'check-in announcements failed'))
+    void announcePendingCheckins().catch(err => logger.warn({ err }, 'check-in announcements failed'))
     void runPulseIfDue(now)
     void sweepMemoriesIfDue(agentIds)
     void maintainBrainIfDue()
@@ -156,13 +156,13 @@ async function tick(): Promise<void> {
         // letting fireSchedule throw keeps the tick from logging an error every 30 seconds.
         const agent = await getAgent(agentId).catch(() => null)
         if (!agent?.config.enabled) continue
-        void resumeDueRuns(agentId, startHeadlessRun, now).catch(err => logger.warn({ agent: agentId, err: String(err) }, 'reading the paused runs failed'))
+        void resumeDueRuns(agentId, startHeadlessRun, now).catch(err => logger.warn({ agent: agentId, err }, 'reading the paused runs failed'))
 
         let schedules: Schedule[]
         try {
             schedules = await listSchedules(agentId)
         } catch (err) {
-            logger.error({ agent: agentId, err: String(err) }, 'scheduler failed to load schedules')
+            logger.error({ agent: agentId, err }, 'scheduler failed to load schedules')
             continue
         }
         // One coworker's schedules fire one after the other: the busy check in `fireSchedule` only

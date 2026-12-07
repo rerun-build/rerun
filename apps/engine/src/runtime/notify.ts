@@ -91,7 +91,7 @@ export async function sendNotification(input: NotificationInput): Promise<{ deli
         }
         return { delivered: true }
     } catch (err) {
-        logger.warn({ agent: input.agentId, err: String(err) }, 'notification delivery error')
+        logger.warn({ agent: input.agentId, err }, 'notification delivery error')
         return { delivered: false, reason: errorMessage(err) }
     }
 }

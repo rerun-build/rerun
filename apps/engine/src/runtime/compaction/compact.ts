@@ -199,7 +199,7 @@ export async function recordCompactionUsage(ctx: RunContext, stepNumber: number,
         textLength: summary.text.length,
         durationMs: summary.durationMs,
         createdAt: nowIso(),
-    }).catch(err => ctx.logger.warn({ agent: ctx.agent.id, err: String(err) }, 'record compaction usage failed'))
+    }).catch(err => ctx.logger.warn({ agent: ctx.agent.id, err }, 'record compaction usage failed'))
 }
 
 // An OpenCode model OpenCode published after this build is only known to the live catalog, which
@@ -301,7 +301,7 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
         return view
     } catch (error) {
         ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'error' } })
-        ctx.logger.error({ agent: agentId, err: String(error) }, 'compaction failed')
+        ctx.logger.error({ agent: agentId, err: error }, 'compaction failed')
         return working
     }
 }

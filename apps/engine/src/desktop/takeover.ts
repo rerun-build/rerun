@@ -42,7 +42,7 @@ async function openable(url: string): Promise<boolean> {
         await assertOpenableUrl(url)
         return true
     } catch (err) {
-        logger.warn({ err: String(err), url }, 'takeover refused to open the page')
+        logger.warn({ err, url }, 'takeover refused to open the page')
         return false
     }
 }
@@ -119,7 +119,7 @@ export async function startTakeover(agentId: string, url?: string, { endWhenUnwa
         }
     })
     active.set(agentId, takeover)
-    takeover.closed.catch(err => logger.warn({ err: String(err), agentId }, 'takeover ended with an error'))
+    takeover.closed.catch(err => logger.warn({ err, agentId }, 'takeover ended with an error'))
     await ready
 }
 

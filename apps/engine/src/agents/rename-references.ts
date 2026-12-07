@@ -70,7 +70,7 @@ async function attempt(what: Record<string, string>, fn: () => Promise<unknown>)
     try {
         await fn()
     } catch (err) {
-        logger.warn({ ...what, err: String(err) }, 'rename: rewriting a reference failed')
+        logger.warn({ ...what, err }, 'rename: rewriting a reference failed')
     }
 }
 

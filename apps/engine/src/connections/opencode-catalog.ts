@@ -27,7 +27,7 @@ export function refreshOpencodeCatalog(): Promise<void> {
     inFlight = Promise.all(
         OPENCODE_PLANS.map(async plan => {
             const models = await fetchPlan(plan).catch(err => {
-                logger.warn({ plan, err: String(err) }, 'opencode catalog read failed')
+                logger.warn({ plan, err }, 'opencode catalog read failed')
                 return null
             })
             if (models) readings.set(plan, { models, at: Date.now() })

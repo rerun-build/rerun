@@ -181,7 +181,7 @@ async function adoptAgent(agentId: string, adopted: Adopted): Promise<number> {
             done[key] = { itemId: item.id, installedAt: entry.installedAt ?? null }
             count += 1
         } catch (err) {
-            logger.warn({ agent: agentId, key, err: String(err) }, 'vault adoption: connector left in the coworker folder')
+            logger.warn({ agent: agentId, key, err }, 'vault adoption: connector left in the coworker folder')
         }
     }
     return count

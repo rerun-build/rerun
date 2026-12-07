@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type VaultItemSummary, reportBestEffortFailure } from '@rerun/contracts'
 
 import { requireLightSessionActor, signerIdOf, workspaceActor, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -723,7 +723,7 @@ export async function resetServiceConnection(agentId: string, key: string, actor
     const serverName = entry.oauth?.serverName ?? entryManaged?.serverName
     if (!serverName || !(entry.oauth?.url || entryManaged?.provider)) return { mode: 'config', authMethodId: entry.authMethodId }
 
-    await deleteConnectorToken(conn, engineAgentId, serverName).catch(() => {})
+    await deleteConnectorToken(conn, engineAgentId, serverName).catch(err => reportBestEffortFailure(err, 'connector token not deleted', { server: serverName }))
     // provider/serverName are what markManagedAuthorized reads back after the new sign-in; only
     // the account label is stale.
     const managed = entryManaged ? { provider: entryManaged.provider, serverName: entryManaged.serverName } : undefined

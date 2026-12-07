@@ -33,7 +33,7 @@ skillProposalRoutes.post('/:pid/accept', async c => {
     const body = acceptBodySchema.safeParse(await c.req.json().catch(() => ({})))
     const picked = body.success && body.data.model ? body.data : undefined
     const agent = await getAgent(agentId)
-    void applySkillProposal(agent, row, picked).catch(err => logger.warn({ err: String(err), agent: agentId, proposal: pid }, 'skill proposal job crashed'))
+    void applySkillProposal(agent, row, picked).catch(err => logger.warn({ err, agent: agentId, proposal: pid }, 'skill proposal job crashed'))
     return c.json({ proposal: toSkillProposal({ ...row, status: 'accepted' }) }, 202)
 })
 

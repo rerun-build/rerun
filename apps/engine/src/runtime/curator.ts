@@ -55,10 +55,10 @@ export async function runCurator(agent: LoadedAgent, sessionId: string, userText
 
     const updateId = output.memory?.updateId && knownIds.has(output.memory.updateId) ? output.memory.updateId : null
     for (const id of output.obsoleteIds) {
-        if (knownIds.has(id) && id !== updateId) await deleteMemory(agent, id).catch(e => logger.warn({ err: String(e) }, 'auto memory delete failed'))
+        if (knownIds.has(id) && id !== updateId) await deleteMemory(agent, id).catch(e => logger.warn({ err: e }, 'auto memory delete failed'))
     }
     if (output.memory) {
-        if (updateId) await updateMemory(agent, updateId, output.memory.content).catch(e => logger.warn({ err: String(e) }, 'auto memory update failed'))
-        else await writeMemory(agent, output.memory.content, 'learned').catch(e => logger.warn({ err: String(e) }, 'auto memory failed'))
+        if (updateId) await updateMemory(agent, updateId, output.memory.content).catch(e => logger.warn({ err: e }, 'auto memory update failed'))
+        else await writeMemory(agent, output.memory.content, 'learned').catch(e => logger.warn({ err: e }, 'auto memory failed'))
     }
 }

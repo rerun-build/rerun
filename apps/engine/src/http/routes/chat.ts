@@ -31,7 +31,7 @@ chatRoutes.post('/chat', async c => {
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
     const body = chatRequestSchema.parse(await c.req.json())
-    if (body.author) void touchMember(body.author).catch(err => logger.warn({ err: String(err) }, 'touch member failed'))
+    if (body.author) void touchMember(body.author).catch(err => logger.warn({ err }, 'touch member failed'))
     const runAgentView = agent.config.kind === 'foreman' && body.foreman ? { ...agent, brief: body.foreman } : agent
     const source = body.source ?? 'dashboard'
     const claim = body.install && !body.sessionId ? await claimInstallSession(agentId, () => createSession(agentId, undefined, undefined, source)) : null

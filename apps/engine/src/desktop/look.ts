@@ -141,7 +141,7 @@ async function iconTile(sharp: Sharp, brand: EngineBrand, { fill, ink }: Tile): 
                 .toBuffer()
             return { image, iconMissing: false }
         } catch (err) {
-            logger.warn({ err: String(err) }, 'the icon of the brand could not be drawn, its initial stands in')
+            logger.warn({ err }, 'the icon of the brand could not be drawn, its initial stands in')
         }
     }
     const tile = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ICON_SIZE}" height="${ICON_SIZE}"><rect width="${ICON_SIZE}" height="${ICON_SIZE}" rx="${ICON_RADIUS}" fill="${fill}"/></svg>`)
@@ -238,7 +238,7 @@ export function desktopLook(brand: EngineBrand): Promise<DesktopLook> {
     if (!look) {
         look = drawLook(brand)
             .catch(err => {
-                logger.warn({ err: String(err) }, 'the screen could not be drawn under the brand')
+                logger.warn({ err }, 'the screen could not be drawn under the brand')
                 return { wallpaper: null, iconsDir: RERUN_LOOK.iconsDir, accent: tileOf(brand.color).fill }
             })
             .finally(() => drawing.delete(key))

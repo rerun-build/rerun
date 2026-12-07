@@ -25,7 +25,7 @@ export function acceptComputer(ws: WebSocket, identity: RemoteComputerIdentity, 
         const connection = new RemoteConnection(ws, { computerId: identity.id, protocol, appVersion: hello.app.version, capabilities: hello.capabilities, facts: hello.facts, paused: hello.paused, runningJobs: hello.runningJobs }, { pingIntervalMs })
         // Welcomed once it is on record: a computer that believes itself online is listed as such.
         registerConnection(identity, connection)
-            .catch(err => logger.warn({ err: String(err), computerId: identity.id }, 'remote computer not recorded'))
+            .catch(err => logger.warn({ err, computerId: identity.id }, 'remote computer not recorded'))
             .finally(() => {
                 if (connection.open) ws.send(JSON.stringify({ type: 'welcome', protocol, computerId: identity.id }))
             })

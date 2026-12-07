@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { engineMessageIdOf, FOREMAN_AGENT_ID, MESSAGE_PAGE_TURNS, type Conversation, type SessionKind, type SessionSource, type SessionStatus } from '@rerun/contracts'
+import { bestEffort, engineMessageIdOf, FOREMAN_AGENT_ID, MESSAGE_PAGE_TURNS, type Conversation, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -219,7 +219,7 @@ export async function cancelForemanSessionRuns(ctx: WorkspaceContext, sessionId:
     const { engineSessionId } = session
     const conn = await getWorkspaceConnection(ctx.workspace.id)
     const runs = await listRuns(conn, FOREMAN_AGENT_ID, { sessionId: engineSessionId, status: 'running', limit: 200 })
-    await Promise.all(runs.filter(run => run.sessionId === engineSessionId && run.status === 'running').map(run => cancelRun(conn, FOREMAN_AGENT_ID, run.id).catch(() => {})))
+    await Promise.all(runs.filter(run => run.sessionId === engineSessionId && run.status === 'running').map(run => cancelRun(conn, FOREMAN_AGENT_ID, run.id).catch(err => reportBestEffortFailure(err, 'run not cancelled', { run: run.id }))))
 }
 
 // The engine session a conversation of the caller continues: null for a conversation that is not
@@ -263,13 +263,15 @@ export async function startEngineConversation(ctx: WorkspaceContext, sessionId: 
     // General keeps its name; a thread is named after what it opens with, unless someone renamed it
     // first. Not awaited: the stream is waiting on this row, not on its title.
     if (kind === 'general' || !seed) return
-    void generateSessionTitle(seed)
-        .then(async title => {
+    bestEffort(
+        generateSessionTitle(seed).then(async title => {
             if (!title) return
             const { data } = await supabase.from('sessions').update<SessionUpdate>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(seed)).select('id')
             if (data?.length) await copyToShippedForemanRow(sessionId)
-        })
-        .catch(() => {})
+        }),
+        'session title not written',
+        { sessionId },
+    )
 }
 
 // Who reads what a routine of the foreman did: a member who follows it, as the one who scheduled it

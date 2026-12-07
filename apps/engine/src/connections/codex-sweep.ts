@@ -42,6 +42,6 @@ export async function sweepCodexHomesIfDue(): Promise<void> {
     if (activeRunCount() > 0) return
     lastSweepAt = now
     for (const id of await listConnectionIds()) {
-        await withConnectionLock(id, () => sweepCodexHome(id)).catch(err => logger.warn({ connection: id, err: String(err) }, 'codex home sweep failed'))
+        await withConnectionLock(id, () => sweepCodexHome(id)).catch(err => logger.warn({ connection: id, err }, 'codex home sweep failed'))
     }
 }

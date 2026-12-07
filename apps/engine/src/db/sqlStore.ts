@@ -74,7 +74,7 @@ export async function dropVectorIndex(client: Client, index: string): Promise<vo
         await client.execute('VACUUM')
         await checkpointStore(client)
     } catch (err) {
-        logger.warn({ index, err: String(err) }, 'vector index dropped, file not compacted')
+        logger.warn({ index, err }, 'vector index dropped, file not compacted')
     }
 }
 

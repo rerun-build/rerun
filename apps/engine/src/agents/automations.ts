@@ -32,7 +32,7 @@ export async function activateAutomations(agent: LoadedAgent): Promise<Activated
             await setScheduleEnabled(agent.id, schedule.slug, true, schedule.cron ? now : undefined)
             activated.schedules.push(schedule.slug)
         } catch (err) {
-            logger.warn({ agentId: agent.id, schedule: schedule.slug, err: String(err) }, 'schedule activation failed')
+            logger.warn({ agentId: agent.id, schedule: schedule.slug, err }, 'schedule activation failed')
         }
     }
 
@@ -42,7 +42,7 @@ export async function activateAutomations(agent: LoadedAgent): Promise<Activated
             await setTriggerEnabled(agent.id, trigger.slug, true)
             activated.triggers.push(trigger.slug)
         } catch (err) {
-            logger.warn({ agentId: agent.id, trigger: trigger.slug, err: String(err) }, 'trigger activation failed')
+            logger.warn({ agentId: agent.id, trigger: trigger.slug, err }, 'trigger activation failed')
         }
     }
 

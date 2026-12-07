@@ -1,5 +1,5 @@
 import 'server-only'
-import { agentKindPolicy } from '@rerun/contracts'
+import { agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { assertAgentInWorkspace } from '@/app/api/_auth/access'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -221,7 +221,7 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
 
     const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['provider_team_id'] as const, { workspace_id: state.workspaceId, app_slug: SLUG })
     if (grant.appId !== row.provider_account_id || (app?.provider_team_id && grant.teamId !== app.provider_team_id)) {
-        await revokeToken(grant.botToken).catch(() => {})
+        await revokeToken(grant.botToken).catch(err => reportBestEffortFailure(err, 'slack token not revoked'))
         return { status: 'refused', code: 'slackAllowedInOtherSlack', agentName: row.label }
     }
 
@@ -232,14 +232,14 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
         const slots = await readSlotState(supabase, state.workspaceId, SLUG)
         allowance = allowanceOf(slots, row.id)
         if (allowance === 'buy_slot') {
-            await revokeToken(grant.botToken).catch(() => {})
+            await revokeToken(grant.botToken).catch(err => reportBestEffortFailure(err, 'slack token not revoked'))
             return { status: 'refused', code: 'slackSlotsTaken', agentName: row.label }
         }
         try {
             if (allowance === 'subscriber_trial') trialEndsAt = await claimSubscriberTrial(supabase, SLUG, state.workspaceId, grant.teamId)
         } catch (err) {
             if (err instanceof AppActionError && err.reason === 'trial_used') {
-                await revokeToken(grant.botToken).catch(() => {})
+                await revokeToken(grant.botToken).catch(err => reportBestEffortFailure(err, 'slack token not revoked'))
                 return { status: 'refused', code: 'appTrialUsed', agentName: row.label }
             }
             throw err

@@ -55,7 +55,7 @@ updateRoutes.post('/', async c => {
     })
     child.on('error', err => {
         updating = false
-        logger.error({ err: String(err) }, 'failed to spawn engine self-update')
+        logger.error({ err }, 'failed to spawn engine self-update')
     })
     // An updater that gave up (checksum, disk, build) must not leave the box answering `already-updating` until its next restart.
     child.on('exit', code => {

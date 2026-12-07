@@ -91,7 +91,7 @@ export function skillProposeTool(ctx: RunContext): ToolSet {
                     ctx.skillProposals?.push({ proposalId: row.id, mode: row.mode, title: row.title })
                     return proposalResult('shown', row.id, SHOWN)
                 } catch (err) {
-                    logger.warn({ err: String(err), agent: agentId }, 'skill proposal not saved')
+                    logger.warn({ err, agent: agentId }, 'skill proposal not saved')
                     return NOT_SAVED
                 }
             },

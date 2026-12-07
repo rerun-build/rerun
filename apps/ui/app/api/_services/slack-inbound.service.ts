@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { agentKindPolicy, FOREMAN_AGENT_ID, type MessageAuthor } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { memberActor } from '@/app/api/_auth/access'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
@@ -55,7 +55,7 @@ export type SlackEnvelope = { team_id?: string; event_id?: string; event_time?: 
 // --- Small Slack calls, best effort where a failure changes nothing for the person ---
 
 async function react(botToken: string, channel: string, ts: string, name: string): Promise<void> {
-    await slackApi('reactions.add', botToken, { channel, timestamp: ts, name }).catch(() => {})
+    await slackApi('reactions.add', botToken, { channel, timestamp: ts, name }).catch(err => reportBestEffortFailure(err, 'slack reaction not set'))
 }
 
 export async function postInThread(botToken: string, channel: string, threadTs: string | undefined, text: string, hops = 0): Promise<void> {
@@ -203,21 +203,21 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     const asked = decision.reason !== 'thread'
 
     if (connection.status === 'paused' || app?.status !== 'active') {
-        if (asked) await postInThread(botToken, event.channel, replyThread, PAUSED_ANSWER[connection.pause_reason ?? ''] ?? PAUSED_ANSWER.workspace_paused, decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, PAUSED_ANSWER[connection.pause_reason ?? ''] ?? PAUSED_ANSWER.workspace_paused, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
     if (connection.status !== 'connected') return
     if (agent.disabled_at) {
-        if (asked) await postInThread(botToken, event.channel, replyThread, 'I am switched off in Rerun right now. Ask an admin to turn me back on.', decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, 'I am switched off in Rerun right now. Ask an admin to turn me back on.', decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
     const conversation = await conversationOf(supabase, agent.id, teamId, event, decision.reason, now)
     if (conversation.archived) {
-        if (asked) await postInThread(botToken, event.channel, replyThread, ARCHIVED_ANSWER, decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, ARCHIVED_ANSWER, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
     if (!(await claimQuota(supabase, connectionScope(connection.id), 'wake', [dayKey(now)], [DAILY_WAKE_LIMIT]))) {
-        if (asked) await postInThread(botToken, event.channel, replyThread, 'I have reached my limit of requests for today. Try again tomorrow, or ask in Rerun.', decision.hops + 1).catch(() => {})
+        if (asked) await postInThread(botToken, event.channel, replyThread, 'I have reached my limit of requests for today. Try again tomorrow, or ask in Rerun.', decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
 
@@ -241,19 +241,19 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
         // Slack does not deliver an event again once it was answered: the person hears it failed.
         console.error('[apps:slack] could not start the coworker', err)
         await react(botToken, event.channel, event.ts, 'x')
-        await postInThread(botToken, event.channel, replyThread, 'I could not start on this one. Try again in a minute.', decision.hops + 1).catch(() => {})
+        await postInThread(botToken, event.channel, replyThread, 'I could not start on this one. Try again in a minute.', decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
 
     // The machine holds it archived while the hub did not: the 👀 is already there, so it says why
     // nothing follows.
     if (archived) {
-        await postInThread(botToken, event.channel, replyThread, ARCHIVED_ANSWER, decision.hops + 1).catch(() => {})
+        await postInThread(botToken, event.channel, replyThread, ARCHIVED_ANSWER, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
     if (res.status === 409) {
         await react(botToken, event.channel, event.ts, 'hourglass_flowing_sand')
-        await postInThread(botToken, event.channel, replyThread, 'I am still working on the previous message here. Send this again once I have answered it.', decision.hops + 1).catch(() => {})
+        await postInThread(botToken, event.channel, replyThread, 'I am still working on the previous message here. Send this again once I have answered it.', decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
 
@@ -279,7 +279,7 @@ export type SlackInteraction = {
 }
 
 async function ephemeral(botToken: string, channel: string, user: string, text: string): Promise<void> {
-    await slackApi('chat.postEphemeral', botToken, { channel, user, text }).catch(() => {})
+    await slackApi('chat.postEphemeral', botToken, { channel, user, text }).catch(err => reportBestEffortFailure(err, 'slack ephemeral not posted'))
 }
 
 /**
@@ -329,13 +329,13 @@ export async function handleSlackInteraction(supabase: Client, connection: Slack
             return
         }
         if (err instanceof ApiError && err.status === 409) {
-            await slackApi('chat.update', botToken, { channel, ts, text: 'Already answered', blocks: answeredCard(payload.message ?? {}, action, 'someone else, already') }).catch(() => {})
+            await slackApi('chat.update', botToken, { channel, ts, text: 'Already answered', blocks: answeredCard(payload.message ?? {}, action, 'someone else, already') }).catch(err => reportBestEffortFailure(err, 'slack card not updated'))
             return
         }
         await ephemeral(botToken, channel, clicker, 'Your answer did not reach the coworker. Try again, or answer in Rerun.')
         throw err
     }
-    await slackApi('chat.update', botToken, { channel, ts, text: 'Answered', blocks: answeredCard(payload.message ?? {}, action, `<@${clicker}>`) }).catch(() => {})
+    await slackApi('chat.update', botToken, { channel, ts, text: 'Answered', blocks: answeredCard(payload.message ?? {}, action, `<@${clicker}>`) }).catch(err => reportBestEffortFailure(err, 'slack card not updated'))
 }
 
 // --- The Home tab ---

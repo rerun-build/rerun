@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync, statSync, truncateSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { logger } from '../../lib/logger.js'
 import { CLEAN_COOLDOWN_MS, cleanRegenerableCaches, type CleanRunner, diskKeeper, ensureReserve, isDiskFullError, mentionsDiskFull, releaseReserve, RESERVE_BYTES, reservePath } from './disk.js'
 
 const GIB = 1024 ** 3
@@ -78,6 +79,19 @@ describe('cleanRegenerableCaches', () => {
         expect(full.removed).toEqual(['/home/rerun/.cache/pip', '/home/rerun/.npm/_cacache', '/home/rerun/.cache/yarn', '/home/rerun/.npm', '/home/rerun/.cache/uv', '/home/rerun/.cache/huggingface/hub', '/home/rerun/.cache/huggingface/datasets', '/home/rerun/.cache/huggingface/xet'])
         expect(full.removed).not.toContain('/home/rerun/.cache/huggingface')
         expect(full.removed.every(path => !path.includes('/rerun/agents'))).toBe(true)
+    })
+
+    it('logs an apt clean that fails, with its error, and still measures what the rest freed', async () => {
+        const warn = vi.spyOn(logger, 'warn').mockImplementation(() => undefined as never)
+        const refused = new Error('dpkg lock held')
+        const { fake } = runner()
+        fake.aptClean = async () => {
+            throw refused
+        }
+
+        await expect(cleanRegenerableCaches('tight', fake, '/home/rerun')).resolves.toBe(0)
+        expect(warn).toHaveBeenCalledWith({ err: refused }, 'apt cache not cleaned')
+        warn.mockRestore()
     })
 })
 

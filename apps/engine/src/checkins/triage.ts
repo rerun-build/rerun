@@ -14,7 +14,7 @@ export async function askTriage(digest: CheckinDigest): Promise<boolean> {
         })
         return answer?.value ?? false
     } catch (err) {
-        logger.warn({ err: String(err) }, 'check-in triage unavailable, the rules decide alone')
+        logger.warn({ err }, 'check-in triage unavailable, the rules decide alone')
         return false
     }
 }

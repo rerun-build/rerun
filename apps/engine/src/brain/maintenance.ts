@@ -42,5 +42,5 @@ export async function maintainBrainIfDue(): Promise<void> {
     const now = Date.now()
     if (now - lastRunAt < MAINTENANCE_INTERVAL_MS) return
     lastRunAt = now
-    await maintainBrain().catch(err => logger.error({ err: String(err) }, 'brain maintenance failed'))
+    await maintainBrain().catch(err => logger.error({ err }, 'brain maintenance failed'))
 }

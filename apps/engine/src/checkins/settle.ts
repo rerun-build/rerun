@@ -66,7 +66,7 @@ export async function settleCheckin(terminal: RunTerminal): Promise<void> {
         if (note) await writeCheckinLog(runId, { reason: terminal.trigger.reason, note: note.slice(0, NOTE_MAX) })
         if (terminal.kind === 'done' && !terminal.cancelled) await announce({ sessionId: terminal.sessionId, runId })
     } catch (err) {
-        logger.warn({ err: String(err), runId }, 'check-in settle failed')
+        logger.warn({ err, runId }, 'check-in settle failed')
     }
 }
 
@@ -81,6 +81,6 @@ export async function announcePendingCheckins(now = Date.now()): Promise<void> {
     for (const row of rows) {
         const log = parseCheckinLog(row.checkinJson)
         if (!spoke(log) || log.announcedAt) continue
-        await announce({ sessionId: row.sessionId, runId: row.id }).catch(err => logger.warn({ err: String(err), runId: row.id }, 'check-in announce retry failed'))
+        await announce({ sessionId: row.sessionId, runId: row.id }).catch(err => logger.warn({ err, runId: row.id }, 'check-in announce retry failed'))
     }
 }

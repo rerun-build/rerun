@@ -16,7 +16,7 @@ export function readDataVersion(): number {
     try {
         return dataVersionSchema.parse(JSON.parse(readFileSync(path, 'utf8'))).version
     } catch (err) {
-        logger.warn({ path, err: String(err) }, 'unreadable data-version file, treating the data-dir as v0')
+        logger.warn({ path, err }, 'unreadable data-version file, treating the data-dir as v0')
         return 0
     }
 }

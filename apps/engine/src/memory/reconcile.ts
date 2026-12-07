@@ -35,7 +35,7 @@ export async function reconcileWrite(agent: LoadedAgent, content: string, kind: 
         const known = new Set(candidates.map(c => c.id))
         if (output.updateId && known.has(output.updateId)) updateId = output.updateId
     } catch (e) {
-        logger.warn({ err: String(e) }, 'memory reconcile failed')
+        logger.warn({ err: e }, 'memory reconcile failed')
     } finally {
         release()
     }

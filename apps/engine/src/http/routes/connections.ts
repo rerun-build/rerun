@@ -35,7 +35,7 @@ connectionRoutes.get('/', async c => {
     // Off the reading already held, so the star the list returns is one the subscription serves. A
     // repair that fails (two lists writing the star at once) leaves the stored one for the next list.
     for (const connection of connections) {
-        await repairBoxDefault(connection).catch(err => logger.warn({ err: String(err), connection: connection.id }, 'box default repair failed'))
+        await repairBoxDefault(connection).catch(err => logger.warn({ err, connection: connection.id }, 'box default repair failed'))
     }
     // `fresh` is the AI providers panel opening: it waits (capped) for the readings it starts, so the
     // usage it shows is today's. A model picker never asks for it, and only waits on a run's read.

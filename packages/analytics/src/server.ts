@@ -34,6 +34,25 @@ export function deterministicUuid(seed: string): string {
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`
 }
 
+// Where a server failure happened: the route, its method, a workspace id. Never a request body, a
+// header or a query string, which can carry a token.
+export type ServerExceptionContext = Record<string, string | number | boolean | null | undefined>
+
+// Sent without a person: a failure is the server's, and must not create or merge a PostHog profile.
+// Off in development, like the browser's analytics (`apps/ui/lib/analytics.ts`). Never rejects: it
+// runs from error handlers, where a second failure would only hide the first.
+export async function captureServerException(error: unknown, context: ServerExceptionContext = {}): Promise<void> {
+    if (process.env.NODE_ENV === 'development') return
+    const ph = getClient()
+    if (!ph) return
+    try {
+        ph.captureException(error, undefined, { ...context, $process_person_profile: false })
+        await ph.flush()
+    } catch (sendError) {
+        console.warn('[posthog] server exception not sent', sendError)
+    }
+}
+
 export async function captureServer<E extends EventName>(
     distinctId: string,
     event: E,

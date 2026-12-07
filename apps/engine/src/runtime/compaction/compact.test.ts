@@ -434,7 +434,7 @@ describe('prepareRunHistory', () => {
         expect(state.saved).toHaveLength(0)
         expect(writes.map(w => w.data.status)).toEqual(['running', 'error'])
         expect(writes[1].id).toBe(writes[0].id)
-        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ agent: 'compact-agent', err: expect.stringContaining('model overloaded') }), 'compaction failed')
+        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ agent: 'compact-agent', err: expect.objectContaining({ message: expect.stringContaining('model overloaded') }) }), 'compaction failed')
     })
 
     // RER-719: MiniMax-M4 thought for 15,000 tokens before writing its summary, and the 12,000 it was
@@ -492,7 +492,7 @@ describe('prepareRunHistory', () => {
         expect(history).toHaveLength(12)
         expect(state.saved).toHaveLength(0)
         expect(writes.map(w => w.data.status)).toEqual(['running', 'error'])
-        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ err: expect.stringContaining(`not a summary, starting ${JSON.stringify(text.trim().slice(0, 100))}`) }), 'compaction failed')
+        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ err: expect.objectContaining({ message: expect.stringContaining(`not a summary, starting ${JSON.stringify(text.trim().slice(0, 100))}`) }) }), 'compaction failed')
         expect(state.steps).toEqual([expect.objectContaining({ runId: 'run-1', finishReason: 'compaction' })])
     })
 

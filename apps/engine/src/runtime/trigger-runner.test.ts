@@ -156,7 +156,7 @@ describe('fireTrigger', () => {
         await flush()
 
         expect(state.runs).toHaveLength(1)
-        expect(warn).toHaveBeenCalledWith({ agent: 'on', trigger: 'inbound', err: 'Error: disk full' }, 'markFired failed')
+        expect(warn).toHaveBeenCalledWith({ agent: 'on', trigger: 'inbound', err: expect.objectContaining({ message: 'disk full' }) }, 'markFired failed')
     })
 
     it('logs a run that ends in error', async () => {

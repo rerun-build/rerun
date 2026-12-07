@@ -1,3 +1,4 @@
+import { reportBestEffortFailure } from '@rerun/contracts'
 import { ApifyClient, type ActorRun } from 'apify-client'
 
 let client: ApifyClient | null = null
@@ -23,7 +24,7 @@ export async function runApifyActor<T>(actor: string, input: Record<string, unkn
 export async function runApifyActorWithCost<T>(actor: string, input: Record<string, unknown>, { limit, waitSecs = 120 }: { limit?: number; waitSecs?: number } = {}): Promise<{ items: T[]; usd: number }> {
     const run = await getClient().actor(actor).call(input, { log: null, waitSecs })
     if (run.status === 'READY' || run.status === 'RUNNING') {
-        await getClient().run(run.id).abort().catch(() => {})
+        await getClient().run(run.id).abort().catch(err => reportBestEffortFailure(err, 'apify run not aborted', { run: run.id }))
         throw new Error(`Apify run ${run.id} did not finish within ${waitSecs} s and was aborted`)
     }
     if (run.status !== 'SUCCEEDED') throw new Error(`Apify run ${run.id} ended ${run.status}`)

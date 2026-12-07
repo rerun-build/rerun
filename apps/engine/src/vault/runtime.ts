@@ -70,7 +70,7 @@ export async function recordMissingScopes(vaultOwnerId: string, serverName: stri
         })
         return held && asked
     } catch (err) {
-        logger.warn({ server: serverName, err: String(err) }, 'vault item could not record the scopes a call asked for')
+        logger.warn({ server: serverName, err }, 'vault item could not record the scopes a call asked for')
         return false
     }
 }

@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type MessageAuthor } from '@rerun/contracts'
+import { bestEffort, ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type MessageAuthor } from '@rerun/contracts'
 
 import type { UserActor } from '@/app/api/_auth/access'
 import { GeneralAlreadyOpenError, recordMessageSent, type AgentChatTarget } from '@/app/api/_services/chat.service'
@@ -126,7 +126,7 @@ export async function sendTurn(turn: Turn): Promise<Response> {
                     console.warn(`[CHAT GENERAL RACE] ${turn.log} orphan=${resolvedEngineSessionId} general=${err.general.engineSessionId}`)
                     void engineRes.body.cancel().catch(() => {})
                     const orphanRunId = engineRes.headers.get('x-run-id')
-                    if (orphanRunId) void cancelRun(target.conn, target.engineAgentId, orphanRunId).catch(() => {})
+                    if (orphanRunId) bestEffort(cancelRun(target.conn, target.engineAgentId, orphanRunId), 'orphan run not cancelled', { run: orphanRunId })
                     conversationId = err.general.id
                     engineSessionId = err.general.engineSessionId
                     continue

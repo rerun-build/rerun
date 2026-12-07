@@ -62,5 +62,5 @@ export function embedPendingChunks(): Promise<number> {
 }
 
 export function scheduleBrainEmbedding(): void {
-    void embedPendingChunks().catch(err => logger.warn({ err: String(err) }, 'brain embedding pass failed'))
+    void embedPendingChunks().catch(err => logger.warn({ err }, 'brain embedding pass failed'))
 }

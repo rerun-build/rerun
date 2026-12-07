@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { agentSharePreviewSchema, type AgentSharePreview } from '@rerun/contracts'
+import { agentSharePreviewSchema, type AgentSharePreview, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { isOpaqueToken } from '@/lib/opaque-token'
 import { removePrivateFiles } from '@/lib/storage/private'
@@ -63,5 +63,5 @@ export async function revokeAgentShare(supabase: SupabaseClient<Database>, share
         .eq('workspace_id', workspaceId)
     if (error) throw new Error(error.message)
 
-    if (share.archive_path) await removePrivateFiles(supabase, AGENT_SHARE_BUCKET, [share.archive_path]).catch(() => {})
+    if (share.archive_path) await removePrivateFiles(supabase, AGENT_SHARE_BUCKET, [share.archive_path]).catch(err => reportBestEffortFailure(err, 'share archive not removed'))
 }

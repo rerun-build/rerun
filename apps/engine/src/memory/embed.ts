@@ -26,7 +26,7 @@ export async function embedText(text: string, { timeoutMs = TIMEOUT_MS }: EmbedO
         }
         return answer.value
     } catch (err) {
-        logger.debug({ err: String(err) }, 'embed request error')
+        logger.debug({ err }, 'embed request error')
         return null
     }
 }

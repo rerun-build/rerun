@@ -9,7 +9,7 @@ import { seedSessionTitle } from '@/lib/chat/session-title'
 import { chat } from '@/lib/engine/client'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import type { MessageAuthor } from '@rerun/contracts'
+import { bestEffort, type MessageAuthor } from '@rerun/contracts'
 
 export type KickoffResult = { ok: true; sessionId: string; runId: string | null } | { ok: false; error: string; agentGone: boolean }
 
@@ -49,12 +49,14 @@ export async function startKickoff(agentId: string, input: { kickoff?: string; d
         await updateSessionStatus(sessionId, 'working')
         if (caller.kind === 'user') await recordSessionParticipant(sessionId, participantIdOf(caller))
 
-        generateSessionTitle(message)
-            .then(async title => {
+        bestEffort(
+            generateSessionTitle(message).then(async title => {
                 const supabase = createServiceRoleClient()
                 await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(message))
-            })
-            .catch(() => {})
+            }),
+            'session title not written',
+            { sessionId },
+        )
 
         return { ok: true, sessionId, runId }
     } catch (err) {

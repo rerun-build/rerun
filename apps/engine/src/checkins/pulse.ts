@@ -75,7 +75,7 @@ export async function runPulseIfDue(now = new Date()): Promise<void> {
         logger.info({ decision, go, day: clock.day }, 'pulse taken')
         if (go) await startCheckin('pulse')
     } catch (err) {
-        logger.warn({ err: String(err) }, 'pulse failed')
+        logger.warn({ err }, 'pulse failed')
     } finally {
         taking = false
     }

@@ -35,13 +35,13 @@ export function dropPreviousReleaseOnceSettled(
             const removed = dropPreviousRelease(layout.root)
             logger.info({ removed }, 'update settled: previous release dropped')
         } catch (err) {
-            logger.warn({ err: String(err) }, 'previous release not dropped')
+            logger.warn({ err }, 'previous release not dropped')
             return
         }
         try {
             trim()
         } catch (err) {
-            logger.warn({ err: String(err) }, 'fstrim after dropping the previous release failed')
+            logger.warn({ err }, 'fstrim after dropping the previous release failed')
         }
     }, delayMs)
     timer.unref()

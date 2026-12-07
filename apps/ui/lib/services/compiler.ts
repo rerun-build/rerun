@@ -1,3 +1,4 @@
+import { reportBestEffortFailure } from '@rerun/contracts'
 import type { Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { createSkill, deleteMcpToken, deleteSkill, listSkills, patchMcpServers, updateAgentKeys, updateSkill } from '@/lib/engine/client'
@@ -289,13 +290,13 @@ export async function decompileService(conn: EngineConnection, engineAgentId: st
     // 3. Delete the skills this service created (ignore if already gone).
     for (const slug of skills) {
         if (opts?.keepSkills?.has(slug)) continue
-        await deleteSkill(conn, engineAgentId, slug).catch(() => {})
+        await deleteSkill(conn, engineAgentId, slug).catch(err => reportBestEffortFailure(err, 'skill not deleted', { skill: slug }))
     }
 
     // 4. Clear the OAuth token from the engine token store, for an OAuth or managed service.
     const tokenServer = entry.oauth?.serverName ?? entry.managed?.serverName
     if (tokenServer) {
-        await deleteMcpToken(conn, engineAgentId, tokenServer).catch(() => {})
+        await deleteMcpToken(conn, engineAgentId, tokenServer).catch(err => reportBestEffortFailure(err, 'mcp token not deleted', { server: tokenServer }))
     }
 
     // 5. A Composio service has no engine token: revoking means deleting the connected

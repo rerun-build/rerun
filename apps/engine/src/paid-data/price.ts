@@ -32,7 +32,7 @@ async function askHub(): Promise<HubPaidData> {
         cached = { answer, at: Date.now() }
         return answer
     } catch (err) {
-        logger.warn({ err: String(err) }, 'could not read the paid data terms from the hub')
+        logger.warn({ err }, 'could not read the paid data terms from the hub')
         return cached?.answer ?? { enabled: true, multiplier: null }
     }
 }

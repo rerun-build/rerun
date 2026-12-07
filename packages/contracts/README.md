@@ -39,3 +39,7 @@ themselves. It has no tests of its own: the engine and the hub test what they do
 - Relative imports end in `.js` (`from './board.js'`): the package is ESM compiled by `tsc`.
 - Before writing a generic helper anywhere in the monorepo, look for it here first, and move a helper
   here once a second package needs it (root `CLAUDE.md`, "Shared helpers").
+- Work started and never awaited goes through `bestEffort(promise, label, context)` (`src/best-effort.ts`),
+  never a bare `.catch(() => {})`: its failure lands in the engine's log, or in the hub's log and
+  PostHog (`apps/ui/instrumentation.ts`). An awaited one whose failure changes nothing reports it with
+  `.catch(err => reportBestEffortFailure(err, label))`.

@@ -41,7 +41,7 @@ export async function screenWithHub(caller: HubCaller, request: ScreenRequest, s
         return parsed.data
     } catch (err) {
         if (signal?.aborted) throw err
-        logger.debug({ agent: caller.id, err: String(err) }, 'screening unavailable')
+        logger.debug({ agent: caller.id, err }, 'screening unavailable')
         return UNAVAILABLE
     }
 }

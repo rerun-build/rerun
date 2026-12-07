@@ -1,5 +1,6 @@
 'use server'
 
+import { reportBestEffortFailure } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -10,7 +11,7 @@ import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, clearGeneralConversation, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage } from '@/app/api/_services/conversation.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
-    await finalizeSession(sessionId, status, options).catch(() => {})
+    await finalizeSession(sessionId, status, options).catch(err => reportBestEffortFailure(err, 'session not finalized', { sessionId }))
 }
 
 export async function acknowledgeSessionAlertAction(sessionId: string): Promise<void> {

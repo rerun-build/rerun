@@ -1,3 +1,4 @@
+import { reportBestEffortFailure } from '@rerun/contracts'
 import type { AccessLevel, Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { installedFromRegistry, withHeldAccountsStatus } from '@/app/api/_services/services.service'
@@ -79,5 +80,5 @@ export async function removeCustomMcpServer(agentId: string, name: string, actor
         throw new Error(`"${name}" belongs to an app. Manage it from the Apps tab.`)
     }
     await patchMcpServers(conn, engineAgentId, { remove: [name] })
-    await deleteMcpToken(conn, engineAgentId, name).catch(() => {})
+    await deleteMcpToken(conn, engineAgentId, name).catch(err => reportBestEffortFailure(err, 'mcp token not deleted', { server: name }))
 }

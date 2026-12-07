@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { BRAIN_SEARCH_MAX_HITS, brainProposalInputSchema, FOREMAN_AGENT_ID, normalizeBrainTags } from '@rerun/contracts'
+import { bestEffort, BRAIN_SEARCH_MAX_HITS, brainProposalInputSchema, FOREMAN_AGENT_ID, normalizeBrainTags } from '@rerun/contracts'
 import { deletePage, getPage, listPages, listRevisions, pageHash, readPageFile, writePage } from '../../brain/pages.js'
 import { searchBrain } from '../../brain/search.js'
 import { agentSpaceId } from '../../brain/boxes.js'
@@ -155,7 +155,7 @@ export function brainTools(ctx: RunContext): ToolSet {
                     return proposalResult('updated', open.id, slug, proposal.title, UPDATED)
                 }
                 const row = await insertProposal(proposal)
-                void sendNotification({ event: 'agent.brain.proposed', kind: 'info', agentId: ctx.agent.id, sessionId: ctx.sessionId, runId: ctx.runId ?? null, message: proposal.title, metadata: { proposalId: row.id, slug, mode: proposal.mode, headline: proposal.headline, reason: proposal.reason } }).catch(() => {})
+                bestEffort(sendNotification({ event: 'agent.brain.proposed', kind: 'info', agentId: ctx.agent.id, sessionId: ctx.sessionId, runId: ctx.runId ?? null, message: proposal.title, metadata: { proposalId: row.id, slug, mode: proposal.mode, headline: proposal.headline, reason: proposal.reason } }), 'brain proposal notification failed', { agent: ctx.agent.id })
                 return proposalResult('proposed', row.id, slug, row.title, PROPOSED)
             },
         }),

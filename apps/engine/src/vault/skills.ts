@@ -85,6 +85,6 @@ export function syncVaultSkills(agentId: string): Promise<void> {
         if (Object.keys(next).length === 0 && !existsSync(skillsDir(agentId))) return
         await writeFileAtomic(markerPath(agentId), `${JSON.stringify(next, null, 4)}\n`)
     }).catch(err => {
-        logger.warn({ agent: agentId, err: String(err) }, 'vault skills left out of sync')
+        logger.warn({ agent: agentId, err }, 'vault skills left out of sync')
     })
 }

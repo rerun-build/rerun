@@ -121,5 +121,5 @@ async function giveUp(agentId: string, row: LimitResumeRow, trigger: RunTrigger)
 
 export async function resumeDueRuns(agentId: string, start: typeof startHeadlessRun, now = new Date()): Promise<void> {
     const due = await listDueLimitResumes(agentId, now.toISOString())
-    for (const row of due) await resume(agentId, row, start).catch(err => logger.warn({ agent: agentId, session: row.sessionId, err: String(err) }, 'paused run did not resume'))
+    for (const row of due) await resume(agentId, row, start).catch(err => logger.warn({ agent: agentId, session: row.sessionId, err }, 'paused run did not resume'))
 }

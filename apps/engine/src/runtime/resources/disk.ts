@@ -85,8 +85,8 @@ export const cleanRunner = (freeBytes: () => number | null): CleanRunner => ({
 export async function cleanRegenerableCaches(level: Exclude<ResourceState, 'ok'>, runner: CleanRunner, home: string = homedir()): Promise<number> {
     const before = runner.freeBytes()
     const caches = level === 'full' ? [...TIGHT_CACHES, ...FULL_CACHES] : [...TIGHT_CACHES]
-    for (const cache of caches) await runner.remove(resolve(home, cache)).catch(err => logger.warn({ cache, err: String(err) }, 'cache not removed'))
-    await runner.aptClean().catch(() => {})
+    for (const cache of caches) await runner.remove(resolve(home, cache)).catch(err => logger.warn({ cache, err }, 'cache not removed'))
+    await runner.aptClean().catch(err => logger.warn({ err }, 'apt cache not cleaned'))
     const after = runner.freeBytes()
     return before === null || after === null ? 0 : Math.max(0, after - before)
 }
@@ -135,7 +135,7 @@ export function diskKeeper({
             }
             if (state === 'ok') {
                 lastCleanLevel = 'ok'
-                if (reserve && freeBytes > roomForReserve) void ensureReserve(reserve).catch(err => logger.warn({ err: String(err) }, 'reserve not taken'))
+                if (reserve && freeBytes > roomForReserve) void ensureReserve(reserve).catch(err => logger.warn({ err }, 'reserve not taken'))
             }
         },
         cleanedMb: () => (cleanedBytes === undefined ? undefined : Math.round(cleanedBytes / MIB)),

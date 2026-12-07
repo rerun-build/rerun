@@ -47,7 +47,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                 await reloadAgent(id)
                 const name = ctx.agent.config.displayName?.trim() || ctx.agent.config.name
                 await recordAuditEvent({ action: 'soulChanged', actor: { kind: 'coworker', id, name }, target: name, source: 'run' }).catch(err =>
-                    ctx.logger.warn({ err: String(err) }, 'soul change not written to the audit log')
+                    ctx.logger.warn({ err }, 'soul change not written to the audit log')
                 )
                 return `Soul updated (${reason}). It takes effect from your next message onward.`
             },

@@ -30,7 +30,7 @@ async function askHub(): Promise<void> {
 async function upstreamModels(): Promise<Record<string, string>> {
     if (Date.now() - askedAt >= FRESH_MS) {
         askedAt = Date.now()
-        const asking = askHub().catch(err => logger.warn({ err: String(err) }, 'rerun upstream models unavailable'))
+        const asking = askHub().catch(err => logger.warn({ err }, 'rerun upstream models unavailable'))
         if (!known) await Promise.race([asking, new Promise(resolve => setTimeout(resolve, FIRST_WAIT_MS).unref())])
     }
     return known ?? {}
@@ -52,7 +52,7 @@ export async function rerunCatalog(): Promise<RerunCatalogModel[]> {
 // the workspace's default.
 export async function refreshRerunCatalog(): Promise<RerunCatalogModel[]> {
     askedAt = Date.now()
-    await askHub().catch(err => logger.warn({ err: String(err) }, 'rerun upstream models unavailable'))
+    await askHub().catch(err => logger.warn({ err }, 'rerun upstream models unavailable'))
     return catalog
 }
 

@@ -73,7 +73,7 @@ export async function backfillPaidSources(client: Client): Promise<void> {
         })
         for (const row of page.rows) {
             // One unreadable call must not keep the rest of the history from being indexed.
-            await backfillCall(client, row).catch(err => logger.warn({ err: String(err), toolCallId: row.tool_call_id }, 'could not index a past paid data call'))
+            await backfillCall(client, row).catch(err => logger.warn({ err, toolCallId: row.tool_call_id }, 'could not index a past paid data call'))
             indexed += 1
         }
         if (page.rows.length < PAGE) break
@@ -87,5 +87,5 @@ let queue: Promise<void> = Promise.resolve()
 // Off the opening of the file, and one agent at a time: a box that opens every system.db at once
 // (the shared data sources) must not run every scan in parallel.
 export function scheduleBackfillPaidSources(client: Client, agentId: string): void {
-    queue = queue.then(() => backfillPaidSources(client)).catch(err => logger.warn({ err: String(err), agentId }, 'could not index the past paid data calls'))
+    queue = queue.then(() => backfillPaidSources(client)).catch(err => logger.warn({ err, agentId }, 'could not index the past paid data calls'))
 }

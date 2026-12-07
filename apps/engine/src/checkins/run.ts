@@ -71,7 +71,7 @@ async function launch(reason: CheckinReason, schedule: Promised | undefined, man
     const session = await createSession(FOREMAN_AGENT_ID, `${CHECKIN_SLUG}: ${slug}`, undefined, 'schedule')
     const message = buildCheckinMessage({ slug, name, reason, members, promise: schedule?.body, reports })
     const { runId, settled } = await startHeadlessRun({ ...foreman, brief }, session.id, message, override, { source: 'checkin', slug, name, reason })
-    await writeCheckinLog(runId, { reason }).catch(err => logger.warn({ err: String(err), runId }, 'check-in log write failed'))
+    await writeCheckinLog(runId, { reason }).catch(err => logger.warn({ err, runId }, 'check-in log write failed'))
     const started = { runId, sessionId: session.id }
     running = started
     logger.info({ reason, slug, runId, session: session.id }, 'check-in started')

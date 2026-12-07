@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, visibleText, screenAppName, providerSwitchEntry, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, type ContextOccupancy, type MessageAuthor, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
+import { bestEffort, RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, visibleText, screenAppName, providerSwitchEntry, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, type ContextOccupancy, type MessageAuthor, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { decodeJsonString } from '../lib/json.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
@@ -205,14 +205,14 @@ async function emitHitlEvent(agent: LoadedAgent, sessionId: string, runId: strin
     const kind = hitlKind(pending.toolName)
     const input = pending.input as Record<string, unknown> | undefined
     const message = hitlMessage(pending.toolName, input)
-    await sendNotification({ event: 'agent.notification', kind, agentId: agent.id, sessionId, runId, message, metadata: { toolCallId: pending.toolCallId, toolName: pending.toolName, input: pending.input, ...authorMetadata(author) } }).catch(() => {})
+    await sendNotification({ event: 'agent.notification', kind, agentId: agent.id, sessionId, runId, message, metadata: { toolCallId: pending.toolCallId, toolName: pending.toolName, input: pending.input, ...authorMetadata(author) } }).catch(err => logger.warn({ err, agent: agent.id, run: runId }, 'notification failed'))
 }
 
 // The proposal never pauses the run, so it is announced after the terminal event: sent first, the
 // run's `done` would put the conversation back to idle right behind it.
 async function emitSkillProposalEvent(agent: LoadedAgent, sessionId: string, runId: string, notice: SkillProposalNotice, author: MessageAuthor | undefined): Promise<void> {
     const message = notice.mode === 'edit' ? `Wants to update a skill: ${notice.title}` : `Wants to save a new skill: ${notice.title}`
-    await sendNotification({ event: 'agent.notification', kind: 'approval', agentId: agent.id, sessionId, runId, message, metadata: { toolName: 'skill_propose', proposalId: notice.proposalId, ...authorMetadata(author) } }).catch(() => {})
+    await sendNotification({ event: 'agent.notification', kind: 'approval', agentId: agent.id, sessionId, runId, message, metadata: { toolName: 'skill_propose', proposalId: notice.proposalId, ...authorMetadata(author) } }).catch(err => logger.warn({ err, agent: agent.id, run: runId }, 'notification failed'))
 }
 
 function safeJson(value: unknown): string | null {
@@ -298,12 +298,12 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const liftedPause = continuing
         ? false
         : await forgetLimitResume(baseAgent.id, sessionId).catch(err => {
-              logger.warn({ err: String(err), agent: baseAgent.id, session: sessionId }, 'lifting the paused run failed')
+              logger.warn({ err, agent: baseAgent.id, session: sessionId }, 'lifting the paused run failed')
               return false
           })
     if (!handover) {
         const starter = starterOf(trigger)
-        await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err: String(err) }, 'run starter not recorded'))
+        await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err }, 'run starter not recorded'))
         // A check-in announces nothing of its own: it speaks through settleCheckin, or not at all.
         const started = trigger.source === 'checkin' ? Promise.resolve() : sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).then(() => {}, () => {})
         // The hub lifts the pause on this start: it has to land before this run, if it pauses again, says so.
@@ -357,9 +357,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     // first. Codex's own token refresh only lands in auth.json once it has exited, hence the sync
     // last. Every teardown path below funnels through this.
     const close = async (): Promise<void> => {
-        await closeModel().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close model failed'))
-        await closeRelays().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close mcp relays failed'))
-        await closeTools().catch(err => logger.warn({ err: String(err), agent: agent.id }, 'close tools failed'))
+        await closeModel().catch(err => logger.warn({ err, agent: agent.id }, 'close model failed'))
+        await closeRelays().catch(err => logger.warn({ err, agent: agent.id }, 'close mcp relays failed'))
+        await closeTools().catch(err => logger.warn({ err, agent: agent.id }, 'close tools failed'))
         if (provider === 'codex') await syncCodexAuth(connection).catch(failed('syncing the codex sign-in'))
         if (provider === 'claude') refreshClaudePlanLimitsAfterRun(connection, startedAt)
         else void planLimitsReaderOf(provider)?.refresh(connection)
@@ -447,7 +447,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             // tell the model, once the card is answered, that the work is already done.
             if (inRunSummary && !pending) {
                 const requestRow = (await appendP.catch(() => undefined)) ?? undefined
-                await keepInRunSummary(agent.id, sessionId, inRunSummary, requestRow).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'keeping the summary of the run failed'))
+                await keepInRunSummary(agent.id, sessionId, inRunSummary, requestRow).catch(err => logger.warn({ err, agent: agent.id, session: sessionId }, 'keeping the summary of the run failed'))
             }
             const sidecar = await storeSwitches(rows)
             // A turn that ends on a card ignores the replies: the card already says how to answer.
@@ -501,7 +501,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             if (errorCode === RUN_ERROR_CODES.modelNotInPlan && (provider === 'codex' || provider === 'grok') && connection) {
                 const refusedOn = connection
                 recordRefusedModel(refusedOn.id, model)
-                await repairBoxDefault(refusedOn).catch(err => logger.warn({ err: String(err), connection: refusedOn.id }, 'box default repair failed'))
+                await repairBoxDefault(refusedOn).catch(err => logger.warn({ err, connection: refusedOn.id }, 'box default repair failed'))
             }
             // A turn that failed mid-flight still said things worth keeping; without this the user
             // loses everything the agent had already produced.
@@ -528,7 +528,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         void cliAuthP?.then(release => release(), () => {})
         const pausedUntil = pausedSince
             ? await pauseForLimit({ agentId: agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), override, trigger, pausedSince }).catch(err => {
-                  logger.warn({ err: String(err), agent: agent.id, run: run.id }, 'pausing the run on the plan limit failed')
+                  logger.warn({ err, agent: agent.id, run: run.id }, 'pausing the run on the plan limit failed')
                   return null
               })
             : null
@@ -564,7 +564,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         }
 
         if (outcome.kind === 'done' && !pending && agent.config.selfImprovement.enabled && userText && !readOnly) {
-            void runCurator(agent, sessionId, userText, text ?? '', runOverride).catch(e => logger.warn({ err: String(e) }, 'curator failed'))
+            void runCurator(agent, sessionId, userText, text ?? '', runOverride).catch(e => logger.warn({ err: e }, 'curator failed'))
         }
 
         return outcome
@@ -608,7 +608,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     // Stop has to be able to end a run the provider refuses to end: codex ignores the abort signal
     // until its turn has started, which is exactly the state an expired token leaves it in.
     setRunCancel(run.id, () => {
-        void settle({ kind: 'cancelled' }).catch(err => logger.warn({ err: String(err), agent: agent.id, run: run.id }, 'run cancel failed'))
+        void settle({ kind: 'cancelled' }).catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'run cancel failed'))
         return storedPromise
     })
 
@@ -632,12 +632,12 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
         ctx.runId = run.id
         const triggerSlug = 'slug' in trigger ? trigger.slug : null
-        void setRunContext(agent.id, run.id, { provider, model, triggerSource: trigger.source, triggerSlug }).catch(() => {})
+        bestEffort(setRunContext(agent.id, run.id, { provider, model, triggerSource: trigger.source, triggerSlug }), 'storing the run context failed', { agent: agent.id, run: run.id })
 
         const instructing = handover ? undefined : instructingMember(ctx)
         const memberInstructionsP = instructing
             ? readMemberInstructions(instructing.id).then(memberInstructionsBlock, err => {
-                  logger.warn({ err: String(err), agent: agent.id }, 'reading the member instructions failed')
+                  logger.warn({ err, agent: agent.id }, 'reading the member instructions failed')
                   return ''
               })
             : Promise.resolve('')
@@ -659,7 +659,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const mcpServersP = httpRelaysP ? httpRelaysP.then(relays => relays.servers) : relayedP
         cliAuthP = ensureCliAuth(provider, connection)
 
-        void setAgentStatus(agent.id, 'busy').catch(err => logger.warn({ err: String(err), agent: agent.id }, 'setAgentStatus busy failed'))
+        void setAgentStatus(agent.id, 'busy').catch(err => logger.warn({ err, agent: agent.id }, 'setAgentStatus busy failed'))
 
         const system = await buildSystemPrompt(
             agent,
@@ -692,7 +692,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const repeatId =
             !continuing && trigger.source === 'chat'
                 ? await unansweredRepeatId(agent.id, sessionId, userText, author).catch(err => {
-                      logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'reading the unanswered repeat failed')
+                      logger.warn({ err, agent: agent.id, session: sessionId }, 'reading the unanswered repeat failed')
                       return undefined
                   })
                 : undefined
@@ -718,9 +718,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const before = stateUpdate ? [contextTextPart(stateUpdate)] : []
         const after = suffix ? [contextTextPart(suffix)] : []
         if (!continuing) {
-            const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err: String(err), agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
+            const replaced = repeatId ? deleteMessage(agent.id, repeatId).catch(err => logger.warn({ err, agent: agent.id, session: sessionId }, 'dropping the unanswered repeat failed')) : Promise.resolve()
             appendP = replaced.then(() => appendMessage(agent.id, sessionId, { role: 'user', content: [...before, { type: 'text', text: userText }, ...after] }, author))
-            appendP.catch(err => logger.error({ err: String(err), agent: agent.id }, 'append user message failed'))
+            appendP.catch(err => logger.error({ err, agent: agent.id }, 'append user message failed'))
         }
         ctx.userTurnStored = appendP.catch(() => {})
 
@@ -812,8 +812,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                 lastStepAt = now
                 const stepCostMicros = costMicrosFrom(step.providerMetadata)
                 if (stepCostMicros !== null) runCostMicros = (runCostMicros ?? 0) + stepCostMicros
-                await bumpRunStep(agent.id, run.id, steps).catch(() => {})
-                await recordStepTelemetry(agent.id, sessionId, run.id, provider, model, steps, durationMs, step, stepCostMicros).catch(err => logger.warn({ err: String(err), agent: agent.id }, 'record step telemetry failed'))
+                await bumpRunStep(agent.id, run.id, steps).catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'bumping the run step failed'))
+                await recordStepTelemetry(agent.id, sessionId, run.id, provider, model, steps, durationMs, step, stepCostMicros).catch(err => logger.warn({ err, agent: agent.id }, 'record step telemetry failed'))
             },
             onError: async ({ error }) => {
                 if (controller.signal.aborted) {
@@ -876,7 +876,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                           messages: streamed.messages(),
                       },
             )
-        })().catch(err => logger.warn({ err: String(err), agent: agent.id, run: run.id }, 'run drain failed'))
+        })().catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'run drain failed'))
 
         const settledRun = settledPromise.then(outcome => (outcome.kind === 'handover' ? outcome.next.settled : outcome))
         return { result, runId: run.id, settled: settledRun, attempt: settledPromise, provider, model, providerSwitch, contextUsage, quickReplies }

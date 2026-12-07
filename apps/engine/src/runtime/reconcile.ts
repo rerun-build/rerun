@@ -30,7 +30,7 @@ export async function reconcileInterruptedRuns(now = Date.now()): Promise<Reconc
             for (const run of await failInterruptedRuns(agentId, { keepOpenScriptJobs: remoteComputersEnabled() })) interrupted.push({ ...run, agentId })
             proposals += await failInterruptedSkillProposals(agentId)
         } catch (err) {
-            logger.error({ agent: agentId, err: String(err) }, 'interrupted runs not reconciled: system.db unreadable')
+            logger.error({ agent: agentId, err }, 'interrupted runs not reconciled: system.db unreadable')
         }
     }
     const agents = await resetBusyAgents()

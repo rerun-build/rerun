@@ -97,7 +97,7 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
             .connect(transport)
             .then(() => transport.handleRequest(req, res))
             .catch(error => {
-                logger.warn({ err: String(error), server: relay.name }, 'mcp relay: request failed')
+                logger.warn({ err: error, server: relay.name }, 'mcp relay: request failed')
                 if (!res.headersSent) res.writeHead(500).end()
             })
     })

@@ -320,7 +320,7 @@ describe('createInRunCompactor', () => {
         expect(await compact({ messages: runOf(12), steps: noSteps, stepNumber: 13 })).toBeUndefined()
         expect(state.prompts).toHaveLength(1)
         expect(writes.map(w => w.data.status)).toEqual(['running', 'error'])
-        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ err: expect.stringContaining('model overloaded') }), 'mid-run compaction failed')
+        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ err: expect.objectContaining({ message: expect.stringContaining('model overloaded') }) }), 'mid-run compaction failed')
 
         const sent = await compact({ messages: runOf(15), steps: noSteps, stepNumber: 15 })
         expect(state.prompts).toHaveLength(2)
@@ -336,7 +336,7 @@ describe('createInRunCompactor', () => {
         expect(await compact({ messages: runOf(12), steps: noSteps, stepNumber: 13 })).toBeUndefined()
         expect(state.prompts).toHaveLength(1)
         expect(writes.map(w => w.data.status)).toEqual(['running', 'error'])
-        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ err: expect.stringContaining('not a summary') }), 'mid-run compaction failed')
+        expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ err: expect.objectContaining({ message: expect.stringContaining('not a summary') }) }), 'mid-run compaction failed')
         expect(state.steps).toHaveLength(1)
 
         const sent = await compact({ messages: runOf(15), steps: noSteps, stepNumber: 15 })

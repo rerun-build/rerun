@@ -17,7 +17,7 @@ export async function sweepAgentMemories(agentId: string): Promise<number> {
             await deleteMemory(agentId, row.id)
             archived++
         } catch (err) {
-            logger.warn({ agent: agentId, memory: row.id, err: String(err) }, 'memory archive failed')
+            logger.warn({ agent: agentId, memory: row.id, err }, 'memory archive failed')
         }
     }
     if (archived > 0) logger.info({ agent: agentId, archived }, 'archived decayed memories')
@@ -29,6 +29,6 @@ export async function sweepMemoriesIfDue(agentIds: string[]): Promise<void> {
     if (now - lastSweepAt < SWEEP_INTERVAL_MS) return
     lastSweepAt = now
     for (const agentId of agentIds) {
-        await sweepAgentMemories(agentId).catch(err => logger.error({ agent: agentId, err: String(err) }, 'memory sweep failed'))
+        await sweepAgentMemories(agentId).catch(err => logger.error({ agent: agentId, err }, 'memory sweep failed'))
     }
 }

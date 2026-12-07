@@ -22,7 +22,7 @@ export async function markVaultItemSignedOut(itemId: string): Promise<void> {
     try {
         await updateVaultItem(itemId, { status: 'needs_auth' })
     } catch (err) {
-        logger.warn({ item: itemId, err: String(err) }, 'vault item could not be marked signed out')
+        logger.warn({ item: itemId, err }, 'vault item could not be marked signed out')
         return
     }
     logger.warn({ item: itemId }, 'vault item signed out: its token can no longer be refreshed')

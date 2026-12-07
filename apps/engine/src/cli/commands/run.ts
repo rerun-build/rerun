@@ -54,7 +54,7 @@ async function startHeldBack(): Promise<() => void> {
     forgetVaultCache()
     forgetConnectionCache()
     for (const [step, run] of [['connections', reconcileConnections], ['vault', reconcileVault]] as const) {
-        await run().catch(err => logger.error({ step, err: String(err) }, 'a step held back until the credentials opened failed: the scheduler starts without it'))
+        await run().catch(err => logger.error({ step, err }, 'a step held back until the credentials opened failed: the scheduler starts without it'))
     }
     return startScheduling()
 }
@@ -67,7 +67,7 @@ function refreshPlanLimitsOnBoot(): Promise<void> {
             if (connections.some(connection => connection.config.provider === 'opencode')) void refreshOpencodeCatalog()
             refreshStaleCustomCatalogs(connections)
         })
-        .catch(err => logger.warn({ err: String(err) }, 'plan limits boot read skipped'))
+        .catch(err => logger.warn({ err }, 'plan limits boot read skipped'))
 }
 
 // Without a key the API and the screen tickets take no credential at all: only this machine may reach
@@ -125,7 +125,7 @@ export async function runCommand(): Promise<void> {
     if (remoteComputersEnabled()) {
         startJobWakes({ settleScript: settleScriptJob })
         onRemoteConnect(stopOverdueScriptJobs)
-        await resumeScriptJobs().catch(err => logger.warn({ err: String(err) }, 'script jobs not resumed'))
+        await resumeScriptJobs().catch(err => logger.warn({ err }, 'script jobs not resumed'))
     }
     const { RERUN_PORT, RERUN_HOST, RERUN_API_KEY } = env()
     // Node closes any request that takes more than 5 minutes, which a 100 MB upload on a slow link

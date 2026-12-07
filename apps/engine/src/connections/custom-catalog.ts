@@ -206,7 +206,7 @@ export function refreshCustomCatalog(connection: LoadedConnection): Promise<void
             if (listed.status === 'ok') readings.set(connection.id, { models: listed.models, at: Date.now() })
             else logger.warn({ connection: connection.id, status: listed.status, detail: listed.detail }, 'custom endpoint model list failed')
         })
-        .catch(err => logger.warn({ connection: connection.id, err: String(err) }, 'custom endpoint model list failed'))
+        .catch(err => logger.warn({ connection: connection.id, err }, 'custom endpoint model list failed'))
         .finally(() => inFlight.delete(connection.id))
     inFlight.set(connection.id, attempt)
     return attempt

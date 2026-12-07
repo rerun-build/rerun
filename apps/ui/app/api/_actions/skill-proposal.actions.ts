@@ -1,6 +1,6 @@
 'use server'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, reportBestEffortFailure } from '@rerun/contracts'
 
 import { deniedCode, type DeniedCode } from '@/app/api/_auth/access'
 import { decideCoworkerSkillProposal, resolveAgentTarget, getSessionEngineContext } from '@/app/api/_services/chat.service'
@@ -33,7 +33,7 @@ export async function decideSkillProposalAction(
         if (ctx.engineAgentId !== FOREMAN_AGENT_ID) return { success: true, proposal: await decideCoworkerSkillProposal(ctx, sessionId, proposalId, decision, undefined, model) }
         await resolveAgentTarget(ctx.agentId, 'manage')
         const proposal = await decideSkillProposal(ctx.conn, ctx.engineAgentId, proposalId, decision, model)
-        await clearForemanSkillProposalAttention(ctx.conn, sessionId, ctx.engineSessionId).catch(() => {})
+        await clearForemanSkillProposalAttention(ctx.conn, sessionId, ctx.engineSessionId).catch(err => reportBestEffortFailure(err, 'skill proposal attention not cleared', { sessionId }))
         return { success: true, proposal }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'updateProposalFailed'), denied: deniedCode(err) }

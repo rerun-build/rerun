@@ -43,7 +43,7 @@ export async function registerConnection(identity: RemoteComputerIdentity, conne
     connection.onClose(() => {
         if (live.get(identity.id) === connection) live.delete(identity.id)
         logger.info({ computerId: identity.id, connectedFor: Date.now() - connection.connectedAt.getTime() }, 'remote computer disconnected')
-        void recordSeen(identity.id, connection.lastSeenAt.toISOString()).catch(err => logger.warn({ err: String(err) }, 'remote computer last seen not saved'))
+        void recordSeen(identity.id, connection.lastSeenAt.toISOString()).catch(err => logger.warn({ err }, 'remote computer last seen not saved'))
     })
     await recordConnection(identity, { appVersion: connection.appVersion, protocol: connection.protocol, capabilities: [...connection.capabilities], facts: connection.facts, at: connection.connectedAt.toISOString() })
     logger.info({ computerId: identity.id, protocol: connection.protocol, app: connection.appVersion, os: connection.facts.os }, 'remote computer connected')

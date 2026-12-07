@@ -23,7 +23,7 @@ function inputSchemaOf(spec: ForemanToolSpec, ctx: RunContext): z.ZodType | null
     try {
         return z.fromJSONSchema(spec.inputSchema as Parameters<typeof z.fromJSONSchema>[0])
     } catch (err) {
-        ctx.logger.warn({ tool: spec.name, err: String(err) }, 'foreman tool schema rejected')
+        ctx.logger.warn({ tool: spec.name, err }, 'foreman tool schema rejected')
         return null
     }
 }

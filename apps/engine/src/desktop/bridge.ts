@@ -22,7 +22,7 @@ async function pipeToVnc(ws: WebSocket, agentId: string, mode: DesktopViewMode):
     try {
         ;({ vncPort } = await ensureDesktop(agentId))
     } catch (err) {
-        logger.warn({ err: String(err), agentId }, 'desktop viewer refused')
+        logger.warn({ err, agentId }, 'desktop viewer refused')
         ws.close(1011, 'desktop unavailable')
         return
     }

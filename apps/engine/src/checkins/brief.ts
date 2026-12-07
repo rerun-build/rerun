@@ -22,7 +22,7 @@ export async function fetchCheckinBrief(reason: CheckinReason): Promise<ForemanB
         })
         return answer?.value ?? fallback
     } catch (err) {
-        logger.warn({ err: String(err) }, 'check-in brief unavailable, running on the fallback')
+        logger.warn({ err }, 'check-in brief unavailable, running on the fallback')
         return fallback
     }
 }

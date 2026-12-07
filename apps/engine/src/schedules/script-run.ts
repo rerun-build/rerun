@@ -141,7 +141,7 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
             if (result.exitCode !== 0) logger.warn({ agent: agent.id, schedule: schedule.slug, exitCode: result.exitCode, error: result.error }, 'script routine failed')
             if (result.exitCode === 0 && stamped && schedule.runAt) await deleteFiredOneOff(agent.id, schedule, firedAt)
         })
-        .catch(err => logger.error({ agent: agent.id, schedule: schedule.slug, err: String(err) }, 'script routine could not be settled'))
+        .catch(err => logger.error({ agent: agent.id, schedule: schedule.slug, err }, 'script routine could not be settled'))
         .finally(() => unregisterRunAbort(run.id))
     setRunCancel(run.id, () => settled)
     return { runId: run.id, settled }

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { isSetupAnswered, parseCoworkerLook, type AgentArchivePlan } from '@rerun/contracts'
+import { isSetupAnswered, parseCoworkerLook, type AgentArchivePlan, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { patchAgent, planAgentArchive } from '@/lib/engine/client'
@@ -173,7 +173,7 @@ export async function captureAgents(
         const archiveIndex = archives.findIndex(entry => entry.agentKey === key)
         if (archiveIndex >= 0) {
             // Paths carry a UUID, so the replacement never overwrites the previous object.
-            await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, [archives[archiveIndex].path]).catch(() => {})
+            await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, [archives[archiveIndex].path]).catch(err => reportBestEffortFailure(err, 'template archive not removed'))
             archives[archiveIndex] = archive
         } else {
             archives.push(archive)
@@ -200,7 +200,7 @@ export async function captureAgents(
     // Removed once the row no longer points at them: the old copy stays whole until the new one is saved.
     if (options.replace) {
         const kept = new Set(archives.map(entry => entry.path))
-        await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, previous.map(entry => entry.path).filter(path => !kept.has(path))).catch(() => {})
+        await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, previous.map(entry => entry.path).filter(path => !kept.has(path))).catch(err => reportBestEffortFailure(err, 'template archive not removed'))
     }
 
     await pingTemplateRevalidate(template.slug, null, [])
@@ -218,7 +218,7 @@ export async function removeCapturedAgent(supabase: SupabaseClient<Database>, sl
     const removed = archives.filter(entry => entry.agentKey === agentKey)
 
     // An object that is already gone must not keep the row pointing at it.
-    await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, removed.map(entry => entry.path)).catch(() => {})
+    await removePrivateFiles(supabase, AGENT_ARCHIVE_BUCKET, removed.map(entry => entry.path)).catch(err => reportBestEffortFailure(err, 'template archive not removed'))
 
     // The connector list is the union of the remaining agents', so the ones this agent was the
     // last user of leave the public page with it.

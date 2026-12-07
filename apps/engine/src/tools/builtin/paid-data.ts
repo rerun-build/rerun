@@ -153,7 +153,7 @@ async function indexPaidCall(agentId: string, capability: string, params: unknow
         const output = full ? full.output : (result as { output?: unknown } | null | undefined)?.output
         await recordPaidSources(agentId, { callId, at: nowIso(), capability, servedBy: servedBy ?? null, output, ...paidCallVerdict(capability, params, result) })
     } catch (err) {
-        logger.warn({ err: String(err), capability }, 'could not index a paid data call')
+        logger.warn({ err, capability }, 'could not index a paid data call')
     }
 }
 

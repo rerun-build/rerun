@@ -13,7 +13,7 @@ import {
 import { removeCoworkerSlackApps } from '@/lib/apps/slack/connections'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
-import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import type { GridPosition } from '@/lib/board/types'
@@ -214,7 +214,7 @@ export async function createAgent(params: CreateAgentParams) {
 
     if (error || !agent) {
         // Roll back the engine-side agent so we don't leak orphans.
-        await engineDeleteAgent(conn, detail.id).catch(() => {})
+        await engineDeleteAgent(conn, detail.id).catch(err => reportBestEffortFailure(err, 'engine agent not deleted'))
         throw new Error(`Failed to persist agent: ${error?.message ?? 'unknown error'}`)
     }
 
@@ -277,7 +277,7 @@ export async function importAgent(params: ImportAgentParams) {
         .single()
 
     if (error || !agent) {
-        await engineDeleteAgent(conn, imported.id).catch(() => {})
+        await engineDeleteAgent(conn, imported.id).catch(err => reportBestEffortFailure(err, 'engine agent not deleted'))
         throw new Error(`Failed to persist agent: ${error?.message ?? 'unknown error'}`)
     }
 
@@ -365,7 +365,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
         .single()
 
     if (error || !agent) {
-        await engineDeleteAgent(conn, copy.id).catch(() => {})
+        await engineDeleteAgent(conn, copy.id).catch(err => reportBestEffortFailure(err, 'engine agent not deleted'))
         throw new Error(`Failed to persist agent: ${error?.message ?? 'unknown error'}`)
     }
 
@@ -522,7 +522,7 @@ export async function deleteAgent(id: string) {
 
     if (agent.engine_agent_id) {
         const conn = await getWorkspaceConnection(agent.workspace_id)
-        await engineDeleteAgent(conn, agent.engine_agent_id).catch(() => {})
+        await engineDeleteAgent(conn, agent.engine_agent_id).catch(err => reportBestEffortFailure(err, 'engine agent not deleted'))
     }
 
     await supabase.from('agents').delete().eq('id', id)

@@ -77,7 +77,7 @@ export async function refreshBrand(): Promise<void> {
     if (Date.now() - askedAt >= FRESH_MS) {
         askedAt = Date.now()
         asking = askHub()
-            .catch(err => logger.warn({ err: String(err) }, 'brand unavailable'))
+            .catch(err => logger.warn({ err }, 'brand unavailable'))
             .finally(() => {
                 asking = null
             })

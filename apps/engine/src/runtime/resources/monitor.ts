@@ -236,7 +236,7 @@ export function startResourceMonitor(source: ProcSource = procSource, keeper: Di
             }
             latest = next
         } catch (err) {
-            logger.warn({ err: String(err) }, 'resource sample failed')
+            logger.warn({ err }, 'resource sample failed')
         }
     }
     sampleNow = sample

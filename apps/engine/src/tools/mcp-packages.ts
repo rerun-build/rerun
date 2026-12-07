@@ -128,7 +128,7 @@ export function installInBackground(spec: string): Promise<void> {
         })
         .catch(err => {
             failedAt.set(spec, Date.now())
-            logger.warn({ spec, err: String(err) }, 'mcp package install failed, npx stays')
+            logger.warn({ spec, err }, 'mcp package install failed, npx stays')
         })
         .finally(() => installing.delete(spec))
     installing.set(spec, job)

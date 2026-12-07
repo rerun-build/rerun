@@ -8,7 +8,7 @@
 // This module runs server-side only.
 
 import { AppError } from '@/lib/i18n/action-error'
-import { GROK_AUTH_ORIGIN, GROK_OAUTH_CLIENT_ID, GROK_OAUTH_SCOPES } from '@rerun/contracts'
+import { GROK_AUTH_ORIGIN, GROK_OAUTH_CLIENT_ID, GROK_OAUTH_SCOPES, reportBestEffortFailure } from '@rerun/contracts'
 
 const DEVICE_CODE_URL = `${GROK_AUTH_ORIGIN}/oauth2/device/code`
 const TOKEN_URL = `${GROK_AUTH_ORIGIN}/oauth2/token`
@@ -114,7 +114,7 @@ export async function revokeGrokKeys(keys: Record<string, string>): Promise<void
             body: new URLSearchParams({ token, token_type_hint: hint, client_id: GROK_OAUTH_CLIENT_ID }),
             redirect: 'error',
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-        }).catch(() => undefined)
+        }).catch(err => reportBestEffortFailure(err, 'grok token not revoked'))
     }
 }
 

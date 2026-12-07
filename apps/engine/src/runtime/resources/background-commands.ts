@@ -95,7 +95,7 @@ export function startLeftCommandWatch(source: ProcSource = procSource): () => vo
             latest = listLeftCommands(source)
             rememberLeftCommands(latest)
         } catch (err) {
-            logger.warn({ err: String(err) }, 'left commands not listed')
+            logger.warn({ err }, 'left commands not listed')
         }
     }
     look()

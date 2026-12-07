@@ -7,6 +7,7 @@ import { syncCodexAuth } from '../connections/codex-auth.js'
 import { getLatestCheckpoint } from '../db/repos/checkpoints.js'
 import { listMessagesAfter } from '../db/repos/messages.js'
 import { deadlineSignal, raceAbort } from '../lib/abort.js'
+import { logger } from '../lib/logger.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { isRerunBudgetError } from './budget-latch.js'
 import { serializeForSummary } from './compaction/compact.js'
@@ -101,6 +102,6 @@ export async function answerSideQuestion(agent: LoadedAgent, input: SideQuestion
         throw new SideQuestionFailure(failureCode(asker, err), err)
     } finally {
         release()
-        if (provider === 'codex') await syncCodexAuth(connection).catch(() => {})
+        if (provider === 'codex') await syncCodexAuth(connection).catch(err => logger.warn({ err, agent: agent.id }, 'syncing the codex sign-in failed'))
     }
 }

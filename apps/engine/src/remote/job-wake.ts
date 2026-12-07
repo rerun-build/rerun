@@ -143,6 +143,6 @@ export async function handleJobFinished(computerId: string, job: RemoteJob, conn
 export function startJobWakes(deps: WakeDeps = {}): () => void {
     return onRemoteEvent((computerId, event, connection) => {
         if (event.event !== 'job.finished') return
-        handleJobFinished(computerId, event.job, connection, deps).catch(err => logger.warn({ err: String(err), computerId, jobId: event.job.id }, 'job end not handled'))
+        handleJobFinished(computerId, event.job, connection, deps).catch(err => logger.warn({ err, computerId, jobId: event.job.id }, 'job end not handled'))
     })
 }

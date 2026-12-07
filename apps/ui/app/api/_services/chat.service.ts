@@ -8,7 +8,7 @@ import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeld
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, type Usage } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, type Usage, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
@@ -288,7 +288,7 @@ export async function clearSkillProposalAttention(sessionId: string, agentId: st
 export async function decideCoworkerSkillProposal(target: SessionEngineContext, sessionId: string, proposalId: string, decision: 'accept' | 'dismiss', actor?: Actor, model?: EngineModelPick): Promise<EngineSkillProposal> {
     await resolveAgentTarget(target.agentId, 'manage', actor)
     const proposal = await decideSkillProposal(target.conn, target.engineAgentId, proposalId, decision, model)
-    await clearSkillProposalAttention(sessionId, target.agentId, target.engineSessionId).catch(() => {})
+    await clearSkillProposalAttention(sessionId, target.agentId, target.engineSessionId).catch(err => reportBestEffortFailure(err, 'skill proposal attention not cleared', { sessionId }))
     const type = decision === 'accept' ? 'skill_proposal.accepted' : 'skill_proposal.dismissed'
     void emitCoworkerEvent(target.agentId, {
         type,

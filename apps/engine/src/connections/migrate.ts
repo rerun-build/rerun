@@ -82,7 +82,7 @@ async function moveCodexHome(agentId: string, connectionId: string): Promise<voi
     if (!existsSync(from)) return
     const to = resolve(connectionDir(connectionId), '.codex')
     if (existsSync(to)) return
-    await rename(from, to).catch(err => logger.warn({ agent: agentId, connection: connectionId, err: String(err) }, 'codex home move failed'))
+    await rename(from, to).catch(err => logger.warn({ agent: agentId, connection: connectionId, err }, 'codex home move failed'))
 }
 
 // Rerun Balanced is an alias now, and the id it used to be stays written in the connection of every box

@@ -78,7 +78,7 @@ async function setKeys(next: DataKey[]): Promise<void> {
         try {
             await listener()
         } catch (err) {
-            logger.error({ err: String(err) }, 'a step held back until the credentials opened failed')
+            logger.error({ err }, 'a step held back until the credentials opened failed')
         }
     }
 }
@@ -145,7 +145,7 @@ export function keepAskingForDataKeys(): () => void {
         attempt += 1
         timer = setTimeout(() => {
             void fetchDataKeys(RETRY_TIMEOUT_MS)
-                .catch(err => logger.warn({ err: String(err) }, 'data key: ask failed'))
+                .catch(err => logger.warn({ err }, 'data key: ask failed'))
                 .finally(schedule)
         }, delay)
         timer.unref()

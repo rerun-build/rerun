@@ -146,7 +146,7 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
         } catch (error) {
             nextCompactionAt = tokens + COMPACTION_TAIL_TOKEN_BUDGET
             ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'error' } })
-            ctx.logger.error({ agent: ctx.agent.id, run: ctx.runId, err: String(error) }, 'mid-run compaction failed')
+            ctx.logger.error({ agent: ctx.agent.id, run: ctx.runId, err: error }, 'mid-run compaction failed')
             return kept
         }
     }

@@ -59,7 +59,7 @@ function stopJob(runId: string, reason: StopReason): void {
     const connection = liveConnection(computerId)
     // Whoever cancels does not wait a minute for a computer that is away: it is stopped when it comes back.
     if (!connection && reason === 'cancel') return settleWatched(runId, cancelledResult())
-    void connection?.call('job.stop', { jobId }).catch(err => logger.warn({ jobId, err: String(err) }, 'script job could not be stopped'))
+    void connection?.call('job.stop', { jobId }).catch(err => logger.warn({ jobId, err }, 'script job could not be stopped'))
     job.timer = setTimeout(() => {
         logger.warn({ jobId, computerId }, 'script job did not end after it was stopped')
         settleWatched(runId, reason === 'cancel' ? cancelledResult() : failure(`#${handle} stopped answering: it went offline, or did not stop the command at its limit of ${timeoutLabel(timeoutSec)}.`))
@@ -74,7 +74,7 @@ function armLimit(runId: string, remainingMs: number): void {
 export function stopOverdueScriptJobs(computerId: string, connection: RemoteConnection): void {
     for (const [runId, job] of overdue) {
         if (job.computerId !== computerId) continue
-        void connection.call('job.stop', { jobId: job.jobId }).catch(err => logger.warn({ runId, jobId: job.jobId, err: String(err) }, 'overdue script job could not be stopped'))
+        void connection.call('job.stop', { jobId: job.jobId }).catch(err => logger.warn({ runId, jobId: job.jobId, err }, 'overdue script job could not be stopped'))
     }
 }
 
@@ -189,7 +189,7 @@ export async function resumeScriptJobs(now = Date.now()): Promise<number> {
             const { signal } = registerRunAbort(run.id, agentId, { script: true })
             const settled = new Promise<CommandResult>(settle => watched.set(run.id, { computerId: open.computerId, handle, jobId: open.id, timeoutSec, stoppedBy: null, settle }))
                 .then(result => settleAndAnnounce(agentId, run.id, { slug, name: schedule?.name ?? open.label ?? slug, script: schedule?.script ?? null }, result))
-                .catch(err => logger.error({ agent: agentId, runId: run.id, err: String(err) }, 'resumed script job could not be settled'))
+                .catch(err => logger.error({ agent: agentId, runId: run.id, err }, 'resumed script job could not be settled'))
                 .finally(() => unregisterRunAbort(run.id))
             setRunCancel(run.id, () => settled)
             signal.addEventListener('abort', () => stopJob(run.id, 'cancel'), { once: true })

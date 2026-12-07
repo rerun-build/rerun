@@ -99,7 +99,7 @@ export function listVaultItemsSync(): LoadedVaultItem[] {
             } catch (err) {
                 // Sealed and no key to open it: the whole Vault is closed, never listed without it.
                 if (err instanceof SealedSecretError) throw err
-                logger.warn({ item: name, err: String(err) }, 'vault item left unread')
+                logger.warn({ item: name, err }, 'vault item left unread')
             }
         }
         fullyListed = true
@@ -391,7 +391,7 @@ export async function copyVaultAttachments(fromAgentId: string, toAgentId: strin
             try {
                 await assertNoConflicts({ id: item.id, config, env: item.env })
             } catch (err) {
-                logger.warn({ item: item.id, agent: toAgentId, err: String(err) }, 'vault item left off a duplicated agent')
+                logger.warn({ item: item.id, agent: toAgentId, err }, 'vault item left off a duplicated agent')
                 continue
             }
             await writeItemConfig(item.id, config)

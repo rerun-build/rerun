@@ -127,10 +127,10 @@ export function createServer(): Hono {
         if (err instanceof HTTPException) return err.getResponse()
         // 507 Insufficient Storage, with words the hub can show, rather than a bare 500.
         if (isDiskFullError(err) && diskIsShortNow()) {
-            logger.error({ err: String(err) }, 'disk full')
+            logger.error({ err }, 'disk full')
             return c.json({ error: DISK_FULL_MESSAGE, code: 'disk_full' }, 507)
         }
-        logger.error({ err: String(err) }, 'unhandled error')
+        logger.error({ err }, 'unhandled error')
         return c.json({ error: 'Internal server error' }, 500)
     })
 

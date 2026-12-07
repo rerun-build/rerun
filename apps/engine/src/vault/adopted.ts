@@ -41,6 +41,6 @@ export async function writeBackAdoptedToken(itemId: string, server: string, toke
     for (const agentId of adoptedFrom(itemId)) {
         const path = mcpTokenPath(agentId, server)
         if (!existsSync(path)) continue
-        await writeSecretFile(path, JSON.stringify(token, null, 4)).catch(err => logger.warn({ agent: agentId, server, err: String(err) }, 'vault adoption: token copy left stale'))
+        await writeSecretFile(path, JSON.stringify(token, null, 4)).catch(err => logger.warn({ agent: agentId, server, err }, 'vault adoption: token copy left stale'))
     }
 }

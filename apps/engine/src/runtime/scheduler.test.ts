@@ -367,7 +367,7 @@ describe('fireSchedule', () => {
 
         const second = await fireSchedule('on', schedule('once', { cron: null, runAt: '2026-10-01T00:00:00.000Z' }))
         expect(second.runId).not.toBe(first.runId)
-        expect(logger.warn).toHaveBeenCalledWith(expect.objectContaining({ schedule: 'once', err: 'Error: disk gone' }), 'one-off schedule delete failed')
+        expect(logger.warn).toHaveBeenCalledWith(expect.objectContaining({ schedule: 'once', err: expect.objectContaining({ message: 'disk gone' }) }), 'one-off schedule delete failed')
     })
 
     it('does not collapse two calls racing before the first run has started', async () => {
@@ -483,7 +483,7 @@ describe('startScheduler', () => {
         stop()
 
         expect(state.runs.map(r => r.agentId)).toEqual(['second'])
-        expect(errors).toHaveBeenCalledWith(expect.objectContaining({ agent: 'on', err: 'Error: bad frontmatter' }), 'scheduler failed to load schedules')
+        expect(errors).toHaveBeenCalledWith(expect.objectContaining({ agent: 'on', err: expect.objectContaining({ message: 'bad frontmatter' }) }), 'scheduler failed to load schedules')
     })
 
     it('logs a tick that cannot list the agents and tries again on the next one', async () => {
@@ -493,7 +493,7 @@ describe('startScheduler', () => {
 
         const stop = startScheduler()
         await vi.advanceTimersByTimeAsync(0)
-        expect(errors).toHaveBeenCalledWith({ err: 'Error: disk gone' }, 'scheduler tick failed to list agents')
+        expect(errors).toHaveBeenCalledWith({ err: expect.objectContaining({ message: 'disk gone' }) }, 'scheduler tick failed to list agents')
         expect(state.sweep).not.toHaveBeenCalled()
 
         state.agentIds = ['on']
@@ -520,7 +520,7 @@ describe('startScheduler', () => {
         state.markFired.mockRejectedValueOnce(new Error('read-only fs'))
         await vi.advanceTimersByTimeAsync(30_000)
         stop()
-        expect(errors).toHaveBeenCalledWith({ agent: 'on', schedule: 'skipped', err: 'Error: read-only fs' }, 'scheduled run failed')
+        expect(errors).toHaveBeenCalledWith({ agent: 'on', schedule: 'skipped', err: expect.objectContaining({ message: 'read-only fs' }) }, 'scheduled run failed')
     })
 
     it('treats a busy coworker and a spent subscription as routine skips', async () => {
@@ -582,7 +582,7 @@ describe('startScheduler', () => {
         const stop = startScheduler()
         await vi.advanceTimersByTimeAsync(0)
         stop()
-        expect(errors).toHaveBeenCalledWith({ agent: 'on', schedule: 'plain', err: 'HttpError: session already claimed' }, 'scheduled run failed')
+        expect(errors).toHaveBeenCalledWith({ agent: 'on', schedule: 'plain', err: expect.objectContaining({ message: 'session already claimed' }) }, 'scheduled run failed')
         expect(debug).not.toHaveBeenCalledWith(expect.anything(), expect.stringContaining('scheduled run skipped'))
     })
 })
