@@ -47,6 +47,16 @@ export async function getRun(agentId: string, id: string): Promise<RunRow | unde
 
 export type RunFilter = { limit?: number; sessionId?: string; status?: string; triggerSlug?: string }
 
+// The run of a session that finished last, the one starting now aside.
+export async function latestFinishedRun(agentId: string, sessionId: string, exceptRunId?: string): Promise<ListedRun | undefined> {
+    const { db } = await getSystemDb(agentId)
+    const conditions = [eq(runs.sessionId, sessionId), sql`${runs.finishedAt} is not null`]
+    if (exceptRunId) conditions.push(ne(runs.id, exceptRunId))
+    const { scriptOutput: _output, ...listed } = getTableColumns(runs)
+    const rows = await db.select(listed).from(runs).where(and(...conditions)).orderBy(desc(runs.startedAt)).limit(1)
+    return rows[0]
+}
+
 // A list never carries what a script printed: that is read one run at a time, with `getRun`.
 export type ListedRun = Omit<RunRow, 'scriptOutput'>
 

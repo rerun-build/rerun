@@ -12,6 +12,10 @@ const state = vi.hoisted(() => ({
     steps: [] as Array<Record<string, unknown>>,
 }))
 
+// These tests size their histories at four characters to the token; what each model really counts
+// is checked against real requests in estimate.calibration.test.ts.
+vi.mock('./estimate.js', async importOriginal => ({ ...(await importOriginal<typeof import('./estimate.js')>()), modelCharsPerToken: () => 4 }))
+
 vi.mock('../../agents/providers.js', async () => {
     const { MockLanguageModelV3 } = await import('ai/test')
     return {

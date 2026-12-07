@@ -3,7 +3,7 @@ import { RERUN_CONNECTION_ID, contextTextPart, pendingComputerAccess, screenAppN
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions, runEffort } from '../agents/reasoning.js'
 import { compactionThreshold, prepareRunHistory, runContextWindow } from './compaction/compact.js'
-import { estimateTokens } from './compaction/estimate.js'
+import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor } from './compaction/in-run.js'
 import { pruneToolOutputs } from './compaction/prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './compaction/repair.js'
@@ -753,7 +753,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                       fit: work => {
                           const contextWindow = runContextWindow(model, provider, connection)
                           const whole = [...cached.messages, ...work]
-                          if (!contextWindow || estimateTokens(whole, systemText, toolChars) < compactionThreshold(contextWindow, provider)) return work
+                          if (!contextWindow || estimateTokens(whole, systemText, toolChars, modelCharsPerToken(model)) < compactionThreshold(contextWindow, provider)) return work
                           return pruneToolOutputs(work, work.length).messages
                       },
                   })

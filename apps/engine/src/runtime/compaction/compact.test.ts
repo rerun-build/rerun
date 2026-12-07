@@ -22,7 +22,13 @@ const state = vi.hoisted(() => ({
     providerMetadata: undefined as Record<string, Record<string, never>> | undefined,
     reasoningTokens: 0,
     refusesTemperature: false,
+    lastRun: undefined as undefined | { id: string; model: string; provider: string; finishedAt: string; usageJson: string | null },
+    lastStep: undefined as undefined | { inputTokens: number; outputTokens: number },
 }))
+
+// These tests size their histories at four characters to the token; what each model really counts
+// is checked against real requests in estimate.calibration.test.ts.
+vi.mock('./estimate.js', async importOriginal => ({ ...(await importOriginal<typeof import('./estimate.js')>()), modelCharsPerToken: () => 4 }))
 
 vi.mock('../../agents/providers.js', async () => {
     const { MockLanguageModelV3 } = await import('ai/test')
@@ -69,7 +75,9 @@ vi.mock('../../db/repos/telemetry.js', () => ({
     insertRunStep: async (_agentId: string, row: Record<string, unknown>) => {
         state.steps.push(row)
     },
+    lastConversationStep: async () => state.lastStep,
 }))
+vi.mock('../../db/repos/runs.js', () => ({ latestFinishedRun: async () => state.lastRun }))
 vi.mock('../../db/repos/checkpoints.js', () => ({
     getLatestCheckpoint: async () => state.checkpoint,
     saveCheckpoint: async (_agentId: string, _sessionId: string, input: unknown) => {
@@ -126,6 +134,8 @@ afterEach(() => {
     state.providerMetadata = undefined
     state.reasoningTokens = 0
     state.refusesTemperature = false
+    state.lastRun = undefined
+    state.lastStep = undefined
 })
 
 describe('prepareRunHistory', () => {
@@ -160,6 +170,51 @@ describe('prepareRunHistory', () => {
         const prompt = JSON.stringify(state.prompts[0].prompt)
         expect(prompt).toContain(JSON.stringify(prior).slice(1, -1))
         expect(prompt).toContain('characters cut]')
+    })
+
+    // 8 rows of 20,000 characters: 40,000 tokens at four to the token, under the 96,000 of gpt-4o.
+    function shortHistory(): Row[] {
+        return Array.from({ length: 8 }, (_, i) => row(i, i % 2 ? 'assistant' : 'user', `${i}`.padEnd(20_000, '.')))
+    }
+
+    // A model that counts denser than the estimate sends more than it says: the previous run's last
+    // call is what the model really read.
+    it('compacts before the turn when the previous run measured past the threshold the estimate stays under', async () => {
+        state.rows = shortHistory()
+        state.lastRun = { id: 'run-1', model: 'gpt-4o', provider: 'openai', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: null }
+        state.lastStep = { inputTokens: 95_000, outputTokens: 2_000 }
+        const { ctx } = context()
+
+        const history = await prepareRunHistory(ctx, 'system')
+
+        expect(state.prompts).toHaveLength(1)
+        expect(state.saved).toHaveLength(1)
+        expect(JSON.stringify(history[0])).toContain('Condensed history.')
+    })
+
+    it('takes the context gauge of a CLI run, never its step, which adds up every call of the turn', async () => {
+        state.rows = shortHistory()
+        state.lastRun = { id: 'run-1', model: 'gpt-4o', provider: 'codex', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: JSON.stringify({ inputTokens: 900_000, context: { usedTokens: 50_000, maxTokens: 272_000 } }) }
+        state.lastStep = { inputTokens: 900_000, outputTokens: 2_000 }
+        const { ctx } = context()
+
+        await prepareRunHistory(ctx, 'system')
+
+        expect(state.prompts).toHaveLength(0)
+    })
+
+    it('leaves aside a measure taken before the latest summary, or on another model', async () => {
+        state.rows = shortHistory()
+        state.lastStep = { inputTokens: 200_000, outputTokens: 2_000 }
+        state.checkpoint = { summaryJson: JSON.stringify({ role: 'user', content: SUMMARY }), throughCreatedAt: 't', createdAt: '2026-01-01T00:02:00.000Z' } as never
+        state.lastRun = { id: 'run-1', model: 'gpt-4o', provider: 'openai', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: null }
+        await prepareRunHistory(context().ctx, 'system')
+
+        state.checkpoint = null
+        state.lastRun = { id: 'run-1', model: 'gpt-5.5', provider: 'openai', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: null }
+        await prepareRunHistory(context().ctx, 'system')
+
+        expect(state.prompts).toHaveLength(0)
     })
 
     it('strips the reasoning of stored turns', async () => {

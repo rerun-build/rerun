@@ -16,6 +16,10 @@ const { stream, summaries } = vi.hoisted(() => ({
     summaries: [] as string[],
 }))
 
+// These tests size their histories at four characters to the token; what each model really counts
+// is checked against real requests in estimate.calibration.test.ts.
+vi.mock('./compaction/estimate.js', async importOriginal => ({ ...(await importOriginal<typeof import('./compaction/estimate.js')>()), modelCharsPerToken: () => 4 }))
+
 vi.mock('./notify.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./notify.js')>()),
     sendNotification: async () => ({ delivered: true }),
