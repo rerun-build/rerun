@@ -58,6 +58,11 @@ describe('resolveTargetAgent', () => {
         expect('agent' in result && result.agent.id).toBe('agent-c')
     })
 
+    it('resolves a name or an id written as a mention', async () => {
+        const all = await agents()
+        for (const ref of ['@Bob', '  bob  ', '@agent-c']) expect(resolveTargetAgent(ref, all)).toMatchObject({ agent: { id: 'agent-c' } })
+    })
+
     it('rejects an unknown agent name', async () => {
         const all = await agents()
         const result = resolveTargetAgent('ghost', all)

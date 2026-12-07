@@ -25,7 +25,8 @@ export function callTargetsOf(index: AgentRow[], callerId: string, callableAgent
     return index.filter(a => a.id !== callerId && !a.name.endsWith(' delegate') && (!callable || callable.has(a.id)))
 }
 
-export function resolveTargetAgent(ref: string, targets: AgentRow[]): { agent: AgentRow } | { error: string } {
+export function resolveTargetAgent(input: string, targets: AgentRow[]): { agent: AgentRow } | { error: string } {
+    const ref = input.trim().replace(/^@/, '')
     const allowed = targets.map(t => `${t.name} (id: ${t.id})`).join(', ')
     const byId = targets.find(t => t.id === ref)
     if (byId) return { agent: byId }
