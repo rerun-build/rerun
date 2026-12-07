@@ -74,14 +74,14 @@ export type SubscriptionLifecycleProps = {
     trial_end?: string
 }
 
-// Le bras tiré pour chaque dimension du test A/B de la landing. Le sac reste ouvert parce qu'il suit
-// `EXPERIMENT_VALUES` : le typer clé par clé obligerait ce fichier à connaître le catalogue des
-// tests en cours, qui change à chaque expérience.
+// The arm drawn for each dimension of the landing A/B test. The bag stays open because it follows
+// `EXPERIMENT_VALUES`: typing it key by key would force this file to know the catalogue of running
+// tests, which changes with every experiment.
 export type ExperimentExposure = Record<string, string>
 
-// `composer` et `video` sont des appels à l'action à part entière : la bande visuelle et le champ de
-// saisie remplacent les deux boutons plutôt que de s'y ajouter. Sur mobile le hero n'a pas de
-// composer, ce sont les deux boutons (`start_trial`, `explore_library`) qui le remplacent.
+// `composer` and `video` are calls to action in their own right: the visual band and the input
+// field replace the two buttons rather than adding to them. On mobile the hero has no composer,
+// the two buttons (`start_trial`, `explore_library`) stand in for it.
 export type HeroCta =
     | 'start_trial'
     | 'explore_library'
@@ -291,20 +291,20 @@ export interface AnalyticsEventMap {
     api_key_created: { type: 'read_only' | 'full' | 'custom' }
     agent_import_prepared: { source: string }
 
-    // L'exposition au test, premier pas de tout funnel découpé par bras.
+    // Exposure to the test, the first step of every funnel split by arm.
     experiment_viewed: ExperimentExposure
-    // Le prompt est tronqué à la source : c'est du texte libre, et il vaut surtout pour ce qu'il dit
-    // des agents que les gens veulent, pas pour sa longueur exacte. Le reste est ce que le composer a
-    // lu dans ce prompt, ou la suggestion dont il est parti.
+    // The prompt is truncated at the source: it is free text, and matters mostly for what it says
+    // about the agents people want, not for its exact length. The rest is what the composer read in
+    // that prompt, or the suggestion it started from.
     hero_cta_clicked: { cta: HeroCta; prompt?: string; prompt_length?: number; agent_name?: string; apps_count?: number; scheduled?: boolean; suggestion?: string }
     // A link of the landing that downloads the desktop app or opens the mobile app's store. `arch` is the
     // desktop build's; a phone has none.
     app_download_clicked: { platform: AppDownloadPlatform; arch?: 'arm64' | 'x64'; placement: AppDownloadPlacement }
-    // Émis une fois par visite. Sans lui on ne sait pas distinguer « le champ n'attire personne » de
-    // « le champ attire mais ne convertit pas », deux verdicts opposés sur la même variante.
+    // Emitted once per visit. Without it, "the field attracts nobody" cannot be told from "the field
+    // attracts but does not convert", two opposite verdicts on the same variant.
     hero_composer_engaged: { via: 'typing' | 'suggestion' }
-    // La preview jouable du workspace sous le hero. `agent` est l'id de tuile du plateau du tour,
-    // stable d'une version à l'autre, pas le nom affiché.
+    // The playable workspace preview under the hero. `agent` is the tour board's tile id, stable
+    // from one version to the next, not the displayed name.
     workspace_preview_agent_opened: { agent: string }
     workspace_preview_hitl_answered: { agent: string; kind: 'question' | 'permission' | 'approval' }
     workspace_preview_cta_clicked: { agent: string }
@@ -313,20 +313,20 @@ export interface AnalyticsEventMap {
     workspace_preview_foreman_asked: { prompt: string }
     workspace_preview_foreman_tab: { tab: 'assistant' | 'routines' }
 
-    // La relance d'un onglet laissé en arrière-plan. `tab_nudge_shown` ne part qu'une fois le titre
-    // effectivement en train d'alterner, jamais au montage : c'est le dénominateur, et l'écart avec
-    // `tab_nudge_returned` est le nombre d'onglets jamais rouverts, que rien d'autre ne sait compter.
+    // The nudge to a tab left in the background. `tab_nudge_shown` only fires once the title is
+    // actually alternating, never on mount: it is the denominator, and the gap with
+    // `tab_nudge_returned` is the number of tabs never reopened, which nothing else can count.
     tab_nudge_shown: { path: string; reduced_motion: boolean }
-    // `away_seconds` se mesure sur l'horloge et pas sur les ticks : les timers d'un onglet caché sont
-    // clampés à la minute au bout de cinq minutes, les compter donnerait n'importe quoi.
+    // `away_seconds` is measured on the clock, not in ticks: timers of a hidden tab are clamped to
+    // one minute after five minutes, so counting them would give nonsense.
     tab_nudge_returned: { away_seconds: number; nudge_index: number; bar_shown: boolean }
     tab_nudge_cta_clicked: { signed_in: boolean; away_seconds: number }
-    // Le signal négatif : une barre fermée à la main dit autre chose qu'une barre ignorée, donc
-    // l'auto-masquage n'émet rien.
+    // The negative signal: a bar closed by hand says something other than an ignored bar, so
+    // auto-hiding emits nothing.
     tab_nudge_dismissed: { seconds_visible: number }
 
-    // Le panneau d'une template en mode lead magnet, sur un téléphone arrivé droit sur la page. Son
-    // clic part dans `template_cta_clicked` avec `placement: 'lead_magnet'`.
+    // A template's lead magnet panel, on a phone that landed straight on the page. Its click goes
+    // out in `template_cta_clicked` with `placement: 'lead_magnet'`.
     template_lead_magnet_shown: { slug: string }
     template_lead_magnet_dismissed: { slug: string; seconds_visible: number }
 

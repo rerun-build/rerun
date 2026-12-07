@@ -1,27 +1,27 @@
-// Le contrat du test A/B de la landing, partagé par les deux apps. Le cookie est posé sur
-// `.rerun.build` par le proxy de la landing, donc `app.rerun.build` sait relire le bras d'un
-// visiteur sans dépendre de la propagation des super-properties PostHog : leur persistance est
-// `localStorage+cookie`, et le localStorage ne traverse pas les sous-domaines.
+// The landing A/B test contract, shared by both apps. The landing proxy sets the cookie on
+// `.rerun.build`, so `app.rerun.build` can read a visitor's arm back without relying on PostHog
+// super-properties propagating: they persist in `localStorage+cookie`, and localStorage does not
+// cross subdomains.
 //
-// Rien ici n'importe posthog-js : le proxy edge de la landing lit ce fichier.
+// Nothing here imports posthog-js: the landing's edge proxy reads this file.
 import { readCookie, writeSharedCookie } from '@rerun/contracts'
 
 export const EXPERIMENT_COOKIE = 'rerun-ab'
 
 export const EXPERIMENT_COOKIE_MAX_AGE = 90 * 24 * 60 * 60
 
-// Une clé porte sa version, et un changement de clé est le seul moyen de re-tirer le bras d'un
-// visiteur déjà enrôlé, dont le cookie vit 90 jours. Les titres du hero ont été testés ainsi de
-// `hero` à `hero7`, chaque clé re-tirant ceux qu'elle rebrassait. `hero7` s'est arrêté le
-// 15 octobre 2026 avec la home v2, qui n'a qu'un titre. Une lettre ne sert qu'à un seul titre,
-// tests successifs compris : de E à K, toutes sont brûlées.
+// A key carries its version, and changing the key is the only way to redraw the arm of a visitor
+// already enrolled, whose cookie lives 90 days. The hero titles were tested this way from `hero`
+// to `hero7`, each key redrawing the visitors it reshuffled. `hero7` stopped on 15 October 2026
+// with the v2 home, which has a single title. A letter serves one title only, successive tests
+// included: from E to K, all are burned.
 //
-// Retirer une valeur ou une clé ne demande pas de changer la clé restante : `parseExperimentCookie`
-// valide chaque paire contre cette liste, donc la paire `hero7` ou `hero_visual` des visiteurs
-// enrôlés quand ces tests tournaient encore est simplement ignorée.
+// Removing a value or a key does not require changing the remaining key: `parseExperimentCookie`
+// validates each pair against this list, so the `hero7` or `hero_visual` pair of visitors enrolled
+// while those tests ran is simply ignored.
 //
-// `price1` a tranché le 27 novembre 2026 : tout le monde est à 29 $. Aucun test ne tourne, la liste
-// reste pour le prochain. Un cookie `price1:…` encore posé est ignoré par `parseExperimentCookie`.
+// `price1` was settled on 27 November 2026: everyone is at $29. No test is running, the list stays
+// for the next one. A `price1:…` cookie still set is ignored by `parseExperimentCookie`.
 export const EXPERIMENT_VALUES = {} as const satisfies Record<string, readonly string[]>
 
 export type ExperimentKey = keyof typeof EXPERIMENT_VALUES
@@ -30,12 +30,12 @@ export type ExperimentValue<K extends ExperimentKey> = (typeof EXPERIMENT_VALUES
 
 export type ExperimentVariants = { [K in ExperimentKey]?: ExperimentValue<K> }
 
-// Dérivé plutôt que déclaré : la liste ne peut pas diverger de celle des valeurs. L'ordre est celui
-// de la déclaration ci-dessus, et c'est lui qui fixe l'ordre des paires dans le cookie.
+// Derived rather than declared, so it cannot drift from the values. The order is that of the
+// declaration above, and it sets the order of the pairs in the cookie.
 export const EXPERIMENT_KEYS: readonly ExperimentKey[] = Object.keys(EXPERIMENT_VALUES).filter((key): key is ExperimentKey => key in EXPERIMENT_VALUES)
 
-// Une clé absente se tire à parts égales. Un poids de 0 retire un bras du tirage sans le retirer des
-// valeurs : le cookie qui le porte reste valide, mais un visiteur qui le porte encore est re-tiré.
+// A missing key is drawn evenly. A weight of 0 takes an arm out of the draw without removing it from
+// the values: a cookie carrying it stays valid, but a visitor who still carries it is redrawn.
 export const EXPERIMENT_WEIGHTS: { [K in ExperimentKey]?: Record<ExperimentValue<K>, number> } = {}
 
 function pick<T>(values: readonly T[]): T {
@@ -61,18 +61,18 @@ export function isRetiredVariant<K extends ExperimentKey>(key: K, value: Experim
     return EXPERIMENT_WEIGHTS[key]?.[value] === 0
 }
 
-// Un robot ne renvoie pas le cookie : il serait re-tiré à chaque visite, et Google lirait un <h1>
-// différent d'un crawl à l'autre. Il n'est donc pas enrôlé et reçoit la variante canonique, celle
-// que voit déjà un visiteur qui refuse le cookie.
+// A bot does not send the cookie back: it would be redrawn on every visit, and Google would read a
+// different <h1> from one crawl to the next. So it is not enrolled and gets the canonical variant,
+// the one a visitor who refuses the cookie already sees.
 const CRAWLER_USER_AGENT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|quora link preview|whatsapp|lighthouse|pagespeed|headlesschrome/i
 
 export function isCrawler(userAgent: string | null | undefined): boolean {
     return !userAgent || CRAWLER_USER_AGENT.test(userAgent)
 }
 
-// Prend la valeur déjà décodée : le proxy la reçoit ainsi de `request.cookies`, le navigateur la
-// décode lui-même avant d'appeler. Chaque valeur est validée contre la liste de SA clé, et une
-// clé retirée du test est ignorée.
+// Takes the already decoded value: the proxy gets it that way from `request.cookies`, and the
+// browser decodes it itself before calling. Each value is validated against the list of ITS key,
+// and a key removed from the test is ignored.
 export function parseExperimentCookie(raw: string | undefined | null): ExperimentVariants {
     const variants: Record<string, string> = {}
     if (!raw) return variants
@@ -84,17 +84,17 @@ export function parseExperimentCookie(raw: string | undefined | null): Experimen
     return variants
 }
 
-// Le cookie porte tous les tests dans une seule valeur, donc changer une variante impose de
-// réécrire la ligne entière.
+// The cookie carries every test in a single value, so changing one variant means rewriting the
+// whole line.
 export function serializeExperimentVariants(variants: ExperimentVariants): string {
     return EXPERIMENT_KEYS.filter(key => variants[key])
         .map(key => `${key}:${variants[key]}`)
         .join('|')
 }
 
-// Les buckets partent en super-properties plutôt qu'en events dédiés : chaque `hero_cta_clicked` ou
-// `account_created` les porte alors tout seul, ce qui suffit à découper le funnel jusqu'au signup
-// sans instrumenter une seule surface de plus.
+// Buckets go out as super-properties rather than dedicated events: every `hero_cta_clicked` or
+// `account_created` then carries them on its own, which is enough to split the funnel down to
+// signup without instrumenting one more surface.
 export function experimentProperties(variants: ExperimentVariants): Record<string, string> {
     const properties: Record<string, string> = {}
     for (const key of EXPERIMENT_KEYS) {
@@ -104,9 +104,9 @@ export function experimentProperties(variants: ExperimentVariants): Record<strin
     return properties
 }
 
-// Les tests précédents vivaient sous ces noms, dont la valeur reste en localStorage une fois le
-// cookie périmé : sans ce retrait, chaque event d'un visiteur revenu porterait encore le bucket d'un
-// titre qui n'est plus en ligne, à côté de celui du test en cours.
+// Earlier tests lived under these names, and their value stays in localStorage once the cookie has
+// expired: without removing them, every event of a returning visitor would still carry the bucket
+// of a title no longer live, next to the one of the current test.
 export const STALE_EXPERIMENT_PROPERTIES = [
     'ab_hero',
     'ab_hero2',
@@ -125,8 +125,8 @@ export function readExperimentCookie(): ExperimentVariants {
     return parseExperimentCookie(readCookie(EXPERIMENT_COOKIE))
 }
 
-// Mêmes options que le cookie posé par le proxy, sans quoi on poserait un second cookie à côté du
-// sien au lieu de l'écraser.
+// Same options as the cookie set by the proxy, otherwise a second cookie would sit next to it
+// instead of overwriting it.
 export function writeExperimentVariants(variants: ExperimentVariants) {
     writeSharedCookie(EXPERIMENT_COOKIE, encodeURIComponent(serializeExperimentVariants(variants)), EXPERIMENT_COOKIE_MAX_AGE)
 }
