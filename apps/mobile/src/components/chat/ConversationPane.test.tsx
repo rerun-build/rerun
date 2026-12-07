@@ -1,0 +1,363 @@
+import type { QueuedMessage } from '@rerun/contracts'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import type { UIMessage } from 'ai'
+import { useMemo } from 'react'
+import { Alert, Platform } from 'react-native'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+
+import { ConversationPane, type ChatCoworker } from '@/components/chat/ConversationPane'
+import type { ThreadItem } from '@/components/chat/threads/general-threads'
+
+// What one conversation on screen shows and does, whatever page holds it: its loading, failed and
+// empty states, the block that waits on an answer, what a send does while a run holds the
+// conversation, and the queue it leaves behind. The chat hook and the queue are stood in for; the
+// composer is the real one.
+
+type ChatOptions = { onRefused?: (text: string, behindRunId: string | null) => void; onSessionCreated?: (id: string) => void; initialSessionId: string | null }
+type ChatState = { messages: UIMessage[]; busy: boolean; status: string; history: 'loading' | 'ready' | 'error'; fresh: boolean; error: Error | undefined; sessionId: string | null }
+
+const mockChat = {
+    state: null as unknown as ChatState,
+    options: null as ChatOptions | null,
+    set: (_next: ChatState) => {},
+    send: jest.fn(async (_text: string, _files?: unknown, _options?: unknown) => {}),
+    stop: jest.fn(async () => true),
+    retry: jest.fn(),
+    regenerate: jest.fn(async () => {}),
+    clearError: jest.fn(),
+    loadOlder: jest.fn(async () => {}),
+    activeRunId: jest.fn((): string | null => null),
+}
+const mockQueue = { queue: [] as QueuedMessage[], restoredIds: [] as string[], enqueue: jest.fn(), remove: jest.fn(), promote: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
+
+jest.mock('@/chat/useCoworkerChat', () => {
+    const { useState } = jest.requireActual<typeof import('react')>('react')
+    return {
+        useCoworkerChat: (options: ChatOptions) => {
+            const [state, setState] = useState(() => mockChat.state)
+            mockChat.set = setState
+            mockChat.options = options
+            const { send, stop, retry, regenerate, clearError, loadOlder, activeRunId } = mockChat
+            return { ...state, send, stop, retry, regenerate, clearError, loadOlder, activeRunId, olderLeft: false, loadingOlder: false, runStartedAt: 0, setMessages: () => {} }
+        },
+    }
+})
+jest.mock('@/chat/useQueuedMessage', () => ({ useQueuedMessage: () => mockQueue }))
+jest.mock('@/components/chat/EmptyStates', () => {
+    const { createElement } = jest.requireActual<typeof import('react')>('react')
+    const { Text } = jest.requireActual<typeof import('react-native')>('react-native')
+    return {
+        CoworkerEmptyState: ({ asleep }: { asleep: boolean }) => createElement(Text, { testID: 'coworker-empty' }, asleep ? 'asleep' : 'awake'),
+        ForemanEmptyState: () => createElement(Text, { testID: 'foreman-empty' }),
+    }
+})
+jest.mock('@/components/chat/ErrorCard', () => {
+    const { createElement } = jest.requireActual<typeof import('react')>('react')
+    const { Pressable, Text } = jest.requireActual<typeof import('react-native')>('react-native')
+    return {
+        ErrorCard: ({ message, onRetry }: { message: string; onRetry?: () => void }) => createElement(Pressable, { testID: 'error-card', onPress: onRetry }, createElement(Text, null, message)),
+        errorCardActions: () => ({ onReconnect: () => {}, onSwitchModel: () => {}, onConnect: () => {} }),
+    }
+})
+jest.mock('@/components/chat/hitl/HitlBlock', () => {
+    const { createElement } = jest.requireActual<typeof import('react')>('react')
+    const { Pressable, Text, View } = jest.requireActual<typeof import('react-native')>('react-native')
+    return {
+        HitlBlock: ({ pending, onAnswer, onDismiss }: { pending: { kind: string }; onAnswer: (text: string) => void; onDismiss: () => void }) =>
+            createElement(View, { testID: 'hitl-block' }, createElement(Text, null, pending.kind), createElement(Pressable, { testID: 'hitl-answer', onPress: () => onAnswer('Yes, the Pro plan') }), createElement(Pressable, { testID: 'hitl-dismiss', onPress: onDismiss })),
+        UnknownCallBlock: ({ call }: { call: { toolName: string } }) => createElement(Text, { testID: 'unknown-call' }, call.toolName),
+    }
+})
+jest.mock('@/components/chat/hitl/widgets', () => ({ HITL_WIDGETS: { question: { maxVersion: 2, render: () => null } } }))
+jest.mock('@/components/chat/RunStatus', () => {
+    const { createElement } = jest.requireActual<typeof import('react')>('react')
+    const { Text } = jest.requireActual<typeof import('react-native')>('react-native')
+    return { RunStatus: ({ phase }: { phase: string }) => createElement(Text, { testID: 'run-status' }, phase) }
+})
+jest.mock('@/auth/AuthProvider', () => {
+    const auth = { session: { access_token: 'token' }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }
+    return { useAuth: () => auth }
+})
+jest.mock('@/chat/useSkillProposals', () => {
+    const proposals = { proposals: new Map(), pinned: [], pinnedIds: new Set(), pendingId: null, decide: async () => {} }
+    return { useSkillProposals: () => proposals }
+})
+jest.mock('@/chat/useMessageFeedback', () => {
+    const feedback = { ratingOf: () => null, rate: async () => {} }
+    return { useMessageFeedback: () => feedback }
+})
+jest.mock('@/data/useMemberProfiles', () => {
+    const profileOf = () => undefined
+    return { useMemberProfiles: () => profileOf }
+})
+jest.mock('@/data/useCoworkerSkills', () => {
+    const skills: unknown[] = []
+    return { useCoworkerSkills: () => skills }
+})
+jest.mock('@/data/useMentionComputers', () => {
+    const computers: unknown[] = []
+    return { useMentionComputers: () => computers }
+})
+jest.mock('@/data/useMentionMembers', () => {
+    const members: unknown[] = []
+    return { useMentionMembers: () => members }
+})
+jest.mock('@/data/useWorkspaceAgents', () => ({ useWorkspaceAgents: () => null }))
+jest.mock('@/data/InboxProvider', () => ({ useInbox: () => ({ state: 'loading', markRead: () => {} }) }))
+jest.mock('@/data/local-cache', () => ({ cachedBoard: () => ({ read: () => null }), cachedForeman: () => ({ read: () => null }) }))
+jest.mock('@/components/chat/screen/useAgentScreen', () => {
+    const screen = { status: 'idle', uri: null, attachWebView: () => {}, onMessage: () => {}, frames: null, mirror: () => {} }
+    return { useAgentScreen: () => screen }
+})
+jest.mock('@/components/chat/screen/useTakeoverRequest', () => ({ useTakeoverRequest: () => undefined }))
+jest.mock('@/notifications/push', () => ({ askForPushOnce: async () => {}, setConversationOnScreen: () => {} }))
+jest.mock('@/api/uploads', () => ({}))
+jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}), cancelSubRun: jest.fn(async () => {}) }))
+jest.mock('@/lib/analytics', () => ({ track: () => {} }))
+jest.mock('expo-router', () => {
+    const { useEffect } = jest.requireActual<typeof import('react')>('react')
+    return { router: { push: jest.fn() }, useFocusEffect: (effect: () => void | (() => void)) => useEffect(effect, [effect]) }
+})
+jest.mock('expo-file-system', () => ({ Directory: class {}, File: class {}, Paths: {} }))
+jest.mock('react-native-webview', () => ({ WebView: () => null }))
+jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
+jest.mock('react-native-svg', () => {
+    const Shape = () => null
+    return { __esModule: true, default: Shape, Svg: Shape, Path: Shape, G: Shape, Circle: Shape, Rect: Shape, Defs: Shape, LinearGradient: Shape, RadialGradient: Shape, Stop: Shape, Polygon: Shape, Polyline: Shape, Ellipse: Shape, Line: Shape, ClipPath: Shape, Mask: Shape }
+})
+
+const PULSE: ChatCoworker = { id: 'agent-1', kind: 'coworker', name: 'Pulse', role: '', status: 'idle' }
+const FOREMAN: ChatCoworker = { id: 'foreman', kind: 'foreman', name: 'Chief of Staff', role: '', status: 'idle' }
+const endpoints = { agentId: 'agent-1', sendPath: '/api/chat', sendBody: () => ({}), bornSessionOf: () => null, messages: async () => ({ messages: [], etag: null, updatedAt: null }), activeRun: async () => null, stop: async () => {}, fileOwner: () => ({ kind: 'agent' as const, agentId: 'agent-1' }) }
+const makeEndpoints = () => endpoints as never
+
+const said = (id: string, role: 'user' | 'assistant', text: string): UIMessage => ({ id, role, parts: [{ type: 'text', text }] })
+const asking: UIMessage = { id: 'a2', role: 'assistant', parts: [{ type: 'tool-ask_user', toolCallId: 'call-1', state: 'input-available', input: { questions: [{ question: 'Which plan?' }] } } as never] }
+const callingUnknown: UIMessage = { id: 'a3', role: 'assistant', parts: [{ type: 'tool-future_tool', toolCallId: 'call-2', state: 'input-available', input: { reason: 'later' } } as never] }
+const conversation = [said('u1', 'user', 'Hi Pulse'), said('a1', 'assistant', 'Hello Ada')]
+
+function chatIs(state: Partial<ChatState>) {
+    mockChat.state = { messages: conversation, busy: false, status: 'ready', history: 'ready', fresh: true, error: undefined, sessionId: 's1', ...state }
+}
+
+type PaneOptions = Partial<{ coworker: ChatCoworker; status: Parameters<typeof ConversationPane>[0]['status']; initialMessage: string; threads: ThreadItem[]; onStatusChange: () => void }>
+
+function GeneralPane({ threads, ...props }: Parameters<typeof ConversationPane>[0] & { threads: ThreadItem[] }) {
+    const threadFeed = useMemo(() => ({ threads, olderLeft: false, loadingOlder: false, loadOlder: async () => {} }), [threads])
+    return <ConversationPane {...props} threadFeed={threadFeed} onOpenThread={() => {}} />
+}
+
+async function openPane({ coworker = PULSE, status = 'idle', initialMessage, threads, onStatusChange = () => {} }: PaneOptions = {}) {
+    const props = { coworker, makeEndpoints, initialSessionId: 's1', onSessionCreated: () => {}, models: null, status, onStatusChange, webUrl: 'https://app.rerun.build', initialMessage }
+    await render(<GestureHandlerRootView>{threads ? <GeneralPane {...props} threads={threads} /> : <ConversationPane {...props} />}</GestureHandlerRootView>)
+    await act(async () => {})
+}
+
+// On Android the pane draws Expo UI's Jetpack Compose views, whose native module Jest does not have.
+const describeOnIos = Platform.OS === 'ios' ? describe : describe.skip
+
+const composerInput = () => screen.getByTestId('composer-input')
+
+async function type(text: string) {
+    await fireEvent.changeText(composerInput(), text)
+}
+
+beforeEach(() => {
+    jest.clearAllMocks()
+    mockChat.stop.mockResolvedValue(true)
+    mockChat.activeRunId.mockReturnValue(null)
+    mockQueue.queue = []
+    mockQueue.restoredIds = []
+    chatIs({})
+})
+
+describeOnIos('what a conversation shows', () => {
+    it('shows a skeleton while its history loads', async () => {
+        chatIs({ history: 'loading', messages: [] })
+        await openPane()
+        expect(screen.getByLabelText('Loading the conversation')).toBeTruthy()
+    })
+
+    it('says its history could not be loaded, and reads it again on Retry', async () => {
+        chatIs({ history: 'error', messages: [] })
+        await openPane()
+        expect(screen.getByText('We could not load this conversation.')).toBeTruthy()
+        await fireEvent.press(screen.getByText('Retry'))
+        expect(mockChat.retry).toHaveBeenCalledTimes(1)
+    })
+
+    it('shows the coworker’s empty state on a conversation with no message', async () => {
+        chatIs({ messages: [] })
+        await openPane()
+        expect(screen.getByTestId('coworker-empty').props.children).toBe('awake')
+        expect(composerInput()).toBeTruthy()
+    })
+
+    it('shows an offline coworker asleep', async () => {
+        chatIs({ messages: [] })
+        await openPane({ coworker: { ...PULSE, status: 'offline' } })
+        expect(screen.getByTestId('coworker-empty').props.children).toBe('asleep')
+    })
+
+    it('shows the Chief of Staff’s own empty state', async () => {
+        chatIs({ messages: [] })
+        await openPane({ coworker: FOREMAN })
+        expect(screen.getByTestId('foreman-empty')).toBeTruthy()
+        expect(screen.queryByTestId('coworker-empty')).toBeNull()
+    })
+
+    it('shows General’s threads instead of the empty state when it has no message yet', async () => {
+        chatIs({ messages: [] })
+        await openPane({ threads: [{ id: 't1', title: 'Webhook run', status: 'idle', source: 'trigger', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-12-01T09:00:00Z', firstMessage: null }] })
+        expect(screen.queryByTestId('coworker-empty')).toBeNull()
+    })
+
+    it('shows the transcript', async () => {
+        await openPane()
+        expect(screen.getByText('Hello Ada')).toBeTruthy()
+        expect(screen.queryByTestId('coworker-empty')).toBeNull()
+    })
+
+    it('shows the run’s status while it works', async () => {
+        chatIs({ busy: true, status: 'streaming' })
+        await openPane({ status: 'working' })
+        expect(screen.getByTestId('run-status')).toBeTruthy()
+    })
+
+    it('shows the error the run ended on, and asks again from it', async () => {
+        chatIs({ error: new Error('The provider is overloaded') })
+        await openPane({ status: 'error' })
+        expect(screen.getByText('The provider is overloaded')).toBeTruthy()
+        await fireEvent.press(screen.getByTestId('error-card'))
+        expect(mockChat.regenerate).toHaveBeenCalledTimes(1)
+    })
+})
+
+describeOnIos('a block that waits on an answer', () => {
+    it('takes the composer’s place while the session waits on the person', async () => {
+        chatIs({ messages: [...conversation, asking] })
+        await openPane({ status: 'awaiting_question' })
+        expect(screen.getByTestId('hitl-block')).toBeTruthy()
+        expect(screen.getByText('question')).toBeTruthy()
+        expect(screen.queryByTestId('composer-input')).toBeNull()
+    })
+
+    it('sends its answer as a message', async () => {
+        chatIs({ messages: [...conversation, asking] })
+        await openPane({ status: 'awaiting_question' })
+        await fireEvent.press(screen.getByTestId('hitl-answer'))
+        expect(mockChat.send).toHaveBeenCalledWith('Yes, the Pro plan', undefined)
+    })
+
+    it('closes and stops the run when dismissed', async () => {
+        chatIs({ messages: [...conversation, asking] })
+        await openPane({ status: 'awaiting_question' })
+        await fireEvent.press(screen.getByTestId('hitl-dismiss'))
+        expect(mockChat.stop).toHaveBeenCalledTimes(1)
+        expect(screen.queryByTestId('hitl-block')).toBeNull()
+    })
+
+    it('stays closed on a session the hub says is idle', async () => {
+        chatIs({ messages: [...conversation, asking] })
+        await openPane({ status: 'idle' })
+        expect(screen.queryByTestId('hitl-block')).toBeNull()
+        expect(composerInput()).toBeTruthy()
+    })
+
+    it('waits for the hub’s own copy of a transcript kept from the last visit', async () => {
+        chatIs({ messages: [...conversation, asking], fresh: false })
+        await openPane({ status: 'awaiting_question' })
+        expect(screen.queryByTestId('hitl-block')).toBeNull()
+    })
+
+    it('names a call the app cannot draw, answered in the composer', async () => {
+        chatIs({ messages: [...conversation, callingUnknown] })
+        await openPane({ status: 'waiting_human' })
+        expect(screen.getByTestId('unknown-call').props.children).toBe('future_tool')
+        expect(composerInput()).toBeTruthy()
+    })
+})
+
+describeOnIos('sending', () => {
+    it('sends what was typed and empties the composer', async () => {
+        await openPane()
+        await type('Hello')
+        await fireEvent.press(screen.getByLabelText('Send'))
+        expect(mockChat.send).toHaveBeenCalledWith('Hello', undefined)
+        expect(composerInput().props.value).toBe('')
+    })
+
+    it('sends what the search asked once the history is in, and only once', async () => {
+        chatIs({ messages: [] })
+        await openPane({ initialMessage: 'Find my invoices' })
+        await act(async () => mockChat.set({ ...mockChat.state, messages: [said('u9', 'user', 'Find my invoices')] }))
+        expect(mockChat.send).toHaveBeenCalledTimes(1)
+        expect(mockChat.send).toHaveBeenCalledWith('Find my invoices', undefined)
+    })
+
+    it('queues what is sent while a run holds the conversation, behind that run', async () => {
+        chatIs({ busy: true, status: 'streaming' })
+        mockChat.activeRunId.mockReturnValue('run-7')
+        await openPane({ status: 'working' })
+        await type('Later')
+        await fireEvent.press(screen.getByLabelText('Send'))
+        expect(mockQueue.enqueue).toHaveBeenCalledWith('Later', 'run-7')
+        expect(mockChat.send).not.toHaveBeenCalled()
+    })
+
+    it('queues a message the engine refused behind the run that held the conversation', async () => {
+        await openPane()
+        await act(async () => mockChat.options!.onRefused!('Hi again', 'run-1'))
+        expect(mockQueue.enqueue).toHaveBeenCalledWith('Hi again', 'run-1', { front: false })
+    })
+
+    it('stops the run, and says so when the hub could not', async () => {
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {})
+        mockChat.stop.mockResolvedValue(false)
+        chatIs({ busy: true, status: 'streaming' })
+        await openPane({ status: 'working' })
+        await fireEvent.press(screen.getByLabelText('Stop'))
+        await act(async () => {})
+        expect(mockChat.stop).toHaveBeenCalledTimes(1)
+        expect(alert).toHaveBeenCalledWith('Could not stop this run', expect.any(String))
+        alert.mockRestore()
+    })
+})
+
+describeOnIos('the queue', () => {
+    const waiting: QueuedMessage = { id: 'q1', text: 'Queued hello', createdAt: 0, behindRunId: 'run-1' }
+
+    it('sends what waits once the run is over, first in line when the engine refuses it again', async () => {
+        mockQueue.queue = [waiting]
+        await openPane()
+        expect(mockChat.send).toHaveBeenCalledWith('Queued hello', undefined, { queued: true })
+        expect(mockQueue.remove).toHaveBeenCalledWith('q1')
+        await act(async () => mockChat.options!.onRefused!('Queued hello', 'run-2'))
+        expect(mockQueue.enqueue).toHaveBeenCalledWith('Queued hello', 'run-2', { front: true })
+    })
+
+    it('holds what waits while a run is under way', async () => {
+        mockQueue.queue = [waiting]
+        chatIs({ busy: true, status: 'streaming' })
+        await openPane({ status: 'working' })
+        expect(mockChat.send).not.toHaveBeenCalled()
+    })
+
+    it('gives a queue found at opening back to the composer once its run is over', async () => {
+        mockQueue.queue = [waiting]
+        mockQueue.restoredIds = ['q1']
+        await openPane()
+        expect(mockChat.send).not.toHaveBeenCalled()
+        expect(mockQueue.clear).toHaveBeenCalledTimes(1)
+        expect(composerInput().props.value).toBe('Queued hello')
+    })
+
+    it('keeps a queue found at opening behind the run it waited on, and sends it from there', async () => {
+        mockQueue.queue = [waiting]
+        mockQueue.restoredIds = ['q1']
+        mockChat.activeRunId.mockReturnValue('run-1')
+        await openPane()
+        expect(mockQueue.clear).not.toHaveBeenCalled()
+        expect(mockChat.send).toHaveBeenCalledWith('Queued hello', undefined, { queued: true })
+    })
+})
