@@ -69,7 +69,8 @@ describe('screen budget', () => {
         }
         expect(budget.take()).toBe('spent')
         expect(budget.carriesOn()).toBe(false)
-    })
+        // Ten stretches of screens to compare: a third of a second alone, past 5 s under coverage in the full suite.
+    }, 30_000)
 
     it('gives every other provider 200 in one go', () => {
         const budget = createScreenBudget('anthropic')

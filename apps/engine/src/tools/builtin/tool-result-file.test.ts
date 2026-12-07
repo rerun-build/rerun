@@ -28,7 +28,8 @@ describe('capToolResult', () => {
         const text = `${'a'.repeat(TOOL_RESULT_CHAR_LIMIT)}${'b'.repeat(1_000_000)}`
         const capped = await capToolResult(AGENT, 'gmail_fetch', text)
         expect(capped.startsWith('a'.repeat(TOOL_RESULT_CHAR_LIMIT))).toBe(true)
-        expect(capped).not.toContain('bb')
+        // Only the head shown before the notice: the saved file's random name may hold a `bb` of its own.
+        expect(capped.slice(0, capped.indexOf('[Cut at'))).not.toContain('b')
         expect(capped).toContain(`Cut at ${TOOL_RESULT_CHAR_LIMIT} of ${text.length} characters`)
         expect(capped).toContain('tool_result_read')
         const saved = savedPathOf(capped)
