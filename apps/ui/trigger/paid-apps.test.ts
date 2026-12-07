@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { deleteAccount, getMe, LinkupError, listAccounts, type LinkupAccount } from '@/lib/apps/linkup/client'
 import { linkupNamespace } from '@/lib/apps/linkup/namespace'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { runContext } from '@/test/trigger-sdk'
 import { paidAppsReconcile, paidAppsResumeSchedule } from './paid-apps'
 
 vi.mock('@trigger.dev/sdk/v3', async () => (await import('@/test/trigger-sdk')).triggerSdkMock())
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/lib/billing/stripe', () => ({ stripe: {} }))
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()), listAccounts: vi.fn(), getMe: vi.fn(), deleteAccount: vi.fn() }))
 
@@ -22,7 +22,7 @@ function listed(status: LinkupAccount['status'] = 'connected', isActive = true):
 
 function database(rows: object[] = [SIGNED_OUT]): FakeSupabase {
     const db = fakeSupabase(tableResolver({ app_connections: rows }))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

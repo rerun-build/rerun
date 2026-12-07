@@ -4,12 +4,13 @@ import { BLOB_ILLUSTRATIONS, blobUrl } from '@/lib/blobs/catalog'
 import { faviconUrl } from '@/lib/onboarding/site-favicon'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { sessionWithMembership } from '@/test/session-membership'
 
 const mocks = vi.hoisted(() => ({ getServerSession: vi.fn(), getAuthUser: vi.fn(), uploadPublicImage: vi.fn(), lookup: vi.fn(), grantRerunTopup: vi.fn(), applyAgentTimezone: vi.fn() }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession, getAuthUser: mocks.getAuthUser }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/expert', () => ({ hasPendingCreatorTerms: vi.fn(), isExpertAccount: vi.fn(), requireSandboxWorkspaceId: vi.fn() }))
 vi.mock('@/app/api/_services/sandbox.service', () => ({ enterSandbox: vi.fn(), ensureSandboxSpace: vi.fn() }))
 vi.mock('@/lib/images/upload', () => ({ uploadPublicImage: mocks.uploadPublicImage }))
@@ -26,7 +27,6 @@ vi.mock('@rerun/cloud/illustrations', () => ({
     ],
 }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { createWorkspaceAction, switchWorkspaceAction, updateWorkspaceAction } = await import('./workspace.actions')
 
 const WORKSPACE_ID = 7
@@ -46,7 +46,7 @@ function imageResponse(contentType = 'image/png'): Response {
 
 function database(resolve: (table: string, calls: readonly SupabaseCall[]) => { data?: unknown } | undefined = () => undefined): FakeSupabase {
     const db = fakeSupabase(resolve)
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

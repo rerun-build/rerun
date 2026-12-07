@@ -3,9 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, EMAILS, HAVRE, NORDLYS, organizationWorld, OWNER, RIVAL, RIVAL_CLIENT, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, enabled: true, getSessionIdentity: vi.fn(), getAuthUser: vi.fn(), machine: vi.fn(async () => {}) }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ enabled: true, getSessionIdentity: vi.fn(), getAuthUser: vi.fn(), machine: vi.fn(async () => {}) }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.getSessionIdentity, getAuthUser: mocks.getAuthUser, getServerSession: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@/lib/brand/server', () => ({ getBrand: async () => RERUN_BRAND }))
 vi.mock('@rerun/cloud/organizations', () => ({ get ORGANIZATIONS_ENABLED() { return mocks.enabled } }))
@@ -131,7 +132,7 @@ beforeEach(() => {
         organization_invitations: [{ id: TEAM_INVITE, organization_id: HAVRE, email: 'x@havre.test', status: 'pending', role: 'admin', token: 'team-tok', expires_at: new Date(Date.now() + 3_600_000).toISOString(), created_at: '1' }],
     })
     Object.assign(world.rows('workspaces').find(row => row.id === RIVAL_WORKSPACE)!, { rerun_topup_micros: 5_000_000 })
-    mocks.client = world.client
+    withServiceRole(world)
     signedIn(OWNER)
     process.env.STRIPE_PRICE_CREDIT_ONCE = 'price_credit'
     vi.mocked(stripe.prices.retrieve).mockResolvedValue({ product: 'prod_credit' } as never)
@@ -280,7 +281,7 @@ describe('what the browser sends', () => {
 
     it('is answered one of our own words, never a database’s', async () => {
         world = organizationWorld({}, table => (table === 'workspaces' ? { error: { message: 'relation "workspaces" is on fire' } } : undefined))
-        mocks.client = world.client
+        withServiceRole(world)
         const answer = await run('archiveOrganizationWorkspaceAction', [CLIENT])
         expect(answer).toMatchObject({ ok: false, code: 'generic' })
         expect(JSON.stringify(answer)).not.toContain('fire')

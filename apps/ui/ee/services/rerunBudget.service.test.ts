@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ensureCurrentPeriod, hasRemainingBudget, remainingMicros, type WorkspaceBudget } from './rerunBudget.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const eq = vi.fn()
 const update = vi.fn((_payload: Record<string, unknown>) => ({ eq }))

@@ -5,9 +5,10 @@ import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { LinkupError, runAction } from '@/lib/apps/linkup/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { POST } from './route'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn(), getWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()), runAction: vi.fn() }))
@@ -49,7 +50,7 @@ describe('POST /api/mcp/apps/[slug] for a coworker with no account attached', ()
     })
 
     it('says the workspace already has an account and how to get it attached', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWith(1).client)
+        withServiceRole(workspaceWith(1))
 
         const text = await refusal(await POST(getProfile(), { params: Promise.resolve({ slug: 'linkedin' }) }))
 
@@ -59,7 +60,7 @@ describe('POST /api/mcp/apps/[slug] for a coworker with no account attached', ()
     })
 
     it('asks for a connection when the workspace has no account yet', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWith(0).client)
+        withServiceRole(workspaceWith(0))
 
         const text = await refusal(await POST(getProfile(), { params: Promise.resolve({ slug: 'linkedin' }) }))
 
@@ -104,7 +105,7 @@ describe('POST /api/mcp/apps/[slug] and the tools it does not load', () => {
     })
 
     it('lists the everyday tools and the directory, not a tool of a scope', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWith(0).client)
+        withServiceRole(workspaceWith(0))
         const names = (await answer(rpc('tools/list'))).tools.map((tool: { name: string }) => tool.name)
 
         expect(names).toEqual(expect.arrayContaining(['get_profile', 'send_message', 'list_tools', 'run_tool']))
@@ -134,7 +135,7 @@ describe('POST /api/mcp/apps/[slug] and the tools it does not load', () => {
 
     it('runs a tool of a scope on the coworker’s account, metered like a loaded one', async () => {
         const supabase = workspaceWithBoundAccount()
-        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        withServiceRole(supabase)
         vi.mocked(runAction).mockResolvedValue({ visited: true })
 
         const result = await answer(rpc('tools/call', { name: 'run_tool', arguments: { tool: 'linkedin_pro_visit_profile', arguments: { profile_url: 'https://www.linkedin.com/in/jane-doe' } } }))
@@ -146,7 +147,7 @@ describe('POST /api/mcp/apps/[slug] and the tools it does not load', () => {
     })
 
     it('tells a coworker with no account so, whichever way the tool is called', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWith(0).client)
+        withServiceRole(workspaceWith(0))
 
         const result = await answer(rpc('tools/call', { name: 'run_tool', arguments: { tool: 'visit_profile', arguments: { profile_url: 'https://www.linkedin.com/in/jane-doe' } } }))
 
@@ -165,7 +166,7 @@ describe('POST /api/mcp/apps/[slug] past the recommended pace of the account', (
     const getProfileCall = () => rpc('tools/call', { name: 'get_profile', arguments: { profile_url: 'https://www.linkedin.com/in/jane-doe' } })
 
     it('still reads the profile, and adds a notice the coworker tells the user', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWithBoundAccount([101]).client)
+        withServiceRole(workspaceWithBoundAccount([101]))
 
         const result = await answer(getProfileCall())
 
@@ -177,12 +178,12 @@ describe('POST /api/mcp/apps/[slug] past the recommended pace of the account', (
     })
 
     it('reports the pace once, on the call that goes past it', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWithBoundAccount([101]).client)
+        withServiceRole(workspaceWithBoundAccount([101]))
         await answer(getProfileCall())
         expect(reportWorkspaceEvent).toHaveBeenCalledWith(expect.anything(), WORKSPACE_ID, 'app_quota_hit', { app: 'linkedin', action: 'profile_view' })
 
         vi.mocked(reportWorkspaceEvent).mockClear()
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWithBoundAccount([102]).client)
+        withServiceRole(workspaceWithBoundAccount([102]))
         await answer(getProfileCall())
         expect(reportWorkspaceEvent).not.toHaveBeenCalled()
     })
@@ -191,7 +192,7 @@ describe('POST /api/mcp/apps/[slug] past the recommended pace of the account', (
 describe('POST /api/mcp/apps/[slug] for a coworker that holds several accounts', () => {
     const hold = (...accounts: (typeof JANE)[]) => {
         const supabase = workspaceWithBoundAccount([1], accounts)
-        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        withServiceRole(supabase)
         return supabase
     }
     const sendMessage = (args: Record<string, unknown> = {}) => rpc('tools/call', { name: 'send_message', arguments: { profile_url: 'https://www.linkedin.com/in/bob', message_text: 'Hi', ...args } })
@@ -211,7 +212,7 @@ describe('POST /api/mcp/apps/[slug] for a coworker that holds several accounts',
     it('asks which one on every tool that acts, and lists the tools of a single account as they always were', async () => {
         hold(JANE)
         const single = (await answer(rpc('tools/list'))).tools
-        vi.mocked(createServiceRoleClient).mockReturnValue(workspaceWith(0).client)
+        withServiceRole(workspaceWith(0))
         expect(single).toEqual((await answer(rpc('tools/list'))).tools)
         expect(JSON.stringify(single)).not.toContain('"account":')
 
@@ -286,7 +287,7 @@ describe('POST /api/mcp/apps/[slug] when Linkup says the account stopped working
 
     it('keeps the account through a connection Linkup is reopening, and says to try again', async () => {
         const supabase = workspaceWithBoundAccount()
-        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        withServiceRole(supabase)
         vi.mocked(runAction).mockRejectedValue(new LinkupError('ACCOUNT_INACTIVE', 'WhatsApp is not connected', 403, 'NOT_CONNECTED'))
 
         const result = await answer(sendMessage())
@@ -298,7 +299,7 @@ describe('POST /api/mcp/apps/[slug] when Linkup says the account stopped working
 
     it('signs the account out on any other ACCOUNT_INACTIVE', async () => {
         const supabase = workspaceWithBoundAccount()
-        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        withServiceRole(supabase)
         vi.mocked(runAction).mockRejectedValue(new LinkupError('ACCOUNT_INACTIVE', 'LinkedIn account is no longer connected', 403, 'LINKEDIN_SESSION_EXPIRED'))
 
         const result = await answer(sendMessage())

@@ -10,8 +10,7 @@ import { addTestedVaultMcp, addVaultMcp, addVaultSecret, addVaultService, reconf
 import { loadManifest, toAuthMethodSummaries } from './services.service'
 import { assertManagesCoworker, shareVaultEntry } from './vault.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMany: vi.fn() }))
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlags: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ createVaultItem: vi.fn(async (_c: unknown, input: Record<string, unknown>) => ({ id: 'new', ...input })), attachVaultItem: vi.fn(), getVaultItem: vi.fn(), listVaultItems: vi.fn(), updateVaultItemEnv: vi.fn(), patchVaultItem: vi.fn(), deleteVaultItem: vi.fn(), getVaultItemMcpStatuses: vi.fn(async () => null) }))

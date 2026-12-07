@@ -8,7 +8,7 @@ import { modelPinOnMachine } from './agent-model.service'
 import { createAgentWithSetup, declareService } from './agent-setup.service'
 import { installService, markServiceNeedsConfig } from './services.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/services/compiler', () => ({ compileService: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))

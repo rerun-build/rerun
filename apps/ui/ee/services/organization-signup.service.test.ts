@@ -3,16 +3,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, NORDLYS, organizationRow, organizationWorld, OWNER, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { FakeStripe } from '@/ee/test/stripe-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
-    client: null as unknown,
     stripe: null as unknown as FakeStripe,
     identity: null as { id: string; email: string; is_anonymous: boolean } | null,
     announce: vi.fn(async () => {}),
     sendEmail: vi.fn(async () => ({ ok: true, id: 'email' })),
     restore: vi.fn(async () => {}),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: async () => mocks.identity }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     ...(await importOriginal<object>()),
@@ -72,7 +72,7 @@ beforeEach(() => {
     mocks.identity = { id: STRANGER, email: 'founder@studio.test', is_anonymous: false }
     world = organizationWorld({ organizations: [organizationRow()] })
     for (const row of world.rows('users')) row.deleted_at ??= null
-    mocks.client = world.client
+    withServiceRole(world)
 })
 
 describe('opening a paid organization', () => {

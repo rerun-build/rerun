@@ -4,7 +4,6 @@ import { decompileService } from '@/lib/services/compiler'
 import { type RegistryEntry, readOwnRegistry, removeRegistryEntry } from '@/lib/services/registry'
 import { decompileMigrationCopy, dropMigrationCopy } from './copies'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/lib/services/compiler', () => ({ decompileService: vi.fn() }))
 vi.mock('@/lib/services/registry', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/services/registry')>()),

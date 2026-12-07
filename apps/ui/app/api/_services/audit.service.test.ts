@@ -13,7 +13,6 @@ const mocks = vi.hoisted(() => ({
     requireLightSessionActor: vi.fn(),
 }))
 
-vi.mock('server-only', () => ({}))
 vi.mock('next/headers', () => ({ headers: mocks.headers }))
 vi.mock('@/app/api/_auth/access', () => ({ requireLightSessionActor: mocks.requireLightSessionActor }))
 vi.mock('@/app/api/_services/members.service', () => ({ listMemberProfiles: mocks.listMemberProfiles, resolveWorkspaceIdentities: mocks.resolveWorkspaceIdentities }))

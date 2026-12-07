@@ -26,7 +26,6 @@ function updateChain() {
     }
 }
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({ from: () => updateChain() }) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle, selectMany: vi.fn(), selectMaybeSingleWithJoins: vi.fn() }))
 vi.mock('./agent-row', () => ({ ensureForemanAgentRow: async () => 'agent-cos' }))

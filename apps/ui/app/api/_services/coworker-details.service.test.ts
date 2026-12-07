@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 
-vi.mock('server-only', () => ({}))
 const mocks = vi.hoisted(() => ({
     assertAgentAccess: vi.fn(),
     resolveAgentTarget: vi.fn(),

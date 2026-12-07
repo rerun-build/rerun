@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AGENCY_HOME, CLIENT, CLIENT_ADMIN, memberRow, NORDLYS, organizationContext, organizationTables, organizationWorld, OWNER, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import { type SupabaseCall, type SupabaseResult, writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
-    client: null as unknown,
     archive: vi.fn(async () => {}),
     restore: vi.fn(async () => {}),
     restart: vi.fn(async () => {}),
@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
     uninstallApps: vi.fn(async () => {}),
     sync: vi.fn(async () => {}),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({
@@ -57,7 +57,7 @@ let world: OrganizationWorld
 
 function open(overrides: Parameters<typeof organizationWorld>[0] = {}, before?: (table: string, calls: readonly SupabaseCall[]) => SupabaseResult | undefined | void) {
     world = organizationWorld(overrides, before)
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const ctx = () => organizationContext(world)

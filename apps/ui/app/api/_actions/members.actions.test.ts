@@ -1,13 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { sessionWithMembership } from '@/test/session-membership'
 
 const mocks = vi.hoisted(() => ({ revokeMemberComputers: vi.fn(async () => {}), getServerSession: vi.fn(), getAuthUser: vi.fn(), sendWorkspaceInviteEmail: vi.fn(), afterTasks: [] as Promise<unknown>[], emailDelivery: true, scope: null as { organizationId: string | null } | null }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession, getAuthUser: mocks.getAuthUser }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: mocks.revokeMemberComputers }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/email', () => ({ get EMAIL_DELIVERY() { return mocks.emailDelivery }, sendWorkspaceInviteEmail: mocks.sendWorkspaceInviteEmail, BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.rerun.build/og/board?sig=x') }))
 vi.mock('@/lib/brand/host-scope', () => ({ requestHostScope: async () => mocks.scope }))
 vi.mock('@/lib/brand/workspace', async importOriginal => ({ ...(await importOriginal<object>()), workspaceAppUrl: async (id: number) => `https://nordlys.rerun.work#${id}` }))
@@ -16,7 +17,6 @@ vi.mock('next/server', () => ({ after: (task: () => Promise<unknown>) => void mo
 // The invitation email leaves after the response, so a test reads it once those tasks settled.
 const afterResponse = () => Promise.all(mocks.afterTasks.splice(0))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { acceptInvitationAction, inviteToWorkspaceAction, joinedWorkspaceForInvitationAction, loadInvitationAction, listMemberProfilesAction, listWorkspaceMembersAction, removeMemberAction, revokeInvitationAction, setMemberBoxScopeAction, setMemberRoleAction } = await import('./members.actions')
 
 type Row = Record<string, unknown>
@@ -48,7 +48,7 @@ function tableResolver(rows: Record<string, Row[]>) {
 function database(rows: Record<string, Row[]>, emails: Record<string, string> = {}): FakeSupabase {
     const db = fakeSupabase(tableResolver(rows))
     Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: emails[id] ? { email: emails[id] } : null } }) } } })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 
@@ -269,7 +269,7 @@ describe('setMemberRoleAction', () => {
             }
             return resolve(table, calls)
         })
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await expect(setMemberRoleAction(ME, 'member')).resolves.toEqual({ ok: false, error: 'The workspace needs at least one admin', code: 'needsAdmin' })
         expect(db.writes('workspace_members').map(write => write.payload)).toEqual([{ role: 'member' }, { role: 'admin' }])
@@ -519,7 +519,7 @@ describe('acceptInvitationAction', () => {
         const rows = { workspace_invitations: [pendingInvite()] }
         const read = tableResolver(rows)
         const db = fakeSupabase((table, calls) => (table === 'workspace_invitations' && writeMethodOf(calls) === 'update' ? { data: null } : read(table, calls)))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await expect(acceptInvitationAction('tok')).resolves.toEqual({ ok: false, error: 'This invitation is no longer valid.', code: 'invitationInvalid' })
         expect(db.writes('workspace_members')).toHaveLength(0)

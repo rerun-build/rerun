@@ -2,9 +2,9 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AGENCY_HOME, CLIENT, CLIENT_ADMIN, HAVRE, memberRow, NORDLYS, organizationRow, organizationWorld, OWNER, RIVAL_WORKSPACE, STRANGER } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/app-url', () => ({ APP_URL: 'https://app.rerun.build' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', async () => import('./organization-brand.service'))
@@ -17,7 +17,7 @@ vi.useFakeTimers({ toFake: ['Date'] })
 // Past what is kept in memory, so that each test reads its own rows.
 beforeEach(() => {
     vi.setSystemTime(Date.now() + 60_000)
-    mocks.client = organizationWorld().client
+    withServiceRole(organizationWorld())
 })
 
 afterAll(() => void vi.useRealTimers())
@@ -48,16 +48,16 @@ describe('the brand of an organization', () => {
 
     it('is read once in a while, whoever asks', async () => {
         const world = organizationWorld()
-        mocks.client = world.client
+        withServiceRole(world)
         await workspaceBrand(CLIENT)
         await workspaceBrand(CLIENT)
         expect(world.chains.map(chain => chain[0].table)).toEqual(['workspaces', 'organizations', 'organization_email_domains'])
     })
 
     it('throws when it cannot be read, rather than speaking in Rerun’s name, and is asked for again', async () => {
-        mocks.client = organizationWorld({}, () => ({ error: { message: 'down' } })).client
+        withServiceRole(organizationWorld({}, () => ({ error: { message: 'down' } })))
         await expect(workspaceBrand(CLIENT)).rejects.toThrow('down')
-        mocks.client = organizationWorld().client
+        withServiceRole(organizationWorld())
         expect((await workspaceBrand(CLIENT)).name).toBe('Nordlys')
     })
 })
@@ -72,18 +72,18 @@ describe('the address of an organization', () => {
 
     it('is its default one, then the first domain of its own being served', async () => {
         expect(await workspaceAppUrl(CLIENT)).toBe('https://nordlys.rerun.work')
-        mocks.client = organizationWorld({ organization_domains: [domain({ hostname: 'later.nordlys.test', created_at: '2026-11-09', id: 'd2' }), domain()] }).client
+        withServiceRole(organizationWorld({ organization_domains: [domain({ hostname: 'later.nordlys.test', created_at: '2026-11-09', id: 'd2' }), domain()] }))
         forgetOrganizationBrands()
         expect(await workspaceAppUrl(CLIENT)).toBe('https://app.nordlys.test')
     })
 
     it.each(['pending', 'error'])('is never a domain that is %s', async status => {
-        mocks.client = organizationWorld({ organization_domains: [domain({ status })] }).client
+        withServiceRole(organizationWorld({ organization_domains: [domain({ status })] }))
         expect(await workspaceAppUrl(CLIENT)).toBe('https://nordlys.rerun.work')
     })
 
     it('falls back on its default one while its domain no longer points here, though it is still served', async () => {
-        mocks.client = organizationWorld({ organization_domains: [domain({ failing_since: '2026-11-20T10:00:00Z' })] }).client
+        withServiceRole(organizationWorld({ organization_domains: [domain({ failing_since: '2026-11-20T10:00:00Z' })] }))
         expect(await workspaceAppUrl(CLIENT)).toBe('https://nordlys.rerun.work')
         expect(await organizationOfHost({ kind: 'domain', hostname: 'app.nordlys.test' })).toMatchObject({ organizationId: NORDLYS })
     })
@@ -94,7 +94,7 @@ describe('the address of an organization', () => {
     })
 
     it('outlives its domain where third parties keep calling', async () => {
-        mocks.client = organizationWorld({ organization_domains: [domain()] }).client
+        withServiceRole(organizationWorld({ organization_domains: [domain()] }))
         expect(await workspaceStableUrl(CLIENT)).toBe('https://nordlys.rerun.work')
         expect(await organizationDefaultUrlOfWorkspace(RIVAL_WORKSPACE)).toBe('https://havre.rerun.work')
     })
@@ -102,7 +102,7 @@ describe('the address of an organization', () => {
     it('is nowhere while organizations have no address, and nothing is read for it', async () => {
         vi.stubEnv('ORGANIZATION_ROOT_DOMAIN', '')
         const world = organizationWorld({ organization_domains: [domain()] })
-        mocks.client = world.client
+        withServiceRole(world)
         expect((await workspaceBrand(CLIENT)).appUrl).toBeNull()
         expect(await workspaceStableUrl(CLIENT)).toBeNull()
         expect(world.chainsOn('organization_domains')).toHaveLength(0)
@@ -116,13 +116,13 @@ describe('the organization of a host', () => {
     })
 
     it('is found by its slug and by the domain it proved', async () => {
-        mocks.client = organizationWorld({ organization_domains: [domain()] }).client
+        withServiceRole(organizationWorld({ organization_domains: [domain()] }))
         await expect(organizationOfHost({ kind: 'organization', slug: 'nordlys' })).resolves.toMatchObject({ organizationId: NORDLYS, suspended: false, brand: { name: 'Nordlys' } })
         await expect(organizationOfHost({ kind: 'domain', hostname: 'app.nordlys.test' })).resolves.toMatchObject({ organizationId: NORDLYS })
     })
 
     it('is nobody for a slug never taken and for a domain not proven', async () => {
-        mocks.client = organizationWorld({ organization_domains: [domain({ status: 'pending' })] }).client
+        withServiceRole(organizationWorld({ organization_domains: [domain({ status: 'pending' })] }))
         await expect(organizationOfHost({ kind: 'organization', slug: 'nobody' })).resolves.toBeNull()
         await expect(organizationOfHost({ kind: 'domain', hostname: 'app.nordlys.test' })).resolves.toBeNull()
     })
@@ -130,13 +130,13 @@ describe('the organization of a host', () => {
     it('says when it is suspended', async () => {
         const world = organizationWorld()
         world.rows('organizations')[0].status = 'suspended'
-        mocks.client = world.client
+        withServiceRole(world)
         await expect(organizationOfHost({ kind: 'organization', slug: 'nordlys' })).resolves.toMatchObject({ suspended: true })
     })
 
     it('is kept for half a minute, nobody included, until it is forgotten', async () => {
         const world = organizationWorld()
-        mocks.client = world.client
+        withServiceRole(world)
         for (let i = 0; i < 3; i++) {
             await organizationOfHost({ kind: 'organization', slug: 'nordlys' })
             await organizationOfHost({ kind: 'organization', slug: 'nobody' })
@@ -151,9 +151,9 @@ describe('the organization of a host', () => {
     })
 
     it('throws when it cannot be read, and is not remembered as nobody', async () => {
-        mocks.client = organizationWorld({}, () => ({ error: { message: 'down' } })).client
+        withServiceRole(organizationWorld({}, () => ({ error: { message: 'down' } })))
         await expect(organizationOfHost({ kind: 'organization', slug: 'nordlys' })).rejects.toThrow('down')
-        mocks.client = organizationWorld().client
+        withServiceRole(organizationWorld())
         await expect(organizationOfHost({ kind: 'organization', slug: 'nordlys' })).resolves.toMatchObject({ organizationId: NORDLYS })
     })
 })
@@ -165,28 +165,28 @@ describe('the brand of a sign-in email', () => {
 
     it('is Rerun’s for a direct customer, for the team, and for someone in both', async () => {
         for (const userId of [STRANGER, OWNER]) expect(await authEmailBrand({ email: 'x@y.test', userId })).toBe(RERUN_BRAND)
-        mocks.client = organizationWorld({ workspace_members: [memberRow(CLIENT_ADMIN, CLIENT), memberRow(CLIENT_ADMIN, AGENCY_HOME)] }).client
+        withServiceRole(organizationWorld({ workspace_members: [memberRow(CLIENT_ADMIN, CLIENT), memberRow(CLIENT_ADMIN, AGENCY_HOME)] }))
         expect(await authEmailBrand({ email: 'client@acme.test', userId: CLIENT_ADMIN })).toBe(RERUN_BRAND)
     })
 
     it('is Rerun’s for someone two organizations share', async () => {
-        mocks.client = organizationWorld({ workspace_members: [memberRow(CLIENT_ADMIN, CLIENT), memberRow(CLIENT_ADMIN, RIVAL_WORKSPACE)] }).client
+        withServiceRole(organizationWorld({ workspace_members: [memberRow(CLIENT_ADMIN, CLIENT), memberRow(CLIENT_ADMIN, RIVAL_WORKSPACE)] }))
         expect(await organizationBrandOfAccount({ email: 'client@acme.test', userId: CLIENT_ADMIN })).toBeNull()
     })
 
     it('is the organization’s for an address it alone invited', async () => {
-        mocks.client = organizationWorld({ workspace_invitations: [{ id: 'i', workspace_id: RIVAL_WORKSPACE, email: 'new@rival.test', status: 'pending', expires_at: '2099-01-01T00:00:00Z' }] }).client
+        withServiceRole(organizationWorld({ workspace_invitations: [{ id: 'i', workspace_id: RIVAL_WORKSPACE, email: 'new@rival.test', status: 'pending', expires_at: '2099-01-01T00:00:00Z' }] }))
         expect(await organizationBrandOfAccount({ email: 'New@Rival.test', userId: null })).toMatchObject({ organizationId: HAVRE })
     })
 
     it('is Rerun’s for an address whose invitation ran out', async () => {
-        mocks.client = organizationWorld({ workspace_invitations: [{ id: 'i', workspace_id: RIVAL_WORKSPACE, email: 'new@rival.test', status: 'pending', expires_at: '2020-01-01T00:00:00Z' }] }).client
+        withServiceRole(organizationWorld({ workspace_invitations: [{ id: 'i', workspace_id: RIVAL_WORKSPACE, email: 'new@rival.test', status: 'pending', expires_at: '2020-01-01T00:00:00Z' }] }))
         expect(await organizationBrandOfAccount({ email: 'new@rival.test', userId: null })).toBeNull()
     })
 
     it('never holds a sign-in back', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
-        mocks.client = organizationWorld({}, () => ({ error: { message: 'down' } })).client
+        withServiceRole(organizationWorld({}, () => ({ error: { message: 'down' } })))
         expect(await authEmailBrand({ email: 'client@acme.test', userId: CLIENT_ADMIN })).toBe(RERUN_BRAND)
     })
 })

@@ -2,8 +2,8 @@ import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { assertAgentInWorkspace, requireLightSessionActor, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import { listWorkspacePublished, unpublishInWorkspace, updatePublishedAccess } from '@/lib/services/publish'
 import { publishWithThumbnail } from '@/lib/services/publish-thumbnail'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { listWorkspacePublishedAction, publishFileAction, unpublishLinkAction, updatePublishedAccessAction } from './publish.actions'
 
@@ -14,7 +14,7 @@ vi.mock('@/app/api/_auth/access', () => ({
     requireLightSessionActor: vi.fn(),
     visibleAgentIds: vi.fn(),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true }))
 vi.mock('@/lib/services/publish-thumbnail', () => ({ publishWithThumbnail: vi.fn() }))
 vi.mock('@/app/api/_services/audit.service', () => ({ auditByOfCaller: () => AUDIT_AUTHOR }))
@@ -104,7 +104,7 @@ describe('listWorkspacePublishedAction', () => {
 describe('links reached by their slug', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(table => (table === 'published_files' ? { data: { agent_id: 'agent-hidden' } } : undefined)).client)
+        withServiceRole(fakeSupabase(table => (table === 'published_files' ? { data: { agent_id: 'agent-hidden' } } : undefined)))
     })
 
     it('refuses a member a link published by a coworker they cannot reach', async () => {

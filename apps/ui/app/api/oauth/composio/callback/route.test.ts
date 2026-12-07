@@ -9,14 +9,14 @@ import { type ComposioOAuthContext, encodeComposioContext } from '@/lib/composio
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { holdsParkedSignIn, parkSignIn } from '@/lib/oauth/pending-grant'
 import { serviceManifestSchema } from '@/lib/services/manifest'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { cookies } from 'next/headers'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from './route'
 
 vi.mock('next/headers', () => ({ cookies: vi.fn() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ requireAgentWorkspaceId: vi.fn(async () => 7), workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }) }))
 vi.mock('@/app/api/_services/services.service', () => ({ markComposioAuthorized: vi.fn(), loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/vault.service', () => ({ vaultContext: vi.fn(async (actor: unknown) => ({ actor })) }))
@@ -74,7 +74,7 @@ beforeEach(() => {
     vi.mocked(getConnectedAccount).mockResolvedValue(ACTIVE)
     vi.mocked(loadManifest).mockResolvedValue(MANIFEST)
     vi.mocked(readRegistry).mockResolvedValue({ services: {} })
-    vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase().client)
+    withServiceRole(fakeSupabase())
 })
 
 afterEach(() => {

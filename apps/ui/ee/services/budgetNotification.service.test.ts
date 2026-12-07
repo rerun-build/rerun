@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { adminsToAlert, sendAlert } from '@/app/api/_services/admin-alert.service'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { getWorkspaceBudget } from './rerunBudget.service'
 import { notifyBudgetExhausted } from './budgetNotification.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/admin-alert.service', () => ({ adminsToAlert: vi.fn(), sendAlert: vi.fn() }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendBudgetExhaustedEmail: vi.fn() }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, alertBanner: vi.fn(async () => undefined) }))
@@ -28,7 +28,7 @@ beforeEach(() => {
     tables = { workspaces: [{ id: 7, name: 'Acme', is_sandbox: false, subscription_status: 'active' }], workspace_members: [{ workspace_id: 7, user_id: 'ada' }], notifications: [] }
     const read = tableResolver(new Proxy({}, { get: (_, table: string) => tables[table] ?? [] }))
     db = fakeSupabase((table, calls) => (table === 'rerun_usage_events' && !writeMethodOf(calls) ? { count: usage } : read(table, calls)))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(getWorkspaceBudget).mockResolvedValue(BUDGET)
     vi.mocked(adminsToAlert).mockResolvedValue(['ada'])
 })

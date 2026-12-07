@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { sessionWithMembership } from '@/test/session-membership'
 
 const mocks = vi.hoisted(() => ({ getServerSession: vi.fn(), recordMemberBoxAccess: vi.fn(async () => {}) }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/members.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/members.service')>()), recordMemberBoxAccess: mocks.recordMemberBoxAccess }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { getSpaceAccessAction, grantSpaceAccessAction, listMemberAccessAction, revokeSpaceAccessAction, setSpaceVisibilityAction } = await import('./space-access.actions')
 
 type Row = Record<string, unknown>
@@ -36,7 +36,7 @@ function tableResolver(rows: Record<string, Row[]>) {
 function database(rows: Record<string, Row[]>, emails: Record<string, string> = {}): FakeSupabase {
     const db = fakeSupabase(tableResolver(rows))
     Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: emails[id] ? { email: emails[id] } : null } }) } } })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

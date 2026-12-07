@@ -3,14 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { stripe } from '@/ee/lib/billing/stripe'
 import { TRIAL_BLOCKED_CARD_REUSE } from '@/ee/lib/billing/trial-card'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { reportTrialSkippedForCardReuse } from './billing-analytics.service'
 import { checkoutPaymentMethodId, findWorkspaceId } from './billing.service'
 import { enforceTrialCardClaim } from './trial-card.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('./billing.service', () => ({ findWorkspaceId: vi.fn(), checkoutPaymentMethodId: vi.fn() }))
 vi.mock('./billing-analytics.service', () => ({ reportTrialSkippedForCardReuse: vi.fn() }))
 
@@ -29,7 +29,7 @@ beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     claims = [{ id: 'c1', workspace_id: WORKSPACE_ID, created_at: '2026-09-01T00:00:00Z' }]
     db = fakeSupabase((table, calls) => (table === 'trial_card_fingerprints' && !writeMethodOf(calls) ? { data: claims } : undefined))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(findWorkspaceId).mockResolvedValue(WORKSPACE_ID)
     vi.mocked(checkoutPaymentMethodId).mockResolvedValue('pm_1')
     vi.mocked(stripe.paymentMethods.retrieve).mockResolvedValue({ card: { fingerprint: 'fp_1' } } as never)

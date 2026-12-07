@@ -1,14 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { setAgentWakeEvents } from './apps.service'
 import { addSenderRoute, removeSenderRoute, setSenderRouteAgent, setUnlistedRoute } from './sender-routes.service'
 import { attachVaultPaidAccount } from './vault-apps.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/ownership', () => ({
     AuthorizationError: class AuthorizationError extends Error {},
     requireWorkspaceContext: vi.fn(),
@@ -46,7 +45,7 @@ let supabase: FakeSupabase
 
 function seed(tables: { bindings?: object[]; routes?: object[] } = {}) {
     supabase = fakeSupabase(tableResolver({ agents: AGENTS, app_connections: CONNECTIONS, app_connection_agents: tables.bindings ?? [], app_connection_routes: tables.routes ?? [] }))
-    vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+    withServiceRole(supabase)
     vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: WORKSPACE }, supabase: supabase.client } as never)
 }
 

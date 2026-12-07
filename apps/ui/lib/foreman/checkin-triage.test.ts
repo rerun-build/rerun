@@ -1,8 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CheckinDigest } from '@rerun/contracts'
 
-vi.mock('server-only', () => ({}))
-
 const { TRIAGE_THRESHOLD, triageCheckin } = await import('./checkin-triage')
 
 const digest: CheckinDigest = { workspaceAgeDays: 21, daysSinceLastCheckin: 3, daysSinceLastHumanMessage: 1, coworkers: 4, failedRuns24h: 0, failingCoworkers: [], pendingQuestions: 0, appsNeedingSignIn: 0, inactiveCoworkers: ['Invoice chaser'], openSkillProposals: 2, neverUsed: ['webhook_triggers', 'company_brain'] }

@@ -2,9 +2,9 @@ import { createHash, createHmac } from 'node:crypto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ supportsRemoteComputers: vi.fn(), getEngineHealth: vi.fn() }))
 vi.mock('@/lib/engine/remote-client', () => ({ upsertRemoteComputer: vi.fn(), deleteRemoteComputer: vi.fn(), listRemoteComputers: vi.fn(), addRemoteComputerRule: vi.fn() }))
 vi.mock('@rerun/cloud/engines', () => ({ DESKTOP_DIRECT: false, desktopRelayBase: vi.fn(async (_base: string, hostId: string | null, boxIndex: number | null) => (hostId ? `wss://${hostId}.relay.test/box/${10 + (boxIndex ?? 0)}` : null)) }))
@@ -64,7 +64,7 @@ beforeEach(() => {
         if (calls.some(call => call.method === 'select' && (call.args[1] as { head?: boolean } | undefined)?.head)) return { data: null, count: found.length }
         return { data: calls.some(call => call.method === 'maybeSingle' || call.method === 'single') ? (found[0] ?? null) : found }
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(supportsRemoteComputers).mockResolvedValue(true)
     vi.mocked(upsertRemoteComputer).mockImplementation(async (_conn, id, body) => ({ id, handle: body.handle, name: body.name, online: false }) as never)
     vi.mocked(deleteRemoteComputer).mockResolvedValue(undefined)

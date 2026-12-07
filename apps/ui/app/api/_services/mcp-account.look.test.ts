@@ -10,7 +10,7 @@ import { libraryImageOf } from './coworker-picture.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/access')>()),
     agentRowIdOfAnyId: async (agentId: string) => agentId,

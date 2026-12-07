@@ -1,7 +1,5 @@
 import { RERUN_BRAND } from '@rerun/contracts'
-import { describe, expect, it, vi } from 'vitest'
-
-vi.mock('server-only', () => ({}))
+import { describe, expect, it } from 'vitest'
 
 import { INVITED_WORKSPACE, nameInvitation } from './invitation-preview'
 import { renderInvitationPreview } from './invitation-preview.server'

@@ -6,7 +6,6 @@ import type { StoredNotification } from '@/lib/notifications/inbound'
 import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { relayToSlack } from './slack-outbound.service'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine', apiKey: 'k' })) }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
 vi.mock('@/lib/engine/client', () => ({ getRun: vi.fn() }))

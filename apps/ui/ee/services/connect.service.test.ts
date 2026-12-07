@@ -2,8 +2,8 @@ import type Stripe from 'stripe'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { stripe } from '@/ee/lib/billing/stripe'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { markCreatorAccountDeauthorized, syncCreatorAccount } from './connect.service'
 
 // The shared fake has no accounts.update, which the transfers capability request goes through.
@@ -11,7 +11,7 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => {
     const fake = (await import('@/ee/test/stripe-fake')).fakeStripe()
     return { ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: { ...fake, accounts: { ...fake.accounts, update: vi.fn() } } }
 })
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => {
     const session = vi.fn()
     return { getServerSession: session, getSessionWorkspace: session }
@@ -43,7 +43,7 @@ beforeEach(() => {
     existing = { user_id: 'user_1', onboarded_at: null }
     writeError = null
     db = fakeSupabase((table, calls) => (table !== 'creator_accounts' ? undefined : writeMethodOf(calls) ? { error: writeError } : { data: existing }))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
 })
 
 describe('syncCreatorAccount', () => {

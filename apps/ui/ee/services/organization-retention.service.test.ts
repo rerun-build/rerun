@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, NORDLYS, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
-    client: null as unknown,
     sendEmail: vi.fn(async () => ({ ok: true, id: 'email' })),
     destroy: vi.fn<(workspaceId: number) => Promise<void>>(async () => {}),
     stopBilling: vi.fn<(customerId: string | null) => Promise<string | null>>(async () => null),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendOrganizationBillingEmail: mocks.sendEmail }))
 vi.mock('@/lib/email/recipient', async () => {
@@ -44,7 +44,7 @@ function open(overrides: Record<string, unknown> = {}) {
         workspaces: [workspaceRow(CLIENT, { name: 'Acme', subscription_status: 'canceled' }), workspaceRow(21, { organization_archived_at: '2026-08-01T00:00:00.000Z', subscription_status: 'canceled' })],
         organization_credit_movements: [{ id: 'm1', organization_id: NORDLYS, seq: 1, kind: 'purchase', micros: 10_000_000, balance_after: 10_000_000, request_id: 'r1', workspace_id: null }],
     })
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 beforeEach(() => {

@@ -3,9 +3,9 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 
 import type { MemoryRow } from '@/ee/test/memory-database'
 import { ADMIN, AGENCY_HOME, CLIENT, CLIENT_ADMIN, memberRow, NORDLYS, organizationWorld, OWNER, RIVAL_WORKSPACE, workspaceRow } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 // Rerun Cloud's organizations, in both builds: a self-hosted install has none.
 vi.mock('@rerun/cloud/organizations', async importOriginal => ({ ...(await importOriginal<object>()), ORGANIZATIONS_ENABLED: true }))
 
@@ -18,7 +18,7 @@ const OWN = 40
 const untouched = (overrides: MemoryRow = {}) => workspaceRow(OWN, { organization_id: null, plan: 'base', subscription_status: null, ...overrides })
 const open = (workspace: MemoryRow, agents: MemoryRow[] = []) => {
     const world = organizationWorld({ workspaces: [workspaceRow(CLIENT), workspaceRow(RIVAL_WORKSPACE, { organization_id: 'other' }), workspace], workspace_members: [memberRow(CLIENT_ADMIN, CLIENT), memberRow(CLIENT_ADMIN, OWN), memberRow(ADMIN, RIVAL_WORKSPACE), memberRow(ADMIN, CLIENT, { organization_staff: true })], agents })
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 // Past what is kept in memory, so that each test reads its own rows.
@@ -27,7 +27,7 @@ afterAll(() => void vi.useRealTimers())
 
 describe('an account that works beyond an organization', () => {
     it('is not one its workspaces are all it has', async () => {
-        mocks.client = organizationWorld().client
+        withServiceRole(organizationWorld())
         expect(await reachesBeyondOrganization(CLIENT_ADMIN, NORDLYS)).toBe(false)
     })
 
@@ -53,13 +53,13 @@ describe('an account that works beyond an organization', () => {
     })
 
     it('is the customer of Rerun who runs the organization', async () => {
-        mocks.client = organizationWorld({ workspaces: [workspaceRow(AGENCY_HOME, { organization_id: null, plan: 'pro' }), workspaceRow(CLIENT)] }).client
+        withServiceRole(organizationWorld({ workspaces: [workspaceRow(AGENCY_HOME, { organization_id: null, plan: 'pro' }), workspaceRow(CLIENT)] }))
         expect(await reachesBeyondOrganization(OWNER, NORDLYS)).toBe(true)
     })
 
     it('is asked once in a while, whoever asks', async () => {
         const world = organizationWorld()
-        mocks.client = world.client
+        withServiceRole(world)
         await reachesBeyondOrganization(CLIENT_ADMIN, NORDLYS)
         const reads = world.calls.length
         await reachesBeyondOrganization(CLIENT_ADMIN, NORDLYS)
@@ -74,12 +74,12 @@ describe('where an account opens the app of an organization', () => {
     afterEach(() => vi.unstubAllEnvs())
 
     it('is the address its brand names for someone who works for it alone', async () => {
-        mocks.client = organizationWorld().client
+        withServiceRole(organizationWorld())
         expect(await brandReachedBy(CLIENT_ADMIN, NORDLYS, brand)).toBe(brand)
     })
 
     it('is its default address, never a domain of its own, for someone who also works elsewhere', async () => {
-        mocks.client = organizationWorld({ workspaces: [workspaceRow(AGENCY_HOME, { organization_id: null, plan: 'pro' }), workspaceRow(CLIENT)] }).client
+        withServiceRole(organizationWorld({ workspaces: [workspaceRow(AGENCY_HOME, { organization_id: null, plan: 'pro' }), workspaceRow(CLIENT)] }))
         expect(await brandReachedBy(OWNER, NORDLYS, brand)).toEqual({ ...brand, appUrl: 'https://nordlys.rerun.work' })
     })
 })

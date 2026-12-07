@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, CLIENT_ADMIN, EMAILS, HAVRE, memberRow, NORDLYS, organizationTables, OWNER, RIVAL_CLIENT, RIVAL_WORKSPACE, STRANGER } from '@/ee/test/organization-world'
 import { memoryDatabase, type MemoryDatabase, type MemoryTables } from '@/ee/test/memory-database'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
-    client: null as unknown,
     after: [] as (() => Promise<unknown>)[],
     sent: vi.fn(),
     createUser: vi.fn(),
@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
     refuse: null as string | null,
 }))
 vi.mock('next/server', () => ({ after: (task: () => Promise<unknown>) => void mocks.after.push(task) }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 // Rerun Cloud's organizations, in both builds: a self-hosted install has none.
 vi.mock('@rerun/cloud/organizations', async importOriginal => ({ ...(await importOriginal<object>()), ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/email', () => ({ sendSignInCodeEmail: mocks.sent }))
@@ -46,7 +46,7 @@ function world(overrides: MemoryTables = {}) {
     })
     const getUserById = async (id: string) => ({ data: { user: Object.entries(accounts).find(([, owner]) => owner === id) ? { id, email: Object.entries(accounts).find(([, owner]) => owner === id)![0], identities: [] } : null } })
     Object.assign(db.client, { auth: { admin: { createUser: mocks.createUser, generateLink: mocks.generateLink, getUserById } } })
-    mocks.client = db.client
+    withServiceRole(db)
 }
 
 const ask = async (email: string, organizationId = NORDLYS) => {

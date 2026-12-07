@@ -1,13 +1,13 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchRawFile } from '@/lib/engine/client'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { AppToolRefusal, type AppToolContext } from '../tools'
 import { SlackApiError, slackApi } from './client'
 import { sealAppSecrets } from './connections'
 import { SLACK_TOOLS } from './tools'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ fetchRawFile: vi.fn() }))
 vi.mock('./client', async importOriginal => ({ ...(await importOriginal<typeof import('./client')>()), slackApi: vi.fn() }))
 
@@ -23,7 +23,7 @@ let answers: Record<string, unknown>
 
 beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(() => ({ data: { provider_credentials: sealAppSecrets({ clientId: '1', clientSecret: 's', botToken: 'xoxb-lea' }) } })).client)
+    withServiceRole(fakeSupabase(() => ({ data: { provider_credentials: sealAppSecrets({ clientId: '1', clientSecret: 's', botToken: 'xoxb-lea' }) } })))
     answers = {
         'users.conversations': { channels: [{ id: 'C_SALES', name: 'sales', num_members: 4 }] },
         'chat.postMessage': { ts: '1765000300.000100', channel: 'C_SALES' },
@@ -104,7 +104,7 @@ describe('Slack tools', () => {
     })
 
     it('says so when the coworker was never allowed in Slack', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(() => ({ data: { provider_credentials: sealAppSecrets({ clientId: '1', clientSecret: 's' }) } })).client)
+        withServiceRole(fakeSupabase(() => ({ data: { provider_credentials: sealAppSecrets({ clientId: '1', clientSecret: 's' }) } })))
         await expect(tool('post_message').run!(context, { channel: '#sales', text: 'hi' })).rejects.toThrow('not allowed in Slack yet')
     })
 

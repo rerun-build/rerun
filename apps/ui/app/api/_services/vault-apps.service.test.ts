@@ -8,7 +8,6 @@ import { attachAgentToConnection, detachAgentFromConnection } from './apps.servi
 import { installService, uninstallService } from './services.service'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from './vault-apps.service'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlag: vi.fn(), unbindAgent: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({})) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn() }))

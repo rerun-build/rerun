@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { executeDb, getAgent } from '@/lib/engine/client'
 import { hashApiKey } from '@/lib/mcp/api-keys'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import { POST as POST_KEY_IN_URL } from './[key]/route'
 import { POST } from './route'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client')
 vi.mock('@/app/api/_services/mcp-account.service', async importOriginal => {
     const actual = await importOriginal<typeof import('@/app/api/_services/mcp-account.service')>()
@@ -100,7 +100,7 @@ describe('POST /api/mcp/account', () => {
         vi.clearAllMocks()
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
         db = fakeSupabase(resolveRow)
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
     })
 
     it('refuses a request without a key', async () => {

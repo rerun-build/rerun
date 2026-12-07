@@ -2,15 +2,15 @@ import type Stripe from 'stripe'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { stripe } from '@/ee/lib/billing/stripe'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { requestTemplateRevocation } from '@/ee/trigger/revoke-template-access'
 import { reverseCreatorTransfer, transferSaleToCreator } from './creator-payout.service'
 import { reenableAgentsForTemplate, revokeTemplateAccess } from './template-revocation.service'
 import { applyTemplateSubscription, recordTemplatePurchase, recordTemplateRenewal, refundTemplatePurchase } from './template-purchase.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/trigger/revoke-template-access', () => ({ requestTemplateRevocation: vi.fn() }))
 vi.mock('./creator-payout.service', () => ({ transferSaleToCreator: vi.fn(), reverseCreatorTransfer: vi.fn() }))
 vi.mock('./template-revocation.service', () => ({ reenableAgentsForTemplate: vi.fn(), revokeTemplateAccess: vi.fn() }))
@@ -36,7 +36,7 @@ beforeEach(() => {
         if (table === 'templates') return { data: responses.template ?? null }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(transferSaleToCreator).mockResolvedValue(SPLIT)
 })
 

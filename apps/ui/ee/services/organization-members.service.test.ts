@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, organizationContext, organizationWorld, RIVAL_WORKSPACE, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationBrandOfWorkspace: async () => null }))
@@ -23,7 +24,7 @@ const invitation = (id: string) => world.rows('workspace_invitations').find(row 
 beforeEach(() => {
     vi.clearAllMocks()
     world = organizationWorld({ workspace_invitations: [invitationRow(), invitationRow({ id: 'i2', status: 'revoked', token: 'tok-2' }), invitationRow({ id: 'i3', workspace_id: RIVAL_WORKSPACE, token: 'tok-3' })] })
-    mocks.client = world.client
+    withServiceRole(world)
 })
 
 describe('an invitation sent again', () => {

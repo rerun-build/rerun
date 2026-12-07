@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { DnsResolver } from '@/ee/lib/organizations/domain-dns'
 import { HAVRE, NORDLYS, organizationContext, organizationWorld, RIVAL, type OrganizationWorld } from '@/ee/test/organization-world'
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/app-url', () => ({ APP_URL: 'https://app.rerun.build' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 
@@ -49,7 +49,7 @@ beforeEach(() => {
     vi.stubEnv('ORGANIZATION_EDGE_IPS', '')
     zone = {}
     world = organizationWorld({ organization_domains: [] }, activeIsUnique)
-    mocks.client = world.client
+    withServiceRole(world)
     forgetOrganizationBrands()
     return () => vi.unstubAllEnvs()
 })
@@ -250,7 +250,7 @@ describe('the names the edge may get a certificate for', () => {
     it('are the default addresses, a suspended organization’s included, and the domains being served', async () => {
         world = organizationWorld({ organization_domains: [{ id: 'd', organization_id: NORDLYS, hostname: HOST, status: 'active', created_at: '1' }, { id: 'e', organization_id: NORDLYS, hostname: 'old.acme.com', status: 'error', created_at: '1' }] })
         world.rows('organizations')[1].status = 'suspended'
-        mocks.client = world.client
+        withServiceRole(world)
         for (const name of ['nordlys.rerun.work', 'havre.rerun.work', HOST]) expect(await isServedHostname(name), name).toBe(true)
         for (const name of ['nobody.rerun.work', 'rerun.work', 'edge.rerun.work', 'a.nordlys.rerun.work', 'old.acme.com', 'acme.com', 'app.rerun.build', 'localhost', '10.0.0.1', '', 'App.Acme.com', 'app.acme.com.', 'app.acme.com:443', 'x'.repeat(500)]) expect(await isServedHostname(name), name).toBe(false)
     })
@@ -266,7 +266,7 @@ describe('the domains Traefik hands to the edge', () => {
                 { id: 'p', organization_id: NORDLYS, hostname: 'next.acme.com', status: 'pending', created_at: '4' },
             ],
         })
-        mocks.client = world.client
+        withServiceRole(world)
         const served = await servedDomainHostnames(world.client)
         expect(served).toEqual([HOST, 'portal.havre.io'])
         for (const name of served) expect(await isServedHostname(name), name).toBe(true)

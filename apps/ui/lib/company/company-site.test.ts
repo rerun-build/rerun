@@ -6,7 +6,6 @@ import type { Database } from '@/app/api/database.types'
 
 const mocks = vi.hoisted(() => ({ analyze: vi.fn(), readAnswers: vi.fn(), writeAnswers: vi.fn(), explore: vi.fn(), seed: vi.fn(), named: vi.fn() }))
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/lib/company/profile', () => ({ analyzeCompanyProfile: mocks.analyze }))
 vi.mock('@/lib/foreman/profile', () => ({ readAnswers: mocks.readAnswers, writeAnswers: mocks.writeAnswers }))
 vi.mock('@/lib/brain/request-seed', () => ({ requestCompanyExplore: mocks.explore, requestCompanyBrainSeed: mocks.seed }))

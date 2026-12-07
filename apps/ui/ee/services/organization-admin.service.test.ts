@@ -4,9 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ADMIN, AGENCY_HOME, CLIENT, CLIENT_ADMIN, EMAILS, HAVRE, memberRow, NORDLYS, organizationRow, organizationTables, organizationWorld, OWNER, RIVAL_WORKSPACE, STRANGER, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { SupabaseCall, SupabaseResult } from '@/test/supabase-fake'
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
-    client: null as unknown,
     delivery: true,
     restore: vi.fn(async () => {}),
     archive: vi.fn(async () => {}),
@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
     subscriptions: vi.fn(async () => ({ data: [] as { status: string }[] })),
     revokeComputers: vi.fn(async () => {}),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationBrandOfWorkspace: async () => null, archiveOrganizationMachine: mocks.archive, restoreOrganizationMachine: mocks.restore, restartOrganizationMachine: vi.fn(), readOrganizationMachine: vi.fn(), readOrganizationMachines: async () => new Map() }))
@@ -81,7 +81,7 @@ function open({ workspace = direct(), tables = {}, before }: { workspace?: Recor
         },
         before,
     )
-    mocks.client = world.client
+    withServiceRole(world)
     accounts = Object.entries(EMAILS).map(([id, email]) => ({ id, email, email_confirmed_at: '2026-01-01T00:00:00Z', is_anonymous: false, identities: [] }))
     Object.assign((world.client as unknown as { auth: { admin: object } }).auth.admin, { listUsers: async ({ page, perPage }: { page: number; perPage: number }) => ({ data: { users: accounts.slice((page - 1) * perPage, page * perPage) }, error: null }) })
 }

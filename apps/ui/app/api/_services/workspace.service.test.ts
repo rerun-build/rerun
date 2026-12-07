@@ -6,7 +6,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 
 const mocks = vi.hoisted(() => ({ selectMany: vi.fn() }))
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: mocks.selectMany, selectMaybeSingle: vi.fn() }))
 
 const { listUserWorkspaces } = await import('./workspace.service')

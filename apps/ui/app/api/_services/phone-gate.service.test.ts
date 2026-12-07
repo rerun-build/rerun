@@ -1,8 +1,6 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { isPhoneStepPending } from './phone-gate.service'
-
-vi.mock('server-only', () => ({}))
 
 const pendingFor = (result: { data?: unknown; error?: unknown }) => isPhoneStepPending(fakeSupabase(table => (table === 'user_phones' ? result : undefined)).client, 'user-1')
 

@@ -1,9 +1,7 @@
 import { RERUN_BRAND } from '@rerun/contracts'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import type { ForemanState } from './phase'
-
-vi.mock('server-only', () => ({}))
 
 const { foremanEngineInstructions } = await import('./prompt')
 const { foremanCheckinBrief, foremanEngineBrief } = await import('./engine-brief')

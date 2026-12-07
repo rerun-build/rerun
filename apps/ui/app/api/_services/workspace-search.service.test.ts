@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 
-vi.mock('server-only', () => ({}))
 const mocks = vi.hoisted(() => ({
     selectMany: vi.fn(),
     visibleSpaceIds: vi.fn(),

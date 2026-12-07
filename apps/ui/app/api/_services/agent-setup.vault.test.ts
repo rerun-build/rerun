@@ -12,8 +12,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { declareService } from './agent-setup.service'
 import { installService } from './services.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('./agent.service', () => ({ createAgent: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/compiler', () => ({

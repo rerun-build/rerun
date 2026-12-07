@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { DataGrant } from '@/lib/published/data-grants'
 
-vi.mock('server-only', () => ({}))
 vi.spyOn(console, 'warn').mockImplementation(() => {})
 
 const { selectAll, selectMaybeSingle, listDbTables, update } = vi.hoisted(() => ({

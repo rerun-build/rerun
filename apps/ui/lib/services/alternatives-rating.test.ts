@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { rateNewServices, rateServices } from './alternatives-rating'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const service = (slug: string, name: string) => ({ slug, name, category: 'marketing', summary: `${name} summary`, manifest: { description: `${name} description` }, enabled: true })
 
@@ -66,7 +66,7 @@ beforeEach(() => {
             service_alternatives: [{ service_slug: 'slack', alternative_slug: 'rankscope', model: 'manual', probability: 1, confidence: 1 }],
         }),
     )
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
 })
 
 afterEach(() => {

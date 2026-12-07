@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 import { pauseAgentSchedules, resumeAgentSchedules } from '@/app/api/_services/agent.service'
 import { pauseTemplateAgentSchedules, reenableAgentsForTemplate, revokeTemplateAccess } from './template-revocation.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitCoworkerChange: vi.fn(async () => {}) }))
 vi.mock('@/app/api/_services/agent.service', () => ({ pauseAgentSchedules: vi.fn(async () => {}), resumeAgentSchedules: vi.fn(async () => {}) }))
 
@@ -19,7 +19,7 @@ function useDb({ purchaseError = null, agentsWriteError = null, agentsReadError 
         if (table === 'agents') return writeMethodOf(calls) ? { data: agentsWriteError ? null : agents, error: agentsWriteError } : { data: agentsReadError ? null : agents, error: agentsReadError }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(fake.client)
+    withServiceRole(fake)
     return fake
 }
 

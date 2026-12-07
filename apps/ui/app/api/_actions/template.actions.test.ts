@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
     getAdminEmail: vi.fn(),
@@ -19,13 +20,12 @@ vi.mock('@/lib/auth/admin', () => ({
 }))
 vi.mock('@/app/api/_auth/access', () => ({ assertSpaceAccess: mocks.assertSpaceAccess }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/templates/entitlement', () => ({ hasTemplateEntitlement: mocks.hasTemplateEntitlement, templateAccessByWorkspace: mocks.templateAccessByWorkspace }))
 vi.mock('@/lib/templates/install', () => ({ installTemplate: mocks.installTemplate }))
 vi.mock('@/lib/templates/library', () => ({ LIBRARY_COLUMNS: ['id', 'slug', 'status', 'creator_id'], toLibraryTemplates: (rows: { slug: string }[]) => rows.map(row => ({ slug: row.slug })) }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { getSharedTemplateAction, installTemplateAction } = await import('./template.actions')
 
 const WORKSPACE_ID = 7
@@ -46,7 +46,7 @@ function database(row: Template | null, subscriptionStatus: string | null = 'act
         if (table === 'workspaces') return { data: { subscription_status: subscriptionStatus } }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

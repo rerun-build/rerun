@@ -1,18 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
     findWorkspaceEngine: vi.fn(),
     deleteAgent: vi.fn(async () => {}),
     forgetMachine: vi.fn(),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine }))
 vi.mock('@/lib/engine/client', () => ({ deleteAgent: mocks.deleteAgent }))
 vi.mock('@/lib/engine/engine-memory', () => ({ forgetMachine: mocks.forgetMachine }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { destroyWorkspaceMachine } = await import('./account')
 
 const WORKSPACE = 7
@@ -32,7 +32,7 @@ beforeEach(() => {
             ],
         }),
     )
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     mocks.findWorkspaceEngine.mockResolvedValue({ instanceId: 'pool-7', conn: CONN, managed: false })
 })
 

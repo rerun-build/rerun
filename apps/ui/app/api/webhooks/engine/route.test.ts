@@ -8,14 +8,14 @@ import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { pushNotification, sendNotificationEmail } from '@rerun/cloud/email'
 import { loadPresence } from '@/app/api/_services/presence.service'
 import { captureServer } from '@rerun/analytics/server'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { generateRunTitle } from '@/lib/ai/generate-run-title'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { POST } from './route'
 import { forgetMachine } from '@/lib/engine/engine-memory'
 
 vi.mock('@trigger.dev/sdk/v3', async () => (await import('@/test/trigger-sdk')).triggerSdkMock())
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: vi.fn(), deterministicUuid: vi.fn((seed: string) => seed) }))
 vi.mock('@/app/api/_services/workspace-owner.service', () => ({ resolveWorkspaceOwner: vi.fn().mockResolvedValue(null), resolveWorkspaceMemberEmail: vi.fn().mockResolvedValue(null) }))
 vi.mock('@rerun/cloud/billing.server', () => ({ extendTrial: vi.fn(), subscriptionHasCard: vi.fn() }))
@@ -128,7 +128,7 @@ describe('POST /api/webhooks/engine', () => {
         blockedDomain = false
         db = fakeSupabase(resolve)
         Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: { email: `${id}@acme.io`, ...authUser } } }) } } })
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(sendNotificationEmail).mockResolvedValue({ ok: true, id: 'email-1' })
     })
 

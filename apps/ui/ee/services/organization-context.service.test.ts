@@ -2,9 +2,10 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, HAVRE, NORDLYS, organizationContext, organizationWorld, OWNER, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, enabled: true, getSessionIdentity: vi.fn(), getBrand: vi.fn() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ enabled: true, getSessionIdentity: vi.fn(), getBrand: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.getSessionIdentity }))
 vi.mock('@/lib/brand/server', () => ({ getBrand: mocks.getBrand }))
 vi.mock('@rerun/cloud/organizations', () => ({ get ORGANIZATIONS_ENABLED() { return mocks.enabled } }))
@@ -15,7 +16,7 @@ let world: OrganizationWorld
 
 function open(overrides = {}) {
     world = organizationWorld(overrides)
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const signedIn = (id: string, extra = {}) => mocks.getSessionIdentity.mockResolvedValue({ id, email: 'someone@nordlys.test', is_anonymous: false, user_metadata: {}, app_metadata: {}, ...extra })
@@ -71,7 +72,7 @@ describe('requireOrganizationContext', () => {
 
     it('throws rather than refusing when the read failed', async () => {
         world = organizationWorld({}, table => (table === 'organization_members' ? { error: { message: 'down' } } : undefined))
-        mocks.client = world.client
+        withServiceRole(world)
         await expect(requireOrganizationContext()).rejects.toThrow('down')
     })
 })

@@ -2,14 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { cancelRun, listRuns, patchAgent } from '@/lib/engine/client'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { activateAgent, deactivateAgent, NO_FREE_SLOT_ERROR, reactivateAgentsAfterRestore, reconcileAgentActivation, stopAgentsOnEngine, wakePlanLimitedAgents } from './agent-activation.service'
 import { pauseAgentSchedules, resumeAgentSchedules } from './agent.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ patchAgent: vi.fn(), listRuns: vi.fn(), cancelRun: vi.fn() }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn() }))
 vi.mock('./agent.service', () => ({ pauseAgentSchedules: vi.fn(), resumeAgentSchedules: vi.fn() }))
@@ -54,7 +54,7 @@ beforeEach(() => {
         if (byId) return { data: agents.find(row => row.id === byId) ?? null }
         return { data: active }
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(getWorkspaceConnection).mockResolvedValue({ url: 'http://box' } as never)
 })
 
@@ -291,7 +291,7 @@ describe('wakePlanLimitedAgents and reactivateAgentsAfterRestore', () => {
             const byReason = calls.some(call => call.method === 'eq' && call.args[0] === 'disabled_reason')
             return { data: byReason ? agents.filter(row => row.disabled_reason === 'plan_limit') : agents.filter(row => !row.disabled_at) }
         })
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
     })
 
     it('wakes the oldest switched-off agents the plan has room for, on the engine too', async () => {

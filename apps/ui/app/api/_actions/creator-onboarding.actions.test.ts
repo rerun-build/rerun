@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({ getServerSession: vi.fn(), enterSandbox: vi.fn(), captureServer: vi.fn() }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/sandbox.service', () => ({ enterSandbox: mocks.enterSandbox }))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: mocks.captureServer, deterministicUuid: (seed: string) => seed }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { claimCreatorSandboxAction } = await import('./creator-onboarding.actions')
 
 type Row = Record<string, unknown>
@@ -26,7 +26,7 @@ function tableResolver(rows: Record<string, Row[]>) {
 
 function database(rows: Record<string, Row[]>): FakeSupabase {
     const db = fakeSupabase(tableResolver(rows))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

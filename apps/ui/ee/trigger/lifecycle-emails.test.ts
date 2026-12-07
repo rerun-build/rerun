@@ -2,13 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pickLifecycleEmail, type LifecycleCandidate, type LifecycleSnapshot } from '@/ee/lib/lifecycle/decide'
 import { loadLifecycleContext, type LifecycleContext, type UserRow } from '@/ee/lib/lifecycle/discovery'
 import { deliverLifecycleEmail } from '@/ee/lib/lifecycle/send'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { runContext } from '@/test/trigger-sdk'
 import { lifecycleSweep, lifecycleSweepSchedule } from './lifecycle-emails'
 
 vi.mock('@trigger.dev/sdk/v3', async () => (await import('@/test/trigger-sdk')).triggerSdkMock())
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/lib/lifecycle/decide', () => ({ pickLifecycleEmail: vi.fn() }))
 vi.mock('@/ee/lib/lifecycle/discovery', () => ({ loadLifecycleContext: vi.fn() }))
 vi.mock('@/ee/lib/lifecycle/send', () => ({ deliverLifecycleEmail: vi.fn() }))
@@ -30,7 +30,7 @@ const runSchedule = (env: Parameters<typeof runContext>[0] = 'PRODUCTION') => ((
 describe('lifecycleSweep', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase().client)
+        withServiceRole(fakeSupabase())
         vi.mocked(pickLifecycleEmail).mockImplementation(snapshot => candidate(snapshot.userId))
         vi.mocked(deliverLifecycleEmail).mockResolvedValue({ sent: true })
     })
@@ -86,7 +86,7 @@ describe('lifecycleSweepSchedule', () => {
         vi.clearAllMocks()
         vi.stubEnv('LIFECYCLE_EMAILS_START_AT', '2026-01-01T00:00:00.000Z')
         vi.stubEnv('EMAIL_REDIRECT_TO', '')
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase().client)
+        withServiceRole(fakeSupabase())
         vi.mocked(loadLifecycleContext).mockResolvedValue(contextFor([]))
     })
     afterEach(() => vi.unstubAllEnvs())

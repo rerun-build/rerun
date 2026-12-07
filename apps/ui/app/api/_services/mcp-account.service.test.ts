@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { agentFilesBase, chat as engineChat, createMemory, getAgent, getRun, importSkill, listConnections, listRuns, listSchedules, listSkills, listTriggers, patchAgent, uploadFile, writeFileText } from '@/lib/engine/client'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import type { ServiceManifest } from '@/lib/services/manifest'
 import type { InstalledService } from '@/lib/services/types'
@@ -20,7 +20,7 @@ import { deleteBox, renameBox } from './box.service'
 import { dispatchKnowledgeTool } from './mcp-knowledge.service'
 import { allocateServiceInstance, listInstalledServices, loadManifest, uninstallService } from './services.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/apps/slack/profile', () => ({ followCoworkerInSlack: vi.fn(async () => {}) }))
 vi.mock('@/lib/engine/client')
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(), getConnectionForAgent: vi.fn(), getWorkspaceConnection: vi.fn() }))
@@ -90,7 +90,7 @@ describe('dispatchAccountTool', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         db = fakeSupabase(resolveRow)
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
     })
 
     describe('send_message', () => {
@@ -557,7 +557,7 @@ describe('Boxes and the Chief of Staff on the account server', () => {
 
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(resolveRow).client)
+        withServiceRole(fakeSupabase(resolveRow))
     })
 
     it('creates Boxes as the member behind the key, naming each by the spaceId the other tools take', async () => {
@@ -590,7 +590,7 @@ describe('Boxes and the Chief of Staff on the account server', () => {
             { id: 'agent-photo', space_id: 'box-own', look: { ...look, sticker: { kind: 'image', src: `data:image/png;base64,${'A'.repeat(20000)}` } } },
             { id: 'agent-fox', space_id: 'box-own', look: fox },
         ]
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(table => (table === 'agents' ? { data: rows } : undefined)).client)
+        withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: rows } : undefined)))
 
         const { agents } = (await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'list_agents', {})) as { agents: { look: unknown }[] }
         expect(agents.map(agent => agent.look)).toEqual([{ ...look, sticker: { kind: 'image' } }, fox])

@@ -6,7 +6,7 @@ import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors
 import { AppError } from '@/lib/i18n/action-error'
 import { apiFailureOf, OrganizationApiFailure } from './errors'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionWorkspace: vi.fn(), getSessionIdentity: vi.fn() }))
 
 afterEach(() => vi.restoreAllMocks())

@@ -4,9 +4,10 @@ import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationContext, organizat
 import type { OrganizationApi, OrganizationOperationName } from '@rerun/contracts'
 import type { z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[] }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[] }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({
@@ -43,7 +44,7 @@ let world: OrganizationWorld
 
 function open(overrides: Parameters<typeof organizationWorld>[0] = {}) {
     world = organizationWorld(overrides)
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const call = (): OrganizationApiCall => ({ ctx: organizationContext(world), key: { id: 'key-1', access: 'write' } })

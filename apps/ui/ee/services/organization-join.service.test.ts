@@ -4,9 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AGENCY_HOME, CLIENT, CLIENT_ADMIN, HAVRE, memberRow, NORDLYS, organizationWorld, OWNER, RIVAL_WORKSPACE, STRANGER, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { MemoryTables } from '@/ee/test/memory-database'
 import { writeMethodOf, type SupabaseCall, type SupabaseResult } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, topup: vi.fn(async () => {}) }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ topup: vi.fn(async () => {}) }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationBrandOfWorkspace: async () => null }))
 vi.mock('@rerun/cloud/billing.server', () => ({ grantRerunTopup: mocks.topup }))
@@ -39,7 +40,7 @@ function build(overrides: MemoryTables = {}, before?: (table: string, calls: rea
             if (world.rows('users').some(user => user.id === id)) return { error: { code: '23505', message: 'users_pkey' } }
         }
     })
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const join = (user = account(), organizationId = NORDLYS) => joinOrganization(user, organizationId, { locale: 'fr' })

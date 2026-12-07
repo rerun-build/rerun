@@ -4,13 +4,13 @@ import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { deleteAgent } from '@/app/api/_services/agent.service'
 import { hashApiKey } from '@/lib/mcp/api-keys'
 import { IMPORT_TOOL_NAMES } from '@/lib/mcp/import-scope'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import { POST as accountPOST } from '../route'
 import { POST as keyPOST } from './route'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
 vi.mock('@/app/api/_services/agent.service', () => ({ deleteAgent: vi.fn() }))
 
@@ -61,7 +61,7 @@ describe('the import key on the account MCP', () => {
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
         bindWins = true
         db = fakeSupabase(resolveRow)
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(dispatchAccountTool).mockResolvedValue({ agentId: 'agent-new' })
     })
 

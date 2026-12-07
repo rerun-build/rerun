@@ -7,13 +7,14 @@ import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { adoptEngineSession, cancelSessionRuns, clearGeneralConversation, deleteConversation, finalizeSession, listAgentConversations, listAgentSessions, listPendingCards, listAgentThreads, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations, SESSION_HISTORY_LIMIT, THREAD_PAGE_SIZE } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: vi.fn(async () => 'cos-1') }))
@@ -208,7 +209,7 @@ describe('finalizeSession', () => {
     // `idle` over the `awaiting_question` the hub had just written, and the card vanished.
     it.each(['idle', 'error'] as const)('a settled reconnection only moves a session still working, to %s', async status => {
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await finalizeSession('s1', status, { onlyWhileWorking: true })
 
@@ -223,7 +224,7 @@ describe('finalizeSession', () => {
 
     it('a stop or a closed card still ends the conversation whatever its status', async () => {
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await finalizeSession('s1', 'idle')
 
@@ -240,7 +241,7 @@ describe('markSessionsHandled', () => {
 
     it('only clears conversations of the workspace agents, even when a foreign session id is passed', async () => {
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ id: 'a' }, { id: 'b' }], error: null } as never)
 
         await markSessionsHandled(ctx, ['own-session', 'foreign-session'])
@@ -258,7 +259,7 @@ describe('markSessionsHandled', () => {
 
     it('clears every waiting conversation of the workspace on all, without an id filter', async () => {
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ id: 'a' }], error: null } as never)
 
         await markSessionsHandled(ctx, 'all')
@@ -268,7 +269,7 @@ describe('markSessionsHandled', () => {
 
     it("never clears a conversation of a coworker outside the member's Boxes, even on all", async () => {
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(visibleSpaceIds).mockResolvedValueOnce(new Set(['open']))
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ id: 'a', space_id: 'open' }, { id: 'hidden', space_id: 'closed' }], error: null } as never)
 
@@ -279,7 +280,7 @@ describe('markSessionsHandled', () => {
 
     it('writes nothing when the workspace has no agent', async () => {
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [], error: null } as never)
 
         await markSessionsHandled(ctx, ['foreign-session'])
@@ -289,7 +290,7 @@ describe('markSessionsHandled', () => {
 
     it("clears the caller's own conversations with the Chief of Staff, never another member's", async () => {
         const db = fakeSupabase(() => ({ data: [] }))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(selectMany).mockResolvedValueOnce({ data: [], error: null } as never)
         vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'cos' }, error: null } as never)
 
@@ -309,7 +310,7 @@ describe('renameSession', () => {
 
     function sessions(renamed: { id: string }[] = [{ id: 'session-1' }]) {
         const db = fakeSupabase(() => ({ data: renamed }))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'session-1', agent_id: 'a', engine_session_id: 'engine-1', engine_agent_id: 'engine-agent', updated_at: '2026-11-19T08:00:00Z', owner_user_id: null, archived_at: null })
         return db
     }
@@ -349,7 +350,7 @@ describe('renameSession', () => {
 
     it('throws when the write fails, rather than answering as General would', async () => {
         sessions()
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(() => ({ data: null, error: { message: 'connection lost' } })).client)
+        withServiceRole(fakeSupabase(() => ({ data: null, error: { message: 'connection lost' } })))
 
         await expect(renameSession('session-1', 'Mine')).rejects.toThrow('connection lost')
     })
@@ -373,7 +374,7 @@ describe('clearGeneralConversation', () => {
         vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'cos-1', conn, engineAgentId: 'foreman', engineSessionId: 'engine-general' } as never)
         vi.mocked(supportsSessionArchive).mockResolvedValue(true)
         const db = fakeSupabase()
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         return db
     }
 
@@ -488,7 +489,7 @@ describe('cancelSessionRuns', () => {
 describe('adoptEngineSession', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase().client)
+        withServiceRole(fakeSupabase())
         vi.mocked(assertAgentAccess).mockResolvedValue(reached())
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: {}, engineAgentId: 'engine-agent' } as never)
         vi.mocked(createSessionRow).mockResolvedValue('new-session' as never)

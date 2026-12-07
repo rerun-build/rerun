@@ -1,10 +1,9 @@
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { claimSignIn, holdsParkedSignIn, purgeExpiredGrants } from './pending-grant'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const COMPOSIO = { kind: 'composio', key: 'item-1', connectedAccountId: 'ca_1' }
 const MANAGED = { kind: 'managed', key: 'item-1', provider: 'typeform', serverName: 'typeform', token: { accessToken: 'at' } }
@@ -14,7 +13,7 @@ const CLAIMANT = { agentId: '', workspaceId: 7, userId: 'user-1' }
 
 function withRows(data: unknown) {
     const db = fakeSupabase(() => ({ data }))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

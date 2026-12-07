@@ -2,8 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mintAccessCookie } from './access-ticket'
 import { accessCookieHeader, mayOpen, readAccessCookie, safeNextPath, siteFileExists } from './gate'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const SLUG = 'weekly-kpis-p8d2hs0qva'
 

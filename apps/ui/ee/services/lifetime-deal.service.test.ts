@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { sendLifetimeCodeEmail } from '@/app/api/_services/email.service'
 import { stripe } from '@/ee/lib/billing/stripe'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { createLifetimeCheckoutUrl, deliverLifetimeCheckout, lifetimeCodeForCheckout, lifetimeCodeOf, refundLifetimePurchase } from './lifetime-deal.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/email.service', () => ({ sendLifetimeCodeEmail: vi.fn() }))
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: vi.fn().mockResolvedValue('fr') }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: vi.fn().mockResolvedValue('https://app.rerun.test') }))
@@ -20,7 +20,7 @@ let db: FakeSupabase
 beforeEach(() => {
     vi.clearAllMocks()
     db = fakeSupabase()
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(sendLifetimeCodeEmail).mockResolvedValue({ ok: true, id: 'em_1' })
     vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValue(SESSION as never)
     vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' } as never)
@@ -120,7 +120,7 @@ describe('refundLifetimePurchase', () => {
     beforeEach(() => {
         revoked = [{ id: 'code_1', uses: 0 }]
         db = fakeSupabase(table => (table === 'invitation_codes' ? { data: revoked } : table === 'invitation_redemptions' ? { data: [{ workspace_id: 7 }] } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(stripe.checkout.sessions.list).mockResolvedValue({ data: [SESSION] } as never)
         vi.spyOn(console, 'error').mockImplementation(() => {})
     })
@@ -164,7 +164,7 @@ describe('refundLifetimePurchase', () => {
 
     it('throws when the code could not be switched off, so Stripe delivers the event again', async () => {
         db = fakeSupabase(table => (table === 'invitation_codes' ? { error: { message: 'db down' } } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         await expect(refundLifetimePurchase(CHARGE as never)).rejects.toThrow('db down')
     })
 })

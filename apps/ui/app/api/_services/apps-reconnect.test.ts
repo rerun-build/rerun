@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, keeps, tableResolver, writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { createTrigger, fireTrigger } from '@/lib/engine/client'
@@ -12,8 +12,7 @@ import { parseEnvelope } from '@/lib/apps/linkup/envelope'
 import { handleLinkupEnvelope, type InboundConnection } from '@/lib/apps/inbound'
 import { disconnectConnection, submitAppCheckpoint } from './apps.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(), assertAgentInWorkspace: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {}, requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/audit.service', () => ({ auditByOfCaller: vi.fn(), recordAudit: vi.fn() }))
@@ -123,7 +122,7 @@ function workspace(): Record<string, Row[]> {
 
 function signedInAs(tables: Record<string, Row[]>) {
     const supabase = database(tables)
-    vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+    withServiceRole(supabase)
     vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: WORKSPACE }, userId: 'u-1', supabase: supabase.client } as never)
 }
 

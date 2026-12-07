@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { recordPaidDataUsage, recordRerunUsage, settlePaidCall } from './rerunBudget.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/webhooks/emit', () => ({ workspaceListensTo: vi.fn(async () => false), emitWebhookEvent: vi.fn() }))
 
 const DB_DOWN = { message: 'db down' }

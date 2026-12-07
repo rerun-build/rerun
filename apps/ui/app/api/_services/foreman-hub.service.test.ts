@@ -4,7 +4,6 @@ import { saveForemanName } from '@/lib/foreman/profile'
 
 const mocks = vi.hoisted(() => ({ inviteMember: vi.fn(), addVaultEntry: vi.fn(), readCompanySite: vi.fn(), saveCompanySite: vi.fn(), skipCompanySite: vi.fn() }))
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/lib/foreman/profile', () => ({ saveForemanName: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({ service: true }) }))
 vi.mock('@/app/api/_auth/ownership', () => ({ workspaceFounderUserId: vi.fn(async () => 'u-founder') }))

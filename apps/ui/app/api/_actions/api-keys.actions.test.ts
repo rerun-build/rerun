@@ -2,18 +2,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { hashApiKey } from '@/lib/mcp/api-keys'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { sessionWithMembership } from '@/test/session-membership'
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
 const mocks = vi.hoisted(() => ({ getServerSession: vi.fn() }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => ({ ...(await import('@rerun/contracts')).RERUN_BRAND, name: 'Nordlys' }) }))
 vi.mock('@/lib/app-origin', () => ({ appOriginOf: async () => 'https://app.rerun.build' }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<object>()), manageableSpaceIds: vi.fn(async () => 'all') }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { createApiKeyAction, createImportKeyAction, listApiKeysAction, revokeApiKeyAction } = await import('./api-keys.actions')
 const { manageableSpaceIds } = await import('@/app/api/_auth/access')
 
@@ -23,7 +23,7 @@ const NOTHING = { coworkers: 'none', conversations: 'none', memory: 'none', data
 
 function database(resolve: (table: string, calls: readonly SupabaseCall[]) => { data?: unknown; count?: number } | undefined = () => undefined, role: 'admin' | 'member' = 'admin'): FakeSupabase {
     const db = fakeSupabase((table, calls) => (table === 'workspace_members' ? { data: { user_id: 'user-1', role } } : resolve(table, calls)))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 
@@ -78,7 +78,7 @@ describe('createApiKeyAction', () => {
 
     it('names the brand on a key the team of the organization creates', async () => {
         const db = fakeSupabase((table, calls) => (table === 'workspace_members' ? { data: { user_id: 'user-1', role: 'admin', organization_staff: true } } : writeMethodOf(calls) ? undefined : { data: [{ id: 'box-1' }], count: 0 }))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await createApiKeyAction('CI', READ_ONLY)
         await createImportKeyAction('openclaw')

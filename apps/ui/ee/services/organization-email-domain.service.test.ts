@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { HAVRE, NORDLYS, organizationContext, organizationWorld, RIVAL, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
 type ResendStatus = 'pending' | 'verified' | 'failed' | 'temporary_failure' | 'not_started'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, resend: null as unknown }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ resend: null as unknown }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/app-url', () => ({ APP_URL: 'https://app.rerun.build' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 // Rerun Cloud's sender, in both builds: a self-hosted install sends from Resend's test address.
@@ -71,7 +72,7 @@ beforeEach(() => {
         const insert = calls.find(call => call.method === 'insert')
         if (table === 'organization_email_domains' && insert) Object.assign(insert.args[0] as object, { last_checked_at: null, verified_at: null, problem: null, created_at: new Date().toISOString() })
     })
-    mocks.client = world.client
+    withServiceRole(world)
     forgetOrganizationBrands()
     return () => vi.unstubAllEnvs()
 })

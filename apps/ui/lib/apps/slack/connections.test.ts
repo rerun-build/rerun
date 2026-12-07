@@ -4,7 +4,7 @@ import { SlackApiError, deleteApp, revokeToken } from './client'
 import { freshConfigToken } from './config-token'
 import { removeSlackApp, sealAppSecrets } from './connections'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('./client', async importOriginal => ({ ...(await importOriginal<typeof import('./client')>()), deleteApp: vi.fn(), revokeToken: vi.fn() }))
 vi.mock('./config-token', async importOriginal => ({ ...(await importOriginal<typeof import('./config-token')>()), freshConfigToken: vi.fn(async () => 'xoxe.xoxp-config') }))
 

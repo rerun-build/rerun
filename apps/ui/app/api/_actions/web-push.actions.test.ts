@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({ getServerSession: vi.fn() }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { removeWebPushSubscriptionAction, saveWebPushSubscriptionAction, webPushPublicKeyAction } = await import('./web-push.actions')
 
 const ENDPOINT = 'https://fcm.googleapis.com/fcm/send/abc:APA91b'
@@ -18,7 +18,7 @@ let db: FakeSupabase
 beforeEach(() => {
     vi.clearAllMocks()
     db = fakeSupabase(() => undefined)
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     mocks.getServerSession.mockResolvedValue({ user: { id: 'user-1' } })
 })
 

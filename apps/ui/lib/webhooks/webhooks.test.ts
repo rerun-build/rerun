@@ -3,8 +3,8 @@ import { WEBHOOK_EVENT_TYPES, WEBHOOK_MAX_ATTEMPTS, serializeApprovalDecisions, 
 
 import { sealSecret } from '@/lib/auth/two-step/seal'
 import type { NotificationPayload } from '@/lib/engine/types'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import { nextOutcome } from './deliver'
 import { emitWebhookEvent } from './emit'
@@ -13,7 +13,7 @@ import { buildEnvelope } from './payload'
 import { generateWebhookSecret, webhookSecretSealer } from './secret'
 import { webhookSignatureHeader } from './signature'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/tasks', () => ({ triggerTask: vi.fn(async () => ({ id: 'run' })) }))
 
 const ORIGIN = 'https://app.rerun.test'
@@ -163,7 +163,7 @@ describe('emitWebhookEvent', () => {
             if (table === 'webhook_events' && writeMethodOf(calls)) return { error: insertError }
             return undefined
         })
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
     })
 
     const emit = () => emitWebhookEvent(7, { type: 'run.failed', agentId: 'agent-row', dedupKey: 'run:r:run.failed', data: { run: { id: 'r' } } })

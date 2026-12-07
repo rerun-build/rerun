@@ -2,8 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase } from '@/test/supabase-fake'
 
-vi.mock('server-only', () => ({}))
-
 const admin = { createUser: vi.fn() }
 let supabase = fakeSupabase()
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => Object.assign(supabase.client, { auth: { admin } }) }))

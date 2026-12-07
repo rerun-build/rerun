@@ -9,11 +9,11 @@ import { decodeComposioContext } from '@/lib/composio/oauth'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { readRegistry, type RegistryEntry, type ServiceRegistry } from '@/lib/services/registry'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { POST } from './route'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(async () => ({ actor: { kind: 'workspace', workspaceId: 7 } })) }))
 vi.mock('@/app/api/_services/services.service', () => ({ loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'engine-agent' })) }))
@@ -42,7 +42,7 @@ beforeEach(() => {
     vi.clearAllMocks()
     vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-secret')
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase().client)
+    withServiceRole(fakeSupabase())
     vi.mocked(loadManifest).mockResolvedValue(MANIFEST)
     vi.mocked(initiateConnectedAccount).mockResolvedValue({ connectedAccountId: 'ca_1', redirectUrl: 'https://connect.composio.dev/link/x' })
 })

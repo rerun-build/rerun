@@ -4,8 +4,8 @@ import { NoPlanError } from '@/app/api/_services/capacity.service'
 import { ensureWorkspaceEngine, findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import { providerKeyProblem } from '@/lib/engine/verify-provider-key'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createAiConnectionAction, pollGrokSignInAction, setBackupModelsAction, startGrokSignInAction, updateAiConnectionKeysAction } from './workspace-connection.actions'
 import { mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
@@ -36,7 +36,7 @@ vi.mock('@/lib/engine/client', () => ({
     updateConnectionKeys: vi.fn(),
 }))
 vi.mock('@/lib/engine/verify-provider-key', () => ({ providerKeyProblem: vi.fn() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/claude-oauth', () => ({ buildClaudeAuthorize: vi.fn(), exchangeClaudeCode: vi.fn() }))
 vi.mock('@/lib/engine/codex-oauth', () => ({ codexKeysFrom: vi.fn(), pollCodexDeviceAuth: vi.fn(), startCodexDeviceAuth: vi.fn() }))
 vi.mock('@/lib/engine/grok-oauth', async importOriginal => ({ ...(await importOriginal<object>()), pollGrokDeviceAuth: vi.fn(), startGrokDeviceAuth: vi.fn() }))
@@ -54,7 +54,7 @@ beforeEach(() => {
 })
 
 function workspaceOnPlan(plan: string) {
-    vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(table => (table === 'workspaces' ? { data: { plan } } : undefined)).client)
+    withServiceRole(fakeSupabase(table => (table === 'workspaces' ? { data: { plan } } : undefined)))
 }
 
 describe('createAiConnectionAction with the Claude plan', () => {

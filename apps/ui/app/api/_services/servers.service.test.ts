@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { EngineHealth } from '@/lib/engine/types'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ attachCustomEngine: vi.fn(), findWorkspaceEngine: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ EngineRequestError: (await importOriginal<typeof import('@/lib/engine/client')>()).EngineRequestError, getEngineHealth: vi.fn(), listConnections: vi.fn() }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { attachCustomEngine, findWorkspaceEngine } = await import('@/app/api/_services/workspace-engine.service')
 const { EngineRequestError, getEngineHealth, listConnections } = await import('@/lib/engine/client')
 const { attachServerManually, createPairingToken, detachWorkspaceServer, engineAddress, redeemPairingToken } = await import('./servers.service')
@@ -34,7 +34,7 @@ beforeEach(() => {
         if (writeMethodOf(calls)) return undefined
         return { data: tokenRow }
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(findWorkspaceEngine).mockResolvedValue(null)
     vi.mocked(getEngineHealth).mockResolvedValue({ status: 'ok', activeAgents: 0, capabilities: [] })
     vi.mocked(listConnections).mockImplementation(async conn => {

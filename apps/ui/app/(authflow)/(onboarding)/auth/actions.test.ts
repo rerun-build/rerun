@@ -12,7 +12,7 @@ vi.mock('@/lib/brand/request-site', () => ({ requestSite: async () => mocks.site
 vi.mock('@rerun/cloud/organizations.server', () => ({ askInvitedSignInCode: mocks.askInvitedSignInCode }))
 vi.mock('next-intl/server', () => ({ getLocale: async () => 'fr' }))
 vi.mock('@/supabase/server', () => ({ createClient: async () => ({ auth: { getUser: mocks.getUser } }) }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const { askInvitedCode, prepareEmailSignIn, resendLiveSignInCode } = await import('./actions')
 

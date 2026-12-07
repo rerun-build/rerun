@@ -2,8 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
 
-vi.mock('server-only', () => ({}))
-
 let supabase = fakeSupabase()
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => supabase.client }))
 

@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('server-only', () => ({}))
-
 const { isTellaAutoCapture } = await import('./tella-auto-capture')
 
 const carrying = (value: string) => new Headers({ 'x-tella-auto-capture': value })

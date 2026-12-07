@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({})) }))
 
 const { selectMaybeSingle, selectMany, claimDataRead, claimDataWrite, getWorkspaceConnection, engine } = vi.hoisted(() => ({

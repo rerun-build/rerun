@@ -3,10 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { SupabaseCall } from '@/test/supabase-fake'
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { CLIENT, HAVRE, NORDLYS, organizationContext, organizationTables, organizationWorld, RIVAL, RIVAL_WORKSPACE, STRANGER, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn() }))
@@ -29,7 +29,7 @@ function open(before?: (table: string, calls: readonly SupabaseCall[]) => { erro
           ]
         : []
     world = organizationWorld({ ...tables, organization_credit_movements: movements, workspaces: [...tables.workspaces.filter(row => row.id !== CLIENT), workspaceRow(CLIENT, { name: 'Acme', rerun_topup_micros: topup })] }, before)
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const ledger = () => world.rows('organization_credit_movements')

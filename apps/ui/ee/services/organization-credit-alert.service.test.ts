@@ -4,9 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ADMIN, CLIENT, CLIENT_ADMIN, NORDLYS, organizationContext, organizationTables, organizationWorld, OWNER, RIVAL, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { SupabaseCall } from '@/test/supabase-fake'
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, send: vi.fn(), budgetEmail: vi.fn() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ send: vi.fn(), budgetEmail: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', async () => ({ organizationBrandOfWorkspace: (await import('./organization-brand.service')).organizationBrandOfWorkspace }))
@@ -35,7 +36,7 @@ function open({ client = {}, before }: { client?: Record<string, unknown>; befor
     const tables = organizationTables({ notifications: [] })
     tables.users = tables.users.map(user => ({ email_notification_prefs: null, ...user }))
     world = organizationWorld({ ...tables, workspaces: [...tables.workspaces.filter(row => row.id !== CLIENT), workspaceRow(CLIENT, { name: 'Acme', is_sandbox: false, rerun_credit_paused_at: null, organization_credit_alerted_at: null, rerun_used_micros: SPENT_MICROS, ...client })] }, before, INBOXES)
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const clientRow = () => world.rows('workspaces').find(row => row.id === CLIENT)!

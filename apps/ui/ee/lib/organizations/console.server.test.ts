@@ -2,8 +2,9 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, CLIENT_ADMIN, NORDLYS, organizationWorld, OWNER, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, enabled: true, getSessionIdentity: vi.fn() }))
+const mocks = vi.hoisted(() => ({ enabled: true, getSessionIdentity: vi.fn() }))
 vi.mock('react', async importOriginal => ({ ...(await importOriginal<object>()), cache: (read: unknown) => read }))
 vi.mock('next/navigation', () => ({
     notFound: () => {
@@ -13,7 +14,7 @@ vi.mock('next/navigation', () => ({
         throw new Error(`REDIRECT ${to}`)
     },
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: mocks.getSessionIdentity, getAuthUser: vi.fn(), getServerSession: vi.fn() }))
 vi.mock('@/lib/brand/server', () => ({ getBrand: async () => RERUN_BRAND }))
 vi.mock('@rerun/cloud/organizations', () => ({ get ORGANIZATIONS_ENABLED() { return mocks.enabled } }))
@@ -33,7 +34,7 @@ const signedIn = (id: string) => mocks.getSessionIdentity.mockResolvedValue({ id
 
 beforeEach(() => {
     world = organizationWorld()
-    mocks.client = world.client
+    withServiceRole(world)
     mocks.enabled = true
     signedIn(OWNER)
 })

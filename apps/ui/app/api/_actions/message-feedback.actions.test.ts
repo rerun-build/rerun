@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { RERUN_BRAND } from '@rerun/contracts'
 
 const mocks = vi.hoisted(() => ({
@@ -21,10 +22,9 @@ vi.mock('@/app/api/_auth/access', () => ({
     assertAgentInWorkspace: mocks.assertAgentInWorkspace,
 }))
 vi.mock('@/app/api/_services/conversation.service', () => ({ readSessionMessages: mocks.readSessionMessages }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: mocks.workspaceBrand }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { clearMessageFeedbackAction, rateMessageAction, updateMessageFeedbackAction } = await import('./message-feedback.actions')
 
 const WORKSPACE_ID = 7
@@ -39,7 +39,7 @@ let db: FakeSupabase
 beforeEach(() => {
     vi.clearAllMocks()
     db = fakeSupabase(table => (table === 'message_feedback' ? { data: { id: FEEDBACK_ID } } : undefined))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     mocks.workspaceBrand.mockResolvedValue(RERUN_BRAND)
     mocks.requireWorkspaceContext.mockResolvedValue({ userId: 'user-me', workspace: { id: WORKSPACE_ID }, role: 'admin', boxScope: 'all', supabase: db.client })
     mocks.requireLightSessionActor.mockResolvedValue(ADMIN)
@@ -114,7 +114,7 @@ describe('updateMessageFeedbackAction', () => {
 
     it('refuses a member the details of a vote on a coworker they cannot use, without writing', async () => {
         db = fakeSupabase(table => (table === 'message_feedback' ? { data: { agent_id: 'agent-hidden' } } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         mocks.requireLightSessionActor.mockResolvedValue(MEMBER)
         mocks.assertAgentInWorkspace.mockRejectedValue(new Error('Coworker not found'))
 
@@ -143,7 +143,7 @@ describe('clearMessageFeedbackAction', () => {
 
     it('lets a member clear a vote on a coworker they can use', async () => {
         db = fakeSupabase(table => (table === 'message_feedback' ? { data: { agent_id: 'agent-1' } } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         mocks.requireLightSessionActor.mockResolvedValue(MEMBER)
         mocks.assertAgentInWorkspace.mockResolvedValue({ workspace_id: WORKSPACE_ID, space_id: 'space-1', engine_agent_id: 'engine-1' })
 

@@ -9,14 +9,14 @@ import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-
 import { decodeManagedContext } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { serviceManifestSchema } from '@/lib/services/manifest'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { loadManifest } from './services.service'
 import { assertVaultComposioAccount, beginVaultComposio, beginVaultManaged, connectVaultComposio, connectVaultManaged, discardVaultComposioAccount, vaultSignInContext } from './vault-sign-in.service'
 import { assertCanAdd, recordVaultAdded, vaultContext } from './vault.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), requireWorkspaceActor: vi.fn() }))
 vi.mock('./services.service', () => ({ loadManifest: vi.fn() }))
 vi.mock('./vault.service', async importOriginal => ({ ...(await importOriginal<typeof import('./vault.service')>()), vaultContext: vi.fn(), assertCanAdd: vi.fn(), recordVaultAdded: vi.fn() }))
@@ -50,7 +50,7 @@ beforeEach(() => {
     vi.stubEnv('TYPEFORM_ID', 'tf-id')
     vi.stubEnv('TYPEFORM_SECRET', 'tf-secret')
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(table => (table === 'agents' ? { data: { id: COWORKER } } : undefined)).client)
+    withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: { id: COWORKER } } : undefined)))
     vi.mocked(loadManifest).mockResolvedValue(GMAIL)
     vi.mocked(getVaultItem).mockResolvedValue(gmailItem())
     vi.mocked(getConnectedAccount).mockResolvedValue(account())
@@ -74,7 +74,7 @@ describe('beginVaultComposio', () => {
     })
 
     it('never starts for a user of another workspace the box names', async () => {
-        vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase().client)
+        withServiceRole(fakeSupabase())
         await beginVaultComposio(REQ, 7, gmailItem({ userId: composioUserId(COWORKER) }))
         expect(initiateConnectedAccount).toHaveBeenCalledWith(OWN_USER, 'ac_gmail', expect.any(String))
     })

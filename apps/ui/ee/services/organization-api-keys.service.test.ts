@@ -3,9 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ADMIN, HAVRE, NORDLYS, organizationContext, organizationWorld, OWNER, RIVAL, type OrganizationWorld } from '@/ee/test/organization-world'
 import { hashApiKey, MAX_ACTIVE_KEYS } from '@/lib/mcp/api-keys'
 import { forgetStamps } from '@/lib/server/stamp-memory'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, enabled: true }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ enabled: true }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({
     get ORGANIZATIONS_ENABLED() {
@@ -33,7 +34,7 @@ beforeEach(() => {
     forgetStamps()
     mocks.enabled = true
     world = organizationWorld()
-    mocks.client = world.client
+    withServiceRole(world)
 })
 
 describe('createOrganizationApiKey', () => {

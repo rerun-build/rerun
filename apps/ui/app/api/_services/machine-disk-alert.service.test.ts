@@ -6,7 +6,6 @@ import { sendMachineDiskEmail } from '@/app/api/_services/email.service'
 import { emitWebhookEvent } from '@/lib/webhooks/emit'
 import { alertMachineDisk, diskAlertKey, planDiskEmails, sweepMachineDisks } from './machine-disk-alert.service'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@rerun/cloud/engines', () => ({ readMachine: vi.fn() }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: vi.fn(async () => {}), stateDedupKey: (stateKey: string, type: string) => `state:${stateKey}:${type}:1` }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMaybeSingle: vi.fn() }))

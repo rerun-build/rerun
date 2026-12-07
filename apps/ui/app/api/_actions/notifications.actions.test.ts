@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({ getServerSession: vi.fn() }))
 const RECIPIENT = vi.hoisted(() => 'user-recipient')
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 // The signature itself is tested with the token module: here a token is either the good one or not.
 vi.mock('@rerun/cloud/email', () => ({ verifyUnsubscribeToken: (token: string) => (token === `token-of-${RECIPIENT}` ? { userId: RECIPIENT, scope: null } : null) }))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { updateNotificationPrefsAction, updateNotificationPrefsByTokenAction } = await import('./notifications.actions')
 
 const SIGNED_IN = 'user-signed-in'
@@ -20,7 +20,7 @@ let db: FakeSupabase
 beforeEach(() => {
     vi.clearAllMocks()
     db = fakeSupabase((table, calls) => (table === 'users' && !writeMethodOf(calls) ? { data: { email_notification_prefs: { sound: true, categories: { billing: true, product: true } } } } : undefined))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     mocks.getServerSession.mockResolvedValue({ user: { id: SIGNED_IN } })
 })
 

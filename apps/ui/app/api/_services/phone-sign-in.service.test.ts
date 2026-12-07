@@ -4,8 +4,6 @@ import type { Database } from '@/app/api/database.types'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-vi.mock('server-only', () => ({}))
-
 const sendVerification = vi.fn()
 const checkVerification = vi.fn()
 vi.mock('@/lib/sms/bird-verify', async importOriginal => ({

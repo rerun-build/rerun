@@ -8,7 +8,6 @@ type EngineClient = typeof import('@/lib/engine/client')
 
 const engine = vi.hoisted(() => ({ listConnections: vi.fn(), supportsOpencode: vi.fn(async () => true), supportsGrok: vi.fn(async () => true), supportsCustomProvider: vi.fn(async () => true) }))
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/lib/brand/server', () => ({ getBrand: async () => RERUN_BRAND }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(async () => ({ conn: { host: 'box' } })), getWorkspaceConnection: vi.fn(), ensureWorkspaceEngine: vi.fn() }))

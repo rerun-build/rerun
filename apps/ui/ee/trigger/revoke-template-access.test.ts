@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { pauseAgentSchedules } from '@/app/api/_services/agent.service'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { runContext } from '@/test/trigger-sdk'
 import { requestTemplateRevocation, revokeTemplateAccessTask } from './revoke-template-access'
 
 vi.mock('@trigger.dev/sdk/v3', async () => (await import('@/test/trigger-sdk')).triggerSdkMock())
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/agent.service', () => ({ pauseAgentSchedules: vi.fn(), resumeAgentSchedules: vi.fn() }))
 
 type Run = (payload: unknown, params: unknown) => Promise<unknown>
@@ -18,7 +18,7 @@ describe('revokeTemplateAccessTask', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         db = fakeSupabase(() => ({ data: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] }))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         vi.mocked(pauseAgentSchedules).mockResolvedValue(undefined as never)
     })
 

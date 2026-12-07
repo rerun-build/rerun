@@ -2,15 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getAgent, getConnectionUsage, listConnections } from '@/lib/engine/client'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import { alertSignedOutAccounts, closeReconnectedAccounts, releaseSignedOutSessions } from './ai-account-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
 import { loadPresence } from './presence.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ getAgent: vi.fn(), getConnectionUsage: vi.fn(), listConnections: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn() }))
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
@@ -80,7 +80,7 @@ beforeEach(() => {
         ],
     }
     db = database()
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(findWorkspaceEngine).mockResolvedValue({ instanceId: 'i', conn: { baseUrl: 'http://box', apiKey: null }, managed: true })
     vi.mocked(loadPresence).mockResolvedValue([])
     vi.mocked(getAgent).mockImplementation(async (_conn, id) => ({ resolvedConnectionId: id === 'e2' ? 'conn-openai' : 'conn-claude' }) as never)
@@ -347,7 +347,7 @@ describe('releaseSignedOutSessions', () => {
     it('writes nothing and says so when a read fails', async () => {
         const error = vi.spyOn(console, 'error').mockImplementation(() => {})
         const failing = fakeSupabase((table, calls) => (table === 'sessions' && !writeMethodOf(calls) ? { data: null, error: { message: 'boom' } } : tableResolver(tables)(table, calls)))
-        vi.mocked(createServiceRoleClient).mockReturnValue(failing.client)
+        withServiceRole(failing)
         tables.sessions = [session('s1', 'a1')]
 
         await releaseSignedOutSessions(WORKSPACE_ID, 'claude')

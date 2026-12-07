@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { authenticateApiKey, bindImportKey, generateApiKey, hashApiKey } = await import('./api-keys')
@@ -168,7 +169,7 @@ describe('authenticateApiKey', () => {
 describe('bindImportKey', () => {
     it('binds only an unbound import key, and says whether it won', async () => {
         db = fakeSupabase(table => (table === 'api_keys' ? { data: [{ id: 'k1' }] } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await expect(bindImportKey('k1', 'agent-1')).resolves.toBe(true)
         const [write] = db.writes('api_keys')
@@ -182,7 +183,7 @@ describe('bindImportKey', () => {
 
     it('loses to a key another call already bound', async () => {
         db = fakeSupabase(table => (table === 'api_keys' ? { data: [] } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
 
         await expect(bindImportKey('k1', 'agent-2')).resolves.toBe(false)
     })

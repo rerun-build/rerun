@@ -2,13 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { stripe } from '@/ee/lib/billing/stripe'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { assertPaymentAwaitsConfirmation, ensureStripeCustomer } from './billing.service'
 import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPurchase, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase, settleCreditInvoice } from './credit-purchase.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: vi.fn().mockResolvedValue('https://app.rerun.test') }))
 vi.mock('./billing.service', async importOriginal => ({
@@ -42,7 +42,7 @@ beforeEach(() => {
         if (table === 'rerun_credit_purchases') return { data: purchase }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(requireWorkspaceId).mockResolvedValue(WORKSPACE_ID)
     vi.mocked(ensureStripeCustomer).mockResolvedValue({ workspaceId: WORKSPACE_ID, customerId: 'cus_1' })
     vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer() as never)
@@ -131,7 +131,7 @@ describe('buyCredit', () => {
     it('answers paid once the card is charged, even when the grant fails', async () => {
         const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
         db = fakeSupabase(table => (table === 'workspaces' ? { data: workspace } : table === 'rpc:grant_rerun_credit_purchase' ? { error: { message: 'connection lost' } } : undefined))
-        vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+        withServiceRole(db)
         await expect(buyCredit(2)).resolves.toEqual({ kind: 'paid' })
         expect(stripe.invoices.voidInvoice).not.toHaveBeenCalled()
         expect(logged).toHaveBeenCalled()

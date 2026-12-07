@@ -1,16 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type SupabaseResolver } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { readCachedSearch, searchCacheKey, storeSearch } from './cache'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const NOW = new Date('2026-10-12T10:00:00.000Z')
 const RESULTS = [{ title: 'Rerun', url: 'https://rerun.build', snippet: 'Coworkers that run' }]
 
 function database(resolve: SupabaseResolver) {
     const db = fakeSupabase(resolve)
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

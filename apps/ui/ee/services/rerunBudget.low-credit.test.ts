@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { crossesLowCredit } from './rerunBudget.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const MONTH = { budgetMicros: 20_000_000, topupMicros: 0 }
 

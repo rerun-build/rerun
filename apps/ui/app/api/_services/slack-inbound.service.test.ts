@@ -11,7 +11,6 @@ import { ApiError } from '@/lib/api-error'
 import { encodeCardAction } from '@/lib/apps/slack/cards'
 import { handleSlackEvent, handleSlackInteraction, type SlackConnection } from './slack-inbound.service'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn(async () => 'row-new') }))
 vi.mock('@/app/api/_services/notification-audience.service', () => ({ recordSessionParticipant: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine', apiKey: 'k' })) }))

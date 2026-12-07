@@ -6,7 +6,6 @@ import { founderContext } from '@/lib/foreman/checkin-context'
 import { verifyForemanHubToken } from '@/lib/foreman/hub-token'
 import { loadForemanState } from '@/lib/foreman/state'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn(), getWorkspaceConnection: vi.fn().mockResolvedValue({ baseUrl: 'https://box.test' }) }))
 vi.mock('@/lib/engine/client', () => ({ supportsForemanVault: vi.fn(), supportsBrainSkillAudience: vi.fn(async () => false), supportsServiceTarget: vi.fn(async () => false) }))
 vi.mock('@/lib/foreman/checkin-context', () => ({ founderContext: vi.fn() }))

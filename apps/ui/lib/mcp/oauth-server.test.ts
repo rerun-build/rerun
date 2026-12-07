@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { pkceChallenge } from '@/lib/oauth/pkce'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, keeps, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import { authenticateApiKey, issueApiKey } from './api-keys'
 import type { ApiKeyAccess } from './key-access'
@@ -18,7 +18,7 @@ import {
     registerClient,
 } from './oauth-server'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
 const CLAUDE_CALLBACK = 'https://claude.ai/api/mcp/auth_callback'
@@ -47,7 +47,7 @@ function memoryKeys(): Row[] {
         if (calls.some(call => call.method === 'maybeSingle' || call.method === 'single')) return { data: matching[0] ?? null }
         return { data: matching }
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return rows
 }
 

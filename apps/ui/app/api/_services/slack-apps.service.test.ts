@@ -9,12 +9,11 @@ import { SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/l
 import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
 import { SLACK_BOT_SCOPES } from '@/lib/apps/slack/manifest'
 import { openOAuthState, sealOAuthState } from '@/lib/apps/slack/oauth-state'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, keeps, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { addCoworkerToSlack, connectSlackWorkspace, finishSlackAuthorization, removeCoworkerFromSlack } from './slack-apps.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {}, requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/apps.service', async importOriginal => ({
@@ -73,7 +72,7 @@ let tables: Record<string, Row[]>
 function workspace(rows: Record<string, Row[]>) {
     tables = { workspace_apps: [], app_connections: [], app_connection_agents: [], agents: [{ id: 'agent-1', name: 'Léa', description: 'Sales assistant.', engine_agent_id: 'eng-1' }], ...rows }
     db = database(tables)
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'user-1', supabase: db.client } as never)
 }
 

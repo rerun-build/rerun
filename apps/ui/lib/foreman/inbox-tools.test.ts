@@ -13,7 +13,6 @@ const mocks = vi.hoisted(() => ({
     decideCoworkerSkillProposal: vi.fn(),
 }))
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/conversation.service', () => ({ listPendingCards: mocks.listPendingCards, readPendingRequest: mocks.readPendingRequest }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: mocks.replyAs }))
 vi.mock('@/app/api/_services/chat.service', () => ({ getSessionEngineContext: mocks.getSessionEngineContext, decideCoworkerSkillProposal: mocks.decideCoworkerSkillProposal }))

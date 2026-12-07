@@ -2,10 +2,11 @@ import type { User } from '@supabase/supabase-js'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { ADMIN, CLIENT, EMAILS, HAVRE, memberRow, NORDLYS, organizationContext, organizationWorld, OWNER, RIVAL, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown, delivery: true, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+const mocks = vi.hoisted(() => ({ delivery: true, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })) }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
@@ -26,7 +27,7 @@ beforeEach(() => {
     vi.clearAllMocks()
     mocks.delivery = true
     world = organizationWorld()
-    mocks.client = world.client
+    withServiceRole(world)
 })
 
 describe('inviting', () => {
@@ -110,7 +111,7 @@ describe('an invitation', () => {
 
     it('is pending again when the membership could not be written', async () => {
         world = organizationWorld({ organization_invitations: world.rows('organization_invitations') }, (table, calls) => (table === 'organization_members' && calls.some(call => call.method === 'upsert') ? { error: { message: 'down' } } : undefined))
-        mocks.client = world.client
+        withServiceRole(world)
         await expect(acceptTeamInvitation(account(STRANGER), 'tok')).rejects.toThrow('down')
         expect(invitations()[0]).toMatchObject({ status: 'pending', accepted_at: null })
     })
@@ -183,7 +184,7 @@ describe('taking someone off the team', () => {
     it('leaves them on the team, to be removed again, when their way into a client’s workspace resists', async () => {
         let broken = true
         world = organizationWorld({}, (table, calls) => (broken && table === 'workspace_members' && writeMethodOf(calls) === 'delete' ? { data: null, error: { message: 'boom' } } : undefined))
-        mocks.client = world.client
+        withServiceRole(world)
         world.rows('workspace_members').push(memberRow(ADMIN, CLIENT, { organization_staff: true }))
         await expect(removeTeamMember(owner(), ADMIN)).rejects.toThrow('boom')
         expect(roleOf(ADMIN)).toBe('admin')

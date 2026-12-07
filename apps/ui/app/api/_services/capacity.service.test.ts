@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { activeAgentLimit, assertEngineEntitlement, freeAgentSlots, hasFreeAgentSlot, isPlanLimited, PLAN_LIMIT_REASON } from './capacity.service'
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 let workspace: { max_agents: number | null; subscription_status: string | null } | null
 let activeAgents: number
@@ -19,7 +19,7 @@ beforeEach(() => {
         if (table === 'agents') return { count: activeAgents }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
 })
 
 describe('isPlanLimited', () => {

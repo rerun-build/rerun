@@ -6,8 +6,8 @@ import { generateSessionTitle } from '@/lib/ai/generate-title'
 import { embedTextShared } from '@/lib/services/embed'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import * as engine from '@/lib/engine/client'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppError } from '@/lib/i18n/action-error'
 import { POST } from './route'
@@ -29,7 +29,7 @@ vi.mock('@/app/api/_services/chat.service', async importOriginal => ({
 }))
 vi.mock('@/app/api/_services/session-preview.service', () => ({ recordSentMessage: vi.fn().mockResolvedValue(undefined) }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: vi.fn().mockResolvedValue('Title') }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ chat: vi.fn(), reconnectRun: vi.fn(), cancelRun: vi.fn().mockResolvedValue(undefined), supportsMessageEdit: vi.fn() }))
 
 const busy = () => Response.json({ runId: 'run-1', startedAt: null }, { status: 409 })
@@ -335,7 +335,7 @@ describe('POST /api/chat', () => {
 
         it('writes the generated title only on a thread still named after its first message', async () => {
             const db = fakeSupabase()
-            vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+            withServiceRole(db)
 
             await settle(POST(request({ sessionId: undefined })))
 

@@ -8,14 +8,14 @@ import { AppError } from '@/lib/i18n/action-error'
 import { type RegistryEntry, type ServiceRegistry, readRegistry, removeRegistryEntry, upsertRegistryEntry } from '@/lib/services/registry'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncAppConnector } from '@rerun/cloud/apps.server'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { type SupabaseResolver, fakeSupabase, tableResolver } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { fetchPublic } from '@/lib/net/public-fetch'
 import { RERUN_BRAND } from '@rerun/contracts'
 import { dispatchHubTool, getServiceDetails, installService, installedFromRegistry, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: {}, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/compiler', () => ({
     compileService: vi.fn(async () => ({ toolNames: [], oauth: null, managed: null, composio: { toolkit: 'gmail', serverName: 'gmail' }, app: null })),
@@ -127,7 +127,7 @@ const catalog: SupabaseResolver = (table, calls) => {
 beforeEach(() => {
     vi.clearAllMocks()
     workspacePlan = null
-    vi.mocked(createServiceRoleClient).mockReturnValue(fakeSupabase(catalog).client)
+    withServiceRole(fakeSupabase(catalog))
 })
 
 describe('installService', () => {
@@ -398,7 +398,7 @@ describe('a paid app whose accounts are signed out', () => {
     function holding(connections: object[]) {
         const accounts = tableResolver({ agents: [{ id: 'agent', workspace_id: 7 }], app_connections: connections, app_connection_agents: connections.map(c => bound((c as { id: string }).id)) })
         const supabase = fakeSupabase((table, calls) => (table === 'services' ? catalog(table, calls) : accounts(table, calls)))
-        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        withServiceRole(supabase)
         return supabase
     }
 

@@ -6,11 +6,12 @@ import { SlackConfigTokenMissing } from '@/lib/apps/slack/config-token'
 import { removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { runContext } from '@/test/trigger-sdk'
 import { slackProDailySchedule } from './slack-pro'
 
 vi.mock('@trigger.dev/sdk/v3', async () => (await import('@/test/trigger-sdk')).triggerSdkMock())
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/apps/bindings', () => ({ unbindConnection: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ markNeedsReconnect: vi.fn(), updateConnection: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), authTest: vi.fn() }))
@@ -25,7 +26,7 @@ const HOURS_AGO = (hours: number) => new Date(NOW - hours * 3_600_000).toISOStri
 
 function database(connections: object[] = []): FakeSupabase {
     const db = fakeSupabase(tableResolver({ app_connections: connections }))
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

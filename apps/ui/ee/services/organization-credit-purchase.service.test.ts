@@ -4,10 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { CLIENT, HAVRE, NORDLYS, OWNER, organizationContext, organizationRow, organizationWorld, RIVAL_WORKSPACE, type OrganizationWorld } from '@/ee/test/organization-world'
 import { writeMethodOf } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ client: null as unknown }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: vi.fn().mockResolvedValue('en') }))
@@ -35,7 +35,7 @@ beforeEach(() => {
     vi.clearAllMocks()
     process.env.STRIPE_PRICE_CREDIT_ONCE = 'price_credit'
     world = organizationWorld()
-    mocks.client = world.client
+    withServiceRole(world)
     vi.mocked(stripe.prices.retrieve).mockResolvedValue({ id: 'price_credit', product: 'prod_credit' } as never)
     vi.mocked(stripe.customers.create).mockResolvedValue({ id: 'cus_org' } as never)
     vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' } as never)
@@ -81,7 +81,7 @@ describe('buying credit for the reserve', () => {
 
     it('reuses the customer the organization already has', async () => {
         world = organizationWorld({ organizations: [organizationRow({ stripe_customer_id: 'cus_known' })] })
-        mocks.client = world.client
+        withServiceRole(world)
         await createOrganizationCreditCheckout(organizationContext(world), { dollars: 100 })
         expect(stripe.customers.create).not.toHaveBeenCalled()
         expect(vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]).toMatchObject({ customer: 'cus_known' })
@@ -89,7 +89,7 @@ describe('buying credit for the reserve', () => {
 
     it('creates no customer when the one it has cannot be read', async () => {
         world = organizationWorld({ organizations: [organizationRow({ stripe_customer_id: 'cus_known' })] }, (table, calls) => (table === 'organizations' && !writeMethodOf(calls) ? { data: null, error: { message: 'db down' } } : undefined))
-        mocks.client = world.client
+        withServiceRole(world)
         await expect(createOrganizationCreditCheckout(organizationContext(world), { dollars: 100 })).rejects.toThrow('db down')
         expect(stripe.customers.create).not.toHaveBeenCalled()
         expect(stripe.checkout.sessions.create).not.toHaveBeenCalled()
@@ -99,7 +99,7 @@ describe('buying credit for the reserve', () => {
         world = organizationWorld({ organizations: [organizationRow({ stripe_customer_id: null })] }, (table, calls) => {
             if (table === 'organizations' && writeMethodOf(calls) === 'update') world.rows('organizations')[0].stripe_customer_id = 'cus_first'
         })
-        mocks.client = world.client
+        withServiceRole(world)
         vi.mocked(stripe.customers.del).mockResolvedValue({ id: 'cus_org', deleted: true } as never)
         await createOrganizationCreditCheckout(organizationContext(world), { dollars: 100 })
         expect(customerOf(NORDLYS)).toBe('cus_first')

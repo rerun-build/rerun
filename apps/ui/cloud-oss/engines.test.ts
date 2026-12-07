@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeSupabase, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
-const { createServiceRoleClient } = await import('@/supabase/serviceRole')
 const { applyMachineSize, claimPoolEngine, desktopRelayBase, readMachine } = await import('./engines')
 
 let db: FakeSupabase
@@ -18,7 +18,7 @@ beforeEach(() => {
         if (table !== 'engine_pool') return undefined
         return calls.some(call => call.method === 'insert') ? insert : { data: claimed }
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.stubEnv('RERUN_ENGINE_URL', 'http://engine:3000')
     vi.stubEnv('RERUN_ENGINE_API_KEY', 'compose-key')
 })

@@ -2,9 +2,10 @@ import type Stripe from 'stripe'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type SupabaseResult } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaimedResponse } from './idempotency'
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
 const event = { id: 'evt_1', type: 'invoice.paid', account: undefined } as unknown as Stripe.Event
 
@@ -18,7 +19,7 @@ function db({ insert, read, update }: { insert?: SupabaseResult; read?: Supabase
         if (write === 'update') return update
         return write ? undefined : read
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(fake.client)
+    withServiceRole(fake)
     return fake
 }
 

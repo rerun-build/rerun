@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Actor } from '@/app/api/_auth/access'
 import { assertAgentAccess, assertAgentInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { createLifetimeAddonsCheckout, removeLifetimeAddonSlot, resumeLifetimeAddons } from '@/ee/services/lifetime-addons.service'
 import { deleteAccount, submitCheckpoint } from '@/lib/apps/linkup/client'
@@ -13,8 +13,7 @@ import { createTrigger } from '@/lib/engine/client'
 import { addPaidSlot } from '@/lib/apps/stripe-slots'
 import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint } from './apps.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(), assertAgentInWorkspace: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({
     AuthorizationError: class AuthorizationError extends Error {},
@@ -49,7 +48,7 @@ function workspaceHoldsTheAccount(holds: boolean) {
         if (table === 'app_connection_agents' && !writeMethodOf(calls)) return { data: null }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+    withServiceRole(supabase)
 }
 
 beforeEach(() => {
@@ -92,7 +91,7 @@ describe('the accounts of a coworker', () => {
     function coworker(bindings: object[] = BINDINGS) {
         supabase = fakeSupabase(tableResolver({ app_connection_agents: bindings, app_connections: CONNECTIONS }))
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u-1', supabase: supabase.client } as never)
-        vi.mocked(createServiceRoleClient).mockReturnValue(supabase.client)
+        withServiceRole(supabase)
         vi.mocked(assertAgentInWorkspace).mockImplementation(async agentId => ({ id: agentId, engine_agent_id: 'engine-1' }) as never)
         vi.mocked(createTrigger).mockImplementation(async (_conn, _agent, { name }) => ({ slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), token: 'tok' }) as never)
     }

@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { pkceChallenge } from '@/lib/oauth/pkce'
 import { registerClient } from '@/lib/mcp/oauth-server'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({ readSettledUser: vi.fn() }))
 
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn(async () => ({})) }))
 vi.mock('@/lib/auth/two-step/gate', () => ({ readSettledUser: mocks.readSettledUser }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
@@ -27,7 +27,7 @@ function database(role: 'admin' | 'member' | null, workspace: Workspace = { subs
         if (table === 'api_keys' && !writeMethodOf(calls)) return { count: 0 }
         return undefined
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     return db
 }
 

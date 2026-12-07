@@ -4,7 +4,6 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { readAnswers, saveFirstName, writeAnswers } from './profile'
 
-vi.mock('server-only', () => ({}))
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: vi.fn() }))
 
 function context(db: ReturnType<typeof fakeSupabase>): WorkspaceContext {

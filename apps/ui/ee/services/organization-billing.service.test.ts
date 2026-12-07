@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { FakeStripe } from '@/ee/test/stripe-fake'
+import { withServiceRole } from '@/test/service-role'
 
 const mocks = vi.hoisted(() => ({
-    client: null as unknown,
     stripe: null as unknown as FakeStripe,
     updateWithPayment: vi.fn(async () => null as string | null),
     sendEmail: vi.fn(async () => ({ ok: true, id: 'email' })),
@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
     restore: vi.fn(async () => {}),
     sync: vi.fn(async () => {}),
 }))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn() }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     ...(await importOriginal<object>()),
@@ -73,7 +73,7 @@ function paidOrganization(overrides: Record<string, unknown> = {}) {
 
 function open(organization = paidOrganization(), workspaces = [workspaceRow(CLIENT, { name: 'Acme' })]) {
     world = organizationWorld({ organizations: [organization], workspaces })
-    mocks.client = world.client
+    withServiceRole(world)
 }
 
 const organization = () => world.rows('organizations')[0]!

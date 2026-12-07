@@ -5,10 +5,10 @@ import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 import { composioUserForKey, composioVaultUserId, revokeVaultComposioAccount } from './composio'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn() }))
 vi.mock('@/lib/composio/client', async importOriginal => ({
@@ -44,7 +44,7 @@ beforeEach(() => {
         const match = AGENTS.find(agent => agent.id === eqValue(calls, 'id') && agent.workspace_id === eqValue(calls, 'workspace_id'))
         return { data: match ? { id: match.id } : null }
     })
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
 })
 
 afterEach(() => vi.unstubAllEnvs())

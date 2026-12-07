@@ -3,16 +3,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { pushNotification } from '@rerun/cloud/email'
 import { EngineRequestError } from '@/lib/engine/client'
 import { getVaultItem } from '@/lib/engine/vault-client'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
 
 import { sendAccountSignedOutEmail } from './email.service'
 import { loadPresence } from './presence.service'
 import { alertLostVaultEntry, closeVaultAlert } from './vault-alert.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
-vi.mock('server-only', () => ({}))
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
 vi.mock('@rerun/cloud/email', () => ({ pushNotification: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn() }))
@@ -72,7 +71,7 @@ beforeEach(() => {
         ],
     }
     db = database()
-    vi.mocked(createServiceRoleClient).mockReturnValue(db.client)
+    withServiceRole(db)
     vi.mocked(findWorkspaceEngine).mockResolvedValue({ instanceId: 'i', conn: { baseUrl: 'http://box', apiKey: null }, managed: true })
     vi.mocked(getVaultItem).mockResolvedValue(entry() as never)
     vi.mocked(loadPresence).mockResolvedValue([])
