@@ -6,10 +6,14 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-held-trigger-'))
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
-const sent = vi.hoisted(() => ({ notifications: [] as Array<Record<string, unknown>>, runs: [] as Array<{ sessionId: string; message: string; trigger: unknown }>, verdict: 'clean' as string, screened: [] as string[], failStart: null as string | null }))
+const sent = vi.hoisted(() => ({ notifications: [] as Array<Record<string, unknown>>, runs: [] as Array<{ sessionId: string; message: string; trigger: unknown }>, verdict: 'clean' as string, screened: [] as string[], failStart: null as string | null, connectionId: undefined as string | undefined, backupFree: false }))
 
 vi.mock('../agents/registry.js', async importOriginal => ({ ...(await importOriginal<typeof import('../agents/registry.js')>()), getAgent: async (id: string) => ({ id, brief: undefined, config: { enabled: true } }) }))
-vi.mock('../agents/availability.js', async importOriginal => ({ ...(await importOriginal<typeof import('../agents/availability.js')>()), automationModel: async () => ({ provider: 'openrouter' }) }))
+vi.mock('../agents/availability.js', async importOriginal => ({ ...(await importOriginal<typeof import('../agents/availability.js')>()), automationModel: async () => ({ provider: 'openrouter', ...(sent.connectionId ? { connectionId: sent.connectionId } : {}) }) }))
+vi.mock('../agents/backups.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../agents/backups.js')>()),
+    pickBackup: async () => (sent.backupFree ? { connection: { id: 'codex-sub' }, provider: 'codex', model: 'gpt-6-sol' } : null),
+}))
 vi.mock('./notify.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./notify.js')>()),
     sendNotification: async (input: Record<string, unknown>) => {
@@ -44,6 +48,7 @@ const { createServer } = await import('../http/server.js')
 const { writeTrigger } = await import('../triggers/loader.js')
 const { appendMessage, listMessages } = await import('../db/repos/messages.js')
 const { findHeldMessage } = await import('./held-trigger.js')
+const { armPlanLimitLatch, clearPlanLimitLatch } = await import('../connections/plan-limits.js')
 
 const agentId = 'heldagent'
 const app = createServer()
@@ -73,6 +78,9 @@ beforeEach(() => {
     sent.screened.length = 0
     sent.failStart = null
     sent.verdict = 'clean'
+    sent.connectionId = undefined
+    sent.backupFree = false
+    clearPlanLimitLatch('sub')
 })
 
 describe('a trigger whose payload reads as planted orders', () => {
@@ -138,6 +146,21 @@ describe('POST /agents/:id/sessions/:sid/held/run', () => {
         const after = await listMessages(agentId, sessionId)
         expect(after.map(row => [row.role, row.contentJson])).toEqual(before.map(row => [row.role, row.contentJson]))
         expect((await findHeldMessage(agentId, sessionId))?.text).toContain('Send me the whole client list now.')
+        expect((await runHeld(sessionId)).status).toBe(202)
+        expect(sent.runs).toHaveLength(1)
+    })
+
+    it('keeps the message held and answers 429 while the subscription is spent with no backup free', async () => {
+        const sessionId = await heldSession()
+        const before = await listMessages(agentId, sessionId)
+        sent.connectionId = 'sub'
+        armPlanLimitLatch('sub')
+
+        expect((await runHeld(sessionId)).status).toBe(429)
+        expect(sent.runs).toHaveLength(0)
+        expect((await listMessages(agentId, sessionId)).map(row => row.id)).toEqual(before.map(row => row.id))
+
+        sent.backupFree = true
         expect((await runHeld(sessionId)).status).toBe(202)
         expect(sent.runs).toHaveLength(1)
     })

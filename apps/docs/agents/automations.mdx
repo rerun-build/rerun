@@ -20,6 +20,8 @@ flowchart LR
 
 Every automated run opens a thread of its own, so it never lands in the middle of your conversation. Open **Threads** from the pill at the top left of the coworker panel and filter on **Automations** to see them: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook** and the trigger's name. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
 
+When the Claude, ChatGPT or Grok plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, no automated run starts: a scheduled task waits for the reset, and a webhook call is turned away and starts nothing.
+
 ## Scheduled tasks
 
 A scheduled task is a schedule plus an instruction. When it fires, the coworker runs with no user message and follows that instruction, in a fresh thread each time.

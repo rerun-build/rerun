@@ -1,12 +1,10 @@
 import { automationModel } from '../agents/availability.js'
 import { getAgent } from '../agents/registry.js'
-import { createSession } from '../db/repos/sessions.js'
 import { markFired, type Trigger } from '../triggers/loader.js'
 import { startHeadlessRun } from './headless-run.js'
-import { sendNotification } from './notify.js'
-import { isBudgetLatched } from './budget-latch.js'
+import { openAutomationSession, refuseLatchedAutomation } from './automation-start.js'
 import { nowIso } from '../lib/ids.js'
-import { agentDisabled, budgetExhausted } from '../lib/errors.js'
+import { agentDisabled } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 
 // Deliberately without the in-flight collapsing fireSchedule does: two calls to the same webhook
@@ -15,18 +13,8 @@ export async function fireTrigger(agentId: string, trigger: Trigger, message: st
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
     const override = await automationModel(agent, trigger, 'trigger')
-    if (override.provider === 'rerun' && isBudgetLatched()) throw budgetExhausted()
-    const session = await createSession(agentId, `trigger: ${trigger.slug}`, undefined, 'trigger')
-    await sendNotification({
-        event: 'agent.session.created',
-        kind: 'info',
-        agentId,
-        sessionId: session.id,
-        runId: null,
-        message: `Triggered run: ${trigger.name}`,
-        title: trigger.name,
-        source: 'trigger',
-    })
+    await refuseLatchedAutomation(override)
+    const session = await openAutomationSession(agentId, 'trigger', trigger.slug, { message: `Triggered run: ${trigger.name}`, title: trigger.name })
     void markFired(agentId, trigger.slug, nowIso()).catch(err => logger.warn({ agent: agentId, trigger: trigger.slug, err: String(err) }, 'markFired failed'))
     const { runId, settled } = await startHeadlessRun(agent, session.id, message, override, { source: 'trigger', slug: trigger.slug, name: trigger.name })
 

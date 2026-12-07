@@ -3,17 +3,15 @@ import { and, eq, gte } from 'drizzle-orm'
 import { automationModel } from '../agents/availability.js'
 import type { ModelOverride } from '../agents/providers.js'
 import type { LoadedAgent } from '../agents/types.js'
-import { pickBackup } from '../agents/backups.js'
 import { getAgent } from '../agents/registry.js'
 import { checkinsEnabled } from '../config/env.js'
-import { isPlanLimitLatched } from '../connections/plan-limits.js'
 import { listMembers } from '../db/repos/members.js'
 import { createSession } from '../db/repos/sessions.js'
 import { runs } from '../db/schema.js'
 import { getSystemDb } from '../db/systemDb.js'
-import { budgetExhausted, checkinsDisabled, subscriptionLimited } from '../lib/errors.js'
+import { checkinsDisabled } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
-import { isBudgetLatched } from '../runtime/budget-latch.js'
+import { refuseLatchedAutomation } from '../runtime/automation-start.js'
 import { startHeadlessRun } from '../runtime/headless-run.js'
 import type { Schedule } from '../schedules/loader.js'
 import { fetchCheckinBrief } from './brief.js'
@@ -53,15 +51,10 @@ function modelOf(foreman: LoadedAgent, schedule: Promised | undefined): Promise<
     return automationModel(foreman, { slug: schedule?.slug ?? CHECKIN_SLUG, connectionId: pinned.connectionId, model: pinned.model }, 'checkin')
 }
 
-async function refuseLatched(override: ModelOverride): Promise<void> {
-    if (override.provider === 'rerun' && isBudgetLatched()) throw budgetExhausted()
-    if (override.connectionId && isPlanLimitLatched(override.connectionId) && !(await pickBackup(new Set([override.connectionId])))) throw subscriptionLimited()
-}
-
 // Asked before a promise is stamped as fired, so one the credit or the subscription holds back stays
 // due like any schedule.
 export async function refuseLatchedCheckin(schedule: Promised): Promise<void> {
-    await refuseLatched(await modelOf(await getAgent(FOREMAN_AGENT_ID), schedule))
+    await refuseLatchedAutomation(await modelOf(await getAgent(FOREMAN_AGENT_ID), schedule))
 }
 
 async function launch(reason: CheckinReason, schedule: Promised | undefined, manual: boolean): Promise<StartedCheckin> {
@@ -72,7 +65,7 @@ async function launch(reason: CheckinReason, schedule: Promised | undefined, man
     const override = await modelOf(foreman, schedule)
     // Nobody asked for an automatic one: it waits for the credit or the subscription to come back,
     // with nothing created meanwhile. Someone who pressed the button is told why instead.
-    if (!manual) await refuseLatched(override)
+    if (!manual) await refuseLatchedAutomation(override)
 
     const [brief, members, reports] = await Promise.all([fetchCheckinBrief(reason), listMembers().catch(() => []), listReports().catch(() => [])])
     const session = await createSession(FOREMAN_AGENT_ID, `${CHECKIN_SLUG}: ${slug}`, undefined, 'schedule')
