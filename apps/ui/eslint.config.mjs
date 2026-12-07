@@ -11,7 +11,6 @@ const MAX_LINES_ERROR = 1000;
 // number when a split makes it shorter, and drop the entry once the file is under MAX_LINES_ERROR.
 const FROZEN_LONG_FILES = {
   "ee/services/billing.service.ts": 1761,
-  "lib/engine/client.ts": 1435,
   "components/chat/AgentChat.tsx": 1337,
   "stores/board.store.ts": 1324,
   "lib/apps/linkedin/tools.ts": 1296,

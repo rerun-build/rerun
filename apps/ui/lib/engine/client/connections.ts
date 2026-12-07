@@ -1,0 +1,77 @@
+import { customProbeResultSchema, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+
+import {
+    boxConnectionSchema,
+    boxConnectionsListSchema,
+    connectionUsageSchema,
+    deleteConnectionResultSchema,
+    engineAgentKeysListSchema,
+    type BoxBackupModels,
+    type BoxConnection,
+    type BoxConnectionsList,
+    type BoxConnectionUsage,
+    type BoxDefault,
+    type CreateBoxConnectionInput,
+    type EngineConnection,
+    type UpdateBoxConnectionInput,
+} from '../types'
+import { request } from './http'
+
+// The AI provider credentials a box holds. Values are never returned by any of these: the engine
+// answers with key names and a `connected` flag, so a credential only ever travels inbound.
+
+// `fresh` waits (5 s at most) for the plan usage readings the list starts, for the screen that
+// shows them. An engine that predates it ignores it and answers with what it holds.
+export async function listConnections(conn: EngineConnection, init: RequestInit = {}, { fresh = false }: { fresh?: boolean } = {}): Promise<BoxConnectionsList> {
+    return request(conn, fresh ? '/connections?fresh=1' : '/connections', { ...init, method: 'GET' }, d => boxConnectionsListSchema.parse(d))
+}
+
+// The pair every agent that picked no model of its own runs on. `null` clears it.
+export async function setBoxDefault(conn: EngineConnection, pick: BoxDefault | null): Promise<void> {
+    if (!pick) {
+        await request(conn, '/connections/default', { method: 'DELETE' }, () => undefined)
+        return
+    }
+    await request(conn, '/connections/default', { method: 'PUT', body: JSON.stringify(pick) }, () => undefined)
+}
+
+// The whole list at once: its order is the setting.
+export async function setBoxBackups(conn: EngineConnection, next: BoxBackupModels): Promise<void> {
+    await request(conn, '/connections/backups', { method: 'PUT', body: JSON.stringify(next) }, () => undefined)
+}
+
+// The engine stores a connection, then reads what it serves before it answers: a subscription's own
+// models and limits, a custom endpoint's catalog at its new address. 10 s at worst.
+const CONNECTION_WRITE_TIMEOUT_MS = 20_000
+
+// The probe tries the address as typed and, for a loopback one, the Docker host after it; asking a
+// model for one token on a slow local server can take a while on top.
+const PROBE_TIMEOUT_MS = 75_000
+
+export async function createConnection(conn: EngineConnection, params: CreateBoxConnectionInput): Promise<BoxConnection> {
+    return request(conn, '/connections', { method: 'POST', body: JSON.stringify(params), signal: AbortSignal.timeout(CONNECTION_WRITE_TIMEOUT_MS) }, d => boxConnectionSchema.parse(d))
+}
+
+// A new address on a custom endpoint is probed by the engine before it is kept.
+export async function patchConnection(conn: EngineConnection, id: string, patch: UpdateBoxConnectionInput): Promise<BoxConnection> {
+    const timeout = patch.baseUrl ? PROBE_TIMEOUT_MS : CONNECTION_WRITE_TIMEOUT_MS
+    return request(conn, `/connections/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch), signal: AbortSignal.timeout(timeout) }, d => boxConnectionSchema.parse(d))
+}
+
+export async function probeCustomEndpoint(conn: EngineConnection, input: CustomProbeInput): Promise<CustomProbeResult> {
+    return request(conn, '/connections/probe', { method: 'POST', body: JSON.stringify(input), signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) }, d => customProbeResultSchema.parse(d))
+}
+
+export async function updateConnectionKeys(conn: EngineConnection, id: string, body: { set?: Record<string, string>; remove?: string[] }): Promise<string[]> {
+    return request(conn, `/connections/${encodeURIComponent(id)}/keys`, { method: 'PATCH', body: JSON.stringify(body), signal: AbortSignal.timeout(CONNECTION_WRITE_TIMEOUT_MS) }, d => engineAgentKeysListSchema.parse(d).keys)
+}
+
+export async function getConnectionUsage(conn: EngineConnection, id: string): Promise<BoxConnectionUsage> {
+    return request(conn, `/connections/${encodeURIComponent(id)}/usage`, { method: 'GET' }, d => connectionUsageSchema.parse(d))
+}
+
+// Answers with what the delete released rather than a bare 204: agents and automations that named
+// this connection are back on the Box default, and the UI is the only place that can say so.
+export async function deleteConnection(conn: EngineConnection, id: string): Promise<BoxConnectionUsage> {
+    return request(conn, `/connections/${encodeURIComponent(id)}`, { method: 'DELETE' }, d => deleteConnectionResultSchema.parse(d).released)
+}
