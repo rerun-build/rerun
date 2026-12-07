@@ -1,6 +1,8 @@
 export { ATTENTION_STATUS_META } from './attention'
 export { AttentionBuddy, BuddyPip } from './AttentionBuddy'
 export { CoworkerFace } from './CoworkerFace'
+export { CoworkerPortrait, PortraitFace, initialsOf, type PortraitArt } from './CoworkerPortrait'
+export { CoworkerPortraitsProvider, useCoworkerPortraits, type PortraitIdentity } from './coworker-portraits'
 export { InboxRow, InboxSurface } from './InboxSurface'
 export { MemberAvatar } from './MemberAvatar'
 export type { InboxAnnouncement, InboxEntry, InboxSurfaceProps, RowMenuProps } from './InboxSurface'

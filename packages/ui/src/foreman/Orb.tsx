@@ -4,6 +4,8 @@ import { usePrefersReducedMotion } from '../motion'
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { cn } from '../cn'
+import { CoworkerPortrait } from '../inbox/CoworkerPortrait'
+import { orbMood, useCoworkerPortraits, type PortraitIdentity } from '../inbox/coworker-portraits'
 import { useOnScreen } from '../iso-grid/hooks/useOnScreen'
 
 import { FOREMAN_BALL_FRAME, ForemanBall, foremanFacePose, foremanFaceRest } from './ForemanBall'
@@ -72,7 +74,24 @@ export type OrbProps = {
  * Le Foreman : une boule de verre indigo, deux yeux ronds sur une plaque sombre. Les quatre états ne
  * changent jamais la forme ni la matière, seulement le rythme du rebond, du reflet et du regard.
  */
-export function Orb({ state = 'idle', size, onClick, label, paused = false, gaze, facing = 'left', className }: OrbProps) {
+export function Orb(props: OrbProps) {
+    const portraits = useCoworkerPortraits()
+    return portraits ? <ChiefOfStaffPortrait {...props} identity={portraits.chiefOfStaff} /> : <GlassOrb {...props} />
+}
+
+// A white label workspace's Chief of Staff: its agency's picture, or its initials.
+function ChiefOfStaffPortrait({ state = 'idle', size, onClick, label, paused = false, className, identity }: OrbProps & { identity: PortraitIdentity }) {
+    const t = useKitTranslations()
+    const portrait = <CoworkerPortrait name={identity.name} imageUrl={identity.imageUrl} mood={orbMood(state)} size={size} animated={!paused} />
+    if (!onClick) return <span className={cn('relative block rounded-full', className)} style={{ width: size, height: size }}>{portrait}</span>
+    return (
+        <button type="button" aria-label={label ?? t('foreman.orbLabel')} onClick={onClick} className={cn('relative block cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background', className)} style={{ width: size, height: size }}>
+            {portrait}
+        </button>
+    )
+}
+
+function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, facing = 'left', className }: OrbProps) {
     const t = useKitTranslations()
     const reducedMotion = usePrefersReducedMotion()
     const rest = foremanFaceRest(facing)

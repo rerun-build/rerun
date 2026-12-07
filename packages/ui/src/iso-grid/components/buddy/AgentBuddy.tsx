@@ -2,6 +2,8 @@
 
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '../../../cn'
+import { CoworkerPortrait } from '../../../inbox/CoworkerPortrait'
+import { useCoworkerPortraits } from '../../../inbox/coworker-portraits'
 import { useBuddyBlinks } from '../../hooks/useBuddyBlinks'
 import { usePrefersReducedMotion } from '../../../motion'
 import { hashUnit } from '../../iso'
@@ -52,10 +54,20 @@ type AgentBuddyProps = {
     closesEyesAtRest?: boolean
     // Sits on the bottom corner its face is turned away from.
     badge?: ReactNode
+    // Its initials in a white label workspace, for a coworker its workspace does not list (a template's).
+    name?: string
     className?: string
 }
 
-export function AgentBuddy({ agentId, look: shownLook, mood = 'idle', size, animated = true, alive = false, facing = 'left', closesEyesAtRest = false, badge, className }: AgentBuddyProps) {
+// In a white label workspace a coworker wears its picture or its initials, never Rerun's buddy.
+export function AgentBuddy(props: AgentBuddyProps) {
+    const portraits = useCoworkerPortraits()
+    if (!portraits) return <BuddyFigure {...props} />
+    const known = portraits.coworkers.get(props.agentId)
+    return <CoworkerPortrait name={known?.name ?? props.name ?? ''} imageUrl={known?.imageUrl} mood={props.mood} size={props.size} animated={props.animated} badge={props.badge} className={props.className} />
+}
+
+function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated = true, alive = false, facing = 'left', closesEyesAtRest = false, badge, className }: AgentBuddyProps) {
     const worn = useBuddyLookOf(agentId)
     const look = shownLook ?? worn
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
