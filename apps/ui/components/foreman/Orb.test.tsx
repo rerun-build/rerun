@@ -13,15 +13,19 @@ let nextFrame = 0
 const FIRST_FRAME_AT = 0.037
 let now = FIRST_FRAME_AT
 let faceWrites = 0
+let frameRequests = 0
 let face: Element | null = null
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     frames = new Map()
     now = FIRST_FRAME_AT
     faceWrites = 0
+    frameRequests = 0
     face = null
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+        frameRequests++
         frames.set(++nextFrame, callback)
         return nextFrame
     })
@@ -46,6 +50,7 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root.unmount())
     container.remove()
+    vi.useRealTimers()
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
 })
@@ -58,6 +63,7 @@ function playFrames(count: number) {
     const before = faceWrites
     for (let index = 0; index < count; index++) {
         now += 1000 / 60
+        act(() => vi.advanceTimersByTime(1000 / 60))
         const due = [...frames.values()]
         frames.clear()
         const time = Math.floor(now * 10) / 10
@@ -86,6 +92,39 @@ describe('Orb', () => {
         const writes = playOneSecond()
         expect(writes).toBeGreaterThanOrEqual(29)
         expect(writes).toBeLessThanOrEqual(30)
+    })
+
+    // RER-766: drawing 15 times a second was not enough, the loop still asked for every frame, and each
+    // request makes the browser produce one. Two balls on screen kept the main thread busy at rest.
+    it('asks the browser for a frame only when an idle ball is due to move', () => {
+        act(() => root.render(createElement(Orb, { size: 40, state: 'idle' })))
+        playOneSecond()
+        frameRequests = 0
+        const writes = playOneSecond()
+        expect(writes).toBeGreaterThanOrEqual(14)
+        expect(frameRequests).toBeLessThanOrEqual(16)
+    })
+
+    it('asks for a frame only when a listening ball is due to move', () => {
+        act(() => root.render(createElement(Orb, { size: 40, state: 'listening' })))
+        playOneSecond()
+        frameRequests = 0
+        const writes = playOneSecond()
+        expect(writes).toBeGreaterThanOrEqual(29)
+        expect(frameRequests).toBeLessThanOrEqual(31)
+    })
+
+    // A timer fired later than the half frame it was given, on a busy main thread or Windows' coarse
+    // timers, missed the frame it aimed at: the ball fell to 12 frames a second.
+    it('keeps its pace when the browser fires timers late', () => {
+        const fakeSetTimeout = globalThis.setTimeout
+        vi.stubGlobal('setTimeout', (callback: () => void, delay: number) => fakeSetTimeout(callback, delay + 12))
+        act(() => root.render(createElement(Orb, { size: 40, state: 'idle' })))
+        playOneSecond()
+        frameRequests = 0
+        const writes = playOneSecond()
+        expect(writes).toBeGreaterThanOrEqual(14)
+        expect(frameRequests).toBeLessThanOrEqual(16)
     })
 
     it('keeps every frame while it thinks', () => {
