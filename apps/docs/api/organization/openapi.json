@@ -589,7 +589,7 @@
         },
         "/models": {
             "get": {
-                "description": "Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, the OpenRouter model behind each tier and the monthly cap of each workspace in dollars.",
+                "description": "Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, your `catalog` and the default monthly cap of a workspace in dollars. The catalogue starts with the three Rerun tiers (`rerun-fast`, `rerun-max`, `rerun-smart`), then your own OpenRouter models; a null `name`, `description` or `model` on a tier is Rerun's own. On the credit, your clients pick from the three tiers on Rerun's models. `tiers` repeats the models of the tiers for clients written before the catalogue.",
                 "operationId": "getModels",
                 "parameters": [],
                 "responses": {
@@ -599,6 +599,90 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "catalog": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "contextLength": {
+                                                        "anyOf": [
+                                                            {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 80,
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "id": {
+                                                        "maxLength": 48,
+                                                        "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                        "type": "string"
+                                                    },
+                                                    "model": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 120,
+                                                                "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 40,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "tier": {
+                                                        "anyOf": [
+                                                            {
+                                                                "enum": [
+                                                                    "fast",
+                                                                    "balanced",
+                                                                    "smart"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "description",
+                                                    "model",
+                                                    "contextLength",
+                                                    "tier"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
                                         "keyError": {
                                             "type": [
                                                 "string",
@@ -678,6 +762,7 @@
                                         "keyHint",
                                         "keyError",
                                         "tiers",
+                                        "catalog",
                                         "monthlyCapUsd"
                                     ],
                                     "type": "object"
@@ -704,7 +789,7 @@
                         ]
                     }
                 ],
-                "summary": "Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, the OpenRouter model behind each tier and the monthly cap of each workspace in dollars.",
+                "summary": "Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, your `catalog` and the default monthly cap of a workspace in dollars.",
                 "tags": [
                     "models"
                 ],
@@ -717,7 +802,7 @@
                 }
             },
             "patch": {
-                "description": "Change where your clients' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace back on the credit. `tiers` names the OpenRouter model behind `fast`, `balanced` and `smart` (null keeps Rerun's). `monthlyCapUsd` stops a workspace for the rest of the calendar month once it spent that much of your key. Owner keys only.",
+                "description": "Change where your clients' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace without a key of its own back on the credit. `catalog` replaces your catalogue: each entry has an `id` your clients' coworkers are pinned on (lowercase letters, digits, dots and dashes), a `name`, a short `description` and an OpenRouter `model`, checked against OpenRouter's list, which also gives its context window. The three tiers always stay first, whatever you send. `tiers` only changes the model behind `fast`, `balanced` and `smart` (null keeps Rerun's). `monthlyCapUsd` stops a workspace that follows your defaults for the rest of the calendar month once it spent that much on a key. Owner keys only.",
                 "operationId": "updateModels",
                 "parameters": [],
                 "requestBody": {
@@ -725,6 +810,88 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "catalog": {
+                                        "items": {
+                                            "properties": {
+                                                "contextLength": {
+                                                    "anyOf": [
+                                                        {
+                                                            "exclusiveMinimum": 0,
+                                                            "maximum": 9007199254740991,
+                                                            "type": "integer"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "description": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 80,
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "id": {
+                                                    "maxLength": 48,
+                                                    "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                    "type": "string"
+                                                },
+                                                "model": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 120,
+                                                            "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "name": {
+                                                    "anyOf": [
+                                                        {
+                                                            "maxLength": 40,
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "tier": {
+                                                    "anyOf": [
+                                                        {
+                                                            "enum": [
+                                                                "fast",
+                                                                "balanced",
+                                                                "smart"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "name",
+                                                "description",
+                                                "model"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 100,
+                                        "type": "array"
+                                    },
                                     "key": {
                                         "anyOf": [
                                             {
@@ -811,6 +978,90 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "catalog": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "contextLength": {
+                                                        "anyOf": [
+                                                            {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 9007199254740991,
+                                                                "type": "integer"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 80,
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "id": {
+                                                        "maxLength": 48,
+                                                        "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                        "type": "string"
+                                                    },
+                                                    "model": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 120,
+                                                                "pattern": "^[a-z0-9][\\w.-]*\\/[\\w.:-]+$",
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "name": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 40,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "tier": {
+                                                        "anyOf": [
+                                                            {
+                                                                "enum": [
+                                                                    "fast",
+                                                                    "balanced",
+                                                                    "smart"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "description",
+                                                    "model",
+                                                    "contextLength",
+                                                    "tier"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
                                         "keyError": {
                                             "type": [
                                                 "string",
@@ -890,6 +1141,7 @@
                                         "keyHint",
                                         "keyError",
                                         "tiers",
+                                        "catalog",
                                         "monthlyCapUsd"
                                     ],
                                     "type": "object"
@@ -4711,6 +4963,57 @@
                                         "maxItems": 50,
                                         "type": "array"
                                     },
+                                    "models": {
+                                        "description": "Models of its own: the entries of your catalogue it may pick (`allowed`, null for all), the one its coworkers start on and its monthly cap in dollars. Left out, it follows your Models page. Owner keys only.",
+                                        "properties": {
+                                            "allowed": {
+                                                "anyOf": [
+                                                    {
+                                                        "items": {
+                                                            "maxLength": 48,
+                                                            "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                            "type": "string"
+                                                        },
+                                                        "maxItems": 100,
+                                                        "type": "array"
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            },
+                                            "defaultModel": {
+                                                "anyOf": [
+                                                    {
+                                                        "maxLength": 48,
+                                                        "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            },
+                                            "monthlyCapUsd": {
+                                                "anyOf": [
+                                                    {
+                                                        "exclusiveMinimum": 0,
+                                                        "maximum": 100000,
+                                                        "type": "number"
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "allowed",
+                                            "defaultModel",
+                                            "monthlyCapUsd"
+                                        ],
+                                        "type": "object"
+                                    },
                                     "name": {
                                         "maxLength": 60,
                                         "minLength": 1,
@@ -7818,6 +8121,382 @@
                 }
             }
         },
+        "/workspaces/{workspaceId}/models": {
+            "get": {
+                "description": "Read the models of one workspace: `settings` null while it follows your Models page, else the entries of your catalogue it may pick (`allowed`, null for all), its default model and its monthly cap. Also the last 4 characters of its own OpenRouter key, why OpenRouter refused it if it did, and what it spent on a key since the month began, in dollars.",
+                "operationId": "getWorkspaceModels",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "keyError": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "refused",
+                                                        "out_of_funds"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "keyHint": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "settings": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "allowed": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "items": {
+                                                                        "maxLength": 48,
+                                                                        "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                                        "type": "string"
+                                                                    },
+                                                                    "maxItems": 100,
+                                                                    "type": "array"
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "defaultModel": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "maxLength": 48,
+                                                                    "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "monthlyCapUsd": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "exclusiveMinimum": 0,
+                                                                    "maximum": 100000,
+                                                                    "type": "number"
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "allowed",
+                                                        "defaultModel",
+                                                        "monthlyCapUsd"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "spentThisMonthUsd": {
+                                            "type": "number"
+                                        }
+                                    },
+                                    "required": [
+                                        "settings",
+                                        "keyHint",
+                                        "keyError",
+                                        "spentThisMonthUsd"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read the models of one workspace: `settings` null while it follows your Models page, else the entries of your catalogue it may pick (`allowed`, null for all), its default model and its monthly cap.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_workspace_models`.",
+                    "metadata": {
+                        "sidebarTitle": "Get workspace models",
+                        "title": "Get workspace models"
+                    }
+                }
+            },
+            "put": {
+                "description": "Give one workspace models of its own (`settings`), or `settings: null` to put it back on your Models page. `key` gives it its own OpenRouter key, which pays for its models instead of yours (checked with OpenRouter first, never returned, never reaches the client), or removes it with null. Either may be left out. A model it is not allowed is refused by Rerun and leaves its pickers. A new default model is set on its machine first: a machine that does not answer refuses the change, try again once it is up. Owner keys only.",
+                "operationId": "updateWorkspaceModels",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "key": {
+                                        "anyOf": [
+                                            {
+                                                "maxLength": 300,
+                                                "minLength": 10,
+                                                "type": "string"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "settings": {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "allowed": {
+                                                        "anyOf": [
+                                                            {
+                                                                "items": {
+                                                                    "maxLength": 48,
+                                                                    "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                                    "type": "string"
+                                                                },
+                                                                "maxItems": 100,
+                                                                "type": "array"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "defaultModel": {
+                                                        "anyOf": [
+                                                            {
+                                                                "maxLength": 48,
+                                                                "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                                "type": "string"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    },
+                                                    "monthlyCapUsd": {
+                                                        "anyOf": [
+                                                            {
+                                                                "exclusiveMinimum": 0,
+                                                                "maximum": 100000,
+                                                                "type": "number"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "allowed",
+                                                    "defaultModel",
+                                                    "monthlyCapUsd"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "keyError": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "refused",
+                                                        "out_of_funds"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "keyHint": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "settings": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "allowed": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "items": {
+                                                                        "maxLength": 48,
+                                                                        "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                                        "type": "string"
+                                                                    },
+                                                                    "maxItems": 100,
+                                                                    "type": "array"
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "defaultModel": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "maxLength": 48,
+                                                                    "pattern": "^[a-z0-9][a-z0-9.-]*$",
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "monthlyCapUsd": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "exclusiveMinimum": 0,
+                                                                    "maximum": 100000,
+                                                                    "type": "number"
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "allowed",
+                                                        "defaultModel",
+                                                        "monthlyCapUsd"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        },
+                                        "spentThisMonthUsd": {
+                                            "type": "number"
+                                        }
+                                    },
+                                    "required": [
+                                        "settings",
+                                        "keyHint",
+                                        "keyError",
+                                        "spentThisMonthUsd"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Give one workspace models of its own (`settings`), or `settings: null` to put it back on your Models page.",
+                "tags": [
+                    "models"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `update_workspace_models`.",
+                    "metadata": {
+                        "sidebarTitle": "Update workspace models",
+                        "title": "Update workspace models"
+                    }
+                }
+            }
+        },
         "/workspaces/{workspaceId}/restore": {
             "post": {
                 "description": "Bring an archived workspace back, while the quantity paid for leaves room for it.",
@@ -8558,7 +9237,7 @@
         },
         {
             "name": "models",
-            "description": "Where the coworkers of your workspaces get their models: the Rerun credit or your own OpenRouter key.",
+            "description": "Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.",
             "x-group": "Models"
         },
         {

@@ -270,16 +270,40 @@ What you set on **Access** is the default of every workspace. To give one worksp
 
 ## Models
 
-**Models** sets who pays for the AI models of your clients' coworkers. It is for owners.
+**Models** sets who pays for the AI models of your clients' coworkers, and which models they pick from. It is for owners.
+
+### Paid by
 
 - **Your credit**, the default: the models spend the [credit](#credit) you hand out to each workspace.
 - **Your OpenRouter key**: Rerun calls the models with your own [OpenRouter](https://openrouter.ai) key, for every workspace you run. Your credit then only pays for paid data, and a workspace runs even if you never gave it credit.
 
-Paste your key under **OpenRouter key** and click **Save key**: Rerun checks it with OpenRouter, keeps it encrypted, and only ever shows its last 4 characters. It never reaches your clients' machines. **Remove key** asks you to confirm, then puts every workspace back on your credit: one you gave no credit stops.
+Paste your key under **OpenRouter key** and click **Save key**: Rerun checks it with OpenRouter, keeps it encrypted, and only ever shows its last 4 characters. It never reaches your clients' machines. **Remove key** asks you to confirm, then puts every workspace without a key of its own back on your credit: one you gave no credit stops. If OpenRouter refuses your key (revoked, out of funds), the coworkers stop and **Models** says why until a call goes through again.
 
-Under **Models**, name the OpenRouter model behind each level your clients pick, **Fast**, **Balanced** and **Smart**, for example `anthropic/claude-sonnet-4.5`. A level left empty keeps Rerun's model. Rerun checks each name against OpenRouter's list when you save, and refuses one it does not find. Your clients see the levels, never the key. To keep them on one level only, turn off **Model choice** on [Access](#access).
+### Catalog
 
-**Monthly cap**, in dollars, stops a workspace for the rest of the calendar month once it has spent that much of your key; its people read that they are out of credit. Rerun adds up the month about once a minute, so a busy workspace can go a little past the cap before it stops. If OpenRouter refuses your key (revoked, out of funds), the coworkers stop and **Models** says why until a call goes through again.
+The **Catalog** is the list of models your clients pick from. It starts with the three Rerun levels, **Fast**, **Balanced** and **Smart**: they keep their name in Rerun, so the coworkers already set on one keep running. Click the pencil of a level to rename it, change its short description, or run it on another OpenRouter model; **Use the built-in model** puts it back on Rerun's. They cannot be removed.
+
+On your OpenRouter key, **Add a model** searches OpenRouter's whole list, by name, vendor or id, with the context window and the price of each model. Pick one to add it, then give it the name and the short description your clients read. Add as many as you like; the bin removes one. Rerun checks every new model against OpenRouter's list when you save, and refuses one it does not find. A coworker set on a model you removed runs on **Balanced** until someone picks another one.
+
+On your credit, your clients pick from the three Rerun levels, on Rerun's models: your own models need your key.
+
+Your clients see the names you gave, never the key. To keep each coworker on the model it has, turn off **Model choice** on [Access](#access).
+
+### Monthly cap
+
+**Monthly cap**, under your key, is how much a workspace may spend on a key, in dollars, in a calendar month. Once it has, its coworkers stop for the rest of the month and its people read that they are out of credit. Rerun adds up the month about once a minute, so a busy workspace can go a little past the cap before it stops. Each workspace can have its own.
+
+### The models of one workspace
+
+Open a workspace: its **Models** section follows your **Models** page while **Use your defaults** is on. Turn it off to give that workspace models of its own:
+
+- tick the models of your catalog it may pick, all of them by default. A model it is not allowed leaves its pickers, and Rerun refuses it if a coworker asks for it anyway. If none of its models is left in your catalog (you removed them, or a key went and the workspace is back on the three levels), it picks from the whole catalog again;
+- **Make default** names the model its new coworkers start on. Rerun sets it on the workspace's machine as you save: if the machine does not answer, nothing is saved and you try again. A workspace with no machine yet starts on it once it has one;
+- **Monthly cap** replaces your default cap for that workspace. **This month** beside it shows what the workspace spent on a key since the month began.
+
+**Its own OpenRouter key** stands apart from **Use your defaults**: a workspace with a key of its own runs on it, even while it follows your defaults, and spends neither your key nor your credit. Rerun keeps it like yours: checked with OpenRouter, encrypted, the last 4 characters shown, never on your client's machine. Without one, the workspace runs on your key, or on your credit. If OpenRouter refuses it, the workspace's page says so.
+
+A workspace's settings follow your **Access** and **Models** pages each on their own: a workspace can have models of its own and still follow your default access, or the other way around.
 
 ## Billing
 

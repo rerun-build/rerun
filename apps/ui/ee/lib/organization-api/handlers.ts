@@ -16,6 +16,7 @@ import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
 import { storedTheme } from '@/ee/services/organization-brand.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
+import { checkWorkspaceModelSettings, loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
 import { createOrganizationWebhook, deleteOrganizationWebhook, listOrganizationWebhooks } from '@/ee/services/organization-webhooks.service'
 import { inviteTeamMember, listOrganizationTeam, removeTeamMember, revokeTeamInvitation } from '@/ee/services/organization-team.service'
 import {
@@ -122,6 +123,11 @@ async function invitationUrl(ctx: OrganizationContext, workspaceId: number, emai
 
 const coworkerTool = (call: OrganizationApiCall, workspaceId: number, name: string, args: Record<string, unknown>) => runAccountTool(call.ctx, call.key.access, workspaceId, name, args) as Promise<Record<string, unknown>>
 
+// The API answers what its schema says, without the catalogue the console draws the section with.
+function workspaceModelsView({ settings, keyHint, keyError, spentThisMonthUsd }: WorkspaceModelsView) {
+    return { settings, keyHint, keyError, spentThisMonthUsd }
+}
+
 export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<N> } = {
     getOrganization: async ({ ctx }) => organizationView(ctx),
 
@@ -152,7 +158,11 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     },
 
     createWorkspace: async ({ ctx }, { body }) => {
+        // Models of its own spend the organization's money, as on the Models page: an owner's key, and
+        // checked against the catalogue before anything is made.
+        const models = body.models ? await checkWorkspaceModelSettings(ctx, body.models) : null
         const created = await createOrganizationWorkspaceFor(ctx, { name: body.name, locale: body.locale, externalId: body.externalId ?? null, members: body.members }, body.credits ? { credits: body.credits, requestId: randomUuid() } : null)
+        if (!created.replayed && models) await saveWorkspaceModels(ctx, created.workspaceId, { settings: models })
         if (!created.replayed && (body.boxes.length > 0 || body.coworkers.length > 0 || body.templates.length > 0)) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: body.boxes, coworkers: body.coworkers, templates: body.templates })
         const members = await Promise.all(created.invited.map(async email => ({ email, inviteUrl: await invitationUrl(ctx, created.workspaceId, email) })))
         return { workspace: await readWorkspace(ctx, created.workspaceId), members, replayed: created.replayed, creditMoved: !created.creditFailed }
@@ -325,6 +335,8 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     getModels: async ({ ctx }) => loadOrganizationModels(ctx),
     updateModels: async ({ ctx }, { body }) => saveOrganizationModels(ctx, body),
+    getWorkspaceModels: async ({ ctx }, { params }) => workspaceModelsView(await loadWorkspaceModels(ctx, params.workspaceId)),
+    updateWorkspaceModels: async ({ ctx }, { params, body }) => workspaceModelsView(await saveWorkspaceModels(ctx, params.workspaceId, body)),
 
     listWebhooks: async ({ ctx }) => ({ webhooks: await listOrganizationWebhooks(ctx) }),
     createWebhook: async ({ ctx }, { body }) => createOrganizationWebhook(ctx, body),

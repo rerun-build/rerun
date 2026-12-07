@@ -152,7 +152,9 @@ A template copies coworkers of one of your workspaces, to install them in others
 
 ## Models of your clients
 
-`GET /models` reads who pays for your clients' models: `rerun_credit` or `own_key`, with the last 4 characters of your OpenRouter key, the model behind each level and the monthly cap per workspace. `PATCH /models` changes them; an owner key can send a new `key`, which Rerun checks with OpenRouter and never returns. See [Models](/organizations#models).
+`GET /models` reads who pays for your clients' models (`rerun_credit` or `own_key`), the last 4 characters of your OpenRouter key, your `catalog` and the default monthly cap of a workspace. The catalog starts with the three Rerun levels, `rerun-fast`, `rerun-max` and `rerun-smart`, then your own OpenRouter models, each with the `id` coworkers are set on, a `name`, a `description` and its OpenRouter `model`. `PATCH /models` changes them, an owner key only: a new `key`, which Rerun checks with OpenRouter and never returns, or a whole new `catalog`, whose three levels always stay first.
+
+`GET /workspaces/{workspaceId}/models` reads the models of one workspace: `settings` (`null` while it follows your Models page, else `allowed`, `defaultModel` and `monthlyCapUsd`), the last 4 characters of its own key and what it spent on a key this month. `PUT /workspaces/{workspaceId}/models` changes them, an owner key only: `settings: null` puts it back on your Models page, `key` gives it its own OpenRouter key or removes it with `null`. A new default model is set on the workspace's machine first: if the machine does not answer, nothing changes and you try again. `models` on [Create a workspace](/api/organization/provision) sets them from the start. See [Models](/organizations#models).
 
 ## A suspended organization
 

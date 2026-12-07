@@ -3,7 +3,7 @@ import { z } from 'zod'
 import type { HubMethod } from './hub-endpoint.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
-import { organizationModelsSchema, updateOrganizationModelsSchema } from './organization-models.js'
+import { organizationModelsSchema, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, workspaceModelSettingsSchema, workspaceModelsSchema } from './organization-models.js'
 import { workspaceSettingsSchema } from './workspace-features.js'
 import { organizationThemeSchema } from './theme-variables.js'
 
@@ -268,6 +268,7 @@ export const createOrganizationWorkspaceSchema = z.object({
     boxes: z.array(newBoxSchema).max(20).default([]).describe('Created once the machine of the workspace is up: follow `setup`.'),
     coworkers: z.array(newCoworkerSchema).max(50).default([]).describe('Created in their Box once the Boxes are up: follow `setup`.'),
     templates: z.array(templateToInstallSchema).max(20).default([]).describe('Templates of the organization, installed after the Boxes and the coworkers: follow `setup`.'),
+    models: workspaceModelSettingsSchema.optional().describe('Models of its own: the entries of your catalogue it may pick (`allowed`, null for all), the one its coworkers start on and its monthly cap in dollars. Left out, it follows your Models page. Owner keys only.'),
 })
 export type CreateOrganizationWorkspaceInput = z.infer<typeof createOrganizationWorkspaceSchema>
 
@@ -774,7 +775,7 @@ export const organizationApi = {
         method: 'GET',
         path: '/models',
         access: 'read',
-        description: 'Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, the OpenRouter model behind each tier and the monthly cap of each workspace in dollars.',
+        description: 'Read where the coworkers of your workspaces get their models: `rerun_credit` (the credit you hand out) or `own_key` (your OpenRouter key, called by Rerun for them; the credit then only pays for paid data), the last 4 characters of the key, your `catalog` and the default monthly cap of a workspace in dollars. The catalogue starts with the three Rerun tiers (`rerun-fast`, `rerun-max`, `rerun-smart`), then your own OpenRouter models; a null `name`, `description` or `model` on a tier is Rerun\'s own. On the credit, your clients pick from the three tiers on Rerun\'s models. `tiers` repeats the models of the tiers for clients written before the catalogue.',
         response: organizationModelsSchema,
     }),
     updateModels: operation({
@@ -782,9 +783,27 @@ export const organizationApi = {
         path: '/models',
         access: 'write',
         ownerOnly: true,
-        description: 'Change where your clients\' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace back on the credit. `tiers` names the OpenRouter model behind `fast`, `balanced` and `smart` (null keeps Rerun\'s). `monthlyCapUsd` stops a workspace for the rest of the calendar month once it spent that much of your key. Owner keys only.',
+        description: 'Change where your clients\' models come from. `key` sets your OpenRouter key (checked with OpenRouter first, never returned) or removes it with null, which puts every workspace without a key of its own back on the credit. `catalog` replaces your catalogue: each entry has an `id` your clients\' coworkers are pinned on (lowercase letters, digits, dots and dashes), a `name`, a short `description` and an OpenRouter `model`, checked against OpenRouter\'s list, which also gives its context window. The three tiers always stay first, whatever you send. `tiers` only changes the model behind `fast`, `balanced` and `smart` (null keeps Rerun\'s). `monthlyCapUsd` stops a workspace that follows your defaults for the rest of the calendar month once it spent that much on a key. Owner keys only.',
         body: updateOrganizationModelsSchema,
         response: organizationModelsSchema,
+    }),
+    getWorkspaceModels: operation({
+        method: 'GET',
+        path: '/workspaces/{workspaceId}/models',
+        access: 'read',
+        description: 'Read the models of one workspace: `settings` null while it follows your Models page, else the entries of your catalogue it may pick (`allowed`, null for all), its default model and its monthly cap. Also the last 4 characters of its own OpenRouter key, why OpenRouter refused it if it did, and what it spent on a key since the month began, in dollars.',
+        params: workspacePath,
+        response: workspaceModelsSchema,
+    }),
+    updateWorkspaceModels: operation({
+        method: 'PUT',
+        path: '/workspaces/{workspaceId}/models',
+        access: 'write',
+        ownerOnly: true,
+        description: 'Give one workspace models of its own (`settings`), or `settings: null` to put it back on your Models page. `key` gives it its own OpenRouter key, which pays for its models instead of yours (checked with OpenRouter first, never returned, never reaches the client), or removes it with null. Either may be left out. A model it is not allowed is refused by Rerun and leaves its pickers. A new default model is set on its machine first: a machine that does not answer refuses the change, try again once it is up. Owner keys only.',
+        params: workspacePath,
+        body: updateWorkspaceModelsSchema,
+        response: workspaceModelsSchema,
     }),
 
     listWebhooks: operation({

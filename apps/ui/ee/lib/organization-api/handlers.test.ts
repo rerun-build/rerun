@@ -81,6 +81,12 @@ describe('createWorkspace', () => {
         expect(mocks.startSetup).not.toHaveBeenCalled()
     })
 
+    // A refusal after the creation would leave a workspace made, and its retry `replayed` without them.
+    it('refuses models outside the catalogue before making anything', async () => {
+        await expect(run('createWorkspace', { body: { name: 'Globex', models: { allowed: ['gone'], defaultModel: null, monthlyCapUsd: null } } })).rejects.toMatchObject({ code: 'workspaceModelsNoneAllowed' })
+        expect(world.rows('workspaces').filter(row => row.name === 'Globex')).toHaveLength(0)
+    })
+
     it('says when the starting credit could not move', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {})
         await expect(run('createWorkspace', { body: { name: 'Globex', credits: 50 } })).resolves.toMatchObject({ creditMoved: false })

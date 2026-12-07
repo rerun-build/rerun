@@ -23,7 +23,7 @@ const TAGS = [
     { name: 'organization', label: 'Organization', description: 'The organization itself: its brand, its status, the workspaces it holds against the quantity paid for.' },
     { name: 'workspaces', label: 'Workspaces', description: 'One workspace per client: create, read, rename, archive, restore and delete them.' },
     { name: 'access', label: 'Access', description: 'What the clients of your workspaces may do: the defaults of the organization and the settings of each workspace.' },
-    { name: 'models', label: 'Models', description: 'Where the coworkers of your workspaces get their models: the Rerun credit or your own OpenRouter key.' },
+    { name: 'models', label: 'Models', description: 'Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.' },
     { name: 'members', label: 'Members', description: 'The people of a client workspace and their pending invitations.' },
     { name: 'boxes', label: 'Boxes', description: 'The Boxes of a client workspace and who reaches each one.' },
     { name: 'coworkers', label: 'Coworkers', description: 'The coworkers of a client workspace.' },

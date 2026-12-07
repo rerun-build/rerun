@@ -52,6 +52,7 @@ curl https://app.rerun.build/api/organization/v1/workspaces \
 | `boxes` | Up to 20 Boxes, by name, 1 to 60 characters each, in the order they read on the board |
 | `coworkers` | Up to 50 coworkers. Each one needs a `name` and the `box` it goes in, by the name of a Box of `boxes` or of one the workspace already has. `soul` (up to 50,000 characters) is who the coworker is. Every other argument of [`create_agent`](/api/tools/agents#create_agent) is accepted too |
 | `templates` | Up to 20 [templates](/api/organization/overview#templates) of your organization, by `id`, from [List templates](/api/organization/reference/templates/list-templates). `box` names the Box their coworkers go in; without it they go in the first Box, made if there is none. Each one adds a copy of its coworkers, whoever the template is offered to |
+| `models` | Models of its own, an owner key only: `allowed` (the ids of your [catalog](/organizations#catalog) it may pick, `null` for all), `defaultModel` (the one its coworkers start on, `null` for Balanced, or the first allowed without it) and `monthlyCapUsd` (`null` for no cap). Leave it out and it follows your Models page. Give it its own OpenRouter key afterwards with [Update workspace models](/api/organization/reference/models/update-workspace-models) |
 
 The call answers `201`:
 
