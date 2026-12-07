@@ -6,7 +6,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { inboxCount, mentionRowOf, type InboxRowItem } from '@/components/inbox/inbox'
 import { cachedInbox } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
-import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
+import { reloadWorkspaceAgents, useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { digestOf } from '@/lib/digest'
 import { setBadge } from '@/notifications/push'
 
@@ -85,6 +85,11 @@ export function InboxProvider({ children }: { children: ReactNode }) {
                 // every delete of the table, in every workspace, and only one the inbox shows reads again.
                 .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'sessions' }, payload => {
                     if (shownSessions.current.has(payload.old.id)) changed()
+                })
+                // A coworker created while the app is open: the list is read again, and the channel
+                // opens again with its sessions named.
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'agents', filter: `workspace_id=eq.${workspaceId}` }, () => {
+                    if (accessToken && workspaceId) reloadWorkspaceAgents({ accessToken, workspaceId })
                 })
                 .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `workspace_id=eq.${workspaceId}` }, changed)
                 .on('postgres_changes', { event: '*', schema: 'public', table: 'session_reads', filter: `user_id=eq.${userId}` }, changed)
