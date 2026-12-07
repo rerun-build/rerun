@@ -5,7 +5,6 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutDown, interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
-import { PagerGestureContext } from './ConversationPager'
 
 import { useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
@@ -117,7 +116,6 @@ type SwipeToQuoteProps = { side: QuoteSide; messageId: string; text: string; chi
 // the swipe and turns brand once letting go quotes it. A vertical move scrolls the thread.
 export function SwipeToQuote({ side, messageId, text, children }: SwipeToQuoteProps) {
     const reply = useContext(QuoteReplyContext)
-    const pagerGesture = useContext(PagerGestureContext)
     const key = useId()
     const theme = useTheme()
     const viewRef = useRef<ViewInstance>(null)
@@ -170,7 +168,6 @@ export function SwipeToQuote({ side, messageId, text, children }: SwipeToQuotePr
             armed.value = false
             offset.value = withTiming(0, { duration: 220 })
         })
-    if (pagerGesture) pan.blocksExternalGesture(pagerGesture)
 
     const bubbleStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.value }] }))
     const hintStyle = useAnimatedStyle(() => {

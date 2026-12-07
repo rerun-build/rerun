@@ -28,7 +28,7 @@ function Ramp({ id, color, height, stops }: { id: string; color: string; height:
 // background that settles it. Over a screen already blurred (the Foreman's overlay) the veil stays off.
 export function ProgressiveBlur({ height, veiled = true }: { height: number; veiled?: boolean }) {
     const theme = useTheme()
-    // The pager keeps neighbouring conversations mounted: each blur names its own gradients.
+    // A thread stacks over its General, both mounted: each blur names its own gradients.
     const id = useId().replace(/[^a-zA-Z0-9]/g, '')
     return (
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { top: undefined, height }]}>

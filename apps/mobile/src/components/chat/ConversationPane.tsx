@@ -46,7 +46,6 @@ import { uploadAttachments, type ComposerAttachment } from './attachments'
 import { PinnedSkillProposal } from './cards/SkillProposalRow'
 import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
-import { useHoldPageAwake } from './ConversationPager'
 import { EditingBanner } from './EditingBanner'
 import { ErrorCard, errorCardActions } from './ErrorCard'
 import { LimitPauseDivider } from './LimitPauseDivider'
@@ -171,7 +170,6 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         },
     })
     const queue = useQueuedMessage(`${coworker.id}-${chat.sessionId ?? 'new'}`)
-    useHoldPageAwake(chat.busy || queue.queue.length > 0)
     const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
     const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
     // A decision lifts the wait the proposal raised on the session, as on the web.
