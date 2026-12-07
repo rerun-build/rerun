@@ -73,7 +73,7 @@ function statusFromEngine(statuses: Map<string, string> | null, engineAgentId: s
 
 export type AgentHealthResult = {
     statuses: Record<string, AgentStatus | 'unconfigured'>
-    // Appels agent→agent en cours (call_agent). source/target = ids Supabase.
+    // In-flight agent-to-agent calls (call_agent). source/target are Supabase ids.
     links: AgentLink[]
     // The Boxes the caller reaches right now: the board drops one it still draws that is not listed,
     // its access having been taken away since it loaded.
@@ -121,7 +121,7 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
         return { statuses: Object.fromEntries(agents.map(agent => [agent.id, 'offline' as const])), links: [], spaceIds }
     }
 
-    // engine agent id → Supabase id, pour retrouver l'agent appelant.
+    // engine agent id to Supabase id, to find the calling agent.
     const engineToSupabase = new Map<string, string>()
     for (const a of agents) if (a.engine_agent_id) engineToSupabase.set(a.engine_agent_id, a.id)
 
@@ -141,7 +141,7 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
         statuses[agent.id] = agent.engine_agent_id ? statusFromEngine(engineStatuses, agent.engine_agent_id) : 'unconfigured'
     }
 
-    // Pour chaque agent occupé, retrouver l'appelant → arête source→target.
+    // For each busy agent, find the caller: a source-to-target edge.
     const busy = agents.filter(a => a.engine_agent_id && statuses[a.id] === 'working')
     const edges = await Promise.all(
         busy.map(async agent => {

@@ -37,7 +37,7 @@ export function PanelEditorFooter({ children }: { children: ReactNode }) {
 type PanelDeleteButtonProps = Omit<ComponentProps<typeof Button>, 'children' | 'variant' | 'size' | 'loading'> & {
     label: string
     busy?: boolean
-    // Faux quand le bouton n'est qu'un trigger d'AlertDialog : la dialog porte alors la confirmation.
+    // False when the button is only an AlertDialog trigger: the dialog then carries the confirmation.
     confirm?: boolean
     confirmTitle?: string
     confirmDescription?: ReactNode
@@ -45,7 +45,7 @@ type PanelDeleteButtonProps = Omit<ComponentProps<typeof Button>, 'children' | '
     size?: 'icon-sm' | 'icon-xs'
 }
 
-// La confirmation passe par une dialog, sauf quand l'appelant en fournit déjà une.
+// Confirmation goes through a dialog, unless the caller already provides one.
 export function PanelDeleteButton({ label, busy = false, confirm = true, confirmTitle, confirmDescription, confirmLabel, size = 'icon-sm', className, onClick, ...props }: PanelDeleteButtonProps) {
     const t = useTranslations('ui')
     const button = (

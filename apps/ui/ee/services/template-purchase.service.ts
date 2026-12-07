@@ -296,7 +296,7 @@ export async function refundTemplatePurchase(charge: Stripe.Charge): Promise<voi
             kind: 'refund',
             grossCents: -(refunded - recorded.grossCents),
             // Mirrored from the original line so a partial refund gives back its own share of the tax
-            // and of the fee, rather than a figure recomputed under whatever the barème says today.
+            // and of the fee, rather than a figure recomputed under whatever the rate card says today.
             split: { taxCents: owed.taxCents - recorded.taxCents, feeCents: owed.feeCents - recorded.feeCents, netCents: owed.netCents - recorded.netCents },
             currency: charge.currency ?? 'usd',
             // The first refund keeps the key every line written so far carries; a later one is keyed on

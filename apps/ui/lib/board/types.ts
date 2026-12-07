@@ -28,8 +28,8 @@ export type SessionEntry = {
     limitResumesAt?: string | null
 }
 
-// Lien « vivant » entre deux agents : un appel en cours (call_agent) de `source` vers `target`.
-// Dérivé en temps réel des runs/sessions de l'engine (cf. checkAllAgentsHealth).
+// "Live" link between two agents: a call in progress (call_agent) from `source` to `target`.
+// Derived in real time from the engine's runs/sessions (see checkAllAgentsHealth).
 export type AgentLink = {
     source: string
     target: string

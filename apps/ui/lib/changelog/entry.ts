@@ -56,12 +56,12 @@ export function toRow(input: ChangelogEntryInput): Database['public']['Tables'][
     }
 }
 
-// Une annonce ne choisit jamais sa date : le « déjà lu » de chaque personne est un curseur, donc une
-// entrée antidatée passe sous le curseur de tout le monde et n'est montrée à personne. Publier,
-// c'est maintenant ; dépublier remet à null.
+// An announcement never picks its date: each person's "already read" is a cursor, so a backdated
+// entry falls under everyone's cursor and is shown to nobody. Publishing means now; unpublishing
+// resets to null.
 //
-// `backdated` est l'exception voulue : une entrée rétroactive, écrite pour la page publique, porte
-// la date où la nouveauté est sortie, justement pour n'apparaître en vignette chez personne.
+// `backdated` is the deliberate exception: a retroactive entry, written for the public page, carries
+// the date the novelty shipped, precisely so it appears as a thumbnail for nobody.
 export function publishedAtFor(publish: boolean, existing: string | null, backdated?: string): string | null {
     if (!publish) return null
     if (backdated) return new Date(backdated).toISOString()

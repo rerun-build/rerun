@@ -41,9 +41,9 @@ export function useTemplateImportFlow({ onDone }: { onDone: () => void }) {
                 openBilling(undefined, 'template_link')
                 return
             }
-            // Pas de gate sur le nombre d'agents : le lot s'installe en entier, et ce qui dépasse le
-            // plan atterrit éteint (reportInstall le dit). Le paywall se mérite au clic sur un agent
-            // verrouillé, pas avant d'avoir vu ce que la template pose.
+            // No gate on the number of agents: the batch installs in full, and what exceeds the plan lands
+            // switched off (reportInstall says so). The paywall is earned on clicking a locked agent, not before
+            // seeing what the template puts down.
         } else {
             track('first_agent_created', { template: template.slug })
         }

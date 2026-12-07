@@ -70,7 +70,7 @@ function UploadRow({ item, onCancel, onRetry }: { item: UploadItem; onCancel: (i
 export function UploadTray({ items, totalProgress, onCancel, onRetry, onDismiss }: UploadTrayProps) {
     const t = useTranslations('ui.upload')
     const [expanded, setExpanded] = useState(false)
-    // `null` = personne n'a touché au chevron, le tray suit la règle automatique.
+    // `null` = nobody touched the chevron, the tray follows the automatic rule.
     const [open, setOpen] = useState<boolean | null>(null)
     const reduceMotion = usePrefersReducedMotion()
     const listId = useId()
@@ -80,7 +80,7 @@ export function UploadTray({ items, totalProgress, onCancel, onRetry, onDismiss 
     const done = items.filter(item => item.status === 'done').length
     const failed = items.filter(item => item.status === 'error').length
     const settled = done + failed === items.length
-    // Une fois tout monté sans casse, la liste n'a plus rien à dire et rend le bas du panneau.
+    // Once everything is mounted without a hitch, the list has nothing left to say and gives the bottom of the panel back.
     const isOpen = open ?? !(settled && failed === 0)
 
     // A dropped folder can carry hundreds of files, and rendering a row per file turns the panel into
@@ -93,7 +93,7 @@ export function UploadTray({ items, totalProgress, onCancel, onRetry, onDismiss 
 
     return (
         <div className="absolute inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 backdrop-blur">
-            {/* `relative` sur les enfants sinon les hachures, absolues, se peindraient par-dessus. */}
+            {/* `relative` on the children, otherwise the hatches, being absolute, would paint on top. */}
             <div className="relative overflow-hidden">
                 <Stripes />
                 <div className="relative flex items-center gap-2 px-3 py-2">
@@ -112,15 +112,15 @@ export function UploadTray({ items, totalProgress, onCancel, onRetry, onDismiss 
                         </button>
                     )}
                 </div>
-                {/* Le total reste hors du repli : c'est le résumé, il doit survivre à la fermeture. */}
+                {/* The total stays outside the fold: it is the summary, it must survive closing. */}
                 {!settled && (
                     <div className="relative px-3 pb-2">
                         <Progress value={totalProgress * 100} size="md" label={t('totalProgress')} />
                     </div>
                 )}
             </div>
-            {/* Le tray est ancré en bas, donc la hauteur animée pousse le header vers le haut plutôt
-                que de faire glisser la liste sous le panneau. */}
+            {/* The tray is anchored at the bottom, so the animated height pushes the header up rather
+                than sliding the list under the panel. */}
             <AnimatePresence initial={false}>
                 {isOpen && (
                     <motion.div

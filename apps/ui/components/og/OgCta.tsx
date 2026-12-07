@@ -2,8 +2,8 @@
 
 import { Button } from '@rerun/ui/primitives'
 
-// `animated: false` n'est pas cosmétique : OgReadyMarker attend que toute animation soit terminée
-// ou figée avant de laisser rerun-shot déclencher la capture.
+// `animated: false` is not cosmetic: OgReadyMarker waits for every animation to finish or freeze
+// before letting rerun-shot trigger the capture.
 export function OgCta({ label }: { label: string }) {
     return (
         <Button size="lg" highlight={{ animated: false }} className="h-auto rounded-xl px-7 py-3.5 text-xl">

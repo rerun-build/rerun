@@ -25,21 +25,21 @@ export function useStartPendingAgent() {
         const draft = useOnboardingStore.getState().pendingFirstAgent
         if (!draft) return false
 
-        // On a un draft à créer : bascule la grille en état loading. Le placeholder d'onboarding
-        // affiche un spinner jusqu'à l'insert realtime de l'espace réel (qui remet le flag à false),
-        // au lieu de réafficher « Click to recruit ». Sur échec on le remet à false ici même.
+        // There is a draft to create: switch the grid to the loading state. Onboarding's placeholder shows
+        // a spinner until the realtime insert of the real space (which sets the flag back to false),
+        // instead of showing "Click to recruit" again. On failure it is set back to false right here.
         setStartingFirstAgent(true)
         try {
-            // Le nom de la Box est résolu côté serveur (naming.service) : la ligne users lue ici
-            // arrive par le realtime et a parfois un tour de retard sur la fin de la survey.
+            // The Box name is resolved server-side (naming.service): the users row read here arrives through
+            // realtime and sometimes lags a turn behind the end of the survey.
             const claim = await claimSpaceAction({ workspaceId: workspace.id })
             if (!claim.ok) {
                 toast.error(t('prepareBoxFailed'), { description: errorText(claim) })
                 throw new Error(claim.error)
             }
 
-            // L'agent atterrit là où l'utilisateur l'a lâché sur le bloc fantôme, rebasé sur le Space
-            // qui vient d'être réclamé. Sans ancre (brouillon d'avant le placement), le serveur choisit.
+            // The agent lands where the user dropped it on the ghost block, rebased onto the Space just
+            // claimed. With no anchor (a draft from before placement), the server chooses.
             const anchor = draft.offset ? rebaseOffset(draft.offset, claim) : undefined
             const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model })
             if (!res.ok) {
@@ -47,8 +47,7 @@ export function useStartPendingAgent() {
                 throw new Error(res.error)
             }
 
-            // Agent réellement placé : c'est le seul moment où l'on nettoie le brouillon (store +
-            // localStorage).
+            // Agent really placed: the only moment the draft is cleaned up (store + localStorage).
             useOnboardingStore.getState().clearPendingFirstAgent()
             finalizeAgentCreation(res.agentId, draft.description, draft.kickoff)
             return true

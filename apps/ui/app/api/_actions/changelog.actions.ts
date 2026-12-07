@@ -5,7 +5,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 
-// Le menu rouvre les dernières annonces, pas l'historique : le reste se lit sur la page publique.
+// The menu reopens the latest announcements, not the history: the rest is read on the public page.
 const MAX_ENTRIES = 10
 
 export type ChangelogEntryView = {
@@ -34,9 +34,9 @@ export async function listChangelogAction(): Promise<ChangelogFeed> {
     const { supabase, userId, workspace } = await requireWorkspaceContext()
     if (isManagedWorkspace(workspace)) return EMPTY
 
-    // La vraie porte est ici. `requireWorkspaceContext` rend un client service role, donc la RLS ne
-    // filtre rien : un compte pas encore inscrit ou pas encore sorti de l'onboarding n'a rien à
-    // lire, et une entrée non publiée ne doit pas fuiter.
+    // The real gate is here. `requireWorkspaceContext` returns a service role client, so RLS filters
+    // nothing: an account not yet signed up or not yet out of onboarding has nothing to read, and an
+    // unpublished entry must not leak.
     const { data: me } = await selectMaybeSingle(supabase, 'users', ['signed_up_at', 'changelog_seen_at'] as const, { id: userId })
     if (!me?.signed_up_at || !workspace.onboarded_at) return EMPTY
 
@@ -59,9 +59,9 @@ export async function listChangelogAction(): Promise<ChangelogFeed> {
                       slug: entry.slug,
                       title: entry.title,
                       bodyMd: entry.body_md,
-                      // La bannière porte une accroche, et la popup écrit déjà le titre à côté. Les
-                      // deux formats ne se mélangent pas : un visuel popup sans version sombre sert
-                      // dans les deux thèmes, il ne retombe pas sur la bannière sombre.
+                      // The banner carries a tagline, and the popup already writes the title next to it. The two formats
+                      // do not mix: a popup visual without a dark version serves both themes, it does not fall back on the
+                      // dark banner.
                       imageUrl: entry.dialog_image_url ?? entry.image_url,
                       imageDarkUrl: entry.dialog_image_url ? entry.dialog_image_dark_url : entry.image_dark_url,
                       imageAlt: entry.image_alt,
@@ -77,8 +77,8 @@ export async function listChangelogAction(): Promise<ChangelogFeed> {
     return { entries, seenAt: me.changelog_seen_at }
 }
 
-// Le curseur ne recule jamais : deux onglets, ou une action qui revient en retard, ne doivent pas
-// rouvrir ce qui a déjà été lu.
+// The cursor never moves back: two tabs, or an action that comes back late, must not reopen what
+// has already been read.
 export async function markChangelogSeenAction(seenAt: string): Promise<void> {
     const { supabase, userId } = await requireWorkspaceContext()
     const { data: me } = await selectMaybeSingle(supabase, 'users', ['changelog_seen_at'] as const, { id: userId })

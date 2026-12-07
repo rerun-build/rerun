@@ -5,9 +5,9 @@ import { LOADER_ORB_SIZE } from '@/components/foreman/constants'
 import { foremanOrbState, selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
 
 /**
- * Ce qui tourne pendant qu'un tour se joue. Le Foreman ne met pas trois points là où il a une bête :
- * c'est elle qui réfléchit puis qui parle, à l'endroit exact où la réponse va s'écrire. Gelée quand
- * la colonne est repliée — le tour peut continuer après qu'on l'a refermée.
+ * What spins while a turn plays out. The Foreman does not put three dots where it has a buddy: the
+ * buddy thinks then speaks, at the exact spot where the answer will be written. Frozen when the
+ * column is folded, since the turn can carry on after it was closed.
  */
 export function ForemanActivityIndicator() {
     const open = useForemanStore(selectForemanOpen)

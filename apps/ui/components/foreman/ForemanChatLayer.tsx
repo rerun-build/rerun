@@ -52,7 +52,7 @@ import { planAgentShortcuts } from './widgets/agent-picks'
 import { renderForemanWidget, type AnswerWidget, type DismissWidget } from './widgets/renderForemanWidget'
 import { skillProposalRow, type ForemanSkillProposals } from './widgets/skill-proposal-row'
 
-// De quoi laisser un message entier se dissoudre plutôt que d'en gommer la dernière ligne.
+// Room to let a whole message dissolve rather than erase its last line.
 const SCROLL_FADE = 56
 
 /** What the column's message actions reach of the stack: where the messages are, and its follow of the end. */
@@ -63,7 +63,7 @@ type ForemanChatLayerProps = {
     streaming?: boolean
     /** A run of its own is still held, whether or not this tab follows its stream yet: a reload reads the run before picking it up. */
     runHeld?: boolean
-    /** La conversation du serveur est arrivée. Avant, une pile vide ne veut encore rien dire. */
+    /** The server conversation has arrived. Before that, an empty stack means nothing yet. */
     restored: boolean
     error?: { kind: ChatErrorKind; message: string } | null
     /** When the run of this conversation, paused on a spent plan, carries on by itself. */
@@ -104,7 +104,7 @@ type ForemanChatLayerProps = {
     underCrumb?: boolean
     /** Under a bar of its own (the Simple view's middle) rather than a header laid over it: the column a coworker's chat has. */
     framed?: boolean
-    /** Ce qui porte la hauteur naturelle de la pile, que la sheet mobile mesure. */
+    /** What carries the natural height of the stack, which the mobile sheet measures. */
     onStackElement?: (element: HTMLElement | null) => void
     /** The column is folded away: the welcome orb is out of sight and stops moving. */
     orbPaused?: boolean
@@ -117,11 +117,11 @@ type ForemanChatLayerProps = {
 }
 
 /**
- * La pile de messages du panneau. Aucun fond à elle : la colonne est posée sur la gouttière, hors de
- * la carte du board, donc un voile translucide n'a rien à laisser voir. Il éclaircissait seulement la
- * gouttière en un rectangle aux bords nets, décalé de l'en-tête et du composer qui, eux, n'en ont pas.
- * Le défilement est celui du chat d'un agent : `Conversation` colle au bas et rend le même bouton de
- * retour en bas.
+ * The panel's message stack. It has no background of its own: the column sits on the gutter, outside
+ * the board card, so a translucent veil has nothing to let show through. It only lightened the gutter
+ * into a rectangle with sharp edges, offset from the header and the composer, which have none.
+ * Scrolling is that of an agent's chat: `Conversation` sticks to the bottom and renders the same
+ * back-to-bottom button.
  */
 export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
@@ -133,8 +133,8 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const entitled = isSubscriptionEntitled(workspace?.subscription_status)
     const manager = useWorkspaceManager()
     const rerunCredit = useRerunCredit()
-    // `Conversation` possède son conteneur de défilement : on le récupère par son contexte, une
-    // fois monté, pour que le fondu sache ce qu'il reste au-dessus et en dessous.
+    // `Conversation` owns its scroll container: it is fetched through its context, once mounted, so the
+    // fade knows what is left above and below.
     const conversationRef = useRef<ConversationHandle | null>(null)
     const [scroller, setScroller] = useState<HTMLElement | null>(null)
     useEffect(() => {
@@ -161,9 +161,9 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const screenShown = (!!streaming && runOnScreen) || !!takeoverAsk
     const [root, setRoot] = useState<HTMLDivElement | null>(null)
     useImperativeHandle(handleRef, () => ({ root: () => root, stopFollowing: () => conversationRef.current?.stopScroll() }), [root])
-    // `null` fait disparaître la part, `undefined` la rend à son étape d'outil normale : la question
-    // de l'engine se dessine après le dernier message et sort donc de la pile. Le littéral compte :
-    // un composant qui rend `null` laisserait, lui, un nœud vide dans la pile.
+    // `null` makes the part disappear, `undefined` gives it back to its normal tool step: the engine
+    // question is drawn after the last message, so it leaves the stack. The literal matters: a
+    // component that renders `null` would leave an empty node in the stack.
     const renderToolPart = onWidgetAnswer
         ? (part: Parameters<typeof renderForemanWidget>[0]) => {
               if (part.toolCallId === engineHitl?.toolCallId) return null
@@ -171,26 +171,26 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
               return renderForemanWidget(part, shortcuts)
           }
         : undefined
-    // Le message qui lance l'onboarding n'a pas été écrit par l'utilisateur : il ouvre le tour côté
-    // modèle et n'a rien à faire dans la pile. Il porte pourtant parfois ce que l'utilisateur a
-    // tapé sur la landing, et ça, ça doit se lire : on retire le marqueur au lieu de jeter le
-    // message, et on ne jette que ce qu'il ne reste plus rien à afficher.
+    // The message that starts the onboarding was not written by the user: it opens the turn on the
+    // model side and has no place in the stack. It sometimes carries what the user typed on the
+    // landing, though, and that must be readable: the marker is removed instead of dropping the
+    // message, and only what has nothing left to display is dropped.
     const visible = messages.flatMap(message => {
         if (!message.parts.some(part => part.type === 'text' && isKickoffText((part as { text: string }).text))) return [message]
         const parts = message.parts.map(part => (part.type === 'text' ? { ...part, text: stripKickoff((part as { text: string }).text) } : part))
         const emptied = parts.every(part => part.type !== 'text' || !(part as { text: string }).text)
         return emptied ? [] : [{ ...message, parts } as UIMessage]
     })
-    // Toutes les lignes de raccourci d'un message tiennent dans une seule carte, posée au premier appel.
+    // All the shortcut rows of a message fit in a single card, placed at the first call.
     const shortcuts = planAgentShortcuts(visible)
     const messageTimes = useMessageTimes(visible)
     const threadRows = useMemo(() => threadsByMessage(messageTimes, threads ?? []), [messageTimes, threads])
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
     const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />)
 
-    // Une pile vide avant que la conversation du serveur ne soit arrivée veut dire qu'elle est encore en
-    // vol : ça se dit avec la forme de ce qui va arriver.
-    // A General nobody spoke in yet, whose threads were all opened from « New conversation », shows them.
+    // An empty stack before the server conversation has arrived means it is still in flight: say it
+    // with the shape of what is coming.
+    // A General nobody spoke in yet, whose threads were all opened from "New conversation", shows them.
     const empty = visible.length === 0 && !error && threadRows.leading.length === 0
     const restoring = empty && !restored
     const activityLoader = streaming ? <ChatActivityLoader message={visible.at(-1)} indicator={<ForemanActivityIndicator />} /> : null
@@ -201,8 +201,8 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
         notice = (
             <Message from="assistant">
                 <MessageContent>
-                    {/* Pas de cellule « abonnement » : il n'y a pas de Box derrière le Foreman, donc
-                        nulle part où brancher un plan Claude ou ChatGPT. */}
+                    {/* No "subscription" cell: there is no Box behind the Foreman, so nowhere to
+                        plug a Claude or ChatGPT plan. */}
                     {error.kind === 'budget' ? <BudgetExhaustedNotice preTrial={!entitled} trialing={workspace?.subscription_status === 'trialing'} paused={!!workspace?.rerun_credit_paused_at} noCredit={rerunCredit.budgetMicros === 0} lifetime={isLifetimePlan(workspace)} claudePlanOffered={isClaudePlanOffered(workspace)} manager={manager} /> : <ProviderErrorNotice kind={error.kind} message={error.message} onStopRun={onStop} onRetry={onRetry} onRestore={onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined} />}
                 </MessageContent>
             </Message>
@@ -213,19 +213,20 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
         <FeatureRequestConversationProvider value={featureRequestConversation}>
             <div ref={setRoot} className={cn('pointer-events-auto relative w-full', className)} style={{ contain: 'paint' }}>
                 <Conversation className="relative z-10 h-full" contextRef={conversationRef}>
-                    {/* Le fondu porte sur ce calque et pas sur la `Conversation` : le bouton de retour
-                        en bas est son frère, ancré au ras du bord où le fondu est le plus fort, et il
-                        doit rester net. Le calque ne défile pas, il couvre exactement la fenêtre du
-                        conteneur qui défile, donc le fondu reste collé aux bords du panneau. */}
+                    {/* The fade applies to this layer and not to `Conversation`: the back-to-bottom
+                        button is its sibling, anchored at the edge where the fade is strongest, and
+                        it must stay sharp. The layer does not scroll, it covers exactly the window
+                        of the scrolling container, so the fade stays stuck to the panel edges. */}
                     <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
-                        {/* `justify-end` et `min-h-full` : une conversation de deux messages reste collée
-                            au composer au lieu de flotter en haut du panneau. Sous `md` la sheet mesure
-                            cette pile pour prendre sa hauteur, un `min-h-full` l'empêcherait de jamais
-                            redescendre : c'est `mt-auto` qui la colle au composer, et il cède au
-                            défilement quand la pile déborde. L'accueil et l'en-tête de la carte sont
-                            posés en overlay, sans hauteur à eux : le plancher leur garde la place. Ce
-                            plancher explicite rend la pile compressible par le scroller, et la sheet
-                            qui la mesure rétrécirait d'un pixel à chaque tour : `shrink-0` l'en garde. */}
+                        {/* `justify-end` and `min-h-full`: a two-message conversation stays stuck
+                            to the composer instead of floating at the top of the panel. Under `md`
+                            the sheet measures this stack to take its height, and a `min-h-full`
+                            would keep it from ever shrinking: `mt-auto` sticks it to the composer,
+                            and it gives way to scrolling when the stack overflows. The welcome and
+                            the card header are overlays with no height of their own: the floor
+                            keeps their place. That explicit floor makes the stack compressible by
+                            the scroller, and the sheet measuring it would shrink a pixel per turn:
+                            `shrink-0` prevents it. */}
                         <ConversationContent
                             scrollClassName="max-md:flex max-md:flex-col md:[container-type:size]"
                             className={cn(
@@ -297,10 +298,10 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
 }
 
 /**
- * Ce qui tient la pile pendant qu'on va chercher la conversation sur le hub. Posé dans le flux et
- * non en overlay : la pile est collée au composer, donc les bulles fantômes occupent exactement la
- * place où le transcript va atterrir, et rien ne saute à son arrivée. Il se démonte d'un coup,
- * l'entrée en fondu de `FloatingMessage` porte le relais.
+ * What holds the stack while the conversation is fetched from the hub. Placed in the flow, not as an
+ * overlay: the stack sticks to the composer, so the ghost bubbles take exactly the place where the
+ * transcript will land, and nothing jumps on arrival. It unmounts at once, and the fade-in of
+ * `FloatingMessage` carries the handoff.
  */
 function ForemanChatSkeleton({ still }: { still?: boolean }) {
     return (

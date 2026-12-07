@@ -1,10 +1,10 @@
 import { WHITE_LABEL_ATTRIBUTE } from '@rerun/contracts'
 import { startAnalytics, startSessionReplay, stopAnalytics } from '@rerun/analytics/client'
 
-// Les routes `/render/` et `/og/` sont capturées par un navigateur headless : ni bannière dans les
-// screenshots, ni faux pageviews. `/desktop-view` est l'écran d'un coworker dans l'app iOS, qui a
-// son propre consentement. Un hôte en marque blanche n'est pas mesuré non plus : ses visiteurs sont
-// ceux de l'organisation, et le bandeau leur citerait la politique de Rerun.
+// The `/render/` and `/og/` routes are captured by a headless browser: no banner in the screenshots,
+// no fake pageviews. `/desktop-view` is a coworker's screen in the iOS app, which has its own
+// consent. A white-label host is not measured either: its visitors are the organisation's, and the
+// banner would quote Rerun's policy to them.
 const NON_ANALYTICS_PREFIXES = ['/render/', '/og/', '/desktop-view']
 
 export function isAnalyticsSurface(): boolean {
@@ -14,22 +14,21 @@ export function isAnalyticsSurface(): boolean {
 }
 
 const POSTHOG_RUNTIME = {
-    // Pas de token en dev : l'analytics y est délibérément coupée, mais les cookies `rr_*`
-    // continuent d'être écrits, ce qui rend le funnel testable en local.
+    // No token in dev: analytics is deliberately off there, but the `rr_*` cookies are still written,
+    // which makes the funnel testable locally.
     token: process.env.NODE_ENV === 'development' ? undefined : process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
 }
 
 export function startAppAnalytics() {
     startAnalytics({
         ...POSTHOG_RUNTIME,
-        // Une campagne peut pointer directement sur l'app : sans ce flag, ses UTM restaient en
-        // mémoire et n'atteignaient jamais account_created. First-write-wins, la landing garde
-        // la priorité quand les deux tournent.
+        // A campaign may point straight at the app: without this flag its UTMs stayed in memory and never
+        // reached account_created. First-write-wins, the landing keeps priority when both run.
         captureAttribution: true,
     })
 }
 
-// Ce qui reste après un refus : le replay seul, sans cookie, sans localStorage et sans identité.
+// What remains after a refusal: replay alone, with no cookie, no localStorage and no identity.
 export function startAppSessionReplay() {
     startSessionReplay(POSTHOG_RUNTIME)
 }

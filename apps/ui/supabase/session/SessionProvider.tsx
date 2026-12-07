@@ -262,11 +262,11 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         if (workspace?.id) posthog.register({ workspace_id: workspace.id })
     }, [workspace?.id])
 
-    // Le bras du test A/B est tiré sur la landing et vit dans le cookie `rerun-ab`, posé sur
-    // `.rerun.build` : le relire ici est ce qui fait porter le bras aux events de l'app, du signup
-    // jusqu'à l'activation. S'en remettre à la propagation des super-properties de PostHog ne
-    // suffirait pas, sa persistance est `localStorage+cookie` et le localStorage ne traverse pas les
-    // sous-domaines. Rejoué à chaque changement d'identité, parce que `posthog.reset()` les efface.
+    // The A/B test arm is drawn on the landing and lives in the `rerun-ab` cookie, set on `.rerun.build`:
+    // reading it again here is what makes the app's events carry the arm, from signup to activation.
+    // Relying on PostHog's super property propagation would not be enough, its persistence is
+    // `localStorage+cookie` and localStorage does not cross subdomains. Replayed on every identity
+    // change, because `posthog.reset()` clears them.
     useEffect(() => {
         for (const stale of STALE_EXPERIMENT_PROPERTIES) posthog.unregister(stale)
         const properties = experimentProperties(readExperimentCookie())

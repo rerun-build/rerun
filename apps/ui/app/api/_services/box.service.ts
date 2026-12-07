@@ -18,8 +18,8 @@ import { AppError, failure, failureOf, type ActionFailure } from '@/lib/i18n/act
 
 const SPACE_RECT_COLUMNS = ['id', 'name', 'col_start', 'row_start', 'col_end', 'row_end'] as const
 
-// De la plus ancienne à la plus récente : la rosace se dessine autour de la première Box du
-// workspace, et `findRadialRect` lit ce cœur en tête de liste.
+// Oldest to newest: the rosette is drawn around the workspace's first Box, and `findRadialRect`
+// reads that core at the head of the list.
 const OLDEST_FIRST = { column: 'created_at', ascending: true } as const
 
 export type ClaimedBox = { ok: true; spaceId: string; name: string; colStart: number; rowStart: number; colEnd: number; rowEnd: number } | ActionFailure
@@ -42,8 +42,8 @@ export async function createBox(params: { workspaceId: number; userId: string; a
     const { workspaceId, userId, actor } = params
     if (actor.workspaceId !== workspaceId) return failure('boxNotInWorkspace')
 
-    // Créée depuis une face d'une Box existante : l'appartenance de la source au workspace se
-    // vérifie avant tout le reste.
+    // Created from a face of an existing Box: the source's membership of the workspace is checked
+    // before anything else.
     if (params.from) {
         try {
             await assertSpaceAccess(params.from.spaceId, 'use', actor)
@@ -95,13 +95,12 @@ export async function createBox(params: { workspaceId: number; userId: string; a
     return { ok: true, spaceId, name, colStart: rect.colStart, rowStart: rect.rowStart, colEnd: rect.colEnd, rowEnd: rect.rowEnd }
 }
 
-// Toute l'organisation d'un coup : le Foreman dessine les divisions de l'entreprise et les pose en
-// un seul geste, plutôt qu'en six allers-retours devant l'utilisateur. Séquentiel et non parallèle,
-// parce que chaque createBox relit le board pour choisir sa place : lancées ensemble, deux Box
-// viseraient le même créneau. C'est aussi ce qui dessine la rosace : la première du tableau est le
-// cœur de l'entreprise, les suivantes se rangent contre ses faces, dans l'ordre reçu. Un échec en
-// cours de route n'annule pas les précédentes, il est rendu tel quel dans la liste, à charge de
-// l'appelant de le dire.
+// A whole organization at once: the Foreman draws the company's divisions and places them in a
+// single gesture, rather than in six round trips in front of the user. Sequential, not parallel,
+// because each createBox rereads the board to choose its place: launched together, two Boxes would
+// aim at the same slot. It is also what draws the rosette: the first of the array is the company's
+// core, the next ones line up against its faces, in the order received. A failure midway does not
+// undo the previous ones, it is returned as is in the list, and the caller is to say so.
 export async function createBoxes(params: { workspaceId: number; userId: string; actor: Actor; names: string[] }): Promise<ClaimedBox[]> {
     const results: ClaimedBox[] = []
     for (const name of params.names) {

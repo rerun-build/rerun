@@ -11,7 +11,7 @@ import { useForemanStore } from '@/stores/foreman.store'
 
 type ResizeState = { pointerId: number; startX: number; startY: number; startWidth: number; startHeight: number; width: number; height: number }
 
-/** La poignée vit sur le coin opposé à celui où la fenêtre est aimantée : ce coin-là ne bouge jamais. */
+/** The handle sits on the corner opposite the one the window is snapped to: that corner never moves. */
 const HANDLE_CLASSES: Record<ForemanCorner, string> = {
     'bottom-right': 'top-0 start-0 cursor-nwse-resize rounded-ss-xl border-t-2 border-s-2',
     'bottom-left': 'top-0 end-0 cursor-nesw-resize rounded-se-xl border-t-2 border-e-2',

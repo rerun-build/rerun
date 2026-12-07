@@ -212,10 +212,10 @@ export function useForemanChat() {
         row: { table: 'sessions', id: sessionId, channelId: `foreman-transcript-${sessionId}`, enabled: true },
     })
 
-    // `streaming` couvre aussi bien un outil qui tourne qu'une réponse qui s'écrit : c'est le dernier
-    // bloc du transcript qui départage. La bête parle quand du texte sort, elle réfléchit le reste du
-    // temps. Dériver l'état dans le rendu plutôt que dans l'effet évite d'écrire dans le store à
-    // chaque token, puisque seul son changement réveille l'effet.
+    // `streaming` covers both a running tool and an answer being written: the last block of the transcript
+    // decides. The buddy talks when text comes out, and thinks the rest of the time. Deriving the state in
+    // render rather than in the effect avoids writing to the store on every token, since only its change
+    // wakes the effect.
     const tail = messages.at(-1)?.parts.at(-1)
     const activity: OrbActivity = status === 'submitted' ? 'thinking' : status !== 'streaming' ? 'idle' : tail?.type === 'text' && tail.state === 'streaming' ? 'speaking' : 'thinking'
 
@@ -298,7 +298,7 @@ export function useForemanChat() {
     const readFor = useRef<string | null>(null)
     // Whether the transcript on the server has been read for the conversation on screen. Anything that
     // wants to write the first message has to wait for this, or it writes into a conversation it has
-    // not seen. A thread « New conversation » just opened has nothing to wait for.
+    // not seen. A thread "New conversation" just opened has nothing to wait for.
     const [readDoneFor, setReadDoneFor] = useState<string | null>(null)
     const draftId = useForemanStore(state => state.draftId)
     // No Chief of Staff on an engine to read from: nothing is coming, and the column stops waiting.

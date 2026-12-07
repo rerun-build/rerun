@@ -1,3 +1,3 @@
-// Le séparateur de fil est partagé avec la vitrine, qui rejoue le chat dans la dalle de son hero :
-// il vit dans `@rerun/ui/chat` et l'app le relaie sous son chemin d'origine.
+// The thread divider is shared with the showcase, which replays the chat in its hero slab: it lives
+// in `@rerun/ui/chat` and the app relays it under its original path.
 export { ThreadDividerDot, ThreadDividerLine, ThreadDividerLink } from '@rerun/ui/chat'

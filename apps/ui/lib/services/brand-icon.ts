@@ -99,11 +99,11 @@ async function downloadBytes(url: string): Promise<Uint8Array> {
     return new Uint8Array(await res.arrayBuffer())
 }
 
-// Rogne la marge transparente d'un PNG pour que le logo remplisse son cadre. logo.dev sert ses
-// logos centrés dans une tuile avec de la marge ; FAL enlève le fond mais garde cette marge, donc
-// `object-contain` rétrécit le logo visible. Le trim recadre sur le contenu réel → cohérent avec
-// les Simple Icons (déjà serrées). `failOn: 'none'` tolère les PNG limites ; `threshold` absorbe
-// l'anti-aliasing. No-op (retourne l'original) si l'image n'a pas de bordure uniforme à rogner.
+// Trims the transparent margin of a PNG so the logo fills its frame. logo.dev serves its logos
+// centred in a tile with padding; FAL removes the background but keeps that padding, so
+// `object-contain` shrinks the visible logo. The trim crops to the real content, consistent with the
+// Simple Icons (already tight). `failOn: 'none'` tolerates borderline PNGs; `threshold` absorbs
+// anti-aliasing. No-op (returns the original) if the image has no uniform border to trim.
 async function trimTransparentPng(bytes: Uint8Array): Promise<Uint8Array> {
     try {
         const { default: sharp } = await import('sharp')
@@ -173,9 +173,9 @@ export function syncTemplateConnectorIconSnapshot(connectors: unknown, iconsBySl
     return { connectors: next, changed }
 }
 
-// Re-analyse les assets stockés sans repasser par Simple Icons, logo.dev ou FAL. L'URL catalogue
-// reçoit ou perd `tone=dark`, puis les snapshots dénormalisés dans templates.connectors sont
-// synchronisés. Les octets des assets restent intacts.
+// Re-analyses the stored assets without going through Simple Icons, logo.dev or FAL again. The
+// catalogue URL gains or loses `tone=dark`, then the denormalised snapshots in templates.connectors
+// are synced. The assets' bytes stay untouched.
 export async function reclassifyAllBrandIcons(): Promise<ReclassifyBrandIconsResult> {
     const supabase = createServiceRoleClient()
     const { data, error } = await selectMany(supabase, 'services', ['slug', 'icon'] as const, {})
@@ -229,9 +229,9 @@ export async function reclassifyAllBrandIcons(): Promise<ReclassifyBrandIconsRes
     }
 }
 
-// Backfill : re-rogne et reclassifie les PNG déjà stockés (sans re-payer logo.dev/FAL). Pour
-// chaque service concerné, on re-télécharge l'asset courant et le ré-uploade au même chemin.
-// Idempotent : un PNG déjà serré ressort identique. Les échecs restent isolés.
+// Backfill: re-trims and reclassifies the PNGs already stored (without paying logo.dev/FAL again).
+// For each service concerned, the current asset is downloaded again and re-uploaded at the same
+// path. Idempotent: an already tight PNG comes out identical. Failures stay isolated.
 export async function retrimAllPngIcons(): Promise<Array<{ slug: string; before: string; after: string }>> {
     const supabase = createServiceRoleClient()
     const { data, error } = await selectMany(supabase, 'services', ['slug', 'icon'] as const, { icon: { ilike: '%.png%' } })

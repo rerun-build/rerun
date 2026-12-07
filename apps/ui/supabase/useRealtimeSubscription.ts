@@ -33,25 +33,28 @@ function filterStringsOf(filter: FilterConfig | undefined): (string | undefined)
 }
 
 type UseRealtimeSubscriptionOptions<T extends TableName> = EventCallbacks<T> & {
-    /** Filtre optionnel : une valeur (`value`) ou une liste (`in`). Sans lui, chaque écriture de la table est vérifiée pour cet abonné. */
+    /**
+     * Optional filter: a value (`value`) or a list (`in`). Without it, every write of the table is
+     * checked for this subscriber.
+     */
     filter?: FilterConfig
-    /** Activer/désactiver la subscription (default: true) */
+    /** Enable/disable the subscription (default: true) */
     enabled?: boolean
-    /** Identifiant unique pour éviter les conflits de channels entre composants */
+    /** Unique identifier to avoid channel conflicts between components */
     channelId: string
     /**
-     * Appelé après un (re)subscribe, au retour de l'onglet au premier plan, ou au retour réseau.
-     * Le consommateur re-fetch les lignes autoritatives et réconcilie les événements manqués
-     * pendant que le socket était coupé (le hook reste générique, il ne sait pas quoi refetch).
+     * Called after a (re)subscribe, when the tab returns to the foreground, or when the network comes
+     * back. The consumer re-fetches the authoritative rows and reconciles the events missed while
+     * the socket was down (the hook stays generic, it does not know what to refetch).
      */
     onResync?: () => void
 }
 
 /**
- * Hook générique pour écouter les changements en temps réel sur une table Supabase
+ * Generic hook to listen to realtime changes on a Supabase table
  *
  * @example
- * // Écouter tous les dialogs d'un projet
+ * // Listen to every dialog of a project
  * useRealtimeSubscription("dialogs", {
  *   filter: { column: "project_id", value: projectId },
  *   onInsert: (dialog) => console.log("New dialog:", dialog),
@@ -60,7 +63,7 @@ type UseRealtimeSubscriptionOptions<T extends TableName> = EventCallbacks<T> & {
  * })
  *
  * @example
- * // Écouter un speaker spécifique
+ * // Listen to a specific speaker
  * useRealtimeSubscription("speakers", {
  *   filter: { column: "id", value: speakerId },
  *   onUpdate: (speaker) => setSpeaker(speaker),
@@ -69,7 +72,7 @@ type UseRealtimeSubscriptionOptions<T extends TableName> = EventCallbacks<T> & {
 export function useRealtimeSubscription<T extends TableName>(table: T, options: UseRealtimeSubscriptionOptions<T>) {
     const { filter, onInsert, onUpdate, onDelete, onResync, enabled = true, channelId } = options
 
-    // Refs pour éviter les re-subscriptions inutiles quand les callbacks changent
+    // Refs to avoid needless re-subscriptions when callbacks change
     const callbacksRef = useRef({ onInsert, onUpdate, onDelete, onResync })
     callbacksRef.current = { onInsert, onUpdate, onDelete, onResync }
     const filterKey = filterStringsOf(filter).join('|')
@@ -100,13 +103,13 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
         const rejoinSpread = () => (Date.now() - returnedAt < RETURN_WINDOW_MS ? 0 : REJOIN_SPREAD_MS)
 
         const connect = (): RealtimeChannel => {
-            // Topic unique par connexion : le client browser est un singleton et `channel(topic)`
-            // rend le canal EXISTANT sur collision — un canal encore joint dont les `.on()`
-            // throwent ("cannot add callbacks after subscribe"). Le filtrage postgres_changes est
-            // server-side, le nom du topic n'y joue aucun rôle.
+            // Unique topic per connection: the browser client is a singleton and `channel(topic)` returns the
+            // EXISTING channel on collision, a still-joined channel whose `.on()` calls throw ("cannot add
+            // callbacks after subscribe"). The postgres_changes filtering is server-side, the topic name plays
+            // no part in it.
             const channel = supabase.channel(`${channelId}:${randomUuid()}`)
 
-            // INSERT et UPDATE supportent les filtres
+            // INSERT and UPDATE support filters
             for (const filterString of filterStrings) {
                 if (callbacksRef.current.onInsert) {
                     channel.on<Tables<T>>(

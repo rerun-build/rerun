@@ -6,36 +6,34 @@ import { CABLE_DRAW_MS, routeBetween, routeHitsBox, routesCross, tileAxisBox } f
 import type { AxisRoute } from '@/lib/board/iso-route'
 import type { SpacePublic } from '@/lib/board/types'
 
-// Le board du décor d'auth : quatre boxes réparties dans le cadre, leurs agents, les outils
-// auxquels chacun est branché, et le scénario qu'ils rejouent en boucle.
+// The auth backdrop board: four boxes spread across the frame, their agents, the tools each one is
+// plugged into, and the scenario they replay in a loop.
 //
-// Les deux sortes de liens ne racontent pas la même chose. Un `cable` est de la plomberie : il
-// relie un agent à un connecteur, et rien d'autre — deux agents ne se branchent jamais l'un à
-// l'autre par un câble. Il est posé une fois pour toutes et reste là, éteint ou non.
+// The two kinds of links do not tell the same story. A `cable` is plumbing: it connects an agent to a
+// connector and nothing else (two agents are never wired to each other by a cable). It is laid once
+// and stays there, lit or not.
 //
-// Un `beam` est un événement, pas une installation : AuthStageBoard ne le monte que le temps qu'il
-// a lieu. Il relie deux agents — une passe, ou une collaboration qui dure — mais aussi un agent à
-// l'un de ses connecteurs, et il se superpose alors exactement au câble : le câble est le tuyau, le
-// beam est l'appel qui y passe. C'est ce qui distingue à l'écran un agent qui ouvre Stripe d'un
-// agent qui réfléchit.
+// A `beam` is an event, not an installation: AuthStageBoard mounts it only while it happens. It links
+// two agents (a handoff, or a collaboration that lasts) but also an agent to one of its connectors,
+// and then it sits exactly on the cable: the cable is the pipe, the beam is the call going through it.
+// That is what tells an agent opening Stripe apart from an agent thinking.
 //
-// Ce qui se passe n'est pas tiré au sort. Le décor joue un SCRIPT : des fils de travail écrits à
-// la main, chacun une petite chaîne plausible (un lead entre, un ticket devient un article, une
-// facture coince) qui traverse plusieurs agents et parfois plusieurs boxes. Le module compile ces
-// fils en une suite d'images datées, useStageScript ne fait que les rejouer. Un tirage aléatoire
-// donnait des tuiles qui clignotent ; une chaîne écrite donne quelque chose qu'on peut suivre des
-// yeux pendant qu'on remplit le formulaire.
+// What happens is not random. The backdrop plays a SCRIPT: hand-written threads of work, each a small
+// plausible chain (a lead comes in, a ticket becomes an article, an invoice gets stuck) that crosses
+// several agents and sometimes several boxes. This module compiles the threads into a series of dated
+// frames, and useStageScript only replays them. A random draw gave tiles that blink; a written chain
+// gives something the eye can follow while the form is being filled.
 
 // Served by the app itself, from apps/ui/public/services, filled by scripts/public-export/refresh-catalog.mjs.
 const ICON_BASE = '/services'
 
-// URLs relevées telles quelles dans `services.icon` en prod, comme le font déjà le board de
-// /brand/ui/foundations et les stages OG. Le `?tone=dark` est la marque d'une icône qui se perdrait sur
-// fond sombre : connectorTileStyle le lit et la passe en silhouette blanche.
+// URLs taken as they are from `services.icon` in prod, as the /brand/ui/foundations board and the OG
+// stages already do. `?tone=dark` marks an icon that would get lost on a dark background:
+// connectorTileStyle reads it and turns the icon into a white silhouette.
 //
-// Le catalogue est exactement ce que le script utilise, et chaque outil n'apparaît qu'une fois sur
-// tout le board : deux tuiles Gmail à deux coins du cadre donnaient l'impression d'un décor bouclé
-// avec trois logos, alors que c'est justement le nombre d'outils différents qui raconte le produit.
+// The catalog is exactly what the script uses, and each tool appears only once on the whole board:
+// two Gmail tiles at two corners of the frame looked like a backdrop looped over three logos, while
+// the number of different tools is precisely what tells the product.
 const CONNECTORS = {
     ahrefs: { name: 'Ahrefs', icon: `${ICON_BASE}/ahrefs.png?v=1783946921645` },
     apollo: { name: 'Apollo', icon: `${ICON_BASE}/apollo.png?v=1781628422981&tone=dark` },
@@ -57,53 +55,49 @@ const CONNECTORS = {
     x: { name: 'X', icon: `${ICON_BASE}/x.svg?v=1784008396096&tone=dark` },
 } satisfies Record<string, { name: string; icon: string; highlight?: boolean }>
 
-// Les slugs sont fermés sur le catalogue ci-dessus : une coquille est une erreur de compilation,
-// et non une tuile sans icône découverte sur la page de signup.
+// Slugs are closed over the catalog above: a typo is a compile error, not a tile without an icon
+// found on the signup page.
 type ConnectorSlug = keyof typeof CONNECTORS
 
-// ---------------------------------------------------------------------------
-// Placement
-// ---------------------------------------------------------------------------
-// Seul le centre d'une box est écrit en pixels écran : c'est la seule unité dans laquelle on peut
-// raisonner sur « laisse la colonne du formulaire libre » et « remplis les quatre coins ». Tout le
-// reste — le carré de la box, ses agents, ses connecteurs — est posé en cellules, parce que c'est
-// la grille qui décide de ce qui est carré, de ce qui se chevauche et de ce qui est aligné.
+// Only the center of a box is written in screen pixels: it is the one unit in which "leave the form
+// column free" and "fill the four corners" can be reasoned about. Everything else (the box square, its
+// agents, its connectors) is placed in cells, because the grid decides what is square, what overlaps
+// and what is aligned.
 const HALF_W = TILE_W / 2
 const HALF_H = TILE_H / 2
-// IsoGrid ancre le monde sur la cellule au centre de la grille (cf. WORLD_OFFSET).
+// IsoGrid anchors the world on the cell at the center of the grid (see WORLD_OFFSET).
 const WORLD_TOP = (GRID_SIZE / 2) * TILE_H
 
-// Une box est un carré de cellules, et pas le rectangle serré autour de ses agents : c'est la forme
-// qu'a un space dans le produit, et c'est ce qui laisse la place de poser les agents ailleurs qu'en
-// file indienne.
+// A box is a square of cells, not the rectangle tight around its agents: that is the shape a space
+// has in the product, and it leaves room to place the agents somewhere other than in single file.
 const BOX_SPAN = 5
-// Un connecteur se pose exactement à deux crans du carré, donc toujours avec une cellule vide entre
-// la box et lui. À un cran il est collé au bord et se lit comme un morceau de la box.
+// A connector sits exactly two steps from the square, so there is always an empty cell between the
+// box and it. One step away it touches the edge and reads as a piece of the box.
 const CONNECTOR_RING = 2
-// Un connecteur reste à portée de son agent. À l'autre bout du carré, son câble traverserait la box
-// de part en part et passerait sous les autres agents.
+// A connector stays within reach of its agent. At the other end of the square its cable would cross
+// the box from side to side and pass under the other agents.
 const CONNECTOR_REACH = 5
-// Deux connecteurs voisins d'une seule cellule se lisent comme une seule tuile.
+// Two connectors one cell apart read as a single tile.
 const CONNECTOR_SPACING = 2
-// La colonne du formulaire : une tuile posée là serait entièrement mangée par le voile central, on
-// n'y gagnerait qu'une icône fantôme derrière le champ « email ».
+// The form column: a tile placed there would be entirely eaten by the central veil, gaining only a
+// ghost icon behind the "email" field.
 const CENTER_KEEPOUT = 150
 
-// Le cadre déborde volontairement du viewport (cf. OVERSCAN dans AuthStageBoard) : les bords du
-// contenu sont coupés, c'est ce qui permet de zoomer assez pour lire les tuiles. Un carré qui sort
-// du cadre se lit comme un décor qui continue ; une icône de service tranchée en deux se lit comme
-// un bug. Les connecteurs restent donc dans la bande que le cadrage garantit visible.
+// The frame deliberately overflows the viewport (see OVERSCAN in AuthStageBoard): the edges of the
+// content are cropped, which allows zooming enough to read the tiles. A square leaving the frame reads
+// as a backdrop that goes on; a service icon cut in two reads as a bug. So connectors stay in the band
+// the framing guarantees visible.
 //
-// Cette bande se déduit du reste : la largeur du contenu est fixée par les carrés seuls (les
-// connecteurs, bornés ici, ne la débordent jamais), fitToContent la ramène dans le cadre
-// débordant, et il n'en reste à l'écran que 1/OVERSCAN. À 4 carrés dans les coins il reste un peu
-// plus de 430 px de part et d'autre du centre, dont on retranche la demi-largeur d'une tuile.
+// That band is derived from the rest: the content width is set by the squares alone (the connectors,
+// bounded here, never exceed it), fitToContent brings it back into the overflowing frame, and only
+// 1/OVERSCAN of it is left on screen. With 4 squares in the corners, a bit more than 430 px remain on
+// each side of the center, from which half a tile width is subtracted.
 const CONNECTOR_KEEP_IN = { x: 400, y: 264 }
 
-// Ancre de la cellule dont le bloc se dessine, au plus près, centré sur le point (x, y). Le centre
-// visuel d'une tile de footprint `span` posée en (col,row) tombe en x = (col-row) * 28 + 28 et
-// y = (col+row) * 14 - 168 + span * 14. col et row étant entiers, (col-row) et (col+row) ont la
-// même parité : tous les points ne sont pas atteignables, on prend donc le plus proche.
+// Anchor of the cell whose block is drawn closest to being centered on the point (x, y). The visual
+// center of a tile with footprint `span` placed at (col,row) falls at x = (col-row) * 28 + 28 and
+// y = (col+row) * 14 - 168 + span * 14. Since col and row are integers, (col-row) and (col+row) have
+// the same parity: not every point is reachable, so the nearest one is taken.
 function at(x: number, y: number, span: number): GridPosition {
     const u = Math.round(x / HALF_W - 1)
     const exact = (y + WORLD_TOP - span * HALF_H) / HALF_H
@@ -112,15 +106,13 @@ function at(x: number, y: number, span: number): GridPosition {
     return { col: (u + w) / 2, row: (w - u) / 2 }
 }
 
-// Centre écran d'une cellule d'une seule case, pour la tenir hors de la colonne du formulaire et
-// dans la bande visible.
+// Screen center of a one-cell block, to keep it out of the form column and inside the visible band.
 const cellScreenX = (cell: GridPosition) => (cell.col - cell.row) * HALF_W + HALF_W
 const cellScreenY = (cell: GridPosition) => (cell.col + cell.row) * HALF_H - WORLD_TOP + HALF_H
 
-// Distance de Chebyshev d'une cellule à l'empreinte d'un bloc : 0 dedans, 1 collée au bord. Elle
-// vaut pour le carré d'une box comme pour le 2x2 d'un agent, et c'est ce qui rend le voisinage
-// symétrique : mesurée depuis la seule ancre, une cellule au sud-est passerait pour plus lointaine
-// qu'elle ne l'est.
+// Chebyshev distance from a cell to the footprint of a block: 0 inside, 1 touching the edge. It holds
+// for a box square as for the 2x2 of an agent, and it is what makes neighborhood symmetric: measured
+// from the anchor alone, a cell to the south-east would look farther than it is.
 function blockDistance(anchor: GridPosition, span: number, cell: GridPosition) {
     const dc = Math.max(anchor.col - cell.col, 0, cell.col - (anchor.col + span - 1))
     const dr = Math.max(anchor.row - cell.row, 0, cell.row - (anchor.row + span - 1))
@@ -129,15 +121,12 @@ function blockDistance(anchor: GridPosition, span: number, cell: GridPosition) {
 
 const chebyshev = (a: GridPosition, b: GridPosition) => Math.max(Math.abs(a.col - b.col), Math.abs(a.row - b.row))
 
-// Le module est aussi évalué au rendu serveur : rien n'y est tiré au sort, un Math.random
-// casserait l'hydratation. Les seuls tirages restants (hashUnit) sont des fonctions du nom de ce
-// qu'on place, donc identiques des deux côtés.
+// The module is also evaluated during server rendering: nothing in it is random, a Math.random would
+// break hydration. The remaining draws (hashUnit) are functions of the name of what is placed, so they
+// are identical on both sides.
 
-// ---------------------------------------------------------------------------
-// Le cast
-// ---------------------------------------------------------------------------
-// Les identifiants sont des constantes et non des chaînes en clair : le script les cite une
-// vingtaine de fois, et une coquille y produirait un fil qui ne réveille personne, en silence.
+// Identifiers are constants rather than plain strings: the script cites them about twenty times, and
+// a typo there would produce a thread that wakes nobody, silently.
 
 const LEAD_SCRAPER = 'auth-lead-scraper'
 const OUTREACH_WRITER = 'auth-outreach-writer'
@@ -153,15 +142,15 @@ const CRM_ENRICHER = 'auth-crm-enricher'
 type StageAgent = { id: string; name: string }
 type StageBox = { id: string; name: string; x: number; y: number; layout: AgentLayout; turns: number; agents: StageAgent[] }
 
-// Les quatre carrés sont posés à des distances inégales du centre et du bord : à (±320, ±170) ils
-// dessinaient une grille 2x2, et le décor ressemblait à un tableau plutôt qu'à un espace de
-// travail. Deux contraintes tiennent ce décentrage :
+// The four squares sit at uneven distances from the center and the edge: at (±320, ±170) they drew a
+// 2x2 grid, and the backdrop looked like a table rather than a workspace. Two constraints hold this
+// offset:
 //
-// - |x| - BOX_SPAN * HALF_W reste au-dessus de CENTER_KEEPOUT, sinon la colonne du formulaire
-//   (max-w-sm, 384px) recouvre un carré ;
-// - les deux paires de boxes en diagonale d'écran restent quasi alignées sur un axe iso, parce que
-//   ce sont elles qui portent les passes inter-box : sur l'autre diagonale un lien long part en
-//   coude géant jusqu'au bord du cadre.
+// - |x| - BOX_SPAN * HALF_W stays above CENTER_KEEPOUT, otherwise the form column (max-w-sm, 384px)
+//   covers a square;
+// - the two pairs of boxes on a screen diagonal stay nearly aligned on an iso axis, because they carry
+//   the inter-box handoffs: on the other diagonal a long link makes a giant elbow out to the edge of
+//   the frame.
 const BOXES: StageBox[] = [
     {
         id: 'auth-box-growth',
@@ -215,37 +204,33 @@ const BOXES: StageBox[] = [
     },
 ]
 
-// ---------------------------------------------------------------------------
-// Le scénario
-// ---------------------------------------------------------------------------
-// Un fil est une chaîne de pas : un agent, l'outil qu'il ouvre, le temps qu'il y passe. Quand le
-// pas suivant change d'agent, le compilateur en fait une passe — et si les deux agents ne sont pas
-// dans la même box, c'est un échange qui traverse le cadre.
+// A thread is a chain of steps: an agent, the tool it opens, the time it spends there. When the next
+// step changes agent, the compiler makes a handoff of it, and if the two agents are not in the same
+// box, it is an exchange crossing the frame.
 //
-// Un pas peut aussi être mené à deux (`with`) : les deux agents restent allumés ensemble, reliés par
-// un beam, dix secondes ou plus. C'est le seul moment du cycle où le décor demande qu'on le regarde,
-// et il y en a un dans chaque coin du cadre — deux traversent l'écran d'une box à l'autre.
+// A step can also be done by two (`with`): both agents stay lit together, linked by a beam, for ten
+// seconds or more. It is the only moment of the cycle where the backdrop asks to be looked at, and
+// there is one in each corner of the frame (two cross the screen from one box to the other).
 //
-// Les durées sont écrites en dur et non tirées : ce sont elles qui font qu'un statut tient assez
-// longtemps pour être lu. Elles sont volontairement inégales d'un pas à l'autre, sinon les fils se
-// synchronisent au bout de deux tours et le décor se met à battre la mesure.
+// Durations are written by hand rather than drawn: they are what keeps a status long enough to be
+// read. They are deliberately uneven from one step to the next, otherwise threads synchronize after
+// two rounds and the backdrop starts beating time.
 //
-// `at` étale les fils sur le cycle. Deux fils qui partagent un agent doivent l'utiliser à des
-// moments disjoints — c'est la seule contrainte, et auth-stage-board.test.ts la vérifie.
+// `at` spreads the threads over the cycle. Two threads that share an agent must use it at disjoint
+// moments (the only constraint, and auth-stage-board.test.ts checks it).
 
 type ScriptStep = {
     agent: string
-    // L'outil que l'agent ouvre pendant ce pas. Sans outil il travaille sans rien allumer : c'est
-    // ce qui reste quand il relit, résume, décide.
+    // The tool the agent opens during this step. Without a tool it works with nothing lit: that is what
+    // is left when it rereads, summarizes, decides.
     tool?: ConnectorSlug
     hold: number
-    // Le pas se termine sur une main tendue : l'agent s'arrête, sa tuile passe en attente, et il ne
-    // repart qu'une fois ce temps écoulé.
+    // The step ends on an outstretched hand: the agent stops, its tile goes to waiting, and it only
+    // resumes once this time has elapsed.
     awaitHuman?: number
-    // L'agent avec qui ce pas est mené. Les deux travaillent en même temps et le beam entre eux
-    // reste allumé tout le pas — souvent d'une box à l'autre. C'est la seule chose du décor qu'on
-    // regarde vraiment longtemps : elle dure donc au moins COLLAB_MIN_MS, là où une passe ne fait
-    // que passer.
+    // The agent this step is done with. Both work at the same time and the beam between them stays lit
+    // for the whole step, often from one box to another. It is the one thing in the backdrop watched for
+    // a long time: it lasts at least COLLAB_MIN_MS, where a handoff only passes by.
     with?: string
 }
 
@@ -253,38 +238,37 @@ type ScriptThread = { id: string; at: number; steps: ScriptStep[] }
 
 const THREADS: ScriptThread[] = [
     {
-        // Un lead entre : Growth le trouve, le vérifie, écrit, fait relire le mail, cale le
-        // rendez-vous, et Revenue le reprend de l'autre côté du cadre.
+        // A lead comes in: Growth finds it, checks it, writes, has the mail reviewed, sets the meeting, and
+        // Revenue picks it up on the other side of the frame.
         id: 'lead',
         at: 0,
         steps: [
             { agent: LEAD_SCRAPER, tool: 'apollo', hold: 4200 },
             { agent: LEAD_SCRAPER, tool: 'linkedin', hold: 3600 },
             { agent: OUTREACH_WRITER, tool: 'gmail', hold: 4400, awaitHuman: 4600 },
-            // Growth et Revenue calent le rendez-vous à deux, d'un bout à l'autre du cadre, avant
-            // que le dossier ne bascule chez Revenue.
+            // Growth and Revenue set the meeting together, from one end of the frame to the other, before the
+            // file moves over to Revenue.
             { agent: MEETING_BOOKER, tool: 'google-calendar', hold: 11500, with: CRM_ENRICHER },
             { agent: CRM_ENRICHER, tool: 'clay', hold: 4000 },
             { agent: CRM_ENRICHER, tool: 'hubspot', hold: 3400 },
         ],
     },
     {
-        // La question revient trop souvent : Support la trie, la cherche dans la doc, ouvre le
-        // ticket, prévient l'équipe, et Content en fait un article.
+        // The question keeps coming back: Support triages it, looks it up in the docs, opens the ticket,
+        // notifies the team, and Content turns it into an article.
         id: 'ticket',
         at: 2600,
         steps: [
             { agent: INBOX_TRIAGE, tool: 'intercom', hold: 3600 },
             { agent: INBOX_TRIAGE, tool: 'notion', hold: 3200 },
             { agent: TICKET_ROUTER, tool: 'linear', hold: 4200 },
-            // Support et Content décident ensemble de ce qu'on en écrit : l'autre diagonale du
-            // cadre s'allume.
+            // Support and Content decide together what is written about it: the other diagonal of the frame lights up.
             { agent: TICKET_ROUTER, tool: 'slack', hold: 10500, with: BLOG_WRITER },
             { agent: BLOG_WRITER, tool: 'google-docs', hold: 4400 },
         ],
     },
     {
-        // Un paiement tombe, le CRM se met à jour derrière.
+        // A payment comes in, the CRM updates behind it.
         id: 'paiement',
         at: 3000,
         steps: [
@@ -293,8 +277,8 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // La veille du matin : un mot-clé bouge, l'analyste propose un angle et attend que la
-        // personne devant le formulaire le choisisse avant que le post parte.
+        // The morning watch: a keyword moves, the analyst proposes an angle and waits for the person in front
+        // of the form to pick it before the post goes out.
         id: 'veille',
         at: 2000,
         steps: [
@@ -303,7 +287,7 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // Le CRM repère un compte à relancer, la facture repart.
+        // The CRM spots an account to follow up, the invoice goes out again.
         id: 'relance',
         at: 12500,
         steps: [
@@ -312,20 +296,20 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // Content prend le sujet, l'écrit, attend le feu vert avant de publier, le décline sur les
-        // réseaux, et Support récupère le lien pour ses réponses.
+        // Content takes the topic, writes it, waits for the green light before publishing, adapts it for the
+        // social networks, and Support grabs the link for its replies.
         id: 'article',
         at: 26000,
         steps: [
             { agent: SEO_ANALYST, tool: 'ahrefs', hold: 4200 },
-            // Le plan de l'article se fait à deux dans la même box : une collaboration courte
-            // distance, pour que le geste ne soit pas réservé aux longues traversées. Le pas n'ouvre
-            // rien — ils décident, et le seul trait allumé est celui qui les relie.
+            // The article plan is made by two in the same box: a short-distance collaboration, so the gesture is
+            // not reserved for long crossings. The step opens nothing (they decide, and the only line lit is the
+            // one linking them).
             { agent: SEO_ANALYST, hold: 10000, with: BLOG_WRITER },
             { agent: BLOG_WRITER, tool: 'wordpress', hold: 4000, awaitHuman: 4200 },
-            // Le même sujet repart sur les trois réseaux. L'agent ne passe la main à personne, il
-            // change d'outil : ses trois câbles s'allument l'un après l'autre, et c'est le seul
-            // endroit du décor où l'on voit un agent tenir plusieurs branchements.
+            // The same topic goes out on the three networks. The agent hands off to nobody, it changes tool: its
+            // three cables light up one after the other, and it is the only place in the backdrop where an agent
+            // is seen holding several connections.
             { agent: SOCIAL_EDITOR, tool: 'x', hold: 3400 },
             { agent: SOCIAL_EDITOR, tool: 'instagram', hold: 3000 },
             { agent: SOCIAL_EDITOR, tool: 'tiktok', hold: 3600 },
@@ -333,8 +317,8 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // Une facture coince : Revenue la retrouve dans le tableau des impayés, attend l'accord
-        // avant de relancer, met le CRM à jour, et Growth recale un appel.
+        // An invoice gets stuck: Revenue finds it in the unpaid table, waits for approval before chasing,
+        // updates the CRM, and Growth reschedules a call.
         id: 'facture',
         at: 29000,
         steps: [
@@ -345,7 +329,7 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // Support poste la réponse dans le canal, l'inbox met la réponse type à jour.
+        // Support posts the answer in the channel, the inbox updates the canned reply.
         id: 'doc',
         at: 27000,
         steps: [
@@ -354,9 +338,8 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // Fin de journée : Support fait le point avec Content sur ce qui est remonté de la semaine.
-        // Le fil existe surtout pour la fin du cycle, qui sans lui n'avait plus que deux tuiles
-        // allumées pendant vingt secondes.
+        // End of day: Support reviews with Content what came up during the week. The thread exists mostly
+        // for the end of the cycle, which without it had only two tiles lit for twenty seconds.
         id: 'bilan',
         at: 44000,
         steps: [
@@ -366,7 +349,7 @@ const THREADS: ScriptThread[] = [
         ],
     },
     {
-        // La séquence continue : deuxième touche sur les leads qui n'ont pas répondu.
+        // The sequence goes on: second touch on the leads who did not reply.
         id: 'suite',
         at: 45000,
         steps: [
@@ -376,60 +359,55 @@ const THREADS: ScriptThread[] = [
     },
 ]
 
-// La passe reste allumée après le départ : le destinataire se met au travail pendant qu'elle
-// brille, sinon on voit un trait s'éteindre puis, une seconde plus tard, une tuile s'allumer, et le
-// lien entre les deux se perd.
+// The handoff stays lit after departure: the recipient starts working while it glows, otherwise a
+// line goes out and a second later a tile lights up, and the link between the two is lost.
 const HANDOFF_MS = 1500
 const HANDOFF_LEAD = 500
-// La reprise après un feu vert humain : l'agent finit son pas avant de passer la main, sinon
-// l'attente se termine sur un fondu et on ne sait pas si quelqu'un a répondu.
+// Resuming after a human green light: the agent finishes its step before handing off, otherwise the
+// wait ends on a fade and nobody can tell whether someone answered.
 const RESUME_MS = 1300
-// Une collaboration doit tenir assez longtemps pour qu'on la remarque, qu'on suive le trait d'un
-// bout à l'autre et qu'on comprenne que ces deux-là travaillent ensemble. Une passe s'attrape du
-// coin de l'œil ; une collaboration se regarde.
+// A collaboration must last long enough to be noticed, to follow the line from one end to the other
+// and to understand that these two work together. A handoff is caught out of the corner of the eye; a
+// collaboration is watched.
 const COLLAB_MIN_MS = 10_000
-// Le cycle de statut est volontairement beaucoup plus lent que les appels d'outils : une tuile
-// garde sa couleur entre 10 et 30 secondes, tandis que ses câbles peuvent continuer à raconter les
-// étapes de son travail. La boucle laisse aussi sept secondes de calme après le dernier lien.
+// The status cycle is deliberately much slower than tool calls: a tile keeps its color for 10 to 30
+// seconds while its cables can keep telling the steps of its work. The loop also leaves seven seconds
+// of calm after the last link.
 const CYCLE_PERIOD = 72_000
 
-// ---------------------------------------------------------------------------
-// Disposition des agents dans une box
-// ---------------------------------------------------------------------------
-// Les agents ne sont pas tirés au hasard dans le carré : chaque box nomme sa figure et son
-// orientation. C'est ce qui rend chaque amas différent sans qu'aucun n'ait l'air jeté là — un
-// tirage libre donne des paires collées et des paires aux deux bouts, et ça se voit.
+// Agents are not drawn at random in the square: each box names its figure and its orientation. That
+// is what makes each cluster different without any looking thrown in: a free draw gives glued pairs
+// and pairs at both ends, and it shows.
 //
-// Le choix n'est pas non plus libre. Il décide de deux choses qu'on ne voit pas en le lisant : quel
-// agent occupe la pointe de son carré, donc lequel se fait trancher par le bord du cadre, et à quel
-// point les agents que le script fait dialoguer d'une box à l'autre restent alignés sur un axe iso,
-// donc si leur passe est une droite ou un coude à travers l'écran. auth-stage-board.test.ts tient
-// les deux.
+// The choice is not free either. It decides two things that cannot be seen by reading it: which
+// agent takes the tip of its square, so which one gets cut by the edge of the frame, and how well the
+// agents the script makes talk from one box to another stay aligned on an iso axis, so whether their
+// handoff is a straight line or an elbow across the screen. auth-stage-board.test.ts holds both.
 //
-// Les offsets sont des ancres de bloc 2x2 dans un carré de BOX_SPAN, donc bornés à BOX_SPAN - 2.
+// Offsets are anchors of 2x2 blocks in a BOX_SPAN square, so bounded to BOX_SPAN - 2.
 const LAYOUT_MAX = BOX_SPAN - AGENT_SPAN
 
 const AGENT_LAYOUTS = {
-    // alignés sur l'axe des colonnes : à l'écran, une diagonale vers le bas-droite
+    // aligned on the column axis: on screen, a diagonal toward the bottom right
     'iso-col': [{ col: 0, row: 1 }, { col: 3, row: 1 }],
-    // alignés sur l'axe des lignes : la diagonale opposée
+    // aligned on the row axis: the opposite diagonal
     'iso-row': [{ col: 1, row: 0 }, { col: 1, row: 3 }],
-    // l'un au-dessus de l'autre à l'écran
+    // one above the other on screen
     stacked: [{ col: 0, row: 0 }, { col: 3, row: 3 }],
-    // côte à côte à la même hauteur
+    // side by side at the same height
     abreast: [{ col: 0, row: 3 }, { col: 3, row: 0 }],
-    // trois agents en coin
+    // three agents in a corner
     wedge: [{ col: 0, row: 0 }, { col: 3, row: 0 }, { col: 0, row: 3 }],
-    // trois agents en marche d'escalier
+    // three agents in a staircase
     stair: [{ col: 0, row: 0 }, { col: 3, row: 1 }, { col: 0, row: 3 }],
-    // deux agents côte à côte, le troisième en retrait au milieu
+    // two agents side by side, the third set back in the middle
     fork: [{ col: 0, row: 0 }, { col: 2, row: 2 }, { col: 3, row: 0 }],
 } satisfies Record<string, GridPosition[]>
 
 type AgentLayout = keyof typeof AGENT_LAYOUTS
 
-// Quart de tour du carré, appliqué à l'ancre d'un bloc : le catalogue reste court et chaque figure
-// se présente sous quatre angles.
+// Quarter turn of the square, applied to the anchor of a block: the catalog stays short and each
+// figure shows up from four angles.
 function turned(offset: GridPosition, turns: number): GridPosition {
     let { col, row } = offset
     for (let i = 0; i < turns; i++) {
@@ -461,12 +439,9 @@ function placeBox(box: StageBox): PlacedBox {
     }
 }
 
-// ---------------------------------------------------------------------------
-// Connecteurs
-// ---------------------------------------------------------------------------
-// Les outils d'un agent ne sont pas tirés : ce sont exactement ceux que le script lui fait ouvrir,
-// dans l'ordre où il les ouvre. Aucune tuile ne reste éteinte pendant tout le cycle, et le nombre
-// d'outils varie d'une box à l'autre parce que leurs fils n'ont pas la même longueur.
+// An agent's tools are not drawn: they are exactly the ones the script makes it open, in the order it
+// opens them. No tile stays unlit for the whole cycle, and the number of tools varies from one box to
+// another because their threads are not the same length.
 function toolsByAgent(): Map<string, ConnectorSlug[]> {
     const out = new Map<string, ConnectorSlug[]>()
     const seen = new Set<ConnectorSlug>()
@@ -482,8 +457,8 @@ function toolsByAgent(): Map<string, ConnectorSlug[]> {
     return out
 }
 
-// L'anneau où tombent les connecteurs d'une box : dehors, à exactement CONNECTOR_RING crans du
-// carré, hors de la colonne du formulaire, et dans la bande que le cadrage laisse voir.
+// The ring where a box's connectors land: outside, at exactly CONNECTOR_RING steps from the square,
+// out of the form column, and in the band the framing leaves visible.
 function ringAround(anchor: GridPosition): GridPosition[] {
     const out: GridPosition[] = []
     for (let col = anchor.col - CONNECTOR_RING; col <= anchor.col + BOX_SPAN - 1 + CONNECTOR_RING; col++) {
@@ -499,17 +474,16 @@ function ringAround(anchor: GridPosition): GridPosition[] {
     return out
 }
 
-// Ce qu'on est prêt à sacrifier, dans l'ordre. Un câble qui passe sous une tuile est le pire cas :
-// il disparaît, et on ne comprend plus d'où il sort. Un croisement entre deux câbles est laid mais
-// reste lisible. Un croisement avec une passe est presque invisible, elle n'est allumée qu'un
-// instant.
+// What we are ready to sacrifice, in order. A cable passing under a tile is the worst case: it
+// disappears, and we no longer understand where it comes from. A crossing between two cables is ugly
+// but stays readable. A crossing with a handoff is almost invisible, it is lit only for an instant.
 const COST_UNDER_TILE = 1000
 const COST_BLOCKS_CABLE = 1000
 const COST_CROSSES_CABLE = 100
 const COST_CROSSES_BEAM = 10
 
-// Un câble garde l'identité de ses deux bouts : il touche forcément la face de l'agent dont il
-// part et celle du connecteur où il arrive, et ces deux contacts ne sont pas des conflits.
+// A cable keeps the identity of its two ends: it necessarily touches the face of the agent it leaves
+// and that of the connector it reaches, and these two contacts are not conflicts.
 type CableRoute = AxisRoute & { targetId: string }
 
 type Obstacles = {
@@ -521,10 +495,10 @@ type Obstacles = {
 const routeLength = (points: AxisRoute['points']) =>
     points.slice(1).reduce((total, point, index) => total + Math.abs(point.u - points[index].u) + Math.abs(point.v - points[index].v), 0)
 
-// Le prix d'une cellule pour un connecteur : ce que son câble abîmerait s'il était posé là. Les
-// deux tests de tuile sont symétriques — le câble candidat contre les tuiles déjà posées, et la
-// tuile candidate contre les câbles déjà acceptés — sinon le dernier connecteur vient s'asseoir
-// pile sur le câble du premier.
+// The price of a cell for a connector: what its cable would damage if placed there. The two tile
+// tests are symmetric (the candidate cable against the tiles already placed, and the candidate tile
+// against the cables already accepted), otherwise the last connector comes and sits right on the
+// first one's cable.
 function placementCost(route: AxisRoute, cell: GridPosition, agent: PlacedAgent, world: Obstacles) {
     let cost = 0
 
@@ -546,9 +520,9 @@ function placementCost(route: AxisRoute, cell: GridPosition, agent: PlacedAgent,
     return cost
 }
 
-// Un connecteur tombe n'importe où sur l'anneau de sa box, pas dans le coin que sa fonction
-// suggérerait : un outil se branche là où il y a de la place. `world` est global au board pour que
-// deux boxes voisines ne se disputent jamais la même cellule ni le même couloir.
+// A connector lands anywhere on its box's ring, not in the corner its function would suggest: a tool
+// plugs in where there is room. `world` is global to the board so that two neighboring boxes never
+// fight over the same cell or the same corridor.
 function placeConnectors(placed: PlacedBox, tools: Map<string, ConnectorSlug[]>, taken: GridPosition[], world: Obstacles): PlacedConnector[] {
     const ring = ringAround(placed.anchor)
     const out: PlacedConnector[] = []
@@ -557,9 +531,8 @@ function placeConnectors(placed: PlacedBox, tools: Map<string, ConnectorSlug[]>,
         for (const slug of tools.get(agent.id) ?? []) {
             const id = connectorId(agent.id, slug)
 
-            // Ordre total et déterministe : hashUnit n'a que 10 000 seaux, sur une vingtaine de
-            // candidats deux clés se répètent assez souvent pour qu'on dépende sinon de la
-            // stabilité du tri.
+            // Total, deterministic order: hashUnit has only 10,000 buckets, and among about twenty candidates two
+            // keys repeat often enough that we would otherwise depend on the stability of the sort.
             const candidates = ring
                 .filter(cell => blockDistance(agent.cell, AGENT_SPAN, cell) <= CONNECTOR_REACH)
                 .filter(cell => taken.every(other => chebyshev(other, cell) >= CONNECTOR_SPACING))
@@ -578,10 +551,10 @@ function placeConnectors(placed: PlacedBox, tools: Map<string, ConnectorSlug[]>,
                     targetId: id,
                 }
                 const cost = placementCost(route, cell, agent, world)
-                // À prix égal, le câble le plus court gagne.
+                // At equal price, the shortest cable wins.
                 const score = cost * 64 + routeLength(route.points)
                 if (best === null || score < best.score) best = { cell, route, score }
-                // Une cellule qui n'abîme rien est prise sans regarder la suite.
+                // A cell that damages nothing is taken without looking further.
                 if (cost === 0) break
             }
 
@@ -597,51 +570,45 @@ function placeConnectors(placed: PlacedBox, tools: Map<string, ConnectorSlug[]>,
     return out
 }
 
-// ---------------------------------------------------------------------------
-// Cascade d'entrée
-// ---------------------------------------------------------------------------
-// Le board se pose en deux vagues : les agents l'un après l'autre, puis les connecteurs, chacun
-// suivi de son câble qui se branche. Mêmes valeurs que le board des templates, pour que les deux
-// surfaces arrivent au même rythme. Le jitter est déterministe (hashUnit), pas Math.random : le
-// module tourne aussi au rendu serveur.
+// The board lands in two waves: agents one after the other, then connectors, each followed by its
+// cable plugging in. Same values as the templates board, so both surfaces arrive at the same pace.
+// The jitter is deterministic (hashUnit), not Math.random: the module also runs during server
+// rendering.
 const AGENT_STEP = 110
 const CONNECTOR_GAP = 220
 const CONNECTOR_STEP = 80
 const CONNECTOR_JITTER = 70
 const CABLE_LAG = 380
-// Le dernier câble finit juste avant la fin de la chute de son connecteur. On laisse donc encore
-// un vrai silence après son branchement : le dernier bloc a le temps de toucher le sol, puis le
-// plateau respire avant que le premier agent ne se mette au travail.
+// The last cable ends just before its connector finishes dropping. So we still leave a real silence
+// after it plugs in: the last block has time to touch the ground, then the board breathes before the
+// first agent starts working.
 const STAGE_SETTLE_MS = 900
 
-// L'identité d'un lien telle que TileLinks la reconstruit, pour qu'un appelant puisse en désigner un.
+// A link's identity as TileLinks rebuilds it, so a caller can designate one.
 export function stageLinkId(source: string, target: string) {
     return `${source}->${target}`
 }
 
-// ---------------------------------------------------------------------------
-// Ce que le script produit
-// ---------------------------------------------------------------------------
-// Une image : tout ce qui change à un instant donné. Les changements sont groupés par date pour que
-// le lecteur n'ait qu'un rendu à faire quand trois agents bougent ensemble.
+// A frame: everything that changes at a given instant. Changes are grouped by date so the reader has
+// only one render to do when three agents move together.
 
 export type StageStatus = 'working' | 'waiting_human' | 'idle'
-// Les liens que l'agent allume à cet instant, et non un seul : pendant une collaboration il tient à
-// la fois l'appel vers son outil et le beam vers son binôme.
-// Statut et liens sont indépendants : un agent garde le même statut pendant qu'il change d'outil.
+// The links the agent lights at this instant, not just one: during a collaboration it holds both the
+// call to its tool and the beam to its partner. Status and links are independent: an agent keeps the
+// same status while it changes tool.
 export type StageChange = { agent: string; status?: StageStatus; links?: string[] }
 export type StageFrame = { at: number; changes: StageChange[] }
 export type StageScript = {
     frames: StageFrame[]
-    // La boucle : le cycle entier rejoué à l'identique, après un silence.
+    // The loop: the whole cycle replayed identically, after a silence.
     period: number
-    // Le décor finit d'atterrir avant que le scénario ne commence : un agent ne peut pas allumer un
-    // câble encore rentré.
+    // The backdrop finishes landing before the scenario starts: an agent cannot light a cable that is
+    // still retracted.
     startAt: number
 }
 
-// Le space est le carré de la box, tel quel : il ne se resserre pas sur ses agents, sinon deux
-// agents tirés côte à côte donneraient une box deux fois plus petite que sa voisine.
+// The space is the box's square, as it is: it does not tighten around its agents, otherwise two
+// agents drawn side by side would give a box half the size of its neighbor.
 const space = (id: string, name: string, anchor: GridPosition): SpacePublic => ({
     id,
     workspace_id: 1,
@@ -663,9 +630,9 @@ export type AuthStage = {
     script: StageScript
 }
 
-// Les liens agent→agent que le script réclame, dédoublonnés : les passes et les collaborations.
-// Deux fils qui font le même relais partagent le même beam, et une collaboration suivie de sa passe
-// n'en allume qu'un seul, celui-là même, du début de leur travail commun à la fin du relais.
+// The agent-to-agent links the script asks for, deduplicated: handoffs and collaborations. Two
+// threads making the same relay share the same beam, and a collaboration followed by its handoff
+// lights only one, the same one, from the start of their joint work to the end of the relay.
 function agentBeamPairs(): { source: string; target: string }[] {
     const seen = new Set<string>()
     const out: { source: string; target: string }[] = []
@@ -689,9 +656,9 @@ function agentBeamPairs(): { source: string; target: string }[] {
     return out
 }
 
-// Ce qu'un fil ne dit pas de lui-même et qu'on ne voit pas en le relisant. Comme assertNoOverlap,
-// ces vérifications ne dépendent que du module : une erreur casse au premier import, en test comme
-// au build, jamais devant un visiteur.
+// What a thread does not say by itself and cannot be seen by rereading it. Like assertNoOverlap,
+// these checks depend only on the module: an error breaks at the first import, in tests as in the
+// build, never in front of a visitor.
 function assertThreadsAreSound(cast: Set<string>) {
     for (const thread of THREADS) {
         for (const step of thread.steps) {
@@ -701,20 +668,20 @@ function assertThreadsAreSound(cast: Set<string>) {
             if (step.with === step.agent) throw new Error(`[auth-stage-board] « ${thread.id} » fait collaborer ${step.agent} avec lui-même`)
             if (step.hold < COLLAB_MIN_MS)
                 throw new Error(`[auth-stage-board] la collaboration ${step.agent} + ${step.with} de « ${thread.id} » ne tient que ${step.hold}ms`)
-            // Une main tendue arrête son agent : le binôme resterait allumé au bout d'un beam que
-            // plus personne ne tire.
+            // An outstretched hand stops its agent: the partner would stay lit at the end of a beam nobody pulls
+            // anymore.
             if (step.awaitHuman) throw new Error(`[auth-stage-board] la collaboration ${step.agent} + ${step.with} de « ${thread.id} » attend aussi un humain`)
         }
     }
 }
 
-// Le fil déroulé en images datées. Un pas allume l'outil de son agent ; un feu vert attendu le met
-// en `waiting_human` puis le fait repartir ; un changement d'agent allume la passe, réveille le
-// destinataire pendant qu'elle brille, et éteint l'émetteur derrière.
+// The thread unrolled into dated frames. A step lights its agent's tool; an awaited green light puts
+// it in `waiting_human` then makes it resume; an agent change lights the handoff, wakes the recipient
+// while it glows, and turns the sender off behind.
 type DatedChange = StageChange & { at: number }
-// Le temps pendant lequel un fil tient un agent, de son premier pas à la fin de sa passe. Deux fils
-// qui se recouvrent sur le même agent produisent une tuile qui s'éteint au milieu d'un pas, et une
-// passe tirée par quelqu'un qui ne travaille plus.
+// The time during which a thread holds an agent, from its first step to the end of its handoff. Two
+// threads overlapping on the same agent produce a tile that goes out in the middle of a step, and a
+// handoff pulled by someone who no longer works.
 type AgentSpan = { thread: string; agent: string; from: number; to: number }
 
 function compileThread(thread: ScriptThread, cableOf: (agent: string, tool: ConnectorSlug) => string | null): { changes: DatedChange[]; spans: AgentSpan[] } {
@@ -731,8 +698,8 @@ function compileThread(thread: ScriptThread, cableOf: (agent: string, tool: Conn
         if (index === 0 || thread.steps[index - 1].agent !== step.agent) openedAt = t
 
         changes.push({ at: t, agent: step.agent, status: 'working', links: lit })
-        // Le binôme se met au travail avec lui, sur le même beam : c'est le lien qui porte la
-        // collaboration, aucun des deux ne le tient tout seul.
+        // The partner starts working with it, on the same beam: the link carries the collaboration, neither
+        // of them holds it alone.
         if (step.with && collab) changes.push({ at: t, agent: step.with, status: 'working', links: [collab] })
         t += step.hold
 
@@ -746,8 +713,8 @@ function compileThread(thread: ScriptThread, cableOf: (agent: string, tool: Conn
         const next = thread.steps[index + 1]
 
         if (step.with) {
-            // Un binôme qui reprend le fil derrière ne s'éteint pas : sa tuile clignoterait entre le
-            // travail commun et son propre pas, à un demi-battement d'intervalle.
+            // A partner who picks up the thread afterwards does not go out: its tile would flicker between the
+            // joint work and its own step, half a beat apart.
             if (next?.agent !== step.with) changes.push({ at: t, agent: step.with, status: 'idle', links: [] })
             spans.push({ thread: thread.id, agent: step.with, from: startedAt, to: t })
         }
@@ -759,8 +726,8 @@ function compileThread(thread: ScriptThread, cableOf: (agent: string, tool: Conn
         }
         if (next.agent === step.agent) return
 
-        // Après une collaboration, la passe se fait sur le beam déjà allumé : le trait ne s'éteint
-        // pas pour se rallumer, il reste tendu jusqu'à ce que l'émetteur lâche.
+        // After a collaboration, the handoff happens on the beam already lit: the line does not go out to
+        // light up again, it stays taut until the sender lets go.
         changes.push({ at: t, agent: step.agent, status: 'working', links: [stageLinkId(step.agent, next.agent)] })
         changes.push({ at: t + HANDOFF_MS, agent: step.agent, status: 'idle', links: [] })
         spans.push({ thread: thread.id, agent: step.agent, from: openedAt, to: t + HANDOFF_MS })
@@ -770,16 +737,16 @@ function compileThread(thread: ScriptThread, cableOf: (agent: string, tool: Conn
     return { changes, spans }
 }
 
-// Deux fils qui se relaient sur le même agent ne se touchent pas non plus : à la milliseconde près,
-// l'un l'éteint pendant que l'autre l'allume, et c'est l'ordre d'écriture des fils qui décide lequel
-// gagne. Le fil suivant repart donc franchement après le précédent.
+// Two threads relaying on the same agent do not touch either: to the millisecond, one turns it off
+// while the other turns it on, and the writing order of the threads decides which wins. So the next
+// thread starts clearly after the previous one.
 const SPAN_GAP_MS = 500
 
-// Les appels d'outils gardent leur tempo propre, mais les couleurs des tuiles suivent cette
-// partition lente. À l'ouverture, Growth part seul, puis Content et Support se réveillent avec des
-// intervalles irréguliers ; le quatrième agent n'arrive qu'avec la première passe. On évite ainsi le
-// « hop » de plusieurs tuiles qui passaient toutes en working sur la même image. Après cela chaque
-// plage dure de 10 à 30 secondes, y compris au raccord entre deux cycles.
+// Tool calls keep their own tempo, but tile colors follow this slow score. At the opening, Growth
+// starts alone, then Content and Support wake up at irregular intervals; the fourth agent only
+// arrives with the first handoff. This avoids the "hop" of several tiles all switching to working on
+// the same frame. After that each stretch lasts 10 to 30 seconds, including at the seam between two
+// cycles.
 const STATUS_CHANGES: DatedChange[] = [
     { at: 2_200, agent: SEO_ANALYST, status: 'working' },
     { at: 12_200, agent: SEO_ANALYST, status: 'waiting_human' },
@@ -840,10 +807,10 @@ const STATUS_CHANGES: DatedChange[] = [
     { at: 70_000, agent: MEETING_BOOKER, status: 'idle' },
 ]
 
-// La seule contrainte que l'écriture d'un fil doit respecter, et celle qu'on ne voit pas en le
-// relisant : deux fils ne tiennent jamais le même agent en même temps. Le calcul ne dépend que des
-// constantes du module, donc un décalage fautif casse au premier import — en test comme au build,
-// jamais devant un visiteur.
+// The one constraint thread writing must respect, and the one that cannot be seen by rereading:
+// two threads never hold the same agent at the same time. The computation depends only on the
+// module's constants, so a faulty offset breaks at the first import, in tests as in the build, never
+// in front of a visitor.
 function assertNoOverlap(spans: AgentSpan[]) {
     const byAgent = new Map<string, AgentSpan[]>()
     for (const span of spans) byAgent.set(span.agent, [...(byAgent.get(span.agent) ?? []), span])
@@ -868,8 +835,8 @@ export function buildAuthStage(): AuthStage {
     const boxes = BOXES.map(placeBox)
     const allAgents = boxes.flatMap(placed => placed.agents)
 
-    // Les agents et les liens qu'ils se tirent sont posés d'abord : ce sont les obstacles que les
-    // câbles devront éviter, et ils sont entièrement déterminés dès que les agents ont leur cellule.
+    // Agents and the links they draw between them are placed first: they are the obstacles the cables
+    // will have to avoid, and they are fully determined once the agents have their cell.
     const world: Obstacles = {
         tiles: allAgents.map(agent => ({ id: agent.id, position: agent.cell, span: AGENT_SPAN })),
         cables: [],
@@ -904,8 +871,8 @@ export function buildAuthStage(): AuthStage {
                 containerId: box.id,
                 style: agentTileStyle('idle', agent.name),
                 ariaLabel: agent.name,
-                // Un décor n'est pas cliquable : sans ça la tuile serait un bouton, et la
-                // tabulation depuis le formulaire irait se promener sur vingt losanges.
+                // A backdrop is not clickable: otherwise the tile would be a button, and tabbing from the form would
+                // wander over twenty diamonds.
                 selectable: false,
             })
             const drop = agentIds.length * AGENT_STEP
@@ -925,8 +892,8 @@ export function buildAuthStage(): AuthStage {
             position: connector.cell,
             span: 1,
             style: connectorTileStyle(service.icon),
-            // Mettre `highlight: true` sur une entrée du catalogue suffit à allumer son halo partout
-            // où l'outil apparaît sur la scène.
+            // Setting `highlight: true` on a catalog entry is enough to light its halo everywhere the tool
+            // appears on the stage.
             highlighted: 'highlight' in service && service.highlight === true,
             ariaLabel: service.name,
             selectable: false,
@@ -943,14 +910,14 @@ export function buildAuthStage(): AuthStage {
         connectorIndex++
     }
 
-    // Chaque câble porte aussi son beam : la plomberie reste branchée, et l'appel s'allume par-dessus
-    // le temps que l'agent tient son outil. Les deux liens partagent la paire, TileLinks les
-    // distingue par leur variante.
+    // Each cable also carries its beam: the plumbing stays plugged in, and the call lights up on top of it
+    // for as long as the agent holds its tool. Both links share the pair, TileLinks tells them apart by
+    // their variant.
     for (const connector of connectors) links.push({ source: connector.agentId, target: connector.id, variant: 'beam' })
     for (const beam of agentBeams) links.push({ source: beam.source, target: beam.target, variant: 'beam' })
 
-    // Un outil que le glouton n'a pas su poser ne doit pas rester cité par le script : le pas
-    // travaillerait dans le vide plutôt que d'allumer un câble.
+    // A tool the greedy placement could not place must not stay cited by the script: the step would work
+    // in a void instead of lighting a cable.
     const cableOf = (agent: string, tool: ConnectorSlug) => {
         const id = connectorId(agent, tool)
         return placedTools.has(id) ? stageLinkId(agent, id) : null
@@ -972,9 +939,9 @@ export function buildAuthStage(): AuthStage {
     return { tiles, links, containers, agentIds, dropDelays, appearDelays, script: { frames, period: CYCLE_PERIOD, startAt: boardReady + STAGE_SETTLE_MS } }
 }
 
-// L'invariant du décor, revérifié sur le board fini : aucun câble n'en croise un autre, aucun ne
-// disparaît sous une tuile. Le glouton l'obtient sur le cast actuel, mais il dégrade au lieu
-// d'échouer — c'est ce qui préviendra le jour où quelqu'un ajoutera un outil de trop.
+// The backdrop's invariant, rechecked on the finished board: no cable crosses another, none
+// disappears under a tile. The greedy placement achieves it on the current cast, but it degrades
+// instead of failing: this is what will warn the day someone adds one tool too many.
 function warnOnCrossings(world: Obstacles) {
     const problems: string[] = []
 

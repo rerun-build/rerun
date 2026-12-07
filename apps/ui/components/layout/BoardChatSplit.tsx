@@ -19,18 +19,18 @@ import { useBoardStore } from '@/stores/board.store'
 import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
 
 /**
- * Le cadre du dashboard : la carte du board et, docké à sa droite ou à sa gauche, le chat de l'orbe.
- * Docké, ouvrir le chat rétracte la carte au lieu de la recouvrir, et le chat se pose sur le frame,
- * hors de la carte — c'est ce qui distingue le Foreman de tout ce qui vit sur le board. Flottant, il
- * quitte la grille et se pose dans un coin, par-dessus la carte qui reprend toute la largeur.
+ * The dashboard frame: the board card and, docked to its right or left, the orb's chat. Docked,
+ * opening the chat retracts the card instead of covering it, and the chat sits on the frame,
+ * outside the card: that is what sets the Foreman apart from everything living on the board.
+ * Floating, it leaves the grid and sits in a corner, over the card which takes the full width.
  *
- * `initialOpen` est ce que le cookie disait : le serveur rend déjà la bonne colonne, sinon elle
- * s'ouvrirait en glissant à chaque chargement. `null` = aucune préférence connue, et là c'est le
- * défaut de l'écran qui parle — ouvert à partir de `md`, fermé en dessous, deux choses que les
- * classes de breakpoint savent servir en même temps sans rien mesurer.
+ * `initialOpen` is what the cookie said: the server already renders the right column, otherwise it
+ * would slide open on every load. `null` = no known preference, and then the screen default speaks:
+ * open from `md`, closed below, two things the breakpoint classes can serve at once without
+ * measuring anything.
  *
- * Un workspace sorti de l'onboarding sans machine n'a pas de Foreman : la colonne reste montée, c'est
- * elle qui relit la phase, mais elle ne prend ni piste ni place à l'écran.
+ * A workspace out of onboarding with no machine has no Foreman: the column stays mounted, it is
+ * what re-reads the phase, but it takes neither a track nor room on screen.
  */
 export function BoardChatSplit({ initialOpen, initialPlacement, children }: { initialOpen: boolean | null; initialPlacement: ForemanPlacement | null; children: ReactNode }) {
     useForemanThreadsSync()
@@ -52,17 +52,18 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
     const accountSwitches = useForemanStore(state => state.accountSwitches)
     const onboarded = useForemanStore(state => state.funnel === 'companion')
 
-    // Le HTML du serveur est déjà peint quand l'hydratation démarre : rien ici ne peut arriver avant
-    // le premier paint, c'est tout l'intérêt du cookie. Cet effet ne fait que trancher le `null` —
-    // et refermer la colonne sur un téléphone, où elle est une sheet posée sur le board.
+    // The server HTML is already painted when hydration starts: nothing here can happen before the
+    // first paint, that is the whole point of the cookie. This effect only settles the `null`, and
+    // closes the column on a phone, where it is a sheet over the board.
     useEffect(() => {
         useForemanStore.getState().restoreOpen(loadForemanOpen())
         useForemanStore.getState().restorePlacement(loadForemanPlacement())
     }, [])
 
-    // Une sheet d'agent ouverte, d'où qu'elle vienne, efface la colonne le temps qu'elle reste là.
-    // Sélectionner une Box n'ouvre plus de sheet : elle ne compte pas. Jamais pendant le tunnel : la colonne y mène, et la fermer devant la carte d'accueil
-    // ferait surgir le mur de compte d'un anonyme (HomeContent).
+    // An open agent sheet, wherever it comes from, hides the column while it stays there. Selecting
+    // a Box no longer opens a sheet: it does not count. Never during the funnel: the column leads
+    // there, and closing it in front of the welcome card would raise an anonymous visitor's account
+    // wall (HomeContent).
     useEffect(() => {
         if (!visible) return
         return useBoardStore.subscribe((board, prev) => {
@@ -76,15 +77,16 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
     }, [visible])
 
     return (
-        // --board-inset : ce dont la carte est rentrée du bord de l'écran, son padding plus son bord.
-        // Les couches `fixed` posées par-dessus (l'orbe) le rajoutent pour tomber au même écart du
-        // bord visible que le mobilier qui, lui, est `absolute` dans la carte.
-        // `relative` porte la sheet de la colonne sous `md`. Elle est `absolute` et non `fixed`
-        // justement pour que l'`overflow-hidden` ci-dessous la découpe : repliée, elle est translatée
-        // sous le bas de l'écran, et un `fixed` échapperait au découpage en ajoutant sa hauteur de
-        // défilement au document.
-        // --foreman-dock-track : la largeur tirée de la piste docké, bornée pour laisser sa part au
-        // board quand l'écran rétrécit. La poignée du dock réécrit --foreman-dock-w ici pendant le geste.
+        // --board-inset: how far the card is set in from the screen edge, its padding plus its
+        // border. The `fixed` layers on top (the orb) add it to land at the same distance from the
+        // visible edge as the furniture, which is `absolute` inside the card.
+        // `relative` carries the column's sheet under `md`. It is `absolute` and not `fixed`
+        // precisely so the `overflow-hidden` below clips it: folded, it is translated under the
+        // bottom of the screen, and a `fixed` one would escape the clipping by adding its scroll
+        // height to the document.
+        // --foreman-dock-track: the docked track's dragged width, capped to leave the board its
+        // share when the screen shrinks. The dock handle rewrites --foreman-dock-w here during the
+        // gesture.
         <div
             data-foreman-split
             style={{ '--foreman-dock-w': `${placement.dockWidth}px` } as CSSProperties}
@@ -101,15 +103,16 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
                 data-foreman-grid
                 className={cn(
                     'grid flex-1 min-h-0 w-full grid-cols-1 grid-rows-[minmax(0,1fr)] duration-300 ease-in-out',
-                    // Lu depuis le hook plutôt qu'écrit `motion-reduce:md:transition-none`, dont les deux
-                    // variants ne se départagent que par l'ordre source.
+                    // Read from the hook rather than written `motion-reduce:md:transition-none`,
+                    // whose two variants are only told apart by source order.
                     visible && (reduceMotion ? 'md:transition-none' : 'md:transition-[grid-template-columns]'),
                     // While the list is dragged its track follows the pointer, not an animation.
                     'in-data-resizing:md:transition-none',
-                    // Des pistes, jamais une custom property : sans `@property` une variable CSS n'est
-                    // pas interpolée et la colonne sauterait au lieu de s'ouvrir. Toujours trois, une de
-                    // chaque côté du board, pour que passer d'un dock à l'autre reste une interpolation.
-                    // Foreman éteint, il n'y en a qu'une : le `grid-cols-1` de base tient le board seul.
+                    // Tracks, never a custom property: without `@property` a CSS variable is not
+                    // interpolated and the column would jump instead of opening. Always three, one
+                    // on each side of the board, so going from one dock to the other stays an
+                    // interpolation. With the Foreman off there is only one: the base `grid-cols-1`
+                    // holds the board alone.
                     visible &&
                         (docked === 'left'
                             ? 'md:grid-cols-[var(--foreman-dock-track)_minmax(0,1fr)_0px]'
@@ -122,8 +125,8 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
             >
                 {/* In the Simple view the Chief of Staff in the middle is the rest of this card: its right side is theirs. */}
                 <div className={cn('min-w-0 bg-background md:rounded-3xl md:border md:border-border md:shadow overflow-hidden md:overflow-auto h-full', visible && 'md:col-start-2 md:row-start-1', simple && open && 'md:rounded-e-none')}>{children}</div>
-                {/* Se connecter à un autre compte sans recharger repart d'une colonne neuve, qui relit
-                    la phase et la conversation de ce compte-là. */}
+                {/* Signing in to another account without reloading starts from a fresh column,
+                    which re-reads that account's phase and conversation. */}
                 <div className={visible ? 'contents' : 'hidden'}>
                     <ForemanColumn key={accountSwitches} open={open} placement={placement} pinned={simple} />
                 </div>

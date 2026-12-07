@@ -62,8 +62,8 @@ export async function GET(request: Request) {
     const cookieStore = await cookies()
     const linking = cookieStore.has(LINK_INTENT_COOKIE)
 
-    // Collecte les cookies posés par @supabase/ssr pour les reporter sur la réponse de redirect
-    // (au bon format, lisibles par le browser client).
+    // Collects the cookies set by @supabase/ssr to carry them over to the redirect response (in the
+    // right format, readable by the browser client).
     const sessionCookies: { name: string; value: string; options: CookieOptions }[] = []
 
     const supabase = createServerClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {

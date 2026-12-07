@@ -129,8 +129,8 @@ export function TemplateLibraryDialog({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            {/* Le gutter large n'arrive qu'à partir de lg : sous 1024px le détail garde ses 420px
-                fixes, et chaque rem pris sur les côtés est pris à la colonne des cartes. */}
+            {/* The wide gutter only comes from lg: under 1024px the detail keeps its fixed 420px, and
+                every rem taken from the sides is taken from the cards column. */}
             <DialogContent
                 className="gap-0 overflow-hidden p-0 max-sm:h-dvh sm:max-w-[min(96rem,calc(100%-2rem))] lg:max-w-[min(96rem,calc(100%-8rem))]"
                 onEscapeKeyDown={event => {
@@ -164,9 +164,9 @@ export function TemplateLibraryDialog({
                 >
                     {/* inert rather than hidden: the panel off screen keeps its scroll position and
                         its form state, it just has to leave the tab order while it is out there. */}
-                    {/* Le `p-0` passé au DialogContent supprime le padding bas safe-area de la
-                        sheet : la colonne qui touche le bord bas le reprend elle-même, comme le
-                        fait le footer de la colonne détail. */}
+                    {/* The `p-0` passed to DialogContent removes the sheet's safe-area bottom padding: the
+                        column touching the bottom edge takes it back itself, as the detail column's
+                        footer does. */}
                     <div
                         ref={listRef}
                         tabIndex={-1}

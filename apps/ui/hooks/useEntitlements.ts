@@ -1,15 +1,15 @@
 'use client'
 
-// Hook client qui lie la limite snapshotée du workspace (max_agents) aux compteurs du board,
-// et expose un point d'entrée unique `gate()` pour ouvrir le BillingDialog sur ce qui lève la
-// limite. Les Box ne sont pas comptées : elles rangent les agents et ne coûtent rien.
+// Client hook that ties the workspace's snapshotted limit (max_agents) to the board counters, and
+// exposes a single entry point `gate()` to open the BillingDialog on what lifts the limit. Boxes are
+// not counted: they store agents and cost nothing.
 //
-// Côté agents la limite porte sur les agents ACTIFS : un workspace peut en stocker autant qu'il
-// veut, ceux qui dépassent restent éteints. « Plus de slot » n'empêche donc pas de créer, ça
-// détermine seulement dans quel état l'agent arrive.
+// On the agent side the limit applies to ACTIVE agents: a workspace can store as many as it wants, the
+// ones over the limit stay off. "No free slot" therefore does not prevent creating, it only decides
+// which state the agent arrives in.
 //
-// `max_agents` est un snapshot du plan souscrit, pas la limite du moment : un abonnement fini la
-// ramène à zéro. `activeAgentLimitFor` est la même fonction que celle du gate serveur.
+// `max_agents` is a snapshot of the subscribed plan, not the limit of the moment: an ended subscription
+// brings it to zero. `activeAgentLimitFor` is the same function as the server gate's.
 
 import { activeAgentLimitFor } from '@rerun/cloud/billing'
 import { AGENT_LIMIT_TRIGGER, useBillingStore } from '@/stores/billing.store'
@@ -22,25 +22,25 @@ export function useEntitlements() {
     const activeAgentsCount = useBoardStore(s => s.agents.filter(a => !a.disabledAt).length)
     const openBilling = useBillingStore(s => s.openBilling)
 
-    // Tant que le workspace n'est pas là, la limite est inconnue plutôt que nulle : afficher
-    // « aucun slot » le temps d'une hydratation ferait clignoter un mur qui n'existe pas.
+    // Until the workspace is there, the limit is unknown rather than zero: showing "no slot" during
+    // hydration would flash a wall that does not exist.
     const maxAgents = workspace ? activeAgentLimitFor(workspace.max_agents, workspace.subscription_status) : null
 
     return useMemo(() => {
         return {
             activeAgentsCount,
             maxAgents,
-            // Un agent créé sans slot libre naît éteint : c'est ce que cette valeur sert à annoncer,
-            // pas à bloquer la création.
+            // An agent created with no free slot is born off: that is what this value announces, not a
+            // block on creation.
             noFreeAgentSlot: maxAgents !== null && activeAgentsCount >= maxAgents,
-            // Un import de template pose plusieurs agents d'un coup : `noFreeAgentSlot` ne regarde
-            // que le suivant, il laisserait passer un lot qui dépasse la limite. Le compteur est relu
-            // au moment de l'appel : le board peut finir d'hydrater entre le render et le clic.
+            // A template import places several agents at once: `noFreeAgentSlot` only looks at the next
+            // one, it would let through a batch that exceeds the limit. The counter is read at call
+            // time: the board may finish hydrating between the render and the click.
             agentsRoomFor: (count: number): { ok: boolean } => {
                 const total = useBoardStore.getState().agents.filter(a => !a.disabledAt).length + count
                 return { ok: maxAgents === null || total <= maxAgents }
             },
-            // Seul un trial a encore une limite : le billing s'ouvre sur le paiement immédiat, qui la lève.
+            // Only a trial still has a limit: billing opens on immediate payment, which lifts it.
             gate: () => openBilling(undefined, AGENT_LIMIT_TRIGGER),
         }
     }, [maxAgents, activeAgentsCount, openBilling])

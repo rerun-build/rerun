@@ -162,9 +162,9 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const activeIndex = Math.max(0, sorted.findIndex(w => w.id === workspace.id))
     const activeIcon = PRICING_ICONS[activeIndex % PRICING_ICONS.length]
 
-    // Toujours par enterSandboxAction, jamais un simple switch même quand le sandbox existe déjà :
-    // l'action est un get-or-create qui réattribue aussi un engine au sandbox qui n'en a pas. Si le
-    // pool est vide, elle échoue sans basculer — on reste sur le workspace courant.
+    // Always through enterSandboxAction, never a plain switch even when the sandbox already exists:
+    // the action is a get-or-create that also assigns an engine to a sandbox without one. If the
+    // pool is empty, it fails without switching: we stay on the current workspace.
     async function handleEnterSandbox() {
         if (entering) return
         setEntering(true)

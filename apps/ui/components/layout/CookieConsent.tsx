@@ -6,8 +6,8 @@ import { landingUrl } from '@/lib/site'
 import { CookieBanner } from '@rerun/ui/consent'
 import { useEffect, useState } from 'react'
 
-// La surface se décide dans un effet : `isAnalyticsSurface` lit l'hôte courant, qui n'existe pas au
-// rendu serveur. La politique vit sur la landing, pas ici.
+// The surface is decided in an effect: `isAnalyticsSurface` reads the current host, which does not
+// exist on server render. The policy lives on the landing, not here.
 export function CookieConsent() {
     const [surface, setSurface] = useState(false)
 

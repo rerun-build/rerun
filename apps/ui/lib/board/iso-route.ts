@@ -1,43 +1,38 @@
 import { dedupe, routeLink, tileAxis, type AxisPoint, type AxisTile } from '@rerun/ui/iso-grid/link-route'
 
-// Le tracé des liens, et les prédicats qui permettent de savoir ce qu'un tracé rencontre : de quoi
-// choisir où poser une tuile en connaissant à l'avance le câble qu'elle va tirer.
+// Link routing, and the predicates that tell what a route meets: enough to choose where to place a tile
+// while knowing in advance the cable it will draw.
 //
-// Le routage vit dans le package (`@rerun/ui/iso-grid/link-route`), celui que `TileLinks` dessine.
-// `routeBetween` en garde le coude simple, que le rendu ne quitte que pour contourner une tuile : un
-// câble posé pour ne passer sous aucune tuile est donc dessiné tel quel, un beam qui en traverse une
-// fait un détour que ce placement ne voit pas.
+// Routing lives in the package (`@rerun/ui/iso-grid/link-route`), the one `TileLinks` draws.
+// `routeBetween` keeps its simple elbow, which the rendering leaves only to go around a tile: a cable
+// placed so as to pass under no tile is therefore drawn as is, while a beam that crosses one makes a
+// detour this placement does not see.
 
 export { routeHitsBox, tileAxisBox } from '@rerun/ui/iso-grid/link-route'
 
-// Durée du branchement d'un câble qui porte un appearDelay.
+// Duration of the plugging of a cable that carries an appearDelay.
 export const CABLE_DRAW_MS = 420
 
 export function routeBetween(source: AxisTile, target: AxisTile): AxisPoint[] {
     return dedupe(routeLink(tileAxis(source), tileAxis(target)))
 }
 
-// ---------------------------------------------------------------------------
-// Ce qu'un tracé rencontre
-// ---------------------------------------------------------------------------
-// Toute la géométrie se fait en (u,v) et jamais en pixels : axisToWorld est affine, donc elle
-// préserve les intersections, mais elle introduirait du bruit flottant. En (u,v) les coordonnées
-// d'une route sont des multiples de 1/4 (span et half valent 1/2 ou 1, le mid d'un Z divise par
-// deux), donc des dyadiques exacts en float64 : les tests d'orientation sont des égalités vraies,
-// et un epsilon n'aurait aucun sens.
+// All the geometry is done in (u,v) and never in pixels: axisToWorld is affine, so it preserves
+// intersections, but it would introduce floating-point noise. In (u,v) the coordinates of a route are
+// multiples of 1/4 (span and half are 1/2 or 1, the mid of a Z halves), so exact dyadics in float64:
+// the orientation tests are true equalities, and an epsilon would make no sense.
 
 const cross = (a: AxisPoint, b: AxisPoint, c: AxisPoint) => (b.u - a.u) * (c.v - a.v) - (b.v - a.v) * (c.u - a.u)
 
 const samePoint = (a: AxisPoint, b: AxisPoint) => a.u === b.u && a.v === b.v
 
-// Combiné à cross(a,b,p) === 0, c'est « p appartient au segment [a,b] », extrémités comprises.
+// Combined with cross(a,b,p) === 0, it means "p belongs to segment [a,b]", endpoints included.
 const withinBounds = (a: AxisPoint, b: AxisPoint, p: AxisPoint) =>
     Math.min(a.u, b.u) <= p.u && p.u <= Math.max(a.u, b.u) && Math.min(a.v, b.v) <= p.v && p.v <= Math.max(a.v, b.v)
 
-// 'proper' : les deux segments se traversent en un point intérieur aux deux. 'contact' : ils se
-// touchent ou se recouvrent, et les points de contact sont alors forcément des extrémités
-// d'entrée, donc exacts. Le point d'un croisement propre n'est jamais calculé : il demanderait une
-// division, et aucun appelant n'en a besoin.
+// 'proper': the two segments cross at a point interior to both. 'contact': they touch or overlap, and
+// the contact points are then necessarily input endpoints, so exact. The point of a proper crossing is
+// never computed: it would need a division, and no caller needs it.
 export type SegmentHit = { kind: 'none' } | { kind: 'proper' } | { kind: 'contact'; points: AxisPoint[] }
 
 export function segmentHit(a0: AxisPoint, a1: AxisPoint, b0: AxisPoint, b1: AxisPoint): SegmentHit {
@@ -57,14 +52,13 @@ export function segmentHit(a0: AxisPoint, a1: AxisPoint, b0: AxisPoint, b1: Axis
     return points.length > 0 ? { kind: 'contact', points } : { kind: 'none' }
 }
 
-// Une route et l'identité de la tuile dont elle part, pour reconnaître un faisceau.
+// A route and the identity of the tile it starts from, to recognise a bundle.
 export type AxisRoute = { points: AxisPoint[]; sourceId: string }
 
-// Le tronc : la portion de départ que deux routes issues de la même tuile parcourent ensemble.
-// routeLink pose toujours son premier point au milieu d'une face, donc deux câbles qui sortent du
-// même côté partagent leur ancre et se superposent jusqu'à ce que le second bifurque. C'est une
-// fourche, pas un croisement, et l'interdire rendrait le placement infaisable dès qu'un agent a
-// deux outils du même côté.
+// The trunk: the starting portion that two routes from the same tile travel together. routeLink always
+// puts its first point at the middle of a face, so two cables leaving by the same side share their
+// anchor and overlap until the second one forks. That is a fork, not a crossing, and forbidding it
+// would make placement impossible as soon as an agent has two tools on the same side.
 type Trunk = { origin: AxisPoint; du: number; dv: number; length: number }
 
 function trunkOf(a: AxisRoute, b: AxisRoute): Trunk | null {
@@ -75,13 +69,13 @@ function trunkOf(a: AxisRoute, b: AxisRoute): Trunk | null {
     const origin = a.points[0]
     const pa = { u: a.points[1].u - origin.u, v: a.points[1].v - origin.v }
     const pb = { u: b.points[1].u - origin.u, v: b.points[1].v - origin.v }
-    // Les segments de route sont alignés sur un axe : la longueur Manhattan est la longueur, et la
-    // direction unitaire a ses composantes dans {0, ±1}, donc elle reste exacte.
+    // Route segments are axis-aligned: the Manhattan length is the length, and the unit direction has
+    // its components in {0, ±1}, so it stays exact.
     const la = Math.abs(pa.u) + Math.abs(pa.v)
     const lb = Math.abs(pb.u) + Math.abs(pb.v)
     if (la === 0 || lb === 0) return null
 
-    // Deux sorties par des faces différentes : pas de tronc, seule l'ancre commune est tolérée.
+    // Two exits by different faces: no trunk, only the shared anchor is tolerated.
     const sameDirection = pa.u * pb.v - pa.v * pb.u === 0 && pa.u * pb.u + pa.v * pb.v > 0
     return { origin, du: pa.u / la, dv: pa.v / la, length: sameDirection ? Math.min(la, lb) : 0 }
 }
@@ -100,8 +94,8 @@ export function routesCross(a: AxisRoute, b: AxisRoute): boolean {
         for (let j = 0; j + 1 < b.points.length; j++) {
             const hit = segmentHit(a.points[i], a.points[i + 1], b.points[j], b.points[j + 1])
             if (hit.kind === 'none') continue
-            // Un croisement transversal ne peut pas tomber sur le tronc : deux segments y sont
-            // colinéaires, donc jamais transversaux.
+            // A transversal crossing cannot fall on the trunk: two segments there are collinear, so
+            // never transversal.
             if (hit.kind === 'proper') return true
             if (trunk && hit.points.every(point => onTrunk(point, trunk))) continue
             return true

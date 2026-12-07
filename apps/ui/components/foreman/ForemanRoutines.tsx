@@ -18,7 +18,7 @@ import { useForemanName } from '@/hooks/useForemanName'
 import { RoutineList } from '@rerun/ui/foreman'
 
 function leaveForTheBoard() {
-    // En sheet, le Foreman couvre le board : le panneau de l'agent s'ouvrirait dessous.
+    // In a sheet, the Foreman covers the board: the agent's panel would open underneath.
     if (coversTheBoard()) useForemanStore.getState().close()
 }
 

@@ -5,9 +5,9 @@ export const FOREMAN_OPEN_COOKIE = 'rerun-foreman-open'
 export const FOREMAN_OPEN_COOKIE_MAX_AGE = 365 * 24 * 60 * 60
 
 /**
- * Le point de rupture de la colonne, `md:`. En dessous elle n'est plus une piste de grille mais une
- * sheet posée sur le board : on n'y rouvre jamais rien au chargement, et un geste fait là n'a pas
- * à décider de ce que trouvera le desktop.
+ * The column's breakpoint, `md:`. Below it, it is no longer a grid track but a sheet over the
+ * board: nothing is ever reopened there on load, and a gesture made there must not decide what the
+ * desktop will find.
  */
 export const FOREMAN_COLUMN_QUERY = '(max-width: 767.98px)'
 
@@ -25,7 +25,7 @@ export function coversTheBoard(): boolean {
     }
 }
 
-/** Ce que la colonne vaut au chargement. Rien de mémorisé sur desktop : elle s'ouvre. */
+/** What the column defaults to on load. Nothing remembered on desktop: it opens. */
 export function loadForemanOpen(): boolean {
     if (coversTheBoard()) return false
     try {
@@ -36,9 +36,9 @@ export function loadForemanOpen(): boolean {
 }
 
 /**
- * Le localStorage est la préférence, le cookie n'en est que le miroir : c'est lui qui laisse le
- * serveur rendre la bonne colonne, donc ouvrir sans glisser. Même montage que le thème, mais sans
- * `domain=.rerun.build` : la landing n'a rien à en faire.
+ * localStorage is the preference, the cookie only its mirror: it is what lets the server render the
+ * right column, so it opens without sliding. Same setup as the theme, but without
+ * `domain=.rerun.build`: the landing has no use for it.
  */
 export function rememberForemanOpen(open: boolean): void {
     if (coversTheBoard()) return
@@ -53,7 +53,7 @@ export function rememberForemanOpen(open: boolean): void {
 
 export const FOREMAN_SHEET_DETENT_STORAGE_KEY = 'rerun:foreman-sheet-detent'
 
-/** Sans cran retenu, la sheet mobile est haute comme son contenu. */
+/** With no detent remembered, the mobile sheet is as tall as its content. */
 export type ForemanSheetDetent = SheetDetent
 
 export function loadForemanSheetDetent(): ForemanSheetDetent | null {
@@ -65,7 +65,7 @@ export function loadForemanSheetDetent(): ForemanSheetDetent | null {
     }
 }
 
-/** Pas de cookie : sur mobile la sheet est toujours fermée au chargement, le serveur n'a rien à rendre. */
+/** No cookie: on mobile the sheet is always closed on load, the server has nothing to render. */
 export function rememberForemanSheetDetent(detent: ForemanSheetDetent): void {
     try {
         localStorage.setItem(FOREMAN_SHEET_DETENT_STORAGE_KEY, detent)

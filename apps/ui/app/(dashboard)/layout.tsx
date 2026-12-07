@@ -54,7 +54,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const initialFeatures: InitialWorkspaceFeatures = managedWorkspace && features ? { workspaceId: managedWorkspace.id, features, modelsOnOrganizationKey } : null
     // The session this request already verified, so the browser does not read it again before the board.
     const initialSession: InitialSession | null = session.user && session.workspace && session.membership ? { user: session.user, workspace: session.workspace, role: session.membership.role, boxScope: session.membership.box_scope, organizationStaff: session.membership.organization_staff } : null
-    // Les miroirs des préférences de la colonne, ouverture et placement, pour la rendre déjà à sa place.
+    // The mirrors of the column's preferences, open state and placement, to render it already in place.
     const foremanOpen = parseForemanOpen(cookieStore.get(FOREMAN_OPEN_COOKIE)?.value)
     const foremanPlacement = parseForemanPlacement(cookieStore.get(FOREMAN_PLACEMENT_COOKIE)?.value)
     const workspaceView = parseWorkspaceView(cookieStore.get(WORKSPACE_VIEW_COOKIE)?.value)

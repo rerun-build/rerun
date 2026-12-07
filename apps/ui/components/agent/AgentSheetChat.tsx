@@ -91,8 +91,8 @@ export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending
     const onSessionInsert = useBoardStore(s => s._onSessionInsert)
     const setSessionStatus = useBoardStore(s => s.setSessionStatus)
 
-    // Deux booléens plutôt que le tableau : un onglet monté en arrière-plan ne se re-rend pas parce
-    // qu'une session d'un autre agent a bougé.
+    // Two booleans rather than the array: a tab mounted in the background does not re-render
+    // because another agent's session moved.
     const sessionWorking = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'working'))
     const alertPending = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'awaiting_ack'))
     const sessionIdle = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'idle'))

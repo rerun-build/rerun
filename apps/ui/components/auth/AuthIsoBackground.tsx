@@ -10,14 +10,13 @@ import type { StageScript } from './auth-stage-board'
 import { stageLinkId } from './auth-stage-board'
 import { useStageScript } from './useStageScript'
 
-// Décor des anciennes surfaces d'auth en deux colonnes (/invite et /creator/join). Comme la scène
-// plein cadre, il joue une histoire écrite plutôt que de tirer des statuts et des liens au hasard :
-// un audit attend sa relecture, des leads passent à l'outreach avant l'approbation de la campagne,
-// puis une alerte prix attend une décision. Chaque `waiting_human` vient donc après du travail et
-// repart une fois l'accord donné.
+// Backdrop of the former two-column auth surfaces (/invite and /creator/join). Like the full-frame
+// scene, it plays a written story rather than drawing statuses and links at random: an audit awaits
+// its review, leads move to outreach before the campaign is approved, then a price alert awaits a
+// decision. Each `waiting_human` therefore follows some work and resumes once approval is given.
 
-// Disposition locale, volontairement plus aérée que la démo dashboard (agents collés) : un grand
-// space et des agents espacés d'une case (chaque agent occupe un bloc 2×2, AGENT_SPAN=2).
+// Local layout, deliberately airier than the dashboard demo (stuck-together agents): one big space
+// and agents spaced one cell apart (each agent takes a 2×2 block, AGENT_SPAN=2).
 const DEMO_SPACE: Omit<SpacePublic, 'name'> = {
     id: 'auth-space-1',
     workspace_id: 1,
@@ -41,9 +40,9 @@ const LEADS = 'demo-agent-leads'
 const PRICING = 'demo-agent-pricing'
 const LEAD_HANDOFF = stageLinkId(LEADS, OUTREACH)
 
-// Le cycle commence par deux tâches en parallèle. L'audit demande une relecture ; le scraper passe
-// ses leads à l'agent d'outreach, qui prépare la campagne et attend son approbation avant l'envoi.
-// La veille prix prend ensuite le relais et ne répond jamais seule à un changement sensible.
+// The cycle starts with two parallel tasks. The audit asks for a review; the scraper hands its
+// leads to the outreach agent, which prepares the campaign and waits for approval before sending.
+// Price watch then takes over and never answers a sensitive change on its own.
 export const AUTH_ISO_SCRIPT: StageScript = {
     startAt: 900,
     period: 72_000,
@@ -103,7 +102,7 @@ export function AuthIsoBackground() {
             return link ? [link] : []
         })
     }, [hotLinks])
-    // Une attente humaine prend la priorité visuelle ; sinon le halo suit une tâche en cours.
+    // A human wait takes visual priority; otherwise the halo follows a task in progress.
     const selectedId = agents.find(agent => agent.status === 'waiting_human')?.id
         ?? agents.find(agent => agent.status === 'working')?.id
         ?? null

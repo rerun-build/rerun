@@ -15,8 +15,8 @@ export function TemplateDetailFooter({ template, onImported }: { template: Libra
     const cta = useTemplateCta(template, onImported)
     const recurring = template.pricing.model === 'recurring'
 
-    // Une template qui demande un plan avant de s'installer : cette fiche EST le paywall, il n'y a
-    // plus de BillingDialog derrière pour compter la vue.
+    // A template that asks for a plan before installing: this sheet IS the paywall, there is no
+    // BillingDialog behind it to count the view.
     const paywallSeen = useRef<string | null>(null)
     const gate = cta.gate
     useEffect(() => {

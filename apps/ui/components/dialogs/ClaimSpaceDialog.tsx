@@ -10,9 +10,9 @@ import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
 
-// `target` porte la face de la Box d'où part la création : c'est le board qui l'ouvre, en cliquant
-// un « + » posé sur une face. Fermée quand il vaut null, sauf si `open` la demande sans face : la
-// Box s'empile alors sous les autres.
+// `target` carries the face of the Box the creation starts from: the board opens it by clicking a
+// "+" set on a face. Closed when it is null, unless `open` asks for it without a face: the Box is
+// then stacked below the others.
 export type ClaimSpaceTarget = { spaceId: string; side: SpaceSide }
 
 // A marker the callers pass as `intro`: the dialog swaps it for its translated copy.

@@ -34,9 +34,9 @@ const pendingTemplateSchema = z.object({
     title: z.string().min(1),
     agentCount: z.number().int().nonnegative(),
     offsets: z.array(spaceOffsetSchema).optional(),
-    // Parkée depuis une fiche, donc avant le moindre placement : la reprise rend la main au board
-    // pour que l'utilisateur pose ses tuiles, au lieu d'installer directement. Une entrée parkée
-    // depuis un drop sur le placeholder porte déjà ses `offsets` et n'a rien à replacer.
+    // Parked from a card, so before any placement: resuming hands back to the board for the user to
+    // place their tiles, instead of installing directly. An entry parked from a drop on the
+    // placeholder already carries its `offsets` and has nothing to place.
     needsPlacement: z.boolean().optional(),
 })
 
@@ -63,11 +63,11 @@ export type OnboardingState = {
     // The same, for a shared agent link. Only the token: the card it opens is fetched fresh, and
     // nothing is confirmed until the agent is dropped on the board.
     pendingShareLink: string | null
-    // Un brouillon posé par le composer de la landing (`?prompt=`) chez quelqu'un qui n'a jamais vu
-    // Rerun : c'est avec ça que le Foreman ouvre la conversation, au lieu de le créer dans son dos.
-    // Marqueur explicite plutôt que déduit du couple (brouillon parké, ligne user pas encore
-    // onboardée) : un brouillon posé au drop vient du wizard, chez quelqu'un qui connaît déjà le
-    // produit. Persisté comme le brouillon, donc il survit au signup et au reload.
+    // A draft set by the landing composer (`?prompt=`) for someone who has never seen Rerun: it is
+    // what the Foreman opens the conversation with, instead of creating it behind their back. An
+    // explicit marker rather than deduced from the pair (parked draft, user row not yet onboarded):
+    // a draft set at the drop comes from the wizard, for someone who already knows the product.
+    // Persisted like the draft, so it survives signup and reload.
     firstAgentFromPrompt: boolean
     // When each entry above was parked, read at rehydration to drop what has gone stale.
     parkedAt: ParkedAt
@@ -108,8 +108,8 @@ export function parsePersistedOnboarding(raw: unknown, now = Date.now()): Persis
         pendingTemplate: fresh('pendingTemplate', pendingTemplateSchema),
         pendingTemplateLink: fresh('pendingTemplateLink', pendingTemplateLinkSchema),
         pendingShareLink: fresh('pendingShareLink', pendingShareLinkSchema),
-        // Adossé au brouillon qu'il qualifie : un brouillon tombé au parse laisserait sinon un
-        // marqueur qui ne désigne plus rien.
+        // Tied to the draft it qualifies: a draft dropped at parse would otherwise leave a marker
+        // that designates nothing anymore.
         firstAgentFromPrompt: pendingFirstAgent !== null && p.firstAgentFromPrompt === true,
         parkedAt,
     }
@@ -134,7 +134,7 @@ export const useOnboardingStore = create<OnboardingState>()(
             // Only one thing can be waiting to land: the chain claims a Space for whatever is
             // parked, so keeping both would strand the loser on a Space of its own.
             setPendingFirstAgent: draft => set(s => ({ pendingFirstAgent: draft, pendingTemplate: null, parkedAt: { ...s.parkedAt, pendingFirstAgent: Date.now() } })),
-            // Le marqueur ne survit jamais au brouillon qu'il qualifie.
+            // The marker never outlives the draft it qualifies.
             clearPendingFirstAgent: () => set({ pendingFirstAgent: null, firstAgentFromPrompt: false }),
             setPendingTemplate: template => set(s => ({ pendingTemplate: template, pendingFirstAgent: null, firstAgentFromPrompt: false, parkedAt: { ...s.parkedAt, pendingTemplate: Date.now() } })),
             clearPendingTemplate: () => set({ pendingTemplate: null }),

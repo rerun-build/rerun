@@ -26,8 +26,8 @@ type ConfirmDialogBaseProps = {
     onConfirm: (event: MouseEvent<HTMLButtonElement>) => void
 }
 
-// Le mode contrôlé existe pour les triggers qui vivent dans un calque qui se ferme sur
-// interact-outside (Popover, DropdownMenu) : la dialog doit alors être montée en dehors.
+// Controlled mode exists for triggers that live in a layer that closes on interact-outside
+// (Popover, DropdownMenu): the dialog must then be mounted outside it.
 type ConfirmDialogProps = ConfirmDialogBaseProps &
     (
         | { children: ReactNode; open?: undefined; onOpenChange?: undefined }

@@ -41,7 +41,7 @@ type AgentPanelSettingsProps = {
 
 type ConfigValues = { soul: string; verbosity: EngineVerbosity; instructions: string }
 
-// Le bouton de sauvegarde vit dans le footer sticky, hors du <form> : il le vise par son id.
+// The save button lives in the sticky footer, outside the <form>: it targets it by its id.
 const SETTINGS_FORM_ID = 'agent-settings-form'
 
 // `undefined` while the engine answers, `null` when it cannot: an empty state before the answer would
@@ -224,8 +224,9 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
 
                 {policy.onBoard && canSwitchBackOnReason(agent.disabledReason) && <AgentActiveRow agent={agent} manageReason={manageReason} />}
 
-                {/* Un agent éteint ne répond plus : son détail engine est inatteignable par construction,
-                    pas par panne. Seuls l'interrupteur, le renommage et la suppression restent utiles ici. */}
+                {/* A switched-off agent no longer answers: its engine detail is unreachable by
+                    construction, not by failure. Only the switch, renaming and deletion remain
+                    useful here. */}
                 {agent.disabledAt ? <p className="text-xs text-muted-foreground">{t('inactive')}</p> : error && <p className="text-xs text-destructive">{error}</p>}
 
                 <Separator />

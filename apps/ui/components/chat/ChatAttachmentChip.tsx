@@ -32,8 +32,8 @@ export function ChatAttachmentChip({ file, upload, onRemove, onRetry }: ChatAtta
 
     return (
         <div className={`group relative flex items-center gap-2 rounded-lg border bg-background py-1.5 ps-1.5 pe-1 text-xs ${failed ? 'border-destructive/50' : 'border-border'}`}>
-            {/* La pastille de succès se pose sur le coin de la vignette : dans une chip aussi basse,
-                une colonne de plus pousse le nom du fichier et la ligne d'état se lit moins bien. */}
+            {/* The success badge sits on the thumbnail's corner: in so short a chip, one more column pushes the
+                file name and the status line reads worse. */}
             <span className="relative shrink-0">
                 {isImage && file.url ? (
                     <img src={file.url} alt={file.filename ?? ''} className="size-9 rounded-sm object-cover" />
@@ -57,8 +57,8 @@ export function ChatAttachmentChip({ file, upload, onRemove, onRetry }: ChatAtta
                 {upload?.status === 'done' && <span className="text-[10px] text-muted-foreground">{formatBytes(upload.size, locale)}</span>}
             </div>
 
-            {/* Le padding droit de la chip est plus court que le gauche : le padding propre des boutons
-                le complète, et les deux bords se lisent alors à la même distance du contenu. */}
+            {/* The chip's right padding is shorter than the left: the buttons' own padding makes up the
+                difference, so both edges read at the same distance from the content. */}
             <span className="flex shrink-0 items-center gap-0.5">
                 {failed && (
                     <Tooltip>

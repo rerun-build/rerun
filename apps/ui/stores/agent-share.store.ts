@@ -1,15 +1,15 @@
 import { create } from 'zustand'
 import type { AgentSharePreview } from '@rerun/contracts'
 
-// La fiche d'un agent reçu par lien (`?share=<token>`). Même rôle que template-flow.store : elle
-// vit dans un store parce que le board doit savoir qu'un parcours d'installation tient l'écran,
-// sinon il ouvre sa library ou son wizard de recrutement par-dessus.
+// The card of an agent received by link (`?share=<token>`). Same role as template-flow.store: it
+// lives in a store because the board must know an install journey holds the screen, otherwise it
+// opens its library or its recruiting wizard on top.
 //
-// Non persisté : ce qui doit survivre à un aller-retour Google ou Stripe est parké dans
-// onboarding.store, pas ici.
+// Not persisted: what must survive a Google or Stripe round trip is parked in onboarding.store, not
+// here.
 type AgentShareFlowState = {
-    // Posé dès la lecture du param, avant même le fetch : sans ça l'auto-ouverture de la library
-    // s'engouffre dans le temps de la requête.
+    // Set as soon as the param is read, even before the fetch: without it the library's auto-open
+    // rushes into the time of the request.
     token: string | null
     preview: AgentSharePreview | null
     openLink: (token: string) => void

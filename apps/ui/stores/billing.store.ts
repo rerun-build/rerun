@@ -19,7 +19,7 @@ type BillingState = {
     // What surfaced the paywall (trial_pill, budget_exhausted, entitlement_gate, …), for `paywall_viewed`.
     trigger: string | null
     upgrade: BillingUpgrade | null
-    // Ouvre le dialog billing, optionnellement en mettant un add-on en avant (ex. depuis un feature gate).
+    // Opens the billing dialog, optionally highlighting an add-on (e.g. from a feature gate).
     openBilling: (highlight?: BillingHighlight, trigger?: string, upgrade?: BillingUpgrade) => void
     setOpen: (open: boolean) => void
 }
@@ -30,6 +30,6 @@ export const useBillingStore = create<BillingState>(set => ({
     trigger: null,
     upgrade: null,
     openBilling: (highlight, trigger, upgrade) => set({ open: true, highlightAddon: highlight ?? null, trigger: trigger ?? 'manual', upgrade: upgrade ?? null }),
-    // Reset du highlight à la fermeture pour ne pas le retrouver à la réouverture via le menu.
+    // Reset the highlight on close so it is not found again on reopening through the menu.
     setOpen: open => set(open ? { open } : { open: false, highlightAddon: null, trigger: null, upgrade: null }),
 }))

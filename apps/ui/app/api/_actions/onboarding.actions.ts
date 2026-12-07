@@ -8,8 +8,8 @@ import { readAgentJob } from '@/lib/ai/read-agent-job'
 import { readerCatalog } from '@/lib/new-agent/reader-catalog'
 import { EMPTY_READING, MAX_READABLE_LENGTH, MIN_READABLE_LENGTH, type JobReading } from '@rerun/ui/new-agent/reading'
 
-// Le prompt tapé dans le composer du hero de la landing arrive sans nom, et c'est le nom qui
-// s'affiche sur le board avant même que l'agent ait dit un mot.
+// The prompt typed in the landing hero's composer arrives without a name, and the name is what
+// shows on the board before the agent has said a word.
 export async function nameAgentFromPromptAction(task: string): Promise<string> {
     const trimmed = task.trim().slice(0, 500)
     if (!trimmed) return 'New coworker'

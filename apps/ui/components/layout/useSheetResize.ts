@@ -4,7 +4,7 @@ import { type PointerEvent as ReactPointerEvent, type RefObject, useCallback, us
 
 import { coversTheBoard } from '@/lib/foreman-open'
 
-/** Les deux crans d'une sheet mobile, ceux d'iOS. */
+/** The two detents of a mobile sheet, iOS's. */
 export type SheetDetent = 'medium' | 'large'
 
 const DETENT_HEIGHTS: Record<SheetDetent, string> = {
@@ -12,16 +12,16 @@ const DETENT_HEIGHTS: Record<SheetDetent, string> = {
     large: 'calc(96dvh - env(safe-area-inset-top))',
 }
 
-/** Sous ce déplacement, un appui sur la barre n'est qu'un tap. */
+/** Below this movement, a press on the bar is only a tap. */
 const LIFT_DISTANCE = 6
-/** Le `UIScrollView.DecelerationRate.normal` d'iOS, qui projette où un lancer s'arrêterait. */
+/** iOS's `UIScrollView.DecelerationRate.normal`, which projects where a fling would stop. */
 const DECELERATION_RATE = 0.998
-/** Les seuils de vaul, qui imite la sheet d'iOS : un lancer vers le bas ou un quart de sa hauteur la ferme. */
+/** The thresholds of vaul, which mimics the iOS sheet: a downward fling or a quarter of its height closes it. */
 const DISMISS_VELOCITY = 0.4
 const DISMISS_FRACTION = 0.25
 const RUBBER_BAND = 0.55
 const VELOCITY_WINDOW_MS = 100
-/** La durée de la transition de la sheet, `duration-500` sur le panneau. */
+/** The duration of the sheet's transition, `duration-500` on the panel. */
 export const SHEET_TRANSITION_MS = 500
 
 type Candidate = { detent: SheetDetent | null; height: number }
@@ -31,7 +31,7 @@ function project(velocity: number): number {
     return (velocity * DECELERATION_RATE) / (1 - DECELERATION_RATE)
 }
 
-/** L'élastique d'`UIScrollView` : on tire toujours, on gagne de moins en moins. */
+/** `UIScrollView`'s rubber band: you keep pulling, and gain less and less. */
 function rubberBand(overshoot: number, dimension: number): number {
     return (1 - 1 / ((overshoot * RUBBER_BAND) / dimension + 1)) * dimension
 }
@@ -40,24 +40,24 @@ type SheetResizeOptions = {
     panelRef: RefObject<HTMLDivElement | null>
     dragVar: `--${string}`
     detentVar: `--${string}`
-    /** `null` : jamais redimensionnée, la sheet garde la hauteur que lui donne son CSS. */
+    /** `null`: never resized, the sheet keeps the height its CSS gives it. */
     loadDetent: () => SheetDetent | null
     rememberDetent: (detent: SheetDetent) => void
     onDismiss: () => void
-    /** Lu au geste : une sheet qui ne peut pas se fermer résiste sous son plancher et y revient. */
+    /** Read at gesture time: a sheet that cannot close resists below its floor and returns to it. */
     canDismiss?: () => boolean
 }
 
 /**
- * Tirer une sheet mobile par sa barre, comme une sheet iOS : elle suit le doigt, résiste
- * au-dessus du grand cran, descend en bloc sous le plus bas, et au lâcher la vitesse du geste
- * projette où elle se pose, ou la ferme. La hauteur passe par des custom properties écrites sur le
- * nœud, jamais par React : `dragVar` pendant le geste, `detentVar` pour le cran retenu, qui survit
- * au rechargement.
+ * Drag a mobile sheet by its bar, like an iOS sheet: it follows the finger, resists above the
+ * large detent, drops as one below the lowest, and on release the gesture's velocity projects where
+ * it settles, or closes it. The height goes through custom properties written on the node, never
+ * through React: `dragVar` during the gesture, `detentVar` for the retained detent, which survives
+ * a reload.
  */
 export function useSheetResize({ panelRef, dragVar, detentVar, loadDetent, rememberDetent, onDismiss, canDismiss }: SheetResizeOptions) {
-    // Le cran n'est jamais rendu, seulement écrit sur le nœud : le lire au premier rendu ne peut pas
-    // désaccorder l'hydratation, et côté serveur le `try` de la lecture rend `null`.
+    // The detent is never rendered, only written on the node: reading it on first render cannot break
+    // hydration, and on the server the read's `try` returns `null`.
     const [detent, setDetent] = useState(loadDetent)
     const [dragging, setDragging] = useState(false)
     const teardownRef = useRef<(() => void) | null>(null)
@@ -95,15 +95,15 @@ export function useSheetResize({ panelRef, dragVar, detentVar, loadDetent, remem
             const computed = getComputedStyle(panel)
             const largeHeight = parseFloat(computed.maxHeight) || window.innerHeight
             const screenHeight = (panel.offsetParent as HTMLElement | null)?.clientHeight ?? window.innerHeight
-            // Le `min-height` du panneau garde le pied entier : le moyen cran ne descend pas sous lui.
+            // The panel's `min-height` keeps the footer whole: the medium detent does not go below it.
             const mediumHeight = Math.max(screenHeight / 2, parseFloat(computed.minHeight) || 0)
-            // L'élastique tend vers le haut de l'écran sans jamais l'atteindre.
+            // The rubber band pulls toward the top of the screen without ever reaching it.
             const stretchRoom = Math.max(screenHeight - largeHeight, 1)
             const candidates: Candidate[] = [
                 { detent: 'medium', height: mediumHeight },
                 { detent: 'large', height: largeHeight },
             ]
-            // Jamais redimensionnée, sa hauteur de contenu reste une place où revenir.
+            // Never resized, its content height stays a place to return to.
             if (!detent) candidates.push({ detent: null, height: startHeight })
             const floor = Math.min(...candidates.map(candidate => candidate.height))
             const dismissible = canDismiss?.() ?? true
@@ -136,25 +136,25 @@ export function useSheetResize({ panelRef, dragVar, detentVar, loadDetent, remem
                 const downwardVelocity = last.t > first.t ? (last.y - first.y) / (last.t - first.t) : 0
                 const dismissed = dismissible && rawHeight < floor && (floor - rawHeight > floor * DISMISS_FRACTION || downwardVelocity > DISMISS_VELOCITY)
 
-                // Le tap qui suit un geste lâché sur la poignée ne doit pas encore basculer de cran.
+                // The tap that follows a gesture released on the handle must not toggle the detent yet.
                 const swallowClick = (clickEvent: MouseEvent) => clickEvent.stopPropagation()
                 window.addEventListener('click', swallowClick, { capture: true, once: true })
                 setTimeout(() => window.removeEventListener('click', swallowClick, true), 0)
 
-                // Tout part dans le même frame que la transition qui revient : elle anime du doigt au cran.
+                // Everything goes in the same frame as the returning transition: it animates from the finger to the detent.
                 panel.removeAttribute('data-sheet-dragging')
                 setDragging(false)
                 panel.style.removeProperty(dragVar)
                 if (dismissed) {
-                    // Le `translate-y-full` de la fermeture n'arrive qu'au rendu suivant : sans ce relais
-                    // la sheet remonterait d'abord vers sa place avant de redescendre.
+                    // The closing `translate-y-full` only arrives on the next render: without this relay the sheet
+                    // would first rise back to its place before going down again.
                     panel.style.translate = '0 100%'
                     setTimeout(() => (panel.style.translate = ''), SHEET_TRANSITION_MS)
                     onDismiss()
                     return
                 }
                 panel.style.translate = ''
-                // Un lancer depuis le grand cran s'arrête au moyen, comme sur iOS : on ne ferme que depuis le bas.
+                // A fling from the large detent stops at the medium one, like on iOS: we only close from the bottom.
                 const projected = Math.max(rawHeight - project(downwardVelocity), floor)
                 const target = candidates.reduce((best, candidate) => (Math.abs(candidate.height - projected) < Math.abs(best.height - projected) ? candidate : best))
                 if (target.detent) settle(target.detent)

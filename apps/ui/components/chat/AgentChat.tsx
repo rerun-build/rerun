@@ -584,8 +584,8 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const [snapshotRun, setSnapshotRun] = useState<{ sessionId: string; runId: string | null } | null>(null)
     useEffect(() => {
         if (!active || !sessionId || historyLoadedRef.current === sessionId || messages.length > 0) return
-        // Session de kickoff : l'effet de rattachement plus bas possède le chargement initial
-        // (retry tant que l'engine n'a pas persisté le message, puis replay du stream).
+        // Kickoff session: the attach effect below owns the initial load (retry until the engine has
+        // persisted the message, then stream replay).
         if (initialRunId) return
         historyLoadedRef.current = sessionId
         setHistoryLoading(true)

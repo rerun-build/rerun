@@ -65,9 +65,9 @@ const TRANSITION_MS = 300
 const FOREMAN_MESSAGE_ACTIONS = ['copy', 'delete'] as const satisfies readonly MessageAction[]
 const NO_REPLAY = () => {}
 
-// `open` vaut `null` tant que la préférence n'est pas tranchée, le temps de l'hydratation : la piste
-// de grille s'ouvre quand même (le défaut desktop), mais le panneau reste hors de la tabulation, au
-// cas où l'écran serait un téléphone — là le calque est translaté hors champ.
+// `open` is `null` until the preference is settled, during hydration: the grid track opens anyway
+// (the desktop default), but the panel stays out of the tab order, in case the screen is a phone:
+// there the layer is translated out of view.
 // `pinned`: in the Simple view's middle, where it is neither dragged, nor floated, nor resized.
 export function ForemanColumn({ open, placement, pinned = false }: { open: boolean | null; placement: ForemanPlacement; pinned?: boolean }) {
     const sessionId = useForemanStore(state => state.sessionId)
@@ -218,10 +218,10 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     }, [])
     useForemanSurface()
 
-    // Une étape de la checklist du board, confiée depuis l'extérieur de la colonne. Elle attend la
-    // conversation restaurée et un tour fini, puis s'y ajoute : jamais un nouveau chat, qui perdrait
-    // ce que le Foreman sait déjà et ferait la course avec la restauration. Hors du tunnel seulement,
-    // la pastille n'existant qu'en companion.
+    // A step of the board checklist, handed over from outside the column. It waits for the restored
+    // conversation and a finished turn, then is added to it: never a new chat, which would lose
+    // what the Foreman already knows and race with the restore. Outside the funnel only, the pill
+    // existing only in companion.
     const pendingPrompt = useForemanStore(state => state.pendingPrompt)
     const companion = useForemanStore(state => state.funnel === 'companion')
     useEffect(() => {
@@ -256,13 +256,13 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         if (open) composerRef.current?.focus()
     }, [focusRequest, open])
 
-    // L'orbe en tête de colonne est décorative : Escape et le bouton de l'en-tête sont les deux
-    // seules sorties. Ouvrir un agent ne fait que mettre la colonne en retrait (BoardChatSplit) :
-    // elle revient quand sa sheet se referme.
+    // The orb at the head of the column is decorative: Escape and the header button are the only
+    // two exits. Opening an agent only sets the column back (BoardChatSplit): it returns when its
+    // sheet closes.
     useEffect(() => {
         if (!open) return
-        // Un Escape tapé dans une dialog ouverte par-dessus (le compte, le checkout) ferme la dialog,
-        // pas la colonne d'où elle a été ouverte.
+        // An Escape typed in a dialog opened on top (the account, the checkout) closes the dialog,
+        // not the column it was opened from.
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key !== 'Escape' || event.defaultPrevented || (event.target instanceof Element && event.target.closest('[role="dialog"], [role="alertdialog"], [role="menu"]'))) return
             useForemanStore.getState().close()
@@ -271,7 +271,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         return () => window.removeEventListener('keydown', onKeyDown)
     }, [open])
 
-    // Le message en attente part dès que le tour en cours est fini, comme dans le chat d'un agent.
+    // The waiting message leaves as soon as the current turn is done, as in an agent's chat.
     const flushingRef = useRef<string | null>(null)
     useEffect(() => {
         if (status !== 'streaming' && status !== 'submitted') flushingRef.current = null
@@ -350,8 +350,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         [queuedItems, stopping, activeRunId, enqueueMessage, sendQueuedNow, removeQueued, clearQueued]
     )
 
-    // Les fichiers du Foreman ne vivent pas sur une Box : les vignettes, la lightbox et la lecture
-    // du vocal passent par le seau du hub, sous la clé de cette conversation.
+    // The Foreman's files do not live on a Box: thumbnails, the lightbox and voice playback go
+    // through the hub's bucket, under this conversation's key.
     // On the engine they live in the foreman's own workspace there, once the engine can take them.
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     useEffect(() => {
@@ -426,10 +426,10 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         [onSheetPointerDown, onHeaderPointerDown, pinned]
     )
 
-    // Redimensionner la piste de grille redimensionne le layer GPU du board à chaque frame : on le
-    // gèle le temps de la transition, par le canal qui met déjà le board en pause sous une dialog.
-    // Pas au montage, sinon on gèlerait l'atterrissage des tuiles au premier rendu du board. Ouvrir
-    // ou fermer la fenêtre flottante ne touche à aucune piste : là rien à geler.
+    // Resizing the grid track resizes the board's GPU layer on every frame: freeze it for the
+    // transition, through the channel that already pauses the board under a dialog. Not at mount,
+    // otherwise the landing of the tiles on the board's first render would be frozen. Opening or
+    // closing the floating window touches no track: nothing to freeze there.
     const mounted = useRef(false)
     useEffect(() => {
         if (!mounted.current) {
@@ -456,15 +456,14 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     }, [dragging])
 
     return (
-        // `inert` plutôt que `hidden` : la colonne repliée garde sa position de scroll, elle doit
-        // seulement quitter l'ordre de tabulation le temps qu'elle est à zéro. Sous `md` elle n'est
-        // pas une piste de la grille mais une sheet qui monte du bas, haute comme ce qu'elle porte
-        // (voir `useForemanSheetHeight`) tant qu'on ne l'a pas tirée sur un cran (voir
-        // `useForemanSheetResize`), et le board reste vivant au-dessus : le placement choisi
-        // sur desktop ne s'y applique pas. Là-haut, docké, rien ne bouge : c'est la
-        // piste qui s'anime et jamais le panneau. Flottant, le panneau quitte la grille pour un coin
-        // du viewport, et c'est lui qui apparaît. Tenu par l'en-tête, il suit le pointeur depuis
-        // l'origine du viewport, `useForemanDrag` écrit sa translation.
+        // `inert` rather than `hidden`: the folded column keeps its scroll position, it only has to
+        // leave the tab order while it is at zero. Under `md` it is not a grid track but a sheet
+        // rising from the bottom, as tall as what it holds (see `useForemanSheetHeight`) until it
+        // is pulled up a notch (see `useForemanSheetResize`), and the board stays alive above it:
+        // the placement chosen on desktop does not apply there. Up there, docked, nothing moves:
+        // the track animates, never the panel. Floating, the panel leaves the grid for a corner of
+        // the viewport, and it is what appears. Held by the header, it follows the pointer from the
+        // viewport origin, `useForemanDrag` writes its translation.
         <div
             ref={panelRef}
             inert={!open}
@@ -486,22 +485,22 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     : cn(
                           'md:relative md:inset-auto md:z-auto md:row-start-1 md:block md:transition-none',
                           dockSide === 'left' ? 'md:col-start-1' : 'md:col-start-3',
-                          // Ouverte, la piste ne découpe que du côté du board, là où elle révèle le panneau :
-                          // partout ailleurs elle couperait l'ombre de la carte qu'il devient.
-                          // Fermée elle découpe tout, sinon cette ombre dépasserait dans la gouttière.
+                          // Open, the track clips only on the board side, where it reveals the
+                          // panel: everywhere else it would clip the shadow of the card it becomes.
+                          // Closed it clips everything, otherwise that shadow would spill into the
+                          // gutter.
                           open !== false && (dockSide === 'left' ? 'md:overflow-visible md:[clip-path:inset(-1rem_0_-1rem_-1rem)] md:rtl:[clip-path:inset(-1rem_-1rem_-1rem_0)]' : 'md:overflow-visible md:[clip-path:inset(-1rem_-1rem_-1rem_0)] md:rtl:[clip-path:inset(-1rem_0_-1rem_-1rem)]')
                       )
             )}
         >
-            {/* Docké : la largeur de la piste et bord extérieur collé à celui de la piste, le panneau
-                ne se reflow pas pendant l'ouverture, la piste qui s'ouvre le révèle depuis le bord de
-                l'écran en le décollant de l'`overflow-hidden`. Les deux lisent --foreman-dock-track,
-                posé par BoardChatSplit. Sur mobile le fond est opaque : là le panneau n'est pas une piste
-                de la grille mais une sheet posée sur le board, et le board ne doit pas se lire à
-                travers. Docké à partir de `md`, il devient une carte comme le board, rentrée de l'écart
-                qui les sépare. Flottant il est une carte posée sur le board. La
-                largeur du panneau ne s'applique qu'à partir de `md` : ancrée sur un écran de 390px,
-                elle pousserait le composer hors champ. */}
+            {/* Docked: the panel takes the track's width and its outer edge sticks to the track's,
+                so it does not reflow while opening; the opening track reveals it from the screen
+                edge, detaching it from the `overflow-hidden`. Both read --foreman-dock-track, set
+                by BoardChatSplit. On mobile the background is opaque: there the panel is not a
+                grid track but a sheet over the board, and the board must not show through. Docked
+                from `md`, it becomes a card like the board, inset by the gap between them.
+                Floating, it is a card over the board. The panel width applies only from `md`:
+                anchored on a 390px screen, it would push the composer out of view. */}
             <div
                 className={cn(
                     'absolute inset-y-0 flex w-full flex-col bg-background pb-[var(--consent-inset)]',
@@ -540,8 +539,9 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             history={hasThreads && <ForemanHistory open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} archived={archivedThreadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />}
                         />
                     )}
-                    {/* Masqués et pas démontés hors de l'onglet Assistant : un aller-retour sur Routines
-                        ne doit perdre ni le brouillon du composer ni la position dans la conversation. */}
+                    {/* Hidden rather than unmounted off the Assistant tab: a round trip to
+                        Routines must lose neither the composer draft nor the position in the
+                        conversation. */}
                     <div className={onRoutines ? 'hidden' : 'contents'}>
                         {/* General keeps one key whatever id it gets from the server: only a thread slides. */}
                         <PanelSteps stepKey={inThread ? sessionId : 'general'} depth={inThread ? 1 : 0}>

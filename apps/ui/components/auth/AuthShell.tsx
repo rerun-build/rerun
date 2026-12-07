@@ -9,18 +9,17 @@ import { AuthScene } from './AuthScene'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { useTranslations } from 'next-intl'
 
-// Le cadre commun à toutes les entrées de compte : la scène iso occupe tout le fond, le
-// formulaire flotte au centre sans carte, l'en-tête (logo, titre, sous-titre) centré au-dessus,
-// et les mentions ferment le bas.
+// The frame shared by every account entry: the iso scene fills the whole background, the form
+// floats in the center without a card, the header (logo, title, subtitle) is centered above it, and
+// the legal mentions close the bottom.
 //
-// `titleAs` existe pour la dialog : Radix exige que le titre soit son propre DialogTitle, alors
-// que la page /auth veut un h1. Le style reste écrit une seule fois, ici.
+// `titleAs` exists for the dialog: Radix requires the title to be its own DialogTitle, whereas the
+// /auth page wants an h1. The style is written once, here.
 //
-// `variant` distingue les deux cadres. Les deux sont peints en `--background` : la dialog rejoue
-// la page telle quelle, décor compris, et un `--popover` plus clair y trahirait la carte. Seules
-// les mentions diffèrent, la page devant rester au-dessus de la barre de consentement quand la
-// dialog la gère déjà elle-même (`bottom-[var(--consent-inset)]` en bottom sheet).
-//
+// `variant` tells the two frames apart. Both are painted in `--background`: the dialog replays the
+// page as is, scenery included, and a lighter `--popover` would give the card away there. Only the
+// mentions differ, the page having to stay above the consent bar when the dialog already handles it
+// itself (`bottom-[var(--consent-inset)]` as a bottom sheet).
 // `corner` sits in a row of its own above the centered block, on the scene, like the onboarding
 // dialog's.
 export function AuthShell({

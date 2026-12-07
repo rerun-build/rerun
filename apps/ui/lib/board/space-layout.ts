@@ -1,33 +1,32 @@
-// Où atterrit une Box sur la grille. Module pur, partagé par la server action qui crée la Box et
-// par le board, qui doit pouvoir dessiner le fantôme au même endroit avant le clic.
+// Where a Box lands on the grid. Pure module, shared by the server action that creates the Box and
+// by the board, which must be able to draw the ghost at the same spot before the click.
 
 import { CONTAINER_SIDES, containerFaceCenter, type ContainerSide } from '@/lib/board/iso'
 
 export const SPACE_SIZE = 8
 export const SPACE_GAP = 1
 
-// Une face du losange d'une Box. Chacune regarde une direction de grille : 'top-right' → row
-// décroissant, 'bottom-right' → col croissant, 'bottom-left' → row croissant, 'top-left' → col
-// décroissant.
+// One face of a Box's diamond. Each looks along a grid direction: 'top-right' → decreasing row,
+// 'bottom-right' → increasing col, 'bottom-left' → increasing row, 'top-left' → decreasing col.
 export type SpaceSide = ContainerSide
 
 export type SpaceRect = { col_start: number; row_start: number; col_end: number; row_end: number }
 export type NewSpaceRect = { colStart: number; rowStart: number; colEnd: number; rowEnd: number }
 
-// Combien de Box par rangée avant de passer à la suivante. Une organisation de six divisions
-// empilée en colonne devient, en iso, une diagonale de cinquante rangées : la caméra dézoome
-// jusqu'à ce qu'aucune tuile ne se lise. Trois de front tiennent dans le cadre.
+// How many Boxes per row before starting the next. An organisation of six divisions stacked in a
+// column becomes, in iso, a diagonal of fifty rows: the camera zooms out until no tile is readable.
+// Three abreast fit in the frame.
 export const BOXES_PER_ROW = 3
 
 const SPACE_PITCH = SPACE_SIZE + SPACE_GAP
 
-// Assez de rangées pour n'importe quel board réel. Au-delà, c'est qu'une Box agrandie à la main
-// occupe tout le treillis, et on retombe sur l'empilement, qui a toujours une réponse.
+// Enough rows for any real board. Beyond that, a hand-enlarged Box fills the whole lattice, and we
+// fall back to stacking, which always has an answer.
 const MAX_SCANNED_ROWS = 64
 
-// Le coin haut-gauche du treillis : celui du board existant, pas l'origine absolue. Une Box
-// déplacée à la main emmène le treillis avec elle, au lieu de laisser la suivante atterrir à
-// l'autre bout de la grille.
+// The top-left corner of the lattice: that of the existing board, not the absolute origin. A Box
+// moved by hand takes the lattice with it, instead of the next one landing at the other end of the
+// grid.
 function latticeAnchor(spaces: SpaceRect[]): { col: number; row: number } {
     if (!spaces.length) return { col: 0, row: 0 }
     return {
@@ -42,9 +41,9 @@ function stackBelow(spaces: SpaceRect[]): NewSpaceRect {
     return { colStart: 0, rowStart, colEnd: SPACE_SIZE - 1, rowEnd: rowStart + SPACE_SIZE - 1 }
 }
 
-// La première place libre d'un treillis de BOXES_PER_ROW colonnes, lu de gauche à droite puis
-// rangée par rangée. Une organisation créée d'un bloc se dessine donc en bloc, et un board déjà
-// peuplé voit ses trous se remplir avant de s'étendre.
+// The first free slot of a BOXES_PER_ROW-column lattice, read left to right then row by row. An
+// organisation created in one go is thus drawn as a block, and an already populated board fills its
+// holes before spreading.
 export function findFreeRect(spaces: SpaceRect[]): NewSpaceRect {
     const anchor = latticeAnchor(spaces)
 
@@ -60,32 +59,32 @@ export function findFreeRect(spaces: SpaceRect[]): NewSpaceRect {
     return stackBelow(spaces)
 }
 
-// Le candidat est gonflé de SPACE_GAP avant le test : deux Box qui se touchent sans se chevaucher
-// ne sont pas une place libre, elles seraient collées.
+// The candidate is inflated by SPACE_GAP before the test: two Boxes that touch without overlapping
+// are not a free slot, they would be glued together.
 function collides(a: NewSpaceRect, b: SpaceRect) {
     return a.colStart - SPACE_GAP <= Math.max(b.col_start, b.col_end) && Math.min(b.col_start, b.col_end) <= a.colEnd + SPACE_GAP && a.rowStart - SPACE_GAP <= Math.max(b.row_start, b.row_end) && Math.min(b.row_start, b.row_end) <= a.rowEnd + SPACE_GAP
 }
 
 const sameRect = (a: SpaceRect, b: SpaceRect) => a.col_start === b.col_start && a.col_end === b.col_end && a.row_start === b.row_start && a.row_end === b.row_end
 
-// Rect d'une nouvelle Box collée à une face de `source` : taille par défaut, centrée sur le milieu
-// de cette face et séparée d'elle par SPACE_GAP. C'est ce même milieu que porte la marque « + » du
-// board (`containerFaceCenter`), donc le fantôme se lit centré sous la marque quelle que soit la
-// taille de la source. `null` quand la place est déjà prise : la face n'offre alors aucun ajout,
-// plutôt que d'envoyer la Box atterrir ailleurs sans rapport avec la face cliquée. La source est
-// exclue du test, elle est adjacente par construction.
+// Rect of a new Box glued to a face of `source`: default size, centred on the middle of that face
+// and separated from it by SPACE_GAP. That same middle carries the board's "+" mark
+// (`containerFaceCenter`), so the ghost reads centred under the mark whatever the size of the
+// source. `null` when the slot is already taken: the face then offers no add, rather than sending
+// the Box to land somewhere unrelated to the clicked face. The source is excluded from the test, it
+// is adjacent by construction.
 export function freeRectOnSide(source: SpaceRect, side: SpaceSide, existing: SpaceRect[]): NewSpaceRect | null {
     const colStart = Math.min(source.col_start, source.col_end)
     const colEnd = Math.max(source.col_start, source.col_end)
     const rowStart = Math.min(source.row_start, source.row_end)
     const rowEnd = Math.max(source.row_start, source.row_end)
 
-    // SPACE_SIZE est pair : le centre du rect tombe sur une ligne de grille. Le milieu d'une face de
-    // longueur impaire tombe, lui, sur un demi — on arrondit, à une demi-cellule près.
+    // SPACE_SIZE is even: the rect's centre falls on a grid line. The middle of an odd-length face
+    // falls on a half, so we round, to within half a cell.
     const face = containerFaceCenter(source, side)
     const centered = (mid: number) => Math.round(mid) - SPACE_SIZE / 2
 
-    // +1 pour sortir de la dernière cellule de la source, puis SPACE_GAP cellules de vide.
+    // +1 to leave the source's last cell, then SPACE_GAP cells of empty space.
     const away = 1 + SPACE_GAP
     const rect = ((): NewSpaceRect => {
         switch (side) {
@@ -115,21 +114,21 @@ export function freeRectOnSide(source: SpaceRect, side: SpaceSide, existing: Spa
     return existing.some(other => !sameRect(other, source) && collides(rect, other)) ? null : rect
 }
 
-// Où atterrit une Box créée sans face de départ. Une organisation ne se lit pas comme un tableau de
-// trois par rangée : elle a un cœur, la division où l'utilisateur passe sa semaine, et le reste se
-// range autour de lui. La première Box se pose donc seule, les quatre suivantes contre les quatre
-// faces de son losange, et celles d'après sur la face libre la plus proche du cœur, quelle que soit
-// la Box qui la porte : l'entreprise s'épaissit en rosace au lieu de filer en diagonale. C'est le
-// geste du « + » du board, joué tout seul.
+// Where a Box created without a starting face lands. An organisation does not read as a table of
+// three per row: it has a core, the division where the user spends their week, and the rest is
+// arranged around it. The first Box is placed alone, the next four against the four faces of its
+// diamond, and later ones on the free face closest to the core, whichever Box carries it: the
+// company thickens into a rosette instead of running off along a diagonal. It is the board's "+"
+// gesture, played automatically.
 //
-// `spaces` arrive de la plus ancienne à la plus récente : le cœur est celle qui ouvre la liste.
+// `spaces` arrives from oldest to newest: the core is the one that opens the list.
 export function findRadialRect(spaces: SpaceRect[]): NewSpaceRect {
     const heart = spaces[0]
-    // Board vide : la toute première Box n'entoure rien, elle se pose à l'ancre du treillis.
+    // Empty board: the very first Box surrounds nothing, it sits at the lattice anchor.
     if (!heart) return findFreeRect(spaces)
 
-    // Le centre du cœur, bornes désordonnées comprises : une Box dessinée vers le haut a un
-    // col_end plus petit que son col_start. Celui d'un candidat, lui, sort toujours ordonné.
+    // The core's centre, unordered bounds included: a Box drawn upward has a col_end smaller than its
+    // col_start. A candidate's, by contrast, always comes out ordered.
     const center = {
         col: (Math.min(heart.col_start, heart.col_end) + Math.max(heart.col_start, heart.col_end) + 1) / 2,
         row: (Math.min(heart.row_start, heart.row_end) + Math.max(heart.row_start, heart.row_end) + 1) / 2,
@@ -146,13 +145,13 @@ export function findRadialRect(spaces: SpaceRect[]): NewSpaceRect {
         }
     }
 
-    // Plus une face libre nulle part : un board dont les Box ont été agrandies jusqu'à se boucher
-    // les unes les autres. Le treillis a toujours une place.
+    // No free face anywhere: a board whose Boxes were enlarged until they block each other. The lattice
+    // always has a slot.
     return best?.rect ?? findFreeRect(spaces)
 }
 
-// Même chose, mais toujours une place : sert au chemin de création, où la place peut avoir été
-// prise entre l'affichage du « + » et le clic. La Box s'empile alors en bas plutôt que d'échouer.
+// Same, but always a slot: used by the creation path, where the slot may have been taken between the
+// "+" showing and the click. The Box then stacks at the bottom instead of failing.
 export function rectOnSide(source: SpaceRect, side: SpaceSide, existing: SpaceRect[]): NewSpaceRect {
     return freeRectOnSide(source, side, existing) ?? findFreeRect(existing)
 }

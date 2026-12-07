@@ -42,10 +42,9 @@ export function FloatingMessage({ message, index, isActive, settled, rawUrlFor, 
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: reducedMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1], delay: reducedMotion ? 0 : index * 0.05 }}
         >
-            {/* Le même rendu que le chat d'un agent : texte, reasoning, appels d'outil groupés,
-                cartes de table. Sans `agentId`, puisque le Foreman n'en est pas un : il ouvrirait
-                les panneaux d'un coworker du board qui n'existe pas. Ses tableaux s'ouvrent sur sa
-                propre carte (`onOpenTable`). */}
+            {/* Same rendering as an agent's chat: text, reasoning, grouped tool calls, table cards.
+                No `agentId`, since the Foreman is not one: it would open the panels of a board
+                coworker that does not exist. Its tables open on its own card (`onOpenTable`). */}
             {wrap ? wrap(message, view) : view}
         </motion.div>
     )

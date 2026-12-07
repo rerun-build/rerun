@@ -8,13 +8,13 @@ import type { ForemanPlacement } from '@/lib/foreman-layout'
 import { cn } from '@/lib/utils'
 import { useForemanStore } from '@/stores/foreman.store'
 
-/** Les bandes de dock reprennent la piste moins la gouttière `md:p-2` qui la borde côté board. */
+/** The dock bands take the track minus the `md:p-2` gutter that borders it on the board side. */
 function targetClasses(target: ForemanPlacement): string {
     if (target.mode === 'dock') return cn('md:inset-y-2 md:w-[calc(var(--foreman-dock-track)-8px)]', target.side === 'left' ? 'md:start-2' : 'md:end-2')
     return cn(FLOAT_SIZE_CLASSES, FLOAT_CORNER_CLASSES[target.corner])
 }
 
-/** Le fantôme de la place où la colonne tenue par son en-tête atterrira si on la lâche. */
+/** The ghost of the place where the column held by its header will land if dropped. */
 export function ForemanDropPreview() {
     const target = useForemanStore(state => state.dropTarget)
     const reduceMotion = usePrefersReducedMotion()

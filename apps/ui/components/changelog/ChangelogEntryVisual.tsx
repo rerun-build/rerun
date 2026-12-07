@@ -5,11 +5,12 @@ import { StepTransition } from '@rerun/ui/steps'
 import type { ChangelogEntryView } from '@/app/api/_actions/changelog.actions'
 import { cn } from '@/lib/utils'
 
-// Sous `sm` le cadre est une bottom sheet d'une seule colonne : le visuel passe au-dessus du texte
-// au lieu de disparaître comme l'aside des autres dialogs, une annonce sans image ne dit rien.
+// Under `sm` the frame is a single-column bottom sheet: the visual goes above the text instead of
+// disappearing like the aside of the other dialogs, since an announcement without an image says
+// nothing.
 export function ChangelogEntryVisual({ entry, direction }: { entry: ChangelogEntryView; direction: number }) {
-    // Le visuel popup est composé au ratio de la colonne et la remplit. Une entrée qui n'en a pas
-    // retombe sur un 16:9 (capture, GIF) : rogné, il perdrait le bout d'UI qu'il est là pour montrer.
+    // The popup visual is composed at the column's ratio and fills it. An entry without one falls back
+    // to a 16:9 (capture, GIF): cropped, it would lose the bit of UI it is there to show.
     const fit = entry.imageFill ? 'object-cover' : 'object-contain'
     return (
         <div className="relative order-first aspect-[4/3] shrink-0 overflow-hidden border-b bg-muted/30 sm:order-none sm:aspect-auto sm:border-b-0 sm:border-s">

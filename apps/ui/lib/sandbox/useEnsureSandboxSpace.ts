@@ -9,16 +9,16 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 
-// Le pool se remplit en tâche de fond : un claim qui échoue maintenant réussit quelques minutes plus
-// tard, sans que l'expert ait à recharger.
+// The pool fills in the background: a claim that fails now succeeds a few minutes later, without
+// the expert having to reload.
 const RETRY_MS = 30_000
 
-// Invariant : un sandbox actif a toujours son Space. L'entrée par le switcher le garantit
-// (enterSandboxAction), mais `users.workspace_id` est persisté : un reload atterrit directement dans
-// le sandbox sans repasser par là — et l'atterrissage d'un creator (resolveCreatorLandingWorkspace)
-// bascule volontairement sur un sandbox sans engine quand le pool est vide. Sans ce rattrapage, un
-// sandbox sans engine tombe dans la branche générique « recrute ton premier agent » — wizard puis
-// paywall, sur un workspace déjà entitled.
+// Invariant: an active sandbox always has its Space. Entering through the switcher guarantees it
+// (enterSandboxAction), but `users.workspace_id` is persisted: a reload lands straight in the
+// sandbox without going through there, and a creator's landing (resolveCreatorLandingWorkspace)
+// deliberately falls back on an engine-less sandbox when the pool is empty. Without this catch-up,
+// an engine-less sandbox falls into the generic "recruit your first agent" branch: wizard then
+// paywall, on a workspace that is already entitled.
 export function useEnsureSandboxSpace() {
     const { workspace } = useSession()
     const spaces = useBoardStore(s => s.spaces)
@@ -41,19 +41,19 @@ export function useEnsureSandboxSpace() {
         attemptedWorkspaceId.current = workspace.id
         const sandboxId = workspace.id
 
-        // On reste dans le sandbox tant qu'il n'a pas son engine : le board affiche « Preparing your
-        // sandbox… » et le Space arrive par le realtime dès que le claim passe. La boucle survit aux
-        // re-renders (pas de cleanup qui l'annule), et s'arrête d'elle-même si l'expert change de
-        // workspace entre deux essais.
+        // Stay in the sandbox until it has its engine: the board shows "Preparing your sandbox…"
+        // and the Space arrives through realtime as soon as the claim goes through. The loop
+        // survives re-renders (no cleanup cancels it), and stops by itself if the expert changes
+        // workspace between two attempts.
         const attempt = async () => {
             if (activeSandboxId.current !== sandboxId) return
-            // L'action renvoie le pool vide en valeur, mais sa garde d'autorisation, elle, jette :
-            // il faut le catch pour ne pas laisser passer une rejection non gérée.
+            // The action returns the empty pool as a value, but its authorization guard throws: the
+            // catch is needed to avoid an unhandled rejection.
             const result = await ensureSandboxSpaceAction().catch(() => ({ ok: false, error: 'Could not prepare your sandbox', code: 'prepareSandboxFailed' }) as const)
             if (result.ok || activeSandboxId.current !== sandboxId) return
-            // Archivé pour inactivité : aucun retry ne passera avant une approbation. La bannière
-            // prend le relais, y compris après la purge, quand la session ne porte plus aucun signe
-            // de l'archive.
+            // Archived for inactivity: no retry will pass before an approval. The banner takes
+            // over, including after the purge, when the session carries no sign of the archive
+            // anymore.
             if ('locked' in result) {
                 const archive = await getSandboxArchiveStateAction().catch(() => null)
                 if (activeSandboxId.current === sandboxId) useSandboxArchiveStore.getState().setArchive(sandboxId, archive)

@@ -29,17 +29,16 @@ import { foremanOrbState, selectForemanOpen, selectForemanVisible, useForemanSto
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useForemanName } from '@/hooks/useForemanName'
 
-// `fixed` et pas `absolute` : l'orbe n'appartient à aucun cadre, elle est posée sur le viewport.
-// C'est ce qui l'affranchit des `overflow-hidden` qui coupaient son halo. Le prix du `fixed`, c'est
-// de rajouter soi-même ce dont la carte est rentrée du bord de l'écran (--board-inset, publié par
-// BoardChatSplit) : sans lui l'orbe serait 9px plus près du coin que la barre du bas et le bouton
-// Help, qui eux vivent dans la carte. Sous `md` cet inset vaut 0 et le calc retombe sur la ligne du
-// reste du mobilier. Trois coins sont déjà tenus : en bas à gauche l'orbe s'assoit à droite de la
-// rangée de BoardCornerActions (sa largeur publiée + un écart) et publie à son tour sa place
-// (--board-corner-orb) pour que la barre du bas la contourne, en haut à gauche sous le sélecteur
-// de workspace, en haut à droite à gauche de la pill de zoom du board. Plus haute que les pills,
-// elle partage leur axe : posée dans une rangée, elle déborde d'autant au-dessus qu'en dessous
-// (--orb-overhang), au lieu de s'aligner par le bord.
+// `fixed` and not `absolute`: the orb belongs to no frame, it sits on the viewport. That frees it from
+// the `overflow-hidden` that clipped its halo. The price of `fixed` is adding by hand how far the card
+// is inset from the screen edge (--board-inset, published by BoardChatSplit): without it the orb would
+// sit 9px closer to the corner than the bottom bar and the Help button, which live in the card. Under
+// `md` that inset is 0 and the calc falls back to the line of the rest of the furniture. Three corners
+// are already held: bottom left, the orb sits right of the BoardCornerActions row (its published width
+// plus a gap) and publishes its own place (--board-corner-orb) so the bottom bar goes around it; top
+// left, under the workspace switcher; top right, left of the board's zoom pill. Taller than the pills,
+// it shares their axis: placed in a row, it overhangs as much above as below (--orb-overhang), instead
+// of aligning by the edge.
 const CORNER_CLASSES: Record<ForemanCorner, string> = {
     'top-left': 'top-[calc(var(--chrome-top)+var(--chrome-size)+var(--chrome-gap)+var(--board-inset,0px))] start-[calc(var(--chrome-edge)+var(--board-inset,0px))]',
     'top-right': 'top-[calc(var(--chrome-top)-var(--orb-overhang)+var(--board-inset,0px))] end-[calc(var(--chrome-edge)+var(--chrome-size)+var(--chrome-gap)+var(--board-inset,0px))]',
@@ -73,22 +72,22 @@ export function ForemanDock() {
     const t = useTranslations('foreman.dock')
     const foremanName = useForemanName()
 
-    // `size` pilote la boîte du svg et la taille des yeux, donc aucune classe responsive ne peut le
-    // faire à notre place. La variante `resolved` rend `null` tant que la media query n'a pas été
-    // lue côté client : sans elle, un téléphone afficherait l'orbe à 56px le temps d'une frame.
+    // `size` drives the svg box and the size of the eyes, so no responsive class can do it for us. The
+    // `resolved` variant renders `null` until the media query has been read on the client: without it a
+    // phone would show the orb at 56px for a frame.
     const isMobile = useResolvedIsMobile(FOREMAN_COLUMN_QUERY)
     const boardCovered = useBoardCoverStore(s => s.covers > 0)
     const tooNarrow = useResolvedIsMobile(PILL_TOO_NARROW_QUERY)
-    // Fenêtre flottante et orbe ne font qu'un : fermée, la fenêtre se replie en orbe dans son coin.
-    // Sous `md` la fenêtre ne flotte jamais, l'orbe y garde son coin à elle.
+    // Floating window and orb are one: closed, the window folds into the orb in its corner. Under `md`
+    // the window never floats, and the orb keeps its own corner there.
     const floatCorner = isMobile === false && placement?.mode === 'float' ? placement.corner : null
     const corner = floatCorner ?? orbCorner
     const direction = useUiDirection()
     // The corner reads like the page: its "left" is the right of the screen in Arabic or Hebrew.
     const onScreenLeft = corner.endsWith('left') === (direction === 'ltr')
 
-    // Le coin propre de l'orbe suit la fenêtre, sinon redocker puis fermer la renverrait dans un
-    // vieux coin.
+    // The orb's own corner follows the window, otherwise docking then closing would send it back to a
+    // stale corner.
     const [followedFloatCorner, setFollowedFloatCorner] = useState(floatCorner)
     if (floatCorner !== followedFloatCorner) {
         setFollowedFloatCorner(floatCorner)
@@ -98,8 +97,8 @@ export function ForemanDock() {
         if (floatCorner) rememberForemanOrbCorner(floatCorner)
     }, [floatCorner])
 
-    // L'orbe lâchée saute dans son nouveau coin, puis on rejoue le chemin depuis là où le doigt
-    // l'avait laissée : la translation de fin de drag devient le point de départ d'un retour à zéro.
+    // The released orb jumps to its new corner, then the path replays from where the finger left it:
+    // the end-of-drag translation becomes the starting point of a return to zero.
     useLayoutEffect(() => {
         const from = landingFromRef.current
         const slot = slotRef.current
@@ -110,8 +109,8 @@ export function ForemanDock() {
             y.set(0)
             return
         }
-        // Mesuré sur le logement, que la translation ne déplace pas : une motion value ne s'écrit
-        // dans le DOM qu'à la frame suivante, l'orbe elle-même serait encore à l'ancienne place.
+        // Measured on the housing, which the translation does not move: a motion value is written to
+        // the DOM only on the next frame, so the orb itself would still be at the old place.
         const to = slot.getBoundingClientRect()
         x.set(from.left - to.left)
         y.set(from.top - to.top)
@@ -209,7 +208,7 @@ export function ForemanDock() {
         landingFromRef.current = orbRef.current?.getBoundingClientRect() ?? null
         rememberForemanOrbCorner(next)
         if (next === corner) {
-            // Même coin : aucun rendu ne viendra relancer l'effet, le retour se joue ici.
+            // Same corner: no render will re-run the effect, so the return plays here.
             landingFromRef.current = null
             const transition = reducedMotion ? { duration: 0 } : ({ type: 'spring', stiffness: 500, damping: 38 } as const)
             animate(x, 0, transition)
@@ -221,13 +220,13 @@ export function ForemanDock() {
     }
 
     return (
-        // z-40, le niveau du mobilier du board (barre du bas, Help, switchers) : l'orbe en fait
-        // partie, donc les panneaux latéraux (z-50) se posent dessus au lieu de passer dessous.
+        // z-40, the level of the board furniture (bottom bar, Help, switchers): the orb is part of it,
+        // so the side panels (z-50) sit over it instead of passing under.
         <div ref={slotRef} data-foreman-orb style={{ width: size, height: size, '--orb-overhang': `${(size - CHROME_SIZE) / 2}px` } as CSSProperties} className={cn('pointer-events-none fixed z-40', CORNER_CLASSES[corner])}>
-            {/* Le coin est sous le panneau une fois celui-ci ouvert : la bête n'y reste pas, elle
-                repasse en tête de la colonne (ForemanHeader). Un fondu, pas un vol — deux instances
-                d'un svg coûtent moins cher que le suivi d'une cible qui bouge avec le composer.
-                Fermée, on peut la traîner : lâchée, elle s'aimante au coin le plus proche. */}
+            {/* The corner is under the panel once it is open: the orb does not stay there, it goes
+                back to the head of the column (ForemanHeader). A fade, not a flight: two svg
+                instances cost less than tracking a target that moves with the composer. Closed, it
+                can be dragged: released, it snaps to the nearest corner. */}
             <ForemanDockPill
                 ref={pillRef}
                 side={corner.endsWith('left') ? 'left' : 'right'}
@@ -272,7 +271,8 @@ export function ForemanDock() {
                                 open
                                     ? undefined
                                     : () => {
-                                          // Le clic qui suit un drag n'est que la fin du geste.
+                                          // The click that follows a drag is only the end of the
+                                          // gesture.
                                           if (draggedRef.current) {
                                               draggedRef.current = false
                                               return
@@ -283,7 +283,7 @@ export function ForemanDock() {
                         />
                     </span>
                 </TooltipLabeled>
-                {/* A question put off with « Later » is still waiting: the ball keeps its mark. */}
+                {/* A question put off with "Later" is still waiting: the ball keeps its mark. */}
                 {nudge && !shownNudge && !open && (
                     <span aria-hidden className={cn('pointer-events-none absolute -top-1 flex size-5 items-center justify-center rounded-full bg-warning text-[11px] leading-none font-bold text-black ring-2 ring-background', corner.endsWith('left') ? '-end-1' : '-start-1')}>
                         ?

@@ -118,8 +118,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         hydrate(workspace.id)
     }, [workspace, hydrate])
 
-    // Retour de Stripe : si on revient avec ?billing=success et qu'un brouillon d'agent attend
-    // (onboarding), on propose de démarrer l'agent. On nettoie le param pour ne pas re-déclencher.
+    // Back from Stripe with ?billing=success while an agent draft waits (onboarding): offer to
+    // start the agent. The param is cleaned so it does not fire again.
     useEffect(() => {
         if (searchParams.get('billing') !== 'success') return
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -195,9 +195,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         window.history.replaceState(null, '', `${clean.pathname}${clean.search}${clean.hash}`)
     }, [searchParams, loading])
 
-    // Retour de l'onboarding Stripe Connect d'un créateur : Stripe redirige sur la home, donc c'est
-    // ici qu'on rouvre le panel créateur sur son pane payouts. `connect=refresh` signale un lien
-    // expiré, que le pane consomme pour en remint un tout de suite.
+    // Back from a creator's Stripe Connect onboarding: Stripe redirects to the home page, so this
+    // is where the creator panel reopens on its payouts pane. `connect=refresh` flags an expired
+    // link, which the pane consumes to mint a new one right away.
     useEffect(() => {
         if (searchParams.get('creator') !== 'payouts') return
         const store = useCreatorStore.getState()
@@ -206,9 +206,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         clearSearchParams('creator', 'connect')
     }, [searchParams])
 
-    // Trial abandonné depuis la fiche d'une template : rien n'a été engagé, et la template parkée
-    // n'a plus rien pour revenir à l'écran. On rouvre la fiche là où l'utilisateur l'a laissée et on
-    // dépark, sinon l'entrée traîne et fait passer le board pour occupé.
+    // Trial abandoned from a template's card: nothing was committed, and the parked template has no
+    // way back to the screen. Reopen the card where the user left it and unpark, otherwise the
+    // entry lingers and makes the board look busy.
     useEffect(() => {
         if (searchParams.get('billing') !== 'cancel') return
         const parked = useOnboardingStore.getState().pendingTemplate
@@ -219,10 +219,10 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         clearSearchParams('billing')
     }, [searchParams])
 
-    // Retour du checkout d'une template payante. Le slug reste dans l'URL pour que la dialog sache
-    // ce qui vient d'être acheté, et `session_id` ouvre la voie rapide : confirmer la session sans
-    // attendre le webhook. Une annulation ramène à la fiche, là où l'utilisateur l'avait laissée,
-    // plutôt qu'à un board nu avec un toast.
+    // Back from a paid template's checkout. The slug stays in the URL so the dialog knows what was
+    // just bought, and `session_id` opens the fast path: confirm the session without waiting for
+    // the webhook. A cancellation returns to the card, where the user left it, rather than to a
+    // bare board with a toast.
     const purchaseStarted = useRef(false)
     useEffect(() => {
         const outcome = searchParams.get('purchase')
@@ -232,8 +232,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         const slug = searchParams.get('template')
         const sessionId = searchParams.get('session_id')
         const flow = useTemplateFlowStore.getState()
-        // Achetée en plein tunnel d'arrivée : c'est la carte d'achat de la colonne qui attend ce
-        // retour et lance l'install, la fiche et le placement à la main n'ont rien à y faire.
+        // Bought in the middle of the arrival funnel: the column's purchase card is waiting for
+        // this return and starts the install, so the card and the manual placement have no part in
+        // it.
         if (useOnboardingStore.getState().pendingTemplateLink === slug) {
             if (outcome === 'cancel') toast(t('purchaseCancelled'))
             else if (sessionId) void confirmTemplatePurchaseAction(sessionId)
@@ -249,33 +250,32 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         clearSearchParams('purchase', 'template', 'session_id')
     }, [searchParams, t])
 
-    // Lien de partage de template `?template=<slug>` : il court-circuite tout le wizard de
-    // recrutement pour poser sa fiche, seule à l'écran. Le slug part dans le store AVANT que le
-    // param soit nettoyé : c'est lui qui dit au board qu'un parcours d'installation tient l'écran,
-    // et la moindre fenêtre entre les deux suffit à la library pour s'ouvrir par-dessus. La fiche
-    // charge la template elle-même. Le ref garde l'effet contre le remontage.
+    // Template share link `?template=<slug>`: it short-circuits the whole recruiting wizard to show
+    // its card alone on screen. The slug goes into the store BEFORE the param is cleaned: it tells
+    // the board that an install journey holds the screen, and the slightest window between the two
+    // is enough for the library to open on top. The card loads the template itself. The ref guards
+    // the effect against remounting.
     //
-    // Le retour de checkout porte lui aussi `?template=`, d'où la garde sur `purchase` : sans elle
-    // les deux dialogs s'empileraient.
+    // The checkout return also carries `?template=`, hence the guard on `purchase`: without it the
+    // two dialogs would stack.
     //
-    // Tant que le visiteur n'a pas de compte, le mur d'auth est seul à l'écran : on garde le slug de
-    // côté (persisté, car le retour de Google perd la query string) et l'effet rejoue tout seul dès
-    // que la session est réelle.
+    // While the visitor has no account, the auth wall is alone on screen: the slug is kept aside
+    // (persisted, since the return from Google loses the query string) and the effect replays by
+    // itself once the session is real.
     //
-    // Un workspace jamais onboardé n'a pas encore vu la moindre explication du produit : le slug reste
-    // parké et c'est le Foreman qui le reprend dans son tunnel. L'onboarding est un fait du workspace,
-    // pas de l'user : un membre invité dans un workspace qui tourne voit la fiche tout de suite.
+    // A workspace never onboarded has not seen any explanation of the product yet: the slug stays
+    // parked and the Foreman picks it up in its funnel. Onboarding is a fact of the workspace, not
+    // of the user: a member invited into a running workspace sees the card at once.
     //
-    // Avec le Foreman, c'est lui qui décide : tant que la phase n'est pas revenue (`unknown`) la
-    // fiche attend, et elle ne s'ouvre jamais d'elle-même pendant le tunnel. Sans cette attente,
-    // l'effet rejouerait à la seconde où save_profile stampe l'onboarding et poserait la fiche
-    // par-dessus une conversation en cours.
+    // With the Foreman, it decides: until the phase is back (`unknown`) the card waits, and it
+    // never opens by itself during the funnel. Without that wait, the effect would replay the
+    // second save_profile stamps the onboarding and put the card over a conversation in progress.
     const templateLinkStarted = useRef(false)
     useEffect(() => {
         const slug = searchParams.get('template') ?? useOnboardingStore.getState().pendingTemplateLink
         if (!slug || searchParams.has('purchase') || templateLinkStarted.current || !workspace || !user) return
-        // Le mur de waitlist passe le funnel en `companion`, et la fiche s'ouvrirait par-dessus avec
-        // son bouton de trial : elle reste parkée jusqu'au chargement où une machine est libre.
+        // The waitlist wall switches the funnel to `companion`, and the card would open over it
+        // with its trial button: it stays parked until a load where a machine is free.
         if (foremanWaitlisted || (!workspace.onboarded_at && !workspace.is_sandbox)) {
             useOnboardingStore.getState().setPendingTemplateLink(slug)
             clearTemplateParam()
@@ -288,22 +288,22 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         clearTemplateParam()
     }, [searchParams, user, workspace, foremanFunnel, foremanWaitlisted])
 
-    // Lien de partage d'agent `?share=<token>` : le jumeau de `?template=`. Le token est parké
-    // (persisté) tant que le workspace n'est pas prêt à l'installer, et l'effet rejoue ensuite.
+    // Agent share link `?share=<token>`: the twin of `?template=`. The token is parked (persisted)
+    // until the workspace is ready to install it, and the effect replays then.
     const shareLinkStarted = useRef(false)
     useEffect(() => {
         const token = searchParams.get('share') ?? useOnboardingStore.getState().pendingShareLink
         if (!token || shareLinkStarted.current || !workspace || !user) return
-        // La fiche serait restée par-dessus le mur de waitlist avec son bouton de trial : on la
-        // referme, le token reste parké pour le chargement suivant.
+        // The card would have stayed over the waitlist wall with its trial button: close it, the
+        // token stays parked for the next load.
         if (foremanWaitlisted) {
             useAgentShareStore.getState().closeLink()
             useOnboardingStore.getState().setPendingShareLink(token)
             clearSearchParams('share')
             return
         }
-        // Un workspace jamais onboardé passe par le tunnel d'arrivée : c'est la colonne qui présente
-        // le coworker partagé et l'installe, la fiche ferait doublon par-dessus.
+        // A workspace never onboarded goes through the arrival funnel: the column presents the
+        // shared coworker and installs it, the card would duplicate it on top.
         if (!workspace.onboarded_at && !workspace.is_sandbox) {
             useOnboardingStore.getState().setPendingShareLink(token)
             clearSearchParams('share')
@@ -315,8 +315,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         clearSearchParams('share')
     }, [searchParams, user, workspace, foremanWaitlisted])
 
-    // Un email de cycle de vie pointe l'agent dont il parle. Le board doit être hydraté avant, sinon
-    // la sélection porte sur un id que le store ne connaît pas encore et rien ne s'ouvre.
+    // A lifecycle email points to the agent it talks about. The board must be hydrated first,
+    // otherwise the selection targets an id the store does not know yet and nothing opens.
     const agentLinkOpened = useRef(false)
     useEffect(() => {
         const agentId = searchParams.get('agent')
@@ -354,18 +354,18 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         })
     }, [searchParams, hydrated, features.vault])
 
-    // Le lien est consommé : le param ne doit plus rien porter, sinon un refresh (après un import
-    // réussi comme après une annulation) redemande l'import. Un seul nettoyage ne suffit pas, le
-    // commit router d'un server action peut atterrir après lui et remettre l'URL de départ, donc on
-    // renettoie chaque fois que le param réapparaît.
+    // The link is consumed: the param must carry nothing anymore, otherwise a refresh (after a
+    // successful import as after a cancellation) asks for the import again. One cleanup is not
+    // enough, the router commit of a server action can land after it and restore the starting URL,
+    // so it is cleaned again every time the param reappears.
     useEffect(() => {
         if (!templateLinkStarted.current || !searchParams.get('template')) return
         clearTemplateParam()
     }, [searchParams])
 
-    // Kickoff parqué mais jamais envoyé (reload ou crash pendant le wizard "Finish setup", ou
-    // envoi précédent en échec) : on le rejoue au boot et on ouvre le panel de l'agent sur la
-    // conversation démarrée. Sans entrée en localStorage, sendPendingKickoff ne fait rien.
+    // Kickoff parked but never sent (reload or crash during the "Finish setup" wizard, or a
+    // previous send that failed): replay it at boot and open the agent's panel on the conversation
+    // started. With no localStorage entry, sendPendingKickoff does nothing.
     useEffect(() => {
         if (loading || !workspace || !hydrated) return
         void useBoardStore
@@ -386,9 +386,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         return () => window.removeEventListener('beforeunload', handleBeforeUnload)
     }, [selectedAgentWorking])
 
-    // Le fil du changelog attend qu'aucun parcours ne tienne l'écran (mur du téléphone, onboarding, deep
-    // link de template ou de partage) : sa vignette n'arrive pas par-dessus. Il raconte Rerun : une
-    // organisation n'en a pas.
+    // The changelog thread waits until no journey holds the screen (phone wall, onboarding,
+    // template or share deep link): its thumbnail does not arrive on top. It tells about Rerun: an
+    // organization has none.
     const whiteLabel = isWhiteLabel(useBrand())
     const changelogReady = !whiteLabel && hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken && !purchase
     useChangelogFeed(user?.id, changelogReady)
@@ -436,15 +436,15 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                     </>
                 )}
             </main>
-            {/* Hors du `<main>` comme il est hors du cadre : l'orbe est `fixed`, sa place ne dépend
-                pas de l'endroit où il est monté. Ici il reste derrière l'écran de chargement. Pas
-                de machine hors onboarding, pas de Foreman. */}
+            {/* Outside `<main>` as it is outside the frame: the orb is `fixed`, its place does not
+                depend on where it is mounted. Here it stays behind the loading screen. No machine
+                outside onboarding, no Foreman. */}
             {foremanVisible && view !== 'simple' && <ForemanDock />}
-            {/* Le mur du téléphone : il prend le relais dès que le compte existe, par quelque porte
-                qu'il soit né, et ne tombe qu'une fois le numéro vérifié. */}
+            {/* The phone wall: it takes over as soon as the account exists, whichever door it was
+                born through, and only falls once the number is verified. */}
             <PhoneVerificationDialog open={phoneWallOpen} />
-            {/* Le mur de capacité : même mécanique, pour un compte créé alors que le pool d'engines
-                est vide. Il tombe tout seul au chargement suivant où une machine est disponible. */}
+            {/* The capacity wall: same mechanism, for an account created while the engine pool is
+                empty. It falls by itself on the next load where a machine is available. */}
             <EngineWaitlistDialog open={foremanWaitlisted} />
             <PostPaymentDialog open={postPaymentOpen} onOpenChange={setPostPaymentOpen} />
             {purchase && <TemplatePurchaseSuccessDialog slug={purchase.slug} sessionId={purchase.sessionId} onOpenChange={open => !open && useTemplateFlowStore.getState().closePurchase()} />}

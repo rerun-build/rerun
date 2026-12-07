@@ -3,34 +3,34 @@
 import { useResolvedIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { AuthStageBoard } from './AuthStageBoard'
 
-// Le décor plein cadre des surfaces d'auth : la grille iso occupe tout le fond, un voile central
-// creuse la place du formulaire. Le fondu des bords est laissé au `mask` de la grille elle-même —
-// un second gradient opaque par-dessus mangerait les amas avant qu'ils n'atteignent le bord.
+// The full-frame backdrop of the auth surfaces: the iso grid fills the whole background, a central veil
+// hollows out the form's place. The edge fade is left to the grid's own `mask`: a second opaque
+// gradient on top would eat the clusters before they reach the edge.
 //
-// Le gradient est posé sur l'élément qui le porte : var(--background) se résout là où il est
-// déclaré, donc l'écrire sur un ancêtre figerait la valeur et casserait le mode clair. Les rayons
-// d'un radial-gradient se mesurent sur la largeur et la hauteur pleines, pas sur les demi-
-// dimensions : 25%/38% couvre la colonne du formulaire et rien de plus.
+// The gradient is set on the element that carries it: var(--background) resolves where it is declared,
+// so writing it on an ancestor would freeze the value and break light mode. A radial-gradient's radii
+// are measured on the full width and height, not on the half-dimensions: 25%/38% covers the form column
+// and nothing more.
 const centerScrim =
     'radial-gradient(ellipse 30% 44% at 50% 50%, var(--background) 56%, color-mix(in oklab, var(--background) 55%, transparent) 82%, transparent 100%)'
 
-// Le décor est un fond, et il se remarquait trop : un voile plein cadre le fait reculer derrière le
-// formulaire, sans toucher aux couleurs de statut qui restent justes, seulement plus sourdes. Le
-// plafond utile est ~80% : au-delà le plateau s'éteint, les Box perdent leur nom et il ne reste
-// qu'une texture. Le voile est peint en var(--background) et non en noir, sinon en mode clair il
-// salirait la page au lieu de l'effacer.
+// The backdrop is a background, and it was too noticeable: a full-frame veil makes it recede behind the
+// form, without touching the status colours, which stay right, only duller. The useful ceiling is ~80%:
+// beyond it the board fades out, the Boxes lose their name and only a texture remains. The veil is
+// painted in var(--background) and not black, otherwise in light mode it would dirty the page instead
+// of erasing it.
 const veil = 'color-mix(in oklab, var(--background) 50%, transparent)'
 
-// La dialog est bien plus étroite que la page, et le cadrage de la grille se mesure sur son
-// conteneur : posée telle quelle, elle tasserait les quatre amas en tuiles illisibles. Elle est donc
-// cadrée sur un plateau plus large que la dialog, centré, dont la dialog ne montre que le milieu :
-// les amas sont rognés par les bords au lieu d'être rapetissés. Le voile central reste mesuré sur le
-// plateau, il couvre ainsi la colonne du formulaire comme sur la page.
+// The dialog is much narrower than the page, and the grid framing is measured on its container: as is,
+// it would squeeze the four clusters into unreadable tiles. So it is framed on a stage wider than the
+// dialog, centred, of which the dialog shows only the middle: the clusters are cropped by the edges
+// instead of shrunk. The central veil stays measured on the stage, so it covers the form column as on
+// the page.
 const DIALOG_STAGE_WIDTH = '64rem'
 
 export function AuthScene({ variant = 'page' }: { variant?: 'page' | 'dialog' }) {
-    // La scène est masquée sous sm (et la dialog y devient une bottom sheet vaul) : on ne monte
-    // pas une grille animée pour la cacher en CSS.
+    // The scene is hidden under sm (and the dialog becomes a vaul bottom sheet there): no animated grid
+    // is mounted just to hide it in CSS.
     const isMobile = useResolvedIsMobile()
     if (isMobile !== false) return null
 

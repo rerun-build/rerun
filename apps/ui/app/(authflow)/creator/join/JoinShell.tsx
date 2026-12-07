@@ -1,9 +1,9 @@
 import { Stripes } from '@rerun/ui/primitives'
 import { Card } from '@/components/ui/card'
 
-// Les écrans du programme creator portent les rayures ambrées du sandbox, en effet par-dessus le
-// fond de la carte et non à la place : le contenu garde un fond opaque et un contour net. Le trait
-// reste l'anneau de la Card, jamais un `border` en plus, qui doublerait la ligne.
+// The creator program screens carry the sandbox's amber stripes, as an effect over the card background
+// and not in place of it: the content keeps an opaque background and a crisp outline. The line stays
+// the Card's ring, never an extra `border`, which would double the line.
 export const JOIN_CARD_CLASS = 'relative bg-card p-8 shadow-xl shadow-black/20 ring-foreground/20'
 
 export function JoinCard({ children }: { children: React.ReactNode }) {

@@ -18,8 +18,8 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 
-// Fetch côté serveur des spaces : le premier paint affiche déjà le bon contenu (spaces réels OU
-// bloc placeholder), sans flash le temps de l'hydratation client.
+// Spaces are fetched server-side: the first paint already shows the right content (real spaces OR
+// the placeholder block), with no flash during client hydration.
 type HomeSearch = Record<string, string | string[] | undefined>
 
 // Where the welcome page sends them once it is done: back here, with whatever the link carried (a
@@ -79,15 +79,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
         // A creator's own places are Rerun's: an organization's address opens none of them.
         const userRow = storedRow && { workspace_id: opened, account_role: scope?.organizationId ? null : storedRow.account_role }
 
-        // Un creator accepté qui n'a pas encore signé les conditions du programme n'entre pas :
-        // la vérification passe AVANT resolveCreatorLandingWorkspace, qui lui provisionnerait
-        // sinon un sandbox qu'il n'a pas le droit d'ouvrir.
+        // An accepted creator who has not signed the program terms yet does not get in: the check runs
+        // BEFORE resolveCreatorLandingWorkspace, which would otherwise provision a sandbox they are not
+        // allowed to open.
         if (userRow?.account_role === 'expert' && (await hasPendingCreatorTerms(user.id))) redirect('/creator/join')
 
         if (userRow?.workspace_id) {
-            // Un creator qui arrive pour la première fois est basculé sur son sandbox AVANT le rendu.
-            // L'onglet suit son propre pin plutôt que `users.workspace_id` : la page atterrit en
-            // nommant le sandbox dans l'URL, que la session lit avant le pin.
+            // A creator arriving for the first time is switched to their sandbox BEFORE rendering. The tab
+            // follows its own pin rather than `users.workspace_id`: the page lands naming the sandbox in the URL,
+            // which the session reads before the pin.
             const workspaceId = await resolveCreatorLandingWorkspace(user.id, userRow.workspace_id, userRow.account_role === 'expert')
             if (workspaceId !== userRow.workspace_id) redirect(`/?${WORKSPACE_PARAM}=${workspaceId}`)
             initialWorkspaceId = workspaceId

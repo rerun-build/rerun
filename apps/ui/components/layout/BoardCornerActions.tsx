@@ -6,9 +6,9 @@ import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
 
-// Le bas n'est pas toujours le bas : la bannière cookies est `fixed bottom-0 z-60` en mobile, donc
-// les boutons s'assoient sur l'inset qu'elle publie, comme la barre avec laquelle ils s'alignent.
-// La rangée publie sa largeur : l'orbe Foreman, parquée dans ce coin, s'assoit juste à sa droite.
+// The bottom is not always the bottom: the cookie banner is `fixed bottom-0 z-60` on mobile, so the
+// buttons sit on the inset it publishes, like the bar they align with. The row publishes its width:
+// the Foreman orb, parked in this corner, sits just to its right.
 export function BoardCornerActions() {
     const rowRef = useRef<HTMLDivElement>(null)
     useEffect(() => {

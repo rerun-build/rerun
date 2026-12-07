@@ -32,8 +32,8 @@ import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-session
 import type { AgentSchedule } from '@/lib/board/next-runs'
 import { sitsInABox } from '@/lib/agents/in-box'
 
-// La Box dans laquelle une tuile est posée se lit sur le plan : un agent est dessiné à ses propres
-// col/row quelle que soit la Box qui le possède, donc c'est la géométrie qui décide de qui l'a.
+// The Box a tile sits in is read off the board: an agent is drawn at its own col/row whatever
+// Box owns it, so the geometry decides who has it.
 function spaceAtPosition(spaces: SpacePublic[], pos: GridPosition) {
     return spaces.find(s => {
         const colMin = Math.min(s.col_start, s.col_end)
@@ -56,29 +56,29 @@ export function refuseUnmanagedBox() {
     toast.error(refusalText({ error: BOX_MANAGE_ACTION_REASON, code: 'boxManagerOnly' }), { id: BOX_REFUSAL_TOAST_ID })
 }
 
-// Brouillon d'agent en attente de placement : le modal récolte ces champs, puis on entre en
-// mode placement. L'agent n'est créé (engine + DB) qu'au drop, une fois l'espace déduit de la tuile.
+// Agent draft awaiting placement: the modal collects these fields, then placement mode starts.
+// The agent is created (engine + DB) only at the drop, once the space is deduced from the tile.
 export type PendingAgentDraft = { name: string; description?: string; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel }
 
-// Ce que le placement va poser : un agent parti de zéro, les agents capturés d'une template, ou
-// l'agent unique qu'un lien de partage porte.
+// What placement will drop: an agent from scratch, the agents captured in a template, or the
+// single agent a share link carries.
 type PlacementSource =
     | { kind: 'scratch'; draft: PendingAgentDraft }
     | { kind: 'template'; slug: string; title: string; again?: boolean }
     | { kind: 'share'; token: string; title: string }
     | { kind: 'duplicate'; agentId: string; title: string }
 
-// File de placement : une tuile à poser par agent, dans l'ordre d'installation. Rien n'est créé
-// avant le dernier drop, pour qu'annuler en cours de route ne laisse aucun agent à moitié posé.
+// Placement queue: one tile to drop per agent, in install order. Nothing is created before the
+// last drop, so cancelling midway leaves no half-placed agent.
 export type PlacementQueue = {
     source: PlacementSource
     labels: string[]
     placed: GridPosition[]
-    // Verrouillé au premier drop : une template s'installe dans un seul space. Posé d'entrée quand
-    // l'agent a été demandé depuis une Box.
+    // Locked at the first drop: a template installs into a single space. Set from the start when
+    // the agent was asked from a Box.
     spaceId: string | null
-    // Dernière tuile posée, création en cours. La file survit à ce moment pour que les tuiles
-    // déjà posées restent affichées le temps que les vraies arrivent par realtime.
+    // Last tile dropped, creation in progress. The queue outlives that moment so the tiles already
+    // dropped stay displayed until the real ones arrive through realtime.
     installing: boolean
 }
 
@@ -128,7 +128,7 @@ type BoardState = {
     pendingSelectAgentId: string | null
     pendingOpenSession: { agentId: string; sessionId: string; runId: string | null; title?: string; messageId?: string } | null
     _resizingSpaceId: string | null
-    // La Box dont le déplacement s'écrit encore : le realtime ne doit pas la ramener, ni ses agents.
+    // The Box whose move is still being written: realtime must not bring it back, nor its agents.
     _movingSpaceId: string | null
     hydrated: boolean
     recenterSignal: number
@@ -188,17 +188,17 @@ type BoardState = {
     clearAgentFocus: () => void
     selectSpace: (id: string | null) => void
     recenterBoard: () => void
-    // Sélectionne l'agent (sur un tab précis si demandé) et centre la caméra sur sa tuile.
+    // Selects the agent (on a given tab if asked) and centres the camera on its tile.
     focusAgentOnBoard: (id: string, tab?: AgentFocusTab) => void
     setMode: (mode: InteractionMode) => void
-    // `from` : la Box créée atterrit sur cette face de la Box source, au lieu d'être empilée en bas.
+    // `from`: the created Box lands on that face of the source Box, instead of being stacked at the bottom.
     // A member manages the Box they create: their grant is written here before realtime brings it,
     // so the new Box opens its controls the moment it lands.
     claimSpace: (workspaceId: number, name: string, from?: { spaceId: string; side: SpaceSide }, viewer?: BoxViewer) => Promise<void>
     updateSpace: (id: string, patch: Partial<Pick<SpacePublic, 'col_start' | 'row_start' | 'col_end' | 'row_end' | 'name'>>, viewer: BoxViewer) => void
     moveSpace: (id: string, rect: SpaceRect, viewer: BoxViewer) => void
-    // L'activation est déjà écrite en base quand ceci est appelé : c'est du repaint immédiat, le
-    // realtime repassera derrière avec la même valeur.
+    // The activation is already written to the database when this is called: this is an immediate
+    // repaint, realtime will come back with the same value.
     _localActivateAgent: (id: string) => void
     _localDeactivateAgent: (id: string) => void
     _localUpdateSpace: (id: string, patch: Partial<Pick<SpacePublic, 'col_start' | 'row_start' | 'col_end' | 'row_end'>>) => void
@@ -260,10 +260,10 @@ function sameSpaceRow(known: SpacePublic, read: SpacePublic) {
 // The two channels of the board rejoin together after a drop: they share one read.
 let boardReconcile: { workspaceId: number; done: Promise<void> } | null = null
 
-// Single-flight sur l'envoi du kickoff, par agent : la fermeture du wizard et le rattrapage au boot
-// peuvent se chevaucher, or l'entrée localStorage n'est effacée qu'après la réponse. Un seul envoi
-// partagé entre agents faisait ouvrir, chez un agent créé juste après un autre, la conversation du
-// premier, et son propre kickoff ne partait jamais.
+// Single-flight on the kickoff send, per agent: closing the wizard and the catch-up at boot can
+// overlap, and the localStorage entry is only cleared after the response. A single send shared
+// between agents made an agent created right after another open the first one's conversation,
+// and its own kickoff never left.
 const kickoffsInFlight = new Map<string, Promise<KickoffResult>>()
 
 // A colour dragged across the picker changes a look many times a second: the board wears each one at
@@ -289,10 +289,9 @@ function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
     return delivery
 }
 
-// Une écriture qui ne change rien recrée quand même `sessions` / `agents`, et toute la colonne de
-// droite (un AgentPanelChat monté par agent visité, un AgentChat monté par conversation ouverte)
-// se re-rend sur ce seul changement de référence. Les mutations du store sortent donc {} tant que
-// la valeur est identique.
+// A write that changes nothing still recreates `sessions` / `agents`, and the whole right column
+// (an AgentPanelChat mounted per visited agent, an AgentChat per open conversation) re-renders on
+// that reference change alone. Store mutations therefore return {} while the value is identical.
 function sameSession(a: SessionEntry, b: SessionEntry): boolean {
     return a.id === b.id && a.agentId === b.agentId && a.originAgentId === b.originAgentId && a.status === b.status && (a.limitResumesAt ?? null) === (b.limitResumesAt ?? null)
 }
@@ -342,8 +341,8 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
                 toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
                 return
             }
-            // Le plan plafonne les agents actifs, pas les agents créés : celui-ci est
-            // complet mais ne tournera pas tant qu'un slot ne s'est pas libéré.
+            // The plan caps active agents, not created ones: this one is complete but will not run until a
+            // slot frees up.
             if (!res.active) toast.warning(translated('builder.boardToasts.createdInactive', { name: draft.name }), { description: translated('builder.boardToasts.createdInactiveHint') })
             store.finalizeAgentCreation(res.agentId, draft.description, draft.kickoff)
             return
@@ -382,9 +381,9 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
         reportInstall(res, source.title)
         if (res.agentIds[0]) store.selectAgentWhenReady(res.agentIds[0])
     } catch (err) {
-        // Un agent créé de zéro tient en un seul appel : on dit que l'ajout a échoué. Un import
-        // est plus long et peut mourir en vol (timeout, déploiement) après avoir posé une partie
-        // du lot, donc on le dit plutôt que d'inviter à réimporter par-dessus.
+        // An agent created from scratch takes a single call: we say the add failed. An import is longer
+        // and can die in flight (timeout, deploy) after placing part of the batch, so we say so rather
+        // than invite re-importing on top.
         if (source.kind === 'scratch') toast.error(translated('builder.boardToasts.addFailed'), { description: translated('builder.boardToasts.checkConnection') })
         else toast.error(translated('builder.boardToasts.importInterrupted'), { description: err instanceof Error ? err.message : translated('builder.boardToasts.importInterruptedHint') })
     }
@@ -414,8 +413,8 @@ function sourceOf(request: CreationRequest): PlacementSource {
 
 export const useBoardStore = create<BoardState>((set, get) => ({
     ...initialState,
-    // Hors d'initialState à dessein : un compteur que reset() ramènerait à 0 se lirait comme un
-    // nouvel ordre côté grille, qui ne compare que des valeurs.
+    // Outside initialState on purpose: a counter that reset() brought back to 0 would read as a new
+    // order on the grid side, which only compares values.
     recenterSignal: 0,
     cameraFocus: null,
     // Outside initialState too: HomeContent sets it from the frame on screen and the workspace, and a
@@ -470,15 +469,13 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         set({ placement: { source: { kind: 'template', slug: template.slug, title: template.title, again: template.again }, labels: template.agentNames, placed: [], spaceId: null, installing: false }, selectedAgentId: null, selectedSpaceId: null })
     },
 
-    // Un lien de partage ne porte qu'un agent, donc une seule tuile: la file se referme au premier
-    // drop.
+    // A share link carries one agent, so a single tile: the queue closes at the first drop.
     beginAgentSharePlacement: share => {
         set({ placement: { source: { kind: 'share', token: share.token, title: share.agentName }, labels: [share.agentName], placed: [], spaceId: null, installing: false }, selectedAgentId: null, selectedSpaceId: null })
     },
 
-    // Une copie ne fait qu'une tuile, comme un partage. Le nom montré sur le ghost est celui que le
-    // serveur donnera vraiment à la copie : c'est le seul endroit où l'utilisateur le lit avant
-    // qu'elle existe.
+    // A copy is a single tile, like a share. The name shown on the ghost is the one the server will
+    // really give the copy: it is the only place the user reads it before it exists.
     beginAgentDuplicatePlacement: agent => {
         set({
             placement: { source: { kind: 'duplicate', agentId: agent.agentId, title: agent.agentName }, labels: [duplicateAgentName(agent.agentName)], placed: [], spaceId: null, installing: false },
@@ -545,14 +542,13 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     },
 
     finalizeAgentCreation: (agentId, description, kickoff) => {
-        // Le premier message (kickoff) part côté serveur via sendPendingKickoff : parqué en
-        // localStorage jusqu'à un envoi réussi pour survivre à un reload (rejoué au boot par
-        // HomeContent). On envoie tout de suite et on ouvre le panel de l'agent. Les services
-        // qui ont besoin de secrets restent à configurer ensuite via l'onglet Services du panel
-        // (pastille de rappel sur l'onglet).
+        // The first message (kickoff) is sent server-side through sendPendingKickoff: parked in
+        // localStorage until a send succeeds, to survive a reload (replayed at boot by HomeContent). We
+        // send right away and open the agent's panel. Services that need secrets are configured
+        // afterwards in the panel's Services tab (reminder dot on the tab).
         if (kickoff || description) savePendingKickoff({ agentId, kickoff, description })
-        // La pluie de logos salue l'agent qui atterrit pour de vrai, pas le drop sur le bloc fantôme :
-        // en onboarding, celui-ci est suivi de la création de compte et du paiement.
+        // The logo rain greets the agent that really lands, not the drop on the ghost block: in
+        // onboarding, that one is followed by account creation and payment.
         void fireRerunConfetti()
         get().openAgentChat(agentId)
         void get().sendPendingKickoff(agentId)
@@ -565,8 +561,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
                 const res = await deliverKickoff(entry)
                 if (!res.ok) {
                     track('agent_run_failed', { error_type: res.agentGone ? 'agent_gone' : 'kickoff_error' })
-                    // Cible disparue (agent supprimé, brouillon orphelin) : inutile de rejouer au boot.
-                    // Sur erreur transitoire (engine injoignable), on garde l'entrée pour le rattrapage.
+                    // Target gone (agent deleted, orphan draft): no point replaying at boot.
+                    // On a transient error (engine unreachable), keep the entry for the catch-up.
                     if (res.agentGone) clearPendingKickoff(entry.agentId)
                     return null
                 }
@@ -574,8 +570,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
                 return { agentId: entry.agentId, sessionId: res.sessionId, runId: res.runId }
             })
         )
-        // Posé une fois, sur le kickoff renvoyé : le boot sélectionne cet agent-là, quel que soit
-        // l'ordre dans lequel les envois ont répondu.
+        // Set once, on the returned kickoff: boot selects that agent, whatever order the sends answered in.
         const opened = sent.filter(result => result !== null).at(-1)
         if (!opened) return null
         set({ pendingOpenSession: opened })
@@ -590,13 +585,13 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         set({ pendingOpenSession: null })
     },
 
-    // Empile un drop dans la file et dit si elle est complète. Ne crée rien : c'est l'appelant qui
-    // sait si le board a un vrai space (création) ou seulement le bloc fantôme de l'onboarding
-    // (brouillon parké jusqu'au retour de paiement).
+    // Pushes a drop onto the queue and says whether it is complete. Creates nothing: the caller knows
+    // whether the board has a real space (creation) or only onboarding's ghost block (draft parked
+    // until the return from payment).
     pushPlacement: (pos, spaceId) => {
         const { placement } = get()
         if (!placement || placement.installing) return null
-        // Une template s'installe dans un seul space : les drops suivants sont bornés au premier.
+        // A template installs into a single space: later drops are bounded to the first.
         if (placement.spaceId && spaceId && placement.spaceId !== spaceId) return null
 
         const placed = [...placement.placed, pos]
@@ -608,10 +603,10 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     confirmPlacement: (pos, viewer) => {
         const { placingAgentId, placement, spaces } = get()
 
-        // File en cours : l'espace est déduit de la tuile, et la création n'a lieu qu'au dernier drop.
+        // Queue in progress: the space is deduced from the tile, and creation only happens at the last drop.
         if (placement) {
             const space = spaceAtPosition(spaces, pos)
-            if (!space) return // tuile hors de tout espace : le ghost était rouge, on ignore.
+            if (!space) return // tile outside any space (the ghost was red)
             if (!managesBoxes(get(), viewer, [space.id])) {
                 refuseUnmanagedBox()
                 return
@@ -631,11 +626,11 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             return
         }
 
-        // Legacy : repositionner un agent déjà créé mais non placé.
+        // Legacy: reposition an agent already created but not placed.
         if (!placingAgentId) return
 
-        // Rien ne borne ce drop à la Box d'origine : sans reposer l'appartenance avec l'ancre, un
-        // agent reposé ailleurs resterait la propriété de la Box qu'il vient de quitter.
+        // Nothing bounds this drop to the origin Box: without re-setting membership with the anchor, an
+        // agent dropped elsewhere would stay owned by the Box it just left.
         const target = spaceAtPosition(get().spaces, pos)
         if (!target) return
         if (!managesBoxes(get(), viewer, [target.id])) {
@@ -653,7 +648,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     cancelPlacement: () => {
         const { placingAgentId, placement } = get()
 
-        // File : rien n'a été créé avant le dernier drop, on jette simplement tout le lot.
+        // Queue: nothing was created before the last drop, so the whole batch is simply dropped.
         if (placement) {
             set({ placement: null })
             return
@@ -671,8 +666,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     // (space_id, workspace_id) is what stops a crafted call from parking it in someone else's Box.
     moveAgent: (id, pos, spaceId, viewer) => {
         const previous = get().agents.find(a => a.id === id)
-        // Le board porte aussi des containers qui ne sont pas des Box, comme le bloc fantôme de
-        // l'onboarding : leur id n'a rien à faire dans space_id.
+        // The board also carries containers that are not Boxes, like onboarding's ghost block: their id
+        // has no business in space_id.
         const target = spaceId && get().spaces.some(s => s.id === spaceId) ? spaceId : undefined
         if (!managesBoxes(get(), viewer, [previous?.spaceId, target ?? previous?.spaceId])) {
             refuseUnmanagedBox()
@@ -692,9 +687,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             .eq('id', id)
             .then(({ error }) => {
                 if (!error || !previous) return
-                // Un refus de la clé étrangère ou de la policy n'émet aucun realtime : sans ce
-                // retour en arrière la tuile resterait garée dans une Box où elle n'est jamais
-                // arrivée. On ne rembobine que si rien n'a bougé depuis.
+                // A refusal by the foreign key or the policy emits no realtime: without this rollback the tile
+                // would stay parked in a Box it never arrived in. We only roll back if nothing moved since.
                 set(state => ({
                     agents: state.agents.map(a => (a.id === id && a.position.col === pos.col && a.position.row === pos.row ? { ...a, position: previous.position, spaceId: previous.spaceId, sidebarOrder: previous.sidebarOrder } : a)),
                 }))
@@ -707,8 +701,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             refuseUnmanagedBox()
             return
         }
-        // Pas d'optimisme : c'est le serveur qui choisit la cellule libre, et l'annoncer avant de
-        // la connaître ferait sauter la tuile deux fois.
+        // No optimism: the server picks the free cell, and announcing it before knowing it would make
+        // the tile jump twice.
         moveAgentAction({ agentId: id, spaceId, sidebarOrder }).then(res => {
             if (!res.ok) {
                 toast.error(translated('builder.boardToasts.moveAgentFailed'), { description: refusalText(res) })
@@ -831,8 +825,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         }
     },
 
-    // Le garde sur le statut reprend celui de clearSessionAlert : une session repartie en `working`
-    // entre le rendu de la liste et la confirmation appartient à son run, pas à l'accusé de lecture.
+    // The status guard mirrors clearSessionAlert's: a session that went back to `working` between the
+    // list render and the confirmation belongs to its run, not to the read receipt.
     markSessionsHandled: (sessionIds, statuses = ATTENTION_STATUSES) => {
         const requested = new Set(sessionIds)
         const onBoard = get().sessions.filter(s => requested.has(s.id))
@@ -870,7 +864,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
 
     setLiveLinks: links => {
         set(state => {
-            // Évite un re-render si rien n'a changé (le poll tourne toutes les 10 s).
+            // Avoids a re-render if nothing changed (the poll runs every 10 s).
             const prev = state.liveLinks
             if (prev.length === links.length && prev.every((p, i) => p.source === links[i].source && p.target === links[i].target)) {
                 return {}
@@ -906,8 +900,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         }))
     },
 
-    // Sélectionne un agent et pose un signal transitoire pour que le panel s'ouvre sur le tab demandé
-    // quel que soit l'onglet actif (consommé et effacé par AgentPanel).
+    // Selects an agent and sets a transient signal so the panel opens on the requested tab whatever
+    // the active tab (consumed and cleared by AgentPanel).
     openAgentChat: id => {
         get().openAgentTab(id, 'chat')
     },
@@ -944,9 +938,9 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'scheduled' }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: { agentId, slug } })
     },
 
-    // Un import de template renvoie les ids créés côté serveur, mais les tuiles n'arrivent que par
-    // realtime : sélectionner tout de suite ouvrirait le panel sur un agent que le store ne connaît
-    // pas encore. On parke l'id et l'insert realtime le consomme.
+    // A template import returns the created ids server-side, but the tiles only arrive through
+    // realtime: selecting right away would open the panel on an agent the store does not know yet.
+    // The id is parked and the realtime insert consumes it.
     selectAgentWhenReady: id => {
         if (get().agents.some(a => a.id === id)) {
             get().openAgentChat(id)
@@ -1027,10 +1021,9 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             })
     },
 
-    // Un agent est dessiné à ses propres col/row, pas relativement à sa Box : la déplacer, c'est
-    // translater chacun de ses agents posés du même pas. Le navigateur n'a pas de transaction, donc
-    // un échec en route réécrit l'ancienne place de tout le monde plutôt que de laisser des agents
-    // hors de leur Box.
+    // An agent is drawn at its own col/row, not relative to its Box: moving the Box means translating
+    // each of its placed agents by the same step. The browser has no transaction, so a failure midway
+    // rewrites everyone's old place instead of leaving agents outside their Box.
     moveSpace: (id, rect, viewer) => {
         const before = get().spaces.find(s => s.id === id)
         if (!before) return
@@ -1063,7 +1056,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             .then(failed => {
                 if (!failed) return
                 write(from, 'from').catch(() => {})
-                // Un agent redéplacé entre-temps garde sa nouvelle place.
+                // An agent moved again in the meantime keeps its new place.
                 set(state => ({
                     spaces: state.spaces.map(s => (s.id === id ? { ...s, ...from } : s)),
                     agents: state.agents.map(a => {
@@ -1149,11 +1142,11 @@ export const useBoardStore = create<BoardState>((set, get) => ({
     },
 
     _realtimeInsertSpace: space => {
-        // Une Box qui naît hors champ n'existe pas pour l'utilisateur : le board se recadre sur ce
-        // qu'il contient maintenant. Pas pendant un placement, où il raconte déjà autre chose et où
-        // la caméra bougerait sous le curseur.
+        // A Box born off screen does not exist for the user: the board reframes on what it now holds.
+        // Not during a placement, where it is already telling another story and the camera would move
+        // under the cursor.
         const framing = !get().placingAgentId && !get().placement
-        // L'espace réel remplace le placeholder d'onboarding : on éteint le loader du premier agent.
+        // The real space replaces onboarding's placeholder: turn off the first agent's loader.
         set(state => ({
             spaces: state.spaces.some(s => s.id === space.id) ? state.spaces : [...state.spaces, space],
             startingFirstAgent: false,
@@ -1191,7 +1184,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         set(state => ({
             agents: isNew ? [...state.agents, agent] : state.agents,
             agentOnlineMap: { ...state.agentOnlineMap, [agent.id]: true },
-            // Un agent qui apparaît (création, ou drop d'un coéquipier) « atterrit » sur la grille.
+            // An agent that appears (creation, or a teammate's drop) "lands" on the grid.
             ...(isNew ? { justPlacedAgentId: agent.id } : {}),
         }))
         get()._recomputeAgentStatus(agent.id)
@@ -1199,8 +1192,8 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             set({ pendingSelectAgentId: null })
             get().openAgentChat(agent.id)
         }
-        // Retrait du flag après la chute (keyframe 1s) pour que l'animation ne se rejoue pas aux
-        // re-renders suivants (changement de statut, sélection…).
+        // Flag removed after the fall (1s keyframe) so the animation does not replay on later re-renders
+        // (status change, selection...).
         if (isNew) {
             const id = agent.id
             setTimeout(() => {
@@ -1213,8 +1206,9 @@ export const useBoardStore = create<BoardState>((set, get) => ({
         const { sessions, agentOnlineMap } = get()
         const agentSessions = sessions.filter(s => s.agentId === agent.id)
         const status = computeAgentStatus(agentSessions, agentOnlineMap[agent.id] ?? true)
-        // Un changement de statut pendant le déplacement de sa Box porterait encore l'ancienne place.
-        // L'écho d'un look déjà parti ramènerait la couleur d'avant pendant qu'une autre attend d'être envoyée.
+        // A status change during its Box's move would still carry the old place.
+        // The echo of a look already sent would bring back the previous colour while another waits to be
+        // sent.
         set(state => ({
             agents: state.agents.map(a => {
                 if (a.id !== agent.id) return a
@@ -1278,7 +1272,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
                 const status = computeAgentStatus(sessions.filter(s => s.agentId === a.id), state.agentOnlineMap[a.id] ?? true, state.agentEngineBusyMap[a.id] ?? false)
                 return status === a.status ? a : { ...a, status }
             })
-            // Le resync tourne à chaque retour d'onglet et rend presque toujours le même ensemble.
+            // The resync runs on every tab return and almost always yields the same set.
             const unchangedSessions = state.sessions.length === sessions.length && state.sessions.every((s, i) => sameSession(s, sessions[i]))
             const unchangedAgents = agents.every((a, i) => a === state.agents[i])
             return { ...(unchangedSessions ? {} : { sessions }), ...(unchangedAgents ? {} : { agents }) }

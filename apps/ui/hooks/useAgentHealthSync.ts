@@ -25,7 +25,7 @@ const SPACE_GONE_STRIKES = 2
 export function useAgentHealthSync(workspaceId: number | undefined) {
     const offlineStrikes = useRef<Record<string, number>>({})
     const missingSpaceStrikes = useRef<Record<string, number>>({})
-    // Un check plus long que l'intervalle ne doit pas en lancer un second par-dessus.
+    // A check longer than the interval must not start a second one on top.
     const inFlight = useRef(false)
     const lastSyncAt = useRef(0)
 

@@ -5,38 +5,38 @@ import { useEffect, useState } from 'react'
 
 import type { StageFrame, StageScript, StageStatus } from './auth-stage-board'
 
-// Le lecteur du décor d'auth. Il ne décide de rien : auth-stage-board a déjà compilé le scénario en
-// images datées, ce hook les rejoue et boucle. C'est ce qui distingue ce décor de la version
-// précédente, où chaque agent tirait son prochain statut au sort — on voyait bien des tuiles
-// changer, mais rien de suivable : un agent s'allumait sans raison pendant que son voisin
-// s'éteignait. Un scénario écrit se lit comme une équipe qui travaille.
+// The auth backdrop player. It decides nothing: auth-stage-board already compiled the scenario into
+// timestamped frames, this hook replays them and loops. That is what sets this backdrop apart from
+// the previous version, where each agent drew its next status at random: tiles did change, but
+// nothing was followable, an agent lit up for no reason while its neighbour went dark. A written
+// scenario reads like a team at work.
 //
-// Deux règles tiennent la lecture, et toutes deux viennent de l'onglet en arrière-plan.
+// Two rules hold the playback, and both come from the background tab.
 //
-// Le lecteur n'avance jamais en cumulant des délais : il lit l'heure du scénario et en déduit
-// l'image entière. Un setTimeout étiré ne décale donc rien, et une image en retard ne rejoue pas
-// les précédentes une par une — c'est ce rattrapage-là qui faisait clignoter tout le plateau d'un
-// coup au retour sur l'onglet.
+// The player never advances by accumulating delays: it reads the scenario clock and deduces the
+// whole frame from it. A stretched setTimeout therefore shifts nothing, and a late frame does not
+// replay the previous ones one by one: that catch-up is what made the whole board blink at once
+// when returning to the tab.
 //
-// Et l'heure du scénario n'est pas celle de la montre : elle s'arrête avec l'onglet et repart où
-// elle en était. Un décor sert à être regardé ; celui qui a tourné dans le vide pendant dix minutes
-// n'a rien à raconter du temps qu'on n'était pas là, et le reprendre en place évite le saut
-// d'image qu'une resynchronisation sur l'heure réelle imposerait.
+// And the scenario clock is not the wall clock: it stops with the tab and resumes where it was. A
+// backdrop exists to be watched; one that ran in the void for ten minutes has nothing to tell about
+// the time nobody was there, and resuming it in place avoids the frame jump a resync on real time
+// would force.
 
 export type StagePlayback = {
     statuses: Record<string, StageStatus>
-    // Les liens allumés par chaque agent, vide quand il ne travaille pas. Indexé par agent et non
-    // global : plusieurs échanges ont lieu en même temps, et un agent en pleine collaboration tient
-    // à la fois l'appel vers son outil et le beam vers son binôme.
+    // The links lit by each agent, empty when it is not working. Indexed per agent and not global:
+    // several exchanges happen at once, and an agent in full collaboration holds both the call to
+    // its tool and the beam to its partner.
     hotLinks: Record<string, string[]>
 }
 
 const RESTING: StagePlayback = { statuses: {}, hotLinks: {} }
 
-// L'image du décor à un instant donné du scénario, compté depuis son premier battement. Une image
-// n'est qu'un delta : le statut d'un agent est celui que la dernière image l'ayant touché lui a
-// donné. Passé le premier tour, le cycle précédent compte donc aussi, d'où la passe complète avant
-// le préfixe — le cycle étant rejoué à l'identique, un seul tour suffit à porter tout le passé.
+// The backdrop frame at a given instant of the scenario, counted from its first beat. A frame is
+// only a delta: an agent's status is the one the last frame touching it gave it. Past the first
+// round, the previous cycle therefore counts too, hence the full pass before the prefix: the cycle
+// being replayed identically, a single round is enough to carry the whole past.
 export function stagePlaybackAt(script: StageScript, time: number): StagePlayback {
     if (script.frames.length === 0 || time < 0) return RESTING
 
@@ -60,7 +60,7 @@ export function stagePlaybackAt(script: StageScript, time: number): StagePlaybac
     return { statuses, hotLinks }
 }
 
-// Le temps qui reste avant la prochaine image, donc le seul réveil qui vaut la peine d'être posé.
+// The time left before the next frame, so the only wake-up worth setting.
 export function msToNextFrame(script: StageScript, time: number): number {
     const first = script.frames[0]
     if (!first) return script.period
@@ -77,8 +77,8 @@ function sameLinks(a: string[] | undefined, b: string[] | undefined) {
     return a.every((link, index) => link === b[index])
 }
 
-// Deux images identiques ne valent qu'un rendu : l'onglet qui revient sur la même seconde du
-// scénario ne doit pas remonter les liens du plateau pour rien.
+// Two identical frames are worth one render: a tab returning on the same second of the scenario
+// must not rebuild the board's links for nothing.
 function samePlayback(a: StagePlayback, b: StagePlayback) {
     const agents = new Set([...Object.keys(a.statuses), ...Object.keys(b.statuses), ...Object.keys(a.hotLinks), ...Object.keys(b.hotLinks)])
     for (const agent of agents) {
@@ -97,7 +97,7 @@ export function useStageScript({ script, enabled }: { script: StageScript; enabl
     useEffect(() => {
         if (!running) return
 
-        // Le décor finit d'atterrir avant que le scénario ne commence : l'heure part en négatif.
+        // The backdrop finishes landing before the scenario starts: the clock starts negative.
         let played = -script.startAt
         let resumedAt = Date.now()
         let paused = document.visibilityState === 'hidden'
@@ -135,7 +135,7 @@ export function useStageScript({ script, enabled }: { script: StageScript; enabl
         }
     }, [running, script])
 
-    // Le décor au repos est rendu sans passer par un setState : l'état gardé ici n'est que la
-    // dernière image jouée, il n'a pas à être remis à zéro pour être ignoré.
+    // The resting backdrop is rendered without a setState: the state kept here is only the last
+    // frame played, it need not be reset to be ignored.
     return running ? playback : RESTING
 }

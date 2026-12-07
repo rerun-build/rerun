@@ -18,15 +18,15 @@ export type ForemanFunnel = 'unknown' | 'companion'
 export type { ForemanTab }
 
 type ForemanState = {
-    /** `null` tant que le client n'a pas tranché : le premier rendu suit alors ce que dit le cookie. */
+    /** `null` until the client has decided: the first render then follows what the cookie says. */
     open: boolean | null
-    /** La colonne s'est effacée devant une sheet d'agent : elle revient quand la sheet se referme. */
+    /** The column stepped aside for an agent sheet: it comes back when the sheet closes. */
     yieldedToSheet: boolean
-    /** Où la colonne se pose. `null` tant que le client n'a pas tranché, comme `open`. */
+    /** Where the column sits. `null` until the client has decided, like `open`. */
     placement: ForemanPlacement | null
-    /** La place que viserait la colonne si on la lâchait, tant qu'elle est tenue par son en-tête. */
+    /** The place the column would take if dropped, while its header holds it. */
     dropTarget: ForemanPlacement | null
-    /** Une préférence d'écran comme la place : un changement de compte ne la touche pas. */
+    /** A screen preference like the place: a change of account does not touch it. */
     tab: ForemanTab
     /** The engine's foreman keeps things of its own, so its card has screens to open. */
     hasCard: boolean
@@ -35,13 +35,13 @@ type ForemanState = {
     /** The screen open on its card, null on the card itself. In the store so a routine picked in a list opens it. */
     cardScreen: ForemanCardScreen | null
     /**
-     * `unknown` tant que la phase n'est pas revenue du serveur : les fiches de liens profonds
-     * l'attendent pour savoir si elles ont le droit de s'ouvrir.
+     * `unknown` until the phase has come back from the server: deep-link sheets wait for it to know
+     * whether they may open.
      */
     funnel: ForemanFunnel
     /**
-     * Le pool d'engines est vide et ce compte n'a pas encore de machine : le mur de waitlist couvre
-     * le board et rien ne part vers le Foreman. Relu à chaque identité, comme la phase.
+     * The engine pool is empty and this account has no machine yet: the waitlist wall covers the
+     * board and nothing goes to the Foreman. Read again at each identity, like the phase.
      */
     waitlisted: boolean
     /** The onboarding just ended and the Chief of Staff of the engine owes them its first words. */
@@ -61,14 +61,14 @@ type ForemanState = {
     /** A thread "New conversation" just opened: the server has nothing of it yet, there is nothing to read. */
     draftId: string | null
     /**
-     * Le Chief of Staff auquel parle le workspace : celui de l'engine dès que la machine est
-     * réclamée, aucun sans machine. `unknown` tant que la phase n'est pas revenue du serveur : la
-     * colonne se rend alors comme le dit le cookie.
+     * The Chief of Staff the workspace talks to: the engine's once the machine is claimed, none
+     * without a machine. `unknown` until the phase has come back from the server: the column then
+     * renders as the cookie says.
      */
     surface: ForemanSurface | 'unknown'
     /**
-     * Un message confié au Foreman depuis l'extérieur de la colonne (une étape de la checklist du
-     * board). La colonne l'envoie elle-même, une fois la conversation restaurée et le tour fini.
+     * A message handed to the Foreman from outside the column (a step of the board checklist). The
+     * column sends it itself, once the conversation is restored and the turn is over.
      */
     pendingPrompt: string | null
     /**
@@ -84,11 +84,11 @@ type ForemanState = {
     composerFocusRequest: number
     /** Moves on each time a thread is asked for, the one on screen included. */
     threadOpenRequest: number
-    /** La checklist du board existe pour cet utilisateur, même masquée : le menu profil la rouvre. */
+    /** The board checklist exists for this user, even hidden: the profile menu reopens it. */
     gettingStartedAvailable: boolean
-    // Incrémenté par le menu profil : la pastille s'ouvre (et se ré-affiche) à chaque changement.
+    // Bumped by the profile menu: the pill opens (and shows again) on every change.
     gettingStartedOpenRequest: number
-    /** Incrémenté par `reset` : la clé de la colonne, pour qu'un changement de compte la remonte à neuf. */
+    /** Bumped by `reset`: the column's key, so a change of account remounts it fresh. */
     accountSwitches: number
     toggle: () => void
     close: () => void
@@ -119,7 +119,7 @@ type ForemanState = {
     setActivity: (activity: OrbActivity) => void
     setEngineRunId: (engineRunId: string | null) => void
     setSurface: (surface: ForemanSurface) => void
-    /** Ouvrir la colonne et lui confier un message, comme si on l'avait tapé. */
+    /** Open the column and hand it a message, as if it had been typed. */
     askForeman: (text: string) => void
     /** Hand the Foreman a message and leave the column closed: the parked Foreman shows the turn. */
     sendToForeman: (text: string) => void
@@ -131,9 +131,8 @@ type ForemanState = {
     setGettingStartedAvailable: (available: boolean) => void
     openGettingStarted: () => void
     /**
-     * Changer de compte sans recharger (un anonyme qui se connecte) : la conversation était celle du
-     * visiteur laissé derrière. L'ouverture et la place restent,
-     * ce sont des préférences d'écran.
+     * Change account without reloading (an anonymous user signing in): the conversation was the
+     * left-behind visitor's. Openness and place stay, they are screen preferences.
      */
     reset: () => void
 }
@@ -144,8 +143,8 @@ const CONVERSATION_SWITCH = { tab: 'assistant', activity: 'idle', engineRunId: n
 // Threads only exist beside the Chief of Staff of the engine.
 const onEngine = (state: ForemanState) => state.surface === 'engine'
 
-// La conversation, elle, n'est pas persistée : elle vit côté serveur, et la colonne va la rechercher
-// au montage. Seule l'ouverture l'est, et seulement quand elle vient d'un geste (lib/foreman-open).
+// The conversation itself is not persisted: it lives server-side, and the column fetches it on
+// mount. Only openness is, and only when it comes from a gesture (lib/foreman-open).
 export const useForemanStore = create<ForemanState>()((set, get) => ({
     open: null,
     yieldedToSheet: false,
@@ -172,9 +171,9 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     gettingStartedAvailable: false,
     gettingStartedOpenRequest: 0,
     accountSwitches: 0,
-    // Une seule fenêtre à la fois : ouvrir la colonne referme la sélection, et une sheet qui s'ouvre
-    // met la colonne en retrait (BoardChatSplit) sans la fermer pour de bon, même quand c'est le
-    // Foreman qui l'ouvre pour montrer ce qu'il vient de faire.
+    // One window at a time: opening the column closes the selection, and a sheet that opens sets the
+    // column back (BoardChatSplit) without really closing it, even when the Foreman opens it to show
+    // what it just did.
     toggle: () => {
         const next = get().open !== true
         applyOpen(set, next)
@@ -184,14 +183,14 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
         set({ open: false, yieldedToSheet: false })
         rememberForemanOpen(false)
     },
-    // Pas une préférence : la colonne reviendra d'elle-même, ni le cookie ni le localStorage n'en savent rien.
+    // Not a preference: the column will come back by itself, neither the cookie nor localStorage know about it.
     yieldToSheet: () => set({ open: false, yieldedToSheet: true }),
     reclaimFromSheet: () => {
         if (get().yieldedToSheet) set({ open: true, yieldedToSheet: false })
     },
     // The Simple view puts it in the middle: no gesture on the board's column, so no preference written.
     openInCenter: () => applyOpen(set, true),
-    // Ce que le client a lu au montage. Un kickoff qui a déjà tranché garde la main.
+    // What the client read on mount. A kickoff that already decided keeps the lead.
     restoreOpen: open => {
         if (get().open !== null) return
         set({ open })
@@ -234,7 +233,7 @@ export const useForemanStore = create<ForemanState>()((set, get) => ({
     setActivity: activity => set({ activity }),
     setEngineRunId: engineRunId => set({ engineRunId }),
     setSurface: surface => set({ surface }),
-    // Un geste, comme `toggle` : l'ouverture devient la préférence.
+    // A gesture, like `toggle`: the opening becomes the preference.
     // What is asked from outside the column goes to General, whatever thread is on screen.
     askForeman: text => {
         applyOpen(set, true)
@@ -291,13 +290,13 @@ export const selectForemanVisible = (state: ForemanState): boolean => state.surf
 /** A thread of General is on screen, rather than General itself. */
 export const selectForemanInThread = (state: ForemanState): boolean => onEngine(state) && state.sessionId !== state.generalId
 
-/** Pour tous ceux qui n'ont rien à faire du `null` : non tranché, la colonne n'est pas ouverte. */
+/** For everyone who has no use for `null`: undecided, the column is not open. */
 export const selectForemanOpen = (state: ForemanState) => state.open === true
 
 /**
- * L'état que la bête affiche. Le travail en cours l'emporte toujours ; sinon c'est l'ouverture du
- * panneau qui parle : parkée dans le coin elle sommeille, déployée elle attend qu'on lui parle,
- * yeux ouverts. Sans ça les deux moments du Foreman se ressemblaient.
+ * The state the buddy shows. Work in progress always wins; otherwise the panel's opening speaks:
+ * parked in the corner it dozes, deployed it waits to be spoken to, eyes open. Without this the
+ * Foreman's two moments looked alike.
  */
 export function foremanOrbState({ open, activity }: { open: boolean; activity: OrbActivity }): OrbActivity {
     if (activity !== 'idle') return activity

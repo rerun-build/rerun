@@ -34,14 +34,14 @@ export function BuilderToolbar() {
     const placingFromQueue = !!placement && !placement.installing
     const placing = !!placingAgentId || placingFromQueue
 
-    // Une template pose plusieurs agents à la suite : on nomme celui qu'on attend, et la jauge dit où
-    // on en est du lot. Un agent seul n'a pas de progression à afficher.
+    // A template places several agents in a row: name the one being awaited, and the gauge says
+    // where we are in the batch. A single agent has no progress to show.
     const placementPrompt = placement ? t('placementPrompt', { name: placementLabel(placement) }) : t('placementPromptDefault')
     const placementQueue = placement && placement.labels.length > 1 ? placement : null
     const placementProgressLabel = placementQueue ? t('placementProgress', { current: placementQueue.placed.length + 1, total: placementQueue.labels.length }) : ''
 
-    // Pendant l'onboarding « recrute ton premier agent » (placeholder sur la grille), on masque les deux
-    // boutons pour forcer le passage par le bloc fantôme ; le logout reste dans le switcher.
+    // During the "recruit your first agent" onboarding (placeholder on the grid), hide both buttons
+    // to force the way through the ghost block; logout stays in the switcher.
     const recruitingFirstAgent = hydrated && spaces.length === 0
 
     if (!placing && recruitingFirstAgent && unplacedAgents.length === 0) return null
@@ -49,9 +49,9 @@ export function BuilderToolbar() {
     const searchOnly = !placing && !createCoworkers && unplacedAgents.length === 0
 
     return (
-        // Le bas n'est pas toujours le bas : la bannière cookies est `fixed bottom-0 z-60` en
-        // mobile, donc la barre s'assoit sur l'inset qu'elle publie — sinon le prompt de placement
-        // et son Cancel passent dessous pendant la toute première session.
+        // The bottom is not always the bottom: the cookie banner is `fixed bottom-0 z-60` on
+        // mobile, so the bar sits on the inset it publishes, otherwise the placement prompt and its
+        // Cancel pass under it during the very first session.
         // The left column keeps the room of the bottom-left corner (inbox, getting started) and of the
         // Foreman ball when it is parked beside it: the bar stays centred while it fits, moves right
         // of them when it does not, scrolls last.
@@ -59,7 +59,8 @@ export function BuilderToolbar() {
             <ChromeBar className="pointer-events-auto col-start-2 min-w-0">
                 <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {placing ? (
-                        // En placement : la barre change entièrement de contenu (message shimmer + Cancel).
+                        // While placing: the bar changes content entirely (shimmer message +
+                        // Cancel).
                         <div className="relative flex shrink-0 items-center gap-2 ps-3">
                             {placementQueue && (
                                 <TooltipLabeled label={placementProgressLabel}>

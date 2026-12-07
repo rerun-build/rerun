@@ -26,12 +26,12 @@ import { ArrowRightIcon, MessageCircle, WrenchIcon } from '@/lib/icons'
 import { isTypingTarget } from '@/lib/typing-target'
 import { cn } from '@/lib/utils'
 
-// Combien de conversations restent montées derrière celle qu'on lit. Un onglet gardé vivant garde
-// tout son transcript dans le DOM, donc le coût d'un re-render du panneau grandit avec le nombre de
-// conversations ouvertes depuis le chargement de la page.
+// How many conversations stay mounted behind the one being read. A tab kept alive keeps its whole
+// transcript in the DOM, so the cost of a panel re-render grows with the number of conversations opened
+// since the page loaded.
 const KEEP_ALIVE_TABS = 3
 
-// L'onglet d'une conversation qui tourne possède son stream : il ne se démonte pas, même vieux.
+// The tab of a running conversation owns its stream: it does not unmount, even when old.
 function trimMountedTabs(uids: string[], busy: Set<string>): string[] {
     const kept = [...uids]
     for (let i = 0; kept.length > KEEP_ALIVE_TABS && i < kept.length - 1; ) {
@@ -124,8 +124,8 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         if (installDue && isGeneralTab(tabs[activeIndex])) createNew()
     }, [installDue, tabs, activeIndex, createNew])
 
-    // Session de kickoff créée côté serveur juste après la création de l'agent : on ouvre son
-    // onglet et on garde le run id sous la main pour que le chat se rattache au stream en cours.
+    // Kickoff session created server-side right after the agent is created: its tab is opened and the
+    // run id kept at hand so the chat attaches to the stream in progress.
     const pendingOpenSession = useBoardStore(s => s.pendingOpenSession)
     const clearPendingOpenSession = useBoardStore(s => s.clearPendingOpenSession)
     const [kickoffRun, setKickoffRun] = useState<{ sessionId: string; runId: string | null } | null>(null)
@@ -153,10 +153,10 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         clearPendingOpenSession()
     }, [pendingOpenSession, agentId, openTab, clearPendingOpenSession, arriveAt])
 
-    // Keep-alive: on garde montés les derniers onglets visités pour ne pas perdre le stream/état en
-    // cours en changeant d'onglet. Un onglet n'est monté qu'une fois affiché (montage paresseux),
-    // et rangé du plus ancien au plus récent, le plafond évacuant les plus vieux. Un onglet démonté
-    // relit son transcript sur l'engine au retour.
+    // Keep-alive: the last visited tabs stay mounted so the stream/state in progress is not lost when
+    // switching tabs. A tab is mounted only once displayed (lazy mounting), and ordered from oldest to
+    // newest, the cap evicting the oldest. An unmounted tab reads its transcript again from the engine
+    // on return.
     const [mountedUids, setMountedUids] = useState<string[]>(() => (activeUid ? [activeUid] : []))
 
     useEffect(() => {
@@ -166,7 +166,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         setMountedUids(prev => (prev[prev.length - 1] === activeUid ? prev : trimMountedTabs([...prev.filter(uid => uid !== activeUid), activeUid], busy)))
     }, [activeUid, tabs])
 
-    // Oublier les onglets fermés pour libérer la mémoire.
+    // Forget closed tabs to free memory.
     useEffect(() => {
         const live = new Set(tabs.map(t => t.uid))
         setMountedUids(prev => {
@@ -213,8 +213,8 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         onNewThreadConsumed?.()
     }, [newThreadRequest, createNew, onNewThreadConsumed, stay])
 
-    // Cmd/Ctrl+K : nouvelle conversation. Cmd/Ctrl+Backspace : fermer l'onglet actif, hors d'un champ
-    // où le raccourci efface le mot précédent.
+    // Cmd/Ctrl+K: new conversation. Cmd/Ctrl+Backspace: close the active tab, except in a field where
+    // the shortcut deletes the previous word.
     useEffect(() => {
         if (!selected) return
         const handleKeyDown = (e: KeyboardEvent) => {

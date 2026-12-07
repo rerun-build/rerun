@@ -26,7 +26,7 @@ function positionChoiceOf(placement: ForemanPlacement): PositionChoice {
     return placement.mode === 'float' ? 'float' : `dock-${placement.side}`
 }
 
-/** Faire flotter depuis le menu pose la fenêtre en bas, du côté où elle était dockée. */
+/** Floating from the menu puts the window at the bottom, on the side where it was docked. */
 function placementFor(choice: PositionChoice, current: ForemanPlacement): ForemanPlacement {
     const size = { width: current.width, height: current.height, dockWidth: current.dockWidth }
     if (choice === 'dock-left') return { mode: 'dock', side: 'left', ...size }
@@ -36,12 +36,11 @@ function placementFor(choice: PositionChoice, current: ForemanPlacement): Forema
 }
 
 /**
- * Posé par-dessus la pile, sur un voile flouté qui s'évanouit vers le bas plutôt qu'une barre
- * opaque : les vieux messages continuent de se dissoudre dessous, mais les contrôles se détachent.
- * Sous `md` elle est la poignée de la sheet : on la tire pour changer de hauteur ou la refermer, et
- * un tap sur le grabber bascule entre les deux crans. À partir de `md` c'est la poignée de la
- * colonne : on l'attrape pour la docker à gauche, à droite, ou la faire flotter dans un coin. Le
- * menu de position fait la même chose au clavier.
+ * Laid over the stack, on a blurred veil that fades out downward rather than an opaque bar: old
+ * messages keep dissolving underneath, but the controls stand out. Below `md` it is the sheet's
+ * handle: drag it to change height or close it, and a tap on the grabber toggles between the two
+ * detents. From `md` it is the column's handle: grab it to dock left, right, or float it in a
+ * corner. The position menu does the same by keyboard.
  */
 export function ForemanHeader({
     placement,

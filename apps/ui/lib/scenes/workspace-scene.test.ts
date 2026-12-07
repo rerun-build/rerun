@@ -55,8 +55,8 @@ describe('buildWorkspaceScene', () => {
         }
     })
 
-    // Le grain « vrai screenshot » : jamais un gabarit d'export, et une hauteur qui n'est pas
-    // exactement 9/16 de la largeur.
+    // The "real screenshot" grain: never an export template, and a height that is not exactly 9/16 of
+    // the width.
     it('draws odd 16:9-ish frames', () => {
         const widths = new Set<number>()
         for (const seed of SEEDS) {

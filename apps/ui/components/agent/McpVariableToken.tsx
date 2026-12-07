@@ -88,8 +88,8 @@ export function McpVariableToken({ name, text, vars }: { name: string; text: str
                 </PopoverContent>
             </Popover>
 
-            {/* Hors du Popover : l'ouverture de la dialog compte comme une interaction extérieure et
-            ferme le popover, qui emporterait la dialog avec lui. */}
+            {/* Outside the Popover: opening the dialog counts as an outside interaction and closes the
+            popover, which would take the dialog with it. */}
             <ConfirmDialog open={confirmRemove} onOpenChange={setConfirmRemove} title={t('removeConfirm', { name })} description={t('removeDescription')} confirmLabel={t('removeAction')} onConfirm={() => run(vars.remove(name))} />
         </>
     )

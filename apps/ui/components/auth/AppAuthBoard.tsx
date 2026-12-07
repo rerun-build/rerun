@@ -7,16 +7,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { AuthStage, StageStatus } from './auth-stage-board'
 import { useAuthStage } from './useAuthStage'
 
-// Le décor d'auth tel que l'app iOS le montre au-dessus de sa feuille de connexion, chargé dans une
-// WebView. La scène est celle du web ; seule la caméra change. Les quatre boxes y sont posées en
-// paysage, aux coins d'un écran large, et un cadre portrait de téléphone qui les ferait tenir toutes
-// les quatre les réduirait à des miettes. La caméra fait donc le plan large le temps que le plateau
-// atterrisse, puis va de box en box, toujours vers celle qui travaille le plus.
+// The auth backdrop as the iOS app shows it above its sign-in sheet, loaded in a WebView. The scene
+// is the web's; only the camera changes. The four boxes sit in landscape, at the corners of a wide
+// screen, and a portrait phone frame fitting all four would shrink them to crumbs. So the camera
+// takes the wide shot while the board lands, then moves from box to box, always toward the one that
+// works the most.
 
 const MAX_ZOOM = 1.6
 const WIDE_MAX_ZOOM = 1
-// Assez long pour lire ce qui se passe dans une box avant d'en partir, et pour que la caméra ne
-// coure pas après chaque image du scénario.
+// Long enough to read what happens in a box before leaving it, and so the camera does not chase
+// every frame of the scenario.
 const DWELL_MS = 9000
 const CAMERA_TRANSITION_MS = 1800
 
@@ -92,7 +92,7 @@ export function AppAuthBoard() {
         if (!mounted) return
         const host = (window as Window & { ReactNativeWebView?: ReactNativeHost }).ReactNativeWebView
         if (!host) return
-        // Deux images : la première pose la grille, la seconde est la première peinte.
+        // Two frames: the first lays down the grid, the second is the first one painted.
         const raf = requestAnimationFrame(() => requestAnimationFrame(() => host.postMessage(JSON.stringify({ type: 'ready' }))))
         return () => cancelAnimationFrame(raf)
     }, [mounted])

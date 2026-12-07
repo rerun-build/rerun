@@ -92,10 +92,9 @@ export function AgentPanel() {
 
     const toggleSurface = (next: Surface) => setSurface(current => (current?.kind === next.kind ? null : next))
 
-    // Un agent éteint n'a rien à montrer : son fil et ses écrans décriraient un agent qui tourne.
-    // La pilule du nom passe au-dessus du voile, donc Settings et la suppression restent accessibles
-    // pour libérer un slot. Sauf workspace en pause : sa machine est archivée, Settings n'a plus rien
-    // à lire non plus.
+    // A switched-off agent has nothing to show: its thread and screens would describe a running agent.
+    // The name pill goes above the veil, so Settings and deletion stay reachable to free a slot. Except
+    // for a paused workspace: its machine is archived, Settings has nothing to read either.
     const locked = !!agent && (workspacePaused || (!!agent.disabledAt && displayedTab !== 'settings'))
     // A locked coworker has no conversations to list: the surface and its scrim stay down together.
     const shownSurface = surface?.kind === 'chats' && locked ? null : surface
@@ -144,8 +143,8 @@ export function AgentPanel() {
                 </>
             )}
             <AgentDesktopView />
-            {/* Les chats restent montés même quand la sheet est fermée (selectedAgentId null)
-                ou qu'on regarde un écran — ne pas démonter pour préserver le stream. */}
+            {/* Chats stay mounted even when the sheet is closed (selectedAgentId null) or a screen is
+                shown: do not unmount, to preserve the stream. */}
             {openedAgentIds.map(id => (
                 <div key={id} className={threadShown && selectedAgentId === id ? cn('absolute inset-0 flex flex-col', covered && 'invisible') : 'hidden'}>
                     <AgentPanelChat

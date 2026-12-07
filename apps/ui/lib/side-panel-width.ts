@@ -3,13 +3,13 @@ import type { SheetDetent } from '@/components/layout/useSheetResize'
 export const SIDE_PANEL_DEFAULT_WIDTH = 640
 export const SIDE_PANEL_MIN_WIDTH = 480
 export const SIDE_PANEL_MAX_WIDTH = 800
-/** Doit rester d'accord avec le `60vw` de la classe `max-w` de `SidePanel`. */
+/** Must stay in agreement with the `60vw` of `SidePanel`'s `max-w` class. */
 export const SIDE_PANEL_MAX_VIEWPORT_RATIO = 0.6
-/** Le panneau flotte sur le board ; doit rester d'accord avec les `md:top-2 md:end-2 md:bottom-2` de `SidePanel`. */
+/** The panel floats over the board; must stay in agreement with `SidePanel`'s `md:top-2 md:end-2 md:bottom-2`. */
 export const SIDE_PANEL_GAP = 8
 
-// Une seule largeur pour tous les panneaux latéraux ; la clé garde son ancien nom pour
-// ne pas réinitialiser celle que les utilisateurs ont déjà réglée sur le panneau agent.
+// One width for all side panels; the key keeps its old name so as not to reset the one users
+// already set on the agent panel.
 export const SIDE_PANEL_WIDTH_STORAGE_KEY = 'rerun-agent-panel-width'
 
 // A resizable panel: where its width is remembered, its bounds, and the share of the window it may take.
@@ -54,7 +54,7 @@ export function saveSidePanelWidth(width: number, viewportWidth: number, config:
 
 export const SIDE_PANEL_SHEET_DETENT_STORAGE_KEY = 'rerun:agent-sheet-detent'
 
-/** Sous `md` le panneau est une sheet : son contenu n'a pas de hauteur propre, elle s'ouvre au grand cran. */
+/** Under `md` the panel is a sheet: its content has no height of its own, it opens at the large detent. */
 export function loadSidePanelSheetDetent(): SheetDetent {
     try {
         return localStorage.getItem(SIDE_PANEL_SHEET_DETENT_STORAGE_KEY) === 'medium' ? 'medium' : 'large'

@@ -48,16 +48,16 @@ export function useTeamCursors(workspaceId: number | undefined) {
         const cursorsMap = cursorsRef.current
         let disposed = false
         let channel: RealtimeChannel | null = null
-        // Un canal fermé par le serveur (token expiré, onglet réveillé) n'est jamais rejoint par
-        // realtime-js : sans remplacement, les curseurs restent morts jusqu'au reload.
+        // A channel closed by the server (expired token, awakened tab) is never rejoined by
+        // realtime-js: without a replacement, the cursors stay dead until reload.
         const recovery = createChannelRecovery(() => {
             if (!disposed) void setup()
         })
 
-        // Le topic est une room broadcast partagée, donc il ne peut pas être rendu unique. Le
-        // client browser étant un singleton, un remontage rapide peut retomber sur le canal
-        // précédent encore joint (removeChannel est asynchrone) et ses `.on()` throwent : on
-        // attend la fin du teardown du canal homonyme avant d'en créer un neuf.
+        // The topic is a shared broadcast room, so it cannot be made unique. The browser client
+        // being a singleton, a quick remount can land on the previous channel still joined
+        // (removeChannel is asynchronous) and its `.on()` calls throw: wait for the teardown of the
+        // same-named channel before creating a new one.
         const setup = async () => {
             const stale = supabase.getChannels().find(c => c.topic === `realtime:${channelKey}`)
             if (stale) await supabase.removeChannel(stale)
@@ -118,8 +118,8 @@ export function useTeamCursors(workspaceId: number | undefined) {
     const onPointerWorldMove = useCallback(
         (world: { x: number; y: number } | null) => {
             const channel = channelRef.current
-            // Hors d'un canal joint, realtime-js retombe sur un POST HTTP à chaque appel, soit jusqu'à
-            // 10 requêtes par seconde pendant un pan. Un curseur perdu n'a aucune importance.
+            // Outside a joined channel, realtime-js falls back on an HTTP POST on every call, up to
+            // 10 requests per second during a pan. A lost cursor does not matter.
             if (!visible || !channel || channel.state !== REALTIME_CHANNEL_STATES.joined || !userId) return
 
             if (!world) {

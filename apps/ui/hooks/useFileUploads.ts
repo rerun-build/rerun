@@ -33,7 +33,7 @@ export type UseFileUploadsOptions = {
     onRejected?: (message: string) => void
 }
 
-// `bytesPerSecond` ne sort pas du job : plus rien ne l'affiche, il ne sert qu'à lisser l'ETA.
+// `bytesPerSecond` does not leave the job: nothing displays it anymore, it only smooths the ETA.
 type Job = UploadItem & { file: File; attempt: number; bytesPerSecond: number | null }
 
 const MB = 1024 * 1024

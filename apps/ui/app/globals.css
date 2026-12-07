@@ -33,8 +33,8 @@
 }
 
 /* Core design tokens (background/foreground/card/popover/primary/secondary/muted/
-   accent/destructive/border/input/ring + radius-sm..xl) : source partagée dans
-   @rerun/ui/theme.css. Ici uniquement les tokens spécifiques à apps/ui. */
+   accent/destructive/border/input/ring + radius-sm..xl): shared source in
+   @rerun/ui/theme.css. Here only the tokens specific to apps/ui. */
 @theme inline {
   --font-sans: var(--font-inter, Inter), var(--font-noto-arabic, "Noto Sans Arabic"), var(--font-noto-hebrew, "Noto Sans Hebrew"), var(--font-han, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"), sans-serif;
   --font-mono: var(--font-geist-mono);
@@ -52,7 +52,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
-  /* Tokens repris du design Pricing de la landing (cloud/apps/landing) pour BillingDialog */
+  /* Tokens taken from the landing's Pricing design (cloud/apps/landing) for BillingDialog */
   --color-charcoal-700: #343434;
   --color-charcoal-900: #202020;
   --color-brand-ink: var(--brand-ink);
@@ -116,8 +116,9 @@
   background: color-mix(in oklab, var(--foreground) 3%, var(--background));
 }
 
-/* Halo de la barre de crédits. La teinte arrive par --credits-accent (posée inline, brand ou rouge
-   d'épuisement) ; le thème clair réduit le rayon et l'opacité, sinon le halo bave sur le fond. */
+/* Halo of the credits bar. The tint arrives through --credits-accent (set inline, brand or the red
+   of exhaustion); the light theme reduces the radius and opacity, otherwise the halo bleeds onto the
+   background. */
 .credits-bar-glow {
   --credits-highlight: 55%;
   filter: drop-shadow(0 0 6px color-mix(in oklab, var(--credits-accent) 55%, transparent));
@@ -128,12 +129,12 @@ html:not(.dark) .credits-bar-glow {
   filter: drop-shadow(0 0 2px color-mix(in oklab, var(--credits-accent) 25%, transparent));
 }
 
-/* Dose de blanc en tête du dégradé des barres de progression. Le dégradé lui-même est posé inline
-   par la primitive Progress : un color-mix avec une variable en position de pourcentage ne survit
-   pas au compilateur CSS, il se fait jeter à la compilation (même raison que la barre de crédits).
-   Le thème clair reçoit moins de blanc, sinon le début de la barre se confond avec la piste.
-   `--progress-stripe-ink` encre les hachures posées par-dessus : l'encre par défaut des Stripes est
-   calibrée pour un fond de panneau, elle disparaîtrait sur une barre de 2 px remplie de couleur. */
+/* Dose of white at the head of the progress bars' gradient. The gradient itself is set inline by the
+   Progress primitive: a color-mix with a variable in percentage position does not survive the CSS
+   compiler, it gets dropped at compile time (same reason as the credits bar). The light theme gets
+   less white, otherwise the start of the bar blends into the track. `--progress-stripe-ink` inks the
+   stripes laid on top: the Stripes' default ink is tuned for a panel background, it would vanish on
+   a 2px bar filled with colour. */
 .progress-fill {
   --progress-highlight: 55%;
   --progress-stripe-ink: rgb(0 0 0 / 0.18);
@@ -144,8 +145,8 @@ html:not(.dark) .progress-fill {
   --progress-stripe-ink: rgb(0 0 0 / 0.14);
 }
 
-/* Barre de progression indéterminée : la phase où les octets sont partis mais où le serveur écrit
-   encore. Un remplissage figé à 100% se lit comme un bug, un va-et-vient se lit comme une attente. */
+/* Indeterminate progress bar: the phase where the bytes have left but the server is still writing.
+   A fill frozen at 100% reads as a bug, a back-and-forth reads as waiting. */
 .progress-indeterminate {
   animation: progress-indeterminate 1.2s ease-in-out infinite;
 }
@@ -170,8 +171,8 @@ html:not(.dark) .progress-fill {
   /* The user's bubble, and what is written on it. */
   --bubble: var(--brand);
   --bubble-ink: #fff;
-  /* Gouttière autour du panneau du dashboard : plus sombre que le fond en thème sombre, plus claire
-     que lui en thème clair, pour que le panneau se détache dans les deux cas. */
+  /* Gutter around the dashboard panel: darker than the background in the dark theme, lighter than it
+     in the light theme, so the panel stands out in both. */
   --frame: oklch(0.925 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);

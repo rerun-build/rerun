@@ -6,9 +6,9 @@ export type ForemanCorner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-r
 export type ForemanDockSide = 'left' | 'right'
 
 /**
- * Où la colonne se pose à partir de `md`. `width` et `height` sont la taille de la fenêtre flottante,
- * `dockWidth` la largeur de la piste docké : les deux voyagent avec l'autre mode, redocker puis
- * refaire flotter rend chaque taille qu'on avait tirée.
+ * Where the column sits from `md` up. `width` and `height` are the size of the floating window,
+ * `dockWidth` the width of the docked track: both travel with the other mode, so docking then
+ * floating again gives back each size that was dragged.
  */
 export type ForemanPlacement = ({ mode: 'dock'; side: ForemanDockSide } | { mode: 'float'; corner: ForemanCorner }) & ForemanSizes
 type ForemanSizes = { width: number; height: number; dockWidth: number }
@@ -24,17 +24,17 @@ export const FOREMAN_FLOAT_MIN_SIZE = { width: 360, height: 420 }
 export const FOREMAN_DOCK_DEFAULT_WIDTH = 480
 export const FOREMAN_DOCK_MIN_WIDTH = 360
 const FOREMAN_DOCK_MAX_WIDTH = 800
-/** La part de l'écran que la piste docké peut prendre au board. Doit rester d'accord avec le `60vw` des classes de piste. */
+/** The share of the screen the docked track may take from the board. Must stay in line with the `60vw` of the track classes. */
 const FOREMAN_DOCK_MAX_VIEWPORT_SHARE = 0.6
-/** L'écart au bord de l'écran sous lequel lâcher la colonne la docke au lieu de la faire flotter. */
+/** The distance to the screen edge under which dropping the column docks it instead of floating it. */
 const DOCK_SNAP_DISTANCE = 80
-/** Ce que la fenêtre flottante laisse autour d'elle : 1rem de marge plus l'inset du board, de chaque côté. */
+/** What the floating window leaves around it: 1rem of margin plus the board's inset, on each side. */
 const FLOAT_VIEWPORT_GUTTER = 50
 
 export const DEFAULT_FOREMAN_PLACEMENT: ForemanPlacement = { mode: 'dock', side: 'right', ...FOREMAN_FLOAT_DEFAULT_SIZE, dockWidth: FOREMAN_DOCK_DEFAULT_WIDTH }
 
 const CORNERS: readonly ForemanCorner[] = ['top-left', 'top-right', 'bottom-left', 'bottom-right']
-// Le suffixe de largeur du dock est arrivé après coup : un cookie écrit sans lui reste valide.
+// The dock width suffix came later: a cookie written without it stays valid.
 const PLACEMENT_PATTERN = /^(dock|float)-(left|right|top-left|top-right|bottom-left|bottom-right):(\d{2,4})x(\d{2,4})(?::(\d{2,4}))?$/
 
 export function isForemanCorner(value: unknown): value is ForemanCorner {
@@ -68,7 +68,7 @@ export function loadForemanPlacement(): ForemanPlacement {
     }
 }
 
-/** Même montage que l'ouverture (lib/foreman-open) : le cookie laisse le serveur rendre la colonne déjà à sa place. */
+/** Same setup as the opening (lib/foreman-open): the cookie lets the server render the column already in place. */
 export function rememberForemanPlacement(placement: ForemanPlacement): void {
     if (coversTheBoard()) return
     const value = serializeForemanPlacement(placement)
@@ -111,8 +111,8 @@ export function resolveCorner(point: Point, viewport: Size, direction: TextDirec
 }
 
 /**
- * La place où la colonne atterrira si on la lâche maintenant. Le dock se décide sur le pointeur, qui
- * doit toucher le bord ; le coin sur le centre de la fenêtre, qui est ce que l'œil voit bouger.
+ * The place where the column will land if dropped now. The dock is decided on the pointer, which
+ * must touch the edge; the corner on the window's centre, which is what the eye sees move.
  */
 export function resolveDropTarget({ pointer, panelCenter, viewport, size, direction = 'ltr' }: { pointer: Point; panelCenter: Point; viewport: Size; size: ForemanSizes; direction?: TextDirection }): ForemanPlacement {
     const x = fromReadingStart(pointer.x, viewport, direction)
@@ -139,7 +139,7 @@ export function sameForemanPlacement(a: ForemanPlacement, b: ForemanPlacement): 
     return serializeForemanPlacement(a) === serializeForemanPlacement(b)
 }
 
-/** Le côté dont la colonne occupe une piste de grille, ou `null` quand elle flotte, se déplace ou est fermée. */
+/** The side whose grid track the column occupies, or `null` when it floats, is moving or is closed. */
 export function dockedForemanSide({ open, placement, dragging }: { open: boolean | null; placement: ForemanPlacement; dragging: boolean }): ForemanDockSide | null {
     if (open === false || dragging || placement.mode !== 'dock') return null
     return placement.side

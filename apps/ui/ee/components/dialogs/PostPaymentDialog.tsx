@@ -41,8 +41,8 @@ export function PostPaymentDialog({ open, onOpenChange }: { open: boolean; onOpe
         }
     }
 
-    // Une template parkée depuis sa fiche n'a jamais été placée : la suite est le board, pas une
-    // installation qui se ferait toute seule.
+    // A template parked from its sheet was never placed: what follows is the board, not an install that
+    // would run by itself.
     const needsPlacement = !!pendingTemplate?.needsPlacement
     const readyDescription = pendingTemplate
         ? needsPlacement

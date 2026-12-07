@@ -8,7 +8,7 @@ import { useForemanStore } from '@/stores/foreman.store'
 
 const closeForeman = () => useForemanStore.getState().close()
 
-/** Sans cran retenu, la sheet du Foreman est haute comme son contenu (voir `useForemanSheetHeight`). */
+/** Without a stored snap point, the Foreman sheet is as tall as its content (see `useForemanSheetHeight`). */
 export function useForemanSheetResize({ panelRef }: { panelRef: RefObject<HTMLDivElement | null> }) {
     return useSheetResize({
         panelRef,

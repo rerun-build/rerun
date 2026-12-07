@@ -3,9 +3,10 @@ import type { CSSProperties } from 'react'
 import type { ForemanCorner, ForemanPlacement } from '@/lib/foreman-layout'
 
 /**
- * Les coins de la fenêtre flottante, lus dans le sens de la page (en arabe, « left » est à droite), à la même distance du bord visible que le mobilier du board
- * (1rem dans la carte, elle-même rentrée de --board-inset). En toutes lettres pour Tailwind, et en
- * classes plutôt qu'en pixels mesurés : le serveur rend la fenêtre déjà dans son coin.
+ * The corners of the floating window, read in the page's direction (in Arabic, "left" is on the right),
+ * at the same distance from the visible edge as the board furniture (1rem in the card, itself inset by
+ * --board-inset). Spelled out for Tailwind, and as classes rather than measured pixels: the server
+ * renders the window already in its corner.
  */
 export const FLOAT_CORNER_CLASSES: Record<ForemanCorner, string> = {
     'top-left': 'md:top-[calc(var(--chrome-top)+var(--board-inset,0px))] md:start-[calc(1rem+var(--board-inset,0px))] md:origin-top-left md:rtl:origin-top-right',
@@ -14,7 +15,7 @@ export const FLOAT_CORNER_CLASSES: Record<ForemanCorner, string> = {
     'bottom-right': 'md:bottom-[calc(1rem+var(--board-inset,0px)+var(--chrome-bottom-inset))] md:end-[calc(1rem+var(--board-inset,0px))] md:origin-bottom-right md:rtl:origin-bottom-left',
 }
 
-/** La taille tirée, bornée par l'écran en CSS : une fenêtre rapetissée n'a rien à recalculer. */
+/** The dragged size, bounded by the screen in CSS: a shrunken window has nothing to recompute. */
 export const FLOAT_SIZE_CLASSES =
     'md:w-(--foreman-float-w) md:h-(--foreman-float-h) md:max-w-[calc(100vw-2rem-2*var(--board-inset,0px))] md:max-h-[calc(100dvh-var(--chrome-top)-1rem-var(--chrome-bottom-inset)-2*var(--board-inset,0px))]'
 

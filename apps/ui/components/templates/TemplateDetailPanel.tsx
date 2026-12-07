@@ -37,9 +37,9 @@ export function TemplateDetailPanel({
     const locale = useLocale()
     const { headline, subline } = templateHeadline(template)
     return (
-        // w-full min-w-0 : la dialog qui accueille ce panneau est une grille, et une piste `auto`
-        // s'élargit jusqu'à la min-content de son contenu. Sans ça, une URL dans la description
-        // suffit à pousser le panneau hors de la dialog, qui le rogne à droite.
+        // w-full min-w-0: the dialog hosting this panel is a grid, and an `auto` track grows to its content's
+        // min-content. Without it, a URL in the description is enough to push the panel out of the dialog,
+        // which clips it on the right.
         <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
             <ScrollFade className="min-h-0 flex-1">
                 {/* Keyed on the slug: the active media slot has to reset when another template is picked. */}
