@@ -3,9 +3,11 @@
 import { formatCredits, MICROS_PER_CREDIT, type Brand } from '@rerun/contracts'
 import { QuestionForm, ToolCallRow } from '@rerun/ui/chat'
 import { Orb } from '@rerun/ui/foreman'
+import { CoworkerPortraitsProvider, type PortraitIdentity } from '@rerun/ui/inbox'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge, ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
+import { useMemo } from 'react'
 
 import { PromptInput, PromptInputButton, PromptInputFooter, PromptInputSubmit, PromptInputTextarea } from '@/components/ai-elements/prompt-input'
 import { MessageView } from '@/components/chat/MessageView'
@@ -33,8 +35,21 @@ const TEAM = [
     { id: 'lab-vega', name: 'Vega', line: 'vega', minutes: 120, status: 'idle', unseen: true },
 ] as const
 
-// The app's own pieces, in a conversation that shows every place the brand's color is worn.
-export function AppPreview({ brand }: { brand: Brand }) {
+// The app's own pieces, in a conversation that shows every place the brand's color is worn. Its
+// coworkers wear the library's first images, as a client's do: no buddy, no orb.
+export function AppPreview({ brand, coworkerImageUrls }: { brand: Brand; coworkerImageUrls: string[] }) {
+    const t = useTranslations('organization.preview')
+    const imagesKey = coworkerImageUrls.join(' ')
+    const coworkers = useMemo(() => new Map<string, PortraitIdentity>(TEAM.map(({ id, name }, index) => [id, { name, imageUrl: imagesKey.split(' ').filter(Boolean)[index] ?? null }])), [imagesKey])
+    const chiefOfStaff = useMemo(() => ({ name: t('chief'), imageUrl: brand.chiefOfStaffImageUrl }), [t, brand.chiefOfStaffImageUrl])
+    return (
+        <CoworkerPortraitsProvider coworkers={coworkers} chiefOfStaff={chiefOfStaff}>
+            <AppScreen brand={brand} />
+        </CoworkerPortraitsProvider>
+    )
+}
+
+function AppScreen({ brand }: { brand: Brand }) {
     const t = useTranslations('organization.preview')
     return (
         <main className="flex h-dvh overflow-hidden bg-background text-foreground">

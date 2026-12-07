@@ -23,11 +23,12 @@ import { useFrameTheme } from './useFrameTheme'
 const allowedStorageUrl = storageUrlCheck(process.env.NEXT_PUBLIC_SUPABASE_URL)
 const allowedPreviewUrl = (url: string) => allowedStorageUrl(url) || (typeof window !== 'undefined' && url.startsWith(`blob:${window.location.origin}/`))
 
-// `savedTheme` is the organization's theme as its clients see it, until the editor sends its draft.
-export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null }: { surface: PreviewSurface; theme: PreviewTheme; brand: Brand; savedTheme?: OrganizationTheme | null }) {
+// `savedTheme` is the organization's theme as its clients see it, until the editor sends its draft, and
+// `coworkerImageUrls` the first images of its library.
+export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null, coworkerImageUrls: savedImages = [] }: { surface: PreviewSurface; theme: PreviewTheme; brand: Brand; savedTheme?: OrganizationTheme | null; coworkerImageUrls?: string[] }) {
     useFrameTheme(theme)
     const [draft, setDraft] = useState<BrandDraft | null>(null)
-    const { theme: draftTheme, ...draftBrand } = draft ?? {}
+    const { theme: draftTheme, coworkerImageUrls = savedImages, ...draftBrand } = draft ?? {}
     const brand = { ...saved, ...draftBrand }
     const worn = draftTheme ?? savedTheme
 
@@ -49,10 +50,10 @@ export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null 
             {worn && <style>{themeCss(worn, { allowedUrl: allowedPreviewUrl })}</style>}
             {worn && <GoogleFonts theme={worn} />}
             <div data-organization-preview="" className="h-dvh overflow-hidden">
-                {surface === 'app' && <AppPreview brand={brand} />}
+                {surface === 'app' && <AppPreview brand={brand} coworkerImageUrls={coworkerImageUrls} />}
                 {surface === 'auth' && <AuthPreview brand={brand} />}
                 {surface === 'components' && <ComponentsPreview />}
-                {surface === 'dialog' && <DialogPreview brand={brand} />}
+                {surface === 'dialog' && <DialogPreview brand={brand} coworkerImageUrls={coworkerImageUrls} />}
             </div>
         </BrandProvider>
     )

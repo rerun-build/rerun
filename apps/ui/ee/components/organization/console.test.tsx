@@ -728,7 +728,7 @@ describe('BrandView', () => {
     const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <>
             <a href="#elsewhere">Elsewhere</a>
-            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} block={block} onSave={onSave} />
+            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} chiefOfStaffImageUrl={null} block={block} onSave={onSave} />
         </>
     )
 
@@ -781,7 +781,7 @@ describe('BrandView', () => {
         await type('#brand-name', '  Nordlys  ')
         await type('#brand-color', '#16E')
         await submit()
-        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, color: '#1166ee' }, null)
+        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, color: '#1166ee' }, null, null)
     })
 
     it('takes the payment page of the agency, over https only', async () => {
@@ -792,7 +792,7 @@ describe('BrandView', () => {
         expect(button('Save').disabled).toBe(true)
         await type('#brand-billingUrl', 'https://billing.stripe.com/p/login/nordlys')
         await submit()
-        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, billingUrl: 'https://billing.stripe.com/p/login/nordlys' }, null)
+        expect(onSave).toHaveBeenCalledWith({ ...FIELDS, billingUrl: 'https://billing.stripe.com/p/login/nordlys' }, null, null)
     })
 
     it('says when a color is kept off the signals', async () => {

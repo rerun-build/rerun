@@ -81,3 +81,9 @@ export async function readIcon(file: File): Promise<IconProblem | null> {
         return { kind: 'unreadable', width: 0, height: 0 }
     }
 }
+
+// A coworker image is cut to its centred square by the server: only its kind and its weight matter.
+export function coworkerImageProblem(file: { type: string; size: number }): 'type' | 'tooLarge' | null {
+    if (!BRAND_ICON_ACCEPT.split(',').includes(file.type)) return 'type'
+    return file.size > LOGO_MAX_BYTES ? 'tooLarge' : null
+}

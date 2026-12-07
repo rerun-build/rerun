@@ -1,9 +1,9 @@
 'use client'
 
-import { brandPalette, normalizeHex, type Brand } from '@rerun/contracts'
+import { brandPalette, COWORKER_IMAGE_LIMIT, normalizeHex, type Brand, type OrganizationCoworkerImage } from '@rerun/contracts'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
@@ -16,8 +16,10 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { CONSOLE_BRAND_THEME } from '@/ee/lib/organizations/console-routes'
 import { ArrowRightIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 
-import { BRAND_ICON_ACCEPT, BRAND_NAME_REFUSED, brandProblems, readIcon, type IconProblem } from './input'
+import { CoworkerImages } from './CoworkerImages'
+import { BRAND_ICON_ACCEPT, BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
 import { Heading, Page, Section } from './parts'
 import { PreviewCompare } from './PreviewCompare'
 import { SquareLogo } from './SquareLogo'
@@ -31,15 +33,27 @@ type BrandViewProps = {
     // The brand its previews start from.
     brand: Brand
     iconUrl: string | null
+    coworkerImages: OrganizationCoworkerImage[]
+    chiefOfStaffImageUrl: string | null
     block: WriteBlock | null
     // `color` is a full hex or an empty string, the other fields are trimmed.
-    onSave: (fields: BrandFields, icon: File | null) => Promise<ConsoleResult>
+    onSave: (fields: BrandFields, icon: File | null, images: CoworkerImagesDraft | null) => Promise<ConsoleResult>
 }
+
+// A picture added and not saved yet: its file, and an address of this page to show it.
+type DraftImage = { id: string; name: string; url: string; file?: File }
+
+// What a save writes of the coworker images: the library in its order, an image added carrying its
+// file, and the Chief of Staff's new picture, `initials` to go back to them, null for no change.
+export type CoworkerImagesDraft = { library: { id: string; name: string; file?: File }[]; chiefOfStaff: File | 'initials' | null }
+
+const librarySignature = (images: { id: string; name: string }[]) => JSON.stringify(images.map(({ id, name }) => [id, name.trim()]))
+const fileName = (file: File) => file.name.replace(/\.[a-z0-9]+$/i, '').slice(0, 40)
 
 const FORM_ID = 'organization-brand'
 const PICKER_START = '#888888'
 
-export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: BrandViewProps) {
+export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, block, onSave }: BrandViewProps) {
     const t = useTranslations('organization.brand')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -50,11 +64,53 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
     const [error, setError] = useState<string | null>(null)
     const [saving, setSaving] = useState(false)
 
-    const savedKey = JSON.stringify(saved)
+    const tImages = useTranslations('organization.brand.images')
+    const savedImages = coworkerImages.map(image => ({ id: image.id, name: image.name, url: image.url }))
+    const [images, setImages] = useState<DraftImage[]>(savedImages)
+    const [imageProblem, setImageProblem] = useState<string | null>(null)
+    const [chiefOfStaff, setChiefOfStaff] = useState<{ file: File; url: string } | 'initials' | null>(null)
+
+    const savedKey = JSON.stringify([saved, coworkerImages, chiefOfStaffImageUrl])
     const [startedFrom, setStartedFrom] = useState(savedKey)
     if (startedFrom !== savedKey) {
         setStartedFrom(savedKey)
         setDraft(saved)
+        setImages(savedImages)
+        setChiefOfStaff(null)
+    }
+
+    // Every address made for a picked picture lives as long as the page: a removed image can come back
+    // with Discard.
+    const pickedUrls = useRef<string[]>([])
+    useEffect(() => () => pickedUrls.current.forEach(url => URL.revokeObjectURL(url)), [])
+    const urlOf = (file: File) => {
+        const url = URL.createObjectURL(file)
+        pickedUrls.current.push(url)
+        return url
+    }
+    const chiefOfStaffUrl = typeof chiefOfStaff === 'object' ? chiefOfStaff?.url : undefined
+    const shownChiefOfStaff = chiefOfStaff === 'initials' ? null : (chiefOfStaffUrl ?? chiefOfStaffImageUrl)
+    const imagesDirty = chiefOfStaff !== null || librarySignature(images) !== librarySignature(savedImages)
+
+    const problemOf = (file: File) => {
+        const problem = coworkerImageProblem(file)
+        return problem && tImages(`problems.${problem}`, { name: file.name, max: LOGO_MAX_BYTES / (1024 * 1024) })
+    }
+    const addImages = (files: File[]) => {
+        setError(null)
+        const room = COWORKER_IMAGE_LIMIT - images.length
+        const valid = files.filter(file => !coworkerImageProblem(file))
+        const accepted = valid.slice(0, Math.max(0, room))
+        const refused = files.find(file => coworkerImageProblem(file))
+        setImageProblem(refused ? problemOf(refused) : valid.length > room ? errorText({ code: 'coworkerImageLimit', params: { max: COWORKER_IMAGE_LIMIT } }) : null)
+        const stamp = Date.now().toString(36)
+        setImages(current => [...current, ...accepted.map((file, index) => ({ id: `new-${stamp}-${index}`, name: fileName(file), url: urlOf(file), file }))])
+    }
+    const pickChiefOfStaff = (file: File | null) => {
+        setError(null)
+        if (!file) return setChiefOfStaff(chiefOfStaffImageUrl ? 'initials' : null)
+        setImageProblem(problemOf(file))
+        if (!coworkerImageProblem(file)) setChiefOfStaff({ file, url: urlOf(file) })
     }
 
     const pickedUrl = icon?.url
@@ -63,7 +119,7 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
     // What a save would write, to tell a real change from a space typed after the name or a color
     // written another way.
     const clean = { ...(Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, value.trim()])) as BrandFields), color: normalizeHex(draft.color) ?? draft.color.trim() }
-    const dirty = !!icon || JSON.stringify(clean) !== JSON.stringify({ ...saved, color: normalizeHex(saved.color) ?? saved.color })
+    const dirty = !!icon || imagesDirty || JSON.stringify(clean) !== JSON.stringify({ ...saved, color: normalizeHex(saved.color) ?? saved.color })
     const problems = brandProblems(draft)
     const blocked = !!blockReason
     const guard = useUnsavedGuard(dirty)
@@ -89,6 +145,9 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
 
     const discard = () => {
         setDraft(saved)
+        setImages(savedImages)
+        setChiefOfStaff(null)
+        setImageProblem(null)
         setIcon(null)
         setIconProblem(null)
         setError(null)
@@ -99,14 +158,15 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
         if (!dirty || blocked || saving || Object.keys(problems).length > 0) return
         setSaving(true)
         setError(null)
-        const result = await onSave({ ...clean, color: color ?? '' }, icon?.file ?? null)
+        const imagesDraft = imagesDirty ? { library: images.map(({ id, name, file }) => ({ id, name: name.trim(), file })), chiefOfStaff: chiefOfStaff === 'initials' ? ('initials' as const) : (chiefOfStaff?.file ?? null) } : null
+        const result = await onSave({ ...clean, color: color ?? '' }, icon?.file ?? null, imagesDraft)
         setSaving(false)
         if (!result.ok) return setError(errorText(result))
         setIcon(null)
     }
 
     const invalid = Object.keys(problems).length > 0
-    const draftBrand: Brand = { ...brand, name: draft.name.trim() || saved.name, iconUrl: shownIcon, color, supportEmail: clean.supportEmail || null }
+    const draftBrand: Brand = { ...brand, name: draft.name.trim() || saved.name, iconUrl: shownIcon, color, chiefOfStaffImageUrl: shownChiefOfStaff, supportEmail: clean.supportEmail || null }
 
     return (
         <>
@@ -123,7 +183,7 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
                             </TooltipDisabledReason>
                         }
                     />
-                    <PreviewCompare surface="app" brand={draftBrand} />
+                    <PreviewCompare surface="app" brand={draftBrand} coworkerImageUrls={images.map(image => image.url)} />
                     <form id={FORM_ID} onSubmit={save} className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-2">
                         <Section title={t('identity')}>
                             <fieldset disabled={blocked} className="space-y-5 pt-4">
@@ -190,6 +250,16 @@ export function BrandView({ fields: saved, brand, iconUrl, block, onSave }: Bran
                             </fieldset>
                         </Section>
                     </form>
+                    <CoworkerImages
+                        images={images.map(({ id, name, url }) => ({ id, name, imageUrl: url }))}
+                        chiefOfStaffImageUrl={shownChiefOfStaff}
+                        disabled={blocked}
+                        problem={imageProblem}
+                        onAdd={addImages}
+                        onRename={(id, name) => setImages(current => current.map(image => (image.id === id ? { ...image, name } : image)))}
+                        onRemove={id => setImages(current => current.filter(image => image.id !== id))}
+                        onChiefOfStaffImage={pickChiefOfStaff}
+                    />
                 </div>
             </Page>
             <ConfirmDialog open={guard.asking} onOpenChange={open => !open && guard.stay()} title={t('leave.title')} description={t('leave.description')} confirmLabel={t('leave.confirm')} cancelLabel={t('leave.stay')} onConfirm={guard.leave} />

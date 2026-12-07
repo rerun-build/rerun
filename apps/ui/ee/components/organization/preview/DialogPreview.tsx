@@ -16,12 +16,12 @@ import { AppPreview } from './AppPreview'
 const noop = () => {}
 
 // A dialog of the app open over the app, as a client meets one.
-export function DialogPreview({ brand }: { brand: Brand }) {
+export function DialogPreview({ brand, coworkerImageUrls }: { brand: Brand; coworkerImageUrls: string[] }) {
     const t = useTranslations('organization.preview.dialog')
     const tCommon = useTranslations('common')
     return (
         <>
-            <AppPreview brand={brand} />
+            <AppPreview brand={brand} coworkerImageUrls={coworkerImageUrls} />
             <Dialog open>
                 <DialogContent className="flex flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
                     <DialogHeaderBar icon={MailIcon} title={t('title')} description={t('description')} />
