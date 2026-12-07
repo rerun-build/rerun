@@ -1,7 +1,6 @@
-import type { TemplateCategory, TemplateFaqItem } from '@rerun/contracts'
+import { type TemplateCategory, type TemplateFaqItem, slugify } from '@rerun/contracts'
 import { z } from 'zod'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { slugify } from '@/lib/slugify'
 import { failure, isErrorCode, type ActionFailure } from '@/lib/i18n/action-error'
 import { loadServiceCatalog } from './catalog'
 import { templateBriefSchema, withConnectorNames } from './describe'

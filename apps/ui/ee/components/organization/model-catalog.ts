@@ -1,7 +1,6 @@
-import type { CatalogEntry, OpenRouterModel, RerunTier } from '@rerun/contracts'
+import { type CatalogEntry, type OpenRouterModel, type RerunTier, slugify } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
-import { slugify } from '@/lib/slugify'
 
 // OpenRouter names a model after its vendor ("Anthropic: Claude Sonnet 4.5"): the catalogue keeps the model's own name.
 export function modelDisplayName(model: OpenRouterModel): string {

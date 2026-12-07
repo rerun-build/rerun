@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
-import type { SecretVaultTarget, VaultItemSummary } from '@rerun/contracts'
+import { type SecretVaultTarget, type VaultItemSummary, slugify } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { appInfo } from '@/lib/apps/catalog'
@@ -11,7 +11,6 @@ import { attachVaultItem, createVaultItem, deleteVaultItem, getVaultItem, getVau
 import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
-import { slugify } from '@/lib/slugify'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { nextServiceInstance } from '@/lib/services/instances'

@@ -19,7 +19,7 @@ vi.mock('@/app/api/_auth/access', async importOriginal => ({
 vi.mock('@/lib/engine/client')
 vi.mock('@/lib/triggers/webhook', () => ({ MAX_TRIGGER_BODY_BYTES: 1, triggerWebhookUrl: vi.fn(async () => 'https://hook') }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
-vi.mock('./workspace-engine.service', () => ({ NoEngineError: class NoEngineError extends Error {}, getWorkspaceConnection: vi.fn() }))
+vi.mock('./workspace-engine.service', async () => ({ ...(await import('@/app/api/_services/no-engine-error')), getWorkspaceConnection: vi.fn() }))
 vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), readAgentLook: vi.fn(), renameAgent: vi.fn(), setAgentLook: vi.fn(), setAgentPicture: vi.fn() }))
 vi.mock('./coworker-picture.service', () => ({ libraryImageOf: vi.fn() }))
 vi.mock('./agent-setup.service', () => ({ installServiceSlugs: vi.fn() }))

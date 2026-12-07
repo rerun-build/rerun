@@ -7,7 +7,7 @@ const readWorkspaceAudit = vi.fn()
 vi.mock('@/lib/workspace/features.server', () => ({ requireFeatureContext }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext }))
 vi.mock('@/app/api/_services/audit.service', () => ({ readWorkspaceAudit, AuditNotSupportedError: class extends Error {} }))
-vi.mock('@/app/api/_services/workspace-engine.service', () => ({ NoEngineError: class extends Error {} }))
+vi.mock('@/app/api/_services/workspace-engine.service', () => import('@/app/api/_services/no-engine-error'))
 
 const { readWorkspaceAuditAction } = await import('./audit.actions')
 

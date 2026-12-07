@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Actor } from '@/app/api/_auth/access'
 
+import { NoEngineError } from './no-engine-error'
+
 const mocks = vi.hoisted(() => ({
     resolveAgentTarget: vi.fn(),
     getWorkspaceConnection: vi.fn(),
@@ -34,10 +36,9 @@ class EngineRequestError extends Error {
         super(message)
     }
 }
-class NoEngineError extends Error {}
 
 vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
-vi.mock('./workspace-engine.service', () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, NoEngineError }))
+vi.mock('./workspace-engine.service', async () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, ...(await import('./no-engine-error')) }))
 vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
 vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds, assertSpaceAccess: mocks.assertSpaceAccess }))
 vi.mock('@/lib/mcp/member', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/mcp/member')>()), memberEmailOf: mocks.memberEmailOf }))

@@ -1,8 +1,8 @@
 import { AppText } from '@/components/ui/AppText'
-import { useMessageTimes } from '@/lib/time'
+import { useTimeFormat } from '@/lib/time'
 
 export function ChatTimeSeparator({ createdAt }: { createdAt: string }) {
-    const times = useMessageTimes()
+    const times = useTimeFormat()
     return (
         <AppText variant="caption" tone="muted" style={{ textAlign: 'center' }}>
             <AppText variant="caption" tone="muted" medium>

@@ -1,11 +1,11 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { asReasoningEffort, everyWeeksOf, isValidWeeksFrom, providerSchema, scheduleScriptSchema, type MessageAuthor, type Provider, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
+import { engineSlug, asReasoningEffort, everyWeeksOf, isValidWeeksFrom, providerSchema, scheduleScriptSchema, type MessageAuthor, type Provider, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
 import { firstWeekOf } from './cron.js'
 import { scheduleFile, schedulesDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
-import { nowIso, slugify } from '../lib/ids.js'
+import { nowIso } from '../lib/ids.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { authorMetadata, sendNotification } from '../runtime/notify.js'
 
@@ -200,7 +200,7 @@ async function readScheduleForUpdate(agentId: string, slug: string): Promise<Sch
 }
 
 export async function writeSchedule(agentId: string, input: ScheduleInput, author?: MessageAuthor): Promise<Schedule> {
-    const slug = slugify(input.name)
+    const slug = engineSlug(input.name)
     const { schedule, created } = await withScheduleLock(agentId, slug, async () => {
         const existing = scheduleExists(agentId, slug) ? await readScheduleForUpdate(agentId, slug) : null
         const draft: Schedule = normalized({

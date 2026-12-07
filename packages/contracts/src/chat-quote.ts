@@ -1,3 +1,5 @@
+import { escapeMarkerAttribute, unescapeMarkerAttribute } from './marker-attribute.js'
+
 // A reply that quotes a passage of an earlier message. The engine only stores the message text, so
 // the quote rides in it as a block at the head, before the words of the person (the voice marker and
 // the attachments reference stay at the end). The coworker reads it as is: the passage, who wrote it
@@ -17,12 +19,9 @@ const BLOCK = /^<quote from="([^"]*)" message="([^"]*)">\n([\s\S]*?)\n<\/quote>(
 const CLOSING_TAG = '</quote>'
 const ESCAPED_CLOSING_TAG = '<\\/quote>'
 
-const escapeAttribute = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-const unescapeAttribute = (value: string) => value.replaceAll('&quot;', '"').replaceAll('&amp;', '&')
-
 export function buildQuoteBlock(quote: MessageQuote): string {
     const passage = quote.text.trim().replaceAll(CLOSING_TAG, ESCAPED_CLOSING_TAG)
-    return `<quote from="${escapeAttribute(quote.from)}" message="${escapeAttribute(quote.messageId)}">\n${passage}\n${CLOSING_TAG}`
+    return `<quote from="${escapeMarkerAttribute(quote.from)}" message="${escapeMarkerAttribute(quote.messageId)}">\n${passage}\n${CLOSING_TAG}`
 }
 
 export function prependQuote(text: string, quote: MessageQuote | null | undefined): string {
@@ -35,7 +34,7 @@ export function parseQuote(text: string): { quote: MessageQuote; text: string } 
     const match = BLOCK.exec(text)
     if (!match) return null
     return {
-        quote: { from: unescapeAttribute(match[1]), messageId: unescapeAttribute(match[2]), text: match[3].replaceAll(ESCAPED_CLOSING_TAG, CLOSING_TAG) },
+        quote: { from: unescapeMarkerAttribute(match[1]), messageId: unescapeMarkerAttribute(match[2]), text: match[3].replaceAll(ESCAPED_CLOSING_TAG, CLOSING_TAG) },
         text: text.slice(match[0].length),
     }
 }

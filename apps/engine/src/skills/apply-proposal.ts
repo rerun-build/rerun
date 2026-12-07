@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { connectorSkillReadOnlyError, errorMessage, RERUN_CONNECTION_ID, RUN_ERROR_CODES } from '@rerun/contracts'
+import { engineSlug, connectorSkillReadOnlyError, errorMessage, RERUN_CONNECTION_ID, RUN_ERROR_CODES } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { isUsable, resolveRunModel, type RunModel } from '../agents/availability.js'
 import { pickBackup } from '../agents/backups.js'
@@ -13,7 +13,6 @@ import { connectorSkillOwners } from '../services/registry.js'
 import { readSkill, skillExists, writeSkillFolder, type SkillSummary } from './loader.js'
 import { listUsableSkillSummaries } from './brain.js'
 import { transitionSkillProposal } from '../db/repos/skill-proposals.js'
-import { slugify } from '../lib/ids.js'
 import { SKILL_BODY_MAX_WORDS, SKILL_DESCRIPTION_MAX_CHARS, SKILL_STYLE } from './style.js'
 import { logger } from '../lib/logger.js'
 import type { LoadedAgent } from '../agents/types.js'
@@ -58,7 +57,7 @@ async function draft(agent: LoadedAgent, row: SkillProposalRow, abortSignal: Abo
 
     // An edit keeps the folder it was read from: writeSkill would re-slugify from the name and
     // fork a second skill the moment the two ever drifted apart.
-    const slug = editing ? editing.slug : slugify(output.name || row.title)
+    const slug = editing ? editing.slug : engineSlug(output.name || row.title)
     return { ...output, name: editing ? editing.name : output.name, slug }
 }
 

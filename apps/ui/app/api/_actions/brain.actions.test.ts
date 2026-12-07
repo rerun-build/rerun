@@ -19,7 +19,7 @@ const rows = vi.hoisted(() => ({ spaces: [] as unknown[], agents: [] as unknown[
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: async (_client: unknown, table: string) => ({ data: table === 'spaces' ? rows.spaces : rows.agents }) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/app/api/_auth/workspace-target', () => ({ requireWorkspaceConnection: vi.fn() }))
-vi.mock('@/app/api/_services/workspace-engine.service', () => ({ NoEngineError: class NoEngineError extends Error {}, getWorkspaceConnection: vi.fn() }))
+vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ ...(await import('@/app/api/_services/no-engine-error')), getWorkspaceConnection: vi.fn() }))
 vi.mock('@/app/api/_services/file.service', () => ({ saveTextFile: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({
     EngineRequestError: class EngineRequestError extends Error {

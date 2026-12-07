@@ -13,7 +13,7 @@ const { selectMaybeSingle, selectMany, claimDataRead, claimDataWrite, getWorkspa
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle, selectMany }))
 vi.mock('@/lib/published/codes', () => ({ claimDataRead, claimDataWrite }))
-vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection, NoEngineError: class NoEngineError extends Error {} }))
+vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ getWorkspaceConnection, ...(await import('@/app/api/_services/no-engine-error')) }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
 
 const { answerDataRequest } = await import('./data-api')

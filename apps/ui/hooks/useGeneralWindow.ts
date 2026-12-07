@@ -1,21 +1,14 @@
 'use client'
 
-import { feedsToExtend, generalWindowStart, type FeedEdge } from '@rerun/contracts'
+import { feedsToExtend, generalWindowStart, messageCreatedAt, type FeedEdge, type TimedMessage } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 
 import type { ThreadFeed } from '@/hooks/useAgentThreads'
-
-type TimedMessage = { id: string; metadata?: unknown }
 
 type MessageFeed = { olderLeft: boolean; loadingOlder: boolean; olderFailed: boolean; loadOlder: () => Promise<void>; retryOlder: () => void }
 
 // How far back a link to a message reads the threads of its time: 20 pages, as for its turns.
 const SEEK_PAGE_LIMIT = 20
-
-const createdAtOf = (message: TimedMessage | undefined): string | null => {
-    const createdAt = (message?.metadata as { createdAt?: unknown } | undefined)?.createdAt
-    return typeof createdAt === 'string' ? createdAt : null
-}
 
 /**
  * The top of a conversation and where it starts. A thread reads its turns alone; General reads its
@@ -23,7 +16,7 @@ const createdAtOf = (message: TimedMessage | undefined): string | null => {
  * that has read the least far back: reaching the top reads the next page of that feed.
  */
 export function useGeneralWindow({ messages, messageFeed, threadFeed, seekId }: { messages: readonly TimedMessage[]; messageFeed: MessageFeed; threadFeed?: ThreadFeed; seekId?: string }) {
-    const firstMessageTime = createdAtOf(messages[0])
+    const firstMessageTime = messageCreatedAt(messages[0]) ?? null
     const oldestThread = useMemo(() => {
         let oldest: string | null = null
         for (const thread of threadFeed?.threads ?? []) if (!oldest || thread.createdAt < oldest) oldest = thread.createdAt
@@ -51,7 +44,7 @@ export function useGeneralWindow({ messages, messageFeed, threadFeed, seekId }: 
 
     // A link to a message of General reads its turns back to it; the threads of its time follow, or
     // the message would stay above the window.
-    const seekTime = useMemo(() => (seekId ? createdAtOf(messages.find(message => message.id === seekId)) : null), [seekId, messages])
+    const seekTime = useMemo(() => (seekId ? messageCreatedAt(messages.find(message => message.id === seekId)) ?? null : null), [seekId, messages])
     const seeking = useRef<{ id: string | undefined; pages: number }>({ id: undefined, pages: 0 })
     const threadsBusy = !threadFeed || threadFeed.loadingOlder || threadFeed.olderFailed || !threadFeed.olderLeft
     useEffect(() => {

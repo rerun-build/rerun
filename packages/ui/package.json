@@ -46,6 +46,7 @@
         "./experts/schema": "./src/experts/schema.ts",
         "./experts/types": "./src/experts/types.ts",
         "./chrome": "./src/chrome/index.ts",
+        "./cn": "./src/cn.ts",
         "./cursors": "./src/cursors/index.ts",
         "./monitoring": "./src/monitoring/index.ts",
         "./motion": "./src/motion/index.ts",

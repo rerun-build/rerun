@@ -2,8 +2,7 @@
 // purpose: lib/mcp/api-keys.ts carries one (it holds the hashing), and the dialog that shows
 // these commands is a client component.
 
-import { slugify } from '@/lib/slugify'
-import { isWhiteLabel, type Brand } from '@rerun/contracts'
+import { isWhiteLabel, type Brand, slugify } from '@rerun/contracts'
 
 export const MCP_ACCOUNT_PATH = '/api/mcp/account'
 // Where an MCP client that signs in by OAuth sends the person to allow it (lib/mcp/oauth-server.ts).

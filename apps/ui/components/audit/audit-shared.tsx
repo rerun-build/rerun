@@ -1,6 +1,6 @@
 'use client'
 
-import { type AuditActor, type AuditCategory, type AuditEvent, auditCategoryOf } from '@rerun/contracts'
+import { type AuditActor, type AuditCategory, type AuditEvent, auditCategoryOf, slugify } from '@rerun/contracts'
 import { CardAvatar } from '@rerun/ui/chat'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { formatDate } from '@rerun/i18n/format'
@@ -10,7 +10,6 @@ import { Icon } from '@/components/ui/icon'
 import { csvCell } from '@/lib/csv'
 import { downloadBlob } from '@/lib/files/download-blob'
 import { GlobeIcon, HeartIcon, KeyIcon, LockKeyholeIcon, ShieldCheckIcon, UserCogIcon } from '@/lib/icons'
-import { slugify } from '@/lib/slugify'
 
 export const CATEGORY_ICONS: Record<AuditCategory, React.ComponentType<{ className?: string }>> = {
     access: UserCogIcon,

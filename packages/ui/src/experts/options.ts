@@ -4,6 +4,8 @@
 // and both edit forms all agree. No React here on purpose: server code and Trigger.dev tasks
 // import this module, so it must stay free of component imports.
 
+import { slugify } from '@rerun/contracts'
+
 import type { BadgeTone } from '../primitives/badge'
 
 export const EXPERT_TYPES = ['studio', 'freelancer', 'expert'] as const
@@ -183,11 +185,9 @@ export function markdownToPlainText(markdown: string): string {
 }
 
 export function slugifyExpertName(name: string): string {
-    return name
-        .toLowerCase()
-        .normalize('NFKD')
-        .replace(/\p{Diacritic}/gu, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 60)
+    return slugify(name, { maxLength: 60 })
+}
+
+export function nullIfEmpty(value: string | null | undefined): string | null {
+    return value?.trim() || null
 }

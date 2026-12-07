@@ -1,13 +1,12 @@
 import 'server-only'
 
-import { type VaultItemSummary, type VaultSkill, vaultAccountLabel } from '@rerun/contracts'
+import { type VaultItemSummary, type VaultSkill, vaultAccountLabel, engineSlug } from '@rerun/contracts'
 
 import type { EngineConnection } from '@/lib/engine/types'
 import { attachVaultItem, createVaultItem, getVaultItem, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { type AccountRef, type CompileResult, compileServiceParts } from '@/lib/services/compiler'
 import type { ServiceInstanceTarget } from '@/lib/services/instances'
 import { type ServiceManifest, type ServiceSkill, getMethod, skillQuotesAccount } from '@/lib/services/manifest'
-import { slugify } from '@/lib/slugify'
 
 // What `${agent.id}` becomes in a Vault item: the engine resolves it to whichever coworker calls.
 export const VAULT_AGENT_REF = '${RERUN_AGENT_ID}'
@@ -22,7 +21,7 @@ export function vaultSkills(skills: ServiceSkill[]): VaultSkill[] {
     const seen = new Set<string>()
     const out: VaultSkill[] = []
     for (const skill of skills) {
-        const slug = slugify(skill.name, { maxLength: 64 }) || 'skill'
+        const slug = engineSlug(skill.name) || 'skill'
         if (seen.has(slug) || !skill.body.trim()) continue
         seen.add(slug)
         out.push({ slug, name: skill.name, description: skill.description, body: skill.body })

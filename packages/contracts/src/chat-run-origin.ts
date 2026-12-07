@@ -1,3 +1,4 @@
+import { escapeMarkerAttribute, unescapeMarkerAttribute } from './marker-attribute.js'
 import { remoteJobStateSchema, type RemoteJobState } from './remote-computer.js'
 
 // The ways a run starts without the user typing: a webhook, a routine, a guided install, the end of
@@ -104,13 +105,10 @@ const JOB_END_BLOCK = /^<job_end computer="([^"]*)" job="([^"]*)" state="([^"]*)
 const JOB_END_CLOSING_TAG = '</job_end>'
 const ESCAPED_JOB_END_CLOSING_TAG = '<\\/job_end>'
 
-const escapeAttribute = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-const unescapeAttribute = (value: string) => value.replaceAll('&quot;', '"').replaceAll('&amp;', '&')
-
 export function buildJobEndMessage({ computer, jobId, state, label, report }: JobEnd): string {
-    const labelAttribute = label ? ` label="${escapeAttribute(label)}"` : ''
+    const labelAttribute = label ? ` label="${escapeMarkerAttribute(label)}"` : ''
     const body = report.trim().replaceAll(JOB_END_CLOSING_TAG, ESCAPED_JOB_END_CLOSING_TAG)
-    return `<job_end computer="${escapeAttribute(computer)}" job="${escapeAttribute(jobId)}" state="${state}"${labelAttribute}>\n${body}\n${JOB_END_CLOSING_TAG}`
+    return `<job_end computer="${escapeMarkerAttribute(computer)}" job="${escapeMarkerAttribute(jobId)}" state="${state}"${labelAttribute}>\n${body}\n${JOB_END_CLOSING_TAG}`
 }
 
 export function parseJobEnd(text: string): JobEnd | null {
@@ -119,10 +117,10 @@ export function parseJobEnd(text: string): JobEnd | null {
     const state = remoteJobStateSchema.safeParse(match[3])
     if (!state.success) return null
     return {
-        computer: unescapeAttribute(match[1]),
-        jobId: unescapeAttribute(match[2]),
+        computer: unescapeMarkerAttribute(match[1]),
+        jobId: unescapeMarkerAttribute(match[2]),
         state: state.data,
-        label: match[4] ? unescapeAttribute(match[4]) : null,
+        label: match[4] ? unescapeMarkerAttribute(match[4]) : null,
         report: match[5].replaceAll(ESCAPED_JOB_END_CLOSING_TAG, JOB_END_CLOSING_TAG),
     }
 }

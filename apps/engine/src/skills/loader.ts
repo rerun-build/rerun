@@ -1,10 +1,11 @@
 import { cp, readFile, readdir, mkdir, rename, writeFile, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, posix, relative, resolve, sep } from 'node:path'
+import { engineSlug } from '@rerun/contracts'
 import matter from 'gray-matter'
 import { parseFrontmatter } from './frontmatter.js'
 import { agentDir, pathSegment, skillsDir } from '../config/paths.js'
-import { newId, slugify } from '../lib/ids.js'
+import { newId } from '../lib/ids.js'
 import { resolveWithinReal } from '../tools/sandbox.js'
 
 export type Skill = {
@@ -102,7 +103,7 @@ export async function listShelfSkillSummaries(shelf: SkillShelf): Promise<SkillS
 // disk. A failure anywhere leaves the existing skill exactly as it was. Files already in the
 // folder and not supplied here are carried over.
 export async function writeShelfSkillFolder(shelf: SkillShelf, input: SkillFolderInput): Promise<Skill> {
-    const slug = input.slug ?? slugify(input.name)
+    const slug = input.slug ?? engineSlug(input.name)
     const target = shelfSkillDir(shelf, slug)
     const staging = resolve(shelf.staging, newId())
 
@@ -170,7 +171,7 @@ export function readSkill(agentId: string, slug: string): Promise<Skill> {
 
 export async function writeSkill(agentId: string, name: string, description: string, body: string): Promise<Skill> {
     const shelf = agentSkillShelf(agentId)
-    const slug = slugify(name)
+    const slug = engineSlug(name)
     await mkdir(shelfSkillDir(shelf, slug), { recursive: true })
     const front = matter.stringify(`\n${body.trim()}\n`, { name, description })
     await writeFile(shelfSkillFile(shelf, slug), front, 'utf8')

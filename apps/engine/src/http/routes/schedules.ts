@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { providerSchema, reasoningEffortSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
+import { engineSlug, providerSchema, reasoningEffortSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
@@ -9,7 +9,6 @@ import { fireSchedule } from '../../runtime/scheduler.js'
 import { getAgent } from '../../agents/registry.js'
 import { hasPendingSetup } from '../../agents/setup.js'
 import { setupPending } from '../../lib/errors.js'
-import { slugify } from '../../lib/ids.js'
 
 export const scheduleRoutes = new Hono()
 
@@ -71,7 +70,7 @@ scheduleRoutes.post('/', async c => {
     const script = body.script ? await withComputerId(body.script) : body.script
     if (script === null && body.script) return c.json({ error: UNKNOWN_COMPUTER }, 400)
     // Only a new routine takes the workspace's zone: one written again under its name keeps its own.
-    const timezone = body.timezone || (scheduleExists(agentId, slugify(body.name)) ? undefined : validTimeZone((await getAgent(agentId)).config.timezone))
+    const timezone = body.timezone || (scheduleExists(agentId, engineSlug(body.name)) ? undefined : validTimeZone((await getAgent(agentId)).config.timezone))
     const schedule = await writeSchedule(agentId, { ...body, timezone, script })
     return c.json(schedule, 201)
 })

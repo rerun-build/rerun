@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Actor } from '@/app/api/_auth/access'
 
+import { NoEngineError } from './no-engine-error'
+
 const mocks = vi.hoisted(() => ({
     listVault: vi.fn(),
     attachVaultEntry: vi.fn(),
@@ -27,7 +29,6 @@ class VaultConflictError extends Error {
         super(message)
     }
 }
-class NoEngineError extends Error {}
 
 vi.mock('./vault.service', () => ({
     listVault: mocks.listVault,
@@ -45,7 +46,7 @@ vi.mock('./vault-apps.service', () => ({
     detachVaultPaidAccount: mocks.detachVaultPaidAccount,
 }))
 vi.mock('./vault-install.service', () => ({ addVaultService: mocks.addVaultService, addVaultMcp: mocks.addVaultMcp }))
-vi.mock('./workspace-engine.service', () => ({ NoEngineError }))
+vi.mock('./workspace-engine.service', () => import('./no-engine-error'))
 vi.mock('./mcp-shares.service', () => ({ dispatchShareTool: mocks.dispatchShareTool }))
 
 const { dispatchVaultTool } = await import('./mcp-vault.service')

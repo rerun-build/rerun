@@ -1,11 +1,8 @@
 import { randomBytes } from 'node:crypto'
+import { escapeHtml } from '@/lib/escape-html'
 import type { ActionRefusal } from '@/lib/i18n/action-error'
 import { getTranslations } from 'next-intl/server'
 import { NextResponse } from 'next/server'
-
-const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
-
-export const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, char => HTML_ESCAPES[char]!)
 
 // JSON.stringify leaves `<`, `>` and `&` alone, so a value holding `</script>` would close the
 // script block it is printed into. U+2028/2029 are line terminators for JavaScript but not for JSON.

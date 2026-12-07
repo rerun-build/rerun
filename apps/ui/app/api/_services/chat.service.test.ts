@@ -39,7 +39,7 @@ vi.mock('@/supabase/serviceRole', () => ({
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingleWithJoins: mocks.selectMaybeSingleWithJoins, selectManyWithJoins: mocks.selectManyWithJoins, selectMaybeSingle: mocks.selectMaybeSingle, selectSingle: vi.fn(), selectCount: vi.fn(), selectMany: mocks.selectMany, selectAll: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ listRuns: mocks.listRuns, getRunSteps: vi.fn() }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'cos-1' }))
-vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine, NoEngineError: class NoEngineError extends Error {} }))
+vi.mock('./workspace-engine.service', async () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine, ...(await import('@/app/api/_services/no-engine-error')) }))
 
 const { AuthorizationError } = await import('@/app/api/_auth/ownership')
 const { AccessDeniedError, workspaceActor } = await import('@/app/api/_auth/access')

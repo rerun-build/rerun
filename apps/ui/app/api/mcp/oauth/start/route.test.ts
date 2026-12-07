@@ -16,7 +16,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
     return { getServerSession: session, getSessionWorkspace: session }
 })
 
-vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(async () => ({ instanceId: 'i', conn: { baseUrl: 'https://engine.test', apiKey: null }, managed: true })), NoEngineError: class NoEngineError extends Error {} }))
+vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ findWorkspaceEngine: vi.fn(async () => ({ instanceId: 'i', conn: { baseUrl: 'https://engine.test', apiKey: null }, managed: true })), ...(await import('@/app/api/_services/no-engine-error')) }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), supportsVault: vi.fn(async () => true) }))
 vi.mock('@/lib/engine/vault-client', () => ({ getVaultItem: vi.fn() }))
 

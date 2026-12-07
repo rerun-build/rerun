@@ -1,4 +1,4 @@
-import { slugify } from '@/lib/slugify'
+import { slugify } from '@rerun/contracts'
 
 // The label of an organization's default address, `<slug>.rerun.work`. Mirrors the check of
 // `organizations.slug`, minus a double dash: `xn--` is how a browser writes another alphabet.

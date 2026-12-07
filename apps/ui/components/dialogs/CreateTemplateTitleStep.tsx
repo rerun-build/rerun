@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { slugify } from '@/lib/slugify'
+import { slugify } from '@rerun/contracts'
 import { TITLE_LIMIT } from '@/lib/templates/limits'
 
 type FormValues = { title: string }

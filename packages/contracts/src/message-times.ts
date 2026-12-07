@@ -35,3 +35,25 @@ export function splitTurnsAtBreaks<M extends { id: string }>(turns: readonly Aut
         return pieces
     })
 }
+
+export type TimedMessage = { id: string; metadata?: unknown }
+
+export function messageCreatedAt(message: TimedMessage | undefined): string | undefined {
+    const createdAt = (message?.metadata as { createdAt?: unknown } | undefined)?.createdAt
+    return typeof createdAt === 'string' ? createdAt : undefined
+}
+
+/**
+ * When each message was written. The history carries the engine's time; a message sent or streamed
+ * since the conversation was read has none until it is read back, so it is dated the moment it first
+ * showed up, kept in `firstSeen` across renders.
+ */
+export function messageTimesOf(messages: readonly TimedMessage[], firstSeen: Map<string, string>, now: () => string = () => new Date().toISOString()): string[] {
+    return messages.map(message => {
+        const createdAt = messageCreatedAt(message)
+        if (createdAt) return createdAt
+        const seen = firstSeen.get(message.id) ?? now()
+        firstSeen.set(message.id, seen)
+        return seen
+    })
+}

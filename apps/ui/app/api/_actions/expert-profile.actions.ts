@@ -5,7 +5,7 @@ import { listExpertBannerUrls, uploadExpertImage, type ExpertImageFolder } from 
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import { expertDistinctId } from '@rerun/analytics'
 import { editExpertSchema, type EditExpertValues } from '@rerun/ui/experts/schema'
-import { badgeFromType, type ExpertStatus } from '@rerun/ui/experts/options'
+import { badgeFromType, nullIfEmpty, type ExpertStatus } from '@rerun/ui/experts/options'
 import { initialsFromName, type OwnerExpert } from '@rerun/ui/experts/types'
 
 import type { Database } from '@/app/api/database.types'
@@ -48,8 +48,6 @@ const OWNER_EXPERT_COLUMNS = [
 export type ExpertProfileResult = { ok: true; expert: OwnerExpert; bannerOptions: string[] } | ActionFailure
 export type UpdateExpertProfileResult = { ok: true; slug: string } | ActionFailure
 export type UploadExpertProfileResult = { ok: true; url: string } | ActionFailure
-
-const nullIfEmpty = (value: string) => (value.trim() ? value.trim() : null)
 
 async function requireOwnExpertId(): Promise<string> {
     const { user } = await getServerSession()

@@ -1,10 +1,10 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { asReasoningEffort, providerSchema, triggerMethodSchema, triggerVerificationSchema, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
+import { engineSlug, asReasoningEffort, providerSchema, triggerMethodSchema, triggerVerificationSchema, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
 import { triggerFile, triggersDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
-import { newId, nowIso, slugify } from '../lib/ids.js'
+import { newId, nowIso } from '../lib/ids.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { authorMetadata, sendNotification } from '../runtime/notify.js'
 
@@ -174,7 +174,7 @@ async function readTriggerForUpdate(agentId: string, slug: string): Promise<Trig
 }
 
 export async function writeTrigger(agentId: string, input: TriggerInput, author?: MessageAuthor): Promise<Trigger> {
-    const slug = slugify(input.name)
+    const slug = engineSlug(input.name)
     if (!isSafeSlug(slug)) throw new Error('trigger name must contain at least one letter or digit')
     const { trigger, created } = await withTriggerLock(agentId, slug, async () => {
         const existing = triggerExists(agentId, slug) ? await readTriggerForUpdate(agentId, slug) : null

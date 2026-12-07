@@ -3,7 +3,7 @@ import { cp, lstat, readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { errorMessage, FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
+import { engineSlug, errorMessage, FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../skills/frontmatter.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
 import { brainSkillExists, brainSkillShelf, brainSkillUsableBy, joinBrainSkill, listBrainSkillSummariesFor, listUsableSkillSummaries, shareAgentSkillToBrain } from '../../skills/brain.js'
@@ -14,7 +14,6 @@ import { paginateText } from '../../files/store.js'
 import { resolveWithinReal } from '../sandbox.js'
 import { skillDir, workspaceDir } from '../../config/paths.js'
 import { connectorSkillOwners } from '../../services/registry.js'
-import { slugify } from '../../lib/ids.js'
 import type { RunContext } from '../../runtime/context.js'
 
 export function skillTools(ctx: RunContext): ToolSet {
@@ -194,7 +193,7 @@ export function skillTools(ctx: RunContext): ToolSet {
             execute: async ({ name, description, body }) => {
                 // writeSkill overwrites whatever sits at that slug, so a colliding name would
                 // silently replace a connector's SKILL.md.
-                const readOnly = await readOnlyReason(slugify(name))
+                const readOnly = await readOnlyReason(engineSlug(name))
                 if (readOnly) return readOnly
                 const skill = await writeSkill(id, name, description, body)
                 return `Created skill ${skill.slug}`
@@ -219,7 +218,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const fallbackName = isDir ? basename(sourcePath) : basename(sourcePath).replace(/\.md$/, '')
                 const finalName = name ?? (typeof data.name === 'string' ? data.name : fallbackName)
                 const finalDescription = description ?? (typeof data.description === 'string' ? data.description : '')
-                const readOnly = await readOnlyReason(slugify(finalName))
+                const readOnly = await readOnlyReason(engineSlug(finalName))
                 if (readOnly) return readOnly
                 const skill = await writeSkill(id, finalName, finalDescription, body)
                 if (!isDir) return `Imported skill ${skill.slug}`

@@ -5,7 +5,7 @@ import { baseItemCents, idOf, intervalOfItems, stripe } from '@/ee/lib/billing/s
 import { paidPlanInvoiceWorkspace } from '@/ee/services/billing.service'
 import { firstNameOf } from '@/ee/services/referral-attach.service'
 import { getAppOrigin } from '@/lib/app-origin'
-import { slugify } from '@/lib/slugify'
+import { slugify } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { basePriceCents } from '@/ee/lib/billing/plans'

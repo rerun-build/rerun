@@ -4,13 +4,12 @@
 //
 // Run: ../engine/node_modules/.bin/tsx --env-file=.env scripts/verify-template-prefill.mts [slug]
 
-import { TEMPLATE_CATEGORIES } from '@rerun/contracts'
+import { TEMPLATE_CATEGORIES, slugify } from '@rerun/contracts'
 import { selectMany } from '@rerun/db/helpers'
 import { loadServiceCatalog } from '../lib/templates/catalog'
 import { toTemplateBrief, withConnectorNames } from '../lib/templates/describe'
 import { rowToDocument, TEMPLATE_DOC_COLUMNS, type TemplateRow } from '../lib/templates/document'
 import { IMAGE_ALT_LIMIT, META_DESCRIPTION_LIMIT, META_TITLE_LIMIT, TAGLINE_LIMIT, TITLE_LIMIT } from '../lib/templates/limits'
-import { slugify } from '../lib/slugify'
 import { generateImageAltText, generateTemplateContent, generateTemplateMeta } from '../lib/templates/prefill'
 import { createServiceRoleClient } from '../supabase/serviceRole'
 

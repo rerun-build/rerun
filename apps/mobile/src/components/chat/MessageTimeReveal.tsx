@@ -4,7 +4,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 
 import { AppText } from '@/components/ui/AppText'
 import * as Haptics from '@/lib/haptics'
-import { useMessageTimes } from '@/lib/time'
+import { useTimeFormat } from '@/lib/time'
 import { MOTION } from '@/theme/motion'
 import { spacing } from '@/theme/tokens'
 
@@ -15,7 +15,7 @@ const ignoreLongPress = () => {}
 
 /** Messenger's tap on a bubble: when it was sent comes up just under it, a second tap puts it away. */
 export function MessageTimeReveal({ stamp, side, children }: { stamp?: MessageStamp; side: 'left' | 'right'; children: ReactNode }) {
-    const times = useMessageTimes()
+    const times = useTimeFormat()
     if (!stamp) return children
     return (
         <Pressable

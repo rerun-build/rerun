@@ -1,6 +1,8 @@
 import { mergeAttributes, Node, nodeInputRule } from '@tiptap/core'
 import type { MarkdownNodeSpec } from 'tiptap-markdown'
 
+import { escapeHtml } from '@/lib/escape-html'
+
 export type WikilinkAttrs = { target: string; label: string | null }
 
 type WikilinkOptions = {
@@ -22,8 +24,6 @@ export const wikilinkSlug = (target: string) => target.split('#')[0].trim().toLo
 
 export const wikilinkMarkdown = ({ target, label }: WikilinkAttrs) => `[[${target}${label ? `|${label}` : ''}]]`
 
-const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-
 // tiptap-markdown runs every setup on each parse, against the same markdown-it instance.
 const installed = new WeakSet<object>()
 
@@ -40,7 +40,7 @@ function installWikilinkRule(md: MarkdownIt) {
     })
     md.renderer.rules.wikilink = (tokens, index) => {
         const { target, label } = tokens[index].meta
-        return `<span data-wikilink="${escapeAttribute(target)}"${label ? ` data-label="${escapeAttribute(label)}"` : ''}></span>`
+        return `<span data-wikilink="${escapeHtml(target)}"${label ? ` data-label="${escapeHtml(label)}"` : ''}></span>`
     }
 }
 

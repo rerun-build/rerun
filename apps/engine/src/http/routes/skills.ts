@@ -3,14 +3,13 @@ import type { Context } from 'hono'
 import { Readable } from 'node:stream'
 import { z } from 'zod'
 import { create } from 'tar'
-import { MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES, skillFilePayloadSchema } from '@rerun/contracts'
+import { engineSlug, MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES, skillFilePayloadSchema } from '@rerun/contracts'
 import { deleteSkill, listSkills, parseSkillMarkdown, readSkill, skillExists, writeSkill, writeSkillFolder } from '../../skills/loader.js'
 import { skillDir, skillsDir } from '../../config/paths.js'
 import { createFilesRouter } from './files.js'
 import { listUsableSkillSummaries } from '../../skills/brain.js'
 import { agentExists } from '../../agents/loader.js'
 import { badRequest, notFound } from '../../lib/errors.js'
-import { slugify } from '../../lib/ids.js'
 
 export const skillRoutes = new Hono()
 
@@ -92,7 +91,7 @@ skillRoutes.post('/import', async c => {
         return c.json({ error: err instanceof Error ? err.message : 'Invalid skill file' }, 400)
     }
 
-    const slug = input.slug ?? slugify(parsed.name)
+    const slug = input.slug ?? engineSlug(parsed.name)
     const existed = skillExists(agentId, slug)
     if (input.slug && !existed) return c.json({ error: 'skill not found' }, 404)
     if (existed && !input.overwrite) return c.json({ error: `A skill named "${parsed.name}" already exists` }, 409)

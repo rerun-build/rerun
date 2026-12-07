@@ -7,7 +7,11 @@ import { keepMachine, keepTokenWorkspace, keptMachine, keptTokenWorkspace } from
 import type { EngineConnection } from '@/lib/engine/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
-import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
+import { failure, type ActionFailure } from '@/lib/i18n/action-error'
+
+import { NoEngineError } from './no-engine-error'
+
+export { NoEngineError }
 
 // One workspace, one machine. The engine lives in `engine_pool`, claimed by a workspace, and every
 // door onto it opens here: the Boxes drawn on the board are a way to arrange agents, not a way to
@@ -17,13 +21,6 @@ import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
 // service-role only, which is the reason the binding lives there rather than on `workspaces`.
 
 const ENGINE_COLUMNS = ['id', 'engine_host', 'engine_api_key', 'provider_server_id'] as const
-
-export class NoEngineError extends AppError {
-    constructor() {
-        super('noMachineYet')
-        this.name = 'NoEngineError'
-    }
-}
 
 export type WorkspaceEngine = {
     instanceId: string

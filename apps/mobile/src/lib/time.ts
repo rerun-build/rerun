@@ -40,7 +40,7 @@ export function messageStamp(iso: string, locale: string, words: RelativeDayWord
     return `${messageDayLabel(iso, locale, words)} ${messageTime(iso, locale)}`
 }
 
-export function useMessageTimes() {
+export function useTimeFormat() {
     const locale = useLocale()
     const t = useTranslations('mobileCommon.time')
     const words = { today: t('today'), yesterday: t('yesterday') }

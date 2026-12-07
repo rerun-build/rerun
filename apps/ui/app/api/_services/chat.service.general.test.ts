@@ -15,7 +15,7 @@ vi.mock('@/supabase/serviceRole', () => ({
 }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingleWithJoins: vi.fn(), selectManyWithJoins: vi.fn(), selectMaybeSingle: mocks.selectMaybeSingle, selectSingle: vi.fn(), selectCount: vi.fn(), selectMany: vi.fn(), selectAll: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ listRuns: vi.fn(), getRunSteps: vi.fn() }))
-vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(), NoEngineError: class NoEngineError extends Error {} }))
+vi.mock('./workspace-engine.service', async () => ({ findWorkspaceEngine: vi.fn(), ...(await import('@/app/api/_services/no-engine-error')) }))
 
 const { createSessionRow, findGeneralSession, FIRST_MESSAGE_MAX_CHARS, GENERAL_SESSION_TITLE, GeneralAlreadyOpenError } = await import('./chat.service')
 

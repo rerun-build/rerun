@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { tool, type ToolSet } from 'ai'
-import { brainSkillReadOnlyError, connectorSkillReadOnlyError, skillProposalInputSchema, type SkillProposalInput } from '@rerun/contracts'
+import { engineSlug, brainSkillReadOnlyError, connectorSkillReadOnlyError, skillProposalInputSchema, type SkillProposalInput } from '@rerun/contracts'
 import { skillExists } from '../../skills/loader.js'
 import { brainSkillExists } from '../../skills/brain.js'
 import { connectorSkillOwners } from '../../services/registry.js'
@@ -10,7 +10,7 @@ import {
     insertSkillProposal,
     openSkillProposalForSession,
 } from '../../db/repos/skill-proposals.js'
-import { newId, slugify } from '../../lib/ids.js'
+import { newId } from '../../lib/ids.js'
 import { logger } from '../../lib/logger.js'
 import type { RunContext } from '../../runtime/context.js'
 
@@ -27,7 +27,7 @@ function proposalResult(status: 'shown' | 'merged', proposalId: string, message:
 }
 
 export function proposalFingerprint(input: { mode: string; slug: string | null; title: string; instruction: string }): string {
-    const target = input.slug ?? slugify(input.title)
+    const target = input.slug ?? engineSlug(input.title)
     const rule = input.instruction
         .toLowerCase()
         .normalize('NFKD')

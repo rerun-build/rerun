@@ -1,13 +1,12 @@
 import 'server-only'
 
-import { defaultExcludedPaths, type CreateOrganizationTemplateInput, type OrganizationTemplate, type OrganizationTemplateReach, type TemplateAgent, reportBestEffortFailure } from '@rerun/contracts'
+import { defaultExcludedPaths, type CreateOrganizationTemplateInput, type OrganizationTemplate, type OrganizationTemplateReach, type TemplateAgent, reportBestEffortFailure, slugify } from '@rerun/contracts'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
 import type { ConsoleTemplate, ConsoleWorkspace } from '@/ee/components/organization/types'
 import { runAccountTool, staffActor } from '@/ee/lib/organization-api/workspace-tools'
 import { AppError } from '@/lib/i18n/action-error'
-import { slugify } from '@/lib/slugify'
 import { AGENT_ARCHIVE_BUCKET, archivesFromRow } from '@/lib/templates/archives'
 import { captureAgents, planCapture, type CaptureSelection, type CaptureOutcome } from '@/lib/templates/capture'
 import { agentsFromRow } from '@/lib/templates/document'

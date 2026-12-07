@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { messageDayLabel, messageTime } from '@rerun/ui/time'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
+import { messageCreatedAt, messageTimesOf } from '@rerun/contracts'
 import { authorTurnsOf } from '@/lib/chat/message-author'
 
 const local = (day: number, hour: number, minute = 0) => new Date(2026, 9, day, hour, minute).toISOString()
@@ -49,5 +50,22 @@ describe('messageDayLabel', () => {
 describe('messageTime', () => {
     it('gives the hour and minute', () => {
         expect(messageTime(local(26, 9, 5))).toMatch(/^0?9:05/)
+    })
+})
+
+describe('messageTimesOf', () => {
+    const fromHistory = { id: 'a', metadata: { createdAt: '2026-10-26T09:00:00.000Z' } }
+    const justSent = { id: 'b' }
+
+    it('reads the time the engine wrote, and nothing else', () => {
+        expect(messageCreatedAt(fromHistory)).toBe('2026-10-26T09:00:00.000Z')
+        expect(messageCreatedAt({ id: 'c', metadata: { createdAt: 42 } })).toBeUndefined()
+        expect(messageCreatedAt(undefined)).toBeUndefined()
+    })
+
+    it('dates a message without a time the first time it shows up, and keeps that date', () => {
+        const firstSeen = new Map<string, string>()
+        expect(messageTimesOf([fromHistory, justSent], firstSeen, () => '2026-10-26T10:00:00.000Z')).toEqual(['2026-10-26T09:00:00.000Z', '2026-10-26T10:00:00.000Z'])
+        expect(messageTimesOf([fromHistory, justSent], firstSeen, () => '2026-10-26T11:00:00.000Z')).toEqual(['2026-10-26T09:00:00.000Z', '2026-10-26T10:00:00.000Z'])
     })
 })

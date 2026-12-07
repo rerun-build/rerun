@@ -1,10 +1,9 @@
-import type { BrainPageType, BrainSeedPage } from '@rerun/contracts'
+import { type BrainPageType, type BrainSeedPage, slugify } from '@rerun/contracts'
 
 import type { CatalogFindings, CatalogProduct } from '@/lib/company/explore/catalog-collector'
 import type { BusinessCard } from '@/lib/company/explore/synthesize'
 import { describeNeed } from '@/lib/foreman/needs'
 import { foremanUseCases, type ForemanProfile } from '@/lib/foreman/phase'
-import { slugify } from '@/lib/slugify'
 
 export type SeedPagesInput = {
     card: BusinessCard

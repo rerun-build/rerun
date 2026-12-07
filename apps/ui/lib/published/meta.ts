@@ -1,8 +1,6 @@
-export type PreviewMeta = { title: string; description: string; image: string; url: string }
+import { escapeHtml } from '@/lib/escape-html'
 
-function escapeAttribute(value: string): string {
-    return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-}
+export type PreviewMeta = { title: string; description: string; image: string; url: string }
 
 // A page the coworker wrote rarely says how it should unfurl. When it names no image of its own, it
 // gets the Rerun card; a page that sets its own og:image keeps every tag it wrote.
@@ -15,8 +13,8 @@ export function injectPreviewMeta(html: string, meta: PreviewMeta): string {
         ['og:image', meta.image],
         ['og:url', meta.url],
     ]
-        .map(([property, content]) => `<meta property="${property}" content="${escapeAttribute(content)}">`)
-        .concat(['<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:image" content="${escapeAttribute(meta.image)}">`])
+        .map(([property, content]) => `<meta property="${property}" content="${escapeHtml(content)}">`)
+        .concat(['<meta name="twitter:card" content="summary_large_image">', `<meta name="twitter:image" content="${escapeHtml(meta.image)}">`])
         .join('')
 
     const headEnd = html.toLowerCase().indexOf('</head>')

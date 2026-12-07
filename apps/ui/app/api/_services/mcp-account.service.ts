@@ -1,4 +1,4 @@
-import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerImageRef, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema } from '@rerun/contracts'
+import { agentKindPolicy, agentScriptInputSchema, connectorSkillReadOnlyError, scriptOfInput, scriptRunsOnRef, type AgentScriptInput, type ScheduleScript, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, coworkerLookSchema, type CoworkerImageRef, type CoworkerLook, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, effortFor, isRecord, isSetupAnswered, MAX_TEXT_WRITE_CHARS, parseCoworkerLook, providerSchema, type ReasoningEffort, sleep, triggerMethodSchema, verbositySchema, engineSlug } from '@rerun/contracts'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { assertToolAllowed, turnRulesFor } from '@/lib/workspace/features.server'
@@ -60,7 +60,6 @@ import { projectRun } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { describeSkillFiles, normalizeSkillFilePath, planSkillFileRemovals, readSkillReferenceFile, removeSkillFiles } from '@/lib/skills/reference-files'
 import { connectorSkillOwners, readRegistry } from '@/lib/services/registry'
-import { slugify } from '@/lib/slugify'
 import { MAX_TRIGGER_BODY_BYTES, triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -743,7 +742,7 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
 
             // The engine writes with overwrite: true, so a name that slugifies onto a connector
             // skill would replace it just as surely as passing its slug.
-            const target = asString(args.slug) ?? slugify(requireString(args.name, 'name'))
+            const target = asString(args.slug) ?? engineSlug(requireString(args.name, 'name'))
             const owner = connectorSkillOwners(await readRegistry(conn, engineAgentId)).get(target)
             if (owner) throw new Error(connectorSkillReadOnlyError(target, owner))
 
