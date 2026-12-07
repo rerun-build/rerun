@@ -9,6 +9,7 @@ import { readCliModels } from './cli-models.js'
 import { readPlanLimits } from './plan-limits.js'
 import { opencodeProviderModels } from './opencode-catalog.js'
 import { customDiscoveredModels } from './custom-catalog.js'
+import { knownRerunCatalog } from '../agents/rerun-upstream.js'
 import type { LoadedConnection } from './types.js'
 
 export function connectionExists(id: string): boolean {
@@ -50,6 +51,7 @@ export function toSummary(connection: LoadedConnection): ConnectionSummary {
     return {
         id: connection.id,
         ...connection.config,
+        extraModels: connection.id === RERUN_CONNECTION_ID ? [...new Set([...connection.config.extraModels, ...knownRerunCatalog().map(entry => entry.id)])] : connection.config.extraModels,
         connected: isConnected(connection),
         credentialRejected: isCredentialRejected(connection.id),
         planLimits: readPlanLimits(connection.id),

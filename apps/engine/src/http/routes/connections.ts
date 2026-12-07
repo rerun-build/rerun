@@ -8,6 +8,7 @@ import { clearBoxDefault, readBoxDefault, writeBoxDefault } from '../../connecti
 import { dropConnectionBackups, readBoxBackups, writeBoxBackups } from '../../connections/backups.js'
 import { servesModel } from '../../connections/resolve.js'
 import { defaultModelOf, repairBoxDefault } from '../../agents/availability.js'
+import { refreshRerunCatalog, rerunCatalog } from '../../agents/rerun-upstream.js'
 import { refreshStaleClaudePlanLimits } from '../../connections/claude-plan-limits.js'
 import { refreshCodexPlanLimits, refreshStaleCodexPlanLimits } from '../../connections/codex-plan-limits.js'
 import { refreshOpencodeCatalog, refreshStaleOpencodeCatalog } from '../../connections/opencode-catalog.js'
@@ -49,6 +50,8 @@ connectionRoutes.get('/', async c => {
     if (connections.some(connection => connection.config.provider === 'opencode')) refreshStaleOpencodeCatalog()
     refreshStaleCustomCatalogs(connections)
     refreshStaleGrokModels(connections)
+    // A picker lists the models of the organization's catalogue too: read them, within the hub's 2 s.
+    if (connections.some(connection => connection.id === RERUN_CONNECTION_ID)) await rerunCatalog()
     return c.json({ connections: connections.map(toSummary), default: await readBoxDefault(), backups: await readBoxBackups() })
 })
 
@@ -58,6 +61,7 @@ connectionRoutes.put('/default', async c => {
     const { connectionId, model } = boxDefaultModelSchema.parse(await c.req.json())
     const connection = await findConnection(connectionId)
     if (!connection) return c.json({ error: 'connection not found' }, 404)
+    if (!servesModel(connection, model) && connection.id === RERUN_CONNECTION_ID) await refreshRerunCatalog()
     if (!servesModel(connection, model)) return c.json({ error: `This connection does not offer ${model}` }, 400)
     return c.json(await writeBoxDefault({ connectionId, model }))
 })

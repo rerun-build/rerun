@@ -1,4 +1,5 @@
 import { RERUN_CONNECTION_ID, type Provider } from '@rerun/contracts'
+import { rerunCatalogModel } from '../agents/rerun-upstream.js'
 import { findConnection, listConnections } from './registry.js'
 import type { LoadedConnection } from './types.js'
 
@@ -27,8 +28,10 @@ export async function resolveConnection(connectionId: string | null | undefined,
 }
 
 // A connection serves a model when the model is one it was curated to offer. `extraModels` carries
-// the ids a custom OpenRouter router advertises, which the catalog cannot know about.
+// the ids a custom OpenRouter router advertises, which the catalog cannot know about. The Rerun
+// connection also serves what the catalogue of the workspace's organization adds, as the hub last said.
 export function servesModel(connection: LoadedConnection, model: string | null | undefined): boolean {
     if (!model) return false
-    return connection.config.models.includes(model) || connection.config.extraModels.includes(model)
+    if (connection.config.models.includes(model) || connection.config.extraModels.includes(model)) return true
+    return connection.id === RERUN_CONNECTION_ID && !!rerunCatalogModel(model)
 }

@@ -33,6 +33,20 @@ vi.mock('../../connections/opencode-catalog.js', async importOriginal => {
         liveOpencodeProviderModels: () => (opencodeLive.models ? actual.opencodeProviderModels().filter(model => opencodeLive.models!.includes(model.id)) : null),
     }
 })
+// The organization's catalogue as the hub names it: empty until a test poses a model, which only a
+// fresh read of the hub brings in.
+const hubCatalog = vi.hoisted(() => ({ named: [] as { id: string; label: string; contextWindow: number | null }[], next: [] as { id: string; label: string; contextWindow: number | null }[], refreshed: 0 }))
+vi.mock('../../agents/rerun-upstream.js', () => ({
+    rerunCatalog: async () => hubCatalog.named,
+    knownRerunCatalog: () => hubCatalog.named,
+    rerunCatalogModel: (model: string | null | undefined) => hubCatalog.named.find(entry => entry.id === model),
+    refreshRerunCatalog: async () => {
+        hubCatalog.refreshed += 1
+        hubCatalog.named = hubCatalog.next
+        return hubCatalog.named
+    },
+    answeringModel: async (_provider: string, model: string) => model,
+}))
 vi.mock('../../connections/opencode-plan-limits.js', () => ({ refreshOpencodePlanLimits: async () => {}, refreshStaleOpencodePlanLimits: () => {}, forgetOpencodePlanLimitsAttempt: () => {}, pendingOpencodePlanLimits: () => undefined }))
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { DEFAULT_CONNECTION_MODELS, RERUN_CONNECTION_ID } = await import('@rerun/contracts')
@@ -214,6 +228,21 @@ describe('box default model', () => {
     it('refuses a model the connection does not offer', async () => {
         const created = await createClaude()
         expect((await put('/default', { connectionId: created.id, model: 'haiku' })).status).toBe(400)
+    })
+
+    // A model the organization added a minute ago is not in what the box last heard: it asks again
+    // before refusing, so the workspace's default reaches the box at once.
+    it("asks the hub again for a model of the organization's catalogue it does not know yet", async () => {
+        await ensureRerunConnection()
+        hubCatalog.named = []
+        hubCatalog.next = [{ id: 'kimi', label: 'Kimi', contextWindow: 262_144 }]
+        expect((await put('/default', { connectionId: RERUN_CONNECTION_ID, model: 'kimi' })).status).toBe(200)
+        expect(hubCatalog.refreshed).toBe(1)
+        expect(await readBoxDefault()).toEqual({ connectionId: RERUN_CONNECTION_ID, model: 'kimi' })
+
+        hubCatalog.next = hubCatalog.named
+        expect((await put('/default', { connectionId: RERUN_CONNECTION_ID, model: 'gone' })).status).toBe(400)
+        hubCatalog.named = []
     })
 
     it('clears the default when the connection holding it is deleted', async () => {

@@ -9,6 +9,8 @@ process.env.RERUN_HUB_BASE_URL = 'https://hub.example.com'
 process.env.RERUN_API_KEY = 'hub-key'
 
 const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest')
+// The hub of this test does not exist: no organization catalogue to read.
+vi.mock('./rerun-upstream.js', () => ({ rerunCatalog: async () => [], knownRerunCatalog: () => [], rerunCatalogModel: () => undefined, answeringModel: async (_provider: string, model: string) => model }))
 const { rm } = await import('node:fs/promises')
 const { DEFAULT_CONNECTION_MODELS, RERUN_CONNECTION_ID, RERUN_MODEL, agentConfigSchema } = await import('@rerun/contracts')
 const { connectionsDir } = await import('../config/paths.js')

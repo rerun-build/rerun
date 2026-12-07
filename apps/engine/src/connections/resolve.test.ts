@@ -71,4 +71,22 @@ describe('servesModel', () => {
         expect(servesModel(cnx, null)).toBe(false)
         expect(servesModel(cnx, undefined)).toBe(false)
     })
+
+    // What the hub last named of the organization's catalogue, on the Rerun connection alone.
+    it("serves the models of the organization's catalogue on the Rerun connection", async () => {
+        const { vi } = await import('vitest')
+        vi.stubEnv('RERUN_HUB_BASE_URL', 'https://hub.example.com')
+        vi.stubEnv('RERUN_API_KEY', 'box-key')
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ models: {}, catalog: [{ id: 'kimi', label: 'Kimi', contextWindow: 262_144 }] }))
+        vi.resetModules()
+        const { rerunCatalog } = await import('../agents/rerun-upstream.js')
+        const fresh = await import('./resolve.js')
+        await rerunCatalog()
+        const rerun = { ...cnx, id: 'rerun', config: { ...cnx.config, provider: 'rerun', models: ['rerun-max'], extraModels: [] } }
+
+        expect(fresh.servesModel(rerun, 'kimi')).toBe(true)
+        expect(fresh.servesModel(cnx, 'kimi')).toBe(false)
+        vi.unstubAllEnvs()
+        vi.restoreAllMocks()
+    })
 })

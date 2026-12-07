@@ -67,3 +67,25 @@ describe('the model behind a Rerun alias', () => {
         expect(fetchMock).not.toHaveBeenCalled()
     })
 })
+
+describe("the models of an organization's catalogue", () => {
+    const CATALOG = [{ id: 'kimi', label: 'Kimi', contextWindow: 262_144 }]
+
+    it('are the ones the hub names, with their window', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ models: { ...MODELS, kimi: 'moonshotai/kimi-k2' }, catalog: CATALOG }))
+        const { answeringModel, rerunCatalog, rerunCatalogModel } = await freshModule()
+
+        expect(await rerunCatalog()).toEqual(CATALOG)
+        expect(rerunCatalogModel('kimi')?.contextWindow).toBe(262_144)
+        expect(await answeringModel('rerun', 'kimi')).toBe('moonshotai/kimi-k2')
+    })
+
+    // A hub deployed before the catalogue answers the tiers alone: the box runs them as before.
+    it('are none behind a hub that predates them', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ models: MODELS }))
+        const { rerunCatalog, rerunCatalogModel } = await freshModule()
+
+        expect(await rerunCatalog()).toEqual([])
+        expect(rerunCatalogModel('kimi')).toBeUndefined()
+    })
+})

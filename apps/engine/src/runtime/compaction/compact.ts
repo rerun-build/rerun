@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { workspaceDir } from '../../config/paths.js'
 import { modelFor, type ModelOverride } from '../../agents/providers.js'
+import { rerunCatalogModel } from '../../agents/rerun-upstream.js'
 import { sendsReasoningBack } from '../../agents/opencode.js'
 import { withoutQuickRepliesCalls } from '../../agents/quick-replies-stream.js'
 import { CLI_PROVIDERS } from '../../agents/types.js'
@@ -206,6 +207,8 @@ export async function recordCompactionUsage(ctx: RunContext, stepNumber: number,
 export function runContextWindow(model: string, provider: Provider, connection?: LoadedConnection | null): number | undefined {
     if (provider === 'opencode') return opencodeModel(model)?.contextWindow ?? modelContextWindow(model, provider)
     if (provider === 'custom') return customContextWindow(connection, model)
+    // A model of an organization's catalogue carries the window the hub read off OpenRouter.
+    if (provider === 'rerun') return modelContextWindow(model, provider) ?? rerunCatalogModel(model)?.contextWindow ?? undefined
     return modelContextWindow(model, provider)
 }
 

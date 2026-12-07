@@ -5,6 +5,7 @@ import { readBoxDefault, writeBoxDefault } from '../connections/default.js'
 import { findConnection, listConnections } from '../connections/registry.js'
 import { isConnected } from '../connections/loader.js'
 import { resolveConnection, servesModel } from '../connections/resolve.js'
+import { rerunCatalog } from './rerun-upstream.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { logger } from '../lib/logger.js'
 import type { ModelOverride } from './providers.js'
@@ -67,6 +68,9 @@ function pick(connection: LoadedConnection, model: string): RunModel {
 export async function boxDefaultModel(): Promise<RunModel> {
     const configured = await readBoxDefault()
     const direct = await findConnection(configured?.connectionId)
+    // A default on a model of the organization's catalogue is only known once the hub has named it,
+    // which a box that just started has not asked yet.
+    if (configured && direct?.id === RERUN_CONNECTION_ID && !servesModel(direct, configured.model)) await rerunCatalog()
     if (configured && isUsable(direct, configured.model)) return pick(direct!, configured.model)
     // The owner's connection is fine, only its model is refused: walking the ladder would start on
     // the keyless Rerun connection and move the bill.
@@ -111,6 +115,8 @@ export async function resolveRunModel(agent: LoadedAgent, override?: ModelOverri
 // Falling back to the agent's own pair when nothing is usable is deliberate: a box with no
 // credentials at all keeps failing exactly as it does today rather than on a surprise substitute.
 export async function resolveAutomationModel(agent: LoadedAgent, requested?: ModelOverride): Promise<ModelOverride> {
+    // A model of the organization's catalogue is served once the hub has named it: read before judging.
+    await rerunCatalog()
     const asked = requested?.model ? await resolveRunModel(agent, requested) : null
     if (asked && isUsable(asked.connection, asked.model)) return toOverride(asked)
     if (isUsable(agent.resolved.connection, agent.resolved.model)) return toOverride(agent.resolved)

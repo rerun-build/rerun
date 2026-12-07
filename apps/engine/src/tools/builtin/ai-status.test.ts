@@ -19,7 +19,7 @@ vi.mock('../../runtime/hub.js', () => ({
 }))
 vi.mock('../../connections/registry.js', () => ({ listConnections: async () => connections.list }))
 vi.mock('../../connections/default.js', () => ({ readBoxDefault: async () => ({ connectionId: 'claude-1', model: 'claude-sonnet-4-5' }) }))
-vi.mock('../../agents/rerun-upstream.js', () => ({ answeringModel: async (provider: string, model: string) => (provider === 'rerun' ? 'upstream/balanced-model' : model) }))
+vi.mock('../../agents/rerun-upstream.js', () => ({ answeringModel: async (provider: string, model: string) => (provider === 'rerun' ? 'upstream/balanced-model' : model), knownRerunCatalog: () => [] }))
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { aiStatusTools } = await import('./ai-status.js')
