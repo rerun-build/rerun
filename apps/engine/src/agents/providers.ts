@@ -278,7 +278,7 @@ export function codexRelayOverrides(mcpServers: RunMcpServer[]): CodexConfigOver
 // (compaction, vision) passes the run's own, the others one of their own making.
 //
 // `readOnly` is a check-in: Codex runs its own shell in a sandbox that writes nowhere.
-export type CliModelOptions = { system?: string; claudeTools?: readonly string[]; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean }
+export type CliModelOptions = { system?: string; claudeTools?: readonly string[]; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; historyAsBlocks?: boolean }
 
 // What a run hands its model beyond the tools: the prompt and the screenshots for the CLIs, the
 // conversation for OpenCode. `effort` reaches the transports that take it in their settings or their
@@ -339,6 +339,10 @@ function claudeProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpS
                 MCP_TOOL_TIMEOUT: String(BRIDGE_TOOL_TIMEOUT_SEC * 1000),
             },
             ...(options.system !== undefined ? { systemPrompt: options.system } : {}),
+            // The history goes as blocks (the patch of `ai-sdk-provider-claude-code`): what the person
+            // wrote and what the model answered, turn after turn. Folded into one string, nothing past
+            // the prompt and the tools was ever read back from the cache.
+            ...(options.historyAsBlocks ? { streamingInput: 'always' as const } : {}),
             ...(allowedTools.length ? { mcpServers: servers, allowedTools } : {}),
             ...(capture ? { ...capture.settings, hooks: withCardTagNudge(capture.settings.hooks) } : {}),
         },
@@ -540,7 +544,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const capture = claudeContextCapture(agent.resolved.connection?.id, onClaudeCompaction)
         // `ultra` is Codex's alone: `runEffort` never hands it to a Claude model.
         const claudeEffort = effort === 'ultra' ? null : effort
-        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: agent.config.tools.web ? CLAUDE_RUN_TOOLS : [] }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
+        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: agent.config.tools.web ? CLAUDE_RUN_TOOLS : [], historyAsBlocks: true }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
         return { model: wrapLanguageModel({ model: claude, middleware: [claudeScreenshotMiddleware, replies.middleware, cardTags, guard] }), close: noClose, contextUsage: capture.read, quickReplies: replies.read }
     }
     // OpenCode runs in Rerun's own loop, on the SDK of whichever format the model is served on.

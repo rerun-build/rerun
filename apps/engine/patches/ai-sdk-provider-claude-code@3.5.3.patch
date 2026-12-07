@@ -1,0 +1,38 @@
+diff --git a/dist/index.cjs b/dist/index.cjs
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -342,9 +342,15 @@
+       accumulatedText = "";
+       emittedText = true;
+     };
++    let previousSide;
+     streamingSegments.forEach((segment, index) => {
+       const segmentText = segment.formatted;
+       if (segmentText) {
++        // rerun patch: what the person wrote and what the model answered go in blocks of their own, so
++        // the next turn opens on the very blocks the previous one sent, and the cache reads them back.
++        const side = segmentText.startsWith("Human: ") ? "human" : "model";
++        if (previousSide && side !== previousSide) flushText();
++        previousSide = side;
+         if (!accumulatedText) {
+           accumulatedText = emittedText ? `
+ 
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -288,9 +288,15 @@
+       accumulatedText = "";
+       emittedText = true;
+     };
++    let previousSide;
+     streamingSegments.forEach((segment, index) => {
+       const segmentText = segment.formatted;
+       if (segmentText) {
++        // rerun patch: what the person wrote and what the model answered go in blocks of their own, so
++        // the next turn opens on the very blocks the previous one sent, and the cache reads them back.
++        const side = segmentText.startsWith("Human: ") ? "human" : "model";
++        if (previousSide && side !== previousSide) flushText();
++        previousSide = side;
+         if (!accumulatedText) {
+           accumulatedText = emittedText ? `
+ 

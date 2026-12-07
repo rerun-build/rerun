@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
     test: {
+        // Run through Vite rather than loaded as is, so a test can stand in for the Agent SDK it
+        // drives and read the prompt it builds (`claude-history-blocks.test.ts`).
+        server: { deps: { inline: ['ai-sdk-provider-claude-code'] } },
         coverage: {
             provider: 'v8',
             include: ['src/**/*.ts'],

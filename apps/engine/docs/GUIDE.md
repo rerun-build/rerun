@@ -310,6 +310,14 @@ A conversation that fills the model's window is summarised by the run's own mode
 
 Each compaction streams a `data-compaction` part (`running`, then `done` or `error`), which the chat shows among the steps. What its summary cost is recorded as a row of `run_steps` with `finish_reason` `compaction`, numbered like the step it follows, and counted in the cost of the run. Its tokens are not added to the run's. A model that writes something else than the summary it was asked for (a tool call, an answer, nothing) leaves the conversation as it was: the run goes on uncompacted and no checkpoint is saved.
 
+### Prompt cache
+
+Every request is built so that the next one opens on the same bytes, and the provider reads the conversation back from its cache instead of billing it again.
+
+- **Anthropic models** (`anthropic`, an Anthropic model on `openrouter` and on `rerun`, marked by the hub) get a breakpoint on each system block and one on the last message, moved on every step (`src/agents/caching.ts`, `withAnthropicCacheBreakpoints` in `@rerun/contracts`). The breakpoints live an hour. A run nobody waits on (a routine, a webhook, a coworker's call, a check-in: `cachesBriefly` in `src/runtime/context.ts`) asks five minutes for the last one: what it adds is read by its next step and by nobody after it, and a five-minute write costs 1.25 times the input where an hour costs twice. Its system blocks keep the hour, since the next run of the same coworker reads them. On `rerun` the engine says so in the `x-rerun-cache-ttl` header; a hub that does not read it keeps the hour.
+- **The `claude` CLI** gets the history as blocks (`streamingInput: 'always'` and the patch of `ai-sdk-provider-claude-code` in `patches/`): what the person wrote and what the model answered alternate, so the next turn opens on the blocks the previous one sent. The CLI keeps one lifetime for all its breakpoints, so it stays on the hour: five minutes would lose the prompt the next run of the coworker reads again.
+- **The state of the workspace** never sits in the system prompt (see *System prompt*): a memory written or a table created would change the start of every request.
+
 ---
 
 ## 8. Tools
