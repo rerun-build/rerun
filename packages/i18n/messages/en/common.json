@@ -1,6 +1,8 @@
 {
     "_context": {
-        "crash.body": "Full-page error screen after the app crashed."
+        "crash.body": "Full-page error screen after the app crashed.",
+        "readFailed.title": "Shown in place of a list or a panel whose content could not be loaded.",
+        "readFailed.retry": "Button that loads the content again."
     },
     "save": "Save",
     "saving": "Saving",
@@ -15,5 +17,10 @@
         "title": "Something went wrong",
         "body": "This page hit an unexpected error. Your coworkers and their work are safe. Reload to pick up where you left off.",
         "reload": "Reload"
+    },
+    "readFailed": {
+        "title": "Could not load this",
+        "description": "Check your connection, then try again.",
+        "retry": "Try again"
     }
 }

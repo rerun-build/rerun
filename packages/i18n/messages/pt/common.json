@@ -12,5 +12,10 @@
         "title": "Algo deu errado",
         "body": "Esta página encontrou um erro inesperado. Seus coworkers e o trabalho deles estão seguros. Recarregue para continuar de onde parou.",
         "reload": "Recarregar"
+    },
+    "readFailed": {
+        "title": "Não foi possível carregar",
+        "description": "Verifique sua conexão e tente novamente.",
+        "retry": "Tentar novamente"
     }
 }

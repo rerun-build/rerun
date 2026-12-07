@@ -12,5 +12,10 @@
         "title": "Une erreur est survenue",
         "body": "Cette page a rencontré une erreur inattendue. Vos coworkers et leur travail sont intacts. Rechargez pour reprendre là où vous en étiez.",
         "reload": "Recharger"
+    },
+    "readFailed": {
+        "title": "Impossible de charger ceci",
+        "description": "Vérifiez votre connexion, puis réessayez.",
+        "retry": "Réessayer"
     }
 }

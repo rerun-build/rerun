@@ -12,5 +12,10 @@
         "title": "Etwas ist schiefgelaufen",
         "body": "Auf dieser Seite ist ein unerwarteter Fehler aufgetreten. Deine Coworker und ihre Arbeit sind sicher. Lade neu, um dort weiterzumachen, wo du aufgehört hast.",
         "reload": "Neu laden"
+    },
+    "readFailed": {
+        "title": "Konnte nicht geladen werden",
+        "description": "Prüfe deine Verbindung und versuche es dann erneut.",
+        "retry": "Erneut versuchen"
     }
 }

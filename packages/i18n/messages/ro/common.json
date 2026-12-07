@@ -12,5 +12,10 @@
         "title": "A apărut o problemă",
         "body": "Această pagină a întâmpinat o eroare neașteptată. Coworkerii dumneavoastră și munca lor sunt în siguranță. Reîncărcați pentru a continua de unde ați rămas.",
         "reload": "Reîncărcați"
+    },
+    "readFailed": {
+        "title": "Nu s-a putut încărca",
+        "description": "Verificați conexiunea, apoi încercați din nou.",
+        "retry": "Încercați din nou"
     }
 }

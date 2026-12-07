@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
+import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing'
@@ -190,9 +191,9 @@ export function InvoicesPanel({ state, data }: { state: Pick<SubscriptionState, 
 export function ReferralPanel({ data }: PanelProps) {
     const t = useTranslations('billing.tiles.referral')
     const tReferrals = useTranslations('billing.plan.referrals')
-    const { overview, failed } = data.referrals
+    const { overview, error, retry } = data.referrals
 
-    if (failed) return <Explain>{tReferrals('loadFailed')}</Explain>
+    if (error) return <ReadError error={error} onRetry={retry} />
     if (!overview) {
         return (
             <Panel>

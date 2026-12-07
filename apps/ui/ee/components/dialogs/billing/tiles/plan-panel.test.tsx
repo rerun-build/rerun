@@ -38,7 +38,7 @@ const ACTIVE: SubscriptionState = {
 const DATA: TilesData = {
     credit: { status: 'loading' } as unknown as TilesData['credit'],
     invoices: [],
-    referrals: { overview: null, failed: false },
+    referrals: { overview: null, error: null, retry: () => {} },
     apps: [],
     appSlots: {},
     trialEndsAt: null,

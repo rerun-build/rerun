@@ -12,5 +12,10 @@
         "title": "Er ging iets mis",
         "body": "Deze pagina liep tegen een onverwachte fout aan. Je coworkers en hun werk zijn veilig. Laad opnieuw om verder te gaan waar je was.",
         "reload": "Opnieuw laden"
+    },
+    "readFailed": {
+        "title": "Kon dit niet laden",
+        "description": "Controleer je verbinding en probeer het opnieuw.",
+        "retry": "Opnieuw proberen"
     }
 }

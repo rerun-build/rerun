@@ -12,5 +12,10 @@
         "title": "Bir sorun oluştu",
         "body": "Bu sayfada beklenmeyen bir hata oluştu. Coworker'larınız ve çalışmaları güvende. Kaldığınız yerden devam etmek için yeniden yükleyin.",
         "reload": "Yeniden yükle"
+    },
+    "readFailed": {
+        "title": "Yüklenemedi",
+        "description": "Bağlantınızı kontrol edip tekrar deneyin.",
+        "retry": "Tekrar dene"
     }
 }

@@ -1,7 +1,7 @@
 'use client'
 
-import { useErrorText } from '@/hooks/useErrorText'
-import * as React from 'react'
+import { RefusalError, useErrorText } from '@/hooks/useErrorText'
+import { useActionRead } from '@/hooks/useActionRead'
 import { toast } from 'sonner'
 import { Badge } from '@rerun/ui/primitives'
 import { listAgentSharesAction, revokeAgentShareAction } from '@/app/api/_actions/agent-share.actions'
@@ -9,8 +9,10 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { PanelRow } from '@/components/ui/panel-row'
+import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { CheckIcon, CopyIcon, Trash2Icon } from '@/lib/icons'
 import type { WorkspaceShare } from '@/lib/agents/share-read'
@@ -20,23 +22,19 @@ import { useTranslations } from 'next-intl'
 // A link has no expiry, so revoking is the only way it ever ends: it has to be reachable from the
 // agent it came from, not only from the dialog that created it.
 export function SharedLinksSection({ agentId }: { agentId: string }) {
-    const [shares, setShares] = React.useState<WorkspaceShare[] | null>(null)
     const canManage = useCanManageAgent(agentId)
     const t = useTranslations('agent.sharedLinksSection')
     const errorText = useErrorText()
     const tShared = useTranslations('agent.modelsShared')
-
-    React.useEffect(() => {
-        let cancelled = false
-        void listAgentSharesAction().then(result => {
-            // Filtered on the id rather than the name: two agents can share a name, and the name on
-            // a link is the one frozen when it was made.
-            if (!cancelled) setShares(result.ok ? result.shares.filter(share => share.sourceAgentId === agentId) : [])
-        })
-        return () => {
-            cancelled = true
-        }
-    }, [agentId])
+    // A workspace whose links are switched off refuses the read: nothing to list, nothing to say.
+    const { shareLinks } = useWorkspaceFeatures()
+    const { data: shares, error, retry, update } = useActionRead(shareLinks ? agentId : null, async () => {
+        const result = await listAgentSharesAction()
+        if (!result.ok) throw new RefusalError(result)
+        // Filtered on the id rather than the name: two agents can share a name, and the name on
+        // a link is the one frozen when it was made.
+        return result.shares.filter(share => share.sourceAgentId === agentId)
+    })
 
     async function revoke(shareId: string) {
         const result = await revokeAgentShareAction(shareId)
@@ -44,11 +42,13 @@ export function SharedLinksSection({ agentId }: { agentId: string }) {
             toast.error(t('revokeFailed'), { description: errorText(result) })
             return
         }
-        setShares(current => (current ?? []).filter(share => share.id !== shareId))
+        update(current => current.filter(share => share.id !== shareId))
         toast.success(t('revoked'), { description: t('revokedDescription') })
     }
 
-    if (shares === null) return <Skeleton className="h-14 w-full" />
+    if (!shareLinks) return null
+    if (error) return <ReadError error={error} onRetry={retry} />
+    if (shares === undefined) return <Skeleton className="h-14 w-full" />
     if (shares.length === 0) return null
 
     return (

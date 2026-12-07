@@ -1,50 +1,42 @@
 'use client'
 
-import { useErrorText } from '@/hooks/useErrorText'
+import { RefusalError, useErrorText } from '@/hooks/useErrorText'
+import { useActionRead } from '@/hooks/useActionRead'
 import { isSetupAnswered } from '@rerun/contracts'
 import { getAgentDetailAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
 import { invalidateAgentContext } from '@/hooks/useAgentContext'
 import { AgentSetupFields, type AgentSetupDraft } from '@/components/agent/AgentSetupFields'
 import { Button } from '@/components/ui/button'
+import { ReadError } from '@/components/ui/read-error'
 import { SkeletonForm } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import { CheckIcon, Loader2Icon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export function AgentPanelSetup({ agentId }: { agentId: string }) {
     const boxManageReason = useBoxManageReason()
     const t = useTranslations('agent.agentPanelSetup')
     const errorText = useErrorText()
-    const [draft, setDraft] = useState<AgentSetupDraft>({ required: null, prompt: '' })
-    const [loading, setLoading] = useState(true)
+    const [edited, setEdited] = useState<{ agentId: string; draft: AgentSetupDraft } | null>(null)
     const [saving, setSaving] = useState(false)
     const [saved, setSaved] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const canManage = useCanManageAgent(agentId)
-
-    useEffect(() => {
-        let cancelled = false
-        setLoading(true)
-        getAgentDetailAction(agentId)
-            .then(detail => {
-                if (cancelled) return
-                if (!detail) {
-                    setError(t('unreachable'))
-                    return
-                }
-                setDraft({ required: detail.config.setup.required, prompt: detail.install })
-            })
-            .catch(() => !cancelled && setError(t('unreachable')))
-            .finally(() => !cancelled && setLoading(false))
-        return () => {
-            cancelled = true
-        }
-    }, [agentId, t])
+    // An engine that does not answer leaves nothing to edit: an empty form saved over the real setup
+    // would wipe it.
+    const read = useActionRead(agentId, async (): Promise<AgentSetupDraft> => {
+        const detail = await getAgentDetailAction(agentId)
+        if (!detail) throw new RefusalError({ error: t('unreachable') })
+        return { required: detail.config.setup.required, prompt: detail.install }
+    })
+    const draft = (edited?.agentId === agentId ? edited.draft : undefined) ?? read.data
+    const setDraft = (next: AgentSetupDraft) => setEdited({ agentId, draft: next })
 
     const save = async () => {
+        if (!draft) return
         setError(null)
         setSaving(true)
         // The author never installs their own agent, so it is marked done here and now. Only the
@@ -63,7 +55,15 @@ export function AgentPanelSetup({ agentId }: { agentId: string }) {
         setTimeout(() => setSaved(false), 2000)
     }
 
-    if (loading) {
+    if (read.error && !draft) {
+        return (
+            <div className="p-4">
+                <ReadError error={read.error} onRetry={read.retry} />
+            </div>
+        )
+    }
+
+    if (!draft) {
         return (
             <div className="flex flex-col gap-4 p-4">
                 <SkeletonForm />

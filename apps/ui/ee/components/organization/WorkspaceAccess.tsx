@@ -3,16 +3,16 @@
 import type { WorkspaceFeatures } from '@rerun/contracts'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { ReadError } from '@/components/ui/read-error'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { loadWorkspaceAccessAction, saveWorkspaceAccessAction } from '@/ee/actions/organization.actions'
 import { CONSOLE_SECTIONS } from '@/ee/lib/organizations/console-routes'
-import type { WorkspaceAccess as Access } from '@/ee/services/organization-workspace-access.service'
-import { useErrorText } from '@/hooks/useErrorText'
-import type { ActionFailure } from '@/lib/i18n/action-error'
+import { useActionRead } from '@/hooks/useActionRead'
+import { RefusalError, useErrorText } from '@/hooks/useErrorText'
 
 import { AccessEditor, AccessEditorSkeleton } from './AccessEditor'
 import { Section } from './parts'
@@ -25,26 +25,19 @@ export function WorkspaceAccess({ workspaceId, blockReason }: { workspaceId: num
     const t = useTranslations('organization.access')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
-    const [access, setAccess] = useState<Access | null>(null)
-    const [draft, setDraft] = useState<Draft>(null)
+    const [edited, setEdited] = useState<{ workspaceId: number; draft: Draft } | null>(null)
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const [loadFailure, setLoadFailure] = useState<ActionFailure | null>(null)
-
-    useEffect(() => {
-        let cancelled = false
-        void loadWorkspaceAccessAction(workspaceId).then(result => {
-            if (cancelled) return
-            if (!result.ok) return setLoadFailure(result)
-            setAccess(result.access)
-            setDraft(result.access.followsDefaults ? null : result.access.settings.features)
-        })
-        return () => {
-            cancelled = true
-        }
-    }, [workspaceId])
+    const read = useActionRead(String(workspaceId), async () => {
+        const result = await loadWorkspaceAccessAction(workspaceId)
+        if (!result.ok) throw new RefusalError(result)
+        return result.access
+    })
+    const access = read.data ?? null
 
     const saved: Draft = access && !access.followsDefaults ? access.settings.features : null
+    const draft = edited?.workspaceId === workspaceId ? edited.draft : saved
+    const setDraft = (next: Draft) => setEdited({ workspaceId, draft: next })
     const dirty = access !== null && JSON.stringify(draft) !== JSON.stringify(saved)
 
     async function save() {
@@ -53,8 +46,8 @@ export function WorkspaceAccess({ workspaceId, blockReason }: { workspaceId: num
         const result = await saveWorkspaceAccessAction(workspaceId, draft === null ? null : { features: draft })
         setSaving(false)
         if (!result.ok) return setError(errorText(result))
-        setAccess(result.access)
-        setDraft(result.access.followsDefaults ? null : result.access.settings.features)
+        read.update(() => result.access)
+        setEdited(null)
     }
 
     return (
@@ -74,7 +67,7 @@ export function WorkspaceAccess({ workspaceId, blockReason }: { workspaceId: num
             }
         >
             {access === null ? (
-                <div className="pt-4">{loadFailure ? <p className="text-sm text-destructive">{errorText(loadFailure)}</p> : <AccessEditorSkeleton />}</div>
+                <div className="pt-4">{read.error ? <ReadError error={read.error} onRetry={read.retry} /> : <AccessEditorSkeleton />}</div>
             ) : (
                 <div className="space-y-6 pt-4">
                     {error && <p className="text-sm text-destructive">{error}</p>}
