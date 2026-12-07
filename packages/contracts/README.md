@@ -29,8 +29,25 @@ pnpm --filter @rerun/contracts dev         # tsc --watch while you work on it
 pnpm --filter @rerun/contracts clean       # drop dist/
 ```
 
-The Docker image of the hub, the EAS builds (`eas-build-post-install`) and `pnpm dev:desktop` build it
-themselves. It has no tests of its own: the engine and the hub test what they do with it.
+The Docker image of the hub, the EAS builds (`eas-build-post-install`), `pnpm typecheck`, `pnpm dev:ui`,
+`pnpm dev:engine` and `pnpm dev:desktop` build it themselves.
+
+## Entries
+
+`@rerun/contracts` exports everything. Two subpaths hold what not every side should load:
+
+- `@rerun/contracts/browser`: code that reads `document` or `window` (consent, session hint, ad pixels,
+  the shared cookies).
+- `@rerun/contracts/display`: what the web app and the mobile app show the same way (tool labels, the
+  copy of a failed run, the scroll cue, the team's empty state).
+
+A new subpath is a file of `src/` re-exporting its modules, plus its line in `exports` of `package.json`.
+
+## Tests
+
+The package has no test runner of its own: its `*.test.ts` (prices, credits, white label tiers, paid
+data quotes) run with the hub's suite, `pnpm --filter rerun exec vitest run ../../packages/contracts/src`.
+`src/dist.test.ts` fails when `dist/` no longer exports what `src/` does: run `pnpm build:contracts`.
 
 ## Rules
 

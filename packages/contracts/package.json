@@ -11,6 +11,16 @@
             "types": "./dist/index.d.ts",
             "import": "./dist/index.js",
             "default": "./dist/index.js"
+        },
+        "./browser": {
+            "types": "./dist/browser.d.ts",
+            "import": "./dist/browser.js",
+            "default": "./dist/browser.js"
+        },
+        "./display": {
+            "types": "./dist/display.d.ts",
+            "import": "./dist/display.js",
+            "default": "./dist/display.js"
         }
     },
     "files": ["dist"],

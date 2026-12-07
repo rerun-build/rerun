@@ -6,7 +6,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-health-'))
 process.env.RERUN_API_KEY = 'secret'
 
 const { describe, expect, it, vi } = await import('vitest')
-const { ENGINE_CAPABILITY_ARTIFACT_UPDATE, ENGINE_CAPABILITY_SCHEDULE_WEEKS, ENGINE_CAPABILITY_DEEP_EFFORT, ENGINE_CAPABILITY_FILES_STREAM, ENGINE_CAPABILITY_FILES_ZIP, ENGINE_CAPABILITY_FOREMAN_COWORKER, ENGINE_CAPABILITY_FOREMAN_FILES, ENGINE_CAPABILITY_MCP_FILE_SECRETS, ENGINE_CAPABILITY_MESSAGE_EDIT, ENGINE_CAPABILITY_SCHEDULE_RENAME, ENGINE_CAPABILITY_SCRIPT_ROUTINES, ENGINE_CAPABILITY_SERVICE_TARGET, ENGINE_CAPABILITY_SIDE_QUESTION, ENGINE_CAPABILITY_OPENCODE, ENGINE_CAPABILITY_REMOTE_COMPUTERS, ENGINE_CAPABILITY_VAULT_INSTANCE, ENGINE_CAPABILITY_VAULT_RENAME } = await import('@rerun/contracts')
+const { healthSchema, ENGINE_CAPABILITY_ARTIFACT_UPDATE, ENGINE_CAPABILITY_SCHEDULE_WEEKS, ENGINE_CAPABILITY_DEEP_EFFORT, ENGINE_CAPABILITY_FILES_STREAM, ENGINE_CAPABILITY_FILES_ZIP, ENGINE_CAPABILITY_FOREMAN_COWORKER, ENGINE_CAPABILITY_FOREMAN_FILES, ENGINE_CAPABILITY_MCP_FILE_SECRETS, ENGINE_CAPABILITY_MESSAGE_EDIT, ENGINE_CAPABILITY_SCHEDULE_RENAME, ENGINE_CAPABILITY_SCRIPT_ROUTINES, ENGINE_CAPABILITY_SERVICE_TARGET, ENGINE_CAPABILITY_SIDE_QUESTION, ENGINE_CAPABILITY_OPENCODE, ENGINE_CAPABILITY_REMOTE_COMPUTERS, ENGINE_CAPABILITY_VAULT_INSTANCE, ENGINE_CAPABILITY_VAULT_RENAME } = await import('@rerun/contracts')
 const { createServer } = await import('../server.js')
 const { claimSession, registerRunAbort, releaseSession, unregisterRunAbort } = await import('../../runtime/run-control.js')
 const { buildCommit, processStartedAt } = await import('../../runtime/build-info.js')
@@ -26,6 +26,11 @@ async function health(): Promise<Health> {
 describe('GET /health', () => {
     it('answers without the API key', async () => {
         expect((await app.request('/health')).status).toBe(200)
+    })
+
+    it('answers the contract the hub parses, with no field the contract does not name', async () => {
+        const body = await (await app.request('/health')).json()
+        expect(healthSchema.strict().safeParse(body).error).toBeUndefined()
     })
 
     it('says whether the credentials of the box are sealed, and never the key', async () => {

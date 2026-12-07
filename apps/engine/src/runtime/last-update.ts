@@ -1,25 +1,17 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { z } from 'zod'
+import { engineLastUpdateSchema, type EngineLastUpdate } from '@rerun/contracts'
 import { dataDir, lastUpdatePath } from '../config/paths.js'
 import { nowIso } from '../lib/ids.js'
 import { buildCommit, isBuildCommit } from './build-info.js'
 
 // What the last `rerun update` did, for `/health` to tell before the engine restarts (or fails to).
-// `restarting` is the updater's last word: it dies with the service it restarts, so the engine that
-// comes up on the new build turns it into `success` itself.
-export const lastUpdateSchema = z.object({
-    status: z.enum(['running', 'error', 'restarting', 'success']),
-    commit: z.string().nullable(),
-    error: z.string().optional(),
-    at: z.string(),
-})
-export type LastUpdate = z.infer<typeof lastUpdateSchema>
+export type LastUpdate = EngineLastUpdate
 
 export function readLastUpdate(): LastUpdate | null {
     const path = lastUpdatePath()
     if (!existsSync(path)) return null
     try {
-        return lastUpdateSchema.parse(JSON.parse(readFileSync(path, 'utf8')))
+        return engineLastUpdateSchema.parse(JSON.parse(readFileSync(path, 'utf8')))
     } catch {
         return null
     }

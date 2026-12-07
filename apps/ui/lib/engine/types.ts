@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import {
-    engineSecretsHealthSchema,
+    engineLastUpdateSchema,
     machineResourcesSchema,
     toolsListSchema,
     mcpServerStatusListSchema,
@@ -153,37 +153,8 @@ export type EngineToolCall = ToolCall
 
 export const engineUploadResultSchema = z.object({ path: z.string(), bytes: z.number() })
 
-// What the last `rerun update` on a box did; `restarting` is the updater's last word before the
-// service restart kills it, the engine that comes back settles it.
-const engineLastUpdateSchema = z.object({
-    status: z.enum(['running', 'error', 'restarting', 'success']),
-    commit: z.string().nullable(),
-    error: z.string().optional(),
-    at: z.string(),
-})
-
-export const engineHealthSchema = z.object({
-    status: z.string(),
-    activeAgents: z.number(),
-    activeRuns: z.number().optional(),
-    // Commands a coworker left running, which hold a restart back like a run. Absent before RER-780.
-    backgroundCommands: z.number().optional(),
-    capabilities: z.array(z.string()).default([]),
-    commit: z.string().nullable().optional(),
-    startedAt: z.string().nullable().optional(),
-    // How the box holds its code: `release` (prebuilt artifact), `monorepo` (git checkout) or `image`.
-    // Absent on an engine that predates artifact updates.
-    layout: z.string().optional(),
-    lastUpdate: engineLastUpdateSchema.nullable().optional(),
-    // Absent on an engine that predates the data-dir migration ladder.
-    dataVersion: z.number().optional(),
-    dataVersionTarget: z.number().optional(),
-    // Absent on an engine that predates the resource monitor.
-    resources: machineResourcesSchema.omit({ top: true }).optional(),
-    // Absent on an engine that predates sealed credentials.
-    secrets: engineSecretsHealthSchema.optional(),
-})
-export type EngineHealth = z.infer<typeof engineHealthSchema>
+export { healthSchema as engineHealthSchema } from '@rerun/contracts'
+export type { Health as EngineHealth } from '@rerun/contracts'
 
 export const machineResourcesAnswerSchema = z.object({ resources: machineResourcesSchema.nullable() })
 

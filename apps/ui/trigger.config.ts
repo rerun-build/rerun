@@ -3,9 +3,7 @@ import { fileURLToPath } from "node:url";
 import { esbuildPlugin } from "@trigger.dev/build/extensions";
 import { defineConfig } from "@trigger.dev/sdk/v3";
 
-const CONTRACTS_SOURCE_ENTRY = fileURLToPath(
-  new URL("../../packages/contracts/src/index.ts", import.meta.url),
-);
+const CONTRACTS_SOURCE = fileURLToPath(new URL("../../packages/contracts/src/", import.meta.url));
 const APP_DIR = fileURLToPath(new URL(".", import.meta.url));
 const EXTERNAL_PACKAGES = ["sharp", "apify-client", "ssh2"];
 const CLOUD_DIR = fileURLToPath(new URL("../../cloud/", import.meta.url));
@@ -52,7 +50,9 @@ export default defineConfig({
       esbuildPlugin({
         name: "rerun-contracts-from-source",
         setup(build) {
-          build.onResolve({ filter: /^@rerun\/contracts$/ }, () => ({ path: CONTRACTS_SOURCE_ENTRY }));
+          build.onResolve({ filter: /^@rerun\/contracts(\/[a-z-]+)?$/ }, args => ({
+            path: `${CONTRACTS_SOURCE}${args.path.split("/")[2] ?? "index"}.ts`,
+          }));
         },
       }),
       // The tasks of the private cloud/ folder take their packages from the app, the same copies its

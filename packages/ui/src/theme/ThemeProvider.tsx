@@ -1,6 +1,6 @@
 'use client'
 
-import { writeSharedCookie } from '@rerun/contracts'
+import { writeSharedCookie } from '@rerun/contracts/browser'
 import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes'
 import { useEffect } from 'react'
 
