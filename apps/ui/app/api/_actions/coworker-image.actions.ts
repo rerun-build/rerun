@@ -1,0 +1,38 @@
+'use server'
+
+import type { CoworkerLook, OrganizationCoworkerImage } from '@rerun/contracts'
+import { z } from 'zod'
+
+import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { uploadCoworkerImage, wearCoworkerImage } from '@/app/api/_services/coworker-picture.service'
+import { coworkerImagesOfWorkspace, imageFileOf } from '@/ee/services/organization-coworker-images.service'
+import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+
+type LookResult = { ok: true; look: CoworkerLook | null } | ActionFailure
+
+// The images the organization of the open workspace offers its coworkers.
+export async function listCoworkerImagesAction(): Promise<OrganizationCoworkerImage[]> {
+    return (await coworkerImagesOfWorkspace(await requireWorkspaceId()))?.images ?? []
+}
+
+export async function wearCoworkerImageAction(agentId: string, imageId: string | null): Promise<LookResult> {
+    try {
+        const agent = await assertAgentInWorkspace(agentId, 'manage')
+        return { ok: true, look: await wearCoworkerImage(agent, z.string().min(1).max(64).nullable().parse(imageId)) }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+// `image` is the file picked for this coworker alone.
+export async function uploadCoworkerImageAction(agentId: string, form: FormData): Promise<LookResult> {
+    try {
+        const agent = await assertAgentInWorkspace(agentId, 'manage')
+        const file = form.get('image')
+        if (!(file instanceof File)) throw new AppError('chooseImage')
+        return { ok: true, look: await uploadCoworkerImage(agent, await imageFileOf(file)) }
+    } catch (err) {
+        return failureOf(err)
+    }
+}

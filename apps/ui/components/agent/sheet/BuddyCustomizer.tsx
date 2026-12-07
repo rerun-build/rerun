@@ -1,11 +1,15 @@
 'use client'
 
+import type { OrganizationCoworkerImage } from '@rerun/contracts'
+import { CoworkerPortrait, useCoworkerPortraits } from '@rerun/ui/inbox'
 import { AgentBuddy, FrontBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
-import { useState, type ComponentProps, type CSSProperties } from 'react'
+import { useEffect, useState, type ComponentProps, type CSSProperties } from 'react'
 
+import { listCoworkerImagesAction } from '@/app/api/_actions/coworker-image.actions'
+import { CoworkerImagePicker } from '@/components/agent/CoworkerImagePicker'
 import { CoworkerLookPicker, type CoworkerLookTab } from '@/components/agent/CoworkerLookPicker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
@@ -81,6 +85,57 @@ function StandingBuddy({ agentId, mood, active, editing, showsTop }: StandingBud
     )
 }
 
+// In a white label workspace the card shows the coworker's picture, lifted a little under the pointer.
+function StandingPortrait({ agent, mood, shown }: { agent: IsoAgent; mood: BuddyMood; shown: boolean }) {
+    const side = SIZE + 24
+    return (
+        <span className="relative flex items-center justify-center" style={{ width: side, height: side }}>
+            <SketchCorners shown={shown} />
+            <span className={cn('flex transition-transform duration-300 motion-reduce:transition-none', shown && '-translate-y-1')}>
+                <CoworkerPortrait name={agent.name} imageUrl={agent.look?.image?.url} mood={mood} size={96} />
+            </span>
+        </span>
+    )
+}
+
+// The library is read when the picker opens: an agency's change shows the next time.
+function CoworkerImageEditor({ agent }: { agent: IsoAgent }) {
+    const [library, setLibrary] = useState<OrganizationCoworkerImage[] | null>(null)
+    const [uploading, setUploading] = useState(false)
+    const wearAgentImage = useBoardStore(s => s.wearAgentImage)
+    const uploadAgentImage = useBoardStore(s => s.uploadAgentImage)
+    useEffect(() => {
+        let current = true
+        void listCoworkerImagesAction().then(images => current && setLibrary(images), () => current && setLibrary([]))
+        return () => {
+            current = false
+        }
+    }, [])
+
+    const uploaded = agent.look?.upload ?? null
+    const worn = agent.look?.image ?? null
+    const choices = [...(uploaded ? [uploaded] : []), ...(library ?? [])]
+    const upload = async (file: File) => {
+        setUploading(true)
+        await uploadAgentImage(agent.id, file)
+        setUploading(false)
+    }
+    return (
+        <CoworkerImagePicker
+            name={agent.name}
+            library={(library ?? []).map(image => ({ id: image.id, name: image.name, imageUrl: image.url }))}
+            uploaded={uploaded && { id: uploaded.id, name: agent.name, imageUrl: uploaded.url }}
+            selectedId={worn?.id ?? null}
+            disabled={library === null || uploading}
+            onPick={id => {
+                const chosen = id === null ? null : choices.find(choice => choice.id === id)
+                if (chosen !== undefined) wearAgentImage(agent.id, chosen && { id: chosen.id, url: chosen.url })
+            }}
+            onUpload={file => void upload(file)}
+        />
+    )
+}
+
 function SketchCorners({ shown }: { shown: boolean }) {
     const corner = 'absolute size-3 border-foreground/50'
     return (
@@ -106,6 +161,7 @@ export function BuddyCustomizer({ agent, mood, lockedReason }: BuddyCustomizerPr
     const t = useTranslations('agent.agentCard')
     const narrow = useIsMobile()
     const setAgentLook = useBoardStore(s => s.setAgentLook)
+    const whiteLabel = useCoworkerPortraits() !== null
     const [open, setOpenState] = useState(false)
     const [tab, setTab] = useState<CoworkerLookTab>('color')
     const setOpen = (next: boolean) => {
@@ -116,9 +172,9 @@ export function BuddyCustomizer({ agent, mood, lockedReason }: BuddyCustomizerPr
     const locked = !!lockedReason
     const active = hovered && !locked
     const editing = open && !locked
-    const undressed = agent.look == null
+    const undressed = agent.look == null && !whiteLabel
 
-    const editor = <CoworkerLookPicker agentId={agent.id} look={agent.look ?? null} onChange={look => setAgentLook(agent.id, look)} layout="tabs" onTabChange={setTab} />
+    const editor = whiteLabel ? <CoworkerImageEditor agent={agent} /> : <CoworkerLookPicker agentId={agent.id} look={agent.look ?? null} onChange={look => setAgentLook(agent.id, look)} layout="tabs" onTabChange={setTab} />
 
     const button = (props: ComponentProps<'button'>) => (
         <button
@@ -138,7 +194,7 @@ export function BuddyCustomizer({ agent, mood, lockedReason }: BuddyCustomizerPr
                     <span className="absolute -bottom-1 start-3 size-2 rotate-45 bg-foreground" />
                 </span>
             )}
-            <StandingBuddy agentId={agent.id} mood={mood} active={active} editing={editing} showsTop={editing && tab === 'sticker'} />
+            {whiteLabel ? <StandingPortrait agent={agent} mood={mood} shown={active || editing} /> : <StandingBuddy agentId={agent.id} mood={mood} active={active} editing={editing} showsTop={editing && tab === 'sticker'} />}
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2">
                 <span
                     className={cn(

@@ -6,6 +6,7 @@ import type { KickoffResult } from '@/app/api/_services/kickoff.service'
 import { createAgentWithSetupAction } from '@/app/api/_actions/services.actions'
 import { findIdleSessionsAction } from '@/app/api/_actions/session.actions'
 import { claimSpaceAction, deleteSpaceAction, renameSpaceAction } from '@/app/api/_actions/space.actions'
+import { uploadCoworkerImageAction, wearCoworkerImageAction } from '@/app/api/_actions/coworker-image.actions'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SpaceRect, SpaceSide } from '@/lib/board/space-layout'
 import { installSharedAgentAction } from '@/app/api/_actions/agent-share.actions'
@@ -18,7 +19,7 @@ import { toast } from 'sonner'
 import type { ReactNode } from 'react'
 import { refusalText, translated } from '@/lib/i18n/toast-text'
 import { RefusalError } from '@/hooks/useErrorText'
-import type { CoworkerLook, PinnedModel } from '@rerun/contracts'
+import type { CoworkerImageRef, CoworkerLook, PinnedModel } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createClient } from '@/supabase/client'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -160,6 +161,9 @@ type BoardState = {
     renameAgent: (id: string, name: string) => void
     // Null gives the buddy back the look hashed from its id.
     setAgentLook: (id: string, look: CoworkerLook | null) => void
+    // In a white label workspace: an image of the library or the one uploaded for it, null for its initials.
+    wearAgentImage: (id: string, image: CoworkerImageRef | null) => void
+    uploadAgentImage: (id: string, file: File) => Promise<void>
     removeAgent: (id: string) => void
     setSessionStatus: (sessionId: string, status: SessionStatus) => void
     markSessionsHandled: (sessionIds: string[], statuses?: ReadonlySet<SessionStatus>) => void
@@ -765,6 +769,31 @@ export const useBoardStore = create<BoardState>((set, get) => ({
             })
         }, LOOK_SAVE_DELAY_MS)
         pendingLookSaves.set(id, { timer, previous })
+    },
+
+    wearAgentImage: (id, image) => {
+        const previous = get().agents.find(a => a.id === id)?.look ?? null
+        const wear = (look: CoworkerLook | null) => set(state => ({ agents: state.agents.map(a => (a.id === id ? { ...a, look } : a)) }))
+        if (previous) wear({ ...previous, image: image ?? undefined })
+        void wearCoworkerImageAction(id, image?.id ?? null)
+            .then(result => {
+                if (result.ok) return wear(result.look)
+                wear(previous)
+                toast.error(refusalText(result))
+            })
+            .catch(() => {
+                wear(previous)
+                toast.error(translated('builder.boardToasts.lookFailed'))
+            })
+    },
+
+    uploadAgentImage: async (id, file) => {
+        const form = new FormData()
+        form.set('image', file)
+        const result = await uploadCoworkerImageAction(id, form).catch(() => null)
+        if (!result) return void toast.error(translated('builder.boardToasts.lookFailed'))
+        if (!result.ok) return void toast.error(refusalText(result))
+        set(state => ({ agents: state.agents.map(a => (a.id === id ? { ...a, look: result.look } : a)) }))
     },
 
     // The engine stops the coworker's runs before it lets it go, which takes a few seconds: the board
