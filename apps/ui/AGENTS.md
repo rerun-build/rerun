@@ -67,6 +67,9 @@ quelques pages qui lisent une vraie base).
   est validé, et le build reprend ce même composant sans le réécrire ailleurs.
 - Sa page de lab (`cloud/apps/admin/app/render/lab/<sujet>/`) reste mince : elle importe ce composant
   et ne porte que des fixtures, les états (vide, texte long, erreur, désactivé…) et le toggle de thème.
+- Le lab est supprimé dès que le design est validé, avec ce qu'il était seul à utiliser : ce qui est
+  livré se montre ensuite dans l'app elle-même (`pnpm verify:ui`) ou dans la galerie du kit
+  (`/render/kit`), qui n'est pas un lab et reste.
 - Les variantes de la première version diffèrent vraiment (disposition, idée). Un retour sur un détail
   (libellé, taille, icône, espacement, style d'une case) se tranche en un tour : la version suivante
   montre 3 ou 4 options de ce détail côte à côte, numérotées, et la question les propose toutes.
