@@ -14,6 +14,9 @@ const REFRESH_SKEW_MS = 5 * 60_000
 const IDLE_REFRESH_WINDOW_MS = 4 * 3_600_000
 const IDLE_RETRY_BACKOFF_MS = 10 * 60_000
 const NETWORK_RETRY_DELAYS_MS = [1_000, 4_000]
+// A run waits on the refresh before it starts: an endpoint that never answers must not hold it for
+// as long as the network stack lets a socket hang.
+const REQUEST_TIMEOUT_MS = 10_000
 
 const TOKEN_KEY = 'CLAUDE_CODE_OAUTH_TOKEN'
 const REFRESH_KEY = 'CLAUDE_CODE_OAUTH_REFRESH_TOKEN'
@@ -35,6 +38,8 @@ async function postRefresh(refreshToken: string): Promise<Response> {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ grant_type: 'refresh_token', client_id: CLAUDE_OAUTH_CLIENT_ID, refresh_token: refreshToken }),
+                redirect: 'error',
+                signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
             })
             if (delay === undefined || !isTransient(res.status)) return res
         } catch (err) {

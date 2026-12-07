@@ -175,6 +175,10 @@ describe('refreshing', () => {
         const [url, init] = fetchMock.mock.calls[0]!
         expect(url).toBe('https://platform.claude.com/v1/oauth/token')
         expect(JSON.parse(init.body)).toMatchObject({ grant_type: 'refresh_token', refresh_token: 'old-refresh-token' })
+        // A run waits on this call: an endpoint that never answers, or one that sends the token
+        // elsewhere, must not hold it.
+        expect(init.redirect).toBe('error')
+        expect(init.signal).toBeInstanceOf(AbortSignal)
 
         const fresh = {
             CLAUDE_CODE_OAUTH_TOKEN: 'new-access-token',
