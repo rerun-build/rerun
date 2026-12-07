@@ -8,7 +8,8 @@ import { assertConnectedAccount, connectedAccountEmail, staleAccountLabel } from
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { AppError } from '@/lib/i18n/action-error'
-import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, type ManagedToken, buildManagedAuthorizeUrl, createPkceState, encodeManagedContext, managedCallbackUrl, managedTokenBundle } from '@/lib/managed/oauth'
+import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, type ManagedToken, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl, managedTokenBundle } from '@/lib/managed/oauth'
+import { createPkce } from '@/lib/oauth/pkce'
 import { getManagedProvider } from '@/lib/managed/registry'
 import type { ContextCookie } from '@/lib/oauth/context-cookie'
 import type { AbandonedVaultAccount } from '@/lib/oauth/pending-grant'
@@ -67,7 +68,7 @@ export async function beginVaultManaged(req: Request, workspaceId: number, item:
     if (!item.managed) throw new AppError('vaultEntryOtherServer')
     const { provider: providerId, serverName } = item.managed
     const { oauth, clientId } = configuredProvider(providerId)
-    const { verifier, challenge, state } = createPkceState()
+    const { verifier, challenge, state } = createPkce()
     const ctx: ManagedOAuthContext = { verifier, agentId: '', key: item.id, provider: providerId, serverName, redirectUri: managedCallbackUrl(req, providerId), vault: { itemId: item.id, workspaceId }, ...(mobileGrant ? { mobileGrant } : {}) }
     return { url: buildManagedAuthorizeUrl(oauth, clientId, ctx, challenge, state), cookie: { name: MANAGED_COOKIE_PREFIX + state, value: encodeManagedContext(ctx), path: MANAGED_COOKIE_PATH } }
 }

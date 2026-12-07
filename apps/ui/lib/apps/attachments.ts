@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { transcribeAudio } from '@/lib/ai/transcribe'
-import { site } from '@/lib/site'
+import { appUrl } from '@/lib/app-url'
 import { ATTACHMENT_PATH, ATTACHMENT_REF_KEYS, downloadAttachment, type AttachmentRef } from './linkup/client'
 import type { LinkupAttachment } from './linkup/envelope'
 
@@ -83,7 +83,7 @@ export function attachmentUrl(connectionId: string, ref: AttachmentRef, file: { 
     if (!secret) return null
     const exp = now + ATTACHMENT_URL_TTL_MS
     const token = mintAttachmentTicket({ c: connectionId, r: ref, exp, ...(file.mimeType ? { t: file.mimeType } : {}) }, secret)
-    const base = (process.env.NEXT_PUBLIC_APP_URL ?? site.url).replace(/\/$/, '')
+    const base = appUrl()
     return { url: `${base}/api/public/attachments/${token}/${encodeURIComponent(file.name)}`, expiresAt: new Date(exp).toISOString() }
 }
 

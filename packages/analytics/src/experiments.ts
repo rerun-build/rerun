@@ -4,6 +4,8 @@
 // `localStorage+cookie`, et le localStorage ne traverse pas les sous-domaines.
 //
 // Rien ici n'importe posthog-js : le proxy edge de la landing lit ce fichier.
+import { readCookie, writeSharedCookie } from '@rerun/contracts'
+
 export const EXPERIMENT_COOKIE = 'rerun-ab'
 
 export const EXPERIMENT_COOKIE_MAX_AGE = 90 * 24 * 60 * 60
@@ -120,27 +122,15 @@ export const STALE_EXPERIMENT_PROPERTIES = [
 ]
 
 export function readExperimentCookie(): ExperimentVariants {
-    if (typeof document === 'undefined') return {}
-    const match = document.cookie.match(new RegExp(`(?:^|; )${EXPERIMENT_COOKIE}=([^;]*)`))
-    return parseExperimentCookie(match ? decodeURIComponent(match[1]) : undefined)
+    return parseExperimentCookie(readCookie(EXPERIMENT_COOKIE))
 }
 
 // Mêmes options que le cookie posé par le proxy, sans quoi on poserait un second cookie à côté du
 // sien au lieu de l'écraser.
 export function writeExperimentVariants(variants: ExperimentVariants) {
-    const parts = [
-        `${EXPERIMENT_COOKIE}=${encodeURIComponent(serializeExperimentVariants(variants))}`,
-        'path=/',
-        `max-age=${EXPERIMENT_COOKIE_MAX_AGE}`,
-        'SameSite=Lax',
-    ]
-    if (location.hostname.endsWith('rerun.build')) parts.push('domain=.rerun.build')
-    if (location.protocol === 'https:') parts.push('Secure')
-    document.cookie = parts.join('; ')
+    writeSharedCookie(EXPERIMENT_COOKIE, encodeURIComponent(serializeExperimentVariants(variants)), EXPERIMENT_COOKIE_MAX_AGE)
 }
 
 export function clearExperimentCookie() {
-    const parts = [`${EXPERIMENT_COOKIE}=`, 'path=/', 'max-age=0']
-    if (location.hostname.endsWith('rerun.build')) parts.push('domain=.rerun.build')
-    document.cookie = parts.join('; ')
+    writeSharedCookie(EXPERIMENT_COOKIE, '', 0)
 }

@@ -1,7 +1,7 @@
 // MCP OAuth (authorization-code + PKCE + Dynamic Client Registration), driven by the UI
 // because rerun.build has a domain + TLS the engine (raw IP) does not. The resulting token
 // is handed to the engine token store (apps/engine mcp-auth.ts) — never persisted in
-// Supabase. Mirrors the hand-rolled PKCE style of lib/engine/claude-oauth.ts.
+// Supabase. Its PKCE comes from lib/oauth/pkce.ts, like every other sign-in of the hub.
 //
 // Server-only (uses node:crypto). Import from route handlers.
 //
@@ -25,14 +25,9 @@ import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
 import { RERUN_BRAND } from '@rerun/contracts'
-import { createHash, randomBytes } from 'node:crypto'
 import { isIP } from 'node:net'
 
 const trimSlash = (s: string) => s.replace(/\/+$/, '')
-
-export function base64url(buf: Buffer): string {
-    return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
 
 export const OAUTH_COOKIE_PREFIX = 'mcp_oauth_'
 export const OAUTH_COOKIE_PATH = '/api/mcp/oauth'
@@ -465,13 +460,6 @@ function clientSecretFor(ref: ClientRef): string | undefined {
 // The secret the engine token store keeps to refresh on its own.
 export function engineClientSecret(ref: ClientRef): string | undefined {
     return clientSecret(ref, true)
-}
-
-export function createPkce(): { verifier: string; challenge: string; state: string } {
-    const verifier = base64url(randomBytes(32))
-    const challenge = base64url(createHash('sha256').update(verifier).digest())
-    const state = base64url(randomBytes(24))
-    return { verifier, challenge, state }
 }
 
 export function buildAuthorizeUrl(metadata: DiscoveredMetadata & Pick<SignInEndpoints, 'authorizeParams'>, ctx: OAuthContext, challenge: string, state: string): string {

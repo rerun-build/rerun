@@ -1,3 +1,5 @@
+import { readCookie, writeSharedCookie } from './shared-cookie.js'
+
 // Whether a visitor objects to the analytics stack (PostHog plus the `rr_*` funnel cookies). The
 // model is opt-out: the stack runs until it is refused, and the banner is still shown to everyone
 // the EEA and the UK owe one so the refusal is one click away.
@@ -101,24 +103,14 @@ export function parseConsentCookie(raw: string | undefined | null): ConsentDecis
 }
 
 export function readConsentCookie(): ConsentDecision | undefined {
-    if (typeof document === 'undefined') return undefined
-    const match = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=([^;]*)`))
-    return parseConsentCookie(match ? decodeURIComponent(match[1]) : undefined)
+    return parseConsentCookie(readCookie(CONSENT_COOKIE))
 }
 
 // The timestamp is the proof the decision is asked for by article 7(1) GDPR. Same option set as
 // the bootstrap script, without which this would write a second cookie beside its one instead of
 // overwriting it.
 export function writeConsentCookie(decision: ConsentDecision) {
-    const parts = [
-        `${CONSENT_COOKIE}=${CONSENT_VERSION}:${decision}:${Date.now()}`,
-        'path=/',
-        `max-age=${CONSENT_COOKIE_MAX_AGE}`,
-        'SameSite=Lax',
-    ]
-    if (location.hostname.endsWith('rerun.build')) parts.push('domain=.rerun.build')
-    if (location.protocol === 'https:') parts.push('Secure')
-    document.cookie = parts.join('; ')
+    writeSharedCookie(CONSENT_COOKIE, `${CONSENT_VERSION}:${decision}:${Date.now()}`, CONSENT_COOKIE_MAX_AGE)
 }
 
 // Browser-only, and never during a render: the landing is prerendered and served from a CDN, so a

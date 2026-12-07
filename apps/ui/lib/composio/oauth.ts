@@ -5,7 +5,6 @@
 // Server-only. Import from route handlers.
 
 import { appOrigin } from '@/lib/managed/oauth'
-import { base64url } from '@/lib/mcp-oauth'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import { randomBytes } from 'node:crypto'
 
@@ -32,7 +31,7 @@ export type ComposioOAuthContext = {
 }
 
 export function createComposioState(): string {
-    return base64url(randomBytes(24))
+    return randomBytes(24).toString('base64url')
 }
 
 export function composioCallbackUrl(req: Request, state: string): string {

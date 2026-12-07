@@ -1,4 +1,4 @@
-import { site } from '@/lib/site'
+import { appUrl } from '@/lib/app-url'
 
 // The Slack app of one coworker, as the App Manifest API takes it
 // (https://docs.slack.dev/reference/app-manifest). Pure: the same coworker gives the same manifest,
@@ -38,7 +38,7 @@ export const SLACK_BOT_EVENTS = ['app_mention', 'message.im', 'message.channels'
 
 // Where Slack posts a coworker's events and sends its OAuth answer: the hub as the internet sees it.
 export function hubPublicUrl(): string {
-    return (process.env.NEXT_PUBLIC_APP_URL ?? site.url).replace(/\/$/, '')
+    return appUrl()
 }
 
 export type CoworkerApp = {

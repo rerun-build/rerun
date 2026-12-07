@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { pkceChallenge } from '@/app/api/_services/desktop-auth.service'
+import { pkceChallenge } from '@/lib/oauth/pkce'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase, keeps, type SupabaseCall } from '@/test/supabase-fake'
 

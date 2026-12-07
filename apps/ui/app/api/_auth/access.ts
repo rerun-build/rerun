@@ -8,20 +8,19 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { selectAll, selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
+import { boxAccessRule, toAccessLevel, type AccessLevel, type BoxAccess } from '@/lib/board/box-access'
 
 // Access by Box. A person reaches a Box, and therefore every coworker in it, or does not; a coworker
-// carries no access of its own. This file is the server's copy of the rule; the database holds the
-// same one in `visible_space_ids()` / `manageable_space_ids()` for RLS, and the board store a third
-// for the buttons. All three must answer the same thing.
+// carries no access of its own. The rule is written once in TypeScript, in lib/board/box-access.ts,
+// for this file and the board's buttons; the database holds the same one in `visible_space_ids()` /
+// `manageable_space_ids()` for RLS. Both must answer the same thing.
 //
 //   admin                                    -> manage
 //   a `space_members` row                    -> its level (use | manage)
 //   scope `all` and the Box open to everyone -> use
 //   otherwise                                -> none
 
-export type BoxAccess = 'none' | 'use' | 'manage'
-export type AccessLevel = 'use' | 'manage'
-export type SpaceVisibility = 'workspace' | 'restricted'
+export { toAccessLevel, toVisibility, type AccessLevel, type BoxAccess, type SpaceVisibility } from '@/lib/board/box-access'
 
 // Who is asking. A person signed in, or the workspace itself: an API key, the onboarding, a foreman
 // turn with no person behind it. The workspace stands for its admins, so it reaches every Box.
@@ -49,14 +48,6 @@ export function deniedCode(err: unknown): DeniedCode | undefined {
     if (err instanceof AccessDeniedError) return 'forbidden'
     if (err instanceof AuthorizationError && !(err instanceof UnauthenticatedError)) return 'not_found'
     return undefined
-}
-
-export function toVisibility(value: string | null | undefined): SpaceVisibility {
-    return value === 'restricted' ? 'restricted' : 'workspace'
-}
-
-export function toAccessLevel(value: string | null | undefined): AccessLevel | null {
-    return value === 'manage' || value === 'use' ? value : null
 }
 
 export function workspaceActor(workspaceId: number): Actor {
@@ -94,10 +85,7 @@ export async function requireLightSessionActor(): Promise<UserActor> {
 // The rule itself, with every input already read. Pure, so the matrix is tested without a database.
 export function boxAccessOf(actor: Actor, space: { workspace_id: number; visibility: string | null }, grant: AccessLevel | null): BoxAccess {
     if (space.workspace_id !== actor.workspaceId) return 'none'
-    if (isAdminActor(actor)) return 'manage'
-    if (grant) return grant
-    if (actor.kind === 'user' && actor.boxScope === 'all' && toVisibility(space.visibility) === 'workspace') return 'use'
-    return 'none'
+    return boxAccessRule({ admin: isAdminActor(actor), grant, boxScope: actor.kind === 'user' ? actor.boxScope : 'all', visibility: space.visibility })
 }
 
 export function hasAccess(have: BoxAccess, need: AccessLevel): boolean {

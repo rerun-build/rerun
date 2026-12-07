@@ -36,7 +36,7 @@ import {
 import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
 import { createTrigger as engineCreateTrigger } from '@/lib/engine/client'
 import { readRegistry } from '@/lib/services/registry'
-import { site } from '@/lib/site'
+import { appUrl } from '@/lib/app-url'
 import { AppError, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -56,7 +56,7 @@ function linkupAccountName(connectionId: string): string {
 }
 
 function webhookUrl(): string {
-    return `${(process.env.NEXT_PUBLIC_APP_URL ?? site.url).replace(/\/$/, '')}/api/webhooks/linkup`
+    return `${appUrl()}/api/webhooks/linkup`
 }
 
 export type AppRefusalReason = 'needs_slot' | 'not_entitled' | 'paused' | 'too_many_attempts' | 'refused' | 'trial_used' | 'duplicate' | 'unknown'

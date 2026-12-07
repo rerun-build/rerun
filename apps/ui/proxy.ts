@@ -28,6 +28,7 @@ import {
     BRAND_GATE_PARAM,
     brandGateVerdict,
     isGatedPath,
+    sharedCookieDomain,
 } from '@rerun/contracts'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -56,7 +57,7 @@ function brandGate(request: NextRequest): NextResponse {
             path: '/',
             maxAge: BRAND_GATE_MAX_AGE,
             sameSite: 'lax',
-            domain: host.endsWith('rerun.build') ? '.rerun.build' : undefined,
+            domain: sharedCookieDomain(host),
             secure: requestProtocol(request.headers, request.nextUrl.protocol === 'https:' ? 'https' : 'http') === 'https',
         })
     }

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { ManagedOAuthConfig } from '@/lib/managed/types'
-import { type ManagedOAuthContext, buildManagedAuthorizeUrl, createPkceState, decodeManagedContext, encodeManagedContext, exchangeManagedCode, managedCallbackUrl } from './oauth'
+import { type ManagedOAuthContext, buildManagedAuthorizeUrl, decodeManagedContext, encodeManagedContext, exchangeManagedCode, managedCallbackUrl } from './oauth'
 
 const CFG: ManagedOAuthConfig = {
     authorizationEndpoint: 'https://typeform.example/oauth/authorize',
@@ -25,16 +25,6 @@ describe('managedCallbackUrl', () => {
 
     it('answers over http on a local host', () => {
         expect(managedCallbackUrl(new Request('http://x/', { headers: { host: '127.0.0.1:3000' } }), 'p')).toBe('http://127.0.0.1:3000/api/oauth/managed/p/callback')
-    })
-})
-
-describe('createPkceState', () => {
-    it('makes a fresh verifier and state on every call', () => {
-        const a = createPkceState()
-        const b = createPkceState()
-        expect(a.verifier).not.toBe(b.verifier)
-        expect(a.state).not.toBe(b.state)
-        expect(a.challenge).not.toBe(a.verifier)
     })
 })
 

@@ -1,4 +1,4 @@
-import { site } from '@/lib/site'
+import { appUrl } from '@/lib/app-url'
 
 // Rerun Shot: our own URL-in / image-out service (Fastify + Playwright). Anything satori cannot
 // draw - the isogrid board above all - is captured from a real browser instead of redrawn.
@@ -22,7 +22,7 @@ export type Capture = { body: Buffer; contentType: string }
 // internal host of the reverse proxy, so the configured public origin wins.
 function renderOrigin(requestUrl: string): string {
     if (DEV) return new URL(requestUrl).origin
-    return process.env.NEXT_PUBLIC_APP_URL ?? site.url
+    return appUrl()
 }
 
 // `waitFor: null` captures a page we did not write, which carries no ready marker: the service then

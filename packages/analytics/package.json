@@ -17,6 +17,7 @@
         "posthog-js": "^1.301.1"
     },
     "dependencies": {
+        "@rerun/contracts": "workspace:*",
         "posthog-node": "^4.18.0"
     },
     "devDependencies": {

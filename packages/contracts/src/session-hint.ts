@@ -1,3 +1,5 @@
+import { readCookie, writeSharedCookie } from './shared-cookie.js'
+
 // Whether the visitor has a real session on app.rerun.build, told to the landing and to nobody
 // else. The Supabase auth cookie is host-only on the app and must stay that way: widening its
 // domain would hand the refresh token to every sibling subdomain, docs.rerun.build included, which
@@ -25,16 +27,11 @@ export function parseSessionHintCookie(raw: string | undefined | null): boolean 
 }
 
 export function readSessionHint(): boolean {
-    if (typeof document === 'undefined') return false
-    const match = document.cookie.match(new RegExp(`(?:^|; )${SESSION_HINT_COOKIE}=([^;]*)`))
-    return parseSessionHintCookie(match ? decodeURIComponent(match[1]) : undefined)
+    return parseSessionHintCookie(readCookie(SESSION_HINT_COOKIE))
 }
 
 // A cookie scoped to the parent domain is only removed by a write carrying that same domain and
 // path, which is why this cannot be a plain delete.
 export function clearSessionHintCookie() {
-    const parts = [`${SESSION_HINT_COOKIE}=`, 'path=/', 'max-age=0', 'SameSite=Lax']
-    if (location.hostname.endsWith('rerun.build')) parts.push('domain=.rerun.build')
-    if (location.protocol === 'https:') parts.push('Secure')
-    document.cookie = parts.join('; ')
+    writeSharedCookie(SESSION_HINT_COOKIE, '', 0)
 }

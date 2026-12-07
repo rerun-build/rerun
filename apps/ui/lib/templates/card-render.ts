@@ -4,7 +4,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { uploadPublicImage } from '@/lib/images/upload'
 import { CARD_HEIGHT, CARD_SCALE, CARD_THEMES, CARD_WIDTH, type CardTheme } from '@/lib/og/size'
 import { capturePage } from '@/lib/og/shot'
-import { site } from '@/lib/site'
+import { appUrl } from '@/lib/app-url'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -54,13 +54,9 @@ export async function removeCards(supabase: SupabaseClient<Database>, urls: (str
 
 // The job runs outside any request (a write fires it and returns), so there is no incoming URL to
 // derive the origin from: rerun-shot is pointed at the configured public app.
-function appOrigin(): string {
-    return process.env.NEXT_PUBLIC_APP_URL ?? site.url
-}
-
 async function captureTheme(supabase: SupabaseClient<Database>, slug: string, theme: CardTheme): Promise<string> {
     const capture = await capturePage(`/render/templates/${encodeURIComponent(slug)}/card?theme=${theme}`, {
-        requestUrl: appOrigin(),
+        requestUrl: appUrl(),
         width: CARD_WIDTH,
         height: CARD_HEIGHT,
         scale: CARD_SCALE,

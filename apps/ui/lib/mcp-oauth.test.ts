@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, createPkce, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
+import { type OAuthContext, asksForSignIn, buildAuthorizeUrl, callbackUrl, clientMetadataDocument, decodeContext, discoverAuthServer, encodeContext, engineClientSecret, exchangeCode, registerClient, resolveClient } from './mcp-oauth'
 
 const PUBLIC_ADDRESS = [{ address: '93.184.216.34', family: 4 }]
 const dnsMocks = vi.hoisted(() => ({ lookup: vi.fn() }))
@@ -382,15 +382,6 @@ const CTX: OAuthContext = {
     clientId: 'client-1',
     redirectUri: 'https://app.rerun.build/api/mcp/oauth/callback',
 }
-
-describe('createPkce', () => {
-    it('derives the challenge as the url-safe sha256 of the verifier', async () => {
-        const { createHash } = await import('node:crypto')
-        const { verifier, challenge, state } = createPkce()
-        expect(challenge).toBe(createHash('sha256').update(verifier).digest('base64url'))
-        expect(`${verifier}${state}`).toMatch(/^[A-Za-z0-9_-]+$/)
-    })
-})
 
 describe('buildAuthorizeUrl', () => {
     it('carries the PKCE challenge and the resource, and the scope only when set', () => {

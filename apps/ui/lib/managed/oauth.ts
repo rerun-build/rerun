@@ -9,11 +9,9 @@
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
 import type { ManagedOAuthConfig, ManagedProvider } from '@/lib/managed/types'
-import { base64url } from '@/lib/mcp-oauth'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
-import { createHash, randomBytes } from 'node:crypto'
 
 export const MANAGED_COOKIE_PREFIX = 'managed_oauth_'
 export const MANAGED_COOKIE_PATH = '/api/oauth/managed'
@@ -38,13 +36,6 @@ export type ManagedOAuthContext = {
     vault?: { itemId: string; workspaceId: number }
     // Started on an organization's address, where the sign-in is finished.
     host?: HostReturn
-}
-
-export function createPkceState(): { verifier: string; challenge: string; state: string } {
-    const verifier = base64url(randomBytes(32))
-    const challenge = base64url(createHash('sha256').update(verifier).digest())
-    const state = base64url(randomBytes(24))
-    return { verifier, challenge, state }
 }
 
 export const appOrigin = (req: Request): string => requestOrigin(req.headers)

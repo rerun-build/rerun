@@ -1,9 +1,10 @@
 import { APP_URL } from '@/lib/app-url'
 import { isRerunHost } from '@/lib/brand/request-site'
 import { refusal, refusalOf } from '@/lib/i18n/action-error'
-import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, buildManagedAuthorizeUrl, createPkceState, encodeManagedContext, managedCallbackUrl, type ManagedOAuthContext } from '@/lib/managed/oauth'
+import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl, type ManagedOAuthContext } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
-import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, buildAuthorizeUrl, callbackUrl, createPkce, discoverAuthServer, encodeContext, isPreRegistered, resolveClient, withExtraScopes, type OAuthContext } from '@/lib/mcp-oauth'
+import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, buildAuthorizeUrl, callbackUrl, discoverAuthServer, encodeContext, isPreRegistered, resolveClient, withExtraScopes, type OAuthContext } from '@/lib/mcp-oauth'
+import { createPkce } from '@/lib/oauth/pkce'
 import { AppError } from '@/lib/i18n/action-error'
 import { openHostTicket, returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { NextResponse } from 'next/server'
@@ -27,7 +28,7 @@ async function startManaged(back: HostReturn, target: Extract<HostReturn['target
     const clientId = process.env[provider.oauth.clientIdEnv]
     if (!clientId) throw new AppError('providerNotConfigured', { provider: provider.label })
 
-    const { verifier, challenge, state } = createPkceState()
+    const { verifier, challenge, state } = createPkce()
     const ctx: ManagedOAuthContext = { verifier, agentId: back.agentId, key: target.key, provider: target.provider, serverName: target.serverName, redirectUri: managedCallbackUrl(onRerunHost(), target.provider), workspaceId: back.workspaceId, host: back }
     return toProvider(buildManagedAuthorizeUrl(provider.oauth, clientId, ctx, challenge, state), { name: MANAGED_COOKIE_PREFIX + state, value: encodeManagedContext(ctx), path: MANAGED_COOKIE_PATH })
 }

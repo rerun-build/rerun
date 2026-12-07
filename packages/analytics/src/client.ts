@@ -1,6 +1,7 @@
 import posthog from 'posthog-js'
 import type { BeforeSendFn } from 'posthog-js'
-import { SIGNUP_INTENT_COOKIE, sharedCookieDomain as sharedCookieDomainFor, type AnalyticsEventMap, type Attribution, type EventName } from './index'
+import { readCookie, sharedCookieDomain, writeSharedCookie } from '@rerun/contracts'
+import { SIGNUP_INTENT_COOKIE, type AnalyticsEventMap, type Attribution, type EventName } from './index'
 
 // Nothing in here is allowed to touch the browser storage before `startAnalytics` has been called,
 // which the apps do on load for everyone who has not refused: the consent model is opt-out, so
@@ -101,40 +102,19 @@ export function track<E extends EventName>(
     })
 }
 
-function sharedCookieDomain(): string | undefined {
-    if (typeof window === 'undefined') return undefined
-    return sharedCookieDomainFor(window.location.hostname)
-}
-
-function writeCookie(name: string, value: string, maxAgeDays: number) {
-    if (typeof document === 'undefined') return
-    const domain = sharedCookieDomain()
-    const parts = [
-        `${name}=${encodeURIComponent(value)}`,
-        'path=/',
-        `max-age=${maxAgeDays * 24 * 60 * 60}`,
-        'SameSite=Lax',
-    ]
-    if (domain) parts.push(`domain=${domain}`)
-    if (window.location.protocol === 'https:') parts.push('Secure')
-    document.cookie = parts.join('; ')
-}
+const DAY_SECONDS = 24 * 60 * 60
 
 export function setSharedCookie(name: string, value: string, maxAgeDays = 90) {
     if (!storageAllowed) return
-    writeCookie(name, value, maxAgeDays)
+    writeSharedCookie(name, encodeURIComponent(value), maxAgeDays * DAY_SECONDS)
 }
 
 // Deleting is always allowed: withdrawing consent has to be able to clean up after itself.
 export function deleteSharedCookie(name: string) {
-    writeCookie(name, '', 0)
+    writeSharedCookie(name, '', 0)
 }
 
-export function getCookie(name: string): string | undefined {
-    if (typeof document === 'undefined') return undefined
-    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
-    return match ? decodeURIComponent(match[1]) : undefined
-}
+export { readCookie as getCookie }
 
 function referrerDomain(): string | undefined {
     if (typeof document === 'undefined' || !document.referrer) return undefined
@@ -170,7 +150,7 @@ export function rememberAttribution() {
 
 export function persistAttribution() {
     if (!pendingAttribution) return
-    if (getCookie(ATTRIBUTION_COOKIE)) return
+    if (readCookie(ATTRIBUTION_COOKIE)) return
     setSharedCookie(ATTRIBUTION_COOKIE, JSON.stringify(pendingAttribution))
 }
 
@@ -280,7 +260,7 @@ export function identifyPerson(
 function deleteEverywhere(name: string) {
     const base = [`${name}=`, 'path=/', 'max-age=0']
     document.cookie = base.join('; ')
-    const domain = sharedCookieDomain()
+    const domain = sharedCookieDomain(location.hostname)
     if (domain) document.cookie = [...base, `domain=${domain}`].join('; ')
 }
 
@@ -320,7 +300,7 @@ export function stopAnalytics(replay?: PosthogRuntime) {
 }
 
 export function readAttribution(): Attribution {
-    const raw = getCookie(ATTRIBUTION_COOKIE)
+    const raw = readCookie(ATTRIBUTION_COOKIE)
     if (raw) {
         try {
             return JSON.parse(raw) as Attribution

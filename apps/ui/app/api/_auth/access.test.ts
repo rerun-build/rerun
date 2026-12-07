@@ -55,6 +55,11 @@ describe('boxAccessOf', () => {
         expect(boxAccessOf(member('all'), { workspace_id: 1, visibility: null }, null)).toBe('use')
     })
 
+    it('reads a visibility it does not know as closed, as the database does', () => {
+        expect(boxAccessOf(member('all'), { workspace_id: 1, visibility: 'members' }, null)).toBe('none')
+        expect(boxAccessOf(member('all'), { workspace_id: 1, visibility: 'members' }, 'use')).toBe('use')
+    })
+
     it('closes a Box of another workspace to everyone, an admin and a grant included', () => {
         const foreign = { workspace_id: 2, visibility: 'workspace' }
         expect(boxAccessOf(admin, foreign, null)).toBe('none')

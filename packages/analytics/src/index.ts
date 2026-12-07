@@ -4,9 +4,8 @@ export type SignupMethod = 'google' | 'apple' | 'email' | 'phone'
 // `account_created`. Shared across the subdomains, so whoever clears it server-side needs the domain.
 export const SIGNUP_INTENT_COOKIE = 'rr_signup_intent'
 
-export function sharedCookieDomain(hostname: string): string | undefined {
-    return hostname.endsWith('rerun.build') ? '.rerun.build' : undefined
-}
+export { sharedCookieDomain } from '@rerun/contracts'
+
 // Where the account form was shown. Every account is born on the sign-in page since 17/11/2026: the
 // other surfaces (`welcome_wall`, `foreman_intake`, `signin_dialog`, `ready_made_arrival`) only remain
 // in the events sent before.

@@ -13,7 +13,7 @@ import { MOVED_PARAM } from '@/lib/brand/host-paths'
 import { MCP_AUTHORIZE_PATH } from '@/lib/mcp/connect'
 import { LAST_WORKSPACE_COOKIE } from '@/lib/workspace/host-workspace'
 import { routes } from '@/lib/routes'
-import { DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE, parseSessionHintCookie } from '@rerun/contracts'
+import { DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE, parseSessionHintCookie, sharedCookieDomain } from '@rerun/contracts'
 import { createServerClient } from '@supabase/ssr'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { LOCALE_COOKIE, resolveLocale } from '@rerun/i18n'
@@ -101,7 +101,7 @@ function redirectKeepingSession(request: NextRequest, target: string, sessionRes
 
 function cookieDomain(request: NextRequest): string | undefined {
     const host = (requestHost(request.headers) ?? request.nextUrl.hostname).split(':')[0]
-    return host.endsWith('rerun.build') ? '.rerun.build' : undefined
+    return sharedCookieDomain(host)
 }
 
 // The reverse proxy (Traefik, under Dokploy) terminates the TLS and forwards the request in clear: without the forwarded header the

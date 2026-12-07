@@ -1,5 +1,6 @@
 'use client'
 
+import { writeSharedCookie } from '@rerun/contracts'
 import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes'
 import { useEffect } from 'react'
 
@@ -13,10 +14,7 @@ function ThemeCookieSync() {
 
     useEffect(() => {
         if (!theme) return
-        const parts = [`${THEME_COOKIE}=${theme}`, 'path=/', `max-age=${THEME_COOKIE_MAX_AGE}`, 'SameSite=Lax']
-        if (window.location.hostname.endsWith('rerun.build')) parts.push('domain=.rerun.build')
-        if (window.location.protocol === 'https:') parts.push('Secure')
-        document.cookie = parts.join('; ')
+        writeSharedCookie(THEME_COOKIE, theme, THEME_COOKIE_MAX_AGE)
     }, [theme])
 
     return null

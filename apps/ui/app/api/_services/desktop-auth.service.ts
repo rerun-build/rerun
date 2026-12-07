@@ -1,6 +1,7 @@
 import 'server-only'
 import type { Database } from '@/app/api/database.types'
 import { openSessionFor } from '@/lib/auth/open-session'
+import { pkceChallenge } from '@/lib/oauth/pkce'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { DESKTOP_AUTH_CODE_TTL_SECONDS } from '@rerun/contracts'
@@ -25,10 +26,6 @@ export type DesktopAuthRedemption = { ok: true; userId: string } | { ok: false; 
 
 function sha256(value: string): Buffer {
     return createHash('sha256').update(value).digest()
-}
-
-export function pkceChallenge(verifier: string): string {
-    return sha256(verifier).toString('base64url')
 }
 
 export function isPkceChallenge(value: unknown): value is string {

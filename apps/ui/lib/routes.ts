@@ -1,7 +1,9 @@
+import { APP_URL } from '@/lib/app-url'
+
 export const routes = {
     home: '/',
     auth: '/auth',
     authCallback: '/auth/callback',
     authCodeError: '/auth/auth-code-error',
-    app: process.env.NEXT_PUBLIC_APP_URL || 'https://app.rerun.build',
+    app: APP_URL,
 } as const

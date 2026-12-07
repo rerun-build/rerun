@@ -2,7 +2,8 @@ import { assertAgentAccess, signedInUserId } from '@/app/api/_auth/access'
 import { assertCanAdd, readItem, vaultContext } from '@/app/api/_services/vault.service'
 import { beginVaultManaged } from '@/app/api/_services/vault-sign-in.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
-import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, createPkceState, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
+import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
+import { createPkce } from '@/lib/oauth/pkce'
 import { setContextCookie } from '@/lib/oauth/context-cookie'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { requestHostReturn, startOnRerunHost } from '@/lib/oauth/host-sign-in'
@@ -47,7 +48,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
         const from = await requestHostReturn(req)
         if (from) return startOnRerunHost(from, { agentId, workspaceId: actor.workspaceId, userId: signedInUserId(actor) }, { flow: 'managed', provider: providerId, key, serverName })
 
-        const { verifier, challenge, state } = createPkceState()
+        const { verifier, challenge, state } = createPkce()
         const ctx: ManagedOAuthContext = {
             verifier,
             agentId,

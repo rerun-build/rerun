@@ -5,9 +5,10 @@ import { composioConfigured, initiateConnectedAccount } from '@/lib/composio/cli
 import { composioUserForKey } from '@/lib/vault/composio'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
-import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, createPkceState, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
+import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
-import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type OAuthContext, buildAuthorizeUrl, callbackUrl, createPkce, discoverAuthServer, encodeContext, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
+import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type OAuthContext, buildAuthorizeUrl, callbackUrl, discoverAuthServer, encodeContext, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
+import { createPkce } from '@/lib/oauth/pkce'
 import { appReturnUrl } from '@/lib/oauth/app-return'
 import { mintCallbackGrant, verifyConnectTicket, type ConnectTicket } from '@/lib/oauth/mobile-ticket'
 import { openPendingGrant, purgeExpiredGrants } from '@/lib/oauth/pending-grant'
@@ -109,7 +110,7 @@ export async function GET(req: Request) {
             const clientId = process.env[provider.oauth.clientIdEnv]
             if (!clientId) throw new Error(`${provider.label} is not configured on this server.`)
 
-            const { verifier, challenge, state } = createPkceState()
+            const { verifier, challenge, state } = createPkce()
             const ctx: ManagedOAuthContext = { verifier, agentId, key, provider: details.managed.provider, serverName: details.managed.serverName, redirectUri: managedCallbackUrl(req, details.managed.provider), mobileGrant }
             return redirect(buildManagedAuthorizeUrl(provider.oauth, clientId, ctx, challenge, state), { name: MANAGED_COOKIE_PREFIX + state, value: encodeManagedContext(ctx), path: MANAGED_COOKIE_PATH })
         }

@@ -13,9 +13,8 @@
 //
 // This module runs server-side only (uses node:crypto). Import from server actions.
 
-import { createHash, randomBytes } from 'node:crypto'
-
 import { AppError } from '@/lib/i18n/action-error'
+import { createPkce } from '@/lib/oauth/pkce'
 
 export const CLAUDE_OAUTH = {
     clientId: '9d1c250a-e61b-44d9-88ed-5944d1962f5e',
@@ -33,10 +32,6 @@ export const CLAUDE_OAUTH = {
     scope: 'org:create_api_key user:profile user:inference',
 } as const
 
-function base64url(buf: Buffer): string {
-    return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
-
 export type ClaudeOAuthStart = {
     authorizeUrl: string
     // PKCE verifier and state, round-tripped through the client (in React state, single
@@ -48,9 +43,7 @@ export type ClaudeOAuthStart = {
 // Build the authorization URL + PKCE material. `code=true` puts Anthropic's callback in
 // "show the code" mode so the user can copy it.
 export function buildClaudeAuthorize(): ClaudeOAuthStart {
-    const verifier = base64url(randomBytes(32))
-    const challenge = base64url(createHash('sha256').update(verifier).digest())
-    const state = base64url(randomBytes(32))
+    const { verifier, challenge, state } = createPkce({ stateBytes: 32 })
     const params = new URLSearchParams({
         code: 'true',
         client_id: CLAUDE_OAUTH.clientId,

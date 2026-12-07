@@ -10,7 +10,7 @@ import { deletionDayOf } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
-import { site } from '@/lib/site'
+import { APP_URL } from '@/lib/app-url'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What Rerun tells the owners of an organization about what it pays: in Rerun's name, on Rerun's
@@ -18,8 +18,7 @@ import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const APP_ORIGIN = (process.env.NEXT_PUBLIC_APP_URL ?? site.url).replace(/\/$/, '')
-const CONSOLE_URL = `${APP_ORIGIN}${CONSOLE_HOME}`
+const CONSOLE_URL = `${APP_URL}${CONSOLE_HOME}`
 const BILLING_URL = `${CONSOLE_URL}/billing`
 
 type Owner = { email: string; locale: Locale }
