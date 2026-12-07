@@ -4,17 +4,12 @@ import { StepRow } from '@/components/chat/StepRow'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Icon } from '@/components/ui/icon'
 import { Spinner } from '@/components/ui/spinner'
+import type { CompactionData } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { BorderBeam } from '@rerun/ui'
 import { CheckCircle2Icon, ChevronRightIcon, FoldVerticalIcon, XCircleIcon } from '@/lib/icons'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-
-export type CompactionData = {
-    status: 'running' | 'done' | 'error'
-    messagesCompacted?: number
-    tokensRecovered?: number
-}
 
 const COMPACTION_LABEL_KEYS = { running: 'running', error: 'failed', done: 'done' } as const satisfies Record<CompactionData['status'], string>
 

@@ -1,7 +1,8 @@
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { serviceManifestSchema } from '../lib/services/manifest'
 import { createServiceRoleClient } from '../supabase/serviceRole'
 import { selectSingle } from '../supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 // One-shot: pins the email-imap-smtp service to port 587 with STARTTLS. Hetzner drops outbound 25
 // and 465 on every engine host, so a box can only send over 587: the port and encryption fields go
@@ -63,7 +64,7 @@ async function main() {
 
     const { error: updateError } = await supabase
         .from('services')
-        .update<ServiceUpdate>({ manifest: raw as unknown as Json })
+        .update<ServiceUpdate>({ manifest: toJson(raw) })
         .eq('slug', SLUG)
     if (updateError) throw updateError
     console.log(`written on ${process.env.NEXT_PUBLIC_SUPABASE_URL}`)

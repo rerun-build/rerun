@@ -29,6 +29,7 @@ import { isCheckinAnnouncement, openCheckinThread } from '@/lib/foreman/checkin-
 import { generateRunTitle } from '@/lib/ai/generate-run-title'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
 import { ensureSessionRow } from './chat.service'
 import { attempted, sendWithinCap } from './email-cap.service'
@@ -107,8 +108,8 @@ export async function recordNotification(token: string, payload: NotificationPay
         kind: notification.kind,
         source: audience.source,
         message: notification.message,
-        metadata: (notification.metadata ?? null) as unknown as NotificationInsert['metadata'],
-        recipients: recipients as unknown as NotificationInsert['recipients'],
+        metadata: toJson(notification.metadata ?? null),
+        recipients: toJson(recipients),
         notified_at: notification.timestamp,
     })
         .select('id')

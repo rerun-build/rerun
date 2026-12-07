@@ -1,4 +1,6 @@
 import 'server-only'
+import { toJson } from '@rerun/db/json'
+import { z } from 'zod'
 import type { Database, Json } from '@/app/api/database.types'
 import type { McpTokenBundle } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -17,6 +19,31 @@ export type ParkedSignIn =
     | { kind: 'mcp'; serverName: string; mcpUrl?: string; token: McpTokenBundle }
     | { kind: 'managed'; key: string; provider: string; serverName: string; token: Pick<McpTokenBundle, 'accessToken' | 'refreshToken' | 'expiresAt' | 'scope'>; email?: string }
     | { kind: 'composio'; key: string; connectedAccountId: string; accountLabel?: string }
+
+// Loose: the token goes on to the engine with whatever else the provider's exchange put in it.
+const tokenSchema = z.looseObject({
+    accessToken: z.string(),
+    refreshToken: z.string().optional(),
+    expiresAt: z.number().optional(),
+    scope: z.string().optional(),
+    tokenEndpoint: z.string().optional(),
+    clientId: z.string().optional(),
+    clientSecret: z.string().optional(),
+    resource: z.string().optional(),
+    obtainedAt: z.number().optional(),
+})
+
+const parkedSignInSchema: z.ZodType<ParkedSignIn> = z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('mcp'), serverName: z.string(), mcpUrl: z.string().optional(), token: tokenSchema }),
+    z.object({ kind: z.literal('managed'), key: z.string(), provider: z.string(), serverName: z.string(), token: tokenSchema, email: z.string().optional() }),
+    z.object({ kind: z.literal('composio'), key: z.string(), connectedAccountId: z.string(), accountLabel: z.string().optional() }),
+])
+
+// A payload that does not read as a sign-in is treated as no payload at all.
+function readParkedSignIn(payload: Json | null): ParkedSignIn | null {
+    const parsed = parkedSignInSchema.safeParse(payload)
+    return parsed.success ? parsed.data : null
+}
 
 const PENDING_COLUMNS = ['jti', 'agent_id', 'workspace_id', 'user_id', 'payload', 'expires_at'] as const
 
@@ -39,7 +66,7 @@ export class SignInClaimError extends Error {
 
 // A row parked for a Vault entry names no coworker, and its `key` is the entry's id.
 function vaultAccountOf(row: { agent_id: string; workspace_id: number; payload: Json | null }): AbandonedVaultAccount | null {
-    const parked = row.payload as unknown as ParkedSignIn | null
+    const parked = readParkedSignIn(row.payload)
     if (row.agent_id !== '' || parked?.kind !== 'composio') return null
     return { workspaceId: row.workspace_id, itemId: parked.key, connectedAccountId: parked.connectedAccountId }
 }
@@ -63,7 +90,7 @@ export async function openPendingGrant(ticket: ConnectTicket): Promise<void> {
 export async function parkSignIn(grant: CallbackGrant, parked: ParkedSignIn): Promise<void> {
     const { data, error } = await createServiceRoleClient()
         .from('oauth_pending_grants')
-        .update<PendingUpdate>({ kind: parked.kind, payload: parked as unknown as Json })
+        .update<PendingUpdate>({ kind: parked.kind, payload: toJson(parked) })
         .eq('jti', grant.jti)
         .eq('agent_id', grant.agentId)
         .is('payload', null)
@@ -84,7 +111,7 @@ export async function parkForHost(owner: { agentId: string; workspaceId: number;
     const claim = randomBytes(32).toString('base64url')
     const { error } = await createServiceRoleClient()
         .from('oauth_pending_grants')
-        .insert<PendingInsert>({ jti: claim, agent_id: owner.agentId, workspace_id: owner.workspaceId, user_id: owner.userId, kind: parked.kind, payload: parked as unknown as Json, expires_at: new Date(Date.now() + HOST_CLAIM_TTL_MS).toISOString() })
+        .insert<PendingInsert>({ jti: claim, agent_id: owner.agentId, workspace_id: owner.workspaceId, user_id: owner.userId, kind: parked.kind, payload: toJson(parked), expires_at: new Date(Date.now() + HOST_CLAIM_TTL_MS).toISOString() })
     if (error) throw new Error(error.message)
     return claim
 }
@@ -98,6 +125,7 @@ export async function claimSignIn(jti: string, claimant: { agentId: string; work
     if (!row) throw new SignInClaimError(SIGN_IN_EXPIRED)
     await supabase.from('oauth_pending_grants').delete().eq('jti', jti)
     const theirs = row.agent_id === claimant.agentId && row.workspace_id === claimant.workspaceId && row.user_id === claimant.userId
-    if (!theirs || row.payload === null || new Date(row.expires_at).getTime() < Date.now()) throw new SignInClaimError(SIGN_IN_EXPIRED, vaultAccountOf(row))
-    return row.payload as unknown as ParkedSignIn
+    const parked = readParkedSignIn(row.payload)
+    if (!theirs || !parked || new Date(row.expires_at).getTime() < Date.now()) throw new SignInClaimError(SIGN_IN_EXPIRED, vaultAccountOf(row))
+    return parked
 }

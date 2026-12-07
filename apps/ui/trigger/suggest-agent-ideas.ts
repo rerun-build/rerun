@@ -1,10 +1,11 @@
 import { task } from '@trigger.dev/sdk/v3'
 import { taskLogger as logger } from '@rerun/cloud/tasks'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { MAX_STORED_IDEAS, toStoredIdeas, type StoredAgentIdeas } from '@/lib/agent-ideas/stored'
 import { suggestAgents } from '@/lib/agent-ideas/suggest'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { toJson } from '@rerun/db/json'
 
 export type SuggestAgentIdeasPayload = { workspaceId: number }
 
@@ -25,7 +26,7 @@ export async function suggestAgentIdeasRun({ workspaceId }: SuggestAgentIdeasPay
     async function write(row: StoredAgentIdeas) {
         const { error } = await supabase
             .from('workspace_onboarding')
-            .upsert<Database['public']['Tables']['workspace_onboarding']['Insert']>({ workspace_id: workspaceId, agent_ideas: row as unknown as Json }, { onConflict: 'workspace_id' })
+            .upsert<Database['public']['Tables']['workspace_onboarding']['Insert']>({ workspace_id: workspaceId, agent_ideas: toJson(row) }, { onConflict: 'workspace_id' })
         if (error) logger.warn('agent ideas: not written', { workspaceId, error: error.message })
     }
 

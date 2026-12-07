@@ -8,7 +8,8 @@
         ".": "./src/index.ts",
         "./types": "./src/database.types.ts",
         "./client": "./src/client.ts",
-        "./helpers": "./src/helpers.ts"
+        "./helpers": "./src/helpers.ts",
+        "./json": "./src/json.ts"
     },
     "scripts": {
         "ts-check": "tsc --noEmit"

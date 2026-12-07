@@ -1,12 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { BASE_PLAN_SLUG, baseLimitsToColumns } from '@rerun/cloud/billing'
 import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { DEFAULT_WORKSPACE_NAME } from '@/lib/naming/workspace-name'
 import { mergeNotificationPrefs, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { DEFAULT_LOCALE, isStableLocale, type Locale } from '@rerun/i18n'
 
 type Client = SupabaseClient<Database>
@@ -43,7 +44,7 @@ async function openDefaultWorkspace(supabase: Client, userId: string): Promise<n
         throw new Error(memberError.message)
     }
     await ensureForemanAgentRow(supabase, workspace.id).catch(err => console.error('[workspace] failed to write the Chief of Staff', err))
-    const quiet = mergeNotificationPrefs(normalizeNotificationPrefs(user?.email_notification_prefs), NO_RERUN_EMAIL) as unknown as Json
+    const quiet = toJson(mergeNotificationPrefs(normalizeNotificationPrefs(user?.email_notification_prefs), NO_RERUN_EMAIL))
     const { error: prefsError } = await supabase.from('users').update<Database['public']['Tables']['users']['Update']>({ email_notification_prefs: quiet }).eq('id', userId)
     if (prefsError) console.error('[workspace] the emails of an account given a workspace stayed on', userId, prefsError)
     return workspace.id

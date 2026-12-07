@@ -21,7 +21,7 @@ import {
     requestSpendSchema,
     type PaidDataCatalogLookup,
     type PaidGeneration,
-    type PaidDataEstimate,
+    type PaidDataCapability,
     type RequestSpendInput,
     type SpendQuote,
 } from '@rerun/contracts'
@@ -64,6 +64,13 @@ async function readCatalog({ group, capability }: PaidDataCatalogLookup): Promis
 
 type HubAnswer = { status: number; body: Record<string, unknown> | null }
 
+// What the hub answers an estimate with: a hub that predates `remainingMicros` leaves it out.
+const hubEstimateSchema = z.object({
+    totalMicros: z.number(),
+    lines: z.array(z.object({ capability: z.custom<PaidDataCapability>(isPaidDataCapability), count: z.number(), units: z.number(), micros: z.number() })),
+    remainingMicros: z.number().optional(),
+})
+
 async function postHub(agentId: string, route: HubRoute, payload: unknown, wait: { timeoutMs: number; signal?: AbortSignal }, headers: Record<string, string> = {}): Promise<HubAnswer> {
     const answer = await hubRead(route, { method: 'POST', headers, body: JSON.stringify(payload) }, { caller: { id: agentId }, ...wait }, async res => ({
         status: res.status,
@@ -80,8 +87,9 @@ async function requestSpend(ctx: RunContext, input: RequestSpendInput): Promise<
     if (unknown !== undefined) throw new Error(`Unknown capability "${unknown}", nothing was asked: pick ids from ${PAID_DATA_CATALOG_TOOL}.`)
     const { status, body } = await postHub(ctx.agent.id, HUB_ROUTES.paidDataEstimate, { calls: input.calls }, { timeoutMs: ESTIMATE_TIMEOUT_MS })
     if (status === 402 && body?.error === CREDIT_PAUSED_ERROR) throw new Error(productText('Could not ask for this spend: the workspace Rerun credit is paused. Tell the user to resume it in Settings before asking again.'))
-    if (status !== 200 || !body) throw new Error(`Could not price this spend, nothing was asked: ${String(body?.error ?? `the ${productName()} hub answered ${status}`)}`)
-    const estimate = body as unknown as PaidDataEstimate & { remainingMicros?: number }
+    const parsed = status === 200 ? hubEstimateSchema.safeParse(body) : null
+    if (!parsed?.success) throw new Error(`Could not price this spend, nothing was asked: ${String(body?.error ?? `the ${productName()} hub answered ${status}`)}`)
+    const estimate = parsed.data
     const creditLeftMicros = estimate.remainingMicros ?? 0
     return {
         ...hitlAck(ctx.turnOrder),

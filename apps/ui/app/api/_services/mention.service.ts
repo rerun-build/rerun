@@ -17,6 +17,7 @@ import { recipientReason, type NotificationRecipients } from '@/lib/notification
 import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { clipText, conversationUrl } from '@/lib/webhooks/payload'
 
@@ -147,7 +148,7 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
     if (waitingIds.length > 0) {
         const { error } = await supabase
             .from('notifications')
-            .update<NotificationUpdate>({ message, metadata: metadata as unknown as NotificationUpdate['metadata'] })
+            .update<NotificationUpdate>({ message, metadata: toJson(metadata) })
             .in('id', waitingIds)
         if (error) console.error('[mention] failed to move the waiting mentions', error)
     }
@@ -166,8 +167,8 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
                 event: MEMBER_MENTIONED_EVENT,
                 kind: 'info',
                 message,
-                metadata: metadata as unknown as NotificationInsert['metadata'],
-                recipients: { [member.id]: 'mentioned' } as unknown as NotificationInsert['recipients'],
+                metadata: toJson(metadata),
+                recipients: toJson({ [member.id]: 'mentioned' }),
                 notified_at: now,
             })),
         )

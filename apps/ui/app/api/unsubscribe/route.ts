@@ -5,6 +5,7 @@ import { EMAIL_CATEGORIES, normalizeNotificationPrefs, type EmailCategory } from
 import { stopAlertEmails } from '@/app/api/_services/run-alert-settings.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 type UserUpdate = Database['public']['Tables']['users']['Update']
 
@@ -46,7 +47,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     const { error } = await supabase
         .from('users')
-        .update<UserUpdate>({ email_notification_prefs: merged as unknown as UserUpdate['email_notification_prefs'] })
+        .update<UserUpdate>({ email_notification_prefs: toJson(merged) })
         .eq('id', target.userId)
     if (error) return NextResponse.json({ ok: false }, { status: 500 })
 

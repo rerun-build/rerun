@@ -17,7 +17,7 @@ import { McpServerCard } from '@/components/chat/McpServerCard'
 import { TableCard } from '@/components/chat/TableCard'
 import { ComputerJobCard } from '@/components/chat/computer/ComputerJobCard'
 import { JobEndBlock } from '@/components/chat/computer/JobEndBlock'
-import { CompactionStep, type CompactionData } from '@/components/chat/CompactionBlock'
+import { CompactionStep } from '@/components/chat/CompactionBlock'
 import { ExpandableMessage } from '@/components/chat/ExpandableMessage'
 import { MessageBubbles } from '@/components/chat/MessageBubbles'
 import { MentionNotifiedLine } from '@/components/chat/MentionNotifiedLine'
@@ -53,7 +53,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, skillProposalIdOf, startedComputerJobOf, toolActivityOf, toolNameOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, toolActivityOf, toolNameOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -249,10 +249,10 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 return change.success ? { kind: 'standalone', key: gkey, node: <ProviderSwitchDivider change={change.data} /> } : null
             }
             if (part.type === 'data-compaction') {
-                const cp = part as unknown as { id?: string; data: CompactionData }
-                const key = cp.id ?? gkey
-                const node = <CompactionStep data={cp.data} />
-                return { kind: 'group-item', key, iconProps: { icon: FoldVerticalIcon }, node, status: cp.data.status, runningLabel: t('steps.compacting') }
+                const data = readCompactionData((part as { data?: unknown }).data)
+                if (!data) return null
+                const key = (part as { id?: string }).id ?? gkey
+                return { kind: 'group-item', key, iconProps: { icon: FoldVerticalIcon }, node: <CompactionStep data={data} />, status: data.status, runningLabel: t('steps.compacting') }
             }
             if (part.type.startsWith('tool-') || part.type === 'dynamic-tool') {
                 const toolPart = part as { toolCallId: string; state: string; toolName?: string; input?: unknown; inputText?: string; output?: unknown; errorText?: string; type: string; approval?: { id: string } }

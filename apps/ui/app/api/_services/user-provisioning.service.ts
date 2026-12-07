@@ -1,4 +1,4 @@
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { grantRerunTopup } from '@rerun/cloud/billing.server'
 import { insertDefaultWorkspace, NO_RERUN_EMAIL } from '@/app/api/_services/default-workspace.service'
 import { SIGNUP_BUDGET_MICROS } from '@rerun/cloud/billing'
@@ -6,6 +6,7 @@ import { attachReferral } from '@/ee/services/referral-attach.service'
 import { DEFAULT_NOTIFICATION_PREFS, mergeNotificationPrefs } from '@/lib/notifications/prefs'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { DEFAULT_LOCALE, type Locale } from '@rerun/i18n'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
@@ -63,7 +64,7 @@ export async function provisionUser(
     const { error: userError } = await serviceSupabase.from('users').insert<Database['public']['Tables']['users']['Insert']>({
         id: user.id,
         workspace_id: workspace.id,
-        email_notification_prefs: (ownWorkspace === 'bare' ? mergeNotificationPrefs(DEFAULT_NOTIFICATION_PREFS, NO_RERUN_EMAIL) : DEFAULT_NOTIFICATION_PREFS) as unknown as Json,
+        email_notification_prefs: toJson(ownWorkspace === 'bare' ? mergeNotificationPrefs(DEFAULT_NOTIFICATION_PREFS, NO_RERUN_EMAIL) : DEFAULT_NOTIFICATION_PREFS),
         signed_up_at: new Date().toISOString(),
     })
 

@@ -1,9 +1,10 @@
 import 'server-only'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { ensureForemanAgentRow } from './agent-row'
 import type { ForemanAnswers, ForemanProfile } from './phase'
 
@@ -23,7 +24,7 @@ export async function readAnswers(ctx: AnswersScope): Promise<ForemanAnswers> {
 export async function writeAnswers(ctx: AnswersScope, answers: ForemanAnswers, completed: boolean): Promise<void> {
     const { error } = await ctx.supabase
         .from('workspace_onboarding')
-        .upsert<Database['public']['Tables']['workspace_onboarding']['Insert']>({ workspace_id: ctx.workspace.id, answers: answers as unknown as Json, updated_at: new Date().toISOString() }, { onConflict: 'workspace_id' })
+        .upsert<Database['public']['Tables']['workspace_onboarding']['Insert']>({ workspace_id: ctx.workspace.id, answers: toJson(answers), updated_at: new Date().toISOString() }, { onConflict: 'workspace_id' })
     if (error) throw new Error(error.message)
     if (completed) await stampWorkspaceOnboarded(ctx)
 }

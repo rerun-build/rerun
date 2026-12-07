@@ -1,7 +1,8 @@
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { serviceManifestSchema } from '../lib/services/manifest'
 import { createServiceRoleClient } from '../supabase/serviceRole'
 import { selectSingle } from '../supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 // One-shot: opens attachment files to the email-imap-smtp service, rooted in the coworker workspace.
 // Needs an engine that resolves ${RERUN_WORKSPACE} in a server config: on an older one the root is "".
@@ -39,7 +40,7 @@ async function main() {
 
     const { error: updateError } = await supabase
         .from('services')
-        .update<ServiceUpdate>({ manifest: raw as unknown as Json })
+        .update<ServiceUpdate>({ manifest: toJson(raw) })
         .eq('slug', SLUG)
     if (updateError) throw updateError
     console.log(`written on ${process.env.NEXT_PUBLIC_SUPABASE_URL}`)

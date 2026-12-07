@@ -50,10 +50,10 @@ export function limitResumesAt(notification: Pick<StoredNotification, 'event' | 
 
 export function completionStatus(notification: StoredNotification): SessionStatus | null {
     if (notification.event === 'agent.notification') {
-        if (notification.kind === 'question') return 'awaiting_question' as unknown as SessionStatus
-        if (notification.kind === 'approval') return 'awaiting_approval' as unknown as SessionStatus
-        if (notification.kind === 'connector') return 'awaiting_connector' as unknown as SessionStatus
-        return 'awaiting_ack' as unknown as SessionStatus
+        if (notification.kind === 'question') return 'awaiting_question'
+        if (notification.kind === 'approval') return 'awaiting_approval'
+        if (notification.kind === 'connector') return 'awaiting_connector'
+        return 'awaiting_ack'
     }
     if (!isRunCompletion(notification.event)) return null
     if (notification.kind === 'done' || limitResumesAt(notification)) return 'idle'

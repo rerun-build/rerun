@@ -6,6 +6,7 @@ The typed access to Rerun's Supabase database:
 | --- | --- |
 | `@rerun/db/types` | `Database`, the types of every table, view and function (`src/database.types.ts`) |
 | `@rerun/db/helpers` | the typed read helpers: `selectSingle`, `selectMaybeSingle`, `selectMany`, `selectAll`, `selectCount`, and `selectMaybeSingleWithJoins`, `selectManyWithJoins` |
+| `@rerun/db/json` | `toJson()`, the value of a jsonb column in a write, typed `Json` without a cast at every call |
 | `@rerun/db/client` | `createPublicClient()` and `createServiceRoleClient()` for server code outside a request |
 | `@rerun/db` | all of the above, plus the storage layout of the experts' images (`src/experts-storage.ts`) |
 
@@ -25,6 +26,7 @@ database once the migration has run (`npx supabase gen types typescript --local`
 ```bash
 pnpm --filter @rerun/db ts-check
 pnpm --filter rerun test supabase/supabase-helpers.test.ts   # the helpers' tests live in the hub
+pnpm --filter rerun test supabase/to-json.test.ts
 ```
 
 ## Rules

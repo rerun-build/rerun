@@ -114,6 +114,23 @@ describe('paidDataTools', () => {
         expect(output).toMatchObject({ status: 'delivered', quote: { totalMicros: 900_000, lines, creditLeftMicros: 4_200_000 }, priced: 'Priced at about 90 credits, 420 credits left on the workspace. Quote these figures in credits, never the micros.' })
     })
 
+    it('reads an estimate from a hub that does not send the credit left yet as none left', async () => {
+        const lines = [{ capability: 'people.email.find', count: 30, units: 30, micros: 900_000 }]
+        mockFetch(200, { totalMicros: 900_000, lines })
+
+        const output = await run('request_spend', { purpose: 'Find 30 emails', calls: [{ capability: 'people.email.find', count: 30 }] })
+
+        expect(output).toMatchObject({ quote: { totalMicros: 900_000, lines, creditLeftMicros: 0 } })
+    })
+
+    it('throws on an estimate it cannot read, missing a field or of the wrong type, as on no estimate', async () => {
+        const calls = [{ capability: 'people.email.find', count: 30 }]
+        for (const body of [{ lines: [] }, { totalMicros: '900000', lines: [] }, { totalMicros: 900_000, lines: [{ capability: 'people.email.find', count: 30 }] }, { totalMicros: 900_000, lines: [{ capability: 'tiktok.followers', count: 1, units: 1, micros: 1 }] }]) {
+            mockFetch(200, body)
+            await expect(run('request_spend', { purpose: 'Find 30 emails', calls })).rejects.toThrow('Could not price this spend, nothing was asked')
+        }
+    })
+
     it('throws when the hub cannot price the spend, so no card goes out', async () => {
         mockFetch(500, { error: 'boom' })
 

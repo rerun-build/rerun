@@ -2,12 +2,13 @@ import 'server-only'
 
 import { catalogEntryOfInput, normalizeCatalog, organizationModelTiersSchema, readCatalog, tiersOfCatalog, updateOrganizationModelsSchema, type CatalogEntry, type OpenRouterModel, type OrganizationModels, type OrganizationModelTiers, type RerunTier, type UpdateOrganizationModels } from '@rerun/contracts'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { createSealer } from '@/lib/crypto/seal'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 import type { OrganizationContext } from './organization-context.service'
 
@@ -139,7 +140,7 @@ export async function saveOrganizationModels(ctx: OrganizationContext, input: Up
         const stored = new Map(current.catalog.flatMap(entry => (entry.model && entry.contextLength ? [[entry.model, entry.contextLength] as const] : [])))
         const windows = await readListedModels([...new Set(next.flatMap(entry => (entry.model && !known.has(entry.model) ? [entry.model] : [])))])
         const catalog = next.map(entry => (entry.model ? { ...entry, contextLength: windows.get(entry.model) ?? stored.get(entry.model) ?? null } : entry))
-        update.model_catalog = catalog as unknown as Json
+        update.model_catalog = toJson(catalog)
         // What a hub deployed before the catalogue reads.
         update.model_tiers = tiersOfCatalog(catalog)
     }

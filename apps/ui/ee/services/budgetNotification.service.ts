@@ -12,6 +12,7 @@ import { causeAlertBoard } from '@/lib/og/alert-crew'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { adminsToAlert, sendAlert } from '@/app/api/_services/admin-alert.service'
 import { alertOrganizationOutOfCredit } from '@/ee/services/organization-credit-alert.service'
 import { creditResetsAt, getWorkspaceBudget, type WorkspaceBudget } from '@/ee/services/rerunBudget.service'
@@ -99,7 +100,7 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
             event: BUDGET_EXHAUSTED_EVENT,
             kind: 'error',
             message: notice.message,
-            metadata: { errorCode: RERUN_BUDGET_ERROR_CODE, notice: notice.copy } as unknown as NotificationInsert['metadata'],
+            metadata: toJson({ errorCode: RERUN_BUDGET_ERROR_CODE, notice: notice.copy }),
             recipients,
             notified_at: new Date().toISOString(),
         })

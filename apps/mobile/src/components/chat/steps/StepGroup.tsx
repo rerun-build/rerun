@@ -1,4 +1,4 @@
-import { agentIdOf, argsOf, readableToolError, stripUntrusted, toolHeadline, toolLabelOf } from '@rerun/contracts'
+import { agentIdOf, argsOf, readableToolError, stripUntrusted, toolHeadline, toolLabelOf, type CompactionData } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
@@ -294,8 +294,6 @@ export function ReasoningStep({ text, streaming }: { text: string; streaming: bo
         </StepRow>
     )
 }
-
-export type CompactionData = { status: 'running' | 'done' | 'error'; messagesCompacted?: number; tokensRecovered?: number }
 
 /** The compaction of the conversation's context on one line of the folded steps. */
 export function CompactionStep({ data }: { data: CompactionData }) {

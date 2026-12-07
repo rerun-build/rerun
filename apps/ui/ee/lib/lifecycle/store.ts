@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { selectAll } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import type { LifecycleCandidate, LifecycleSend } from './decide'
 import type { LifecycleSequenceKey } from './sequences'
 
@@ -68,7 +69,7 @@ export async function recordLifecycleEmail(
         sequence_key: candidate.sequenceKey,
         agent_id: candidate.agentId,
         status,
-        metadata: (metadata ?? null) as unknown as LifecycleInsert['metadata'],
+        metadata: toJson(metadata ?? null),
     })
 
     if (!error) return 'recorded'

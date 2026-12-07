@@ -1,9 +1,10 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { alertCovers, ESTIMATE_WINDOW_MS, estimateFirings, normalizeRunAlerts, RUN_ALERT_EVENT, type RunAlert, type RunEnd, type WaitingRequest } from '@/lib/notifications/run-alerts'
 import { inBatches, selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 import { coworkersReachedBy, ROUTINE_END_EVENTS, routineOf, RUN_END_EVENTS, workspaceCoworkers } from './run-alert.service'
 
@@ -21,7 +22,7 @@ export async function readRunAlerts(supabase: Client, { workspaceId, userId }: A
 export async function writeRunAlerts(supabase: Client, { workspaceId, userId }: Pick<AlertOwner, 'workspaceId' | 'userId'>, alerts: RunAlert[]): Promise<void> {
     const { error } = await supabase
         .from('workspace_members')
-        .update<MemberUpdate>({ run_alerts: alerts as unknown as Json })
+        .update<MemberUpdate>({ run_alerts: toJson(alerts) })
         .eq('workspace_id', workspaceId)
         .eq('user_id', userId)
     if (error) throw new Error(error.message)

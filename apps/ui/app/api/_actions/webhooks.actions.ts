@@ -4,7 +4,7 @@ import { isWebhookEventType, WEBHOOK_DELIVERY_HEADER, WEBHOOK_EVENT_HEADER, WEBH
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 
 import { requireAdminContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { queueDeliveries } from '@/lib/webhooks/emit'
@@ -13,6 +13,7 @@ import { validWebhookEvents, validWebhookName, validWebhookUrl } from '@/lib/web
 import { generateWebhookSecret, webhookId, webhookSecretSealer } from '@/lib/webhooks/secret'
 import { webhookSignatureHeader } from '@/lib/webhooks/signature'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 import type { ActionResult } from './space.actions'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
@@ -264,7 +265,7 @@ export async function sendTestWebhookAction(id: string): Promise<ActionResult> {
         const payload = buildEnvelope({ id: eventId, type: WEBHOOK_TEST_EVENT, createdAt, workspace: { id: String(ctx.workspace.id), name: ctx.workspace.name ?? '' }, coworker: null, data: { test: true } })
         const { error } = await ctx.supabase
             .from('webhook_events')
-            .insert<EventInsert>({ id: eventId, workspace_id: ctx.workspace.id, type: WEBHOOK_TEST_EVENT, dedup_key: `test:${eventId}`, payload: payload as unknown as Json, created_at: createdAt })
+            .insert<EventInsert>({ id: eventId, workspace_id: ctx.workspace.id, type: WEBHOOK_TEST_EVENT, dedup_key: `test:${eventId}`, payload: toJson(payload), created_at: createdAt })
         if (error) return failure('sendTestWebhookFailed')
         await queueDeliveries(ctx.workspace.id, eventId, [id])
         return { ok: true }

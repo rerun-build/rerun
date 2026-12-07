@@ -1,12 +1,13 @@
 import 'server-only'
 import { workspaceSetupSchema, type CreateOrganizationWorkspaceInput, type WorkspaceSetup } from '@rerun/contracts'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { organizationContextFor, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { installOrganizationTemplates } from '@/ee/services/organization-templates.service'
 import { emitWebhookEvent } from '@/lib/webhooks/emit'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import { triggerTask } from '@rerun/cloud/tasks'
 import { runAccountTool } from './workspace-tools'
 
@@ -46,7 +47,7 @@ function firstSetup({ boxes, coworkers, templates = [] }: SetupSpec): WorkspaceS
 async function writeSetup(workspaceId: number, setup: WorkspaceSetup): Promise<void> {
     const { error } = await createServiceRoleClient()
         .from('workspaces')
-        .update<WorkspaceUpdate>({ organization_setup: { ...setup, updatedAt: new Date().toISOString() } as unknown as Json })
+        .update<WorkspaceUpdate>({ organization_setup: toJson({ ...setup, updatedAt: new Date().toISOString() }) })
         .eq('id', workspaceId)
     if (error) throw new Error(error.message)
 }

@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, isToolPart, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, isToolPart, readCompactionData, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -25,7 +25,7 @@ import { ParagraphSelectable } from './Markdown'
 import { AssistantMessage, UserBubble } from './Messages'
 import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
 import { PaidSourcesPill } from './PaidSourcesPill'
-import { CompactionStep, ReasoningStep, StepGroup, toolStatusOf, ToolCallStep, type CompactionData, type StepItem } from './steps/StepGroup'
+import { CompactionStep, ReasoningStep, StepGroup, toolStatusOf, ToolCallStep, type StepItem } from './steps/StepGroup'
 import { SubRunBlock, subRunStatus } from './steps/SubRunBlock'
 import { toolIconOf } from './steps/toolSymbols'
 import { VoiceUserMessage } from './VoiceUserMessage'
@@ -211,7 +211,8 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
             return
         }
         if (part.type === 'data-compaction') {
-            const data = (part as unknown as { data: CompactionData }).data
+            const data = readCompactionData((part as { data?: unknown }).data)
+            if (!data) return
             addStep({ key: `k${index}`, symbol: 'minimize', status: data.status, runningLabel: t('compacting'), node: <CompactionStep data={data} /> }, index)
             return
         }

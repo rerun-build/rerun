@@ -5,12 +5,13 @@ import type { Locale } from '@rerun/i18n'
 
 import { takeInvitation, type PendingInvitation } from '@/app/api/_services/invitation.service'
 import { provisionUser } from '@/app/api/_services/user-provisioning.service'
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { acceptTeamInvitation, isInTeam } from '@/ee/services/organization-team.service'
 import { accountEmails } from '@/lib/auth/account-emails'
 import { DEFAULT_NOTIFICATION_PREFS } from '@/lib/notifications/prefs'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 type Client = SupabaseClient<Database>
 type UserInsert = Database['public']['Tables']['users']['Insert']
@@ -104,7 +105,7 @@ async function waitForMembership(supabase: Client, userId: string, workspaceId: 
 async function insertAccount(supabase: Client, userId: string, workspaceId: number): Promise<string | null> {
     const { error } = await supabase
         .from('users')
-        .insert<UserInsert>({ id: userId, workspace_id: workspaceId, email_notification_prefs: DEFAULT_NOTIFICATION_PREFS as unknown as Json, signed_up_at: new Date().toISOString() })
+        .insert<UserInsert>({ id: userId, workspace_id: workspaceId, email_notification_prefs: toJson(DEFAULT_NOTIFICATION_PREFS), signed_up_at: new Date().toISOString() })
     return !error || error.code === UNIQUE_VIOLATION ? null : error.message
 }
 

@@ -1,8 +1,9 @@
 import type { AnyWebhookEventType } from '@rerun/contracts'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 import { attemptDelivery } from './deliver'
 import { buildEnvelope } from './payload'
@@ -80,7 +81,7 @@ export async function emitWebhookEvent(workspaceId: number, emit: WebhookEmit, {
         const createdAt = new Date().toISOString()
         const payload = buildEnvelope({ id, type: emit.type, createdAt, workspace: { id: String(workspaceId), name: workspace?.name ?? '' }, coworker: agent ? { id: agent.id, name: agent.name } : null, data: emit.data })
 
-        const { error } = await supabase.from('webhook_events').insert<EventInsert>({ id, workspace_id: workspaceId, type: emit.type, agent_id: emit.agentId ?? null, dedup_key: emit.dedupKey, payload: payload as unknown as Json, created_at: createdAt })
+        const { error } = await supabase.from('webhook_events').insert<EventInsert>({ id, workspace_id: workspaceId, type: emit.type, agent_id: emit.agentId ?? null, dedup_key: emit.dedupKey, payload: toJson(payload), created_at: createdAt })
         if (error?.code === UNIQUE_VIOLATION) return
         if (error) throw new Error(error.message)
 

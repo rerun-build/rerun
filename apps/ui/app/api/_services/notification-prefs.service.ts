@@ -4,6 +4,7 @@ import type { Database } from '@/app/api/database.types'
 import { mergeNotificationPrefs, normalizeNotificationPrefs, type NotificationPrefs, type NotificationPrefsPatch } from '@/lib/notifications/prefs'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 type UserUpdate = Database['public']['Tables']['users']['Update']
 
@@ -19,7 +20,7 @@ export async function patchNotificationPrefs(userId: string, patch: Notification
     const merged = mergeNotificationPrefs(await readNotificationPrefs(userId), patch)
     const { error } = await createServiceRoleClient()
         .from('users')
-        .update<UserUpdate>({ email_notification_prefs: merged as unknown as UserUpdate['email_notification_prefs'] })
+        .update<UserUpdate>({ email_notification_prefs: toJson(merged) })
         .eq('id', userId)
     if (error) throw new Error(error.message)
     return merged

@@ -15,6 +15,7 @@ import type { NotificationRecipients } from '@/lib/notifications/routing'
 import { alertCovers, failuresCrossed, normalizeRunAlerts, overdueRequests, RUN_ALERT_EVENT, type RunAlert, type RunAlertFiring, type RunAlertKind, type WaitingRequest } from '@/lib/notifications/run-alerts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { inBatches, selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 import { sendRunAlertEmail } from './email.service'
 import { sendWithinCap } from './email-cap.service'
@@ -266,7 +267,7 @@ async function fire(supabase: Client, workspaceId: number, userId: string, alert
     const metadata = { alertId: alert.id, alertKind: alert.kind, conversation: firing.conversation, ...(firing.requestIds && { requestIds: firing.requestIds }), notice }
     const { data: stored, error } = await supabase
         .from('notifications')
-        .insert<NotificationInsert>({ workspace_id: workspaceId, space_id: null, agent_id: singleAgentId, engine_agent_id: null, event: RUN_ALERT_EVENT, kind, message, metadata: metadata as unknown as Json, recipients, notified_at: notifiedAt })
+        .insert<NotificationInsert>({ workspace_id: workspaceId, space_id: null, agent_id: singleAgentId, engine_agent_id: null, event: RUN_ALERT_EVENT, kind, message, metadata: toJson(metadata), recipients, notified_at: notifiedAt })
         .select('id')
         .single()
     if (error || !stored) throw new Error(error?.message ?? 'run alert not stored')

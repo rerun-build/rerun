@@ -8,6 +8,7 @@ import type { EngineCreatedEvent } from '@/lib/engine/types'
 import { coworkerRuleOf, normalizeNotificationPrefs, type NotificationPrefs } from '@/lib/notifications/prefs'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 
 type ParticipantInsert = Database['public']['Tables']['session_participants']['Insert']
 type UserUpdate = Database['public']['Tables']['users']['Update']
@@ -51,7 +52,7 @@ export async function recordSessionRead(sessionId: string | null | undefined, us
 export async function writeNotificationPrefs(userId: string, prefs: NotificationPrefs): Promise<void> {
     const { error } = await createServiceRoleClient()
         .from('users')
-        .update<UserUpdate>({ email_notification_prefs: prefs as unknown as UserUpdate['email_notification_prefs'] })
+        .update<UserUpdate>({ email_notification_prefs: toJson(prefs) })
         .eq('id', userId)
     if (error) throw new Error(error.message)
 }

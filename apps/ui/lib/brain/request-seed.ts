@@ -1,9 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { Database, Json } from '@/app/api/database.types'
+import type { Database } from '@/app/api/database.types'
 import { globalIdempotencyKey, triggerTask } from '@rerun/cloud/tasks'
 import type { CompanyFindingsRow } from '@/lib/company/explore/findings'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { toJson } from '@rerun/db/json'
 import type { exploreCompanyTask } from '@/trigger/explore-company'
 import type { seedCompanyBrain } from '@/trigger/seed-company-brain'
 import type { suggestAgentIdeasTask } from '@/trigger/suggest-agent-ideas'
@@ -52,7 +53,7 @@ export async function requestCompanyExplore(supabase: SupabaseClient<Database>, 
     const queued: CompanyFindingsRow = { url, status: 'running', pending: [], findings: [] }
     const { error } = await supabase
         .from('workspace_onboarding')
-        .update<Database['public']['Tables']['workspace_onboarding']['Update']>({ company_findings: queued as unknown as Json })
+        .update<Database['public']['Tables']['workspace_onboarding']['Update']>({ company_findings: toJson(queued) })
         .eq('workspace_id', workspaceId)
     if (error) throw new Error(error.message)
     await triggerTask<typeof exploreCompanyTask>('explore-company', { workspaceId, url }, { idempotencyKey: await companyExploreIdempotencyKey(companyExploreKey(workspaceId, url)) })
