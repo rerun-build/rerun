@@ -5,12 +5,14 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
+import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
-import { useForemanThreads } from './useForemanThreads'
+import { useForemanThreads, useForemanThreadsSync, type ForemanThreads } from './useForemanThreads'
 
+const account = vi.hoisted(() => ({ userId: 'ada' }))
 vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: vi.fn() }))
-vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: 'ada' } }) }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: account.userId }, workspace: { id: 7 } }) }))
 vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({ listForemanConversationsAction: vi.fn() }))
 
 function conversation(id: string, extra: Partial<Conversation> = {}): Conversation {
@@ -18,26 +20,37 @@ function conversation(id: string, extra: Partial<Conversation> = {}): Conversati
 }
 
 const SHOWN = [conversation('general', { kind: 'general' }), conversation('thread-open'), conversation('thread-archived', { archivedAt: '2026-12-05T09:00:00Z' })]
+const STORE = useForemanThreadsStore.getState()
 
 let root: Root | null = null
+const seen: Record<string, ForemanThreads> = {}
 
-async function mount() {
-    function Probe() {
-        useForemanThreads(true)
+// The tab as it is mounted: the sync once, and as many places showing the list as asked.
+async function mount(places: Record<string, boolean>) {
+    function Place({ name, enabled }: { name: string; enabled: boolean }) {
+        seen[name] = useForemanThreads(enabled)
         return null
     }
-    root = createRoot(document.createElement('div'))
-    await act(async () => root!.render(createElement(Probe)))
+    function Tab() {
+        useForemanThreadsSync()
+        return Object.entries(places).map(([name, enabled]) => createElement(Place, { key: name, name, enabled }))
+    }
+    root ??= createRoot(document.createElement('div'))
+    await act(async () => root!.render(createElement(Tab)))
 }
 
+const subscription = () => vi.mocked(useRealtimeSubscription).mock.calls.at(-1)?.[1] as { enabled: boolean; onDelete?: (row: { id: string }) => void; onUpdate?: () => void }
+
 function deleted(id: string) {
-    const options = vi.mocked(useRealtimeSubscription).mock.calls.at(-1)?.[1] as { onDelete?: (row: { id: string }) => void }
-    act(() => options.onDelete?.({ id }))
+    act(() => subscription().onDelete?.({ id }))
     act(() => vi.advanceTimersByTime(600))
 }
 
 beforeEach(() => {
     vi.useFakeTimers()
+    account.userId = 'ada'
+    useForemanThreadsStore.setState(STORE, true)
+    vi.mocked(useRealtimeSubscription).mockClear()
     vi.mocked(listForemanConversationsAction).mockReset().mockResolvedValue(SHOWN)
 })
 afterEach(() => {
@@ -46,24 +59,62 @@ afterEach(() => {
     vi.useRealTimers()
 })
 
+describe("the Chief of Staff's list, shown in several places of a tab", () => {
+    it('is read once and followed by one channel, whatever the number of places', async () => {
+        await mount({ column: true, inbox: true })
+        expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
+        expect(subscription().enabled).toBe(true)
+        expect(seen.column.threads.map(thread => thread.id)).toEqual(['thread-open'])
+        expect(seen.inbox.sessionIds).toEqual(new Set(['general', 'thread-open', 'thread-archived']))
+    })
+
+    it('is neither read nor followed while nothing shows it', async () => {
+        await mount({ column: false })
+        expect(listForemanConversationsAction).not.toHaveBeenCalled()
+        expect(subscription().enabled).toBe(false)
+    })
+
+    it('stays empty for a place that does not need it, even when another one has it', async () => {
+        await mount({ column: false, inbox: true })
+        expect(seen.inbox.threads).toHaveLength(1)
+        expect(seen.column.threads).toEqual([])
+        expect(seen.column.sessionIds.size).toBe(0)
+    })
+
+    it('reads once for a change, however many places show it', async () => {
+        await mount({ column: true, inbox: true })
+        act(() => subscription().onUpdate?.())
+        act(() => vi.advanceTimersByTime(600))
+        expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
+    })
+
+    it('starts from an empty list for another account', async () => {
+        await mount({ inbox: true })
+        account.userId = 'grace'
+        vi.mocked(listForemanConversationsAction).mockReturnValue(new Promise(() => {}))
+        await mount({ inbox: true })
+        expect(seen.inbox.sessionIds.size).toBe(0)
+    })
+})
+
 // RER-796: Realtime sends every DELETE of `sessions`, in every workspace, to every tab, with only the
 // row's id. A tab reads its list again only for a conversation it shows.
 describe("a deleted session and the Chief of Staff's list", () => {
     it('does not read the list again for a conversation it does not show', async () => {
-        await mount()
+        await mount({ inbox: true })
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
         deleted('a-session-of-another-workspace')
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
     })
 
     it('reads the list again when one of its threads goes', async () => {
-        await mount()
+        await mount({ inbox: true })
         deleted('thread-open')
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
     })
 
     it('reads the list again when one of its archived threads goes', async () => {
-        await mount()
+        await mount({ inbox: true })
         deleted('thread-archived')
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
     })

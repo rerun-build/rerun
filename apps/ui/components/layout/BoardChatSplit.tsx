@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, type ReactNode } from 'react'
 
 import { ForemanColumn } from '@/components/foreman/ForemanColumn'
 import { ForemanDropPreview } from '@/components/foreman/ForemanDropPreview'
+import { useForemanThreadsSync } from '@/components/foreman/useForemanThreads'
 import { AppBootCover } from '@/components/layout/AppBootCover'
 import { MachineHealthBanner } from '@/components/layout/MachineHealthBanner'
 import { ProviderStatusBanner } from '@/components/layout/ProviderStatusBanner'
@@ -32,6 +33,7 @@ import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
  * elle qui relit la phase, mais elle ne prend ni piste ni place à l'écran.
  */
 export function BoardChatSplit({ initialOpen, initialPlacement, children }: { initialOpen: boolean | null; initialPlacement: ForemanPlacement | null; children: ReactNode }) {
+    useForemanThreadsSync()
     const visible = useForemanStore(selectForemanVisible)
     const requested = useForemanStore(state => state.open)
     const resolved = requested ?? initialOpen
