@@ -72,6 +72,19 @@ request to `dev` does not start it, so run the checks yourself before you open o
 mobile app calls (`packages/contracts/src/mobile-api.ts`) regenerates its contract first:
 `pnpm build:contracts && pnpm mobile:contract` (see `apps/mobile/api-contract/README.md`).
 
+### Weekly audit
+
+`pnpm audit:weekly` measures the debt that creeps back between two clean-ups, without blocking anything.
+It runs knip (unused files, exports and dependencies, configured in `knip.json`; with `cloud/` in the
+checkout, what only Rerun Cloud imports is left out), jscpd (copies of 20 lines or more, `.jscpd.json`),
+ESLint (problems per rule, `max-lines` included) and `pnpm outdated -r`, then writes
+`.context/audit/weekly-<date>.md` with each number and its change since the previous weekly report there.
+Only the outdated check needs the network, and a tool that fails only fails its own section of the report.
+
+In `apps/ui`, ESLint warns on a file over 600 lines and fails on one over 1000. The files already longer
+are listed in `FROZEN_LONG_FILES` of `apps/ui/eslint.config.mjs`, each held at its current size: lower the
+number when a file gets shorter, never raise it.
+
 ## The code
 
 | Path | What it is |

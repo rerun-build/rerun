@@ -1,0 +1,25 @@
+{
+    "path": ["apps", "packages", "scripts"],
+    "format": ["typescript", "tsx", "javascript", "jsx"],
+    "minLines": 20,
+    "minTokens": 120,
+    "gitignore": true,
+    "ignore": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/out/**",
+        "**/.next/**",
+        "**/.expo/**",
+        "**/database.types.ts",
+        "**/*.generated.*",
+        "**/__snapshots__/**",
+        "**/__fixtures__/**",
+        "**/packages/i18n/messages/**",
+        "**/apps/mobile/locales/**",
+        "**/apps/mobile/api-contract/**",
+        "**/apps/ui/app/render/lab/**",
+        "**/apps/mobile/src/app/(lab)/**",
+        "**/apps/ui/lib/hairline/**",
+        "**/supabase/migrations/**"
+    ]
+}

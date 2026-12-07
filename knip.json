@@ -1,0 +1,77 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "ignore": ["**/database.types.ts", "**/__fixtures__/**", "**/__snapshots__/**", "apps/mobile/api-contract/**"],
+    "workspaces": {
+        ".": {
+            "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs"],
+            "project": ["scripts/**/*.{mjs,js,ts}"],
+            "ignoreDependencies": ["vitest"]
+        },
+        "apps/ui": {
+            "vitest": false,
+            "entry": [
+                "cloud-oss/**/*.{ts,tsx}",
+                "trigger/**/*.ts",
+                "ee/trigger/**/*.ts",
+                "i18n/request.ts",
+                "scripts/**/*.{ts,mts}",
+                "test/**/*.{ts,tsx}",
+                "**/*.test.{ts,tsx}"
+            ],
+            "project": ["**/*.{ts,tsx,mts,mjs}"],
+            "ignore": ["lib/hairline/*.js"],
+            "ignoreDependencies": ["aws4fetch", "modern-screenshot"]
+        },
+        "apps/engine": {
+            "vitest": false,
+            "entry": ["src/cli/bin.ts", "bench/**/*.{ts,mjs}", "src/**/*.test.ts"],
+            "project": ["src/**/*.{ts,tsx}", "bench/**/*.{ts,mjs}"]
+        },
+        "apps/mobile": {
+            "entry": [
+                "src/app/**/*.{ts,tsx}",
+                "src/**/*.{android,ios}.{ts,tsx}",
+                "src/cloud-oss/**/*.{ts,tsx}",
+                "plugins/*.js",
+                "scripts/*.mjs",
+                "src/**/*.test.{ts,tsx}",
+                "plugins/*.test.ts"
+            ],
+            "project": ["src/**/*.{ts,tsx}", "plugins/**/*.{js,ts}", "scripts/**/*.mjs"]
+        },
+        "apps/desktop-app": {
+            "vitest": false,
+            "entry": [
+                "src/main/index.ts",
+                "src/worker/index.ts",
+                "src/preload/index.ts",
+                "src/renderer/*.html",
+                "scripts/*.mjs",
+                "e2e/*.mjs",
+                "test/**/*.test.ts"
+            ],
+            "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs", "e2e/**/*.mjs", "*.ts"],
+            "ignoreDependencies": ["@electron/fuses"]
+        },
+        "packages/contracts": {
+            "entry": ["src/index.ts"],
+            "project": ["src/**/*.ts"]
+        },
+        "packages/emails": {
+            "entry": ["emails/**/*.tsx"],
+            "project": ["**/*.{ts,tsx}"]
+        },
+        "packages/analytics": {
+            "project": ["src/**/*.ts"]
+        },
+        "packages/db": {
+            "project": ["src/**/*.ts"]
+        },
+        "packages/i18n": {
+            "project": ["src/**/*.ts"]
+        },
+        "packages/ui": {
+            "project": ["src/**/*.{ts,tsx}"]
+        }
+    }
+}
