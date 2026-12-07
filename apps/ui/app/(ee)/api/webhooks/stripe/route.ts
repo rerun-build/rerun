@@ -18,15 +18,16 @@ import {
     refundTemplatePurchase,
     revokeTemplateSubscription,
 } from '@/ee/services/template-purchase.service'
-import { isTemplateCheckoutSession, isTemplateSubscription } from '@/ee/lib/billing/marketplace'
+import { isTemplateCheckoutSession } from '@/ee/lib/billing/marketplace'
 import { isCreditCheckoutSession, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
 import { isOrganizationCreditCheckoutSession, recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } from '@/ee/services/organization-credit-purchase.service'
 import { deliverLifetimeCheckout, isLifetimeCheckoutSession, refundLifetimePurchase } from '@/ee/services/lifetime-deal.service'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
-import { isLifetimeAddonsCheckoutSession, isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
+import { isLifetimeAddonsCheckoutSession } from '@/ee/lib/billing/lifetime-addons'
 import { applyLifetimeAddonsSubscription, finishPendingLifetimeMachineChange } from '@/ee/services/lifetime-addons.service'
 import { rewardReferral } from '@/ee/services/referral.service'
-import { isOrganizationCheckoutSession, isOrganizationSubscription } from '@/ee/lib/billing/white-label'
+import { isOrganizationCheckoutSession } from '@/ee/lib/billing/white-label'
+import { routeSubscription } from '@/ee/lib/billing/subscription-kind'
 import { applyOrganizationSubscription, endOrganizationSubscription, recordOrganizationInvoice } from '@/ee/services/organization-billing.service'
 import { deliverOrganizationCheckout } from '@/ee/services/organization-signup.service'
 import type Stripe from 'stripe'
@@ -37,11 +38,11 @@ import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaim
 // raw request body, so this route must read req.text() (never req.json()).
 //
 // A workspace's plan and its template subscriptions live on the same Stripe customer and arrive
-// through the same `customer.subscription.*` events, so every subscription case routes on
-// `isTemplateSubscription` before touching anything, and so does the subscription that holds a lifetime
-// workspace's slots (`isLifetimeAddonsSubscription`). The billing service repeats that check,
-// deliberately: a purchase must never be able to rewrite a workspace's billing state. An organization's
-// subscription (`isOrganizationSubscription`) bills no workspace at all, so it is routed away first.
+// through the same `customer.subscription.*` events, so every subscription case routes on the kind of
+// the subscription (`routeSubscription`) before touching anything: an organization's, which bills no
+// workspace at all, the one that holds a lifetime workspace's slots, a template's, or the plan's. The
+// billing service repeats that check, deliberately: a purchase must never be able to rewrite a
+// workspace's billing state.
 export async function POST(req: Request) {
     const secret = process.env.STRIPE_WEBHOOK_SECRET
     if (!secret) return Response.json({ error: 'STRIPE_WEBHOOK_SECRET is not configured' }, { status: 500 })
@@ -117,61 +118,54 @@ export async function POST(req: Request) {
             // Stripe orders neither this event nor the checkout one, so the card check hangs off
             // both. Whichever arrives first and can resolve a card does the work; the other finds
             // the subscription already settled and stands down.
-            case 'customer.subscription.created': {
-                if (isOrganizationSubscription(event.data.object)) {
-                    await applyOrganizationSubscription(event.data.object)
-                    break
-                }
-                if (isLifetimeAddonsSubscription(event.data.object)) {
-                    await applyLifetimeAddonsSubscription(event.data.object, { adopt: true })
-                    break
-                }
-                if (isTemplateSubscription(event.data.object)) {
-                    await applyTemplateSubscription(event.data.object)
-                    break
-                }
-                const settled = await enforceTrialCardClaim(event.data.object)
-                if (settled) await applySubscriptionToWorkspace(settled)
+            case 'customer.subscription.created':
+                await routeSubscription(event.data.object, {
+                    organization: applyOrganizationSubscription,
+                    lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: true }),
+                    template: applyTemplateSubscription,
+                    plan: async subscription => {
+                        const settled = await enforceTrialCardClaim(subscription)
+                        if (settled) await applySubscriptionToWorkspace(settled)
+                    },
+                })
                 break
-            }
             case 'customer.subscription.updated': {
-                const subscription = event.data.object
-                if (isOrganizationSubscription(subscription)) {
-                    await applyOrganizationSubscription(subscription)
-                    break
-                }
-                if (isLifetimeAddonsSubscription(subscription)) {
-                    await applyLifetimeAddonsSubscription(subscription, { adopt: false })
-                    break
-                }
-                if (isTemplateSubscription(subscription)) {
-                    await applyTemplateSubscription(subscription)
-                    break
-                }
-                // An update is a lifecycle event, not a purchase: it may refresh the workspace's own
-                // subscription, never replace it. Anything else on the customer is a leftover whose
-                // retries and cancellation must not touch a workspace that is paid and current.
-                await applySubscriptionToWorkspace(subscription, { adopt: false })
-                // A portal cancel schedules the end without deleting anything: the only trace is
-                // cancel_at_period_end flipping to true on this event.
-                if (event.data.previous_attributes?.cancel_at_period_end === false && subscription.cancel_at_period_end) {
-                    await reportSubscriptionCancelRequested(subscription, event.id)
-                }
+                const previousAttributes = event.data.previous_attributes
+                await routeSubscription(event.data.object, {
+                    organization: applyOrganizationSubscription,
+                    lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: false }),
+                    template: applyTemplateSubscription,
+                    // An update is a lifecycle event, not a purchase: it may refresh the workspace's own
+                    // subscription, never replace it. Anything else on the customer is a leftover whose
+                    // retries and cancellation must not touch a workspace that is paid and current.
+                    plan: async subscription => {
+                        await applySubscriptionToWorkspace(subscription, { adopt: false })
+                        // A portal cancel schedules the end without deleting anything: the only trace is
+                        // cancel_at_period_end flipping to true on this event.
+                        if (previousAttributes?.cancel_at_period_end === false && subscription.cancel_at_period_end) {
+                            await reportSubscriptionCancelRequested(subscription, event.id)
+                        }
+                    },
+                })
                 break
             }
             case 'customer.subscription.deleted':
-                if (isOrganizationSubscription(event.data.object)) await endOrganizationSubscription(event.data.object)
-                else if (isLifetimeAddonsSubscription(event.data.object)) await applyLifetimeAddonsSubscription(event.data.object, { adopt: false })
-                else if (isTemplateSubscription(event.data.object)) await revokeTemplateSubscription(event.data.object)
-                else await markSubscriptionCanceled(event.data.object)
+                await routeSubscription(event.data.object, {
+                    organization: endOrganizationSubscription,
+                    lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: false }),
+                    template: revokeTemplateSubscription,
+                    plan: markSubscriptionCanceled,
+                })
                 break
             // The bank confirmed a plan increase, or a lifetime machine size, Stripe had held: the rest of
             // that change (its decreases, its switch at renewal) was waiting for this. The `updated` event alongside
             // refreshes the workspace as usual.
             case 'customer.subscription.pending_update_applied':
-                if (isOrganizationSubscription(event.data.object)) await applyOrganizationSubscription(event.data.object)
-                else if (isLifetimeAddonsSubscription(event.data.object)) await finishPendingLifetimeMachineChange(event.data.object)
-                else if (!isTemplateSubscription(event.data.object)) await finishPendingPlanChange(event.data.object)
+                await routeSubscription(event.data.object, {
+                    organization: applyOrganizationSubscription,
+                    lifetime_addons: finishPendingLifetimeMachineChange,
+                    plan: finishPendingPlanChange,
+                })
                 break
             // The ledger line of every template subscription cycle, first invoice included: a
             // checkout only ever fires once, renewals only show up here.
@@ -192,11 +186,13 @@ export async function POST(req: Request) {
                 break
             }
             case 'invoice.payment_failed': {
-                if (await recordOrganizationInvoice(event.data.object, 'failed')) break
-                const subscription = await subscriptionOfInvoice(event.data.object)
+                const invoice = event.data.object
+                if (await recordOrganizationInvoice(invoice, 'failed')) break
+                const subscription = await subscriptionOfInvoice(invoice)
                 if (!subscription) break
-                if (isTemplateSubscription(subscription)) await applyTemplateSubscription(subscription)
-                else await markSubscriptionPastDue(subscription, event.data.object)
+                // markSubscriptionPastDue leaves the slots of a lifetime workspace alone on its own.
+                const markPastDue = (pastDue: Stripe.Subscription) => markSubscriptionPastDue(pastDue, invoice)
+                await routeSubscription(subscription, { template: applyTemplateSubscription, lifetime_addons: markPastDue, plan: markPastDue })
                 break
             }
             case 'charge.refunded':

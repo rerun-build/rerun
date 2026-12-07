@@ -54,6 +54,7 @@ import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
+import { asCsvList, asStringOrEmpty, requireString } from '@/lib/mcp/args'
 
 // Recall floor for the vector retrieval. Kept low on purpose: pgvector only shortlists
 // candidates, and the Haiku re-rank (lib/services/rerank.ts) does the actual relevance
@@ -857,20 +858,6 @@ async function recordSignedIn(agentId: string, key: string, vaultItemId: string 
 
 // --- Hub dispatch (called by app/api/hub/route.ts) ---
 
-function asString(v: unknown): string | undefined {
-    return typeof v === 'string' ? v : undefined
-}
-
-function requireString(v: unknown, field: string): string {
-    if (typeof v !== 'string' || !v) throw new Error(`Missing required argument: ${field}`)
-    return v
-}
-
-function asStringArray(v: unknown): string[] | undefined {
-    if (typeof v === 'string') return v.split(',')
-    return Array.isArray(v) ? v.filter((entry): entry is string => typeof entry === 'string') : undefined
-}
-
 function pageTableRequests(v: unknown): PageTableRequest[] | undefined {
     if (!Array.isArray(v)) return undefined
     return v.flatMap(entry => {
@@ -896,13 +883,13 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
     await assertToolAllowed(actor, name, args)
     switch (name) {
         case 'service_search': {
-            const [{ results }, brand] = await Promise.all([searchServices(agentId, asString(args.query), asString(args.category), actor), workspaceBrand(workspaceId)])
+            const [{ results }, brand] = await Promise.all([searchServices(agentId, asStringOrEmpty(args.query), asStringOrEmpty(args.category), actor), workspaceBrand(workspaceId)])
             return { results: results.map(result => ({ ...result, setupReason: brandText(result.setupReason, brand) })) }
         }
         case 'service_details':
             return brandDescriptions(await getServiceDetails(agentId, requireString(args.slug, 'slug'), actor), await workspaceBrand(workspaceId))
         case 'service_install':
-            return installService(agentId, requireString(args.slug, 'slug'), asStringRecord(args.values), asString(args.authMethodId), actor)
+            return installService(agentId, requireString(args.slug, 'slug'), asStringRecord(args.values), asStringOrEmpty(args.authMethodId), actor)
         case 'service_list_installed':
             return listInstalledServices(agentId, actor)
         case 'service_uninstall': {
@@ -912,15 +899,15 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
         }
         // A published file belongs to a row: the Chief of Staff's, which the engine calls by its name.
         case 'publish_file':
-            return publishWithThumbnail(await agentRowIdOf(agentId, workspaceId), requireString(args.path, 'path'), asString(args.slug), {
+            return publishWithThumbnail(await agentRowIdOf(agentId, workspaceId), requireString(args.path, 'path'), asStringOrEmpty(args.slug), {
                 access: isPublishedAccess(args.access) ? args.access : undefined,
-                invite: asStringArray(args.invite),
-                password: asString(args.password),
+                invite: asCsvList(args.invite),
+                password: asStringOrEmpty(args.password),
                 tables: pageTableRequests(args.tables),
                 audit: auditByOf(actor, { agentId }),
             })
         case 'unpublish_file':
-            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asString(args.path), slug: asString(args.slug) }, auditByOf(actor, { agentId }))
+            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asStringOrEmpty(args.path), slug: asStringOrEmpty(args.slug) }, auditByOf(actor, { agentId }))
         case 'list_published':
             return listPublished(await agentRowIdOf(agentId, workspaceId))
         // The engine addresses agents by its own local ids, so only the hub can build a trigger's

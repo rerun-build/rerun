@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { asBooleanRecord, asNumber, asString, asStringArray, clamp, requireAgreement, requireConfirmation, requireString } from './args'
+import { asBoolean, asBooleanRecord, asCsvList, asNumber, asRecordList, asString, asStringArray, asStringList, asStringOrEmpty, clamp, requireAgreement, requireConfirmation, requireString } from './args'
 
 describe('requireString', () => {
     it('returns a non-empty string and names the missing field otherwise', () => {
@@ -62,5 +62,37 @@ describe('requireConfirmation / requireAgreement', () => {
         expect(() => requireConfirmation({ confirm: 'true' }, 'the agent')).toThrow('This deletes the agent for good')
         expect(() => requireAgreement({}, 'its memories')).toThrow('This sends its memories out of the workspace')
         expect(() => requireAgreement({ confirm: true }, 'its memories')).not.toThrow()
+    })
+})
+
+describe('asStringOrEmpty / asBoolean', () => {
+    it('keeps an empty string, unlike asString', () => {
+        expect(asStringOrEmpty('')).toBe('')
+        expect(asStringOrEmpty('a')).toBe('a')
+        expect(asStringOrEmpty(1)).toBeUndefined()
+    })
+
+    it('reads only a real boolean', () => {
+        expect(asBoolean(false)).toBe(false)
+        expect(asBoolean('true')).toBeUndefined()
+    })
+})
+
+describe('asStringList / asCsvList / asRecordList', () => {
+    it('tells a missing list from an empty one and keeps the empty strings', () => {
+        expect(asStringList(['a', '', 3])).toEqual(['a', ''])
+        expect(asStringList([])).toEqual([])
+        expect(asStringList('a')).toBeUndefined()
+    })
+
+    it('also takes one comma-separated string', () => {
+        expect(asCsvList('a,b')).toEqual(['a', 'b'])
+        expect(asCsvList(['a', 1])).toEqual(['a'])
+        expect(asCsvList(3)).toBeUndefined()
+    })
+
+    it('keeps the plain objects of a list, never an array nor null', () => {
+        expect(asRecordList([{ a: 1 }, null, [1], 'x', { b: 2 }])).toEqual([{ a: 1 }, { b: 2 }])
+        expect(asRecordList({ a: 1 })).toBeUndefined()
     })
 })

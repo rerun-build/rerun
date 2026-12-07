@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
 import { stripeTimestampIso, subscriptionPeriodEndIso, TEMPLATE_PURCHASE_KIND } from '@/ee/lib/billing/marketplace'
-import { idOf, stripe } from '@/ee/lib/billing/stripe'
+import { idOf, stripe, subscriptionIdOfInvoice } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requestTemplateRevocation } from '@/ee/trigger/revoke-template-access'
@@ -179,7 +179,7 @@ export async function revokeTemplateSubscription(subscription: Stripe.Subscripti
 // Every paid invoice of a template subscription, including the first one. The ledger is keyed on
 // the invoice, so a replay writes nothing twice.
 export async function recordTemplateRenewal(invoice: Stripe.Invoice): Promise<void> {
-    const subscriptionId = invoiceSubscriptionId(invoice)
+    const subscriptionId = subscriptionIdOfInvoice(invoice)
     if (!subscriptionId) return
 
     const subscription = await stripe.subscriptions.retrieve(subscriptionId)
@@ -242,16 +242,6 @@ async function chargeOfInvoice(invoice: Stripe.Invoice): Promise<string | null> 
     }
 
     return null
-}
-
-// The subscription moved from the invoice to its parent in recent API versions; read the new
-// shape, fall back to the legacy top-level field.
-function invoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
-    const parent = (invoice as unknown as { parent?: { subscription_details?: { subscription?: string | { id: string } } } }).parent
-    const fromParent = idOf(parent?.subscription_details?.subscription)
-    if (fromParent) return fromParent
-
-    return idOf((invoice as unknown as { subscription?: string | { id: string } | null }).subscription)
 }
 
 const REFUNDED_SALE_COLUMNS = [

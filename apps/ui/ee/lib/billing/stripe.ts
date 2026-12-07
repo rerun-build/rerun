@@ -183,15 +183,26 @@ export function idOf(value: string | { id: string } | null | undefined): string 
 }
 
 // The invoice's subscription moved under `parent.subscription_details` in recent API versions;
-// older events still carry the legacy top-level field.
-export async function subscriptionOfInvoice(invoice: Stripe.Invoice): Promise<Stripe.Subscription | null> {
-    const parent = (invoice as unknown as { parent?: { subscription_details?: { subscription?: string | { id: string } } } }).parent
-    const fromParent = parent?.subscription_details?.subscription
-    const legacy = (invoice as unknown as { subscription?: string | Stripe.Subscription | null }).subscription
-    const value = fromParent ?? legacy
-    if (!value) return null
+// older events still carry the legacy top-level field, which the typings no longer declare.
+export function subscriptionIdOfInvoice(invoice: Stripe.Invoice): string | null {
+    const fromParent = idOf(invoice.parent?.subscription_details?.subscription)
+    if (fromParent) return fromParent
+    return idOf((invoice as unknown as { subscription?: string | { id: string } | null }).subscription)
+}
 
-    return stripe.subscriptions.retrieve(typeof value === 'string' ? value : value.id)
+// Every step of one webhook event gets the same invoice object, so keying on it reads the
+// subscription from Stripe once per event. A failed read is forgotten, so the next step asks again.
+const subscriptionReads = new WeakMap<Stripe.Invoice, Promise<Stripe.Subscription | null>>()
+
+export function subscriptionOfInvoice(invoice: Stripe.Invoice): Promise<Stripe.Subscription | null> {
+    const cached = subscriptionReads.get(invoice)
+    if (cached) return cached
+
+    const subscriptionId = subscriptionIdOfInvoice(invoice)
+    const read: Promise<Stripe.Subscription | null> = subscriptionId ? stripe.subscriptions.retrieve(subscriptionId) : Promise.resolve(null)
+    subscriptionReads.set(invoice, read)
+    read.catch(() => subscriptionReads.delete(invoice))
+    return read
 }
 
 // Read the plan state off a subscription's items: whether the base plan is present, and

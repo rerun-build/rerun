@@ -1,7 +1,7 @@
 import type Stripe from 'stripe'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BASE_PLAN, PLAN_PRICES_CENTS } from './plans'
-import { addonForPriceId, basePriceId, intervalOfItems, isBasePriceId, isLegacyAgentPackPriceId, isLegacyCreditPackPriceId, isLegacyPlanItemPriceId, isPlanPriceId, isLegacyBasePriceId, isYearlyBasePriceId, baseItemCents, legacyBaseDiscountCents, priceIdForAddon, quantitiesFromItems, stripe, subscriptionOfInvoice } from './stripe'
+import { addonForPriceId, basePriceId, intervalOfItems, isBasePriceId, isLegacyAgentPackPriceId, isLegacyCreditPackPriceId, isLegacyPlanItemPriceId, isPlanPriceId, isLegacyBasePriceId, isYearlyBasePriceId, baseItemCents, legacyBaseDiscountCents, priceIdForAddon, quantitiesFromItems, stripe, subscriptionIdOfInvoice, subscriptionOfInvoice } from './stripe'
 
 function item(priceId: string | null, quantity?: number, price: Partial<Stripe.Price> = {}): Stripe.SubscriptionItem {
     return { id: `si_${priceId}`, quantity, price: priceId === null ? null : { id: priceId, currency: 'usd', unit_amount: BASE_PLAN.priceCents, ...price } } as unknown as Stripe.SubscriptionItem
@@ -234,5 +234,41 @@ describe('subscriptionOfInvoice', () => {
         const retrieve = spyRetrieve()
         await expect(subscriptionOfInvoice({ parent: null } as unknown as Stripe.Invoice)).resolves.toBeNull()
         expect(retrieve).not.toHaveBeenCalled()
+    })
+})
+
+describe('subscriptionIdOfInvoice', () => {
+    it('reads the parent first, then the legacy field, string or object', () => {
+        expect(subscriptionIdOfInvoice({ parent: { subscription_details: { subscription: 'sub_parent' } }, subscription: 'sub_legacy' } as unknown as Stripe.Invoice)).toBe('sub_parent')
+        expect(subscriptionIdOfInvoice({ parent: { subscription_details: { subscription: { id: 'sub_obj' } } } } as unknown as Stripe.Invoice)).toBe('sub_obj')
+        expect(subscriptionIdOfInvoice({ parent: null, subscription: { id: 'sub_legacy_obj' } } as unknown as Stripe.Invoice)).toBe('sub_legacy_obj')
+        expect(subscriptionIdOfInvoice({ parent: { subscription_details: null } } as unknown as Stripe.Invoice)).toBeNull()
+    })
+})
+
+describe('subscriptionOfInvoice, once per event', () => {
+    it('asks Stripe once for the same invoice object, and again for another one', async () => {
+        const retrieve = vi.spyOn(stripe.subscriptions, 'retrieve').mockImplementation((async (id: string) => ({ id }) as unknown as Stripe.Response<Stripe.Subscription>) as never)
+        const invoice = { parent: { subscription_details: { subscription: 'sub_1' } } } as unknown as Stripe.Invoice
+
+        const [first, second] = await Promise.all([subscriptionOfInvoice(invoice), subscriptionOfInvoice(invoice)])
+        await subscriptionOfInvoice(invoice)
+        expect(first).toBe(second)
+        expect(retrieve).toHaveBeenCalledTimes(1)
+
+        await subscriptionOfInvoice({ ...invoice } as Stripe.Invoice)
+        expect(retrieve).toHaveBeenCalledTimes(2)
+    })
+
+    it('forgets a failed read, so the next step asks again', async () => {
+        const retrieve = vi
+            .spyOn(stripe.subscriptions, 'retrieve')
+            .mockRejectedValueOnce(new Error('stripe down'))
+            .mockImplementation((async (id: string) => ({ id }) as unknown as Stripe.Response<Stripe.Subscription>) as never)
+        const invoice = { parent: { subscription_details: { subscription: 'sub_1' } } } as unknown as Stripe.Invoice
+
+        await expect(subscriptionOfInvoice(invoice)).rejects.toThrow('stripe down')
+        await expect(subscriptionOfInvoice(invoice)).resolves.toEqual({ id: 'sub_1' })
+        expect(retrieve).toHaveBeenCalledTimes(2)
     })
 })
