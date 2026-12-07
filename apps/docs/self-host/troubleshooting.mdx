@@ -182,6 +182,12 @@ The Claude plan does not serve the model picked: a **1M** variant (such as **Opu
 
 See [Your Claude, ChatGPT or Grok plan](/self-host/models#your-claude-chatgpt-or-grok-plan).
 
+## A coworker on ChatGPT stops on "Connection signed out"
+
+OpenAI no longer renews the ChatGPT sign-in: its refresh token was already used, expired or was revoked. An older version shows the Codex message instead: "Your access token could not be refreshed". The chat offers **Reconnect**, the connection shows as signed out in **AI providers**, and your backup models no longer pick it. Open the connection and click **Sign in again**. An older engine could lose a renewed sign-in when several coworkers used the same ChatGPT plan at once: update the engine.
+
+See [Your Claude, ChatGPT or Grok plan](/self-host/models#your-claude-chatgpt-or-grok-plan).
+
 ## The Chief of Staff does not answer
 
 The Chief of Staff runs on the workspace's engine, on the model picked for it like any coworker. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", set the key, or connect a provider or your Claude, ChatGPT or Grok plan from its model picker and pick it. Look for `[llm]` or OpenRouter errors in `docker compose logs app`: an empty balance or a spending limit on the key stops it too.

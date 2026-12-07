@@ -1,5 +1,5 @@
 import { APICallError, LoadAPIKeyError, RetryError } from 'ai'
-import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, stripErrorPrefix, SUBSCRIPTION_LIMIT, type Provider } from '@rerun/contracts'
+import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, stripErrorPrefix, SUBSCRIPTION_LIMIT, type Provider } from '@rerun/contracts'
 import { isRerunBudgetError, RERUN_BUDGET_ERROR_CODE } from './budget-latch.js'
 
 export const RUN_ERROR_CODES = {
@@ -240,7 +240,7 @@ export function classifyProviderError(provider: Provider, error: unknown): RunEr
     const fromApiCall = apiCallErrorCode(RetryError.isInstance(error) ? error.lastError : error)
     if (fromApiCall) return fromApiCall
     if (ANTHROPIC_KEY_NOT_SCOPED.test(text)) return RUN_ERROR_CODES.unauthorized
-    if (/not logged in|please login|invalid api key|invalid x-api-key|unauthorized|authentication failed|failed to authenticate|authentication_error|invalid bearer token|oauth token has expired|been revoked|no auth credentials|\b401\b/i.test(text)) return RUN_ERROR_CODES.unauthorized
+    if (PROVIDER_UNAUTHORIZED.test(text)) return RUN_ERROR_CODES.unauthorized
     if (PROVIDER_OVERLOADED.test(text)) return RUN_ERROR_CODES.overloaded
     if (CONTEXT_WINDOW.test(text)) return RUN_ERROR_CODES.contextWindow
     // Checked last: a 400 that says why, a blown context or a bad key, is classified by its reason.

@@ -105,6 +105,7 @@ describe('classifyChatError', () => {
         expect(classifyChatError('AI_LoadAPIKeyError: Failed to authenticate. API Error: 401 Invalid bearer token')).toBe('unauthorized')
         expect(classifyChatError('OAuth token has expired or been revoked (401).')).toBe('unauthorized')
         expect(classifyChatError('No auth credentials found')).toBe('unauthorized')
+        expect(classifyChatError('Error: Your access token could not be refreshed because your refresh token was already used. Please log out and sign in again.')).toBe('unauthorized')
         expect(classifyChatError('AI_LoadAPIKeyError: Failed to authenticate. API Error: 401 OAuth access token has been revoked.')).toBe('unauthorized')
     })
 

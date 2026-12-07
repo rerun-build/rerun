@@ -107,9 +107,11 @@ export const MODEL_NOT_IN_PLAN = /not supported when using codex with a chatgpt 
 export const OPENCODE_PRIVACY_REFUSAL = /(?:this opencode go model|every provider serving this model) (?:is hosted outside|trains on request data)|opencode\.ai\/\S*\/settings\/privacy#(?:training|regions)\b/i
 
 // Claude Code reports a dead OAuth token as "Failed to authenticate. API Error: 401 Invalid bearer
-// token", OpenRouter as "No auth credentials found".
-const PROVIDER_UNAUTHORIZED =
-    /not logged in|please login|invalid api key|invalid x-api-key|unauthorized|authentication failed|failed to authenticate|authentication_error|invalid bearer token|oauth token has expired|been revoked|no auth credentials|\b401\b/
+// token", OpenRouter as "No auth credentials found", the Codex CLI a ChatGPT sign-in it cannot renew
+// as "Your access token could not be refreshed because your refresh token was already used" (or has
+// expired, or was revoked). Shared with the engine's `classifyProviderError`.
+export const PROVIDER_UNAUTHORIZED =
+    /not logged in|please login|invalid api key|invalid x-api-key|unauthorized|authentication failed|failed to authenticate|authentication_error|invalid bearer token|oauth token has expired|been revoked|no auth credentials|access token could not be refreshed|\b401\b/i
 
 // A provider with no room for the request right now. Codex says so in its own words: "Selected
 // model is at capacity. Please try a different model.", Gemini "This model is currently experiencing

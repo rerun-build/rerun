@@ -111,6 +111,10 @@ describe('classifyProviderError', () => {
         expect(classifyProviderError('codex', apiError({ data: { exitCode: 401 } }))).toBe(RUN_ERROR_CODES.unauthorized)
         expect(classifyProviderError('claude', new Error('Failed to authenticate. API Error: 401 Invalid bearer token'))).toBe(RUN_ERROR_CODES.unauthorized)
         expect(classifyProviderError('openrouter', new Error('No auth credentials found'))).toBe(RUN_ERROR_CODES.unauthorized)
+        // The Codex CLI words a ChatGPT sign-in it cannot renew four ways (RER-788).
+        for (const reason of ['because your refresh token was already used', 'because your refresh token has expired', 'because your refresh token was revoked', '']) {
+            expect(classifyProviderError('codex', new Error(`Your access token could not be refreshed${reason ? ` ${reason}` : ''}. Please log out and sign in again.`))).toBe(RUN_ERROR_CODES.unauthorized)
+        }
     })
 
     it('matches an overloaded upstream', () => {
