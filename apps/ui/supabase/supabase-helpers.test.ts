@@ -196,6 +196,28 @@ describe('the order of a page', () => {
         expect(ordersOf(db.chains[1])).toEqual([['name', { ascending: true }]])
     })
 
+    it('orders by several columns in turn, then by the key columns not already ordered', async () => {
+        const db = fakeSupabase()
+        await selectMany(db.client, 'services', ['slug'] as const, { enabled: true }, [{ column: 'category' }, { column: 'name', ascending: false }], 30, 60)
+        await selectMany(db.client, 'services', ['slug'] as const, {}, [{ column: 'name' }, { column: 'slug', ascending: false }], 30, 0)
+        await selectMaybeSingle(db.client, 'services', ['slug'] as const, {}, [{ column: 'category' }, { column: 'name' }])
+
+        expect(ordersOf(db.chains[0])).toEqual([
+            ['category', { ascending: true }],
+            ['name', { ascending: false }],
+            ['slug', { ascending: true }],
+        ])
+        expect(db.chains[0].find(call => call.method === 'range')?.args).toEqual([60, 89])
+        expect(ordersOf(db.chains[1])).toEqual([
+            ['name', { ascending: true }],
+            ['slug', { ascending: false }],
+        ])
+        expect(ordersOf(db.chains[2])).toEqual([
+            ['category', { ascending: true }],
+            ['name', { ascending: true }],
+        ])
+    })
+
     it('breaks the ties of the order of the caller with the key', async () => {
         const members = [
             { user_id: 'u2', workspace_id: 1, created_at: '2026-01-01' },

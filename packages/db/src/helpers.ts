@@ -53,7 +53,12 @@ export type WithJoins<T extends TableName, J extends Record<string, JoinConfig<a
     [K in keyof J]: J[K] extends JoinConfig<infer TJ, infer Cols> ? Pick<TableRow<TJ>, Cols[number]> : never
 }
 
-type OrderBy<T extends TableName> = { column: keyof TableRow<T>; ascending?: boolean }
+type OrderColumn<T extends TableName> = { column: keyof TableRow<T>; ascending?: boolean }
+
+// One column, or several applied in turn: `[{ column: 'category' }, { column: 'name' }]`.
+type OrderBy<T extends TableName> = OrderColumn<T> | readonly OrderColumn<T>[]
+
+const orderColumnsOf = <T extends TableName>(orderBy: OrderBy<T> | undefined): readonly OrderColumn<T>[] => (orderBy === undefined ? [] : Array.isArray(orderBy) ? orderBy : [orderBy as OrderColumn<T>])
 
 type TableWithoutId = { [T in TableName]: 'id' extends keyof TableRow<T> ? never : T }[TableName]
 
@@ -100,7 +105,8 @@ function uniqueKeyOf(table: TableName): readonly string[] {
 }
 
 function applyOrder<T extends TableName>(query: any, orderBy: OrderBy<T> | undefined) {
-    return orderBy ? query.order(orderBy.column as string, { ascending: orderBy.ascending ?? true }) : query
+    for (const { column, ascending } of orderColumnsOf(orderBy)) query = query.order(column as string, { ascending: ascending ?? true })
+    return query
 }
 
 // Without a total order Postgres may return the rows of two pages in a different order, so a page
@@ -108,8 +114,9 @@ function applyOrder<T extends TableName>(query: any, orderBy: OrderBy<T> | undef
 // always followed by the unique key of the table.
 function applyPageOrder<T extends TableName>(query: any, table: T, orderBy: OrderBy<T> | undefined) {
     query = applyOrder(query, orderBy)
+    const ordered = new Set(orderColumnsOf(orderBy).map(({ column }) => column as string))
     for (const column of uniqueKeyOf(table)) {
-        if (column !== orderBy?.column) query = query.order(column, { ascending: true })
+        if (!ordered.has(column)) query = query.order(column, { ascending: true })
     }
     return query
 }

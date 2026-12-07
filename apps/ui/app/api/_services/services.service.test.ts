@@ -13,7 +13,7 @@ import { withServiceRole } from '@/test/service-role'
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { fetchPublic } from '@/lib/net/public-fetch'
 import { RERUN_BRAND } from '@rerun/contracts'
-import { dispatchHubTool, getServiceDetails, installService, installedFromRegistry, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
+import { dispatchHubTool, getServiceDetails, installService, installedFromRegistry, listCatalogServices, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: {}, engineAgentId: 'engine-agent' })) }))
@@ -437,6 +437,38 @@ describe('a paid app whose accounts are signed out', () => {
         const supabase = holding([account('jake', 'needs_reconnect')])
         expect(await statusOf('gmail')).toBe('active')
         expect(supabase.chainsOn('app_connection_agents')).toHaveLength(0)
+    })
+})
+
+describe('listCatalogServices', () => {
+    const orders = (calls: readonly { method: string; args: unknown[] }[]) => calls.filter(call => call.method === 'order').map(call => call.args)
+
+    it('reads a page of the enabled services of a category, by category, then name, then slug', async () => {
+        const db = withServiceRole(fakeSupabase(catalog))
+        const results = await listCatalogServices({ category: 'productivity', limit: 2, offset: 4 })
+
+        const [read] = db.chainsOn('services')
+        expect(read.filter(call => call.method === 'eq').map(call => call.args)).toEqual([
+            ['enabled', true],
+            ['category', 'productivity'],
+        ])
+        expect(orders(read)).toEqual([
+            ['category', { ascending: true }],
+            ['name', { ascending: true }],
+            ['slug', { ascending: true }],
+        ])
+        expect(read.find(call => call.method === 'range')?.args).toEqual([4, 5])
+        expect(results.map(r => r.slug)).toEqual(['gmail', 'notion', 'whatsapp-pro'])
+        expect(results.every(r => !r.installed)).toBe(true)
+    })
+
+    it('reads every category from the first page when none is given', async () => {
+        const db = withServiceRole(fakeSupabase(catalog))
+        await listCatalogServices()
+
+        const [read] = db.chainsOn('services')
+        expect(read.filter(call => call.method === 'eq').map(call => call.args)).toEqual([['enabled', true]])
+        expect(read.find(call => call.method === 'range')?.args).toEqual([0, 59])
     })
 })
 
