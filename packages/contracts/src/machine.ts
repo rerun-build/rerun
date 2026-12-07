@@ -97,6 +97,9 @@ export type MachinePressure = { sampledAt: string; memAvailableMb: number | null
 // A sample older than this says nothing of the machine now.
 export const MACHINE_PRESSURE_FRESH_MS = 3 * 60_000
 
+// The minutes the host found the box saturated since some point, the oldest first, and the size it runs at.
+export type MachineSaturationSamples = { size: MachineSize; saturatedAt: string[] }
+
 export function isMachineSaturated(pressure: MachinePressure | null, now: Date = new Date()): boolean {
     if (!pressure || now.getTime() - new Date(pressure.sampledAt).getTime() > MACHINE_PRESSURE_FRESH_MS) return false
     return (pressure.cpuPressure ?? 0) >= 80 || (pressure.memoryPressure ?? 0) >= 40 || (pressure.memAvailableMb !== null && pressure.memAvailableMb < 300)

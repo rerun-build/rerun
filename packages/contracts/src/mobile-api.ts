@@ -7,7 +7,7 @@ import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema,
 import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } from './board.js'
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
-import { machineHealthViewSchema } from './health.js'
+import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
 import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
@@ -175,6 +175,8 @@ export const mobileApi = {
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
+    // The reminder of the Home when the machine was saturated long enough in the last 24 hours.
+    getMachineSaturation: hubEndpoint({ method: 'GET', path: '/api/v1/machine/saturation', response: machineSaturationViewSchema }),
 
     listAgents: hubEndpoint({ method: 'GET', path: '/api/v1/agents', response: z.array(boardAgentSchema) }),
     createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),

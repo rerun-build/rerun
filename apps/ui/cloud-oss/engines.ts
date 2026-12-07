@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { MachinePressure, MachineReading } from '@rerun/contracts'
+import type { MachinePressure, MachineReading, MachineSaturationSamples } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -68,6 +68,10 @@ export async function applyMachineSize(_workspaceId: number): Promise<void> {}
 
 // No host samples a self-hosted server from the outside.
 export async function readMachinePressure(_workspaceId: number): Promise<MachinePressure | null> {
+    return null
+}
+
+export async function readMachineSaturation(_workspaceId: number, _since: Date): Promise<MachineSaturationSamples | null> {
     return null
 }
 

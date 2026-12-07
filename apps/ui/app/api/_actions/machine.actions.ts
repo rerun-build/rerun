@@ -1,8 +1,9 @@
 'use server'
 
-import { diskAlertLevel, type DiskAlertLevel } from '@rerun/contracts'
+import { diskAlertLevel, type DiskAlertLevel, type MachineSaturationRecap } from '@rerun/contracts'
 import { readMachine } from '@rerun/cloud/engines'
 import { AuthorizationError, requireWorkspaceContext, UnauthenticatedError } from '@/app/api/_auth/ownership'
+import { readMachineSaturationView } from '@/app/api/_services/machine-saturation.service'
 import { isStoragePackOffered } from '@/ee/lib/billing/plans'
 
 export type MachineDiskAlert = { level: DiskAlertLevel; usedGib: number; diskGib: number; canAddStorage: boolean }
@@ -20,6 +21,16 @@ export async function getMachineDiskAlertAction(): Promise<MachineDiskAlert | nu
         return { level, usedGib: machine.usedDiskGib, diskGib: machine.diskGib, canAddStorage: role === 'admin' && isStoragePackOffered(workspace) }
     } catch (error) {
         if (!(error instanceof UnauthenticatedError) && !(error instanceof AuthorizationError)) console.error('[machine-disk]', error)
+        return null
+    }
+}
+
+// The reminder of the app when the machine was saturated long enough over the last 24 hours.
+export async function getMachineSaturationRecapAction(): Promise<MachineSaturationRecap | null> {
+    try {
+        return (await readMachineSaturationView(await requireWorkspaceContext())).recap
+    } catch (error) {
+        if (!(error instanceof UnauthenticatedError) && !(error instanceof AuthorizationError)) console.error('[machine-saturation]', error)
         return null
     }
 }

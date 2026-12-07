@@ -10956,6 +10956,71 @@
                 "x-mobile-api": "getMachineHealth"
             }
         },
+        "/api/v1/machine/saturation": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "recap": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "failedTasks": {
+                                                    "type": "number"
+                                                },
+                                                "hours": {
+                                                    "items": {
+                                                        "type": "number"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "lastSaturatedAt": {
+                                                    "type": "string"
+                                                },
+                                                "size": {
+                                                    "enum": [
+                                                        "small",
+                                                        "medium",
+                                                        "large"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "hours",
+                                                "failedTasks",
+                                                "size",
+                                                "lastSaturatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "recap"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getMachineSaturation"
+            }
+        },
         "/api/v1/me": {
             "get": {
                 "parameters": [],
