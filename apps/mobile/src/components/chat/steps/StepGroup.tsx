@@ -2,13 +2,14 @@ import { agentIdOf, argsOf, readableToolError, stripUntrusted, toolHeadline, too
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
-import Animated, { Easing, FadeIn, FadeInUp, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { useLocale, useTranslations } from 'use-intl'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { AppText } from '@/components/ui/AppText'
 import { EdgeFade } from '@/components/ui/EdgeFade'
 import { Icon, type IconName } from '@/components/ui/Icon'
+import { TextShimmer } from '@/components/ui/TextShimmer'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
@@ -39,16 +40,6 @@ export function toolStatusOf(state: string | undefined): StepStatus {
     return 'running'
 }
 
-// The web shimmers what is running; a phone breathes it, like the run status under the thread.
-function Breathing({ children }: { children: ReactNode }) {
-    const pulse = useSharedValue(1)
-    useEffect(() => {
-        pulse.value = withRepeat(withTiming(0.45, { duration: 900, easing: Easing.inOut(Easing.quad) }), -1, true)
-    }, [pulse])
-    const fade = useAnimatedStyle(() => ({ opacity: pulse.value }))
-    return <Animated.View style={[{ flexShrink: 1 }, fade]}>{children}</Animated.View>
-}
-
 // Distinct tools in order of first use, so a new one lands at the end of the stack instead of reshuffling it.
 const usedSymbols = (items: StepItem[]): IconName[] => [...new Set(items.map(item => item.symbol))]
 
@@ -75,13 +66,11 @@ function ToolStack({ items }: { items: StepItem[] }) {
 
 function Activity({ label }: { label: string }) {
     return (
-        <Animated.View key={label} entering={FadeInUp.duration(250)} style={{ flexShrink: 1 }}>
-            <Breathing>
-                <AppText variant="body" tone="muted" numberOfLines={1}>
-                    {label}
-                </AppText>
-            </Breathing>
-        </Animated.View>
+        <TextShimmer style={{ flexShrink: 1 }}>
+            <AppText variant="body" tone="muted" numberOfLines={1}>
+                {label}
+            </AppText>
+        </TextShimmer>
     )
 }
 
@@ -199,7 +188,7 @@ export function StepRow({ symbol, label, detail, status, elapsed, defaultOpen = 
         <View>
             <Pressable disabled={!expandable} onPress={() => setOpen(current => !current)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: ROW_HEIGHT, paddingHorizontal: 6, borderRadius: radius.sm, backgroundColor: pressed ? theme.muted : 'transparent' })}>
                 <Icon name={symbol} size={13} color={theme.mutedForeground} />
-                <View style={{ flexShrink: 0, maxWidth: '60%' }}>{status === 'running' ? <Breathing>{title}</Breathing> : title}</View>
+                <View style={{ flexShrink: 0, maxWidth: '60%' }}>{status === 'running' ? <TextShimmer>{title}</TextShimmer> : title}</View>
                 <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flex: 1 }}>
                     {detail}
                 </AppText>

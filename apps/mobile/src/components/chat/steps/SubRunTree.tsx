@@ -1,13 +1,14 @@
 import { formatElapsed, isSubRunFailing, isSubRunLive, isSubRunStalled, stripBridgePrefix, SUB_RUN_STOPPED_BY_USER, subRunOutcome, toolLabelOf, type SubRunCall, type SubRunTask } from '@rerun/contracts'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native'
-import Animated, { cancelAnimation, Easing, FadeIn, FadeOut, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
 
 import { Badge, TONES } from '@/components/ui/Badge'
 import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { TextShimmer } from '@/components/ui/TextShimmer'
 import { useTheme } from '@/theme/theme'
 import { layoutTransition, MOTION } from '@/theme/motion'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
@@ -234,21 +235,6 @@ function LiveSteps({ task, tone }: { task: SubRunTask; tone: Tone }) {
     )
 }
 
-function Pulsing({ active, children }: { active: boolean; children: ReactNode }) {
-    const reducedMotion = useReducedMotion()
-    const opacity = useSharedValue(1)
-    useEffect(() => {
-        if (!active || reducedMotion) {
-            opacity.value = 1
-            return
-        }
-        opacity.value = withRepeat(withTiming(0.45, { duration: 800, easing: Easing.inOut(Easing.quad) }), -1, true)
-        return () => cancelAnimation(opacity)
-    }, [active, opacity, reducedMotion])
-    const style = useAnimatedStyle(() => ({ opacity: opacity.value }))
-    return <Animated.View style={[{ flex: 1, minWidth: 0 }, style]}>{children}</Animated.View>
-}
-
 function StepLine({ call, tone, last }: { call: SubRunCall; tone: Tone; last: boolean }) {
     const t = useTranslations('mobileSteps.subRun')
     const tTools = useTranslations('tools')
@@ -263,11 +249,11 @@ function StepLine({ call, tone, last }: { call: SubRunCall; tone: Tone; last: bo
                 <View style={{ width: 13, alignItems: 'center' }}>
                     <Icon name={call.failed ? 'x' : (STEP_SYMBOLS[tool] ?? 'settings')} size={12} color={call.failed ? color : theme.mutedForeground} />
                 </View>
-                <Pulsing active={current}>
+                <TextShimmer active={current} style={{ flex: 1, minWidth: 0 }}>
                     <AppText variant="caption" numberOfLines={1} style={{ color }}>
                         {label}
                     </AppText>
-                </Pulsing>
+                </TextShimmer>
                 {call.failed && (
                     <AppText variant="caption" style={{ color }}>
                         {t('failed')}
