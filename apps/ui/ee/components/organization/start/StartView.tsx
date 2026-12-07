@@ -355,7 +355,6 @@ function AgencyQuote() {
                     </span>
                 </span>
                 {testimonial.companyLogo && (
-                    // eslint-disable-next-line @next/next/no-img-element -- a company mark bundled with the testimonial
                     <img src={testimonial.companyLogo} alt="" className="ms-auto size-6 object-contain" />
                 )}
             </figcaption>

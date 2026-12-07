@@ -35,7 +35,6 @@ function CapturePreview({ captureId }: { captureId: string }) {
     }, [read, captureId])
     if (read && image === undefined) return <Skeleton className="aspect-[16/10] w-full max-w-72 rounded-md" />
     if (!image) return <p className="px-1.5 text-xs text-muted-foreground">{t('captureGone')}</p>
-    // eslint-disable-next-line @next/next/no-img-element
     return <img src={image} alt={t('captureAlt')} className="w-full max-w-72 rounded-md border" />
 }
 

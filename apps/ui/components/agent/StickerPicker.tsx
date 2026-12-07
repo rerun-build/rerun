@@ -227,7 +227,6 @@ function UploadPanel({ sticker, onChange, disabled }: PickerProps) {
                 <label htmlFor={inputId} className={cn('flex h-[232px] flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border p-4 text-center transition-colors', disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:bg-muted/40')}>
                     <span className="relative flex size-16 items-center justify-center rounded-xl bg-muted/60">
                         {image ? (
-                            // eslint-disable-next-line @next/next/no-img-element -- a data URL drawn as it is
                             <img src={image.src} alt="" className="size-12 object-contain" />
                         ) : (
                             <UploadIcon className="size-6 text-muted-foreground" />
@@ -283,7 +282,6 @@ export function StickerPicker({ sticker, onChange, disabled }: PickerProps) {
                         <Section title={t('yourPicture')}>
                             <div className={GRID}>
                                 <Cell label={t('yourPicture')} selected disabled={disabled} onClick={() => setSource('picture')}>
-                                    {/* eslint-disable-next-line @next/next/no-img-element -- a data URL drawn as it is */}
                                     <img src={sticker.src} alt="" className="size-6 object-contain" />
                                 </Cell>
                             </div>

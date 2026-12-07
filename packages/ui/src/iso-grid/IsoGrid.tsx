@@ -384,7 +384,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         if (typeof window !== 'undefined' && window.innerWidth < 768) {
             setZoom(initialZoomMobile)
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- a one-time adjustment at mount, never redone when the props change
     }, [])
 
     const anchorFrac = useMemo(

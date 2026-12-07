@@ -140,7 +140,7 @@ export function useHub<T>(key: string | null, fetch: () => Promise<T>, { persist
             alive = false
             stopWaking?.()
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- `persisted` only matters when the slot is first made, for the key it names
     }, [key, freshFor, ask, wakes])
 
     const reload = useCallback(() => (key ? loadHub(key, ask, undefined, { again: true }).catch(() => null) : Promise.resolve(null)), [key, ask])

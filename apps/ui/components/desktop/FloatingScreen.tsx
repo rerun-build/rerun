@@ -3,7 +3,7 @@
 import { animate, motion, useDragControls, useMotionValue } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
-import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 
 import { TakeControlOverlay } from '@/components/desktop/TakeControlOverlay'
 import { cn } from '@/lib/utils'
@@ -69,14 +69,14 @@ export function FloatingScreen({ takeControlLabel, children, onTakeControl, clas
 
     // Set before paint, so the thumbnail never shows on the wrong side for a frame, and keeps its
     // outer edge where it was while its width changes.
+    const placeAtRest = useEffectEvent(() => x.set(restOf(sideRef.current)))
     useLayoutEffect(() => {
         const track = trackRef.current
         if (!track) return
-        x.set(restOf(sideRef.current))
-        const observer = new ResizeObserver(() => x.set(restOf(sideRef.current)))
+        placeAtRest()
+        const observer = new ResizeObserver(() => placeAtRest())
         observer.observe(track)
         return () => observer.disconnect()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [width])
 
     const land = () => {

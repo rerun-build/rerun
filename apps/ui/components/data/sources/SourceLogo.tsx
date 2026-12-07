@@ -19,7 +19,6 @@ export function SourceLogo({ source, size = 'sm', className }: SourceLogoProps) 
             </span>
         )
     }
-    // eslint-disable-next-line @next/next/no-img-element
     return <img src={faviconUrl(source.domain)} alt={source.name} className={cn('shrink-0 rounded-[4px] bg-white ring-1 ring-border', SIZE[size], className)} />
 }
 

@@ -14,7 +14,7 @@ import { createClient } from '@/supabase/client'
 import { startAuthentication } from '@simplewebauthn/browser'
 import { REGEXP_ONLY_DIGITS } from 'input-otp'
 import { useTranslations } from 'next-intl'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 const CODE_LENGTH = 6
 type Screen = 'passkey' | 'app' | 'backup'
@@ -92,11 +92,13 @@ export function TwoStepChallenge({
     }
 
     // The browser's own passkey window opens by itself on the screen that leads with it.
-    useEffect(() => {
-        if (screen !== 'passkey' || promptedOnce.current || !hasPasskeys || !onOwnAddress()) return
+    const promptPasskeyOnce = useEffectEvent(() => {
+        if (promptedOnce.current || !hasPasskeys || !onOwnAddress()) return
         promptedOnce.current = true
         void confirmWithPasskey()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    })
+    useEffect(() => {
+        if (screen === 'passkey') promptPasskeyOnce()
     }, [screen])
 
     const verifyCode = async (value: string = code) => {

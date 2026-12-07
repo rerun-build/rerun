@@ -122,7 +122,7 @@ export function BrainEditor({ content, editable = true, pages = [], titles, file
                 onKeyDown: handleMenuKey,
             }),
         ],
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- the editor is built once with these extensions; what changes is read through `live`
         [],
     )
     /* eslint-enable react-hooks/refs */

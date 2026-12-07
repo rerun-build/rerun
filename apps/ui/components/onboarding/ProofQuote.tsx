@@ -47,7 +47,6 @@ function Rotation({ large }: { large: boolean }) {
                             </span>
                         </span>
                         {testimonial.companyLogo && (
-                            // eslint-disable-next-line @next/next/no-img-element -- a company mark bundled with the testimonial
                             <img src={testimonial.companyLogo} alt="" className={cn('ms-auto object-contain', large ? 'size-8' : 'size-6')} />
                         )}
                     </figcaption>

@@ -18,7 +18,6 @@ export function ExpertTemplateRow({ template, selected, onSelect }: { template: 
             className={cn('flex w-full items-center gap-3 border-b border-border px-4 py-3 text-start transition-colors', selected ? 'bg-muted' : 'hover:bg-muted/50')}
         >
             {template.coverUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img src={template.coverUrl} alt="" className="h-9 w-14 shrink-0 rounded object-cover" />
             ) : (
                 <div className="h-9 w-14 shrink-0 rounded border border-dashed border-border" />

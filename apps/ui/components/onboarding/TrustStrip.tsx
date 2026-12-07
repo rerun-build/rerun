@@ -22,7 +22,6 @@ export function TrustStrip() {
             <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-3">
                 <span className="flex -space-x-3 rtl:space-x-reverse">
                     {FACES.map(face => (
-                        // eslint-disable-next-line @next/next/no-img-element
                         <img key={face.id} src={face.avatar} alt={face.author} width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-background" />
                     ))}
                 </span>

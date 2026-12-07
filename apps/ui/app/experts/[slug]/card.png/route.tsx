@@ -275,7 +275,6 @@ function CardImage({ data, photoDataUrl, brandIcon, s }: { data: ExpertCard; pho
                     }}
                 >
                     {photoDataUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
                         <img src={photoDataUrl} alt="" width={96 * s} height={96 * s} style={{ borderRadius: 9999, objectFit: 'cover' }} />
                     ) : (
                         <span style={{ fontFamily: 'Inter', fontSize: 30 * s, fontWeight: 600, color: 'rgba(255,255,255,0.75)' }}>

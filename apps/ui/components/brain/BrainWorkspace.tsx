@@ -200,7 +200,7 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void loadWorkspace()
         if (mountRequest.current) consumeRequest(mountRequest.current)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- opened once: a new `loadWorkspace` or `consumeRequest` must not load the workspace again
     }, [])
 
     useEffect(() => {

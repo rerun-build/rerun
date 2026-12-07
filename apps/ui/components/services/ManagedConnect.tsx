@@ -6,7 +6,7 @@ import { RefusalError, useErrorText, useThrownText, type Refusal } from '@/hooks
 import { useOAuthPopupResult } from '@/hooks/useOAuthPopupResult'
 import { usePopupClosePoll } from '@/hooks/usePopupClosePoll'
 import { CheckCircle2Icon, ExternalLinkIcon, Loader2Icon, XCircleIcon } from '@/lib/icons'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { desktopServiceSignInAvailable, signInThroughBrowser } from '@/lib/desktop-shell/service-sign-in'
 
@@ -94,11 +94,13 @@ export function ManagedConnect({ agentId, instanceKey, provider, serverName, onA
     }
 
     const autoStartedRef = useRef(false)
-    useEffect(() => {
+    const autoStartOnOpen = useEffectEvent(() => {
         if (!autoStart || autoStartedRef.current || (!desktopServiceSignInAvailable() && (!pendingPopup || pendingPopup.closed))) return
         autoStartedRef.current = true
         startAuth()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    })
+    useEffect(() => {
+        autoStartOnOpen()
     }, [])
 
     if (state === 'authorized') {

@@ -163,7 +163,6 @@ function ToolRow({ name, iconUrl }: { name: string; iconUrl: string | null }) {
 function Logo({ src, name }: { src: string | null; name: string }) {
     if (!src)
         return <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 font-heading text-base font-medium text-primary">{name.slice(0, 1).toUpperCase()}</div>
-    // eslint-disable-next-line @next/next/no-img-element -- arbitrary third-party logo URLs and data URIs
     return <img src={src} alt="" className="size-10 shrink-0 rounded-lg bg-white object-contain p-1" />
 }
 
@@ -267,7 +266,6 @@ export function DiscoveryCard({ finding, still }: { finding: CompanyFinding; sti
                                         transition={{ duration: 1.4, repeat: 2, ease: 'easeOut' }}
                                     />
                                 )}
-                                {/* eslint-disable-next-line @next/next/no-img-element -- LinkedIn photo URLs are third-party */}
                                 <img src={finding.photoUrl} alt="" className="relative size-10 rounded-full object-cover" />
                             </div>
                         ) : (

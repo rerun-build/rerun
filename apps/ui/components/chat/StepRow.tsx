@@ -13,7 +13,6 @@ export type StepStatus = 'done' | 'error' | 'running'
 export function StepGlyph({ iconProps, className }: { iconProps: ToolIconProps; className?: string }) {
     const Svg = iconProps.icon
     if (!Svg) {
-        // eslint-disable-next-line @next/next/no-img-element
         return <img src={iconProps.src} alt="" className={cn('size-3.5 shrink-0 object-contain', className)} style={{ filter: brandIconFilter(iconProps.src) }} />
     }
     return <Svg className={cn('size-3.5 shrink-0', className)} />

@@ -1,7 +1,7 @@
 import type { Me } from '@rerun/contracts'
 import type { Session } from '@supabase/supabase-js'
 import * as SecureStore from 'expo-secure-store'
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
 
 import { fetchMe } from '@/api/account'
 import { isAdminRole } from '@/auth/access'
@@ -156,11 +156,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     }, [userId, accepts, applyMe])
 
+    const registerThisDevice = useEffectEvent((forWorkspace: number) => {
+        if (!accessToken) return
+        registerDevice({ accessToken, workspaceId: forWorkspace }).catch(error => console.warn('[push] registering the device failed', error))
+    })
+    // Once per signed-in person, not per refreshed token.
     useEffect(() => {
-        if (!accessToken || !workspaceId) return
-        registerDevice({ accessToken, workspaceId }).catch(error => console.warn('[push] registering the device failed', error))
-        // Once per signed-in person, not per refreshed token.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        if (workspaceId) registerThisDevice(workspaceId)
     }, [userId, workspaceId])
 
     const switchWorkspace = useCallback(

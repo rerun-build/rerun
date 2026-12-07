@@ -88,7 +88,6 @@ function AddressBar({ url, favicon, className }: { url: string; favicon?: string
         <TooltipLabeled label={url}>
             <div className={cn('flex h-8 items-center gap-2 rounded-full bg-muted/70 px-3 text-[0.8rem]', className)}>
                 {favicon && (
-                    // eslint-disable-next-line @next/next/no-img-element -- the page's own icon, at any origin, as the shell reports it
                     <img src={favicon} alt="" className="size-4 shrink-0 rounded-sm" />
                 )}
                 <Glyph aria-label={secure ? t('secure') : t('notSecure')} className={cn('size-3.5 shrink-0', secure ? 'text-muted-foreground' : 'text-warning')} />

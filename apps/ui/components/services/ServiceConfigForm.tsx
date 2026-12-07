@@ -16,7 +16,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { isAppSlug, type AppSlug } from '@rerun/cloud/apps'
 import type { AppTarget, AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { ArrowLeftIcon, CheckCircle2Icon, ExternalLinkIcon, Loader2Icon } from '@/lib/icons'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
 
@@ -210,11 +210,13 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
     const connect = (popup: Window | null) => form.handleSubmit(vals => install(vals, popup))()
 
     const autoConnectedRef = useRef(false)
-    useEffect(() => {
+    const autoConnectOnOpen = useEffectEvent(() => {
         if (!autoConnect || autoConnectedRef.current || hasSignInTarget(initialAuthTarget)) return
         autoConnectedRef.current = true
         connect(autoConnect.popup)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    })
+    useEffect(() => {
+        autoConnectOnOpen()
     }, [])
 
     const loading = form.formState.isSubmitting

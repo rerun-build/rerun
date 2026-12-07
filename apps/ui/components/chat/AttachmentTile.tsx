@@ -34,7 +34,6 @@ export function AttachmentTile({ agentId, path, label, rawUrlFor, onOpen, standa
     return (
         <button type="button" onClick={onOpen} disabled={!rawUrl} title={name} aria-label={t('open', { name })} className={cn(frame, !fitsContent && 'size-28', className)}>
             {isImage ? (
-                // eslint-disable-next-line @next/next/no-img-element -- arbitrary proxied file bytes, no fixed dimensions or configured loader
                 <img
                     src={rawUrl(path)}
                     alt={name}

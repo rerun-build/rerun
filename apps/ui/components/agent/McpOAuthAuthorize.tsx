@@ -9,7 +9,7 @@ import { usePopupClosePoll } from '@/hooks/usePopupClosePoll'
 import { CheckCircle2Icon, ExternalLinkIcon, Loader2Icon, XCircleIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { desktopServiceSignInAvailable, signInThroughBrowser } from '@/lib/desktop-shell/service-sign-in'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 const RESULT_TYPES = ['mcp-oauth-success', 'mcp-oauth-error'] as const
 
@@ -140,11 +140,13 @@ export function McpOAuthAuthorize({ url, agentId, serverName, serviceKey, onAuth
     }
 
     const autoStartedRef = useRef(false)
-    useEffect(() => {
-        if (!autoStart || state !== 'ready' || autoStartedRef.current || (!desktopServiceSignInAvailable() && (!pendingPopup || pendingPopup.closed))) return
+    const autoStartOnce = useEffectEvent(() => {
+        if (autoStartedRef.current || (!desktopServiceSignInAvailable() && (!pendingPopup || pendingPopup.closed))) return
         autoStartedRef.current = true
         startAuth()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+    })
+    useEffect(() => {
+        if (autoStart && state === 'ready') autoStartOnce()
     }, [autoStart, state])
 
     if (state === 'discovering') {

@@ -20,7 +20,6 @@ export function BrandLogo({ size, compact, className, ...rest }: BrandLogoProps)
 }
 
 function BrandIcon({ brand }: { brand: Brand }) {
-    // eslint-disable-next-line @next/next/no-img-element
     if (brand.iconUrl) return <img src={brand.iconUrl} alt="" className="size-full object-cover" />
     return (
         <span aria-hidden className="flex size-full items-center justify-center bg-foreground text-sm font-semibold text-background">

@@ -27,7 +27,6 @@ export function AttachmentThumb({ attachment, className }: { attachment: RowAtta
             {!file ? (
                 <UploadIcon className="size-4 text-muted-foreground" />
             ) : file.thumbnailUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- a private file streamed by the hub, no fixed size nor loader
                 <img src={file.thumbnailUrl} alt="" className="size-full object-cover" />
             ) : file.kind === 'video' && file.url ? (
                 // The first frame, read with a range request: no thumbnail is made on the machine.

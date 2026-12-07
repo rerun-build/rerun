@@ -36,7 +36,6 @@ export function ChatAttachmentChip({ file, upload, onRemove, onRetry }: ChatAtta
                 une colonne de plus pousse le nom du fichier et la ligne d'état se lit moins bien. */}
             <span className="relative shrink-0">
                 {isImage && file.url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={file.url} alt={file.filename ?? ''} className="size-9 rounded-sm object-cover" />
                 ) : (
                     <span className="flex size-9 items-center justify-center rounded-sm bg-muted text-muted-foreground">

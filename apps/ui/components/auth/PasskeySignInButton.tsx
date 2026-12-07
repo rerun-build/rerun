@@ -98,7 +98,7 @@ export function PasskeySignInButton({ onSignedIn }: { onSignedIn: () => void }) 
             clearTimeout(renewTimer.current)
             if (!signedIn.current) WebAuthnAbortService.cancelCeremony()
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- a new `finish` each render would restart the browser's passkey request
     }, [supported])
 
     if (!supported) return null

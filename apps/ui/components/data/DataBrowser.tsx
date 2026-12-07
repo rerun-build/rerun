@@ -236,7 +236,7 @@ export function DataBrowser({ source, initial, onInitialConsumed, onExpand, tabl
                 accessorKey: col,
                 header: col,
             })),
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the names: a new array of the same columns keeps the same column definitions
         [shownColumns.join('\u0000')],
     )
 

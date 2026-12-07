@@ -64,7 +64,6 @@ function Thumb({ item, tilt, onRemove, onRetry }: { item: StackedAttachment; til
                 <div className={cn('group/thumb relative -ms-2 size-8 shrink-0 transition-[rotate] duration-200 first:ms-0 hover:z-10 hover:rotate-0', tilt)}>
                     <div className={cn('relative size-full overflow-hidden rounded-md border border-foreground/15 bg-muted shadow-md shadow-black/30', failed && 'border-destructive/70')}>
                         {isImage ? (
-                            // eslint-disable-next-line @next/next/no-img-element
                             <img src={file.url} alt={file.filename ?? ''} className="size-full object-cover" />
                         ) : (
                             <span className="flex size-full items-center justify-center text-muted-foreground">

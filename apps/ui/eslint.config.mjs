@@ -107,6 +107,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // The app's images are user files and proxied bytes, data URLs, logos from any origin and Satori renders:
+  // next/image has no remotePatterns for them and Satori cannot draw it, so a plain <img> is the rule here.
+  {
+    rules: { '@next/next/no-img-element': 'off' },
+  },
   {
     files: ['lib/random-uuid.ts', 'lib/random-uuid.test.ts'],
     rules: { 'no-restricted-properties': 'off' },
