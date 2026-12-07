@@ -1,5 +1,6 @@
 -- The coworker's status follows its sessions (trigger `trg_session_status_to_agent`), and its row is
--- written only when that status changes (20261207100100_agent_status_only_on_change). Runs with
+-- written only when that status changes (20261207100100_agent_status_only_on_change), locked but not
+-- written while it is worked out (20261207100200_agent_status_lock). Runs with
 -- `pnpm exec supabase test db` on the local stack; rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
