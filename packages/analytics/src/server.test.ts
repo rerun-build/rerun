@@ -49,22 +49,23 @@ describe('captureServerException', () => {
         expect(posthog.captureException).not.toHaveBeenCalled()
     })
 
-    it('sends the error with its context, without a person, and flushes it', async () => {
+    it('sends the error with its context, without a person', async () => {
         vi.stubEnv(TOKEN, 'phc_test')
         const { captureServerException } = await freshServer()
         const failure = new Error('relation "agents" does not exist')
 
-        await captureServerException(failure, { source: 'request', method: 'POST', path: '/api/chat', workspace_id: 12 })
+        await captureServerException(failure, { source: 'request', method: 'POST', route: '/api/chat', workspace_id: 12 })
 
         expect(posthog.created).toHaveBeenCalledWith('phc_test')
-        expect(posthog.captureException).toHaveBeenCalledWith(failure, undefined, { source: 'request', method: 'POST', path: '/api/chat', workspace_id: 12, $process_person_profile: false })
-        expect(posthog.flush).toHaveBeenCalledOnce()
+        expect(posthog.captureException).toHaveBeenCalledWith(failure, undefined, { source: 'request', method: 'POST', route: '/api/chat', workspace_id: 12, $process_person_profile: false })
     })
 
     it('never rejects when PostHog cannot be reached', async () => {
         vi.stubEnv(TOKEN, 'phc_test')
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-        posthog.flush.mockRejectedValueOnce(new Error('ECONNRESET'))
+        posthog.captureException.mockImplementationOnce(() => {
+            throw new Error('client shut down')
+        })
         const { captureServerException } = await freshServer()
 
         await expect(captureServerException(new Error('boom'))).resolves.toBeUndefined()

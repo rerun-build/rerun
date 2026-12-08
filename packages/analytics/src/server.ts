@@ -40,14 +40,14 @@ export type ServerExceptionContext = Record<string, string | number | boolean | 
 
 // Sent without a person: a failure is the server's, and must not create or merge a PostHog profile.
 // Off in development, like the browser's analytics (`apps/ui/lib/analytics.ts`). Never rejects: it
-// runs from error handlers, where a second failure would only hide the first.
+// runs from error handlers, where a second failure would only hide the first. posthog-node reads the
+// stack and sends the event in the background (`flushAt: 1`): there is nothing to flush here yet.
 export async function captureServerException(error: unknown, context: ServerExceptionContext = {}): Promise<void> {
     if (process.env.NODE_ENV === 'development') return
     const ph = getClient()
     if (!ph) return
     try {
         ph.captureException(error, undefined, { ...context, $process_person_profile: false })
-        await ph.flush()
     } catch (sendError) {
         console.warn('[posthog] server exception not sent', sendError)
     }

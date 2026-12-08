@@ -22,13 +22,25 @@ function digestOf(error: unknown): string | undefined {
     return typeof digest === 'string' ? digest : undefined
 }
 
+// An `AppError` an action let through: the product answering no (signed out, no access, a coworker
+// that is gone), not the server failing. Told by its code rather than its class, which this module
+// may load a second copy of. `generic` stays reported: it stands for a failure nobody named.
+async function isRefusal(error: unknown): Promise<boolean> {
+    const code = (error as { code?: unknown } | null)?.code
+    if (typeof code !== 'string' || code === 'generic') return false
+    const { isErrorCode } = await import('@/lib/i18n/action-error')
+    return isErrorCode(code)
+}
+
+// The route is sent as its pattern, never the path asked for: a trigger's token, an invitation or an
+// import key is a segment of it.
 export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
     if (process.env.NEXT_RUNTIME !== 'nodejs') return
+    if (await isRefusal(error)) return
     const { captureServerException } = await import('@rerun/analytics/server')
     await captureServerException(error, {
         source: 'request',
         method: request.method,
-        path: request.path.split('?')[0],
         route: context.routePath,
         route_type: context.routeType,
         digest: digestOf(error),

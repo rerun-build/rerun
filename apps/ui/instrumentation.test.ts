@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const captureServerException = vi.hoisted(() => vi.fn(async () => undefined))
 vi.mock('@rerun/analytics/server', () => ({ captureServerException }))
 
+import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
+import { AppError } from '@/lib/i18n/action-error'
 import { onRequestError, register } from './instrumentation'
 
 type RequestArgs = Parameters<typeof onRequestError>
@@ -26,7 +28,7 @@ afterEach(() => {
 })
 
 describe('onRequestError', () => {
-    it('sends the error with the route, the method and the workspace, never the query string', async () => {
+    it('sends the error with the route pattern, the method and the workspace, never the path nor the query string', async () => {
         const failure = Object.assign(new Error('agent row missing'), { digest: '4121' })
 
         await onRequestError(failure, request('/api/agents/a1?token=secret', { 'x-workspace-id': '42', cookie: 'sb=session' }), routeContext)
@@ -34,12 +36,30 @@ describe('onRequestError', () => {
         expect(captureServerException).toHaveBeenCalledWith(failure, {
             source: 'request',
             method: 'POST',
-            path: '/api/agents/a1',
             route: '/api/agents/[id]',
             route_type: 'route',
             digest: '4121',
             workspace_id: 42,
         })
+    })
+
+    it.each(['/api/t/agent-1/inbound/tok_live_secret', '/invite/inv_secret', '/api/mcp/account/key_secret'])('keeps the secret of %s out of what is sent', async path => {
+        await onRequestError(new Error('database down'), request(path), routeContext)
+
+        expect(JSON.stringify(captureServerException.mock.calls)).not.toContain('secret')
+    })
+
+    it.each([new UnauthenticatedError(), new AuthorizationError('sessionNotFound'), new AppError('coworkerNotFound')])('sends nothing for a refusal of the product (%s)', async refusal => {
+        await onRequestError(refusal, request('/api/agents/a1'), routeContext)
+
+        expect(captureServerException).not.toHaveBeenCalled()
+    })
+
+    it('still sends a failure nobody named, and an error whose code is not one of the app', async () => {
+        await onRequestError(new AppError('generic'), request('/'), routeContext)
+        await onRequestError(Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' }), request('/'), routeContext)
+
+        expect(captureServerException).toHaveBeenCalledTimes(2)
     })
 
     it('leaves the workspace out when the request names none it can read', async () => {
