@@ -136,10 +136,11 @@ describe('mcp_call', () => {
     })
 
     // RER-224: a closed `arguments` leaves `{}` as its only valid value, and a model that keeps to the schema sends just that.
-    it('lets the model put any argument in the call', async () => {
+    // RER-852: a provider whose grammar writes keys in alphabetical order closes the call after `tool` unless `arguments` is required.
+    it('lets the model put any argument in the call, and makes it write them', async () => {
         const schema = (await asSchema(mcpCallTool()[MCP_CALL_TOOL].inputSchema).jsonSchema) as { required: string[]; properties: { arguments: { type: string; additionalProperties: unknown } } }
         expect(schema.properties.arguments).toMatchObject({ type: 'object', additionalProperties: true })
-        expect(schema.required).toEqual(['tool'])
+        expect(schema.required).toEqual(['tool', 'arguments'])
     })
 
     it('turns down a call with no tool name before running it, and keeps the arguments of one that has it', async () => {

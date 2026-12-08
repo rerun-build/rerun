@@ -1,7 +1,7 @@
 import { jsonSchema, tool, type LanguageModelMiddleware, type Tool } from 'ai'
 import { z } from 'zod'
 import { isRecord } from '@rerun/contracts'
-import { parseJsonOr } from '../lib/json.js'
+import { decodeJsonString, parseJsonOr } from '../lib/json.js'
 import { loopToolNameFor } from '../runtime/tool-repair.js'
 import { canonicalBridgeName } from './builtin/hitl.js'
 
@@ -27,17 +27,12 @@ function bridgePrefixOf(toolName: string): string {
 
 type HeldCall = { toolName: string; args: Record<string, unknown> }
 
-// Arguments come in the `arguments` object, sometimes as its JSON text, sometimes laid beside `tool`.
+// Arguments come in the `arguments` object, sometimes as its JSON text, sometimes laid beside `tool`
+// next to an empty `arguments`, which the schema makes the model write.
 function argumentsOf(call: Record<string, unknown>): Record<string, unknown> {
     const { tool: _tool, arguments: given, ...beside } = call
-    if (isRecord(given)) return given
-    if (typeof given !== 'string') return beside
-    try {
-        const parsed: unknown = JSON.parse(given)
-        return isRecord(parsed) ? parsed : beside
-    } catch {
-        return beside
-    }
+    const decoded = decodeJsonString(given)
+    return isRecord(decoded) && (Object.keys(decoded).length > 0 || Object.keys(beside).length === 0) ? decoded : beside
 }
 
 function heldCallOf(input: unknown, held: Record<string, true>): HeldCall | null {
@@ -139,9 +134,11 @@ export function heldCallTool({ description, nameDescription, names, notFound }: 
                 type: 'object',
                 properties: {
                     tool: { type: 'string', description: nameDescription, ...(names?.length ? { enum: [...names] } : {}) },
-                    arguments: { type: 'object', additionalProperties: true, description: "The tool's arguments, following its input schema." },
+                    arguments: { type: 'object', additionalProperties: true, description: "The tool's arguments, following its input schema: {} when it takes none." },
                 },
-                required: ['tool'],
+                // Optional, `arguments` is lost on a provider whose grammar writes keys in alphabetical order:
+                // once the model has written `tool`, the object can only close (Sail Research, RER-852).
+                required: ['tool', 'arguments'],
                 additionalProperties: false,
             },
             {

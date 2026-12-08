@@ -66,6 +66,19 @@ describe('heldCallMiddleware over two call tools', () => {
         ])
     })
 
+    // RER-852: `arguments` is required, so a model may fill it with `{}` and lay the real ones beside `tool`.
+    it('takes the arguments laid beside the tool when the arguments object is empty', async () => {
+        expect(await received([call('tool_call', { tool: 'trigger_create', arguments: {}, slug: 'stripe' })])).toEqual([{ type: 'tool-call', toolCallId: 'c1', toolName: 'trigger_create', input: '{"slug":"stripe"}' }])
+    })
+
+    it('takes the arguments laid beside the tool when the arguments come as empty JSON text', async () => {
+        expect(await received([call('tool_call', { tool: 'trigger_create', arguments: '{}', slug: 'stripe' })])).toEqual([{ type: 'tool-call', toolCallId: 'c1', toolName: 'trigger_create', input: '{"slug":"stripe"}' }])
+    })
+
+    it('keeps the arguments object over what lies beside it when it is filled', async () => {
+        expect(await received([call('tool_call', { tool: 'trigger_create', arguments: { slug: 'a' }, slug: 'b' })])).toEqual([{ type: 'tool-call', toolCallId: 'c1', toolName: 'trigger_create', input: '{"slug":"a"}' }])
+    })
+
     it('leaves under the call tool a call of a CLI that names no tool held back, with its result', async () => {
         const parts = [call('mcp__rerun__tool_call', { tool: 'trigger_explode' }), { type: 'tool-result', toolCallId: 'c1', toolName: 'mcp__rerun__tool_call', result: { error: 'x' } }]
         expect(await received(parts)).toEqual(parts)
