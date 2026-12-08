@@ -1,0 +1,111 @@
+{
+    "title": "Máy tính",
+    "description": "Máy tính của riêng bạn, nơi các coworker chạy lệnh và các tác vụ dài",
+    "thisComputer": {
+        "heading": "Máy tính này",
+        "offer": "Cho phép các coworker chạy lệnh và tác vụ dài tại đây",
+        "offerLong": "Các coworker có thể chạy lệnh và tác vụ dài tại đây, mỗi chương trình mới đều cần bạn đồng ý",
+        "link": "Liên kết",
+        "inWorkspace": "trong {workspace}",
+        "pause": "Tạm dừng",
+        "pauseHint": "Sẽ không có gì chạy ở đây cho đến khi bạn tiếp tục",
+        "folder": "Thư mục làm việc",
+        "changeFolder": "Đổi",
+        "unlink": "Hủy liên kết máy tính này",
+        "unlinkTitle": "Hủy liên kết máy tính này?",
+        "unlinkBody": "Các coworker của {workspace} sẽ không chạy gì ở đây nữa. Bạn có thể liên kết lại sau.",
+        "unlinkConfirm": "Hủy liên kết",
+        "noKeychain": "Hệ thống này không có keychain: liên kết được lưu trong một tệp mà chỉ tài khoản của bạn đọc được.",
+        "screen": {
+            "label": "Điều khiển màn hình",
+            "hint": "Coworker có thể dùng một cửa sổ do bạn chọn, mỗi lần đều cần bạn đồng ý",
+            "allowed": "Đã cho phép",
+            "openSettings": "Mở Cài đặt hệ thống",
+            "missing": "Hãy bật {brand} trong danh sách, rồi quay lại đây. Cho đến lúc đó các coworker sẽ bị từ chối.",
+            "screenRecording": {
+                "label": "Ghi màn hình",
+                "why": "Để xem cửa sổ bạn chọn"
+            },
+            "accessibility": {
+                "label": "Trợ năng",
+                "why": "Để nhấp và nhập trong cửa sổ đó"
+            }
+        }
+    },
+    "linked": "Đã liên kết",
+    "linkFromApp": "Hãy liên kết máy tính từ ứng dụng desktop.",
+    "getTheApp": "Tải ứng dụng",
+    "lastSeen": "Hoạt động lần cuối {when}",
+    "neverConnected": "Chưa kết nối",
+    "engineNeedsUpdate": "Tính năng Máy tính sẽ có cùng bản cập nhật tiếp theo của máy chủ workspace. Cho đến lúc đó, các máy tính hiện ngoại tuyến.",
+    "engineUnreachable": "Máy chủ của workspace không phản hồi: tạm thời các máy tính hiện ngoại tuyến.",
+    "managersOnly": "Chỉ quản trị viên hoặc người đã liên kết mới đổi được mục này",
+    "settingsNeedEngine": "Dùng được khi máy chủ của workspace phản hồi",
+    "empty": {
+        "title": "Chưa liên kết máy tính nào",
+        "body": "Các coworker chạy tác vụ nặng trên máy của bạn: video, model cục bộ, GPU của bạn.",
+        "getApp": "Tải ứng dụng desktop"
+    },
+    "status": {
+        "online": "Trực tuyến",
+        "busy": "{count, plural, other {# tác vụ đang chạy}}",
+        "paused": "Đã tạm dừng",
+        "offline": "Ngoại tuyến"
+    },
+    "modes": {
+        "ask": {
+            "label": "Hỏi mỗi lần",
+            "description": "Mỗi lệnh đều chờ bạn đồng ý"
+        },
+        "remember": {
+            "label": "Hỏi, rồi ghi nhớ",
+            "description": "Luôn cho phép một chương trình khi bạn đã tin tưởng nó"
+        },
+        "full": {
+            "label": "Toàn quyền truy cập",
+            "description": "Chạy không cần hỏi, trừ các thư mục nhạy cảm"
+        }
+    },
+    "detail": {
+        "linkedBy": "Liên kết bởi {name}",
+        "offlineSince": "Ngoại tuyến từ {when}. Các coworker sẽ báo lại thay vì chạy lệnh.",
+        "neverConnected": "Chưa kết nối. Máy sẽ hiện trực tuyến khi ứng dụng {brand} chạy trên đó.",
+        "paused": "Đã tạm dừng ngay trên máy tính. Sẽ không có gì chạy cho đến khi tiếp tục tại đó.",
+        "approvals": "Phê duyệt",
+        "commands": "Lệnh",
+        "modeLabel": "Chế độ phê duyệt",
+        "unattended": "Khi không có ai trong chat",
+        "unattendedHint": "Lịch chạy, trigger, các coworker khác và lúc kết thúc một tác vụ đều có thể dùng",
+        "alwaysAllowed": "Luôn cho phép",
+        "nothingAllowed": "Chưa có gì. Hãy chọn “Luôn cho phép” ở một yêu cầu phê duyệt trong chat.",
+        "interpreterWarning": "Cho phép một trình thông dịch nghĩa là cho phép mọi mã mà nó chạy",
+        "stopAllowing": "Ngừng cho phép {label}",
+        "screen": "Màn hình",
+        "screenOn": "Đang bật. Coworker có thể dùng một cửa sổ, mỗi lần đều cần bạn đồng ý.",
+        "screenOff": "Đang tắt. Chỉ có thể bật từ ứng dụng {brand} trên máy tính này.",
+        "screenUnsupported": "Chưa hỗ trợ trên Linux. Các coworker có thể dùng màn hình của Mac hoặc PC Windows.",
+        "machine": "Máy",
+        "system": "Hệ thống",
+        "processor": "Bộ xử lý",
+        "graphics": "Đồ họa",
+        "memory": "Bộ nhớ",
+        "folder": "Thư mục",
+        "remove": "Gỡ máy tính",
+        "removeTitle": "Gỡ {name}?",
+        "removeBody": "Các coworker sẽ không chạy gì trên máy này nữa. Các quy tắc của máy sẽ bị xóa, và bạn có thể liên kết lại từ ứng dụng desktop.",
+        "removeConfirm": "Gỡ",
+        "jobs": "Tác vụ"
+    },
+    "linkDialog": {
+        "title": "Liên kết máy tính này",
+        "description": "Các coworker của workspace này sẽ có thể chạy lệnh tại đây",
+        "name": "Tên",
+        "handle": "Trong chat: <handle></handle>",
+        "everyone": "Mọi người trong workspace này đều có thể dùng máy qua các coworker của họ",
+        "approval": "Mỗi chương trình mới đều hỏi bạn trước",
+        "pauseAnyTime": "Tạm dừng hoặc hủy liên kết bất cứ lúc nào từ đây hoặc từ khay hệ thống",
+        "cancel": "Hủy",
+        "link": "Liên kết",
+        "linked": "Đã liên kết. Các coworker gọi máy này bằng #{handle}"
+    }
+}

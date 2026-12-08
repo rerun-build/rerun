@@ -1,0 +1,102 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Mở Chat của {name}} actions {Mở Cần xử lý của {name}} services {Mở Ứng dụng của {name}} mcp {Mở MCP của {name}} skills {Mở Skill của {name}} data {Mở Cơ sở dữ liệu của {name}} memories {Mở Kiến thức của {name}} files {Mở Tệp của {name}} scheduled {Mở Tác vụ định kỳ của {name}} triggers {Mở Trigger của {name}} other {{name}}}"
+    },
+    "connect": {
+        "added": "Đã thêm {name}",
+        "connectedNote": "Đã kết nối, coworker có thể dùng",
+        "signInNote": "Hãy đăng nhập một lần để coworker có thể dùng",
+        "connected": "Đã kết nối",
+        "signingIn": "Đang đăng nhập…",
+        "signIn": "Đăng nhập",
+        "connectNew": "Tài khoản mới",
+        "signInNeeded": "Cần đăng nhập",
+        "unreachable": "Không truy cập được",
+        "couldNotConnect": "Không kết nối được {name}",
+        "notAdded": "Chưa thêm",
+        "customServer": "Máy chủ MCP tùy chỉnh",
+        "customServerAt": "Máy chủ MCP tùy chỉnh · {host}",
+        "connecting": "Đang kết nối…",
+        "connect": "Kết nối",
+        "installed": "Đã cài đặt {name}",
+        "availableNextTurn": "Dùng được ở lượt tiếp theo: {tools}"
+    },
+    "event": {
+        "notification": "Đã gửi thông báo cho bạn",
+        "setUp": "{name} đã được thiết lập",
+        "setupComplete": "Thiết lập hoàn tất",
+        "schedules": "{count, plural, other {# lịch đang bật}}",
+        "triggers": "{count, plural, other {# trigger đang bật}}",
+        "newBrainPage": "Trang Brain mới: {title}",
+        "brainChange": "Thay đổi trong Brain: {title}",
+        "proposedNote": "Đã đề xuất để xem xét. Không có gì thay đổi cho đến khi có người chấp nhận.",
+        "undone": "Đã hoàn tác: {title}",
+        "undoneNote": "Phiên bản trước đã được khôi phục.",
+        "undo": "Hoàn tác",
+        "undoFailed": "Không hoàn tác được thay đổi này",
+        "tryAgainShortly": "Hãy thử lại sau giây lát."
+    },
+    "brain": {
+        "saved": "Đã cập nhật Brain: {title}",
+        "created": "Trang Brain mới: {title}",
+        "deleted": "Đã xóa khỏi Brain: {title}",
+        "accepted": "Đã chấp nhận thay đổi: {title}",
+        "acceptedBy": "Đã chấp nhận thay đổi của {name}: {title}",
+        "dismissed": "Đã bỏ qua thay đổi: {title}",
+        "dismissedBy": "Đã bỏ qua thay đổi của {name}: {title}",
+        "notes": {
+            "saved": "Đã lưu. Mọi coworker sẽ đọc từ lượt chạy tiếp theo.",
+            "deleted": "Không coworker nào đọc nó nữa. Lịch sử vẫn được giữ.",
+            "accepted": "Đã lưu. Mọi coworker sẽ đọc từ lượt chạy tiếp theo.",
+            "dismissed": "Trang không thay đổi."
+        }
+    },
+    "file": {
+        "open": "Mở {name}",
+        "title": "{count, plural, =0 {Tệp} other {# tệp}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Đang ghi nhớ",
+        "remembered": "Đã ghi nhớ",
+        "failed": "Không ghi nhớ được",
+        "retry": "Thử lại",
+        "dismiss": "Bỏ qua",
+        "notRemembered": "Chưa ghi nhớ",
+        "remember": "Ghi nhớ",
+        "no": "Không",
+        "hideDetails": "Ẩn chi tiết",
+        "showDetails": "Hiện chi tiết"
+    },
+    "sources": {
+        "count": "{count, plural, other {# nguồn}}"
+    },
+    "table": {
+        "partial": "{shown}/{total}"
+    },
+    "published": {
+        "asksPublic": "{coworker} muốn bất kỳ ai có liên kết đều mở được",
+        "keepPrivate": "Giữ riêng tư",
+        "makePublic": "Công khai",
+        "madePublicByYou": "Bạn đã công khai",
+        "madePublic": "Đã công khai",
+        "keptFor": "Chỉ dành cho thành viên {workspace}",
+        "unpublished": "Đã hủy xuất bản",
+        "copy": "Sao chép liên kết",
+        "copied": "Đã sao chép",
+        "open": "Mở",
+        "updateFailed": "Không cập nhật được liên kết",
+        "fallbackCoworker": "Coworker của bạn",
+        "fallbackWorkspace": "Workspace",
+        "access": {
+            "public": "Bất kỳ ai có liên kết",
+            "workspace": "Thành viên {workspace}",
+            "password": "Bất kỳ ai có mật khẩu",
+            "invited": "Chỉ những người bạn mời"
+        }
+    }
+}

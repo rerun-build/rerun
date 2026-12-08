@@ -1,0 +1,181 @@
+{
+    "actions": {
+        "notNow": "Để sau",
+        "explain": "Giải thích",
+        "skip": "Bỏ qua",
+        "connect": "Kết nối",
+        "connectNew": "Tài khoản mới",
+        "connecting": "Đang kết nối…",
+        "continue": "Tiếp tục",
+        "loading": "Đang tải…",
+        "openOnWeb": "Mở trên web",
+        "back": "Quay lại",
+        "confirm": "Xác nhận",
+        "send": "Gửi",
+        "next": "Tiếp theo",
+        "save": "Lưu",
+        "saving": "Đang lưu…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {Câu hỏi đang chờ} other {# câu hỏi đang chờ}}",
+        "approval": "{count, plural, =0 {Cần duyệt} other {# yêu cầu cần duyệt}}",
+        "secret": "{count, plural, =0 {Cần thông tin xác thực} other {# thông tin xác thực cần cung cấp}}",
+        "mcpNamed": "Đăng nhập vào {name}",
+        "mcp": "Cần đăng nhập",
+        "service": "{count, plural, =0 {Ứng dụng cần kết nối} other {# ứng dụng cần kết nối}}",
+        "takeover": "Đến lượt bạn trên màn hình",
+        "jumpTo": "{label}, chuyển đến",
+        "spend": "Khoản chi cần duyệt",
+        "computer": "Duyệt một lệnh trên #{computer}",
+        "computerLink": "Liên kết máy tính của bạn",
+        "feature": "Yêu cầu gửi cho đội ngũ Rerun"
+    },
+    "alert": {
+        "label": "Thông báo",
+        "failed": "Không thể đánh dấu là đã đọc. Hãy thử lại.",
+        "marking": "Đang đánh dấu…",
+        "markAsRead": "Đánh dấu đã đọc"
+    },
+    "approval": {
+        "label": "Cần duyệt",
+        "approved": "Đã duyệt",
+        "approve": "Duyệt"
+    },
+    "decline": {
+        "placeholder": "Vì sao không? (không bắt buộc)",
+        "reason": "Lý do"
+    },
+    "fallback": {
+        "replyBelow": "Hãy trả lời bên dưới, hoặc",
+        "typeOnWeb": "Hãy nhập từ Rerun trên web, không nhập trong cuộc trò chuyện này.",
+        "needsYou": "{name} cần bạn"
+    },
+    "steps": {
+        "previous": "Bước trước",
+        "next": "Bước tiếp theo",
+        "goTo": "Đến bước {step} trên {count}",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "Cần đăng nhập",
+        "connected": "Đã kết nối",
+        "signInNeeded": "Cần đăng nhập",
+        "unreachable": "Không truy cập được",
+        "customServer": "Máy chủ MCP tùy chỉnh",
+        "customServerAt": "Máy chủ MCP tùy chỉnh · {host}",
+        "signInTo": "Đăng nhập vào {name}",
+        "loadFailed": "Không thể tải máy chủ này. Hãy kết nối nó trên web, hoặc bỏ qua."
+    },
+    "question": {
+        "dismiss": "Đóng các câu hỏi",
+        "selectAll": "Chọn tất cả các mục phù hợp",
+        "typeAnswer": "Nhập câu trả lời của bạn…",
+        "somethingElse": "Khác",
+        "yourAnswer": "Câu trả lời của bạn",
+        "record": "Trả lời bằng giọng nói",
+        "useRecording": "Dùng bản ghi âm này",
+        "discardRecording": "Hủy bản ghi âm",
+        "retryRecording": "Thử chép lời lại",
+        "uploadFailed": "Không thể đính kèm các tệp đó. Hãy thử lại."
+    },
+    "secret": {
+        "labelOne": "Cần thông tin xác thực",
+        "labelMany": "Cần các thông tin xác thực",
+        "dismiss": "Đóng yêu cầu thông tin xác thực",
+        "storedAs": "Lưu dưới tên {key}",
+        "alreadySaved": "Đã lưu. Nhập để thay thế",
+        "paste": "Dán giá trị",
+        "whereToFind": "Tìm ở đâu",
+        "storedNote": "Được lưu trên Box của bạn dưới dạng biến của coworker. Không bao giờ gửi cho model.",
+        "saveFailed": "Không thể lưu thông tin xác thực"
+    },
+    "service": {
+        "label": "Ứng dụng cần kết nối",
+        "loadFailed": "Không thể tải các ứng dụng. Hãy kết nối chúng trên web, hoặc bỏ qua.",
+        "loading": "Đang tải các ứng dụng…",
+        "webOnly": "Ứng dụng này chọn tài khoản trên web. Hãy kết nối ở đó, hoặc bỏ qua.",
+        "connectFailed": "Không thể kết nối ứng dụng",
+        "connected": "Đã kết nối {name}",
+        "notFound": "Không tìm thấy trong danh mục, đã bỏ qua.",
+        "skipped": "Đã bỏ qua.",
+        "orFree": "Hoặc miễn phí",
+        "useComputer": "Dùng {site} trên máy tính",
+        "onComputer": "Trên máy tính, trong {site}. Tôi mở nó và giao phần đăng nhập cho bạn."
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "Bạn đã bỏ qua các câu hỏi",
+            "service": "Bạn đã đóng phần thiết lập ứng dụng",
+            "secret": "Bạn đã từ chối chia sẻ các khóa",
+            "mcp": "Bạn đã bỏ qua việc đăng nhập",
+            "takeover": "Bạn đã giao lại trình duyệt cho coworker",
+            "feature": "Yêu cầu chưa được gửi",
+            "computerLink": "Tạm thời chưa liên kết"
+        },
+        "answer": "Câu trả lời",
+        "answers": "Các câu trả lời",
+        "answeredCount": "Đã trả lời {answered} trên {total}",
+        "skipped": "Đã bỏ qua",
+        "approval": "Yêu cầu duyệt",
+        "approvals": "Các yêu cầu duyệt",
+        "approvalCount": "{approved} đã duyệt, {declined} để sau",
+        "approved": "Đã duyệt",
+        "notNow": "Để sau",
+        "quotedNote": "“{note}”",
+        "connected": "Đã kết nối",
+        "notReconnected": "Chưa kết nối lại",
+        "notFound": "Không tìm thấy",
+        "onComputer": "Trên máy tính",
+        "inSite": "{name}, trong {site}",
+        "apps": "Ứng dụng",
+        "appsConnected": "Đã kết nối {connected} trên {total}",
+        "instead": "{name} (thay cho {replaced})",
+        "keys": "Khóa",
+        "keysStored": "Đã lưu {stored} trên {total}",
+        "stored": "Đã lưu",
+        "storedOnBox": "Được lưu trên Box. Coworker chỉ thấy tên.",
+        "mcpServer": "Máy chủ MCP",
+        "handedBackOn": "Bạn đã giao lại trình duyệt tại {url}",
+        "handedBack": "Bạn đã giao lại trình duyệt",
+        "spend": "Dữ liệu trả phí",
+        "approvedOnce": "Đã duyệt một lần",
+        "alwaysAllowed": "Luôn cho phép",
+        "featureSent": "Đã gửi cho đội ngũ Rerun: {title}",
+        "computerLinked": "Đã liên kết #{handle}"
+    },
+    "spend": {
+        "estimatedTotal": "Tổng ước tính",
+        "creditsUnit": "{count, plural, other {credit}}",
+        "creditsShort": "Chỉ còn {amount} {count, plural, other {credit}}: hãy nạp thêm credit trên web, hoặc chọn để sau.",
+        "alwaysAllow": "Luôn cho phép",
+        "approveOnce": "Duyệt một lần",
+        "addCredits": "Nạp credit",
+        "alwaysAllowFailed": "Không thể bật \"Spend without asking\". Yêu cầu duyệt này vẫn có hiệu lực, tối đa theo mức ước tính."
+    },
+    "computer": {
+        "runOn": "Chạy trên #{computer}",
+        "filesOn": "Dùng tệp trên #{computer}",
+        "deny": "Từ chối",
+        "allow": "Cho phép",
+        "alwaysProgram": "Luôn cho phép {program}",
+        "alwaysFolder": "Luôn cho phép thư mục này",
+        "interpreterWarning": "Luôn cho phép {program} nghĩa là cho phép mọi mã mà nó chạy",
+        "alwaysFailed": "Không thể giữ quy tắc trên máy tính: chỉ cho phép lần này.",
+        "inFolder": "Trong {folder}",
+        "folderNote": "“Luôn cho phép” sẽ cho phép mọi tệp trong {folder}"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "Tính năng",
+            "bug": "Lỗi",
+            "improvement": "Cải tiến"
+        },
+        "today": "<strong>Hiện tại:</strong> {workaround}",
+        "edit": "Chỉnh sửa",
+        "done": "Xong",
+        "send": "Gửi cho đội ngũ",
+        "titleLabel": "Tiêu đề",
+        "descriptionLabel": "Mô tả",
+        "sendFailed": "Không thể gửi yêu cầu. Hãy thử lại."
+    }
+}

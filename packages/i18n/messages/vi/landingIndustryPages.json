@@ -1,0 +1,1118 @@
+{
+    "hub": {
+        "crumb": "Ngành nghề",
+        "title": "Coworker cho cách doanh nghiệp bạn vận hành.",
+        "lede": "Mỗi ngành có coworker, tuần làm việc và ứng dụng riêng. Chọn ngành của bạn để xem những gì bạn không còn phải làm tay.",
+        "metaTitle": "Coworker AI cho ngành nghề của bạn",
+        "metaDescription": "Agency, thương mại điện tử, bất động sản, SaaS, pháp lý, tuyển dụng và hơn thế: coworker mỗi ngành thuê trước, một tuần làm việc và các ứng dụng.",
+        "allTitle": "Mọi ngành nghề",
+        "allLead": "{count, plural, other {# ngành}}, mỗi ngành có những coworker được thuê đầu tiên.",
+        "faq": {
+            "1": {
+                "question": "Ngành của tôi không có trong danh sách. Rerun có dùng được không?",
+                "answer": "Có. Coworker được xây từ một công việc, không phải một ngành: hãy nói với Chief of Staff những gì bạn cần làm, hoặc chọn một mẫu trong thư viện rồi điều chỉnh."
+            },
+            "2": {
+                "question": "Mẫu của một ngành có nằm trong gói không?",
+                "answer": "Phần lớn mẫu trong thư viện đã gồm trong gói. Một mẫu có giá riêng, do người tạo đặt, được tính tiền tách khỏi gói của bạn và có ghi rõ trên trang của nó."
+            },
+            "3": {
+                "question": "Tôi có thể điều hành nhiều doanh nghiệp từ một tài khoản không?",
+                "answer": "Có. Mỗi doanh nghiệp có một workspace riêng, với coworker, bộ nhớ và ứng dụng được tách biệt, và bạn chuyển qua lại giữa chúng từ cùng một tài khoản."
+            }
+        }
+    },
+    "page": {
+        "otherIndustries": "Ngành khác",
+        "allIndustries": "Tất cả ngành",
+        "moreCoworkers": "Thêm coworker trong thư viện",
+        "weekTitle": "Một tuần với Rerun",
+        "weekLead": "Những gì coworker của bạn hoàn thành trong lúc bạn điều hành doanh nghiệp. Mỗi ngày mở ra công việc tương ứng.",
+        "featuresTitle": "Những tính năng quan trọng nhất ở đây",
+        "appsTitle": "Các ứng dụng của ngành",
+        "appsLead": "Kết nối một lần bằng tài khoản của chính bạn, và nhiều hơn nữa qua MCP hoặc API."
+    },
+    "items": {
+        "agencies": {
+            "crumb": "Agency",
+            "title": "Coworker AI cho agency.",
+            "lede": "Tìm khách hàng, kiểm tra SEO, xem xét quảng cáo, báo cáo khách hàng hằng tuần và hóa đơn trễ hạn: những việc lặp lại ở mọi tài khoản, do coworker làm ngay trong công cụ của bạn.",
+            "metaTitle": "Agent AI cho agency: tìm khách hàng, báo cáo",
+            "metaDescription": "Agency lặp lại cùng một việc ở mọi tài khoản. Thuê coworker AI cho tìm khách, kiểm tra SEO, quảng cáo, bài đăng, báo cáo và hóa đơn chưa thanh toán.",
+            "wallTitle": "Những coworker mà agency thuê đầu tiên",
+            "wallLead": "Mỗi coworker là một mẫu trong thư viện. Cài nó, kết nối ứng dụng của khách hàng, và nó chạy theo lịch.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "chi phí quảng cáo tuần trước được đọc theo từng khách hàng, khoản lãng phí được đánh dấu"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "hai mươi khách hàng tiềm năng mới, email đầu tiên được soạn cho từng người"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 10:00",
+                    "task": "thứ hạng của một khách hàng được so với hai đối thủ"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 9:00",
+                    "task": "bài đăng tuần sau cho từng khách hàng, sẵn sàng chờ bạn đồng ý"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 16:00",
+                    "task": "hóa đơn quá hạn trên 30 ngày được nhắc, bằng lời của bạn"
+                }
+            },
+            "painsTitle": "Những gì agency không còn phải làm tay",
+            "pains": {
+                "1": {
+                    "title": "Tìm khách mới giữa các đợt bàn giao",
+                    "body": "Tìm khách là việc đầu tiên bị bỏ khi dự án trễ. Coworker vẫn tiếp tục lập danh sách và viết cho họ, tuần êm hay không."
+                },
+                "2": {
+                    "title": "Cùng một báo cáo, nhân mười hai",
+                    "body": "Lấy số liệu, bình luận rồi gửi, mỗi tài khoản một bản, mỗi tháng. Lần nào công việc cũng giống hệt, nên coworker làm theo lịch."
+                },
+                "3": {
+                    "title": "Hóa đơn không ai dám nhắc",
+                    "body": "Lời nhắc đáng ra gửi vào ngày 31 lại đi vào ngày 60. Coworker gửi vào ngày 31, bằng lời của bạn, và liệt kê ai vẫn còn nợ bạn."
+                }
+            },
+            "features": {
+                "workspaces": "Một Box cho mỗi khách hàng với quyền truy cập theo từng người, hoặc một workspace riêng nếu cần ngăn cách hoàn toàn.",
+                "second-brain": "Giọng điệu, đề xuất và quy tắc của từng khách hàng, được đọc trước khi coworker nào viết.",
+                "coworkers-work-together": "Một coworker kiểm tra website, coworker kế tiếp viết brief, coworker thứ ba soạn các bài đăng.",
+                "human-in-the-loop": "Việc đổi ngân sách hay một email gửi khách hàng chờ bạn đồng ý khi bạn muốn."
+            },
+            "faq": {
+                "1": {
+                    "question": "Tôi có thể tách riêng từng khách hàng không?",
+                    "answer": "Có. Hãy đặt mỗi khách hàng vào một Box: miễn phí, và bạn chọn ai trong nhóm được truy cập. Boxes dùng chung một máy và một cơ sở dữ liệu, nên nếu cần ngăn cách hoàn toàn, hãy cho khách hàng một workspace riêng, với ứng dụng, Brain và gói riêng."
+                },
+                "2": {
+                    "question": "Nội dung sẽ mang giọng của chúng tôi hay giọng robot?",
+                    "answer": "Giọng điệu, đề xuất và quy tắc của bạn nằm trong Brain, và mọi coworker đều đọc chúng trước khi viết. Trong workspace của một khách hàng, đó là giọng điệu của khách hàng. Sửa coworker một lần là nó nhớ lần sửa đó."
+                },
+                "3": {
+                    "question": "Chúng tôi trả theo chỗ ngồi hay theo khách hàng?",
+                    "answer": "Chỗ ngồi miễn phí và không giới hạn ở gói Pro, nên cả nhóm, và khách hàng nếu bạn muốn, đều đọc được công việc và trả lời các yêu cầu phê duyệt. Boxes cũng miễn phí. Chỉ một workspace riêng mới đi kèm gói riêng."
+                },
+                "4": {
+                    "question": "Nó có làm việc trong tài khoản quảng cáo của khách hàng được không?",
+                    "answer": "Nó xem xét quảng cáo Google, Meta, LinkedIn và TikTok, đánh dấu khoản chi lãng phí và đề xuất điều chỉnh ngân sách, loại trừ và các creative nên thử tiếp theo. Bạn quyết định trong hướng dẫn của nó rằng nó được đổi gì và việc nào phải chuyển cho bạn trước."
+                }
+            }
+        },
+        "freelancers": {
+            "crumb": "Freelancer",
+            "title": "Coworker AI cho freelancer.",
+            "lede": "Bạn vừa là người thực hiện, vừa là đội bán hàng, vừa là bộ phận kế toán. Hãy giao hai việc sau cho coworker, làm việc trong lúc bạn bận với dự án của khách hàng.",
+            "metaTitle": "Agent AI cho freelancer: bán hàng, hóa đơn, hộp thư",
+            "metaDescription": "Bạn vừa là người làm, vừa bán hàng, vừa kế toán. Thuê coworker AI lo việc tìm khách, hộp thư, hóa đơn, thanh toán trễ và thuế của bạn.",
+            "wallTitle": "Những coworker mà doanh nghiệp một người thuê đầu tiên",
+            "wallLead": "Bộ phận hậu cần của bạn, dưới dạng mẫu. Cài một cái, kết nối email và hệ thống hóa đơn, và nó chạy trong lúc bạn làm việc cho khách hàng.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 7:30",
+                    "task": "hộp thư của bạn được phân loại, ba thư trả lời để lại cho bạn"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "mười khách hàng tiềm năng trên LinkedIn, mỗi người một lời nhắn riêng"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 18:00",
+                    "task": "một bản brief cho cuộc gọi với khách hàng ngày mai"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 10:00",
+                    "task": "số giờ làm tháng này được xuất hóa đơn, liên kết thanh toán được gửi đi"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 11:00",
+                    "task": "bài viết tuần sau được soạn từ ghi chú của bạn"
+                }
+            },
+            "painsTitle": "Những gì doanh nghiệp một người cứ bỏ sót",
+            "pains": {
+                "1": {
+                    "title": "Bán hàng dừng lại đúng tuần bạn bận",
+                    "body": "Pipeline cạn đúng lúc dự án kết thúc, vì không ai tìm khách trong lúc đó. Coworker tìm khách trong lúc đó."
+                },
+                "2": {
+                    "title": "Hóa đơn không ai nhắc",
+                    "body": "Nhắc khách hàng rằng họ còn nợ bạn tiền là việc bạn cứ để sang ngày mai. Coworker gửi lời nhắc đúng hạn."
+                },
+                "3": {
+                    "title": "Một hộp thư bạn đọc năm lần mỗi ngày",
+                    "body": "Chỉ ba tin nhắn thực sự cần đến bạn. Coworker cho bạn biết ba tin nào, và soạn sẵn thư trả lời cho phần còn lại."
+                }
+            },
+            "features": {
+                "runs-24-7": "Nó làm việc khi laptop của bạn đã gập lại và bạn đang ở chỗ khách hàng.",
+                "tools": "Tìm khách từ tài khoản LinkedIn của chính bạn, với nhịp độ giữ an toàn cho tài khoản.",
+                "mobile-app": "Duyệt một lời nhắc hoặc một thư trả lời từ điện thoại, giữa hai cuộc họp.",
+                "bring-your-own-ai": "Chạy coworker của bạn trên gói Claude hoặc ChatGPT mà bạn đã trả tiền."
+            },
+            "faq": {
+                "1": {
+                    "question": "Một người dùng có đáng không?",
+                    "answer": "Đó chính là trường hợp nó được xây ra cho: những việc bạn sẽ thuê người làm nếu việc tuyển dụng hợp lý. Một gói chạy bao nhiêu coworker tùy bạn xây, không tính phí theo lượt chạy hay theo tác vụ."
+                },
+                "2": {
+                    "question": "Nó có chạy khi laptop của tôi đã gập lại không?",
+                    "answer": "Có. Coworker của bạn chạy trên một máy riêng của bạn trên cloud, ở châu Âu. Lượt chạy sáng thứ Hai vẫn diễn ra dù bạn đang ở bàn làm việc, ở chỗ khách hàng hay đi nghỉ."
+                },
+                "3": {
+                    "question": "Nó có thể tự gửi mọi thứ dưới tên tôi mà không hỏi không?",
+                    "answer": "Chỉ trong phạm vi bạn cho phép. Bạn quyết định trong hướng dẫn của nó rằng nó gửi đi hay đưa bạn một bản nháp, và với việc quan trọng, nó luôn chuyển cho bạn dưới dạng yêu cầu phê duyệt trước."
+                },
+                "4": {
+                    "question": "Tìm khách trên LinkedIn có tốn thêm phí không?",
+                    "answer": "Có. LinkedIn Pro là một ứng dụng trả phí: {linkedinPrice} một tháng cho mỗi tài khoản được kết nối, trên cùng hóa đơn với gói của bạn. Sau đó coworker của bạn nhắn tin và theo dõi từ tài khoản của bạn, với nhịp độ hằng ngày được khuyến nghị để giữ an toàn."
+                },
+                "5": {
+                    "question": "Nó có khai thuế giúp tôi không?",
+                    "answer": "Không. Nó chuẩn bị tờ khai VAT và hồ sơ thuế từ sổ sách của bạn, kèm nguồn cho mọi con số, sẵn sàng để bạn hoặc kế toán kiểm tra và nộp."
+                }
+            }
+        },
+        "ecommerce": {
+            "crumb": "Thương mại điện tử",
+            "title": "Coworker AI cho thương mại điện tử.",
+            "lede": "Cửa hàng của bạn tuần này ra sao, mặt hàng nào sắp hết, đơn nào đang trễ và đối thủ vừa đổi gì: được đọc mỗi ngày, xử lý và báo cáo cho bạn.",
+            "metaTitle": "AI agent cho thương mại điện tử: đơn hàng, kho, giỏ hàng",
+            "metaDescription": "Thuê coworker AI rà soát cửa hàng mỗi tuần, phát hiện sớm hàng sắp hết, lấy lại giỏ hàng bỏ quên, trả lời khách và giữ các đơn trễ luôn chạy.",
+            "wallTitle": "Những coworker mà cửa hàng online thuê đầu tiên",
+            "wallLead": "Từ bản rà soát cửa hàng hằng tuần đến đơn trả hàng cần hoàn tiền. Mỗi coworker là một mẫu bạn cài đặt, kết nối với cửa hàng và bật lên.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "đọc tình hình cửa hàng trong tuần, ba cách sửa xếp theo ưu tiên"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 7:00",
+                    "task": "phân loại đơn hôm nay, phát hiện địa chỉ sai"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 9:00",
+                    "task": "so sánh giá và sản phẩm mới của đối thủ"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 10:00",
+                    "task": "trả lời email khách hàng theo chính sách của bạn"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 15:00",
+                    "task": "đề xuất nhập thêm hàng trước khi mặt hàng bán chạy hết"
+                }
+            },
+            "painsTitle": "Những điều chủ cửa hàng biết quá muộn",
+            "pains": {
+                "1": {
+                    "title": "Mặt hàng bán chạy đã hết",
+                    "body": "Không ai xem tồn kho cho đến khi đơn hàng ngừng đến. Coworker xem mỗi ngày và cho bạn biết cần nhập gì, bao nhiêu, trước khi hết hàng."
+                },
+                "2": {
+                    "title": "Giá của đối thủ, biết quá trễ",
+                    "body": "Khuyến mãi của họ chạy từ thứ Hai và bạn chỉ biết vào thứ Năm, qua một lời đánh giá. Coworker đọc các trang của họ cho bạn mỗi tuần."
+                },
+                "3": {
+                    "title": "Giỏ hàng bị bỏ quên, không ai theo dõi",
+                    "body": "Chuỗi email bạn định xây vẫn chỉ là một ghi chú. Coworker phân nhóm theo những gì mọi người thực sự đã mua và viết email theo dõi."
+                }
+            },
+            "features": {
+                "tools": "Shopify, Stripe, nền tảng email và bảng tính của bạn, cùng mọi MCP server.",
+                "computer-use": "Cổng nhà cung cấp không có API vẫn truy cập được, trên màn hình riêng.",
+                "coworkers-work-together": "Các coworker về đơn hàng, kho và hỗ trợ đọc chung các bảng dùng chung.",
+                "human-in-the-loop": "Hoàn tiền được chuẩn bị để bạn duyệt, không bao giờ gửi theo phỏng đoán."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có kết nối với Shopify và phần còn lại trong hệ thống của tôi không?",
+                    "answer": "Shopify, Stripe, nền tảng email, tài khoản quảng cáo, bảng tính của bạn và hơn {connectors} công cụ khác. Trang quản trị không có API vẫn truy cập được: coworker mở nó trên màn hình riêng và tự thao tác."
+                },
+                "2": {
+                    "question": "Coworker có thể tự hoàn tiền hoặc đổi giá không?",
+                    "answer": "Hoàn tiền được chuẩn bị và đưa đến bạn để duyệt. Với giá, chiến dịch và thư trả lời khách, bạn quyết định trong hướng dẫn của nó: một bản nháp để bạn gửi, hoặc gửi luôn rồi báo cáo."
+                },
+                "3": {
+                    "question": "Bao lâu thì nó nắm được danh mục sản phẩm của tôi?",
+                    "answer": "Nó đọc ngay ở lượt chạy đầu tiên và giữ những gì quan trọng trong Brain: danh mục hàng, biên lợi nhuận, chính sách và giọng văn của bạn. Mọi coworker bạn thuê sau đó đều bắt đầu từ cùng những trang này."
+                },
+                "4": {
+                    "question": "Nó có trả lời khách trên WhatsApp được không?",
+                    "answer": "Có. WhatsApp Pro là ứng dụng trả phí: {whatsappPrice} một tháng cho mỗi số đã kết nối, trên cùng hóa đơn với gói của bạn. Tin nhắn mới sẽ đánh thức coworker, và nó trả lời từ số của bạn bằng văn bản, tệp và tin nhắn thoại. Nó không bao giờ nhắn cho người lạ."
+                }
+            }
+        },
+        "real-estate": {
+            "crumb": "Bất động sản",
+            "title": "Coworker AI cho bất động sản.",
+            "lede": "Chủ nhà có khả năng bán, yêu cầu được trả lời nhanh, giá được định theo các giao dịch thực tế, cho thuê và sửa chữa được theo dõi. Những việc chiếm trọn tuần của một môi giới, do coworker làm.",
+            "metaTitle": "AI agent cho bất động sản: chủ nhà, lead, cho thuê",
+            "metaDescription": "Thuê coworker AI tìm chủ nhà có khả năng bán, trả lời mọi yêu cầu, phân tích giao dịch theo dữ liệu thực, chuẩn bị ảnh tin đăng và vận hành cho thuê.",
+            "wallTitle": "Những coworker mà công ty bất động sản thuê đầu tiên",
+            "wallLead": "Từ chủ nhà bán ngoài thị trường đến việc sửa chữa của người thuê. Mỗi coworker là một mẫu trong thư viện, sẵn sàng kết nối với email và bảng tính của bạn.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "chủ nhà có khả năng bán, kèm tín hiệu phía sau từng người"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "trả lời yêu cầu mới, đặt câu hỏi sàng lọc"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 8:30",
+                    "task": "brief về chủ nhà bạn gặp lúc 11 giờ"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 10:00",
+                    "task": "chỉnh ảnh tin đăng và xuất cho web"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 9:00",
+                    "task": "đánh dấu khoản tiền thuê có rủi ro, đòi nhà thầu"
+                }
+            },
+            "painsTitle": "Nơi một công ty mất hợp đồng ủy quyền",
+            "pains": {
+                "1": {
+                    "title": "Một yêu cầu được trả lời trễ ba tiếng",
+                    "body": "Môi giới trả lời đầu tiên sẽ được lịch xem nhà. Coworker trả lời ngay khi yêu cầu đến, đặt câu hỏi sàng lọc và chuyển cho bạn những khách nghiêm túc."
+                },
+                "2": {
+                    "title": "Một mức giá bàn bằng trí nhớ",
+                    "body": "Chủ nhà muốn một con số và một lý do. Coworker lập bảng so sánh từ những căn thực sự đã bán gần đó, trước buổi hẹn."
+                },
+                "3": {
+                    "title": "Những chủ nhà bạn chưa từng liên hệ",
+                    "body": "Các tín hiệu đều công khai: tin đăng hết hạn, thừa kế, rao lâu không bán được. Coworker đọc chúng mỗi tuần và xếp hạng ai nên gọi."
+                }
+            },
+            "features": {
+                "tools": "Trả lời người mua và người thuê trên WhatsApp, từ số của chính bạn.",
+                "lead-data": "Số điện thoại, dữ liệu công ty và kết quả địa phương, trả phí theo từng lượt tra cứu.",
+                "computer-use": "Một cổng cũ hoặc CRM không có API, được điền trên màn hình riêng.",
+                "mobile-app": "Duyệt một thư trả lời hoặc đọc brief từ điện thoại, giữa các buổi xem nhà."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có hoạt động với CRM của tôi không?",
+                    "answer": "Nếu CRM của bạn có API hoặc MCP server, nó sẽ kết nối được. Nếu đó là một cổng cũ không có cái nào, coworker mở nó trên màn hình riêng và điền như bạn vẫn làm."
+                },
+                "2": {
+                    "question": "Nó có thể thay mặt tôi trả lời lead không?",
+                    "answer": "Có, và bạn đặt mức độ nó được làm: một bản nháp cho bạn, hoặc tự gửi. Dù cách nào, cuộc trao đổi vẫn đọc được, và mọi điều nó không chắc đều đến tay bạn."
+                },
+                "3": {
+                    "question": "Dữ liệu thị trường có đáng tin không?",
+                    "answer": "Coworker trích dẫn những gì nó đã dùng. Nó lập bảng so sánh từ các tin đăng và giao dịch nó thực sự đã đọc, và bạn thấy nguồn bên cạnh con số thay vì một con số từ đâu không rõ."
+                },
+                "4": {
+                    "question": "WhatsApp tốn bao nhiêu?",
+                    "answer": "WhatsApp Pro là ứng dụng trả phí: {whatsappPrice} một tháng cho mỗi số đã kết nối, trên cùng hóa đơn với gói của bạn. Tin nhắn mới sẽ đánh thức coworker, nó giữ nhịp hằng ngày được khuyến nghị và không bao giờ nhắn cho người lạ."
+                }
+            }
+        },
+        "startups": {
+            "crumb": "Startup",
+            "title": "Coworker AI cho startup.",
+            "lede": "Năm người làm việc của mười lăm người. Hãy thuê coworker cho những việc bạn chưa đủ người đảm nhận: model cho vòng gọi vốn, outbound, chuẩn bị demo và ra mắt.",
+            "metaTitle": "AI agent cho startup: gọi vốn, pipeline",
+            "metaDescription": "Nhóm nhỏ không thể thuê người cho mọi việc. Hãy thuê coworker AI xây model cho vòng gọi vốn, chạy outbound, chuẩn bị demo và soạn bộ tài liệu ra mắt.",
+            "wallTitle": "Những coworker mà startup thuê trước cả những nhân sự đầu tiên",
+            "wallLead": "Gọi vốn, pipeline và ra mắt, mỗi việc là một mẫu. Cài đặt, kết nối công cụ và cấp chỗ cho cả nhóm, miễn phí.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "pipeline và lượt đăng ký trong một biểu đồ, trước buổi standup"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "ba mươi khách hàng tiềm năng phù hợp, kèm email đầu tiên cho từng người"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 14:00",
+                    "task": "kế hoạch demo và battle card cho thứ Năm"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 10:00",
+                    "task": "bộ tài liệu ra mắt được soạn từ đặc tả tính năng"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 11:00",
+                    "task": "so sánh các đợt ra mắt và trang giá của hai đối thủ"
+                }
+            },
+            "painsTitle": "Những việc nhóm nhỏ không với tới",
+            "pains": {
+                "1": {
+                    "title": "Những vai trò chưa ai đảm nhận",
+                    "body": "Outbound, hợp tác, số liệu hằng tuần. Ai cũng đồng ý chúng quan trọng và không ai có thời gian cho chúng."
+                },
+                "2": {
+                    "title": "Một model làm vội đêm hôm trước",
+                    "body": "Phần so sánh và định giá được làm xong vào đêm trước cuộc họp với đối tác. Coworker xây chúng từ hồ sơ công khai, mọi dữ liệu đầu vào đều có nguồn."
+                },
+                "3": {
+                    "title": "Đợt ra mắt trễ vì những chuyện nhỏ",
+                    "body": "Thông điệp, landing page, email, bài đăng. Coworker soạn tất cả từ đặc tả trong khi bạn xây sản phẩm."
+                }
+            },
+            "features": {
+                "chief-of-staff": "Nói điều bạn cần, nó giao việc cho đúng coworker. Không ai phải quản lý họ.",
+                "workspaces": "Cả nhóm có chỗ miễn phí và làm việc trên cùng một bảng.",
+                "lead-data": "Email công việc, số điện thoại và dữ liệu công ty, trả bằng credit của bạn.",
+                "coworkers": "Quy trình bán hàng của bạn được viết một lần, áp dụng cho mọi thương vụ."
+            },
+            "faq": {
+                "1": {
+                    "question": "Bao lâu thì coworker có ích?",
+                    "answer": "Vài phút, nếu bạn bắt đầu từ một mẫu: kết nối các ứng dụng của nó, kiểm tra lịch chạy và nó hoạt động. Tạo một coworker từ mô tả của riêng bạn mất khoảng bằng thời gian viết ra công việc đó."
+                },
+                "2": {
+                    "question": "Cả nhóm có dùng được không?",
+                    "answer": "Có, và không tốn thêm phí: chỗ ngồi miễn phí và không giới hạn trên Pro. Mọi người thấy cùng một bảng, có thể giao việc cho coworker và trả lời khi nó cần một cái gật đầu."
+                },
+                "3": {
+                    "question": "Nó có thay thế các công cụ tự động hóa của chúng tôi không?",
+                    "answer": "Nó thay thế những công cụ bạn cứ phải sửa. Coworker được giao công việc, không được vẽ thành một luồng, nên một trường mới hay một cột đổi tên không làm nó hỏng như một đồ thị các node."
+                },
+                "4": {
+                    "question": "Email của khách hàng tiềm năng đến từ đâu?",
+                    "answer": "Từ CRM của bạn và từ web, cùng các lượt tra cứu email công việc, số điện thoại và dữ liệu công ty. Đây là dữ liệu trả phí, tính vào credit Rerun của bạn, và coworker sẽ xin bạn duyệt chi phí ước tính trước khi mua."
+                },
+                "5": {
+                    "question": "Hóa đơn có tăng theo quy mô nhóm không?",
+                    "answer": "Không. Coworker, chỗ ngồi và lượt chạy không giới hạn trên Pro. Phần tốn thêm là những gì bạn chọn dùng: dữ liệu trả phí bằng credit Rerun, và LinkedIn Pro hay WhatsApp Pro theo từng tài khoản đã kết nối."
+                }
+            }
+        },
+        "saas": {
+            "crumb": "SaaS",
+            "title": "Coworker AI cho đội ngũ SaaS.",
+            "lede": "Tài khoản có dấu hiệu rời bỏ, ticket chờ quá SLA, bug chồng chất, bản phát hành không có ghi chú: được các coworker đọc mỗi ngày và đưa đến bạn.",
+            "metaTitle": "AI agent cho SaaS: churn, hỗ trợ, phát hành",
+            "metaDescription": "Thuê coworker AI phát hiện tài khoản có nguy cơ rời bỏ, rà soát hỗ trợ theo SLA, biến phản hồi thành chủ đề, phân loại bug và viết ghi chú phát hành.",
+            "wallTitle": "Những coworker mà đội ngũ SaaS thuê đầu tiên",
+            "wallLead": "Churn, hỗ trợ, onboarding và phát hành. Mỗi coworker là một mẫu đọc dữ liệu thanh toán, ticket và repo của bạn rồi báo cáo lại.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "tài khoản có dấu hiệu rời bỏ, kèm kế hoạch giữ chân cho từng tài khoản"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "ticket chờ quá SLA, sắp xếp theo tài khoản"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 9:00",
+                    "task": "phân loại báo cáo bug mới, gộp các báo cáo trùng"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 16:00",
+                    "task": "ghi chú phát hành viết từ những gì đã merge"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 10:00",
+                    "task": "liệt kê các trang tài liệu lệch so với những gì đã phát hành"
+                }
+            },
+            "painsTitle": "Những tín hiệu đội ngũ SaaS đọc quá muộn",
+            "pains": {
+                "1": {
+                    "title": "Churn mà bạn thấy vào ngày gia hạn",
+                    "body": "Mức sử dụng đã giảm từ tám tuần trước mà không ai xem. Coworker theo dõi các tài khoản và báo bạn khi vẫn còn kịp."
+                },
+                "2": {
+                    "title": "Phản hồi nằm rải rác khắp các công cụ",
+                    "body": "Ticket, khảo sát, lý do hủy, cộng đồng. Coworker đọc tất cả và mang về những gì liên tục xuất hiện, kèm trích dẫn."
+                },
+                "3": {
+                    "title": "Bản phát hành không có ghi chú",
+                    "body": "Các thay đổi nằm trong pull request còn khách hàng không bao giờ biết. Coworker viết ghi chú từ những gì thực sự đã phát hành."
+                }
+            },
+            "features": {
+                "tools": "Stripe, GitHub, Slack và hệ thống hỗ trợ của bạn, cùng mọi MCP server bạn chạy.",
+                "runs-24-7": "Một webhook đánh thức nó khi có cảnh báo hoặc ticket mới, vào bất kỳ giờ nào.",
+                "bring-your-own-ai": "Chạy trên API key của bạn, gói Claude hoặc ChatGPT của bạn, hoặc model bạn tự host.",
+                "security": "Máy riêng tại châu Âu, sao lưu mã hóa mỗi đêm, khóa lưu trong Vault."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó đọc dữ liệu sử dụng và thanh toán của chúng tôi từ đâu?",
+                    "answer": "Từ những công cụ bạn đang dùng: Stripe, cơ sở dữ liệu hoặc kho dữ liệu, phân tích sản phẩm, hệ thống hỗ trợ. Bạn kết nối chúng một lần trong Vault và bật cho những coworker cần."
+                },
+                "2": {
+                    "question": "Nó có thể ghi vào công cụ theo dõi issue của chúng tôi không?",
+                    "answer": "Có. Phân loại một bug nghĩa là loại trùng, bổ sung ngữ cảnh và ghi nó vào nơi nhóm bạn thực sự xem: Linear, Jira, GitHub hoặc Notion."
+                },
+                "3": {
+                    "question": "Nó có thể tự merge hoặc triển khai không?",
+                    "answer": "Chỉ với quyền truy cập bạn cấp. Hãy bắt đầu với quyền đọc, và nó sẽ đưa một hành động quan trọng đến bạn dưới dạng thẻ phê duyệt trước khi thực hiện. Một lệnh trên máy tính bạn đã liên kết luôn chờ bạn đồng ý."
+                },
+                "4": {
+                    "question": "Dữ liệu của chúng tôi có được dùng để huấn luyện model không?",
+                    "answer": "Rerun không huấn luyện model trên workspace của bạn. Nó chạy trên máy riêng tại châu Âu, và bạn chọn model: API key của bạn, gói Claude hoặc ChatGPT của bạn, hoặc model bạn tự host."
+                }
+            }
+        },
+        "legal": {
+            "crumb": "Pháp lý & tuân thủ",
+            "title": "Coworker AI cho pháp lý và tuân thủ.",
+            "lede": "Hợp đồng được kiểm tra theo quy tắc của chính bạn, ngày thông báo được theo dõi, yêu cầu về dữ liệu được trả lời đúng hạn, lỗ hổng kiểm toán được theo dõi đến khi khép lại. Luôn để luật sư duyệt.",
+            "metaTitle": "AI agent cho pháp lý và tuân thủ: hợp đồng",
+            "metaDescription": "Thuê coworker AI rà soát hợp đồng theo quy tắc của bạn, theo dõi ngày thông báo, chuẩn bị yêu cầu của chủ thể dữ liệu, đánh giá lỗ hổng, lập hồ sơ vụ việc.",
+            "wallTitle": "Những coworker mà đội ngũ pháp lý thuê đầu tiên",
+            "wallLead": "Hợp đồng, quyền riêng tư, lao động, sở hữu trí tuệ và tranh tụng. Mỗi mẫu đọc tài liệu của bạn ngay tại nơi chúng nằm và dẫn nguồn cho từng điểm.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "hợp đồng mới trong hộp thư được kiểm tra theo quy tắc của bạn"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "chuẩn bị một yêu cầu của chủ thể dữ liệu, soạn thư trả lời"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 14:00",
+                    "task": "soạn nghị quyết và biên bản hội đồng quản trị"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 9:00",
+                    "task": "ngày thông báo đến hạn trong 90 ngày, đánh dấu theo hợp đồng"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 10:00",
+                    "task": "hồ sơ vụ việc cho thứ Hai, mỗi yêu cầu gắn với bằng chứng"
+                }
+            },
+            "painsTitle": "Rủi ro thực sự nằm ở đâu",
+            "pains": {
+                "1": {
+                    "title": "Một thời hạn thông báo bị lỡ một tuần",
+                    "body": "Điều khoản nằm ở trang chín và ngày đó không có trong lịch của ai. Coworker lấy mọi ngày thông báo và cảnh báo bạn trước thời hạn."
+                },
+                "2": {
+                    "title": "Hợp đồng ký mà không đọc",
+                    "body": "Nhóm kinh doanh cần nó từ hôm qua. Coworker đọc nó theo quy tắc của chính bạn và chỉ đánh dấu những gì đáng thời gian của bạn."
+                },
+                "3": {
+                    "title": "Một cuộc kiểm toán tốn thời gian đi tìm tài liệu",
+                    "body": "Bằng chứng có đó, rải trong sáu ổ đĩa và một hộp thư. Coworker tìm ra, đặt tên và gắn vào từng yêu cầu."
+                }
+            },
+            "features": {
+                "second-brain": "Lập trường, giới hạn đỏ và cách diễn đạt dự phòng của bạn, được đọc trước mỗi lần rà soát.",
+                "coworkers": "Quy trình rà soát của bạn, học một lần và thực hiện y như nhau mỗi lần.",
+                "security": "Máy riêng tại châu Âu, sao lưu mã hóa mỗi đêm, mã nguồn mở.",
+                "human-in-the-loop": "Mọi kết quả đều là bản nháp cho luật sư, kèm nguồn của từng điểm."
+            },
+            "faq": {
+                "1": {
+                    "question": "Coworker có đưa ra tư vấn pháp lý không?",
+                    "answer": "Không. Nó đọc, trích xuất và đánh dấu, và mọi kết quả được viết để người có chuyên môn xem xét. Nó nói rõ từng điểm đến từ đâu trong tài liệu, để bạn kiểm tra trong vài giây."
+                },
+                "2": {
+                    "question": "Tài liệu của chúng tôi nằm ở đâu?",
+                    "answer": "Trong ổ đĩa và công cụ của chính bạn, mà coworker đọc với quyền truy cập bạn cấp. Những gì nó xử lý nằm trên máy của workspace bạn tại châu Âu, tách biệt với các khách hàng khác và được sao lưu mã hóa mỗi đêm."
+                },
+                "3": {
+                    "question": "Ai khác thấy tệp của chúng tôi?",
+                    "answer": "Workspace của bạn chạy trên máy riêng, tách biệt với mọi khách hàng khác. Model bạn chọn đọc những gì một tác vụ cần, theo điều khoản của nhà cung cấp đó. Rerun là mã nguồn mở, nên một công ty cần thì có thể chạy nó trên máy chủ của mình."
+                },
+                "4": {
+                    "question": "Chúng tôi có thể mã hóa chuẩn điều khoản của riêng mình không?",
+                    "answer": "Có. Lập trường, ranh giới đỏ và cách diễn đạt dự phòng của bạn được đưa vào Brain hoặc một skill, và coworker xem xét theo đó thay vì một danh sách kiểm tra chung chung."
+                },
+                "5": {
+                    "question": "Chúng tôi có thể tách riêng từng vụ việc không?",
+                    "answer": "Một Box cho mỗi vụ việc quyết định ai trong nhóm được truy cập các coworker của nó. Boxes dùng chung một máy và một cơ sở dữ liệu, nên vụ việc cần ngăn cách hoàn toàn sẽ có một workspace riêng."
+                }
+            }
+        },
+        "recruiting": {
+            "crumb": "Tuyển dụng và nhân sự",
+            "title": "Coworker AI cho tuyển dụng và nhân sự.",
+            "lede": "Mỗi hồ sơ được đọc theo vị trí bằng cùng một cách, buổi phỏng vấn được chuẩn bị từ CV, buổi đánh giá được chuyển thành quyết định, và không ứng viên nào bị bỏ không có câu trả lời.",
+            "metaTitle": "Agent AI cho tuyển dụng: sàng lọc, phỏng vấn",
+            "metaDescription": "Thuê coworker AI sàng lọc hồ sơ theo vị trí, chuẩn bị bộ phỏng vấn, cập nhật cho ứng viên, đón nhân viên mới và kiểm tra bảng lương.",
+            "wallTitle": "Những coworker mà đội tuyển dụng và nhân sự thuê đầu tiên",
+            "wallLead": "Từ tin tuyển dụng đến phiếu lương đầu tiên. Mỗi coworker là một mẫu làm việc trong hộp thư, lịch và ATS của bạn.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 9:00",
+                    "task": "hồ sơ cuối tuần được đọc, một danh sách rút gọn kèm lý do"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 8:30",
+                    "task": "một bộ phỏng vấn cho từng ứng viên hôm nay"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 16:00",
+                    "task": "mọi ứng viên được báo biết mình đang ở bước nào"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 10:00",
+                    "task": "tin tuyển dụng và tiêu chí của nó được soạn cho một vị trí mới"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 11:00",
+                    "task": "ghi chú đánh giá được chuyển thành một bảng so sánh cho mỗi vị trí"
+                }
+            },
+            "painsTitle": "Nơi quy trình tuyển dụng bị im lặng",
+            "pains": {
+                "1": {
+                    "title": "Hai trăm hồ sơ, một ngày",
+                    "body": "Năm mươi hồ sơ cuối chỉ được ba mươi giây mỗi hồ sơ. Coworker đọc tất cả theo cùng một tiêu chí và cho thấy bằng chứng của nó."
+                },
+                "2": {
+                    "title": "Ứng viên không bao giờ nhận được phản hồi",
+                    "body": "Không phải do thiếu lịch sự, mà do khối lượng. Coworker cập nhật cho mọi ứng viên ở mọi giai đoạn, bằng lời của bạn."
+                },
+                "3": {
+                    "title": "Những buổi đánh giá không bao giờ ra quyết định",
+                    "body": "Bốn bộ ghi chú ở bốn định dạng. Coworker biến chúng thành bằng chứng, các câu hỏi còn mở và một bảng so sánh với vị trí."
+                }
+            },
+            "features": {
+                "human-in-the-loop": "Nó lập danh sách rút gọn kèm bằng chứng. Ai đi tiếp vẫn là quyết định của nhóm bạn.",
+                "coworkers": "Bảng tiêu chí của bạn viết một lần, áp dụng cho mọi hồ sơ theo cùng một cách.",
+                "security": "Dữ liệu ứng viên nằm trên máy riêng của workspace ở châu Âu, được sao lưu hằng đêm.",
+                "tools": "Tìm và nhắn tin cho ứng viên từ LinkedIn của chính bạn, dưới dạng một ứng dụng trả phí."
+            },
+            "faq": {
+                "1": {
+                    "question": "Coworker có quyết định ai được tuyển không?",
+                    "answer": "Không. Nó đọc theo tiêu chí bạn đã viết và cho thấy bằng chứng đằng sau từng điểm, kể cả những gì nó không thể xác minh. Danh sách rút gọn chỉ là một cách đọc, và quyết định vẫn thuộc về nhóm của bạn."
+                },
+                "2": {
+                    "question": "Nó xử lý dữ liệu ứng viên theo GDPR như thế nào?",
+                    "answer": "Nó đọc hồ sơ trong các công cụ bạn kết nối và làm việc trên máy riêng của workspace ở châu Âu, tách biệt với các khách hàng khác. Những gì nó lưu nằm trong cơ sở dữ liệu và thư mục của nó, nơi bạn có thể tìm kiếm, xuất và xóa."
+                },
+                "3": {
+                    "question": "Nó có ghi được vào ATS của chúng tôi không?",
+                    "answer": "Nếu ATS của bạn có API hoặc server MCP thì có. Nếu không, coworker sẽ mở nó trên màn hình riêng và điền vào như một người thật."
+                },
+                "4": {
+                    "question": "Nó có tìm ứng viên trên LinkedIn được không?",
+                    "answer": "Có, với LinkedIn Pro. LinkedIn Pro là một ứng dụng trả phí: {linkedinPrice} một tháng cho mỗi tài khoản được kết nối, trên cùng hóa đơn với gói của bạn. Nó tìm kiếm và đọc hồ sơ từ tài khoản của bạn và nhắn tin với nhịp độ hằng ngày được khuyến nghị để giữ an toàn cho tài khoản."
+                }
+            }
+        },
+        "creators": {
+            "crumb": "Nhà sáng tạo và truyền thông",
+            "title": "Coworker AI cho nhà sáng tạo và truyền thông.",
+            "lede": "Kịch bản, clip, bản tin, Discord và lời chào mời nhà tài trợ: phần việc quanh công việc chính, do coworker làm để bạn có thể làm tác phẩm tiếp theo.",
+            "metaTitle": "Agent AI cho nhà sáng tạo: kịch bản, clip, cộng đồng",
+            "metaDescription": "Thuê coworker AI viết kịch bản, cắt video dài thành clip có phụ đề, đăng bài mỗi tuần, quản lý Discord và tìm nhà tài trợ hợp với khán giả của bạn.",
+            "wallTitle": "Những coworker mà nhà sáng tạo thuê đầu tiên",
+            "wallLead": "Từ dàn ý đến hộp thư của nhà tài trợ. Mỗi coworker là một mẫu bạn cài, kết nối với các kênh của mình và chạy theo lịch của bạn.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 9:00",
+                    "task": "video tuần trước được cắt thành năm clip có phụ đề"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 10:00",
+                    "task": "một dàn ý và một kịch bản cho tập tiếp theo"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 8:00",
+                    "task": "câu hỏi trên Discord được trả lời, vi phạm nội quy được đánh dấu"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 11:00",
+                    "task": "ba thương hiệu đáng chào mời, phần mở đầu được soạn sẵn"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 9:00",
+                    "task": "bản tin được soạn từ các video trong tuần"
+                }
+            },
+            "painsTitle": "Điều ngốn thời gian trong tuần của nhà sáng tạo",
+            "pains": {
+                "1": {
+                    "title": "Dựng video ngốn cả tuần",
+                    "body": "Một video dài trở thành nhiều ngày cắt clip, thêm phụ đề và đặt tiêu đề. Coworker cắt clip và viết tiêu đề trong lúc bạn quay video tiếp theo."
+                },
+                "2": {
+                    "title": "Cộng đồng trở nên im ắng",
+                    "body": "Câu hỏi chờ cả ngày và kênh nguội dần. Coworker trả lời những gì nó có thể, đánh dấu vi phạm nội quy và đăng một chủ đề thảo luận mỗi ngày."
+                },
+                "3": {
+                    "title": "Nhà tài trợ bạn chưa bao giờ chào mời",
+                    "body": "Những thương hiệu hợp với khán giả của bạn có tồn tại, nhưng không ai viết cho họ. Coworker lập danh sách, nêu lý do từng thương hiệu phù hợp lúc này và soạn lời đề nghị."
+                }
+            },
+            "features": {
+                "your-computer": "Các tác vụ render nặng chạy trên Mac hoặc PC của chính bạn, được liên kết từ ứng dụng desktop.",
+                "coworkers": "Hook, định dạng và quy tắc dựng của bạn, học một lần là đủ.",
+                "coworkers-work-together": "Kịch bản, clip và bài đăng, được chuyển từ coworker này sang coworker kế tiếp.",
+                "mobile-app": "Duyệt một bài đăng hoặc trả lời một câu hỏi từ điện thoại, ngay tại buổi quay."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có đăng bài trên tài khoản của tôi mà không hỏi không?",
+                    "answer": "Chỉ khi bạn cho phép. Mặc định, bài đăng được viết cho từng mạng và xuất bản khi bạn nói đồng ý. Bạn có thể chuyển một coworker sang tự xuất bản rồi báo cáo sau."
+                },
+                "2": {
+                    "question": "Nó có dựng video của tôi được không?",
+                    "answer": "Nó cắt video dài thành các clip dọc có phụ đề và viết tiêu đề, mô tả và các chương cho chúng. Với việc nặng, hãy liên kết máy tính của chính bạn: nó chạy tác vụ ở đó, và mỗi chương trình mới đều xin bạn phê duyệt trước."
+                },
+                "3": {
+                    "question": "Nó có viết giống giọng của tôi không?",
+                    "answer": "Giọng nói, định dạng và khán giả của bạn nằm trong Brain, và mọi coworker đều đọc chúng trước khi viết. Sửa một kịch bản một lần là nó nhớ lần sửa đó."
+                },
+                "4": {
+                    "question": "Đọc các kênh khác có tốn phí không?",
+                    "answer": "Đọc hồ sơ và bài đăng công khai trên YouTube, TikTok, Instagram và X tốn credit. Đó là dữ liệu trả phí, trừ vào credit Rerun của bạn, và coworker xin bạn phê duyệt chi phí ước tính trước khi mua."
+                }
+            }
+        },
+        "consulting": {
+            "crumb": "Tư vấn và huấn luyện",
+            "title": "Coworker AI cho nhà tư vấn và huấn luyện viên.",
+            "lede": "Cuộc gọi khám phá được chuẩn bị, sản phẩm bàn giao được soạn, tin nhắn theo dõi được gửi và số giờ được xuất hóa đơn: phần việc quanh các buổi làm việc của bạn, do coworker nắm rõ phương pháp của bạn đảm nhận.",
+            "metaTitle": "Agent AI cho nhà tư vấn và huấn luyện viên",
+            "metaDescription": "Thuê coworker AI chuẩn bị cuộc gọi khám phá, lập sơ đồ quy trình khách hàng, soạn báo cáo và workshop, theo dõi từng buổi và xuất hóa đơn số giờ.",
+            "wallTitle": "Những coworker mà nhà tư vấn và huấn luyện viên thuê đầu tiên",
+            "wallLead": "Trước cuộc gọi, sau buổi làm việc và vào cuối tháng. Mỗi coworker là một mẫu học phương pháp của bạn một lần.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "một bản brief và các câu hỏi sắc sảo cho từng cuộc gọi khám phá"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "hộp thư của bạn được phân loại, thư trả lời khách hàng được soạn sẵn"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 9:00",
+                    "task": "khách hàng tiềm năng im lặng được tìm ra, tin nhắn theo dõi được soạn cho từng người"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 15:00",
+                    "task": "slide và bài tập workshop được soạn từ ghi chú"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 16:00",
+                    "task": "số giờ làm trong tuần được xuất hóa đơn kèm liên kết thanh toán"
+                }
+            },
+            "painsTitle": "Những gì một văn phòng làm ngoài giờ",
+            "pains": {
+                "1": {
+                    "title": "Chuẩn bị cuộc gọi ngay trong thang máy",
+                    "body": "Bạn mở website của khách hàng ngay trong phòng chờ. Tối hôm trước, một coworker đã gửi bạn bản tóm tắt và những câu hỏi sắc bén, dựa trên thông tin công khai và ghi chú của bạn."
+                },
+                "2": {
+                    "title": "Báo cáo viết xuyên đêm",
+                    "body": "Buổi làm việc kéo dài hai giờ còn viết báo cáo mất bốn giờ. Một coworker soạn bản tóm tắt, sơ đồ quy trình hoặc slide từ ghi chú của bạn, theo đúng phương pháp của bạn."
+                },
+                "3": {
+                    "title": "Giờ làm đã có, hóa đơn chưa gửi",
+                    "body": "Bảng chấm công nằm trong một ghi chú cho đến hết tháng. Một coworker biến giờ có thể tính phí thành hóa đơn kèm liên kết thanh toán và đối chiếu các khoản tiền về."
+                }
+            },
+            "features": {
+                "second-brain": "Phương pháp, khung làm việc và bối cảnh của từng khách hàng, được đọc trước khi viết.",
+                "coworkers": "Kịch bản khám phá hoặc cấu trúc báo cáo của bạn, viết một lần và dùng lại.",
+                "workspaces": "Mỗi khách hàng một Box, để mỗi dự án có các coworker riêng.",
+                "desktop-app": "Hỏi một coworker từ bất kỳ app nào bằng phím tắt, ngay giữa lúc làm việc với khách hàng."
+            },
+            "faq": {
+                "1": {
+                    "question": "Thông tin khách hàng của tôi có được giữ bí mật không?",
+                    "answer": "Thông tin nằm trên máy riêng của workspace bạn tại châu Âu, tách biệt với mọi khách hàng khác, và các khóa nằm trong Vault, nơi model không bao giờ đọc được. Muốn ngăn cách tuyệt đối giữa hai khách hàng, hãy cho mỗi người một workspace riêng."
+                },
+                "2": {
+                    "question": "Nó có làm theo phương pháp của tôi được không?",
+                    "answer": "Được. Hãy viết khung làm việc, cấu trúc báo cáo và giọng văn của bạn trong Brain hoặc trong một skill, và mọi coworker sẽ làm theo đó. Sửa một bản nháp một lần là nó nhớ."
+                },
+                "3": {
+                    "question": "Nó có làm việc từ ghi chú buổi họp của tôi được không?",
+                    "answer": "Được. Hãy thả ghi chú hoặc bản ghi lời thoại vào thư mục của nó, đính kèm vào tin nhắn hoặc ghi một tin nhắn thoại, và nó sẽ biến chúng thành bản tóm tắt, kế hoạch hoặc slide."
+                },
+                "4": {
+                    "question": "Nó có thể đòi tiền khách hàng chưa thanh toán không?",
+                    "answer": "Nó xuất hóa đơn cho giờ làm của bạn kèm liên kết thanh toán, đối chiếu các khoản thanh toán về và soạn lời nhắc cho từng khoản trễ hạn. Bạn quyết định để nó tự gửi hay đưa bản nháp cho bạn."
+                }
+            }
+        },
+        "accounting": {
+            "crumb": "Kế toán và tài chính",
+            "title": "Coworker AI cho kế toán và tài chính.",
+            "lede": "Đọc hóa đơn nhà cung cấp, đòi các khoản phải thu, đối chiếu dòng tiền, chốt sổ tháng và chuẩn bị hồ sơ VAT, mọi con số đều truy được về nguồn và mọi khoản thanh toán đều do bạn quyết định.",
+            "metaTitle": "Agent AI cho kế toán: hóa đơn, chốt sổ, dòng tiền",
+            "metaDescription": "Thuê coworker AI xử lý hóa đơn nhà cung cấp, đòi khoản thu, theo dõi dòng tiền, chốt sổ tháng và chuẩn bị hồ sơ VAT, mọi số liệu đều truy được về nguồn.",
+            "wallTitle": "Những coworker mà đội tài chính thuê đầu tiên",
+            "wallLead": "Khoản phải trả, khoản phải thu, dòng tiền, chốt sổ và thuế. Mỗi mục là một mẫu đọc sổ sách và ngân hàng của bạn, và đề xuất trước khi hành động.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "dòng tiền trên mọi ngân hàng, kèm các khoản cần thanh toán trước"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "đọc hóa đơn nhà cung cấp mới, phát hiện hóa đơn trùng"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 10:00",
+                    "task": "đòi hóa đơn quá hạn, đối chiếu khoản thanh toán"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 9:00",
+                    "task": "biên lợi nhuận theo sản phẩm và mã giảm giá, sau chi phí"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 11:00",
+                    "task": "đòi biên lai và phê duyệt còn thiếu để chốt sổ"
+                }
+            },
+            "painsTitle": "Thời gian của một đội tài chính đi đâu",
+            "pains": {
+                "1": {
+                    "title": "Hóa đơn nhà cung cấp nhập tay",
+                    "body": "Mỗi file PDF được gõ vào sổ, và hóa đơn trùng lọt qua. Một coworker đọc từng hóa đơn, kiểm tra giá và mã số VAT, rồi đánh dấu chỗ bất thường."
+                },
+                "2": {
+                    "title": "Chốt sổ ngốn cả tuần đầu",
+                    "body": "Thiếu biên lai, phê duyệt còn treo, chênh lệch chưa giải thích được. Một coworker đề xuất các bút toán, đòi những gì còn thiếu và giải thích từng khoản chênh lệch."
+                },
+                "3": {
+                    "title": "Dòng tiền đến thứ Sáu mới biết",
+                    "body": "Nhiều ngân hàng, hai tài khoản thanh toán, một bảng tính cập nhật bằng tay. Một coworker đọc tất cả và cho bạn biết vì sao tiền mặt khác với sổ sách."
+                }
+            },
+            "features": {
+                "human-in-the-loop": "Nó đề xuất từng đợt thanh toán và gửi bạn dưới dạng thẻ phê duyệt.",
+                "computer-use": "Cổng ngân hàng hoặc website thuế không có API, được dùng ngay trên màn hình riêng của nó.",
+                "security": "Máy riêng tại châu Âu, sao lưu mã hóa mỗi đêm."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có kết nối được với ngân hàng và phần mềm kế toán của chúng tôi không?",
+                    "answer": "Nếu công cụ có API hoặc máy chủ MCP, nó sẽ kết nối, gồm Stripe và hơn {connectors} công cụ khác. Với cổng ngân hàng không có cả hai, nó mở trên màn hình riêng, và khi bước đăng nhập cần điện thoại của bạn, nó trao lại màn hình cho bạn."
+                },
+                "2": {
+                    "question": "Một coworker có tự thanh toán cho nhà cung cấp được không?",
+                    "answer": "Nó đề xuất đợt thanh toán, kèm lý do cho từng dòng và khoản nào nên trả trước, rồi gửi bạn dưới dạng thẻ phê duyệt trước khi hành động. Bạn có thể giữ bước chuyển tiền trong ngân hàng của mình, như một cú nhấp của con người."
+                },
+                "3": {
+                    "question": "Nó có nộp tờ khai VAT cho chúng tôi không?",
+                    "answer": "Nó chuẩn bị tờ khai và hồ sơ thuế từ sổ sách của bạn, kèm chứng từ và nguồn của từng con số, sẵn sàng để kế toán của bạn kiểm tra. Việc nộp vẫn do bạn."
+                },
+                "4": {
+                    "question": "Dữ liệu tài chính của chúng tôi nằm ở đâu?",
+                    "answer": "Trên máy riêng của workspace bạn tại châu Âu, tách biệt với mọi khách hàng khác, được sao lưu và mã hóa mỗi đêm. Thông tin đăng nhập nằm trong Vault, nơi model không bao giờ đọc được. Rerun là mã nguồn mở nếu bạn cần chạy trên máy chủ của riêng mình."
+                },
+                "5": {
+                    "question": "Một công ty kế toán có thể tách sổ sách của từng khách hàng không?",
+                    "answer": "Được. Hãy cho mỗi khách hàng một workspace riêng: coworker riêng, app riêng, cơ sở dữ liệu riêng. Không có gì đi từ workspace này sang workspace khác, và bạn chuyển đổi giữa chúng từ nút ở góc."
+                }
+            }
+        },
+        "marketing": {
+            "crumb": "Đội marketing",
+            "title": "Coworker AI cho đội marketing.",
+            "lede": "Lịch biên tập, nội dung chiến dịch, số liệu hằng tuần, đầu mối báo chí và danh sách creator: những việc mà một đội nhỏ không bao giờ làm xong, do coworker đảm nhận.",
+            "metaTitle": "Agent AI cho đội marketing: nội dung, quảng cáo",
+            "metaDescription": "Thuê coworker AI lập lịch biên tập, viết nội dung chiến dịch, đọc số liệu mọi kênh hằng tuần, giữ thương hiệu nhất quán và tìm báo chí, creator.",
+            "wallTitle": "Những coworker mà đội marketing thuê đầu tiên",
+            "wallLead": "Nội dung, chiến dịch, thương hiệu và số liệu. Mỗi mục là một mẫu đọc định vị của bạn một lần và làm việc trên các kênh của bạn.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "chi tiêu và doanh thu của mọi kênh, đặt cạnh nhau"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "đối thủ đã đăng và ra mắt gì, kèm các khoảng trống"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 10:00",
+                    "task": "một landing page và ba email cho ưu đãi mới"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 11:00",
+                    "task": "các bài đăng trong tuần được kiểm tra theo hướng dẫn thương hiệu"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 14:00",
+                    "task": "quảng cáo đang lỗ được tạm dừng khi bạn đồng ý"
+                }
+            },
+            "painsTitle": "Những việc đội marketing không bao giờ kịp làm",
+            "pains": {
+                "1": {
+                    "title": "Số liệu mỗi tháng đọc một lần",
+                    "body": "Chi tiêu ở một công cụ, doanh thu ở công cụ khác, theo dõi hỏng một nửa. Một coworker đặt mọi kênh cạnh nhau mỗi tuần và cho bạn biết số liệu thực sự chứng minh điều gì."
+                },
+                "2": {
+                    "title": "Một lịch không ai giữ",
+                    "body": "Kế hoạch được lập từ tháng Giêng và lệch dần đến tháng Ba. Một coworker dựng lịch cho tháng từ những gì hiệu quả và những gì đối thủ đăng, và giữ các bản nháp luôn chuyển động."
+                },
+                "3": {
+                    "title": "Lệch thương hiệu từ kênh thứ ba",
+                    "body": "Mỗi người viết giọng điệu một khác. Một coworker kiểm tra mọi trang, bản trình bày và email theo hướng dẫn thương hiệu trước khi gửi đi."
+                }
+            },
+            "features": {
+                "second-brain": "Định vị, giọng điệu và khách hàng của bạn, được đọc trước mỗi bản nháp.",
+                "lead-data": "Lượng tìm kiếm, ý tưởng từ khóa, backlink và bài đăng mạng xã hội, tính phí theo từng lượt tra cứu.",
+                "coworkers-work-together": "Bản brief, bản nháp và bản dịch, chuyển qua lại giữa các coworker.",
+                "chief-of-staff": "Yêu cầu một chiến dịch chỉ bằng một câu, nó sẽ giao việc cho đúng coworker."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có viết đúng giọng thương hiệu của chúng tôi không?",
+                    "answer": "Định vị, giọng điệu và quy tắc hình ảnh của bạn nằm trong Brain, được dựng từ website và luôn cập nhật cùng bạn. Mọi coworker đọc chúng trước khi viết, và coworker thương hiệu kiểm tra phần còn lại theo đó."
+                },
+                "2": {
+                    "question": "Nó có thể thay đổi ngân sách quảng cáo của chúng tôi không?",
+                    "answer": "Nó rà soát quảng cáo Google, Meta, LinkedIn và TikTok, đánh dấu chi tiêu lãng phí và đề xuất điều chỉnh ngân sách cùng các loại trừ. Bạn quyết định trong hướng dẫn của nó điều gì nó được thay đổi và điều gì phải chờ bạn đồng ý."
+                },
+                "3": {
+                    "question": "Dữ liệu SEO và mạng xã hội tốn bao nhiêu?",
+                    "answer": "Lượng tìm kiếm, ý tưởng từ khóa, backlink, kết quả Google và bài đăng mạng xã hội công khai được mua theo từng lượt gọi. Đây là dữ liệu trả phí, tính vào credit Rerun của bạn, và coworker sẽ xin bạn duyệt chi phí ước tính trước khi mua."
+                },
+                "4": {
+                    "question": "Nó có thể đăng lên website và các mạng xã hội của chúng tôi không?",
+                    "answer": "Có, qua các ứng dụng bạn kết nối, như WordPress, LinkedIn hoặc Instagram. Mặc định nó chuẩn bị bài đăng và chỉ đăng khi bạn nói đi."
+                },
+                "5": {
+                    "question": "Nó có thể dịch các chiến dịch của chúng tôi không?",
+                    "answer": "Có. Nó bản địa hóa tài liệu, email, trang và hình ảnh sang các ngôn ngữ bạn bán hàng, với thuật ngữ và giọng văn của riêng bạn, rồi trả từng bản sẵn sàng để xem xét."
+                }
+            }
+        },
+        "sales": {
+            "crumb": "Đội ngũ bán hàng",
+            "title": "Coworker AI cho đội ngũ bán hàng.",
+            "lede": "Khách hàng tiềm năng được tìm và liên hệ, mỗi cuộc họp được chuẩn bị, CRM luôn sạch, dự báo được đọc mỗi tuần, và không tài khoản nào bị bỏ nguội.",
+            "metaTitle": "AI agent cho đội bán hàng: tìm khách, pipeline",
+            "metaDescription": "Thuê coworker AI tìm khách hàng tiềm năng, viết email đầu tiên, chuẩn bị từng cuộc họp, giữ CRM sạch, huấn luyện sales từ cuộc gọi và đọc dự báo.",
+            "wallTitle": "Những coworker mà đội ngũ bán hàng thuê đầu tiên",
+            "wallLead": "Từ lần tiếp xúc đầu tiên đến lúc gia hạn. Mỗi coworker là một mẫu làm việc trong CRM, hộp thư và lịch của bạn.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "dự báo, khoảng cách đến mục tiêu và các thương vụ phía sau"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "năm mươi khách hàng tiềm năng phù hợp, kèm email đầu tiên cho từng người"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 8:30",
+                    "task": "brief và câu hỏi khám phá cho mỗi cuộc họp"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 10:00",
+                    "task": "phân loại thư trả lời, soạn bước tiếp theo cho từng thư"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 11:00",
+                    "task": "các gói thầu mới phù hợp, kèm brief nên tham gia hay không"
+                }
+            },
+            "painsTitle": "Nơi pipeline bị rò rỉ",
+            "pains": {
+                "1": {
+                    "title": "Tìm khách bị dồn sang thứ Sáu",
+                    "body": "Cuộc họp lấp đầy tuần và đầu phễu cạn dần. Coworker tìm những tài khoản phù hợp và viết email đầu tiên mỗi sáng."
+                },
+                "2": {
+                    "title": "Một CRM không ai tin",
+                    "body": "Hai sales trên một tài khoản, một lead không chuyển cho ai, ghi chú không bao giờ được lưu. Coworker phân phối mọi lead và viết ghi chú sau mỗi cuộc họp."
+                },
+                "3": {
+                    "title": "Một dự báo dựa vào hy vọng",
+                    "body": "Những thương vụ quyết định quý này là những thương vụ ba tuần chưa ai chạm đến. Coworker đọc pipeline và nêu tên chúng mỗi thứ Hai."
+                }
+            },
+            "features": {
+                "tools": "Tìm khách từ tài khoản LinkedIn của chính bạn với nhịp hằng ngày an toàn. Ứng dụng trả phí.",
+                "lead-data": "Email công việc, số điện thoại và dữ liệu công ty, trả bằng credit của bạn.",
+                "coworkers-work-together": "Một coworker tìm tài khoản, coworker tiếp theo viết thư cho họ, coworker thứ ba ghi lại phản hồi.",
+                "mobile-app": "Đọc brief và duyệt một thư theo dõi giữa hai cuộc họp."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có hoạt động với CRM của chúng tôi không?",
+                    "answer": "HubSpot, Salesforce, Pipedrive và mọi CRM có API hoặc MCP server đều kết nối được. Với CRM không có cái nào, coworker mở nó trên màn hình riêng và điền như một sales sẽ làm."
+                },
+                "2": {
+                    "question": "Nó có gửi email cho khách hàng tiềm năng mà không có sales kiểm tra không?",
+                    "answer": "Bạn quyết định. Hãy bắt đầu với các bản nháp do sales duyệt, rồi để coworker gửi email đầu tiên và email theo dõi khi họ tin vào cách nó viết. Mọi thư trả lời đều được phân loại, kèm bước tiếp theo đã soạn."
+                },
+                "3": {
+                    "question": "Tìm khách trên LinkedIn tốn bao nhiêu?",
+                    "answer": "LinkedIn Pro là ứng dụng trả phí: {linkedinPrice} một tháng cho mỗi tài khoản đã kết nối, trên cùng hóa đơn với gói của bạn. Các coworker đọc hồ sơ từ tài khoản đó mà không tốn credit, và giữ nhịp hằng ngày được khuyến nghị, chẳng hạn 25 lời mời mỗi ngày."
+                },
+                "4": {
+                    "question": "Thông tin liên hệ đến từ đâu?",
+                    "answer": "Từ CRM của bạn, và từ các lượt tra cứu email công việc, số điện thoại và dữ liệu công ty. Đây là dữ liệu trả phí, tính vào credit Rerun của bạn, và coworker sẽ xin bạn duyệt chi phí ước tính trước khi mua."
+                },
+                "5": {
+                    "question": "Mỗi sales có thể có coworker riêng không?",
+                    "answer": "Có. Chỗ ngồi miễn phí và không giới hạn trên Pro. Hãy cấp cho mỗi nhóm một Box và chọn ai được truy cập. Tài khoản LinkedIn của mỗi sales chiếm một suất trả phí riêng."
+                }
+            }
+        },
+        "hospitality": {
+            "crumb": "Khách sạn & nhà hàng",
+            "title": "Coworker AI cho khách sạn, nhà cho thuê và nhà hàng.",
+            "lede": "Khách được hướng dẫn trước khi đến, dọn phòng đúng giờ, đánh giá được trả lời, thực đơn được định giá để có lời và danh sách sự kiện được kiểm tra. Các coworker lo khâu hậu trường.",
+            "metaTitle": "AI agent cho khách sạn: khách, đánh giá, thực đơn",
+            "metaDescription": "Thuê coworker AI hướng dẫn khách sắp đến, sắp lịch dọn phòng, trả lời đánh giá, tính giá vốn thực đơn, quản lý danh sách khách, so sánh nhà cung cấp.",
+            "wallTitle": "Những coworker mà khách sạn và nhà hàng thuê đầu tiên",
+            "wallLead": "Lượt đến, đánh giá, thực đơn và sự kiện. Mỗi coworker là một mẫu làm việc trong hộp thư, bảng tính và ngôn ngữ của khách bạn.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "hướng dẫn khách đến trong tuần, sắp lịch dọn phòng"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "đọc đánh giá mới, soạn thư trả lời cho từng đánh giá"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 10:00",
+                    "task": "so sánh báo giá nhà cung cấp cạnh nhau"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 11:00",
+                    "task": "so sánh đánh giá của bạn với các nơi bên cạnh"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 9:00",
+                    "task": "viết các bài đăng cuối tuần, sẵn sàng chờ bạn đồng ý"
+                }
+            },
+            "painsTitle": "Những gì sót giữa hai ca phục vụ",
+            "pains": {
+                "1": {
+                    "title": "Đánh giá trả lời trễ một tuần",
+                    "body": "Một đánh giá xấu nằm đó chưa trả lời trong khi vị khách tiếp theo đọc nó. Coworker đọc mọi đánh giá mới và soạn thư trả lời phù hợp."
+                },
+                "2": {
+                    "title": "Hướng dẫn khách đến từng người một",
+                    "body": "Mã, chỉ đường và giờ nhận phòng, gửi thủ công cho từng khách. Coworker hướng dẫn mỗi khách kèm thông tin truy cập và giờ giấc, đồng thời sắp lịch dọn phòng."
+                },
+                "3": {
+                    "title": "Những món lỗ vốn",
+                    "body": "Giá nhà cung cấp tăng còn thực đơn thì không. Coworker tính giá vốn từng công thức và cho bạn biết nên tăng giá, chỉnh lại, quảng bá hay bỏ món nào."
+                }
+            },
+            "features": {
+                "tools": "Trả lời khách trên WhatsApp từ số của chính bạn. Ứng dụng trả phí.",
+                "computer-use": "Một extranet đặt phòng không có API, được dùng trên màn hình riêng như một người thật.",
+                "runs-24-7": "Một tin nhắn ban đêm đánh thức nó khi quầy lễ tân đã đóng.",
+                "mobile-app": "Duyệt thư trả lời khách từ điện thoại, giữa hai ca phục vụ."
+            },
+            "faq": {
+                "1": {
+                    "question": "Nó có hoạt động với hệ thống đặt phòng của tôi không?",
+                    "answer": "Nếu hệ thống đặt phòng hoặc channel manager của bạn có API hoặc MCP server, nó sẽ kết nối được. Nếu không, coworker mở nó trên màn hình riêng và đọc hay điền như nhân viên của bạn sẽ làm."
+                },
+                "2": {
+                    "question": "Nó có trả lời khách trên WhatsApp được không?",
+                    "answer": "Có. WhatsApp Pro là ứng dụng trả phí: {whatsappPrice} một tháng cho mỗi số đã kết nối, trên cùng hóa đơn với gói của bạn. Tin nhắn mới sẽ đánh thức coworker, nó trả lời từ số của bạn bằng văn bản, tệp và tin nhắn thoại, và không bao giờ nhắn cho người lạ."
+                },
+                "3": {
+                    "question": "Nó có tự đăng thư trả lời đánh giá không?",
+                    "answer": "Nó soạn thư trả lời cho mọi đánh giá cần trả lời và so sánh những gì khách nói về bạn với các nơi gần đó. Bạn đọc các bản nháp và đăng chúng, hoặc duyệt hàng loạt."
+                },
+                "4": {
+                    "question": "Nó có thể viết cho khách bằng ngôn ngữ của họ không?",
+                    "answer": "Có. Nó dịch tin nhắn gửi khách, thực đơn và các trang của bạn sang ngôn ngữ khách bạn nói, với thuật ngữ và giọng văn của riêng bạn, sẵn sàng để xem xét."
+                },
+                "5": {
+                    "question": "Tôi trả theo phòng hay theo cơ sở?",
+                    "answer": "Không theo cái nào. Một gói chạy bao nhiêu coworker tùy bạn xây, và chỗ ngồi miễn phí, nên cả nhóm có thể trả lời một yêu cầu duyệt. Hãy đặt mỗi cơ sở vào một Box riêng."
+                }
+            }
+        },
+        "local-business": {
+            "crumb": "Doanh nghiệp địa phương",
+            "title": "Coworker AI cho doanh nghiệp địa phương.",
+            "lede": "Đánh giá được trả lời, tin nhắn khách hàng được phân loại, bài đăng trong tuần được viết, hóa đơn được gửi và sổ sách sẵn sàng cho kế toán, trong khi bạn phục vụ những người trước mặt.",
+            "metaTitle": "AI agent cho doanh nghiệp địa phương: đánh giá, sổ sách",
+            "metaDescription": "Thuê coworker AI trả lời đánh giá, phân loại tin nhắn khách, đăng bài mỗi tuần, theo dõi thứ hạng Google, gửi hóa đơn và giữ sổ sách gọn gàng.",
+            "wallTitle": "Những coworker mà doanh nghiệp địa phương thuê đầu tiên",
+            "wallLead": "Quầy tiếp khách, mặt tiền cửa hàng và sổ sách. Mỗi việc là một mẫu: bạn cài, kết nối với email rồi bật lên.",
+            "week": {
+                "Mon": {
+                    "when": "Thứ Hai 8:00",
+                    "task": "đọc đánh giá cuối tuần, soạn sẵn một câu trả lời cho từng đánh giá"
+                },
+                "Tue": {
+                    "when": "Thứ Ba 9:00",
+                    "task": "phân loại tin nhắn khách hàng, chỉ để lại hai tin cho bạn"
+                },
+                "Wed": {
+                    "when": "Thứ Tư 10:00",
+                    "task": "thứ hạng của bạn trên Google so với đối thủ"
+                },
+                "Thu": {
+                    "when": "Thứ Năm 9:00",
+                    "task": "viết xong bài đăng tuần sau, chờ bạn duyệt"
+                },
+                "Fri": {
+                    "when": "Thứ Sáu 16:00",
+                    "task": "gửi hóa đơn trong tuần, đối chiếu các khoản thanh toán"
+                }
+            },
+            "painsTitle": "Những việc một ngày bận rộn bỏ dở",
+            "pains": {
+                "1": {
+                    "title": "Một đánh giá xấu nằm trên cùng",
+                    "body": "Khách hàng đọc đánh giá mới nhất trước tiên. Một coworker đọc mọi đánh giá mới, trên Google và các nơi khác, và soạn câu trả lời ngay trong ngày."
+                },
+                "2": {
+                    "title": "Tin nhắn trả lời sau giờ đóng cửa",
+                    "body": "Câu hỏi đến khi bạn đang phục vụ, và cả buổi tối dành cho việc trả lời. Một coworker phân loại chúng và soạn từng câu trả lời dựa trên bảng giá và giờ mở cửa của bạn."
+                },
+                "3": {
+                    "title": "Một hộp giày đầy biên lai",
+                    "body": "Sổ sách cứ chờ đến khi kế toán hỏi. Một coworker mỗi tháng đi đòi các biên lai còn thiếu và chuẩn bị hồ sơ VAT, kèm nguồn cho từng con số."
+                }
+            },
+            "features": {
+                "chief-of-staff": "Nói điều bạn cần trong một câu. Nó tạo và hướng dẫn đúng coworker.",
+                "second-brain": "Bảng giá, giờ mở cửa và dịch vụ của bạn, được đọc trước mỗi câu trả lời.",
+                "tools": "Trả lời khách trên WhatsApp từ chính số của bạn. Một ứng dụng trả phí.",
+                "mobile-app": "Duyệt một câu trả lời hay một hóa đơn từ điện thoại, ngay sau quầy."
+            },
+            "faq": {
+                "1": {
+                    "question": "Tôi có cần biết về kỹ thuật không?",
+                    "answer": "Không. Chief of Staff đọc website của bạn, ghi những gì học được vào Brain và cùng bạn tạo những coworker đầu tiên. Bạn chỉ cần kết nối email và duyệt những gì họ đề xuất."
+                },
+                "2": {
+                    "question": "Nó có trả lời khách trên WhatsApp được không?",
+                    "answer": "Có. WhatsApp Pro là một ứng dụng trả phí: {whatsappPrice} mỗi tháng cho mỗi số được kết nối, tính chung trên hóa đơn gói của bạn. Một tin nhắn mới sẽ đánh thức coworker và nó trả lời từ số của bạn. Nó giữ nhịp độ mỗi ngày được khuyến nghị và không bao giờ nhắn cho người lạ."
+                },
+                "3": {
+                    "question": "Nó có trả lời đánh giá Google của tôi được không?",
+                    "answer": "Nó đọc những gì khách hàng nói về bạn qua đánh giá, tìm kiếm và Reddit, so sánh bạn với đối thủ và soạn câu trả lời cho mọi đánh giá cần phản hồi, để bạn đăng lên."
+                },
+                "4": {
+                    "question": "Nó có làm sổ sách của tôi không?",
+                    "answer": "Nó đề xuất các bút toán cuối tháng, đòi các biên lai còn thiếu và chuẩn bị hồ sơ VAT kèm nguồn của từng con số. Kế toán của bạn kiểm tra và nộp."
+                },
+                "5": {
+                    "question": "Làm sao để dùng thử?",
+                    "answer": "Pro bắt đầu với {trialDays} ngày dùng thử miễn phí. Một gói bao gồm bao nhiêu coworker tùy bạn tạo, và số người dùng là miễn phí, nên ai đứng quầy cũng có thể duyệt một yêu cầu."
+                }
+            }
+        }
+    }
+}

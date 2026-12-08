@@ -1,0 +1,746 @@
+{
+    "actions": {
+        "copy": "Sao chép",
+        "copied": "Đã sao chép",
+        "connect": "Kết nối",
+        "cancel": "Hủy",
+        "continue": "Tiếp tục",
+        "notNow": "Để sau",
+        "copiedExclaim": "Đã sao chép!"
+    },
+    "messageActions": {
+        "edit": "Sửa",
+        "regenerate": "Tạo lại",
+        "copy": "Sao chép",
+        "copyLink": "Sao chép liên kết",
+        "link": "Liên kết",
+        "delete": "Xóa",
+        "editHint": "Các câu trả lời sau tin nhắn này sẽ bị thay thế.",
+        "cancel": "Hủy",
+        "send": "Gửi",
+        "copied": "Đã sao chép tin nhắn",
+        "selectionCopied": "Đã sao chép phần chọn",
+        "linkCopied": "Đã sao chép liên kết",
+        "deleted": "Đã xóa tin nhắn",
+        "deleteTitle": "Xóa tin nhắn này?",
+        "deleteUserDescription": "{name} cũng sẽ không còn thấy tin nhắn này. Các câu trả lời vẫn ở lại trong cuộc trò chuyện.",
+        "deleteReplyDescription": "Tin nhắn sẽ rời khỏi cuộc trò chuyện, và {name} cũng sẽ không còn thấy nó.",
+        "voiceNotEditable": "Không thể sửa tin nhắn thoại.",
+        "busy": "Hãy đợi câu trả lời hoàn tất trước khi thay đổi tin nhắn.",
+        "engineOutdated": "Hãy cập nhật máy của workspace này để sửa tin nhắn.",
+        "notReady": "Tin nhắn này vẫn đang được lưu. Hãy thử lại sau giây lát.",
+        "failed": "Không thể thay đổi tin nhắn. Hãy thử lại."
+    },
+    "sources": {
+        "used": "Đã dùng {count, plural, other {# nguồn}}"
+    },
+    "draft": {
+        "label": "Bản nháp"
+    },
+    "mcpServer": {
+        "failed": "Không thể kết nối {name}",
+        "notAdded": "Chưa thêm",
+        "added": "Đã thêm {name}",
+        "custom": "Máy chủ MCP tùy chỉnh",
+        "customWithHost": "Máy chủ MCP tùy chỉnh · {host}"
+    },
+    "mcpSignIn": {
+        "title": "Đăng nhập vào {name}"
+    },
+    "mentions": {
+        "coworkers": "Coworker",
+        "people": "Mọi người",
+        "coworkersAndPeople": "Coworker và mọi người",
+        "commands": "Lệnh",
+        "skills": "Skill",
+        "computers": "Máy tính",
+        "button": "Nhắc đến một coworker, một skill hoặc một máy tính",
+        "coworker": {
+            "action": "Nhắc đến một coworker",
+            "description": "Đưa một coworker vào cuộc trò chuyện này",
+            "empty": "Workspace này chưa có coworker nào khác",
+            "descriptionWithPeople": "Đưa một coworker vào, hoặc thông báo cho một đồng đội",
+            "emptyWithPeople": "Không có coworker hay đồng đội nào khớp"
+        },
+        "skill": {
+            "action": "Dùng một skill",
+            "description": "Chạy một quy trình đã lưu mà coworker của bạn biết",
+            "empty": "Coworker này chưa có skill nào"
+        },
+        "computer": {
+            "action": "Dùng một máy tính",
+            "description": "Để coworker của bạn làm việc trên một máy tính đã liên kết",
+            "empty": "Chưa liên kết máy tính nào"
+        },
+        "cantSee": "Không xem được {box}",
+        "cantSeeReason": "{name} không xem được Box {box}, nên sẽ không nhận được nội dung này"
+    },
+    "paidSources": {
+        "count": "{count, plural, other {# nguồn}}",
+        "emailsVerified": "Đã xác minh {valid} trên {checked} email"
+    },
+    "tableCard": {
+        "openDisabledReason": "Hãy mở coworker này từ bảng điều khiển để duyệt cơ sở dữ liệu của nó."
+    },
+    "conversation": {
+        "emptyTitle": "Chưa có tin nhắn",
+        "emptyDescription": "Bắt đầu một cuộc trò chuyện để xem tin nhắn ở đây",
+        "scrollToLatest": "Cuộn đến tin nhắn mới nhất",
+        "loadOlderFailed": "Không tải được các tin nhắn trước đó. Hãy thử lại"
+    },
+    "brainProposal": {
+        "create": "Trang Brain mới: {title}",
+        "edit": "Thay đổi trong Brain: {title}",
+        "description": "Được đề xuất để xem xét. Sẽ không có gì thay đổi cho đến khi có người chấp nhận.",
+        "review": "Xem xét"
+    },
+    "attachments": {
+        "attach": "Đính kèm tệp",
+        "open": "Mở {name}",
+        "position": "{current} / {total}",
+        "previous": "Tệp đính kèm trước",
+        "next": "Tệp đính kèm tiếp theo",
+        "download": "Tải xuống",
+        "waiting": "Đang chờ",
+        "finishing": "Sắp xong",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}% · {eta}",
+        "fileFallback": "tệp",
+        "uploading": "Đang tải lên {name}",
+        "retryUpload": "Thử tải lên lại",
+        "cancelUpload": "Hủy tải lên",
+        "remove": "Xóa tệp đính kèm",
+        "openMore": "Mở thêm {count}",
+        "uploadFailed": "Tải lên thất bại",
+        "uploadingProgress": "Đang tải lên · {percent}%",
+        "retryUploading": "Thử tải lên lại {name}",
+        "removeNamed": "Xóa {name}"
+    },
+    "screen": {
+        "openBrowser": "Mở trình duyệt",
+        "takeControl": "Điều khiển"
+    },
+    "composer": {
+        "link": {
+            "open": "Mở",
+            "unlink": "Bỏ liên kết"
+        },
+        "subscriptionCta": "Đã trả tiền cho một gói AI? Hãy chạy coworker này trên gói đó.",
+        "placeholder": "Gõ @ để chọn coworker, / để chọn skill, # để chọn máy tính",
+        "placeholderNoSkill": "Gõ @ để chọn coworker, # để chọn máy tính",
+        "attachmentsMissing": "Một số tệp đính kèm chưa được tải lên. Hãy xóa và đính kèm lại trước khi gửi.",
+        "attachmentsFailed": "{count, plural, other {# tệp đính kèm tải lên thất bại. Hãy thử lại hoặc xóa trước khi gửi.}}",
+        "noFiles": "Cuộc trò chuyện này chưa nhận được tệp.",
+        "sendFailed": "Không thể gửi tin nhắn của bạn",
+        "openEditor": "Mở trình soạn thảo đầy đủ",
+        "stop": "Dừng lượt chạy hiện tại",
+        "editor": {
+            "title": "Soạn tin nhắn của bạn",
+            "description": "Đủ chỗ để sắp xếp một tin nhắn dài. Nhấn Enter để xuống dòng.",
+            "hint": "Gửi bằng Cmd + Enter",
+            "cancel": "Hủy",
+            "send": "Gửi"
+        },
+        "sidePlaceholder": "Hỏi mà không làm {name} dừng lại"
+    },
+    "message": {
+        "showLess": "Thu gọn",
+        "showMore": "Xem thêm",
+        "openFile": "Mở {path}",
+        "goodResponse": "Câu trả lời tốt",
+        "badResponse": "Câu trả lời chưa tốt",
+        "regenerate": "Tạo lại",
+        "relayedFor": "{named, select, yes {{name} thay mặt {person}} other {Chief of Staff thay mặt {person}}}",
+        "notified": "{count, plural, other {Đã thông báo cho {names}}}"
+    },
+    "installGate": {
+        "title": "Thiết lập {name}",
+        "inProgressTitle": "{name} đang được thiết lập",
+        "inProgressHint": "Trong một cuộc trò chuyện khác",
+        "facts": "{apps, plural, =0 {~{minutes} phút} other {# ứng dụng · ~{minutes} phút}}",
+        "continue": "Tiếp tục thiết lập",
+        "installing": "Đang cài đặt",
+        "install": "Cài đặt {name}",
+        "skip": "Bỏ qua lúc này"
+    },
+    "activity": {
+        "thinking": "Đang suy nghĩ...",
+        "processing": "Đang xử lý yêu cầu của bạn...",
+        "crafting": "Đang soạn câu trả lời...",
+        "writing": "Đang viết...",
+        "runningTool": "Đang chạy {tool}",
+        "waitingOn": "Đang chờ {name}",
+        "building": "Đang xây dựng {name}",
+        "buildingCoworkers": "Đang xây dựng {count, plural, other {# coworker}} · xong {done}",
+        "waitingOnSubCoworkers": "Đang chờ {count, plural, other {# coworker phụ}} · xong {done}"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {Có câu hỏi đang chờ} =1 {Có câu hỏi đang chờ} other {# câu hỏi đang chờ}}",
+        "approval": "{count, plural, =0 {Cần phê duyệt} =1 {Cần phê duyệt} other {Cần # phê duyệt}}",
+        "secret": "{count, plural, =0 {Cần thông tin xác thực} =1 {Cần thông tin xác thực} other {Cần # thông tin xác thực}}",
+        "mcpNamed": "Đăng nhập vào {name}",
+        "mcp": "Cần đăng nhập",
+        "service": "{count, plural, =0 {Ứng dụng cần kết nối} =1 {Ứng dụng cần kết nối} other {# ứng dụng cần kết nối}}",
+        "takeover": "Đến lượt bạn trên màn hình",
+        "spend": "Chi tiêu cần phê duyệt",
+        "computer": "Phê duyệt một lệnh trên #{computer}",
+        "computerLink": "Liên kết máy tính của bạn",
+        "feature": "Yêu cầu gửi đến đội ngũ {brand}"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, đi tới"
+    },
+    "reasoning": {
+        "thinking": "Đang suy nghĩ...",
+        "thought": "Suy nghĩ"
+    },
+    "secretRequest": {
+        "saveFailed": "Không thể lưu thông tin xác thực"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Đã cập nhật Brain: {title}",
+            "created": "Trang Brain mới: {title}",
+            "deleted": "Đã xóa khỏi Brain: {title}",
+            "accepted": "Đã chấp nhận thay đổi: {title}",
+            "acceptedBy": "Đã chấp nhận thay đổi của {name}: {title}",
+            "dismissed": "Đã bỏ qua thay đổi: {title}",
+            "dismissedBy": "Đã bỏ qua thay đổi của {name}: {title}"
+        },
+        "notes": {
+            "saved": "Đã lưu. Mọi coworker sẽ đọc nó từ lượt chạy tiếp theo.",
+            "deleted": "Không coworker nào còn đọc nó nữa. Lịch sử vẫn được giữ lại.",
+            "accepted": "Đã lưu. Mọi coworker sẽ đọc nó từ lượt chạy tiếp theo.",
+            "dismissed": "Trang không thay đổi."
+        },
+        "undone": "Đã hoàn tác: {title}",
+        "undoneNote": "Phiên bản trước đã được khôi phục.",
+        "undo": "Hoàn tác",
+        "open": "Mở"
+    },
+    "compaction": {
+        "running": "Đang nén ngữ cảnh…",
+        "failed": "Nén ngữ cảnh thất bại",
+        "done": "Đã nén ngữ cảnh",
+        "summarized": "{count, plural, other {Đã tóm tắt # tin nhắn trước đó}}",
+        "recovered": "Đã thu hồi ~{tokens} token"
+    },
+    "providerSwitch": {
+        "limit": "Đã đạt giới hạn {plan} · {model}",
+        "limitUntil": "Đã đạt giới hạn {plan} · {model} đến {time}",
+        "limitUntilDate": "Đã đạt giới hạn {plan} · {model} đến {date}, {time}",
+        "back": "{plan} đã đặt lại. Quay về {model}."
+    },
+    "limitPause": {
+        "resumesAt": "tiếp tục lúc {time}",
+        "resumesOn": "tiếp tục {date}, {time}",
+        "resuming": "đang tiếp tục",
+        "switch": "Đổi model"
+    },
+    "scheduledRun": {
+        "label": "Lượt chạy theo lịch",
+        "viewPrompt": "Xem prompt",
+        "promptTitle": "Prompt của {name}"
+    },
+    "steps": {
+        "count": "{count, plural, other {# bước}}",
+        "countWithFailures": "{count, plural, other {# bước}}, {failed} thất bại",
+        "failed": "{failed} thất bại",
+        "thinking": "Đang suy nghĩ",
+        "compacting": "Đang nén"
+    },
+    "subRun": {
+        "failuresInARow": "{count} lần thất bại liên tiếp",
+        "idle": "Nhàn rỗi {minutes} phút",
+        "stopTask": "Dừng tác vụ này",
+        "stopped": "Đã dừng, phần việc dở dang được giữ lại",
+        "stoppedWithRun": "Đã dừng cùng lượt chạy",
+        "failed": "Thất bại",
+        "earlier": "+{count} trước đó",
+        "verbs": {
+            "search": "Đang tìm {summary}",
+            "read": "Đang đọc {summary}",
+            "browse": "Đang duyệt {summary}",
+            "run": "Đang chạy {summary}",
+            "write": "Đang ghi {summary}",
+            "edit": "Đang chỉnh sửa {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "đã cắt bớt",
+        "empty": "Không có payload",
+        "payload": "Payload"
+    },
+    "voice": {
+        "sendFailed": "Không thể gửi bản ghi âm này.",
+        "sendFailedHint": "Hãy thử lại hoặc bỏ nó.",
+        "waitingForMicrophone": "Đang chờ micro...",
+        "microphone": "Micro...",
+        "transcribing": "Đang chuyển thành văn bản...",
+        "hideTranscript": "Ẩn bản chép lời",
+        "transcript": "Bản chép lời",
+        "copyTranscript": "Sao chép bản chép lời",
+        "pause": "Tạm dừng",
+        "play": "Phát tin nhắn thoại",
+        "seek": "Tua",
+        "record": "Ghi âm tin nhắn thoại",
+        "discard": "Bỏ",
+        "discardLabel": "Bỏ bản ghi âm",
+        "retry": "Thử lại",
+        "send": "Gửi",
+        "retryLabel": "Thử gửi lại bản ghi âm",
+        "sendLabel": "Gửi bản ghi âm",
+        "unsupported": "Trình duyệt này không hỗ trợ tin nhắn thoại.",
+        "microphoneBlocked": "Quyền truy cập micro đang bị chặn. Hãy cho phép trong cài đặt trình duyệt để ghi âm.",
+        "noMicrophone": "Không có micro khả dụng.",
+        "startFailed": "Không thể bắt đầu ghi âm.",
+        "nothingHeard": "Không nghe thấy gì trong bản ghi âm này.",
+        "voiceMessageFailed": "Không thể gửi tin nhắn thoại của bạn.",
+        "nothingRecorded": "Chưa ghi được gì."
+    },
+    "agentInstall": {
+        "started": "Đã bắt đầu cài đặt",
+        "complete": "Đã cài đặt xong",
+        "viewGuide": "Xem hướng dẫn",
+        "guideTitle": "Hướng dẫn cài đặt {name}"
+    },
+    "setupEvents": {
+        "notificationSent": "Đã gửi thông báo cho bạn",
+        "read": "Đã đọc",
+        "schedulesOn": "{count, plural, other {# lịch đã bật}}",
+        "triggersOn": "{count, plural, other {# trigger đã bật}}",
+        "setUp": "{name} đã được thiết lập",
+        "setupComplete": "Thiết lập hoàn tất",
+        "connectedHint": "Đã kết nối, coworker có thể dùng",
+        "signInHint": "Đăng nhập một lần để coworker có thể dùng",
+        "connected": "Đã kết nối",
+        "signIn": "Đăng nhập"
+    },
+    "takeover": {
+        "opened": "Trình duyệt đang mở trên máy tính của coworker. Hãy quay lại đây khi bạn xong việc.",
+        "opensSite": "Mở {site} trong trình duyệt của coworker để bạn tự thao tác.",
+        "opens": "Mở trình duyệt của coworker để bạn tự thao tác.",
+        "skipLabel": "Bỏ qua việc tiếp quản trình duyệt",
+        "privacy": "Những gì bạn đăng nhập vẫn nằm trong trình duyệt của coworker này trên máy của bạn.",
+        "openAgain": "Mở lại",
+        "closing": "Đang đóng…",
+        "done": "Xong",
+        "skip": "Bỏ qua",
+        "openBrowser": "Mở trình duyệt"
+    },
+    "video": {
+        "play": "Phát {name}",
+        "pause": "Tạm dừng {name}",
+        "previewUnavailable": "Không có bản xem trước",
+        "openFullScreen": "Mở {name} toàn màn hình"
+    },
+    "tool": {
+        "error": "Lỗi",
+        "output": "Kết quả",
+        "input": "Đầu vào",
+        "completedIn": "Hoàn thành trong {duration}"
+    },
+    "webhookRun": {
+        "label": "Đã nhận webhook",
+        "viewPrompt": "Xem prompt",
+        "viewPayload": "Xem payload",
+        "promptTitle": "Prompt của {name}",
+        "payloadTitle": "Payload của {name}"
+    },
+    "question": {
+        "tooManyFiles": "Bạn có thể đính kèm tối đa {max} tệp. {rejected} tệp chưa được thêm.",
+        "uploadsFailed": "{count, plural, other {# tệp đính kèm không tải lên được. Hãy thử lại hoặc gỡ chúng trước khi trả lời.}}"
+    },
+    "queued": {
+        "stopping": "Đang dừng lượt chạy hiện tại",
+        "badge": "Đang chờ",
+        "attachmentsOnly": "Chỉ có tệp đính kèm",
+        "sendNowStops": "Gửi ngay, dừng lượt chạy hiện tại",
+        "sendNow": "Gửi ngay",
+        "sendNowLabel": "Gửi ngay tin nhắn đang chờ",
+        "remove": "Gỡ",
+        "removeLabel": "Gỡ tin nhắn đang chờ",
+        "badgeCount": "Đang chờ · {count}",
+        "order": "Gửi lần lượt, theo thứ tự",
+        "clear": "Xóa hết",
+        "clearLabel": "Gỡ tất cả tin nhắn đang chờ"
+    },
+    "side": {
+        "command": "Hỏi riêng",
+        "commandDescription": "Câu hỏi nhanh, {name} vẫn tiếp tục làm việc",
+        "strip": "{name} vẫn đang làm việc · không thêm vào cuộc trò chuyện",
+        "exit": "Quay lại tin nhắn thường",
+        "badge": "Hỏi riêng",
+        "close": "Đóng (Esc)",
+        "closeLabel": "Đóng",
+        "answering": "{name} đang trả lời…",
+        "footer": "Không thêm vào cuộc trò chuyện · Nhấn Esc để đóng",
+        "errors": {
+            "engineOutdated": "Máy của workspace chưa thể trả lời câu hỏi riêng. Máy sẽ tự cập nhật, hãy thử lại sau.",
+            "budget": "Credit {brand} của bạn đã hết nên {name} không thể trả lời.",
+            "planLimit": "Gói của model này đã đạt giới hạn sử dụng. Hãy chọn model khác và hỏi lại.",
+            "sessionNotFound": "Cuộc trò chuyện này không còn nữa. Hãy mở lại để hỏi riêng.",
+            "failed": "{name} không thể trả lời. Hãy thử lại."
+        }
+    },
+    "quote": {
+        "reply": "Trả lời",
+        "replyToBubble": "Trả lời tin nhắn này",
+        "placeholder": "Trả lời đoạn này…",
+        "remove": "Gỡ trích dẫn",
+        "you": "Bạn",
+        "showSource": "Đi đến tin nhắn được trích dẫn"
+    },
+    "context": {
+        "usedLabel": "Ngữ cảnh đã dùng: {percent}%",
+        "title": "Ngữ cảnh",
+        "input": "Đầu vào",
+        "cached": "Đã lưu đệm",
+        "reasoning": "Suy luận",
+        "output": "Đầu ra",
+        "total": "Tổng"
+    },
+    "feedback": {
+        "negativeTitle": "Gửi phản hồi tiêu cực",
+        "positiveTitle": "Gửi phản hồi tích cực",
+        "categoryLabel": "Bạn muốn báo cáo loại vấn đề nào?",
+        "categoryPlaceholder": "Chọn…",
+        "detailsLabel": "Vui lòng cho biết chi tiết",
+        "negativePlaceholder": "Điều gì ở câu trả lời này khiến bạn chưa hài lòng?",
+        "positivePlaceholder": "Điều gì ở câu trả lời này khiến bạn hài lòng?",
+        "disclaimer": "Khi gửi báo cáo này, cuộc trò chuyện sẽ được chia sẻ với đội ngũ {brand} để chúng tôi cải thiện các coworker của bạn.",
+        "cancel": "Hủy",
+        "submit": "Gửi",
+        "categories": {
+            "ui_bug": "Lỗi giao diện",
+            "did_not_follow": "Không làm theo yêu cầu của tôi",
+            "not_factual": "Không chính xác về mặt sự thật",
+            "incomplete": "Câu trả lời chưa đầy đủ",
+            "wrong_tool": "Dùng sai công cụ hoặc ứng dụng",
+            "tool_error": "Lỗi công cụ hoặc kết nối",
+            "too_slow": "Quá chậm",
+            "memory": "Vấn đề về bộ nhớ",
+            "other": "Khác"
+        },
+        "removeFailed": "Không thể gỡ phản hồi của bạn",
+        "saveFailed": "Không thể lưu phản hồi của bạn",
+        "thanks": "Cảm ơn phản hồi của bạn"
+    },
+    "providerError": {
+        "fallbackTitle": "Đã xảy ra lỗi",
+        "runInFlight": "Một lượt chạy bắt đầu trước đó vẫn đang giữ cuộc trò chuyện này. Hãy dừng nó để gửi tin nhắn của bạn.",
+        "stop": {
+            "title": "Dừng lượt chạy này",
+            "cta": "Dừng lượt chạy",
+            "description": "Giải phóng cuộc trò chuyện để gửi tin nhắn của bạn."
+        },
+        "newConversation": {
+            "title": "Bắt đầu cuộc trò chuyện mới",
+            "cta": "Cuộc trò chuyện mới",
+            "description": "Mở một cuộc trò chuyện mới với coworker này."
+        },
+        "restore": {
+            "title": "Khôi phục luồng này",
+            "cta": "Khôi phục",
+            "description": "Đưa luồng trở lại danh sách và gửi lại tin nhắn của bạn."
+        },
+        "continue": {
+            "title": "Tiếp tục lượt chạy",
+            "cta": "Tiếp tục",
+            "description": "Làm tiếp từ chỗ coworker bị ngắt."
+        },
+        "retry": {
+            "title": "Thử lại",
+            "cta": "Thử lại",
+            "description": "Gửi lại tin nhắn gần nhất của bạn."
+        },
+        "switch": {
+            "title": "Chuyển sang model khác",
+            "cta": "Chuyển",
+            "descriptionModel": "Chọn model khác cho coworker này.",
+            "descriptionConnection": "Chọn một kết nối khác của workspace này."
+        },
+        "reconnect": {
+            "title": "Kết nối lại",
+            "cta": "Kết nối lại",
+            "description": "Đăng nhập lại vào kết nối mà coworker này đang chạy.",
+            "descriptionReplaceKey": "Dán khóa mới vào kết nối mà coworker này đang chạy."
+        }
+    },
+    "budget": {
+        "title": "Credit {brand}",
+        "paused": {
+            "title": "Credit {brand} đã tạm dừng",
+            "body": "Các coworker không thể dùng model {brand} hay dữ liệu trả phí cho đến khi có người tiếp tục.",
+            "actionTitle": "Tiếp tục credit {brand}",
+            "actionDescription": "Việc chi tiêu bắt đầu lại ngay.",
+            "cta": "Tiếp tục"
+        },
+        "preTrial": {
+            "body": "Bạn đã dùng hết {credits, plural, other {# credit}} đi kèm tài khoản mới. Đăng ký sẽ mở khóa phần còn lại.",
+            "actionDescription": "Các coworker vẫn tiếp tục làm việc, hủy bất cứ lúc nào."
+        },
+        "subscribe": {
+            "title": "Đăng ký ngay",
+            "cta": "Đăng ký",
+            "descriptionTrial": "Kết thúc dùng thử hôm nay. Đã gồm {credits, plural, other {# credit}} mỗi tháng.",
+            "description": "Đã gồm {credits, plural, other {# credit}} mỗi tháng."
+        },
+        "topUp": {
+            "title": "Nạp thêm credit {brand}",
+            "cta": "Nạp thêm",
+            "description": "Hoặc chờ, credit sẽ được làm mới vào tháng sau."
+        },
+        "usedUp": {
+            "noCredit": "Workspace này chưa có credit {brand}.",
+            "trial": "Bạn đã dùng hết {credits, plural, other {# credit}} của bản dùng thử miễn phí.",
+            "period": "Bạn đã dùng hết credit {brand} của kỳ này."
+        },
+        "ownConnection": {
+            "body": "Cuộc trò chuyện này đã chạy trên {brand}, và gói {plan} của bạn đã được kết nối."
+        },
+        "runOn": "Chạy trên {plan}",
+        "or": "Hoặc",
+        "connectProvider": {
+            "body": "Đã trả tiền cho Claude hoặc ChatGPT? Hãy chạy các coworker trên gói đó, không tốn thêm phí ở đây.",
+            "claude": "Kết nối Claude",
+            "chatgpt": "Kết nối ChatGPT"
+        },
+        "subscribeToKeepWorking": "Hãy đăng ký để các coworker tiếp tục làm việc.",
+        "resetsNextMonth": "Credit sẽ được làm mới vào tháng sau.",
+        "lifetime": {
+            "ownConnection": "Gói trọn đời của bạn chạy trên AI của chính bạn, và gói {plan} của bạn đã được kết nối.",
+            "connectProvider": "Gói trọn đời của bạn chạy trên AI của chính bạn. Hãy thêm khóa API, hoặc kết nối ChatGPT, để các coworker tiếp tục làm việc.",
+            "connectProviderWithClaude": "Gói trọn đời của bạn chạy trên AI của chính bạn. Hãy thêm khóa API, hoặc kết nối Claude hoặc ChatGPT, để các coworker tiếp tục làm việc.",
+            "apiKeyTitle": "Dùng khóa API",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter hoặc một endpoint tùy chỉnh.",
+            "apiKeyCta": "Thêm khóa",
+            "body": "Gói lifetime của bạn chạy trên AI của chính bạn.",
+            "connectTitle": "Kết nối AI của bạn",
+            "connectDescription": "Một khóa API hoặc ChatGPT.",
+            "connectDescriptionWithClaude": "Một khóa API, Claude hoặc ChatGPT.",
+            "connectCta": "Kết nối"
+        },
+        "trial": {
+            "onPro": "Bạn đang dùng Pro.",
+            "resuming": "Coworker của bạn sẽ làm tiếp công việc.",
+            "resumingNamed": "{name} sẽ làm tiếp công việc.",
+            "title": "Đã dùng hết credit dùng thử",
+            "stopped": "{name} đã dừng.",
+            "continueWithPro": "Tiếp tục với Pro · {price}/tháng",
+            "useMyPlan": "Hoặc dùng gói của tôi:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "Đã kết nối",
+            "skipped": "Đã bỏ qua",
+            "notReconnected": "Chưa kết nối lại",
+            "notFound": "Không tìm thấy",
+            "stored": "Đã lưu",
+            "approved": "Đã duyệt",
+            "notNow": "Để sau"
+        },
+        "apps": {
+            "title": "Ứng dụng",
+            "meta": "Đã kết nối {connected}/{total}",
+            "insteadOf": "Thay cho {name}"
+        },
+        "answers": {
+            "title": {
+                "one": "Câu trả lời",
+                "other": "Các câu trả lời"
+            },
+            "meta": "Đã trả lời {answered}/{total}"
+        },
+        "keys": {
+            "title": "Khóa",
+            "meta": "Đã lưu {stored}/{total}",
+            "note": "Được lưu trên Box. Coworker chỉ thấy tên khóa.",
+            "vaultNote": "Được lưu trong Vault. Chief of Staff chỉ thấy tên khóa."
+        },
+        "approvals": {
+            "title": {
+                "one": "Yêu cầu duyệt",
+                "other": "Các yêu cầu duyệt"
+            },
+            "metaBoth": "{approved} đã duyệt, {declined} để sau",
+            "metaApproved": "{approved} đã duyệt",
+            "metaDeclined": "{declined} để sau"
+        },
+        "mcp": {
+            "title": "Máy chủ MCP"
+        },
+        "takeover": {
+            "handedBackOn": "Bạn đã trả lại trình duyệt tại {url}",
+            "handedBack": "Bạn đã trả lại trình duyệt"
+        },
+        "dismissed": {
+            "service": "Bạn đã đóng phần thiết lập ứng dụng",
+            "question": "Bạn đã bỏ qua các câu hỏi",
+            "secret": "Bạn đã từ chối chia sẻ các khóa",
+            "mcp": "Bạn đã bỏ qua việc đăng nhập",
+            "takeover": "Bạn đã để trình duyệt cho coworker",
+            "feature": "Yêu cầu chưa được gửi"
+        },
+        "computer": {
+            "status": {
+                "allowed": "Đã cho phép",
+                "always": "Luôn cho phép",
+                "denied": "Đã từ chối"
+            },
+            "screen": "Màn hình, chuột và bàn phím"
+        },
+        "screen": {
+            "using": "{coworker} đang dùng {window}",
+            "used": "{end, select, taken_back {{coworker} đã dùng {window}, bạn đã lấy lại} stopped {{coworker} đã dùng {window}, đã dừng từ chat} done {{coworker} đã dùng {window}, rồi trả lại} other {{coworker} đã dùng {window}}}",
+            "stop": "Dừng",
+            "denied": "Đã từ chối màn hình của <computer></computer>"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "Không dừng được lượt chạy hiện tại. Tin nhắn của bạn sẽ được gửi khi lượt chạy kết thúc.",
+        "selectModel": "Hãy chọn một model để bắt đầu: mở menu model bên dưới.",
+        "emptyTitle": "Bắt đầu một cuộc trò chuyện",
+        "emptyDescription": "Gửi tin nhắn cho coworker này",
+        "runStoppedResponding": "Lượt chạy đã ngừng phản hồi. Hãy dừng nó để gửi tin nhắn khác.",
+        "continueWhereLeftOff": "Hãy tiếp tục từ chỗ bạn đã dừng.",
+        "alwaysAllowFailed": "Không bật được \"Chi tiêu không cần hỏi\". Yêu cầu duyệt này vẫn có hiệu lực, trong giới hạn ước tính."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, =1 {{names} quá lớn để đính kèm.} =2 {{names} quá lớn để đính kèm.} other {{names} và {more} tệp khác quá lớn để đính kèm.}}",
+        "noMatchingFiles": "Không có tệp nào thuộc loại được chấp nhận.",
+        "tooManyFiles": "Bạn chỉ đính kèm được tối đa {max} tệp. {rejected} tệp chưa được thêm.",
+        "uploadFiles": "Tải tệp lên",
+        "dropFiles": "Thả tệp để đính kèm",
+        "placeholder": "Bạn muốn biết điều gì?",
+        "stop": "Dừng",
+        "submit": "Gửi"
+    },
+    "spend": {
+        "estimatedTotal": "Tổng ước tính",
+        "creditsUnit": "{count, plural, other {credit}}",
+        "creditsLeft": "Còn {amount} {count, plural, other {credit}}",
+        "creditsMissing": "Thiếu {amount}",
+        "notNow": "Để sau",
+        "alwaysAllow": "Luôn cho phép",
+        "approveOnce": "Duyệt một lần",
+        "addCredits": "Thêm credit",
+        "receipt": {
+            "approvedOnce": "Đã duyệt một lần",
+            "alwaysAllowed": "Luôn cho phép",
+            "notNow": "Để sau",
+            "ofTotal": "/ {amount} {count, plural, other {credit}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "Chạy một lệnh trên <computer></computer>",
+        "titleCommands": "Chạy {count} lệnh trên <computer></computer>",
+        "titleScreen": "Dùng màn hình của <computer></computer>",
+        "deny": "Từ chối",
+        "allow": "Cho phép",
+        "alwaysAllow": "Luôn cho phép {program}",
+        "interpreterWarning": "Luôn cho phép {program} nghĩa là cho phép mọi mã nó chạy",
+        "alwaysFailed": "Không giữ được quy tắc trên máy tính: chỉ cho phép lần này.",
+        "titleFiles": "{count, plural, other {Dùng # tệp trên <computer></computer>}}",
+        "alwaysAllowFolder": "Luôn cho phép thư mục này",
+        "folderNote": "“Luôn luôn” cho phép mọi tệp trong {folder}",
+        "inFolder": "Trong {folder}",
+        "titleWindow": "{coworker, select, none {Dùng {app} trên <computer></computer>} other {{coworker} muốn dùng {app} trên <computer></computer>}}",
+        "onlyThisWindow": "Chỉ cửa sổ này",
+        "screenNote": "Nó dùng chuột và bàn phím của bạn cho đến khi xong. Di chuyển chuột để lấy lại."
+    },
+    "computerLink": {
+        "title": "Liên kết máy tính của bạn",
+        "askedBy": "{coworker} cần máy tính của bạn",
+        "name": "Tên",
+        "handle": "Trong chat: <handle></handle>",
+        "guarded": "Mỗi chương trình mới sẽ xin bạn duyệt trước. Có thể tạm dừng hoặc hủy liên kết bất cứ lúc nào.",
+        "webHint": "Cài ứng dụng desktop {brand} và mở cuộc trò chuyện này ở đó: liên kết chỉ một cú nhấp.",
+        "link": "Liên kết máy tính này",
+        "linking": "Đang liên kết…",
+        "getApp": "Tải ứng dụng desktop",
+        "notNow": "Để sau",
+        "linked": "{coworker, select, none {Đã liên kết là <handle></handle>} other {Đã liên kết là <handle></handle>, {coworker} sẽ tiếp nhận}}",
+        "skipped": "Chưa liên kết lúc này"
+    },
+    "computerJob": {
+        "state": {
+            "running": "Đang chạy",
+            "succeeded": "Xong",
+            "failed": "Thất bại",
+            "stopped": "Đã dừng",
+            "lost": "Đã mất",
+            "offline": "Máy tính ngoại tuyến",
+            "gone": "Không khả dụng"
+        },
+        "stop": "Dừng",
+        "offlineNote": "Nó vẫn chạy ở đó. Coworker sẽ nhận kết quả khi máy tính trực tuyến trở lại.",
+        "lostNote": "{brand} đã bị đóng trên máy tính trong khi nó đang chạy.",
+        "goneNote": "Không đọc được tác vụ này nữa: máy tính đã bị gỡ, hoặc nó không còn biết tác vụ này."
+    },
+    "jobEnd": {
+        "label": "Tác vụ đã kết thúc trên <computer>#{handle}</computer>",
+        "viewReport": "Xem báo cáo",
+        "reportTitle": "Báo cáo của #{computer}"
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "Tính năng",
+            "bug": "Lỗi",
+            "improvement": "Cải tiến"
+        },
+        "today": "<strong>Hiện nay:</strong> {workaround}",
+        "notNow": "Để sau",
+        "edit": "Sửa",
+        "done": "Xong",
+        "send": "Gửi cho đội ngũ",
+        "titleLabel": "Tiêu đề",
+        "descriptionLabel": "Mô tả",
+        "sent": "Đã gửi cho đội ngũ {brand}: <muted>{title}</muted>",
+        "reviewIt": "Xem lại",
+        "sendFailed": "Không gửi được yêu cầu. Hãy thử lại."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Đã xem {app} trên #{computer}",
+            "click": "Đã nhấp trong {app}",
+            "clickOn": "Đã nhấp “{target}” trong {app}",
+            "doubleClick": "Đã nhấp đúp trong {app}",
+            "rightClick": "Đã nhấp chuột phải trong {app}",
+            "move": "Đã trỏ chuột trong {app}",
+            "drag": "Đã kéo trong {app}",
+            "type": "Đã gõ trong {app}",
+            "typing": "Đang gõ trong {app}",
+            "key": "Đã nhấn {keys} trong {app}",
+            "scroll": "Đã cuộn {direction, select, up {lên} left {sang trái} right {sang phải} other {xuống}} trong {app}",
+            "gaveBack": "Đã trả lại màn hình",
+            "takenBack": "Màn hình đã bị lấy lại",
+            "stopped": "Đã dừng điều khiển màn hình",
+            "ended": "Đã kết thúc điều khiển màn hình",
+            "needsYes": "Đã xin dùng màn hình của #{computer}",
+            "outsideWindow": "Đã từ chối nhấp ngoài {app}",
+            "locked": "#{computer} đang bị khóa",
+            "asleep": "#{computer} đang ở chế độ ngủ",
+            "paused": "#{computer} đang tạm dừng",
+            "offline": "#{computer} đang ngoại tuyến",
+            "screenRecordingOff": "Ghi màn hình đang tắt trên #{computer}",
+            "accessibilityOff": "Trợ năng đang tắt trên #{computer}",
+            "notShared": "#{computer} không chia sẻ màn hình",
+            "refused": "Bị từ chối trên #{computer}",
+            "notDone": "Bước chưa thực hiện trong {app}"
+        },
+        "why": {
+            "outsideWindow": "Chỉ cửa sổ đã chọn: {title}",
+            "locked": "Hãy mở khóa rồi hỏi lại",
+            "asleep": "Hãy đánh thức nó rồi hỏi lại",
+            "paused": "Ai đó đã tạm dừng nó từ máy tính",
+            "offline": "Ứng dụng {brand} không chạy trên đó",
+            "screenRecordingOff": "Hãy bật trong tài khoản của bạn, tab Ứng dụng desktop",
+            "notShared": "Hãy bật Điều khiển màn hình trong ứng dụng desktop {brand}",
+            "refused": "Coworker đã dừng ở đó"
+        },
+        "captureGone": "Ảnh chụp không còn được giữ",
+        "captureAlt": "Cửa sổ mà coworker đã thấy"
+    }
+}

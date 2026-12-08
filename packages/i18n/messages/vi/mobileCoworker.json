@@ -1,0 +1,90 @@
+{
+    "access": {
+        "boxManage": "Chỉ quản trị viên hoặc người quản lý của Box này mới thay đổi được.",
+        "aiProvidersAdminOnly": "Chỉ quản trị viên mới thay đổi được nhà cung cấp AI.",
+        "noManagedBox": "Bạn cần một Box do bạn quản lý để thêm coworker. Hãy tạo một Box tại {host}, hoặc nhờ quản trị viên.",
+        "boxesFailed": "Không tải được các Boxes của bạn. Hãy thử lại sau giây lát.",
+        "noBoxYet": "Workspace này chưa có Box nào. Hãy tạo một Box tại {host}.",
+        "foremanAdminOnly": "Chỉ quản trị viên mới thay đổi được Chief of Staff."
+    },
+    "page": {
+        "loadFailed": "Không tải được nội dung này. Hãy thử lại sau giây lát."
+    },
+    "details": {
+        "back": "Quay lại",
+        "more": "Thêm",
+        "delete": "Xóa coworker",
+        "edit": "Sửa",
+        "model": "Model",
+        "files": "Tệp",
+        "apps": "Ứng dụng",
+        "routines": "Tác vụ định kỳ",
+        "computer": "Máy tính",
+        "notifications": "Thông báo",
+        "working": "Đang làm việc",
+        "idle": "Đang rảnh",
+        "off": "Tắt",
+        "none": "Không có",
+        "appsToConnect": "{count} cần kết nối",
+        "appsConnected": "{count} đã kết nối",
+        "filesCount": "{count}",
+        "filesTruncated": "{count}+",
+        "routinesOn": "{count} đang bật",
+        "renameTitle": "Đổi tên",
+        "save": "Lưu",
+        "renameFailed": "Không thể đổi tên",
+        "deleteTitle": "Xóa {name}?",
+        "deleteMessage": "Thao tác này xóa vĩnh viễn coworker và dữ liệu của nó. Không thể hoàn tác.",
+        "deleteConfirm": "Xóa",
+        "deleteFailed": "Không thể xóa",
+        "openConversation": "Mở cuộc trò chuyện"
+    },
+    "apps": {
+        "title": "Ứng dụng",
+        "status": {
+            "needsSignIn": "Cần đăng nhập",
+            "needsSetup": "Cần thiết lập",
+            "error": "Lỗi"
+        },
+        "connect": "Kết nối",
+        "connectNew": "Tài khoản mới",
+        "empty": "Chưa có ứng dụng nào.",
+        "askInChat": "Hãy nhờ {name} trong chat để thêm một ứng dụng.",
+        "connectFailed": "Không thể kết nối {name}"
+    },
+    "files": {
+        "title": "Tệp",
+        "media": "Phương tiện",
+        "docs": "Tài liệu",
+        "earlier": "Trước đó",
+        "thisMonth": "Tháng này",
+        "open": "Mở {name}",
+        "fileFallback": "tệp",
+        "noMedia": "Không có phương tiện",
+        "noDocs": "Không có tài liệu",
+        "emptyHint": "Những gì {name} tạo ra sẽ hiện ở đây.",
+        "truncated": "Chỉ các tệp mới nhất. Toàn bộ tệp có trên web."
+    },
+    "routines": {
+        "title": "Tác vụ định kỳ",
+        "once": "Một lần, {date}",
+        "webhook": "Webhook",
+        "empty": "Chưa có tác vụ định kỳ nào.",
+        "askInChat": "Hãy nhờ {name} trong chat để thiết lập một routine.",
+        "turnOnFailed": "Không thể bật {name}",
+        "turnOffFailed": "Không thể tắt {name}"
+    },
+    "create": {
+        "title": "Coworker mới",
+        "nameLabel": "Tên",
+        "namePlaceholder": "Scout",
+        "descriptionLabel": "Nó nên làm gì?",
+        "descriptionPlaceholder": "Tìm các agency marketing ở Lyon và soạn email đầu tiên cho từng nơi",
+        "descriptionHelp": "Tác vụ đầu tiên của nó. Nó bắt đầu làm ngay.",
+        "boxLabel": "Box",
+        "submit": "Tạo",
+        "pausedTitle": "{name} đang tạm dừng",
+        "pausedMessage": "Gói của bạn không còn chỗ trống cho coworker. Hãy bắt đầu Pro tại rerun.build để dùng coworker không giới hạn.",
+        "failed": "Không thể tạo coworker"
+    }
+}

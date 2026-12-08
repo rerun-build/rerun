@@ -1,0 +1,45 @@
+{
+    "metadata": {
+        "title": "Banner texture miễn phí cho hồ sơ chuyên gia",
+        "description": "Banner texture miễn phí cho hồ sơ chuyên gia Rerun của bạn: tải về một nền có sẵn và thêm vào trang chuyên gia công khai chỉ trong một phút."
+    },
+    "banners": {
+        "eyebrow": "Dành cho chuyên gia",
+        "title": "Banner texture",
+        "description": "Bộ texture thủy tinh lỏng mà chúng tôi dùng cho hồ sơ chuyên gia Rerun. Tải về miễn phí và dùng theo ý bạn.",
+        "download": "Tải xuống",
+        "downloadFile": "Tải xuống {file}",
+        "alts": {
+            "lime-glass-crumple": "Thủy tinh xanh chanh sáng, những tấm gấp nhàu",
+            "pastel-holographic-knot": "Dải thủy tinh thắt nút màu pastel ánh holographic",
+            "blue-glass-crystal": "Thủy tinh tinh thể nhiều mặt màu xanh điện",
+            "violet-lime-swirl": "Xoáy thủy tinh màu tím và xanh chanh",
+            "crimson-fluid-blob": "Khối chất lỏng bóng màu đỏ thẫm và đỏ tươi",
+            "amber-droplet-blob": "Giọt thủy tinh màu cam hổ phách, những chỗ phồng bóng",
+            "amber-chrome-swirl": "Những vòng xoáy chrome màu cam và đen",
+            "dark-lime-crumple": "Thủy tinh đen nhàu với các đường vân xanh axit",
+            "pastel-iridescent-bloom": "Đóa hoa thủy tinh óng ánh holographic màu pastel",
+            "violet-lime-vortex": "Những đường hầm xoáy thủy tinh màu tím và xanh chanh",
+            "lavender-glass-vortex": "Xoáy thủy tinh màu oải hương",
+            "violet-lime-crystal": "Những khối thủy tinh tinh thể màu tím và xanh lá",
+            "pink-swirl-vortex": "Xoáy thủy tinh màu hồng đậm và đỏ",
+            "violet-lime-knot": "Những vòng xuyến thắt nút màu tím và xanh chanh",
+            "lavender-glass-crystal": "Thủy tinh tinh thể nhiều mặt màu oải hương",
+            "blue-chrome-knot": "Những vòng xuyến chrome xanh thắt nút",
+            "blue-plasma-smoke": "Khói plasma xanh điện phủ trên thủy tinh",
+            "violet-iridescent-vortex": "Xoáy óng ánh màu tím",
+            "dark-lime-knot": "Những nút thủy tinh đen phát sáng màu xanh axit",
+            "pastel-holographic-vortex": "Xoáy holographic màu pastel",
+            "blue-liquid-ripple": "Thủy tinh lỏng gợn sóng màu xanh óng ánh",
+            "blue-glass-bloom": "Đóa hoa thủy tinh xanh cobalt với những cánh hoa xếp nếp",
+            "blue-chrome-vortex": "Xoáy thủy tinh chrome xanh",
+            "pastel-holographic-smoke": "Thủy tinh khói mỏng holographic màu pastel",
+            "crimson-swirl-vortex": "Xoáy màu đỏ sẫm và đỏ tươi",
+            "amethyst-crystal-facets": "Các mặt tinh thể màu tím thạch anh",
+            "violet-iridescent-crumple": "Những khối tinh thể nhàu óng ánh màu tím",
+            "violet-glossy-bloom": "Đóa hoa thủy tinh bóng màu tím",
+            "violet-lime-fluid-blob": "Những khối chất lỏng bóng màu tím và xanh axit",
+            "dark-green-swirl-vortex": "Xoáy bóng màu xanh lá đậm và đen"
+        }
+    }
+}

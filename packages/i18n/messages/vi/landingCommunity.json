@@ -1,0 +1,510 @@
+{
+    "metadata": {
+        "layout": {
+            "title": "Chuyên gia",
+            "description": "Khám phá các nhà xây dựng và studio đáng tin cậy để thiết kế, triển khai và vận hành agent AI của bạn trên Rerun."
+        },
+        "directory": {
+            "title": "Thuê chuyên gia AI giỏi nhất",
+            "description": "Làm việc với builder, freelancer và studio đã thẩm định, chuyên thiết kế và vận hành agent AI hiệu quả. Tìm chuyên gia Rerun theo kỹ năng, nơi ở."
+        },
+        "program": {
+            "title": "Trở thành chuyên gia Rerun",
+            "description": "Tham gia Rerun Expert Program: có tên trong danh bạ, xây agent cho khách trong sandbox miễn phí, giữ 95% doanh thu bán mẫu và nhận 20% định kỳ."
+        }
+    },
+    "jsonLd": {
+        "home": "Trang chủ",
+        "experts": "Chuyên gia"
+    },
+    "directory": {
+        "eyebrow": "{count, plural, other {# chuyên gia đã được thẩm định}}",
+        "title": "Tìm chuyên gia AI của bạn",
+        "description": "Các nhà xây dựng và studio đã được thẩm định, sẽ thiết lập những hệ thống phức tạp nhất của bạn, với các coworker kết nối vào mọi công cụ và quy trình doanh nghiệp bạn đang chạy.",
+        "joinAside": "Tham gia cùng các chuyên gia đã có mặt trên Rerun",
+        "becomeExpert": "Trở thành chuyên gia",
+        "featured": {
+            "label": "Nổi bật",
+            "title": "Những chuyên gia đáng gọi trước tiên.",
+            "carousel": "chuyên gia nổi bật"
+        },
+        "grid": {
+            "allLabel": "Tất cả chuyên gia",
+            "resultsLabel": "Kết quả",
+            "title": "{count, plural, other {# nhà xây dựng và studio đã được thẩm định.}}",
+            "clear": "Xóa bộ lọc",
+            "empty": "Không có chuyên gia nào phù hợp với các bộ lọc này."
+        }
+    },
+    "filters": {
+        "facets": {
+            "type": {
+                "label": "Loại",
+                "search": "Tìm loại"
+            },
+            "availability": {
+                "label": "Khả năng nhận việc",
+                "search": "Tìm tình trạng nhận việc"
+            },
+            "budget": {
+                "label": "Ngân sách",
+                "search": "Tìm ngân sách"
+            },
+            "skill": {
+                "label": "Kỹ năng",
+                "search": "Tìm kỹ năng"
+            },
+            "language": {
+                "label": "Ngôn ngữ",
+                "search": "Tìm ngôn ngữ"
+            }
+        },
+        "types": {
+            "studio": "Studio",
+            "freelancer": "Freelancer",
+            "expert": "Chuyên gia"
+        },
+        "availabilities": {
+            "available": "Sẵn sàng",
+            "soon": "Sắp sẵn sàng",
+            "unavailable": "Chưa sẵn sàng"
+        },
+        "segment": "{label}: {value}",
+        "any": "bất kỳ",
+        "clear": "Xóa",
+        "noResults": "Không có kết quả",
+        "skills": {
+            "agent-design": "Thiết kế agent",
+            "workflow-automation": "Tự động hóa workflow",
+            "rag-knowledge-bases": "RAG và cơ sở kiến thức",
+            "integrations-apis": "Tích hợp và API",
+            "mcp-servers": "Máy chủ MCP",
+            "prompt-engineering": "Prompt engineering",
+            "data-pipelines": "Data pipeline",
+            "chatbots-support": "Chatbot và hỗ trợ",
+            "voice-agents": "Agent giọng nói",
+            "lead-gen-outreach": "Tạo lead và tiếp cận",
+            "crm-automation": "Tự động hóa CRM",
+            "web-scraping": "Web scraping",
+            "e-commerce-automation": "Tự động hóa thương mại điện tử",
+            "analytics-reporting": "Phân tích và báo cáo",
+            "fine-tuning": "Fine-tuning",
+            "no-code-automation": "Tự động hóa no-code"
+        }
+    },
+    "card": {
+        "hire": "Thuê"
+    },
+    "hire": {
+        "title": "Làm việc với {name}",
+        "description": "Hãy kể về dự án của bạn. Họ sẽ trả lời trực tiếp qua email.",
+        "fields": {
+            "name": "Tên của bạn",
+            "namePlaceholder": "Nguyễn Văn An",
+            "email": "Email",
+            "emailPlaceholder": "ban@congty.com",
+            "website": "Website công ty",
+            "message": "Lời nhắn",
+            "messagePlaceholder": "Bạn đang xây dựng gì, và cần hỗ trợ điều gì?"
+        },
+        "submit": "Gửi yêu cầu",
+        "sending": "Đang gửi...",
+        "sent": {
+            "title": "Đã gửi yêu cầu",
+            "description": "{name} sẽ phản hồi bạn qua email, thường trong vòng 24 giờ.",
+            "close": "Đóng"
+        },
+        "validation": {
+            "nameRequired": "Vui lòng nhập tên",
+            "emailRequired": "Vui lòng nhập email",
+            "emailInvalid": "Email không hợp lệ",
+            "urlProtocol": "Phải bắt đầu bằng http:// hoặc https://",
+            "messageTooShort": "Hãy kể cho chuyên gia thêm một chút về dự án của bạn",
+            "messageTooLong": "Lời nhắn quá dài"
+        },
+        "errors": {
+            "unavailable": "Chuyên gia này hiện không còn nhận việc.",
+            "invalid": "Vui lòng kiểm tra biểu mẫu và thử lại.",
+            "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+        }
+    },
+    "program": {
+        "hero": {
+            "eyebrow": "Chương trình chuyên gia",
+            "title": "Tham gia <mark></mark>Rerun Expert Program",
+            "promises": {
+                "listed": "Có tên trong danh bạ chuyên gia và được kết nối với khách hàng",
+                "workspace": "Nhận một workspace miễn phí để xây mọi thứ bạn muốn",
+                "templates": "Xây hoặc nhập coworker rồi bán dưới dạng mẫu, giữ 95% mỗi lần bán",
+                "revenue": "Nhận 20% định kỳ trên mọi gói của khách hàng bạn mang về"
+            },
+            "findExpert": "Tìm chuyên gia",
+            "joined": "Tham gia cùng các chuyên gia đã có mặt trên Rerun"
+        },
+        "showcase": {
+            "label": "Danh bạ",
+            "title": "Hãy là một trong những người giỏi nhất.",
+            "lede": "Những người đã có mặt trên Rerun, và hồ sơ mà khách hàng thấy trước khi liên hệ.",
+            "carousel": "chuyên gia Rerun",
+            "browseAll": "Xem tất cả chuyên gia"
+        },
+        "cta": {
+            "label": "Chương trình chuyên gia",
+            "title": "Trở thành chuyên gia Rerun",
+            "subtitle": "Đăng ký một lần. Chúng tôi xem xét thủ công từng hồ sơ và trả lời qua email kèm bước tiếp theo."
+        },
+        "valueProps": {
+            "badge": "Vì sao chọn Rerun",
+            "title": "Vì sao freelancer và studio xây dựng trên Rerun.",
+            "subtitle": "Bạn giao coworker, khách hàng tự vận hành. Không phải thuê hạ tầng, không có tài liệu bàn giao nào không ai đọc.",
+            "cells": {
+                "ship": {
+                    "title": "Triển khai trong vài ngày, không phải vài tháng",
+                    "desc": "Bắt đầu từ các coworker dựng sẵn và hơn {connectorCount} ứng dụng, mỗi ứng dụng một cú nhấp. Không phải chuẩn bị gì trước buổi demo đầu tiên."
+                },
+                "harness": {
+                    "title": "Xây cả harness, không chỉ prompt",
+                    "desc": "Chọn chính xác coworker làm được gì: tệp, shell, web, bộ nhớ, cơ sở dữ liệu riêng, skill. Mỗi khả năng là một công tắc."
+                },
+                "board": {
+                    "title": "Giao một board trực tiếp, không phải nhật ký chat",
+                    "desc": "Lượt chạy, chi phí, tỷ lệ thành công và việc cần con người, hiển thị trực tiếp trên board. Khách hàng thấy công việc diễn ra mà không cần hỏi bạn tiến độ."
+                },
+                "handoff": {
+                    "title": "Bàn giao mà không phải cầm tay chỉ việc",
+                    "desc": "Trước mọi việc nhạy cảm, coworker dừng lại và hỏi khách hàng của bạn. Họ duyệt từ ứng dụng hoặc Slack, nên bạn không phải mãi là người ở giữa."
+                },
+                "running": {
+                    "title": "Vẫn chạy sau khi bạn rời đi",
+                    "desc": "Coworker chạy 24/7 trên máy của chính khách hàng, theo lịch hoặc theo trigger. Không cần trông chừng, không cuộc gọi khẩn lúc 2 giờ sáng."
+                },
+                "improving": {
+                    "title": "Coworker bạn đã bán ngày càng giỏi hơn",
+                    "desc": "Nó ghi lại những gì học được về khách hàng, nên công việc bạn đã giao tự sắc bén hơn thay vì xuống cấp."
+                }
+            }
+        },
+        "benefits": {
+            "badge": "Bạn nhận được gì",
+            "title": "Phát triển nhanh hơn với tư cách chuyên gia Rerun.",
+            "subtitle": "Một lần đăng ký, bốn cách để được trả tiền cho công việc bạn vẫn đang làm.",
+            "items": {
+                "listed": {
+                    "title": "Có tên trong danh bạ chuyên gia",
+                    "desc": "Một hồ sơ công khai để khách hàng duyệt, lọc theo kỹ năng và ngân sách, rồi liên hệ chỉ một cú nhấp. Mọi yêu cầu gửi đến đều vào thẳng hộp thư của bạn."
+                },
+                "sandbox": {
+                    "title": "Xây miễn phí trong sandbox của bạn",
+                    "desc": "Tài khoản chuyên gia có sandbox không giới hạn coworker và không có hóa đơn. Làm thử, demo, rồi bàn giao coworker hoàn chỉnh cho khách hàng."
+                },
+                "templates": {
+                    "title": "Giữ 95% doanh thu bán mẫu",
+                    "desc": "Đóng gói một coworker thành mẫu, đăng lên marketplace và nhận tiền mỗi khi có người cài đặt. Bạn đặt giá, giữ 95% mỗi lần bán, và chúng tôi lo việc chi trả."
+                },
+                "revenue": {
+                    "title": "Nhận 20% trên mỗi khách hàng bạn mang về",
+                    "desc": "Khi một khách hàng bạn giới thiệu đăng ký, bạn nhận 20% giá gói Rerun của họ, mỗi tháng, chừng nào họ còn dùng."
+                }
+            }
+        },
+        "perks": {
+            "badge": "Lợi thế của chuyên gia",
+            "title": "Những gì mọi chuyên gia Rerun nhận được.",
+            "subtitle": "Một bậc duy nhất, không cần cày điểm. Đây là những gì thay đổi vào ngày hồ sơ của bạn được chấp nhận.",
+            "regular": {
+                "title": "Tài khoản thường",
+                "subtitle": "Mọi người dùng Rerun"
+            },
+            "expert": {
+                "title": "Chuyên gia Rerun",
+                "subtitle": "Đã được nhận vào chương trình"
+            },
+            "rows": {
+                "directory": {
+                    "label": "Có tên trong danh bạ",
+                    "regular": "Không có tên, khách hàng không tìm thấy bạn",
+                    "expert": "Hồ sơ công khai, được lập chỉ mục và khách hàng lọc được"
+                },
+                "matching": {
+                    "label": "Kết nối khách hàng",
+                    "regular": "Bạn tự đi tìm khách tiềm năng",
+                    "expert": "Yêu cầu gửi đến được chuyển cho bạn theo kỹ năng và ngân sách"
+                },
+                "sandbox": {
+                    "label": "Sandbox",
+                    "regular": "Giới hạn coworker và hóa đơn trên mỗi workspace",
+                    "expert": "Không giới hạn và miễn phí, để xây và demo coworker cho khách hàng"
+                },
+                "marketplace": {
+                    "label": "Marketplace mẫu",
+                    "regular": "Duyệt và cài đặt mẫu",
+                    "expert": "Đăng coworker của bạn và giữ 95% mỗi lần bán"
+                },
+                "revenue": {
+                    "label": "Chia sẻ doanh thu",
+                    "regular": "Không có",
+                    "expert": "20% định kỳ trên các gói của khách hàng do bạn đưa về"
+                },
+                "community": {
+                    "label": "Cộng đồng",
+                    "regular": "Tài liệu và hộp thư hỗ trợ chung",
+                    "expert": "Kênh riêng và đường dây trực tiếp tới đội ngũ"
+                },
+                "earlyAccess": {
+                    "label": "Truy cập sớm",
+                    "regular": "Tính năng khi ra mắt công khai",
+                    "expert": "Tính năng và model mới trước khi ra mắt công khai"
+                },
+                "coMarketing": {
+                    "label": "Đồng tiếp thị",
+                    "regular": "Không có",
+                    "expert": "Hồ sơ nổi bật, case study và hỗ trợ ra mắt"
+                }
+            }
+        },
+        "apply": {
+            "button": "Ứng tuyển làm chuyên gia",
+            "sent": {
+                "title": "Đã nhận hồ sơ",
+                "description": "Chúng tôi xem xét thủ công từng hồ sơ. Nếu phù hợp, bạn sẽ nhận được email kèm liên kết để kích hoạt tài khoản creator và sandbox của bạn.",
+                "close": "Đóng"
+            },
+            "title": "Ứng tuyển Expert Program",
+            "description": "Hãy cho chúng tôi biết bạn là ai. Chúng tôi sẽ trả lời qua email với bước tiếp theo.",
+            "fields": {
+                "name": "Tên hoặc studio",
+                "namePlaceholder": "Ada Lovelace",
+                "email": "Email",
+                "emailPlaceholder": "you@studio.com",
+                "type": "Bạn làm việc với tư cách",
+                "location": "Địa điểm",
+                "locationPlaceholder": "Hà Nội, Việt Nam",
+                "website": "Website hoặc portfolio",
+                "linkedin": "LinkedIn",
+                "x": "X"
+            },
+            "types": {
+                "freelancer": "Freelancer",
+                "studio": "Studio"
+            },
+            "submit": "Gửi hồ sơ",
+            "sending": "Đang gửi...",
+            "validation": {
+                "nameRequired": "Vui lòng nhập tên",
+                "emailRequired": "Vui lòng nhập email",
+                "emailInvalid": "Email không hợp lệ",
+                "locationTooLong": "Địa điểm quá dài",
+                "urlProtocol": "Phải bắt đầu bằng http:// hoặc https://"
+            },
+            "errors": {
+                "alreadyApplied": "Email này đã có trong hệ thống. Chúng tôi sẽ liên hệ lại với bạn.",
+                "invalid": "Vui lòng kiểm tra biểu mẫu và thử lại.",
+                "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+            }
+        }
+    },
+    "visuals": {
+        "harness": {
+            "capabilities": {
+                "filesystem": {
+                    "label": "Đọc và ghi tệp",
+                    "blurb": "Làm việc với các tệp trong workspace của nó"
+                },
+                "shell": {
+                    "label": "Chạy lệnh",
+                    "blurb": "Thực thi lệnh trong Box của nó"
+                },
+                "web": {
+                    "label": "Duyệt web",
+                    "blurb": "Tìm kiếm và đọc trang web"
+                },
+                "memory": {
+                    "label": "Ghi nhớ mọi thứ",
+                    "blurb": "Lưu và gợi lại thông tin"
+                },
+                "db": {
+                    "label": "Truy cập dữ liệu",
+                    "blurb": "Truy vấn cơ sở dữ liệu của nó"
+                },
+                "skills": {
+                    "label": "Dùng skill",
+                    "blurb": "Chạy các skill đã cài đặt"
+                },
+                "self": {
+                    "label": "Tự cải thiện",
+                    "blurb": "Điều chỉnh thiết lập của chính nó"
+                },
+                "schedule": {
+                    "label": "Lên lịch tác vụ",
+                    "blurb": "Lên kế hoạch công việc cho sau"
+                },
+                "callAgent": {
+                    "label": "Làm việc với các coworker khác",
+                    "blurb": "Giao việc cho đồng đội"
+                },
+                "askUser": {
+                    "label": "Hỏi bạn",
+                    "blurb": "Dừng lại để hỏi, kèm các lựa chọn trả lời"
+                },
+                "requestApproval": {
+                    "label": "Xin phê duyệt",
+                    "blurb": "Dừng lại chờ bạn đồng ý"
+                }
+            }
+        },
+        "hitl": {
+            "agent": "Margo · Đòi hóa đơn",
+            "question": "Hai hóa đơn của acme.com đã quá hạn 20 ngày. Tôi nên nhắc họ thế nào?",
+            "options": {
+                "remind": "Gửi nhắc nhở nghiêm túc tới billing@acme.com",
+                "call": "Gọi cho đầu mối công nợ của họ trước",
+                "escalate": "Chuyển lên người phụ trách tài khoản"
+            },
+            "approval": {
+                "action": "Margo muốn hoàn $230 cho acme.com",
+                "detail": "Hóa đơn #1042 · khoản thu bị tranh chấp"
+            },
+            "permission": {
+                "label": "Gửi email",
+                "message": "Gửi nhắc nhở thanh toán tới billing@acme.com",
+                "preview": "Tiêu đề: Hóa đơn #1042: thanh toán quá hạn\n\nXin chào, hóa đơn #1042 ($230) đến hạn vào ngày 20 tháng 8."
+            },
+            "resume": {
+                "question": "Đang gọi đầu mối công nợ của họ · đã xếp hàng nhắc nhở",
+                "approval": "Đã hoàn tiền · đã thông báo cho khách hàng",
+                "permission": "Đã gửi email tới billing@acme.com"
+            }
+        },
+        "monitor": {
+            "runs": {
+                "title": "Lượt chạy hôm nay",
+                "subtitle": "Trực tiếp"
+            },
+            "status": {
+                "title": "Trạng thái coworker",
+                "subtitle": "{count} đang làm việc"
+            },
+            "tokens": {
+                "title": "Token đã dùng",
+                "subtitle": "7 ngày qua"
+            },
+            "success": {
+                "title": "Tỷ lệ thành công",
+                "subtitle": "24 giờ gần nhất"
+            },
+            "logs": {
+                "title": "Nhật ký lượt chạy",
+                "subtitle": "Jules · Bán hàng đầu vào"
+            },
+            "revenue": {
+                "title": "Doanh thu đã chốt",
+                "subtitle": "Tháng này"
+            },
+            "agents": {
+                "a1": "Jules · Bán hàng đầu vào",
+                "a2": "Margo · Đòi hóa đơn",
+                "a3": "Sam · Phân loại hộp thư",
+                "a4": "Nora · Hỗ trợ",
+                "a5": "Leo · Báo cáo"
+            }
+        },
+        "triggers": {
+            "listening": "đang lắng nghe",
+            "status": {
+                "triggered": "đã kích hoạt",
+                "running": "đang chạy",
+                "done": "xong"
+            },
+            "events": {
+                "morning": {
+                    "source": "Mỗi sáng lúc 7:00",
+                    "action": "Sam đã sắp xếp hộp thư của bạn"
+                },
+                "lead": {
+                    "source": "Email mới từ một lead",
+                    "action": "Jules đang soạn thư trả lời"
+                },
+                "payment": {
+                    "source": "Một khoản thanh toán vừa thất bại",
+                    "action": "Margo đang xử lý"
+                },
+                "signup": {
+                    "source": "Đăng ký mới",
+                    "action": "Đã bắt đầu onboarding"
+                },
+                "meeting": {
+                    "source": "Một cuộc họp vừa kết thúc",
+                    "action": "Sam đang viết bản tóm tắt"
+                }
+            }
+        },
+        "memory": {
+            "files": "{count, plural, other {tệp}}",
+            "updated": "vừa cập nhật",
+            "kinds": {
+                "skill": "skill",
+                "context": "ngữ cảnh",
+                "preference": "sở thích"
+            },
+            "cards": {
+                "invoiceChasing": {
+                    "name": "Đòi hóa đơn",
+                    "description": "Nhắc hóa đơn quá hạn mà không làm mất lòng khách hàng.",
+                    "lines": {
+                        "1": "## Quy trình",
+                        "2": "1. Lấy các hóa đơn chưa thanh toán từ Stripe mỗi ngày",
+                        "3": "2. Gửi nhắc nhở đầu tiên vào ngày thứ 7 quá hạn",
+                        "4": "3. Chuyển lên người phụ trách tài khoản sau 2 lần thử",
+                        "5": "4. Ghi lại mọi lần liên hệ trong luồng CRM",
+                        "6": "## Ngoại lệ",
+                        "7": "- Không bao giờ đòi hóa đơn dưới $50",
+                        "8": "- Đọc references/tone.md trước khi chuyển cấp"
+                    }
+                },
+                "acme": {
+                    "name": "Acme Corp",
+                    "description": "Những gì coworker biết về tài khoản này.",
+                    "lines": {
+                        "1": "## Thanh toán",
+                        "2": "- Thanh toán vào khoảng ngày 30, đôi khi muộn hơn",
+                        "3": "- Mỗi hóa đơn đều cần số PO",
+                        "4": "- Hóa đơn gửi tới ap@acme.co, không gửi cho Dana",
+                        "5": "## Con người",
+                        "6": "- Dana Reyes phụ trách vận hành, trả lời trong ngày",
+                        "7": "- Chuyển cấp thông qua COO của họ"
+                    }
+                },
+                "emailTone": {
+                    "name": "Giọng điệu email",
+                    "description": "Cách người dùng muốn viết cho các lead.",
+                    "lines": {
+                        "1": "## Giọng văn",
+                        "2": "- Tiếng Anh, trang trọng, không emoji",
+                        "3": "- Ký tên với tư cách người sáng lập, không phải trợ lý",
+                        "4": "- Giữ dưới 120 từ",
+                        "5": "## Thời điểm",
+                        "6": "- Theo dõi hai lần, rồi dừng",
+                        "7": "- Gửi ngay khi bản nháp sẵn sàng"
+                    }
+                }
+            },
+            "rounds": {
+                "confirmed": {
+                    "label": "Đã xác nhận",
+                    "text": "Acme lại thanh toán vào ngày 44",
+                    "after": "- Thanh toán theo net 45, đã xác nhận qua 3 hóa đơn"
+                },
+                "preference": {
+                    "label": "Sở thích",
+                    "text": "Không bao giờ gửi email cho khách hàng trước 9 giờ sáng",
+                    "after": "- Không bao giờ gửi trước 9 giờ sáng theo giờ địa phương của họ"
+                },
+                "learned": {
+                    "label": "Đã học được",
+                    "text": "Acme chuyển cấp thông qua COO của họ",
+                    "after": "3. Chuyển lên COO của họ sau 2 lần thử"
+                }
+            }
+        }
+    }
+}

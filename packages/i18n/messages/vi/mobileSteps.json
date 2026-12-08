@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, other {# bước}}",
+        "stepsWithFailures": "{count, plural, other {# bước}}, {failed} thất bại",
+        "failed": "{failed} thất bại"
+    },
+    "tool": {
+        "input": "Đầu vào",
+        "error": "Lỗi",
+        "output": "Đầu ra",
+        "completedInMs": "Hoàn thành trong {ms}ms",
+        "completedInSeconds": "Hoàn thành trong {seconds}s"
+    },
+    "reasoning": {
+        "thinking": "Đang suy nghĩ...",
+        "thought": "Đã suy nghĩ"
+    },
+    "compaction": {
+        "running": "Đang nén ngữ cảnh…",
+        "failed": "Nén ngữ cảnh thất bại",
+        "done": "Đã nén ngữ cảnh",
+        "summarized": "Đã tóm tắt {count} tin nhắn trước đó",
+        "recovered": "Đã thu hồi ~{count} token"
+    },
+    "subRun": {
+        "failures": "{count, plural, other {# lỗi}}",
+        "idle": "Nhàn rỗi {minutes} phút",
+        "stop": "Dừng tác vụ này",
+        "failed": "Thất bại",
+        "stopped": "Đã dừng, giữ lại phần đã làm",
+        "stoppedWithRun": "Đã dừng cùng lượt chạy",
+        "earlier": "+{count} trước đó",
+        "verbs": {
+            "web_search": "Đang tìm {summary}",
+            "web_fetch": "Đang đọc {summary}",
+            "browser_navigate": "Đang duyệt {summary}",
+            "shell_exec": "Đang chạy {summary}",
+            "fs_read": "Đang đọc {summary}",
+            "fs_write": "Đang ghi {summary}",
+            "fs_edit": "Đang chỉnh sửa {summary}"
+        }
+    }
+}

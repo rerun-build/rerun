@@ -1,0 +1,205 @@
+{
+    "title": "Tài khoản",
+    "tabs": {
+        "profile": {
+            "label": "Hồ sơ",
+            "description": "Ảnh và tên của bạn, như đồng đội nhìn thấy."
+        },
+        "signIn": {
+            "label": "Đăng nhập",
+            "description": "Các cách bạn có thể đăng nhập vào tài khoản này."
+        },
+        "security": {
+            "label": "Bảo mật",
+            "description": "Xác minh hai bước, passkey và nơi bạn đang đăng nhập."
+        },
+        "language": {
+            "label": "Ngôn ngữ",
+            "description": "Ngôn ngữ {brand} dùng với bạn."
+        },
+        "display": {
+            "label": "Hiển thị",
+            "description": "Giao diện của {brand} trên thiết bị này."
+        },
+        "desktop": {
+            "label": "Ứng dụng máy tính",
+            "description": "Cách ứng dụng Rerun hoạt động trên máy tính này."
+        },
+        "delete": {
+            "label": "Xóa tài khoản",
+            "description": "Đóng tài khoản {brand} của bạn vĩnh viễn."
+        }
+    },
+    "language": {
+        "field": "Ngôn ngữ",
+        "automatic": "Tự động",
+        "automaticHint": "Theo trình duyệt của bạn: {language}.",
+        "failed": "Không thể đổi ngôn ngữ. Hãy thử lại."
+    },
+    "display": {
+        "theme": "Giao diện",
+        "chatTextSize": "Cỡ chữ trong chat",
+        "chatTextSizeHint": "Chỉ cỡ chữ của tin nhắn trong chat thay đổi.",
+        "small": "Nhỏ",
+        "default": "Mặc định",
+        "large": "Lớn",
+        "reduceMotion": "Giảm chuyển động",
+        "reduceMotionHint": "Chỉ trên thiết bị này",
+        "reduceMotionSystem": "Hệ thống của bạn đã giảm chuyển động"
+    },
+    "profile": {
+        "photo": "Ảnh",
+        "photoHelp": "Hiển thị cho đồng đội, cạnh tin nhắn và con trỏ của bạn.",
+        "dropPhoto": "Thả ảnh của bạn vào đây",
+        "changePhoto": "Đổi ảnh",
+        "uploadPhoto": "Tải ảnh lên",
+        "removePhoto": "Xóa",
+        "name": "Tên",
+        "namePlaceholder": "Ví dụ: Nguyễn Văn An",
+        "save": "Lưu",
+        "notAnImage": "Vui lòng chọn một tệp ảnh.",
+        "nameUpdated": "Đã cập nhật tên",
+        "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+    },
+    "signIn": {
+        "email": {
+            "title": "Email",
+            "empty": "Chưa kết nối. Thêm email để đăng nhập bằng mã gửi vào hộp thư của bạn."
+        },
+        "phone": {
+            "title": "Số điện thoại",
+            "empty": "Chưa kết nối. Thêm số điện thoại để đăng nhập bằng mã qua WhatsApp hoặc SMS.",
+            "otherAccount": "Số này đang đăng nhập vào một tài khoản {brand} khác. Hãy đổi số để đăng nhập vào đây bằng điện thoại."
+        },
+        "change": "Đổi",
+        "add": "Thêm",
+        "connect": "Kết nối",
+        "disconnect": "Ngắt kết nối",
+        "connected": "Đã kết nối",
+        "notConnected": "Chưa kết nối.",
+        "onlyMethod": "{provider} là cách đăng nhập duy nhất đang được kết nối với tài khoản này.",
+        "disconnectTitle": "Ngắt kết nối {provider}?",
+        "disconnectDescription": "Bạn sẽ không thể đăng nhập vào tài khoản này bằng {provider} nữa. Các cách đăng nhập khác vẫn hoạt động.",
+        "linkError": {
+            "identityTaken": "Tài khoản {provider} này đã đăng nhập vào một tài khoản {brand} khác.",
+            "denied": "{provider} chưa được kết nối.",
+            "failed": "Không thể kết nối {provider}. Hãy thử lại."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Workspace dùng chung",
+                "description": "Bạn sẽ rời mọi workspace đang dùng chung với đồng đội. Họ vẫn giữ workspace đó cùng các coworker và tệp của nó."
+            },
+            "own": {
+                "title": "Workspace của riêng bạn",
+                "description": "Workspace chỉ có mình bạn sẽ dừng vĩnh viễn: các coworker bị tắt, máy của workspace và các tệp bị xóa."
+            },
+            "signIn": {
+                "title": "Đăng nhập",
+                "description": "Bạn sẽ bị đăng xuất khỏi mọi nơi. Email, tài khoản Google và số điện thoại của bạn được giải phóng, nên bạn có thể đăng ký lại sau."
+            }
+        },
+        "blocker": {
+            "current": "Gói đăng ký của workspace này vẫn đang tự gia hạn. Hãy hủy trong phần Thanh toán trước khi xóa tài khoản.",
+            "other": "Gói đăng ký của workspace này vẫn đang tự gia hạn. Hãy chuyển sang workspace đó và hủy trong phần Thanh toán trước khi xóa tài khoản.",
+            "openBilling": "Mở thanh toán"
+        },
+        "submit": "Xóa tài khoản",
+        "failed": "Không thể xóa tài khoản của bạn."
+    },
+    "security": {
+        "twoStep": "Xác minh hai bước",
+        "hint": "Thêm một bước nữa sau khi bạn đăng nhập.",
+        "on": "Bật",
+        "remove": "Xóa",
+        "app": {
+            "title": "Ứng dụng xác thực",
+            "description": "Mã gồm 6 chữ số từ ứng dụng của bạn.",
+            "added": "Đã thêm {date}",
+            "setUp": "Thiết lập",
+            "removeTitle": "Xóa ứng dụng xác thực?",
+            "removeDescription": "Đăng nhập sẽ không còn yêu cầu mã của ứng dụng này."
+        },
+        "passkeys": {
+            "title": "Passkey",
+            "description": "Touch ID, Face ID hoặc khóa bảo mật.",
+            "add": "Thêm",
+            "addInBrowser": "Hãy thêm passkey từ trình duyệt của bạn: ứng dụng này không truy cập được Touch ID hay Windows Hello.",
+            "notHere": "Passkey không khả dụng trên địa chỉ này.",
+            "rename": "Đổi tên",
+            "used": "Đã thêm {added} · dùng {used}",
+            "neverUsed": "Đã thêm {added} · chưa từng dùng",
+            "removeTitle": "Xóa {name}?",
+            "removeDescription": "Passkey này sẽ không còn mở được tài khoản của bạn.",
+            "failed": "Chưa thêm được passkey. Hãy thử lại."
+        },
+        "lastMethod": "Đây là phương thức cuối cùng của bạn: xác minh hai bước sẽ tắt và các mã dự phòng sẽ ngừng hoạt động.",
+        "backup": {
+            "title": "Mã dự phòng",
+            "description": "Còn {left, number} trên {total, number} mã.",
+            "newCodes": "Mã mới",
+            "newTitle": "Tạo mã dự phòng mới?",
+            "newDescription": "Các mã bạn đã lưu sẽ ngừng hoạt động."
+        },
+        "sessions": {
+            "title": "Nơi bạn đang đăng nhập",
+            "thisDevice": "Thiết bị này",
+            "signOut": "Đăng xuất",
+            "signOutOthers": "Đăng xuất khỏi mọi nơi khác",
+            "signOutOthersTitle": "Đăng xuất khỏi mọi nơi khác?",
+            "signOutOthersDescription": "Mọi trình duyệt và ứng dụng khác đang đăng nhập vào tài khoản này sẽ phải đăng nhập lại.",
+            "signedOut": "Đã đăng xuất",
+            "activeNow": "Đang hoạt động",
+            "device": {
+                "browserOn": "{browser} trên {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Trình duyệt trên {os}",
+                "desktopOn": "{brand} cho máy tính trên {os}",
+                "desktop": "{brand} cho máy tính",
+                "ios": "{brand} cho iPhone",
+                "android": "{brand} cho Android",
+                "unknown": "Thiết bị không xác định"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Thiết lập ứng dụng xác thực",
+                "scan": "Quét mã bằng ứng dụng của bạn, hoặc nhập khóa.",
+                "copyKey": "Sao chép khóa",
+                "keyCopied": "Đã sao chép khóa",
+                "codeLabel": "Mã 6 chữ số mà ứng dụng của bạn hiển thị",
+                "confirm": "Xác nhận",
+                "wrong": "Mã này không khớp. Hãy kiểm tra giờ trên điện thoại và thử mã tiếp theo.",
+                "qrAlt": "Mã QR để quét bằng ứng dụng xác thực của bạn"
+            },
+            "codes": {
+                "title": "Lưu mã dự phòng của bạn",
+                "intro": "Nếu bạn mất điện thoại và passkey, mỗi mã sẽ mở được tài khoản của bạn một lần. Các mã sẽ không được hiển thị lại.",
+                "copy": "Sao chép",
+                "download": "Tải xuống",
+                "saved": "Tôi đã lưu",
+                "copied": "Đã sao chép mã",
+                "fileHeading": "Mã dự phòng {brand} cho {account}. Mỗi mã mở được tài khoản của bạn một lần."
+            },
+            "passkey": {
+                "title": "Đặt tên cho passkey này",
+                "renameTitle": "Đổi tên passkey này",
+                "added": "Đã thêm passkey",
+                "hint": "Hãy đặt một cái tên dễ nhận ra trong danh sách.",
+                "save": "Lưu"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello (Windows)",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Khóa bảo mật",
+            "passkey": "Passkey"
+        }
+    }
+}

@@ -1,0 +1,512 @@
+{
+    "default-seo": {
+        "title": "Tự động hóa SEO",
+        "description": "Những việc nên sửa, xếp hạng ưu tiên, kèm brief.",
+        "name": "Trợ lý SEO",
+        "kickoff": "Hãy audit SEO website của tôi. Liệt kê mười việc cần sửa có tác động lớn nhất, xếp theo mức độ công sức, rồi soạn brief nội dung cho những trang cần có."
+    },
+    "default-inbox": {
+        "title": "Phân loại hộp thư",
+        "description": "Việc cần bạn hôm nay, kèm thư trả lời soạn sẵn.",
+        "name": "Phân loại hộp thư",
+        "kickoff": "Hãy giúp tôi xử lý hộp thư. Hỏi tôi nên làm việc với tài khoản nào, rồi phân loại thư đến, cho tôi biết hôm nay thực sự cần tôi xử lý gì và soạn sẵn những thư trả lời tôi có thể gửi nguyên văn."
+    },
+    "default-research": {
+        "title": "Nghiên cứu giúp tôi",
+        "description": "Bản tóm tắt dùng được ngay, kèm nguồn.",
+        "name": "Trợ lý nghiên cứu",
+        "kickoff": "Tôi muốn bạn nghiên cứu các chủ đề giúp tôi. Hãy hỏi tôi cần tìm hiểu gì trước, rồi đọc tài liệu xung quanh và quay lại với bản tóm tắt tôi có thể áp dụng ngay, kèm nguồn."
+    },
+    "default-content": {
+        "title": "Viết nội dung cho tôi",
+        "description": "Bài kế tiếp đã soạn, cùng ba ý tưởng nữa.",
+        "name": "Người viết nội dung",
+        "kickoff": "Hãy giúp tôi viết nội dung. Hỏi tôi đăng gì, ai đọc và giọng văn của tôi ra sao, rồi soạn bài kế tiếp và gợi ý thêm ba bài tôi có thể viết sau đó."
+    },
+    "default-meeting-notes": {
+        "title": "Biến cuộc họp thành việc cần làm",
+        "description": "Ghi chú, và ai phải làm gì trước khi nào.",
+        "name": "Ghi chú cuộc họp",
+        "kickoff": "Hãy biến các cuộc họp của tôi thành ghi chú và việc cần làm. Hỏi tôi bản ghi âm hoặc bản ghi lời thoại nằm ở đâu, rồi tóm tắt từng cuộc họp và liệt kê ai phải làm gì trước khi nào."
+    },
+    "default-daily-brief": {
+        "title": "Tóm tắt cho tôi mỗi sáng",
+        "description": "Ngày của bạn: cuộc họp, email và việc đến hạn.",
+        "name": "Bản tin hằng ngày",
+        "kickoff": "Mỗi sáng, hãy cho tôi biết ngày của tôi thế nào: các cuộc họp, những email cần tôi xử lý và việc đến hạn."
+    },
+    "default-follow-ups": {
+        "title": "Nhắc những việc tôi đang chờ",
+        "description": "Ai còn nợ bạn câu trả lời, và lời nhắc để gửi.",
+        "name": "Người nhắc việc",
+        "kickoff": "Hãy theo dõi những việc tôi đang chờ. Mỗi sáng, cho tôi biết ai còn nợ tôi câu trả lời và soạn lời nhắc cho từng người."
+    },
+    "default-weekly-report": {
+        "title": "Làm báo cáo hằng tuần",
+        "description": "Số liệu được lấy và viết thành báo cáo, mỗi thứ Sáu.",
+        "name": "Người làm báo cáo",
+        "kickoff": "Mỗi thứ Sáu, hãy lấy số liệu của tuần từ bảng tính của tôi và viết báo cáo để tôi gửi cho cả nhóm."
+    },
+    "agencies-client-report": {
+        "title": "Báo cáo cho khách hàng",
+        "description": "Tóm tắt số liệu hằng tuần, viết cho khách hàng.",
+        "name": "Báo cáo khách hàng",
+        "kickoff": "Hãy giúp tôi thiết lập báo cáo khách hàng hằng tuần. Hỏi tôi nên bắt đầu với khách hàng nào và số liệu của họ nằm ở đâu, rồi lấy số liệu, viết phần tóm tắt bằng ngôn ngữ dễ hiểu và cho tôi biết điều gì đã thay đổi so với tuần trước."
+    },
+    "agencies-proposal": {
+        "title": "Soạn đề xuất cho tôi",
+        "description": "Phạm vi, giá và tiến độ, theo giọng quen thuộc của bạn.",
+        "name": "Người viết đề xuất",
+        "kickoff": "Tôi muốn bạn soạn đề xuất cho khách hàng mới. Hỏi tôi về phạm vi, khoảng ngân sách và các sản phẩm bàn giao, rồi viết đề xuất kèm giá và tiến độ, theo đúng giọng chúng tôi vẫn dùng với khách hàng."
+    },
+    "agencies-meeting-notes": {
+        "title": "Biến cuộc gọi thành việc cần làm",
+        "description": "Ghi chú và người phụ trách sau mỗi cuộc gọi với khách.",
+        "name": "Ghi chú cuộc họp",
+        "kickoff": "Sau mỗi cuộc gọi với khách hàng, tôi muốn có ghi chú và việc cần làm. Hỏi tôi bản ghi âm hoặc bản ghi lời thoại nằm ở đâu, rồi tóm tắt từng cuộc gọi, liệt kê ai phải làm gì trước khi nào và đánh dấu mọi điều làm thay đổi phạm vi."
+    },
+    "agencies-seo": {
+        "title": "Tự động hóa SEO",
+        "description": "Những việc nên sửa, xếp hạng ưu tiên, kèm brief.",
+        "name": "Trợ lý SEO",
+        "kickoff": "Hãy audit SEO website của tôi. Liệt kê mười việc cần sửa có tác động lớn nhất, xếp theo mức độ công sức, rồi soạn brief nội dung cho những trang cần có."
+    },
+    "agencies-lead-responder": {
+        "title": "Trả lời khách tiềm năng",
+        "description": "Mọi yêu cầu đều được trả lời và báo cho nhóm.",
+        "name": "Người trả lời lead",
+        "kickoff": "Hãy trả lời mọi yêu cầu mới từ biểu mẫu liên hệ của chúng tôi. Hỏi tôi chúng gửi về đâu, rồi trả lời trong vài phút, đặt các câu hỏi sàng lọc và đăng lead lên Slack."
+    },
+    "agencies-case-studies": {
+        "title": "Viết case study cho tôi",
+        "description": "Bản nháp từ dự án, sẵn sàng đăng.",
+        "name": "Người viết case study",
+        "kickoff": "Khi một dự án kết thúc, hãy soạn case study cho dự án đó. Hỏi tôi ghi chú dự án nằm ở đâu, rồi viết câu chuyện, kết quả và một câu trích dẫn nổi bật, đồng thời cho tôi biết còn thiếu gì để đăng."
+    },
+    "agencies-inbox": {
+        "title": "Phân loại hộp thư chung",
+        "description": "Việc cần cả nhóm hôm nay, mỗi sáng.",
+        "name": "Phân loại hộp thư",
+        "kickoff": "Mỗi sáng, hãy phân loại hộp thư chung của chúng tôi và báo trên Slack hôm nay có việc gì cần chúng tôi, kèm thư trả lời soạn sẵn cho những thư tôi có thể gửi nguyên văn."
+    },
+    "agencies-invoices": {
+        "title": "Đòi hóa đơn chưa thanh toán",
+        "description": "Ai đang trễ hạn, và lời nhắc để gửi họ.",
+        "name": "Người đòi hóa đơn",
+        "kickoff": "Hãy giúp tôi đòi các hóa đơn chưa thanh toán. Hỏi tôi hóa đơn nằm ở đâu, rồi mỗi thứ Hai cho tôi biết ai đang trễ hạn và soạn lời nhắc cho từng người."
+    },
+    "ecommerce-product-copy": {
+        "title": "Viết trang sản phẩm",
+        "description": "Tiêu đề và mô tả khớp với danh mục của bạn.",
+        "name": "Nội dung sản phẩm",
+        "kickoff": "Tôi muốn bạn viết mô tả sản phẩm cho cửa hàng của tôi. Hỏi tôi nên bắt đầu với sản phẩm nào, rồi viết tiêu đề, mô tả và các gạch đầu dòng khớp với cách phần còn lại của danh mục được viết."
+    },
+    "ecommerce-abandoned-cart": {
+        "title": "Lấy lại giỏ hàng bỏ quên",
+        "description": "Chuỗi email thu hồi, và thời điểm gửi từng email.",
+        "name": "Thu hồi giỏ hàng",
+        "kickoff": "Hãy giúp tôi lấy lại các giỏ hàng bị bỏ quên. Hỏi tôi quy trình hiện tại ra sao, rồi viết chuỗi email, cho tôi biết nên gửi từng email lúc nào và gợi ý nên thử nghiệm điều gì trước."
+    },
+    "ecommerce-reviews": {
+        "title": "Tổng hợp đánh giá khách hàng",
+        "description": "Điều người mua hay phàn nàn, mỗi tuần.",
+        "name": "Tổng hợp đánh giá",
+        "kickoff": "Hãy đọc các đánh giá và tin nhắn hỗ trợ gần đây của khách hàng, nhóm theo vấn đề đằng sau chúng, rồi gửi tôi bản tổng hợp hằng tuần về điều người mua phàn nàn và điều họ yêu thích."
+    },
+    "ecommerce-sales-report": {
+        "title": "Theo dõi doanh số mỗi sáng",
+        "description": "Doanh thu, đơn hàng và mọi biến động bất thường.",
+        "name": "Báo cáo doanh số",
+        "kickoff": "Hãy gửi tôi báo cáo doanh số hằng ngày. Hỏi tôi dữ liệu bán hàng nằm ở đâu, rồi mỗi sáng gửi doanh thu, đơn hàng và sản phẩm bán chạy, kèm những biến động bất thường."
+    },
+    "ecommerce-support": {
+        "title": "Trả lời khách hàng",
+        "description": "Câu hỏi về đơn hàng được trả lời, ca lạ được đánh dấu.",
+        "name": "Trợ lý hỗ trợ",
+        "kickoff": "Hãy giúp tôi trả lời email của khách hàng. Hỏi tôi email gửi về đâu và chính sách của tôi là gì, rồi soạn thư trả lời cho từng câu hỏi về đơn hàng và đánh dấu những ca cần tôi xử lý."
+    },
+    "ecommerce-ads": {
+        "title": "Theo dõi chi phí quảng cáo",
+        "description": "Mỗi chiến dịch mang lại gì, và nên tạm dừng cái nào.",
+        "name": "Theo dõi quảng cáo",
+        "kickoff": "Hãy để mắt đến các chiến dịch quảng cáo của tôi. Mỗi thứ Hai, cho tôi biết từng chiến dịch đã chi và thu về bao nhiêu, và chiến dịch nào nên tạm dừng hoặc đẩy mạnh."
+    },
+    "ecommerce-newsletter": {
+        "title": "Viết newsletter cho tôi",
+        "description": "Email của tuần này, từ những gì mới trong cửa hàng.",
+        "name": "Người viết newsletter",
+        "kickoff": "Hãy viết newsletter hằng tuần cho tôi. Hỏi tôi cửa hàng có gì mới và giọng văn thường ngày của tôi ra sao, rồi soạn email và gợi ý hai tiêu đề thư."
+    },
+    "ecommerce-stock": {
+        "title": "Báo trước khi hết hàng",
+        "description": "Hàng sắp hết và hàng bán chậm, mỗi tuần.",
+        "name": "Theo dõi tồn kho",
+        "kickoff": "Hãy theo dõi tồn kho của tôi. Mỗi tuần, cho tôi biết sản phẩm nào sắp hết theo tốc độ bán hiện tại và sản phẩm nào đã ngừng bán được."
+    },
+    "saas-changelog": {
+        "title": "Viết changelog cho tôi",
+        "description": "Ghi chú phát hành mà khách hàng đọc được.",
+        "name": "Người viết changelog",
+        "kickoff": "Tôi muốn có changelog viết từ những gì chúng tôi phát hành. Hỏi tôi repository và các bản phát hành nằm ở đâu, rồi biến những thay đổi đã merge thành ghi chú phát hành mà khách hàng đọc được, nhóm theo điều chúng thay đổi với họ."
+    },
+    "saas-issue-triage": {
+        "title": "Phân loại issue",
+        "description": "Được gắn nhãn, loại trùng và xếp theo việc cần bạn.",
+        "name": "Phân loại issue",
+        "kickoff": "Hãy giúp tôi phân loại các issue mới. Hỏi tôi chúng gửi về đâu, rồi gắn nhãn từng issue, đánh giá mức độ khẩn cấp, phát hiện issue trùng và mỗi sáng cho tôi biết điều gì đáng chú ý hôm nay."
+    },
+    "saas-onboarding-emails": {
+        "title": "Hướng dẫn người dùng mới",
+        "description": "Chuỗi email đăng ký, được viết và lên lịch.",
+        "name": "Email hướng dẫn",
+        "kickoff": "Hãy thiết kế chuỗi email onboarding cho người dùng mới đăng ký. Hỏi tôi sản phẩm làm gì và thành công đầu tiên trông như thế nào, rồi viết từng email và cho tôi biết khi nào nên gửi."
+    },
+    "saas-seo": {
+        "title": "Tự động hóa SEO của tôi",
+        "description": "Các việc cần sửa đáng làm, xếp hạng, kèm brief.",
+        "name": "Trợ lý SEO",
+        "kickoff": "Hãy audit SEO website của tôi. Liệt kê mười việc cần sửa có tác động lớn nhất, xếp theo công sức, rồi soạn brief nội dung cho các trang cần."
+    },
+    "saas-churn": {
+        "title": "Phát hiện tài khoản sắp rời bỏ",
+        "description": "Ai đã im lặng, và nên gửi gì cho họ.",
+        "name": "Theo dõi churn",
+        "kickoff": "Giúp tôi phát hiện các tài khoản sắp rời bỏ. Hỏi tôi dữ liệu sử dụng và thanh toán nằm ở đâu, rồi mỗi tuần cho tôi biết ai đã im lặng và soạn tin nhắn tôi nên gửi họ."
+    },
+    "saas-support": {
+        "title": "Trả lời ticket hỗ trợ",
+        "description": "Bản nháp trả lời từ tài liệu, lỗi được tạo issue.",
+        "name": "Trợ lý hỗ trợ",
+        "kickoff": "Giúp tôi làm hỗ trợ khách hàng. Hỏi tôi ticket đến từ đâu, rồi soạn câu trả lời từ tài liệu của chúng ta cho từng ticket và mở issue cho các lỗi thật."
+    },
+    "saas-errors": {
+        "title": "Phân loại lỗi của tôi",
+        "description": "Lỗi mới được gom nhóm, kèm nguyên nhân có thể.",
+        "name": "Phân loại lỗi",
+        "kickoff": "Mỗi sáng, hãy đọc các lỗi mới trong Sentry, gom nhóm theo nguyên nhân và báo cho tôi trên Slack lỗi nào đáng sửa hôm nay."
+    },
+    "saas-metrics": {
+        "title": "Gửi chỉ số hằng tuần",
+        "description": "Đăng ký, kích hoạt và doanh thu, kèm điều đã thay đổi.",
+        "name": "Bản tin chỉ số",
+        "kickoff": "Mỗi thứ Hai, hãy gửi tôi những con số quan trọng: đăng ký, kích hoạt, doanh thu và churn, kèm điều đã thay đổi so với tuần trước và lý do."
+    },
+    "sales-prospect-research": {
+        "title": "Nghiên cứu khách tiềm năng",
+        "description": "Bản tóm tắt về công ty trước mỗi cuộc gọi.",
+        "name": "Nghiên cứu khách tiềm năng",
+        "kickoff": "Trước mỗi cuộc gọi, tôi muốn có bản tóm tắt về khách tiềm năng. Hỏi tôi nên nghiên cứu ai trước, rồi cho tôi biết về công ty, những người liên quan, thông báo gần đây của họ và hướng tôi nên mở đầu."
+    },
+    "sales-follow-ups": {
+        "title": "Theo đuổi các lần follow-up",
+        "description": "Ai đã im lặng, và tin nhắn nên gửi họ.",
+        "name": "Trợ lý follow-up",
+        "kickoff": "Giúp tôi không bỏ sót các follow-up. Hỏi tôi pipeline của tôi nằm ở đâu, rồi mỗi sáng cho tôi biết ai đã im lặng và soạn tin follow-up tôi nên gửi cho từng người."
+    },
+    "sales-outreach": {
+        "title": "Viết email tiếp cận lạnh",
+        "description": "Một email đầu và hai email follow-up cho mỗi khách.",
+        "name": "Người viết outreach",
+        "kickoff": "Tôi muốn bạn viết email tiếp cận lạnh giúp tôi. Hỏi tôi chúng tôi bán cho ai và bán gì, rồi viết một email đầu và hai email follow-up, cá nhân hóa cho từng khách thay vì dùng mẫu chung."
+    },
+    "sales-crm-hygiene": {
+        "title": "Giữ CRM luôn sạch",
+        "description": "Trường thiếu, giai đoạn cũ và bản trùng, hằng tuần.",
+        "name": "Trợ lý CRM",
+        "kickoff": "Hãy giữ CRM của tôi luôn cập nhật. Hỏi tôi dùng CRM nào, rồi tìm các bản ghi thiếu trường, giai đoạn đã cũ hoặc bị trùng, và gửi tôi danh sách cần sửa mỗi tuần."
+    },
+    "sales-reply-sorter": {
+        "title": "Phân loại phản hồi chiến dịch",
+        "description": "Khách quan tâm được gắn cờ, câu trả lời được soạn sẵn.",
+        "name": "Phân loại phản hồi",
+        "kickoff": "Hãy phân loại mọi phản hồi cho các chiến dịch cold của tôi, soạn câu trả lời cho những người quan tâm và nhắn tôi trên Slack khi có khách muốn trao đổi."
+    },
+    "sales-lead-responder": {
+        "title": "Trả lời lead đến từ website",
+        "description": "Mọi biểu mẫu được trả lời trong vài phút.",
+        "name": "Trả lời lead",
+        "kickoff": "Hãy trả lời mọi biểu mẫu liên hệ mới trong vòng năm phút. Hỏi tôi chúng đổ về đâu, rồi trả lời, đánh giá lead và đăng lên Slack."
+    },
+    "sales-call-notes": {
+        "title": "Ghi chép cuộc gọi bán hàng",
+        "description": "Ghi chú và bước tiếp theo, được ghi vào CRM.",
+        "name": "Ghi chú cuộc gọi",
+        "kickoff": "Sau mỗi cuộc gọi bán hàng, hãy viết ghi chú và các bước tiếp theo, rồi ghi vào deal. Trước hết hãy hỏi tôi bản ghi âm của tôi nằm ở đâu."
+    },
+    "sales-pipeline": {
+        "title": "Rà soát pipeline của tôi",
+        "description": "Deal có rủi ro và cách xử lý, mỗi thứ Hai.",
+        "name": "Rà soát pipeline",
+        "kickoff": "Mỗi thứ Hai, hãy rà soát pipeline của tôi và cho tôi biết deal nào đang có rủi ro, deal nào bị kẹt và tôi nên làm gì với từng deal trong tuần này."
+    },
+    "recruiting-screening": {
+        "title": "Sàng lọc ứng viên",
+        "description": "Mọi hồ sơ được đọc, tóm tắt và xếp hạng.",
+        "name": "Sàng lọc ứng viên",
+        "kickoff": "Giúp tôi sàng lọc ứng viên. Hỏi tôi về vị trí và điều quan trọng nhất ở vị trí đó, rồi xem từng hồ sơ theo tiêu chí ấy, tóm tắt ứng viên trong năm dòng và xếp hạng giúp tôi."
+    },
+    "recruiting-sourcing": {
+        "title": "Tìm nguồn ứng viên",
+        "description": "Hồ sơ phù hợp, kèm tin nhắn đầu tiên cho từng người.",
+        "name": "Trợ lý sourcing",
+        "kickoff": "Tôi muốn bạn tìm ứng viên cho một vị trí đang mở. Hỏi tôi về vị trí, cấp bậc và thị trường, rồi tìm các hồ sơ phù hợp và soạn tin nhắn đầu tiên cho từng người."
+    },
+    "recruiting-job-posts": {
+        "title": "Viết tin tuyển dụng",
+        "description": "Vị trí được mô tả đúng giọng của bạn.",
+        "name": "Người viết tin tuyển dụng",
+        "kickoff": "Hãy viết tin tuyển dụng cho một vị trí tôi sắp mở. Hỏi tôi công việc thực sự gồm những gì và chúng tôi đưa ra điều gì, rồi viết bài theo giọng của chúng tôi, không theo kiểu các trang tuyển dụng."
+    },
+    "recruiting-scheduling": {
+        "title": "Lên lịch phỏng vấn",
+        "description": "Đề xuất khung giờ, gửi lời mời, nhắc lịch.",
+        "name": "Lên lịch phỏng vấn",
+        "kickoff": "Hãy lo việc lên lịch phỏng vấn giúp tôi. Hỏi tôi lịch và danh sách ứng viên nằm ở đâu, rồi đề xuất khung giờ, gửi lời mời và nhắc tôi vào ngày trước mỗi buổi phỏng vấn."
+    },
+    "recruiting-updates": {
+        "title": "Cập nhật tin cho ứng viên",
+        "description": "Không ai phải chờ câu trả lời.",
+        "name": "Cập nhật ứng viên",
+        "kickoff": "Hãy giữ ứng viên luôn được thông tin. Hỏi tôi pipeline của tôi nằm ở đâu, rồi mỗi tuần cho tôi biết ai đang chờ câu trả lời và soạn tin cập nhật cho từng người."
+    },
+    "recruiting-interview-prep": {
+        "title": "Chuẩn bị phỏng vấn",
+        "description": "Hồ sơ và câu hỏi, trước từng buổi.",
+        "name": "Chuẩn bị phỏng vấn",
+        "kickoff": "Trước mỗi buổi phỏng vấn trên lịch của tôi, hãy gửi tôi bản tóm tắt về ứng viên và các câu hỏi tôi nên hỏi cho vị trí này."
+    },
+    "recruiting-references": {
+        "title": "Kiểm tra tham chiếu",
+        "description": "Liên hệ người tham chiếu, tóm tắt câu trả lời.",
+        "name": "Kiểm tra tham chiếu",
+        "kickoff": "Hãy lo việc kiểm tra tham chiếu. Hỏi tôi về ứng viên và những người tham chiếu của họ, rồi viết cho từng người, đốc thúc câu trả lời và tóm tắt những gì họ nói."
+    },
+    "recruiting-offers": {
+        "title": "Soạn thư mời nhận việc",
+        "description": "Thư mời nhận việc, sẵn sàng để ký.",
+        "name": "Soạn thư mời nhận việc",
+        "kickoff": "Hãy soạn thư mời nhận việc. Hỏi tôi về vị trí, gói đãi ngộ và ngày bắt đầu, rồi viết thư từ mẫu của chúng tôi và chuẩn bị sẵn để ký."
+    },
+    "real-estate-leads": {
+        "title": "Follow-up lead của tôi",
+        "description": "Mọi yêu cầu được trả lời và đánh giá ngay trong ngày.",
+        "name": "Follow-up lead",
+        "kickoff": "Giúp tôi follow-up các lead mới. Hỏi tôi yêu cầu đến từ đâu, rồi trả lời nhanh từng người, hỏi các câu hỏi sàng lọc và cho tôi biết ai đáng gọi hôm nay."
+    },
+    "real-estate-listings": {
+        "title": "Viết tin đăng bất động sản",
+        "description": "Mô tả và điểm nổi bật, không sáo rỗng.",
+        "name": "Người viết tin đăng",
+        "kickoff": "Tôi muốn bạn viết tin đăng bất động sản. Hỏi tôi chi tiết về bất động sản, rồi viết phần mô tả, các điểm nổi bật và một bản ngắn cho mạng xã hội, không dùng những lối nói sáo rỗng thường thấy."
+    },
+    "real-estate-market-watch": {
+        "title": "Theo dõi thị trường",
+        "description": "Tin đăng mới, thay đổi giá và giao dịch, hằng tuần.",
+        "name": "Theo dõi thị trường",
+        "kickoff": "Hãy theo dõi thị trường của tôi. Hỏi tôi làm ở khu vực và tầm giá nào, rồi gửi tôi ghi chú hằng tuần về tin đăng mới, thay đổi giá và những gì đã bán."
+    },
+    "real-estate-documents": {
+        "title": "Chuẩn bị giấy tờ",
+        "description": "Tài liệu điền từ deal, và những gì chưa ký.",
+        "name": "Trợ lý giấy tờ",
+        "kickoff": "Giúp tôi lo giấy tờ cho từng deal. Hỏi tôi dùng những tài liệu nào, rồi chuẩn bị từ thông tin deal, kiểm tra không thiếu gì và theo dõi những gì còn chưa ký."
+    },
+    "real-estate-viewings": {
+        "title": "Đặt lịch xem nhà",
+        "description": "Đề xuất khung giờ, xác nhận và nhắc lịch.",
+        "name": "Lên lịch xem nhà",
+        "kickoff": "Hãy lo việc xem nhà giúp tôi. Hỏi tôi lịch của tôi nằm ở đâu, rồi đề xuất khung giờ cho từng người mua, xác nhận và nhắc mọi người vào ngày trước."
+    },
+    "real-estate-seller-updates": {
+        "title": "Báo cáo cho người bán",
+        "description": "Cập nhật hằng tuần về lượt xem và phản hồi.",
+        "name": "Cập nhật cho người bán",
+        "kickoff": "Mỗi thứ Sáu, hãy viết cho từng chủ nhà một bản cập nhật về bất động sản của họ: lượt xem nhà, phản hồi và đề xuất tiếp theo của tôi. Trước hết hãy hỏi tôi theo dõi những việc này ở đâu."
+    },
+    "real-estate-social": {
+        "title": "Đăng tin bất động sản",
+        "description": "Mỗi bất động sản mới thành các bài đăng.",
+        "name": "Đăng tin bất động sản",
+        "kickoff": "Khi tôi thêm một tin đăng mới, hãy biến nó thành các bài đăng cho tài khoản mạng xã hội của tôi, với caption riêng cho từng nền tảng."
+    },
+    "real-estate-nurture": {
+        "title": "Giữ liên lạc khách cũ",
+        "description": "Tháng này nên gọi ai và vì sao.",
+        "name": "Chăm sóc khách hàng",
+        "kickoff": "Hãy giúp tôi giữ liên lạc với khách hàng cũ. Mỗi tháng, cho tôi biết nên liên hệ với ai và vì sao, rồi soạn sẵn tin nhắn."
+    },
+    "legal-contract-review": {
+        "title": "Xem xét hợp đồng",
+        "description": "Điều khoản rủi ro, chỗ thiếu và điểm cần thương lượng.",
+        "name": "Rà soát hợp đồng",
+        "kickoff": "Hãy rà soát hợp đồng giúp tôi. Trước hết hỏi tôi cần xem gì và lập trường quen thuộc của chúng tôi là gì, sau đó chỉ ra các điều khoản rủi ro, những gì còn thiếu và những gì tôi nên thương lượng."
+    },
+    "legal-drafting": {
+        "title": "Soạn tài liệu giúp tôi",
+        "description": "Bản nháp từ mẫu của bạn, kèm các điểm cần quyết định.",
+        "name": "Soạn thảo tài liệu",
+        "kickoff": "Tôi muốn bạn soạn các tài liệu pháp lý từ mẫu của chúng tôi. Hãy hỏi tôi tài liệu nào và cho vụ việc nào, sau đó soạn bản nháp và liệt kê mọi điểm còn cần tôi quyết định."
+    },
+    "legal-summaries": {
+        "title": "Tóm tắt hồ sơ vụ việc",
+        "description": "Sự kiện, ngày tháng và nghĩa vụ, kèm nguồn.",
+        "name": "Tóm tắt hồ sơ",
+        "kickoff": "Hãy tóm tắt các tài liệu dài và hồ sơ vụ việc giúp tôi. Hỏi tôi chúng nằm ở đâu, sau đó cho tôi biết các sự kiện, ngày tháng, nghĩa vụ và những câu hỏi còn bỏ ngỏ, kèm dẫn chiếu về nguồn."
+    },
+    "legal-deadlines": {
+        "title": "Theo dõi hạn chót",
+        "description": "Danh sách theo ngày và cảnh báo trước khi đến hạn.",
+        "name": "Theo dõi hạn chót",
+        "kickoff": "Hãy theo dõi hạn chót và các kỳ gia hạn giúp tôi. Hỏi tôi hợp đồng và vụ việc nằm ở đâu, sau đó lập danh sách theo ngày và cảnh báo tôi từ sớm trước khi có gì đến hạn."
+    },
+    "legal-intake": {
+        "title": "Tiếp nhận khách hàng",
+        "description": "Yêu cầu mới được sàng lọc trước cuộc gọi đầu tiên.",
+        "name": "Tiếp nhận khách hàng",
+        "kickoff": "Hãy xử lý các yêu cầu mới từ khách hàng. Hỏi tôi cần biết gì trước khi nhận một vụ việc, sau đó thu thập thông tin từ từng yêu cầu và cho tôi biết ai đáng để gọi."
+    },
+    "legal-signatures": {
+        "title": "Đòi chữ ký giúp tôi",
+        "description": "Những gì chưa ký và lời nhắc.",
+        "name": "Theo dõi chữ ký",
+        "kickoff": "Hãy theo dõi những gì đang chờ ký. Mỗi sáng, cho tôi biết tài liệu nào chưa được ký và gửi lời nhắc cho những cái đã trễ."
+    },
+    "legal-research": {
+        "title": "Tra cứu một điểm luật",
+        "description": "Các nguồn nói gì, kèm trích dẫn.",
+        "name": "Nghiên cứu pháp lý",
+        "kickoff": "Tôi muốn bạn nghiên cứu các câu hỏi pháp lý giúp tôi. Hỏi tôi câu hỏi và khu vực pháp lý, sau đó quay lại với những gì các nguồn nói, kèm trích dẫn để tôi kiểm tra."
+    },
+    "legal-time-entries": {
+        "title": "Lập bảng giờ làm",
+        "description": "Việc trong tuần thành các dòng tính phí.",
+        "name": "Bảng giờ làm",
+        "kickoff": "Mỗi thứ Sáu, hãy xem lịch và email của tôi rồi soạn bảng giờ làm trong tuần, theo từng vụ việc, để tôi duyệt."
+    },
+    "creators-content-calendar": {
+        "title": "Lên kế hoạch nội dung",
+        "description": "Một tháng bài đăng, mỗi bài có hook và góc tiếp cận.",
+        "name": "Lịch nội dung",
+        "kickoff": "Hãy giúp tôi lên kế hoạch nội dung. Hỏi tôi đăng gì và cho ai, sau đó lập lịch cho tháng tới với hook và góc tiếp cận cho từng bài."
+    },
+    "creators-repurpose": {
+        "title": "Tái sử dụng nội dung",
+        "description": "Một nội dung viết lại cho mọi nền tảng bạn dùng.",
+        "name": "Trợ lý tái sử dụng",
+        "kickoff": "Tôi muốn tận dụng tốt hơn mỗi nội dung mình đăng. Hỏi tôi một nội dung gần đây, sau đó biến nó thành bài đăng cho từng nền tảng tôi dùng, viết lại cho hợp với nền tảng đó thay vì sao chép."
+    },
+    "creators-newsletter": {
+        "title": "Viết newsletter",
+        "description": "Bản nháp theo giọng của bạn và những gì nên cắt.",
+        "name": "Người viết newsletter",
+        "kickoff": "Hãy giúp tôi viết newsletter. Hỏi tôi số này nên nói về gì và giọng văn thường ngày của tôi ra sao, sau đó soạn bản nháp và cho tôi biết có thể cắt gì."
+    },
+    "creators-seo": {
+        "title": "Tự động hóa SEO",
+        "description": "Các cải thiện đáng làm, xếp hạng, kèm brief.",
+        "name": "Trợ lý SEO",
+        "kickoff": "Hãy kiểm tra SEO cho website của tôi. Liệt kê mười cải thiện có tác động lớn nhất, xếp theo công sức, sau đó soạn brief nội dung cho những trang cần."
+    },
+    "creators-comments": {
+        "title": "Trả lời bình luận",
+        "description": "Soạn sẵn câu trả lời, đánh dấu bình luận đáng để bạn xem.",
+        "name": "Trả lời bình luận",
+        "kickoff": "Hãy giúp tôi theo kịp các bình luận. Mỗi ngày, đọc các bình luận mới trên video của tôi, soạn câu trả lời và cho tôi biết bình luận nào đáng để tôi tự trả lời."
+    },
+    "creators-scheduler": {
+        "title": "Lên lịch bài đăng",
+        "description": "Cả tuần được xếp lịch trên mọi nền tảng.",
+        "name": "Lên lịch bài đăng",
+        "kickoff": "Mỗi thứ Hai, hãy lấy các bài tôi đã chuẩn bị và lên lịch đăng trên các nền tảng của tôi trong tuần, vào những giờ hiệu quả nhất."
+    },
+    "creators-ideas": {
+        "title": "Tìm ý tưởng tiếp theo",
+        "description": "Khán giả của bạn đang hỏi gì, mỗi tuần.",
+        "name": "Người tìm ý tưởng",
+        "kickoff": "Mỗi tuần, hãy xem mọi người trong lĩnh vực của tôi đang hỏi và bàn luận gì, rồi cho tôi năm ý tưởng đáng làm bài đăng, kèm góc tiếp cận cho từng ý."
+    },
+    "creators-analytics": {
+        "title": "Đọc số liệu của tôi",
+        "description": "Điều gì hiệu quả tuần này và nên lặp lại.",
+        "name": "Báo cáo khán giả",
+        "kickoff": "Mỗi thứ Hai, hãy cho tôi biết nội dung tuần trước ra sao: cái gì tăng, cái gì thất bại và tôi nên làm nhiều hơn những gì."
+    },
+    "productivity-inbox": {
+        "title": "Phân loại hộp thư",
+        "description": "Việc cần bạn hôm nay, kèm câu trả lời soạn sẵn.",
+        "name": "Phân loại hộp thư",
+        "kickoff": "Hãy giúp tôi xử lý hộp thư. Hỏi tôi làm việc trên tài khoản nào, sau đó phân loại thư đến, cho tôi biết việc nào thực sự cần tôi hôm nay và soạn các câu trả lời để tôi gửi nguyên văn."
+    },
+    "productivity-meeting-notes": {
+        "title": "Biến cuộc họp thành việc",
+        "description": "Ghi chú, và ai nợ việc gì trước khi nào.",
+        "name": "Ghi chú cuộc họp",
+        "kickoff": "Hãy biến các cuộc họp của tôi thành ghi chú và công việc. Hỏi tôi bản ghi âm hoặc bản ghi lời thoại nằm ở đâu, sau đó tóm tắt từng cuộc họp và liệt kê ai nợ việc gì trước khi nào."
+    },
+    "productivity-weekly-review": {
+        "title": "Chuẩn bị tổng kết tuần",
+        "description": "Việc đã tiến triển và việc bị kẹt, mỗi thứ Sáu.",
+        "name": "Tổng kết tuần",
+        "kickoff": "Hãy chuẩn bị tổng kết tuần cho tôi. Hỏi tôi công việc được theo dõi ở đâu, sau đó mỗi thứ Sáu cho tôi biết việc gì đã tiến triển, việc gì bị kẹt và việc gì tôi đã nói sẽ làm mà chưa làm."
+    },
+    "productivity-research": {
+        "title": "Tra cứu giúp tôi",
+        "description": "Bản tóm lược để hành động, kèm nguồn.",
+        "name": "Trợ lý nghiên cứu",
+        "kickoff": "Tôi muốn bạn nghiên cứu các chủ đề giúp tôi. Hỏi tôi cần tìm hiểu gì trước, sau đó đọc quanh chủ đề và quay lại với bản tóm lược tôi có thể hành động theo, kèm nguồn."
+    },
+    "productivity-daily-brief": {
+        "title": "Tóm tắt mỗi sáng",
+        "description": "Ngày của bạn: cuộc họp, email và việc đến hạn.",
+        "name": "Bản tin hằng ngày",
+        "kickoff": "Mỗi sáng, hãy cho tôi biết ngày của tôi ra sao: các cuộc họp, những email cần tôi và việc đến hạn."
+    },
+    "productivity-follow-ups": {
+        "title": "Đòi việc đang chờ",
+        "description": "Ai còn nợ bạn câu trả lời, và lời nhắc để gửi.",
+        "name": "Người nhắc việc",
+        "kickoff": "Hãy theo dõi những gì tôi đang chờ. Mỗi sáng, cho tôi biết ai còn nợ tôi câu trả lời và soạn lời nhắc cho từng người."
+    },
+    "productivity-weekly-report": {
+        "title": "Lập báo cáo tuần",
+        "description": "Số liệu được lấy và viết thành báo cáo, mỗi thứ Sáu.",
+        "name": "Người lập báo cáo",
+        "kickoff": "Mỗi thứ Sáu, hãy lấy số liệu của tuần từ bảng tính của tôi và viết báo cáo tôi gửi cho cả nhóm."
+    },
+    "productivity-docs": {
+        "title": "Giữ tài liệu luôn mới",
+        "description": "Tìm trang lỗi thời, soạn bản cập nhật.",
+        "name": "Người giữ tài liệu",
+        "kickoff": "Hãy giữ tài liệu nội bộ của chúng tôi luôn cập nhật. Mỗi tuần, tìm những trang đã lỗi thời và soạn bản cập nhật cho từng trang."
+    },
+    "support-help-center": {
+        "title": "Cập nhật trung tâm trợ giúp",
+        "description": "Những câu hỏi lặp lại, thành bài viết.",
+        "name": "Người viết trợ giúp",
+        "kickoff": "Hãy giúp tôi giữ trung tâm trợ giúp luôn mới. Hỏi tôi các câu hỏi hỗ trợ đến từ đâu, sau đó mỗi tuần cho tôi biết câu nào cứ lặp lại và soạn bài viết trả lời cho từng câu."
+    },
+    "support-escalations": {
+        "title": "Gắn cờ khách không hài lòng",
+        "description": "Hôm nay ai đang bực, vì sao, và nên nói gì với họ.",
+        "name": "Theo dõi khiếu nại",
+        "kickoff": "Hãy theo dõi hộp thư hỗ trợ của tôi để tìm khách hàng không hài lòng. Mỗi sáng, cho tôi biết ai đang bực và vì sao, rồi soạn sẵn câu trả lời tôi nên gửi cho từng người."
+    },
+    "finance-cash-brief": {
+        "title": "Tóm tắt dòng tiền mỗi tuần",
+        "description": "Tiền vào, tiền ra, khoản đến hạn.",
+        "name": "Tóm tắt dòng tiền",
+        "kickoff": "Mỗi thứ Hai, hãy cho tôi biết tình hình dòng tiền: tuần trước có những khoản thu nào, chi những gì, và khoản thanh toán nào đến hạn trong hai tuần tới."
+    },
+    "finance-expenses": {
+        "title": "Phân loại hóa đơn của tôi",
+        "description": "Mọi hóa đơn được lưu, kèm phần còn thiếu.",
+        "name": "Phân loại hóa đơn",
+        "kickoff": "Hãy giúp tôi giữ hóa đơn gọn gàng. Hỏi tôi hóa đơn gửi về đâu, rồi ghi từng hóa đơn vào bảng tính với số tiền, ngày và danh mục, và cuối tháng cho tôi biết hóa đơn nào còn thiếu."
+    },
+    "finance-failed-payments": {
+        "title": "Thu hồi thanh toán thất bại",
+        "description": "Từng khoản thu thất bại, kèm email để lấy lại khách.",
+        "name": "Thu hồi thanh toán",
+        "kickoff": "Hãy giúp tôi thu hồi các khoản thanh toán thất bại. Mỗi sáng, liệt kê các khoản thu thất bại hôm qua và soạn sẵn email tôi nên gửi cho từng khách hàng."
+    }
+}

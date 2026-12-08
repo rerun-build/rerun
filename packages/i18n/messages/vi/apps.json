@@ -1,0 +1,246 @@
+{
+    "menu": {
+        "label": "Ứng dụng"
+    },
+    "linkedToRerun": "{provider} được liên kết với {brand}",
+    "slotPrice": {
+        "monthly": "{price}/tháng",
+        "yearly": "{price}/năm"
+    },
+    "blocked": {
+        "notSubscribed": "Hãy đăng ký {brand} trước",
+        "paused": "Workspace của bạn đang tạm dừng",
+        "trialSlot": "Bản dùng thử có một slot {provider}. Hãy nâng cấp gói để thêm slot.",
+        "lifetimeTrialSlot": "Bản dùng thử miễn phí có một slot {provider}. Bạn có thể thêm slot khi bản dùng thử kết thúc.",
+        "adminOnly": "Chỉ quản trị viên mới quản lý được các ứng dụng trả phí"
+    },
+    "slots": {
+        "footer": "<b>Đã dùng {used}/{total, plural, other {# slot}}</b>, {description}",
+        "subscriberTrial": "slot đầu tiên miễn phí đến {date}, sau đó {price}",
+        "workspaceTrial": "0 $ trong thời gian dùng thử, sau đó tính cùng gói của bạn",
+        "paid": "{price} mỗi slot, tính cùng gói của bạn",
+        "lifetime": "{price} mỗi slot, tính theo tháng",
+        "lifetimeTrial": "miễn phí trong thời gian dùng thử, sau đó {price} mỗi slot",
+        "lifetimeEnding": "các slot kết thúc vào {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Miễn phí {days} ngày",
+            "detail": "Sau đó {price} mỗi tài khoản, tính cùng gói của bạn"
+        },
+        "workspaceTrial": {
+            "headline": "0 $ trong thời gian dùng thử",
+            "detail": "Sau đó {price} mỗi tài khoản, tính cùng gói của bạn"
+        },
+        "lifetimeTrial": {
+            "detail": "Sau đó {price} mỗi tài khoản, tính theo tháng"
+        },
+        "freeSlot": {
+            "headline": "Có một slot đang chờ",
+            "detail": "Đã nằm trong gói của bạn",
+            "detailLifetime": "Đã nằm trong các slot hằng tháng của bạn",
+            "detailLifetimeEnding": "Các slot của bạn kết thúc vào {date}"
+        },
+        "buySlot": {
+            "headline": "{price} mỗi tài khoản",
+            "detail": "Thêm vào gói của bạn, tính phí hôm nay cho phần còn lại của kỳ"
+        },
+        "lifetimeSlot": {
+            "detail": "Tính theo tháng, tách biệt với gói trọn đời của bạn"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Sau đó {price} mỗi coworker, tính cùng gói của bạn",
+            "workspaceTrial": "Sau đó {price} mỗi coworker, tính cùng gói của bạn",
+            "lifetimeTrial": "Sau đó {price} mỗi coworker, tính theo tháng",
+            "buySlot": "{price} mỗi coworker"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Đăng nhập lại bằng {label}",
+        "subscriberTrial": "Miễn phí {days} ngày, sau đó {price}",
+        "workspaceTrial": "0 $ trong thời gian dùng thử, sau đó {price} cùng gói của bạn",
+        "default": "Tài khoản mà các coworker dùng để làm việc"
+    },
+    "addSlot": {
+        "title": "Thêm một slot {provider}?",
+        "description": "{price} sẽ được cộng vào gói của bạn. Hôm nay bạn bị tính phí cho phần còn lại của kỳ hiện tại.",
+        "descriptionLifetime": "{price} sẽ được cộng vào các slot hằng tháng của bạn. Hôm nay bạn bị tính phí cho phần còn lại của tháng.",
+        "confirm": "Thêm slot",
+        "button": "Thêm một slot",
+        "startTrial": "Dùng thử miễn phí"
+    },
+    "intro": {
+        "connect": "Kết nối {provider}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Các coworker tìm khách hàng tiềm năng từ tài khoản LinkedIn của bạn. Họ viết tin, kết nối và theo dõi thay bạn.",
+            "whatsapp": "Các coworker trả lời từ số WhatsApp của bạn. Họ đọc cuộc trò chuyện, phản hồi và theo dõi thay bạn.",
+            "slack": "Các coworker tham gia Slack của bạn bằng tên riêng. Ai cũng có thể nhắc đến hoặc nhắn tin trực tiếp cho họ."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Tin nhắn và lời mời",
+                "text": "Nhắn cho khách hàng tiềm năng và theo dõi, trong giới hạn hằng ngày của LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Tìm kiếm và đọc hồ sơ",
+                "text": "Tìm đúng người và đọc hồ sơ của họ trước khi viết."
+            },
+            "linkedinReplies": {
+                "title": "Tự động hoạt động khi có phản hồi",
+                "text": "Một phản hồi hoặc một lời mời được chấp nhận sẽ kích hoạt coworker ngay."
+            },
+            "whatsappReplies": {
+                "title": "Phản hồi và theo dõi",
+                "text": "Trả lời những người nhắn cho bạn, bằng văn bản, tệp và tin nhắn thoại."
+            },
+            "whatsappMessages": {
+                "title": "Tự động hoạt động khi có tin nhắn",
+                "text": "Một tin nhắn mới sẽ kích hoạt coworker ngay."
+            },
+            "whatsappCareful": {
+                "title": "Cẩn thận với số của bạn",
+                "text": "Luôn nằm trong giới hạn hằng ngày của WhatsApp và không bao giờ nhắn cho người lạ."
+            },
+            "slackProfile": {
+                "title": "Hồ sơ riêng",
+                "text": "Mỗi coworker là một ứng dụng trong Slack của bạn, có tên và hình ảnh riêng."
+            },
+            "slackThreads": {
+                "title": "Trả lời trong luồng",
+                "text": "Một lượt nhắc đến hoặc tin nhắn trực tiếp sẽ kích hoạt coworker, câu trả lời nằm trong cùng luồng."
+            },
+            "slackApprovals": {
+                "title": "Câu hỏi dưới dạng nút",
+                "text": "Các yêu cầu phê duyệt và câu hỏi quay lại dưới dạng nút, cuộc trò chuyện cũng có trong {brand}."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Workspace của bạn đang tạm dừng nên các tài khoản {provider} đã bị đăng xuất. Hãy khôi phục workspace rồi kết nối lại.",
+        "freeSlot": "Slot trống",
+        "freeSlotHint": {
+            "subscriberTrial": "Kết nối một tài khoản, miễn phí {days} ngày",
+            "workspaceTrial": "Kết nối một tài khoản, 0 $ trong thời gian dùng thử",
+            "default": "Kết nối một tài khoản {provider} để dùng slot này",
+            "slack": "Thêm một coworker vào Slack để dùng slot này"
+        },
+        "addAnother": "Thêm tài khoản khác",
+        "addAnotherCoworker": "Thêm coworker khác",
+        "addAnotherHint": "Thêm một slot giá {price} vào gói của bạn",
+        "addAnotherHintLifetime": "Thêm một slot giá {price}",
+        "status": {
+            "connected": "Sẵn sàng",
+            "needsReconnect": "Đăng nhập lại",
+            "paused": "Tạm dừng",
+            "connecting": "Đang kết nối",
+            "disconnected": "Đã ngắt kết nối"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Bị đăng xuất khi workspace tạm dừng",
+            "signedOut": "{provider} đã đăng xuất tài khoản này",
+            "rateLimited": "Nghỉ một ngày, {provider} yêu cầu giảm tốc độ",
+            "unpaid": "Slot của tài khoản này chưa được thanh toán",
+            "unused": "Chưa có coworker nào dùng. Hãy chọn nó trong phần Dịch vụ của coworker.",
+            "usedBy": "Được dùng bởi {names}",
+            "slackIn": "Trong Slack",
+            "slackWaiting": "Đang chờ được cho phép trong Slack",
+            "slackRemoved": "Đã bị xóa khỏi Slack, hãy cho phép lại"
+        },
+        "defaultName": "Tài khoản {provider}",
+        "reconnect": "Kết nối lại",
+        "resume": "Tiếp tục",
+        "disconnectLabel": "Ngắt kết nối {name}",
+        "routing": "Ai trả lời trên {name}",
+        "routingTooltip": "Ai trả lời",
+        "disconnectTitle": "Ngắt kết nối {name}?",
+        "disconnectDescription": "Các coworker của tài khoản này sẽ mất công cụ {provider} ngay lập tức. Slot vẫn nằm trong gói của bạn cho đến khi bạn gỡ nó trong Thanh toán.",
+        "disconnectDescriptionLifetime": "Các coworker của tài khoản này sẽ mất công cụ {provider} ngay lập tức. Slot vẫn thuộc về bạn cho đến khi bạn trả lại tại đây.",
+        "disconnect": "Ngắt kết nối",
+        "disconnectTooltip": "Ngắt kết nối tài khoản này",
+        "giveBack": "Trả lại",
+        "giveBackTitle": "Trả lại slot {provider} này?",
+        "giveBackDescription": "Slot sẽ không bị tính phí từ kỳ gia hạn tiếp theo và vẫn dùng được đến lúc đó."
+    },
+    "success": {
+        "connectedIcon": "Đã kết nối {provider}",
+        "title": "{app} đã bật",
+        "body": "<b>{label}</b> đã được kết nối. Hãy chọn nó trong phần Dịch vụ của coworker để bắt đầu làm việc.",
+        "bodySlack": "<b>{label}</b> đã có trong Slack của bạn. Hãy nhắn tin trực tiếp cho nó, hoặc mời vào một kênh và nhắc đến nó.",
+        "yourAccount": "Tài khoản của bạn",
+        "done": "Xong"
+    },
+    "linkedin": {
+        "method": {
+            "password": "Email và mật khẩu",
+            "cookie": "Cookie phiên"
+        },
+        "cookieLabel": "Cookie phiên (li_at)",
+        "cookieHelp": "Dành cho tài khoản bạn đăng nhập bằng Google hoặc Apple. Hãy sao chép cookie li_at của linkedin.com từ trình duyệt.",
+        "emailLabel": "Email LinkedIn",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "Mật khẩu LinkedIn",
+        "passwordPlaceholder": "Mật khẩu LinkedIn của bạn",
+        "signInFrom": "Đăng nhập từ",
+        "signInFromHelp": "LinkedIn tin tưởng lượt đăng nhập từ quốc gia bạn thường làm việc.",
+        "searchCountry": "Tìm quốc gia",
+        "noCountry": "Không tìm thấy quốc gia",
+        "neverStored": "{brand} không bao giờ lưu mật khẩu hay cookie của bạn.",
+        "connect": "Kết nối",
+        "approval": {
+            "figureLabel": "Một chiếc điện thoại hiển thị yêu cầu đăng nhập, nút phê duyệt đang sáng",
+            "title": "Phê duyệt trên điện thoại",
+            "body": "LinkedIn đã gửi yêu cầu đăng nhập đến điện thoại của bạn. Hãy mở ứng dụng LinkedIn và chạm <b>Có</b>.",
+            "approved": "Tôi đã phê duyệt",
+            "polling": "Đang chờ bạn phê duyệt",
+            "slow": "Vẫn chưa có gì? Hãy kiểm tra ứng dụng LinkedIn, rồi chạm bên dưới."
+        },
+        "code": {
+            "title": "Nhập mã",
+            "description": "Mã {length} chữ số {where}.",
+            "where": {
+                "authenticator": "từ ứng dụng xác thực của bạn",
+                "sentTo": "LinkedIn đã gửi đến {sentTo} của bạn",
+                "sms": "LinkedIn đã gửi qua tin nhắn văn bản",
+                "email": "LinkedIn đã gửi qua email"
+            },
+            "resend": "Gửi mã mới",
+            "verify": "Xác minh"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Số WhatsApp",
+            "invalidPhone": "Đây không giống một số điện thoại đầy đủ.",
+            "linkBy": "Liên kết bằng",
+            "linkByQr": "Bạn quét mã hiển thị tại đây bằng điện thoại.",
+            "linkByCode": "Dành cho lúc trang này đang mở trên chính điện thoại đó: bạn nhập một mã trong WhatsApp.",
+            "method": {
+                "qr": "Quét mã QR",
+                "code": "Nhập mã"
+            },
+            "linkedDevice": "{brand} tham gia như một thiết bị được liên kết, giống cách WhatsApp Web hoạt động. Điện thoại của bạn vẫn dùng bình thường.",
+            "submit": "Nhận mã"
+        },
+        "link": {
+            "steps": {
+                "open": "Mở WhatsApp trên điện thoại",
+                "settings": "Cài đặt, rồi Thiết bị đã liên kết, rồi Liên kết thiết bị",
+                "pointQr": "Hướng điện thoại vào mã này",
+                "typeCode": "Chạm Liên kết bằng số điện thoại, rồi nhập mã này"
+            },
+            "expiredTitle": "Mã này đã hết hạn",
+            "scanTitle": "Quét bằng WhatsApp",
+            "typeTitle": "Nhập mã này trong WhatsApp",
+            "expiredBody": "Mã có hiệu lực trong ba phút. Hãy yêu cầu mã mới rồi liên kết điện thoại ngay.",
+            "onPhone": "Trên điện thoại của <b>{phone}</b>",
+            "waiting": "Đang chờ điện thoại",
+            "switchToCode": "Nhập mã thay thế",
+            "switchToQr": "Quét mã QR thay thế",
+            "newCode": "Mã mới",
+            "codeLabel": "Mã {code}",
+            "qrAlt": "Mã QR để liên kết WhatsApp"
+        }
+    }
+}

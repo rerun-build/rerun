@@ -1,0 +1,264 @@
+{
+    "toast": {
+        "close": "Đóng thông báo",
+        "openConversation": "Mở cuộc trò chuyện",
+        "coworker": "Coworker",
+        "scheduledTask": "{name} · Tác vụ theo lịch"
+    },
+    "inbox": {
+        "unknownCoworker": "Coworker",
+        "detail": {
+            "close": "Đóng",
+            "back": "Quay lại",
+            "seeAll": "Xem tất cả",
+            "seeAllCount": "Xem tất cả {count}",
+            "markRead": "Đánh dấu đã đọc",
+            "notInList": "Cập nhật này chưa có trong danh sách của bạn",
+            "openConversation": "Mở cuộc trò chuyện",
+            "noCoworker": "Cập nhật này không gắn với coworker nào",
+            "status": {
+                "error": "Lỗi",
+                "awaiting_question": "Câu hỏi",
+                "awaiting_approval": "Phê duyệt",
+                "awaiting_ack": "Chưa đọc",
+                "done": "Đã xong",
+                "waiting_human": "Đang chờ"
+            }
+        },
+        "peek": {
+            "close": "Đóng",
+            "back": "Quay lại",
+            "openConversation": "Mở cuộc trò chuyện",
+            "showMore": "Xem thêm",
+            "showLess": "Thu gọn",
+            "sent": "Đã gửi cho {agent}",
+            "stale": "Mục này đã được trả lời rồi.",
+            "openToAnswer": "Hãy mở cuộc trò chuyện để trả lời.",
+            "answeredInConversation": "Mục này được trả lời trong cuộc trò chuyện.",
+            "busy": "{agent} vẫn đang làm việc. Hãy thử lại sau giây lát.",
+            "failed": "Câu trả lời của bạn chưa được gửi đi. Hãy thử lại."
+        },
+        "quickReply": {
+            "start": "Trả lời nhanh",
+            "title": "Cần bạn",
+            "progress": "{position} / {total}",
+            "progressLabel": "Yêu cầu {position} trên {total}",
+            "skip": "Bỏ qua",
+            "waitingInConversation": "{agent} đang chờ bạn trong cuộc trò chuyện.",
+            "allCaughtUp": "Bạn đã xử lý hết rồi",
+            "passDone": "Đã xong lượt này",
+            "summary": "{which, select, both {{answered, plural, other {# đã trả lời}} · {skipped, plural, other {# đã bỏ qua}}} answered {{answered, plural, other {# đã trả lời}}} skipped {{skipped, plural, other {# đã bỏ qua}}} other {}}",
+            "stillWaiting": "Vẫn đang chờ bạn",
+            "backToInbox": "Quay lại hộp thư",
+            "goThroughSkipped": "Xem lại mục đã bỏ qua"
+        },
+        "markAll": {
+            "label": "Đánh dấu thông báo đã đọc",
+            "markRead": "{count, plural, other {Đánh dấu # thông báo đã đọc}}",
+            "nothingToMark": "Không có thông báo nào để đánh dấu",
+            "clearAll": "{count, plural, other {Xóa tất cả, gồm cả # yêu cầu}}",
+            "confirmTitle": "Xóa tất cả thông báo?",
+            "confirmDescription": "{count, plural, other {# yêu cầu đang chờ sẽ rời khỏi hộp thư mà chưa được trả lời, và các coworker của bạn vẫn tiếp tục chờ.}}",
+            "confirm": "Xóa tất cả"
+        },
+        "rowMenu": {
+            "options": "Tùy chọn thông báo",
+            "undo": "Hoàn tác",
+            "unfollow": "Ngừng theo dõi các tác vụ theo lịch của nó",
+            "unfollowed": "Bạn không còn theo dõi các tác vụ theo lịch của {name}.",
+            "mute": "Tắt tiếng {name}",
+            "muted": "{name} đã bị tắt tiếng.",
+            "settings": "Cài đặt thông báo"
+        },
+        "untitledSession": "Phiên chưa đặt tên",
+        "reasons": {
+            "mine": "Bạn đã bắt đầu lượt chạy này",
+            "participant": "Bạn đang trong cuộc trò chuyện này",
+            "followed": "Bạn theo dõi các tác vụ theo lịch của {agentName}",
+            "allActivity": "Bạn nhận mọi hoạt động từ {agentName}",
+            "everything": "Bạn nhận mọi lượt chạy trong workspace",
+            "workspace": "Nội dung này liên quan đến workspace của bạn",
+            "mentioned": "Bạn đã được nhắc đến"
+        },
+        "mention": {
+            "title": "{name} đã nhắc đến bạn",
+            "body": "Trong {agent} · {message}"
+        }
+    },
+    "settings": {
+        "scopeTitle": "Thông báo cho tôi về",
+        "recommended": "Khuyên dùng",
+        "notificationsFor": "Thông báo cho {name}",
+        "scopes": {
+            "everything": {
+                "label": "Tất cả",
+                "detail": "Mọi lượt chạy trong workspace, bất kể ai bắt đầu."
+            },
+            "mine": {
+                "label": "Lượt chạy của tôi và những gì tôi theo dõi",
+                "detail": "Các lượt chạy tôi bắt đầu, cuộc trò chuyện tôi tham gia, coworker tôi theo dõi."
+            },
+            "needed": {
+                "label": "Chỉ khi cần đến tôi",
+                "detail": "Câu hỏi, phê duyệt và lỗi trong các lượt chạy của tôi, và lượt nhắc đến. Lượt chạy hoàn tất sẽ im lặng."
+            },
+            "nothing": {
+                "label": "Không có gì",
+                "detail": "Tôi tự kiểm tra hộp thư."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Mặc định",
+                "yourSetting": "Cài đặt của bạn: “{scope}”."
+            },
+            "everything": {
+                "label": "Mọi hoạt động",
+                "hint": "Mọi lượt chạy, bất kể ai bắt đầu."
+            },
+            "muted": {
+                "label": "Đã tắt tiếng",
+                "hint": "Không có gì. Board vẫn hiển thị."
+            }
+        },
+        "bell": {
+            "title": "Thông báo cho tôi về {name}",
+            "follow": "Theo dõi các tác vụ theo lịch của nó",
+            "noSchedule": "{name} chưa có tác vụ theo lịch nào",
+            "nothingScheduled": "Chưa có gì được lên lịch.",
+            "scheduled": "{count} đã lên lịch, chúng đến với bạn như các lượt chạy của chính bạn.",
+            "allSettings": "Tất cả cài đặt thông báo"
+        },
+        "perCoworker": {
+            "title": "Theo từng coworker",
+            "detail": "Cũng có thể đặt từ biểu tượng chuông trên mỗi coworker.",
+            "add": "Thêm",
+            "allListed": "Mọi coworker đã có trong danh sách",
+            "empty": "Mọi coworker đều theo quy tắc ở trên.",
+            "following": "Đang theo dõi các tác vụ theo lịch của nó",
+            "alreadyDefault": "{name} đã theo cài đặt của bạn",
+            "reset": "Đặt lại {name}"
+        },
+        "channels": {
+            "title": "Cách thức",
+            "toast": {
+                "label": "Thông báo nổi trong ứng dụng",
+                "description": "Hiện lên phía trên hộp thư của bạn khi {brand} đang mở."
+            },
+            "sound": {
+                "label": "Âm thanh",
+                "description": "Chỉ khi một coworker cần bạn hoặc có sự cố.",
+                "play": "Phát âm thanh thông báo"
+            },
+            "email": {
+                "label": "Email",
+                "description": "Khi cần đến bạn lúc bạn vắng mặt. Một email cho mỗi sự cố, không quá 3 email mỗi ngày."
+            }
+        },
+        "accountEmails": {
+            "title": "Email tài khoản",
+            "billing": {
+                "label": "Dùng thử và thanh toán",
+                "description": "Nhắc nhở dùng thử, thông báo thanh toán, và cảnh báo khi một tài khoản AI hoặc credit của bạn làm các coworker dừng lại."
+            },
+            "product": {
+                "label": "Cập nhật sản phẩm",
+                "description": "Tính năng mới, mẹo và thỉnh thoảng có tin về sản phẩm."
+            }
+        },
+        "saveFailed": "Không thể lưu cài đặt thông báo của bạn",
+        "networkError": "Lỗi mạng",
+        "alerts": {
+            "title": "Cảnh báo tôi khi",
+            "detail": "Tính trên các lượt chạy bạn có thể thấy.",
+            "kinds": {
+                "failures": {
+                    "label": "Lượt chạy thất bại"
+                },
+                "routine": {
+                    "label": "Một tác vụ định kỳ không thành công"
+                },
+                "approvals": {
+                    "label": "Phê duyệt đang chờ"
+                }
+            },
+            "windowNames": {
+                "1": "1 giờ",
+                "24": "24 giờ",
+                "168": "7 ngày"
+            },
+            "summary": {
+                "failures": "<b>{count, plural, other {# lượt chạy thất bại}}</b> trong <b>{window}</b>, cho <b>{scope}</b>",
+                "routine": "<b>{count, plural, other {Một tác vụ định kỳ thất bại # lần liên tiếp}}</b>, cho <b>{scope}</b>",
+                "approvals": "Một phê duyệt chờ quá <b>{wait}</b>, cho <b>{scope}</b>"
+            },
+            "scope": {
+                "every": "Mọi coworker",
+                "inSentence": "mọi coworker",
+                "many": "{count, plural, other {# coworker}}"
+            },
+            "channel": {
+                "app": "Trong ứng dụng",
+                "email": "Ứng dụng và email",
+                "appInSentence": "trong ứng dụng",
+                "emailInSentence": "trong ứng dụng và qua email"
+            },
+            "estimate": "{count, plural, =0 {Sẽ không kích hoạt trong 7 ngày qua.} other {Sẽ kích hoạt # lần trong 7 ngày qua.}}",
+            "rules": {
+                "add": "Cảnh báo mới",
+                "toggle": "Bật hoặc tắt cảnh báo này",
+                "fired": "{count, plural, =0 {Yên ắng tuần này} other {Đã kích hoạt # lần tuần này}}",
+                "startTitle": "Bắt đầu với một cảnh báo",
+                "startDetail": "Chọn một cái, rồi điều chỉnh.",
+                "use": "Dùng cảnh báo này",
+                "limit": "Bạn có thể đặt tối đa {max} cảnh báo. Hãy xóa một cái để thêm cái khác."
+            },
+            "values": {
+                "failures": "{count, plural, other {# lượt chạy}}",
+                "routine": "{count, plural, other {một tác vụ định kỳ thất bại # lần liên tiếp}}",
+                "approvals": "{count, plural, =24 {1 ngày} =48 {2 ngày} other {# giờ}}"
+            },
+            "sentence": {
+                "failures": "Báo cho tôi khi <countToken></countToken> {count, plural, other {thất bại}} trong <windowToken></windowToken>, cho <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "routine": "Báo cho tôi khi <countToken></countToken>, cho <scopeToken></scopeToken>, <channelToken></channelToken>.",
+                "approvals": "Báo cho tôi khi một phê duyệt chờ quá <countToken></countToken>, cho <scopeToken></scopeToken>, <channelToken></channelToken>."
+            },
+            "editor": {
+                "description": "Tự động lưu khi bạn chỉnh.",
+                "back": "Cảnh báo",
+                "delete": "Xóa cảnh báo",
+                "confirmTitle": "Xóa cảnh báo này?",
+                "confirmDescription": "Bạn sẽ không còn được báo khi việc đó xảy ra."
+            },
+            "loadFailed": "Không thể tải các cảnh báo của bạn.",
+            "retry": "Thử lại"
+        }
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Thông báo của coworker",
+        "email": {
+            "label": "Email",
+            "description": "Khi một coworker cần bạn hoặc gặp sự cố lúc bạn vắng mặt. Mỗi sự cố một email, tối đa 3 email mỗi ngày."
+        },
+        "saveFailed": "Không thể lưu tùy chọn",
+        "saving": "Đang lưu…",
+        "saved": "Đã lưu mọi thay đổi"
+    },
+    "notices": {
+        "slotsPaused": "Gói của bạn hiện có {slots, plural, other {# slot {provider}}}, nên {paused, plural, other {# tài khoản đã kết nối}} đang bị tạm dừng. Hãy thêm slot trong Thanh toán để {paused, plural, =1 {nó} other {chúng}} hoạt động trở lại.",
+        "workspaceBack": "Workspace của bạn đã hoạt động trở lại. Hãy kết nối lại tài khoản {provider} từ Cài đặt → Ứng dụng để các coworker của bạn dùng được lại.",
+        "trialEndsSoon": "Slot {provider} miễn phí của bạn kết thúc vào {endsAt, date, long}. Sau đó nó trở thành một slot trả phí trong gói của bạn. Hãy ngắt kết nối tài khoản từ Cài đặt → Ứng dụng trước thời điểm đó nếu bạn không muốn giữ nó.",
+        "trialEndedPlanInactive": "Slot {provider} miễn phí của bạn đã kết thúc trong khi gói của bạn không hoạt động, nên {account, select, none {tài khoản} other {{account}}} đang bị tạm dừng. Hãy thêm slot trong Thanh toán trong vòng một tuần để giữ lại, nếu không nó sẽ bị ngắt kết nối.",
+        "trialEndedDeclined": "Slot {provider} miễn phí của bạn đã kết thúc và thẻ bị từ chối, nên {account, select, none {tài khoản} other {{account}}} đang bị tạm dừng. Hãy thêm slot trong Thanh toán trong vòng một tuần để giữ lại, nếu không nó sẽ bị ngắt kết nối.",
+        "rateLimited": "{provider} đã yêu cầu {account, select, none {một trong các tài khoản của bạn} other {{account}}} chậm lại. Các coworker của bạn sẽ không dùng tài khoản này trong 24 giờ để tài khoản được an toàn.",
+        "signedOut": "{provider} đã đăng xuất {account, select, none {một trong các tài khoản của bạn} other {{account}}}. Hãy kết nối lại từ Cài đặt → Ứng dụng để các coworker của bạn dùng được lại.",
+        "budgetExhausted": "Credit {brand} của bạn trong tháng này đã hết. Các lượt chạy theo lịch và theo trigger trên model {brand} bị tạm dừng, và các coworker không thể mua dữ liệu lead, SEO hay mạng xã hội, cho đến khi credit được đặt lại hoặc bạn thêm credit.",
+        "rerunCreditNotIncluded": "Gói của bạn không gồm credit {brand}, nên các coworker không thể chạy trên model {brand} cũng như không thể mua dữ liệu lead, SEO hay mạng xã hội. Hãy chạy chúng trên AI của riêng bạn trong Nhà cung cấp AI, hoặc mua credit {brand}.",
+        "managedCreditOut": "Workspace này đã hết credit. Hãy liên hệ {manager} để có thêm: cho đến lúc đó, các lượt chạy theo lịch và theo trigger bị tạm dừng, và các coworker không thể mua dữ liệu lead, SEO hay mạng xã hội.",
+        "managedCreditNotGiven": "{manager} không cấp credit nào cho workspace này, nên các coworker không thể chạy trên model {manager} cũng như không thể mua dữ liệu lead, SEO hay mạng xã hội. Hãy chạy chúng trên AI của riêng bạn trong Nhà cung cấp AI.",
+        "vaultLost": "{app} đã ngừng hoạt động. Hãy kết nối lại trong Vault để các coworker của bạn dùng được lại.",
+        "runAlertFailures": "{count, plural, other {# lượt chạy}} thất bại trong {hours, select, 1 {1 giờ} 24 {24 giờ} other {7 ngày}} qua{agent, select, none {} other {, trên {agent}}}.",
+        "runAlertRoutine": "{count, plural, =1 {{routine} thất bại trên {agent}.} other {{routine} thất bại # lần liên tiếp trên {agent}.}}",
+        "runAlertApprovals": "{count, plural, other {# yêu cầu}} đã chờ hơn {hours, plural, =24 {1 ngày} =48 {2 ngày} other {# giờ}}{agent, select, none {} other {, trên {agent}}}."
+    }
+}

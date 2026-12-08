@@ -1,0 +1,154 @@
+{
+    "title": "Mức sử dụng",
+    "description": "Token, model và chi phí của mọi coworker, theo thời gian thực.",
+    "live": "Trực tiếp",
+    "truncated": "Chỉ hiển thị các lượt chạy gần nhất trong khoảng thời gian này. Hãy chọn khoảng ngắn hơn để xem tất cả.",
+    "lessThan": "<{amount}",
+    "noPrice": "Chưa có giá",
+    "noPriceHint": "Model này được nhà cung cấp tính phí (gói đăng ký, API key của bạn hoặc endpoint tùy chỉnh). {brand} đếm token của nó nhưng không thể tính giá.",
+    "runsCount": "{count, plural, other {# lượt chạy}}",
+    "coworker": {
+        "gone": "Coworker đã xóa"
+    },
+    "model": {
+        "unknown": "Model không xác định",
+        "subscription": "{model} (gói đăng ký)"
+    },
+    "starter": {
+        "member": "Thành viên",
+        "formerMember": "Thành viên cũ",
+        "one": {
+            "coworker": "Coworker khác",
+            "schedule": "Lịch chạy",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Tác vụ trên máy tính",
+            "api": "API",
+            "unknown": "Chưa ghi nhận"
+        },
+        "many": {
+            "coworker": "Các coworker khác",
+            "schedule": "Lịch chạy",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Các tác vụ trên máy tính",
+            "api": "API",
+            "unknown": "Chưa ghi nhận"
+        },
+        "sub": {
+            "coworker": "Công việc được ủy quyền",
+            "schedule": "Không có người đứng sau",
+            "webhook": "Bắt đầu từ bên ngoài",
+            "checkin": "Chief of Staff tự chạy",
+            "job": "Một tác vụ kết thúc trên máy tính",
+            "api": "API hoặc MCP client",
+            "unknown": "Các lượt chạy trước khi có theo dõi"
+        }
+    },
+    "pricing": {
+        "priced": "Có giá",
+        "unpriced": "Chưa có giá"
+    },
+    "period": {
+        "today": "Hôm nay",
+        "7d": "7 ngày qua",
+        "30d": "30 ngày qua",
+        "90d": "90 ngày qua",
+        "mtd": "Từ đầu tháng đến nay",
+        "range": "{from} - {to}",
+        "cancel": "Hủy",
+        "apply": "Áp dụng"
+    },
+    "filters": {
+        "coworkers": "Coworker",
+        "starters": "Người bắt đầu",
+        "models": "Model",
+        "pricing": "Chi phí",
+        "export": "Xuất CSV",
+        "remove": "Bỏ bộ lọc",
+        "clearAll": "Xóa tất cả",
+        "shown": "{shownText} trên {totalText} {total, plural, other {lượt chạy}}"
+    },
+    "kpi": {
+        "runs": "Lượt chạy",
+        "same": "Như trước",
+        "vsPrevious": "{percent}%<muted>so với trước</muted>",
+        "tokens": "Đầu vào · đầu ra",
+        "inOut": "{input} · {output}",
+        "tokensDetail": "Token đã đọc và đã ghi",
+        "notPriced": "Chưa có giá",
+        "notPricedDetail": "Gói đăng ký hoặc model tùy chỉnh",
+        "notRecorded": "Chưa ghi nhận",
+        "notRecordedDetail": "Không rõ người bắt đầu"
+    },
+    "chart": {
+        "spend": "Chi phí",
+        "tokens": "Token",
+        "total": {
+            "cost": "Tổng chi phí",
+            "tokens": "Tổng token"
+        },
+        "average": {
+            "hour": "Trung bình mỗi giờ",
+            "day": "Trung bình mỗi ngày",
+            "week": "Trung bình mỗi tuần"
+        },
+        "busiest": "{label} · cao nhất",
+        "soFar": "{label} · đến hiện tại",
+        "before": "Trước đó <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "Khác",
+        "by": {
+            "coworker": "Theo coworker",
+            "starter": "Theo người bắt đầu",
+            "model": "Theo model"
+        },
+        "granularity": {
+            "hour": "Theo giờ",
+            "day": "Theo ngày",
+            "week": "Theo tuần"
+        }
+    },
+    "rankings": {
+        "coworker": "Theo coworker",
+        "starter": "Người bắt đầu",
+        "model": "Theo model"
+    },
+    "coverage": {
+        "unpriced": "{count, plural, other {# lượt chạy dùng model mà {brand} không thể tính giá (gói đăng ký, key của bạn hoặc endpoint tùy chỉnh): token được đếm, chi phí không được tính.}}",
+        "unattributed": "{count, plural, other {# lượt chạy không có người bắt đầu được ghi nhận và không bao giờ bị tính cho một người.}}"
+    },
+    "runs": {
+        "title": "Lượt chạy",
+        "search": "Tìm lượt chạy",
+        "when": "Thời điểm",
+        "coworker": "Coworker",
+        "startedBy": "Người bắt đầu",
+        "model": "Model",
+        "input": "Đầu vào",
+        "output": "Đầu ra",
+        "cost": "Chi phí",
+        "running": "Đang chạy",
+        "inOut": "{input} vào · {output} ra",
+        "none": "Không có lượt chạy nào khớp với các bộ lọc này.",
+        "more": "Hiện thêm {count}"
+    },
+    "empty": {
+        "short": "Không có lượt chạy nào trong khoảng thời gian này."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Chưa có máy",
+            "description": "Mức sử dụng sẽ hiện khi máy của workspace chạy coworker đầu tiên."
+        },
+        "unreachable": {
+            "title": "Hiện chưa xem được mức sử dụng",
+            "description": "Máy của workspace không phản hồi. Trang sẽ tự làm mới ngay khi máy hoạt động lại."
+        },
+        "outdated": {
+            "title": "Mức sử dụng cần máy mới hơn",
+            "description": "Máy của workspace đang chạy phiên bản cũ hơn. Mức sử dụng sẽ hiện sau khi được cập nhật."
+        }
+    }
+}

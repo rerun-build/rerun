@@ -1,0 +1,230 @@
+{
+    "appAccount": {
+        "addAccount": "Thêm tài khoản",
+        "connectTitle": "Kết nối tài khoản {provider}",
+        "connectHint": "Kết nối một lần cho workspace, sau đó coworker nào cũng có thể hành động bằng tài khoản này.",
+        "connect": "Kết nối {provider}",
+        "actsAs": "Hành động với tư cách",
+        "accountName": "Tài khoản {provider}",
+        "selected": "Coworker này hành động bằng tài khoản này",
+        "lastAccount": "Hãy gỡ cài đặt {app} để xóa tài khoản cuối cùng của coworker này",
+        "appAccount": "Tài khoản {app}",
+        "needsAttention": "Cần chú ý trong {app}",
+        "wakeWhen": "Đánh thức coworker này khi",
+        "wakeWhenAccount": "Đánh thức coworker này từ {account} khi",
+        "done": "Xong",
+        "timing": {
+            "rightAway": "Ngay lập tức",
+            "everyFewHours": "Kiểm tra mỗi vài giờ"
+        },
+        "unavailable": "{app} chưa khả dụng trên workspace này.",
+        "wakeEvents": {
+            "message_received": "Có tin nhắn đến",
+            "accepted_invitation": "Một lời mời được chấp nhận",
+            "invitation_received": "Nhận được một lời mời"
+        },
+        "slackOwnApp": "Trên Slack, coworker là một ứng dụng riêng, mang tên của nó. Hãy thêm từ Slack Pro.",
+        "slackOpen": "Mở Slack Pro"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Đăng nhập",
+            "key": "Khóa API",
+            "stdio": "Cục bộ",
+            "app": "Tài khoản workspace",
+            "other": "Kết nối"
+        },
+        "description": {
+            "oauth": "Đăng nhập qua một cửa sổ bật lên bảo mật.",
+            "key": "Dán khóa API từ dịch vụ.",
+            "stdio": "Chạy cục bộ trên engine của bạn.",
+            "app": "Chọn một tài khoản đã kết nối với workspace.",
+            "other": "Không cần thông tin xác thực."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Ủy quyền thất bại",
+        "startFailed": "Không thể bắt đầu kết nối",
+        "startOAuthFailed": "Không thể bắt đầu OAuth",
+        "connectedAs": "Đã kết nối với tư cách {account}",
+        "connected": "Đã kết nối",
+        "retry": "Thử lại",
+        "secureTitle": "Kết nối bảo mật",
+        "secureBody": "Kết nối này do một trong các đối tác tin cậy của chúng tôi xử lý.",
+        "waiting": "Đang chờ ủy quyền…",
+        "connect": "Kết nối"
+    },
+    "credentialGuide": {
+        "title": "Cách lấy {label} của bạn"
+    },
+    "customMcp": {
+        "custom": "Tùy chỉnh",
+        "connect": "Kết nối",
+        "edit": "Chỉnh sửa {name}",
+        "remove": "Gỡ {name}",
+        "removeTitle": "Gỡ {name}?",
+        "removeDescription": "Coworker sẽ mất mọi công cụ mà máy chủ này cung cấp, và thông tin đăng nhập của nó sẽ bị xóa.",
+        "removeConfirm": "Gỡ",
+        "status": {
+            "connected": "Đã kết nối · {count, plural, other {# công cụ}}",
+            "needsAuth": "Cần đăng nhập",
+            "unreachable": "Không truy cập được",
+            "noAnswer": "Máy chủ không phản hồi."
+        }
+    },
+    "requestApp": {
+        "required": "Vui lòng mô tả ứng dụng bạn cần",
+        "sent": "Đã gửi yêu cầu. Cảm ơn bạn, chúng tôi sẽ xem xét.",
+        "title": "Yêu cầu một ứng dụng",
+        "description": "Hãy cho chúng tôi biết bạn cần ứng dụng nào và bạn sẽ dùng nó ra sao. Phần còn lại để chúng tôi lo.",
+        "placeholder": "Mô tả ứng dụng bạn cần…",
+        "cancel": "Hủy",
+        "send": "Gửi yêu cầu"
+    },
+    "alternatives": {
+        "label": "Cũng hoạt động với"
+    },
+    "configForm": {
+        "configured": "Đã cấu hình {name}",
+        "connectTitle": "Kết nối {name}",
+        "signInOAuth": "Đăng nhập vào {name} để agent của bạn có thể dùng nó.",
+        "signInManaged": "Đăng nhập bằng {name} để agent của bạn có thể dùng nó. {brand} lo phần kết nối cho bạn.",
+        "setUp": "Thiết lập {name}",
+        "authentication": "Xác thực",
+        "backToMethods": "Quay lại các phương thức",
+        "connecting": "Đang kết nối…",
+        "connect": "Kết nối",
+        "installing": "Đang cài đặt…",
+        "chooseAccount": "Chọn một tài khoản",
+        "install": "Cài đặt",
+        "noTarget": "Dịch vụ này cần đăng nhập nhưng không trả về đích kết nối nào.",
+        "missingFields": "Vẫn còn thiếu một số trường bắt buộc."
+    },
+    "fields": {
+        "selectPlaceholder": "Chọn…",
+        "chooseFile": "hoặc chọn tệp",
+        "dropFile": "Thả tệp để điền vào trường này",
+        "fileTooLarge": "Tệp này quá lớn để làm thông tin xác thực."
+    },
+    "installed": {
+        "title": "Đã cài đặt {name}",
+        "nextTurn": "Khả dụng ở lượt tiếp theo: {tools}"
+    },
+    "list": {
+        "addAccount": "Thêm tài khoản",
+        "needsSignIn": "Cần đăng nhập",
+        "needsSetup": "Cần thiết lập",
+        "add": "Thêm"
+    },
+    "suggestion": {
+        "loading": "Đang tải các ứng dụng được gợi ý…",
+        "loadFailed": "Không thể tải {name}.",
+        "notFoundSkipped": "Không tìm thấy trong danh mục, đã bỏ qua.",
+        "notNow": "Để sau",
+        "unreachable": "Không thể truy cập coworker này từ cuộc trò chuyện này.",
+        "connect": "Kết nối",
+        "cancel": "Hủy",
+        "connected": "Đã kết nối {name}",
+        "reconnect": "Kết nối lại",
+        "notFound": "Không tìm thấy trong danh mục.",
+        "skipped": "Đã bỏ qua.",
+        "skip": "Bỏ qua",
+        "finish": "Hoàn tất",
+        "nextApp": "Ứng dụng tiếp theo",
+        "fromVault": "Đã có trong Vault",
+        "useAccount": "Dùng {label}",
+        "connectNew": "Tài khoản mới",
+        "otherAccountHint": "Hãy đăng xuất khỏi {name} trong trình duyệt này trước để chọn tài khoản khác.",
+        "computer": {
+            "divider": "Hoặc miễn phí",
+            "or": "Hoặc",
+            "use": "Dùng {site} trên máy tính",
+            "chosenTitle": "Trên máy tính, trong {site}",
+            "chosenHint": "Tôi mở nó và giao phần đăng nhập cho bạn."
+        }
+    },
+    "signInPopup": {
+        "connecting": "Đang kết nối với {name}…",
+        "connected": "Đã kết nối. Bạn có thể đóng cửa sổ này.",
+        "connectedAs": "Đã kết nối với tư cách {account}. Bạn có thể đóng cửa sổ này."
+    },
+    "categories": {
+        "payments": "Thanh toán",
+        "ecommerce": "Thương mại điện tử",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Phân tích",
+        "dev": "Nhà phát triển",
+        "productivity": "Năng suất",
+        "other": "Khác"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Đang kiểm tra",
+            "success": "Đạt",
+            "danger": "Thất bại",
+            "warning": "Không phản hồi"
+        },
+        "step": {
+            "key": "Khóa",
+            "server": "Máy chủ",
+            "tools": "Công cụ"
+        },
+        "running": {
+            "key": "Đang kiểm tra khóa…",
+            "server": "Đang kết nối đến máy chủ…",
+            "tools": "Đang liệt kê công cụ…"
+        },
+        "value": {
+            "key": "Khóa đầy đủ"
+        },
+        "problem": {
+            "masked": {
+                "title": "Khóa này có vẻ đã bị che.",
+                "detail": "Hãy sao chép khóa đầy đủ từ {name}."
+            },
+            "rejected": {
+                "title": "{name} đã từ chối khóa này.",
+                "detail": "Hãy kiểm tra xem bạn đã sao chép đúng khóa chưa."
+            },
+            "forbidden": {
+                "title": "Thiếu quyền.",
+                "detail": "Khóa này không thể đọc tài khoản {name} của bạn."
+            },
+            "unreachable": {
+                "title": "Không truy cập được máy chủ.",
+                "detail": "Không có phản hồi nào tại {host}."
+            },
+            "outage": {
+                "title": "{name} không phản hồi.",
+                "detail": "Khóa vẫn được giữ lại. Hãy thử lại sau một phút."
+            },
+            "failed": {
+                "title": "{name} không vượt qua bài kiểm tra.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Kiểm tra kết nối đạt.",
+        "connected": "{name} đã được kết nối",
+        "tools": "{count, plural, other {# công cụ}}",
+        "badge": {
+            "testing": "Đang kiểm tra",
+            "connected": "Đã kết nối",
+            "notTested": "Chưa kiểm tra",
+            "notConnected": "Chưa kết nối"
+        },
+        "close": "Đóng",
+        "tryAgain": "Thử lại"
+    },
+    "thirdParty": {
+        "filter": "Lọc",
+        "direct": "Trực tiếp",
+        "premium": "Premium",
+        "through": "Đi qua {name}",
+        "directHint": "Không qua bên thứ ba",
+        "premiumHint": "Ứng dụng trả phí như LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, other {# ứng dụng bị bộ lọc ẩn}}",
+        "clearFilters": "Xóa bộ lọc"
+    }
+}

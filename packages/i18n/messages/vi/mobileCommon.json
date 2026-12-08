@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "Hôm nay",
+        "yesterday": "Hôm qua",
+        "now": "vừa xong",
+        "minutesAgo": "{count} phút",
+        "hoursAgo": "{count} giờ",
+        "daysAgo": "{count} ngày"
+    },
+    "actions": {
+        "close": "Đóng",
+        "cancel": "Hủy",
+        "done": "Xong",
+        "share": "Chia sẻ",
+        "update": "Cập nhật"
+    },
+    "errors": {
+        "tryAgainShortly": "Hãy thử lại sau giây lát.",
+        "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+        "requestFailed": "Yêu cầu thất bại với mã {status}",
+        "uploadFailed": "Tải lên thất bại với mã {status}"
+    },
+    "unread": "Chưa đọc",
+    "viewer": {
+        "shareFailed": "Không thể chia sẻ tệp",
+        "noPreview": "Không có bản xem trước cho tệp này. Hãy chia sẻ để mở trong ứng dụng khác.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Đã có trong Vault",
+        "useAccount": "Dùng {label}",
+        "manageBox": "Bạn không quản lý Box của coworker này",
+        "lendFailed": "Không thể dùng tài khoản này"
+    }
+}

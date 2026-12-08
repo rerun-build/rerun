@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Không tìm thấy bảng",
+        "deleteRowsFailed": "Không thể xóa các dòng",
+        "saveRowFailed": "Không thể lưu dòng này",
+        "deleteTableFailed": "Không thể xóa bảng",
+        "purgeTableFailed": "Không thể dọn sạch bảng",
+        "addViewFailed": "Không thể thêm chế độ xem này",
+        "deleteViewFailed": "Không thể xóa chế độ xem này",
+        "saveWidthFailed": "Không thể lưu độ rộng cột này",
+        "unavailable": "Cơ sở dữ liệu không khả dụng",
+        "tryAgain": "Thử lại",
+        "rowCount": "{count, plural, other {{total} dòng}}",
+        "rowCountFound": "{count, plural, other {Tìm thấy {total} dòng}}",
+        "noRows": "Không có dòng nào",
+        "noSearchMatch": "Không có dòng nào khớp với tìm kiếm này.",
+        "tableEmpty": "Bảng này đang trống."
+    },
+    "pagination": {
+        "count": "Số lượng <value>{count}</value>",
+        "rowsPerPage": "Số dòng mỗi trang",
+        "perPage": "{size} mỗi trang",
+        "range": "{range} trên {total}",
+        "firstPage": "Trang đầu",
+        "previousPage": "Trang trước",
+        "nextPage": "Trang sau",
+        "lastPage": "Trang cuối"
+    },
+    "toolbar": {
+        "selected": "{count, plural, other {# đã chọn}}",
+        "deleteRowTitle": "Xóa dòng này?",
+        "deleteRowsTitle": "Xóa {count} dòng?",
+        "deleteRowDescription": "Dòng này sẽ bị xóa vĩnh viễn khỏi bảng. Không thể hoàn tác.",
+        "deleteRowsDescription": "Các dòng này sẽ bị xóa vĩnh viễn khỏi bảng. Không thể hoàn tác.",
+        "delete": "Xóa",
+        "clearSelection": "Bỏ chọn",
+        "search": "Tìm kiếm",
+        "searchRows": "Tìm dòng",
+        "clearSearch": "Xóa tìm kiếm",
+        "tableActions": "Thao tác với bảng",
+        "export": "Xuất",
+        "purgeTable": "Dọn sạch bảng",
+        "deleteTable": "Xóa bảng"
+    },
+    "viewBar": {
+        "allRows": "Tất cả dòng",
+        "viewOptions": "Tùy chọn của {name}",
+        "editView": "Chỉnh sửa chế độ xem",
+        "deleteView": "Xóa chế độ xem",
+        "addView": "Thêm chế độ xem",
+        "addNewView": "Thêm chế độ xem mới",
+        "expand": "Mở rộng",
+        "deleteViewTitle": "Xóa chế độ xem \"{name}\"?",
+        "deleteViewDescription": "Chỉ chế độ xem bị xóa. Các dòng của bảng vẫn giữ nguyên."
+    },
+    "layouts": {
+        "table": "Bảng",
+        "list": "Danh sách",
+        "gallery": "Thư viện",
+        "board": "Bảng kanban"
+    },
+    "table": {
+        "selectAllRows": "Chọn tất cả dòng trên trang này",
+        "selectRow": "Chọn dòng",
+        "sources": "Nguồn",
+        "resizeColumn": "Đổi kích thước {column}",
+        "openRow": "Mở dòng này"
+    },
+    "cell": {
+        "yes": "Có",
+        "no": "Không"
+    },
+    "board": {
+        "moveFailed": "Không thể di chuyển dòng này",
+        "unavailable": "Bảng kanban không khả dụng",
+        "showMore": "Xem thêm {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Đã xác minh",
+                "detail": "Hộp thư tồn tại"
+            },
+            "unconfirmed": {
+                "label": "Chưa xác nhận",
+                "detail": "Hộp thư chưa được xác nhận"
+            },
+            "invalid": {
+                "label": "Không hợp lệ",
+                "detail": "Hộp thư không tồn tại"
+            }
+        },
+        "openSource": "Mở nguồn",
+        "verified": "Đã xác minh",
+        "row": "Dòng",
+        "cellLabel": "Nguồn: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Chưa có bảng dùng chung",
+        "emptyDescription": "Mọi coworker của workspace đều đọc và ghi cơ sở dữ liệu này. Khi cần một bản ghi chung (danh mục, hàng đợi, danh sách mà nhiều coworker cùng xử lý), họ sẽ tạo bảng tại đây để bạn xem bất cứ lúc nào.",
+        "unreachable": "Không thể kết nối đến máy của workspace này."
+    },
+    "attachments": {
+        "title": "Tệp",
+        "privacy": "Chỉ thành viên của workspace này mới thấy các tệp này",
+        "summary": "Đã xác minh {verified} trên {total} · chỉ thành viên",
+        "request": "Yêu cầu một tệp",
+        "requestPlaceholder": "Nhập tên tệp cần yêu cầu",
+        "add": "Thêm",
+        "upload": "Tải lên",
+        "drop": "Thả bản ghi màn hình, ảnh hoặc PDF vào đây",
+        "browse": "Duyệt tệp",
+        "dropOverlay": "Thả để đính kèm vào dòng này",
+        "unsupported": "Chỉ có thể đính kèm bản ghi màn hình, ảnh và PDF vào một dòng.",
+        "uploadFailed": "Không thể tải tệp này lên.",
+        "waiting": "Đang chờ tệp",
+        "uploading": "Đang tải lên · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Tải xuống",
+        "remove": "Gỡ",
+        "more": "Thao tác khác",
+        "status": {
+            "requested": "Đã yêu cầu",
+            "received": "Đã nhận",
+            "verified": "Đã xác minh",
+            "change": "Đổi trạng thái"
+        }
+    }
+}

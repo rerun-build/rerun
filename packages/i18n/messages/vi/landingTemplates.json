@@ -1,0 +1,25 @@
+{
+    "price": {
+        "free": "Miễn phí",
+        "monthly": "{amount}/tháng",
+        "useForFree": "Dùng miễn phí",
+        "hire": "{count, plural, other {Thuê # coworker này · {price}}}",
+        "hireCard": "Thuê · {price}"
+    },
+    "categories": {
+        "agencies": "Agency",
+        "ecommerce": "Thương mại điện tử",
+        "saas": "SaaS",
+        "sales": "Bán hàng",
+        "recruiting": "Tuyển dụng",
+        "real-estate": "Bất động sản",
+        "legal": "Pháp lý và tuân thủ",
+        "creators": "Nhà sáng tạo",
+        "productivity": "Năng suất",
+        "other": "Khác"
+    },
+    "connectors": {
+        "none": "Không cần ứng dụng",
+        "label": "Ứng dụng: {apps}"
+    }
+}

@@ -1,0 +1,435 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "Đã bao gồm",
+            "plan": "Gói",
+            "key": "Khóa API"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude Pro hoặc Max",
+                "hint": "Đăng nhập bằng tài khoản Claude của bạn"
+            },
+            "codex": {
+                "title": "ChatGPT Plus hoặc Pro",
+                "hint": "Đăng nhập bằng tài khoản ChatGPT của bạn"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Các model Claude, tính phí theo token"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "Các model GPT, tính phí theo token"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Các model Gemini, tính phí theo token"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "Mọi model chỉ với một khóa"
+            },
+            "opencode": {
+                "title": "OpenCode Go hoặc Console",
+                "hint": "Dán khóa OpenCode của bạn"
+            },
+            "custom": {
+                "title": "Endpoint tùy chỉnh",
+                "hint": "Ollama, LM Studio, vLLM hoặc bất kỳ máy chủ nào tương thích OpenAI"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "Đăng nhập bằng tài khoản xAI của bạn"
+            }
+        },
+        "summary": "{kind} · {count, plural, other {# model}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "Credit {brand} đang tạm dừng",
+        "creditNotIncluded": "Gói của bạn không bao gồm",
+        "creditUsed": "Đã dùng {percent}% credit của tháng này",
+        "creditUsedUpOn": "Đã dùng hết credit tháng này, có lại vào {date}",
+        "creditUsedUpNextMonth": "Đã dùng hết credit tháng này, có lại vào tháng sau",
+        "creditBackOn": "vào {date}",
+        "creditBackNextMonth": "vào tháng sau",
+        "windows": {
+            "session": "Phiên",
+            "fiveHour": "5 giờ",
+            "weekly": "Hằng tuần",
+            "monthly": "Hằng tháng",
+            "modelWeekly": "{label} hằng tuần",
+            "modelWeeklyUnnamed": "Model hằng tuần",
+            "monthlyCredit": "Credit hằng tháng",
+            "credit": "Credit"
+        },
+        "windowResets": "đặt lại {when}",
+        "tiers": {
+            "fast": "Nhanh và rẻ",
+            "smart": "Thông minh nhất"
+        },
+        "opencodePlan": {
+            "go": "Đã bao gồm trong Go",
+            "console": "Credit Console",
+            "free": "Miễn phí"
+        },
+        "unavailable": {
+            "opencodeRetired": "OpenCode không còn cung cấp",
+            "codexOutdated": "Codex CLI trên box này đã cũ",
+            "notInChatgptPlan": "Không có trong gói ChatGPT của bạn",
+            "notInGrokPlan": "Không có trong gói Grok của bạn"
+        },
+        "pricePerMillion": "{input} vào · {output} ra /M",
+        "guide": {
+            "anthropic": {
+                "title": "Cách lấy khóa Anthropic của bạn",
+                "step1": "Mở [Anthropic Console](https://console.anthropic.com/settings/keys) và đăng nhập.",
+                "step2": "Nhấp **Create Key** và đặt tên, ví dụ \"{brand}\".",
+                "step3": "Sao chép khóa (bắt đầu bằng `sk-ant-`) và dán vào ô phía trên. Khóa chỉ hiển thị một lần."
+            },
+            "openai": {
+                "title": "Cách lấy khóa OpenAI của bạn",
+                "step1": "Mở [OpenAI API keys](https://platform.openai.com/api-keys) và đăng nhập.",
+                "step2": "Nhấp **Create new secret key** và đặt tên, ví dụ \"{brand}\".",
+                "step3": "Sao chép khóa (bắt đầu bằng `sk-`) và dán vào ô phía trên. Khóa chỉ hiển thị một lần."
+            },
+            "google": {
+                "title": "Cách lấy khóa Google của bạn",
+                "step1": "Mở [Google AI Studio](https://aistudio.google.com/apikey) và đăng nhập bằng tài khoản Google của bạn.",
+                "step2": "Nhấp **Create API key** và chọn một dự án Google Cloud.",
+                "step3": "Sao chép khóa và dán vào ô phía trên."
+            },
+            "openrouter": {
+                "title": "Cách lấy khóa OpenRouter của bạn",
+                "step1": "Mở [OpenRouter keys](https://openrouter.ai/keys) và đăng nhập.",
+                "step2": "Nhấp **Create API Key**, và nạp thêm credit nếu số dư của bạn đã hết.",
+                "step3": "Sao chép khóa (bắt đầu bằng `sk-or-`) và dán vào ô phía trên. Khóa chỉ hiển thị một lần."
+            },
+            "opencode": {
+                "title": "Cách lấy khóa OpenCode của bạn",
+                "step1": "Mở [OpenCode](https://opencode.ai/auth) và đăng nhập.",
+                "step2": "Đăng ký **OpenCode Go**, hoặc nạp credit để dùng các model Console.",
+                "step3": "Tạo một khóa API, sao chép (bắt đầu bằng `oc_sk_`) và dán vào ô phía trên."
+            }
+        },
+        "creditManagedUsed": "Đã dùng {percent}% credit",
+        "creditManagedUsedUp": "Đã dùng hết credit",
+        "creditBackManaged": "khi được nạp thêm"
+    },
+    "noPlan": {
+        "trialText": "Bắt đầu dùng thử miễn phí để kết nối gói Claude, gói ChatGPT hoặc khóa API của riêng bạn.",
+        "subscribeText": "Đăng ký để kết nối gói Claude, gói ChatGPT hoặc khóa API của riêng bạn.",
+        "startTrial": "Dùng thử miễn phí",
+        "subscribe": "Đăng ký"
+    },
+    "baseUrl": {
+        "label": "Base URL tùy chỉnh",
+        "helper": "Gửi yêu cầu đến bộ định tuyến tương thích OpenRouter của riêng bạn",
+        "inputLabel": "Base URL của OpenRouter"
+    },
+    "planLimits": {
+        "title": "Mức sử dụng gói",
+        "empty": "Mức sử dụng sẽ hiển thị ở đây sau lượt chạy tiếp theo trên gói này.",
+        "updatedJustNow": "Vừa cập nhật",
+        "updatedAgo": "Cập nhật {age} trước",
+        "used": "Đã dùng {percent}",
+        "usedWithReset": "Đã dùng {percent}, {reset}",
+        "resetsToday": "đặt lại lúc {time}",
+        "resetsOn": "đặt lại {day} lúc {time}"
+    },
+    "meter": {
+        "planLimit": "Đã dùng giới hạn {name}",
+        "monthlyCredits": "Đã dùng credit hằng tháng"
+    },
+    "providerPicker": {
+        "added": "Đã thêm"
+    },
+    "status": {
+        "paused": "Tạm dừng",
+        "notIncluded": "Không bao gồm",
+        "creditsUsedUp": "Đã hết credit",
+        "signInAgain": "Đăng nhập lại",
+        "keyRejected": "Khóa bị từ chối",
+        "keyMissing": "Thiếu khóa",
+        "ready": "Sẵn sàng"
+    },
+    "subtitle": {
+        "included": "Đã bao gồm trong gói của bạn",
+        "notIncluded": "Không bao gồm trong gói của bạn",
+        "apiKey": "Khóa API {provider}"
+    },
+    "key": {
+        "label": "Khóa API",
+        "placeholder": "Dán khóa của bạn"
+    },
+    "name": {
+        "label": "Tên",
+        "helper": "Hiển thị trong bộ chọn model của mọi coworker"
+    },
+    "becomesDefault": "Kết nối này sẽ trở thành mặc định của workspace: mọi coworker chưa có model riêng sẽ chạy trên nó.",
+    "connecting": "Đang kết nối…",
+    "errors": {
+        "nameRequired": "Hãy đặt tên cho kết nối này",
+        "createFailed": "Không thể tạo kết nối",
+        "renameFailed": "Không thể đổi tên kết nối",
+        "saveFailed": "Không thể lưu",
+        "startFailed": "Không thể bắt đầu kết nối",
+        "saveTokenFailed": "Không thể lưu token",
+        "saveConnectionFailed": "Không thể lưu kết nối",
+        "codeExpired": "Mã đã hết hạn, hãy bắt đầu lại",
+        "deleteFailed": "Không thể xóa kết nối",
+        "defaultFailed": "Không thể đổi model mặc định",
+        "backupsFailed": "Không thể lưu các model dự phòng"
+    },
+    "addProvider": {
+        "addKey": "Thêm khóa"
+    },
+    "remove": {
+        "button": "Gỡ {name}",
+        "confirmTitle": "Gỡ {name}?",
+        "confirm": "Gỡ",
+        "removed": "Đã gỡ {name}",
+        "checking": "Đang kiểm tra những gì còn chạy trên đó…",
+        "fallBack": {
+            "agents": "{agents} sẽ chuyển về model mặc định của workspace.",
+            "automations": "{count, plural, other {# tự động hóa}} sẽ chuyển về model mặc định của workspace.",
+            "both": "{agents} và {count, plural, other {# tự động hóa}} sẽ chuyển về model mặc định của workspace."
+        },
+        "holdsDefault": "Nó đang là model mặc định của workspace, và mặc định này sẽ bị xóa: mọi coworker chưa chọn model sẽ chuyển về {brand}.",
+        "nothingRuns": "Thông tin xác thực sẽ bị gỡ khỏi Box. Không có gì đang chạy trên đó.",
+        "released": {
+            "agents": "{agents} giờ chạy trên model mặc định của workspace.",
+            "automations": "{count, plural, other {# tự động hóa}} giờ chạy trên model mặc định của workspace.",
+            "both": "{agents} và {count, plural, other {# tự động hóa}} giờ chạy trên model mặc định của workspace."
+        },
+        "defaultCleared": "Model mặc định của workspace đã bị xóa."
+    },
+    "customModels": {
+        "remove": "Gỡ",
+        "add": "Thêm",
+        "addCustom": "Thêm model tùy chỉnh",
+        "openrouterHint": "Thêm bất kỳ model id nào của OpenRouter (ví dụ <mono>x-ai/grok-4</mono>).",
+        "serverHint": "Thêm một model mà máy chủ có chạy nhưng không liệt kê (ví dụ <mono>llama3.3:70b</mono>).",
+        "idPlaceholder": "model id"
+    },
+    "models": {
+        "title": "Model",
+        "defaultModel": "Model mặc định",
+        "turnOff": "Tắt {model}",
+        "turnOn": "Bật {model}",
+        "lockDefault": "Đây là model mặc định. Hãy chọn một model mặc định khác trước.",
+        "lockLast": "Coworker cần ít nhất một model từ nguồn này.",
+        "lockCustom": "Model tùy chỉnh. Hãy gỡ nó ở bên dưới.",
+        "availableEmpty": "Kéo một model vào đây để coworker có thể dùng.",
+        "hidden": "Đã tắt",
+        "hiddenEmpty": "Kéo một model vào đây để coworker không dùng nó.",
+        "picker": {
+            "title": "Trong bộ chọn model",
+            "hint": "Coworker thấy chúng theo thứ tự này."
+        },
+        "hiddenHint": "Coworker không thể chọn các model này."
+    },
+    "opencode": {
+        "goTitle": "Đã bao gồm trong OpenCode Go",
+        "goHint": "Do gói Go của bạn chi trả. Các model miễn phí sẽ tắt cho đến khi bạn bật.",
+        "consoleTitle": "Console, trả bằng credit của bạn",
+        "consoleHint": "Tính phí theo token, tắt cho đến khi bạn bật một model.",
+        "included": "Đã bao gồm",
+        "credits": "Credit",
+        "free": "Miễn phí",
+        "new": "Mới",
+        "noVision": "Không có thị giác",
+        "search": "Tìm model",
+        "emptySection": "Hiện OpenCode không liệt kê model nào ở đây.",
+        "noMatch": "Không có model nào khớp với “{query}”."
+    },
+    "detail": {
+        "readOnly": "{reason}.",
+        "keyReplaced": "Đã thay khóa",
+        "signedInAgain": "Đã đăng nhập lại",
+        "creditsTitle": "Credit của tháng này",
+        "topUp": "Nạp thêm",
+        "creditsUsedUpOn": "Các coworker chạy trên {brand} sẽ tạm dừng cho đến khi credit có lại vào {date}. Hãy nạp thêm hoặc chọn một model mặc định khác để họ tiếp tục.",
+        "creditsUsedUpNextMonth": "Các coworker chạy trên {brand} sẽ tạm dừng cho đến khi credit có lại vào tháng sau. Hãy nạp thêm hoặc chọn một model mặc định khác để họ tiếp tục.",
+        "creditsIncluded": "Đi kèm gói {brand} của bạn. Không cần khóa, không cần thiết lập.",
+        "creditsNotIncluded": "Gói của bạn không bao gồm credit {brand}. Hãy thêm một gói hoặc một API key và chọn làm mặc định để các coworker tiếp tục làm việc, hoặc nạp thêm credit {brand}.",
+        "signInRejected": "Lần đăng nhập này bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
+        "signInExpired": "Lần đăng nhập này đã hết hạn. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
+        "reconnected": "Các coworker của bạn đã chạy lại",
+        "keyRejected": "Key này bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn dán một key mới.",
+        "keyMissing": "Chưa có key nào. Các coworker dùng nó sẽ dừng cho đến khi bạn dán một key."
+    },
+    "panel": {
+        "adminOnly": "Chỉ quản trị viên mới có thể thay đổi các nhà cung cấp AI",
+        "groups": {
+            "default": "Model mặc định",
+            "backups": "Dự phòng",
+            "included": "Đã bao gồm",
+            "plans": "Gói đăng ký của bạn",
+            "keys": "API key của bạn",
+            "noPlan": "Gói đăng ký và API key của bạn"
+        },
+        "pitch": {
+            "plans": "Đã dùng {tools}? Các coworker của bạn có thể chạy trên gói của bạn.",
+            "keysWithCustom": "Trả tiền trực tiếp cho nhà cung cấp theo token, hoặc chạy model của riêng bạn.",
+            "keys": "Trả tiền trực tiếp cho nhà cung cấp theo token."
+        },
+        "default": {
+            "via": "Qua {source}. Các coworker không có model riêng sẽ chạy trên đó.",
+            "pausedPick": "Credit {brand} đang tạm dừng, nên các coworker không có model riêng cũng tạm dừng. Hãy chọn model khác để tiếp tục.",
+            "pausedAdd": "Credit {brand} đang tạm dừng, nên các coworker không có model riêng cũng tạm dừng. Hãy thêm một gói hoặc một API key để tiếp tục.",
+            "notIncludedPick": "Gói của bạn không bao gồm credit {brand}, nên các coworker không có model riêng không thể chạy. Hãy chọn model khác để tiếp tục.",
+            "notIncludedAdd": "Gói của bạn không bao gồm credit {brand}, nên các coworker không có model riêng không thể chạy. Hãy thêm một gói hoặc một API key để tiếp tục.",
+            "usedUpOnPick": "Credit {brand} đã hết cho đến khi có lại vào {date}, nên các coworker không có model riêng đang tạm dừng. Hãy chọn model khác để tiếp tục.",
+            "usedUpOnAdd": "Credit {brand} đã hết cho đến khi có lại vào {date}, nên các coworker không có model riêng đang tạm dừng. Hãy thêm một gói hoặc một API key để tiếp tục.",
+            "usedUpNextMonthPick": "Credit {brand} đã hết cho đến khi có lại vào tháng sau, nên các coworker không có model riêng đang tạm dừng. Hãy chọn model khác để tiếp tục.",
+            "usedUpNextMonthAdd": "Credit {brand} đã hết cho đến khi có lại vào tháng sau, nên các coworker không có model riêng đang tạm dừng. Hãy thêm một gói hoặc một API key để tiếp tục.",
+            "stopped": "Các coworker không có model riêng đã dừng. Hãy sửa {source} hoặc chọn model khác.",
+            "noOtherModel": "Chưa có model nào khác sẵn sàng. Hãy thêm một gói hoặc một API key trước.",
+            "change": "Thay đổi"
+        },
+        "backups": {
+            "add": "Thêm dự phòng",
+            "rank": "{rank, selectordinal, other {thứ #}} · qua {source}",
+            "rankNotReady": "{rank, selectordinal, other {thứ #}} · {source} chưa sẵn sàng, đã bỏ qua",
+            "moveUp": "Chuyển {model} lên",
+            "moveDown": "Chuyển {model} xuống",
+            "remove": "Xóa {model}",
+            "full": "Tối đa {max} dự phòng",
+            "noneLeft": "Chưa có model nào khác sẵn sàng. Hãy thêm một gói hoặc một API key trước.",
+            "credit": {
+                "title": "Credit {brand} làm phương án cuối cùng",
+                "description": "Chỉ khi mọi gói đã hết"
+            }
+        },
+        "addSubscription": "Thêm gói đăng ký",
+        "addApiKey": "Thêm API key"
+    },
+    "chatgpt": {
+        "allowStep": "Cho phép đăng nhập bằng mã trong ChatGPT",
+        "openSettings": "Mở cài đặt ChatGPT",
+        "alreadyOn": "Đã bật sẵn rồi",
+        "codeStep": "Nhập mã trên OpenAI",
+        "remarks": {
+            "connected": "Xong rồi!",
+            "starting": "Đang lấy mã",
+            "expired": "Mã đó đã hết hạn.",
+            "stuck": "Vẫn chưa có phản hồi từ OpenAI.",
+            "waiting": "Đang chờ OpenAI",
+            "grabCode": "Giờ hãy lấy một mã.",
+            "turnOn": "Chỉ cần bật một lần."
+        },
+        "setting": {
+            "path": "Vị trí của cài đặt trong ChatGPT",
+            "settings": "Cài đặt",
+            "security": "Bảo mật",
+            "deviceCode": "Bật ủy quyền bằng mã thiết bị cho Codex"
+        },
+        "adminSwitches": "Quản trị viên ChatGPT của bạn bật nó cho cả workspace. <copy></copy>",
+        "plusOrPro": "Tôi dùng Plus hoặc Pro",
+        "businessQuestion": "Dùng ChatGPT Business hoặc Enterprise?",
+        "copyCode": "Sao chép mã",
+        "enterCode": "Nhập mã trên <link>trang của OpenAI</link> và phê duyệt. Cửa sổ này sẽ tự nhận.",
+        "opening": "OpenAI đang mở trong một tab mới",
+        "gettingCode": "Đang lấy mã…",
+        "newCode": "Lấy mã mới",
+        "getCode": "Lấy mã",
+        "stuck": {
+            "expiredAdmin": "Mã đã hết hạn. Có thể quản trị viên của bạn chưa cho phép đăng nhập bằng mã. <copy></copy>",
+            "errorAdmin": "Có lỗi trên trang của OpenAI? Có thể quản trị viên của bạn chưa cho phép đăng nhập bằng mã. <copy></copy>",
+            "expiredSelf": "Mã đã hết hạn. Có thể đăng nhập bằng mã vẫn đang tắt: hãy bật trong <link>Cài đặt → Bảo mật</link>, rồi lấy mã mới.",
+            "errorSelf": "Có lỗi trên trang của OpenAI? Có thể đăng nhập bằng mã vẫn đang tắt: hãy bật trong <link>Cài đặt → Bảo mật</link>, rồi nhập lại mã."
+        },
+        "copied": "Đã sao chép",
+        "copyMessage": "Sao chép một tin nhắn để gửi họ",
+        "adminMessage": "Chào bạn! Bạn có thể bật \"Bật ủy quyền bằng mã thiết bị cho Codex\" trong cài đặt workspace ChatGPT của chúng ta được không? Mình cần nó để kết nối gói ChatGPT của mình với {brand}."
+    },
+    "claude": {
+        "remarks": {
+            "idle": "Mình sẽ chờ ngay đây.",
+            "waiting": "Hãy dán mã Claude đã đưa cho bạn.",
+            "checking": "Đang kiểm tra",
+            "connected": "Xong rồi!"
+        },
+        "approveStep": "Phê duyệt {brand} trên Claude",
+        "opening": "Claude đang mở trong một tab mới",
+        "openAgain": "Mở lại Claude",
+        "open": "Mở Claude",
+        "pasteStep": "Dán mã",
+        "checkingCode": "Đang kiểm tra mã…",
+        "codeAccepted": "Mã đã được chấp nhận",
+        "codePlaceholder": "Mã từ Claude",
+        "paste": "Dán",
+        "pasteHint": "Dán vào ô bằng ⌘V hoặc Ctrl+V."
+    },
+    "nameStep": {
+        "title": "Đặt tên",
+        "remark": "Việc cuối cùng: một cái tên.",
+        "fieldLabel": "Tên kết nối",
+        "saving": "Đang lưu…",
+        "done": "Xong",
+        "helper": "Hiện trong bộ chọn model của mọi coworker."
+    },
+    "letsGo": "Bắt đầu thôi",
+    "custom": {
+        "server": "Máy chủ",
+        "other": "Khác",
+        "baseUrl": "Base URL",
+        "checkingAddress": "Đang kiểm tra máy chủ tại địa chỉ này…",
+        "keyOptionalPlaceholder": "Không cần với máy chủ cục bộ",
+        "modelId": "ID model",
+        "connect": "Kết nối",
+        "endpoint": "Endpoint",
+        "contextWindow": "Cửa sổ ngữ cảnh",
+        "contextWindowHelper": "Tính bằng token, cho các model mà máy chủ không tự xác định kích thước",
+        "vision": "Model nhìn được hình ảnh",
+        "visionHelper": "Ảnh chụp màn hình và máy tính cần tính năng này",
+        "responsesApi": "Dùng Responses API",
+        "responsesApiHelper": "Cho các model suy luận từ chối công cụ qua chat, như GPT trên Azure",
+        "probe": {
+            "unreachableCloud": "Không thể kết nối đến {host}. Nó phải là một địa chỉ công khai có phản hồi.",
+            "unreachableLocal": "Không thể kết nối đến {host}. Hãy kiểm tra máy chủ đang chạy và engine có thể truy cập được.",
+            "unauthorized": "Máy chủ đã từ chối key này. Hãy kiểm tra key đã được sao chép đầy đủ.",
+            "forbiddenNoKey": "Máy chủ từ chối yêu cầu không có key ({status}). Phía sau một tunnel, Ollama cần --http-host-header localhost:11434 trên tunnel. Phía sau Cloudflare Access, hãy thêm service token của nó vào header. Nếu không, hãy dán key mà máy chủ yêu cầu.",
+            "notListed": "Máy chủ này không liệt kê các model của nó. Hãy nhập id của model cần chạy.",
+            "refused": "Máy chủ đã từ chối {model}: {detail}",
+            "refusedPlain": "Máy chủ đã từ chối {model}.",
+            "refusedUnnamedDetail": "Máy chủ đã từ chối model này: {detail}",
+            "refusedUnnamed": "Máy chủ đã từ chối model này.",
+            "unauthorizedHeaders": "Máy chủ đã từ chối yêu cầu ({status}). Hãy kiểm tra key và các header đã được sao chép đầy đủ.",
+            "cloudflareAccess": "Cloudflare Access đã từ chối yêu cầu. Hãy thêm service token của nó vào header: CF-Access-Client-Id và CF-Access-Client-Secret."
+        },
+        "headers": {
+            "add": "Thêm header",
+            "addOne": "Thêm một header",
+            "title": "Header",
+            "helper": "Được gửi kèm mọi yêu cầu, ví dụ service token của Cloudflare Access",
+            "name": "Header",
+            "value": "Giá trị",
+            "saved": "Đã lưu, nhập để thay thế",
+            "saveFailed": "Không thể lưu header.",
+            "invalid": "Hãy kiểm tra header {name}: giá trị phải gồm ký tự thông thường, còn tên gồm chữ cái, chữ số và dấu gạch ngang, chỉ dùng một lần và khác Authorization, Host hoặc Content-Type.",
+            "removeTitle": "Xóa header {name}?",
+            "removeDescription": "Các yêu cầu gửi đến máy chủ sẽ không còn mang header này. Máy chủ cần nó sẽ từ chối các yêu cầu.",
+            "remove": "Xóa"
+        }
+    },
+    "grok": {
+        "codeStep": "Lấy mã từ xAI",
+        "approveStep": "Phê duyệt trên xAI",
+        "getCode": "Lấy mã",
+        "gettingCode": "Đang lấy mã…",
+        "newCode": "Lấy mã mới",
+        "copyCode": "Sao chép mã",
+        "enterCode": "Nhập mã trên <link>trang của xAI</link> và phê duyệt. Cửa sổ này sẽ tự nhận.",
+        "opening": "xAI đang mở trong một tab mới",
+        "plans": "Dùng được với gói Grok có Grok Build, chẳng hạn SuperGrok.",
+        "remarks": {
+            "connected": "Xong rồi!",
+            "starting": "Đang lấy mã",
+            "waiting": "Đang chờ xAI",
+            "expired": "Mã đó đã hết hạn.",
+            "retry": "Thử lại nhé.",
+            "grabCode": "Hãy lấy một mã trước."
+        }
+    }
+}

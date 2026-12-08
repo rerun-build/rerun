@@ -1,0 +1,292 @@
+{
+    "seo": {
+        "title": "Bảng giá",
+        "headline": "Một gói. Bao gồm tất cả.",
+        "description": "Một gói Rerun từ {price} mỗi tháng: agent và chỗ ngồi không giới hạn, máy riêng, mọi ứng dụng, lượt chạy không giới hạn. Dùng thử miễn phí {trialDays} ngày.",
+        "breadcrumbHome": "Trang chủ"
+    },
+    "hero": {
+        "eyebrow": "Bảng giá",
+        "description": "Dùng thử Rerun miễn phí {trialDays} ngày. Sau đó chọn số coworker bạn cần và mời cả đội."
+    },
+    "price": {
+        "perMonth": "/tháng",
+        "perMonthBilledYearly": "/tháng, thanh toán {total}/năm",
+        "once": "một lần"
+    },
+    "billing": {
+        "label": "Kỳ thanh toán",
+        "monthly": "Hằng tháng",
+        "yearly": "Hằng năm",
+        "discount": "-{percent}%"
+    },
+    "tiers": {
+        "trial": {
+            "name": "Dùng thử miễn phí",
+            "description": "Giao việc cho những coworker đầu tiên và xem chúng làm được gì.",
+            "control": "Thẻ dùng để bắt đầu dùng thử và không bị trừ tiền trong {trialDays} ngày. Hủy trước đó và bạn không phải trả gì.",
+            "cta": "Bắt đầu dùng thử miễn phí {trialDays} ngày",
+            "featuresLabel": "Dùng thử miễn phí bao gồm",
+            "features": {
+                "agents": "<b>Tối đa {agents} coworker</b> để giao những việc đầu tiên",
+                "seats": "<b>Chỗ ngồi không giới hạn</b> để dùng thử cùng đội của bạn",
+                "credits": "<b>Miễn phí {credits, plural, other {# credit}}</b> để trải nghiệm",
+                "models": "Cùng các <b>model thông minh</b> như Pro",
+                "privacy": "Dữ liệu của bạn nằm trong <b>workspace riêng tư, được bảo mật</b>",
+                "apps": "<b>Hơn {connectors} ứng dụng và MCP</b> để coworker của bạn làm việc",
+                "byom": "Kết nối <b>gói AI riêng</b> hoặc khóa API của bạn"
+            }
+        },
+        "pro": {
+            "name": "Pro",
+            "description": "Dành cho các đội giao việc cho coworker mỗi ngày.",
+            "cta": "Bắt đầu",
+            "featuresLabel": "Mọi thứ trong gói Dùng thử miễn phí, cộng thêm",
+            "features": {
+                "coworkers": "<b>Coworker không giới hạn</b> làm việc cho bạn, song song",
+                "seats": "<b>Chỗ ngồi không giới hạn</b>, không tính phí theo người dùng",
+                "team": "Quản lý coworker cùng <b>cả đội của bạn</b>",
+                "credits": "<b>Chúng tôi tặng {credits, plural, other {# credit}}</b> mỗi tháng",
+                "autopilot": "Đưa doanh nghiệp của bạn vào <b>Autopilot</b>"
+            },
+            "creditsNote": "Nạp thêm bất cứ lúc nào"
+        }
+    },
+    "socialApps": {
+        "label": "Tiện ích bổ sung",
+        "caption": "Toàn quyền truy cập tài khoản của bạn, như chính bạn.",
+        "lede": "Mọi việc bạn làm thủ công, coworker của bạn đều làm được.",
+        "details": "{app} cho phép coworker của bạn làm gì",
+        "add": "Thêm {app}",
+        "price": "<b>+{price}</b>/tháng",
+        "can": {
+            "linkedin_slot": {
+                "search": "Tìm người, đọc hồ sơ",
+                "invite": "Gửi và chấp nhận lời mời",
+                "message": "Nhắn tin, đọc mọi cuộc trò chuyện",
+                "post": "Đăng bài, bình luận và thả cảm xúc"
+            },
+            "whatsapp_slot": {
+                "send": "Gửi tin nhắn, tệp, tin nhắn thoại",
+                "reply": "Đọc và trả lời mọi cuộc trò chuyện",
+                "check": "Kiểm tra số có dùng WhatsApp hay không"
+            }
+        }
+    },
+    "enterprise": {
+        "name": "Enterprise",
+        "description": "Dành cho tổ chức lớn có yêu cầu riêng",
+        "features": {
+            "everything": "Mọi thứ trong Rerun",
+            "infrastructure": "Hạ tầng tùy chỉnh",
+            "infrastructureDetail": "Riêng biệt hoặc tự lưu trữ: coworker của bạn chạy ở nơi tổ chức của bạn cần.",
+            "support": "Hỗ trợ riêng",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "cta": "Liên hệ bộ phận kinh doanh",
+        "ctaNote": "Giá tùy chỉnh, phù hợp với tổ chức của bạn"
+    },
+    "plan": {
+        "tagline": "Mọi thứ bạn cần để giao việc cho coworker",
+        "from": "Từ",
+        "flexible": "Thêm coworker hoặc credit bất cứ khi nào bạn cần.",
+        "cta": "Bắt đầu dùng thử miễn phí",
+        "trialNote": "Dùng thử miễn phí {trialDays} ngày · cần có thẻ, hôm nay {free}",
+        "included": "Bao gồm",
+        "alsoIncluded": "Cũng bao gồm",
+        "features": {
+            "coworkers": {
+                "label": "Coworker không giới hạn",
+                "caption": "Bao nhiêu coworker tùy ý bạn, chạy song song, mỗi coworker có công việc và công cụ riêng."
+            },
+            "machine": {
+                "label": "Máy riêng của bạn",
+                "caption": "Một máy tính riêng trên cloud, nơi mọi coworker trong workspace của bạn sinh sống, dùng chung tệp và dữ liệu. Chỉ của riêng bạn."
+            },
+            "seats": {
+                "label": "Chỗ ngồi không giới hạn",
+                "caption": "Cả đội của bạn trên cùng một workspace, không tính phí theo chỗ ngồi."
+            },
+            "byoAi": {
+                "label": "Dùng AI của riêng bạn",
+                "caption": "Tùy chọn: khóa, gói đăng ký hoặc model cục bộ của riêng bạn."
+            },
+            "apps": {
+                "label": "Hơn {connectors} ứng dụng",
+                "caption": "Mọi công cụ của bạn sẵn sàng kết nối, cùng với bất kỳ MCP hay API nào."
+            },
+            "delegate": {
+                "label": "Giao bất kỳ việc nào",
+                "caption": "Giao những việc vặt. Coworker của bạn chạy chúng suốt ngày đêm."
+            },
+            "invite": {
+                "label": "Mời đồng đội",
+                "caption": "Chia sẻ workspace và cùng nhau xây dựng coworker."
+            }
+        }
+    },
+    "addons": {
+        "label": "Tiện ích bổ sung",
+        "title": "Mở rộng từng phần một.",
+        "lede": "Không phải một gói khác. Lấy thêm khi bạn cần.",
+        "items": {
+            "machine_medium": {
+                "title": "Máy cỡ vừa",
+                "unit": "{vcpus} vCPU, {memory} GB bộ nhớ, {disk} GB ổ đĩa",
+                "caption": "Cho workspace mà coworker làm đầy ổ đĩa hoặc mở nhiều trình duyệt. Thay cho cỡ nhỏ đi kèm."
+            },
+            "machine_large": {
+                "title": "Máy cỡ lớn",
+                "unit": "{vcpus} vCPU, {memory} GB bộ nhớ, {disk} GB ổ đĩa",
+                "caption": "Cho nhiều coworker cùng lúc, công việc video và dữ liệu."
+            },
+            "storage_pack": {
+                "title": "Dung lượng thêm",
+                "unit": "+{gb} GB mỗi gói, tối đa {max} gói",
+                "caption": "Thêm ổ đĩa cho mọi cỡ máy, tính cùng với gói."
+            },
+            "credit_pack": {
+                "title": "Credit Rerun",
+                "unit": "+{credits, plural, other {# credit}}, không bao giờ hết hạn",
+                "caption": "Thêm credit cho các model do chúng tôi lưu trữ, ngoài gói. Trả một lần."
+            }
+        }
+    },
+    "comparison": {
+        "badge": "So sánh",
+        "title": "Vì sao mọi người chuyển sang Rerun.",
+        "compareWith": "So sánh Rerun với",
+        "fullComparison": "Đọc bản so sánh đầy đủ Rerun và {competitor}",
+        "allComparisons": "Tất cả các bản so sánh",
+        "alsoCompared": "Cũng được so sánh",
+        "versus": "Rerun và {competitor}"
+    },
+    "faq": {
+        "label": "Câu hỏi thường gặp về giá",
+        "title": "Câu hỏi về hóa đơn.",
+        "items": {
+            "basePlan": {
+                "question": "Gói cơ bản gồm những gì?",
+                "answer": "Coworker không giới hạn, máy riêng của bạn trên cloud, chỗ ngồi không giới hạn và {credits, plural, other {# credit}} mỗi tháng, cùng mọi ứng dụng, mọi mẫu và lượt chạy không giới hạn. Không có tính năng nào bị khóa sau một gói cao hơn."
+            },
+            "trial": {
+                "question": "Có dùng thử miễn phí không?",
+                "answer": "Có, {trialDays} ngày với {agents} coworker và {trialCredits, plural, other {# credit}}. Cần có thẻ, hôm nay bạn bị trừ {free}, và gói bắt đầu vào ngày thứ {trialDays}. Bạn xây đội đầu tiên, xem họ làm việc rồi quyết định sau. Hủy trước khi hết dùng thử và bạn không bị trừ tiền."
+            },
+            "perTask": {
+                "question": "Bạn tính phí theo tác vụ hay theo lượt chạy?",
+                "answer": "Không. Coworker của bạn có thể chạy mọi giờ mỗi ngày với cùng một mức giá cố định, dù bạn xây bao nhiêu. Số lần thực thi không bao giờ được đếm."
+            },
+            "ownAi": {
+                "question": "Tôi có thể dùng gói đăng ký AI hoặc khóa API của riêng mình không?",
+                "answer": "Có. Cắm gói Claude hoặc ChatGPT, khóa API riêng hoặc model cục bộ của bạn, và các model không tốn gì phía chúng tôi. Credit đi kèm dành cho lúc bạn không muốn làm vậy."
+            },
+            "whereRun": {
+                "question": "Coworker của tôi thực sự chạy ở đâu?",
+                "answer": "Trên máy tính riêng của bạn trên cloud, mỗi workspace một máy, nơi coworker của bạn sinh sống và dữ liệu của bạn ở lại. Bên trong, bạn sắp xếp chúng thành các Boxes, theo đội, theo khách hàng hoặc theo dự án, bao nhiêu tùy ý."
+            },
+            "addons": {
+                "question": "Các tiện ích bổ sung hoạt động thế nào?",
+                "answer": "Chúng không phải một gói khác. Máy lớn hơn và dung lượng thêm được tính hằng tháng cùng với gói. Credit Rerun được trả một lần và không bao giờ hết hạn: mua thêm bất cứ khi nào bạn cần."
+            },
+            "removeAddon": {
+                "question": "Chuyện gì xảy ra khi tôi gỡ một tiện ích bổ sung?",
+                "answer": "Bạn giữ những gì đã trả tiền đến hết kỳ thanh toán, và mức giá thấp hơn áp dụng từ hóa đơn kế tiếp. Không có gì bị cắt giữa tháng."
+            },
+            "cancel": {
+                "question": "Tôi có thể hủy bất cứ lúc nào không?",
+                "answer": "Có, chỉ một cú nhấp trong phần thanh toán, không cần báo trước và không cần gửi email cho ai. Chính sách hoàn tiền của chúng tôi nêu rõ phần còn lại."
+            },
+            "taxes": {
+                "question": "Giá đã bao gồm thuế chưa?",
+                "answer": "Giá hiển thị chưa gồm thuế. VAT hoặc thuế bán hàng, nếu áp dụng ở nước bạn, được tính và cộng thêm khi thanh toán."
+            },
+            "enterprise": {
+                "question": "Bạn có giá Enterprise không?",
+                "answer": "Có. Hạ tầng riêng hoặc tự lưu trữ, SSO, SLA và hỗ trợ riêng, định giá theo tổ chức của bạn. Hãy liên hệ chúng tôi tại help@rerun.build."
+            }
+        }
+    },
+    "lifetime": {
+        "seo": {
+            "title": "Ưu đãi trọn đời Rerun",
+            "description": "Trả {price} một lần và dùng Rerun trọn đời: coworker và đồng đội không giới hạn trên máy riêng của bạn, với AI của riêng bạn."
+        },
+        "eyebrow": "Ưu đãi trọn đời",
+        "headline": "Rerun trọn đời, trả một lần",
+        "description": "Coworker và đồng đội không giới hạn trên máy riêng của bạn. Một lần thanh toán, không đăng ký.",
+        "price": {
+            "once": "một lần",
+            "instead": "thay vì <s>{monthly} mỗi tháng</s>"
+        },
+        "cta": "Nhận quyền truy cập trọn đời",
+        "tiers": {
+            "label": "Bảng giá",
+            "title": "Hoàn vốn sau {months, plural, other {# tháng}}",
+            "lede": "Gói theo tháng là {monthly} mỗi tháng. Gói trọn đời là {price}, trả một lần.",
+            "pro": {
+                "description": "Trả hằng tháng, miễn là bạn còn dùng Rerun.",
+                "control": "Tức là {yearly} mỗi năm, và {threeYears} trong 3 năm.",
+                "featuresLabel": "Pro bao gồm"
+            },
+            "lifetime": {
+                "name": "Trọn đời",
+                "description": "Trả một lần và dùng Rerun mãi mãi.",
+                "control": "Hoàn vốn sau {months, plural, other {# tháng}}. Không cần gia hạn.",
+                "featuresLabel": "Gói trọn đời bao gồm",
+                "features": {
+                    "coworkers": "<b>Không giới hạn coworker</b> làm việc cho bạn, song song",
+                    "seats": "<b>Không giới hạn chỗ ngồi</b>, không phí theo người dùng",
+                    "machine": "<b>Máy riêng</b> của bạn, chạy suốt ngày đêm",
+                    "ownAi": "AI của riêng bạn: <b>một API key</b> hoặc <b>gói ChatGPT của bạn</b>",
+                    "noCredits": "<b>Không bao gồm</b> credit của Rerun"
+                }
+            }
+        },
+        "plan": {
+            "label": "Bao gồm",
+            "title": "AI của bạn, đội của bạn, lịch của bạn"
+        },
+        "steps": {
+            "label": "Cách hoạt động",
+            "title": "Ba bước, hai phút",
+            "pay": {
+                "title": "Trả một lần",
+                "body": "Thanh toán trên Stripe trong chưa đầy một phút."
+            },
+            "code": {
+                "title": "Nhận mã của bạn",
+                "body": "Mã hiện ngay sau khi thanh toán và được gửi vào hộp thư của bạn."
+            },
+            "redeem": {
+                "title": "Kích hoạt mã",
+                "body": "Đăng nhập, dán mã, và workspace của bạn sẽ chuyển sang gói trọn đời."
+            }
+        },
+        "faq": {
+            "label": "Câu hỏi thường gặp",
+            "title": "Câu hỏi",
+            "subscribed": {
+                "question": "Tôi đang trả gói theo tháng. Tôi có thể chuyển không?",
+                "answer": "Có. Hãy viết cho help@rerun.build trước khi kích hoạt mã, và chúng tôi sẽ chuyển workspace của bạn sang gói trọn đời."
+            },
+            "workspaces": {
+                "question": "Một mã có mở được nhiều workspace không?",
+                "answer": "Một mã chuyển một workspace. Hãy mua một mã cho mỗi workspace."
+            },
+            "ownAi": {
+                "question": "Các coworker của tôi chạy bằng AI nào?",
+                "answer": "AI của riêng bạn: một API key từ nhà cung cấp bạn chọn, hoặc gói ChatGPT của bạn. Credit của Rerun không nằm trong gói này."
+            },
+            "notIncluded": {
+                "question": "Gói này không bao gồm gì?",
+                "answer": "Credit của Rerun, loại AI chúng tôi tính theo mức dùng. Thay vào đó, các coworker của bạn chạy bằng API key hoặc gói ChatGPT của riêng bạn."
+            },
+            "updates": {
+                "question": "Tôi có nhận được tính năng mới không?",
+                "answer": "Có. Workspace trọn đời chạy cùng một phiên bản Rerun như mọi workspace khác, gồm cả các bản cập nhật."
+            }
+        }
+    }
+}

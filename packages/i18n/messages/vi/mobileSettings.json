@@ -1,0 +1,145 @@
+{
+    "preferences": {
+        "title": "Tùy chọn",
+        "close": "Đóng",
+        "yourAccount": "Tài khoản của bạn",
+        "workspace": "Workspace",
+        "aiProviders": "Nhà cung cấp AI",
+        "appearance": "Giao diện",
+        "appearanceSystem": "Hệ thống",
+        "appearanceLight": "Sáng",
+        "appearanceDark": "Tối",
+        "coworkers": "Coworker",
+        "groupRecent": "Gần đây",
+        "groupByBox": "Theo Box",
+        "openLinksIn": "Mở liên kết trong",
+        "linksBrowser": "Trình duyệt",
+        "linksRerun": "Rerun",
+        "language": "Ngôn ngữ",
+        "notifications": "Thông báo",
+        "pushOff": "Push đang tắt",
+        "support": "Hỗ trợ",
+        "contactSupport": "Liên hệ hỗ trợ",
+        "privacy": "Chính sách quyền riêng tư",
+        "terms": "Điều khoản dịch vụ",
+        "about": "Giới thiệu",
+        "version": "Phiên bản",
+        "environment": "Môi trường",
+        "signOut": "Đăng xuất",
+        "deleteAccount": "Xóa tài khoản",
+        "server": "Máy chủ"
+    },
+    "notifications": {
+        "title": "Thông báo",
+        "saveFailed": "Không thể lưu",
+        "tryAgainShortly": "Hãy thử lại sau giây lát.",
+        "loadFailed": "Không thể tải cài đặt của bạn. Hãy thử lại sau giây lát.",
+        "push": {
+            "label": "Thông báo đẩy",
+            "off": "Tắt",
+            "turnOn": "Bật",
+            "openSettings": "{platform, select, android {Mở cài đặt Android} other {Mở Cài đặt iOS}}",
+            "footnote": "{platform, select, android {Không có gì bên dưới đến được điện thoại này cho đến khi bật push.} other {Không có gì bên dưới đến được iPhone này cho đến khi bật push.}}",
+            "workspaceOn": "{platform, select, android {Điện thoại này sẽ đổ chuông cho {workspace}. Mỗi workspace của bạn có công tắc riêng.} other {iPhone này sẽ đổ chuông cho {workspace}. Mỗi workspace của bạn có công tắc riêng.}}",
+            "workspaceOff": "{platform, select, android {Không có gì từ {workspace} đến được điện thoại này cho đến khi bật push tại đây.} other {Không có gì từ {workspace} đến được iPhone này cho đến khi bật push tại đây.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Tin nhắn từ coworker",
+                "description": "Khi coworker cần bạn hoặc có điều muốn nói."
+            },
+            "silent": {
+                "name": "Tác vụ đã hoàn thành",
+                "description": "Khi coworker hoàn thành một tác vụ, không có âm thanh."
+            },
+            "crew": {
+                "name": "Đội đang làm việc",
+                "description": "Ai đang làm việc và ai cần bạn, được ghim ở trên cùng khi còn hiệu lực."
+            }
+        },
+        "scopeTitle": "Thông báo cho tôi về",
+        "recommended": "Khuyên dùng",
+        "scopes": {
+            "everything": {
+                "label": "Tất cả",
+                "detail": "Mọi lượt chạy trong workspace, bất kể ai bắt đầu."
+            },
+            "mine": {
+                "label": "Lượt chạy của tôi và những gì tôi theo dõi",
+                "detail": "Các lượt chạy tôi bắt đầu, cuộc trò chuyện tôi tham gia, coworker tôi theo dõi."
+            },
+            "needed": {
+                "label": "Chỉ khi cần đến tôi",
+                "detail": "Câu hỏi, phê duyệt và lỗi trong các lượt chạy của tôi. Lượt chạy đã xong sẽ im lặng."
+            },
+            "nothing": {
+                "label": "Không có gì",
+                "detail": "Tôi tự kiểm tra hộp thư."
+            }
+        },
+        "email": {
+            "label": "Email",
+            "footnote": "Khi cần bạn lúc bạn vắng mặt. Một email cho mỗi sự cố, tối đa 3 email mỗi ngày."
+        },
+        "perCoworker": {
+            "title": "Theo từng coworker",
+            "add": "Thêm coworker",
+            "pickTitle": "Mọi lượt chạy của coworker này sẽ đến với bạn",
+            "cancel": "Hủy",
+            "empty": "Mọi coworker đều theo quy tắc ở trên.",
+            "detail": "Cũng có thể đặt từ chi tiết của từng coworker.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Theo dõi tác vụ",
+            "yourSetting": "Cài đặt của bạn"
+        },
+        "accountEmails": {
+            "title": "Email tài khoản",
+            "billing": "Dùng thử và thanh toán",
+            "product": "Cập nhật sản phẩm"
+        },
+        "modes": {
+            "default": {
+                "label": "Mặc định",
+                "hint": "Theo cài đặt của bạn."
+            },
+            "everything": {
+                "label": "Mọi hoạt động",
+                "hint": "Mọi lượt chạy, bất kể ai bắt đầu."
+            },
+            "muted": {
+                "label": "Tắt tiếng",
+                "hint": "Không có gì. Board vẫn hiển thị."
+            }
+        },
+        "coworker": {
+            "title": "Thông báo cho tôi về {name}",
+            "yourSetting": "Cài đặt của bạn",
+            "quotedScope": "“{scope}”",
+            "follow": "Theo dõi các tác vụ theo lịch của coworker",
+            "nothingScheduled": "Chưa có gì được lên lịch.",
+            "scheduled": "{count} được lên lịch, chúng đến với bạn như các lượt chạy của chính bạn.",
+            "reachYou": "Chúng đến với bạn như các lượt chạy của chính bạn.",
+            "tasksTitle": "Tác vụ theo lịch",
+            "tasksFailed": "Không thể tải các tác vụ của coworker. Hãy thử lại sau giây lát.",
+            "taskSwitch": "Thông báo cho tôi về {name}",
+            "muted": "{name} đã bị tắt tiếng."
+        },
+        "actions": {
+            "approve": "Duyệt",
+            "deny": "Từ chối",
+            "answer": "Trả lời",
+            "reply": "Phản hồi",
+            "open": "Mở",
+            "replyPlaceholder": "Câu trả lời của bạn",
+            "send": "Gửi"
+        },
+        "receipts": {
+            "approve": "Đã duyệt. {agent} đang xử lý.",
+            "deny": "Đã từ chối. {agent} sẽ không làm việc này.",
+            "reply": "Đã gửi. {agent} đang xử lý.",
+            "failed": "Chưa gửi được: {reason}",
+            "signedOut": "Mở Rerun để đăng nhập lại.",
+            "fallbackAgent": "Coworker của bạn"
+        }
+    }
+}

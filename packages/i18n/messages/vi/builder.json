@@ -1,0 +1,147 @@
+{
+    "contextMenu": {
+        "newCoworker": "Coworker mới",
+        "openChat": "Mở chat",
+        "rename": "Đổi tên",
+        "settings": "Cài đặt",
+        "share": "Chia sẻ",
+        "duplicate": "Nhân bản",
+        "saveAsTemplate": "Lưu làm mẫu",
+        "moveToBox": "Chuyển vào Box",
+        "noOtherBox": "Không có Box nào khác do bạn quản lý",
+        "delete": "Xóa",
+        "manageAccess": "Quản lý quyền truy cập",
+        "boxAccessAdminOnly": "Chỉ quản trị viên mới có thể thay đổi ai được truy cập một Box",
+        "manageReason": "Chỉ quản trị viên hoặc người quản lý của Box này mới làm được điều này",
+        "untitledBox": "Box chưa đặt tên",
+        "thisCoworker": "coworker này"
+    },
+    "toolbar": {
+        "placementPrompt": "Đặt {name} vào một Box",
+        "placementPromptDefault": "Đặt coworker của bạn vào một Box",
+        "placementProgress": "Coworker {current} trên {total}",
+        "newCoworker": "Coworker mới",
+        "template": "Mẫu",
+        "create": "Tạo",
+        "search": "Tìm kiếm",
+        "unplaced": "{count} chưa đặt"
+    },
+    "isoBoard": {
+        "boxCta": "Khám phá mẫu {name}",
+        "boxCtaFallback": "Khám phá mẫu",
+        "recruitFirst": "Nhấp để tuyển coworker đầu tiên",
+        "createBox": "Nhấp để tạo một Box",
+        "preparingSandbox": "Đang chuẩn bị sandbox của bạn…",
+        "settingUpTemplate": "Đang thiết lập {title}…",
+        "settingUpCoworker": "Đang thiết lập coworker của bạn…",
+        "installTemplate": "Nhấp để cài {title}",
+        "addBoxOnSide": "Thêm một Box ở phía này",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Toàn bộ board",
+            "noBox": "Không có Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Đang tìm hiểu {name}",
+        "statusDone": "{name}, tóm tắt nhanh",
+        "found": "Tìm thấy {count}",
+        "sources": {
+            "website": "Website của bạn",
+            "domain": "Tên miền của bạn",
+            "registry": "Sổ đăng ký công khai",
+            "web": "Web"
+        },
+        "teasers": {
+            "profile": "Đang đọc {domain}…",
+            "stack": "Đang xem bên trong {domain}…",
+            "dns": "Đang kiểm tra cách bạn vận hành email…",
+            "registry": "Đang tra cứu bạn trong sổ đăng ký công khai…",
+            "site": "Đang đọc từng trang của {domain}…",
+            "search": "Đang tìm {name} trên web…",
+            "linkedinPerson": "Đang tìm bạn trên LinkedIn…",
+            "linkedinCompany": "Đang tìm {name} trên LinkedIn…",
+            "googleBusiness": "Đang đọc các đánh giá Google của bạn…",
+            "catalog": "Đang xem cửa hàng {domain}…",
+            "synthesis": "Đang ghép tất cả lại…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Đã tìm thấy bạn"
+            },
+            "audience": {
+                "title": "Bạn bán cho ai"
+            },
+            "tools": {
+                "title": "Công cụ chúng tôi nhận thấy"
+            },
+            "mail": {
+                "title": "Hộp thư của bạn",
+                "runsOn": "Email chạy trên <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Nơi bạn xuất hiện"
+            },
+            "brand": {
+                "title": "Thương hiệu của bạn"
+            },
+            "registry": {
+                "title": "Trên giấy tờ",
+                "since": "Từ <b>{year}</b>",
+                "people": "<b>{headcount}</b> người"
+            },
+            "person": {
+                "title": "Đây có phải bạn không, {firstName}?"
+            },
+            "linkedin": {
+                "title": "Trang LinkedIn của bạn",
+                "followers": "người theo dõi",
+                "team": "trong đội ngũ"
+            },
+            "reviews": {
+                "title": "Khách hàng nói gì",
+                "count": "<n>{count}</n> đánh giá Google"
+            },
+            "products": {
+                "title": "Bạn bán gì"
+            },
+            "competitors": {
+                "title": "Đối thủ của bạn"
+            },
+            "customers": {
+                "title": "Ai đã mua"
+            },
+            "brain": {
+                "title": "Brain của công ty",
+                "pages": "{count, plural, other {# trang}} mà các coworker của bạn đọc trước khi bắt đầu",
+                "productsAndCompetitors": "+ {products, plural, other {# sản phẩm}}, {competitors, plural, other {# đối thủ}}",
+                "productsOnly": "+ {products, plural, other {# sản phẩm}}",
+                "competitorsOnly": "+ {competitors, plural, other {# đối thủ}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "\"{name}\" đã được tạo nhưng chưa hoạt động",
+        "createdInactiveHint": "Gói của bạn không còn slot coworker miễn phí. Hãy kích hoạt từ bảng coworker.",
+        "addFailed": "Không thể thêm coworker này",
+        "lookFailed": "Không thể đổi diện mạo của coworker này",
+        "duplicateFailed": "Không thể nhân bản coworker này",
+        "importFailed": "Không thể nhập mẫu này",
+        "importInterrupted": "Việc nhập đã bị gián đoạn",
+        "importInterruptedHint": "Hãy kiểm tra máy của bạn trước khi nhập lại.",
+        "moveAgentFailed": "Không thể di chuyển coworker này",
+        "moveBoxFailed": "Không thể di chuyển Box này",
+        "renameAgentFailed": "Không thể đổi tên coworker này",
+        "renameBoxFailed": "Không thể đổi tên Box này",
+        "resizeBoxFailed": "Không thể đổi kích thước Box này",
+        "markReadFailed": "Không thể đánh dấu đã đọc",
+        "deleteBoxFailed": "Không thể xóa Box này",
+        "checkConnection": "Hãy kiểm tra kết nối và thử lại.",
+        "shareLinkGone": "Liên kết chia sẻ này không còn khả dụng",
+        "prepareBoxFailed": "Không thể chuẩn bị Box của bạn",
+        "startCoworkerFailed": "Không thể khởi động coworker của bạn",
+        "placeOutsideBox": "Chạm vào một chỗ trống trong Box",
+        "placeOnTakenSpot": "Chỗ này đã có người. Hãy chạm vào chỗ trống.",
+        "placeInBox": "Chạm vào một chỗ trống trong {box}"
+    }
+}

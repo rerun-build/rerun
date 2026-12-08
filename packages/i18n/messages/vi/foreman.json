@@ -1,0 +1,201 @@
+{
+    "header": {
+        "move": "Di chuyển",
+        "moveChat": "Di chuyển chat",
+        "position": {
+            "dockLeft": "Ghim bên trái",
+            "dockRight": "Ghim bên phải",
+            "float": "Nổi"
+        },
+        "newConversation": "Cuộc trò chuyện mới",
+        "conversations": "Các cuộc trò chuyện"
+    },
+    "threads": {
+        "general": "Chung",
+        "back": "Quay lại Chung",
+        "untitled": "Cuộc trò chuyện mới"
+    },
+    "history": {
+        "title": "Các cuộc trò chuyện",
+        "close": "Đóng",
+        "empty": "Chưa có chủ đề nào.",
+        "moreForGeneral": "Thêm tùy chọn cho Chung",
+        "clear": "Xóa cuộc trò chuyện",
+        "clearEmpty": "Chưa có gì để xóa",
+        "clearBusy": "Hãy chờ đến khi câu trả lời hoàn tất",
+        "clearOutdated": "Hãy cập nhật máy của workspace này để xóa Chung.",
+        "cleared": "Đã xóa Chung",
+        "clearConfirm": {
+            "title": "Xóa Chung?",
+            "description": "Mọi tin nhắn trong Chung sẽ bị xóa vĩnh viễn, với cả bạn và {named, select, yes {{name}} other {Chief of Staff}}. Các chủ đề của bạn vẫn còn.",
+            "confirm": "Xóa"
+        }
+    },
+    "resize": "Đổi kích thước chat",
+    "dock": {
+        "tooltip": "{named, select, yes {Tìm kiếm hoặc hỏi {name}} other {Tìm kiếm hoặc hỏi Chief of Staff của bạn}} <key>{shortcut}</key>",
+        "failedReply": "Đã xảy ra lỗi ở câu này."
+    },
+    "nudge": {
+        "approval": "Cần bạn duyệt",
+        "question": "Cần bạn trả lời",
+        "more": "+{count} nữa",
+        "review": "Xem lại",
+        "answer": "Trả lời",
+        "later": "Để sau"
+    },
+    "reply": {
+        "open": "Mở cuộc trò chuyện",
+        "dismiss": "Bỏ qua"
+    },
+    "voice": {
+        "listening": "Đang nghe · thả phím Space để gửi",
+        "transcribing": "Đang chuyển thành văn bản...",
+        "nothingHeard": "Không nghe được gì trong bản ghi âm đó.",
+        "sendFailed": "Không thể gửi tin nhắn thoại của bạn."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Đêm qua đã chạy gì?",
+            "failedRun": "Vì sao lượt chạy đó bị lỗi?",
+            "newCoworker": "Tạo cho tôi một coworker mới"
+        },
+        "ask": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff của bạn}}",
+        "send": "Gửi"
+    },
+    "routines": {
+        "resumeFailed": "Không thể tiếp tục {name}",
+        "pauseFailed": "Không thể tạm dừng {name}",
+        "renameFailed": "Không thể đổi tên {name}",
+        "runFailed": "Không thể chạy {name}",
+        "started": "{name} đã bắt đầu",
+        "emptyTitle": "Chưa có tác vụ định kỳ nào",
+        "emptyDescription": "Hãy nhờ một coworker làm việc gì đó theo lịch (báo cáo hằng ngày, bản tin hằng tuần) và nó sẽ hiện ở đây.",
+        "unknownCoworker": "Coworker không xác định",
+        "options": "Tùy chọn của {name}",
+        "rename": "Đổi tên",
+        "edit": "Sửa",
+        "runNow": "Chạy ngay"
+    },
+    "gettingStarted": {
+        "title": "Bắt đầu",
+        "hide": "Ẩn",
+        "pillLabel": "Bắt đầu: đã xong {done} trên {total}",
+        "steps": {
+            "phone": {
+                "title": "Xác minh số điện thoại",
+                "description": "Bảo vệ tài khoản và nhận tin từ các coworker qua WhatsApp hoặc SMS."
+            },
+            "first_agent": {
+                "title": "Tạo coworker đầu tiên",
+                "description": "Một đồng đội làm việc cả khi bạn vắng mặt."
+            },
+            "ai_provider": {
+                "title": "Kết nối gói AI của bạn",
+                "description": "Claude, ChatGPT, SuperGrok hoặc API key của riêng bạn."
+            },
+            "invite": {
+                "title": "Mời một đồng đội",
+                "description": "Chia sẻ các coworker với những người bạn làm việc cùng."
+            },
+            "schedule": {
+                "title": "Đặt lịch một tác vụ lặp lại",
+                "description": "Cho một coworker của bạn chạy tự động."
+            },
+            "payment_method": {
+                "title": "Thêm phương thức thanh toán",
+                "description": "Giữ các coworker chạy khi bản dùng thử kết thúc. Hôm nay không bị tính phí."
+            }
+        },
+        "reward": {
+            "grantedTitle": "Đã thêm {days} ngày vào bản dùng thử",
+            "grantedDescription": "Workspace của bạn đã sẵn sàng. Chúc bạn tận hưởng thời gian thêm.",
+            "claimingTitle": "Đang thêm {days} ngày vào bản dùng thử",
+            "claimingDescription": "Vui lòng chờ một chút.",
+            "doneTitle": "Workspace của bạn đã sẵn sàng",
+            "doneDescription": "Giờ các coworker của bạn có thể tự chạy.",
+            "lockedTitle": "Nhận thêm {days} ngày dùng thử miễn phí",
+            "lockedDescription": "Hoàn thành {total} bước ở trên. Còn {remaining} bước."
+        },
+        "prompts": {
+            "first_agent": "Giúp tôi tạo coworker đầu tiên",
+            "ai_provider": "Giúp tôi kết nối gói Claude, ChatGPT hoặc SuperGrok, hoặc một API key",
+            "invite": "Giúp tôi mời một đồng đội vào workspace",
+            "schedule": "Đặt lịch một tác vụ lặp lại cho một coworker của tôi"
+        }
+    },
+    "agentTabs": {
+        "chat": "Chat",
+        "actions": "Cần xử lý",
+        "services": "Ứng dụng",
+        "mcp": "MCP",
+        "skills": "Skill",
+        "data": "Cơ sở dữ liệu",
+        "memories": "Kiến thức",
+        "files": "Tệp",
+        "published": "Đã xuất bản",
+        "scheduled": "Tác vụ định kỳ",
+        "triggers": "Điều kiện kích hoạt",
+        "tools": "Năng lực",
+        "monitoring": "Giám sát",
+        "logs": "Nhật ký",
+        "setup": "Cài đặt",
+        "settings": "Cài đặt"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, other {# coworker}}",
+        "working": "{count} đang làm việc"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Xin chào, mình là {name}} other {Xin chào, mình là Chief of Staff của bạn}}",
+        "greetingNamed": "{named, select, yes {Xin chào {firstName}, mình là {name}} other {Xin chào {firstName}, mình là Chief of Staff của bạn}}",
+        "greetingWithTeam": "{greeting}. Đây là đội của bạn.",
+        "emptySubtitle": "Bạn chưa có coworker nào. Hãy cho mình biết một việc bạn muốn giao, mình sẽ xây coworker đầu tiên.",
+        "buildPrompt": "Tạo cho tôi một coworker ",
+        "buildFirst": {
+            "title": "Tạo coworker đầu tiên",
+            "description": "Mô tả công việc trong một câu"
+        },
+        "template": {
+            "title": "Bắt đầu từ một mẫu",
+            "description": "Coworker làm sẵn cho loại hình kinh doanh của bạn",
+            "send": "Cho tôi xem các mẫu phù hợp với doanh nghiệp của tôi"
+        },
+        "guide": {
+            "title": "Cách này hoạt động ra sao?",
+            "description": "Coworker, Boxes, tác vụ định kỳ, trong hai phút",
+            "send": "{brand} hoạt động như thế nào?"
+        },
+        "checkWorking": {
+            "title": "{name} đang làm gì?",
+            "description": "Đang làm việc",
+            "send": "{mention} đang làm gì vào lúc này?"
+        },
+        "checkIdle": {
+            "title": "Hôm nay {name} đã làm gì?",
+            "description": "Xem lại các lượt chạy gần nhất",
+            "send": "Hôm nay {mention} đã làm gì?"
+        },
+        "handOff": {
+            "title": "Giao việc cho {name}",
+            "description": "Mình giao việc và theo dõi đến cùng",
+            "prefill": "Nhờ {mention} "
+        },
+        "build": {
+            "title": "Tạo một coworker mới",
+            "description": "Cho việc chưa ai trong đội làm"
+        }
+    },
+    "subscriptionCard": {
+        "title": "Chạy coworker bằng gói của bạn",
+        "creditLeft": "Còn {left} trên {total} credit",
+        "ownPlan": "Với gói của bạn, một lượt chạy không tốn credit",
+        "connect": "Kết nối",
+        "apiKey": "Dùng API key",
+        "notNow": "Để sau",
+        "connected": "{name} đã được kết nối",
+        "connectedDetail": "Các coworker của bạn giờ chạy trên đó.",
+        "declined": "Tạm thời tiếp tục dùng credit {brand}",
+        "connectLater": "Kết nối một gói"
+    }
+}

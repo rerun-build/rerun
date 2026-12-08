@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Desktop của {name}",
+        "titleFallback": "Desktop",
+        "description": "Màn hình mà coworker này làm việc. Những gì bạn làm ở đây, nó sẽ thấy sau đó.",
+        "takeoverDescription": "Bạn đang ở trong trình duyệt của coworker. Nhấn Xong khi nó có thể tiếp tục.",
+        "takeoverHoldsBrowser": "Trình duyệt của coworker đã được mở cho yêu cầu này.",
+        "clipboardDenied": "Trình duyệt của bạn không cho {brand} đọc clipboard.",
+        "disconnectedDescription": "Kết nối với máy đã đóng. Không có gì trên máy bị mất.",
+        "reconnect": "Kết nối lại",
+        "tryAgain": "Thử lại"
+    },
+    "screen": {
+        "connecting": "Đang kết nối với màn hình...",
+        "unavailable": "Màn hình không khả dụng",
+        "wentAway": "Màn hình đã ngắt kết nối",
+        "resize": "Đổi kích thước màn hình"
+    },
+    "notch": {
+        "browser": "Trình duyệt",
+        "closeBrowser": "Đóng trình duyệt",
+        "files": "Tệp",
+        "terminal": "Terminal",
+        "paste": "Dán",
+        "done": "Xong",
+        "close": "Đóng"
+    },
+    "screenCard": {
+        "openBrowser": "Mở trình duyệt",
+        "takeControl": "Điều khiển"
+    },
+    "typing": {
+        "placeholder": "Gõ trên màn hình",
+        "send": "Gõ",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Return"
+        }
+    }
+}

@@ -1,0 +1,147 @@
+{
+    "title": "Vault",
+    "description": "Đăng nhập vào một ứng dụng một lần, rồi chọn các coworker sẽ dùng nó.",
+    "search": "Tìm trong Vault",
+    "noMatch": "Không có kết quả phù hợp",
+    "groups": {
+        "apps": "Ứng dụng"
+    },
+    "add": "Thêm",
+    "emptyTitle": "Đăng nhập một lần, chia sẻ cho các coworker",
+    "otherApp": "Ứng dụng khác",
+    "row": {
+        "everyone": "Mọi coworker",
+        "everyoneShort": "Tất cả",
+        "unused": "Chưa có coworker nào",
+        "usedBy": "{names}",
+        "usedByMore": "{names} và {count, plural, other {# coworker khác}}"
+    },
+    "status": {
+        "connected": "Đã kết nối",
+        "needsAuth": "Đã đăng xuất",
+        "signInRequired": "Cần đăng nhập",
+        "needsConfig": "Chưa thiết lập"
+    },
+    "health": {
+        "title": "Kết nối",
+        "test": "Kiểm tra kết nối",
+        "testAgain": "Kiểm tra lại",
+        "testing": "Đang kiểm tra…",
+        "stage": {
+            "saved": "Đã lưu",
+            "authorized": "Đã cấp quyền",
+            "connected": "Đã kết nối",
+            "operational": "Hoạt động"
+        },
+        "running": {
+            "authorized": "Đang kiểm tra khóa…",
+            "connected": "Đang kết nối tới máy chủ…",
+            "operational": "Đang liệt kê công cụ…"
+        },
+        "badge": {
+            "operational": "Hoạt động",
+            "connected": "Đã kết nối",
+            "noTools": "Không có công cụ",
+            "notTested": "Chưa kiểm tra",
+            "noAnswer": "Không phản hồi",
+            "failing": "Đang lỗi"
+        },
+        "key": "Khóa",
+        "tools": "{count, plural, other {# công cụ}}",
+        "coworkers": "{count, plural, =0 {chưa có coworker} other {# coworker}}",
+        "block": {
+            "notSetUp": "Chưa được thiết lập.",
+            "signedOut": "Đã đăng xuất {when}. Các coworker sẽ không dùng được cho đến khi có người đăng nhập lại.",
+            "neverTested": "Chưa từng kiểm tra. Hãy chạy kiểm tra để biết các coworker có dùng được không.",
+            "noTools": "Máy chủ có phản hồi nhưng không liệt kê công cụ nào: coworker không có gì để gọi.",
+            "noCoworker": "Đang hoạt động, nhưng chưa có coworker nào dùng."
+        },
+        "rawError": "Máy chủ phản hồi",
+        "testedAgo": "Kiểm tra {when}",
+        "passedAgo": "Đạt {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} đã từ chối đăng nhập.",
+                "detail": "Hãy kết nối lại để đăng nhập lại."
+            },
+            "forbidden": {
+                "detail": "Phiên đăng nhập này không đọc được tài khoản {name} của bạn."
+            },
+            "outage": {
+                "detail": "Đã giữ phiên đăng nhập. Hãy thử lại sau một phút."
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "Đã đăng xuất: các coworker không dùng được {name} cho đến khi có người đăng nhập lại.",
+        "signInRequired": "Hãy đăng nhập vào {name} để các coworker dùng được.",
+        "moreScopes": "Một coworker cần {count, plural, other {# quyền}} mà {name} chưa cấp. Hãy kết nối lại để cho phép.",
+        "notSetUp": "{name} chưa được thiết lập.",
+        "reconnect": "Kết nối lại",
+        "everyone": "Mọi coworker",
+        "everyoneHint": "Các coworker thêm sau cũng sẽ có.",
+        "coworkers": "Coworker",
+        "noCoworkers": "Workspace này chưa có coworker nào.",
+        "hiddenCoworkers": "{count, plural, other {# coworker}} trong các Boxes bạn không thấy",
+        "variables": "Biến",
+        "rename": "Đổi tên tài khoản",
+        "accountName": "Tên tài khoản",
+        "namePlaceholder": "Đặt tên cho tài khoản này",
+        "renameSecret": "Đổi tên secret",
+        "secretName": "Tên secret"
+    },
+    "delete": {
+        "button": "Xóa",
+        "title": "Xóa {name}?",
+        "loses": "Các coworker này sẽ mất quyền dùng: {names}.",
+        "nobody": "Không có coworker nào đang dùng.",
+        "confirm": "Xóa",
+        "deleted": "Đã xóa {name}"
+    },
+    "reasons": {
+        "adminOnly": "Chỉ quản trị viên mới làm được",
+        "manageBox": "Bạn không quản lý Box của coworker này",
+        "manageAny": "Hãy quản lý một Box để thêm vào Vault",
+        "paidAppEveryone": "Ứng dụng trả phí được gắn riêng cho từng coworker",
+        "updateBox": "Máy của workspace sẽ đổi tên được tài khoản sau lần cập nhật tiếp theo"
+    },
+    "addPage": {
+        "title": "Thêm vào Vault",
+        "search": "Tìm ứng dụng",
+        "mcp": "Máy chủ MCP",
+        "secret": "Secret"
+    },
+    "errors": {
+        "changeFailed": "Không lưu được thay đổi"
+    },
+    "addSecret": {
+        "name": "Tên",
+        "namePlaceholder": "Khóa live Stripe",
+        "variable": "Biến",
+        "variableHint": "Coworker đọc secret theo tên này.",
+        "variableInvalid": "Chữ cái, chữ số và dấu gạch dưới, không bắt đầu bằng chữ số",
+        "value": "Giá trị",
+        "valueHint": "Giá trị sẽ không hiển thị lại.",
+        "add": "Thêm secret"
+    },
+    "addMcp": {
+        "name": "Tên",
+        "namePlaceholder": "Tài liệu công ty",
+        "target": "Địa chỉ hoặc lệnh",
+        "targetHint": "Một địa chỉ https, hoặc lệnh mà máy sẽ khởi chạy.",
+        "header": "Header",
+        "headerValue": "Giá trị",
+        "variable": "Biến",
+        "add": "Thêm máy chủ",
+        "addServers": "Thêm {count} máy chủ",
+        "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho mỗi máy chủ",
+        "partlyAdded": "{count, plural, other {Đã thêm # máy chủ, máy chủ kế tiếp bị lỗi: {reason}}}"
+    },
+    "paid": {
+        "managedInApp": "Slot và thanh toán của nó nằm trong cửa sổ {provider} ở menu Ứng dụng.",
+        "paused": "Đã tạm dừng",
+        "connecting": "Đang kết nối",
+        "disconnectDescription": "Các coworker sẽ mất ngay công cụ {provider}. Slot vẫn nằm trong gói của bạn, sẵn sàng cho tài khoản khác.",
+        "disconnected": "Đã ngắt kết nối {name}"
+    }
+}

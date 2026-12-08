@@ -1,0 +1,195 @@
+{
+    "sheet": {
+        "back": "Quay lại",
+        "close": "Đóng"
+    },
+    "badge": {
+        "creditsUsedUp": "Đã hết credit",
+        "signInAgain": "Đăng nhập lại",
+        "keyRejected": "Khóa bị từ chối",
+        "keyMissing": "Thiếu khóa",
+        "ready": "Sẵn sàng"
+    },
+    "usage": {
+        "agentsFallBack": "{agents} sẽ chuyển sang model mặc định của workspace.",
+        "automationsFallBack": "{count, plural, other {# tự động hóa}} sẽ chuyển sang model mặc định của workspace.",
+        "agentsAndAutomationsFallBack": "{agents} và {count, plural, other {# tự động hóa}} sẽ chuyển sang model mặc định của workspace.",
+        "holdsDefault": "Nó giữ model mặc định của workspace, model này sẽ bị xóa: mọi coworker chưa chọn model nào sẽ chuyển sang Rerun.",
+        "nothingRuns": "Thông tin xác thực đã bị xóa. Không có gì chạy trên nó."
+    },
+    "list": {
+        "title": "Nhà cung cấp AI",
+        "notAnswering": "Máy của workspace này không phản hồi. Hãy thử lại sau giây lát.",
+        "defaultModel": "Model mặc định",
+        "included": "Đã bao gồm",
+        "subscriptions": "Gói đăng ký của bạn",
+        "subscriptionsPitch": "Đã dùng Claude Code hoặc Codex? Các coworker của bạn có thể chạy trên gói của bạn.",
+        "addSubscription": "Thêm gói đăng ký",
+        "apiKeys": "Khóa API của bạn",
+        "apiKeysPitch": "Trả tiền trực tiếp cho nhà cung cấp, theo token.",
+        "addApiKey": "Thêm khóa API",
+        "via": "Qua {name}",
+        "creditsUsedUpPickModel": "Credit Rerun đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy chọn model khác để chúng tiếp tục.",
+        "creditsUsedUpAddSource": "Credit Rerun đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy thêm một gói hoặc khóa API để chúng tiếp tục.",
+        "defaultBroken": "Các coworker chưa có model riêng đã dừng. Hãy sửa {name} hoặc chọn model khác.",
+        "signInAgain": "Đăng nhập lại",
+        "addKey": "Thêm khóa"
+    },
+    "add": {
+        "addSubscription": "Thêm gói đăng ký",
+        "addApiKey": "Thêm khóa API",
+        "addProvider": "Thêm nhà cung cấp",
+        "subscriptions": "Gói đăng ký",
+        "apiKeys": "Khóa API"
+    },
+    "defaultModel": {
+        "title": "Model mặc định",
+        "changeFailed": "Không thể đổi model mặc định"
+    },
+    "detail": {
+        "name": "Tên",
+        "removeButton": "Xóa {name}",
+        "saveFailed": "Không thể lưu",
+        "renameTitle": "Đổi tên",
+        "renameMessage": "Hiển thị trong bộ chọn model của mọi coworker.",
+        "keySaveFailed": "Không thể lưu thông tin xác thực",
+        "removeTitle": "Xóa {name}?",
+        "removeConfirm": "Xóa",
+        "deleteFailed": "Không thể xóa kết nối"
+    },
+    "credit": {
+        "title": "Credit của tháng này",
+        "percent": "{percent}%",
+        "usedUp": "Các coworker chạy trên Rerun bị tạm dừng cho đến khi credit có lại {backOn}. Hãy chọn model mặc định khác để chúng tiếp tục.",
+        "included": "Đi kèm gói Rerun của bạn. Không cần khóa, không cần thiết lập."
+    },
+    "reconnect": {
+        "signInRejected": "Phiên đăng nhập này đã bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
+        "signInExpired": "Phiên đăng nhập này đã hết hạn. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
+        "signInAgain": "Đăng nhập lại",
+        "keyRejected": "Khóa này đã bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn dán khóa mới.",
+        "keyMissing": "Chưa có khóa nào. Các coworker dùng nó sẽ dừng cho đến khi bạn dán một khóa.",
+        "keyLabel": "Khóa API",
+        "keyPlaceholder": "Dán khóa của bạn",
+        "save": "Lưu"
+    },
+    "planUsage": {
+        "title": "Mức dùng của gói",
+        "empty": "Mức sử dụng sẽ hiện ở đây sau lượt chạy tiếp theo trên gói này.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "Các coworker của bạn có thể dùng",
+        "enabledCount": "{enabled} trên {total}",
+        "lockDefault": "Model mặc định",
+        "lockCustom": "Model tùy chỉnh. Hãy xóa nó bên dưới.",
+        "lockLast": "Các coworker cần ít nhất một model từ nguồn này."
+    },
+    "baseUrl": {
+        "label": "URL gốc tùy chỉnh",
+        "help": "Gửi yêu cầu tới bộ định tuyến tương thích OpenRouter của riêng bạn",
+        "customLabel": "URL gốc",
+        "customHelp": "Địa chỉ máy chủ tương thích OpenAI của bạn",
+        "save": "Lưu"
+    },
+    "customModels": {
+        "title": "Model tùy chỉnh",
+        "remove": "Xóa",
+        "addLabel": "Thêm một model",
+        "addHelp": "Bất kỳ id model OpenRouter nào, ví dụ x-ai/grok-4.",
+        "addHelpCustom": "Bất kỳ id model nào máy chủ của bạn cung cấp, ví dụ llama3.3:70b.",
+        "add": "Thêm"
+    },
+    "apiKey": {
+        "name": "Tên",
+        "keyLabel": "Khóa API",
+        "keyOptional": "Khóa API (tùy chọn)",
+        "modelLabel": "ID model",
+        "keyPlaceholder": "Dán khóa của bạn",
+        "connect": "Kết nối"
+    },
+    "modelSheet": {
+        "close": "Đóng",
+        "title": "Chọn model",
+        "notAnswering": "Máy của workspace này không phản hồi. Hãy thử lại sau giây lát.",
+        "workspaceDefault": "Mặc định của workspace",
+        "addProvider": "Thêm nhà cung cấp",
+        "reasoning": "Suy luận",
+        "reasoningOf": "Suy luận của {model}",
+        "effortDefault": "Mặc định",
+        "effortLow": "Thấp",
+        "effortMedium": "Trung bình",
+        "effortHigh": "Cao",
+        "effortXhigh": "Rất cao",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "Các coworker của bạn bắt đầu lại",
+        "nameIt": "Đặt tên",
+        "connectionName": "Tên kết nối",
+        "nameHelp": "Hiển thị trong bộ chọn model của mọi coworker.",
+        "saving": "Đang lưu…",
+        "done": "Xong"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "Đây là khóa API của Anthropic. Hãy thêm nó như một kết nối Anthropic (API).",
+        "claudeTokenIsCode": "Đây là mã từ Claude. Hãy bấm Lấy token trước, rồi dán mã vào đây.",
+        "approve": "Phê duyệt Rerun trên Claude",
+        "open": "Mở Claude",
+        "openAgain": "Mở Claude lại",
+        "pasteStep": "Dán mã",
+        "codeLabel": "Mã từ Claude",
+        "checking": "Đang kiểm tra mã…",
+        "paste": "Dán",
+        "connect": "Kết nối"
+    },
+    "chatgpt": {
+        "allowStep": "Cho phép đăng nhập bằng mã trong ChatGPT",
+        "openSettings": "Mở cài đặt ChatGPT",
+        "alreadyOn": "Đã bật sẵn",
+        "adminSwitches": "Quản trị viên ChatGPT của bạn bật nó cho cả workspace.",
+        "onPlusOrPro": "Tôi dùng Plus hoặc Pro",
+        "onBusiness": "Dùng ChatGPT Business hoặc Enterprise?",
+        "enterStep": "Nhập mã trên OpenAI",
+        "copied": "Đã sao chép",
+        "copyAdminMessage": "Sao chép tin nhắn gửi họ",
+        "adminMessage": "Chào bạn! Bạn có thể bật \"Device code authorization for Codex\" trong cài đặt workspace ChatGPT của chúng ta được không? Mình cần nó để kết nối gói ChatGPT của mình với Rerun.",
+        "copyCode": "Sao chép mã",
+        "openOpenAI": "Mở OpenAI",
+        "enterHint": "Nhập mã trên trang của OpenAI và phê duyệt. Màn hình này tự nhận được.",
+        "gettingCode": "Đang lấy mã…",
+        "getNewCode": "Lấy mã mới",
+        "getCode": "Lấy mã",
+        "stuck": {
+            "expiredAdmin": "Mã đã hết hạn. Có thể quản trị viên của bạn chưa cho phép đăng nhập bằng mã.",
+            "errorAdmin": "Gặp lỗi trên trang của OpenAI? Có thể quản trị viên của bạn chưa cho phép đăng nhập bằng mã.",
+            "expiredSetting": "Mã đã hết hạn. Có thể đăng nhập bằng mã vẫn đang tắt: hãy bật trong <link>Settings → Security</link>, rồi lấy mã mới.",
+            "errorSetting": "Gặp lỗi trên trang của OpenAI? Có thể đăng nhập bằng mã vẫn đang tắt: hãy bật trong <link>Settings → Security</link>, rồi nhập lại mã."
+        }
+    },
+    "connect": {
+        "renameFailed": "Không thể đổi tên kết nối",
+        "startFailed": "Không thể bắt đầu kết nối",
+        "notSignedIn": "Chưa đăng nhập",
+        "createFailed": "Không thể tạo kết nối"
+    },
+    "oauth": {
+        "unfinished": "Đăng nhập chưa hoàn tất. Hãy thử lại.",
+        "authorizationFailed": "Ủy quyền thất bại",
+        "startFailed": "Không thể bắt đầu đăng nhập"
+    },
+    "grok": {
+        "codeStep": "Lấy mã từ xAI",
+        "approveStep": "Phê duyệt trên xAI",
+        "getCode": "Lấy mã",
+        "gettingCode": "Đang lấy mã…",
+        "getNewCode": "Lấy mã mới",
+        "copyCode": "Sao chép mã",
+        "openXai": "Mở xAI",
+        "enterHint": "Dán mã trên trang của xAI và phê duyệt. Màn hình này tự nhận được.",
+        "plans": "Dùng được với gói Grok có Grok Build, như SuperGrok.",
+        "expired": "Mã đó đã hết hạn. Hãy lấy mã mới."
+    }
+}

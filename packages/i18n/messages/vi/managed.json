@@ -1,0 +1,45 @@
+{
+    "contact": "Liên hệ {manager}",
+    "contactShort": "Liên hệ",
+    "pay": "Thanh toán",
+    "removeAsk": "Nhờ {manager} xóa một người",
+    "templateUnavailable": "Không có sẵn trong workspace này",
+    "paused": {
+        "title": "Workspace này đang bị tạm dừng.",
+        "body": "Hãy liên hệ {manager} để khôi phục.",
+        "reason": "Workspace này đang bị tạm dừng. Hãy liên hệ {manager}.",
+        "coworker": "Hãy liên hệ {manager} và {name} sẽ tiếp tục đúng chỗ đã dừng."
+    },
+    "restoring": {
+        "waiting": "Workspace này đang đứng đầu hàng chờ.",
+        "failed": "Chúng tôi đã nhận cảnh báo và đang khôi phục thủ công."
+    },
+    "credit": {
+        "title": "Credit",
+        "providedBy": "Do {manager} cung cấp",
+        "outTitle": "Đã hết credit",
+        "out": "Hãy liên hệ {manager} để nhận thêm.",
+        "outOwnPlan": "Hãy liên hệ {manager} để nhận thêm, hoặc chạy trên gói {plan} của bạn, đã được kết nối sẵn.",
+        "outOwnAi": "Hãy liên hệ {manager} để nhận thêm, hoặc chạy các coworker trên AI của riêng bạn.",
+        "usedUp": "Đã dùng hết credit. Hãy liên hệ {manager}.",
+        "usage": "Đã dùng {percent}% credit",
+        "detailUsedUp": "Các coworker chạy bằng credit này đang bị tạm dừng. Hãy liên hệ {manager} để nhận thêm, hoặc chọn một model mặc định khác để tiếp tục.",
+        "detailIncluded": "Do {manager} cung cấp. Không cần khóa, không cần thiết lập.",
+        "defaultPick": "Credit đã hết, nên các coworker không có model riêng đang bị tạm dừng. Hãy liên hệ {manager}, hoặc chọn một model khác để tiếp tục.",
+        "defaultAdd": "Credit đã hết, nên các coworker không có model riêng đang bị tạm dừng. Hãy liên hệ {manager}, hoặc thêm một gói hay khóa API để tiếp tục.",
+        "noneTitle": "Không kèm credit",
+        "noneBody": "Các coworker của bạn chạy trên AI bạn đã kết nối. Hãy hỏi {manager} nếu bạn muốn có credit.",
+        "notGiven": "{manager} không cấp credit nào cho workspace này. Hãy chạy các coworker trên AI của riêng bạn."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Bạn không có quyền truy cập",
+            "body": "{email} không có workspace nào ở đây. Hãy nhờ {brand} gửi lời mời.",
+            "bodyUnnamed": "Tài khoản này không có workspace nào ở đây. Hãy nhờ {brand} gửi lời mời."
+        },
+        "unavailable": {
+            "title": "{brand} hiện không khả dụng",
+            "body": "Vui lòng quay lại sau."
+        }
+    }
+}

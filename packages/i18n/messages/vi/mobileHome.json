@@ -1,0 +1,179 @@
+{
+    "title": "Coworker",
+    "loadFailed": "Chúng tôi không tải được các coworker của bạn.",
+    "retry": "Thử lại",
+    "empty": "Chưa có coworker nào.",
+    "loadingCoworkers": "Đang tải coworker",
+    "newCoworker": "Coworker mới",
+    "untitledBox": "Box chưa đặt tên",
+    "teammate": "Đồng đội",
+    "pinned": {
+        "dragToReorder": "Kéo để sắp xếp lại",
+        "done": "Xong",
+        "unpin": "Bỏ ghim",
+        "details": "Chi tiết coworker",
+        "edit": "Sửa mục ghim",
+        "unreadLabel": "{name}, chưa đọc"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Mở cuộc trò chuyện",
+        "pin": "Ghim",
+        "unpin": "Bỏ ghim",
+        "pinToTop": "Ghim lên đầu"
+    },
+    "line": {
+        "paused": "Đã tạm dừng",
+        "waiting": "Đang chờ bạn",
+        "error": "Đã xảy ra lỗi",
+        "working": "Đang làm việc",
+        "workingOn": "Đang làm việc · {detail}",
+        "asleep": "Đang ngủ",
+        "asleepAbout": "Đang ngủ · {about}",
+        "you": "Bạn: {message}"
+    },
+    "foreman": {
+        "askAnything": "Hỏi bất cứ điều gì"
+    },
+    "header": {
+        "account": "Tài khoản"
+    },
+    "account": {
+        "preferences": "Tùy chọn",
+        "contactSupport": "Liên hệ hỗ trợ",
+        "signOut": "Đăng xuất",
+        "subscriptionTitle": "Hãy hủy gói đăng ký trước",
+        "subscriptionMessage": "{workspaces} vẫn đang tự gia hạn. Hãy hủy trong phần Thanh toán trên rerun.build, rồi xóa tài khoản của bạn.",
+        "deleteTitle": "Xóa tài khoản của bạn?",
+        "deleteMessage": "Bạn sẽ rời các workspace đang dùng chung. Workspace chỉ có mình bạn sẽ dừng vĩnh viễn, cùng các coworker và tệp của nó. Không thể hoàn tác.",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "reauthTitle": "Đăng nhập lại để xóa tài khoản của bạn",
+        "reauthMessage": "Vì an toàn của bạn, việc xóa tài khoản cần một lần đăng nhập mới. Hãy đăng nhập lại, rồi xóa tại đây.",
+        "deleteFailedTitle": "Không thể xóa tài khoản của bạn",
+        "deleteFailedMessage": "Hãy thử lại sau giây lát.",
+        "leaveServerTitle": "Rời {host}?",
+        "leaveServerMessage": "Bạn sẽ bị đăng xuất, và Rerun sẽ mở lại trên Rerun Cloud.",
+        "leaveServer": "Rời đi"
+    },
+    "workspace": {
+        "untitled": "Workspace của tôi",
+        "menuLabel": "Workspace {name}"
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Tìm kiếm",
+        "back": "Quay lại",
+        "placeholder": "Tìm coworker và cuộc trò chuyện",
+        "askRerun": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff của bạn}}",
+        "quotedAsk": "“{query}”",
+        "coworkers": "Coworker",
+        "conversations": "Cuộc trò chuyện",
+        "noCoworker": "Không có coworker nào mang tên đó.",
+        "newConversation": "Cuộc trò chuyện mới",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Thông báo",
+        "bellLabel": "Thông báo, {count}",
+        "close": "Đóng",
+        "settings": "Cài đặt thông báo",
+        "markLabel": "Đánh dấu thông báo là đã đọc",
+        "markRead": "{count, plural, other {Đánh dấu # thông báo là đã đọc}}",
+        "nothingToMark": "Không có thông báo nào để đánh dấu",
+        "clearAll": "{count, plural, other {Xóa tất cả, gồm # yêu cầu}}",
+        "clearAllTitle": "Xóa tất cả thông báo?",
+        "clearAllMessage": "{count, plural, other {# yêu cầu đang chờ sẽ rời khỏi hộp thư mà chưa được trả lời, và các coworker của bạn vẫn tiếp tục chờ chúng.}}",
+        "clearAllConfirm": "Xóa tất cả",
+        "cancel": "Hủy",
+        "running": "{count, plural, other {# tác vụ đang chạy}}",
+        "loadFailed": "Chúng tôi không tải được thông báo của bạn.",
+        "retry": "Thử lại",
+        "emptyTitle": "Không có gì cần xử lý",
+        "emptyDescription": "Khi một coworker cần bạn hoặc hoàn tất một tác vụ, thông báo sẽ hiện ở đây.",
+        "undo": "Hoàn tác",
+        "ok": "OK",
+        "sections": {
+            "needsYou": "Cần bạn",
+            "headsUps": "Lưu ý",
+            "errors": "Lỗi",
+            "done": "Đã xong"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} đã hỏi bạn một câu",
+            "awaiting_approval": "{agent} cần bạn phê duyệt",
+            "awaiting_connector": "{agent} cần kết nối một ứng dụng",
+            "waiting_human": "{agent} đang chờ bạn",
+            "awaiting_ack": "{agent} đã đánh dấu một việc cho bạn",
+            "error": "{agent} gặp lỗi",
+            "done": "{agent} đã hoàn tất lượt chạy"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Đã đọc",
+            "markRead": "Đánh dấu đã đọc",
+            "opensConversation": "Mở cuộc trò chuyện",
+            "unfollow": "Ngừng theo dõi các tác vụ theo lịch của nó",
+            "unfollowed": "Bạn không còn theo dõi các tác vụ theo lịch của {name}.",
+            "mute": "Tắt thông báo của {name}",
+            "muted": "Đã tắt thông báo của {name}.",
+            "settings": "Cài đặt thông báo",
+            "cancel": "Hủy"
+        },
+        "mention": {
+            "title": "{name} đã nhắc đến bạn",
+            "detail": "Trong {agent}: {message}"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, other {# cần bạn}} · {working} đang làm",
+            "waiting": "{waiting, plural, other {# cần bạn}}",
+            "working": "{working} đang làm",
+            "none": "Đã xong hết",
+            "stopped": "{done, plural, =0 {} other {# xong · }}{stopped} đã dừng"
+        },
+        "crew": "Đội",
+        "needsYou": "Cần bạn",
+        "atWork": "đang làm",
+        "allDone": "xong hết",
+        "you": "Bạn",
+        "stopped": "Đã dừng",
+        "done": "Xong",
+        "review": "Xem lại",
+        "minutes": "{count} phút",
+        "asks": "{name} hỏi",
+        "othersAtWork": "+{count} đang làm"
+    },
+    "machine": {
+        "saturated": {
+            "title": "Máy của bạn đang quá tải",
+            "body": "Máy quá bận nên không trả lời được: có quá nhiều việc chạy cùng lúc. Nó sẽ tự bắt kịp khi tải giảm xuống."
+        },
+        "memory": {
+            "title": "Bộ nhớ máy của bạn đã đầy",
+            "body": "Các lệnh sẽ bị dừng khi hết {limit} GB mà các coworker dùng chung. Hãy đóng các trình duyệt chúng không cần nữa, hoặc giao cho chúng những bước nhỏ hơn."
+        },
+        "cpu": {
+            "title": "Máy của bạn đang chạy hết công suất",
+            "body": "Mọi bộ xử lý đều đang bận: các coworker chạy chậm hơn, và những người đang viết tin nhắn vẫn được ưu tiên."
+        },
+        "diskFull": {
+            "title": "Ổ đĩa máy của bạn gần đầy"
+        },
+        "diskFilling": {
+            "title": "Ổ đĩa máy của bạn đã đầy {percent}"
+        },
+        "disk": {
+            "body": "Đã dùng {used} trên {total} GB. Hãy xóa các tệp mà coworker không cần nữa."
+        }
+    },
+    "machineRecap": {
+        "title": "Máy đầy trong {duration}",
+        "details": "trong 24 giờ qua{count, plural, =0 {} other { · # tác vụ thất bại}}",
+        "dismiss": "Đóng"
+    }
+}

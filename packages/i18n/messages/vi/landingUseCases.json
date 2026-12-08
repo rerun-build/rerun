@@ -1,0 +1,889 @@
+{
+    "hub": {
+        "crumb": "Trường hợp sử dụng",
+        "title": "Những việc các coworker làm mỗi ngày.",
+        "lede": "Chọn công việc bạn sẽ giao cho một nhân viên mới. Mỗi trang cho thấy một lượt chạy của công việc đó, các ứng dụng nó dùng, và những gì nó hỏi bạn trước khi hành động.",
+        "metaTitle": "Trường hợp sử dụng coworker AI: việc làm mỗi ngày",
+        "metaDescription": "Khách hàng tiềm năng, bán hàng, quảng cáo, nội dung, mạng xã hội, trả lời khách, hộp thư, cuộc họp, đơn hàng, hóa đơn, tuyển dụng: từng bước một lượt chạy.",
+        "allTitle": "Mọi trường hợp sử dụng",
+        "allLead": "Việc kéo công việc về, rồi việc giữ cho mọi thứ vận hành trơn tru.",
+        "faq": {
+            "1": {
+                "question": "Một coworker có làm được nhiều việc trong số này không?",
+                "answer": "Có, nhưng mỗi coworker một việc là tốt nhất: mỗi coworker giữ bộ nhớ, skill và tác vụ định kỳ riêng. Các coworker giao việc cho nhau, nên coworker tìm khách hàng tiềm năng có thể chuyển họ cho coworker viết thư cho họ."
+            },
+            "2": {
+                "question": "Nếu công việc của tôi không có trong danh sách này thì sao?",
+                "answer": "Hãy mô tả nó cho Chief of Staff bằng lời thường. Nó sẽ đề xuất một coworker cho việc đó và dựng coworker với các ứng dụng, skill và tác vụ định kỳ mà công việc cần."
+            },
+            "3": {
+                "question": "Nó có chạy khi máy tính của tôi tắt không?",
+                "answer": "Có. Mỗi workspace có máy chủ riêng trên đám mây, nên các tác vụ định kỳ và trigger chạy vào ban đêm và cuối tuần, kể cả khi laptop của bạn đã tắt."
+            },
+            "4": {
+                "question": "Nó có tự hành động mà không hỏi tôi không?",
+                "answer": "Không với những việc quan trọng. Coworker hỏi trước khi gửi, thanh toán, xóa hoặc tiêu credit, và bạn trả lời từ web, ứng dụng desktop hoặc điện thoại."
+            }
+        }
+    },
+    "page": {
+        "crumbRoot": "Trường hợp sử dụng",
+        "howItRunsTitle": "Cách nó chạy",
+        "howItRunsLead": "Một lượt chạy của công việc, như hiện trong chat của bạn.",
+        "appsTitle": "Các ứng dụng nó làm việc trong đó",
+        "appsLead": "Kết nối một lần bằng tài khoản của chính bạn. Nó tự đăng nhập và làm việc trong đó.",
+        "templatesLead": "Các coworker dựng sẵn trong thư viện đã làm được công việc này.",
+        "templatesLink": "Xem thư viện",
+        "featuresTitle": "Các tính năng phía sau",
+        "industriesTitle": "Nơi nó phổ biến",
+        "industriesLink": "Mọi trường hợp sử dụng",
+        "thread": {
+            "scheduledRun": "Lượt chạy theo lịch",
+            "webhookReceived": "Đã nhận webhook",
+            "approvalTitle": "Phê duyệt",
+            "approved": "Đã duyệt"
+        }
+    },
+    "items": {
+        "find-leads": {
+            "crumb": "Tìm khách hàng tiềm năng",
+            "title": "Coworker của bạn tìm khách hàng tiềm năng khi bạn ngủ.",
+            "lede": "Mỗi tuần nó đọc tin tuyển dụng, LinkedIn và CRM của bạn, giữ lại những công ty giống khách hàng tốt nhất của bạn, và đưa bạn danh sách kèm lý do cho từng công ty.",
+            "metaTitle": "Coworker AI tìm khách hàng tiềm năng B2B",
+            "metaDescription": "Một coworker Rerun đọc tin tuyển dụng, LinkedIn và CRM của bạn, giữ lại các công ty phù hợp và hỏi trước khi tiêu credit hay gửi bất kỳ thư nào.",
+            "coworker": {
+                "name": "Sales Rep",
+                "job": "Tìm các công ty phù hợp, mỗi thứ Hai"
+            },
+            "thread": {
+                "trigger": "Mỗi thứ Hai lúc 8:00",
+                "work": "Đã đọc 120 tin tuyển dụng trên LinkedIn, loại 14 công ty đã có trong HubSpot và giữ lại 26 công ty giống khách hàng tốt nhất của bạn.",
+                "deliverable": {
+                    "title": "Khách hàng tiềm năng cho thứ Hai",
+                    "rows": {
+                        "1": "Forma · Head of Sales · đang tuyển 2 account executive",
+                        "2": "Northstar · Sales Director · đội mới tại Paris",
+                        "3": "Arc Labs · VP Sales · đang tuyển 3 SDR",
+                        "4": "Kerio Supply · COO · huy động 4 triệu € hồi tháng Một"
+                    }
+                },
+                "approval": {
+                    "ask": "Tìm email công việc của 26 người ra quyết định tốn khoảng 80 credit. Tiếp tục nhé?",
+                    "approve": "Tiêu 80 credit",
+                    "done": "Đã tìm được 23 email công việc, không đoán mò. 26 khách hàng tiềm năng đã nằm trong HubSpot, người phụ trách: bạn."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi thứ Hai lúc 8:00",
+                    "body": "Một tác vụ định kỳ đánh thức nó trên máy chủ của mình, dù laptop của bạn tắt hay không. Nó lưu mọi cái tên trong một bảng, nên tuần sau chỉ có tên mới."
+                },
+                "2": {
+                    "title": "LinkedIn, CRM của bạn, một bảng tính",
+                    "body": "Nó đọc tin tuyển dụng và hồ sơ, loại những công ty bạn đã liên hệ trong HubSpot hoặc Pipedrive, rồi điền vào bảng tính."
+                },
+                "3": {
+                    "title": "Danh sách xếp hạng kèm lý do",
+                    "body": "Mỗi công ty đi kèm người cần liên hệ và tín hiệu phía sau: một đợt tuyển dụng, một văn phòng mới, một vòng gọi vốn."
+                },
+                "4": {
+                    "title": "Bạn duyệt chi phí",
+                    "body": "Email công việc và số điện thoại là dữ liệu trả phí. Nó hiện số credit ước tính trước và không tiêu gì cho đến khi bạn đồng ý."
+                }
+            },
+            "templatesTitle": "Các mẫu tìm khách hàng tiếp theo của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó tìm khách hàng tiềm năng ở đâu?",
+                    "answer": "Trong tin tuyển dụng, trang công ty, kết quả Google và LinkedIn, rồi đối chiếu với CRM của bạn. Bạn mô tả khách hàng tốt nhất của mình một lần, hoặc để nó đọc các giao dịch đã chốt, và nó giữ hồ sơ đó trong bộ nhớ."
+                },
+                "2": {
+                    "question": "Tìm email và số điện thoại có tốn thêm phí không?",
+                    "answer": "Có. Email công việc, số điện thoại và dữ liệu công ty là dữ liệu trả phí, tính bằng credit Rerun ({creditsPerUsd} credit cho 1 USD). Trước khi tiêu, coworker hiện tổng ước tính và chờ bạn đồng ý, trừ khi bạn bật Tiêu không cần hỏi."
+                },
+                "3": {
+                    "question": "Tôi có cần LinkedIn Pro không?",
+                    "answer": "Không, nó vẫn tìm được khách hàng tiềm năng mà không cần. LinkedIn Pro, một tiện ích trả phí {linkedinPrice}/tháng cho mỗi tài khoản, cho phép nó tìm kiếm và đọc LinkedIn từ tài khoản của bạn mà không tốn credit, gửi lời mời và tin nhắn với nhịp độ an toàn mỗi ngày, và tự thức dậy khi có người trả lời."
+                },
+                "4": {
+                    "question": "Nó có tự viết thư cho khách hàng tiềm năng không?",
+                    "answer": "Không thiếu bạn. Nó soạn tin nhắn đầu tiên cho từng khách hàng tiềm năng và hỏi trước khi gửi email hoặc lời mời LinkedIn. Một coworker khác có thể nhận danh sách từ đó và xử lý các lần theo dõi."
+                },
+                "5": {
+                    "question": "Nó có bỏ qua những người chúng tôi đã biết không?",
+                    "answer": "Có. Nó kiểm tra HubSpot, Pipedrive hoặc bảng tính của bạn trước khi thêm ai đó, và giữ mọi công ty đã tìm thấy trong cơ sở dữ liệu của mình, nên một cái tên không bao giờ quay lại hai lần."
+                }
+            }
+        },
+        "track-sales": {
+            "crumb": "Theo dõi doanh số",
+            "title": "Coworker của bạn theo dõi doanh số mỗi sáng.",
+            "lede": "Nó cộng doanh thu trong Stripe, đọc mọi giao dịch đang mở trong CRM, cập nhật bảng doanh thu và chỉ báo cho bạn khi có gì đó thay đổi.",
+            "metaTitle": "Coworker AI theo dõi doanh thu và pipeline",
+            "metaDescription": "Một coworker Rerun đọc Stripe và CRM mỗi ngày làm việc, cập nhật bảng doanh thu và báo cho bạn giao dịch nào bị trượt, trước khi đăng lên cho cả đội.",
+            "coworker": {
+                "name": "Chuyên viên phân tích doanh thu",
+                "job": "Đọc doanh thu và pipeline mỗi ngày làm việc"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày làm việc lúc 8:00",
+                "work": "Đã cộng 30 ngày trong Stripe: $482k, tăng 11% so với tháng trước. Đã đọc 54 giao dịch đang mở trong HubSpot và cập nhật 3 tab của bảng doanh thu.",
+                "deliverable": {
+                    "title": "Những thay đổi kể từ thứ Sáu",
+                    "rows": {
+                        "1": "Halden Group · $84,000 · quay lại Proposal",
+                        "2": "Vessel · $61,500 · từ Closing sang Negotiation",
+                        "3": "Petra · $38,000 · từ Proposal sang Closing",
+                        "4": "Churn · 2 tài khoản đã hủy, $1,240 MRR"
+                    }
+                },
+                "approval": {
+                    "ask": "Hai trong năm giao dịch lớn nhất của bạn đã bị trượt. Đăng chúng lên #sales kèm bước tiếp theo cho từng người phụ trách nhé?",
+                    "approve": "Đăng lên #sales",
+                    "done": "Đã đăng. Tôi sẽ nhắc lại Halden vào thứ Năm nếu ngày chốt của họ chưa thay đổi."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày làm việc lúc 8:00",
+                    "body": "Một tác vụ định kỳ chạy trước khi bạn mở laptop. Nó lưu số liệu mỗi ngày trong cơ sở dữ liệu của mình, nên biết được điều gì đã thay đổi."
+                },
+                "2": {
+                    "title": "Stripe, CRM của bạn, bảng tính",
+                    "body": "Nó đọc các khoản thanh toán và gói đăng ký trong Stripe, giao dịch trong HubSpot hoặc Pipedrive, rồi ghi tổng vào Sheets hoặc Airtable."
+                },
+                "3": {
+                    "title": "Chỉ những gì thay đổi",
+                    "body": "Doanh thu so với tháng trước, các giao dịch bị trượt hoặc nhảy một giai đoạn, các tài khoản đã rời bỏ. Một ngày yên ắng chỉ là một tin nhắn ngắn."
+                },
+                "4": {
+                    "title": "Bạn quyết định ai được biết",
+                    "body": "Nó hỏi trước khi đăng lên kênh của đội, nhắn cho một nhân viên bán hàng hoặc đổi một giao dịch, và bạn chọn những gì được gửi đi."
+                }
+            },
+            "templatesTitle": "Các mẫu theo dõi doanh thu",
+            "faq": {
+                "1": {
+                    "question": "Nó đọc được những công cụ nào?",
+                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable và phần còn lại trong hơn {connectors} ứng dụng. Công cụ không có ứng dụng nhưng có máy chủ MCP cũng dùng được, và công cụ không có cả hai thì nó mở được trong trình duyệt của máy tính riêng."
+                },
+                "2": {
+                    "question": "Nó có thay đổi gì trong CRM của tôi không?",
+                    "answer": "Chỉ khi bạn yêu cầu. Mặc định nó chỉ đọc. Khi bạn muốn nó chuyển giai đoạn hoặc sửa ngày chốt, nó liệt kê các thay đổi trong một thẻ phê duyệt và không ghi gì cho đến khi bạn duyệt."
+                },
+                "3": {
+                    "question": "Nếu một con số trông sai thì sao?",
+                    "answer": "Mỗi con số đều cho biết nó đến từ đâu: các giao dịch Stripe hoặc các deal đã được tính. Chỉnh một lần, ví dụ để loại các khoản hoàn tiền, và nó giữ quy tắc đó trong bộ nhớ cho các lượt chạy sau."
+                },
+                "4": {
+                    "question": "Nó có chạy vào ban đêm và cuối tuần không?",
+                    "answer": "Có. Nó chạy trên máy riêng ở châu Âu, nên một tác vụ định kỳ luôn chạy đúng giờ dù laptop của bạn đã đóng. Bạn đặt lịch bằng lời thường, như mỗi thứ Hai lúc 7 giờ sáng."
+                },
+                "5": {
+                    "question": "Một lượt chạy hằng ngày tốn bao nhiêu?",
+                    "answer": "Nó chạy trên AI bạn chọn. Với gói Claude hoặc ChatGPT của bạn hay khóa API riêng, một lượt chạy không tốn gì phía Rerun. Với các model của Rerun, nó trừ vào credit của bạn: Pro có sẵn {monthlyCredits} mỗi tháng."
+                }
+            }
+        },
+        "run-ads": {
+            "crumb": "Chạy quảng cáo",
+            "title": "Coworker của bạn kiểm tra quảng cáo mỗi sáng.",
+            "lede": "Nó đọc chi tiêu và kết quả hôm qua trong Meta Ads, đặt cạnh doanh số thật của bạn, và đề xuất nên tạm dừng gì và chuyển ngân sách sang đâu.",
+            "metaTitle": "Coworker AI quản lý chi tiêu quảng cáo",
+            "metaDescription": "Coworker Rerun đọc chi tiêu quảng cáo mỗi sáng, đối chiếu với doanh số thật và đề xuất nên tạm dừng hay mở rộng gì. Không gì thay đổi trước khi bạn duyệt.",
+            "coworker": {
+                "name": "Quản lý quảng cáo",
+                "job": "Đọc chi tiêu hằng ngày, đánh dấu những gì đang lỗ"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày lúc 7:00",
+                "work": "Đã đọc 38 ad set trong Meta Ads và 142 đơn hàng Shopify. Hôm qua chi $1,920 cho mức hoàn vốn 2.4x. Bốn ad set lỗ ba ngày liên tiếp.",
+                "deliverable": {
+                    "title": "Quảng cáo cần xử lý hôm nay",
+                    "rows": {
+                        "1": "Tạm dừng · Spring promo, broad · đã chi $312, 0 đơn",
+                        "2": "Tạm dừng · Retargeting 30 ngày · hoàn vốn 0.6x",
+                        "3": "Mở rộng · UGC video, lookalike · hoàn vốn 4.1x",
+                        "4": "Thử nghiệm · đã soạn 3 hook mới cho bản thắng"
+                    }
+                },
+                "approval": {
+                    "ask": "Tạm dừng 4 ad set đang lỗ và chuyển $150 mỗi ngày sang UGC video nhé?",
+                    "approve": "Dừng 4, chuyển $150",
+                    "done": "Đã xong trong Meta Ads. Tôi sẽ đọc phân bổ mới vào 7:00 ngày mai và báo bạn kết quả."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày lúc 7:00",
+                    "body": "Một tác vụ định kỳ đọc dữ liệu hôm qua trước ly cà phê đầu tiên của bạn, cả cuối tuần, và lưu từng ngày vào một bảng để nhận ra các đợt suy giảm chậm."
+                },
+                "2": {
+                    "title": "Meta Ads, cửa hàng, một bảng tính",
+                    "body": "Nó đọc chiến dịch qua ứng dụng Meta Ads và đơn hàng trong Shopify hoặc Stripe. Các trình quản lý quảng cáo khác, nó mở bằng trình duyệt riêng."
+                },
+                "3": {
+                    "title": "Tạm dừng, mở rộng hoặc thử nghiệm",
+                    "body": "Mỗi ad set nhận một kết luận kèm số liệu đằng sau, và các bản thắng nhận hook mới cùng brief cho những creative tiếp theo."
+                },
+                "4": {
+                    "title": "Bạn duyệt mọi thay đổi",
+                    "body": "Tạm dừng quảng cáo hay chuyển ngân sách là quyền của bạn. Nó liệt kê từng thay đổi cùng số tiền và chờ bạn đồng ý."
+                }
+            },
+            "templatesTitle": "Các mẫu vận hành việc thu hút khách trả phí của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó làm việc trên những nền tảng quảng cáo nào?",
+                    "answer": "Meta Ads qua ứng dụng của nó, cho các chiến dịch Facebook và Instagram của bạn. Với quảng cáo Google, LinkedIn hay TikTok, nó dùng trình duyệt trên máy riêng: bạn đăng nhập một lần khi nó yêu cầu, và nó làm việc trong trình quản lý quảng cáo như một con người."
+                },
+                "2": {
+                    "question": "Nó có thể đổi ngân sách của tôi mà không hỏi không?",
+                    "answer": "Không. Nó đọc và đề xuất. Tạm dừng một ad set, đổi ngân sách hay chạy một quảng cáo đều được gửi cho bạn trong một thẻ phê duyệt, kèm số tiền, và không gì thay đổi cho đến khi bạn nhấp Phê duyệt."
+                },
+                "3": {
+                    "question": "Làm sao nó biết một quảng cáo thực sự có lời?",
+                    "answer": "Nó đọc đơn hàng của bạn trong Shopify hoặc Stripe bên cạnh số liệu của chính nền tảng, nên bạn thấy số đã chi so với số thu về, không chỉ những gì trình quản lý quảng cáo đếm."
+                },
+                "4": {
+                    "question": "Nó có viết được các quảng cáo tiếp theo không?",
+                    "answer": "Có. Nó soạn hook, nội dung và brief cho các creative tiếp theo từ những gì đã hiệu quả, theo giọng điệu lưu trong Brain của bạn. Mỗi bản nháp chờ bạn đồng ý trước khi đi đâu."
+                },
+                "5": {
+                    "question": "Nó có xem được quảng cáo của đối thủ không?",
+                    "answer": "Kết nối một ứng dụng nghiên cứu như Brandsearch hoặc TrendTrack và nó đọc các quảng cáo đối thủ chạy trên Meta và TikTok, rồi mang đến cho bạn những góc tiếp cận đáng thử."
+                }
+            }
+        },
+        "watch-competitors": {
+            "crumb": "Theo dõi đối thủ",
+            "title": "Coworker của bạn theo dõi đối thủ mỗi ngày.",
+            "lede": "Nó kiểm tra lại trang giá, các lần ra mắt, bài đăng và thứ hạng của họ, và báo bạn ngay ngày có thay đổi quan trọng với doanh nghiệp của bạn.",
+            "metaTitle": "Coworker AI theo dõi đối thủ của bạn",
+            "metaDescription": "Coworker Rerun kiểm tra lại giá, các lần ra mắt, bài đăng và thứ hạng của đối thủ mỗi ngày, và chỉ nhắn bạn khi có thay đổi quan trọng.",
+            "coworker": {
+                "name": "Nhà phân tích thị trường",
+                "job": "Theo dõi 3 đối thủ, chỉ nhắn khi có thay đổi"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày lúc 8:00",
+                "work": "Đã kiểm tra lại 3 trang giá, đọc 18 bài đăng mới trên LinkedIn và X, và so sánh 212 khoảng trống từ khóa. Có một thay đổi đáng để bạn dành thời gian.",
+                "deliverable": {
+                    "title": "Đối thủ tuần này",
+                    "rows": {
+                        "1": "Northstar · gói đầu vào từ $79 xuống $59, thêm gói miễn phí",
+                        "2": "Cobalt · ra mắt thư mục tích hợp",
+                        "3": "Tenley · không có gì thay đổi, giá giữ nguyên",
+                        "4": "Khoảng trống · 14 từ khóa họ xếp hạng mà bạn thì không"
+                    }
+                },
+                "approval": {
+                    "ask": "Northstar giờ rẻ hơn bạn $20. Soạn câu trả lời cho trang giá của bạn và một ghi chú cho bộ phận bán hàng nhé?",
+                    "approve": "Soạn cả hai",
+                    "done": "Cả hai bản nháp đã có trong Notion để bạn đọc. Tôi vẫn tiếp tục theo dõi Northstar mỗi ngày."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày lúc 8:00",
+                    "body": "Một tác vụ định kỳ kiểm tra lại từng đối thủ và so những gì thấy với những gì đã lưu lần trước, nên chỉ có thay đổi mới đến với bạn."
+                },
+                "2": {
+                    "title": "Website, mạng xã hội, tìm kiếm của họ",
+                    "body": "Nó đọc các trang web của họ, bài đăng trên LinkedIn và X, và thứ hạng qua dữ liệu SEO hoặc một ứng dụng như Semrush."
+                },
+                "3": {
+                    "title": "Chỉ những thay đổi thật",
+                    "body": "Thay đổi giá, lần ra mắt, trang mới và các từ khóa họ thắng, mỗi mục kèm liên kết và ngày nó phát hiện."
+                },
+                "4": {
+                    "title": "Bạn chọn cách phản ứng",
+                    "body": "Nó đề xuất câu trả lời, một trang cần cập nhật hoặc một ghi chú cho bộ phận bán hàng, và hỏi trước khi đăng hay thay đổi bất cứ gì."
+                }
+            },
+            "templatesTitle": "Các mẫu theo dõi thị trường của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó theo dõi được những gì?",
+                    "answer": "Các trang công khai của họ (giá, sản phẩm, changelog, tuyển dụng), bài đăng trên LinkedIn, X, Instagram hoặc YouTube, các đánh giá, và thứ hạng trên Google. Bạn nêu tên họ một lần và nó giữ danh sách trong bộ nhớ."
+                },
+                "2": {
+                    "question": "Làm sao nó biết điều gì đã thay đổi?",
+                    "answer": "Nó lưu những gì thấy ở mỗi lần kiểm tra vào cơ sở dữ liệu và so lần kiểm tra sau với đó. Mỗi lượt chạy theo lịch bắt đầu từ đầu, nên bảng đó là cách nó ghi nhớ."
+                },
+                "3": {
+                    "question": "Nó có dùng dữ liệu trả phí không?",
+                    "answer": "Thứ hạng, lượng tìm kiếm, backlink và hồ sơ mạng xã hội công khai là dữ liệu trả phí, tính bằng credit Rerun, và nó hiển thị chi phí ước tính trước khi chi. Đọc website của họ không cần dữ liệu trả phí."
+                },
+                "4": {
+                    "question": "Nó có báo ngay khi giá thay đổi không?",
+                    "answer": "Có. Kiểm tra các trang giá mỗi giờ và phần còn lại mỗi tuần một lần, mỗi việc một tác vụ định kỳ riêng. Nó chỉ gửi thông báo hoặc tin Slack khi một lượt chạy tìm thấy thay đổi."
+                },
+                "5": {
+                    "question": "Còn các trang chặn bot thì sao?",
+                    "answer": "Nó có máy tính riêng với trình duyệt, nên mở trang như một con người. Khi một trang yêu cầu đăng nhập hoặc captcha, nó chuyển trình duyệt cho bạn ở bước đó."
+                }
+            }
+        },
+        "create-content": {
+            "crumb": "Tạo nội dung",
+            "title": "Coworker của bạn viết bài tiếp theo vào thứ Ba.",
+            "lede": "Nó đọc Search Console của bạn, tìm truy vấn bạn gần thắng nhất, nghiên cứu các trang đang xếp hạng và soạn bài theo giọng của bạn.",
+            "metaTitle": "Coworker AI viết nội dung SEO",
+            "metaDescription": "Coworker Rerun tìm truy vấn bạn gần thắng nhất, nghiên cứu các trang xếp hạng và soạn bài theo giọng của bạn. Chỉ xuất bản khi bạn duyệt.",
+            "coworker": {
+                "name": "Chuyên viên nội dung",
+                "job": "Viết một bài mỗi tuần từ dữ liệu tìm kiếm của bạn"
+            },
+            "thread": {
+                "trigger": "Mỗi thứ Ba lúc 10:00",
+                "work": "Đã đọc 1.204 truy vấn trong Search Console và 3 kết quả đầu cho truy vấn gần nhất. Viết lại bài hiện có thay vì mở bài mới xếp sau nó.",
+                "deliverable": {
+                    "title": "Bài viết tuần này",
+                    "rows": {
+                        "1": "Từ khóa · agent orchestration · vị trí 11",
+                        "2": "Lượng tìm kiếm · 2.400 lượt mỗi tháng",
+                        "3": "Bản nháp · 1.850 từ cho 3 câu hỏi mà trang đầu trả lời",
+                        "4": "Liên kết · 4 liên kết nội bộ, 2 nguồn trích dẫn"
+                    }
+                },
+                "approval": {
+                    "ask": "Bản viết lại đã được lưu thành bản nháp trong WordPress. Xuất bản ngay trên cùng URL chứ?",
+                    "approve": "Xuất bản bản viết lại",
+                    "done": "Đã xuất bản. Thứ Ba tới tôi kiểm tra vị trí của bài trước khi chọn từ khóa tiếp theo."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi thứ Ba lúc 10:00",
+                    "body": "Một tác vụ định kỳ chọn chủ đề của tuần từ dữ liệu tìm kiếm của bạn, không phải đoán. Hoặc nhờ trong chat một bài về chủ đề của riêng bạn."
+                },
+                "2": {
+                    "title": "Dữ liệu tìm kiếm, tài liệu, CMS của bạn",
+                    "body": "Nó đọc Google Search Console, mở các trang đang xếp hạng, dùng ghi chú của bạn trong Notion hoặc Drive và soạn nháp trong WordPress."
+                },
+                "3": {
+                    "title": "Bản nháp theo giọng của bạn",
+                    "body": "Sản phẩm và giọng điệu của bạn nằm trong Brain, nên bản nháp nghe như bạn viết, kèm nguồn và liên kết nội bộ."
+                },
+                "4": {
+                    "title": "Bạn xuất bản",
+                    "body": "Bản nháp chờ trong CMS của bạn. Nó chỉ xuất bản bài mới, hoặc cập nhật bài đang chạy, khi bạn phê duyệt."
+                }
+            },
+            "templatesTitle": "Các mẫu viết và lên kế hoạch nội dung của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó lấy chủ đề từ đâu?",
+                    "answer": "Từ các truy vấn trong Google Search Console, dữ liệu từ khóa và những gì đối thủ xuất bản, hoặc từ chủ đề bạn đưa ra. Theo mặc định, nó nhắm vào truy vấn bạn gần thắng nhất."
+                },
+                "2": {
+                    "question": "Nó có giống giọng của chúng tôi không?",
+                    "answer": "Nó viết từ Brain của bạn: sản phẩm, thị trường và giọng điệu, viết một lần và mọi coworker dùng chung. Sửa một bản nháp và nó giữ lời sửa trong bộ nhớ, hoặc đề xuất biến nó thành một skill."
+                },
+                "3": {
+                    "question": "Nó xuất bản lên CMS nào được?",
+                    "answer": "WordPress, Webflow, Contentful, Sanity, Strapi và Notion thông qua ứng dụng của chúng. Với trang không có ứng dụng, nó làm việc trong trình soạn thảo của bạn từ trình duyệt trên máy tính riêng của nó."
+                },
+                "4": {
+                    "question": "Dữ liệu từ khóa có tốn credit không?",
+                    "answer": "Dữ liệu Search Console của riêng bạn không tốn gì sau khi kết nối. Lượng tìm kiếm, gợi ý từ khóa và backlink là dữ liệu trả phí, tính bằng credit Rerun, và nó hỏi trước khi chi."
+                },
+                "5": {
+                    "question": "Nó có thể biến bài viết thành các bài đăng không?",
+                    "answer": "Có. Nó chuyển bài viết cho coworker mạng xã hội của bạn, coworker này biến nó thành một bài LinkedIn và một carousel Instagram, mỗi cái chờ bạn đồng ý."
+                }
+            }
+        },
+        "post-on-social": {
+            "crumb": "Đăng mạng xã hội",
+            "title": "Coworker của bạn đăng mạng xã hội mỗi sáng.",
+            "lede": "Nó biến bài viết, đợt ra mắt và tin tức của bạn thành một bài đăng cho từng mạng, xuất bản khi bạn phê duyệt, và trả lời các bình luận gửi đến.",
+            "metaTitle": "Coworker AI đăng bài trên mạng xã hội",
+            "metaDescription": "Coworker Rerun viết một bài cho từng mạng từ bài viết của bạn, xuất bản trên LinkedIn, Instagram và Facebook khi bạn phê duyệt, và trả lời bình luận.",
+            "coworker": {
+                "name": "Quản lý cộng đồng",
+                "job": "Đăng bài mỗi ngày làm việc, trả lời bình luận"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày làm việc lúc 9:00",
+                "work": "Đã đọc bài viết tuần này và 41 bình luận mới. Soạn một bài LinkedIn, một carousel 5 slide cho Instagram và câu trả lời cho 12 bình luận.",
+                "deliverable": {
+                    "title": "Các bài đăng hôm nay",
+                    "rows": {
+                        "1": "LinkedIn · 9:30 · mở đầu bằng 20 ticket ai cũng lặp lại",
+                        "2": "Instagram · 12:00 · 5 slide, mỗi slide một ý",
+                        "3": "Facebook · 17:00 · bản ngắn, kèm liên kết",
+                        "4": "Bình luận · đã soạn 12 câu trả lời, để lại 2 cho bạn"
+                    }
+                },
+                "approval": {
+                    "ask": "Xuất bản 3 bài đăng vào những giờ đó và gửi 12 câu trả lời chứ?",
+                    "approve": "Xuất bản và trả lời",
+                    "done": "Xong rồi. Sáng mai tôi đọc các phản ứng và cho bạn biết bài nào hiệu quả."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày làm việc lúc 9:00",
+                    "body": "Một tác vụ định kỳ chuẩn bị các bài đăng trong ngày. Nó cũng chạy khi một coworker khác chuyển cho nó một bài viết mới để chia sẻ."
+                },
+                "2": {
+                    "title": "LinkedIn, Instagram, Facebook",
+                    "body": "Nó xuất bản và trả lời bình luận qua ứng dụng của từng mạng, và lên lịch qua Buffer cho các mạng còn lại."
+                },
+                "3": {
+                    "title": "Một bài cho mỗi mạng",
+                    "body": "Một ý tưởng được cắt cho từng đối tượng: một bài đăng, một carousel, một bản ngắn, theo giọng điệu lưu trong Brain của bạn."
+                },
+                "4": {
+                    "title": "Bạn ra lệnh",
+                    "body": "Không có gì được đăng trước khi bạn phê duyệt, cả nội dung, hình ảnh và giờ đăng. Các câu trả lời bình luận cũng chờ bạn."
+                }
+            },
+            "templatesTitle": "Các mẫu vận hành mạng xã hội của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó đăng được lên những mạng nào?",
+                    "answer": "LinkedIn, Instagram, Facebook Pages và YouTube qua ứng dụng của chúng, và các mạng khác qua công cụ lên lịch như Buffer. Nó cũng đọc X và tin tức để tìm điều đáng đăng."
+                },
+                "2": {
+                    "question": "Nó có đăng mà không cần tôi không?",
+                    "answer": "Không, trừ khi bạn bảo nó. Mỗi bài đăng chờ trong một thẻ phê duyệt kèm nội dung, hình ảnh và giờ đăng. Bạn có thể nói câu trả lời nào nó được tự gửi, và nó giữ quy tắc đó trong bộ nhớ."
+                },
+                "3": {
+                    "question": "Nó có trả lời bình luận và tin nhắn riêng không?",
+                    "answer": "Có: bình luận trên LinkedIn, Facebook và Instagram, và tin nhắn riêng trên Instagram. Nó soạn theo giọng của bạn và để lại những tin nhạy cảm cho bạn."
+                },
+                "4": {
+                    "question": "Ý tưởng đến từ đâu?",
+                    "answer": "Từ bài viết, đợt ra mắt và câu chuyện khách hàng của bạn, Brain, và những gì khán giả từng phản ứng. Coworker nội dung của bạn có thể chuyển cho nó mỗi bài viết mới ngay khi lên sóng."
+                },
+                "5": {
+                    "question": "Tôi có cần LinkedIn Pro để đăng bài không?",
+                    "answer": "Không. Đăng bài và bình luận đi qua ứng dụng LinkedIn, không mất thêm phí. LinkedIn Pro, một tiện ích bổ sung trả phí {linkedinPrice}/tháng mỗi tài khoản, dành cho việc tìm khách: tìm hồ sơ, gửi lời mời và tin nhắn."
+                }
+            }
+        },
+        "reply-to-customers": {
+            "crumb": "Trả lời khách hàng",
+            "title": "Coworker của bạn trả lời khách hàng trong vài phút.",
+            "lede": "Một tin nhắn WhatsApp hoặc một email đến: nó đọc đơn hàng, kiểm tra chính sách và trả lời theo giọng của bạn. Những ca khó sẽ chuyển cho bạn.",
+            "metaTitle": "Coworker AI trả lời khách hàng của bạn",
+            "metaDescription": "Coworker Rerun trả lời khách hàng trên WhatsApp và email từ đơn hàng và tài liệu trợ giúp, theo giọng của bạn, và hỏi trước khi hoàn tiền hay hứa điều gì.",
+            "coworker": {
+                "name": "Hỗ trợ khách hàng",
+                "job": "Trả lời WhatsApp và email từ tài liệu của bạn"
+            },
+            "thread": {
+                "trigger": "Một tin nhắn WhatsApp đến",
+                "work": "Đã đọc tin nhắn của Clara, tìm thấy đơn #1042 trong Shopify và chính sách đổi trả trong Notion. Hôm nay là ngày 12 trên 30, nên được phép đổi trả.",
+                "deliverable": {
+                    "title": "Đã soạn câu trả lời",
+                    "rows": {
+                        "1": "Clara Mendes · đơn #1042 · muốn trả lại một chiếc áo khoác",
+                        "2": "Chính sách · 30 ngày, chưa mặc, nhãn trả hàng miễn phí",
+                        "3": "Trả lời · chấp nhận đổi trả, đính kèm nhãn",
+                        "4": "Hoàn tiền · $129 khi kiện hàng được quét"
+                    }
+                },
+                "approval": {
+                    "ask": "Gửi cho Clara câu trả lời kèm nhãn trả hàng, và ghi chú việc đổi trả vào đơn hàng trong Shopify chứ?",
+                    "approve": "Gửi câu trả lời",
+                    "done": "Đã gửi qua WhatsApp. Tôi sẽ báo cho Clara khi khoản hoàn tiền được chuyển đi."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Một tin nhắn đánh thức nó",
+                    "body": "Với WhatsApp Pro, một tin nhắn mới chạy ngay một lượt. Với email, một tác vụ định kỳ quét hộp thư hỗ trợ theo tần suất bạn đặt."
+                },
+                "2": {
+                    "title": "Hộp thư, đơn hàng, tài liệu của bạn",
+                    "body": "Nó đọc cuộc trò chuyện, tìm đơn hàng trong Shopify hoặc khách hàng trong Stripe, và tra cứu tài liệu hỗ trợ của bạn trong Notion."
+                },
+                "3": {
+                    "title": "Câu trả lời đúng giọng của bạn",
+                    "body": "Dựa trên chính sách của bạn và những câu trả lời bạn đã gửi trước đây, kèm những gì nó đã kiểm tra hiển thị bên dưới bản nháp."
+                },
+                "4": {
+                    "title": "Bạn duyệt những gì được gửi đi",
+                    "body": "Nó hỏi trước khi gửi, hoàn tiền hoặc hứa hẹn bất cứ điều gì. Tranh chấp hay câu hỏi pháp lý vẫn do bạn xử lý."
+                }
+            },
+            "templatesTitle": "Các mẫu chăm sóc khách hàng của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó có trả lời được trên WhatsApp không?",
+                    "answer": "Có, với WhatsApp Pro, một tiện ích bổ sung trả phí {whatsappPrice}/tháng cho mỗi số. Nó tham gia số của bạn như một thiết bị được liên kết, giống WhatsApp Web, trả lời bằng văn bản, tệp và tin nhắn thoại, và không bao giờ nhắn cho người lạ."
+                },
+                "2": {
+                    "question": "Nó có hoạt động với các công cụ hỗ trợ của tôi không?",
+                    "answer": "Nó trả lời từ Gmail hoặc Outlook và từ WhatsApp, và đọc các cuộc trò chuyện Intercom hoặc Freshdesk của bạn qua ứng dụng của chúng. Đơn hàng lấy từ Shopify, khách hàng và thanh toán lấy từ Stripe."
+                },
+                "3": {
+                    "question": "Nó có bịa ra thông tin không?",
+                    "answer": "Nó trả lời dựa trên tài liệu hỗ trợ, chính sách và những gì bạn đã trả lời trước đây, và cho thấy những gì nó đã kiểm tra. Khi không có câu trả lời, nó hỏi bạn thay vì đoán."
+                },
+                "4": {
+                    "question": "Nó có hoàn tiền cho khách hàng được không?",
+                    "answer": "Nó có thể chuẩn bị một khoản hoàn tiền trong Stripe hoặc Shopify, nhưng tiền rời khỏi tài khoản là quyết định của bạn: nó hỏi trước, kèm số tiền và đơn hàng, và không làm gì cho đến khi bạn duyệt."
+                },
+                "5": {
+                    "question": "Nó có trả lời vào ban đêm không?",
+                    "answer": "Có. Nó chạy trên máy riêng, nên một tin nhắn WhatsApp lúc 2 giờ sáng sẽ có một lượt chạy lúc 2 giờ sáng. Câu trả lời cần bạn đồng ý sẽ chờ trong hộp thư và trên điện thoại của bạn."
+                }
+            }
+        },
+        "triage-inbox": {
+            "crumb": "Phân loại hộp thư",
+            "title": "Coworker dọn sạch hộp thư của bạn trước khi bạn thức dậy.",
+            "lede": "Nó đọc email qua đêm, gắn nhãn từng cuộc trò chuyện, soạn những thư trả lời có thể và chỉ để lại cho bạn vài thư cần bạn quyết định.",
+            "metaTitle": "AI coworker phân loại hộp thư email của bạn",
+            "metaDescription": "Coworker của Rerun đọc Gmail hoặc Outlook của bạn mỗi sáng, gắn nhãn từng cuộc trò chuyện, lưu hóa đơn, soạn thư trả lời. Không gửi gì khi bạn chưa duyệt.",
+            "coworker": {
+                "name": "Trợ lý điều hành",
+                "job": "Sắp xếp hộp thư của bạn mỗi sáng"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày làm việc lúc 7:00",
+                "work": "Đã đọc 86 email mới. Đã gắn nhãn 61 bản tin và biên lai, lưu 9 hóa đơn vào Drive và soạn 14 thư trả lời dựa trên những gì bạn đã nói trước đây.",
+                "deliverable": {
+                    "title": "Hộp thư của bạn sáng nay",
+                    "rows": {
+                        "1": "Thư trả lời · 14 bản nháp, sẵn sàng gửi",
+                        "2": "Hóa đơn · 9 đã lưu trong Drive, Invoices 2026",
+                        "3": "Cuộc họp · Lena Haas đề nghị thứ Năm 3:00, còn trống",
+                        "4": "Cần bạn · câu hỏi về hợp đồng từ Halden Group"
+                    }
+                },
+                "approval": {
+                    "ask": "Gửi 14 thư trả lời đã soạn và nhận lời hẹn của Lena vào thứ Năm lúc 3:00?",
+                    "approve": "Gửi 14, nhận 1",
+                    "done": "Đã gửi và đặt lịch. Câu hỏi về hợp đồng của Halden đang chờ bạn ở trên cùng."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày làm việc lúc 7:00",
+                    "body": "Một tác vụ định kỳ đọc những gì đến qua đêm. Thêm lượt chạy thứ hai sau bữa trưa nếu hộp thư của bạn cần."
+                },
+                "2": {
+                    "title": "Gmail, Calendar, Drive",
+                    "body": "Nó làm việc trong Gmail hoặc Outlook, kiểm tra lịch của bạn trước khi đề xuất thời gian, và lưu tệp đính kèm vào Drive."
+                },
+                "3": {
+                    "title": "Gắn nhãn, soạn thư, lưu trữ",
+                    "body": "Mỗi cuộc trò chuyện đều có nhãn, thư trả lời được soạn từ những câu trả lời trước đây của bạn, và biên lai được lưu vào nơi bạn muốn."
+                },
+                "4": {
+                    "title": "Bạn gửi, hoặc bỏ qua",
+                    "body": "Bản nháp vẫn là bản nháp cho đến khi bạn duyệt. Những việc cần bạn quyết định đến dưới dạng một danh sách ngắn, việc gấp nhất ở trên."
+                }
+            },
+            "templatesTitle": "Các mẫu xử lý email của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó có hoạt động với Gmail và Outlook không?",
+                    "answer": "Cả hai, qua ứng dụng của chúng, và mọi hộp thư khác qua IMAP và SMTP. Nó có thể quản lý nhiều tài khoản, mỗi tài khoản có nhãn riêng, và luôn nói rõ nó đang hành động từ tài khoản nào."
+                },
+                "2": {
+                    "question": "Nó có tự gửi email không?",
+                    "answer": "Không. Nó chỉ soạn thư. Việc gửi, nhận lời hẹn hay xóa một cuộc trò chuyện sẽ đến bạn trong một thẻ duyệt, liệt kê từng email, và bạn duyệt từng cái một hoặc tất cả cùng lúc."
+                },
+                "3": {
+                    "question": "Nó học quy tắc của tôi bằng cách nào?",
+                    "answer": "Hãy nói với nó một lần, như “biên lai chuyển vào Drive, bản tin thì lưu trữ”, và nó ghi nhớ quy tắc đó. Một quy trình bạn lặp lại có thể trở thành skill mà nó làm theo mỗi sáng."
+                },
+                "4": {
+                    "question": "Ai đọc email của tôi?",
+                    "answer": "Coworker của bạn, trên máy riêng của workspace, nơi thông tin đăng nhập hộp thư của bạn được giữ lại. Văn bản được gửi đến AI mà bạn chọn: gói Claude hoặc ChatGPT của bạn, khóa riêng của bạn, hoặc các model của Rerun."
+                },
+                "5": {
+                    "question": "Tôi có dọn dẹp từ điện thoại được không?",
+                    "answer": "Có. Thẻ duyệt đến hộp thư của bạn trong ứng dụng iPhone và Android, và bạn duyệt hoặc bỏ qua ngay tại đó chỉ bằng một lần chạm."
+                }
+            }
+        },
+        "prepare-meetings": {
+            "crumb": "Chuẩn bị cuộc họp",
+            "title": "Coworker tóm tắt cho bạn trước mỗi cuộc họp.",
+            "lede": "Mỗi sáng nó đọc lịch của bạn, tra cứu người bạn sắp gặp, công ty của họ và những email gần nhất của bạn, rồi viết cho bạn một bản tóm tắt ngắn cho mỗi cuộc gọi.",
+            "metaTitle": "AI coworker chuẩn bị các cuộc họp của bạn",
+            "metaDescription": "Coworker của Rerun đọc lịch của bạn mỗi sáng và viết bản tóm tắt về từng người bạn sẽ gặp: họ là ai, lần trước bạn nói gì, thương vụ đang ở đâu.",
+            "coworker": {
+                "name": "Trợ lý bán hàng",
+                "job": "Viết bản tóm tắt cho từng cuộc gọi trong ngày"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày làm việc lúc 7:30",
+                "work": "Tìm thấy 4 cuộc họp bên ngoài hôm nay. Đã đọc 23 email cũ, 2 thương vụ đang mở trong HubSpot và hồ sơ LinkedIn của 6 người tham dự.",
+                "deliverable": {
+                    "title": "Tóm tắt · Halden Group, 2:00",
+                    "rows": {
+                        "1": "Anna Berg · Trưởng bộ phận vận hành · gia nhập hồi tháng 3",
+                        "2": "Thương vụ · $84,000 · quay lại giai đoạn Đề xuất vào thứ Sáu",
+                        "3": "Email gần nhất · yêu cầu một SLA tùy chỉnh",
+                        "4": "Câu hỏi · ai khác sẽ duyệt ngân sách?"
+                    }
+                },
+                "approval": {
+                    "ask": "Gửi cho Anna chương trình họp và bản nháp SLA trước cuộc gọi?",
+                    "approve": "Gửi chương trình họp",
+                    "done": "Đã gửi. Sau cuộc gọi, hãy cho tôi biết diễn biến và tôi sẽ cập nhật thương vụ trong HubSpot."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày làm việc lúc 7:30",
+                    "body": "Một tác vụ định kỳ đọc lịch trong ngày. Với cuộc gọi mới đặt một giờ trước, chỉ cần yêu cầu bản tóm tắt của nó trong chat."
+                },
+                "2": {
+                    "title": "Lịch, email, CRM, LinkedIn",
+                    "body": "Nó đọc lịch của bạn, các email cũ với từng người tham dự, thương vụ trong CRM và hồ sơ công khai của họ."
+                },
+                "3": {
+                    "title": "Một bản tóm tắt ngắn cho mỗi cuộc gọi",
+                    "body": "Họ là ai, lần trước bạn nói gì, thương vụ đang ở đâu, và hai câu hỏi đáng hỏi."
+                },
+                "4": {
+                    "title": "Bạn duyệt những gì được gửi đi",
+                    "body": "Chương trình họp, email theo dõi hay cập nhật CRM sau cuộc gọi: nó soạn sẵn và hỏi trước khi gửi hoặc lưu."
+                }
+            },
+            "templatesTitle": "Các mẫu chuẩn bị cuộc gọi của bạn",
+            "faq": {
+                "1": {
+                    "question": "Nó tìm thông tin về mọi người ở đâu?",
+                    "answer": "Trong email, lịch và CRM của bạn, rồi đến các nguồn công khai: website của công ty, tin tức và LinkedIn. Hồ sơ LinkedIn lấy từ dữ liệu trả phí, hoặc từ tài khoản của chính bạn với LinkedIn Pro."
+                },
+                "2": {
+                    "question": "Nó có đọc được ghi chú cuộc họp của tôi không?",
+                    "answer": "Có. Kết nối Granola, Fathom hoặc Fireflies và nó đọc ghi chú của cuộc gọi trước, rồi soạn email theo dõi và cập nhật CRM sau cuộc gọi tiếp theo."
+                },
+                "3": {
+                    "question": "Nó hoạt động với những lịch nào?",
+                    "answer": "Google Calendar và Outlook qua ứng dụng của chúng, cùng Calendly hoặc Cal.com để xem những gì đã được đặt và người đặt đã viết gì khi đặt lịch."
+                },
+                "4": {
+                    "question": "Tôi có đọc được bản tóm tắt trên điện thoại không?",
+                    "answer": "Có. Bản tóm tắt nằm trong cuộc trò chuyện của coworker, bạn mở nó trong ứng dụng iPhone hoặc Android trên đường đến cuộc họp. Nó cũng có thể đăng bản tóm tắt lên Slack."
+                },
+                "5": {
+                    "question": "Một bản tóm tắt có tốn credit không?",
+                    "answer": "Đọc các ứng dụng của chính bạn không dùng dữ liệu trả phí. Tra cứu một người hay một công ty trong dữ liệu trả phí được tính bằng credit Rerun, và nó cho bạn thấy chi phí ước tính trước khi chi."
+                }
+            }
+        },
+        "track-orders": {
+            "crumb": "Theo dõi đơn hàng",
+            "title": "Coworker của bạn phát hiện đơn hàng trễ trước khách hàng.",
+            "lede": "Mỗi sáng, nó rà soát các đơn đang mở và thông tin vận chuyển, tìm ra những đơn bị kẹt và báo cho khách trước khi họ hỏi.",
+            "metaTitle": "Coworker AI theo dõi đơn hàng Shopify của bạn",
+            "metaDescription": "Coworker Rerun kiểm tra mọi đơn Shopify đang mở mỗi sáng, phát hiện bưu kiện trễ và địa chỉ sai, rồi soạn tin nhắn cho từng khách để bạn duyệt.",
+            "coworker": {
+                "name": "Quản lý đơn hàng",
+                "job": "Kiểm tra mọi đơn đang mở mỗi sáng"
+            },
+            "thread": {
+                "trigger": "Mỗi ngày lúc 8:00",
+                "work": "Đã kiểm tra 312 đơn đang mở trong Shopify và thông tin vận chuyển của chúng. 9 đơn bị trễ, 3 đơn sai địa chỉ và 2 đơn thu tiền khi giao hàng chưa được xác nhận.",
+                "deliverable": {
+                    "title": "Đơn hàng cần xử lý",
+                    "rows": {
+                        "1": "#4821 · Lyon · 6 ngày đang vận chuyển, bưu kiện bị kẹt",
+                        "2": "#4830 · Berlin · địa chỉ thiếu số nhà",
+                        "3": "#4836 · Madrid · thu tiền khi giao hàng, chưa xác nhận",
+                        "4": "8 đơn trễ khác · đã soạn sẵn tin nhắn cho từng đơn"
+                    }
+                },
+                "approval": {
+                    "ask": "Gửi cho 9 khách hàng bị trễ một cập nhật ngắn kèm ngày giao mới?",
+                    "approve": "Gửi 9 cập nhật",
+                    "done": "Đã gửi. Ngày mai tôi sẽ kiểm tra lại 9 đơn đó và báo bạn đơn nào vẫn chưa nhúc nhích."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Mỗi ngày lúc 8:00",
+                    "body": "Một tác vụ định kỳ rà soát mọi đơn đang mở. Trỏ một webhook Shopify tới nó và nó cũng kiểm tra từng đơn mới ngay khi đơn đến."
+                },
+                "2": {
+                    "title": "Shopify, email, WhatsApp",
+                    "body": "Nó đọc đơn hàng và khách hàng trong Shopify, mở trang theo dõi vận đơn trong trình duyệt riêng, và viết tin nhắn từ Gmail hoặc WhatsApp."
+                },
+                "3": {
+                    "title": "Những đơn cần bạn xử lý",
+                    "body": "Trễ, kẹt, sai địa chỉ, chưa xác nhận: mỗi đơn kèm bước tiếp theo và tin nhắn cho khách đã soạn sẵn."
+                },
+                "4": {
+                    "title": "Bạn duyệt các tin nhắn",
+                    "body": "Nó chỉ gửi cập nhật, hủy đơn hay hoàn tiền sau khi bạn đồng ý, với từng đơn được liệt kê trong thẻ."
+                }
+            },
+            "templatesTitle": "Mẫu giúp đơn hàng luôn thông suốt",
+            "faq": {
+                "1": {
+                    "question": "Nó hoạt động với những cửa hàng nào?",
+                    "answer": "Shopify qua ứng dụng của nó, cả Wix và Square nữa. Với một hệ thống quản trị khác, nó đăng nhập một lần trong trình duyệt trên máy tính riêng và làm việc ở đó như một người thật."
+                },
+                "2": {
+                    "question": "Làm sao nó biết bưu kiện đang ở đâu?",
+                    "answer": "Từ mã vận đơn trên các đơn của bạn: nó mở trang theo dõi của đơn vị vận chuyển trong trình duyệt riêng và ghi lần quét gần nhất vào cơ sở dữ liệu, để lượt chạy ngày mai biết đơn nào đã di chuyển."
+                },
+                "3": {
+                    "question": "Nó có nhắn tin cho khách trên WhatsApp được không?",
+                    "answer": "Có, với WhatsApp Pro, một tiện ích trả phí {whatsappPrice}/tháng cho mỗi số. Nó nhắn từ số của bạn bằng văn bản, tệp và tin nhắn thoại, và phản hồi của khách sẽ đánh thức nó. Email thì dùng được mà không cần tiện ích này."
+                },
+                "4": {
+                    "question": "Nó có kiểm tra đơn ngay khi đơn đến không?",
+                    "answer": "Có. Thêm một trigger webhook vào coworker và dán URL của nó vào phần cài đặt webhook của Shopify: mỗi đơn mới hoặc cập nhật giao hàng sẽ bắt đầu một lượt chạy kèm đơn đó."
+                },
+                "5": {
+                    "question": "Nó có hủy hay hoàn tiền đơn hàng không?",
+                    "answer": "Chỉ sau khi bạn duyệt. Nó chuẩn bị việc hủy hoặc hoàn tiền kèm số tiền và lý do, và không có gì thay đổi trong Shopify cho đến khi bạn bấm Duyệt."
+                }
+            }
+        },
+        "chase-invoices": {
+            "crumb": "Đòi hóa đơn",
+            "title": "Coworker của bạn đòi hóa đơn ngay ngày nó bị trễ.",
+            "lede": "Khi một hóa đơn quá hạn, nó viết một lời nhắc lịch sự, nhắc tiếp theo nhịp bạn đặt và đối chiếu từng khoản thanh toán đến.",
+            "metaTitle": "Coworker AI đòi các hóa đơn quá hạn",
+            "metaDescription": "Coworker Rerun theo dõi mọi hóa đơn quá hạn bằng giọng văn và nhịp của bạn, và đối chiếu các khoản thanh toán đến. Mỗi lời nhắc chờ bạn đồng ý.",
+            "coworker": {
+                "name": "Người đòi hóa đơn",
+                "job": "Nhắc các hóa đơn quá hạn, đối chiếu thanh toán"
+            },
+            "thread": {
+                "trigger": "Hóa đơn quá hạn trong Stripe",
+                "work": "Hóa đơn #1057 gửi Northwind, 2.400 $, đã trễ 7 ngày. Không có khoản thanh toán nào trong Stripe và không có phản hồi cho lời nhắc đầu tiên trong Gmail.",
+                "deliverable": {
+                    "title": "Quá hạn tuần này",
+                    "rows": {
+                        "1": "Northwind · #1057 · 2.400 $ · trễ 7 ngày",
+                        "2": "Acme · #1042 · 1.150 $ · thẻ hết hạn",
+                        "3": "Halden Group · #1061 · trả thiếu 120 $, phí ngân hàng",
+                        "4": "Petra · #1066 · đã trả hôm nay, đã gửi biên nhận"
+                    }
+                },
+                "approval": {
+                    "ask": "Gửi Northwind lời nhắc thứ hai kèm liên kết thanh toán, đồng gửi cho bộ phận kế toán của họ?",
+                    "approve": "Gửi lời nhắc",
+                    "done": "Đã gửi. Nếu đến thứ Ba vẫn chưa có gì, tôi sẽ soạn lời nhắc thứ ba."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ngày hóa đơn bị trễ",
+                    "body": "Một webhook Stripe đánh thức nó khi hóa đơn quá hạn. Với QuickBooks hay một bảng tính, một tác vụ định kỳ kiểm tra mỗi sáng."
+                },
+                "2": {
+                    "title": "Stripe, sổ sách, email",
+                    "body": "Nó đọc hóa đơn trong Stripe hoặc QuickBooks, các khoản thanh toán trong ứng dụng ngân hàng, và cuộc trao đổi với từng khách trong Gmail."
+                },
+                "3": {
+                    "title": "Một lời nhắc cho mỗi hóa đơn",
+                    "body": "Lúc đầu lịch sự, sau đó cứng rắn hơn, kèm số tiền, ngày đến hạn và liên kết thanh toán. Các khoản thanh toán đã đến được đối chiếu."
+                },
+                "4": {
+                    "title": "Bạn duyệt từng lời nhắc",
+                    "body": "Không có gì đến tay khách nếu bạn chưa đồng ý. Tranh chấp hay thanh toán một phần sẽ đến với bạn cùng các dữ kiện."
+                }
+            },
+            "templatesTitle": "Mẫu giúp bạn nhận được tiền",
+            "faq": {
+                "1": {
+                    "question": "Nó hoạt động với những công cụ lập hóa đơn nào?",
+                    "answer": "Stripe, QuickBooks và PayPal qua ứng dụng của chúng, hoặc một bảng tính hay Airtable nếu hóa đơn của bạn nằm ở đó. Các khoản thanh toán được đối chiếu với Stripe, Mercury, GoCardless hoặc một tệp xuất từ ngân hàng."
+                },
+                "2": {
+                    "question": "Làm sao nó biết một hóa đơn đã quá hạn?",
+                    "answer": "Dán URL webhook của coworker vào Stripe và một hóa đơn quá hạn sẽ bắt đầu một lượt chạy ngay, kèm hóa đơn đó. Nếu không có webhook, một tác vụ định kỳ kiểm tra hóa đơn của bạn mỗi sáng."
+                },
+                "3": {
+                    "question": "Nó có làm phiền khách hàng của tôi không?",
+                    "answer": "Nó theo đúng nhịp bạn đặt, ví dụ 3, 10 và 20 ngày sau hạn thanh toán, với giọng văn của bạn. Mỗi lời nhắc chờ bạn duyệt, và khách đã trả hoặc đã phản hồi sẽ rời khỏi chuỗi nhắc."
+                },
+                "4": {
+                    "question": "Nó có đối chiếu thanh toán với hóa đơn được không?",
+                    "answer": "Có. Nó đọc các khoản thanh toán đến, đối chiếu với hóa đơn đang mở theo số tiền và mã tham chiếu, và gắn cờ những khoản không khớp, như một khoản chuyển thiếu 120 $. Nó đánh dấu hóa đơn đã thanh toán sau khi bạn duyệt."
+                },
+                "5": {
+                    "question": "Nó ghi lại tất cả những việc này ở đâu?",
+                    "answer": "Trong cơ sở dữ liệu riêng của nó, trên máy của workspace: mỗi hóa đơn, mỗi lời nhắc đã gửi, mỗi khoản thanh toán đã đối chiếu. Xuất bất kỳ bảng nào ra CSV hoặc JSON bất cứ khi nào bạn cần."
+                }
+            }
+        },
+        "screen-candidates": {
+            "crumb": "Sàng lọc ứng viên",
+            "title": "Coworker của bạn sàng lọc ứng viên trong lúc bạn làm việc.",
+            "lede": "Nó đọc mọi hồ sơ ứng tuyển theo tiêu chí của vị trí, chấm điểm từng hồ sơ và đưa bạn danh sách rút gọn kèm lý do cho từng cái tên.",
+            "metaTitle": "Coworker AI sàng lọc ứng viên tuyển dụng",
+            "metaDescription": "Coworker Rerun đọc mọi hồ sơ theo tiêu chí của bạn, chấm điểm từng CV kèm bằng chứng và đưa danh sách rút gọn. Bạn quyết định ai đi tiếp.",
+            "coworker": {
+                "name": "Chuyên viên tuyển dụng",
+                "job": "Đọc hồ sơ, lập danh sách rút gọn"
+            },
+            "thread": {
+                "trigger": "Lập danh sách rút gọn cho vị trí Account Executive",
+                "work": "Đã đọc 64 hồ sơ ứng tuyển và CV trong Gmail và Drive, rồi chấm điểm từng người theo 5 tiêu chí bắt buộc của bạn. 9 người đạt đủ cả năm, 3 người nổi bật.",
+                "deliverable": {
+                    "title": "Danh sách rút gọn · Account Executive",
+                    "rows": {
+                        "1": "Maya Okafor · 5/5 · 4 năm bán SaaS cho doanh nghiệp nhỏ",
+                        "2": "Tom Riedel · 5/5 · vượt chỉ tiêu 6 quý liên tiếp",
+                        "3": "Inès Garnier · 5/5 · bán hàng bằng tiếng Pháp và tiếng Đức",
+                        "4": "61 người khác · đã chấm điểm, kèm lý do cho từng người"
+                    }
+                },
+                "approval": {
+                    "ask": "Mời 3 người đứng đầu gọi lần đầu trong tuần này, vào các khung giờ trống trên lịch của bạn?",
+                    "approve": "Mời cả 3 người",
+                    "done": "Đã gửi lời mời. Mỗi cuộc gọi sẽ vào lịch của bạn ngay khi họ chọn khung giờ."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Khi bạn mở một vị trí",
+                    "body": "Yêu cầu trong chat, hoặc đặt tác vụ định kỳ vào mỗi thứ Sáu cho các hồ sơ trong tuần. Webhook của biểu mẫu có thể kích hoạt cho từng hồ sơ."
+                },
+                "2": {
+                    "title": "Hộp thư, tệp, lịch của bạn",
+                    "body": "Coworker đọc hồ sơ trong Gmail hoặc biểu mẫu của bạn, CV trong Drive, và lịch của bạn để đề xuất khung giờ phỏng vấn."
+                },
+                "3": {
+                    "title": "Danh sách rút gọn kèm lý do",
+                    "body": "Mỗi ứng viên được chấm điểm theo tiêu chí bạn đặt, kèm bằng chứng từ CV, để bạn kiểm tra lại thứ hạng."
+                },
+                "4": {
+                    "title": "Bạn quyết định ai đi tiếp",
+                    "body": "Coworker soạn thư mời và thư từ chối, và không gửi gì cho đến khi bạn duyệt. Quyết định cuối cùng vẫn thuộc về bạn."
+                }
+            },
+            "templatesTitle": "Mẫu giúp bạn tuyển dụng",
+            "faq": {
+                "1": {
+                    "question": "Coworker đọc hồ sơ ứng tuyển ở đâu?",
+                    "answer": "Trong Gmail hoặc Outlook, trong biểu mẫu như Typeform, Tally hay Jotform, hoặc trong các tệp bạn thả vào thư mục của nó hay trong Drive. Trỏ webhook của biểu mẫu tới Coworker và mỗi hồ sơ mới sẽ bắt đầu một lượt chạy."
+                },
+                "2": {
+                    "question": "Coworker có quyết định ai được tuyển không?",
+                    "answer": "Không. Coworker chấm điểm từng hồ sơ theo tiêu chí bạn viết và đưa ra bằng chứng. Thư mời, thư từ chối và quyết định cuối cùng đều chờ bạn duyệt."
+                },
+                "3": {
+                    "question": "Làm sao để việc sàng lọc công bằng?",
+                    "answer": "Viết tiêu chí của vị trí thành một skill: điều gì là bắt buộc, điều gì là lợi thế, điều gì phải bỏ qua. Coworker áp dụng cùng quy tắc cho mọi hồ sơ và ghi lại lý do cho từng điểm."
+                },
+                "4": {
+                    "question": "Coworker có thể tìm ứng viên không?",
+                    "answer": "Có. Với LinkedIn Pro, một tiện ích trả phí {linkedinPrice}/tháng cho mỗi tài khoản, coworker tìm hồ sơ và nhắn tin cho mọi người từ tài khoản của bạn với tốc độ an toàn mỗi ngày. Email công việc đến từ dữ liệu trả phí, tính bằng credit Rerun, sau khi bạn đồng ý."
+                },
+                "5": {
+                    "question": "Dữ liệu ứng viên được lưu ở đâu?",
+                    "answer": "Trong cơ sở dữ liệu và thư mục riêng của Coworker, trên máy của workspace bạn tại châu Âu. Xóa các hàng hoặc cả bảng khi vị trí đã đóng."
+                }
+            }
+        }
+    }
+}

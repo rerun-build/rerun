@@ -1,0 +1,132 @@
+{
+    "start": {
+        "title": "Chào mừng đến với Rerun",
+        "continueWithApple": "Tiếp tục với Apple",
+        "continueWithGoogle": "Tiếp tục với Google",
+        "continueWithPhone": "Tiếp tục với số điện thoại",
+        "continueWithEmail": "Tiếp tục với email",
+        "continueWithPasskey": "Tiếp tục với passkey",
+        "or": "Hoặc",
+        "welcome": "Chào mừng đến với Rerun",
+        "ownServer": "Dùng máy chủ của riêng bạn",
+        "useCloud": "Dùng Rerun Cloud"
+    },
+    "back": "Quay lại",
+    "phone": {
+        "title": "Số điện thoại của bạn",
+        "unsupportedCountry": "Chúng tôi chưa thể gửi mã tới quốc gia này.",
+        "consent": "Khi tiếp tục, bạn đồng ý để Rerun liên hệ qua WhatsApp hoặc SMS.",
+        "sendByWhatsapp": "Gửi qua WhatsApp",
+        "sendBySms": "Gửi qua SMS",
+        "countryLabel": "Quốc gia, {name}",
+        "numberLabel": "Số điện thoại"
+    },
+    "email": {
+        "title": "Tiếp tục với email",
+        "label": "Email",
+        "placeholder": "ban@congty.com",
+        "send": "Gửi mã"
+    },
+    "code": {
+        "title": "Nhập mã",
+        "sentByPhone": "Đã gửi qua {channel} tới {number}",
+        "sentByEmail": "Đã gửi tới {email}",
+        "fieldLabel": "Mã xác minh",
+        "continue": "Tiếp tục",
+        "resendIn": "Gửi lại mã sau {seconds} giây",
+        "resend": "Gửi lại mã",
+        "switchChannel": "Gửi qua {channel} thay thế",
+        "differentNumber": "Dùng số khác",
+        "differentEmail": "Dùng email khác"
+    },
+    "country": {
+        "search": "Tìm kiếm",
+        "searchLabel": "Tìm quốc gia"
+    },
+    "errors": {
+        "generic": "Đã xảy ra lỗi. Hãy thử lại.",
+        "offline": "Chúng tôi không thể kết nối tới Rerun. Hãy kiểm tra kết nối và thử lại.",
+        "session": "Chúng tôi không thể mở phiên của bạn. Hãy thử lại.",
+        "apple": "Chúng tôi không thể đăng nhập bạn bằng Apple. Hãy thử lại.",
+        "google": "Chúng tôi không thể đăng nhập bạn bằng Google. Hãy thử lại.",
+        "phone": {
+            "taken": "Số này đã được dùng để đăng nhập một tài khoản Rerun khác.",
+            "same_number": "Đây đã là số của tài khoản bạn.",
+            "not_required": "Số điện thoại của bạn đã được xác minh.",
+            "too_soon": "Một mã đang được gửi đến. Hãy chờ một lát trước khi yêu cầu mã mới.",
+            "too_many": "Đã yêu cầu quá nhiều mã cho số này. Hãy thử lại sau.",
+            "invalid_number": "Hãy nhập số di động hợp lệ.",
+            "unsupported_country": "Chúng tôi chưa thể gửi mã tới quốc gia này. Hãy dùng email hoặc Google.",
+            "undeliverable": "Chúng tôi không thể gửi mã tới số này. Hãy thử kênh còn lại, hoặc dùng email hay Google.",
+            "blocked": "Chúng tôi không thể gửi mã tới số này. Hãy dùng email hoặc Google.",
+            "rate_limited": "Quá nhiều lần thử với số này. Hãy thử lại sau.",
+            "wrong_code": "Mã này sai hoặc đã hết hạn.",
+            "expired": "Mã này đã hết hạn. Hãy yêu cầu mã mới.",
+            "unavailable": "Chúng tôi không thể kết nối tới điện thoại của bạn. Hãy thử lại, hoặc dùng kênh còn lại.",
+            "busy": "Đăng nhập bằng điện thoại đang bận. Hãy dùng email hoặc Google.",
+            "captcha_failed": "Chúng tôi không thể xác nhận bạn không phải robot. Hãy thử lại.",
+            "signed_out": "Hãy tạo tài khoản của bạn trước."
+        },
+        "email": {
+            "invalid_email": "Hãy nhập email hợp lệ",
+            "captcha_failed": "Chúng tôi không thể xác nhận bạn không phải robot. Hãy thử lại.",
+            "blocked_domain": "Tên miền email này không được chấp nhận. Hãy dùng địa chỉ khác.",
+            "too_many": "Quá nhiều tài khoản được tạo từ mạng của bạn. Hãy thử lại sau.",
+            "too_many_codes": "Quá nhiều mã được yêu cầu từ mạng của bạn. Hãy thử lại sau.",
+            "unavailable": "Chúng tôi không thể gửi mã của bạn. Hãy thử lại.",
+            "rate_limited": "Đã yêu cầu quá nhiều mã cho địa chỉ này. Hãy thử lại sau.",
+            "wrong_code": "Mã này sai hoặc đã hết hạn."
+        },
+        "passkey": {
+            "refused": "Passkey này không thể đăng nhập bạn ở đây. Hãy đăng nhập bằng cách khác, rồi kiểm tra passkey của bạn trên web.",
+            "too_many": "Quá nhiều lần thử. Hãy chờ vài phút rồi thử lại."
+        }
+    },
+    "consent": {
+        "title": "Các coworker của bạn chạy bằng AI",
+        "body": "Để thực hiện công việc của bạn, Rerun gửi tin nhắn, ảnh, tin nhắn thoại, tệp và trang web của bạn tới các nhà cung cấp AI: OpenAI, Anthropic và Google thông qua OpenRouter, cùng mọi nhà cung cấp bạn tự kết nối.",
+        "noTraining": "Các nhà cung cấp của Rerun không dùng dữ liệu của bạn để huấn luyện.",
+        "privacy": "Chính sách quyền riêng tư",
+        "notNow": "Để sau",
+        "agree": "Đồng ý và tiếp tục"
+    },
+    "server": {
+        "title": "Máy chủ Rerun của bạn",
+        "address": "Địa chỉ máy chủ",
+        "connect": "Kết nối",
+        "problems": {
+            "invalid": "Hãy nhập địa chỉ máy chủ Rerun của bạn.",
+            "insecure": "Hãy dùng https:// ngoài mạng nội bộ của bạn.",
+            "unreachable": "Không thể kết nối tới máy chủ này.",
+            "not-rerun": "Địa chỉ này không phải máy chủ Rerun.",
+            "outdated": "Hãy cập nhật máy chủ Rerun này để dùng từ ứng dụng."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Thêm một bước nữa",
+            "subtitle": "Nhập mã 6 chữ số từ ứng dụng xác thực của bạn.",
+            "wrong": "Sai mã. Hãy thử mã mà ứng dụng của bạn đang hiển thị.",
+            "verify": "Xác minh"
+        },
+        "passkey": {
+            "title": "Xác nhận là bạn",
+            "subtitle": "Dùng passkey trên thiết bị này: Face ID, Touch ID hoặc khóa bảo mật của bạn.",
+            "use": "Dùng passkey của tôi",
+            "failed": "Passkey không phản hồi. Hãy thử lại, hoặc dùng cách khác."
+        },
+        "backup": {
+            "title": "Dùng mã dự phòng",
+            "subtitle": "Mỗi mã chỉ dùng một lần. Hãy nhập một trong các mã bạn đã lưu.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Xác minh",
+            "wrong": "Mã này không hợp lệ. Hãy kiểm tra lại, hoặc thử mã khác.",
+            "tooMany": "Quá nhiều lần thử. Hãy chờ vài phút rồi thử lại.",
+            "back": "Quay lại các cách khác"
+        },
+        "useApp": "Dùng ứng dụng xác thực của tôi",
+        "usePasskey": "Dùng passkey của tôi",
+        "useBackup": "Dùng mã dự phòng",
+        "otherAccount": "Đăng nhập bằng tài khoản khác"
+    }
+}

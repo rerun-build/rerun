@@ -1,0 +1,17 @@
+{
+    "states": {
+        "done": "Đã xong",
+        "error": "Thất bại",
+        "question": "Câu hỏi",
+        "approval": "Cần duyệt",
+        "connector": "Cần kết nối app",
+        "info": "Cập nhật"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "coworker của bạn",
+    "mention": {
+        "title": "{name} đã nhắc đến bạn",
+        "body": "Trong {agent}: {message}"
+    }
+}

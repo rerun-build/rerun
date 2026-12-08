@@ -1,0 +1,136 @@
+{
+    "update": {
+        "ready": "Rerun {version} đã sẵn sàng",
+        "description": "Hãy khởi động lại app để dùng phiên bản mới.",
+        "restart": "Khởi động lại"
+    },
+    "downloads": {
+        "done": "Đã tải {filename}",
+        "failed": "Không thể tải {filename}",
+        "show": "Hiện trong thư mục"
+    },
+    "handoff": {
+        "title": "Đăng nhập vào {app}",
+        "body": "Tiếp tục vào {app} với tài khoản {account}?",
+        "continue": "Tiếp tục",
+        "switchAccount": "Dùng tài khoản khác",
+        "doneTitle": "Quay lại {app}",
+        "doneBody": "{app} sẽ tự hoàn tất đăng nhập. Bạn có thể đóng tab này.",
+        "codeHint": "Nếu {app} không tự mở, hãy dán mã này vào đó:",
+        "copyCode": "Sao chép mã",
+        "failed": "Không thể đăng nhập app. Hãy thử lại.",
+        "invalidTitle": "Liên kết này đã hết hạn",
+        "invalidBody": "Hãy bắt đầu đăng nhập lại từ app máy tính."
+    },
+    "signIn": {
+        "waitingTitle": "Tiếp tục trong trình duyệt",
+        "waitingBody": "Hãy đăng nhập trong cửa sổ trình duyệt vừa mở, rồi quay lại đây.",
+        "reopen": "Mở lại trình duyệt",
+        "pasteCode": "Dán mã thay thế",
+        "codeLabel": "Mã từ trình duyệt",
+        "submit": "Đăng nhập",
+        "back": "Quay lại",
+        "errors": {
+            "expired": "Mã này đã hết hạn. Hãy bắt đầu lại.",
+            "invalid": "Mã này không hợp lệ. Hãy bắt đầu lại.",
+            "state-mismatch": "Lần đăng nhập này được bắt đầu từ một cửa sổ khác. Hãy bắt đầu lại.",
+            "network": "Không thể kết nối Rerun. Hãy kiểm tra kết nối của bạn.",
+            "cancelled": "Đã hủy đăng nhập."
+        }
+    },
+    "settings": {
+        "openAtLogin": "Mở khi đăng nhập",
+        "openAtLoginMac": "Rerun khởi động cùng Mac của bạn, trên thanh menu.",
+        "openAtLoginOther": "Rerun khởi động cùng máy tính của bạn, trong khu vực thông báo.",
+        "closeToTray": "Tiếp tục chạy khi đóng",
+        "closeToTrayHint": "Đóng cửa sổ sẽ để Rerun lại trong khu vực thông báo, nên thông báo vẫn đến.",
+        "updates": "Cập nhật",
+        "version": "Rerun {version}",
+        "checking": "Đang kiểm tra cập nhật…",
+        "downloading": "Đang tải bản cập nhật… {percent}%",
+        "updateFailed": "Không thể kiểm tra cập nhật.",
+        "check": "Kiểm tra cập nhật",
+        "restart": "Khởi động lại để cập nhật lên {version}",
+        "quickAsk": "Hỏi nhanh",
+        "quickAskHint": "{shortcut} mở một ô nhập cho Chief of Staff của bạn từ bất kỳ app nào.",
+        "quickAskOn": "Mở một ô nhập cho Chief of Staff của bạn từ bất kỳ app nào.",
+        "quickAskOff": "Đang tắt. Hãy ghi một phím tắt để bật.",
+        "shortcut": {
+            "record": "Ghi phím tắt",
+            "typing": "Nhập phím tắt",
+            "tryAnother": "Thử phím khác",
+            "recordingHint": "Esc để hủy, ⌫ để tắt",
+            "change": "Phím tắt {keys}, nhấn để thay đổi",
+            "needsModifier": "Hãy thêm một phím bổ trợ, như {key}",
+            "reserved": "{keys} đang được dùng bởi {owner, select, spotlight {Spotlight} finder {tìm kiếm của Finder} inputSources {nguồn nhập} appSwitcher {trình chuyển app} screenshot {chụp màn hình} windowMenu {menu cửa sổ} system {hệ thống} other {mọi app}}",
+            "taken": "{keys} đang được dùng bởi app khác"
+        },
+        "quickAskVoice": "Hỏi nhanh bằng giọng nói",
+        "quickAskVoiceOn": "Trò chuyện với Chief of Staff của bạn từ bất kỳ app nào.",
+        "coworkerDock": "Dock coworker",
+        "coworkerDockHint": "Các coworker của bạn ở cạnh màn hình, nằm trên mọi app.",
+        "links": "Mở liên kết",
+        "linksHint": "Nơi mở liên kết trong chat. Đăng nhập vào một app luôn dùng trình duyệt của bạn.",
+        "linksInApp": "Trong Rerun",
+        "linksInBrowser": "Trong trình duyệt của bạn"
+    },
+    "browser": {
+        "back": "Quay lại",
+        "forward": "Tiến tới",
+        "reload": "Tải lại",
+        "copyLink": "Sao chép liên kết",
+        "openInBrowser": "Mở trong trình duyệt",
+        "close": "Đóng",
+        "secure": "Kết nối an toàn",
+        "notSecure": "Không an toàn"
+    },
+    "openInApp": {
+        "title": "Mở trang này trong {app}?",
+        "open": "Mở"
+    },
+    "quickAsk": {
+        "placeholder": "Hỏi Chief of Staff của bạn…",
+        "hint": "Enter để gửi, Esc để đóng",
+        "send": "Gửi",
+        "holdToTalk": "Giữ <key>Space</key> để nói",
+        "releaseToSend": "Thả ra để gửi, Esc để hủy",
+        "sent": "Đã gửi cho Chief of Staff của bạn",
+        "nothingHeard": "Không nghe thấy gì. Hãy giữ Space và nói.",
+        "transcriptionFailed": "Không thể chuyển thành văn bản. Hãy thử lại, hoặc gõ chữ.",
+        "micDeniedTitle": "Rerun không nghe được bạn",
+        "micDeniedBody": "Hãy cho phép Rerun dùng micro trong cài đặt hệ thống.",
+        "openSettings": "Mở cài đặt",
+        "typeInstead": "Gõ chữ thay thế",
+        "toggleHint": "Enter để gửi, Esc để hủy",
+        "cancel": "Hủy"
+    },
+    "server": {
+        "otherServer": "Dùng máy chủ Rerun khác"
+    },
+    "coworkerDock": {
+        "newCoworker": "Coworker mới",
+        "move": "Di chuyển",
+        "show": "Hiện coworker",
+        "resize": "Đổi kích thước",
+        "allNotifications": "Tất cả thông báo",
+        "allCoworkers": "Tất cả coworker",
+        "nothingWaiting": "Không có gì đang chờ bạn.",
+        "openInRerun": "Mở trong Rerun",
+        "replyTo": "Trả lời {name}",
+        "send": "Gửi",
+        "markRead": "Đánh dấu đã đọc",
+        "dismiss": "Bỏ qua",
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {đang hỏi} awaiting_approval {cần bạn duyệt} done {đã xong} error {đang bị kẹt} other {cần bạn}}</verb>",
+        "chats": "Chat",
+        "newChat": "Chat mới",
+        "general": "Chung",
+        "messageTo": "Nhắn cho {name}",
+        "askAnything": "Hỏi {name} bất cứ điều gì",
+        "noChats": "Chưa có chat nào",
+        "notesWaiting": "{count, plural, other {# ghi chú đang chờ bạn}}",
+        "notifications": "Thông báo",
+        "typing": "Đang nhập",
+        "waitingAbove": "{count, plural, other {# coworker cần bạn}} ở phía trên",
+        "waitingBelow": "{count, plural, other {# coworker cần bạn}} ở phía dưới"
+    }
+}

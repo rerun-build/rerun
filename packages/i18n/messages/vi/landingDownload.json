@@ -1,0 +1,68 @@
+{
+    "title": "Tải ứng dụng Rerun cho máy tính",
+    "eyebrow": "Ứng dụng máy tính",
+    "headline": "Rerun trên máy tính của bạn",
+    "description": "Các coworker của bạn trong một cửa sổ riêng, có thông báo, biểu tượng trên thanh menu hoặc khay hệ thống, và Quick ask.",
+    "mac": "Tải cho macOS",
+    "windows": "Tải cho Windows",
+    "linux": "Tải cho Linux",
+    "allPlatforms": "Tất cả nền tảng",
+    "alternatives": {
+        "macIntel": "Tải cho Mac chip Intel",
+        "macAppleSilicon": "Tải cho Mac chip Apple Silicon",
+        "windowsArm64": "Tải cho Windows trên Arm",
+        "windowsX64": "Tải cho Windows x64"
+    },
+    "beta": "Beta",
+    "webApp": "Rerun cũng chạy trong trình duyệt của bạn: <link>mở ứng dụng web</link>.",
+    "platforms": {
+        "label": "Tải xuống",
+        "title": "macOS, Windows và Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 trở lên, Apple Silicon và Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 trở lên, x64 và Arm.",
+            "warning": "Ứng dụng Windows chưa được ký số. Nếu Windows hiện \"Windows đã bảo vệ PC của bạn\", hãy bấm Thông tin khác, rồi Vẫn chạy.",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage chạy trên hầu hết các bản phân phối và tự cập nhật.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Ứng dụng bổ sung gì",
+        "title": "Mọi thứ trong Rerun, chỉ cách một phím tắt",
+        "notifications": {
+            "title": "Thông báo đưa bạn quay lại",
+            "body": "Các coworker liên lạc với bạn ngay khi bạn đang ở ứng dụng khác, và một cú nhấp sẽ mở cuộc trò chuyện."
+        },
+        "quickAsk": {
+            "title": "Quick ask",
+            "body": "⌘⇧Space trên Mac, Ctrl+Shift+Space trên Windows và Linux: đặt câu hỏi cho Chief of Staff từ bất kỳ ứng dụng nào, và câu trả lời đợi sẵn trong Rerun."
+        },
+        "always": {
+            "title": "Luôn chạy",
+            "body": "Đóng cửa sổ thì Rerun vẫn nằm ở thanh menu hoặc khay hệ thống, kèm số việc đang chờ bạn trên biểu tượng."
+        }
+    },
+    "section": {
+        "title": "Tải Rerun",
+        "lead": "Các Coworker trên máy tính và trong túi bạn. Kết nối ChatGPT, Claude hoặc OpenCode một lần, theo dõi họ ở mọi nơi.",
+        "macMeta": "macOS 13+ · Apple Silicon và Intel",
+        "windowsMeta": "Windows 10+ · x64 và Arm",
+        "linuxMeta": "x64 · AppImage",
+        "iphone": "iPhone",
+        "android": "Android",
+        "phoneMeta": "Các Coworker trong túi bạn"
+    }
+}

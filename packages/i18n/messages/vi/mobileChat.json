@@ -1,0 +1,389 @@
+{
+    "composer": {
+        "attach": "Đính kèm",
+        "camera": "Máy ảnh",
+        "coworkers": "Coworker",
+        "people": "Mọi người",
+        "coworkersAndPeople": "Coworker và mọi người",
+        "cantSee": "Không thấy {box}",
+        "discardRecording": "Bỏ bản ghi âm",
+        "files": "Tệp",
+        "modelLabel": "Model, {model}",
+        "photos": "Ảnh",
+        "recordVoice": "Ghi tin nhắn thoại",
+        "removeAttachment": "Xóa {name}",
+        "retryRecording": "Thử gửi lại bản ghi âm",
+        "send": "Gửi",
+        "sendRecording": "Gửi bản ghi âm",
+        "skills": "Skill",
+        "stop": "Dừng",
+        "tooLargeBody": "{files}: tối đa {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, other {File quá lớn}}",
+        "tooManyBody": "Tối đa {max}: đã bỏ qua {files}.",
+        "tooManyTitle": "Quá nhiều file",
+        "computers": "Máy tính",
+        "offline": "ngoại tuyến",
+        "placeholder": "@ coworker, / skill, # máy tính",
+        "placeholderNoSkill": "@ coworker, # máy tính",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Nhắc một coworker",
+                "description": "Đưa một coworker vào cuộc trò chuyện này",
+                "empty": "Workspace này chưa có coworker nào khác",
+                "descriptionWithPeople": "Đưa một coworker vào, hoặc báo cho đồng đội",
+                "emptyWithPeople": "Không có coworker hay đồng đội nào khớp"
+            },
+            "skill": {
+                "menuLabel": "/ Dùng một skill",
+                "description": "Chạy một quy trình đã lưu mà coworker của bạn biết",
+                "empty": "Coworker này chưa có skill nào"
+            },
+            "computer": {
+                "menuLabel": "# Dùng một máy tính",
+                "description": "Để coworker của bạn làm việc trên một máy tính đã liên kết",
+                "empty": "Chưa liên kết máy tính nào"
+            },
+            "side": {
+                "menuLabel": "/btw Hỏi riêng",
+                "description": "Câu hỏi nhanh, coworker của bạn vẫn tiếp tục làm việc"
+            }
+        },
+        "defaultFor": "Mặc định cho {name}"
+    },
+    "desktop": {
+        "connecting": "Đang kết nối với màn hình…",
+        "dropping": "Màn hình liên tục bị ngắt. Hãy thử lại sau giây lát.",
+        "handingBack": "Đang trả lại…",
+        "keys": {
+            "delete": "Xóa",
+            "return": "Return",
+            "tab": "Tab"
+        },
+        "retry": "Thử lại",
+        "screen": "Màn hình",
+        "screenOf": "Màn hình của {name}",
+        "type": "Nhập",
+        "typePlaceholder": "Nhập trên màn hình",
+        "unreachable": "Không thể kết nối với màn hình."
+    },
+    "empty": {
+        "asleep": "Đang ngủ. Một tin nhắn sẽ đánh thức nó.",
+        "loading": "Đang tải",
+        "pulseCoworkers": "{count, plural, other {# coworker}}",
+        "pulseWorking": "{count} đang làm việc",
+        "sendToCoworker": "Gửi tin nhắn cho coworker này",
+        "startTitle": "Bắt đầu một cuộc trò chuyện",
+        "starters": {
+            "capabilities": "Bạn có thể giúp tôi việc gì?",
+            "recentWork": "Tóm tắt công việc gần đây của bạn",
+            "projectFiles": "Xem lại các file dự án của tôi",
+            "tools": "Bạn có quyền dùng những công cụ nào?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Xin chào, tôi là {name}} other {Xin chào, tôi là Chief of Staff của bạn}}",
+            "greetingNamed": "{named, select, yes {Chào {firstName}, tôi là {name}} other {Chào {firstName}, tôi là Chief of Staff của bạn}}",
+            "greetingWithTeam": "{greeting}. Đây là đội của bạn.",
+            "emptySubtitle": "Bạn chưa có coworker nào. Hãy cho tôi biết một việc bạn muốn giao đi và tôi sẽ tạo coworker đầu tiên.",
+            "buildPrompt": "Hãy tạo cho tôi một coworker ",
+            "buildFirst": {
+                "title": "Tạo coworker đầu tiên của tôi",
+                "description": "Mô tả công việc trong một câu"
+            },
+            "template": {
+                "title": "Bắt đầu từ một mẫu",
+                "description": "Coworker dựng sẵn cho loại hình kinh doanh của bạn",
+                "send": "Cho tôi xem các mẫu phù hợp với doanh nghiệp của tôi"
+            },
+            "guide": {
+                "title": "Cách này hoạt động thế nào?",
+                "description": "Coworker, Boxes, tác vụ định kỳ, trong hai phút",
+                "send": "Rerun hoạt động thế nào?"
+            },
+            "checkWorking": {
+                "title": "{name} đang làm gì?",
+                "description": "Đang làm việc",
+                "send": "{mention} đang làm gì vậy?"
+            },
+            "checkIdle": {
+                "title": "Hôm nay {name} đã làm gì?",
+                "description": "Xem lại các lượt chạy gần nhất",
+                "send": "Hôm nay {mention} đã làm gì?"
+            },
+            "handOff": {
+                "title": "Giao việc cho {name}",
+                "description": "Tôi sẽ giao việc và theo dõi đến cùng",
+                "prefill": "Nhờ {mention} "
+            },
+            "build": {
+                "title": "Tạo một coworker mới",
+                "description": "Cho công việc mà chưa ai trong đội làm"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "Kết nối ChatGPT",
+        "connectClaude": "Kết nối Claude",
+        "creditsBody": "Bạn đã dùng hết credit Rerun trong kỳ này. Đã trả tiền cho Claude hoặc ChatGPT? Hãy chạy coworker của bạn bằng gói đó, không tốn thêm chi phí ở đây.",
+        "creditsTitle": "Credit Rerun",
+        "fallbackTitle": "Đã xảy ra lỗi",
+        "reconnect": "Kết nối lại",
+        "switchModel": "Đổi model",
+        "tryAgain": "Thử lại"
+    },
+    "feedback": {
+        "cancel": "Hủy",
+        "categories": {
+            "did_not_follow": "Không làm theo yêu cầu của tôi",
+            "incomplete": "Phản hồi chưa đầy đủ",
+            "memory": "Vấn đề về bộ nhớ",
+            "not_factual": "Không chính xác về mặt sự thật",
+            "other": "Khác",
+            "too_slow": "Quá chậm",
+            "tool_error": "Lỗi công cụ hoặc kết nối",
+            "ui_bug": "Lỗi giao diện",
+            "wrong_tool": "Dùng sai công cụ hoặc app"
+        },
+        "categoryLabel": "Bạn muốn báo cáo loại vấn đề nào?",
+        "disclaimer": "Khi gửi báo cáo này, cuộc trò chuyện sẽ được chia sẻ với đội ngũ Rerun để chúng tôi cải thiện các coworker của bạn.",
+        "negativePlaceholder": "Điều gì khiến bạn chưa hài lòng về phản hồi này?",
+        "negativeTitle": "Gửi phản hồi tiêu cực",
+        "positivePlaceholder": "Điều gì khiến bạn hài lòng về phản hồi này?",
+        "removeFailed": "Không thể xóa phản hồi của bạn",
+        "saveFailed": "Không thể lưu phản hồi của bạn",
+        "skip": "Bỏ qua",
+        "submit": "Gửi"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Workspace này hiện không có máy. Hãy kiểm tra tại {host}.",
+                "title": "Rerun chưa chạy"
+            },
+            "onboarding": {
+                "body": "Hãy hoàn tất thiết lập tại {host}.",
+                "title": "Rerun đang thiết lập workspace của bạn"
+            }
+        },
+        "retry": "Thử lại",
+        "role": "Chief of Staff của bạn",
+        "unreachableBody": "Hãy kiểm tra kết nối của bạn và thử lại.",
+        "unreachableTitle": "Chúng tôi không thể kết nối Rerun"
+    },
+    "header": {
+        "archiveConversation": "Lưu trữ",
+        "archiveFailed": "Không thể lưu trữ",
+        "back": "Quay lại",
+        "coworkerDetails": "Chi tiết coworker",
+        "deleteConversation": "Xóa",
+        "deleteFailed": "Không thể xóa",
+        "deleteMessage": "Các tin nhắn của nó sẽ mất vĩnh viễn. Hãy lưu trữ thay vì xóa để giữ lại.",
+        "deleteTitle": "Xóa chuỗi trò chuyện này?",
+        "general": "Chung",
+        "identityLabel": "{name}, {title}",
+        "newThread": "Chuỗi trò chuyện mới",
+        "rename": "Đổi tên",
+        "renameConversation": "Đổi tên cuộc trò chuyện",
+        "renameFailed": "Không thể đổi tên",
+        "save": "Lưu",
+        "threadActions": "Thao tác với chuỗi trò chuyện",
+        "threads": "Cuộc trò chuyện",
+        "threadsWaiting": "Cuộc trò chuyện, {count} đang chờ bạn"
+    },
+    "markdown": {
+        "code": "code",
+        "copied": "Đã sao chép",
+        "copy": "Sao chép",
+        "draft": "Bản nháp",
+        "image": "Ảnh"
+    },
+    "messages": {
+        "badResponse": "Phản hồi chưa tốt",
+        "compacting": "Đang thu gọn",
+        "copy": "Sao chép",
+        "goodResponse": "Phản hồi tốt",
+        "open": "Mở {name}",
+        "photo": "Ảnh",
+        "regenerate": "Tạo lại",
+        "runningTool": "Đang chạy {tool}",
+        "scrollToLatest": "Cuộn đến tin nhắn mới nhất",
+        "sentBy": "Gửi bởi {name}",
+        "relayedFor": "{named, select, yes {{name} thay {person}} other {Chief of Staff thay {person}}}",
+        "share": "Chia sẻ",
+        "showLess": "Thu gọn",
+        "showMore": "Xem thêm",
+        "thinking": "Đang suy nghĩ"
+    },
+    "origins": {
+        "copied": "Đã sao chép",
+        "copy": "Sao chép",
+        "installComplete": "Cài đặt hoàn tất",
+        "installGuideOf": "Hướng dẫn cài đặt {name}",
+        "installStarted": "Đã bắt đầu cài đặt",
+        "noPayload": "Không có payload",
+        "payload": "Payload",
+        "prompt": "Prompt",
+        "promptOf": "Prompt của {name}",
+        "scheduledRun": "Lượt chạy theo lịch",
+        "startedBy": "Phiên này được bắt đầu bởi <strong>{name}</strong>",
+        "truncated": "đã cắt bớt",
+        "viewDetails": "Xem chi tiết",
+        "viewGuide": "Xem hướng dẫn",
+        "viewPayload": "Xem payload",
+        "viewPrompt": "Xem prompt",
+        "webhookReceived": "Đã nhận webhook",
+        "jobEnded": "Tác vụ đã kết thúc trên #{computer}",
+        "viewReport": "Xem báo cáo",
+        "reportOf": "Báo cáo của #{computer}"
+    },
+    "paidSources": {
+        "count": "{count, plural, other {# nguồn}}",
+        "emailsVerified": "{valid} trên {checked, plural, other {# email}} đã được xác minh",
+        "title": "Nguồn"
+    },
+    "pane": {
+        "answerPlaceholder": "Trả lời {name}",
+        "attachFailed": "Không thể đính kèm file",
+        "defaultModel": "Mặc định · {model}",
+        "loadFailed": "Chúng tôi không thể tải cuộc trò chuyện này.",
+        "loading": "Đang tải cuộc trò chuyện",
+        "openBrowser": "Mở trình duyệt",
+        "retry": "Thử lại",
+        "stopTaskFailed": "Không thể dừng tác vụ này",
+        "stopRunFailed": "Không thể dừng lượt chạy này",
+        "takeControl": "Tiếp quản"
+    },
+    "queued": {
+        "attachmentsOnly": "Chỉ có đính kèm",
+        "badge": "Đang xếp hàng",
+        "remove": "Xóa tin nhắn đang xếp hàng",
+        "sendNow": "Gửi ngay",
+        "sendNowStops": "Gửi ngay, dừng lượt chạy hiện tại",
+        "badgeCount": "Đang xếp hàng · {count}",
+        "order": "Gửi lần lượt từng tin, theo thứ tự",
+        "clear": "Xóa hết",
+        "clearLabel": "Xóa tất cả tin nhắn đang xếp hàng"
+    },
+    "side": {
+        "strip": "{name} vẫn đang làm việc · không thêm vào cuộc trò chuyện",
+        "exit": "Quay lại tin nhắn thường",
+        "placeholder": "Hỏi mà không làm {name} dừng lại",
+        "badge": "Hỏi riêng",
+        "close": "Đóng",
+        "answering": "{name} đang trả lời…",
+        "footer": "Không thêm vào cuộc trò chuyện",
+        "errors": {
+            "engineOutdated": "Máy của workspace bạn chưa thể trả lời riêng. Nó sẽ tự cập nhật, hãy thử lại sau.",
+            "budget": "Credit {brand} của bạn đã hết, nên {name} không thể trả lời.",
+            "planLimit": "Gói của model này đã hết hạn mức sử dụng. Hãy chọn model khác và hỏi lại.",
+            "sessionNotFound": "Cuộc trò chuyện này không còn nữa. Hãy mở lại để hỏi riêng.",
+            "failed": "{name} không thể trả lời. Hãy thử lại."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Đang suy nghĩ",
+        "waking": "Đang thức dậy",
+        "working": "Đang làm việc"
+    },
+    "resume": {
+        "continue": "<verb>Tiếp tục</verb> <name>{title}</name>",
+        "dismiss": "Đóng",
+        "untitled": "Cuộc trò chuyện mới"
+    },
+    "screen": {
+        "disconnected": "Màn hình đã mất kết nối",
+        "error": "Màn hình không khả dụng",
+        "handBackFailed": "Không thể trả lại trình duyệt",
+        "resize": "Đổi kích thước màn hình"
+    },
+    "skillUpdateFailed": "Không thể cập nhật skill",
+    "takeover": {
+        "closing": "Đang đóng…",
+        "done": "Xong",
+        "openAgain": "Mở lại",
+        "openBrowser": "Mở trình duyệt",
+        "opened": "Trình duyệt đang mở trên desktop của coworker. Hãy quay lại đây khi bạn làm xong.",
+        "opensBrowser": "Mở trình duyệt của coworker để bạn tự điều khiển.",
+        "opensSite": "Mở {site} trong trình duyệt của coworker để bạn tự điều khiển.",
+        "privacy": "Những gì bạn đăng nhập sẽ được giữ trong trình duyệt của coworker này trên máy của bạn.",
+        "skip": "Bỏ qua",
+        "skipTakeover": "Bỏ qua việc tiếp quản trình duyệt"
+    },
+    "threadBranch": {
+        "needs": "Cần bạn",
+        "error": "Lỗi",
+        "running": "Đang chạy",
+        "open": "Mở luồng {title}",
+        "opener": {
+            "schedule": "Lượt chạy theo lịch · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Được {name} yêu cầu",
+            "askedByUnknown": "Được một coworker khác yêu cầu",
+            "started": "Đã bắt đầu một luồng"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Sao chép bản ghi",
+        "hideTranscript": "Ẩn bản ghi",
+        "pause": "Tạm dừng",
+        "play": "Phát tin nhắn thoại",
+        "recording": "Đang ghi âm",
+        "seek": "Tua",
+        "sendFailed": "Không thể gửi bản ghi âm đó.",
+        "sending": "Đang gửi bản ghi âm",
+        "silent": "Không nghe thấy gì trong bản ghi âm đó.",
+        "transcript": "Bản ghi",
+        "waitingForMicrophone": "Đang chờ micro…"
+    },
+    "browser": {
+        "close": "Đóng",
+        "reload": "Tải lại",
+        "pageActions": "Thao tác cho {host}",
+        "share": "Chia sẻ",
+        "openInBrowser": "Mở trong trình duyệt",
+        "copyLink": "Sao chép liên kết",
+        "backToChat": "Quay lại cuộc trò chuyện",
+        "brand": "Rerun"
+    },
+    "quote": {
+        "placeholder": "Trả lời đoạn này…",
+        "remove": "Xóa trích dẫn",
+        "you": "Bạn",
+        "showSource": "Đi tới tin nhắn được trích dẫn"
+    },
+    "messageActions": {
+        "edit": "Sửa",
+        "regenerate": "Tạo lại",
+        "copy": "Sao chép",
+        "copyLink": "Sao chép liên kết",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "editing": "Đang sửa tin nhắn",
+        "editHint": "Các câu trả lời phía sau sẽ bị thay thế.",
+        "cancelEdit": "Hủy chỉnh sửa",
+        "deleteTitle": "Xóa tin nhắn này?",
+        "deleteUserDescription": "{name} cũng sẽ không còn thấy nó. Các câu trả lời vẫn ở lại trong cuộc trò chuyện.",
+        "deleteReplyDescription": "Nó sẽ rời khỏi cuộc trò chuyện, và {name} cũng sẽ không còn thấy nó.",
+        "busy": "Hãy chờ câu trả lời hoàn tất trước khi thay đổi một tin nhắn.",
+        "engineOutdated": "Hãy cập nhật máy chủ của workspace này để sửa tin nhắn.",
+        "notReady": "Tin nhắn này vẫn đang được lưu. Hãy thử lại sau ít phút.",
+        "failed": "Không thể thay đổi tin nhắn. Hãy thử lại."
+    },
+    "limitPause": {
+        "resumesAt": "tiếp tục lúc {time}",
+        "resumesOn": "tiếp tục {date}, {time}",
+        "resuming": "đang tiếp tục"
+    },
+    "threadsSheet": {
+        "close": "Đóng",
+        "emptyDescription": "Một luồng sẽ mở khi bạn bắt đầu một luồng, hoặc khi một tác vụ định kỳ hay một coworker khác giao việc cho coworker này.",
+        "emptyTitle": "Chưa có luồng nào",
+        "sections": {
+            "needsYou": "Cần bạn",
+            "working": "Đang làm việc",
+            "done": "Xong"
+        },
+        "showOlder": "Hiện các luồng cũ hơn",
+        "title": "Luồng"
+    }
+}

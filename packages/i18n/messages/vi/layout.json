@@ -1,0 +1,291 @@
+{
+    "loading": "Đang tải...",
+    "theme": "Giao diện",
+    "language": "Ngôn ngữ",
+    "signIn": "Đăng nhập",
+    "purchaseCancelled": "Đã hủy giao dịch mua",
+    "help": {
+        "label": "Trợ giúp",
+        "contactSupport": "Liên hệ hỗ trợ"
+    },
+    "menu": {
+        "whatsNew": "Có gì mới",
+        "gettingStarted": "Bắt đầu",
+        "docs": "Tài liệu",
+        "community": "Cộng đồng",
+        "shortcuts": "Phím tắt",
+        "installApp": "Cài đặt ứng dụng",
+        "desktopApp": "Tải ứng dụng máy tính",
+        "hireExpert": "Thuê chuyên gia"
+    },
+    "power": {
+        "menuItem": "Khởi động lại máy",
+        "cancel": "Hủy",
+        "failed": "Đã xảy ra lỗi",
+        "restart": {
+            "title": "Khởi động lại máy?",
+            "description": "Mọi coworker của workspace này sẽ không truy cập được trong vài phút.",
+            "confirmLabel": "Khởi động lại",
+            "pending": "Đang khởi động lại máy…",
+            "success": "Đã bắt đầu khởi động lại, máy sẽ hoạt động trở lại sau vài phút."
+        }
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers} đang gặp sự cố.",
+            "many": "{providers} đang gặp sự cố."
+        },
+        "headlineLong": {
+            "one": "{providers} đang gặp sự cố. Các coworker của bạn có thể chậm hơn hoặc bị lỗi.",
+            "many": "{providers} đang gặp sự cố. Các coworker của bạn có thể chậm hơn hoặc bị lỗi."
+        },
+        "viewStatus": "Xem trạng thái",
+        "dismiss": "Đóng thông báo trạng thái nhà cung cấp"
+    },
+    "sidePanel": {
+        "close": "Đóng bảng",
+        "resize": "Đổi kích thước bảng"
+    },
+    "paused": {
+        "title": "Workspace đã tạm dừng.",
+        "paymentFailed": "Thanh toán thất bại, workspace đã tạm dừng.",
+        "saved": "Các coworker và dữ liệu của bạn đã được lưu.",
+        "savedUntil": "Các coworker và dữ liệu của bạn được lưu đến {date}.",
+        "updatePayment": "Cập nhật thanh toán",
+        "subscribe": "Đăng ký để khôi phục"
+    },
+    "sandboxArchived": {
+        "title": "Sandbox đã được lưu trữ sau 30 ngày không dùng.",
+        "requested": "Đã yêu cầu kích hoạt lại.",
+        "declined": "Yêu cầu kích hoạt lại bị từ chối.",
+        "declinedHint": "Hãy liên hệ chúng tôi nếu bạn cho rằng đây là nhầm lẫn.",
+        "savedUntil": "Các coworker và dữ liệu của bạn được lưu đến {date}.",
+        "expired": "Dữ liệu đã lưu đã hết hạn, việc kích hoạt lại sẽ bắt đầu từ một sandbox trống.",
+        "requestedReason": "Chúng tôi đang xem xét yêu cầu của bạn",
+        "request": "Yêu cầu kích hoạt lại"
+    },
+    "restoring": {
+        "title": "Đang khôi phục workspace của bạn…",
+        "waitingApproved": "Đã duyệt kích hoạt lại, bạn đang đứng đầu hàng chờ.",
+        "waitingPaid": "Đã nhận thanh toán, bạn đang đứng đầu hàng chờ.",
+        "waitingHint": "Nó sẽ tự quay lại trong vài phút.",
+        "failed": "Việc khôi phục của bạn cần chúng tôi kiểm tra.",
+        "failedApproved": "Chúng tôi đã được báo và đang khôi phục sandbox của bạn thủ công.",
+        "failedPaid": "Đã nhận thanh toán. Chúng tôi đã được báo và đang khôi phục workspace của bạn thủ công.",
+        "steps": {
+            "machine": "Đã gán máy",
+            "machineActive": "Đang gán máy",
+            "data": "Đang khôi phục dữ liệu của bạn",
+            "agents": "Đang đánh thức các coworker của bạn"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Workspace",
+        "summary": {
+            "sandbox": "Sandbox chuyên gia",
+            "seats": "{count, plural, other {# chỗ}}",
+            "unlimitedSeats": "không giới hạn chỗ",
+            "limits": "{agents} coworker · {seats}",
+            "trial": "Dùng thử · {limits}",
+            "lifetime": "Trọn đời · {limits}",
+            "limitsUnlimited": "không giới hạn coworker · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Chỉ quản trị viên mới quản lý được API key",
+            "webhooks": "Chỉ quản trị viên mới quản lý được webhook",
+            "settings": "Chỉ quản trị viên mới đổi được cài đặt workspace",
+            "servers": "Chỉ quản trị viên mới quản lý được máy chủ",
+            "billing": "Chỉ quản trị viên mới quản lý được thanh toán",
+            "auditLog": "Chỉ quản trị viên mới đọc được nhật ký kiểm tra"
+        },
+        "needsPlan": "Có sau khi bản dùng thử miễn phí bắt đầu",
+        "apiKeys": "API key & MCP",
+        "webhooks": "Webhook",
+        "settings": "Cài đặt",
+        "members": "Thành viên",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, other {# đề xuất cần xem}}",
+        "aiProviders": "Nhà cung cấp AI",
+        "vault": "Vault",
+        "vaultSignedOut": "Một ứng dụng trong Vault đã bị đăng xuất",
+        "computers": "Máy tính",
+        "usage": "Mức sử dụng",
+        "auditLog": "Nhật ký kiểm tra",
+        "servers": "Máy chủ",
+        "billing": "Thanh toán",
+        "inviteFriends": "Mời bạn bè",
+        "freeMonth": "Tháng miễn phí",
+        "newWorkspace": "Workspace mới",
+        "templates": "Mẫu",
+        "myTemplates": "Mẫu của tôi",
+        "newTemplate": "Mẫu mới",
+        "expert": "Chuyên gia",
+        "sandbox": "Sandbox",
+        "preparingSandbox": "Đang chuẩn bị sandbox…",
+        "publicProfile": "Hồ sơ công khai",
+        "admin": "Quản trị",
+        "adminPanel": "Bảng quản trị",
+        "notifications": "Thông báo",
+        "account": "Tài khoản",
+        "signOut": "Đăng xuất"
+    },
+    "update": {
+        "reload": "Tải lại",
+        "available": {
+            "title": "Có phiên bản mới",
+            "description": "Tải lại để dùng {brand} mới nhất."
+        },
+        "required": {
+            "title": "{brand} đã được cập nhật",
+            "description": "Phiên bản mới đã sẵn sàng. Hãy tải lại để tiếp tục."
+        }
+    },
+    "controlCenter": {
+        "title": "Trung tâm điều khiển",
+        "description": "{named, select, yes {Chuyển nhanh đến một coworker, một cài đặt hoặc một cuộc trò chuyện, hoặc hỏi {name}.} other {Chuyển nhanh đến một coworker, một cài đặt hoặc một cuộc trò chuyện, hoặc hỏi Chief of Staff của bạn.}}",
+        "back": "Quay lại",
+        "askRerun": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff của bạn}}",
+        "quotedQuery": "“{query}”",
+        "unnamedBox": "Box chưa đặt tên",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, other {# coworker}}",
+        "status": {
+            "off": "Tắt",
+            "waiting_human": "Cần bạn",
+            "working": "Đang làm việc",
+            "error": "Lỗi",
+            "offline": "Ngoại tuyến"
+        },
+        "headings": {
+            "actions": "Hành động",
+            "settings": "Cài đặt",
+            "agents": "Coworker",
+            "needsYou": "Cần bạn",
+            "recent": "Gần đây",
+            "boxes": "Boxes",
+            "conversations": "Cuộc trò chuyện",
+            "recentConversations": "Cuộc trò chuyện gần đây",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Mở",
+            "moveTo": "Chuyển đến",
+            "bestMatches": "Kết quả phù hợp nhất"
+        },
+        "agent": {
+            "desktop": "Màn hình",
+            "desktopDetail": "Điều khiển màn hình của coworker này",
+            "move": "Chuyển sang Box khác",
+            "notifications": "Thông báo",
+            "notificationsDetail": "Khi coworker này liên hệ bạn"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Tìm kiếm hoặc hỏi {name}…} other {Tìm kiếm hoặc hỏi Chief of Staff của bạn…}}",
+            "root": "Tìm mọi thứ trong workspace…",
+            "agent": "Tìm trong {name}…",
+            "agentUnknown": "Tìm trong coworker này…",
+            "box": "Tìm coworker trong Box này…",
+            "move": "Chọn một Box…"
+        },
+        "empty": {
+            "box": "Box này chưa có coworker nào.",
+            "noMatch": "Không có kết quả phù hợp.",
+            "nothingMentions": "Không có gì trong workspace này nhắc đến “{query}”."
+        },
+        "notice": {
+            "unavailable": "Không thể tìm trong soul, skill, tệp, Brain và bảng.",
+            "partial": "Tìm kiếm đã dừng sớm, một số kết quả có thể bị thiếu."
+        },
+        "hints": {
+            "open": "Mở",
+            "more": "Thêm",
+            "searchPage": "<keys></keys> lần nữa để tìm trong trang",
+            "nextSource": "Nguồn tiếp theo"
+        },
+        "commands": {
+            "new_agent": "Coworker mới",
+            "browse_templates": "Duyệt mẫu",
+            "new_box": "Box mới",
+            "ask_assistant": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff của bạn}}",
+            "contact_support": "Liên hệ hỗ trợ",
+            "recenter_board": "Căn giữa bảng",
+            "toggle_theme_light": "Chuyển sang giao diện sáng",
+            "toggle_theme_dark": "Chuyển sang giao diện tối",
+            "workspace": "Cài đặt workspace",
+            "members": "Thành viên",
+            "billing": "Thanh toán",
+            "ai_providers": "Nhà cung cấp AI",
+            "api_keys": "API key & MCP",
+            "webhooks": "Webhook",
+            "company_brain": "Brain của công ty",
+            "shared_files": "Tệp dùng chung",
+            "account": "Tài khoản",
+            "notifications": "Thông báo",
+            "shortcuts": "Phím tắt bàn phím",
+            "whats_new": "Có gì mới"
+        },
+        "sources": {
+            "all": "Tất cả",
+            "coworker": "Coworker",
+            "skill": "Skill",
+            "file": "Tệp",
+            "brain": "Brain",
+            "table": "Bảng",
+            "conversation": "Cuộc trò chuyện"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Dùng chung",
+            "soul": "{box} · Soul",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · dòng {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · dòng {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Hoặc chọn một tên",
+    "dashboard": {
+        "metaTitle": "Dashboard",
+        "metaDescription": "Các Boxes và coworker của bạn trên {brand}."
+    },
+    "site": {
+        "title": "{brand} | Giao việc cho AI, kể cả khi bạn đang ngủ",
+        "description": "Chọn agent AI dựng sẵn hoặc tự xây, kết nối công cụ, và nó chạy 24/7 trên máy chủ riêng trên đám mây. Dùng thử miễn phí {trialDays} ngày."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Ổ đĩa của máy chủ đã đầy {percent}",
+            "canAdd": "Đã dùng {used}/{total} GB. Hãy thêm dung lượng trước khi đầy: ổ đĩa tăng ngay, không cần khởi động lại.",
+            "cannotAdd": "Đã dùng {used}/{total} GB. Hãy xóa các tệp mà coworker không còn cần trước khi đầy."
+        },
+        "full": {
+            "title": "Ổ đĩa của máy chủ gần đầy",
+            "canAdd": "Đã dùng {used}/{total} GB. Khi đầy, các coworker sẽ không lưu được công việc nữa. Hãy thêm dung lượng: ổ đĩa tăng ngay, không cần khởi động lại.",
+            "cannotAdd": "Đã dùng {used}/{total} GB. Khi đầy, các coworker sẽ không lưu được công việc nữa. Hãy xóa các tệp họ không còn cần."
+        },
+        "addStorage": "Thêm {gb} GB · {price}/tháng",
+        "dismiss": "Đóng cảnh báo ổ đĩa",
+        "cleaned": "Máy chủ đã tự dọn {size} GB bộ nhớ đệm."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Máy chủ của bạn đang quá tải",
+            "description": "Máy quá bận để phản hồi: có quá nhiều việc chạy cùng lúc. Máy sẽ tự bắt kịp khi tải giảm; những người đang viết tin nhắn vẫn được ưu tiên trước."
+        },
+        "memory": {
+            "title": "Bộ nhớ của máy chủ đã đầy",
+            "description": "Các lệnh sẽ bị dừng khi {limit} GB mà các coworker dùng chung hết. Hãy đóng các trình duyệt họ không còn cần, hoặc giao cho họ các bước nhỏ hơn.",
+            "top": "{name} dùng nhiều nhất: {size} GB."
+        },
+        "cpu": {
+            "title": "Máy chủ của bạn đang chạy hết công suất",
+            "description": "Mọi bộ xử lý đều đang bận: các coworker chạy chậm hơn, và những người đang viết tin nhắn được ưu tiên hơn các tác vụ định kỳ."
+        },
+        "upgrade": "Máy chủ lớn hơn",
+        "noUpgrade": "Hãy nhờ quản trị viên của workspace nâng cấp lên máy chủ lớn hơn."
+    },
+    "machineRecap": {
+        "summary": "<strong>Máy chủ đầy tải {duration}</strong><extra> trong 24 giờ qua{count, plural, =0 {} other { · # tác vụ thất bại}}</extra>",
+        "action": "Chuyển sang {size}",
+        "dismiss": "Đóng"
+    }
+}

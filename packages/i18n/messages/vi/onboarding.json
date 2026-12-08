@@ -1,0 +1,276 @@
+{
+    "metaTitle": "Chào mừng",
+    "back": "Quay lại",
+    "continue": "Tiếp tục",
+    "sector": {
+        "title": "Cho chúng tôi biết bạn làm nghề gì",
+        "description": "Chọn mục gần nhất, hoặc tìm mục của bạn.",
+        "search": "Tìm lĩnh vực của bạn",
+        "placeholder": "Tìm kiếm, VD: sinh viên, tiệm bánh…",
+        "more": "Xem thêm",
+        "use": "Dùng “{words}”",
+        "notListed": "Không có mục nào mang tên đó, không sao cả: chúng tôi sẽ dùng chính từ của bạn.",
+        "panel": {
+            "heading": "Đội khởi đầu của bạn",
+            "anyone": "Mọi doanh nghiệp",
+            "title": "Đội của bạn thay đổi theo lĩnh vực.",
+            "line": "Một agency bắt đầu với người tìm khách hàng, một cửa hàng với người đọc doanh số, một văn phòng luật với người xem xét hợp đồng. Bạn có thể đổi từng người sau."
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Freelance",
+            "keywords": "làm một mình tự do tự kinh doanh thầu freelancer một người"
+        },
+        "agency": {
+            "label": "Agency",
+            "keywords": "studio marketing thiết kế thương hiệu web lập trình pr truyền thông quảng cáo"
+        },
+        "consulting": {
+            "label": "Tư vấn và coaching",
+            "keywords": "tư vấn viên huấn luyện viên cố vấn đào tạo người hướng dẫn"
+        },
+        "creators": {
+            "label": "Nhà sáng tạo và truyền thông",
+            "keywords": "youtube podcast newsletter influencer nội dung nhà văn tác giả nghệ sĩ nhạc sĩ nhiếp ảnh gia"
+        },
+        "ecommerce": {
+            "label": "Cửa hàng trực tuyến",
+            "keywords": "cửa hàng shop shopify amazon etsy bán lẻ d2c thương hiệu dropshipping"
+        },
+        "saas": {
+            "label": "Phần mềm và công nghệ",
+            "keywords": "startup phần mềm ứng dụng saas lập trình viên it nền tảng"
+        },
+        "sales": {
+            "label": "Bán hàng và B2B",
+            "keywords": "bán hàng đội kinh doanh phát triển kinh doanh khách hàng tiềm năng outbound"
+        },
+        "real-estate": {
+            "label": "Bất động sản",
+            "keywords": "môi giới nhà đất bất động sản cho thuê chủ nhà airbnb"
+        },
+        "legal": {
+            "label": "Pháp lý và tuân thủ",
+            "keywords": "luật sư văn phòng luật công chứng pháp lý"
+        },
+        "finance": {
+            "label": "Kế toán và tài chính",
+            "keywords": "kế toán thuế cfo đầu tư ngân hàng bảo hiểm"
+        },
+        "recruiting": {
+            "label": "Tuyển dụng và nhân sự",
+            "keywords": "tuyển dụng nhân sự headhunter nhân tài"
+        },
+        "health": {
+            "label": "Sức khỏe và chăm sóc bản thân",
+            "keywords": "bác sĩ nha sĩ phòng khám trị liệu vật lý trị liệu phòng gym yoga thể hình làm đẹp salon spa"
+        },
+        "education": {
+            "label": "Giáo dục và đào tạo",
+            "keywords": "trường học giáo viên gia sư khóa học học viện"
+        },
+        "hospitality": {
+            "label": "Nhà hàng và khách sạn",
+            "keywords": "quán cà phê quán bar tiệm bánh khách sạn tiệc sự kiện đám cưới"
+        },
+        "trades": {
+            "label": "Thợ và dịch vụ gia đình",
+            "keywords": "thợ ống nước thợ điện thợ xây xây dựng dọn dẹp sửa chữa làm vườn thợ sơn"
+        },
+        "nonprofit": {
+            "label": "Phi lợi nhuận",
+            "keywords": "hiệp hội ngo từ thiện quỹ nhà thờ câu lạc bộ"
+        },
+        "personal": {
+            "label": "Dùng cá nhân",
+            "keywords": "bản thân tôi cuộc sống sở thích dự án phụ gia đình nhà"
+        },
+        "student": {
+            "label": "Sinh viên",
+            "keywords": "học tập trường đại học cao đẳng tiến sĩ luận văn nghiên cứu"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Tóm tắt cho tôi mỗi sáng",
+        "chaseMyUnpaidInvoices": "Đòi các hóa đơn chưa thanh toán của tôi",
+        "keepMyProjectsOnTrack": "Giữ các dự án của tôi đúng tiến độ",
+        "closeMyBooksEveryMonth": "Chốt sổ sách của tôi mỗi tháng",
+        "findMyNextHire": "Tìm nhân viên tiếp theo của tôi",
+        "findOwnersAboutToSell": "Tìm chủ sở hữu sắp bán",
+        "runYourRentalsWithoutTheChasing": "Quản lý cho thuê mà không phải đuổi theo",
+        "knowIfADealIsWorthIt": "Biết một thương vụ có đáng làm không",
+        "findYourNextClients": "Tìm khách hàng tiếp theo của bạn",
+        "getFoundOnGoogle": "Được tìm thấy trên Google",
+        "deliverClientProjectsOnTime": "Giao dự án cho khách hàng đúng hạn",
+        "bookMoreDemos": "Đặt thêm nhiều buổi demo",
+        "saveAccountsBeforeTheyChurn": "Giữ chân khách hàng trước khi họ rời đi",
+        "makeTheNextLaunchLand": "Làm cho đợt ra mắt tiếp theo thành công",
+        "bookMoreMeetings": "Đặt thêm nhiều cuộc họp",
+        "seeThePipelineBeforeYourMondayCall": "Xem pipeline trước cuộc gọi thứ Hai",
+        "walkIntoEveryMeetingPrepared": "Bước vào mọi cuộc họp với sự chuẩn bị",
+        "knowWhatYourStoreDidThisWeek": "Biết cửa hàng của bạn đã làm gì tuần này",
+        "winBackTheAbandonedCarts": "Lấy lại các giỏ hàng bị bỏ quên",
+        "getTheOrdersOutTheDoor": "Đưa đơn hàng ra khỏi kho",
+        "postEverywhereWithoutDoingItTwice": "Đăng ở mọi nơi mà không phải làm hai lần",
+        "neverRunOutOfContentIdeas": "Không bao giờ hết ý tưởng nội dung",
+        "turnOneIdeaIntoAFinishedArticle": "Biến một ý tưởng thành bài viết hoàn chỉnh",
+        "reviewContractsBeforeYouSign": "Xem xét hợp đồng trước khi bạn ký",
+        "stayAuditReady": "Luôn sẵn sàng cho kiểm toán",
+        "buildACaseFileFromAClientMatter": "Lập hồ sơ vụ việc từ yêu cầu của khách hàng",
+        "findAndScreenYourNextHires": "Tìm và sàng lọc nhân viên tiếp theo của bạn",
+        "onboardEveryNewHireProperly": "Đón nhận mọi nhân viên mới một cách chu đáo",
+        "runPayrollWithoutTheErrors": "Chạy bảng lương không sai sót",
+        "keepMyCourseworkOnTrack": "Giữ bài tập học phần của tôi đúng tiến độ"
+    },
+    "team": {
+        "title": "Mời đội nhóm của bạn",
+        "description": "Các coworker làm việc cho tất cả các bạn.",
+        "label": "Email của đồng đội",
+        "placeholder": "ten@congty.com",
+        "invite": "Mời",
+        "invited": "Đã mời",
+        "link": "Liên kết mời",
+        "copy": "Sao chép",
+        "copied": "Đã sao chép",
+        "skip": "Bỏ qua lúc này",
+        "panel": {
+            "title": "Một đội, cho tất cả các bạn.",
+            "line": "Mọi người bạn mời đều làm việc với cùng các coworker, thấy những gì họ đã làm và có thể giao việc cho họ. Mời cả đội của bạn miễn phí.",
+            "shared": "Mỗi coworker làm việc cho tất cả các bạn",
+            "more": "{count, plural, other {+# người nữa}}"
+        }
+    },
+    "view": {
+        "title": "Bạn muốn xem đội của mình như thế nào?",
+        "description": "Chọn một kiểu, bạn có thể đổi bất cứ lúc nào.",
+        "options": {
+            "simple": {
+                "line": "Các coworker của bạn trong một danh sách, chat nằm bên cạnh."
+            },
+            "board": {
+                "line": "Đội của bạn trên một board 3D, mỗi đội hoặc khách hàng một Box."
+            }
+        },
+        "perks": {
+            "messaging": "Cảm giác như một ứng dụng nhắn tin",
+            "smallScreen": "Rất hợp với màn hình nhỏ",
+            "glance": "Thấy mọi người chỉ trong một cái nhìn",
+            "live": "Xem họ làm việc trực tiếp"
+        },
+        "continue": {
+            "simple": "Tiếp tục với Cổ điển",
+            "board": "Tiếp tục với Board"
+        },
+        "hint": "Đổi bất cứ lúc nào từ menu workspace của bạn.",
+        "panel": {
+            "simple": {
+                "title": "Trò chuyện với đội của bạn.",
+                "line": "Các coworker của bạn trong một danh sách, chat nằm bên cạnh, giống các ứng dụng nhắn tin bạn đang dùng."
+            },
+            "board": {
+                "title": "Xem họ làm việc.",
+                "line": "Các coworker của bạn sống trong các Boxes, mỗi đội hoặc khách hàng một Box, và đồng đội của bạn làm việc bên cạnh họ. Họ sáng lên khi làm việc và giơ tay khi cần bạn."
+            },
+            "app": {
+                "growth": "Tăng trưởng",
+                "backOffice": "Hậu cần",
+                "triage": "Phân loại hộp thư",
+                "report": "Báo cáo tuần",
+                "now": "bây giờ",
+                "lines": {
+                    "nova": "Bạn: Gửi hai thư đó.",
+                    "atlas": "Sáng nay đã lọc 14 khách hàng tiềm năng",
+                    "iris": "Bản nháp sẵn sàng cho thứ Năm",
+                    "pico": "Đang đòi hóa đơn #2214"
+                },
+                "messages": {
+                    "first": "Tôi đã xem qua 34 email đến trong đêm. Chín thư trong số đó là phản hồi cho chuỗi thư về giá, nên tôi đã soạn câu trả lời và để trong thư nháp của bạn.",
+                    "second": "Gửi hai thư của Acme, giữ lại phần còn lại.",
+                    "third": "Đã gửi. Bảy thư còn lại đang chờ bạn trong Gmail, và tôi sẽ chạy lượt tiếp theo lúc 9 giờ sáng.",
+                    "fourth": "Bạn cũng đòi giúp hai báo giá từ tuần trước được không?",
+                    "fifth": "Xong rồi, và đã có một phản hồi quay lại. Tôi đặt nó lên đầu hộp thư của bạn và sẽ nhắc bên còn lại vào thứ Năm nếu họ vẫn im lặng."
+                },
+                "foreman": "Cùng bạn vận hành workspace",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Tham gia cùng {count} đội đã thuê coworker",
+            "line": "Họ bắt đầu theo cùng một cách: vài ngày dùng thử, rồi các coworker của họ tiếp tục làm việc."
+        }
+    },
+    "engine": {
+        "title": "Đang thiết lập workspace của bạn",
+        "milestones": {
+            "trial": "Đang xác nhận gói dùng thử của bạn…",
+            "machine": "Đang đặt trước máy chủ của bạn…",
+            "engine": "Đang đánh thức Chief of Staff của bạn…"
+        },
+        "ready": "Hãy cùng nhau xây dựng đội của bạn.",
+        "greeting": "Xin chào, tôi là Chief of Staff của bạn",
+        "greetingNamed": "Xin chào {name}, tôi là Chief of Staff của bạn",
+        "failed": "Máy chủ của bạn đang mất nhiều thời gian hơn bình thường.",
+        "retry": "Thử lại",
+        "enterAnyway": "Vẫn vào",
+        "enter": "Bắt đầu thôi",
+        "wait": "Chờ một chút"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Gói AI của bạn",
+            "title": "Kết nối gói đăng ký AI của bạn.",
+            "line": "Các coworker của bạn chạy trên gói Claude, ChatGPT, SuperGrok hoặc OpenCode mà bạn đang trả phí. Thích tính phí theo token? Hãy dùng khóa Anthropic, OpenAI, Google hoặc OpenRouter, hoặc một model bạn tự lưu trữ."
+        },
+        "create": {
+            "tab": "Coworker",
+            "title": "Tạo coworker.",
+            "line": "Kết nối họ với mọi ứng dụng bạn dùng: Gmail, Slack, Notion, HubSpot và hơn 200 ứng dụng khác trong danh mục, cùng mọi công cụ có API hoặc máy chủ MCP, kể cả công cụ chưa ai liệt kê.",
+            "job": "Trả lời email khách hàng của tôi trong Gmail {when} và đăng bản tóm tắt lên Slack",
+            "when": "mỗi ngày làm việc lúc 8 giờ",
+            "schedule": "Mỗi ngày làm việc lúc 8:00"
+        },
+        "task": {
+            "tab": "Mọi tác vụ",
+            "title": "Giao cho họ mọi tác vụ.",
+            "line": "Chỉ cần nói một câu. Một lần, hoặc mỗi thứ Hai lúc chín giờ.",
+            "conversation": "CFO tại Dubai",
+            "placeholder": "Hỏi {name} bất cứ điều gì…",
+            "ask": "Tìm 30 CFO của các công ty logistics ở Dubai và thêm họ vào HubSpot.",
+            "answer": "Đã tìm thấy 30 CFO và thêm vào HubSpot. Tôi đã soạn một email giới thiệu cho từng người trong Gmail.",
+            "added": "Trong HubSpot",
+            "columns": {
+                "name": "Tên",
+                "company": "Công ty",
+                "title": "Chức danh",
+                "status": "Trạng thái"
+            }
+        },
+        "done": {
+            "tab": "Xong",
+            "title": "Hoàn thành công việc.",
+            "line": "Họ làm việc cả đêm, cuối tuần và cả khi laptop của bạn đã đóng.",
+            "routine": "Email buổi sáng",
+            "instructions": "Đọc các email chưa đọc, soạn thư trả lời, đánh dấu những việc cần tôi và đăng bản tóm tắt lên Slack.",
+            "answer": "Xong trước khi bạn thức dậy: đã đọc 34 email, soạn 9 thư trả lời, 1 thư dành cho bạn. Bản tóm tắt đã có trên Slack.",
+            "draftReady": "Bản nháp sẵn sàng",
+            "needsYou": "Cần bạn",
+            "columns": {
+                "from": "Từ",
+                "subject": "Chủ đề",
+                "status": "Trạng thái"
+            },
+            "subjects": {
+                "invoice": "Hóa đơn #2214",
+                "renewal": "Giá gia hạn",
+                "delivery": "Giao hàng đến Lyon",
+                "call": "Cuộc gọi làm quen"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>Hơn {count} người dùng</b> tin tưởng {brand} cho công việc kinh doanh của họ"
+    }
+}

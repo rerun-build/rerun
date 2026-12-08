@@ -1,0 +1,1960 @@
+{
+    "hub": {
+        "title": "Rerun so với Zapier, n8n, Lindy, Claude: so sánh",
+        "headline": "Rerun so với những công cụ bạn đã biết.",
+        "description": "So sánh Rerun với Zapier, Make, n8n, Lindy, Manus, Claude Cowork và bảy công cụ khác: độ dễ dùng, làm việc nhóm, tính linh hoạt và chi phí, đặt cạnh nhau.",
+        "eyebrow": "So sánh",
+        "faqLabel": "FAQ",
+        "faqTitle": "Chọn giữa Rerun và các lựa chọn khác.",
+        "faq": {
+            "1": {
+                "question": "Rerun là giải pháp thay thế cho gì?",
+                "answer": "Rerun thay thế các công cụ workflow như Zapier, Make và n8n cho những việc cần phán đoán, các nền tảng agent tính phí theo credit như Lindy, Twin hay Dust, và các agent tự host như OpenClaw hay Hermes Agent cho những nhóm không muốn tự vận hành máy chủ. Mỗi agent chạy trên máy riêng của workspace và làm việc suốt ngày đêm."
+            },
+            "2": {
+                "question": "Rerun là công cụ tự động hóa hay nền tảng AI agent?",
+                "answer": "Là nền tảng AI agent. Bạn mô tả công việc bằng lời thường, kết nối các ứng dụng, và agent tự lên các bước, ghi nhớ những gì đã học và hỏi bạn trước khi làm bất cứ việc gì rủi ro. Bạn không cần dựng sơ đồ luồng nào."
+            },
+            "3": {
+                "question": "Tôi có thể dùng Rerun song song với các công cụ đang có không?",
+                "answer": "Có. Hầu hết các nhóm giữ lại các tự động hóa đơn giản và công cụ cho lập trình viên, rồi giao cho Rerun những việc lặp lại hay hỏng hoặc cần ai đó suy nghĩ."
+            },
+            "4": {
+                "question": "Rerun có giá bao nhiêu so với các công cụ này?",
+                "answer": "Một gói từ {price} mỗi tháng, gồm máy riêng được bảo mật, agent không giới hạn và credit model, cùng 5 ngày dùng thử miễn phí. Rerun không bao giờ tính phí theo tác vụ, theo credit hay theo lần chạy, và các agent của bạn có thể chạy trên gói ChatGPT hoặc Claude bạn đã trả tiền."
+            }
+        }
+    },
+    "breadcrumb": {
+        "aria": "Đường dẫn",
+        "home": "Trang chủ",
+        "compare": "So sánh"
+    },
+    "vs": "Rerun so với {competitor}",
+    "actions": {
+        "trial": "Dùng thử miễn phí",
+        "browse": "Xem các agent làm sẵn"
+    },
+    "card": {
+        "cta": "Đọc bài so sánh"
+    },
+    "page": {
+        "reviewed": "Xem lại lần cuối <time>{date}</time>, đối chiếu với bảng giá và tài liệu công khai của từng sản phẩm.",
+        "sideBySide": {
+            "badge": "Đặt cạnh nhau",
+            "title": "Rerun so với {competitor} trong một cái nhìn."
+        },
+        "switching": {
+            "badge": "Chuyển đổi",
+            "title": "Chuyển từ {competitor} sang Rerun trong ba bước.",
+            "subtitle": "Không cần dự án di chuyển. Bắt đầu với một việc tốn công nhất, và để nó tự chứng minh."
+        },
+        "pricing": {
+            "badge": "Giá",
+            "title": "Số tiền bạn thực sự trả."
+        },
+        "furtherReading": {
+            "label": "Đọc thêm",
+            "title": "Thêm về {competitor} và các lựa chọn thay thế."
+        },
+        "others": {
+            "label": "Các so sánh khác",
+            "title": "Đang cân nhắc công cụ khác?"
+        },
+        "faq": {
+            "label": "FAQ",
+            "title": "Rerun so với {competitor}: giải đáp thắc mắc của bạn."
+        }
+    },
+    "verdict": {
+        "shortAnswer": "Trả lời ngắn gọn",
+        "chooseThem": "Chọn {competitor} nếu",
+        "chooseRerun": "Chọn Rerun nếu"
+    },
+    "grid": {
+        "rerunSubtitle": "Đội AI của bạn",
+        "caption": "{competitor} so với Rerun, so sánh theo {criteria}"
+    },
+    "differences": {
+        "badge": "Khác biệt chính",
+        "title": "Nơi Rerun và {competitor} khác nhau.",
+        "subtitle": "Bốn khác biệt thay đổi công việc hằng ngày của bạn, thể hiện trên sản phẩm thật.",
+        "cta": {
+            "connect": "Kết nối các công cụ của bạn",
+            "approvals": "Thiết lập phê duyệt",
+            "memory": "Xem cách nó học",
+            "triggers": "Tự động hóa một việc",
+            "computer": "Cấp cho nó một cái máy"
+        }
+    },
+    "families": {
+        "assistant": {
+            "badge": "Trợ lý AI",
+            "title": "Trợ lý AI nhận việc",
+            "subtitle": "Các trợ lý giờ đã tự chạy tác vụ. Rerun thêm một đội agent, model tùy chọn và một cái máy luôn bật."
+        },
+        "developer-agent": {
+            "badge": "Mã nguồn mở",
+            "title": "Agent mã nguồn mở",
+            "subtitle": "Miễn phí và mở, nhưng bạn phải tự cài, tự host và tự bảo mật. Agent của Rerun chạy trên máy riêng được bảo mật, thiết lập ngay trong trình duyệt."
+        },
+        "automation": {
+            "badge": "Tự động hóa",
+            "title": "Công cụ tự động hóa workflow",
+            "subtitle": "Bạn thiết kế từng bước, và luồng chạy đúng như vậy. Agent của Rerun nhận mục tiêu và tự tìm ra các bước."
+        },
+        "agent-platform": {
+            "badge": "Nền tảng agent",
+            "title": "Nền tảng AI agent",
+            "subtitle": "Các agent được host sẵn mà bạn giao việc bằng lời thường, như Rerun. Khác biệt nằm ở cách tính phí sử dụng, AI nào chạy chúng và chúng có gì để làm việc."
+        }
+    },
+    "criteria": {
+        "easeOfUse": "Độ dễ dùng",
+        "getTheJobDone": "Hoàn thành công việc",
+        "agentTeamwork": "Làm việc nhóm của agent",
+        "collaboration": "Cộng tác",
+        "business": "Doanh nghiệp",
+        "flexibility": "Tính linh hoạt",
+        "pricing": "Giá"
+    },
+    "competitors": {
+        "claude-cowork": {
+            "subtitle": "Agent làm tác vụ của Claude, nay tích hợp ngay trong Claude",
+            "pitch": "Claude nhận các tác vụ bạn giao, trên các model Claude. Rerun chạy công việc lặp lại của bạn bằng một đội agent, trên model nào cũng được, kể cả gói Claude của bạn.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn tự giao từng tác vụ và lịch chạy của nó.",
+                    "rerun": "Cài một agent cho mỗi công việc, và nó tự chạy ngay từ ngày đầu."
+                },
+                "getTheJobDone": {
+                    "them": "Tác vụ cần một thư mục hay ứng dụng trên máy tính của bạn chỉ chạy khi máy đang bật.",
+                    "rerun": "Tiếp tục làm việc khi bạn vắng mặt: Autopilot trả lời các agent của bạn trong phạm vi quy tắc của bạn."
+                },
+                "agentTeamwork": {
+                    "them": "Một trợ lý nhận mọi tác vụ.",
+                    "rerun": "Một đội chuyên gia trao đổi với nhau, mỗi tác vụ được giao đúng người."
+                },
+                "collaboration": {
+                    "them": "Mỗi đồng đội làm việc với Claude riêng của họ, từ $20 mỗi chỗ.",
+                    "rerun": "Mời cả nhóm mà không tốn thêm: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Một trợ lý đa dụng cho mọi thứ, từ code đến slide.",
+                    "rerun": "Dành cho doanh nghiệp: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, cùng các chuyên gia để xây agent của bạn."
+                },
+                "flexibility": {
+                    "them": "Chỉ các model Claude.",
+                    "rerun": "Model nào cũng được cho từng agent, kể cả gói Claude của bạn."
+                },
+                "pricing": {
+                    "them": "Một gói cho mỗi người: $20 cho Pro, $25 mỗi chỗ cho Team, đều có giới hạn sử dụng.",
+                    "rerun": "{price} mỗi tháng cho agent không giới hạn và một máy được bảo mật, và chúng có thể chạy trên gói Claude của bạn."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Chọn model",
+                    "them": "Chỉ các model Claude.",
+                    "rerun": "Claude trên gói Claude bạn đang có, hoặc GPT, Gemini và nhiều hơn nữa, chọn cho từng agent."
+                },
+                "2": {
+                    "label": "Công việc theo lịch",
+                    "them": "Tác vụ theo lịch chạy trên đám mây ở mọi gói trả phí, ngắn nhất là mỗi giờ. Tác vụ cần một thư mục hay ứng dụng trên máy tính của bạn chỉ chạy ở đó, khi máy đang bật.",
+                    "rerun": "Agent chạy trên máy luôn bật của riêng chúng, chính xác đến từng phút, nơi chứa các tệp và cơ sở dữ liệu của chúng."
+                },
+                "3": {
+                    "label": "Một đội agent",
+                    "them": "Claude của bạn, được tổ chức thành các dự án với tệp, hướng dẫn và bộ nhớ riêng.",
+                    "rerun": "Nhiều agent với công việc riêng. Cứ nói với Rerun điều bạn muốn và nó giao từng tác vụ cho đúng agent."
+                },
+                "4": {
+                    "label": "Làm việc trong ứng dụng của bạn",
+                    "them": "Các connector, skill và dự án của bạn được mang từ chat sang, và Claude viết Docs và Slides ngay trong cuộc trò chuyện.",
+                    "rerun": "Agent truy cập hơn {connectors} ứng dụng và mọi máy chủ MCP, và làm việc trên một cái máy nơi chúng chạy script, điều khiển trình duyệt và dùng ứng dụng trên màn hình như một con người."
+                },
+                "5": {
+                    "label": "Giá",
+                    "them": "Nằm trong các gói Claude: Pro $20 mỗi tháng ($17 nếu trả theo năm), Max từ $100, Team $25 mỗi chỗ ($20 theo năm, tối thiểu hai chỗ), đều có giới hạn sử dụng.",
+                    "rerun": "{price} mỗi tháng cho agent không giới hạn mà nhóm bạn dùng chung, và chúng có thể chạy trên gói Claude bạn đã trả tiền."
+                }
+            }
+        },
+        "manus": {
+            "subtitle": "AI agent đa dụng với máy tính riêng",
+            "pitch": "Manus giao các việc nghiên cứu, slide và website làm một lần, tính phí theo credit. Rerun chạy công việc lặp lại của bạn mỗi ngày, với một mức giá cố định.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn mô tả từng tác vụ, và mỗi lần thử đều tốn credit.",
+                    "rerun": "Cài một agent làm sẵn và kết nối ứng dụng ngay trong trình duyệt."
+                },
+                "getTheJobDone": {
+                    "them": "20 tác vụ theo lịch và 20 tác vụ cùng lúc, ở mọi gói cá nhân.",
+                    "rerun": "Bao nhiêu lịch và webhook tùy công việc cần, và Autopilot trả lời khi bạn vắng mặt."
+                },
+                "agentTeamwork": {
+                    "them": "Một agent đa dụng, với Wide Research cho việc song song.",
+                    "rerun": "Một đội chuyên gia trao đổi với nhau, mỗi tác vụ được giao đúng người."
+                },
+                "collaboration": {
+                    "them": "$20 mỗi chỗ, và mỗi thành viên tự chạy tác vụ của mình bằng credit dùng chung.",
+                    "rerun": "Mời cả đội của bạn mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Một agent đa dụng cho nghiên cứu, slide và website.",
+                    "rerun": "Xây cho doanh nghiệp: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, cùng các chuyên gia xây agent riêng cho bạn."
+                },
+                "flexibility": {
+                    "them": "Các trình kết nối dựng sẵn, và mỗi tác vụ đều tính bằng credit.",
+                    "rerun": "Gói ChatGPT hoặc Claude của riêng bạn, hơn {connectors} ứng dụng và mọi máy chủ MCP."
+                },
+                "pricing": {
+                    "them": "Mỗi tác vụ đều tốn credit: 20 đô la mua được 4.000 credit mỗi tháng, cộng thêm 300 mỗi ngày.",
+                    "rerun": "{price} mỗi tháng, không đếm lượt chạy: một máy chủ bảo mật, agent không giới hạn và credit model."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Cách tính phí sử dụng",
+                    "them": "Mỗi tác vụ đều tốn credit: 20 đô la mỗi tháng mua được 4.000 credit, cộng thêm 300 được làm mới mỗi ngày.",
+                    "rerun": "Rerun không đếm tác vụ: {price} mỗi tháng, giá cố định."
+                },
+                "2": {
+                    "label": "Công việc lặp lại",
+                    "them": "20 tác vụ theo lịch và 20 tác vụ chạy cùng lúc, giống nhau ở cả gói 20, 40 và 200 đô la.",
+                    "rerun": "Bao nhiêu lịch và webhook tùy công việc cần, chính xác đến từng phút, tất cả trong một danh sách Tác vụ định kỳ."
+                },
+                "3": {
+                    "label": "Một đội agent",
+                    "them": "Một agent nhận tác vụ của bạn, tối đa 20 tác vụ cùng lúc.",
+                    "rerun": "Nhiều agent với công việc riêng. Hãy nói cho Rerun biết bạn muốn gì và nó sẽ giao từng tác vụ cho đúng agent."
+                },
+                "4": {
+                    "label": "Những gì được giữ lại",
+                    "them": "Một lịch có thể chạy trong cùng tác vụ và dùng lại tệp cùng kết quả của nó, còn một Project chia sẻ tệp, skill và trình kết nối.",
+                    "rerun": "Mỗi agent giữ bộ nhớ, skill, tệp và cơ sở dữ liệu riêng, và mọi agent đều đọc chung một bộ não của công ty: ưu đãi, bảng giá, giọng văn của bạn."
+                },
+                "5": {
+                    "label": "Đội của bạn",
+                    "them": "Gói nhóm từ 20 đô la mỗi chỗ mỗi tháng, 4.000 credit mỗi chỗ, dùng chung.",
+                    "rerun": "Mời đội của bạn vào cùng một workspace mà không tốn thêm phí: ai cũng thấy và trả lời được các agent."
+                }
+            }
+        },
+        "grok-bot": {
+            "subtitle": "Các agent luôn bật từ xAI",
+            "pitch": "Grok Bot đi kèm các gói SuperGrok và Cursor, ở bản beta. Rerun là một gói riêng, với các agent sẵn sàng cài đặt trên model bạn chọn.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn giao việc cho từng Bot, hoặc chỉ cho nó một quy trình một lần.",
+                    "rerun": "Hơn {templates} agent dựng sẵn, hoặc một chuyên gia xây agent riêng cho bạn."
+                },
+                "getTheJobDone": {
+                    "them": "Các Bot làm việc suốt ngày đêm trên một máy tính đám mây và quay lại khi cần được duyệt.",
+                    "rerun": "Vẫn làm việc khi bạn vắng mặt: Autopilot trả lời các agent của bạn theo quy tắc của bạn."
+                },
+                "agentTeamwork": {
+                    "them": "Các Bot nhắn tin cho nhau, và một Bot chief of staff giám sát các Bot chuyên môn.",
+                    "rerun": "Các agent của bạn trò chuyện và chuyển việc cho nhau: agent hộp thư giao khách hàng tiềm năng mới cho agent bán hàng."
+                },
+                "collaboration": {
+                    "them": "Gắn với tài khoản SuperGrok hoặc Cursor của bạn, trên máy tính và iOS.",
+                    "rerun": "Mời cả đội vào chung một bảng, trên bất kỳ trình duyệt nào."
+                },
+                "business": {
+                    "them": "Một trợ lý đa dụng bên trong Grok và Cursor.",
+                    "rerun": "Xây cho doanh nghiệp: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, cùng các chuyên gia xây agent riêng cho bạn."
+                },
+                "flexibility": {
+                    "them": "Chỉ có model của xAI, và các Bot chỉ chạy trong ứng dụng Grok và Cursor.",
+                    "rerun": "Claude, GPT, Gemini hoặc Grok cho từng agent, cộng hơn {connectors} ứng dụng."
+                },
+                "pricing": {
+                    "them": "Chỉ có kèm gói SuperGrok hoặc Cursor, vẫn đang beta, với hạn mức sử dụng riêng.",
+                    "rerun": "Gói riêng: {price} mỗi tháng kèm một máy chủ bảo mật, dùng thử miễn phí 5 ngày."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Cách có được",
+                    "them": "Đi kèm, ở bản beta, với mọi gói SuperGrok và với Cursor Pro, Pro+, Ultra và Teams. Enterprise vẫn đang là danh sách chờ.",
+                    "rerun": "Một gói riêng: {price} mỗi tháng, kèm 5 ngày dùng thử miễn phí."
+                },
+                "2": {
+                    "label": "Nơi bạn dùng",
+                    "them": "Ứng dụng máy tính và iOS.",
+                    "rerun": "Bất kỳ trình duyệt nào, trên một bảng trực tiếp mà cả đội cùng dùng."
+                },
+                "3": {
+                    "label": "Chọn model",
+                    "them": "Chỉ có model của xAI, với hạn mức sử dụng riêng tách khỏi gói Grok hoặc Cursor của bạn.",
+                    "rerun": "Bạn chọn cho từng agent: model Rerun có trong gói, gói ChatGPT hoặc Claude của bạn, hoặc khóa riêng của bạn."
+                },
+                "4": {
+                    "label": "Khi bạn vắng mặt",
+                    "them": "Các Bot quay lại hỏi bạn khi có việc cần bạn duyệt.",
+                    "rerun": "Khi bật Autopilot, Rerun trả lời các agent của bạn theo quy tắc của bạn, không bao giờ cho việc chi tiền hay xóa dữ liệu, và có sẵn bản tóm tắt khi bạn quay lại."
+                },
+                "5": {
+                    "label": "Kết nối với công cụ của bạn",
+                    "them": "Các Bot đăng nhập vào ứng dụng của bạn và thao tác trên những trang không có API hay MCP, như một người thật.",
+                    "rerun": "Hơn {connectors} ứng dụng qua API của chúng, cộng một trình duyệt và một máy tính để dùng cho những trang không có."
+                },
+                "6": {
+                    "label": "Agent dựng sẵn",
+                    "them": "Bạn giao việc cho từng Bot trong chat, hoặc chỉ cho nó một quy trình một lần.",
+                    "rerun": "Hơn {templates} agent dựng sẵn để cài đặt, hoặc một agent do chuyên gia xây cho bạn."
+                }
+            }
+        },
+        "paperclip": {
+            "subtitle": "Sơ đồ tổ chức mã nguồn mở cho các AI agent",
+            "pitch": "Paperclip mang đến cho các agent bạn đang chạy một sơ đồ tổ chức, ngân sách và các cổng duyệt, trên máy chủ do bạn tự lưu trữ. Rerun mang đến chính các agent, đã chạy sẵn trên một máy chủ do chúng tôi duy trì.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Một lệnh để cài đặt, rồi bạn cài Node 24 và một coding agent trên cùng máy trước khi nhân sự đầu tiên làm việc được.",
+                    "rerun": "Không cần cài gì: chọn một agent dựng sẵn, kết nối Gmail bằng một cú nhấp, là nó làm việc."
+                },
+                "getTheJobDone": {
+                    "them": "Các agent chạy ở nơi bạn cài đặt, nên máy đó phải luôn bật, được vá lỗi và sao lưu.",
+                    "rerun": "Vẫn làm việc khi bạn vắng mặt: Autopilot trả lời các agent của bạn theo quy tắc của bạn."
+                },
+                "agentTeamwork": {
+                    "them": "Một sơ đồ tổ chức thực thụ với việc ủy quyền, khi bạn cung cấp môi trường chạy cho từng vai trò.",
+                    "rerun": "Một đội chuyên gia trò chuyện với nhau, mỗi tác vụ được chuyển đến đúng người."
+                },
+                "collaboration": {
+                    "them": "Đồng đội cần chế độ có xác thực và một máy chủ truy cập được, qua mạng LAN, VPN hoặc internet công cộng.",
+                    "rerun": "Mời cả đội của bạn mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Các đội trong danh mục gồm ban điều hành, kỹ thuật, thiết kế và nội dung, xây quanh các coding agent.",
+                    "rerun": "Xây cho doanh nghiệp: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, cùng các chuyên gia xây agent riêng cho bạn."
+                },
+                "flexibility": {
+                    "them": "Mọi harness và mọi model, kể cả tài khoản Claude hoặc ChatGPT của bạn, mỗi thứ đều cài trên máy chủ.",
+                    "rerun": "Mọi model cho từng agent hoặc gói ChatGPT hay Claude của bạn, và hơn {connectors} ứng dụng kết nối ngay từ trình duyệt."
+                },
+                "pricing": {
+                    "them": "Miễn phí và theo giấy phép MIT, rồi đến hóa đơn model, máy chủ và bảo trì: phần khởi đầu nhanh của họ dự trù 20 đến 100 đô la mỗi tháng cho một công ty hoạt động.",
+                    "rerun": "{price} mỗi tháng: đã gồm một máy chủ bảo mật, agent không giới hạn và credit model."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Bản thân agent",
+                    "them": "Paperclip là người quản lý chứ không phải người làm việc: với mỗi vai trò, bạn cài một harness trên máy chủ của nó, Claude Code, Codex hoặc Cursor, và cung cấp khóa hoặc tài khoản đăng nhập.",
+                    "rerun": "Agent đi kèm sản phẩm. Bạn tạo nó trong trình duyệt và chọn model, hoặc đăng nhập nó vào gói Claude hay ChatGPT mà bạn đang trả tiền."
+                },
+                "2": {
+                    "label": "Nơi nó chạy",
+                    "them": "Máy bạn đã cài đặt. Chạy agent ở nơi khác nghĩa là phải tự mang và tự trả tiền cho một nhà cung cấp sandbox: E2B, Modal, Daytona, Cloudflare hoặc Kubernetes của riêng bạn.",
+                    "rerun": "Một máy ảo riêng cho mỗi workspace, luôn bật và được vá lỗi giúp bạn, kèm trình duyệt, shell và các cơ sở dữ liệu riêng."
+                },
+                "3": {
+                    "label": "Bắt đầu",
+                    "them": "Một công ty trống: bạn thuê một CEO, duyệt chiến lược do CEO viết, và các tác vụ nó tạo ra sẽ hiện trên board. Các đội dựng sẵn là điều hành, kỹ thuật, thiết kế và nội dung.",
+                    "rerun": "Hơn {templates} agent dựng sẵn để cài đặt cho bán hàng, hộp thư, hóa đơn và báo cáo, hoặc một chuyên gia xây agent riêng rồi bàn giao cho bạn."
+                },
+                "4": {
+                    "label": "Đội nhóm của bạn",
+                    "them": "Đăng nhập nhiều người dùng nghĩa là chuyển instance sang chế độ xác thực và đặt nó ở nơi đồng đội truy cập được, trong mạng LAN, VPN hoặc internet công cộng.",
+                    "rerun": "Mời đồng đội qua email. Họ mở cùng một board trong trình duyệt và có thể trả lời bất kỳ agent nào đặt câu hỏi."
+                },
+                "5": {
+                    "label": "Kết nối ứng dụng",
+                    "them": "62 trình kết nối, và một số cố ý bị giới hạn: Gmail của họ chỉ đọc và tạo thư nháp, tính năng gửi bị tắt, và một người phải tự gửi thư nháp từ Gmail.",
+                    "rerun": "Đăng nhập Google một lần là agent đọc, gắn nhãn, trả lời và gửi được thư. Hơn {connectors} ứng dụng khác kết nối từ cùng một màn hình, bằng đăng nhập, bằng khóa hoặc qua bất kỳ máy chủ MCP nào."
+                },
+                "6": {
+                    "label": "Bạn trả bao nhiêu",
+                    "them": "Phần mềm miễn phí. Bạn trả tiền các lượt gọi model, và hướng dẫn bắt đầu của họ dự trù 20 đến 100 USD mỗi tháng cho một công ty hoạt động, cộng thêm máy chủ, cơ sở dữ liệu và một bản phát hành cần cập nhật gần như mỗi tuần.",
+                    "rerun": "{price} mỗi tháng, trọn gói: máy chủ, agent không giới hạn, credit model và cả đội của bạn, các lượt chạy không bao giờ bị tính."
+                }
+            }
+        },
+        "hermes": {
+            "subtitle": "Agent mã nguồn mở tự cải thiện",
+            "pitch": "Hermes là một agent bạn tự cài đặt và vận hành, hoặc thuê chạy trên Hermes Cloud tính theo ngày. Rerun cho bạn một đội agent đã sẵn sàng làm việc, trên một máy chủ đã gồm trong gói.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Ứng dụng desktop hoặc cài đặt qua terminal, sau đó mọi công cụ và kênh đều do bạn tự kết nối.",
+                    "rerun": "Không cần cài đặt: chọn một agent dựng sẵn, kết nối Gmail chỉ với một cú nhấp, thế là chạy."
+                },
+                "getTheJobDone": {
+                    "them": "Tự lưu trữ thì chỉ chạy khi máy của bạn còn bật; trên Hermes Cloud, mỗi agent có một instance luôn thức, tính theo ngày.",
+                    "rerun": "Chạy 24/7 trên máy chủ do chúng tôi duy trì, và Autopilot trả lời thay bạn khi bạn vắng mặt."
+                },
+                "agentTeamwork": {
+                    "them": "Một agent tự tạo ra các subagent của riêng nó.",
+                    "rerun": "Các agent của bạn trò chuyện và chuyển việc cho nhau: agent hộp thư giao khách hàng tiềm năng mới cho agent bán hàng."
+                },
+                "collaboration": {
+                    "them": "Mỗi người một agent, truy cập qua Telegram, Discord, Slack hoặc email.",
+                    "rerun": "Mời cả đội mà không tốn thêm phí: mọi người đều thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Một agent đa dụng: không có sẵn nghiệp vụ kinh doanh nào.",
+                    "rerun": "Xây dựng cho doanh nghiệp: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, cùng các chuyên gia xây agent riêng cho bạn."
+                },
+                "flexibility": {
+                    "them": "Mọi model, mọi máy chủ MCP và năm sandbox, sau khi bạn tự cấu hình.",
+                    "rerun": "Mọi model hoặc gói ChatGPT, Claude của bạn, cùng hơn {connectors} ứng dụng doanh nghiệp ngay từ trình duyệt."
+                },
+                "pricing": {
+                    "them": "Tự lưu trữ thì miễn phí; trên Hermes Cloud, instance tính theo ngày, còn suy luận và công cụ tính thêm.",
+                    "rerun": "{price} mỗi tháng: máy chủ bảo mật, agent không giới hạn và credit model đã gồm sẵn."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Chạy ở đâu",
+                    "them": "Máy tính hoặc máy chủ của bạn, qua năm backend để chọn, hoặc Hermes Cloud, nơi mỗi agent có một instance riêng.",
+                    "rerun": "Một máy chủ riêng cho mỗi workspace chạy tất cả agent của bạn, đã gồm trong gói."
+                },
+                "2": {
+                    "label": "Giá",
+                    "them": "Tự lưu trữ thì miễn phí. Hermes Cloud yêu cầu 2 USD credit trước khi triển khai, sau đó tính instance theo ngày, đo đến từng giây, cộng thêm suy luận và công cụ. Các gói Nous Portal là 20, 100 hoặc 200 USD credit mỗi tháng.",
+                    "rerun": "{price} mỗi tháng cho máy chủ bảo mật, agent không giới hạn và credit model."
+                },
+                "3": {
+                    "label": "Kết nối ứng dụng",
+                    "them": "Mọi máy chủ MCP, do bạn tự cấu hình và lọc.",
+                    "rerun": "Hơn {connectors} ứng dụng với đăng nhập có hướng dẫn, cùng mọi máy chủ MCP."
+                },
+                "4": {
+                    "label": "Nơi bạn theo dõi công việc",
+                    "them": "Telegram, Discord, Slack, WhatsApp, Signal, email hoặc CLI.",
+                    "rerun": "Một board trong trình duyệt hiển thị mọi lượt chạy, lệnh gọi công cụ và ký ức mới, và bất kỳ đồng đội nào cũng có thể trả lời agent."
+                },
+                "5": {
+                    "label": "Điểm xuất phát",
+                    "them": "Một agent trống tự viết các skill của mình trong quá trình làm việc.",
+                    "rerun": "Hơn {templates} agent dựng sẵn để cài đặt, hoặc một agent do chuyên gia xây riêng cho bạn."
+                }
+            }
+        },
+        "openclaw": {
+            "subtitle": "Trợ lý AI cá nhân mã nguồn mở",
+            "pitch": "OpenClaw là một trợ lý bạn tự cài đặt, vận hành và bảo mật, và quỹ phát triển của nó không bán gì cả. Các agent của Rerun làm cùng những việc đó từ một máy chủ cô lập do chúng tôi vận hành cho bạn.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn tự cài đặt, giữ một máy luôn bật, và tự kết nối model cùng các kênh.",
+                    "rerun": "Không cần cài đặt: chọn một agent dựng sẵn, kết nối Gmail chỉ với một cú nhấp, thế là chạy."
+                },
+                "getTheJobDone": {
+                    "them": "Dừng khi máy tính của bạn dừng, trừ khi bạn chạy một gateway trên máy chủ.",
+                    "rerun": "Chạy 24/7 trên máy chủ cô lập riêng, và Autopilot trả lời thay bạn khi bạn vắng mặt."
+                },
+                "agentTeamwork": {
+                    "them": "Mặc định là một trợ lý cá nhân; gateway dùng chung gom nhiều người và phiên làm việc vào một nơi.",
+                    "rerun": "Các agent của bạn trò chuyện và chuyển việc cho nhau: agent hộp thư giao khách hàng tiềm năng mới cho agent bán hàng."
+                },
+                "collaboration": {
+                    "them": "Cả đội dùng chung một gateway do ai đó lưu trữ, và gateway đó là một miền tin cậy duy nhất.",
+                    "rerun": "Mời cả đội mà không tốn thêm phí: mọi người đều thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Một trợ lý cá nhân cho mọi việc, không xây dựng quanh các tác vụ kinh doanh.",
+                    "rerun": "Xây dựng cho doanh nghiệp: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, cùng các chuyên gia xây agent riêng cho bạn."
+                },
+                "flexibility": {
+                    "them": "Rất mở, gồm cả model cục bộ, và mọi skill, plugin đều do bạn tự thiết lập.",
+                    "rerun": "Gói ChatGPT, Claude của bạn hoặc mọi model, cùng hơn {connectors} ứng dụng doanh nghiệp ngay từ trình duyệt."
+                },
+                "pricing": {
+                    "them": "Miễn phí, và bạn tự bảo mật: sandbox và phê duyệt thực thi đều tắt theo mặc định.",
+                    "rerun": "{price} mỗi tháng: máy chủ bảo mật, agent không giới hạn và credit model đã gồm sẵn."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Chạy ở đâu",
+                    "them": "Một máy bạn giữ luôn bật, máy tính của bạn hoặc một máy chủ. Quỹ phát triển “không bán gì: không có gói trả phí, không có dịch vụ lưu trữ, không có token”.",
+                    "rerun": "Trên một máy chủ riêng, cô lập trên đám mây, được giữ bật và cập nhật cho bạn."
+                },
+                "2": {
+                    "label": "Cô lập",
+                    "them": "Sandbox và phê duyệt thực thi có sẵn nhưng tắt theo mặc định, nên cho đến khi bạn tự gia cố, các công cụ của nó truy cập được tệp và shell của máy mà nó chạy.",
+                    "rerun": "Mỗi workspace có một máy ảo riêng, tách biệt khỏi laptop của bạn và các khách hàng khác."
+                },
+                "3": {
+                    "label": "Bảo trì",
+                    "them": "Cập nhật, thời gian hoạt động và cảnh báo bảo mật đều do bạn tự theo dõi, kèm một lệnh kiểm tra bảo mật để phát hiện sai lệch.",
+                    "rerun": "Không có gì để vá, nâng cấp hay giữ cho máy luôn bật."
+                },
+                "4": {
+                    "label": "Đội nhóm của bạn",
+                    "them": "Mặc định là cá nhân. Một đội dùng chung gateway do ai đó lưu trữ, và một gateway là một miền tin cậy: những người không nên tin nhau cần mỗi người một gateway.",
+                    "rerun": "Một workspace trong trình duyệt: mời đồng đội không tốn thêm phí, chia sẻ agent, trả lời câu hỏi của chúng."
+                },
+                "5": {
+                    "label": "Ứng dụng",
+                    "them": "Các skill và plugin bạn tự cài đặt và cấu hình.",
+                    "rerun": "Hơn {connectors} ứng dụng ngay từ trình duyệt, cùng mọi máy chủ MCP."
+                }
+            }
+        },
+        "zapier": {
+            "subtitle": "Tự động hóa giữa các ứng dụng",
+            "pitch": "Một Zap chuyển dữ liệu giữa các ứng dụng. Một agent của Rerun phân loại hộp thư, trả lời khách hàng tiềm năng và đòi hóa đơn.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn chọn trigger, rồi tự thiết lập từng hành động và ánh xạ từng trường, hoặc để Copilot soạn sẵn rồi tự bảo trì về sau.",
+                    "rerun": "Mô tả công việc trong một câu và kết nối các ứng dụng. Không cần xây quy trình."
+                },
+                "getTheJobDone": {
+                    "them": "Chạy đúng các bước cũ: một định dạng email mới hay một trường đổi tên đều cần thêm một nhánh khác.",
+                    "rerun": "Xử lý được những trường hợp không ai lường trước, hỏi lại khi chưa chắc và báo cáo việc đã xong."
+                },
+                "agentTeamwork": {
+                    "them": "Các Zap không nói chuyện với nhau: bạn phải tự nối chúng bằng Tables hoặc sub-Zap.",
+                    "rerun": "Các agent của bạn tự trao đổi với nhau và dùng chung một cơ sở dữ liệu. Không cần nối gì."
+                },
+                "collaboration": {
+                    "them": "Zap dùng chung bắt đầu từ gói Team, 69 $ mỗi tháng cho 2.000 task.",
+                    "rerun": "Mời cả đội mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Chuyển dữ liệu giữa các ứng dụng; làm gì với dữ liệu đó là Zap bạn tự vẽ.",
+                    "rerun": "Các agent dành cho công việc kinh doanh: hơn {templates} mẫu cho bán hàng, hộp thư, hóa đơn và báo cáo, học hỏi từ mọi lần bạn chỉnh sửa."
+                },
+                "flexibility": {
+                    "them": "Hơn 10.000 ứng dụng, và mỗi trường hợp mới cần một nhánh riêng.",
+                    "rerun": "Xử lý trường hợp mới, chạy script và trình duyệt trên máy riêng, với bất kỳ model nào."
+                },
+                "pricing": {
+                    "them": "Tính theo task: 750 task mỗi tháng với 19,99 $, và các lệnh gọi AI, mã và MCP cùng trừ vào một hạn mức.",
+                    "rerun": "{price} mỗi tháng, không đếm lượt chạy: máy được bảo mật, agent không giới hạn và credit model."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Thiết lập",
+                    "them": "Chọn trigger, rồi thêm và ánh xạ từng bước. Copilot có thể soạn Zap, và bạn tự bảo trì từng bước về sau.",
+                    "rerun": "Mô tả công việc trong một câu, ví dụ “phân loại hộp thư của tôi mỗi sáng”. Agent tự lên kế hoạch các bước."
+                },
+                "2": {
+                    "label": "Trường hợp chưa từng gặp",
+                    "them": "Zap chạy cùng các bước mỗi lần, nên một loại email hay bản ghi mới cần thêm một nhánh hoặc bộ lọc. Zapier Agent tự quyết định, trong giới hạn 40 hoạt động cho mỗi lượt chạy.",
+                    "rerun": "Agent đọc từng trường hợp, quyết định mình cần gì và hỏi bạn khi chưa chắc."
+                },
+                "3": {
+                    "label": "Tệp, mã, trình duyệt",
+                    "them": "Mã chạy như một bước trong Zap: gói Pro gồm sẵn 30 giây mỗi bước, sau đó mỗi khối 30 giây thêm tính một task. Không có máy nào giữ tệp hay trình duyệt giữa các lượt chạy.",
+                    "rerun": "Máy riêng của workspace bạn: agent ghi tệp, chạy script, điều khiển trình duyệt và giữ cơ sở dữ liệu ở đó giữa các lượt chạy."
+                },
+                "4": {
+                    "label": "Những gì nó nhớ",
+                    "them": "Mỗi lượt chạy bắt đầu từ trống. Muốn mang gì sang lượt sau, bạn phải đưa vào một Table hoặc một bước lưu trữ tự xây.",
+                    "rerun": "Nó ghi lại những gì bạn đã sửa và giữ tệp, bảng của mình, nên lượt chạy thứ 50 biết những gì lượt đầu đã học."
+                },
+                "5": {
+                    "label": "AI phía sau",
+                    "them": "Các bước AI tính bằng task theo hạng model, và ví dụ của chính Zapier tính một lệnh gọi công cụ MCP là 2 task.",
+                    "rerun": "Chạy trên model Rerun có sẵn trong gói, đăng nhập bằng gói ChatGPT hoặc Claude bạn đang trả tiền, hoặc dùng khóa API của bạn."
+                },
+                "6": {
+                    "label": "Khi bạn vắng mặt",
+                    "them": "Bước Human in the Loop tạm dừng Zap cho đến khi người duyệt trả lời hoặc hết thời gian chờ.",
+                    "rerun": "Khi bật Autopilot, Rerun trả lời các agent của bạn trong phạm vi quy tắc bạn đặt, không bao giờ cho việc chi tiền hay xóa, và chuẩn bị sẵn bản tóm tắt khi bạn quay lại."
+                },
+                "7": {
+                    "label": "Chi phí vận hành",
+                    "them": "Mỗi bước hành động là một task: 750 task mỗi tháng với 19,99 $ khi thanh toán theo năm. Zapier Agents tính riêng theo hoạt động, 1.500 mỗi tháng ở gói Pro, và một lượt chạy dừng ở 40 rồi hỏi bạn.",
+                    "rerun": "{price} mỗi tháng cho agent không giới hạn. Rerun không đếm lượt chạy lẫn số bước."
+                }
+            }
+        },
+        "make": {
+            "subtitle": "Kịch bản tự động hóa trực quan",
+            "pitch": "Một kịch bản Make chuyển dữ liệu từ module này sang module khác. Một agent Rerun trả lời khách tiềm năng, đòi hóa đơn và học từ những lần bạn chỉnh sửa.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn đặt từng module lên canvas và ánh xạ dữ liệu giữa chúng, hoặc để trợ lý AI soạn module đầu tiên.",
+                    "rerun": "Mô tả công việc trong một câu và kết nối các ứng dụng. Không cần xây quy trình."
+                },
+                "getTheJobDone": {
+                    "them": "Đi theo các tuyến đã định: một loại đầu vào mới cần thêm một router khác.",
+                    "rerun": "Xử lý được những trường hợp không ai lường trước, hỏi lại khi chưa chắc và báo cáo việc đã xong."
+                },
+                "agentTeamwork": {
+                    "them": "Các kịch bản dùng chung kho dữ liệu do bạn thiết kế, và một agent AI chỉ gọi agent khác như một công cụ bạn đã nối sẵn.",
+                    "rerun": "Các agent của bạn tự trao đổi với nhau và dùng chung một cơ sở dữ liệu. Không cần nối gì."
+                },
+                "collaboration": {
+                    "them": "Vai trò nhóm bắt đầu từ gói Teams.",
+                    "rerun": "Mời cả đội mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Định tuyến dữ liệu giữa các ứng dụng; các quyết định nằm trong những module bạn đặt.",
+                    "rerun": "Các agent dành cho công việc kinh doanh: hơn {templates} mẫu cho bán hàng, hộp thư, hóa đơn và báo cáo, học hỏi từ mọi lần bạn chỉnh sửa."
+                },
+                "flexibility": {
+                    "them": "Hơn 3.500 ứng dụng, và mỗi hành động của module tốn một credit.",
+                    "rerun": "Xử lý trường hợp mới, chạy script và trình duyệt trên máy riêng, với bất kỳ model nào."
+                },
+                "pricing": {
+                    "them": "Mỗi hành động của module tốn một credit, nên vòng lặp cộng dồn nhanh, và chat với agent AI cũng tiêu tốn credit.",
+                    "rerun": "{price} mỗi tháng, không đếm lượt chạy: máy được bảo mật, agent không giới hạn và credit model."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Thiết lập",
+                    "them": "Đặt từng module lên canvas và ánh xạ dữ liệu giữa chúng, hoặc để trợ lý AI soạn kịch bản đầu tiên rồi bạn tự bảo trì về sau.",
+                    "rerun": "Mô tả kết quả mong muốn trong một câu và kết nối các ứng dụng. Agent tự lên kế hoạch các bước."
+                },
+                "2": {
+                    "label": "Trường hợp chưa từng gặp",
+                    "them": "Kịch bản đi theo các tuyến đã định, nên một loại đầu vào mới cần thêm một router hoặc bộ lọc. Các agent AI của Make chọn công cụ khi chạy, nhưng nằm trong kịch bản bạn xây quanh chúng.",
+                    "rerun": "Agent đọc từng đầu vào, quyết định cần làm gì và hỏi bạn khi chưa chắc."
+                },
+                "3": {
+                    "label": "Tệp, mã, trình duyệt",
+                    "them": "Mã chạy bên trong một module, và không có gì giữ tệp hay trình duyệt giữa các lượt chạy.",
+                    "rerun": "Máy riêng của workspace bạn: tệp, script, trình duyệt và cơ sở dữ liệu, tất cả được giữ giữa các lượt chạy."
+                },
+                "4": {
+                    "label": "Những gì nó nhớ",
+                    "them": "Không có gì được mang sang lượt sau trừ khi bạn thiết kế một kho dữ liệu và đọc lại từ đó.",
+                    "rerun": "Nó ghi lại những gì bạn đã sửa và giữ tệp, bảng của riêng mình giữa các lượt chạy."
+                },
+                "5": {
+                    "label": "AI phía sau",
+                    "them": "AI Provider của Make, tính bằng credit thay đổi theo token, hoặc khóa OpenAI hay Anthropic của riêng bạn ở gói trả phí, mỗi thao tác một credit.",
+                    "rerun": "Chạy trên model Rerun có sẵn trong gói, đăng nhập bằng gói ChatGPT hoặc Claude bạn đang trả tiền, hoặc dùng khóa API của bạn."
+                },
+                "6": {
+                    "label": "Chi phí vận hành",
+                    "them": "Mặc định mỗi hành động của module tốn một credit, một số tính năng tính động theo token, dung lượng tệp hoặc thời gian chạy, và gói miễn phí có 1.000 credit mỗi tháng.",
+                    "rerun": "{price} mỗi tháng cho agent không giới hạn. Rerun không đếm lượt chạy lẫn số bước."
+                }
+            }
+        },
+        "n8n": {
+            "subtitle": "Tự động hóa quy trình, tự lưu trữ hoặc trên cloud",
+            "pitch": "n8n cung cấp cho kỹ sư các quy trình để tự xây và tự lưu trữ. Rerun cung cấp cho đội của bạn các agent trả lời khách tiềm năng và đòi hóa đơn, không cần lưu trữ gì.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn nối các node bằng biểu thức hoặc mã, rồi tự lưu trữ hoặc trả tiền cho n8n Cloud.",
+                    "rerun": "Mô tả công việc bằng lời thường. Không cần nối, lưu trữ hay bảo mật gì."
+                },
+                "getTheJobDone": {
+                    "them": "Đi theo các nhánh bạn đã xây, và node AI Agent chỉ quyết định bên trong bước của nó.",
+                    "rerun": "Xử lý trường hợp mới, hỏi lại khi chưa chắc, và Autopilot trả lời thay khi bạn vắng mặt."
+                },
+                "agentTeamwork": {
+                    "them": "Các quy trình chỉ giao tiếp qua sub-workflow do bạn nối.",
+                    "rerun": "Các agent của bạn tự trao đổi với nhau và dùng chung một cơ sở dữ liệu. Không cần nối gì."
+                },
+                "collaboration": {
+                    "them": "Không giới hạn người dùng, và một dự án dùng chung ở gói Starter, ba dự án ở gói Pro.",
+                    "rerun": "Mời cả nhóm mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Một công cụ workflow dành cho kỹ sư: công việc chính là sơ đồ bạn vẽ.",
+                    "rerun": "Các agent được xây cho công việc kinh doanh: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo, học hỏi từ mỗi lần bạn sửa."
+                },
+                "flexibility": {
+                    "them": "Mọi API và mọi đoạn code, sau khi bạn viết xong các node.",
+                    "rerun": "Mọi model, gói AI của riêng bạn, hơn {connectors} ứng dụng, script và một trình duyệt."
+                },
+                "pricing": {
+                    "them": "n8n Cloud tính theo số lần thực thi: 2.500 lần mỗi tháng với 20 € ở gói Starter.",
+                    "rerun": "{price} một tháng, không bao giờ đếm lượt chạy: một máy bảo mật, agent không giới hạn và credit model."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Thiết lập",
+                    "them": "Nối các node trên canvas, thường phải dùng biểu thức JSON hoặc code. AI Workflow Builder có thể soạn bản nháp đầu tiên.",
+                    "rerun": "Mô tả công việc bằng lời thường. Agent tự lập các bước và tự đặt lịch chạy."
+                },
+                "2": {
+                    "label": "Lưu trữ",
+                    "them": "Tự host rồi tự lo nâng cấp, sao lưu và thời gian hoạt động, hoặc trả tiền cho n8n Cloud. Gói Business chỉ dành cho tự host.",
+                    "rerun": "Được host sẵn cho bạn trên một máy riêng, tách biệt và luôn được cập nhật."
+                },
+                "3": {
+                    "label": "Tình huống chưa từng gặp",
+                    "them": "Workflow đi theo các node của nó. Node AI Agent chỉ quyết định bên trong bước mà bạn đặt nó vào.",
+                    "rerun": "Cả công việc thuộc về agent: nó đọc từng trường hợp, tự chọn công cụ và hỏi bạn khi chưa chắc."
+                },
+                "4": {
+                    "label": "Khi bạn vắng mặt",
+                    "them": "Một bước duyệt sẽ tạm dừng workflow trước khi công cụ chạy và chờ trên Slack, Gmail, Teams hoặc chat của n8n cho đến khi có người trả lời.",
+                    "rerun": "Khi bật Autopilot, Rerun trả lời các agent của bạn trong phạm vi quy tắc của bạn, không bao giờ cho việc chi tiêu hay xóa dữ liệu, và có sẵn bản tóm tắt khi bạn quay lại."
+                },
+                "5": {
+                    "label": "Những gì nó ghi nhớ",
+                    "them": "Bộ nhớ là một node bạn thêm vào, dựa trên một cơ sở dữ liệu do bạn cấu hình.",
+                    "rerun": "Bộ nhớ, tệp và cơ sở dữ liệu nằm ngay trên máy của agent, và mỗi lần bạn sửa đều được ghi nhớ."
+                },
+                "6": {
+                    "label": "Chi phí vận hành",
+                    "them": "n8n Cloud tính theo số lần thực thi: 2.500 lần mỗi tháng với 20 € thanh toán theo năm ở gói Starter, 10.000 lần với 50 € ở gói Pro. Tự host thì miễn phí, nhưng máy chủ là của bạn.",
+                    "rerun": "{price} một tháng, đã gồm máy. Rerun không đếm lượt chạy hay số bước."
+                }
+            }
+        },
+        "lindy": {
+            "subtitle": "Trợ lý AI cho nhóm và các công cụ của bạn",
+            "pitch": "Lindy tính phí từng người dùng đang hoạt động, rồi tính từng tác vụ bằng credit. Rerun chạy cùng những công việc đó với một mức giá cố định, trên gói AI bạn đã trả tiền.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Xây quanh Slack: quản trị viên phải kết nối trước khi ai đó có thể bắt đầu.",
+                    "rerun": "Copilot của Rerun lập đội ngũ cho bạn từ website, hoặc bạn cài một trong hơn {templates} agent."
+                },
+                "getTheJobDone": {
+                    "them": "Các hành động có tác động ra bên ngoài phải chờ bạn duyệt.",
+                    "rerun": "Vẫn làm việc khi bạn vắng mặt: Autopilot trả lời các agent của bạn trong phạm vi quy tắc của bạn."
+                },
+                "agentTeamwork": {
+                    "them": "Một trợ lý làm mọi việc cho mọi người.",
+                    "rerun": "Một đội chuyên gia trao đổi với nhau, mỗi tác vụ được giao đúng người."
+                },
+                "collaboration": {
+                    "them": "Mọi người dùng đang hoạt động trong workspace đều bị tính phí, từ 49,99 $ một tháng.",
+                    "rerun": "Mời cả nhóm mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Hơn 40 skill tích hợp sẵn, giống nhau cho mọi công ty.",
+                    "rerun": "Hơn {templates} agent xây cho ngành và công việc của bạn, cùng các chuyên gia để xây agent riêng cho bạn."
+                },
+                "flexibility": {
+                    "them": "Hơn 1.500 tích hợp, và mọi model đều tính bằng credit, 0,01 $ mỗi credit.",
+                    "rerun": "Chạy trên gói ChatGPT hoặc Claude của bạn, khóa API của bạn, hoặc model Rerun đã gồm sẵn."
+                },
+                "pricing": {
+                    "them": "49,99 $ cho mỗi người dùng đang hoạt động với 5.000 credit; khi về 0, Lindy tạm dừng đến chu kỳ sau.",
+                    "rerun": "{price} một tháng cho agent không giới hạn và một máy bảo mật. Lượt chạy không bao giờ bị đếm."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Giá cho một nhóm ba người",
+                    "them": "Mỗi người dùng đang hoạt động đều bị tính phí, từ 49,99 $ một tháng cho 5.000 credit, tức khoảng 150 $ cho ba người.",
+                    "rerun": "{price} một tháng cho cả ba người, với agent không giới hạn."
+                },
+                "2": {
+                    "label": "Cách tính mức sử dụng",
+                    "them": "Một credit giá 0,01 $ và mỗi tác vụ đều tiêu credit: từ 2 đến 250 cho một yêu cầu thường ngày, từ 1.000 đến 2.500 cho một việc lớn. Khi về 0, Lindy tạm dừng đến chu kỳ sau.",
+                    "rerun": "Rerun không bao giờ đếm lượt chạy, và các agent dùng gói AI hoặc khóa của riêng bạn không bao giờ tạm dừng vì hết ngân sách."
+                },
+                "3": {
+                    "label": "Dùng AI của riêng bạn",
+                    "them": "Bạn chọn model, Lindy tính phí từng model bằng credit riêng của nó. Việc dùng khóa hoặc gói AI của riêng bạn không được ghi trong tài liệu.",
+                    "rerun": "Chạy trên model Rerun có sẵn trong gói, đăng nhập bằng gói ChatGPT hoặc Claude bạn đã trả tiền, hoặc dùng khóa API của bạn."
+                },
+                "4": {
+                    "label": "Khi bạn vắng mặt",
+                    "them": "Các hành động có tác động ra bên ngoài chờ bạn duyệt, kèm một rào chắn cho mỗi tích hợp trong Slack.",
+                    "rerun": "Khi bật Autopilot, Rerun trả lời các agent của bạn trong phạm vi quy tắc của bạn, không bao giờ cho việc chi tiêu hay xóa dữ liệu, và có sẵn bản tóm tắt khi bạn quay lại."
+                },
+                "5": {
+                    "label": "Agent làm sẵn",
+                    "them": "Hơn 40 skill tích hợp sẵn để bắt đầu.",
+                    "rerun": "Hơn {templates} agent làm sẵn, và các chuyên gia xây agent riêng rồi bàn giao cho bạn."
+                }
+            }
+        },
+        "twin": {
+            "subtitle": "Agent AI cho một người vận hành và khách hàng của họ",
+            "pitch": "Twin cũng có giá cố định, nhưng agent trình duyệt và dữ liệu lead nằm ở gói 149 $, và những người bạn mời là khách hàng, không phải đồng đội.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn chat với Twin và nó thiết lập công việc, tác vụ đầu tiên xong chỉ sau vài phút.",
+                    "rerun": "Copilot của Rerun lập đội ngũ cho bạn từ website, hoặc bạn cài một trong hơn {templates} agent."
+                },
+                "getTheJobDone": {
+                    "them": "Bản nháp chờ trong hàng đợi duyệt: không có gì được gửi đi nếu thiếu bạn.",
+                    "rerun": "Vẫn làm việc khi bạn vắng mặt: Autopilot trả lời các agent của bạn trong phạm vi quy tắc của bạn."
+                },
+                "agentTeamwork": {
+                    "them": "Agent không giới hạn, mỗi agent làm một việc riêng.",
+                    "rerun": "Các agent của bạn trao đổi và chuyển việc cho nhau: agent hộp thư giao lead mới cho agent bán hàng."
+                },
+                "collaboration": {
+                    "them": "Không có đồng đội để mời: gói Plus và Pro mời được tối đa 5 khách hàng, mỗi người có một dashboard.",
+                    "rerun": "Mời cả nhóm mà không tốn thêm phí: ai cũng thấy các agent đang làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Tìm khách hàng tiềm năng, tiếp cận, nội dung, quảng cáo và báo cáo, thiết lập từ mô tả của bạn.",
+                    "rerun": "Hơn {templates} agent kinh doanh làm sẵn, và các chuyên gia xây agent riêng rồi bàn giao cho bạn."
+                },
+                "flexibility": {
+                    "them": "Twin tự chọn model, và không cho dùng khóa hay gói AI của riêng bạn.",
+                    "rerun": "Tự chọn model: gói ChatGPT hoặc Claude của bạn, khóa của bạn, hoặc model Rerun đã gồm sẵn."
+                },
+                "pricing": {
+                    "them": "29 $ một tháng, và 149 $ cho agent trình duyệt và dữ liệu lead.",
+                    "rerun": "{price} một tháng: đã gồm một máy bảo mật, agent không giới hạn và credit model."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Gói khởi đầu có gì",
+                    "them": "29 $ một tháng gồm agent không giới hạn, lượt chạy theo lịch, webhook và các ứng dụng đã kết nối. Agent trình duyệt, tìm khách hàng tiềm năng và nghiên cứu chuyên sâu bắt đầu từ 149 $.",
+                    "rerun": "{price} một tháng, mỗi agent có một máy riêng với shell, trình duyệt và một desktop mà nó điều khiển như người thật, ngay từ gói đầu tiên."
+                },
+                "2": {
+                    "label": "Đội ngũ của bạn",
+                    "them": "Không tính phí theo chỗ ngồi, nhưng cũng không có cách mời đồng đội: bạn mời tối đa 5 khách hàng, mỗi người có dashboard riêng.",
+                    "rerun": "Mời cả nhóm mà không tốn thêm phí. Ai cũng xem được các agent làm việc, và bất kỳ đồng đội nào cũng có thể trả lời một agent đang dừng lại để hỏi."
+                },
+                "3": {
+                    "label": "Dùng AI của riêng bạn",
+                    "them": "Twin giao mỗi tác vụ cho model nó chọn, và không có gói nào cho dùng khóa hay gói AI của riêng bạn.",
+                    "rerun": "Bạn chọn cho từng agent: model Rerun có sẵn trong gói, gói ChatGPT hoặc Claude của bạn, hoặc khóa API riêng."
+                },
+                "4": {
+                    "label": "Tìm khách hàng tiềm năng",
+                    "them": "Tìm kiếm khách hàng tiềm năng, làm giàu dữ liệu và lập bản đồ doanh nghiệp địa phương đi kèm gói 149 $.",
+                    "rerun": "Email đã xác minh, số điện thoại, danh sách Google Maps và thứ hạng tìm kiếm đều có sẵn trong sản phẩm, và agent sẽ báo giá lượt tra cứu và hỏi bạn trước khi tiêu một xu."
+                },
+                "5": {
+                    "label": "Những gì nó ghi nhớ",
+                    "them": "Twin học từ những chỉnh sửa bạn làm trên bản nháp của nó.",
+                    "rerun": "Bộ nhớ, skill, tệp, cơ sở dữ liệu riêng và cơ sở dữ liệu chung của workspace, cùng một company brain mà mọi agent đều đọc: sản phẩm, bảng giá, giọng văn của bạn."
+                }
+            }
+        },
+        "dust": {
+            "subtitle": "Agent AI trên kho tri thức của công ty bạn",
+            "pitch": "Dust trả lời dựa trên tài liệu của công ty bạn, tính giá theo từng người dùng. Agent Rerun làm các việc lặp lại cho cả nhóm, với một mức giá duy nhất.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Bạn tạo agent trong trình builder của nó, và gói tự phục vụ chỉ kết nối tối đa 3 nguồn dữ liệu.",
+                    "rerun": "Cài một agent làm sẵn và kết nối bất kỳ ứng dụng nào trong hơn {connectors} ứng dụng ngay từ trình duyệt."
+                },
+                "getTheJobDone": {
+                    "them": "Lịch và webhook khởi động agent, và một webhook chỉ kích hoạt tối đa 42 lần mỗi ngày.",
+                    "rerun": "Chạy 24/7 trên máy riêng, và Autopilot trả lời thay bạn khi bạn vắng mặt."
+                },
+                "agentTeamwork": {
+                    "them": "Quy trình nhiều agent do bạn thiết kế trong trình builder.",
+                    "rerun": "Các agent của bạn trò chuyện và chuyển việc cho nhau: agent hộp thư chuyển khách hàng tiềm năng mới cho agent bán hàng."
+                },
+                "collaboration": {
+                    "them": "Một trigger thuộc về người tạo ra nó, và các lượt chạy của nó nằm trong lịch sử của người đó.",
+                    "rerun": "Mời cả nhóm: mọi người thấy mọi lượt chạy và có thể trả lời agent."
+                },
+                "business": {
+                    "them": "Được xây dựng trước hết để trả lời từ tài liệu công ty.",
+                    "rerun": "Được xây dựng để làm việc thật: hơn {templates} agent cho bán hàng, hộp thư, hóa đơn và báo cáo."
+                },
+                "flexibility": {
+                    "them": "Chỉ 3 connector và 5 máy chủ MCP từ xa ở gói tự phục vụ.",
+                    "rerun": "Hơn {connectors} ứng dụng và mọi máy chủ MCP, dùng cả gói AI của bạn nếu muốn."
+                },
+                "pricing": {
+                    "them": "24 € đến 30 € mỗi người dùng với 8.000 credit mỗi người, cộng 0,01 $ mỗi credit cho việc dùng tự động.",
+                    "rerun": "{price} mỗi tháng cho agent không giới hạn và một máy được bảo mật. Tự động hóa không tốn thêm gì."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Giá cho nhóm ba người",
+                    "them": "24 € mỗi người dùng mỗi tháng khi thanh toán theo năm, hoặc 30 € theo tháng: 72 € đến 90 €, chưa gồm VAT.",
+                    "rerun": "{price} mỗi tháng cho cả ba người, với agent không giới hạn."
+                },
+                "2": {
+                    "label": "Thêm một đồng đội",
+                    "them": "Ai dùng cũng là một người dùng trả phí với hạn mức credit riêng, và credit không được cộng dồn.",
+                    "rerun": "Số người dùng miễn phí và không giới hạn: đồng đội duyệt email của một agent không tốn thêm gì."
+                },
+                "3": {
+                    "label": "Dùng tự động",
+                    "them": "Lượt dùng không ai gõ, như một lệnh gọi API hoặc một lượt chạy trigger, bị tính 0,01 $ mỗi credit, trừ vào credit của bạn hoặc của workspace.",
+                    "rerun": "Các lượt chạy theo lịch và theo webhook không tốn thêm gì ở phía Rerun."
+                },
+                "4": {
+                    "label": "Ứng dụng ở gói tự phục vụ",
+                    "them": "Tối đa 3 connector dữ liệu và 5 máy chủ MCP từ xa.",
+                    "rerun": "Toàn bộ hơn {connectors} ứng dụng và mọi máy chủ MCP, ở mọi gói."
+                },
+                "5": {
+                    "label": "Lượt chạy theo lịch",
+                    "them": "“Trigger thuộc về thành viên đã tạo ra chúng”: lượt chạy nằm trong lịch sử của người đó trừ khi họ xếp nó vào một Pod, và một trigger webhook chỉ kích hoạt tối đa 42 lần mỗi ngày.",
+                    "rerun": "Mọi tác vụ định kỳ của mọi agent nằm trong một danh sách Tác vụ định kỳ chung của workspace, kèm lượt chạy kế tiếp, và đồng đội nào cũng có thể trả lời agent."
+                },
+                "6": {
+                    "label": "AI đứng sau",
+                    "them": "Hơn 20 model, tính bằng credit Dust cho mỗi tin nhắn.",
+                    "rerun": "Chạy trên model Rerun có sẵn trong gói, đăng nhập bằng gói ChatGPT hoặc Claude bạn đang trả tiền, hoặc dùng khóa API riêng."
+                }
+            }
+        },
+        "squad": {
+            "subtitle": "Đồng đội AI chạy trên gói AI bạn mang tới",
+            "pitch": "Squad giá 99 $ mỗi tháng, chưa kể gói AI bạn tự mang tới. Rerun rẻ hơn, đã gồm credit model và có sẵn agent để cài.",
+            "scorecard": {
+                "easeOfUse": {
+                    "them": "Một Chief of Staff AI thiết kế đội của bạn, và bạn phải mua một gói AI trước khi đồng đội đầu tiên chạy.",
+                    "rerun": "Hơn {templates} agent làm sẵn, đã gồm AI, hoặc một chuyên gia xây dựng agent riêng cho bạn."
+                },
+                "getTheJobDone": {
+                    "them": "Các lượt phê duyệt một chạm nằm chờ trong hàng đợi cho đến khi bạn xử lý.",
+                    "rerun": "Vẫn làm việc khi bạn vắng mặt: Autopilot trả lời các agent của bạn trong phạm vi quy tắc bạn đặt."
+                },
+                "agentTeamwork": {
+                    "them": "Các đồng đội dùng chung một bộ nhớ, một thư viện tài liệu và một kho bí mật.",
+                    "rerun": "Các agent của bạn trò chuyện và chuyển việc cho nhau: agent hộp thư chuyển khách hàng tiềm năng mới cho agent bán hàng."
+                },
+                "collaboration": {
+                    "them": "Một workspace cho đội của bạn, với hộp thư email riêng cho mỗi đồng đội, 10 $ mỗi tháng mỗi hộp.",
+                    "rerun": "Mời cả nhóm không tốn thêm phí: mọi người thấy các agent làm việc và có thể trả lời chúng."
+                },
+                "business": {
+                    "them": "Không có agent làm sẵn: bạn phải hướng dẫn từng agent như một nhân viên mới.",
+                    "rerun": "Hơn {templates} agent kinh doanh làm sẵn, cùng các chuyên gia xây dựng agent riêng cho bạn rồi bàn giao."
+                },
+                "flexibility": {
+                    "them": "Chỉ chạy trên các gói AI bạn mang tới, với hơn 70 tích hợp.",
+                    "rerun": "Gói AI của bạn hoặc gói đã gồm sẵn của chúng tôi, và hơn {connectors} ứng dụng ngay từ trình duyệt."
+                },
+                "pricing": {
+                    "them": "99 $ mỗi tháng, cộng một gói AI nó khuyên dùng giá 100 $ đến 200 $.",
+                    "rerun": "{price} mỗi tháng đã gồm credit model và một máy được bảo mật, cùng 5 ngày dùng thử miễn phí."
+                }
+            },
+            "rows": {
+                "1": {
+                    "label": "Giá",
+                    "them": "99 $ mỗi tháng, cộng gói AI bạn mang tới, mà Squad khuyên dùng ở mức 100 $ đến 200 $ mỗi tháng.",
+                    "rerun": "{price} mỗi tháng đã gồm credit model. Mang gói AI riêng của bạn tới là tùy chọn."
+                },
+                "2": {
+                    "label": "Dùng thử",
+                    "them": "Không có bản dùng thử miễn phí: bạn trả tháng đầu, kèm bảo đảm hoàn tiền trong 7 ngày.",
+                    "rerun": "Dùng thử miễn phí 5 ngày: cần có thẻ và hôm nay thu 0 $."
+                },
+                "3": {
+                    "label": "Ứng dụng",
+                    "them": "Hơn 70 tích hợp, phân quyền truy cập theo từng đồng đội.",
+                    "rerun": "Hơn {connectors} ứng dụng ngay từ trình duyệt, cùng mọi máy chủ MCP."
+                },
+                "4": {
+                    "label": "Khi bạn vắng mặt",
+                    "them": "Các lượt phê duyệt một chạm nằm chờ trong hàng đợi ticket cho đến khi bạn xử lý.",
+                    "rerun": "Khi bật Autopilot, Rerun trả lời các agent của bạn trong phạm vi quy tắc bạn đặt, không bao giờ cho việc chi tiền hay xóa dữ liệu, và có sẵn bản tóm tắt khi bạn quay lại."
+                },
+                "5": {
+                    "label": "Agent làm sẵn",
+                    "them": "Một Chief of Staff AI cùng bạn thiết kế đội của mình.",
+                    "rerun": "Hơn {templates} agent làm sẵn để cài, hoặc một đội được xây riêng cho bạn từ một bản mô tả ngắn."
+                },
+                "6": {
+                    "label": "Hỗ trợ xây dựng",
+                    "them": "Hướng dẫn làm quen và hỗ trợ từ đội ngũ Squad.",
+                    "rerun": "Mạng lưới chuyên gia xây dựng agent cho bạn rồi bàn giao, sẵn sàng chạy."
+                }
+            }
+        }
+    },
+    "pages": {
+        "claude-cowork": {
+            "metaTitle": "Rerun so với Claude Cowork: đội agent (2026)",
+            "metaDescription": "So sánh Rerun và Claude Cowork về model, việc theo lịch và giá. Giữ gói Claude và chạy cả đội agent trên đó, hoặc trên model khác.",
+            "headline": "Rerun so với Claude Cowork",
+            "intro": "Cowork, được đưa vào ứng dụng Claude từ tháng 9 năm 2026, cho phép Claude nhận việc thay bạn, trên các model Claude. Rerun chạy cả một đội agent trên một máy luôn bật, với bất kỳ model nào, kể cả gói Claude bạn đang trả tiền.",
+            "verdict": "Chọn Claude nếu bạn muốn Claude nhận việc ngay trong ứng dụng bạn vẫn đang chat, với connector, skill, lịch trên cloud và cả Docs, Slides mà nó giờ viết thẳng trong cuộc trò chuyện. Chọn Rerun nếu bạn muốn nhiều agent mỗi agent một nhiệm vụ riêng, làm việc cho cả nhóm từ một máy luôn bật, trên model bạn chọn. Hai bên bổ sung cho nhau: đăng nhập một agent vào gói Claude của bạn và Rerun sẽ chạy nó trên Claude.",
+            "chooseRerun": {
+                "1": "Bạn muốn một số agent chạy trên GPT hoặc Gemini, không chỉ trên Claude",
+                "2": "Nhiều agent cần dùng chung dữ liệu và chuyển việc cho nhau",
+                "3": "Agent cần tệp và cơ sở dữ liệu nằm trên một máy luôn bật",
+                "4": "Cả đội cần thấy các agent và trả lời chúng, không phải mua mỗi người một seat"
+            },
+            "chooseThem": {
+                "1": "Bạn muốn Claude xử lý việc ngay trong ứng dụng bạn vẫn đang chat",
+                "2": "Công việc của bạn nằm trong các tệp trên máy tính cá nhân",
+                "3": "Bạn chỉ cần các model Claude"
+            },
+            "differences": {
+                "1": {
+                    "title": "Model nào cũng được, kể cả gói Claude của bạn",
+                    "desc": "Claude chạy trên các model Claude. Mỗi agent của Rerun có thể đăng nhập bằng gói Claude của bạn, hoặc chạy trên GPT, Gemini hay model khác bằng khóa của bạn, và bạn đổi được theo từng agent hoặc từng tác vụ theo lịch."
+                },
+                "2": {
+                    "title": "Một cỗ máy luôn bật",
+                    "desc": "Các tác vụ theo lịch của Claude chạy trên đám mây ở mọi gói trả phí, ngắn nhất là mỗi giờ, nhưng tác vụ cần một thư mục hay ứng dụng trên máy tính của bạn thì chỉ chạy ở đó, khi máy đang bật. Các agent của Rerun chạy trên máy riêng của workspace, chính xác đến từng phút, nơi chứa tệp, cơ sở dữ liệu và trình duyệt của chúng, cả ngày lẫn đêm."
+                },
+                "3": {
+                    "title": "Một đội, không phải một trợ lý",
+                    "desc": "Hãy nói với Chief of Staff, trợ lý điều hành các agent của bạn, điều bạn muốn làm: nó giao từng việc cho agent phụ trách, hoặc đề xuất một agent mới. Các agent dùng chung một thư mục, một cơ sở dữ liệu và một company brain, nên agent hộp thư có thể chuyển một lead mới cho agent bán hàng."
+                },
+                "4": {
+                    "title": "Cả đội cùng trả lời",
+                    "desc": "Với Claude, mỗi người làm việc bằng gói riêng của mình, từ $20 mỗi seat. Với Rerun, mọi agent thuộc về workspace, seat miễn phí và không giới hạn, đồng đội thấy agent đã làm gì và ai cũng có thể trả lời khi nó dừng lại để hỏi. Khi bật Autopilot, Chief of Staff sẽ trả lời theo các quy tắc của bạn lúc mọi người vắng mặt."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Giữ nguyên gói Claude của bạn",
+                    "desc": "Đăng nhập một agent bằng tài khoản Claude của bạn, để công việc chạy trên gói bạn đang trả tiền."
+                },
+                "2": {
+                    "title": "Chia công việc thành từng nhiệm vụ",
+                    "desc": "Giao mỗi tác vụ lặp lại cho một agent riêng, hoặc cài một agent có sẵn từ thư viện."
+                },
+                "3": {
+                    "title": "Đặt lịch rồi gập laptop lại",
+                    "desc": "Các agent chạy trên máy của chúng theo lịch hoặc webhook, và hỏi cả đội khi cần một quyết định."
+                }
+            },
+            "theirPricing": "Cowork là một phần của các gói trả phí của Claude: Pro giá $20 một tháng ($17 khi thanh toán theo năm), Max từ $100 kèm $100 đến $200 credit API, Team $25 mỗi seat ($20 khi thanh toán theo năm, tối thiểu hai seat) kèm tối đa $500 credit API dùng chung, và Enterprise $20 mỗi seat với phần sử dụng tính theo giá API. Mỗi gói có giới hạn sử dụng riêng. Rerun là một gói duy nhất từ {price} một tháng cho không giới hạn agent mà cả đội dùng chung, đã gồm seat, và các agent của Rerun có thể chạy trên gói Claude bạn đang có.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế Claude Cowork không?",
+                    "answer": "Gần với một người bạn đồng hành hơn. Claude nhận việc cho người đang dùng nó, trên các model Claude. Rerun chạy một đội agent trên một cỗ máy luôn bật, với model nào cũng được, và có thể chạy chúng trên gói Claude của bạn."
+                },
+                "2": {
+                    "question": "Tôi có thể dùng gói Claude của mình với Rerun không?",
+                    "answer": "Có. Đăng nhập một agent bằng tài khoản Claude của bạn và nó sẽ chạy trên gói đó, trong giới hạn sử dụng của gói. Rerun không thêm giới hạn nào của riêng mình."
+                },
+                "3": {
+                    "question": "Tôi có thể giao cho Rerun một danh sách việc cần làm không?",
+                    "answer": "Có. Hãy viết hoặc đọc cho Chief of Staff, trợ lý điều hành các agent của bạn, điều bạn muốn làm, hoặc giữ phím Space và nói. Nó giao từng việc cho đúng agent, đề xuất một agent mới khi chưa agent nào làm được, và giữ lại trong danh sách việc của bạn những gì chỉ bạn làm được."
+                },
+                "4": {
+                    "question": "Claude Cowork còn tồn tại không?",
+                    "answer": "Anthropic đã gộp Cowork vào ứng dụng Claude vào ngày 16 tháng 9 năm 2026. Những gì Cowork làm được giờ có sẵn trong mọi cuộc trò chuyện với Claude: gói Pro và Max có trước, Team và Free theo sau."
+                },
+                "5": {
+                    "question": "Các agent của Rerun có chạy khi máy tính của tôi tắt không?",
+                    "answer": "Có. Chúng chạy trên máy riêng của workspace trên đám mây, theo lịch hoặc webhook, dù laptop của bạn đang mở hay không. Với Claude, tác vụ cần thư mục hay ứng dụng cục bộ chỉ chạy trên máy tính của chính bạn."
+                }
+            }
+        },
+        "manus": {
+            "metaTitle": "Rerun so với Manus: giá cố định cho việc lặp lại (2026)",
+            "metaDescription": "Rerun so với Manus về credit, lịch chạy và đội nhóm. Manus tính credit từng tác vụ, giới hạn 20 tác vụ theo lịch; Rerun một gói giá cố định.",
+            "headline": "Rerun so với Manus",
+            "intro": "Manus là một agent AI đa năng, nghiên cứu, xây dựng và bàn giao kết quả, tính phí bằng credit cho mỗi tác vụ. Rerun vận hành một đội agent cho các công việc kinh doanh lặp lại, trên một máy riêng, với một mức giá cố định.",
+            "verdict": "Chọn Manus cho những sản phẩm làm một lần, như nghiên cứu chuyên sâu, bộ slide hay website, đúng việc agent đa năng của nó được tạo ra để làm, và cho Wide Research trên nhiều nguồn cùng lúc. Chọn Rerun cho công việc lặp lại: số lịch chạy và webhook tùy nhu cầu thay vì 20, các agent dùng chung dữ liệu và trả lời trước cả đội, với {price} một tháng thay vì credit cho mỗi tác vụ.",
+            "chooseRerun": {
+                "1": "Công việc lặp lại mỗi ngày hoặc mỗi khi có sự kiện",
+                "2": "Bạn cần hơn 20 tác vụ theo lịch, hoặc một tác vụ chạy vài phút một lần",
+                "3": "Bạn không muốn mỗi tác vụ đều tốn credit",
+                "4": "Nhiều agent cần dùng chung dữ liệu và chuyển việc cho nhau"
+            },
+            "chooseThem": {
+                "1": "Bạn cần nghiên cứu, slide hoặc website làm một lần",
+                "2": "Bạn muốn Wide Research trên nhiều nguồn cùng lúc",
+                "3": "Bạn chỉ chạy vài tác vụ mỗi tháng và muốn trả theo mức dùng"
+            },
+            "differences": {
+                "1": {
+                    "title": "Công việc lặp lại, không giới hạn",
+                    "desc": "Mọi gói Manus đều dừng ở 20 tác vụ theo lịch và 20 tác vụ chạy cùng lúc, dù là mức $20, $40 hay $200. Các agent của Rerun nhận bao nhiêu lịch chạy và webhook tùy công việc cần, chính xác đến từng phút, trên cùng một gói giá cố định, và một danh sách Tác vụ định kỳ cho thấy việc gì chạy tiếp theo, kèm tạm dừng và chạy ngay."
+                },
+                "2": {
+                    "title": "AI của bạn, không phải số dư credit",
+                    "desc": "Mỗi tác vụ Manus đều tốn credit: $20 một tháng mua được 4.000, cộng 300 được làm mới mỗi ngày. Rerun không bao giờ đếm tác vụ: các agent chạy trên gói ChatGPT hoặc Claude của bạn, khóa riêng của bạn, hoặc credit đã gồm trong gói."
+                },
+                "3": {
+                    "title": "Một đội agent",
+                    "desc": "Manus giữ ngữ cảnh bằng cách chạy lịch ngay trong cùng một tác vụ, hoặc chia sẻ tệp và trình kết nối của một Project. Trên Rerun, nhiều agent mỗi agent phụ trách một việc, giữ bộ nhớ và skill riêng, và dùng chung một thư mục, một cơ sở dữ liệu và một company brain. Hãy nói với Chief of Staff điều bạn muốn làm và nó giao từng việc cho đúng agent."
+                },
+                "4": {
+                    "title": "Một bảng cho cả đội",
+                    "desc": "Với gói nhóm của Manus, mỗi thành viên chạy tác vụ của riêng mình trên credit dùng chung, từ $20 mỗi seat. Trên Rerun, seat miễn phí và không giới hạn, cả đội dùng chung các agent, và đồng đội nào cũng có thể trả lời khi một agent dừng lại để hỏi."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn tác vụ bạn đặt lịch nhiều nhất",
+                    "desc": "Mô tả nó bằng lời thường, hoặc cài một agent có sẵn đã làm được việc đó."
+                },
+                "2": {
+                    "title": "Kết nối ứng dụng và AI của bạn",
+                    "desc": "Mỗi ứng dụng một lần đăng nhập, với ứng dụng nào yêu cầu thì thêm một token. Đăng nhập bằng gói ChatGPT hoặc Claude của bạn, hoặc dùng khóa riêng."
+                },
+                "3": {
+                    "title": "Đặt lịch chạy",
+                    "desc": "Lịch hay webhook nào cũng được, không bị giới hạn 20. Nó chạy trên máy của mình và hỏi khi cần một quyết định."
+                }
+            },
+            "theirPricing": "Manus tính phí bằng credit cho mỗi tác vụ: $20 một tháng cho 4.000 credit, $40 cho 8.000 và $200 cho 40.000, mỗi mức kèm 300 credit làm mới mỗi ngày, 20 tác vụ theo lịch và 20 tác vụ cùng lúc. Gói nhóm bắt đầu từ $20 mỗi seat mỗi tháng với 4.000 credit mỗi seat, dùng chung. Rerun là một gói duy nhất từ {price} một tháng cho không giới hạn agent, đã gồm không giới hạn seat, và không bao giờ đếm tác vụ.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế Manus không?",
+                    "answer": "Với công việc lặp lại thì có. Manus mạnh ở những sản phẩm làm một lần. Các agent của Rerun phụ trách những việc lặp lại, theo lịch hoặc webhook, với một mức giá cố định."
+                },
+                "2": {
+                    "question": "Rerun có dùng credit như Manus không?",
+                    "answer": "Không. Rerun không bao giờ đếm tác vụ. Gói đã gồm một lượng credit nhỏ cho các model do Rerun cung cấp, còn các agent chạy trên gói hay khóa ChatGPT hoặc Claude của bạn không tốn thêm gì ở phía Rerun."
+                },
+                "3": {
+                    "question": "Tôi có thể giao cho Rerun một danh sách việc cần làm không?",
+                    "answer": "Có. Hãy viết hoặc đọc cho Chief of Staff, trợ lý điều hành các agent của bạn, điều bạn muốn làm. Nó giao từng việc cho đúng agent, đề xuất một agent mới khi chưa agent nào làm được, và giữ lại trong danh sách việc của bạn những gì chỉ bạn làm được."
+                },
+                "4": {
+                    "question": "Tôi có thể chạy bao nhiêu tác vụ theo lịch trên Rerun?",
+                    "answer": "Bao nhiêu tùy công việc cần: mỗi agent có thể có nhiều lịch chạy và webhook, chính xác đến từng phút. Mọi gói Manus đều dừng ở 20 tác vụ theo lịch và 20 tác vụ chạy cùng lúc."
+                },
+                "5": {
+                    "question": "Agent của Rerun có thể duyệt web và tạo tệp không?",
+                    "answer": "Có. Chúng tìm kiếm, điều khiển trình duyệt, tiếp quản một desktop cho các ứng dụng không có API, và ghi tệp trên máy riêng của workspace, đồng thời có thể xuất bản một tệp thành liên kết công khai."
+                }
+            }
+        },
+        "grok-bot": {
+            "metaTitle": "Rerun so với Grok Bot: chọn model, xem toàn bộ (2026)",
+            "metaDescription": "So sánh Rerun và Grok Bot của xAI về truy cập, model, khả năng theo dõi và chi phí. Cả hai cho agent một máy tính trên cloud. Chọn cái hợp nhóm bạn.",
+            "headline": "Rerun so với Grok Bot",
+            "intro": "Grok Bot của xAI cho các đồng đội AI luôn trực tuyến một máy tính dùng chung trên cloud. Rerun cũng vậy, trên model bạn chọn, với một board mà cả nhóm đều đọc được.",
+            "verdict": "Cả hai đều đặt agent trên một máy tính cloud, cho chúng đăng nhập vào công cụ của bạn và làm việc suốt ngày đêm, và agent này đều có thể giao việc cho agent khác. Chọn Grok Bot nếu bạn đã trả tiền cho SuperGrok hoặc gói Cursor có kèm nó và bạn hài lòng với bản beta nằm trong ứng dụng của họ. Chọn Rerun nếu bạn muốn tự chọn model, bắt đầu từ hơn {templates} agent làm sẵn, cho cả nhóm một board để đọc, và mua agent theo một gói có giá công khai ngay hôm nay.",
+            "chooseRerun": {
+                "1": "Bạn muốn chạy trên Claude, ChatGPT hoặc model của riêng bạn",
+                "2": "Bạn muốn một gói riêng với giá công khai, không phải gói gộp đang beta",
+                "3": "Nhóm của bạn cần một board dùng chung và chỗ ngồi miễn phí, không phải một tài khoản cho mỗi người",
+                "4": "Bạn muốn agent làm sẵn từ thư viện mẫu"
+            },
+            "chooseThem": {
+                "1": "Bạn đã trả tiền cho SuperGrok hoặc Cursor Pro trở lên, và muốn có sẵn agent",
+                "2": "Các công cụ bạn dùng không có API và phải điều khiển qua giao diện của chúng",
+                "3": "Bạn muốn agent nằm ngay trong ứng dụng Grok hoặc Cursor, trên desktop và iOS"
+            },
+            "differences": {
+                "1": {
+                    "title": "Model của bạn, không phụ thuộc một nhà cung cấp",
+                    "desc": "Grok Bot chạy trên các model của xAI, với hạn mức sử dụng riêng tách khỏi gói Grok hoặc Cursor của bạn. Agent của Rerun chạy trên model có sẵn trong gói, hoặc trên Claude, ChatGPT, Gemini và nhiều model khác bằng gói đăng ký hoặc khóa của riêng bạn, và kết nối với hơn {connectors} ứng dụng hoặc bất kỳ server MCP nào."
+                },
+                "2": {
+                    "title": "Một board, không chỉ là chat",
+                    "desc": "Mọi lượt chạy, mọi lần gọi công cụ và những gì agent đang ghi nhớ đều được trình bày trên một board trực tiếp, bên cạnh cuộc trò chuyện, trên bất kỳ trình duyệt nào. Grok Bot nằm trong ứng dụng desktop và iOS."
+                },
+                "3": {
+                    "title": "Phê duyệt mà cả nhóm đều trả lời được",
+                    "desc": "Các bot quay lại hỏi người sở hữu chúng khi cần phê duyệt. Trên Rerun, agent dừng lại trước mọi việc rủi ro và hỏi ngay trong ứng dụng, chỗ ngồi miễn phí, và bất kỳ ai trong workspace đều có thể trả lời. Khi bật Autopilot, Chief of Staff trả lời trong phạm vi quy tắc của bạn lúc bạn vắng mặt, không bao giờ cho việc chi tiêu hay xóa dữ liệu."
+                },
+                "4": {
+                    "title": "Một gói riêng",
+                    "desc": "Grok Bot vẫn đang beta, đi kèm các gói SuperGrok và Cursor, không bán riêng, và quyền truy cập Enterprise là danh sách chờ. Rerun là một gói duy nhất từ {price} một tháng với 5 ngày dùng thử miễn phí."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Giao việc cho agent",
+                    "desc": "Mô tả những gì nó phụ trách, hoặc bắt đầu từ một agent làm sẵn trong thư viện."
+                },
+                "2": {
+                    "title": "Chọn model và ứng dụng",
+                    "desc": "Chọn Claude, ChatGPT hoặc gói của riêng bạn, rồi đăng nhập vào các công cụ của bạn."
+                },
+                "3": {
+                    "title": "Xem nó làm việc",
+                    "desc": "Nó chạy trên máy của nó, theo lịch hoặc theo trigger, và mọi hành động đều hiện trên board của bạn."
+                }
+            },
+            "theirPricing": "Grok Bot không bán riêng: nó được tặng kèm, ở bản beta, với mọi bậc SuperGrok và các gói Cursor Pro, Pro+, Ultra và Teams, và mức sử dụng của nó được tính tách biệt với các gói đó. Quyền truy cập Enterprise vẫn là danh sách chờ. Rerun là một gói duy nhất từ {price} một tháng, đã gồm chỗ ngồi, và lượt chạy không bao giờ bị đếm.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế cho Grok Bot không?",
+                    "answer": "Có. Giống Grok Bot, Rerun chạy agent của bạn trên một máy tính cloud và cho agent này giao việc cho agent khác. Rerun cho bạn chọn model, hiển thị mọi hành động trên một board mà đồng đội nào cũng đọc được, và có sẵn dưới dạng một gói riêng với giá công khai."
+                },
+                "2": {
+                    "question": "Rerun có dùng được model Grok không?",
+                    "answer": "Có, với khóa OpenRouter: Grok nằm cạnh Claude, GPT, Gemini và nhiều model khác trong bộ chọn model."
+                },
+                "3": {
+                    "question": "Tôi có cần gói SuperGrok hoặc Cursor để dùng Rerun không?",
+                    "answer": "Không. Rerun có gói riêng từ {price} một tháng với 5 ngày dùng thử miễn phí."
+                },
+                "4": {
+                    "question": "Agent của Rerun chạy ở đâu?",
+                    "answer": "Trên máy tính riêng, tách biệt mà workspace của bạn chạy, có sẵn trong mọi gói, với một trình duyệt và một desktop mà chúng điều khiển được. Tệp và dữ liệu của bạn nằm trong đó."
+                }
+            }
+        },
+        "paperclip": {
+            "metaTitle": "Rerun so với Paperclip: host sẵn hay tự host? (2026)",
+            "metaDescription": "So sánh Rerun và Paperclip về hosting, runtime, connector và chi phí: khi nào org chart mã nguồn mở cho agent hợp, khi nào giải pháp host sẵn đơn giản hơn.",
+            "headline": "Rerun so với Paperclip",
+            "intro": "Paperclip là một control plane mã nguồn mở do bạn tự host: nó cho các agent bạn đang chạy một sơ đồ tổ chức, ngân sách và các cổng phê duyệt. Rerun cho bạn chính các agent, đã chạy sẵn trên một máy riêng trên cloud.",
+            "verdict": "Chọn Paperclip nếu bạn đã chạy nhiều agent lập trình và muốn một sơ đồ tổ chức, ngân sách theo từng agent và các cổng phê duyệt cho tất cả, và bạn sẵn lòng host một server Node cùng cơ sở dữ liệu của nó. Chọn Rerun nếu bạn muốn chính các agent, không phải nơi để quản lý chúng: mỗi agent chạy trên máy riêng của workspace, với hơn {connectors} ứng dụng chỉ một cú nhấp và bộ nhớ giữa các lượt chạy, với giá cố định {price} một tháng.",
+            "chooseRerun": {
+                "1": "Bạn muốn agent làm việc được ngay, không phải một control plane đặt lên trên những agent bạn vẫn phải tự cài",
+                "2": "Không ai trong nhóm muốn host một server, một cơ sở dữ liệu và các bản sao lưu của nó",
+                "3": "Đồng đội cần trả lời agent từ trình duyệt, không cần VPN",
+                "4": "Bạn muốn một agent có thể gửi email, không chỉ soạn nháp"
+            },
+            "chooseThem": {
+                "1": "Bạn đã chạy nhiều agent lập trình và muốn một sơ đồ tổ chức cho tất cả",
+                "2": "Bạn muốn phần mềm miễn phí, giấy phép MIT, có thể đọc, fork và mở rộng bằng plugin",
+                "3": "Bạn muốn ngân sách theo từng agent và từng dự án, dừng cứng ở 100%",
+                "4": "Công việc của bạn là repository, pull request và URL xem trước"
+            },
+            "differences": {
+                "1": {
+                    "title": "Agent đi kèm với máy",
+                    "desc": "Paperclip thuê các agent mà bạn sau đó phải tự cung cấp: một harness cài trên host cho mỗi vai trò, hoặc một nhà cung cấp sandbox do bạn tự mang đến và trả tiền. Một agent của Rerun đến cùng máy của nó, nơi nó ghi tệp, chạy script, điều khiển trình duyệt và giữ các cơ sở dữ liệu riêng."
+                },
+                "2": {
+                    "title": "Không cần cài hay host gì",
+                    "desc": "Paperclip là một server Node bạn phải cài, trỏ tới một Postgres và tự cập nhật bản vá, và để một đồng đội vào được thì phải chuyển nó sang chế độ xác thực trên một server họ truy cập được, qua mạng LAN, VPN hoặc internet công khai. Paperclip Cloud vẫn là danh sách chờ. Agent của Rerun đã chạy sẵn trên cloud, theo lịch, dù bạn có trực tuyến hay không."
+                },
+                "3": {
+                    "title": "Ứng dụng để agent hành động",
+                    "desc": "Danh mục của Paperclip có 62 connector, và phần thiết lập là việc của bạn: Gmail của nó chỉ giới hạn ở việc đọc và tạo bản nháp, do một người gửi đi, và trong lúc Google đang xét duyệt ứng dụng của họ thì các connector Google bị ẩn khỏi danh sách. Cách đăng nhập được quản lý chỉ một cú nhấp của nó chỉ hoạt động trên các instance đã đăng ký với Paperclip Cloud. Trên Rerun, một lần đăng nhập Google cho agent một Gmail để đọc, gắn nhãn, trả lời và gửi đi, và phần còn lại của danh mục được kết nối từ cùng một màn hình hoặc qua bất kỳ server MCP nào."
+                },
+                "4": {
+                    "title": "Bộ nhớ có sẵn",
+                    "desc": "Paperclip liệt kê bộ nhớ và kiến thức như một hướng đi cho công việc tương lai, với các kết nối thử nghiệm tới Mem0, Zep hoặc Supermemory nằm sau một cài đặt của instance. Agent của Rerun giữ bộ nhớ, skill và một cơ sở dữ liệu riêng giữa các lượt chạy, và giỏi hơn mỗi khi bạn sửa chúng."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn agent tốn của bạn nhiều giờ nhất",
+                    "desc": "Mô tả công việc của nó bằng lời thường. Agent tự viết hướng dẫn và skill cho mình, không cần cài harness."
+                },
+                "2": {
+                    "title": "Kết nối ứng dụng và model của bạn",
+                    "desc": "Một cú nhấp cho mỗi ứng dụng. Giữ nguyên tài khoản Claude hoặc ChatGPT bạn đang trả tiền, hoặc dùng khóa API."
+                },
+                "3": {
+                    "title": "Tắt máy chủ",
+                    "desc": "Giờ agent chạy trên máy của workspace, theo lịch riêng, và hỏi bất kỳ đồng đội nào trước khi làm điều rủi ro."
+                }
+            },
+            "theirPricing": "Paperclip miễn phí, dùng giấy phép MIT, và không có gói Paperclip nào để mua. Hướng dẫn nhanh của chính họ dự trù 5 đến 20 $ để dùng thử và 20 đến 100 $ mỗi tháng cho một công ty hoạt động tích cực tiền gọi model, chưa kể máy, cơ sở dữ liệu và công bảo trì, với bản phát hành gần như mỗi tuần. Rerun là một gói từ {price} mỗi tháng, gồm máy riêng được bảo mật, agent không giới hạn và credit model, và không bao giờ đếm lượt chạy.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là bản Paperclip lưu trữ sẵn không?",
+                    "answer": "Có, nhưng có một điểm khác nên biết trước. Paperclip sắp xếp các agent mà bạn tự cài và tự lưu trữ; còn agent của Rerun đi kèm sản phẩm, đã chạy sẵn trên máy riêng của workspace, với các ứng dụng được kết nối ngay từ trình duyệt và một bảng trực tiếp cho cả đội theo dõi."
+                },
+                "2": {
+                    "question": "Paperclip có tự chạy các agent không?",
+                    "answer": "Không. Paperclip là lớp điều khiển: “nhận được heartbeat là đã được thuê.” Bạn tự mang runtime cho từng vai trò, như Claude Code, Codex, Cursor, OpenCode, Hermes hay OpenClaw, và cài lên máy chủ. Trên Rerun, agent chính là sản phẩm, và bạn chỉ chọn model để nó chạy."
+                },
+                "3": {
+                    "question": "Paperclip thực sự tốn bao nhiêu?",
+                    "answer": "Phần mềm miễn phí, dùng giấy phép MIT. Bạn trả hóa đơn model, và hướng dẫn nhanh của họ dự trù 5 đến 20 $ để dùng thử và 20 đến 100 $ mỗi tháng cho một công ty hoạt động tích cực, cộng thêm máy chủ, Postgres và thời gian giữ cả hai luôn cập nhật. Rerun là {price} mỗi tháng, đã gồm máy, agent không giới hạn và credit model."
+                },
+                "4": {
+                    "question": "Rerun có chạy được bằng gói Claude hoặc ChatGPT của tôi như Paperclip không?",
+                    "answer": "Có, Paperclip cũng vậy, nên đây không phải điểm khác biệt. Paperclip đăng nhập bằng CLI của nhà cung cấp cài trên máy chủ của nó; trên Rerun bạn đăng nhập từ trình duyệt, và cũng có thể dùng khóa API hoặc credit có sẵn trong gói."
+                },
+                "5": {
+                    "question": "Rerun có ngân sách và phê duyệt như Paperclip không?",
+                    "answer": "Phê duyệt thì có: agent dừng lại trước mọi việc quan trọng và hỏi trong ứng dụng, và bất kỳ đồng đội nào cũng có thể trả lời. Về ngân sách thì Paperclip đi trước, với chính sách theo công ty, agent và dự án, tạm dừng công việc khi đạt 100%. Rerun giới hạn credit model đi kèm và không bao giờ đếm lượt chạy."
+                },
+                "6": {
+                    "question": "Rerun có phải mã nguồn mở không?",
+                    "answer": "Không. Rerun là sản phẩm chạy trên cloud. Hạ tầng riêng hoặc tự lưu trữ có ở gói Enterprise."
+                }
+            }
+        },
+        "hermes": {
+            "metaTitle": "Rerun và Hermes Agent: đội agent chạy trên cloud (2026)",
+            "metaDescription": "So sánh Rerun và Hermes Agent (Nous Research) về lưu trữ, chi phí và ứng dụng: khi nào nên tự chạy Hermes, khi nào đội agent trên cloud đơn giản hơn.",
+            "headline": "Rerun và Hermes Agent",
+            "intro": "Hermes Agent của Nous Research là agent mã nguồn mở, học thêm skill trong quá trình làm việc, chạy trên máy của bạn qua năm sandbox, hoặc trên Hermes Cloud. Rerun cung cấp cho đội của bạn các agent cũng biết học, cùng chạy trên một máy riêng, kèm các ứng dụng và bảng theo dõi xung quanh.",
+            "verdict": "Chọn Hermes Agent nếu bạn muốn mã dùng giấy phép MIT, năm backend từ local đến Modal và toàn quyền kiểm soát runtime, hoặc một agent trên Hermes Cloud mà bạn trò chuyện qua Telegram, Discord hay WhatsApp. Chọn Rerun nếu bạn muốn nhiều agent cho cả đội trên một máy nằm trong gói giá cố định, hơn {connectors} ứng dụng kết nối ngay từ trình duyệt, và các agent dựng sẵn để bắt đầu.",
+            "chooseRerun": {
+                "1": "Bạn muốn nhiều agent chạy song song trong một gói, không phải mỗi agent một instance",
+                "2": "Đồng đội không rành kỹ thuật cần dùng và điều khiển các agent",
+                "3": "Bạn muốn kết nối ứng dụng từ trình duyệt, không phải cấu hình thủ công",
+                "4": "Bạn muốn bắt đầu từ các agent dựng sẵn"
+            },
+            "chooseThem": {
+                "1": "Bạn muốn mã nguồn mở và toàn quyền kiểm soát runtime",
+                "2": "Bạn muốn tự chọn sandbox: local, Docker, SSH, Singularity hoặc Modal",
+                "3": "Bạn chủ yếu trò chuyện với agent qua Telegram, Discord, WhatsApp hoặc Signal"
+            },
+            "differences": {
+                "1": {
+                    "title": "Một máy cho tất cả agent của bạn",
+                    "desc": "Hermes chạy ở nơi bạn cài, hoặc trên Hermes Cloud, nơi mỗi agent có một instance riêng tính phí theo ngày. Trên Rerun, một máy riêng cho mỗi workspace chạy tất cả agent của bạn, và đã nằm trong gói."
+                },
+                "2": {
+                    "title": "Việc học đọc được",
+                    "desc": "Hermes lưu cuộc trò chuyện, ký ức và skill giữa các phiên, và tự viết skill. Các agent Rerun cũng vậy, và bạn thấy chúng đã học gì cùng mọi hành động chúng đã làm trên một bảng trực tiếp, bên cạnh một bộ não công ty mà cả workspace dùng chung."
+                },
+                "3": {
+                    "title": "Phê duyệt cho cả đội",
+                    "desc": "Agent dừng lại trước mọi việc quan trọng và hỏi trong ứng dụng, chỗ ngồi miễn phí, và bất kỳ đồng đội nào cũng có thể trả lời. Khi bật Autopilot, Chief of Staff trả lời trong phạm vi quy tắc của bạn khi bạn vắng mặt, không bao giờ cho việc chi tiền hay xóa."
+                },
+                "4": {
+                    "title": "Ứng dụng và model từ trình duyệt",
+                    "desc": "Hermes kết nối với mọi máy chủ MCP mà bạn tự cấu hình và lọc. Trên Rerun, hơn {connectors} ứng dụng kết nối từ trình duyệt với bước đăng nhập có hướng dẫn, máy chủ MCP nào cũng vẫn dùng được, và mỗi agent chạy trên model Rerun có sẵn trong gói, gói ChatGPT hoặc Claude của bạn, hoặc khóa riêng của bạn."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Mô tả việc Hermes từng làm",
+                    "desc": "Giao việc cho agent bằng lời thường. Nó tự viết hướng dẫn và skill cho mình."
+                },
+                "2": {
+                    "title": "Kết nối ứng dụng và model của bạn",
+                    "desc": "Giữ nhà cung cấp model bạn thích, và đăng nhập vào các công cụ từ trình duyệt."
+                },
+                "3": {
+                    "title": "Bỏ thiết lập cũ",
+                    "desc": "Giờ agent chạy trên máy riêng của bạn theo lịch riêng, và bạn không còn phải trả tiền hay bảo trì instance mà Hermes từng chạy."
+                }
+            },
+            "theirPricing": "Hermes Agent miễn phí, dùng giấy phép MIT khi tự chạy, và bạn trả tiền cho model và máy. Hermes Cloud yêu cầu ít nhất 2 $ credit trước khi triển khai một Cloud Agent, rồi tính phí từng instance theo ngày, đo đến từng giây hoạt động cộng dung lượng lưu trữ, với suy luận và công cụ tính thêm; kích cỡ và giá instance chỉ được liệt kê bên trong Nous Portal, với các gói 20 $, 100 $ hoặc 200 $ credit mỗi tháng. Rerun là một gói từ {price} mỗi tháng, gồm máy riêng được bảo mật, agent không giới hạn, chỗ ngồi không giới hạn và credit model.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là bản Hermes Agent chạy trên cloud không?",
+                    "answer": "Có. Nous cũng lưu trữ Hermes, mỗi agent một instance riêng trên Hermes Cloud. Rerun lưu trữ cả một đội agent trên một máy riêng cho mỗi workspace, với hơn {connectors} ứng dụng và một bảng theo dõi cả đội cùng dùng."
+                },
+                "2": {
+                    "question": "Agent Rerun có học như Hermes Agent không?",
+                    "answer": "Có. Các agent Rerun xây dựng skill và giữ ký ức giữa các lượt chạy, và giỏi hơn mỗi lần bạn chỉnh sửa. Bạn có thể đọc những gì chúng đã học trên bảng."
+                },
+                "3": {
+                    "question": "Chạy Hermes Agent tốn bao nhiêu?",
+                    "answer": "Phần mềm miễn phí. Khi tự lưu trữ, bạn trả tiền cho model và máy. Trên Hermes Cloud, bạn cần 2 $ credit để triển khai, mỗi instance đang chạy tính phí theo ngày và đo đến từng giây, còn suy luận và công cụ tính thêm; các gói Nous Portal là 20 $, 100 $ hoặc 200 $ mỗi tháng. Rerun gộp máy, agent không giới hạn, chỗ ngồi không giới hạn và credit model vào một gói từ {price} mỗi tháng."
+                },
+                "4": {
+                    "question": "Tôi có dùng được model Nous hoặc OpenRouter trên Rerun không?",
+                    "answer": "Rerun chạy trên Claude, ChatGPT và nhiều model khác, và khóa OpenRouter, kể cả endpoint tùy chỉnh, cho phép dùng thêm các model khác."
+                },
+                "5": {
+                    "question": "Tôi có cần terminal để dùng Rerun không?",
+                    "answer": "Không. Bạn tạo và quản lý agent ngay trong trình duyệt."
+                }
+            }
+        },
+        "openclaw": {
+            "metaTitle": "Rerun và OpenClaw: agent AI chạy trên cloud (2026)",
+            "metaDescription": "So sánh Rerun và OpenClaw về thiết lập, lưu trữ, bảo mật và chi phí: khi nào trợ lý mã nguồn mở phù hợp, khi nào bản thay thế trên cloud đơn giản hơn.",
+            "headline": "Rerun và OpenClaw",
+            "intro": "OpenClaw là trợ lý AI cá nhân mã nguồn mở mà bạn tự cài và chạy trên máy hoặc máy chủ của mình. Rerun chạy các agent giúp bạn, trên một máy riêng, được cô lập, ở trên cloud.",
+            "verdict": "Chọn OpenClaw nếu bạn muốn phần mềm miễn phí, giấy phép MIT, có thể đọc và sửa, chạy model cục bộ trên phần cứng của mình, và sẵn lòng giữ một máy luôn bật cùng việc gia cố bảo mật: quỹ của nó “không bán gì cả: không gói trả phí, không dịch vụ lưu trữ, không token.” Chọn Rerun nếu bạn muốn sự tự chủ tương tự mà không phải tự lưu trữ hay bảo mật gì, có phê duyệt, các agent làm sẵn và một bảng mà cả đội đọc được.",
+            "chooseRerun": {
+                "1": "Bạn không muốn một agent có quyền shell trên laptop của mình",
+                "2": "Bạn không muốn giữ một máy luôn bật, được vá lỗi và gia cố cho nó",
+                "3": "Đồng đội dùng được các agent mà không ai phải quản trị một gateway",
+                "4": "Bạn muốn kết nối ứng dụng từ trình duyệt, không cấu hình thủ công"
+            },
+            "chooseThem": {
+                "1": "Bạn muốn phần mềm mã nguồn mở, miễn phí, có thể đọc và sửa",
+                "2": "Bạn muốn trợ lý nằm ngay trong các ứng dụng nhắn tin của mình",
+                "3": "Bạn muốn chạy model cục bộ trên phần cứng của mình, qua Ollama hoặc LM Studio"
+            },
+            "differences": {
+                "1": {
+                    "title": "Không cần cài đặt hay tự lưu trữ",
+                    "desc": "OpenClaw chạy trên một máy bạn phải giữ bật, máy tính của bạn hoặc một máy chủ, và quỹ của nó không cung cấp dịch vụ lưu trữ. Các agent của Rerun sống trên một máy riêng trên đám mây và chạy theo lịch, dù bạn có trực tuyến hay không."
+                },
+                "2": {
+                    "title": "Được cô lập, có rào chắn an toàn",
+                    "desc": "Ở OpenClaw, “sandbox và phê duyệt thực thi đều tắt theo mặc định”, nên các công cụ của nó chạm được vào tệp và shell của máy đang chạy cho đến khi bạn gia cố. Mỗi workspace Rerun chạy trên một máy ảo được cô lập riêng, các agent dừng lại trước mọi việc rủi ro và chờ bạn phê duyệt trong ứng dụng, và một lượt tra cứu dữ liệu trả phí sẽ không chạy cho đến khi bạn duyệt chi phí."
+                },
+                "3": {
+                    "title": "Ứng dụng không cần thiết lập",
+                    "desc": "Gmail, Google Calendar, Notion, Stripe và hơn {connectors} ứng dụng kết nối ngay từ trình duyệt, phần lớn chỉ cần một lần đăng nhập, cộng thêm mọi máy chủ MCP hay API. Dùng gói hoặc khóa model của riêng bạn, hoặc dùng của chúng tôi."
+                },
+                "4": {
+                    "title": "Một đội, không cần vận hành gateway",
+                    "desc": "Một đội OpenClaw dùng chung một gateway do ai đó lưu trữ, và một gateway là một vùng tin cậy: những người không nên tin nhau cần mỗi người một cái. Trên Rerun, bạn mời đồng đội không tốn thêm phí, chia sẻ agent và theo dõi mọi lượt chạy trên một bảng trực tiếp, với bộ nhớ giúp agent giỏi hơn sau mỗi lần bạn chỉnh."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn công việc bạn đã giao cho OpenClaw",
+                    "desc": "Mô tả nó bằng lời thường. Agent tự thiết lập hướng dẫn và skill của mình."
+                },
+                "2": {
+                    "title": "Kết nối ứng dụng và model của bạn",
+                    "desc": "Mỗi ứng dụng một lần đăng nhập. Giữ model bạn đã dùng, với khóa API hoặc tài khoản đăng nhập của riêng bạn."
+                },
+                "3": {
+                    "title": "Tắt daemon cục bộ",
+                    "desc": "Giờ agent chạy trên máy của nó, suốt ngày đêm, và hỏi bạn trước mọi việc rủi ro."
+                }
+            },
+            "theirPricing": "OpenClaw miễn phí, giấy phép MIT, và OpenClaw Foundation không bán gì cả: không gói trả phí, không dịch vụ lưu trữ, không token. Bạn trả tiền cho model mình cắm vào và cho máy nó chạy, và bạn tự lo thời gian hoạt động, cập nhật và gia cố. Rerun là một gói duy nhất từ {price} một tháng, đã gồm máy riêng, credit model, không giới hạn agent và không giới hạn seat, và không bao giờ đếm lượt chạy.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế OpenClaw được lưu trữ sẵn không?",
+                    "answer": "Có. Rerun mang đến cho bạn các agent tự chủ mà không cần cài đặt gì: mỗi agent chạy trên máy riêng của bạn trên đám mây, có phê duyệt, bộ nhớ và một bảng trực tiếp."
+                },
+                "2": {
+                    "question": "Chạy OpenClaw trên máy tính của tôi có an toàn không?",
+                    "answer": "Sandbox và phê duyệt thực thi đều tắt theo mặc định trong OpenClaw, nên nếu bạn không cấu hình thì các công cụ của nó có quyền shell và tệp trên máy đang chạy; có một lệnh kiểm tra bảo mật để phát hiện sai lệch, và dự án có công bố các thông báo bảo mật mà bạn cần theo dõi. Các agent của Rerun chạy trên một máy được cô lập thay vì laptop của bạn và dừng lại chờ phê duyệt trước mọi việc quan trọng."
+                },
+                "3": {
+                    "question": "Tôi có thể dùng model riêng với Rerun như với OpenClaw không?",
+                    "answer": "Có. Dùng khóa API của bạn hoặc tài khoản Claude hay ChatGPT của bạn, hoặc dùng các model do Rerun cung cấp. Model cục bộ trên phần cứng của bạn, qua Ollama hoặc LM Studio, là chỗ OpenClaw có lợi thế."
+                },
+                "4": {
+                    "question": "Rerun có cần terminal không?",
+                    "answer": "Không. Mọi thứ diễn ra trong trình duyệt: tạo agent, mô tả công việc của nó, kết nối ứng dụng của bạn."
+                },
+                "5": {
+                    "question": "Rerun có phải mã nguồn mở không?",
+                    "answer": "Không. Rerun là một sản phẩm được lưu trữ sẵn. Hạ tầng riêng hoặc tự lưu trữ có ở gói Enterprise."
+                }
+            }
+        },
+        "zapier": {
+            "metaTitle": "Rerun so với Zapier: agent AI hay Zap? (2026)",
+            "metaDescription": "Rerun so với Zapier về thiết lập, bảo trì và chi phí: khi nào Zap từng bước là đủ, khi nào agent AI biết thích ứng là lựa chọn thay thế Zapier tốt hơn.",
+            "headline": "Rerun so với Zapier",
+            "intro": "Zapier kết nối các ứng dụng bằng những Zap bạn dựng từng bước. Rerun mang đến các agent AI nhận một mục tiêu, tự chọn công cụ và thích ứng khi có gì thay đổi.",
+            "verdict": "Chọn Zapier cho các trigger cố định, khối lượng lớn giữa các ứng dụng, như chép một mục biểu mẫu vào bảng tính, hoặc khi bạn cần một trong hơn 10.000 tích hợp của nó. Chọn Rerun khi công việc cần phán đoán: đọc một email, quyết định phải làm gì, theo dõi tiếp, với tệp và bộ nhớ nằm trên chính máy của workspace. Rerun giá cố định {price} một tháng cho không giới hạn agent, và không bao giờ tính phí theo tác vụ.",
+            "chooseRerun": {
+                "1": "Tác vụ mỗi lần một khác và Zap cứ cần thêm nhánh mới",
+                "2": "Bạn muốn mô tả công việc bằng lời thường thay vì ánh xạ từng trường",
+                "3": "Công việc cần tệp, script hoặc trình duyệt, không chỉ các lệnh gọi giữa ứng dụng với ứng dụng",
+                "4": "Bạn không muốn hóa đơn tăng theo từng bước"
+            },
+            "chooseThem": {
+                "1": "Bạn cần một trigger và một hành động, luôn theo một cách, hàng nghìn lần mỗi ngày",
+                "2": "Hệ thống của bạn dựa vào một ứng dụng ngách trong hơn 10.000 tích hợp của Zapier",
+                "3": "Đội của bạn đã chạy hàng trăm Zap hoạt động tốt"
+            },
+            "differences": {
+                "1": {
+                    "title": "Một mục tiêu, không phải một sơ đồ",
+                    "desc": "Ở Zapier, bạn chọn một trigger, rồi từng hành động và ánh xạ trường, hoặc nhờ Copilot soạn rồi bạn tiếp tục bảo trì. Ở Rerun, bạn nói cho agent biết công việc là gì, đăng nhập Gmail, Notion hay Stripe, và nó tự tìm ra các bước ở mỗi lượt chạy."
+                },
+                "2": {
+                    "title": "Một chiếc máy tính, không chỉ trình kết nối",
+                    "desc": "Một Zap chuyển dữ liệu từ ứng dụng này sang ứng dụng khác, và mã bên trong chỉ có 30 giây mỗi bước trước khi tính thêm một tác vụ. Một agent Rerun làm việc trên máy riêng của workspace: nó ghi tệp, chạy script, điều khiển trình duyệt và giữ cơ sở dữ liệu riêng, nên có thể tạo ra cả bản báo cáo, không chỉ chuyển các con số."
+                },
+                "3": {
+                    "title": "Thích ứng thay vì hỏng",
+                    "desc": "Một cột bị đổi tên hay một định dạng email mới có thể làm hỏng ánh xạ trường của Zap. Một agent Rerun đọc những gì đang có trước mặt, nhớ những gì bạn đã chỉnh, và đọc một company brain chứa sản phẩm, bảng giá và giọng văn của bạn."
+                },
+                "4": {
+                    "title": "Giá cố định, không đếm lượt chạy",
+                    "desc": "Zapier tính mỗi bước hành động là một tác vụ, các bước AI và mã nằm chung một quỹ, và tính riêng Zapier Agents theo activity: 1.500 mỗi tháng ở gói Pro, và một lượt chạy sẽ dừng ở 40 rồi quay lại hỏi bạn. Rerun là {price} một tháng cho không giới hạn agent, và một agent làm việc mỗi giờ tốn bằng một agent chỉ làm mỗi ngày một lần."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn Zap hay hỏng nhất",
+                    "desc": "Mô tả điều nó cần đạt được, không phải các bước. Agent của bạn tự thiết lập từ đó."
+                },
+                "2": {
+                    "title": "Kết nối các ứng dụng cũ",
+                    "desc": "Một lần đăng nhập cho Gmail, Sheets, Notion hay Stripe; Slack và HubSpot cần một token bạn dán vào một lần. Chạy trên AI của chúng tôi, khóa của bạn hoặc gói ChatGPT của bạn."
+                },
+                "3": {
+                    "title": "Để nó chạy, rồi tắt Zap",
+                    "desc": "Đặt lịch hoặc kích hoạt theo sự kiện. Khi một tuần chạy trông ổn, bạn có thể tắt Zap."
+                }
+            },
+            "theirPricing": "Zapier tính phí theo tác vụ: 100 tác vụ mỗi tháng ở gói miễn phí, và Professional bắt đầu từ $19,99 một tháng khi thanh toán theo năm ($29,99 theo tháng) cho 750 tác vụ. Các bước AI, mã chạy quá 30 giây và lệnh gọi MCP đều lấy từ cùng một quỹ, ví dụ của chính Zapier tính một lệnh gọi công cụ MCP là 2 tác vụ, và Zapier Agents được tính riêng theo activity, 1.500 mỗi tháng ở gói Pro. Vượt mức thì tác vụ thêm tốn gấp 1,25 lần giá cơ bản ở gói năm, gấp 2,5 lần ở gói tháng. Rerun là một gói duy nhất từ {price} một tháng, và không bao giờ đếm lượt chạy.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế Zapier không?",
+                    "answer": "Có, với những việc cần phán đoán. Zapier chuyển dữ liệu giữa các ứng dụng theo đường đi bạn thiết kế. Agent của Rerun nhận một mục tiêu, tự chọn công cụ và xử lý những trường hợp mà đường đi cố định không bao quát được. Nhiều nhóm giữ lại các Zap đơn giản và chuyển những Zap dễ hỏng sang Rerun."
+                },
+                "2": {
+                    "question": "Rerun có tính phí theo từng task như Zapier không?",
+                    "answer": "Không. Rerun là gói cố định từ {price} mỗi tháng và không bao giờ đếm lượt chạy hay số bước. Bạn trả cho dung lượng, tức là số agent và credit model, số chỗ ngồi miễn phí và không giới hạn, và AI có thể chạy bằng gói ChatGPT hoặc Claude hay API key của riêng bạn thay cho credit đi kèm."
+                },
+                "3": {
+                    "question": "Rerun khác Zapier Agents ở điểm nào?",
+                    "answer": "Zapier Agents chạy bên trong Zapier và tính phí theo hoạt động: 1.500 mỗi tháng ở gói Pro, và một lượt chạy sẽ dừng ở 40 hoạt động rồi hỏi ý kiến bạn. Agent của Rerun làm việc trên máy riêng của workspace bạn, giữ tệp, cơ sở dữ liệu và bộ nhớ giữa các lượt chạy, và không bao giờ bị tính theo lượt chạy."
+                },
+                "4": {
+                    "question": "Rerun có dùng được các ứng dụng tôi đã kết nối trong Zapier không?",
+                    "answer": "Rerun kết nối với hơn {connectors} ứng dụng và mọi máy chủ MCP. Các ứng dụng lớn chỉ cần đăng nhập một lần: Gmail, Google Calendar, Drive, Sheets, Notion, Stripe, Linear, Asana, Outlook; Slack và HubSpot cần một token bạn tạo một lần rồi dán vào. Zapier vẫn có danh mục lớn hơn, hơn 10.000 ứng dụng, nên hãy kiểm tra các ứng dụng đặc thù của bạn trước."
+                },
+                "5": {
+                    "question": "Tôi có cần biết lập trình để chuyển từ Zapier sang Rerun không?",
+                    "answer": "Không. Bạn mô tả công việc bằng lời thường và kết nối các ứng dụng. Không có trường nào phải ánh xạ và không có gì phải cài đặt."
+                }
+            }
+        },
+        "make": {
+            "metaTitle": "Rerun và Make: AI agent hay scenario? (2026)",
+            "metaDescription": "So sánh Rerun và Make (Integromat) về cài đặt, bảo trì và chi phí: khi nào scenario trực quan là đủ, khi nào AI agent là lựa chọn thay thế Make tốt hơn.",
+            "headline": "Rerun và Make",
+            "intro": "Make xây dựng tự động hóa thành các scenario trực quan, từng module một. Rerun mang đến các AI agent nhận mục tiêu và tự xử lý các bước.",
+            "verdict": "Chọn Make khi bạn muốn kiểm soát chính xác việc rẽ nhánh và ánh xạ dữ liệu trên canvas, cùng mức giá credit cho mỗi thao tác khó có đối thủ khi khối lượng lớn. Chọn Rerun khi công việc cần phán đoán và bạn không muốn dựng lại scenario mỗi lần đầu vào thay đổi. Rerun là gói cố định {price} mỗi tháng, không tốn credit cho mỗi module.",
+            "chooseRerun": {
+                "1": "Các scenario của bạn ngày càng nhiều router và bộ xử lý lỗi",
+                "2": "Bạn muốn công việc được hoàn thành, không phải một canvas để bảo trì",
+                "3": "Vòng lặp và polling đang ngốn hết credit của bạn",
+                "4": "Bạn cần một agent nhớ ngữ cảnh giữa các lượt chạy"
+            },
+            "chooseThem": {
+                "1": "Bạn thích tự thiết kế chính xác đường đi của dữ liệu",
+                "2": "Khối lượng của bạn lớn và mọi lượt chạy đều đi theo cùng một đường",
+                "3": "Bạn cần một ứng dụng cụ thể trong danh mục hơn 3.500 ứng dụng của họ"
+            },
+            "differences": {
+                "1": {
+                    "title": "Không cần nối dây trên canvas",
+                    "desc": "Một scenario Make là chuỗi các module bạn đặt và ánh xạ, kể cả khi trợ lý AI của nó soạn module đầu tiên, và AI agent bạn thêm vào chỉ quyết định bên trong scenario bạn đã dựng quanh nó. Agent của Rerun nhận mô tả công việc, đăng nhập Gmail, Notion hay Stripe, kết nối với hơn {connectors} ứng dụng và mọi máy chủ MCP, rồi tự lên kế hoạch cho toàn bộ công việc."
+                },
+                "2": {
+                    "title": "Có bộ nhớ mà không cần dựng data store",
+                    "desc": "Trong Make, bất cứ điều gì scenario cần nhớ đều phải đưa vào một data store do bạn thiết kế. Agent của Rerun giữ bộ nhớ, tệp và cơ sở dữ liệu trên máy của chúng, và đọc một bộ não chung của công ty với ưu đãi và giọng điệu của bạn, nên chúng biết khách hàng này luôn trả chậm mà bạn không cần thêm bộ lọc."
+                },
+                "3": {
+                    "title": "Tệp và script, không chỉ module",
+                    "desc": "Trong Make, mọi thứ diễn ra bên trong các module bạn đặt, và không gì tồn tại sau lượt chạy. Agent của Rerun làm việc trên máy riêng của workspace bạn: viết tệp, chạy script, điều khiển trình duyệt, dùng ứng dụng trên màn hình như một con người, và giữ cơ sở dữ liệu riêng giữa các lượt chạy."
+                },
+                "4": {
+                    "title": "Không tốn credit cho mỗi module",
+                    "desc": "Mặc định Make tốn một credit cho mỗi thao tác module, tính phí một số tính năng theo token, dung lượng tệp hoặc thời gian chạy, và cuộc chat của AI agent cũng tốn credit, nên vòng lặp cộng dồn rất nhanh. Rerun là một gói từ {price} mỗi tháng, và lượt chạy không bao giờ bị đếm."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn scenario bạn phải dựng lại nhiều nhất",
+                    "desc": "Viết ra điều nó cần đạt được trong một hai câu. Đó là toàn bộ phần thiết lập."
+                },
+                "2": {
+                    "title": "Kết nối cùng các ứng dụng",
+                    "desc": "Đăng nhập cho Gmail, Sheets hay Notion, một token cho những ứng dụng yêu cầu. Chạy bằng AI của chúng tôi, gói ChatGPT hoặc Claude của riêng bạn, hoặc một API key."
+                },
+                "3": {
+                    "title": "Chạy song song, rồi cho scenario nghỉ hưu",
+                    "desc": "Đặt agent theo cùng lịch hoặc trigger, so sánh kết quả trong một tuần, rồi tạm dừng scenario."
+                }
+            },
+            "theirPricing": "Make tính phí bằng credit: mặc định một credit cho mỗi thao tác module, một số tính năng được tính linh hoạt theo token, dung lượng tệp, số trang hoặc thời gian chạy, và AI agent tốn một credit cho mỗi thao tác, cộng thêm credit token trừ khi bạn dùng key OpenAI hoặc Anthropic của riêng mình. Router và bộ xử lý lỗi miễn phí. Gói miễn phí gồm 1.000 credit mỗi tháng và các gói trả phí được bán theo bậc credit, từ 10.000 credit mỗi tháng trở lên. Rerun là một gói từ {price} mỗi tháng, và lượt chạy không bao giờ bị đếm.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế Make không?",
+                    "answer": "Có, khi công việc cần phán đoán thay vì một đường đi cố định. Make rất xuất sắc trong việc định tuyến dữ liệu chính xác. Agent của Rerun đọc đầu vào, tự quyết định việc cần làm và hỏi bạn trước khi làm bất cứ điều gì rủi ro."
+                },
+                "2": {
+                    "question": "Rerun có dùng credit hay operation như Make không?",
+                    "answer": "Không. Rerun là gói cố định từ {price} mỗi tháng và không bao giờ đếm lượt chạy. Bạn chỉ thêm dung lượng, như agent hay credit model, khi cần, và số chỗ ngồi miễn phí."
+                },
+                "3": {
+                    "question": "Rerun khác Make AI Agents ở điểm nào?",
+                    "answer": "Agent của Make nhận một mục tiêu và chọn công cụ, module, scenario hoặc công cụ MCP, nhưng nó nằm bên trong scenario bạn dựng quanh nó và tốn credit cho mỗi thao tác. Agent của Rerun chính là sản phẩm: nó đảm nhận toàn bộ công việc, sống trên máy riêng của workspace bạn cùng tệp, cơ sở dữ liệu và bộ nhớ của nó, và bạn theo dõi công việc của nó trên một board trực tiếp."
+                },
+                "4": {
+                    "question": "Tôi có thể dùng Make và Rerun song song không?",
+                    "answer": "Có. Nhiều nhóm giữ các scenario đơn giản, khối lượng lớn trong Make và giao những việc cần phán đoán cho agent của Rerun."
+                },
+                "5": {
+                    "question": "Tôi có cần học canvas để dùng Rerun không?",
+                    "answer": "Không. Không có canvas. Bạn mô tả công việc bằng lời thường, kết nối các ứng dụng, và agent tự thiết lập."
+                }
+            }
+        },
+        "n8n": {
+            "metaTitle": "Rerun và n8n: AI agent hay workflow? (2026)",
+            "metaDescription": "So sánh Rerun và n8n về cài đặt, hosting và chi phí: khi nào workflow n8n hợp lý, khi nào AI agent no-code là lựa chọn thay thế n8n tốt hơn.",
+            "headline": "Rerun và n8n",
+            "intro": "n8n là công cụ tự động hóa workflow dành cho nhóm kỹ thuật, tự host hoặc chạy trên cloud của họ. Rerun mang đến các AI agent chạy trên máy riêng của bạn, không cần nối node.",
+            "verdict": "Chọn n8n nếu bạn có kỹ sư muốn dùng code node, Git và máy chủ riêng, và sẽ tự lo việc nâng cấp. Chọn Rerun nếu bạn muốn agent làm xong việc mà không ai phải bảo trì workflow hay hạ tầng. Rerun là gói cố định {price} mỗi tháng và đã gồm máy riêng để agent của bạn chạy.",
+            "chooseRerun": {
+                "1": "Không ai trong nhóm muốn sở hữu một máy chủ và việc nâng cấp nó",
+                "2": "Những người cần tự động hóa không viết expression",
+                "3": "Bạn muốn agent biết thích ứng thay vì workflow hỏng ở các trường hợp ngoại lệ",
+                "4": "Bạn muốn cả nhóm xem agent đã làm gì, trực tiếp"
+            },
+            "chooseThem": {
+                "1": "Bạn cần chạy mọi thứ trên hạ tầng của riêng mình, miễn phí",
+                "2": "Nhóm của bạn muốn có JavaScript hoặc Python trong mọi workflow",
+                "3": "Bạn phụ thuộc vào quản lý phiên bản dựa trên Git cho tự động hóa"
+            },
+            "differences": {
+                "1": {
+                    "title": "Không node, không expression",
+                    "desc": "Workflow n8n là đồ thị các node, thường kèm expression JSON hoặc code, kể cả khi AI Workflow Builder soạn sẵn chúng. Agent của Rerun nhận công việc bằng lời thường, đăng nhập Gmail, Notion hay Stripe, và kết nối với hơn {connectors} ứng dụng cùng mọi máy chủ MCP."
+                },
+                "2": {
+                    "title": "Được host, cô lập, được bảo trì",
+                    "desc": "Tự host n8n nghĩa là phải vá lỗi, sao lưu và đảm bảo uptime, và gói Business của n8n chỉ dành cho tự host, giá €667 mỗi tháng. n8n Cloud thì tính phí theo mỗi lần thực thi. Mọi gói Rerun đều gồm một máy riêng, chiếc máy tính cô lập của bạn trên cloud nơi agent giữ tệp và cơ sở dữ liệu, được cập nhật sẵn cho bạn."
+                },
+                "3": {
+                    "title": "Phê duyệt không bắt bạn phải chờ",
+                    "desc": "n8n có thể tạm dừng một agent trước khi công cụ chạy và chờ trên Slack, Gmail, Teams hoặc chat của chính nó cho đến khi có người trả lời. Rerun cũng dừng lại để hỏi trong ứng dụng, và khi bật Autopilot, Chief of Staff, trợ lý điều hành các agent của bạn, sẽ trả lời theo quy tắc của bạn lúc bạn vắng mặt, không bao giờ với việc chi tiền hay xóa dữ liệu, rồi tóm tắt công việc và số giờ đã tiết kiệm cho bạn."
+                },
+                "4": {
+                    "title": "Không đếm số lần thực thi",
+                    "desc": "n8n Cloud đếm mọi lần thực thi workflow: 2.500 mỗi tháng ở Starter và 10.000 ở Pro. Một agent Rerun có thể chạy mỗi vài phút hoặc theo mỗi webhook, mà gói vẫn là {price} mỗi tháng."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn workflow bạn bảo trì nhiều nhất",
+                    "desc": "Mô tả kết quả mong muốn bằng lời đơn giản. Agent sẽ tự viết kế hoạch từ đó."
+                },
+                "2": {
+                    "title": "Kết nối ứng dụng và AI của bạn",
+                    "desc": "Đăng nhập cho từng ứng dụng, một token cho những ứng dụng yêu cầu, cùng với bất kỳ MCP server hoặc API nào. Dùng model của chúng tôi hoặc key của riêng bạn."
+                },
+                "3": {
+                    "title": "Chạy nó, rồi cho workflow nghỉ hưu",
+                    "desc": "Đặt lịch hoặc kích hoạt nó. Khi kết quả ổn định trong một tuần, bạn bớt đi một workflow phải bảo trì."
+                }
+            },
+            "theirPricing": "n8n Cloud tính phí theo mỗi lần thực thi workflow, từ 20 € mỗi tháng (trả theo năm) cho 2.500 lần thực thi và một dự án dùng chung ở Starter, hoặc 50 € cho 10.000 lần và ba dự án ở Pro. Business, giá 667 €, chỉ có bản tự lưu trữ. Community Edition miễn phí để tự lưu trữ, nhưng máy chủ, nâng cấp và bảo mật là việc của bạn. Rerun là một gói duy nhất từ {price} mỗi tháng, đã gồm máy riêng, và không bao giờ đếm lượt chạy.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế n8n không?",
+                    "answer": "Có, dành cho các đội muốn có kết quả mà không phải bảo trì workflow. n8n phù hợp với kỹ sư thích tự xây sơ đồ và tự lưu trữ. Các agent Rerun nhận mục tiêu bằng lời đơn giản và chạy trên một máy được bảo trì sẵn cho bạn."
+                },
+                "2": {
+                    "question": "Tôi có thể tự lưu trữ Rerun như n8n không?",
+                    "answer": "Mọi gói đều đã có một máy riêng, tách biệt. Hạ tầng chuyên dụng hoặc tự lưu trữ có ở gói Enterprise, hãy liên hệ chúng tôi tại help@rerun.build."
+                },
+                "3": {
+                    "question": "Rerun khác gì node AI Agent của n8n?",
+                    "answer": "Node của n8n là một bước trong workflow do bạn thiết kế và lưu trữ. Một agent Rerun là cả người làm việc: nó lên kế hoạch các bước, giữ bộ nhớ và tệp, chạy theo lịch riêng và hỏi bạn trước khi làm bất cứ việc rủi ro nào."
+                },
+                "4": {
+                    "question": "Rerun có tính phí theo mỗi lần thực thi không?",
+                    "answer": "Không. Rerun là một gói cố định từ {price} mỗi tháng và không bao giờ đếm lượt chạy."
+                },
+                "5": {
+                    "question": "Chuyện gì xảy ra khi một agent cần được duyệt lúc tôi vắng mặt?",
+                    "answer": "Nó dừng lại và hỏi, bạn nhận một email và trả lời trong ứng dụng. Ở các gói trả phí, bạn cũng có thể bật Autopilot: khi bạn vắng mặt, Chief of Staff, trợ lý điều hành các agent của bạn, sẽ trả lời câu hỏi của chúng và duyệt các hành động thường lệ theo quy tắc của bạn. Việc chi tiền và xóa dữ liệu luôn chờ bạn, và mọi quyết định đều được ghi lại."
+                },
+                "6": {
+                    "question": "Tôi có cần viết code khi dùng Rerun không?",
+                    "answer": "Không. Bạn mô tả công việc, kết nối ứng dụng và agent tự thiết lập. Lập trình viên vẫn có thể cắm bất kỳ MCP server hoặc API nào."
+                }
+            }
+        },
+        "lindy": {
+            "metaTitle": "Rerun và Lindy: giá cố định, AI của riêng bạn (2026)",
+            "metaDescription": "Rerun và Lindy về giá, credit, model. Lindy tính theo người dùng và tác vụ bằng credit; Rerun là một gói cố định, dùng gói ChatGPT hoặc Claude của bạn.",
+            "headline": "Rerun và Lindy",
+            "intro": "Lindy là một trợ lý AI mà đội của bạn dùng từ Slack và các ứng dụng của nó, tính phí theo người dùng đang hoạt động và bằng credit. Rerun mang đến cho đội của bạn các agent chạy trên gói AI của riêng bạn, trên một máy riêng, với một mức giá cố định.",
+            "verdict": "Chọn Lindy nếu đội của bạn sống trong Slack và muốn một trợ lý mà ai cũng có thể @mention, với hơn 1.500 tích hợp, ghi chú cuộc họp có sẵn và HIPAA kèm BAA đã ký ở gói Enterprise. Chọn Rerun nếu bạn muốn các agent có chi phí không tăng theo từng tác vụ hay từng người: một gói từ {price} mỗi tháng bao gồm agent không giới hạn, cả đội của bạn không tốn thêm phí, và AI chạy trên gói ChatGPT hoặc Claude bạn đang trả sẵn.",
+            "chooseRerun": {
+                "1": "Bạn không muốn mỗi tác vụ đều trừ vào số dư credit",
+                "2": "Bạn đã trả tiền cho ChatGPT hoặc Claude và muốn các agent dùng nó",
+                "3": "Bạn muốn bắt đầu từ hơn {templates} agent làm sẵn, hoặc nhờ một chuyên gia xây agent của bạn",
+                "4": "Một đội ba người không nên tốn ba gói đăng ký"
+            },
+            "chooseThem": {
+                "1": "Đội của bạn làm việc trong Slack và muốn @mention một trợ lý dùng chung",
+                "2": "Bạn cần HIPAA kèm BAA đã ký",
+                "3": "Bạn muốn có sẵn ghi âm và ghi chú cuộc họp"
+            },
+            "differences": {
+                "1": {
+                    "title": "Một gói cố định, không phải đồng hồ credit",
+                    "desc": "Ở Lindy, một credit giá 0,01 $ và mỗi tác vụ đều tiêu credit, từ 2 cho một yêu cầu thường ngày đến 2.500 cho một việc lớn, và Lindy tạm dừng các hành động dùng credit khi hết cho đến chu kỳ sau. Rerun là {price} mỗi tháng cho agent không giới hạn, và không bao giờ đếm lượt chạy."
+                },
+                "2": {
+                    "title": "AI bạn đã trả tiền sẵn",
+                    "desc": "Lindy cho bạn chọn model nhưng tính phí từng model bằng credit riêng của nó, không có cách nào được ghi rõ để dùng key của bạn. Ở Rerun, mỗi agent có thể đăng nhập bằng gói ChatGPT hoặc Claude của bạn, dùng key Anthropic, OpenAI, Google hoặc OpenRouter của bạn, hoặc chạy model Rerun có trong gói, và bạn có thể đổi theo từng agent."
+                },
+                "3": {
+                    "title": "Agent đến nơi đã được huấn luyện",
+                    "desc": "Bắt đầu từ hơn {templates} agent làm sẵn do cộng đồng và các chuyên gia xây dựng, hoặc nhờ một chuyên gia xây agent của bạn rồi bàn giao. Mỗi agent tiếp tục học từ những chỉnh sửa của bạn, và tất cả cùng đọc một bộ não công ty: ưu đãi, giá và giọng điệu của bạn."
+                },
+                "4": {
+                    "title": "Đội của bạn đã nằm trong giá",
+                    "desc": "Lindy tính phí mọi người dùng đang hoạt động trong workspace, từ 49,99 $ mỗi tháng cho mỗi người, nên một đội ba người bắt đầu khoảng 150 $. Ở Rerun, chỗ ngồi miễn phí và không giới hạn, nên đồng nghiệp duyệt email của một agent không cần gói đăng ký riêng."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn việc Lindy làm nhiều nhất",
+                    "desc": "Mô tả nó bằng lời đơn giản, hoặc cài agent làm sẵn đã làm đúng việc đó."
+                },
+                "2": {
+                    "title": "Kết nối ứng dụng và AI của bạn",
+                    "desc": "Đăng nhập cho từng ứng dụng, một token cho những ứng dụng yêu cầu. Đăng nhập bằng gói ChatGPT hoặc Claude của bạn, hoặc dùng key của riêng bạn."
+                },
+                "3": {
+                    "title": "Chạy cả hai trong một tuần",
+                    "desc": "Đặt agent vào cùng lịch hoặc cùng điều kiện kích hoạt, so sánh kết quả, rồi dừng dần Lindy."
+                }
+            },
+            "theirPricing": "Lindy tính phí theo người dùng đang hoạt động: gói miễn phí cho 50 $ credit hết hạn sau 7 ngày, và Team bắt đầu từ 49,99 $ mỗi tháng cho mỗi người dùng đang hoạt động với 5.000 credit mỗi người, dùng chung cho cả workspace, kèm các mức credit lớn hơn ở trên. Một credit giá 0,01 $, mỗi tác vụ đều tiêu credit, và khi về 0 Lindy tạm dừng các hành động dùng credit cho đến chu kỳ sau; quản trị viên có thể nạp thêm với 10 $ cho 1.000 credit. Rerun là một gói từ {price} mỗi tháng cho agent không giới hạn mà cả đội của bạn dùng, đã gồm chỗ ngồi, và không bao giờ đếm lượt chạy.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế Lindy không?",
+                    "answer": "Có. Cả hai đều cho bạn các agent AI làm việc trên các công cụ của bạn. Rerun tính một gói cố định thay vì chỗ ngồi cộng credit cho mỗi người dùng đang hoạt động, và chạy các agent của bạn trên gói ChatGPT hoặc Claude bạn đã trả sẵn, key của riêng bạn, hoặc credit đi kèm."
+                },
+                "2": {
+                    "question": "Rerun có dùng credit như Lindy không?",
+                    "answer": "Rerun không bao giờ đếm lượt chạy hay tác vụ. Gói có kèm một khoản credit nhỏ cho các model do Rerun lưu trữ, và các agent chạy trên gói ChatGPT, Claude hoặc API key của riêng bạn không tốn thêm gì ở phía Rerun."
+                },
+                "3": {
+                    "question": "Tôi có thể dùng gói ChatGPT hoặc Claude của mình với Rerun không?",
+                    "answer": "Có. Hãy đăng nhập một agent vào gói Claude hoặc ChatGPT của bạn và nó sẽ chạy trên đó, trong giới hạn sử dụng của chính gói đó. Hoặc dùng key Anthropic, OpenAI, Google hay OpenRouter. Lindy không ghi nhận cách nào tương đương."
+                },
+                "4": {
+                    "question": "Chuyện gì xảy ra khi một agent cần được duyệt lúc tôi vắng mặt?",
+                    "answer": "Nó dừng lại và hỏi, bạn nhận một email và trả lời trong ứng dụng. Ở các gói trả phí, bạn cũng có thể bật Autopilot: khi bạn vắng mặt, Chief of Staff, trợ lý điều hành các agent của bạn, sẽ trả lời câu hỏi của chúng và duyệt các hành động thường lệ theo quy tắc của bạn. Việc chi tiền và xóa dữ liệu luôn chờ bạn, và mọi quyết định đều được ghi lại."
+                },
+                "5": {
+                    "question": "Rerun có hoạt động bên trong Slack như Lindy không?",
+                    "answer": "Các agent Rerun đọc và đăng trong Slack thông qua một ứng dụng Slack bạn tạo một lần, nhưng bạn giao việc và trả lời câu hỏi của chúng trong ứng dụng Rerun. Nếu đội của bạn muốn một trợ lý để @mention trong Slack suốt ngày, Lindy được xây dựng cho điều đó."
+                },
+                "6": {
+                    "question": "Có dùng thử miễn phí không?",
+                    "answer": "Rerun có 5 ngày dùng thử miễn phí, cần nhập thẻ và hôm nay trừ 0 đô la, sau đó là một gói từ {price} mỗi tháng. Gói miễn phí của Lindy tặng 50 đô la credit, hết hạn sau 7 ngày."
+                }
+            }
+        },
+        "twin": {
+            "metaTitle": "Rerun và Twin: gói giá cố định gồm những gì (2026)",
+            "metaDescription": "Rerun và Twin (twin.so) đều giá cố định. So sánh gói cơ bản, browser agent 149 đô la, đồng đội và khách hàng, cùng model bạn chạy.",
+            "headline": "Rerun và Twin",
+            "intro": "Twin tạo agent từ một cuộc chat và chạy trên gói giá cố định, không có credit. Rerun cũng vậy, và còn cho mỗi agent một máy riêng, cả đội của bạn và model tùy bạn chọn.",
+            "verdict": "Twin đã bỏ credit, nên câu hỏi không còn là một lượt chạy tốn bao nhiêu mà là gói bao gồm những gì. Twin giá 29 đô la mỗi tháng cho agent, lịch chạy và kết nối ứng dụng, và 149 đô la cho browser agent, tìm kiếm lead và nghiên cứu chuyên sâu. Rerun giá {price} mỗi tháng, có máy riêng ngay từ gói đầu tiên, trình duyệt và màn hình desktop mà agent điều khiển như người thật, dữ liệu trả phí luôn hỏi trước khi chi, và cả đội của bạn được mời mà không tốn thêm. Chọn Twin nếu bạn làm một mình, phục vụ khách hàng và muốn dùng browser agent của họ; gói Store tinh chỉnh một agent cho mỗi khách hàng.",
+            "chooseRerun": {
+                "1": "Đồng đội của bạn cần dùng các agent, không chỉ khách hàng",
+                "2": "Bạn muốn tự chọn model, hoặc chạy bằng gói ChatGPT hay Claude bạn đã trả tiền",
+                "3": "Bạn muốn có trình duyệt và một máy tính thật ngay ở gói cơ bản, không phải trả 149 đô la",
+                "4": "Bạn muốn cài một trong hơn {templates} agent dựng sẵn thay vì tự hướng dẫn một agent trống"
+            },
+            "chooseThem": {
+                "1": "Phần lớn công việc là bấm qua các website không có API",
+                "2": "Bạn điều hành một agency và muốn một agent tinh chỉnh riêng cho từng khách hàng, kèm dashboard riêng",
+                "3": "Bạn muốn bắt đầu mà không cần nhập thẻ"
+            },
+            "differences": {
+                "1": {
+                    "title": "Một cỗ máy, không chỉ một trình duyệt",
+                    "desc": "Browser agent của Twin làm việc trong mọi website, ở gói 149 đô la. Trên Rerun, mỗi agent có một máy riêng từ {price} mỗi tháng: shell, tệp, hai cơ sở dữ liệu, trình duyệt và một desktop mà nó điều khiển như người thật cho các ứng dụng không có API."
+                },
+                "2": {
+                    "title": "Bạn chọn model",
+                    "desc": "Twin tự chuyển mỗi tác vụ cho model nó chọn, và không gói nào cho phép dùng khóa hay gói AI của riêng bạn. Trên Rerun, bạn chọn theo từng agent: model Rerun đã gồm trong gói, gói ChatGPT hay Claude của bạn, hoặc khóa Anthropic, OpenAI, Google hay OpenRouter, và bạn đổi lúc nào cũng được."
+                },
+                "3": {
+                    "title": "Đội của bạn, không chỉ khách hàng",
+                    "desc": "Twin mời được tối đa 5 khách hàng, mỗi người một dashboard, và nói rằng chỉ mình bạn cần dùng. Trên Rerun, chỗ ngồi miễn phí và không giới hạn: đồng đội dùng chung một board, ai cũng trả lời được khi agent dừng lại để hỏi, và khi bật Autopilot, Chief of Staff sẽ trả lời theo quy tắc của bạn lúc không có ai."
+                },
+                "4": {
+                    "title": "Dữ liệu lead có giá bạn duyệt",
+                    "desc": "Tìm kiếm lead, làm giàu dữ liệu và lập bản đồ doanh nghiệp địa phương của Twin nằm trong gói 149 đô la. Trên Rerun, email đã xác minh, số điện thoại, danh sách Google Maps và thứ hạng tìm kiếm có sẵn trong sản phẩm: agent báo giá cả lô, cho bạn xem chi phí từng dòng, và việc tra cứu chỉ chạy khi bạn duyệt."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn agent bạn chạy nhiều nhất",
+                    "desc": "Mô tả công việc của nó bằng lời thường, hoặc cài agent dựng sẵn đã làm đúng việc đó."
+                },
+                "2": {
+                    "title": "Kết nối các ứng dụng cũ, chọn model",
+                    "desc": "Đăng nhập một lần cho Gmail, Sheets hay Notion. Rồi chọn model: của chúng tôi, khóa của riêng bạn, hoặc gói ChatGPT hay Claude bạn đã trả tiền."
+                },
+                "3": {
+                    "title": "Mời những người trước giờ bị bỏ ngoài",
+                    "desc": "Đồng đội của bạn vào chung một board mà không tốn thêm, theo dõi các lượt chạy và trả lời agent khi nó hỏi."
+                }
+            },
+            "theirPricing": "Twin giá cố định, không có credit: Plus 29 đô la mỗi tháng cho agent không giới hạn, lượt chạy theo lịch, webhook và kết nối ứng dụng; Pro 149 đô la cho browser agent, tìm kiếm lead, nghiên cứu chuyên sâu, tạo ảnh và video, và dữ liệu bất động sản; Store từ 399 đô la cho một agent tinh chỉnh riêng cho mỗi khách hàng. Plus và Pro mời được tối đa 5 khách hàng, mỗi người một dashboard, và mọi gói đều có 7 ngày dùng thử không cần thẻ. Lưu ý tài liệu của Twin vẫn mô tả hệ thống credit cũ. Rerun là một gói từ {price} mỗi tháng cho agent không giới hạn, máy riêng, credit model và chỗ ngồi không giới hạn, kèm 5 ngày dùng thử.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải lựa chọn thay thế cho Twin không?",
+                    "answer": "Có, và hai bên giờ gần nhau hơn trước: cả hai đều tạo agent từ một mô tả đơn giản, chạy theo lịch hoặc theo sự kiện, và tính giá cố định không có credit. Rerun thêm máy riêng ngay ở gói cơ bản, quyền chọn model, chỗ ngồi miễn phí không giới hạn và hơn {templates} agent dựng sẵn."
+                },
+                "2": {
+                    "question": "Twin còn tính phí bằng credit không?",
+                    "answer": "Không còn trên trang giá, hiện ghi “Unlimited Plans. No Credits.” Tài liệu của họ vẫn mô tả các bậc credit cũ, nên hãy lấy các gói làm chuẩn: 29 đô la, 149 đô la và từ 399 đô la mỗi tháng."
+                },
+                "3": {
+                    "question": "Tôi có chọn được model trên Rerun không?",
+                    "answer": "Có, theo từng agent và thậm chí từng tác vụ theo lịch: model Rerun đã gồm trong gói, hoặc Claude, GPT, Gemini và nhiều model khác bằng gói đăng ký hay khóa của riêng bạn. Twin chọn model thay bạn."
+                },
+                "4": {
+                    "question": "Agent của Rerun có dùng được trình duyệt không?",
+                    "answer": "Có, ngay từ gói đầu tiên. Agent điều khiển trình duyệt trên máy riêng của mình và có thể điều khiển cả một desktop cho các ứng dụng không có API, bên cạnh hơn {connectors} ứng dụng chúng kết nối qua API. Browser agent của Twin được thiết kế riêng cho việc bấm nhiều trên rất nhiều website, ở gói 149 đô la."
+                },
+                "5": {
+                    "question": "Đồng đội của tôi có dùng được Rerun không?",
+                    "answer": "Có, và chỗ ngồi miễn phí, không giới hạn. Mọi người đều thấy các agent đang làm việc và trả lời được khi một agent dừng lại để hỏi. Lời mời của Twin dành cho khách hàng có dashboard riêng, không dành cho đồng đội."
+                }
+            }
+        },
+        "dust": {
+            "metaTitle": "Rerun và Dust: giá cố định, mọi app, seat miễn phí (2026)",
+            "metaDescription": "Rerun và Dust về chỗ ngồi, credit và connector. Dust tính giá từng chỗ và đo đếm tự động hóa; Rerun chỉ một gói giá cố định, không giới hạn chỗ ngồi.",
+            "headline": "Rerun và Dust",
+            "intro": "Dust cho mỗi người các agent hiểu tài liệu công ty, tính giá theo chỗ ngồi và credit. Rerun cho đội của bạn các agent tự chạy công việc, trên máy riêng, với một mức giá cố định.",
+            "verdict": "Chọn Dust khi việc chính là trả lời từ kiến thức công ty trên Notion, Drive và Slack, cho một đội lớn cần SSO, SOC 2 Type II và lưu trữ ở EU hoặc Mỹ. Chọn Rerun khi agent cần tự vận hành công việc, theo lịch hoặc webhook, trên hơn {connectors} ứng dụng, mọi lượt chạy đều hiển thị cho cả đội với chỗ ngồi miễn phí, với giá {price} mỗi tháng thay vì một chỗ ngồi và một hạn mức credit cho mỗi người.",
+            "chooseRerun": {
+                "1": "Agent cần hành động theo lịch, và cả đội cần xem các lượt chạy",
+                "2": "Bạn cần hơn 3 connector mà không cần hợp đồng doanh nghiệp",
+                "3": "Các lượt chạy tự động không nên bị tính theo từng credit",
+                "4": "Bạn không muốn trả tiền cho đồng nghiệp chỉ trả lời agent hai lần một tuần"
+            },
+            "chooseThem": {
+                "1": "Việc chính là tìm kiếm và trả lời trên tài liệu của công ty",
+                "2": "Bạn cần lưu trữ dữ liệu tại EU, SSO và SOC 2 Type II ngay hôm nay",
+                "3": "Bạn đang triển khai một trợ lý cho cả công ty"
+            },
+            "differences": {
+                "1": {
+                    "title": "Tự động hóa không bị đo đếm",
+                    "desc": "Dust tính phí mức dùng không ai gõ, như một lệnh gọi API hay một lượt chạy trigger, ở mức 0,01 đô la mỗi credit, và trigger webhook chạy tối đa 42 lần mỗi ngày. Trên Rerun, lượt chạy theo lịch và webhook không tốn thêm: gói giá {price} mỗi tháng, lượt chạy không bao giờ bị đếm và lịch có thể chạy mỗi phút."
+                },
+                "2": {
+                    "title": "Mọi ứng dụng trên mọi gói",
+                    "desc": "Gói tự đăng ký của Dust kết nối tối đa 3 nguồn dữ liệu và 5 máy chủ MCP từ xa. Mọi gói Rerun đều dùng được hơn {connectors} ứng dụng, đăng nhập một lần cho Gmail, Drive, Notion hay Stripe và một token cho phần còn lại, cùng mọi máy chủ MCP."
+                },
+                "3": {
+                    "title": "Các lượt chạy cả đội đều thấy",
+                    "desc": "Trên Dust, “triggers belong to the member who created them” và lượt chạy nằm trong lịch sử của người đó trừ khi họ lưu cuộc trò chuyện vào một Pod. Trên Rerun, mọi tác vụ định kỳ của mọi agent nằm trong một danh sách Tác vụ định kỳ chung của workspace, kèm lượt chạy kế tiếp, và đồng đội nào cũng trả lời được khi agent dừng lại để hỏi."
+                },
+                "4": {
+                    "title": "Chỗ ngồi miễn phí, và kiến thức được chia sẻ",
+                    "desc": "Dust tính phí từng người dùng, mỗi người có hạn mức credit riêng và không cộng dồn sang kỳ sau. Trên Rerun, số ghế miễn phí và không giới hạn, và mọi agent đều đọc cùng một bộ não công ty, nơi chứa sản phẩm, bảng giá, thị trường và giọng điệu của bạn, bên cạnh bộ nhớ và tệp riêng của agent."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Chọn agent mà nhóm bạn gọi nhiều nhất",
+                    "desc": "Mô tả công việc của nó bằng lời thường, hoặc cài một agent dựng sẵn đã làm đúng việc đó."
+                },
+                "2": {
+                    "title": "Kết nối cùng những nguồn dữ liệu",
+                    "desc": "Notion, Drive, Gmail và hơn {connectors} ứng dụng khác, không giới hạn số connector và không có thêm đồng hồ đo credit."
+                },
+                "3": {
+                    "title": "Đặt lịch chạy và mời mọi người",
+                    "desc": "Đặt lịch hoặc webhook, rồi mời cả nhóm không mất thêm phí để theo dõi các lượt chạy và trả lời agent."
+                }
+            },
+            "theirPricing": "Dust tính phí theo từng ghế: Pro là 24 € mỗi tháng nếu thanh toán theo năm hoặc 30 € nếu theo tháng với 8.000 credit, Max là 120 € hoặc 150 € với 40.000 credit, chưa gồm VAT, và ghế miễn phí nhận 500 credit một lần. Credit không cộng dồn, việc dùng tự động tính $0,01 mỗi credit, và gói tự phục vụ kết nối tối đa 3 nguồn dữ liệu và 5 máy chủ MCP từ xa. Rerun là một gói từ {price} mỗi tháng với agent không giới hạn, số ghế không giới hạn và không giới hạn connector.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế cho Dust không?",
+                    "answer": "Với những nhóm muốn agent tự làm việc, thì có. Dust mạnh nhất ở việc trả lời từ kiến thức công ty ngay trong cuộc trò chuyện. Agent của Rerun chạy theo lịch hoặc webhook, trên hơn {connectors} ứng dụng, trên một máy riêng, với một mức giá cố định."
+                },
+                "2": {
+                    "question": "Rerun có tính phí theo ghế như Dust không?",
+                    "answer": "Không. Ghế miễn phí và không giới hạn trong gói Rerun trả phí, và không có hạn mức credit nào phải theo dõi. Bạn trả cho agent và credit model, còn lượt chạy không bao giờ bị tính."
+                },
+                "3": {
+                    "question": "Rerun có tìm kiếm được tài liệu công ty như Dust không?",
+                    "answer": "Agent đọc Notion, Google Drive, Gmail và các ứng dụng khác thông qua kết nối của chúng, và workspace giữ một bộ não công ty mà mọi agent đều đọc, gồm các trang bạn đã duyệt về doanh nghiệp của mình. Nếu cần tìm kiếm trên toàn bộ tài liệu của công ty, có phân quyền, Dust được xây dựng riêng cho việc đó."
+                },
+                "4": {
+                    "question": "Một agent Rerun có thể chạy thường xuyên đến mức nào?",
+                    "answer": "Thường xuyên như công việc cần: một lịch chạy có thể kích hoạt mỗi phút, và webhook không bị giới hạn. Trình kích hoạt webhook của Dust mặc định chạy tối đa 42 lần mỗi 24 giờ."
+                },
+                "5": {
+                    "question": "Có dùng thử miễn phí không?",
+                    "answer": "Rerun có 5 ngày dùng thử miễn phí, cần có thẻ và hôm nay thu $0, sau đó là một gói từ {price} mỗi tháng."
+                }
+            }
+        },
+        "squad": {
+            "metaTitle": "Rerun và Squad: một gói, đã gồm AI (2026)",
+            "metaDescription": "So sánh Rerun và Squad (squad.so) về giá và model. Squad $99 mỗi tháng, chưa gồm gói AI bạn tự mang; Rerun rẻ hơn và đã gồm credit model.",
+            "headline": "Rerun và Squad",
+            "intro": "Squad cho bạn thuê đồng đội AI và yêu cầu bạn tự mang AI đến. Rerun là toàn bộ workspace nơi họ làm việc, đã gồm credit model: thư viện agent cài sẵn, hơn {connectors} ứng dụng, và một board để bạn xem công việc diễn ra.",
+            "verdict": "Squad và Rerun trông giống nhau: agent trên một máy tính đám mây, có phê duyệt và nhật ký lượt chạy. Khác biệt nằm ở hóa đơn và những gì đi kèm. Squad $99 mỗi tháng, chưa gồm gói AI mà nó đề xuất ở mức $100 đến $200, nên mức sàn thực tế khoảng $200. Rerun là {price} mỗi tháng đã gồm credit model, hơn {templates} agent dựng sẵn, hơn {connectors} ứng dụng và các chuyên gia dựng agent giúp bạn. Hãy chọn Squad nếu bạn muốn gộp nhiều tài khoản AI kèm phương án dự phòng, hoặc cấp cho mỗi đồng đội một hộp thư email riêng.",
+            "chooseRerun": {
+                "1": "Bạn không muốn mua gói AI $100 trước khi agent đầu tiên chạy",
+                "2": "Bạn muốn cài một trong hơn {templates} agent dựng sẵn hơn là tự viết yêu cầu cho một agent trống",
+                "3": "Bạn cần hơn 70 tích hợp",
+                "4": "Bạn muốn một chuyên gia dựng agent và bàn giao sẵn sàng chạy"
+            },
+            "chooseThem": {
+                "1": "Bạn muốn gộp nhiều tài khoản AI và chuyển sang tài khoản khác khi một tài khoản hết hạn mức",
+                "2": "Bạn muốn mỗi đồng đội có địa chỉ email và hộp thư riêng",
+                "3": "Bạn muốn một Chief of Staff AI cùng thiết kế đội ngũ với bạn"
+            },
+            "differences": {
+                "1": {
+                    "title": "Một hóa đơn thay vì hai",
+                    "desc": "Squad thu $99 mỗi tháng cho nền tảng, và công việc chạy trên gói AI bạn tự mang, mà nó đề xuất ở mức $100 đến $200. Rerun là {price} mỗi tháng đã gồm credit model, và dùng gói của riêng bạn là một lựa chọn, không phải điều kiện bắt buộc."
+                },
+                "2": {
+                    "title": "Agent đến nơi là đã được huấn luyện",
+                    "desc": "Rerun mở đầu với hơn {templates} agent dựng sẵn do cộng đồng và các chuyên gia xây dựng: cài một agent, trỏ nó vào công cụ của bạn, đổi những phần thuộc về bạn. Agent giữ tệp, cơ sở dữ liệu và các chỉnh sửa của bạn trên máy của nó, và đọc một bộ não công ty mà cả workspace dùng chung."
+                },
+                "3": {
+                    "title": "Nhiều công cụ của bạn hơn, ngay từ trình duyệt",
+                    "desc": "Squad kết nối hơn 70 công cụ. Rerun kết nối hơn {connectors} ứng dụng, đăng nhập cho Gmail, Notion, Stripe hay Linear và token cho phần còn lại, cùng mọi máy chủ MCP, và chạy mỗi agent trên model bạn chọn: model Rerun đã gồm trong gói, gói Claude hoặc ChatGPT của bạn, hoặc khóa riêng của bạn."
+                },
+                "4": {
+                    "title": "Cả nhóm trên cùng một board",
+                    "desc": "Mời nhóm của bạn không mất thêm phí, chia agent theo Box, và mọi người cùng xem một board trực tiếp. Khi một agent dừng lại để hỏi trước một việc quan trọng, đồng đội nào cũng có thể trả lời, và khi bật Autopilot, Chief of Staff sẽ trả lời theo quy tắc của bạn lúc không có ai."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Bắt đầu từ một agent, không phải trang trống",
+                    "desc": "Cài một agent dựng sẵn từ thư viện, hoặc mô tả công việc bằng lời thường và để nó tự viết hướng dẫn và skill."
+                },
+                "2": {
+                    "title": "Kết nối cùng các ứng dụng, chọn model",
+                    "desc": "Đăng nhập cho Gmail, Stripe hay Notion. Chạy bằng credit Rerun, khóa API của riêng bạn, hoặc gói ChatGPT hay Claude mà bạn vẫn mang theo cho Squad."
+                },
+                "3": {
+                    "title": "Xem nó trên board, rồi hủy",
+                    "desc": "Nó làm việc trên máy của mình, theo lịch hoặc theo trigger, và mỗi lượt chạy sáng lên trên board mà nhóm bạn theo dõi. Hãy hủy Squad khi một tuần chạy cho kết quả ổn."
+                }
+            },
+            "theirPricing": "Squad $99 mỗi tháng cho đồng đội AI không giới hạn, một máy tính đám mây riêng cho cả squad và hơn 70 tích hợp, với hộp thư email mỗi đồng đội $10 mỗi tháng. Công việc chạy trên gói AI bạn tự mang, mà Squad đề xuất ở mức $100 đến $200 mỗi tháng, nên mức sàn thực tế khoảng $200. Squad có bảo đảm hoàn tiền trong 7 ngày thay vì dùng thử miễn phí. Rerun là một gói từ {price} mỗi tháng với máy riêng, credit model, số ghế không giới hạn và hơn {templates} agent dựng sẵn, cùng 5 ngày dùng thử miễn phí.",
+            "faq": {
+                "1": {
+                    "question": "Rerun có phải là lựa chọn thay thế cho Squad không?",
+                    "answer": "Có, và nó mang lại nhiều hơn quanh các agent: thư viện hơn {templates} agent dựng sẵn, các chuyên gia dựng một agent cho bạn, hơn {connectors} ứng dụng, và một board trực tiếp. Giá từ {price} mỗi tháng đã gồm credit model, nên không phải mua thêm gì trước khi agent có thể làm việc."
+                },
+                "2": {
+                    "question": "Squad thực sự tốn bao nhiêu?",
+                    "answer": "Squad $99 mỗi tháng, và công việc chạy trên gói AI bạn tự mang. Squad đề xuất ChatGPT ở mức $100 đến $200 mỗi tháng, nên mức sàn thực tế gần $200, cộng thêm $10 mỗi tháng cho mỗi hộp thư của đồng đội."
+                },
+                "3": {
+                    "question": "Tôi nhận được gì mà Squad không bán?",
+                    "answer": "Thư viện hơn {templates} agent để cài thay vì tự viết yêu cầu, mạng lưới chuyên gia dựng và bàn giao agent cho bạn, hơn {connectors} ứng dụng cùng mọi máy chủ MCP, và dữ liệu khách hàng tiềm năng đã xác minh, số điện thoại, danh sách Google Maps và thứ hạng tìm kiếm mà agent sẽ hỏi trước khi chi tiền."
+                },
+                "4": {
+                    "question": "Tôi có thể mang gói ChatGPT hoặc Claude của mình sang Rerun không?",
+                    "answer": "Có, và đây là tùy chọn. Mọi gói đều kèm credit model, nên agent chạy được ngay từ ngày đầu. Nếu bạn đã trả tiền cho Claude hoặc ChatGPT, bạn có thể đăng nhập một agent vào đó, hoặc dùng khóa API của riêng bạn, và mỗi agent có thể chạy trên một model khác nhau."
+                },
+                "5": {
+                    "question": "Rerun có cấp cho agent một chiếc máy tính như Squad không?",
+                    "answer": "Có. Workspace của bạn có một máy tính riêng, cô lập trên đám mây đi kèm gói, nơi agent giữ tệp, cơ sở dữ liệu và bộ nhớ giữa các lượt chạy, và nhiều agent có thể dùng chung để làm cùng một dự án. Squad cũng cấp cho mỗi squad một máy tính đám mây, với hồ sơ trình duyệt riêng cho từng đồng đội."
+                },
+                "6": {
+                    "question": "Có dùng thử miễn phí không?",
+                    "answer": "Rerun có 5 ngày dùng thử miễn phí, cần có thẻ và hôm nay thu $0. Squad yêu cầu bạn trả tháng đầu tiên và thay vào đó có bảo đảm hoàn tiền trong 7 ngày."
+                }
+            }
+        }
+    },
+    "howItWorks": {
+        "step": "Bước {number}",
+        "steps": {
+            "job": {
+                "title": "Giao việc cho coworker của bạn",
+                "desc": "Mô tả công việc bằng lời của bạn. Nó tự thiết lập."
+            },
+            "stack": {
+                "title": "Kết nối công cụ và AI của bạn",
+                "desc": "Gmail, Slack, Notion, mỗi cái chỉ một cú nhấp. Chạy trên Claude, ChatGPT hoặc gói của riêng bạn."
+            },
+            "work": {
+                "title": "Nó làm việc thay bạn",
+                "desc": "Nó chạy theo lịch hoặc theo trigger. Bạn thức dậy khi việc đã xong."
+            }
+        },
+        "job": {
+            "chaseInvoices": {
+                "title": "Nhắc thanh toán hóa đơn",
+                "meta": "Mỗi thứ Hai"
+            },
+            "replyToLeads": {
+                "title": "Trả lời lead",
+                "meta": "Mỗi khi có email mới"
+            },
+            "findLeads": {
+                "title": "Tìm 20 lead mới",
+                "meta": "Mỗi ngày, 8:00"
+            }
+        },
+        "work": {
+            "title": "Sáng nay",
+            "running": "Đang chạy",
+            "runs": {
+                "sortInbox": "Phân loại hộp thư",
+                "chaseInvoices": "Nhắc 2 hóa đơn",
+                "weeklyReport": "Viết báo cáo tuần"
+            }
+        }
+    }
+}

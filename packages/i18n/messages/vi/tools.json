@@ -1,0 +1,415 @@
+{
+    "labels": {
+        "shell_exec": "Terminal",
+        "fs_read": "Đọc tệp",
+        "fs_write": "Ghi tệp",
+        "fs_edit": "Sửa tệp",
+        "fs_list": "Liệt kê tệp",
+        "fs_search": "Tìm tệp",
+        "shared_read": "Đọc tệp dùng chung",
+        "shared_write": "Ghi tệp dùng chung",
+        "shared_edit": "Sửa tệp dùng chung",
+        "shared_list": "Liệt kê tệp dùng chung",
+        "shared_search": "Tìm tệp dùng chung",
+        "browser_navigate": "Duyệt web",
+        "computer": "Đã dùng máy tính của nó",
+        "computer_open_app": "Đã mở một ứng dụng",
+        "web_fetch": "Lấy trang",
+        "web_search": "Tìm kiếm web",
+        "WebSearch": "Tìm kiếm web",
+        "leads_people_search": "Tìm người",
+        "leads_email_find": "Tìm email",
+        "leads_email_verify": "Xác minh email",
+        "leads_phone_find": "Tìm số điện thoại",
+        "google_serp": "Kết quả Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Dữ liệu trả phí",
+        "paid_data_catalog": "Danh mục dữ liệu trả phí",
+        "paid_data_read": "Đọc dữ liệu trả phí",
+        "tool_result_read": "Đọc kết quả đầy đủ",
+        "download": "Tải xuống",
+        "memory_write": "Lưu vào bộ nhớ",
+        "memory_recall": "Nhớ lại",
+        "brain_search": "Tìm trong Brain",
+        "brain_read": "Đọc Brain",
+        "brain_propose": "Đề xuất cho Brain",
+        "brain_write": "Ghi vào Brain",
+        "brain_delete": "Xóa khỏi Brain",
+        "brain_proposals": "Xem các thay đổi của Brain",
+        "brain_decide": "Quyết định một thay đổi của Brain",
+        "vision_analyze": "Phân tích hình ảnh",
+        "delegate_tasks": "Giao tác vụ",
+        "call_agent": "Gọi coworker",
+        "team_status": "Trạng thái nhóm",
+        "team_list_schedules": "Liệt kê lịch của một coworker",
+        "team_list_triggers": "Liệt kê trigger của một coworker",
+        "team_list_runs": "Liệt kê lượt chạy của một coworker",
+        "team_get_run": "Đọc một lượt chạy của coworker",
+        "ai_status": "Kiểm tra nhà cung cấp AI",
+        "schedule_list": "Liệt kê lịch",
+        "schedule_create": "Tạo lịch",
+        "schedule_update": "Cập nhật lịch",
+        "schedule_delete": "Xóa lịch",
+        "trigger_list": "Liệt kê trigger",
+        "trigger_create": "Tạo trigger",
+        "trigger_get": "Đọc trigger",
+        "trigger_update": "Cập nhật trigger",
+        "trigger_rotate_token": "Đổi khóa bí mật của trigger",
+        "trigger_delete": "Xóa trigger",
+        "skill_list": "Liệt kê skill",
+        "skill_read": "Đọc skill",
+        "skill_read_file": "Đọc tệp skill",
+        "skill_write_file": "Ghi tệp skill",
+        "skill_delete_file": "Xóa tệp skill",
+        "skill_create": "Tạo skill",
+        "skill_import": "Nhập skill",
+        "skill_edit": "Sửa skill",
+        "skill_update": "Cập nhật skill",
+        "skill_delete": "Xóa skill",
+        "skill_propose": "Đề xuất skill",
+        "skill_brain_list": "Liệt kê skill của Brain",
+        "skill_brain_join": "Dùng skill của Brain",
+        "skill_share": "Chia sẻ skill lên Brain",
+        "soul_update": "Cập nhật tính cách",
+        "verbosity_set": "Điều chỉnh độ dài câu trả lời",
+        "tool_install": "Cài công cụ",
+        "mcp_register": "Kết nối tích hợp",
+        "mcp_login": "Đăng nhập vào tích hợp",
+        "mcp_login_complete": "Hoàn tất đăng nhập",
+        "mcp_status": "Trạng thái tích hợp",
+        "mcp_search": "Tìm công cụ",
+        "tool_search": "Tìm công cụ",
+        "ToolSearch": "Tìm công cụ",
+        "card_table": "Hiện một bảng",
+        "card_file": "Hiện một tệp",
+        "image_generation": "Tạo một hình ảnh",
+        "table_view_save": "Lưu một chế độ xem bảng",
+        "table_view_delete": "Xóa một chế độ xem bảng",
+        "rerun_hub_service_search": "Tìm ứng dụng",
+        "rerun_hub_service_details": "Chi tiết ứng dụng",
+        "rerun_hub_service_install": "Cài ứng dụng",
+        "rerun_hub_service_list_installed": "Liệt kê ứng dụng",
+        "rerun_hub_service_uninstall": "Gỡ ứng dụng",
+        "rerun_hub_publish_file": "Xuất bản tệp",
+        "rerun_hub_unpublish_file": "Hủy xuất bản tệp",
+        "rerun_hub_list_published": "Liệt kê tệp đã xuất bản",
+        "task_complete": "Hoàn tất tác vụ",
+        "list_spaces": "Liệt kê Boxes",
+        "list_agents": "Liệt kê coworker",
+        "get_agent": "Đọc coworker",
+        "create_agent": "Tạo coworker",
+        "update_agent": "Cập nhật coworker",
+        "delete_agent": "Xóa coworker",
+        "list_ai_connections": "Liệt kê nhà cung cấp AI",
+        "set_default_model": "Đặt model mặc định",
+        "list_skills": "Liệt kê skill",
+        "get_skill": "Đọc skill",
+        "upsert_skill": "Ghi skill",
+        "delete_skill": "Xóa skill",
+        "list_brain_skills": "Liệt kê skill của Brain",
+        "share_skill_to_brain": "Chia sẻ skill lên Brain",
+        "set_brain_skill_audience": "Chọn ai dùng một skill",
+        "delete_brain_skill": "Xóa skill của Brain",
+        "list_schedules": "Liệt kê tác vụ theo lịch",
+        "upsert_schedule": "Đặt lịch cho tác vụ",
+        "run_schedule_now": "Chạy tác vụ ngay",
+        "delete_schedule": "Xóa tác vụ theo lịch",
+        "list_runs": "Liệt kê lượt chạy",
+        "get_run": "Đọc lượt chạy",
+        "cancel_run": "Dừng lượt chạy",
+        "search_connectors": "Tìm ứng dụng",
+        "list_agent_connectors": "Liệt kê ứng dụng",
+        "attach_connector": "Thêm ứng dụng",
+        "detach_connector": "Gỡ ứng dụng",
+        "list_vault": "Đọc Vault",
+        "attach_vault_entry": "Cho mượn từ Vault",
+        "detach_vault_entry": "Thu hồi từ Vault",
+        "share_vault_entry": "Chia sẻ mục Vault",
+        "rename_vault_entry": "Đổi tên mục Vault",
+        "delete_vault_entry": "Xóa mục Vault",
+        "add_vault_entry": "Thêm vào Vault",
+        "open_vault": "Mở Vault",
+        "send_message": "Nhắn tin cho coworker",
+        "list_pending_cards": "Đọc hộp thư của bạn",
+        "answer_card": "Trả lời thẻ",
+        "create_boxes": "Tạo Boxes",
+        "build_team": "Xây dựng nhóm",
+        "write_agent": "Đang viết SOUL và phần cài đặt",
+        "rename_box": "Đổi tên Box",
+        "delete_box": "Xóa Box",
+        "focus_agent": "Mở coworker",
+        "show_agents": "Hiện coworker",
+        "open_connector_setup": "Mở phần thiết lập ứng dụng",
+        "offer_subscription": "Đề xuất gói AI của bạn",
+        "open_settings": "Mở cài đặt",
+        "recenter_board": "Căn giữa board",
+        "open_brain_page": "Mở Brain",
+        "read_attachment": "Đọc tệp đính kèm",
+        "search_docs": "Tìm trong tài liệu",
+        "rerun_hub_search_docs": "Tìm trong tài liệu",
+        "analyze_website": "Đọc website",
+        "save_company_website": "Lưu website công ty",
+        "save_profile": "Lưu hồ sơ",
+        "save_needs": "Lưu nhu cầu",
+        "list_templates": "Duyệt mẫu",
+        "propose_plan": "Viết kế hoạch",
+        "install_template": "Cài mẫu",
+        "install_shared_agent": "Cài coworker được chia sẻ",
+        "open_template_card": "Mở mẫu",
+        "start_agent_setup": "Bàn giao việc thiết lập",
+        "open_checkout": "Bắt đầu dùng thử",
+        "open_template_purchase": "Mua mẫu",
+        "ask_choice": "Đã hỏi người dùng",
+        "ask_either": "Đã hỏi người dùng",
+        "ask_input": "Đã hỏi người dùng",
+        "show_templates": "Đã hiện các mẫu",
+        "show_plan": "Đã hiện kế hoạch",
+        "show_starter_pack": "Đã hiện gói khởi đầu",
+        "contact_team": "Đã đề xuất liên hệ đội ngũ",
+        "ask_user": "Đã hỏi người dùng",
+        "request_approval": "Đã yêu cầu phê duyệt",
+        "suggest_service": "Đã gợi ý một ứng dụng",
+        "request_secret": "Đã yêu cầu thông tin đăng nhập",
+        "request_mcp_sign_in": "Đã nhờ bạn đăng nhập vào một máy chủ MCP",
+        "request_takeover": "Đã nhờ bạn tiếp quản trình duyệt",
+        "request_spend": "Đã xin chi credit",
+        "notify_user": "Đã thông báo cho bạn",
+        "install_complete": "Đã hoàn tất thiết lập",
+        "remote_computers": "Đã xem các máy tính được liên kết",
+        "remote_exec": "{program, select, none {Đã chạy một lệnh} other {Đã chạy {program}}} trên #{computer}",
+        "request_computer_access": "Đã xin dùng #{computer}",
+        "request_computer_link": "Đã nhờ liên kết máy tính của bạn",
+        "remote_job": "Đã kiểm tra một tác vụ trên #{computer}",
+        "remote_file_list": "Đã liệt kê tệp trên #{computer}",
+        "remote_file_read": "Đã đọc một tệp trên #{computer}",
+        "remote_file_write": "Đã ghi một tệp trên #{computer}",
+        "remote_transfer": "Đã sao chép một tệp với #{computer}",
+        "remote_screen": "{action, select, look {Đã xem #{computer}} click {Đã bấm trên #{computer}} double_click {Đã bấm trên #{computer}} right_click {Đã bấm trên #{computer}} type {Đã gõ trên #{computer}} key {Đã nhấn phím trên #{computer}} scroll {Đã cuộn trên #{computer}} done {Đã trả lại màn hình của #{computer}} other {Đã dùng màn hình của #{computer}}}",
+        "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}"
+    },
+    "activities": {
+        "shell_exec": "Đang chạy một lệnh",
+        "fs_read": "Đang đọc một tệp",
+        "fs_write": "Đang ghi một tệp",
+        "fs_edit": "Đang sửa một tệp",
+        "fs_list": "Đang liệt kê tệp",
+        "fs_search": "Đang tìm tệp",
+        "shared_read": "Đang đọc một tệp dùng chung",
+        "shared_write": "Đang ghi một tệp dùng chung",
+        "shared_edit": "Đang sửa một tệp dùng chung",
+        "shared_list": "Đang liệt kê tệp dùng chung",
+        "shared_search": "Đang tìm tệp dùng chung",
+        "browser_navigate": "Đang duyệt web",
+        "computer": "Đang dùng máy tính của nó",
+        "computer_open_app": "Đang mở một ứng dụng",
+        "web_fetch": "Đang đọc một trang",
+        "web_search": "Đang tìm kiếm trên web",
+        "WebSearch": "Đang tìm kiếm trên web",
+        "leads_people_search": "Đang tìm người",
+        "leads_email_find": "Đang tìm một email",
+        "leads_email_verify": "Đang xác minh một email",
+        "leads_phone_find": "Đang tìm một số điện thoại",
+        "google_serp": "Đang tìm trên Google",
+        "google_maps_search": "Đang tìm trên Google Maps",
+        "download": "Đang tải xuống",
+        "memory_write": "Đang lưu vào bộ nhớ",
+        "memory_recall": "Đang nhớ lại",
+        "brain_search": "Đang tìm trong Brain",
+        "brain_read": "Đang đọc Brain",
+        "brain_propose": "Đang đề xuất một thay đổi cho Brain",
+        "brain_write": "Đang ghi vào Brain",
+        "vision_analyze": "Đang xem một hình ảnh",
+        "image_generation": "Đang tạo một hình ảnh",
+        "delegate_tasks": "Đang giao tác vụ",
+        "call_agent": "Đang gọi một coworker",
+        "team_status": "Đang kiểm tra nhóm",
+        "team_list_runs": "Đang đọc các lượt chạy của một coworker",
+        "team_get_run": "Đang đọc một lượt chạy của coworker",
+        "ai_status": "Đang kiểm tra nhà cung cấp AI",
+        "skill_read": "Đang đọc một skill",
+        "skill_read_file": "Đang đọc một skill",
+        "skill_create": "Đang tạo một skill",
+        "skill_edit": "Đang sửa một skill",
+        "skill_update": "Đang cập nhật một skill",
+        "skill_brain_join": "Đang lấy một skill từ Brain",
+        "skill_share": "Đang chia sẻ một skill lên Brain",
+        "mcp_search": "Đang tìm công cụ",
+        "tool_search": "Đang tìm công cụ",
+        "ToolSearch": "Đang tìm công cụ",
+        "rerun_hub_service_search": "Đang tìm ứng dụng",
+        "rerun_hub_service_install": "Đang cài đặt một ứng dụng",
+        "list_agents": "Đang xem nhóm",
+        "create_agent": "Đang tạo một coworker",
+        "update_agent": "Đang cập nhật một coworker",
+        "send_message": "Đang nhắn một coworker",
+        "list_pending_cards": "Đang đọc hộp thư của bạn",
+        "answer_card": "Đang trả lời một thẻ",
+        "build_team": "Đang xây dựng nhóm",
+        "search_docs": "Đang tìm trong tài liệu",
+        "rerun_hub_search_docs": "Đang tìm trong tài liệu",
+        "analyze_website": "Đang đọc trang web",
+        "save_company_website": "Đang đọc trang web của công ty",
+        "list_templates": "Đang duyệt các mẫu",
+        "propose_plan": "Đang viết kế hoạch",
+        "install_template": "Đang cài một mẫu",
+        "remote_computers": "Đang xem các máy tính đã liên kết",
+        "remote_exec": "{program, select, none {Đang chạy một lệnh} other {Đang chạy {program}}} trên #{computer}",
+        "remote_screen": "{action, select, look {Đang xem #{computer}} type {Đang gõ trên #{computer}} done {Đang trả lại màn hình của #{computer}} other {Đang dùng màn hình của #{computer}}}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Đang tìm người",
+            "email": {
+                "find": "Đang tìm email",
+                "verify": "Đang xác minh email"
+            },
+            "phone": {
+                "find": "Đang tìm số điện thoại"
+            },
+            "enrich": "Đang bổ sung thông tin người",
+            "identity": {
+                "resolve": "Đang tìm hồ sơ LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Đang tìm công ty",
+            "enrich": "Đang bổ sung thông tin công ty",
+            "similar": "Đang tìm công ty tương tự",
+            "jobs": {
+                "search": "Đang đọc tin tuyển dụng"
+            },
+            "news": "Đang đọc tin tức công ty"
+        },
+        "google": {
+            "serp": {
+                "organic": "Đang đọc kết quả Google",
+                "maps": "Đang tìm trên Google Maps",
+                "local": "Đang đọc thứ hạng địa phương",
+                "news": "Đang đọc Google News"
+            },
+            "keywords": {
+                "volume": "Đang kiểm tra lượng tìm kiếm",
+                "ideas": "Đang tìm ý tưởng từ khóa",
+                "trends": "Đang đọc Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Đang đọc backlink",
+                "list": "Đang liệt kê backlink"
+            },
+            "anchors": {
+                "list": "Đang đọc anchor text"
+            },
+            "url": {
+                "metrics": "Đang kiểm tra độ uy tín tên miền"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Đang đọc LinkedIn",
+                "posts": "Đang đọc bài đăng LinkedIn"
+            },
+            "company": {
+                "profile": "Đang đọc LinkedIn"
+            },
+            "post": {
+                "detail": "Đang đọc bài đăng LinkedIn",
+                "comments": "Đang đọc bình luận LinkedIn",
+                "reactions": "Đang đọc lượt phản ứng LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Đang đọc TikTok",
+                "videos": "Đang đọc video TikTok"
+            },
+            "search": {
+                "users": "Đang tìm trên TikTok",
+                "videos": "Đang tìm trên TikTok"
+            },
+            "video": {
+                "detail": "Đang đọc video TikTok",
+                "comments": "Đang đọc bình luận TikTok"
+            },
+            "comment": {
+                "replies": "Đang đọc bình luận TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Đang đọc Instagram",
+                "posts": "Đang đọc bài đăng Instagram",
+                "reels": "Đang đọc reel Instagram"
+            },
+            "search": {
+                "users": "Đang tìm trên Instagram",
+                "reels": "Đang tìm trên Instagram"
+            },
+            "hashtag": {
+                "posts": "Đang đọc hashtag Instagram"
+            },
+            "post": {
+                "detail": "Đang đọc bài đăng Instagram",
+                "comments": "Đang đọc bình luận Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Đang đọc X",
+                "posts": "Đang đọc bài đăng X"
+            },
+            "search": {
+                "posts": "Đang tìm trên X"
+            },
+            "post": {
+                "comments": "Đang đọc phản hồi trên X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Đang đọc YouTube",
+                "videos": "Đang đọc video YouTube"
+            },
+            "search": {
+                "videos": "Đang tìm trên YouTube"
+            },
+            "video": {
+                "detail": "Đang đọc video YouTube",
+                "comments": "Đang đọc bình luận YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Đang đọc Facebook",
+                "posts": "Đang đọc bài đăng Facebook"
+            },
+            "post": {
+                "comments": "Đang đọc bình luận Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Đang đọc Reddit"
+            },
+            "post": {
+                "detail": "Đang đọc Reddit"
+            }
+        },
+        "video": {
+            "generate": "Đang tạo video",
+            "sound": {
+                "generate": "Đang tạo video có âm thanh"
+            }
+        },
+        "music": {
+            "generate": "Đang tạo nhạc"
+        },
+        "image": {
+            "generate": "Đang tạo hình ảnh"
+        }
+    },
+    "errors": {
+        "notFound": "Không tìm thấy công cụ"
+    }
+}

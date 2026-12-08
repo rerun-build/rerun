@@ -1,0 +1,35 @@
+{
+    "close": "Đóng",
+    "back": "Quay lại",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Bảng lệnh",
+        "description": "Tìm một lệnh để chạy..."
+    },
+    "phone": {
+        "code": "Mã gọi quốc gia, nhập mã hoặc tên quốc gia",
+        "noCountry": "Không tìm thấy quốc gia"
+    },
+    "markdown": {
+        "openEditor": "Mở trình soạn thảo đầy đủ",
+        "done": "Xong"
+    },
+    "upload": {
+        "menu": "Tải lên",
+        "files": "Tải tệp lên",
+        "folder": "Tải thư mục lên",
+        "failed": "Tải lên thất bại",
+        "finishing": "Đang hoàn tất",
+        "waiting": "Đang chờ · {size}",
+        "uploadingFile": "Đang tải lên {name}",
+        "totalProgress": "Tiến độ tải lên tổng thể",
+        "retry": "Thử lại",
+        "cancel": "Hủy",
+        "cancelAll": "Hủy tất cả",
+        "dismiss": "Đóng",
+        "headingFailed": "{failed} trong {total} tệp tải lên thất bại",
+        "headingDone": "{count, plural, other {Đã tải lên # tệp}}",
+        "headingUploading": "Đang tải lên {current} trong {total}",
+        "more": "+ {count} nữa"
+    }
+}

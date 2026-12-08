@@ -1,0 +1,80 @@
+{
+    "intake": {
+        "steps": {
+            "company": {
+                "title": "Website công ty của bạn là gì?",
+                "description": "Chúng tôi đọc nó để hiểu bạn bán gì và bán cho ai."
+            },
+            "industry": {
+                "title": "Bạn làm trong lĩnh vực nào?",
+                "description": "Câu trả lời quyết định những đội nào chúng tôi vẽ trên board của bạn."
+            },
+            "role": {
+                "title": "Và bạn làm gì ở đó?",
+                "description": "Câu trả lời quyết định ai được xây cho bạn trước."
+            },
+            "name": {
+                "title": "Câu cuối: tên của bạn là gì?",
+                "description": "Để chúng tôi không phải nói chuyện với một workspace."
+            }
+        },
+        "progress": "Câu hỏi {current} trên {total}",
+        "website": {
+            "label": "Website công ty",
+            "placeholder": "acme.com",
+            "none": "Tôi không có website"
+        },
+        "industry": {
+            "placeholder": "Lĩnh vực của bạn"
+        },
+        "industries": {
+            "agencies": "Agency",
+            "ecommerce": "Thương mại điện tử",
+            "saas": "SaaS",
+            "sales": "Bán hàng",
+            "recruiting": "Tuyển dụng",
+            "real-estate": "Bất động sản",
+            "legal": "Pháp lý và tuân thủ",
+            "creators": "Nhà sáng tạo",
+            "productivity": "Năng suất",
+            "other": "Khác"
+        },
+        "role": {
+            "placeholder": "Trưởng phòng tăng trưởng"
+        },
+        "name": {
+            "placeholder": "Minh"
+        },
+        "back": "Quay lại",
+        "next": "Tiếp",
+        "continue": "Tiếp tục",
+        "saveFailed": "Chúng tôi không thể lưu thông tin đó. Hãy thử lại."
+    },
+    "setup": {
+        "starting": {
+            "title": "Đang thiết lập workspace của bạn",
+            "body": "Đang đánh thức Chief of Staff của bạn…"
+        },
+        "failed": {
+            "title": "Chưa thực hiện được",
+            "body": "Không mất gì cả. Hãy thử lại sau giây lát."
+        },
+        "blocked": {
+            "title": "Workspace này không thể khởi động ở đây",
+            "body": "Hãy hoàn tất thiết lập tại {host}."
+        },
+        "tryAgain": "Thử lại"
+    },
+    "waitlist": {
+        "title": "Hiện chúng tôi đã hết chỗ",
+        "body": "Mọi máy đều đang được dùng. Bạn đang trong danh sách chờ: câu trả lời của bạn đã được lưu, và màn hình này sẽ tự mở ngay khi có máy trống."
+    },
+    "noPlan": {
+        "title": "Workspace này đang tạm dừng",
+        "body": "Hãy đổi workspace hoặc tài khoản từ các menu phía trên."
+    },
+    "update": {
+        "title": "Cần cập nhật",
+        "body": "Phiên bản này không còn được hỗ trợ."
+    }
+}

@@ -1,0 +1,1323 @@
+{
+    "credits": "{count, plural, other {# credit}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/tháng",
+            "yearly": "{price}/năm"
+        },
+        "yourRenewal": "ngày gia hạn của bạn",
+        "status": {
+            "ends": "Kết thúc {date}"
+        },
+        "success": {
+            "done": "Xong",
+            "backOnTitle": "Pro đã được bật lại",
+            "backOnBody": "Gói của bạn sẽ gia hạn vào {date}."
+        },
+        "acceptTerms": "Hãy chấp nhận điều khoản trước",
+        "pleaseWait": "Vui lòng đợi",
+        "nextInvoice": "Hóa đơn tiếp theo",
+        "overview": {
+            "title": "Thanh toán",
+            "invoices": "Hóa đơn",
+            "viewAll": "Xem tất cả",
+            "creditUsage": "Mức dùng credit",
+            "creditsLeft": "Còn {credits}"
+        },
+        "referrals": {
+            "title": "Giới thiệu bạn bè",
+            "pitch": "Khi bạn bè đăng ký qua liên kết của bạn, cả hai cùng được tặng một tháng miễn phí.",
+            "linkLabel": "Liên kết giới thiệu của bạn",
+            "copy": "Sao chép",
+            "copied": "Đã sao chép",
+            "capped": "Bạn đã nhận đủ {cap} tháng. Liên kết của bạn vẫn tặng bạn bè một tháng.",
+            "freeMonths": "Tháng miễn phí",
+            "monthsOf": "{earned}/{cap}",
+            "progressLabel": "Đã nhận {earned}/{cap} tháng miễn phí",
+            "firstPayment": "Áp dụng cho lần thanh toán đầu tiên",
+            "friends": "Bạn bè",
+            "empty": "Bạn bè đăng ký qua liên kết của bạn sẽ hiện ở đây.",
+            "more": "+{count} nữa",
+            "loadFailed": "Không thể tải danh sách giới thiệu của bạn.",
+            "status": {
+                "subscribed": "+1 tháng",
+                "trial": "Dùng thử",
+                "signed_up": "Đã đăng ký",
+                "canceled": "Đã hủy"
+            }
+        },
+        "change": {
+            "changeScheduledTitle": "Đã lên lịch thay đổi",
+            "changeToSlots": "Đổi sang {count, plural, other {<n></n> slot {provider}}}",
+            "changeAppSlots": "Thay đổi slot ứng dụng của bạn",
+            "dueTodayTaxIncluded": "Thanh toán hôm nay, đã gồm thuế",
+            "from": "Từ {date}",
+            "until": "Đến {date}",
+            "keepMyPlan": "Giữ gói của tôi",
+            "confirmAndPay": "Xác nhận và thanh toán",
+            "scheduleFor": "Lên lịch cho {date}",
+            "nothingToday": "Hôm nay bạn không bị tính phí."
+        },
+        "cancelPending": {
+            "endOfPeriod": "cuối kỳ của bạn",
+            "resumeFailed": "Không thể tiếp tục gói của bạn"
+        },
+        "card": {
+            "notSaved": "Không thể lưu thẻ của bạn"
+        },
+        "pastDue": {
+            "declinedOn": "Khoản thanh toán {amount} ngày {date} của bạn đã bị từ chối.",
+            "lastDeclined": "Khoản thanh toán gần nhất của bạn đã bị từ chối.",
+            "paused": "Workspace của bạn đang tạm dừng và sẽ hoạt động lại ngay khi thanh toán thành công.",
+            "keepRunning": "Hãy thanh toán ngay để workspace tiếp tục hoạt động.",
+            "cta": "Cập nhật thẻ và thanh toán"
+        },
+        "invoices": {
+            "loadFailed": "Không thể tải hóa đơn của bạn",
+            "title": "Hóa đơn",
+            "empty": "Chưa có hóa đơn nào.",
+            "status": {
+                "draft": "Nháp",
+                "open": "Chưa thanh toán",
+                "uncollectible": "Không thu được",
+                "void": "Đã hủy"
+            }
+        },
+        "credit": {
+            "addedTitle": "Đã thêm credit",
+            "addedBody": "{count, plural, other {# credit}} đã có trong workspace của bạn. Credit không hết hạn, và các coworker sẽ tiếp tục từ chỗ đã dừng.",
+            "title": "Mua credit {brand}",
+            "eachPack": "Mỗi gói thêm {count, plural, other {# credit}} với giá {price}, thanh toán một lần. Credit không hết hạn.",
+            "packs": "{count, plural, other {# gói}}",
+            "packCredits": "{count, plural, other {# credit}}, không hết hạn",
+            "lessAria": "Bớt một gói",
+            "moreAria": "Thêm một gói",
+            "dueBeforeTax": "Thanh toán hôm nay, chưa gồm thuế",
+            "buy": "Mua credit",
+            "payOnStripe": "Thanh toán trên Stripe",
+            "chargedOnce": "Chỉ tính phí một lần vào thẻ này.",
+            "checkoutFootnote": "Bạn thanh toán trên trang Stripe bảo mật, rồi quay lại đây."
+        }
+    },
+    "lifetime": {
+        "badge": "Trọn đời",
+        "title": "Rerun trọn đời",
+        "subtitle": "Coworker không giới hạn · trả một lần, dùng mãi mãi",
+        "appsDescription": "Thêm sức mạnh cho các coworker của bạn, tính phí hằng tháng riêng với gói trọn đời.",
+        "overview": {
+            "deal": "Gói trọn đời",
+            "paidOnce": "Trả một lần",
+            "apps": "Ứng dụng",
+            "aiProviders": "Nhà cung cấp AI",
+            "machine": "Máy chủ"
+        },
+        "slots": {
+            "oneOnCheckout": "Một slot ở lần thanh toán đầu, thêm slot ngay sau đó",
+            "oneDuringTrial": "Một slot cho mỗi ứng dụng trong thời gian dùng thử miễn phí",
+            "slotLine": "{count, plural, other {# slot {provider}}}",
+            "freeThen": "Miễn phí {days} ngày, sau đó {price}",
+            "monthlyBill": "Ứng dụng, hằng tháng",
+            "billedToday": "Tính phí hôm nay cho phần còn lại của tháng, sau đó tính hằng tháng cùng các slot khác của bạn.",
+            "freeDuringTrial": "Miễn phí đến khi hết dùng thử, sau đó tính phí hằng tháng.",
+            "continueToPayment": "Tiếp tục thanh toán",
+            "confirm": "Xác nhận",
+            "addedTitle": "Đã thêm slot",
+            "addedBody": "Hãy kết nối một tài khoản trong ứng dụng để bắt đầu sử dụng.",
+            "scheduledBody": "Các slot bạn đã trả lại vẫn dùng được đến {date}, sau đó sẽ bị bỏ khỏi hóa đơn của bạn."
+        }
+    },
+    "apps": {
+        "title": "Ứng dụng",
+        "description": "Thêm sức mạnh cho các coworker của bạn, trên cùng hóa đơn với gói của bạn.",
+        "unit": {
+            "monthly": "/tháng",
+            "yearly": "/năm"
+        },
+        "lessReason": {
+            "freeUntil": "Miễn phí đến {date}",
+            "loading": "Đang tải các tài khoản của bạn",
+            "disconnectFirst": "Hãy ngắt kết nối một tài khoản trong {app} trước"
+        },
+        "free": "Miễn phí",
+        "slots": {
+            "none": "Chưa có slot",
+            "used": "{total, plural, other {Đã dùng <used></used>/<n></n> slot}}",
+            "count": "{total, plural, other {<n></n> slot}}",
+            "lineMonthly": "<slots></slots>, {price}/tháng mỗi slot",
+            "lineYearly": "<slots></slots>, {price}/năm mỗi slot"
+        },
+        "trial": {
+            "free": "<b>1 slot miễn phí đến {date}</b>, sau đó {price}",
+            "withPaid": "{count, plural, other {<trial></trial>, cộng <n></n> slot trả phí}}",
+            "withPaidInUse": "{count, plural, other {<trial></trial>, cộng <n></n> slot trả phí (<inUse></inUse> đang dùng)}}"
+        },
+        "lessAria": "Bớt một slot {provider}",
+        "moreAria": "Thêm một slot {provider}",
+        "leaving": "{count, plural, other {# slot sẽ rời đi vào {date}}}"
+    },
+    "business": {
+        "noAddress": "Hãy thêm thẻ trước",
+        "title": "Thông tin doanh nghiệp",
+        "add": "Thêm",
+        "saved": "Đã lưu thông tin doanh nghiệp",
+        "removeFailed": "Không thể xóa mã số",
+        "removed": "Đã xóa mã số",
+        "noTaxId": "Stripe không nhận mã số thuế cho {country}.",
+        "nameLabel": "Tên doanh nghiệp",
+        "typeLabel": "Loại",
+        "euVat": "VAT EU",
+        "field": {
+            "vat": "Mã số VAT",
+            "taxId": "Mã số thuế"
+        },
+        "confirm": {
+            "title": "Xóa mã số này?",
+            "description": "Các hóa đơn tiếp theo của bạn sẽ không hiển thị mã số này.",
+            "confirm": "Xóa"
+        },
+        "removeNumber": "Xóa mã số",
+        "save": "Lưu",
+        "footnote": "Hiển thị trên các hóa đơn tiếp theo của bạn.",
+        "status": {
+            "verified": "Đã xác minh",
+            "pending": "Đang kiểm tra",
+            "unverified": "Chưa xác minh"
+        }
+    },
+    "dialog": {
+        "title": "Thanh toán",
+        "adminOnly": {
+            "title": "Thanh toán do quản trị viên quản lý",
+            "description": "Hãy nhờ một quản trị viên của workspace này đổi gói hoặc thêm credit.",
+            "gotIt": "Đã hiểu"
+        },
+        "error": {
+            "title": "Không thể tải gói của bạn",
+            "description": "Stripe không phản hồi. Gói đăng ký của bạn không bị ảnh hưởng, hãy thử lại sau ít phút.",
+            "retry": "Thử lại"
+        }
+    },
+    "postPayment": {
+        "title": "Mọi thứ đã sẵn sàng",
+        "ready": {
+            "place": "Gói của bạn đã kích hoạt. Hãy đặt \"{title}\" lên board của bạn.",
+            "setUp": "Gói của bạn đã kích hoạt. Sẵn sàng thiết lập \"{title}\" chưa?",
+            "first": "Gói của bạn đã kích hoạt. Sẵn sàng đưa coworker đầu tiên vào hoạt động chưa?"
+        },
+        "finalizing": "Đang hoàn tất gói đăng ký của bạn, chỉ mất một chút thôi.",
+        "button": {
+            "placeOne": "Đặt coworker của bạn",
+            "placeMany": "Đặt {count} coworker của bạn",
+            "placingOne": "Đang đặt coworker của bạn",
+            "placingMany": "Đang đặt {count} coworker của bạn",
+            "startOne": "Khởi động coworker của bạn",
+            "startMany": "Khởi động {count} coworker của bạn",
+            "startingOne": "Đang khởi động coworker của bạn",
+            "startingMany": "Đang khởi động {count} coworker của bạn",
+            "finalizing": "Đang hoàn tất gói đăng ký"
+        }
+    },
+    "templatePurchase": {
+        "title": "Cảm ơn bạn đã mua hàng",
+        "waiting": "Đang hoàn tất đơn mua của bạn, chỉ mất một chút thôi.",
+        "timeout": "Thanh toán của bạn đã thành công. Mục này hiện lâu hơn bình thường, hãy làm mới trang sau ít phút.",
+        "fallbackTitle": "mẫu của bạn",
+        "readyOne": "Bạn đã sở hữu \"{title}\". Sẵn sàng đặt coworker của mẫu này chưa?",
+        "readyMany": "Bạn đã sở hữu \"{title}\". Sẵn sàng đặt {count} coworker của mẫu này chưa?",
+        "needsPlan": "Bạn đã sở hữu \"{title}\". Cần có gói {brand} đang hoạt động để cài đặt mẫu này.",
+        "finalizing": "Đang hoàn tất đơn mua",
+        "close": "Đóng",
+        "placeOne": "Đặt coworker của mẫu",
+        "placeMany": "Đặt {count} coworker",
+        "subscribe": "Đăng ký"
+    },
+    "checkout": {
+        "trialEndFallback": "khi kết thúc dùng thử",
+        "badge": {
+            "freeTrial": "Dùng thử miễn phí",
+            "freeTrialEndsToday": "Dùng thử miễn phí · kết thúc hôm nay",
+            "freeTrialDaysLeft": "Dùng thử miễn phí · {count, plural, other {còn # ngày}}",
+            "trialDays": "Dùng thử miễn phí {days} ngày",
+            "complimentary": "Quyền truy cập miễn phí",
+            "paused": "Đã tạm dừng",
+            "pausedUntil": "Đã tạm dừng · lưu giữ đến {date}",
+            "yourCoworker": "Coworker của bạn",
+            "parkedMany": "{title} · {count} coworker"
+        },
+        "timeline": {
+            "today": "Hôm nay",
+            "anytime": "Bất cứ lúc nào",
+            "cancelTitle": "Hủy chỉ với một cú nhấp",
+            "noNotice": "Không cần báo trước",
+            "reminderDayBefore": "Nhắc trước một ngày",
+            "proStarts": "Pro bắt đầu",
+            "unlimitedCoworkers": "Không giới hạn coworker",
+            "nextInvoice": "Hóa đơn tiếp theo",
+            "billedExclVat": "<billed></billed>, chưa gồm VAT",
+            "trialEndsProStarts": "Dùng thử kết thúc, Pro bắt đầu",
+            "chargedToday": "<billed></billed> được tính hôm nay, không giới hạn coworker",
+            "trialRunning": "Đang dùng thử",
+            "zeroToday": "0 $ hôm nay",
+            "trialEnds": "Dùng thử kết thúc",
+            "nothingCharged": "Không bị tính phí",
+            "reminder": "Nhắc qua email",
+            "reminderDetail": "Một ngày trước, để bạn thong thả quyết định",
+            "firstCharge": "{charge}, hủy trước đó thì không mất gì",
+            "trialStarts": "Bắt đầu dùng thử",
+            "trialStartsDetail": "0 $ hôm nay, {agents} coworker và {credits, plural, other {# credit}} sử dụng AI",
+            "proStartsDetail": "Tính {charge}, không giới hạn coworker và {credits, plural, other {# credit}} mỗi tháng",
+            "restoreStarts": "Bắt đầu khôi phục",
+            "restoreDetail": "Các coworker trở lại sau một phút",
+            "installs": "Được cài đặt",
+            "placedCount": "{count, plural, other {# coworker đã được đặt}}",
+            "placedOnBoard": "Đã đặt trên board của bạn"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Bắt đầu dùng thử miễn phí",
+                "subtitle": "Cần có thẻ, 0 $ hôm nay. {price} sẽ được tính vào {date} nếu bạn không hủy trước đó.",
+                "cta": "Dùng thử miễn phí",
+                "footnote": "0 $ hôm nay. Hủy trước {date} thì bạn không bị tính phí."
+            },
+            "trialCardless": {
+                "title": "Nâng cấp lên Pro",
+                "subtitle": "Mọi thứ bạn đã xây trong thời gian dùng thử vẫn được giữ và tiếp tục chạy.",
+                "cta": "Kết thúc dùng thử và đăng ký"
+            },
+            "trialCard": {
+                "title": "Bản dùng thử miễn phí của bạn",
+                "subtitle": "Hôm nay bạn không phải trả gì. Pro tự động bắt đầu vào {date}.",
+                "subtitleWithReminder": "Hôm nay bạn không phải trả gì. Pro tự động bắt đầu vào {date}, và chúng tôi sẽ gửi email nhắc bạn trước một ngày.",
+                "subtitleCancelled": "Bạn đã hủy bản dùng thử. Các coworker vẫn chạy đến {date}, và bạn không bị tính phí.",
+                "cta": "Nâng cấp lên Pro ngay"
+            },
+            "trialCardPayNow": {
+                "title": "Nâng cấp lên Pro",
+                "subtitle": "Bản dùng thử chạy {agents} coworker. Hãy bắt đầu Pro ngay để không giới hạn coworker, hoặc để bản dùng thử tự chuyển sang Pro vào {date}.",
+                "cta": "Kết thúc dùng thử và bắt đầu Pro ngay",
+                "footnote": "Thao tác này kết thúc bản dùng thử miễn phí ngay hôm nay. Để không phải trả gì hôm nay, hãy giữ bản dùng thử: Pro tự động bắt đầu vào {date}."
+            },
+            "creditLocked": {
+                "title": "Credit của {brand} đi kèm gói Pro",
+                "titleCoworker": "Tiếp tục với Pro",
+                "subtitle": "{trialCredits, number} credit dùng thử của bạn đã hết. Pro có sẵn {credits, plural, other {# credit}} mỗi tháng, và bạn có thể mua thêm bất cứ lúc nào.",
+                "subtitleCoworker": "{coworker} sẽ làm tiếp từ chỗ đã dừng.",
+                "cta": "Kết thúc dùng thử và đăng ký",
+                "ctaCoworker": "Thanh toán và tiếp tục",
+                "payCta": "Trả {amount} và tiếp tục",
+                "footnote": "Đóng cửa sổ này thì bạn không bị tính phí. Bản dùng thử giữ nguyên."
+            },
+            "noPlan": {
+                "title": "Đăng ký Pro",
+                "subtitle": "Không giới hạn coworker, một mức giá. Hủy bất cứ lúc nào.",
+                "cta": "Đăng ký"
+            },
+            "complimentary": {
+                "title": "Đăng ký Pro",
+                "subtitle": "Workspace của bạn đang được tặng quyền truy cập. Hãy đăng ký để có thêm credit.",
+                "cta": "Đăng ký"
+            },
+            "paused": {
+                "title": "Khởi động lại Pro",
+                "subtitle": "Các coworker, bộ nhớ và tệp của bạn đã được lưu trữ. Chúng sẽ trở lại đúng như bạn để lại.",
+                "cta": "Khởi động lại Pro"
+            },
+            "template": {
+                "title": "Dùng Pro để cài đặt",
+                "subtitle": "Mọi thứ đã sẵn sàng. Nó sẽ xuất hiện trên board của bạn ngay khi bạn đăng ký.",
+                "cta": "Đăng ký"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Bản dùng thử của bạn không thay đổi.",
+            "nothingCharged": "{message} Bạn chưa bị tính phí và bản dùng thử không thay đổi."
+        },
+        "usageBack": {
+            "trial": "Dùng thử",
+            "back": "Quay lại"
+        },
+        "pastInvoices": "Hóa đơn cũ",
+        "success": {
+            "plan": "Gói",
+            "planValue": "Pro · Không giới hạn coworker",
+            "nextInvoice": "Hóa đơn tiếp theo",
+            "backToBoard": "Về board của tôi",
+            "lastDayFallback": "ngày cuối của bản dùng thử",
+            "placeCoworkers": "Đặt {count} coworker",
+            "placeOnBoard": "Đặt lên board của tôi",
+            "startCoworker": "Bắt đầu coworker của tôi",
+            "paid": {
+                "title": "Bạn đã dùng Pro",
+                "body": "Biên lai đang được gửi đến email của bạn."
+            },
+            "cardSaved": {
+                "title": "Đã lưu thẻ",
+                "body": "Bản dùng thử vẫn tiếp tục. Pro bắt đầu vào {date}, {charge} sẽ được tính vào thẻ này."
+            },
+            "trialStarted": {
+                "title": "Bản dùng thử đã bắt đầu",
+                "body": "Hôm nay không tính phí. {charge} vào {date} nếu bạn không hủy trước đó.",
+                "cta": "Xây dựng các coworker của tôi"
+            },
+            "restoring": {
+                "title": "Chào mừng bạn trở lại",
+                "body": "Workspace của bạn đang được khôi phục. Các coworker sẽ hoạt động lại sau khoảng một phút."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} đã sẵn sàng làm tiếp tác vụ. Biên lai đang được gửi đến email của bạn.",
+                "bodyNoCoworker": "Coworker của bạn đã sẵn sàng làm tiếp tác vụ. Biên lai đang được gửi đến email của bạn.",
+                "credits": "Credit",
+                "creditsValue": "{credits, plural, other {# credit}} mỗi tháng",
+                "coworkers": "Coworker",
+                "coworkersValue": "Không giới hạn",
+                "resume": "Tiếp tục tác vụ"
+            }
+        },
+        "pay": {
+            "tryAgain": "Thử lại",
+            "trialRefused": "Thẻ này đã dùng thử miễn phí rồi",
+            "trialRefusedDescription": "Bạn vẫn có thể đăng ký, thanh toán ngay hôm nay.",
+            "genericError": "Đã xảy ra lỗi",
+            "acceptTerms": "Hãy chấp nhận điều khoản trước",
+            "updateFailed": "Không thể cập nhật gói của bạn",
+            "stillUpdating": "Gói của bạn vẫn đang được cập nhật",
+            "pleaseWait": "Vui lòng chờ",
+            "freeFor": "{brand} Pro, miễn phí {days} ngày",
+            "subscribe": "Đăng ký {brand} Pro",
+            "dueToday": "thanh toán hôm nay",
+            "perYear": "mỗi năm",
+            "perMonth": "mỗi tháng",
+            "thenPerMonth": "Sau đó <amount></amount> mỗi tháng, chưa gồm VAT.",
+            "authorize": "Khi đăng ký, bạn cho phép Rerun tính phí bạn cho đến khi bạn hủy."
+        },
+        "card": {
+            "exclVat": "Chưa gồm VAT, tính theo địa chỉ của bạn.",
+            "payLaterFootnote": "Thanh toán ngay sẽ kết thúc bản dùng thử miễn phí hôm nay, và bạn cho phép Rerun tính phí bạn cho đến khi bạn hủy. Muốn dùng hết thời gian dùng thử? <later></later>",
+            "saving": "Đang lưu…",
+            "payOn": "Trả vào {date}",
+            "payOnLastDay": "Trả vào ngày cuối"
+        },
+        "cardOnFile": {
+            "back": "Bản dùng thử của bạn",
+            "title": "Bắt đầu Pro ngay hôm nay",
+            "header": "Kết thúc dùng thử, bắt đầu {brand} Pro",
+            "tax": "Thuế",
+            "taxFromAddress": "Thuế, tính theo địa chỉ của bạn",
+            "dueToday": "Thanh toán hôm nay",
+            "change": "Thay đổi"
+        },
+        "cancelTrial": "Hủy dùng thử",
+        "referral": {
+            "trial": "Dùng thử",
+            "trialValue": "{days, plural, other {# ngày miễn phí}}",
+            "invitedBy": "Được {name} mời",
+            "invitedByFriend": "Được một người bạn mời",
+            "secondMonthFree": "Tháng thứ 2 miễn phí"
+        },
+        "trial": {
+            "title": "Bản dùng thử miễn phí của bạn",
+            "included": "Đã bao gồm",
+            "includedValue": "{agents} coworker và {credits, plural, other {# credit}}",
+            "slots": "{count, plural, other {Slot {provider} × #}}",
+            "slotPriceMonthly": "0 $ bây giờ, {amount}/tháng từ {date}",
+            "slotPriceYearly": "0 $ bây giờ, {amount}/năm từ {date}",
+            "ends": "Dùng thử kết thúc",
+            "reminder": "Nhắc qua email",
+            "firstCharge": "Lần tính phí đầu tiên",
+            "firstChargeValue": "<charge></charge> vào {date}",
+            "cancelBefore": "Hủy trước {date} thì bạn không bị tính phí. Các coworker vẫn chạy đến lúc đó.",
+            "continue": "Tiếp tục dùng thử"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Không thể tiếp tục bản dùng thử của bạn",
+            "title": "Bản dùng thử kết thúc",
+            "unit": "không bị tính phí",
+            "body": "Bạn đã hủy bản dùng thử. Các coworker vẫn chạy đến lúc đó, và bạn không bị tính phí.",
+            "resume": "Tiếp tục dùng thử"
+        },
+        "paneError": "Không thể mở biểu mẫu thanh toán"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Hằng tháng",
+            "yearly": "Hằng năm",
+            "perYear": "<amount></amount>/năm",
+            "perMonth": "<amount></amount>/tháng"
+        },
+        "features": {
+            "runs": "<b>Không giới hạn lượt chạy</b>, 24/7",
+            "models": "Đã gồm <b>các model thông minh</b>",
+            "autopilot": "<b>Autopilot</b> cho doanh nghiệp của bạn",
+            "trial": {
+                "agents": "<b>{count} coworker</b> trong thời gian dùng thử, không giới hạn với Pro",
+                "teammates": "Mời <b>cả nhóm</b> ngay từ ngày đầu",
+                "credit": "<b>{credits, plural, other {# credit}} dùng AI</b>, sau đó {monthly, number} mỗi tháng"
+            },
+            "pro": {
+                "agents": "<b>Không giới hạn coworker</b> làm việc",
+                "teammates": "Mời <b>tất cả đồng đội</b>",
+                "credit": "<b>{credits, plural, other {# credit}} dùng AI</b> mỗi tháng"
+            },
+            "lifetime": {
+                "ownAi": "Chạy trên <b>AI của riêng bạn</b>",
+                "credit": "<b>Credit {brand}</b> khi bạn cần"
+            }
+        },
+        "plan": {
+            "title": "Gói Pro",
+            "freeTrialLine": "Dùng thử miễn phí, sau đó không giới hạn coworker",
+            "freeTrialShort": "Dùng thử miễn phí",
+            "unlimited": "Không giới hạn coworker",
+            "billedYearly": "thanh toán <amount></amount> mỗi năm",
+            "billedMonthly": "thanh toán hằng tháng",
+            "forDays": "trong {days} ngày",
+            "perMonth": "mỗi tháng"
+        },
+        "showTestimonial": "Xem {company}",
+        "quoted": "“{quote}”",
+        "cardOnFile": "Thẻ đã lưu",
+        "promo": {
+            "add": "Thêm mã khuyến mãi",
+            "label": "Mã khuyến mãi",
+            "apply": "Áp dụng",
+            "remove": "Xóa mã khuyến mãi"
+        },
+        "backToPlan": "Gói",
+        "terms": "Tôi đồng ý với <terms>Điều khoản</terms> và yêu cầu Rerun bắt đầu ngay. Nếu tôi là người tiêu dùng, quyền rút lại sẽ chấm dứt khi dịch vụ đã bắt đầu.",
+        "lifetime": {
+            "title": "Ưu đãi trọn đời",
+            "line": "Không giới hạn coworker · trả một lần",
+            "paidOnce": "Trả một lần",
+            "forGood": "của bạn mãi mãi"
+        },
+        "included": "Bao gồm ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "hoặc thanh toán bằng thẻ",
+        "percentOff": "Giảm {percent}%",
+        "amountOff": "Giảm {amount}"
+    },
+    "perks": {
+        "feature": "Tính năng",
+        "trial": "Dùng thử",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "Mức dùng AI",
+                "trial": "{credits, plural, other {# credit}}, một lần",
+                "pro": "{credits, plural, other {# credit}} mỗi tháng"
+            },
+            "coworkers": {
+                "title": "Coworker",
+                "trial": "{count} đang hoạt động",
+                "pro": "Không giới hạn"
+            },
+            "team": {
+                "title": "Đồng đội",
+                "trial": "Chỉ mình bạn",
+                "pro": "Mời cả nhóm của bạn"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, other {# credit/tháng}}",
+            "coworkers": "Không giới hạn coworker",
+            "team": "Mời nhóm của bạn"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Không thể mở trang hủy gói",
+            "remindFailed": "Không thể đặt lời nhắc",
+            "claimFailed": "Không thể áp dụng ưu đãi",
+            "cancelFailed": "Không thể hủy gói đăng ký của bạn",
+            "resumeFailed": "Không thể tiếp tục gói đăng ký của bạn",
+            "trialResumed": "Bản dùng thử của bạn đã được bật lại",
+            "subscriptionResumed": "Gói đăng ký của bạn đã được bật lại"
+        },
+        "header": {
+            "goodbyeTitle": "Chưa chắc chắn? Hãy quyết định vào {date}",
+            "goodbyeTrialDescription": "Giữ bản dùng thử của bạn tiếp tục chạy. Chúng tôi sẽ gửi email cho bạn một ngày trước lần thanh toán đầu tiên.",
+            "goodbyePaidDescription": "Giữ các coworker của bạn tiếp tục chạy. Chúng tôi sẽ gửi email cho bạn một tuần trước khi tính phí, nên bạn vẫn có thể hủy lúc đó.",
+            "sunkTrialTitle": "Các coworker của bạn đã được thiết lập xong",
+            "sunkTrialDescription": "Phần khó nhất đã xong. Nếu rời đi bây giờ, họ sẽ ngừng làm việc cùng bạn.",
+            "sunkPaidTitle": "Bạn đã trả tiền cho gói này rồi",
+            "sunkPaidDescription": "Gói vẫn là của bạn đến {date}, dù bạn chọn thế nào. Credit chưa dùng sẽ mất theo.",
+            "reasonTitle": "Vì sao bạn rời đi?",
+            "reasonDescription": "Hãy nói theo cách của bạn. Điều này giúp chúng tôi biết nên sửa gì trước.",
+            "offerDescription": "Gói và các coworker của bạn vẫn giữ nguyên như hiện tại.",
+            "farewellTitle": "Các coworker của bạn sẽ ngừng hoạt động vào {date}",
+            "farewellDescription": "Các lịch chạy sẽ dừng và workspace của bạn sẽ bị tạm dừng.",
+            "claimedTitle": "Cảm ơn bạn đã ở lại",
+            "claimedDescription": "Các coworker của bạn chưa bao giờ ngừng làm việc.",
+            "remindedTitle": "Chúng tôi sẽ nhắc bạn vào {date}",
+            "remindedDescription": "Không có gì thay đổi cho đến lúc đó. Các coworker của bạn vẫn tiếp tục làm việc.",
+            "cancelledTitle": "Đã xác nhận hủy gói",
+            "cancelledDescription": "Bạn sẽ không bị tính phí nữa. Các coworker của bạn làm việc đến {date}."
+        },
+        "offerTitle": {
+            "too_expensive": "Chúng tôi thà giảm giá còn hơn mất bạn",
+            "unused": "Hãy thử thêm một tháng nữa",
+            "too_complex": "Hãy dành thêm một tháng để thiết lập",
+            "low_quality": "Rất tiếc đã làm bạn thất vọng",
+            "missing_features": "Tuần nào chúng tôi cũng ra tính năng mới",
+            "switched_service": "Trước khi bạn chuyển đi",
+            "other": "Trước khi bạn đi"
+        },
+        "comeback": {
+            "coming_back": "Tôi sẽ quay lại!",
+            "maybe": "Có thể tôi sẽ quay lại.",
+            "not_coming_back": "Có lẽ là không."
+        },
+        "reason": {
+            "field": "Điều gì khiến bạn quyết định rời đi?",
+            "placeholder": "Một câu là đủ",
+            "comebackField": "Bạn có dùng {brand} lại không?",
+            "missingComment": "Hãy cho chúng tôi biết vì sao bạn rời đi bằng vài từ",
+            "missingComeback": "Hãy cho chúng tôi biết bạn có quay lại không",
+            "required": "Hãy cho chúng tôi biết vì sao bạn rời đi bằng vài từ.",
+            "tooLong": "Vui lòng giữ dưới {max, number} ký tự.",
+            "notAReason": "Nội dung này chưa giống một lý do. Điều gì khiến bạn quyết định rời đi?"
+        },
+        "milestones": {
+            "youStay": "Bạn ở lại",
+            "email": "Email",
+            "reminder": "Lời nhắc",
+            "firstCharge": "Lần tính phí đầu",
+            "renewal": "Gia hạn"
+        },
+        "daysLeft": {
+            "trial": "Bản dùng thử của bạn còn <days>{count, plural, other {# ngày}}</days>",
+            "paid": "Gói của bạn còn <days>{count, plural, other {# ngày}}</days>",
+            "runsSoFar": "{count, plural, other {<figure>#</figure> lượt chạy từ đầu}}",
+            "runsThisWeek": "{count, plural, other {<figure>#</figure> lượt chạy tuần này}}"
+        },
+        "offerCard": {
+            "billedOn": "vào {date}"
+        },
+        "offer": {
+            "trialHalf": {
+                "headline": "Giảm 50% tháng đầu tiên",
+                "terms": "Sau đó {full}/tháng từ {fullFrom}. Chúng tôi sẽ gửi email cho bạn trước {endsOn}, và bạn vẫn có thể hủy miễn phí đến lúc đó.",
+                "claim": "Nhận giảm 50%",
+                "claimed": "Hóa đơn đầu tiên của bạn là {price} vào {endsOn}, sau đó {full}/tháng."
+            },
+            "nextMonth": {
+                "headline": "Tháng sau chỉ $1",
+                "terms": "Sau đó {full}/tháng từ {fullFrom}.",
+                "termsWithAddons": "Các tiện ích bổ sung của bạn giữ nguyên {addons}/tháng. Sau đó {full}/tháng từ {fullFrom}.",
+                "claim": "Nhận tháng sau với giá $1",
+                "claimed": "Hóa đơn tiếp theo của bạn là {price}. Thanh toán sẽ quay lại {full}/tháng vào {fullFrom}."
+            }
+        },
+        "sunk": {
+            "paidCaption": "của tháng này, đã thanh toán",
+            "creditsLeft": "Credit còn lại",
+            "runsThisMonth": "Lượt chạy tháng này",
+            "agents": "{count, plural, other {# coworker}}",
+            "agentsCaption": "đã thiết lập, kết nối và đang làm việc",
+            "creditsCaption": "credit {brand} còn lại",
+            "runsSoFar": "Lượt chạy từ đầu",
+            "schedules": "Lịch chạy"
+        },
+        "remindMe": "Nhắc tôi vào {date}",
+        "keepRunning": "Giữ các coworker của tôi tiếp tục chạy",
+        "keepCoworkers": "Giữ các coworker của tôi",
+        "saved": {
+            "title": "Được lưu đến {date}",
+            "description": "Bộ nhớ, tệp và skill sẽ được giữ lại. Đăng ký lại trước thời điểm đó là mọi thứ sẽ trở lại."
+        },
+        "done": {
+            "emailTitle": "Email vào {date}",
+            "emailTrialDescription": "Một ngày trước lần tính phí đầu tiên. Bạn có thể hủy ngay từ email đó nếu muốn.",
+            "emailPaidDescription": "Một tuần trước khi gói của bạn gia hạn vào {date}.",
+            "activeTitle": "Còn hiệu lực đến {date}",
+            "activeTrialDescription": "Bản dùng thử của bạn chạy đến hết hạn. Không bị tính phí.",
+            "activePaidDescription": "Mọi thứ vẫn hoạt động bình thường đến lúc đó.",
+            "changedMindTitle": "Bạn đổi ý?",
+            "changedMindDescription": "Tiếp tục trước {endsOn} là không có gì bị gián đoạn. Sau đó, workspace của bạn được lưu đến {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Tiếp tục dùng thử",
+            "resumeSubscription": "Tiếp tục gói đăng ký",
+            "done": "Xong",
+            "goBack": "Quay lại",
+            "continueToCancel": "Tiếp tục hủy",
+            "continue": "Tiếp tục",
+            "noThanks": "Không, cảm ơn",
+            "cancelTrial": "Hủy dùng thử",
+            "cancelSubscription": "Hủy gói đăng ký"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "Credit {brand}",
+            "subtitle": "Do các coworker của bạn dùng cho model {brand} và dữ liệu trả phí",
+            "addCredits": "Thêm credit",
+            "startProNow": "Bắt đầu Pro ngay",
+            "usedTrial": "Đã dùng · credit dùng thử",
+            "used": "Đã dùng",
+            "usedResets": "Đã dùng · đặt lại {date}",
+            "usedOf": "{used} / {whole} credit",
+            "seeUsage": "Xem mức sử dụng"
+        },
+        "outOfCredits": {
+            "trialTitle": "Bạn đã hết credit dùng thử",
+            "title": "Bạn đã hết credit",
+            "trialDescription": "Các coworker của bạn không thể dùng model {brand} hay dữ liệu trả phí. Pro có {count, plural, other {# credit}} mỗi tháng.",
+            "description": "Các coworker của bạn không thể dùng model {brand} hay dữ liệu trả phí.",
+            "descriptionUntil": "Các coworker của bạn không thể dùng model {brand} hay dữ liệu trả phí cho đến {date}."
+        },
+        "switch": {
+            "label": "Cho phép chi tiêu",
+            "on": "Các coworker có thể dùng model {brand} và dữ liệu trả phí.",
+            "off": "Đã tạm dừng. Các coworker không thể dùng model {brand} hay dữ liệu trả phí."
+        },
+        "kind": {
+            "ai": "Model AI",
+            "data": "Dữ liệu trả phí"
+        },
+        "tier": {
+            "fast": "Model nhanh",
+            "balanced": "Model cân bằng",
+            "smart": "Model thông minh"
+        },
+        "bar": {
+            "aiSpent": "Model AI · {figure} credit",
+            "dataSpent": "Dữ liệu trả phí · {figure} credit",
+            "leftThisMonth": "Còn lại tháng này · {figure} credit",
+            "left": "Còn lại · {figure} credit",
+            "topup": "Nạp thêm, không hết hạn · {figure} credit"
+        },
+        "legendLeft": "Còn lại",
+        "calls": "{count, plural, other {# lượt gọi}}",
+        "otherCoworker": "Khác",
+        "pace": {
+            "onTopup": "Credit của tháng này đã dùng hết. Các coworker hiện dùng credit nạp thêm của bạn, còn {figure}.",
+            "runsOutBeforeTrialEnds": "Với tốc độ này, bạn sẽ hết khoảng ngày {date}, trước khi dùng thử kết thúc {days, plural, other {# ngày}}.",
+            "runsOutBeforeReset": "Với tốc độ này, bạn sẽ hết khoảng ngày {date}, trước khi làm mới {days, plural, other {# ngày}}."
+        },
+        "pane": {
+            "title": "Mức dùng credit",
+            "loadFailed": "Không thể tải mức dùng credit của bạn. Hãy thử lại sau giây lát.",
+            "creditsUsed": "{figure} <muted>credit đã dùng</muted>",
+            "periodLeft": "{start} đến {end} · còn {left}",
+            "perDay": "Theo ngày",
+            "pace": "Tốc độ",
+            "nothingSpentTrial": "Chưa dùng gì trong thời gian dùng thử này.",
+            "nothingSpentPeriod": "Chưa dùng gì trong kỳ này.",
+            "bySource": "Theo nguồn",
+            "byCoworker": "Theo coworker",
+            "latestCharges": "Khoản trừ gần đây"
+        },
+        "chart": {
+            "spentSoFar": "Đã dùng <value>{figure}</value> cho đến nay",
+            "ai": "AI <value>{figure}</value>",
+            "data": "Dữ liệu <value>{figure}</value>",
+            "perDay": "Credit theo ngày",
+            "paceCaption": "Đã dùng cho đến nay, và mức dự kiến theo tốc độ này",
+            "monthly": "Hằng tháng {figure}",
+            "trialCredits": "Credit dùng thử {figure}",
+            "topup": "+ nạp thêm {figure}",
+            "credits": "Credit {figure}",
+            "today": "Hôm nay",
+            "trialEnds": "Dùng thử kết thúc {date}",
+            "resets": "Làm mới {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Hồ sơ",
+                "email": {
+                    "find": "Email công việc",
+                    "verify": "Kiểm tra email"
+                },
+                "phone": {
+                    "find": "Số điện thoại"
+                },
+                "enrich": "Hồ sơ cá nhân",
+                "identity": {
+                    "resolve": "Tra cứu LinkedIn"
+                }
+            },
+            "companies": {
+                "search": "Công ty",
+                "enrich": "Hồ sơ công ty",
+                "similar": "Tìm kiếm công ty tương tự",
+                "jobs": {
+                    "search": "Tìm kiếm tin tuyển dụng"
+                },
+                "news": "Tìm kiếm tin tức công ty"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Thứ hạng Google",
+                    "maps": "Tìm kiếm Google Maps",
+                    "local": "Thứ hạng địa phương",
+                    "news": "Tìm kiếm Google News"
+                },
+                "keywords": {
+                    "volume": "Kiểm tra lượng tìm kiếm từ khóa",
+                    "ideas": "Danh sách ý tưởng từ khóa",
+                    "trends": "Biểu đồ xu hướng"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Báo cáo backlink",
+                    "list": "Danh sách backlink"
+                },
+                "anchors": {
+                    "list": "Danh sách anchor text"
+                },
+                "url": {
+                    "metrics": "Kiểm tra độ uy tín"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "Hồ sơ LinkedIn",
+                    "posts": "Danh sách bài đăng LinkedIn"
+                },
+                "company": {
+                    "profile": "Trang công ty LinkedIn"
+                },
+                "post": {
+                    "detail": "Bài đăng LinkedIn",
+                    "comments": "Danh sách bình luận LinkedIn",
+                    "reactions": "Danh sách lượt phản ứng LinkedIn"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "Hồ sơ TikTok",
+                    "videos": "Danh sách video TikTok"
+                },
+                "search": {
+                    "users": "Tìm kiếm tài khoản TikTok",
+                    "videos": "Tìm kiếm video TikTok"
+                },
+                "video": {
+                    "detail": "Video TikTok",
+                    "comments": "Danh sách bình luận TikTok"
+                },
+                "comment": {
+                    "replies": "Danh sách phản hồi TikTok"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Hồ sơ Instagram",
+                    "posts": "Danh sách bài đăng Instagram",
+                    "reels": "Danh sách reel Instagram"
+                },
+                "search": {
+                    "users": "Tìm kiếm tài khoản Instagram",
+                    "reels": "Tìm kiếm reel Instagram"
+                },
+                "hashtag": {
+                    "posts": "Tìm kiếm hashtag Instagram"
+                },
+                "post": {
+                    "detail": "Bài đăng Instagram",
+                    "comments": "Danh sách bình luận Instagram"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Hồ sơ X",
+                    "posts": "Danh sách bài đăng X"
+                },
+                "search": {
+                    "posts": "Tìm kiếm X"
+                },
+                "post": {
+                    "comments": "Danh sách phản hồi X"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "Kênh YouTube",
+                    "videos": "Danh sách video YouTube"
+                },
+                "search": {
+                    "videos": "Tìm kiếm YouTube"
+                },
+                "video": {
+                    "detail": "Video YouTube",
+                    "comments": "Danh sách bình luận YouTube"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Trang Facebook",
+                    "posts": "Danh sách bài đăng Facebook"
+                },
+                "post": {
+                    "comments": "Danh sách bình luận Facebook"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Bảng tin subreddit"
+                },
+                "post": {
+                    "detail": "Bài đăng Reddit"
+                }
+            },
+            "video": {
+                "generate": "Giây video",
+                "sound": {
+                    "generate": "Giây video có âm thanh"
+                }
+            },
+            "music": {
+                "generate": "Bản nhạc"
+            },
+            "image": {
+                "generate": "Hình ảnh"
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Cập nhật thanh toán",
+            "freeTrial": "Dùng thử miễn phí",
+            "upgrade": "Nâng cấp",
+            "daysLeft": "Còn {count} ngày",
+            "underADayLeft": "Còn '<'1 ngày"
+        },
+        "meter": {
+            "trialCredits": "Credit dùng thử",
+            "credits": "Credit",
+            "noTrialCreditsLeft": "Hết credit dùng thử",
+            "outOfCredits": "Hết credit",
+            "left": "Còn {figure}",
+            "ariaUsed": "Credit {brand} đã dùng"
+        }
+    },
+    "creditsBar": {
+        "used": "Credit đã dùng",
+        "resetsOn": "Làm mới vào {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "{agents} coworker và {credits, plural, other {# credit}} trong thời gian dùng thử.",
+        "chargeLine": "Cần có thẻ, hôm nay $0. Sẽ trừ {price} vào {date} trừ khi bạn hủy trước đó.",
+        "cardlessLine": "Không cần thẻ, hôm nay $0. Hãy thêm thẻ trước {date} để tiếp tục với giá {price}/tháng.",
+        "startTrial": "Bắt đầu dùng thử miễn phí {days} ngày",
+        "subscribe": "Đăng ký {price}/tháng",
+        "billedToday": "Tính phí hôm nay. Hủy bất cứ lúc nào.",
+        "trialUsed": "Bạn đã dùng hết lượt dùng thử miễn phí. Tính phí hôm nay, hủy bất cứ lúc nào."
+    },
+    "startPlan": {
+        "trialFailed": "Không thể bắt đầu dùng thử",
+        "trialStarted": "Đã bắt đầu dùng thử"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Thanh toán",
+            "home": {
+                "title": "Thanh toán",
+                "renews": "{brand} Pro · gia hạn {date}",
+                "ends": "{brand} Pro · kết thúc {date}",
+                "declined": "{brand} Pro · thanh toán bị từ chối",
+                "trial": "Dùng thử miễn phí · {count, plural, other {còn # ngày}}"
+            },
+            "plan": {
+                "title": "Quản lý gói",
+                "description": "Cách bạn được tính phí và những gì Pro bao gồm.",
+                "trialTitle": "Bắt đầu {brand} Pro",
+                "trialDescription": "Kết thúc dùng thử hôm nay và giữ mọi thứ bạn đã thiết lập."
+            },
+            "credits": {
+                "title": "Credit {brand}",
+                "description": "Dùng để trả cho các model {brand} và dữ liệu trả phí.",
+                "trialDescription": "Credit dùng thử được giữ lại khi Pro bắt đầu."
+            },
+            "usage": {
+                "title": "Mức dùng credit",
+                "description": "Các coworker của bạn đã dùng bao nhiêu và vào việc gì."
+            },
+            "machine": {
+                "title": "Máy",
+                "description": "Một máy cho workspace, dùng chung cho mọi coworker."
+            },
+            "apps": {
+                "title": "Ứng dụng trả phí",
+                "description": "Một suất cho mỗi tài khoản mà các coworker của bạn dùng."
+            },
+            "payment": {
+                "title": "Thanh toán",
+                "description": "Thẻ chúng tôi trừ tiền, và nội dung ghi trên hóa đơn của bạn."
+            },
+            "card": {
+                "replaceTitle": "Đổi thẻ",
+                "addTitle": "Thêm thẻ",
+                "payTitle": "Cập nhật thẻ và thanh toán",
+                "description": "Được bảo mật bởi Stripe. {brand} không bao giờ thấy thẻ của bạn."
+            },
+            "business": {
+                "title": "Thông tin doanh nghiệp",
+                "description": "Sẽ được in trên mọi hóa đơn từ nay về sau."
+            },
+            "invoices": {
+                "title": "Hóa đơn",
+                "description": "Mọi khoản trừ, sẵn sàng để tải xuống."
+            },
+            "referral": {
+                "title": "Giới thiệu bạn bè",
+                "description": "Bạn bè trả phí cho Pro, cả hai cùng được tặng một tháng."
+            },
+            "cancel": {
+                "title": "Hủy {brand} Pro",
+                "trialTitle": "Hủy dùng thử",
+                "description": "Đây là những gì sẽ xảy ra tiếp theo."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Hết hạn {date}",
+            "none": "Chưa có thẻ nào"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "Chỉ còn {count, plural, other {# credit}}.",
+                "lowBody": "Các coworker dùng model {brand} sẽ dừng khi về 0.",
+                "addCredits": "Thêm credit",
+                "endsTitle": "Gói của bạn kết thúc vào {date}.",
+                "trialEndsTitle": "Bản dùng thử của bạn kết thúc vào {date}.",
+                "endsBody": "Sau đó workspace sẽ tạm dừng và được lưu trong {days} ngày.",
+                "resumePro": "Tiếp tục Pro",
+                "resumeTrial": "Tiếp tục dùng thử",
+                "trialResumedTitle": "Đã tiếp tục dùng thử",
+                "trialResumedBody": "Pro sẽ tự bắt đầu vào {date}.",
+                "trialTitle": "{amount} vào {date}, không trừ trước đó.",
+                "trialBody": "Chúng tôi sẽ gửi email cho bạn trước một ngày."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Quản lý gói",
+                "startPro": "Bắt đầu Pro ngay",
+                "badge": {
+                    "monthly": "Hằng tháng",
+                    "yearly": "Hằng năm",
+                    "trial": "Dùng thử",
+                    "declined": "Thanh toán bị từ chối",
+                    "ends": "Kết thúc {date}",
+                    "monthlyFrom": "Hằng tháng từ {date}"
+                },
+                "monthlyRenews": "{amount} một tháng · gia hạn {date}",
+                "monthlyEnds": "{amount} một tháng · kết thúc {date}",
+                "yearlyRenews": "{amount} một năm · gia hạn {date}",
+                "yearlyEnds": "{amount} một năm · kết thúc {date}",
+                "trialLine": "Miễn phí đến {date}, sau đó {amount} một tháng"
+            },
+            "credits": {
+                "title": "Credit {brand}",
+                "add": "Thêm credit",
+                "seeUsage": "Xem mức sử dụng",
+                "details": "Chi tiết",
+                "leftLabel": "Credit còn lại",
+                "month": "{month} trên {total} trong tháng này",
+                "monthAndPacks": "{month} trên {total} trong tháng này · {packs} từ các gói",
+                "trialLine": "Credit dùng thử, được chuyển sang khi Pro bắt đầu",
+                "locked": {
+                    "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
+                    "canceling": "Hãy tiếp tục Pro để thêm credit."
+                }
+            },
+            "machine": {
+                "title": "Máy",
+                "change": "Đổi cấu hình",
+                "startPro": "Bắt đầu Pro ngay",
+                "trialReason": "Các cấu hình máy đi kèm gói Pro. Hãy bắt đầu Pro ngay để chọn.",
+                "locked": {
+                    "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
+                    "canceling": "Hãy tiếp tục Pro để đổi máy."
+                },
+                "from": "{size} từ {date}",
+                "usage": {
+                    "disk": "Ổ đĩa",
+                    "memory": "Bộ nhớ",
+                    "cpu": "CPU",
+                    "used": "{used} trên {total} GB",
+                    "total": "{total} GB",
+                    "vcpus": "{count} vCPU"
+                }
+            },
+            "apps": {
+                "title": "Ứng dụng trả phí",
+                "manage": "Quản lý slot",
+                "off": "Tắt",
+                "slots": "{count} · {amount}"
+            },
+            "payment": {
+                "title": "Thanh toán",
+                "update": "Cập nhật",
+                "add": "Thêm thẻ",
+                "noCard": "Chưa có thẻ"
+            },
+            "history": "Lịch sử",
+            "allInvoices": "Tất cả hóa đơn",
+            "noInvoice": "Chưa có hóa đơn.",
+            "noInvoiceTrial": "Chưa có hóa đơn. Hóa đơn đầu tiên sẽ đến khi Pro bắt đầu.",
+            "refer": "Giới thiệu bạn bè",
+            "referEarned": "Giới thiệu bạn bè · {count, plural, other {đã nhận # tháng}}",
+            "cancelPlan": "Hủy gói",
+            "cancelTrial": "Hủy dùng thử"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Thanh toán hằng tháng",
+            "billedYearly": "Thanh toán <amount></amount> một năm",
+            "perMonth": "<amount></amount><unit> / tháng</unit>",
+            "included": {
+                "coworkers": "Không giới hạn coworker và chỗ ngồi",
+                "machine": "Máy riêng của bạn",
+                "credits": "{credits} credit {brand} mỗi tháng",
+                "apps": "Mọi ứng dụng trong thư viện, dùng AI của bạn hoặc của chúng tôi",
+                "api": "API {brand}, không giới hạn lượt chạy"
+            },
+            "yearlySaves": "Thanh toán theo năm giúp tiết kiệm {amount} một năm cho gói. Slot ứng dụng giữ nguyên giá.",
+            "proMonthly": "{brand} Pro, theo tháng",
+            "proYearly": "{brand} Pro, theo năm",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Phần chưa dùng của kỳ này",
+            "dueToday": "Cần thanh toán hôm nay, đã gồm thuế",
+            "startPro": "Kết thúc dùng thử và bắt đầu Pro ngay",
+            "switchYearly": "Chuyển sang theo năm",
+            "keepTrial": "Hoặc giữ bản dùng thử: Pro sẽ tự bắt đầu vào {date}.",
+            "yearStartsToday": "Năm của bạn bắt đầu từ hôm nay. Phần chưa dùng của kỳ này sẽ được trừ đi.",
+            "acceptTerms": "Hãy chấp nhận điều khoản trước",
+            "until": "Đến {date}",
+            "from": "Từ {date}",
+            "yearlyAt": "Theo năm · {amount}",
+            "monthlyAt": "{amount} một tháng",
+            "switchOn": "Chuyển vào {date}",
+            "nothingToday": "Hôm nay bạn không phải trả gì. Năm đã thanh toán của bạn chạy đến hết.",
+            "pendingSwitch": "Thanh toán của bạn sẽ chuyển sang theo tháng vào {date}.",
+            "keepYearly": "Giữ thanh toán theo năm",
+            "yourRenewal": "kỳ gia hạn của bạn",
+            "locked": {
+                "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước khi thay đổi cách thanh toán.",
+                "canceling": "Hãy tiếp tục Pro trước khi thay đổi cách thanh toán."
+            },
+            "success": {
+                "proTitle": "Chào mừng đến với Pro",
+                "proBody": "Bản dùng thử đã kết thúc và Pro bắt đầu từ hôm nay. Các coworker đã tắt sẽ hoạt động trở lại.",
+                "yearlyTitle": "Bạn đang thanh toán theo năm",
+                "yearlyBody": "Năm của bạn bắt đầu từ hôm nay và gia hạn vào {date}.",
+                "monthlyTitle": "Theo tháng từ {date}",
+                "monthlyBody": "Gói theo năm của bạn chạy đến hết, sau đó thanh toán chuyển sang theo tháng.",
+                "keptYearlyTitle": "Bạn vẫn thanh toán theo năm",
+                "keptYearlyBody": "Gói của bạn gia hạn vào {date}, theo năm."
+            }
+        },
+        "credits": {
+            "leftLabel": "Credit còn lại",
+            "ownAi": "Các coworker dùng AI của riêng bạn không tốn credit.",
+            "thisMonth": "Tháng này",
+            "thisMonthResets": "Tháng này, đặt lại vào {date}",
+            "monthOf": "{left} trên {total}",
+            "fromPacks": "Từ các gói, không bao giờ hết hạn",
+            "packs": "Gói credit",
+            "packLine": "{count, plural, other {# credit}} giá {price}, trả một lần",
+            "lessAria": "Bớt một gói",
+            "moreAria": "Thêm một gói",
+            "addsCredits": "+<n></n> {count, plural, other {credit}}",
+            "seeUsage": "Xem mức sử dụng",
+            "pay": "Thanh toán <amount></amount>",
+            "payOnStripe": "Thanh toán trên Stripe",
+            "chargedOnce": "Chỉ tính phí một lần. Credit được cộng ngay.",
+            "checkoutFootnote": "Bạn thanh toán trên một trang Stripe bảo mật, rồi quay lại đây.",
+            "acceptTerms": "Hãy chấp nhận điều khoản trước",
+            "trialLeft": "Credit dùng thử còn lại, trên tổng {trial}. Pro cộng thêm {monthly} mỗi tháng.",
+            "packsAfterTrial": "Gói credit sẽ mở khi Pro bắt đầu.",
+            "startPro": "Bắt đầu Pro ngay",
+            "locked": {
+                "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
+                "canceling": "Hãy tiếp tục Pro để thêm credit."
+            },
+            "success": {
+                "title": "{count, plural, other {Đã thêm # credit}}",
+                "body": "Bạn hiện có {count, plural, other {# credit}}.",
+                "chargedTo": "Đã tính vào {card}"
+            }
+        },
+        "usage": {
+            "lastDays": "{count, plural, other {# ngày}} qua · {credits} credit",
+            "byCoworker": "Theo coworker",
+            "empty": "Kỳ này chưa chi tiêu gì."
+        },
+        "apps": {
+            "inUse": "Đang dùng {used} trên {count, plural, other {# slot}}",
+            "noSlotMonthly": "Chưa có slot · {price} một tháng",
+            "noSlotYearly": "Chưa có slot · {price} một năm",
+            "freeUntil": "Một slot miễn phí đến {date}",
+            "lessAria": "Bớt một slot {app}",
+            "moreAria": "Thêm một slot {app}",
+            "loading": "Đang kiểm tra các tài khoản đang dùng…",
+            "disconnectFirst": "Hãy ngắt kết nối một tài khoản {app} trước.",
+            "trialOneSlot": "Bản dùng thử có một slot. Hãy bắt đầu Pro để có thêm.",
+            "trialKeepsSlot": "Slot dùng thử của bạn được giữ đến khi Pro bắt đầu.",
+            "connectHint": "Hãy kết nối tài khoản từ chính ứng dụng: mỗi tài khoản chiếm một slot.",
+            "cantRemoveUsed": "Không thể xóa slot đang có tài khoản: hãy ngắt kết nối tài khoản trước.",
+            "addedLine": "{app}, +{count, plural, other {# slot}}",
+            "removedLine": "{app}, -{count, plural, other {# slot}}",
+            "newTotal": "Tổng mới",
+            "dueToday": "Cần thanh toán hôm nay, cho phần còn lại của kỳ",
+            "dueTodayTrial": "Cần thanh toán hôm nay, trong thời gian dùng thử",
+            "removedNote": "Slot đã xóa vẫn ở trong gói của bạn đến {date}.",
+            "addAndPay": "Thêm {count, plural, other {# slot}} · thanh toán <amount></amount>",
+            "save": "Lưu",
+            "acceptTerms": "Hãy chấp nhận điều khoản trước",
+            "yourRenewal": "kỳ gia hạn của bạn",
+            "locked": {
+                "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước khi thay đổi slot.",
+                "canceling": "Hãy tiếp tục Pro trước khi thay đổi slot."
+            },
+            "success": {
+                "title": "Đã cập nhật slot",
+                "addedBody": "Hãy kết nối tài khoản mới từ ứng dụng để slot bắt đầu hoạt động.",
+                "removedBody": "Slot sẽ rời khỏi gói của bạn vào {date}."
+            }
+        },
+        "payment": {
+            "card": "Thẻ",
+            "replace": "Thay thế",
+            "add": "Thêm",
+            "everyCharge": "Mọi khoản phí đều được tính vào thẻ này.",
+            "onInvoices": "Trên hóa đơn của bạn",
+            "edit": "Sửa",
+            "company": "Công ty",
+            "country": "Quốc gia",
+            "taxId": "Mã số thuế VAT hoặc mã số thuế",
+            "saveCard": "Lưu thẻ",
+            "saveAndPay": "Lưu thẻ và thanh toán {amount}",
+            "cardFootnote": "Các hóa đơn tiếp theo sẽ được tính vào thẻ này.",
+            "invoiceOf": "Hóa đơn {date}",
+            "success": {
+                "cardTitle": "Đã lưu thẻ",
+                "cardBody": "Các khoản phí tiếp theo sẽ được tính vào thẻ này.",
+                "paidTitle": "Đã nhận thanh toán",
+                "paidBody": "Workspace của bạn đã hoạt động bình thường trở lại.",
+                "detailsTitle": "Đã lưu thông tin",
+                "numberRemovedTitle": "Đã xóa mã số",
+                "detailsBody": "Các hóa đơn tiếp theo sẽ mang thông tin này."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "Máy {size}",
+            "storage": "{count, plural, =1 {Gói lưu trữ} other {Gói lưu trữ × #}}",
+            "appSlots": "{count, plural, =1 {{app}} other {{app} × #}}",
+            "creditPacks": "{count, plural, =1 {Gói credit} other {Gói credit × #}}",
+            "prorated": "{items} (tính theo tỷ lệ)",
+            "other": "Hóa đơn",
+            "paid": "Đã thanh toán",
+            "unpaid": "Chưa thanh toán",
+            "download": "Tải hóa đơn"
+        },
+        "invoices": {
+            "empty": "Chưa có hóa đơn.",
+            "emptyTrial": "Chưa có hóa đơn. Hóa đơn đầu tiên sẽ đến khi Pro bắt đầu."
+        },
+        "referral": {
+            "monthsEarned": "Số tháng miễn phí đã nhận",
+            "takenOff": "Được trừ vào hóa đơn Pro tiếp theo của bạn."
+        },
+        "cancel": {
+            "periodEnd": "cuối kỳ của bạn",
+            "trial": {
+                "nothingCharged": "Bạn không bị tính phí.",
+                "keepRunning": "Các coworker của bạn vẫn chạy cho đến khi bản dùng thử kết thúc, sau {count, plural, other {# ngày}}.",
+                "saved": "Sau đó workspace sẽ tạm dừng và được lưu giữ trong {days} ngày."
+            },
+            "paid": {
+                "keepRunning": "Các coworker của bạn vẫn chạy cho đến {date}.",
+                "pauses": "Sau đó các lịch chạy sẽ dừng và workspace tạm dừng.",
+                "saved": "Coworker, bộ nhớ, skill và tệp được lưu trong {days} ngày.",
+                "restart": "Bắt đầu lại Pro bất cứ lúc nào để tiếp tục từ chỗ bạn dừng."
+            },
+            "keep": "Giữ gói của tôi",
+            "cancelPlan": "Hủy gói",
+            "cancelTrial": "Hủy dùng thử"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Thêm thẻ, hôm nay {amount}",
+        "addCard": "Thêm thẻ"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Nhỏ",
+            "medium": "Vừa",
+            "large": "Lớn"
+        },
+        "current": "Hiện tại",
+        "included": "Đã bao gồm",
+        "extraMonthly": "+{amount} / tháng",
+        "extraYearly": "+{amount} / tháng, tính phí theo năm",
+        "specs": {
+            "disk": "Lưu trữ {gb} GB",
+            "memory": "Bộ nhớ {gb} GB",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Không có bản sao lưu} other {Sao lưu # ngày}}"
+        },
+        "storage": {
+            "title": "Dung lượng lưu trữ thêm",
+            "line": "+{gb} GB với {amount} một tháng mỗi gói",
+            "less": "Bớt một gói lưu trữ",
+            "more": "Thêm một gói lưu trữ",
+            "max": "Tối đa {count} gói."
+        },
+        "trialReason": "Kích cỡ máy đi kèm Pro. Hãy bắt đầu Pro ngay để chọn.",
+        "lifetimeTrialReason": "Bản dùng thử ứng dụng của bạn vẫn đang chạy. Hãy chọn kích cỡ máy sau khi nó kết thúc.",
+        "startPro": "Bắt đầu Pro ngay",
+        "locked": {
+            "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
+            "canceling": "Hãy tiếp tục Pro để đổi máy."
+        },
+        "yourRenewal": "kỳ gia hạn của bạn",
+        "tooFull": "Máy của bạn đang chứa {used} GB, quá nhiều cho {size} GB.",
+        "acceptTerms": "Hãy chấp nhận điều khoản trước",
+        "nothingToday": "Hôm nay không phải trả gì.",
+        "rows": {
+            "storage": "Lưu trữ",
+            "memory": "Bộ nhớ",
+            "processor": "Bộ xử lý",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "Cần trả hôm nay",
+            "until": "Đến {date}",
+            "from": "Từ {date}",
+            "machine": "{size}, {disk} GB",
+            "monthly": "Mỗi tháng",
+            "perMonth": "{amount} một tháng"
+        },
+        "notes": {
+            "restart": "Máy của bạn khởi động lại một lần, dưới một phút, ngay khi không còn coworker nào đang chạy. Tệp, coworker và các cuộc chat vẫn giữ nguyên.",
+            "diskLive": "Ổ đĩa được mở rộng tại chỗ. Không có gì khởi động lại.",
+            "partLater": "Phần bạn trả lại được giữ đến {date}.",
+            "move": "Vào {date}, workspace của bạn sẽ chuyển sang một máy mới cùng kích cỡ: ngoại tuyến vài phút, và mọi thứ đi theo.",
+            "pending": "Máy của bạn sẽ chuyển sang {size} với {disk} GB vào {date}. Hãy chọn kích cỡ hiện tại để giữ nguyên.",
+            "resizing": "Máy của bạn đang được đổi kích cỡ. Sẽ sẵn sàng sau vài phút.",
+            "diskUsed": "Đã dùng {used} trên {total} GB ổ đĩa. Máy lớn hơn có thêm chỗ cho tệp và chạy được nhiều coworker cùng lúc hơn.",
+            "lifetimeCheckout": "Tính phí mỗi tháng cùng các suất ứng dụng của bạn, bắt đầu từ hôm nay.",
+            "lifetimeProrated": "Tính phí hôm nay cho phần còn lại của tháng, sau đó mỗi tháng cùng các suất ứng dụng của bạn."
+        },
+        "cta": {
+            "upgrade": "Nâng cấp · trả <amount></amount>",
+            "upgradePlain": "Nâng cấp",
+            "keep": "Giữ {size}",
+            "switchOn": "Chuyển vào {date}",
+            "subscribe": "Đăng ký · {amount} một tháng"
+        },
+        "success": {
+            "upTitle": "Máy {size} đang được chuẩn bị",
+            "upBody": "Máy của bạn sẽ được mở rộng trong vài phút tới.",
+            "keptTitle": "Đã giữ máy {size}",
+            "keptBody": "Hóa đơn của bạn không thay đổi.",
+            "downTitle": "Máy {size} từ {date}",
+            "downBody": "Bạn giữ máy lớn hơn cho đến lúc đó."
+        },
+        "lifetimeTitle": "Máy"
+    }
+}

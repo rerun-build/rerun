@@ -1,0 +1,145 @@
+{
+    "menu": {
+        "app": {
+            "about": "Giới thiệu {name}",
+            "hide": "Ẩn {name}",
+            "hideOthers": "Ẩn các app khác",
+            "showAll": "Hiện tất cả",
+            "quit": "Thoát {name}",
+            "checkForUpdates": "Kiểm tra cập nhật…",
+            "changeServer": "Đổi máy chủ…"
+        },
+        "file": {
+            "title": "Tệp",
+            "closeWindow": "Đóng cửa sổ",
+            "newWindow": "Cửa sổ mới"
+        },
+        "edit": {
+            "title": "Chỉnh sửa",
+            "undo": "Hoàn tác",
+            "redo": "Làm lại",
+            "cut": "Cắt",
+            "copy": "Sao chép",
+            "paste": "Dán",
+            "pasteAndMatchStyle": "Dán và khớp kiểu",
+            "delete": "Xóa",
+            "selectAll": "Chọn tất cả",
+            "find": "Tìm…"
+        },
+        "view": {
+            "title": "Xem",
+            "reload": "Tải lại",
+            "forceReload": "Buộc tải lại",
+            "toggleDevTools": "Bật/tắt công cụ nhà phát triển",
+            "actualSize": "Kích thước thực",
+            "zoomIn": "Phóng to",
+            "zoomOut": "Thu nhỏ",
+            "toggleFullScreen": "Bật/tắt toàn màn hình"
+        },
+        "window": {
+            "title": "Cửa sổ",
+            "minimize": "Thu nhỏ",
+            "zoom": "Thu phóng",
+            "front": "Đưa tất cả lên trước"
+        },
+        "help": {
+            "title": "Trợ giúp",
+            "docs": "Tài liệu"
+        }
+    },
+    "offline": {
+        "title": "Không thể kết nối Rerun",
+        "body": "Hãy kiểm tra kết nối của bạn. App sẽ tự kết nối lại với {host}.",
+        "unavailable": "{host} hiện không phản hồi. App sẽ tự thử lại.",
+        "retry": "Thử lại"
+    },
+    "incompatible": {
+        "title": "Cập nhật Rerun để tiếp tục",
+        "body": "Phiên bản app này quá cũ so với {host}.",
+        "download": "Tải phiên bản mới nhất",
+        "downloading": "Đang tải bản cập nhật… {percent}%",
+        "restart": "Khởi động lại để cập nhật"
+    },
+    "unload": {
+        "message": "Rời khỏi trang này?",
+        "detail": "Một coworker vẫn đang làm việc hoặc một file có thay đổi chưa lưu.",
+        "leave": "Rời đi",
+        "stay": "Ở lại"
+    },
+    "find": {
+        "placeholder": "Tìm trong trang",
+        "matches": "{active} trên {total}",
+        "noMatches": "Không có kết quả",
+        "previous": "Kết quả trước",
+        "next": "Kết quả tiếp theo",
+        "close": "Đóng"
+    },
+    "server": {
+        "title": "Kết nối với máy chủ của bạn",
+        "description": "Nhập địa chỉ máy chủ Rerun mà bạn dùng.",
+        "label": "Địa chỉ máy chủ",
+        "connect": "Kết nối",
+        "invalid": "Hãy nhập địa chỉ như rerun.example.com.",
+        "unreachable": "Không có phản hồi tại địa chỉ này.",
+        "notRerun": "Địa chỉ này không phải máy chủ Rerun.",
+        "tooOld": "Máy chủ này cần app phiên bản {version} trở lên.",
+        "insecure": "Địa chỉ này không được mã hóa. Hãy dùng https:// trừ khi máy chủ chạy ngay trên máy tính này.",
+        "useRerunCloud": "Dùng Rerun Cloud",
+        "cancel": "Hủy"
+    },
+    "updates": {
+        "upToDate": "Bạn đang dùng bản mới nhất",
+        "upToDateDetail": "Rerun {version} là phiên bản mới nhất.",
+        "failed": "Không thể kiểm tra cập nhật",
+        "readyToInstall": "Rerun {version} đã sẵn sàng để cài đặt",
+        "readyDetail": "App sẽ khởi động lại để hoàn tất cập nhật.",
+        "restartNow": "Khởi động lại ngay",
+        "later": "Để sau"
+    },
+    "tray": {
+        "open": "Mở {name}",
+        "waiting": "{count, plural, other {# đang chờ bạn}}",
+        "openAtLogin": "Mở khi đăng nhập",
+        "stillRunning": "{name} vẫn đang chạy ở đây. Hãy thoát từ biểu tượng này.",
+        "quickAsk": "Hỏi nhanh",
+        "quickAskVoice": "Hỏi nhanh bằng giọng nói"
+    },
+    "context": {
+        "addToDictionary": "Thêm vào từ điển",
+        "openLink": "Mở liên kết trong trình duyệt",
+        "copyLink": "Sao chép liên kết",
+        "copyImage": "Sao chép ảnh",
+        "saveImage": "Lưu ảnh"
+    },
+    "computer": {
+        "defaultName": "Máy tính của tôi",
+        "chooseFolder": "Chọn thư mục mà các coworker làm việc",
+        "trayOnline": "Máy tính này: trực tuyến",
+        "trayOffline": "Máy tính này: ngoại tuyến",
+        "trayPaused": "Máy tính này: đã tạm dừng",
+        "trayJobs": "{count, plural, other {Máy tính này: # tác vụ đang chạy}}",
+        "stopScreen": "Dừng điều khiển màn hình",
+        "pause": "Tạm dừng coworker trên máy tính này",
+        "resume": "Tiếp tục coworker trên máy tính này",
+        "quitWithJobs": "{count, plural, other {# tác vụ của coworker đang chạy trên máy tính này}}",
+        "quitWithJobsDetail": "Thoát Rerun sẽ dừng nó. Hãy đóng cửa sổ để nó tiếp tục chạy.",
+        "quitAnyway": "Vẫn thoát",
+        "keepRunning": "Tiếp tục chạy"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name> đang dùng {app}",
+        "stop": "Dừng",
+        "takenBack": "Bạn đã lấy lại quyền điều khiển · {coworker} đã dừng",
+        "done": "{coworker} đã xong · màn hình là của bạn",
+        "hint": "Di chuyển chuột hoặc nhấn <keys></keys> để lấy lại quyền điều khiển"
+    },
+    "dock": {
+        "collapse": "Thu gọn",
+        "expand": "Mở rộng",
+        "moveLeft": "Chuyển sang cạnh trái",
+        "moveRight": "Chuyển sang cạnh phải",
+        "hide": "Ẩn Dock",
+        "hideCoworker": "Ẩn {name} khỏi Dock",
+        "showInDock": "Hiện trong Dock"
+    }
+}

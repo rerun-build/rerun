@@ -1,0 +1,1047 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "Thay đổi này vẫn cần được xác nhận từ địa chỉ hiện tại của bạn.",
+        "emailUpdated": "Đã cập nhật email",
+        "phoneUpdated": "Đã cập nhật số điện thoại",
+        "connectFailed": "Không thể kết nối {provider}. Hãy thử lại.",
+        "disconnectFailed": "Không thể ngắt kết nối {provider}. Hãy thử lại.",
+        "onlySignInMethod": "{provider} là cách đăng nhập duy nhất đang kết nối với tài khoản này.",
+        "disconnected": "Đã ngắt kết nối {provider}",
+        "changeEmail": "Đổi email",
+        "addEmail": "Thêm email",
+        "changePhone": "Đổi số điện thoại",
+        "addPhone": "Thêm số điện thoại",
+        "googleNeedsBrowser": "Hãy mở {brand} trong trình duyệt để kết nối Google."
+    },
+    "members": {
+        "title": "Thành viên",
+        "description": "Quản trị viên quản lý thanh toán, thành viên và cài đặt. Thành viên sử dụng các coworker.",
+        "adminOnly": "Chỉ quản trị viên mới quản lý được thành viên",
+        "seatsFullOne": "Workspace của bạn giới hạn ở một chỗ.",
+        "seatsFull": "Workspace của bạn giới hạn ở {count, plural, other {# chỗ}}.",
+        "fallbackLabel": "Thành viên",
+        "nowAdmin": "{name} hiện là quản trị viên",
+        "nowMember": "{name} hiện là thành viên",
+        "removed": "Đã xóa {name} khỏi workspace",
+        "unknownUser": "Người dùng không xác định",
+        "lastAdmin": "Workspace cần ít nhất một quản trị viên",
+        "you": "Bạn",
+        "adminBadge": "Quản trị viên",
+        "manage": "Quản lý {email}",
+        "makeAdmin": "Đặt làm quản trị viên",
+        "makeMember": "Đặt làm thành viên",
+        "remove": "Xóa",
+        "removeConfirm": {
+            "title": "Xóa {email}?",
+            "description": "Họ sẽ mất quyền truy cập workspace này và mọi thứ trong đó ngay lập tức. Bạn có thể mời họ lại sau."
+        },
+        "revokeConfirm": {
+            "title": "Thu hồi lời mời gửi tới {email}?",
+            "description": "Liên kết mời của họ sẽ ngừng hoạt động. Bạn có thể gửi lời mời mới bất cứ lúc nào.",
+            "confirm": "Thu hồi"
+        },
+        "invite": {
+            "assignLater": "gán sau",
+            "pending": "Đang chờ",
+            "revoke": "Thu hồi lời mời",
+            "linkHint": "Hãy gửi liên kết này cho {email}. Liên kết chỉ dùng được một lần và chỉ dành cho họ.",
+            "copyLink": "Sao chép liên kết mời",
+            "emailLabel": "Mời qua email",
+            "emailPlaceholder": "dongnghiep@{domain}",
+            "boxes": "Boxes",
+            "submit": "Mời",
+            "sent": "Đã gửi lời mời tới {email}"
+        },
+        "scope": {
+            "all": {
+                "label": "Tất cả Boxes",
+                "description": "Mọi Box đang mở cho workspace"
+            },
+            "assigned": {
+                "label": "Không có, gán sau",
+                "description": "Chỉ những Boxes bạn cấp cho họ"
+            }
+        },
+        "boxes": {
+            "title": "Boxes của {person}",
+            "adminsSeeAll": "Quản trị viên có quyền truy cập mọi Box",
+            "sharedField": "Boxes chia sẻ với workspace",
+            "sharedAll": "Dùng mọi Box đang mở cho tất cả mọi người",
+            "sharedAssigned": "Chỉ dùng các Boxes được nêu bên dưới",
+            "limit": {
+                "title": "Giới hạn {person} trong các Boxes được chỉ định?",
+                "confirm": "Giới hạn"
+            },
+            "group": "Boxes",
+            "empty": "Chưa có Box nào",
+            "everyone": {
+                "label": "Mọi người",
+                "description": "Có thể sử dụng, Box này mở cho cả workspace"
+            },
+            "coworkers": "{count, plural, other {# coworker}}",
+            "coworkersRestricted": "{count, plural, other {# coworker}} · Chỉ những người được chọn",
+            "accessTo": "Quyền truy cập {box}",
+            "restrictBox": "Hạn chế Box này",
+            "restrict": {
+                "title": "Hạn chế {box}?",
+                "description": "Chỉ {person}, những người đã được nêu tên trong Box và quản trị viên mới giữ quyền truy cập.",
+                "confirm": "Hạn chế"
+            },
+            "removeAccess": {
+                "title": "Gỡ quyền truy cập {box}?",
+                "confirm": "Gỡ"
+            }
+        },
+        "descriptionManaged": "Quản trị viên quản lý thành viên và cài đặt. Thành viên sử dụng các coworker."
+    },
+    "createWorkspace": {
+        "nameRequired": "Vui lòng nhập tên",
+        "invitesFailed": "Đã tạo workspace, nhưng không thể gửi {count, plural, other {# lời mời}}. Hãy nâng cấp gói để mời đồng đội.",
+        "steps": {
+            "name": {
+                "title": "Đặt tên cho workspace",
+                "description": "Workspace gom các Boxes, coworker và đội nhóm của bạn. Bạn có thể đổi tên sau."
+            },
+            "icon": {
+                "title": "Chọn một biểu tượng",
+                "description": "Chọn hình minh họa cho workspace của bạn. Bạn có thể đổi sau."
+            },
+            "team": {
+                "title": "Mời đội nhóm của bạn",
+                "description": "Thêm đồng đội để cùng làm việc trong workspace này."
+            }
+        },
+        "name": "Tên",
+        "namePlaceholder": "VD: Công ty Acme",
+        "email": "Email",
+        "emailPlaceholder": "dongnghiep@{domain}",
+        "emailHint": "Đồng đội sẽ nhận email mời khi bạn tạo workspace. Mời thành viên cần gói Team hoặc Scale.",
+        "add": "Thêm",
+        "removeMember": "Xóa {email}",
+        "open": "Mở workspace",
+        "back": "Quay lại",
+        "continue": "Tiếp tục",
+        "creating": "Đang tạo",
+        "create": "Tạo workspace",
+        "preview": {
+            "you": "bạn",
+            "namePlaceholder": "Tên workspace",
+            "solo": "Cá nhân",
+            "members": "Thành viên",
+            "owner": "Chủ sở hữu"
+        }
+    },
+    "deleteAccount": {
+        "title": "Xóa tài khoản của bạn?",
+        "description": "Bạn sẽ bị đăng xuất và không thể đăng nhập lại vào tài khoản này. Các workspace chỉ có mình bạn sẽ ngừng hoạt động vĩnh viễn. Không thể hoàn tác.",
+        "typeToConfirm": "Nhập <strong>{word}</strong> để xác nhận.",
+        "confirm": "Xóa"
+    },
+    "deleteBox": {
+        "title": "Xóa Box?",
+        "holdsCoworkers": "Box này vẫn còn {count, plural, other {# coworker. Hãy chuyển họ sang Box khác hoặc xóa họ trước.}}",
+        "description": "Không thể hoàn tác thao tác này. Box sẽ bị xóa vĩnh viễn.",
+        "typeToConfirm": "Nhập <strong>{name}</strong> để xác nhận.",
+        "confirm": "Xóa"
+    },
+    "claimBox": {
+        "title": "Box mới",
+        "description": "Đặt tên cho Box, hoặc chọn một tên gợi ý.",
+        "boxFirst": {
+            "heading": "Hãy tạo một Box trước",
+            "description": "Coworker mới của bạn sẽ ở trong đó, và bạn quản lý nó."
+        }
+    },
+    "boxExplainer": {
+        "title": "Box là gì?",
+        "points": {
+            "room": {
+                "label": "Một phòng của workspace",
+                "description": "Mỗi đội, mỗi khách hàng hoặc mỗi dự án một Box."
+            },
+            "home": {
+                "label": "Nơi ở của nhiều coworker",
+                "description": "Các coworker sống và làm việc cạnh nhau trong đó."
+            },
+            "shared": {
+                "label": "Không có bức tường nào",
+                "description": "Mọi coworker dùng chung tệp và dữ liệu của workspace."
+            },
+            "free": {
+                "label": "Miễn phí và tức thì",
+                "description": "Tạo bao nhiêu tùy theo nhu cầu công việc."
+            }
+        }
+    },
+    "phoneVerification": {
+        "title": "Bước cuối cùng",
+        "subtitle": "Thêm số điện thoại của bạn."
+    },
+    "boxAccess": {
+        "title": "Quyền truy cập {box}",
+        "description": "Quyền truy cập áp dụng cho mọi coworker trong Box này",
+        "unnamedBox": "Box chưa đặt tên",
+        "visibilityField": "Ai có thể dùng Box này",
+        "visibility": {
+            "workspace": "Mọi người trong workspace",
+            "restricted": "Chỉ những người được chọn"
+        },
+        "people": "Mọi người",
+        "addPeople": "Thêm người",
+        "emptyRestricted": "Hiện chỉ quản trị viên mới dùng được Box này.",
+        "emptyOpen": "Hãy chỉ định người để họ quản lý Box này.",
+        "restrict": {
+            "title": "Hạn chế {box}?",
+            "descriptionWithPeople": "Chỉ những người được liệt kê ở đây và quản trị viên mới giữ quyền truy cập.",
+            "descriptionEmpty": "Chỉ quản trị viên giữ quyền truy cập cho đến khi bạn thêm người.",
+            "confirm": "Hạn chế"
+        },
+        "admin": "Quản trị viên",
+        "createdBox": "Đã tạo Box này",
+        "accessOf": "Quyền truy cập của {person}",
+        "remove": {
+            "title": "Xóa {person}?",
+            "confirm": "Xóa",
+            "ariaLabel": "Xóa {person}"
+        },
+        "add": {
+            "title": "Thêm người",
+            "peopleField": "Mọi người",
+            "placeholder": "Chọn đồng đội",
+            "search": "Tìm theo tên hoặc email",
+            "empty": "Không còn ai để thêm",
+            "accessField": "Quyền truy cập",
+            "submit": "Thêm",
+            "submitMany": "Thêm {count, plural, other {# người}}"
+        },
+        "levels": {
+            "none": {
+                "label": "Không có quyền truy cập",
+                "description": "Không thấy Box này"
+            },
+            "use": {
+                "label": "Có thể dùng",
+                "description": "Chat với các coworker của Box và xem công việc của họ"
+            },
+            "manage": {
+                "label": "Có thể quản lý",
+                "description": "Cũng có thể sửa, di chuyển và xóa coworker"
+            }
+        },
+        "teammate": "Đồng đội",
+        "adminOnly": "Chỉ quản trị viên mới đổi được ai có quyền truy cập một Box",
+        "adminsAlways": "Quản trị viên luôn có quyền truy cập",
+        "manageReason": "Chỉ quản trị viên hoặc người quản lý Box này mới đổi được mục này",
+        "outcome": {
+            "admin": "Quản trị viên vẫn giữ quyền truy cập mọi Box; thao tác này chỉ xóa dòng này.",
+            "restricted": "Họ sẽ mất quyền truy cập Box này và các coworker của Box ngay lập tức.",
+            "manage": "Họ sẽ không còn quản lý Box này. Box vẫn mở cho mọi người trong workspace.",
+            "use": "Quyền truy cập riêng của họ sẽ bị gỡ. Box vẫn mở cho mọi người trong workspace.",
+            "scope": "Họ chỉ giữ các Boxes được nêu bên dưới. Mọi Box mở cho tất cả mọi người sẽ ngoài tầm với của họ ngay lập tức.",
+            "level": "Họ sẽ mất quyền truy cập Box này và các coworker của Box ngay lập tức."
+        }
+    },
+    "newBox": {
+        "heading": "Đặt tên cho Box mới",
+        "description": "Box là một cái tên trên board của bạn, nơi để sắp xếp các coworker theo phòng ban.",
+        "creating": "Đang tạo…",
+        "createNamed": "Tạo {name}",
+        "create": "Tạo Box",
+        "nameLabel": "Tên Box",
+        "failed": "Không thể tạo Box",
+        "placeholderName": "Marketing",
+        "suggestedNames": {
+            "clients": "Khách hàng",
+            "marketing": "Marketing",
+            "newBusiness": "Kinh doanh mới",
+            "operations": "Vận hành",
+            "finance": "Tài chính",
+            "personal": "Cá nhân",
+            "store": "Cửa hàng",
+            "customerCare": "Chăm sóc khách hàng",
+            "supplyChain": "Chuỗi cung ứng",
+            "product": "Sản phẩm",
+            "engineering": "Kỹ thuật",
+            "support": "Hỗ trợ",
+            "sales": "Bán hàng",
+            "accounts": "Kế toán",
+            "recruiting": "Tuyển dụng",
+            "listings": "Danh sách sản phẩm",
+            "legal": "Pháp lý",
+            "compliance": "Tuân thủ",
+            "content": "Nội dung",
+            "business": "Kinh doanh",
+            "community": "Cộng đồng",
+            "sponsors": "Nhà tài trợ",
+            "work": "Công việc",
+            "projects": "Dự án",
+            "admin": "Quản trị",
+            "ops": "Vận hành"
+        }
+    },
+    "renameBox": {
+        "title": "Đổi tên Box",
+        "description": "Tên bạn thấy trên bảng. Không có gì khác phụ thuộc vào nó.",
+        "nameLabel": "Tên",
+        "placeholder": "Box chưa đặt tên",
+        "submit": "Đổi tên",
+        "nameRequired": "Vui lòng nhập tên",
+        "nameTooLong": "Tên tối đa {max} ký tự"
+    },
+    "newAgent": {
+        "title": "Coworker mới",
+        "description": "Mô tả công việc, hoặc bắt đầu từ một gợi ý hay một mẫu.",
+        "headingNamed": "{name} nên làm gì?",
+        "heading": "Coworker mới của bạn nên làm gì?",
+        "suggestionsForBox": "Hoặc bắt đầu từ gợi ý dành cho {boxName}",
+        "model": "Model: {model}"
+    },
+    "renameAgent": {
+        "title": "Đổi tên coworker",
+        "description": "Tên hiển thị trên bảng và trong các cuộc chat. @handle sẽ đổi theo.",
+        "nameLabel": "Tên",
+        "submit": "Đổi tên",
+        "nameRequired": "Vui lòng nhập tên",
+        "nameTooLong": "Tên tối đa {max} ký tự"
+    },
+    "deleteAgent": {
+        "title": "Xóa coworker này?",
+        "description": "Coworker và dữ liệu của nó trên engine sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.",
+        "typeToConfirm": "Nhập <b>{name}</b> để xác nhận.",
+        "confirm": "Xóa"
+    },
+    "importAgent": {
+        "title": "Nhập coworker",
+        "description": "Agent của bạn tự chuyển sang đây, cùng với skill, tác vụ và bộ nhớ.",
+        "connectorUrl": "URL trình kết nối",
+        "copyConnectorUrl": "Sao chép URL trình kết nối",
+        "pasteIn": "Dán vào {source}",
+        "expires": "Hết hạn sau 24 giờ.",
+        "copyPrompt": "Sao chép prompt",
+        "otherSource": "Khác",
+        "grokConnectorStep": "Thêm URL vào grok.com/connectors dưới dạng trình kết nối tùy chỉnh, rồi dán prompt."
+    },
+    "agentShare": {
+        "unavailable": "Liên kết chia sẻ này không còn khả dụng",
+        "titleNamed": "Thêm {name}",
+        "title": "Thêm coworker này",
+        "description": "Xem coworker này làm gì, rồi đặt nó lên bảng của bạn.",
+        "sentBy": "{name} đã gửi cho bạn một bản sao của coworker này. Nó sẽ chạy trên Box của riêng bạn.",
+        "sentBySomeone": "Ai đó đã gửi cho bạn một bản sao của coworker này. Nó sẽ chạy trên Box của riêng bạn."
+    },
+    "templateDeepLink": {
+        "unavailable": "Liên kết mẫu này không còn khả dụng",
+        "titleNamed": "Cài đặt \"{title}\"",
+        "title": "Cài đặt mẫu này",
+        "description": "Xem mẫu này cài đặt những gì, rồi đặt các coworker của nó lên bảng của bạn."
+    },
+    "createTemplate": {
+        "defaultDescription": "Soạn một mẫu từ sandbox của bạn. Đội ngũ Rerun sẽ duyệt trước khi mẫu được công bố.",
+        "title": "Mẫu mới",
+        "doneLabel": "Mở mẫu",
+        "titleField": "Tiêu đề",
+        "titlePlaceholder": "ví dụ: SDR chủ động",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · Địa chỉ công khai được tạo từ tiêu đề.",
+        "titleRequired": "Vui lòng nhập tiêu đề",
+        "continue": "Tiếp tục"
+    },
+    "expertProfile": {
+        "title": "Hồ sơ công khai của bạn",
+        "submit": "Lưu và công bố",
+        "submitting": "Đang lưu…",
+        "saved": "Hồ sơ công khai của bạn đã được cập nhật."
+    },
+    "apiKeys": {
+        "title": "Khóa API",
+        "description": "Kết nối Claude Code hoặc bất kỳ ứng dụng khách MCP nào với workspace này.",
+        "connectSection": "Kết nối một ứng dụng khách",
+        "keysSection": "Khóa",
+        "docsLink": "Khóa API",
+        "newKey": {
+            "open": "Khóa mới",
+            "title": "Khóa mới",
+            "description": "Đặt tên và thiết lập quyền truy cập.",
+            "name": "Tên",
+            "namePlaceholder": "Claude Code trên MacBook",
+            "type": "Loại",
+            "create": "Tạo khóa",
+            "grantsNothing": "Hãy cấp cho khóa quyền Đọc hoặc Ghi trên ít nhất một nhóm."
+        },
+        "types": {
+            "read_only": {
+                "label": "Chỉ đọc",
+                "summary": "Liệt kê, đọc và tìm kiếm. Mọi thay đổi đều bị từ chối."
+            },
+            "full": {
+                "label": "Toàn quyền",
+                "summary": "Mọi việc bạn có thể làm, kể cả xóa coworker."
+            },
+            "custom": {
+                "label": "Tùy chỉnh",
+                "summary": "Bạn chọn, từng nhóm một."
+            },
+            "import": {
+                "label": "Nhập"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworker",
+            "conversations": "Cuộc trò chuyện",
+            "memory": "Bộ nhớ và tệp",
+            "databases": "Cơ sở dữ liệu",
+            "automations": "Tự động hóa",
+            "vault": "Vault và ứng dụng"
+        },
+        "levels": {
+            "none": "Không",
+            "read": "Đọc",
+            "write": "Ghi"
+        },
+        "revoked": "Đã thu hồi {name}",
+        "adminOnly": "Chỉ quản trị viên mới quản lý được khóa API",
+        "empty": "Chưa có khóa nào. Hãy coi khóa như mật khẩu: nó hoạt động với quyền truy cập của bạn.",
+        "lastUsed": "Dùng {time}",
+        "neverUsed": "Chưa từng dùng",
+        "revokeThisKey": "Thu hồi khóa này",
+        "created": {
+            "warning": "Hãy sao chép khóa này ngay. Khóa sẽ không hiển thị lại.",
+            "copyKey": "Sao chép khóa",
+            "dismiss": "Tôi đã sao chép"
+        },
+        "revoke": {
+            "title": "Thu hồi khóa này?",
+            "description": "{name} ngừng hoạt động ngay lập tức, và mọi thứ chạy bằng khóa này sẽ mất quyền truy cập vào workspace. Không thể khôi phục khóa, nhưng bạn có thể tạo khóa khác.",
+            "descriptionUnnamed": "Khóa này ngừng hoạt động ngay lập tức, và mọi thứ chạy bằng khóa này sẽ mất quyền truy cập vào workspace. Không thể khôi phục khóa, nhưng bạn có thể tạo khóa khác.",
+            "confirm": "Thu hồi"
+        }
+    },
+    "webhooks": {
+        "title": "Webhook",
+        "description": "Gửi sự kiện lượt chạy và phê duyệt đến công cụ của riêng bạn.",
+        "adminOnly": "Chỉ quản trị viên mới quản lý được webhook",
+        "endpointsSection": "Endpoint",
+        "emptyTitle": "Chưa có webhook nào",
+        "emptyDescription": "Nhận một POST trên máy chủ, trong Slack hoặc trên điện thoại khi một lượt chạy kết thúc hoặc coworker cần bạn.",
+        "docsLink": "Cách webhook hoạt động",
+        "health": {
+            "ok": "Hoạt động tốt",
+            "failing": "Đang lỗi",
+            "never": "Chưa có lượt gửi nào",
+            "paused": "Tạm dừng"
+        },
+        "rowSummary": "{host} · {count, plural, other {# sự kiện}} · {coworkers}",
+        "toggle": "Gửi đến {name}",
+        "paused": "{name} đã tạm dừng",
+        "resumed": "{name} đã bật",
+        "new": {
+            "open": "Webhook mới",
+            "title": "Webhook mới",
+            "description": "{brand} gửi các sự kiện bạn chọn đến URL của bạn.",
+            "name": "Tên",
+            "namePlaceholder": "Cảnh báo vận hành",
+            "url": "URL",
+            "urlPlaceholder": "https://example.com/rerun",
+            "urlHelp": "{brand} thử {attempts} lần trong 2 giờ khi không nhận được phản hồi 2xx.",
+            "create": "Tạo webhook",
+            "created": "Đã tạo {name}"
+        },
+        "detail": {
+            "secretSection": "Khóa bí mật ký",
+            "secretHelp": "Dùng khóa này để kiểm tra header {header}, giống cách bạn kiểm tra của Stripe.",
+            "showSecret": "Hiện khóa bí mật",
+            "hideSecret": "Ẩn khóa bí mật",
+            "copySecret": "Sao chép khóa bí mật",
+            "secretCopied": "Đã sao chép khóa bí mật",
+            "rotate": "Đổi khóa",
+            "deliveriesSection": "Lượt gửi gần đây",
+            "sendTest": "Gửi thử",
+            "testSent": "Đã gửi sự kiện thử",
+            "noDeliveries": "Chưa gửi gì. Hãy gửi một sự kiện thử để thấy nó ở đây.",
+            "retryIn": "{code} · thử lại {when}",
+            "timedOut": "Hết thời gian chờ",
+            "pending": "Đang gửi",
+            "attempt": "Lần thử {attempt}/{max}",
+            "answeredIn": "Lần thử {attempt}/{max} · phản hồi sau {ms} ms",
+            "nextAttempt": "Lần thử tiếp theo {when}",
+            "redeliver": "Gửi lại",
+            "redelivered": "Đã gửi lại",
+            "testEvent": "Sự kiện thử",
+            "coworkersSection": "Coworker",
+            "eventsSection": "Sự kiện",
+            "delete": "Xóa",
+            "save": "Lưu",
+            "saved": "Đã lưu webhook"
+        },
+        "delete": {
+            "title": "Xóa webhook này?",
+            "description": "{name} ngừng nhận sự kiện, và nhật ký gửi của nó cũng bị xóa theo.",
+            "confirm": "Xóa",
+            "done": "Đã xóa {name}"
+        },
+        "rotate": {
+            "title": "Đổi khóa bí mật ký?",
+            "description": "Khóa hiện tại ngừng hoạt động ngay lập tức. Hãy cập nhật máy chủ của bạn bằng khóa mới.",
+            "confirm": "Đổi khóa",
+            "done": "Khóa bí mật mới đã sẵn sàng"
+        },
+        "coworkers": {
+            "all": "Tất cả coworker",
+            "search": "Tìm coworker",
+            "empty": "Không tìm thấy coworker nào"
+        },
+        "events": {
+            "selectAll": "Chọn tất cả",
+            "selectedCount": "Đã chọn {count}/{total}",
+            "search": "Tìm sự kiện",
+            "noMatch": "Không có sự kiện nào khớp với “{query}”.",
+            "groupSelected": "Đã chọn {count}",
+            "groupCount": "{count, plural, other {# sự kiện}}",
+            "selectGroup": "Chọn tất cả sự kiện {group}",
+            "needsOne": "Hãy chọn ít nhất một sự kiện",
+            "groups": {
+                "run": "Lượt chạy",
+                "message": "Tin nhắn",
+                "approval": "Phê duyệt",
+                "question": "Câu hỏi",
+                "access": "Đăng nhập và kết nối",
+                "spend": "Chi tiêu",
+                "computer": "Máy tính",
+                "skill": "Skill",
+                "brain": "Brain",
+                "routine": "Lịch và trigger",
+                "coworker": "Coworker",
+                "workspace": "Workspace"
+            },
+            "summaries": {
+                "run_started": "Xảy ra khi một coworker bắt đầu một lượt chạy, từ một người, một lịch, một trigger, API hoặc một coworker khác.",
+                "run_completed": "Xảy ra khi một lượt chạy kết thúc cùng câu trả lời.",
+                "run_failed": "Xảy ra khi một lượt chạy dừng vì lỗi.",
+                "run_cancelled": "Xảy ra khi ai đó dừng một lượt chạy trước khi nó kết thúc.",
+                "run_skipped": "Xảy ra khi một lượt chạy theo lịch không bắt đầu vì workspace hết credit hoặc vượt giới hạn gói đăng ký.",
+                "conversation_created": "Xảy ra khi một cuộc trò chuyện mới được mở với coworker.",
+                "message_created": "Xảy ra khi một coworker đăng tin nhắn trong cuộc trò chuyện.",
+                "mention_created": "Xảy ra khi một coworker hoặc đồng đội nhắc đến một thành viên.",
+                "approval_requested": "Xảy ra khi một coworker chờ sự đồng ý trước khi hành động.",
+                "approval_approved": "Xảy ra khi ai đó chấp thuận yêu cầu.",
+                "approval_refused": "Xảy ra khi ai đó từ chối yêu cầu.",
+                "question_asked": "Xảy ra khi một coworker hỏi một người điều gì đó trước khi tiếp tục.",
+                "question_answered": "Xảy ra khi ai đó trả lời câu hỏi.",
+                "credential_requested": "Xảy ra khi một coworker cần thông tin đăng nhập hoặc một khóa để tiếp tục.",
+                "credential_provided": "Xảy ra khi ai đó cung cấp thông tin đăng nhập hoặc khóa.",
+                "connection_requested": "Xảy ra khi một coworker yêu cầu kết nối một ứng dụng hoặc một máy chủ MCP.",
+                "connection_connected": "Xảy ra khi một ứng dụng hoặc một máy chủ MCP được kết nối.",
+                "connection_expired": "Xảy ra khi một kết nối ngừng hoạt động và cần đăng nhập lại.",
+                "spend_requested": "Xảy ra khi một coworker xin chi tiền hoặc credit trả phí.",
+                "spend_answered": "Xảy ra khi ai đó cho phép hoặc từ chối khoản chi.",
+                "credit_low": "Xảy ra khi credit của workspace xuống dưới một phần năm của tháng.",
+                "credit_exhausted": "Xảy ra khi workspace hết credit và các lượt chạy bị tạm dừng.",
+                "takeover_requested": "Xảy ra khi một coworker nhờ một người tiếp quản máy tính của nó.",
+                "takeover_ended": "Xảy ra khi người đó trả lại máy tính.",
+                "skill_proposal_created": "Xảy ra khi một coworker đề xuất một skill mới hoặc một thay đổi cho skill hiện có.",
+                "skill_proposal_accepted": "Xảy ra khi ai đó chấp nhận đề xuất và skill được áp dụng.",
+                "skill_proposal_dismissed": "Xảy ra khi ai đó bỏ qua đề xuất.",
+                "brain_proposal_created": "Xảy ra khi một coworker đề xuất thêm hoặc sửa một trang Brain.",
+                "brain_proposal_accepted": "Xảy ra khi ai đó chấp nhận thay đổi.",
+                "brain_proposal_dismissed": "Xảy ra khi ai đó bỏ qua thay đổi.",
+                "published_created": "Xảy ra khi một coworker xuất bản một trang hoặc một tệp tại liên kết công khai.",
+                "schedule_fired": "Xảy ra khi một lịch đến hạn và đánh thức coworker của nó.",
+                "trigger_received": "Xảy ra khi một webhook đến chạm vào một trigger.",
+                "coworker_created": "Xảy ra khi một coworker tham gia workspace, được tạo mới hoặc cài từ một mẫu.",
+                "coworker_updated": "Xảy ra khi tên, model, soul hoặc Box của coworker thay đổi.",
+                "coworker_paused": "Xảy ra khi một coworker bị tắt.",
+                "coworker_resumed": "Xảy ra khi một coworker được bật lại.",
+                "coworker_deleted": "Xảy ra khi một coworker bị xóa.",
+                "member_joined": "Xảy ra khi ai đó tham gia workspace.",
+                "member_removed": "Xảy ra khi một thành viên rời đi hoặc bị xóa.",
+                "machine_alert": "Xảy ra khi ổ đĩa của máy đầy quá 80 % hoặc 95 %.",
+                "machine_recovered": "Xảy ra khi ổ đĩa của máy xuống lại dưới ngưỡng cảnh báo."
+            }
+        }
+    },
+    "copy": {
+        "snippet": "Sao chép {label}",
+        "fullGuide": "Hướng dẫn thiết lập đầy đủ"
+    },
+    "servers": {
+        "title": "Máy chủ",
+        "description": "Máy mà các coworker của bạn chạy trên đó. Mỗi workspace có một máy.",
+        "connected": "Đã kết nối",
+        "unreachable": "Không truy cập được",
+        "runningSummary": "{address} · {count, plural, other {# coworker đang chạy}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, other {# coworker đang chạy}} · {commit}",
+        "unreachableSummary": "{address} · ứng dụng hiện không kết nối được tới máy chủ này",
+        "thisWorkspace": "Máy chủ của workspace này",
+        "remove": "Xóa",
+        "manualSection": "Nhập máy chủ thủ công",
+        "address": "Địa chỉ",
+        "apiKey": "Khóa API",
+        "apiKeyPlaceholder": "RERUN_API_KEY của engine",
+        "back": "Quay lại",
+        "connect": "Kết nối",
+        "addSection": "Thêm máy chủ",
+        "addIntro": "Các coworker của bạn chạy trên một máy do bạn sở hữu. Hãy chạy lệnh này trên máy đó, với Docker đã cài. Máy sẽ tự kết nối.",
+        "publicAddress": "Địa chỉ ứng dụng dùng để kết nối tới máy (tùy chọn)",
+        "copyCommand": "Sao chép lệnh",
+        "waiting": "Đang chờ máy chủ. Lệnh chỉ dùng được một lần, trong 15 phút.",
+        "enterManually": "Nhập địa chỉ và khóa",
+        "add": "Thêm máy chủ",
+        "removed": "Đã xóa máy chủ",
+        "confirmRemove": {
+            "title": "Xóa máy chủ này?",
+            "description": "Các coworker của bạn sẽ ngừng phản hồi cho đến khi một máy chủ được gắn lại. Mọi thứ họ biết vẫn nằm trên máy: gắn lại máy để đưa họ trở lại.",
+            "confirm": "Xóa"
+        }
+    },
+    "aiProviders": {
+        "title": "Nhà cung cấp AI",
+        "description": "Các gói và khóa API mà các coworker của bạn chạy trên đó."
+    },
+    "knowledgeBase": {
+        "title": "Brain",
+        "description": "Những gì mọi coworker của workspace này biết về công ty bạn, cùng các tệp và bảng họ dùng chung."
+    },
+    "clearMemories": {
+        "title": "Xóa toàn bộ bộ nhớ?",
+        "description": "Thao tác này xóa vĩnh viễn toàn bộ bộ nhớ của coworker này. Không thể hoàn tác.",
+        "confirm": "Xóa tất cả"
+    },
+    "deleteTable": {
+        "title": "Xóa bảng “{table}”?",
+        "description": "Thao tác này xóa vĩnh viễn toàn bộ bảng và mọi dòng của nó. Không thể hoàn tác.",
+        "confirm": "Xóa"
+    },
+    "purgeTable": {
+        "title": "Dọn sạch bảng “{table}”?",
+        "description": "Thao tác này xóa mọi dòng trong bảng, kể cả các dòng đang bị ẩn bởi tìm kiếm hiện tại. Bảng và các cột vẫn được giữ. Không thể hoàn tác.",
+        "confirm": "Dọn sạch"
+    },
+    "notifications": {
+        "title": "Thông báo",
+        "tabs": {
+            "coworkers": "Coworker",
+            "alerts": "Cảnh báo",
+            "account": "Tài khoản"
+        },
+        "descriptions": {
+            "coworkers": "Những việc đáng để làm phiền bạn. Tự động lưu khi bạn chọn.",
+            "alerts": "Nhận tin khi các lượt chạy thất bại hoặc yêu cầu phê duyệt dồn lại.",
+            "account": "Chọn những email tài khoản bạn muốn nhận."
+        },
+        "pickCoworker": "Chọn một coworker"
+    },
+    "notificationPermission": {
+        "title": "Nhận thông báo khi coworker của bạn làm xong?",
+        "description": "Coworker vẫn tiếp tục chạy sau khi bạn đóng tab này. Chúng tôi sẽ báo khi cần đến bạn.",
+        "enable": "Bật thông báo",
+        "later": "Để sau"
+    },
+    "confirm": {
+        "confirm": "Xóa"
+    },
+    "closeRunningTab": {
+        "title": "Đóng cuộc trò chuyện này?",
+        "description": "Coworker vẫn đang làm việc trong cuộc trò chuyện này. Đóng tab sẽ không dừng lượt chạy: nó vẫn tiếp tục chạy ở chế độ nền.",
+        "confirm": "Đóng"
+    },
+    "shortcuts": {
+        "title": "Phím tắt",
+        "description": "Thao tác nhanh hơn trong {brand} với các phím tắt này.",
+        "groups": {
+            "general": "Chung",
+            "chat": "Chat",
+            "files": "Tệp",
+            "board": "Board"
+        },
+        "actions": {
+            "controlCenter": "Mở trung tâm điều khiển",
+            "askRerun": "{named, select, yes {Hỏi {name}, ngoài cuộc trò chuyện} other {Hỏi Chief of Staff của bạn, ngoài cuộc trò chuyện}}",
+            "holdToTalk": "{named, select, yes {Nhấn giữ để nói chuyện với {name}} other {Nhấn giữ để nói chuyện với Chief of Staff của bạn}}",
+            "searchInPage": "Tìm trong trang",
+            "newConversation": "Cuộc trò chuyện mới",
+            "closeTab": "Đóng tab đang mở",
+            "sendMessage": "Gửi tin nhắn",
+            "newLine": "Xuống dòng",
+            "selectMessage": "Chọn một tin nhắn",
+            "editMessage": "Sửa tin nhắn đã chọn",
+            "regenerateReply": "Tạo lại câu trả lời đã chọn",
+            "quoteSelection": "Trả lời đoạn văn bản đã chọn",
+            "copyMessage": "Sao chép tin nhắn đã chọn",
+            "copyMessageLink": "Sao chép liên kết tới tin nhắn đã chọn",
+            "deleteMessage": "Xóa tin nhắn đã chọn",
+            "deselectMessage": "Bỏ chọn",
+            "previousFile": "Tệp trước",
+            "nextFile": "Tệp tiếp theo",
+            "zoomIn": "Phóng to",
+            "zoomOut": "Thu nhỏ",
+            "fitBoard": "Vừa toàn bộ board",
+            "fitBox": "Vừa Box 1 đến 9"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "So sánh giá trị giữa các cột.",
+            "list": "Các dòng đọc theo tên: người, công ty, tin nhắn.",
+            "gallery": "Các hàng nhận biết qua hình ảnh: sản phẩm, danh sách tin đăng.",
+            "board": "Các hàng di chuyển qua các trạng thái: pipeline, công việc."
+        },
+        "editTitle": "Chỉnh sửa chế độ xem",
+        "newTitle": "Chế độ xem mới",
+        "description": "Một chế độ xem của <mono>{table}</mono>. Mọi người mở bảng này đều thấy nó, và coworker có thể vẽ nó trong chat.",
+        "name": "Tên",
+        "namePlaceholder": "vd: Pipeline",
+        "layout": "Bố cục",
+        "columns": "Cột",
+        "columnsHint": "Các cột bỏ chọn vẫn nằm trong bảng, chỉ bị ẩn khỏi chế độ xem này.",
+        "groupBy": "Nhóm theo",
+        "roles": {
+            "title": "Tiêu đề",
+            "subtitle": "Tiêu đề phụ",
+            "image": "Hình ảnh",
+            "badge": "Huy hiệu",
+            "value": "Giá trị",
+            "date": "Ngày"
+        },
+        "pictureShape": "Hình dạng ảnh",
+        "shapes": {
+            "square": "Vuông",
+            "landscape": "Ngang",
+            "portrait": "Dọc"
+        },
+        "sortBy": "Sắp xếp theo",
+        "insertionOrder": "Thứ tự thêm vào",
+        "ascending": "Tăng dần",
+        "descending": "Giảm dần",
+        "formats": "Định dạng",
+        "formatsHint": "Cách mỗi giá trị hiển thị: giá, ngày, đánh giá, trạng thái.",
+        "formatOf": "Định dạng của {column}",
+        "plainFormat": "Thuần",
+        "colors": "Màu sắc",
+        "colorsBoardHint": "Các cột được liệt kê ở đây sẽ đứng trước, theo thứ tự này.",
+        "emptyValue": "Trống",
+        "colorOf": "Màu của {value}",
+        "colorOfEmpty": "Màu của giá trị trống",
+        "automaticColor": "Tự động",
+        "create": "Tạo chế độ xem",
+        "none": "Không có",
+        "pickColumn": "Chọn một cột",
+        "preview": "Xem trước",
+        "nameRequired": "Đặt tên cho chế độ xem",
+        "titleColumnRequired": "Chọn cột dùng để đặt tên cho mỗi mục",
+        "groupByRequired": "Chọn cột có các giá trị sẽ trở thành các cột"
+    },
+    "engineWaitlist": {
+        "title": "Hiện chúng tôi đã hết công suất",
+        "subtitle": "Hôm nay có quá nhiều nhóm tham gia và mọi máy đều đã có người dùng. Bạn đang trong danh sách chờ: câu trả lời của bạn đã được lưu, và trang này sẽ tự mở ngay khi có máy trống.",
+        "signedInAs": "Đã đăng nhập với <b>{email}</b>",
+        "signOut": "Đăng xuất"
+    },
+    "sandboxReactivation": {
+        "title": "Yêu cầu kích hoạt lại",
+        "description": "Sandbox của bạn sẽ trở lại sau khi chúng tôi duyệt yêu cầu.",
+        "asideTitle": "Vì sao sandbox của tôi bị lưu trữ?",
+        "points": {
+            "archived": {
+                "label": "Được lưu trữ sau 30 ngày không dùng",
+                "description": "Sandbox giữ một máy luôn chạy, nên sandbox không ai mở sẽ được trả máy lại."
+            },
+            "kept": {
+                "label": "Không có gì bị xóa",
+                "description": "Các coworker, bộ nhớ và tệp của họ được lưu cùng bản lưu trữ."
+            },
+            "reviewed": {
+                "label": "Chúng tôi xem xét mọi yêu cầu",
+                "description": "Hãy cho chúng tôi biết bạn đang xây dựng gì và chúng tôi sẽ đưa sandbox của bạn trở lại."
+            },
+            "restored": {
+                "label": "Trở lại đúng như bạn để lại",
+                "description": "Sau khi được duyệt, việc khôi phục mất vài phút."
+            }
+        },
+        "noteLabel": "Bạn dự định xây dựng gì?",
+        "noteHint": "Một hai câu là đủ.",
+        "submit": "Gửi yêu cầu",
+        "failed": "Không thể gửi yêu cầu của bạn. Vui lòng thử lại."
+    },
+    "paidApp": {
+        "slotAdded": "Đã thêm chỗ vào gói của bạn.",
+        "slotAddedTrial": "Đã thêm chỗ, {price} trong thời gian dùng thử.",
+        "slotRemoved": "Đã trả lại chỗ. Bạn vẫn dùng được đến kỳ gia hạn tiếp theo."
+    },
+    "linkedinPro": {
+        "description": "Các tài khoản LinkedIn mà coworker của bạn dùng để hoạt động.",
+        "connectDescription": "Kết nối tài khoản LinkedIn mà coworker của bạn dùng để hoạt động.",
+        "approvalNotSeen": "LinkedIn chưa nhận được xác nhận. Nhấn Có trong ứng dụng, rồi thử lại.",
+        "codeResent": "Một mã mới đang được gửi đến.",
+        "connect": {
+            "title": "Kết nối LinkedIn",
+            "reconnectTitle": "Kết nối lại LinkedIn"
+        },
+        "checkpoint": {
+            "title": "Xác nhận đây là bạn",
+            "hint": "LinkedIn yêu cầu bước xác minh thứ hai"
+        }
+    },
+    "whatsappPro": {
+        "description": "Các số WhatsApp mà coworker của bạn dùng để hoạt động.",
+        "connectDescription": "Liên kết số WhatsApp mà coworker của bạn dùng để hoạt động.",
+        "connect": {
+            "title": "Liên kết WhatsApp",
+            "reconnectTitle": "Liên kết lại WhatsApp"
+        },
+        "link": {
+            "title": "Liên kết điện thoại",
+            "hint": "WhatsApp sẽ thêm {brand} làm thiết bị được liên kết"
+        },
+        "routing": {
+            "title": "Ai trả lời",
+            "description": "Mỗi người gửi tới {account} sẽ đánh thức coworker của họ",
+            "senders": "Người gửi",
+            "coworkerOf": "Coworker trả lời {name}",
+            "remove": "Xóa {name}",
+            "addSender": "Thêm người gửi",
+            "number": "Số",
+            "invalidNumber": "Hãy kiểm tra số, kèm mã quốc gia.",
+            "name": "Tên",
+            "namePlaceholder": "Ai nhắn từ số này",
+            "answeredBy": "Được trả lời bởi",
+            "pickCoworker": "Chọn một coworker",
+            "coworkerMissing": "Chọn coworker sẽ trả lời họ.",
+            "cancel": "Hủy",
+            "add": "Thêm",
+            "anyoneElse": "Bất kỳ ai khác",
+            "unlistedTitle": "Một số không có trong danh sách trên",
+            "unlistedHint": "Khách hàng, nhà cung cấp, bất kỳ ai mới",
+            "everyone": "Mọi coworker đang dùng số này",
+            "nobody": "Không ai, bỏ qua"
+        }
+    },
+    "subscriptionOffer": {
+        "title": "Chạy coworker của bạn bằng gói Claude hoặc ChatGPT",
+        "titleWithoutClaude": "Chạy coworker của bạn bằng gói ChatGPT hoặc API key",
+        "back": "Quay lại",
+        "connect": "Kết nối",
+        "or": "hoặc",
+        "useApiKey": "Dùng API key",
+        "plans": {
+            "claude": "Claude Pro hoặc Max",
+            "codex": "ChatGPT Plus hoặc Pro",
+            "grok": "SuperGrok"
+        },
+        "decline": {
+            "cloud": "Tôi muốn tiếp tục dùng credit {brand}",
+            "selfHosted": "Tôi muốn tiếp tục dùng OpenRouter"
+        },
+        "offer": {
+            "title": "{brand} chạy tốt hơn với gói Claude hoặc ChatGPT của bạn",
+            "description": "Kết nối và coworker của bạn sẽ chạy trên gói bạn đang trả phí.",
+            "titleWithoutClaude": "Coworker của bạn chạy trên AI của riêng bạn",
+            "descriptionWithoutClaude": "Kết nối gói ChatGPT hoặc API key, và coworker của bạn sẽ chạy trên đó."
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "Mỗi người dùng gói của mình",
+                "description": "Mỗi đồng đội kết nối gói họ đang trả phí. Không phải chuyền tài khoản qua lại."
+            },
+            "password": {
+                "label": "{brand} không bao giờ thấy mật khẩu của bạn",
+                "description": "Bạn duyệt trên trang của chính nhà cung cấp, không ở nơi nào khác."
+            },
+            "unplug": {
+                "label": "Ngắt bất cứ lúc nào",
+                "descriptionCloud": "Ngắt kết nối bằng một cú nhấp và coworker của bạn sẽ chuyển về dùng credit {brand}.",
+                "descriptionSelfHosted": "Ngắt kết nối bằng một cú nhấp và coworker của bạn sẽ chuyển về dùng OpenRouter key của bạn."
+            }
+        },
+        "board": {
+            "title": "Mọi coworker chạy trên kết nối của bạn",
+            "description": "Hai gói đăng ký và một API key, cạnh nhau trên cùng một board.",
+            "crew": {
+                "sales": "Bán hàng",
+                "customer_support": "Hỗ trợ khách hàng",
+                "accounting": "Kế toán"
+            }
+        },
+        "plan": {
+            "title": "Kết nối gói {name} của bạn",
+            "linked": "Coworker của bạn chạy trên {name}",
+            "switching": "Coworker của bạn chuyển sang {name}"
+        },
+        "key": {
+            "title": "Dùng API key",
+            "detail": "Coworker của bạn chạy trên key của bạn, nhà cung cấp tính phí theo token.",
+            "opencodeTitle": "Kết nối OpenCode",
+            "opencodeDetail": "Dán key OpenCode của bạn: các model Go chạy trên gói của bạn, các model Console chạy trên credit của bạn.",
+            "field": "API key",
+            "placeholder": "Dán key của bạn",
+            "add": "Thêm key",
+            "connecting": "Đang kết nối…",
+            "failed": "Không thể thêm key",
+            "somethingWentWrong": "Đã xảy ra lỗi. Vui lòng thử lại."
+        },
+        "connected": {
+            "title": "Đã kết nối {name}",
+            "planDetail": "Coworker của bạn giờ chạy trên gói {name} của bạn.",
+            "opencodeDetail": "Coworker của bạn giờ chạy trên gói OpenCode Go của bạn.",
+            "keyDetail": "Coworker của bạn giờ chạy trên key này.",
+            "done": "Xong"
+        }
+    },
+    "boxPicker": {
+        "title": "Chọn một Box",
+        "description": "Coworker mới sẽ tham gia Box này, ở một chỗ trống.",
+        "coworkers": "{count, plural, =0 {Chưa có coworker} other {# coworker}}"
+    },
+    "mcpConnect": {
+        "otherClient": "Khác",
+        "labels": {
+            "terminal": "Terminal",
+            "shellProfile": "Hồ sơ shell",
+            "coworkerPanel": "Bảng coworker, MCP, Mới",
+            "serverUrl": "URL máy chủ",
+            "header": "Header",
+            "stdioClients": "Các client chỉ hỗ trợ stdio"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI. Trong ứng dụng ChatGPT, hãy thêm một connector chỉ với URL máy chủ: nó sẽ tự đăng nhập.",
+            "coworkerReach": "Cho một coworker của bạn cùng phạm vi truy cập vào workspace này như một client bên ngoài.",
+            "urlOnly": "Thêm một connector tùy chỉnh chỉ với URL này. Bạn sẽ được yêu cầu đăng nhập, rồi chọn workspace và quyền truy cập."
+        }
+    },
+    "headerBar": {
+        "back": "Quay lại",
+        "backTo": "Quay lại {page}"
+    },
+    "slackPro": {
+        "description": "Các coworker của bạn trong Slack, mỗi coworker một tên riêng.",
+        "connectedTo": "Đã kết nối với {team}.",
+        "tokenMissing": "Dán token Slack mới để thêm, đổi tên hoặc gỡ coworker. Các coworker đã có trong Slack vẫn hoạt động.",
+        "tokenRenew": "Dán token",
+        "allowed": "{name} đã có trong Slack.",
+        "notAllowed": "Coworker chưa được thêm vào Slack.",
+        "token": {
+            "title": "Kết nối Slack của bạn",
+            "description": "Chỉ một lần cho mỗi Slack, do quản trị viên thực hiện.",
+            "renew": "Các coworker của bạn đang ở trong {team}. Một token mới giúp họ ở lại đó.",
+            "stepOpen": "Mở cài đặt ứng dụng của Slack, đã đăng nhập vào Slack của bạn.",
+            "stepGenerate": "Ở cuối trang, trong Your App Configuration Tokens, nhấp Generate Token và chọn Slack của bạn.",
+            "stepPaste": "Sao chép Refresh Token (hoặc cả hai token) và dán vào bên dưới.",
+            "label": "Token Slack",
+            "helper": "Được lưu mã hóa. Token chỉ dùng để tạo, cập nhật và gỡ ứng dụng của các coworker.",
+            "freePlan": "Slack miễn phí chứa tối đa 10 ứng dụng, tính cả ứng dụng của Slack: mỗi coworker tính một.",
+            "save": "Kết nối Slack",
+            "saved": "Đã kết nối Slack."
+        },
+        "pick": {
+            "title": "Thêm coworker vào Slack",
+            "description": "Coworker tham gia Slack của bạn như một ứng dụng riêng.",
+            "empty": "Mọi coworker của workspace này đã có trong Slack.",
+            "creating": "Đang tạo…",
+            "freePlan": "Bất kỳ ai trong Slack của bạn đều có thể nhắc đến coworker hoặc nhắn tin trực tiếp cho coworker."
+        },
+        "allow": {
+            "header": "Cho phép trong Slack",
+            "description": "Một cú nhấp trong Slack, là coworker vào được.",
+            "title": "Cho phép {name} trong Slack",
+            "hint": "Slack yêu cầu người thêm ứng dụng phải cho phép. Nhấp Allow trên trang vừa mở.",
+            "open": "Mở Slack",
+            "waiting": "Trang này tự chuyển tiếp khi {name} được cho phép. Nếu Slack của bạn yêu cầu quản trị viên duyệt ứng dụng, trang sẽ chờ họ."
+        }
+    },
+    "deleteWorkspace": {
+        "title": "Xóa {name}?",
+        "description": "Không thể hoàn tác.",
+        "consequences": {
+            "erased": "Các coworker, tệp và cuộc trò chuyện của workspace sẽ bị xóa.",
+            "members": "Các thành viên sẽ mất quyền truy cập.",
+            "stays": "Tài khoản và các workspace khác của bạn vẫn được giữ."
+        },
+        "lifetime": "Gói trọn đời của workspace cũng mất theo. Không thể chuyển sang workspace khác.",
+        "type": "Nhập <strong></strong> để xác nhận.",
+        "confirm": "Xóa workspace"
+    },
+    "auditLog": {
+        "title": "Nhật ký kiểm tra",
+        "description": "Ai đã thay đổi gì trong workspace này, và khi nào.",
+        "rerun": "{brand}",
+        "coworker": "Coworker",
+        "truncated": "Chỉ hiển thị {limit, number} sự kiện gần nhất, ở đây và trong tệp xuất.",
+        "filters": {
+            "who": "Ai",
+            "type": "Loại",
+            "box": "Box",
+            "noBox": "Toàn bộ workspace",
+            "search": "Tìm sự kiện",
+            "export": "Xuất CSV",
+            "remove": "Bỏ bộ lọc",
+            "clearAll": "Xóa tất cả",
+            "shown": "{shown} trên {total, plural, other {# sự kiện}}"
+        },
+        "categories": {
+            "access": "Truy cập",
+            "approval": "Phê duyệt",
+            "publish": "Xuất bản",
+            "vault": "Vault",
+            "soul": "Soul"
+        },
+        "table": {
+            "title": "Sự kiện",
+            "when": "Khi nào",
+            "who": "Ai",
+            "what": "Gì",
+            "box": "Box",
+            "from": "Từ",
+            "more": "Hiện thêm {count}",
+            "none": "Không có sự kiện nào khớp với các bộ lọc này"
+        },
+        "sources": {
+            "app": "Ứng dụng {brand}",
+            "api": "API",
+            "mobile": "Ứng dụng di động",
+            "run": "Lượt chạy của coworker"
+        },
+        "detail": {
+            "what": "Hành động",
+            "who": "Bởi",
+            "when": "Ngày",
+            "change": "Thay đổi",
+            "box": "Box",
+            "source": "Từ",
+            "noBox": "Toàn bộ workspace"
+        },
+        "empty": {
+            "title": "Chưa có gì được ghi lại",
+            "description": "Thay đổi vai trò, phê duyệt, xuất bản và thay đổi Vault sẽ hiện ở đây."
+        },
+        "error": {
+            "noEngine": {
+                "title": "Chưa có máy",
+                "description": "Nhật ký kiểm tra sẽ hiện khi máy của workspace chạy coworker đầu tiên."
+            },
+            "unreachable": {
+                "title": "Hiện chưa dùng được nhật ký kiểm tra",
+                "description": "Máy của workspace không phản hồi. Hãy mở lại sau ít phút."
+            },
+            "outdated": {
+                "title": "Nhật ký kiểm tra cần máy bản mới hơn",
+                "description": "Máy của workspace đang chạy phiên bản cũ hơn. Nhật ký sẽ bắt đầu sau khi được cập nhật."
+            }
+        },
+        "actions": {
+            "memberInvited": "Đã mời {target}",
+            "inviteRevoked": "Đã thu hồi lời mời của {target}",
+            "memberRemoved": "Đã xóa {target} khỏi workspace",
+            "roleChanged": "Đã đổi vai trò của {target} từ {before} sang {after}",
+            "boxAccessChanged": "Đã đổi các Boxes mà {target} có thể truy cập",
+            "boxVisibilityChanged": "Đã đổi người có thể mở Box {target}",
+            "actionApproved": "Đã phê duyệt {target}",
+            "actionDenied": "Đã từ chối {target}",
+            "pagePublished": "Đã xuất bản {target}",
+            "pageUnpublished": "Đã hủy xuất bản {target}",
+            "vaultAppAdded": "Đã thêm {target} vào Vault",
+            "vaultAppRemoved": "Đã xóa {target} khỏi Vault",
+            "vaultAccessChanged": "Đã đổi người có thể dùng {target}",
+            "soulChanged": "Đã chỉnh sửa soul của {target}"
+        }
+    }
+}

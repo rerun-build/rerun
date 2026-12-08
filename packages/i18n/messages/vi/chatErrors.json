@@ -1,0 +1,92 @@
+{
+    "generic": "Đã xảy ra lỗi. Hãy thử gửi lại tin nhắn.",
+    "modelAtCapacity": {
+        "title": "Model đã quá tải",
+        "message": "Model này hiện không còn chỗ. Hãy thử lại sau giây lát hoặc chọn model khác."
+    },
+    "opencodePrivacy": {
+        "title": "Bị chặn bởi cài đặt OpenCode của bạn",
+        "region": "Tài khoản OpenCode của bạn chỉ cho phép các model được lưu trữ ở châu Âu và Hoa Kỳ. Hãy chọn Global trong mục Privacy của OpenCode console, hoặc chọn model khác.",
+        "training": "Tài khoản OpenCode của bạn từ chối các model huấn luyện trên dữ liệu được gửi đến. Hãy cho phép chúng trong mục Privacy của OpenCode console, hoặc chọn model khác."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Khóa Anthropic chưa gắn với workspace nào",
+        "message": "Khóa này dùng được trên mọi workspace của tổ chức Anthropic. Hãy tạo một khóa bên trong một workspace trong Anthropic Console, rồi kết nối lại."
+    },
+    "titles": {
+        "budget": "Đã dùng hết credit {brand}",
+        "unauthorized": "Kết nối đã bị đăng xuất",
+        "overloaded": "Nhà cung cấp đang quá tải",
+        "context_window": "Cuộc trò chuyện quá dài",
+        "provider_error": "Model không thể trả lời",
+        "thinking_replay": "Lượt chạy không thể tiếp tục",
+        "interrupted": "Lượt chạy bị gián đoạn",
+        "run_in_flight": "Cuộc trò chuyện này vẫn đang bận",
+        "session_gone": "Cuộc trò chuyện không khả dụng",
+        "session_archived": "Chuỗi trò chuyện đã được lưu trữ",
+        "machine_memory": "Máy hết bộ nhớ",
+        "machine_disk": "Ổ đĩa của máy đã đầy",
+        "machine_busy": "Máy quá bận",
+        "machine_starting": "Máy đang khởi động"
+    },
+    "messages": {
+        "budget": "Đã dùng hết credit {brand} trong kỳ này. Hãy thêm credit hoặc đợi đến lần đặt lại hằng tháng.",
+        "unauthorized": "Kết nối này cần đăng nhập lại trước khi coworker có thể chạy.",
+        "overloaded": "Nhà cung cấp hiện đang quá tải. Hãy thử lại sau giây lát.",
+        "context_window": "Cuộc trò chuyện này không còn vừa với model, và gửi lại sẽ gặp đúng vấn đề đó. Hãy chuyển sang model có cửa sổ ngữ cảnh lớn hơn, hoặc bắt đầu cuộc trò chuyện mới.",
+        "provider_error": "Nhà cung cấp model đã từ chối yêu cầu này, và gửi lại sẽ nhận cùng kết quả. Hãy chuyển sang model khác để tiếp tục.",
+        "thinking_replay": "Engine đã phát lại lượt này theo cách mà nhà cung cấp model từ chối. Đây là lỗi của engine, không phải của model: đổi model sẽ không giúp được gì. Hãy thử lại, và cập nhật engine nếu lỗi vẫn tiếp diễn.",
+        "interrupted": "Lượt chạy bị ngắt trước khi hoàn thành.",
+        "session_gone": "Coworker này không còn truy cập được cuộc trò chuyện này, nên tin nhắn chưa được gửi. Hãy bắt đầu cuộc trò chuyện mới để tiếp tục.",
+        "session_archived": "Chuỗi trò chuyện này đã được lưu trữ, nên tin nhắn chưa được gửi. Hãy khôi phục để tiếp tục tại đây.",
+        "machine_memory": "Bộ nhớ của máy bạn đã đầy và một lệnh đã bị dừng. Hãy đóng các trình duyệt mà coworker không còn cần, chia nhỏ các bước cho họ, hoặc chuyển sang máy lớn hơn.",
+        "machine_disk": "Ổ đĩa của máy bạn đã đầy, nên không thể lưu thêm gì. Hãy xóa các file mà coworker không còn cần, hoặc thêm dung lượng lưu trữ.",
+        "machine_busy": "Máy của bạn quá bận nên không kịp trả lời: có quá nhiều tác vụ chạy cùng lúc. Hãy thử lại sau giây lát, hoặc chuyển sang máy lớn hơn.",
+        "machine_starting": "Máy của bạn đang khởi động lại và chưa sẵn sàng. Hãy thử lại sau giây lát."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Đã đạt giới hạn sử dụng",
+            "modelUnavailable": "{model} không khả dụng",
+            "anyModelUnavailable": "Model không khả dụng",
+            "modelNotInPlan": "{model} không có trong gói {plan} của bạn",
+            "anyModelNotInPlan": "Model không có trong gói {plan} của bạn",
+            "credits": "Đã dùng hết credit sử dụng của {plan}",
+            "spend": "Đã đạt giới hạn chi tiêu của {plan}",
+            "window": "Đã đạt giới hạn {window, select, weekly {hằng tuần} other {hằng tháng}} của {plan}",
+            "model": "Đã đạt giới hạn {model} của {plan}",
+            "claudeSession": "Đã đạt giới hạn phiên của {plan}",
+            "usage": "Đã đạt giới hạn sử dụng của {plan}",
+            "opencodeCredits": "Đã dùng hết credit OpenCode",
+            "opencodeNoGo": "Chưa đăng ký OpenCode Go",
+            "opencodeWindow": "Đã đạt giới hạn {window, select, weekly {hằng tuần} other {hằng tháng}} của OpenCode Go",
+            "opencode": "Đã đạt giới hạn OpenCode Go",
+            "openaiCredits": "Đã dùng hết credit OpenAI API",
+            "anthropicCredits": "Đã dùng hết credit Anthropic API",
+            "grokNoSubscription": "Chưa đăng ký Grok"
+        },
+        "messages": {
+            "openaiCredits": "Tài khoản OpenAI API của bạn đã hết credit. Hãy thêm credit tại platform.openai.com, hoặc chuyển coworker này sang model khác.",
+            "anthropicCredits": "Tài khoản Anthropic API của bạn đã hết credit. Hãy thêm credit trong Anthropic Console, mục Billing, hoặc chuyển coworker này sang model khác.",
+            "grokNoSubscription": "Tài khoản xAI này không có gói đăng ký Grok nào bao gồm Grok Build. Hãy đăng ký tại grok.com, hoặc chuyển coworker này sang nhà cung cấp khác.",
+            "chatgptCredits": "Workspace ChatGPT của bạn đã hết credit. Hãy thêm credit trong ChatGPT hoặc nhờ chủ sở hữu thêm, hoặc chuyển coworker này sang model khác.",
+            "chatgptSpend": "Workspace ChatGPT của bạn đã đạt mức chi tiêu tối đa. Chủ sở hữu có thể nâng mức này; trong lúc đó hãy chuyển coworker này sang model khác.",
+            "opencodeCredits": "Console đã hết credit. Hãy thêm credit tại opencode.ai, hoặc chọn một model Go để tiếp tục.",
+            "opencodeNoGo": "Khóa OpenCode này không có gói đăng ký Go đang hoạt động, nên mọi model Go đều bị từ chối, kể cả model miễn phí. Hãy đăng ký OpenCode Go, hoặc chọn một model Console hay nhà cung cấp khác.",
+            "opencodeWindowResets": "Gói OpenCode Go của bạn đã đạt giới hạn {window, select, weekly {hằng tuần} monthly {hằng tháng} other {5 giờ}}. Giới hạn đặt lại vào {resetsAt}; trong lúc đó hãy chuyển sang model Console hoặc nhà cung cấp khác.",
+            "opencodeWindow": "Gói OpenCode Go của bạn đã đạt giới hạn {window, select, weekly {hằng tuần} monthly {hằng tháng} other {5 giờ}}. Hãy chuyển sang model Console hoặc nhà cung cấp khác cho đến khi giới hạn đặt lại.",
+            "modelUnavailable": "Kết nối này không chạy được {model}. Hãy chọn model khác để tiếp tục.",
+            "anyModelUnavailable": "Kết nối này không chạy được model này. Hãy chọn model khác để tiếp tục.",
+            "modelNotInPlan": "Gói {plan} của bạn không bao gồm {model}. Hãy chọn model khác để tiếp tục.",
+            "anyModelNotInPlan": "Gói {plan} của bạn không bao gồm model này. Hãy chọn model khác để tiếp tục.",
+            "usageLimit": "Gói đăng ký này đã đạt giới hạn sử dụng. Hãy chuyển sang model khác, hoặc đợi giới hạn được đặt lại.",
+            "credits": "Gói {plan} của bạn đã dùng hết credit sử dụng. Hãy chọn model có trong gói để tiếp tục.",
+            "spend": "Tổ chức của bạn đã đạt giới hạn chi tiêu {plan} hằng tháng. Quản trị viên có thể nâng giới hạn; trong lúc đó hãy chuyển coworker này sang model khác.",
+            "weeklyResets": "Gói {plan} của bạn đã đạt giới hạn hằng tuần. Giới hạn đặt lại vào {resetsAt}; trong lúc đó hãy chuyển coworker này sang model khác.",
+            "weekly": "Gói {plan} của bạn đã đạt giới hạn hằng tuần. Hãy chuyển coworker này sang model khác cho đến khi sang tuần mới.",
+            "model": "Gói {plan} của bạn đã đạt giới hạn {model}. Các model {plan} khác vẫn chạy được: hãy chuyển sang một trong số đó.",
+            "sessionResets": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ được nạp lại lúc {resetsAt}; trong lúc đó hãy chuyển coworker này sang model khác.",
+            "session": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ tự nạp lại; trong lúc đó hãy chuyển coworker này sang model khác."
+        }
+    }
+}

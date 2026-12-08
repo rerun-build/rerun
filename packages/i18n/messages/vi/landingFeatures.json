@@ -1,0 +1,415 @@
+{
+    "hub": {
+        "name": "Tính năng",
+        "metaTitle": "Tính năng: mọi thứ đi kèm một coworker AI",
+        "headline": "Mọi thứ đi kèm một coworker.",
+        "description": "Một coworker kết nối công cụ của bạn, làm việc trên màn hình riêng, chạy 24/7 tại châu Âu và hỏi trước mọi việc quan trọng. Mỗi tính năng một trang riêng.",
+        "count": "{count, plural, other {# tính năng}}",
+        "pickTitle": "Chọn tính năng bạn quan tâm.",
+        "pickLede": "Mỗi trang cho thấy tính năng chạy thật trong sản phẩm, không phải trong một sơ đồ."
+    },
+    "page": {
+        "breadcrumbLabel": "Đường dẫn",
+        "notFound": "Không tìm thấy tính năng",
+        "libraryLabel": "Từ thư viện",
+        "browseTemplates": "Xem tất cả mẫu",
+        "faqLabel": "Câu hỏi thường gặp",
+        "faqTitle": "{crumb}, giải đáp thắc mắc của bạn.",
+        "moreLabel": "Tính năng khác",
+        "moreTitle": "Phần còn lại của những gì một coworker mang theo.",
+        "allFeatures": "Tất cả tính năng"
+    },
+    "stage": {
+        "job": "Kế toán",
+        "shift": "Mỗi thứ Hai, 07:00"
+    },
+    "items": {
+        "coworkers": {
+            "crumb": "Coworker",
+            "title": "Thuê một coworker AI, đừng viết prompt.",
+            "lede": "Giao cho nó một công việc, các ứng dụng cần dùng và giờ chạy. Nó làm việc ngay trong công cụ của bạn và báo cáo lại: không phải vẽ sơ đồ, không phải kỹ thuật hóa prompt.",
+            "metaTitle": "Coworker AI: thuê agent thay vì dựng workflow",
+            "metaDescription": "Một coworker Rerun nhận công việc, ứng dụng và lịch chạy, rồi làm việc trong công cụ của bạn và báo cáo lại. Không sơ đồ, không cần viết prompt cầu kỳ.",
+            "stageCaption": "Hai coworker đang làm việc trong cùng một Box, nói họ vừa làm gì.",
+            "points": {
+                "first": {
+                    "title": "Nó nắm một công việc, không phải một trigger",
+                    "body": "Bạn thuê nó cho một vai trò (kế toán, nhân viên bán hàng, quản lý cộng đồng) và nó giữ vai trò đó qua từng lượt chạy."
+                },
+                "second": {
+                    "title": "Nó nhớ doanh nghiệp của bạn",
+                    "body": "Mỗi coworker có bộ nhớ riêng: bạn bán gì, bạn viết thế nào, và lần chạy trước nó đã làm gì."
+                },
+                "third": {
+                    "title": "Nó tự xuất hiện",
+                    "body": "Mỗi sáng, mỗi thứ Hai, hoặc khi có việc xảy ra trong một ứng dụng của bạn. Bạn không bao giờ phải khởi động nó."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Coworker AI là gì?",
+                    "answer": "Coworker là một agent bạn thuê cho một công việc, không phải một workflow bạn vẽ ra. Nó có tên, vai trò, bộ nhớ riêng, các ứng dụng cần dùng và lịch chạy. Khi đã được thuê, nó làm công việc đó hết lần này đến lần khác và báo cho bạn biết mỗi lần nó làm gì."
+                },
+                "second": {
+                    "question": "Tôi có cần biết lập trình hay viết prompt không?",
+                    "answer": "Không. Bạn mô tả công việc trong một câu, Rerun biến nó thành một coworker, chọn các ứng dụng cần dùng và đặt lịch chạy. Mọi thứ nó thiết lập đều đọc và chỉnh sửa được sau đó."
+                },
+                "third": {
+                    "question": "Tôi thuê được bao nhiêu coworker?",
+                    "answer": "Bao nhiêu tùy workspace của bạn cần. Họ dùng chung một máy và một gói, có thể dùng chung các ứng dụng đã kết nối, và có thể giao việc cho nhau."
+                }
+            },
+            "templatesTitle": "Ba coworker bạn có thể thuê ngay hôm nay."
+        },
+        "coworker-manager": {
+            "crumb": "Quản lý coworker",
+            "title": "Một người quản lý cho mọi coworker bạn thuê.",
+            "lede": "Rerun quản lý workspace của bạn: nó biết từng coworker, thuê thêm người bạn còn thiếu và chuyển mỗi yêu cầu cho người phụ trách. Nói chuyện với nó bằng giọng nói, hoặc để nó tự vận hành khi bạn vắng mặt.",
+            "metaTitle": "Quản lý coworker: điều hành đội AI bằng giọng nói",
+            "metaDescription": "Rerun quản lý workspace của bạn: thuê coworker bạn cần, chuyển yêu cầu đúng người, lắng nghe khi bạn giữ Space và tự vận hành bằng Autopilot.",
+            "stageCaption": "Giữ Space, nói điều bạn cần: người quản lý chuyển nó cho coworker phụ trách.",
+            "points": {
+                "first": {
+                    "title": "Nó biết cả đội của bạn",
+                    "body": "Bạn đã thuê ai, mỗi người làm gì và hiện đang làm việc gì. Bạn hỏi người quản lý, không phải coworker."
+                },
+                "second": {
+                    "title": "Giữ Space và nói",
+                    "body": "Nói điều bạn cần thành tiếng, ở bất kỳ đâu trong workspace. Nó chuyển thành văn bản, tìm đúng coworker và giao việc."
+                },
+                "third": {
+                    "title": "Nó giữ công việc chạy khi bạn vắng mặt",
+                    "body": "Với Autopilot, nó trả lời câu hỏi của các coworker theo quy tắc bạn đặt, để lượt chạy hoàn tất thay vì chờ bạn."
+                }
+            },
+            "acts": {
+                "voice": {
+                    "eyebrow": "Quản lý bằng giọng nói",
+                    "title": "Những gì bạn thật sự có thể nói với nó.",
+                    "body": "“Hỏi kế toán xem hóa đơn Dupont đang ở đâu.” “Bảo nhân viên bán hàng đừng viết cho các agency nữa.” “Cuối tuần này các coworker của tôi đã làm được gì?” Bạn gọi tên công việc, không phải coworker: người quản lý biết ai đảm nhận. Nếu chưa ai nhận, nó đề nghị thuê người cho việc đó."
+                },
+                "partner": {
+                    "eyebrow": "Một đối tác chủ động",
+                    "title": "Nó nhìn xuyên suốt toàn bộ doanh nghiệp.",
+                    "body": "Một coworker chỉ thấy công việc của mình. Người quản lý thấy tất cả cùng lúc: lượt chạy đã lỗi suốt ba ngày, email không ai gửi, bản nháp bạn cứ viết lại bằng tay. Nó đưa những việc đó đến bạn thay vì chờ được hỏi."
+                },
+                "autopilot": {
+                    "eyebrow": "Autopilot",
+                    "title": "Những gì nó quyết định khi bạn đi vắng.",
+                    "body": "Bạn viết quy tắc một lần: nó được duyệt đến mức nào, điều gì tuyệt đối không được gửi, làm gì khi một coworker không chắc chắn. Autopilot trả lời trong phạm vi đó để công việc hoàn tất, và mọi quyết định của nó nằm trong cuộc trò chuyện khi bạn quay lại. Việc nào nằm ngoài quy tắc vẫn chờ bạn."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Người quản lý coworker là gì?",
+                    "answer": "Đó chính là Rerun, người quản lý workspace của bạn. Nó biết từng coworker bạn đã thuê, mỗi người làm gì và đang làm việc gì. Bạn nói điều bạn cần, nó báo đúng coworker, hoặc thuê thêm một người nếu việc đó chưa có ai phụ trách."
+                },
+                "second": {
+                    "question": "Quản lý bằng giọng nói hoạt động thế nào?",
+                    "answer": "Giữ phím Space ở bất kỳ đâu trong workspace và nói điều bạn cần. Lời bạn nói được chuyển thành văn bản trong thanh của người quản lý, nó chọn coworker phụ trách, và câu trả lời quay về đúng chỗ đó."
+                },
+                "third": {
+                    "question": "Chính xác thì Autopilot làm gì?",
+                    "answer": "Khi một coworker dừng lại để hỏi mà bạn không có mặt, Autopilot trả lời theo quy tắc bạn đặt, để lượt chạy hoàn tất thay vì chờ. Mọi quyết định của nó nằm trong cuộc trò chuyện khi bạn quay lại."
+                }
+            },
+            "templatesTitle": "Giao cho nó một đội để quản lý."
+        },
+        "computer-use": {
+            "crumb": "Computer use",
+            "title": "Mỗi coworker làm việc trên màn hình riêng.",
+            "lede": "Khi một ứng dụng không có API, coworker của bạn mở nó trên màn hình riêng và bấm qua như một người thật. Bạn có thể xem nó làm việc và lấy lại chuột bất cứ lúc nào.",
+            "metaTitle": "Computer use: agent AI bấm qua các ứng dụng của bạn",
+            "metaDescription": "Coworker của bạn mở một trình duyệt thật trên màn hình riêng và bấm qua các cổng không có API. Xem trực tiếp, và lấy lại chuột bất cứ lúc nào.",
+            "stageCaption": "Một trình duyệt thật, trên màn hình riêng của coworker, đã đăng nhập vào tài khoản của bạn.",
+            "points": {
+                "first": {
+                    "title": "Một màn hình thật, không phải scraper",
+                    "body": "Một desktop đầy đủ trên đám mây, có trình duyệt. Cổng nhà cung cấp không có API cũng dùng được như mọi công cụ khác."
+                },
+                "second": {
+                    "title": "Xem trực tiếp",
+                    "body": "Mở màn hình khi nó đang chạy và theo dõi từng cú bấm. Lấy lại chuột bất cứ lúc nào, rồi giao lại cho nó."
+                },
+                "third": {
+                    "title": "Đăng nhập một lần",
+                    "body": "Bạn đăng nhập trên màn hình của nó lần đầu tiên. Phiên đăng nhập nằm lại trên máy của nó, bên trong workspace của bạn."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Computer use là gì?",
+                    "answer": "Đó là một desktop thật, trong máy của workspace bạn, mà coworker có thể nhìn và bấm. Nhờ đó nó dùng được ứng dụng không có API: nó mở trình duyệt, điều hướng, điền biểu mẫu và đọc kết quả như một người thật."
+                },
+                "second": {
+                    "question": "Tôi có xem được nó đang làm gì không?",
+                    "answer": "Có. Mở màn hình của nó khi đang chạy và bạn thấy từng cú bấm ngay khi nó xảy ra. Bạn có thể lấy lại chuột bất cứ lúc nào, tự làm một bước, rồi để nó làm tiếp."
+                },
+                "third": {
+                    "question": "Nó đăng nhập vào tài khoản của tôi bằng cách nào?",
+                    "answer": "Bạn đăng nhập một lần trên màn hình của nó, như trên một chiếc laptop mới. Phiên đăng nhập nằm lại trên máy đó, bên trong workspace của bạn, và coworker dùng lại ở lượt chạy sau."
+                }
+            },
+            "templatesTitle": "Những coworker đi đến nơi không API nào tới được."
+        },
+        "tools": {
+            "crumb": "Công cụ",
+            "title": "Kết nối trực tiếp với hơn {count, number} công cụ.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify và mọi máy chủ MCP bạn trỏ tới. Nhấp để kết nối, và coworker của bạn dùng ngay ở lượt chạy kế tiếp. Không cần dự án tích hợp, không phát sinh hóa đơn.",
+            "metaTitle": "Hơn {count, number} công cụ và tích hợp, có sẵn trong gói",
+            "metaDescription": "Coworker của bạn kết nối Gmail, Slack, Stripe, HubSpot, Shopify cùng hơn {count, number} công cụ khác, và mọi máy chủ MCP. Nhấp để kết nối, không tốn thêm phí.",
+            "stageCaption": "Các ứng dụng coworker có thể mở, và hơn {count, number} công cụ khác nó có thể kết nối.",
+            "points": {
+                "first": {
+                    "title": "Nhấp để kết nối",
+                    "body": "Chọn ứng dụng, đăng nhập một lần, và mọi coworker trong workspace đều dùng được. Không có gì để triển khai."
+                },
+                "second": {
+                    "title": "Mọi máy chủ MCP",
+                    "body": "Máy chủ nội bộ của riêng bạn, hay một trong hàng nghìn máy chủ đã có sẵn. Trỏ coworker của bạn tới đó và nó dùng các công cụ của máy chủ."
+                },
+                "third": {
+                    "title": "Có sẵn, không tính theo lượt",
+                    "body": "Kết nối một công cụ không tốn thêm gì ngoài gói. Không có phí theo tác vụ và không có phí theo trình kết nối."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Gói gồm {count, number} công cụ nào?",
+                    "answer": "Những công cụ mà một doanh nghiệp nhỏ thật sự dùng: email và lịch, Slack, các CRM, Stripe, các nền tảng quảng cáo, Notion và các ổ đĩa, hệ thống quản trị thương mại điện tử, các cơ sở dữ liệu. Mọi thứ ngoài đó đều kết nối được qua một máy chủ MCP có sẵn, hoặc qua màn hình riêng của coworker."
+                },
+                "second": {
+                    "question": "Nếu công cụ của tôi không có trong danh sách thì sao?",
+                    "answer": "Có hai cách. Nếu nó có máy chủ MCP, hãy trỏ coworker của bạn tới đó và nó dùng ngay các công cụ của máy chủ. Nếu nó không có API nào, coworker sẽ mở nó trên màn hình riêng và nhấp qua từng bước như một người thật."
+                },
+                "third": {
+                    "question": "Các ứng dụng đã kết nối có tốn thêm phí không?",
+                    "answer": "Không. Kết nối công cụ nằm trong gói, dù bạn kết nối bao nhiêu và coworker dùng thường xuyên đến đâu."
+                }
+            },
+            "templatesTitle": "Coworker sống ngay trong các ứng dụng của bạn."
+        },
+        "human-in-the-loop": {
+            "crumb": "Có con người trong vòng lặp",
+            "title": "Tự chủ, cho đến khi cần một cái gật đầu.",
+            "lede": "Coworker của bạn tự chạy và dừng lại trước mọi việc quan trọng: một khoản thanh toán, một lần gửi, một lần xóa. Nó hỏi, chờ, và bất kỳ ai trong đội cũng có thể trả lời.",
+            "metaTitle": "Human in the loop: AI agent hỏi trước khi hành động",
+            "metaDescription": "Coworker của Rerun tự chạy và dừng lại trước mọi việc quan trọng. Nó hỏi, chờ một cái gật đầu, và bất kỳ ai trong đội cũng có thể trả lời.",
+            "stageCaption": "Một coworker dừng giữa lượt chạy, đặt câu hỏi, và chờ ai đó trả lời.",
+            "points": {
+                "first": {
+                    "title": "Nó dừng trước khi quyết định",
+                    "body": "Việc chi tiền được khóa ngay trong sản phẩm; phần còn lại (những gì nó gửi, những gì nó xóa) bạn đặt trong hướng dẫn của nó."
+                },
+                "second": {
+                    "title": "Ai trong đội cũng trả lời được",
+                    "body": "Câu hỏi xuất hiện trên bảng và trong thông báo của bạn. Ai thấy trước sẽ gỡ nút thắt cho lượt chạy."
+                },
+                "third": {
+                    "title": "Mọi lượt chạy đều được ghi lại",
+                    "body": "Nó đã hỏi gì, ai trả lời và nó làm gì tiếp theo đều nằm trong cuộc trò chuyện. Không có gì diễn ra ngoài tầm nhìn."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Coworker dừng lại vì những việc gì?",
+                    "answer": "Việc chi tiền được khóa trong sản phẩm: coworker không thể mua bất cứ thứ gì nếu chưa được duyệt. Mọi việc khác (gửi email cho khách hàng, xóa bản ghi, đăng bài) được đặt trong hướng dẫn của nó, nên bạn quyết định nó được tự do đến đâu."
+                },
+                "second": {
+                    "question": "Ai có thể duyệt một yêu cầu?",
+                    "answer": "Bất kỳ ai trong workspace. Chỗ ngồi miễn phí, nên người cần quyết định có thể tự quyết định, thay vì chuyển tiếp cho người đứng tên tài khoản."
+                },
+                "third": {
+                    "question": "Điều gì xảy ra nếu không ai trả lời?",
+                    "answer": "Lượt chạy chờ, và câu hỏi vẫn nằm trên bảng. Nếu bạn bật autopilot, Chief of Staff của bạn sẽ trả lời theo các quy tắc bạn đã viết để lượt chạy hoàn tất mà không cần bạn."
+                }
+            },
+            "templatesTitle": "Coworker mà bạn muốn giữ trong tầm kiểm soát."
+        },
+        "runs-24-7": {
+            "crumb": "Chạy 24/7",
+            "title": "Chạy 24/7, trên máy chủ ở châu Âu.",
+            "lede": "Workspace của bạn có một máy riêng, đặt tại châu Âu. Nó không bao giờ ngủ, nên lượt chạy lúc 7 giờ sáng vẫn diễn ra dù laptop của bạn mở hay không.",
+            "metaTitle": "AI agent chạy 24/7 trên máy chủ tại châu Âu",
+            "metaDescription": "Mỗi workspace Rerun có một máy riêng đặt tại châu Âu. Coworker của bạn chạy theo lịch suốt đêm, cuối tuần và ngày nghỉ, kể cả khi laptop đã đóng.",
+            "stageCaption": "Cùng một workspace lúc 7 giờ sáng và 3 giờ sáng: lượt chạy vẫn diễn ra.",
+            "points": {
+                "first": {
+                    "title": "Máy riêng của bạn",
+                    "body": "Không phải hàng đợi dùng chung: một máy dành cho workspace của bạn, nơi coworker giữ tệp, phiên làm việc và màn hình của chúng."
+                },
+                "second": {
+                    "title": "Đặt tại châu Âu",
+                    "body": "Các máy đặt tại châu Âu, nơi dữ liệu của bạn ở lại trong khi coworker xử lý nó."
+                },
+                "third": {
+                    "title": "Theo lịch hoặc theo sự kiện",
+                    "body": "Mỗi sáng, mỗi thứ Hai, hoặc ngay khi có gì đó xuất hiện trong một ứng dụng của bạn. Không ai phải bấm bắt đầu."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Máy tính của tôi có phải luôn bật không?",
+                    "answer": "Không. Coworker của bạn chạy trên một máy trên đám mây, không phải trên laptop của bạn. Cứ đóng máy, bay đi đâu đó, lượt chạy sáng thứ Hai vẫn diễn ra."
+                },
+                "second": {
+                    "question": "Máy chủ ở đâu?",
+                    "answer": "Trong Liên minh châu Âu: Đức, Phần Lan và Pháp. Workspace của bạn có một máy riêng ở đó, và đó là nơi coworker làm việc và giữ những gì cần thiết giữa các lượt chạy."
+                },
+                "third": {
+                    "question": "Coworker có thể phản ứng với một sự kiện thay vì chờ đến giờ không?",
+                    "answer": "Có. Coworker có thể chạy theo lịch, và cũng có thể bắt đầu khi có gì đó xảy ra trong một ứng dụng đã kết nối: một email mới, một đơn hàng mới, một dòng mới."
+                }
+            },
+            "templatesTitle": "Coworker làm việc khi bạn ngủ."
+        },
+        "second-brain": {
+            "crumb": "Bộ não thứ hai",
+            "title": "Bộ não thứ hai cho doanh nghiệp của bạn.",
+            "lede": "Các coworker của bạn đọc cùng những trang: bạn bán gì, bán cho ai, viết như thế nào. Chúng giữ các trang đó luôn mới, và mọi lượt chạy đều bắt đầu từ đó.",
+            "metaTitle": "Bộ não thứ hai để AI coworker đọc trước mỗi lượt chạy",
+            "metaDescription": "Ưu đãi, thị trường, giọng văn và quy tắc của bạn, viết một lần trong các trang mọi coworker đều đọc. Chúng tự cập nhật, bạn khỏi dán lại ngữ cảnh.",
+            "stageCaption": "Các trang coworker đọc, và những nguồn chúng dùng để giữ các trang đó.",
+            "points": {
+                "first": {
+                    "title": "Là trang, không phải prompt",
+                    "body": "Ưu đãi, khách hàng, giọng văn và quy tắc của bạn, viết một lần và mọi coworker đều đọc."
+                },
+                "second": {
+                    "title": "Tự giữ cho luôn mới",
+                    "body": "Coworker ghi lại những gì học được sau mỗi lượt chạy, nên bộ não không bao giờ chỉ là phiên bản bạn viết từ tháng đầu tiên."
+                },
+                "third": {
+                    "title": "Cả đội cùng dùng",
+                    "body": "Thuê một coworker mới và nó đã hiểu doanh nghiệp. Đồng nghiệp của bạn đọc và chỉnh sửa cùng những trang đó."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Những gì được đưa vào bộ não thứ hai?",
+                    "answer": "Những gì bạn sẽ nói với nhân viên mới trong tuần đầu: bạn bán gì với giá bao nhiêu, ai mua, đối thủ là ai, bạn viết như thế nào, và những quy tắc không bao giờ phá vỡ. Nó nằm dưới dạng các trang, không phải một prompt bạn phải dán."
+                },
+                "second": {
+                    "question": "Tôi có phải tự cập nhật nó bằng tay không?",
+                    "answer": "Không. Coworker của bạn ghi lại những gì chúng tìm thấy trong lượt chạy (giá mới của đối thủ, một câu hỏi khách hàng cứ lặp lại), nên các trang theo kịp doanh nghiệp thay vì cũ đi."
+                },
+                "third": {
+                    "question": "Mỗi coworker có bộ nhớ riêng không?",
+                    "answer": "Có. Bộ não là phần cả workspace dùng chung; bên trên đó, mỗi coworker giữ bộ nhớ riêng về công việc của mình và về những gì nó đã làm lần trước."
+                }
+            },
+            "templatesTitle": "Coworker cần nói chuyện giống bạn."
+        },
+        "workspaces": {
+            "crumb": "Workspace",
+            "title": "Một tài khoản, mỗi doanh nghiệp một workspace.",
+            "lede": "Một khách hàng, một thương hiệu, một dự án phụ: mỗi cái có workspace riêng, coworker riêng, ứng dụng kết nối riêng và bộ não riêng. Chuyển đổi từ nút ở góc màn hình.",
+            "metaTitle": "Workspace: tách biệt từng doanh nghiệp và khách hàng",
+            "metaDescription": "Một tài khoản Rerun chứa bao nhiêu workspace tùy ý: mỗi cái có coworker, ứng dụng và bộ não riêng. Không có gì lẫn sang nhau.",
+            "stageCaption": "Bộ chuyển đổi: mọi doanh nghiệp trên một tài khoản, không lẫn vào nhau.",
+            "points": {
+                "first": {
+                    "title": "Không có gì lẫn sang nhau",
+                    "body": "Coworker riêng, ứng dụng riêng, bộ não riêng. Hộp thư của khách hàng này không bao giờ chỉ cách khách hàng khác một lần gợi ý tự động."
+                },
+                "second": {
+                    "title": "Phòng ban ngay trong mỗi workspace",
+                    "body": "Marketing, Tài chính, Hành chính: nhóm các coworker vào Boxes để workspace vẫn dễ nhìn khi lớn dần."
+                },
+                "third": {
+                    "title": "Một bộ chuyển, một lần đăng nhập",
+                    "body": "Đổi workspace từ nút ở góc màn hình. Cùng tài khoản, cùng mật khẩu, công ty khác."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Khi nào tôi nên dùng nhiều workspace?",
+                    "answer": "Khi các doanh nghiệp không có gì để chia sẻ: một agency mỗi khách hàng một workspace, một nhà sáng lập có công ty và một dự án phụ, một tập đoàn mỗi thương hiệu một workspace. Nếu là cùng một doanh nghiệp với nhiều nhóm, hãy dùng Boxes trong một workspace."
+                },
+                "second": {
+                    "question": "Mỗi workspace có cần ứng dụng riêng không?",
+                    "answer": "Có, và đó chính là mục đích: mỗi workspace kết nối Gmail, Stripe, CRM của riêng mình. Một coworker chỉ truy cập được các ứng dụng của workspace nơi nó làm việc."
+                },
+                "third": {
+                    "question": "Nhóm của tôi có thể ở nhiều workspace không?",
+                    "answer": "Có. Mọi người được mời theo từng workspace, nên một đồng nghiệp có thể ở hai workspace còn một khách hàng chỉ ở một."
+                }
+            },
+            "templatesTitle": "Một workspace, một lĩnh vực kinh doanh."
+        },
+        "invite-your-team": {
+            "crumb": "Cả nhóm của bạn",
+            "title": "Mời cả nhóm của bạn, không tốn thêm phí.",
+            "lede": "Chỗ ngồi miễn phí. Mọi người thấy cùng một board, trò chuyện với cùng các coworker, và có thể trả lời khi một coworker cần một lời đồng ý.",
+            "metaTitle": "Mời cả nhóm: chỗ ngồi miễn phí ở mọi gói",
+            "metaDescription": "Rerun không tính phí theo chỗ ngồi. Mời mọi người, làm việc trên cùng một board, trò chuyện với cùng các coworker và cho ai đang online duyệt lượt chạy.",
+            "stageCaption": "Cùng một board, cùng các coworker, nhiều người làm việc cùng lúc.",
+            "points": {
+                "first": {
+                    "title": "Chỗ ngồi miễn phí, không tính theo người dùng",
+                    "body": "Gói áp dụng cho workspace, không theo số người. Thêm một đồng nghiệp không làm thay đổi hóa đơn."
+                },
+                "second": {
+                    "title": "Một board chung",
+                    "body": "Bạn thấy con trỏ của nhau, các coworker đang làm việc và những gì họ vừa hoàn thành, theo thời gian thực."
+                },
+                "third": {
+                    "title": "Ai cũng có thể gỡ vướng một lượt chạy",
+                    "body": "Khi một coworker cần một lời đồng ý, ai đang có mặt sẽ trả lời. Không có gì phải chờ đăng nhập của một người."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Thêm một chỗ ngồi tốn bao nhiêu?",
+                    "answer": "Không tốn gì. Gói tính theo workspace, không theo người, nên bạn có thể mời cả nhóm, kể cả những người chỉ trả lời một câu hỏi mỗi tuần."
+                },
+                "second": {
+                    "question": "Mọi người có thấy tất cả không?",
+                    "answer": "Trong một workspace thì có: cùng board, cùng coworker, cùng các cuộc trò chuyện. Nếu có gì cần tách riêng, hãy đặt nó vào một workspace riêng và chỉ mời người cần."
+                },
+                "third": {
+                    "question": "Đồng nghiệp có thể trò chuyện với coworker tôi đã thuê không?",
+                    "answer": "Có. Một coworker thuộc về workspace, không thuộc về người đã thuê nó. Ai cũng có thể giao việc, đọc những gì nó đã làm và trả lời câu hỏi của nó."
+                }
+            },
+            "templatesTitle": "Các coworker cả nhóm cùng dựa vào."
+        },
+        "coworkers-work-together": {
+            "crumb": "Làm việc cùng nhau",
+            "title": "Các coworker của bạn chuyển việc cho nhau.",
+            "lede": "Một người tìm khách hàng tiềm năng, người kế tiếp viết thư cho họ, người thứ ba ghi họ vào CRM của bạn. Không ai phải sao chép gì giữa họ, và bạn đọc cả chuỗi ở một nơi.",
+            "metaTitle": "Coworker AI chuyển việc cho nhau",
+            "metaDescription": "Một coworker tìm khách hàng tiềm năng, người kế tiếp viết thư, người thứ ba ghi vào CRM. Họ chuyển việc trực tiếp và để lại một chuỗi dễ đọc.",
+            "stageCaption": "Ba coworker chuyển cùng một công việc xuống dây chuyền.",
+            "points": {
+                "first": {
+                    "title": "Họ chuyển việc tiếp",
+                    "body": "Coworker hoàn thành phần của mình sẽ báo cho người kế tiếp, kèm những gì đã tìm được. Bạn không phải làm người chạy việc."
+                },
+                "second": {
+                    "title": "Cùng ứng dụng, cùng bộ não",
+                    "body": "Họ dùng chung các công cụ đã kết nối và bộ não thứ hai của workspace, nên không phải giải thích hai lần."
+                },
+                "third": {
+                    "title": "Một chuỗi để đọc",
+                    "body": "Chuỗi hiện trên board khi nó diễn ra: ai làm gì, theo thứ tự nào và kết quả ra sao."
+                }
+            },
+            "faq": {
+                "first": {
+                    "question": "Các coworker chuyển việc cho nhau như thế nào?",
+                    "answer": "Một coworker có thể nhắn cho coworker khác như bạn vẫn làm, chuyển tiếp những gì nó đã tìm được. Chuỗi diễn ra trên board, và bạn theo dõi được mà không phải mở ba cuộc trò chuyện."
+                },
+                "second": {
+                    "question": "Tôi có phải tự nối chuỗi không?",
+                    "answer": "Không. Bạn nói mỗi người phụ trách gì; Chief of Staff của bạn biết ai lo việc gì và điều phối giữa họ. Bạn cũng có thể nêu tên coworker kế tiếp trong hướng dẫn của một coworker nếu thứ tự quan trọng."
+                },
+                "third": {
+                    "question": "Đây có phải là workflow nhiều agent không?",
+                    "answer": "Nó giải quyết cùng vấn đề mà không cần sơ đồ. Không có canvas các node để bảo trì: bạn thuê người cho từng việc, và công việc di chuyển giữa họ như trong một đội."
+                }
+            },
+            "templatesTitle": "Các thiết lập nơi nhiều coworker cùng chia sẻ một công việc."
+        }
+    }
+}

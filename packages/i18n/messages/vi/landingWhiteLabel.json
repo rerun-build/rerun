@@ -1,0 +1,208 @@
+{
+    "metaTitle": "Coworker AI white label cho agency",
+    "metaDescription": "Bán coworker AI dưới thương hiệu của bạn: URL, màu sắc và logo của bạn. Xây một lần, quản lý mọi khách hàng ở một nơi.",
+    "hero": {
+        "lead": "Bán <keep>AI <chip>coworker</chip></keep>",
+        "tail": "dưới thương hiệu của bạn.",
+        "first": "Một ứng dụng AI cắm là chạy cho khách hàng của bạn, với URL, màu sắc và logo của bạn.",
+        "second": "Quản lý mọi khách hàng ở một nơi, trên web và trên di động.",
+        "sound": "Xem có âm thanh",
+        "mute": "Tắt tiếng",
+        "productHuntAlt": "Rerun White Label - Bán coworker AI cho khách hàng của bạn, dưới thương hiệu của bạn | Product Hunt"
+    },
+    "partner": "Trở thành đối tác",
+    "perks": {
+        "title": "Cắm là chạy. <fade>Dọn sẵn cho bạn.</fade>",
+        "lead": "Trao cho khách hàng một ứng dụng AI đơn giản chạy được ngay từ ngày đầu, và quản lý tất cả ở một nơi, dưới thương hiệu của bạn.",
+        "items": {
+            "plug": {
+                "title": "Cắm là chạy",
+                "line": "Khách hàng đăng nhập và các coworker của họ đã sẵn đó. Không cần cài đặt, không cần thiết lập."
+            },
+            "onePlace": {
+                "title": "Mọi khách hàng ở một nơi",
+                "line": "Chuyển từ khách này sang khách khác và xem ai đang chờ ai, từ một tài khoản duy nhất."
+            },
+            "brand": {
+                "title": "Thương hiệu của bạn, không phải của chúng tôi",
+                "line": "URL, màu sắc và logo của bạn. Khách hàng không bao giờ thấy Rerun."
+            },
+            "mobile": {
+                "title": "Ứng dụng di động mang tên bạn",
+                "line": "Khách hàng theo dõi coworker và trả lời chúng từ điện thoại, trong ứng dụng của bạn."
+            },
+            "library": {
+                "title": "Thư viện của bạn, kéo và thả",
+                "line": "Xây một coworker một lần, rồi thả vào bất kỳ khách hàng nào cần cùng công việc đó."
+            },
+            "simple": {
+                "title": "Đơn giản cho khách hàng",
+                "line": "Một khung chat và một bảng. Họ hỏi, coworker làm việc, không cần đào tạo."
+            }
+        }
+    },
+    "compare": {
+        "before": {
+            "title": "Trước đây",
+            "agents": "Agent tùy chỉnh trên Hermes, xây lại từ đầu cho từng khách hàng",
+            "servers": "Script, máy chủ và khóa phải chăm sóc",
+            "unused": "Một công cụ mà khách hàng không bao giờ mở"
+        },
+        "after": {
+            "title": "Với Rerun white label",
+            "library": "Một thư viện coworker, thả vào bất kỳ khách hàng nào",
+            "cloud": "Không cần host: chạy trên đám mây, 24/7",
+            "app": "Một ứng dụng đơn giản để khách hàng dùng, trên web và trên điện thoại"
+        }
+    },
+    "jobs": {
+        "title": "Xây thư viện <chip>coworker</chip> <end>một lần.</end>",
+        "lead": "Khách hàng của bạn cứ nhờ những việc giống nhau. Xây mỗi coworker một lần, rồi kéo và thả vào bất kỳ khách hàng nào."
+    },
+    "clients": {
+        "title": "Mỗi <chip>coworker</chip> làm việc cho một khách hàng.",
+        "items": {
+            "workspace": {
+                "title": "Workspace riêng",
+                "line": "Bảng, tệp và dữ liệu của nó, tách biệt với mọi khách hàng khác."
+            },
+            "memory": {
+                "title": "Bộ nhớ riêng",
+                "line": "Mỗi coworker nhớ khách hàng này: khách của họ, giọng điệu của họ, những điều không nên lặp lại."
+            },
+            "skills": {
+                "title": "Playbook của bạn",
+                "line": "Viết phương pháp của bạn một lần thành skill, rồi cài cho mọi khách hàng."
+            },
+            "apps": {
+                "title": "Ứng dụng riêng",
+                "line": "Công cụ của khách hàng, kết nối bằng tài khoản của chính họ, không bao giờ là của bạn."
+            }
+        }
+    },
+    "everywhere": {
+        "title": "Thương hiệu của bạn, trên mọi màn hình.",
+        "lead": "URL, màu sắc và logo của bạn, trên web và trong ứng dụng di động mang tên bạn. Các coworker của họ làm việc 24/7 trên đám mây, bạn không phải vận hành máy chủ nào.",
+        "local": "Muốn giữ trên máy chủ của riêng bạn? Rerun là mã nguồn mở. <link>Tự host</link>"
+    },
+    "plan": {
+        "model": {
+            "title": "Chạy trên AI của khách hàng, hoặc của bạn",
+            "body": "Cắm gói <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> hoặc <opencode>OpenCode</opencode> của khách hàng, khóa API của riêng bạn, hoặc credit Rerun bạn mua và phân phát."
+        },
+        "team": {
+            "title": "Đội của bạn và của họ",
+            "body": "Mời từng khách hàng và cả đội của họ vào workspace, miễn phí."
+        },
+        "runs": {
+            "title": "Công việc lặp lại, doanh thu lặp lại",
+            "body": "Mỗi sáng, mỗi thứ Hai, hoặc khi một ứng dụng gọi đến."
+        }
+    },
+    "tools": {
+        "title": "<chip>Coworker</chip> làm việc với công cụ của khách hàng, <even>kể cả công cụ nội bộ của họ.</even>",
+        "count": "Hơn {count, number} tích hợp, <own>và công cụ riêng của họ qua MCP hoặc API.</own>"
+    },
+    "steps": {
+        "title": "Cắm là chạy, <br></br>trong ba bước.",
+        "items": {
+            "connect": {
+                "title": "Kết nối AI của khách hàng",
+                "body": "Tài khoản Claude hoặc ChatGPT của họ, chỉ một lần đăng nhập. Hoặc khóa của bạn, hoặc credit Rerun bạn mua và cấp cho họ."
+            },
+            "hire": {
+                "title": "Thả các coworker của bạn vào",
+                "body": "Chọn từ thư viện của bạn hoặc các coworker làm sẵn, rồi trả lời câu hỏi của chúng cho khách hàng này."
+            },
+            "run": {
+                "title": "Tính tiền công việc mỗi tháng",
+                "body": "Theo lịch, theo trigger hoặc theo yêu cầu: công việc mà khách hàng trả tiền cho bạn."
+            }
+        }
+    },
+    "download": {
+        "title": "Dùng thử trước khi bán",
+        "lead": "Tải Rerun và cho các coworker đầu tiên làm việc cho chính agency của bạn. Khi chúng hiệu quả, hãy gắn thương hiệu của bạn lên."
+    },
+    "faq": {
+        "sub": "Mọi điều agency hay hỏi trước khi bán coworker đầu tiên. Nếu câu hỏi của bạn chưa có, các founder ở ngay bên dưới.",
+        "items": {
+            "what": {
+                "question": "Rerun white label là gì?",
+                "answer": "Một phiên bản Rerun cắm là chạy dưới thương hiệu của bạn: URL, màu sắc, logo của bạn, và một ứng dụng di động mang tên bạn. Bạn trao nó cho khách hàng và quản lý tất cả ở một nơi."
+            },
+            "who": {
+                "question": "Dành cho ai?",
+                "answer": "Agency, nhà tư vấn và freelancer muốn bán coworker AI cho khách hàng như một dịch vụ: tìm khách, hỗ trợ, mạng xã hội, lập hóa đơn hoặc tuyển dụng."
+            },
+            "custom": {
+                "question": "Khác gì so với tự xây agent tùy chỉnh?",
+                "answer": "Với Hermes hoặc code tùy chỉnh, mỗi khách hàng mới là bắt đầu lại, rồi phải host và sửa những gì bạn đã xây. Ở đây bạn xây một coworker một lần, thả vào bất kỳ khách hàng nào, và Rerun chạy nó cho bạn."
+            },
+            "start": {
+                "question": "Tôi bắt đầu thế nào?",
+                "answer": "Chọn số workspace khách hàng bạn cần, từ 5 đến 60, và đăng ký: tổ chức của bạn mở ngay, sẵn sàng cho thương hiệu và khách hàng đầu tiên. Trên 60, hãy đặt lịch gọi với các founder."
+            },
+            "brand": {
+                "question": "Tôi có thể dùng tên miền, màu sắc và logo riêng không?",
+                "answer": "Có. Khách hàng mở ứng dụng trên địa chỉ của bạn, như app.youragency.com, với màu sắc và logo của bạn. Họ không bao giờ thấy Rerun."
+            },
+            "reuse": {
+                "question": "Tôi có thể dùng lại một coworker cho nhiều khách hàng không?",
+                "answer": "Có. Xây một lần cùng skill và ứng dụng, giữ trong thư viện của bạn, rồi kéo và thả vào workspace của bất kỳ khách hàng nào."
+            },
+            "mobile": {
+                "question": "Khách hàng của tôi có ứng dụng di động không?",
+                "answer": "Có. Họ theo dõi coworker và trả lời chúng từ một ứng dụng di động mang tên và logo của bạn."
+            },
+            "manage": {
+                "question": "Tôi có thể quản lý mọi khách hàng ở một nơi không?",
+                "answer": "Có. Mỗi khách hàng có workspace riêng, với coworker, bộ nhớ, tệp và ứng dụng riêng, và bạn chuyển từ workspace này sang workspace khác từ một tài khoản duy nhất."
+            },
+            "team": {
+                "question": "Khách hàng của tôi có thể mời đội của họ không?",
+                "answer": "Có, bao nhiêu đồng đội tùy họ, không tốn thêm. Bất kỳ ai trong đội của họ đều có thể trả lời một coworker đang chờ."
+            },
+            "bill": {
+                "question": "Tôi tính tiền khách hàng thế nào?",
+                "answer": "Bạn tự đặt giá và tự tính tiền khách hàng. Rerun tính tiền bạn, không bao giờ tính khách hàng của bạn."
+            },
+            "cost": {
+                "question": "White label giá bao nhiêu?",
+                "answer": "Tùy số khách hàng bạn chạy trên đó. Hãy đặt lịch gọi với các founder và chúng tôi sẽ báo giá cho bạn."
+            },
+            "ai": {
+                "question": "Ai trả tiền cho AI?",
+                "answer": "Mỗi workspace chạy trên AI bạn chọn cho nó: gói ChatGPT hoặc Claude của khách hàng, khóa API của riêng bạn, hoặc credit Rerun. Bạn mua credit đó một lần, không cần đăng ký, và tự phân phát cho các workspace. Giá white label không gồm credit nào."
+            }
+        }
+    },
+    "pricing": {
+        "title": "Tính giá theo workspace khách hàng.",
+        "lead": "Chạy càng nhiều khách hàng, mỗi khách càng rẻ. Chọn số lượng và bắt đầu: tổ chức của bạn mở ngay khi bạn đăng ký.",
+        "costAnswer": "Giá theo mỗi workspace khách hàng, tính hằng tháng, từ {min} workspace: {start} mỗi workspace ở mức {min}, giảm {firstStep} cho mỗi workspace bạn thêm cho đến {breakPrice} ở mức {breakAt}, rồi giảm {secondStep} cho mỗi workspace thêm nữa, xuống còn {floor} từ {floorFrom}. Mọi workspace đều trả giá của số lượng bạn đạt tới: {exampleCount} workspace giá {examplePrice} mỗi workspace, {exampleTotal} mỗi tháng.",
+        "card": {
+            "title": "White label",
+            "line": "Rerun dưới thương hiệu của bạn, một workspace cho mỗi khách hàng.",
+            "workspaces": "Workspace khách hàng",
+            "rule": "Mỗi workspace bạn thêm làm giảm giá của tất cả: giảm {firstStep} cho đến {breakAt} workspace, rồi giảm {secondStep}, tối thiểu {floor}.",
+            "valueText": "{count, plural, other {# workspace khách hàng}}",
+            "valueTextAtLeast": "{count, plural, other {#+ workspace khách hàng}}",
+            "perWorkspace": "Mỗi workspace khách hàng",
+            "save": "Tiết kiệm {percent}",
+            "perMonth": "/tháng",
+            "total": "<total></total> mỗi tháng cho {count, plural, other {# workspace}}",
+            "totalAtLeast": "<total></total> mỗi tháng cho {count, plural, other {# workspace}}, rồi {price} cho mỗi workspace thêm",
+            "start": "Bắt đầu",
+            "included": {
+                "label": "Bạn nhận được gì",
+                "brand": "<b>URL, màu sắc và logo của bạn</b>: khách hàng không bao giờ thấy Rerun",
+                "mobile": "Một <b>app di động mang tên bạn</b>",
+                "library": "<b>Một thư viện coworker</b>, thả vào bất kỳ khách hàng nào",
+                "clients": "<b>Mọi khách hàng</b> được quản lý ở một nơi"
+            },
+            "talk": "Trò chuyện với đội ngũ",
+            "orTalk": "Hoặc đặt lịch gọi ngắn với đội sáng lập"
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "linkOff": {
+        "title": "Liên kết này không còn hoạt động",
+        "subtitle": "Người chia sẻ đã tắt liên kết."
+    },
+    "unsubscribe": {
+        "title": "Tùy chọn email",
+        "subtitle": "Cập nhật những email {brand} gửi cho bạn. Không cần đăng nhập tài khoản.",
+        "subtitleRuns": "Chọn xem các coworker có được gửi email cho bạn hay không. Không cần đăng nhập tài khoản.",
+        "subtitleAlerts": "Ngừng nhận email của các cảnh báo bạn đã đặt. Chúng vẫn hiển thị trong ứng dụng. Không cần đăng nhập tài khoản.",
+        "invalid": "Liên kết hủy đăng ký này không hợp lệ hoặc đã hết hạn.",
+        "logIn": "Đăng nhập để quản lý tùy chọn của bạn",
+        "stopAlerts": "Ngừng email cảnh báo",
+        "alertsStopped": "Xong. Các cảnh báo của bạn giờ chỉ hiển thị trong ứng dụng."
+    },
+    "publishedView": {
+        "protectedTitle": "Trang được bảo vệ",
+        "protectedDescription": "Được chia sẻ bởi {workspace}. Đăng nhập hoặc xác nhận email của bạn để mở.",
+        "publishedBy": "Được đăng bởi {agent} tại {workspace}",
+        "publishedByUnknown": "Được đăng bởi một coworker tại {workspace}",
+        "untitled": "Trang đã đăng"
+    },
+    "publishedAuth": {
+        "metaTitle": "Mở một trang",
+        "noAccess": "Bạn không có quyền truy cập",
+        "signedInAs": "Đã đăng nhập với {email}. Trang này dành cho thành viên của {workspace}.",
+        "signedInAsOther": "Đã đăng nhập bằng một tài khoản khác. Trang này dành cho thành viên của {workspace}."
+    },
+    "gate": {
+        "open": "Mở",
+        "errors": {
+            "limited": "Thử quá nhiều lần. Vui lòng đợi vài phút.",
+            "password": "Sai mật khẩu",
+            "code": "Mã sai hoặc đã hết hạn",
+            "email": "Nhập email hợp lệ"
+        },
+        "password": {
+            "subtitle": "{workspace} đã bảo vệ trang này bằng mật khẩu",
+            "placeholder": "Mật khẩu"
+        },
+        "code": {
+            "title": "Kiểm tra hộp thư của bạn",
+            "subtitle": "Nếu {email} có thể mở trang này, một mã đang được gửi đến",
+            "otherEmail": "Dùng email khác"
+        },
+        "email": {
+            "subtitle": "Xác nhận email của bạn để mở",
+            "submit": "Gửi mã"
+        },
+        "members": {
+            "subtitle": "Dành cho thành viên của {workspace}",
+            "continue": "Tiếp tục với {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Không tìm thấy"
+    }
+}

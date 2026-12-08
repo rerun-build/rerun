@@ -1,0 +1,80 @@
+{
+    "switch": {
+        "label": "Chế độ xem",
+        "board": "Bảng",
+        "simple": "Cổ điển"
+    },
+    "list": {
+        "label": "Coworker",
+        "search": "Tìm kiếm",
+        "empty": "Chưa có coworker nào",
+        "newBox": "Box mới",
+        "emptyBox": "Chưa có coworker",
+        "boxMore": "Thao tác cho {name}"
+    },
+    "tile": {
+        "more": "Thêm cho {name}",
+        "newConversation": "Cuộc trò chuyện mới",
+        "allConversations": "Tất cả cuộc trò chuyện",
+        "card": "Thẻ coworker",
+        "pin": "Ghim lên đầu",
+        "unpin": "Bỏ ghim"
+    },
+    "chat": {
+        "allConversations": "Tất cả cuộc trò chuyện",
+        "pick": "Chọn một coworker ở bên trái.",
+        "card": "Thẻ coworker"
+    },
+    "line": {
+        "paused": "Tạm dừng",
+        "waiting": "Đang chờ bạn",
+        "error": "Đã xảy ra lỗi",
+        "working": "Đang làm việc",
+        "workingOn": "Đang làm việc · {detail}",
+        "asleep": "Đang ngủ",
+        "asleepAbout": "Đang ngủ · {about}",
+        "you": "Bạn: {message}"
+    },
+    "state": {
+        "waiting": "Đến lượt bạn",
+        "waitingOn": "Đến lượt bạn · {detail}",
+        "done": "Xong",
+        "doneWith": "Xong · {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Hỏi bất cứ điều gì",
+        "card": "{named, select, yes {Thẻ của {name}} other {Thẻ Chief of Staff}}",
+        "rename": "Đặt tên cho Chief of Staff của bạn"
+    },
+    "details": {
+        "label": "Thẻ của {name}"
+    },
+    "phone": {
+        "pinned": "Đã ghim",
+        "recent": "Gần đây",
+        "byBox": "Theo Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Check-in",
+        "toggle": "Tự check-in",
+        "next": "Lần xem tiếp theo {when}",
+        "waiting": "Chờ có người nhắn trước",
+        "off": "Tắt",
+        "unavailable": "Đã tắt trên máy chủ này",
+        "switchedOff": "Hãy bật check-in trước",
+        "recent": "Gần đây",
+        "runNow": "Check-in ngay",
+        "started": "Đang check-in. Nó chỉ nhắn cho bạn nếu có điều cần nói.",
+        "empty": "Chưa có check-in nào",
+        "reasons": {
+            "pulse": "Xem hằng ngày, không có gì để báo",
+            "promise": "Quay lại như đã hứa, không có gì mới",
+            "manual": "Đã check-in, không có gì để báo"
+        },
+        "failed": "Check-in chưa hoàn tất",
+        "running": "Đang check-in",
+        "stopped": "Check-in đã dừng"
+    }
+}

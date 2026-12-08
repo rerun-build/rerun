@@ -1,0 +1,141 @@
+{
+    "access": {
+        "short": {
+            "public": "Công khai",
+            "workspace": "Workspace",
+            "password": "Mật khẩu",
+            "invited": "Được mời"
+        },
+        "hint": {
+            "public": "Không cần đăng nhập",
+            "workspace": "Chỉ thành viên đã đăng nhập",
+            "password": "Khách nhập một lần",
+            "invited": "Khách xác nhận email của họ"
+        },
+        "label": {
+            "public": "Bất kỳ ai có liên kết",
+            "workspace": "Thành viên của {workspace}",
+            "password": "Bất kỳ ai có mật khẩu",
+            "invited": "Chỉ những người bạn mời"
+        },
+        "anyoneAt": "Bất kỳ ai tại {domain}",
+        "workspaceFallback": "Workspace"
+    },
+    "gate": {
+        "madeWith": "Được tạo bằng {brand}",
+        "locked": "Trang của {workspace}, đã khóa",
+        "code": "Mã",
+        "switchAccount": "Đổi tài khoản"
+    },
+    "viewer": {
+        "download": "Tải xuống",
+        "report": "Báo cáo",
+        "updated": "Cập nhật {when}",
+        "slides": "{count, plural, other {# slide}}",
+        "page": "Trang {page}",
+        "previousSlide": "Slide trước",
+        "nextSlide": "Slide tiếp theo"
+    },
+    "csv": {
+        "meta": "{rows, plural, other {# hàng}}{truncated, select, true {+} other {}} · {columns, plural, other {# cột}}",
+        "truncated": "Đang hiển thị {rows, plural, other {# hàng}} đầu tiên. Hãy tải tệp xuống để xem phần còn lại."
+    },
+    "row": {
+        "more": "Thêm",
+        "open": "Mở",
+        "copyLink": "Sao chép liên kết",
+        "shareSettings": "Cài đặt chia sẻ",
+        "unpublish": "Hủy xuất bản",
+        "unpublishFailed": "Không thể hủy xuất bản"
+    },
+    "unpublishConfirm": {
+        "title": "Hủy xuất bản {title}?",
+        "description": "Liên kết sẽ ngừng hoạt động ngay lập tức, với tất cả những ai đang có nó.",
+        "confirm": "Hủy xuất bản"
+    },
+    "panel": {
+        "emptyTitle": "Chưa có gì được xuất bản",
+        "emptyDescription": "Các trang, báo cáo và tệp mà {agent} chia sẻ sẽ hiện ở đây.",
+        "updated": "Cập nhật {when}",
+        "copyLink": "Sao chép liên kết"
+    },
+    "list": {
+        "filterAll": "Tất cả {count}",
+        "emptyTitle": "Chưa có gì được xuất bản",
+        "emptyDescription": "Các trang, báo cáo và tệp mà coworker của bạn chia sẻ sẽ hiện ở đây.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Đã hủy xuất bản",
+        "updateFailed": "Không thể cập nhật liên kết",
+        "copy": "Sao chép",
+        "open": "Mở",
+        "fallbackCoworker": "Coworker của bạn",
+        "asksPublic": "{coworker} muốn bất kỳ ai có liên kết đều mở được",
+        "keepPrivate": "Giữ riêng tư",
+        "makePublic": "Công khai",
+        "madePublicByYou": "Bạn đã công khai",
+        "madePublic": "Đã công khai",
+        "keptFor": "Chỉ dành cho thành viên của {workspace}"
+    },
+    "share": {
+        "title": "Chia sẻ",
+        "description": "Ai có thể mở trang này, và trang này được làm gì với dữ liệu của bạn.",
+        "updateFailed": "Không thể cập nhật liên kết",
+        "unpublishFailed": "Không thể hủy xuất bản",
+        "unpublish": "Hủy xuất bản",
+        "publicOff": "Đã tắt cho {workspace}",
+        "noEmail": "Máy chủ này không gửi email",
+        "passwordSet": "Đã đặt mật khẩu",
+        "setPassword": "Đặt mật khẩu",
+        "password": "Mật khẩu",
+        "invitePlaceholder": "Email hoặc @company.com",
+        "invite": "Mời theo email hoặc tên miền",
+        "removeInvite": "Xóa {entry}",
+        "copyLink": "Sao chép liên kết",
+        "copied": "Đã sao chép",
+        "data": {
+            "title": "Dữ liệu trực tiếp",
+            "empty": "Trang này hiển thị nội dung như lúc nó được xuất bản.",
+            "addTable": "Thêm một bảng",
+            "rows": "{count, plural, other {# hàng}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Workspace",
+            "grant": {
+                "read": {
+                    "label": "Có thể xem",
+                    "hint": "Khách xem các hàng của nó, trực tiếp"
+                },
+                "write": {
+                    "label": "Có thể xem và thêm",
+                    "hint": "Khách cũng có thể thêm và sửa hàng"
+                },
+                "off": {
+                    "label": "Không có quyền",
+                    "hint": "Trang không thấy được bảng này"
+                }
+            },
+            "publicWrite": "Bất kỳ ai có liên kết đều có thể thêm hàng vào các bảng của trang này.",
+            "updateFailed": "Không thể thay đổi những gì trang này được làm với dữ liệu của bạn",
+            "loadFailed": "Không thể đọc các bảng của workspace này"
+        }
+    },
+    "policy": {
+        "label": "Liên kết công khai",
+        "people": {
+            "title": "Chỉ con người mới được công khai một liên kết",
+            "hint": "Các coworker xuất bản cho {workspace} và hỏi trước khi công khai"
+        },
+        "anyone": {
+            "title": "Coworker có thể công khai một liên kết",
+            "hint": "Chúng tự chọn quyền truy cập"
+        },
+        "never": {
+            "title": "Không có gì được công khai",
+            "hint": "Chỉ liên kết dành cho workspace, có mật khẩu hoặc theo lời mời"
+        },
+        "turnOffTitle": "Tắt liên kết công khai?",
+        "turnOffDescription": "{count, plural, other {# liên kết công khai sẽ chuyển sang chỉ dành cho thành viên của {workspace} sau khi bạn lưu.}}",
+        "turnOff": "Tắt"
+    }
+}

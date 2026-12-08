@@ -1,0 +1,1288 @@
+{
+    "untitledBox": "Box chưa đặt tên",
+    "agentCard": {
+        "destinations": {
+            "services": "Ứng dụng",
+            "skills": "Skill",
+            "memories": "Kiến thức",
+            "scheduled": "Tác vụ định kỳ",
+            "files": "Tệp",
+            "data": "Cơ sở dữ liệu",
+            "monitoring": "Hoạt động",
+            "settings": "Cài đặt"
+        },
+        "delete": "Xóa coworker này",
+        "share": "Chia sẻ",
+        "close": "Đóng thẻ",
+        "nameField": "Tên coworker",
+        "rename": "Đổi tên {name}",
+        "customize": "Tùy chỉnh",
+        "customizeMe": "Hãy tùy chỉnh tôi!",
+        "customizeName": "Tùy chỉnh {name}",
+        "lookTitle": "Diện mạo của {name}",
+        "lookDescription": "Màu sắc, chất liệu và gương mặt"
+    },
+    "agentChatsList": {
+        "title": "Cuộc trò chuyện",
+        "newThread": "Cuộc trò chuyện mới",
+        "close": "Đóng",
+        "filters": {
+            "all": "Tất cả",
+            "chats": "Chat",
+            "automations": "Tự động",
+            "needs": "Cần bạn"
+        },
+        "markAllRead": {
+            "title": "Đánh dấu tất cả là đã đọc?",
+            "description": "{count, plural, other {# cuộc trò chuyện}} sẽ rời khỏi danh sách này. Các yêu cầu còn đang chờ trả lời cũng bị xóa, mà không được trả lời.",
+            "confirm": "Đánh dấu tất cả là đã đọc"
+        },
+        "emptyNeeds": "Không có gì đang chờ bạn.",
+        "emptyThreads": "Chưa có cuộc trò chuyện nào.",
+        "emptyAutomations": "Chưa có lượt chạy tự động nào.",
+        "running": "Đang chạy",
+        "startedBy": "Bắt đầu bởi {name}",
+        "moreFor": "Thêm tùy chọn cho {title}",
+        "loadOlderFailed": "Không tải được các cuộc trò chuyện cũ hơn. Hãy thử lại",
+        "fromSlack": "Bắt đầu từ Slack",
+        "archive": "Lưu trữ",
+        "stopAndArchive": "Dừng và lưu trữ",
+        "archiveFor": "Lưu trữ {title}",
+        "restore": "Khôi phục",
+        "delete": "Xóa",
+        "archived": "Đã lưu trữ",
+        "toast": {
+            "archived": "Đã lưu trữ cuộc trò chuyện",
+            "restored": "Đã khôi phục cuộc trò chuyện",
+            "deleted": "Đã xóa cuộc trò chuyện",
+            "undo": "Hoàn tác",
+            "dismiss": "Bỏ qua"
+        },
+        "deleteConfirm": {
+            "title": "Xóa cuộc trò chuyện này?",
+            "description": "Tin nhắn sẽ mất vĩnh viễn. Hãy lưu trữ nếu bạn muốn giữ lại.",
+            "confirm": "Xóa"
+        }
+    },
+    "agentComputerThumbnail": {
+        "working": "Đang làm việc trên máy tính của nó",
+        "live": "Máy tính của nó",
+        "computer": "Máy tính",
+        "wentAway": "Màn hình đã biến mất"
+    },
+    "agentView": {
+        "closePanel": "Đóng bảng",
+        "views": {
+            "apps": "Ứng dụng",
+            "skills": "Skill",
+            "knowledge": "Kiến thức",
+            "files": "Tệp",
+            "data": "Cơ sở dữ liệu",
+            "routines": "Tác vụ định kỳ",
+            "activity": "Hoạt động",
+            "settings": "Cài đặt"
+        },
+        "tabs": {
+            "services": "Ứng dụng",
+            "mcp": "MCP",
+            "skills": "Skill",
+            "memories": "Kiến thức",
+            "files": "Tệp",
+            "published": "Đã xuất bản",
+            "data": "Cơ sở dữ liệu",
+            "scheduled": "Theo lịch",
+            "triggers": "Trigger",
+            "monitoring": "Giám sát",
+            "logs": "Nhật ký",
+            "settings": "Chung",
+            "tools": "Khả năng",
+            "setup": "Cài đặt"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "Đóng {title}",
+        "closeTabMenu": "Đóng tab",
+        "newThread": "Cuộc trò chuyện mới",
+        "general": "Chung"
+    },
+    "resumeChat": {
+        "continue": "<verb>Tiếp tục</verb> <name>{title}</name>",
+        "dismiss": "Bỏ qua",
+        "untitled": "Cuộc trò chuyện mới"
+    },
+    "sessionRename": {
+        "rename": "Đổi tên",
+        "label": "Tên cuộc trò chuyện",
+        "failed": "Không đổi được tên. Hãy thử lại."
+    },
+    "threadBranch": {
+        "needs": "Cần bạn",
+        "error": "Lỗi",
+        "opener": {
+            "schedule": "Lượt chạy theo lịch · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Được {name} yêu cầu",
+            "askedByUnknown": "Được một coworker khác yêu cầu",
+            "started": "Đã bắt đầu một cuộc trò chuyện"
+        }
+    },
+    "floating": {
+        "backToChat": "Quay lại chat"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "Không gỡ cài đặt được ứng dụng",
+        "removeServerFailed": "Không xóa được máy chủ",
+        "loadServerFailed": "Không tải được máy chủ này từ engine.",
+        "alternativeLoadFailed": "Không tải được {name}.",
+        "signInHint": "Hãy đăng nhập vào {host} để coworker dùng được các công cụ của nó.",
+        "searchPlaceholder": "Tìm ứng dụng…",
+        "installed": "Đã cài đặt",
+        "library": "Thư viện",
+        "libraryHint": "Kết nối một ứng dụng mới.",
+        "vault": "Vault",
+        "noMatch": "Không có ứng dụng nào khớp “{query}”",
+        "needsAuthHint": "Ứng dụng này cần bạn đăng nhập trước khi coworker dùng được. Hãy nhấp Kết nối.",
+        "needsConfigHint": "Ứng dụng này cần thông tin xác thực trước khi coworker dùng được. Hãy nhấp Cấu hình để thiết lập.",
+        "errorHint": "Ứng dụng này đã ngừng hoạt động. Hãy mở nó để thiết lập lại.",
+        "configure": "Cấu hình",
+        "connect": "Kết nối",
+        "account": "Tài khoản",
+        "reconnect": "Kết nối lại",
+        "edit": "Sửa",
+        "accounts": "{count, plural, other {# tài khoản}}",
+        "uninstallConfirm": "Gỡ cài đặt {name}?",
+        "uninstallLabeledConfirm": "Gỡ cài đặt {name} ({label})?",
+        "uninstallDescription": "Coworker sẽ mất dịch vụ này và các công cụ của nó. Kết nối bị thu hồi, nên cài lại nghĩa là phải kết nối lại.",
+        "uninstallAction": "Gỡ cài đặt",
+        "requestHint": "Vẫn chưa thấy? Chúng tôi có thể thêm ứng dụng bạn cần.",
+        "requestApp": "Yêu cầu một ứng dụng",
+        "vaultAdd": "Thêm",
+        "vaultShared": "Mọi coworker đều lấy từ Vault. Hãy thay đổi ở đó.",
+        "vaultReady": "Coworker này dùng được",
+        "vaultRemoveConfirm": "Gỡ {name} khỏi coworker này?",
+        "vaultRemoveDescription": "Nó vẫn nằm trong Vault, cho các coworker khác và để dùng sau.",
+        "vaultRemoveAction": "Gỡ",
+        "vaultAttachFailed": "Không thêm được {name}"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "Không kết nối được engine",
+        "unreachableDescription": "Không kết nối được engine của coworker này.",
+        "new": "Mới",
+        "emptyTitle": "Chưa có máy chủ MCP",
+        "emptyDescription": "Máy chủ MCP cho coworker thêm công cụ ngoài các ứng dụng tích hợp sẵn. Hãy thêm một máy chủ để mở rộng khả năng của nó.",
+        "appBadge": "Ứng dụng",
+        "count": "{count, plural, other {# máy chủ MCP}}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "Không dò được nhà cung cấp",
+        "authorizationFailed": "Cấp quyền thất bại",
+        "startFailed": "Không bắt đầu được OAuth",
+        "discovering": "Đang dò nhà cung cấp OAuth...",
+        "connected": "Đã kết nối",
+        "retry": "Thử lại",
+        "waiting": "Đang chờ cấp quyền…",
+        "connect": "Kết nối",
+        "askCoworker": "Hỏi coworker",
+        "askNamed": "Hỏi {name}",
+        "useBrowserPrompt": "{app} không cho {brand} kết nối với máy chủ MCP của nó. Hãy mở {app} trong trình duyệt của bạn, và nhờ tôi khi cần tôi đăng nhập."
+    },
+    "mcpServerEditor": {
+        "invalidName": "Tên dài 1-64 ký tự: chữ cái, chữ số, dấu gạch dưới hoặc dấu gạch ngang.",
+        "storeCredentialsFailed": "Không lưu được thông tin xác thực",
+        "saveFailed": "Không lưu được",
+        "deleteFailed": "Không xóa được",
+        "secretWarning": "Đã phát hiện một secret ở đây. Nó sẽ chuyển sang engine và trở thành {token} khi bạn lưu.",
+        "titleReadOnly": "Máy chủ MCP",
+        "titleEdit": "Sửa máy chủ MCP",
+        "titleNew": "Máy chủ MCP mới",
+        "providedByApp": "Máy chủ MCP này do một ứng dụng cung cấp và được quản lý tự động.",
+        "name": "Tên",
+        "nameHelper": "Công cụ được gộp thành \"{prefix}_{tool}\".",
+        "namePrefixFallback": "tên",
+        "transport": "Transport",
+        "command": "Lệnh",
+        "arguments": "Đối số",
+        "argumentsHelper": "Mỗi dòng một đối số.",
+        "argumentsHelperEditable": "Mỗi dòng một đối số. Nhấp vào {token} được tô sáng để đổi giá trị phía sau nó.",
+        "url": "URL",
+        "urlHelper": "Nhấp vào {token} được tô sáng để đổi giá trị phía sau nó.",
+        "environment": "Biến môi trường",
+        "environmentHelper": "Mỗi dòng một KEY=value. Giá trị được lưu trên engine.",
+        "environmentHelperEditable": "Mỗi dòng một KEY=value. Giá trị được lưu trên engine; nhấp vào {token} được tô sáng để đổi giá trị phía sau nó.",
+        "headers": "Header",
+        "headersHelper": "Mỗi dòng một Header=value. Được gửi kèm mỗi yêu cầu (dùng cho xác thực).",
+        "headersHelperEditable": "Mỗi dòng một Header=value. Được gửi kèm mỗi yêu cầu (dùng cho xác thực). Nhấp vào {token} được tô sáng để đổi giá trị phía sau nó.",
+        "deleteServer": "Xóa máy chủ",
+        "deleteConfirm": "Xóa {name}?",
+        "deleteConfirmUnnamed": "Xóa máy chủ này?",
+        "deleteDescription": "Coworker sẽ mất mọi công cụ mà máy chủ này cung cấp. Các biến đã lưu cũng mất theo.",
+        "saveChanges": "Lưu thay đổi",
+        "createServer": "Tạo máy chủ",
+        "nameProposed": "{source, select, address {Đề xuất từ địa chỉ, hãy đổi tên nếu bạn muốn} other {Đề xuất từ gói, hãy đổi tên nếu bạn muốn}}",
+        "transportGuessed": "Suy ra từ địa chỉ",
+        "incomplete": "Hãy đặt tên và nhập lệnh hoặc địa chỉ cho mỗi máy chủ",
+        "duplicateName": "Có hai server cùng tên \"{name}\"",
+        "addServers": "Thêm {count} server"
+    },
+    "mcpVariableToken": {
+        "editVariable": "Sửa biến {name}",
+        "statusSaved": "Đã lưu",
+        "statusEngine": "Đã đặt trên engine",
+        "statusUnset": "Chưa đặt",
+        "placeholderOverride": "Nhập giá trị để ghi đè",
+        "placeholderNew": "Nhập giá trị",
+        "helperSaved": "Được lưu trên engine và không bao giờ hiển thị lại. Nhập giá trị mới để thay thế.",
+        "helperEngine": "Do môi trường engine cung cấp. Lưu một giá trị sẽ ghi đè nó cho coworker này.",
+        "helperUnset": "Được lưu trên engine, ngoài tầm với của trình duyệt và cơ sở dữ liệu.",
+        "remove": "Xóa {name}",
+        "save": "Lưu",
+        "removeConfirm": "Xóa {name}?",
+        "removeDescription": "Giá trị sẽ bị xóa khỏi engine. Mọi server dùng biến này sẽ ngừng hoạt động cho đến khi bạn đặt lại.",
+        "removeAction": "Xóa"
+    },
+    "agentVariables": {
+        "title": "Biến",
+        "hint": "Các khóa mà coworker này giữ trên máy của nó. Giá trị không bao giờ được hiển thị.",
+        "usedBy": "Được dùng bởi {names}",
+        "unused": "Không có ứng dụng nào dùng",
+        "ownedByApp": "Do {app} đặt. Hãy thay đổi trong tab Ứng dụng.",
+        "empty": "Chưa lưu gì. Khóa mà coworker yêu cầu trong chat sẽ xuất hiện ở đây.",
+        "replaceLabel": "Thay {name}",
+        "placeholder": "Dán giá trị mới",
+        "replaceHelper": "Ghi đè giá trị trên máy. Giá trị không bao giờ được hiển thị.",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "removeLabel": "Xóa {name}",
+        "removeConfirm": "Xóa {name}?",
+        "removeDescription": "Giá trị sẽ bị xóa khỏi máy. Mọi thứ dùng nó sẽ ngừng hoạt động cho đến khi được đặt lại.",
+        "removeAction": "Xóa"
+    },
+    "agentPanelTools": {
+        "unreachable": "Không thể kết nối với engine của coworker này.",
+        "updateFailed": "Cập nhật không thành công",
+        "lockedByKind": "Chief of Staff luôn giữ mục này.",
+        "unavailableTitle": "Chưa có khả năng nào",
+        "intro": "Chọn những gì coworker này có thể làm. Thay đổi áp dụng từ lượt chạy tiếp theo.",
+        "about": "Về {capability}",
+        "includes": "Bao gồm",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "Cài công cụ và MCP",
+                "description": "Cho phép coworker cài gói npm và đăng ký server MCP."
+            },
+            "allowSoulEdit": {
+                "label": "Sửa soul của chính nó",
+                "description": "Cho phép coworker viết lại danh tính SOUL.md của nó."
+            },
+            "autoMemory": {
+                "label": "Tự động ghi nhớ",
+                "description": "Tự động chọn lọc ký ức sau mỗi lượt."
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "Đọc và ghi tệp",
+                "blurb": "Làm việc với các tệp trong workspace của nó",
+                "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong workspace riêng của nó."
+            },
+            "shell": {
+                "label": "Chạy lệnh",
+                "blurb": "Thực thi lệnh trên máy của nó",
+                "help": "Cho phép coworker chạy lệnh terminal để cài công cụ và tự động hóa tác vụ."
+            },
+            "web": {
+                "label": "Duyệt web",
+                "blurb": "Tìm kiếm và đọc trang web",
+                "help": "Cho phép coworker tìm kiếm trên internet và đọc trang web để tìm thông tin."
+            },
+            "memory": {
+                "label": "Ghi nhớ mọi thứ",
+                "blurb": "Lưu và nhớ lại thông tin",
+                "help": "Cho phép coworker lưu thông tin giữa các lượt chạy và nhớ lại sau đó."
+            },
+            "db": {
+                "label": "Truy cập dữ liệu",
+                "blurb": "Truy vấn cơ sở dữ liệu của nó",
+                "help": "Cho phép coworker đọc và ghi dữ liệu có cấu trúc trong cơ sở dữ liệu riêng của nó."
+            },
+            "brain": {
+                "label": "Dùng bộ não công ty",
+                "blurb": "Đọc những gì công ty đã xác nhận",
+                "help": "Cho phép coworker tìm kiếm và đọc Brain, các trang mà nhóm bạn đã xác nhận về công ty, và đề xuất thay đổi để bạn duyệt trước khi lưu bất cứ điều gì."
+            },
+            "sharedDb": {
+                "label": "Truy cập dữ liệu dùng chung",
+                "blurb": "Truy vấn cơ sở dữ liệu dùng chung",
+                "help": "Cho phép coworker đọc và ghi cơ sở dữ liệu mà mọi coworker trong workspace dùng chung."
+            },
+            "skills": {
+                "label": "Dùng skill",
+                "blurb": "Chạy các skill đã cài",
+                "help": "Cho phép coworker dùng các skill bạn đã cài cho những tác vụ chuyên biệt."
+            },
+            "self": {
+                "label": "Tự cải thiện",
+                "blurb": "Điều chỉnh thiết lập của chính nó",
+                "help": "Cho phép coworker dần tinh chỉnh hướng dẫn và cấu hình của chính nó."
+            },
+            "schedule": {
+                "label": "Lên lịch tác vụ",
+                "blurb": "Lên kế hoạch công việc cho sau này",
+                "help": "Cho phép coworker lên lịch để tác vụ tự động chạy vào thời điểm đã chọn."
+            },
+            "trigger": {
+                "label": "Phản ứng với webhook",
+                "blurb": "Chạy khi một ứng dụng khác gọi đến",
+                "help": "Cho phép coworker mở các URL công khai để bắt đầu một lượt chạy khi dịch vụ bên ngoài gọi đến."
+            },
+            "callAgent": {
+                "label": "Làm việc với các coworker khác",
+                "blurb": "Giao việc cho đồng đội",
+                "help": "Cho phép coworker chuyển việc cho các coworker khác trong workspace."
+            },
+            "team": {
+                "label": "Xem các coworker khác",
+                "blurb": "Đọc tác vụ định kỳ và lượt chạy của họ",
+                "help": "Cho phép coworker xem các coworker khác trong workspace: trạng thái, tác vụ đã lên lịch, trigger và các lượt chạy gần đây, cùng các công cụ mà mỗi lượt chạy đã gọi khi cần tìm hiểu một lỗi. Nó không thể thay đổi gì. Một lượt chạy có thể chứa dữ liệu từ các ứng dụng đã kết nối của coworker kia."
+            },
+            "aiProviders": {
+                "label": "Xem nhà cung cấp AI của nó",
+                "blurb": "Model đang dùng, credit và hạn mức",
+                "help": "Cho phép coworker xem nó đang chạy trên nhà cung cấp AI và model nào, các nhà cung cấp khác đã kết nối với workspace, và phần còn lại của từng nhà cung cấp: credit {brand} và giới hạn của gói Claude, Codex hoặc OpenCode. Nó không thể thay đổi gì."
+            },
+            "askUser": {
+                "label": "Hỏi bạn",
+                "blurb": "Tạm dừng để hỏi với các lựa chọn trả lời",
+                "help": "Cho phép coworker tạm dừng và hỏi bạn một câu kèm các lựa chọn trả lời trước khi tiếp tục."
+            },
+            "requestApproval": {
+                "label": "Xin phê duyệt",
+                "blurb": "Tạm dừng chờ bạn đồng ý",
+                "help": "Cho phép coworker tạm dừng và nhờ bạn chấp thuận hoặc từ chối một hành động trước khi thực hiện."
+            },
+            "cards": {
+                "label": "Hiện thẻ trong chat",
+                "blurb": "Xem trước bảng hoặc tệp ngay trong chat",
+                "help": "Cho phép coworker thả một thẻ xem trước vào cuộc trò chuyện: vài dòng đầu của một bảng, hoặc một tệp trong workspace của nó, bạn có thể mở chỉ với một cú nhấp."
+            },
+            "quickReplies": {
+                "label": "Gợi ý câu trả lời",
+                "blurb": "Đưa ra câu trả lời một chạm",
+                "help": "Cho phép coworker kết thúc tin nhắn bằng tối đa ba câu trả lời ngắn mà bạn có thể gửi chỉ với một cú nhấp, chẳng hạn \"Tìm thêm 100\"."
+            },
+            "computer": {
+                "label": "Dùng máy tính của nó",
+                "blurb": "Nhìn và điều khiển màn hình của chính nó",
+                "help": "Cho phép coworker nhìn vào desktop của chính nó rồi nhấp, gõ và cuộn trong trình duyệt, tệp và terminal, cho những việc phải làm thủ công trong một ứng dụng hoặc trang web. Bạn có thể xem trực tiếp, và nó sẽ tạm dừng khi bạn tự điều khiển màn hình."
+            },
+            "remoteComputers": {
+                "label": "Dùng máy tính đã liên kết",
+                "blurb": "Làm việc trên các máy tính mọi người đã liên kết",
+                "help": "Cho phép coworker chạy lệnh, đọc và ghi tệp và bắt đầu các tác vụ dài trên những máy tính mà mọi người đã liên kết với workspace từ ứng dụng desktop {brand}, được gọi bằng #. Mỗi lệnh và mỗi thư mục nằm ngoài danh sách cho phép đều chờ người trong chat đồng ý, trừ khi chủ máy đã quy định khác."
+            },
+            "paidData": {
+                "label": "Lead, dữ liệu và media",
+                "blurb": "Trả bằng credit {brand} của bạn",
+                "help": "Cho phép coworker tìm khách hàng tiềm năng, email công việc, số điện thoại và dữ liệu công ty, kiểm tra lượng tìm kiếm, ý tưởng từ khóa và backlink, đọc kết quả Google và doanh nghiệp địa phương, đồng thời đọc hồ sơ và bài đăng công khai trên LinkedIn, TikTok, Instagram, X, YouTube, Facebook và Reddit, mà không cần gói Apollo, Semrush hay công cụ thu thập dữ liệu. Coworker cũng tạo video, nhạc và hình ảnh theo yêu cầu, không cần tài khoản Pika hay fal.ai. Mỗi lần gọi được trừ vào credit {brand} của bạn, và coworker sẽ hỏi bạn duyệt chi phí ước tính trước."
+            },
+            "requestSecret": {
+                "label": "Yêu cầu thông tin xác thực",
+                "blurb": "Tạm dừng để nhận khóa, nhập an toàn",
+                "help": "Cho phép coworker tạm dừng và yêu cầu bạn nhập khóa API hoặc token trong một ô được ẩn. Giá trị được lưu thành biến của coworker và không bao giờ xuất hiện trong cuộc trò chuyện."
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "Chi tiêu không cần hỏi",
+            "description": "Bỏ qua bước duyệt chi phí, để các lượt chạy theo lịch và tác vụ được giao có thể dùng dữ liệu trả phí khi bạn vắng mặt."
+        }
+    },
+    "agentPanelTriggers": {
+        "new": "Mới",
+        "emptyTitle": "Chưa có trigger nào",
+        "emptyDescription": "Trigger cấp cho coworker một URL công khai. Mỗi khi một dịch vụ khác gọi đến, coworker sẽ chạy với payload nhận được.",
+        "summary": "{methods} · {count, plural, other {# lượt gọi}}",
+        "paused": "tạm dừng",
+        "neverCalled": "Chưa được gọi lần nào",
+        "count": "{count, plural, other {# trigger}}"
+    },
+    "triggerEditor": {
+        "saveFailed": "Không lưu được",
+        "rotateFailed": "Không thể đổi khóa bí mật",
+        "deleteFailed": "Không xóa được",
+        "titleEdit": "Chỉnh sửa trigger",
+        "titleReadOnly": "Trigger",
+        "titleNew": "Trigger mới",
+        "history": "Lịch sử",
+        "name": "Tên",
+        "nameLockedHelper": "Không thể đổi tên (tên quyết định URL).",
+        "nameHelper": "URL được tạo từ tên này.",
+        "namePlaceholder": "GitHub push",
+        "description": "Mô tả",
+        "descriptionPlaceholder": "Kích hoạt khi có commit mới vào main",
+        "methods": "Phương thức được chấp nhận",
+        "methodsGetHelper": "GET dành cho các dịch vụ chỉ gọi được một URL thuần. Bản xem trước liên kết và lượt truy cập từ trình duyệt sẽ bị bỏ qua.",
+        "methodsHelper": "Hầu hết dịch vụ gửi POST.",
+        "modelHelper": "Model mà trigger này dùng khi kích hoạt. Cần khóa API của nhà cung cấp.",
+        "enabled": "Bật",
+        "prompt": "Prompt của trigger",
+        "promptDialogTitle": "Chỉnh sửa prompt của trigger",
+        "promptHelper": "Việc coworker thực hiện khi URL được gọi (mỗi lần là một phiên mới). Payload của bên gọi được đính kèm bên dưới.",
+        "promptPlaceholder": "Vừa có một commit mới. Xem diff trong payload và đăng bản tóm tắt lên Slack.",
+        "delete": "Xóa trigger",
+        "deleteConfirm": "Xóa {name}?",
+        "deleteConfirmUnnamed": "Xóa trigger này?",
+        "deleteDescription": "URL webhook của trigger ngừng phản hồi ngay lập tức. Mọi nơi vẫn đang gọi đến sẽ bắt đầu lỗi.",
+        "saveChanges": "Lưu thay đổi",
+        "create": "Tạo trigger",
+        "verification": "Xác minh người gửi",
+        "verificationNone": "Chỉ cần URL",
+        "verificationHmac": "Chữ ký (HMAC-SHA256)",
+        "verificationBodyToken": "Token trong nội dung",
+        "verificationNoneHelper": "Ai có URL cũng có thể bắt đầu một lượt chạy.",
+        "verificationHmacHelper": "Bên gửi ký nội dung gốc bằng khóa bí mật dùng chung. Lệnh gọi có chữ ký sai hoặc thiếu sẽ bị từ chối.",
+        "verificationBodyTokenHelper": "Bên gửi đặt một token dùng chung trong nội dung. Token được kiểm tra rồi xóa trước khi coworker nhìn thấy payload.",
+        "secret": "Khóa bí mật từ Vault",
+        "secretPlaceholder": "Chọn một biến",
+        "secretHelper": "Chỉ liệt kê các biến đã gắn với coworker này.",
+        "secretNone": "Hãy gắn một khóa bí mật từ Vault vào coworker này trước.",
+        "secretDetached": "{name} không còn gắn với coworker này, nên mọi lệnh gọi đều bị từ chối.",
+        "signatureHeader": "Header chữ ký",
+        "signatureHeaderPlaceholder": "X-Signature",
+        "signaturePrefix": "Tiền tố chữ ký",
+        "signaturePrefixHelper": "Đoạn văn bản đứng trước chữ ký, ví dụ sha256=. Chữ ký dạng hex và base64 đều dùng được.",
+        "tokenField": "Trường token",
+        "tokenFieldHelper": "Trường của nội dung JSON hoặc biểu mẫu chứa token.",
+        "deliveryHeader": "Header ID lượt gửi",
+        "deliveryHeaderPlaceholder": "X-Delivery-Id",
+        "deliveryHeaderHelper": "Một lượt gửi bị gửi hai lần chỉ bắt đầu một lượt chạy.",
+        "headerInvalid": "Chỉ dùng chữ cái, chữ số, dấu gạch ngang và dấu gạch dưới.",
+        "verificationNeedsUpdate": "Engine của coworker này quá cũ để xác minh các lệnh gọi. Hãy cập nhật rồi lưu lại.",
+        "verificationUnreadableTitle": "Mọi lệnh gọi đều bị từ chối",
+        "verificationUnreadable": "Không đọc được phần xác minh của trigger này, nên không lệnh gọi nào bắt đầu được một lượt chạy. Hãy chọn một chế độ bên dưới và lưu để thay thế."
+    },
+    "triggerUrlField": {
+        "label": "URL webhook",
+        "noSecretHelper": "Đổi khóa sẽ cấp một khóa bí mật mới và URL đi kèm.",
+        "noSecret": "Trigger này chưa có khóa bí mật, nên chưa có URL.",
+        "getUrl": "Lấy URL",
+        "helper": "Ai có URL này cũng có thể bắt đầu một lượt chạy. Hãy coi nó như một khóa bí mật. Sao chép, xem trước trong chat hay mở bằng trình duyệt đều không kích hoạt gì.",
+        "verifiedHelper": "Chỉ các lệnh gọi vượt qua bước kiểm tra bên dưới mới bắt đầu một lượt chạy. Sao chép, xem trước trong chat hay mở bằng trình duyệt đều không kích hoạt gì.",
+        "copy": "Sao chép URL webhook",
+        "rotateConfirm": "Đổi khóa bí mật của webhook?",
+        "rotateDescription": "URL hiện tại ngừng hoạt động ngay lập tức. Bạn phải dán URL mới vào mọi nơi gọi trigger này.",
+        "rotateAction": "Đổi khóa",
+        "rotate": "Đổi khóa bí mật"
+    },
+    "agentPanelScheduled": {
+        "new": "Mới",
+        "emptyTitle": "Chưa có tác vụ theo lịch nào",
+        "emptyDescription": "Hãy nhờ coworker làm việc gì đó theo lịch (báo cáo hằng ngày, bản tổng hợp hằng tuần) và các tác vụ lặp lại sẽ hiện ở đây.",
+        "paused": "tạm dừng",
+        "noExecutions": "Chưa có lượt thực thi nào",
+        "picker": {
+            "when": "Khi nào",
+            "notSet": "Chưa đặt",
+            "describe": "Mô tả lịch",
+            "describePlaceholder": "mỗi ngày làm việc lúc 8 giờ sáng",
+            "update": "Cập nhật lịch"
+        },
+        "editor": {
+            "saveFailed": "Không lưu được",
+            "runFailed": "Không chạy được tác vụ",
+            "deleteFailed": "Không xóa được",
+            "titleEdit": "Chỉnh sửa tác vụ",
+            "titleReadOnly": "Tác vụ",
+            "titleNew": "Tác vụ mới",
+            "history": "Lịch sử",
+            "name": "Tên",
+            "nameLockedHelper": "Không thể đổi tên (tên quyết định slug).",
+            "namePlaceholder": "Bản tổng hợp hằng ngày",
+            "description": "Mô tả",
+            "descriptionPlaceholder": "Tóm tắt buổi sáng",
+            "timezone": "Múi giờ",
+            "modelHelper": "Model mà tác vụ này dùng khi chạy. Cần khóa API của nhà cung cấp.",
+            "enabled": "Bật",
+            "prompt": "Prompt của tác vụ",
+            "promptDialogTitle": "Chỉnh sửa prompt của tác vụ",
+            "promptHelper": "Prompt mà coworker chạy khi tác vụ được kích hoạt (mỗi lần là một phiên mới).",
+            "promptPlaceholder": "Tóm tắt các ghi chú hôm qua và gửi email cho tôi bản tổng hợp.",
+            "setupPendingContinue": "Chạy thử sẽ mở khóa sau khi hoàn tất thiết lập. <link>Tiếp tục thiết lập</link>",
+            "setupPendingStart": "Chạy thử sẽ mở khóa sau khi hoàn tất thiết lập. Hãy bắt đầu từ chat trước.",
+            "delete": "Xóa tác vụ",
+            "deleteConfirm": "Xóa {name}?",
+            "deleteConfirmUnnamed": "Xóa tác vụ này?",
+            "deleteDescription": "Tác vụ ngừng được kích hoạt và lịch của nó bị xóa. Các lượt chạy đã tạo ra vẫn được giữ lại.",
+            "testRun": "Chạy thử",
+            "saveChanges": "Lưu thay đổi",
+            "create": "Tạo tác vụ"
+        },
+        "count": "{count, plural, other {# tác vụ theo lịch}}",
+        "script": {
+            "runInstead": "Chạy một lệnh thay thế, không dùng model",
+            "instructionInstead": "Viết hướng dẫn thay thế",
+            "runsOn": "Chạy trên",
+            "workspaceMachine": "Máy của workspace",
+            "linkedComputer": "{name} (máy tính đã liên kết)",
+            "unlinkedComputer": "Một máy tính không còn liên kết",
+            "onlineOnly": "Chỉ chạy khi máy tính này đang trực tuyến.",
+            "command": "Lệnh",
+            "folder": "Thư mục",
+            "stopAfter": "Dừng sau",
+            "timeoutMinutes": "{minutes} phút",
+            "timeoutHours": "{hours, plural, other {# giờ}}",
+            "notifyFailures": "Chỉ thông báo khi thất bại",
+            "notifyHelper": "Mỗi lượt chạy đều lưu kết quả đầu ra và mã thoát.",
+            "runNow": "Chạy ngay",
+            "neverRan": "Chưa từng chạy",
+            "rowSucceeded": "Mã thoát 0 trong {duration} · {time}",
+            "rowFailed": "Thất bại, mã thoát {code} · {time}",
+            "rowFailedNoCode": "Thất bại · {time}",
+            "cardSucceeded": "Thành công",
+            "cardFailed": "Thất bại, mã thoát {code}",
+            "cardFailedNoCode": "Thất bại",
+            "running": "Đang chạy",
+            "exitCode": "mã thoát {code}",
+            "noExitCode": "không có mã thoát",
+            "noOutput": "Không có kết quả in ra."
+        }
+    },
+    "taskNotifyField": {
+        "label": "Thông báo cho tôi",
+        "muted": "Coworker này đang bị tắt tiếng"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "lần chạy cuối {time} trước",
+        "neverRan": "Chưa từng chạy",
+        "failed": "Thất bại",
+        "done": "Xong"
+    },
+    "modelsShared": {
+        "boxManageReason": "Chỉ quản trị viên hoặc người quản lý của Box này mới có thể thay đổi",
+        "creditPaused": "Credit {brand} đang tạm dừng",
+        "creditNotIncluded": "Gói của bạn không bao gồm credit {brand}"
+    },
+    "modelSelector": {
+        "setUp": "Thiết lập model",
+        "defaultLabel": "Mặc định · {model}",
+        "select": "Chọn model",
+        "loading": "Đang tải",
+        "empty": "Không có model nào",
+        "workspaceDefault": "Mặc định của workspace",
+        "coworkerDefault": "Mặc định của coworker",
+        "refused": "{model} · {reason}. Hãy chọn model khác bên dưới.",
+        "refusedLocked": "{model} · {reason}. Chỉ quản trị viên hoặc người quản lý của Box này mới có thể chọn model khác.",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "Mức suy luận",
+        "reasoningOf": "Mức suy luận của {model}",
+        "effortDefault": "Mặc định",
+        "effortLow": "Thấp",
+        "effortMedium": "Trung bình",
+        "effortHigh": "Cao",
+        "effortXhigh": "Rất cao",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "effortDefaultHint": "Do nhà cung cấp chọn",
+        "effortLowHint": "Trả lời nhanh",
+        "effortMediumHint": "Cân bằng",
+        "effortHighHint": "Suy nghĩ lâu hơn",
+        "defaultFor": "Mặc định cho {name}",
+        "effortXhighHint": "Suy nghĩ lâu hơn nhiều",
+        "effortMaxHint": "Suy nghĩ sâu nhất",
+        "effortUltraHint": "Lượt chạy lâu và tốn nhất"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude Pro hoặc Max",
+                "hint": "Đăng nhập bằng tài khoản Claude của bạn",
+                "nudge": "Bạn có Claude Pro hoặc Max?"
+            },
+            "codex": {
+                "plan": "ChatGPT Plus hoặc Pro",
+                "hint": "Đăng nhập bằng tài khoản ChatGPT của bạn",
+                "nudge": "Bạn có ChatGPT Plus hoặc Pro?"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "Đăng nhập bằng tài khoản xAI của bạn",
+                "nudge": "Bạn có SuperGrok?"
+            }
+        },
+        "hints": {
+            "claude": "Pro hoặc Max",
+            "codex": "Plus hoặc Pro",
+            "anthropic": "Các model Claude",
+            "openai": "Các model GPT",
+            "google": "Các model Gemini",
+            "openrouter": "Mọi model",
+            "grok": "SuperGrok"
+        },
+        "pitchHeading": "Chạy bằng gói bạn đã trả tiền",
+        "connect": "Kết nối",
+        "addProvider": "Thêm nhà cung cấp",
+        "sections": {
+            "subscription": "Gói đăng ký",
+            "api": "Khóa API"
+        },
+        "connected": "Đã kết nối",
+        "manage": "Quản lý kết nối"
+    },
+    "runModelField": {
+        "label": "Model",
+        "placeholder": "Chọn một model",
+        "coworkerDefault": "Mặc định của coworker",
+        "coworkerDefaultWithModel": "Mặc định của coworker · {model}",
+        "current": "Hiện tại"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "Phiên",
+            "fiveHour": "5 giờ",
+            "weekly": "Hằng tuần",
+            "monthly": "Hằng tháng",
+            "modelWeekly": "{label} hằng tuần",
+            "modelWeeklyUnnamed": "Model hằng tuần"
+        },
+        "windowUsed": "{name}: đã dùng {percent}",
+        "windowResets": "{name}: đã dùng {percent}, đặt lại {when}",
+        "paused": "Tạm dừng",
+        "notIncluded": "Không bao gồm",
+        "credit": {
+            "usedUpOn": "Đã dùng hết credit tháng này, có lại vào {date}",
+            "usedUpNextMonth": "Đã dùng hết credit tháng này, có lại vào tháng sau",
+            "usageOn": "Credit tháng này: đã dùng {percent}%, đặt lại vào {date}",
+            "usageNextMonth": "Credit tháng này: đã dùng {percent}%, đặt lại vào tháng sau"
+        }
+    },
+    "skillEditor": {
+        "titleView": "Skill",
+        "titleEdit": "Chỉnh sửa skill",
+        "titleNew": "Skill mới",
+        "download": "Tải skill xuống",
+        "connectorManaged": "Skill này do một ứng dụng cung cấp và được quản lý tự động.",
+        "name": "Tên",
+        "nameLocked": "Không thể đổi tên (tên quyết định slug).",
+        "namePlaceholder": "Web Research",
+        "description": "Mô tả",
+        "descriptionPlaceholder": "Cách nghiên cứu một chủ đề",
+        "procedure": "Quy trình",
+        "procedureDialogTitle": "Chỉnh sửa quy trình",
+        "procedurePlaceholder": "1. Xác định nguồn\n2. Thu thập\n3. Tóm tắt",
+        "delete": "Xóa skill",
+        "deleteTitle": "Xóa {name}?",
+        "deleteTitleUnnamed": "Xóa skill này?",
+        "deleteDescription": "Skill và mọi tệp đi kèm sẽ bị gỡ khỏi coworker. Không thể hoàn tác.",
+        "saveChanges": "Lưu thay đổi",
+        "create": "Tạo skill",
+        "saveFailed": "Không thể lưu",
+        "downloadFailed": "Không thể tải skill xuống",
+        "deleteFailed": "Không thể xóa"
+    },
+    "skillFileEditor": {
+        "readFailed": "Không thể đọc tệp này",
+        "saveFailed": "Không thể lưu",
+        "deleteFailed": "Không thể xóa",
+        "truncated": "Tệp này quá lớn để chỉnh sửa tại đây, chỉ hiển thị 100 000 ký tự đầu tiên.",
+        "delete": "Xóa tệp",
+        "deleteTitle": "Xóa {path}?",
+        "deleteDescription": "Tệp sẽ bị gỡ khỏi skill. Không thể hoàn tác.",
+        "saveChanges": "Lưu thay đổi"
+    },
+    "skillFilesSection": {
+        "label": "Tệp đi kèm",
+        "helper": "Các danh sách kiểm tra dài, ngân hàng dữ liệu và kho tài liệu nằm ở đây. Coworker chỉ đọc một tệp khi quy trình trỏ tới nó.",
+        "empty": "Chưa có tệp đi kèm.",
+        "pathRequired": "Nhập đường dẫn tệp, ví dụ references/checklist.md",
+        "createFailed": "Không thể tạo tệp",
+        "deleteFailed": "Không thể xóa tệp",
+        "deleteLabel": "Xóa {path}",
+        "deleteTitle": "Xóa {path}?",
+        "deleteDescription": "Tệp sẽ bị gỡ khỏi skill. Không thể hoàn tác.",
+        "add": "Thêm",
+        "cancel": "Hủy",
+        "addFile": "Thêm tệp"
+    },
+    "agentPanelSkills": {
+        "notFound": "Không tìm thấy skill",
+        "fileTooLarge": "Tệp quá lớn (tối đa 10 MB)",
+        "importFailed": "Không thể nhập skill",
+        "folderImportFailed": "không thể nhập",
+        "folderFailure": "{name}: {error}",
+        "readFolderFailed": "Không thể đọc thư mục",
+        "imported": "Đã nhập {count, plural, other {# skill}}",
+        "importedSkipped": "Đã nhập {count, plural, other {# skill}}, bỏ qua {skipped, plural, other {# tệp không phải văn bản}}",
+        "upload": "Tải lên",
+        "markdownFile": "Tệp Markdown",
+        "skillFolder": "Thư mục skill",
+        "newSkill": "Mới",
+        "emptyTitle": "Chưa có skill nào",
+        "emptyDescription": "Skill là các hướng dẫn từng bước có thể dùng lại mà coworker của bạn học được, để làm các việc lặp lại theo cùng một cách mỗi lần.",
+        "appBadge": "Ứng dụng",
+        "count": "{count, plural, other {# skill}}",
+        "ownGroup": "Chỉ {name}",
+        "brainGroup": "Từ Brain",
+        "toBrain": "Đưa vào Brain",
+        "toBrainHint": "Chuyển skill vào Brain và chọn những ai khác được dùng",
+        "fromBrain": "Từ Brain",
+        "fromBrainSearch": "Tìm skill trong Brain",
+        "fromBrainHeading": "{name} chưa dùng",
+        "fromBrainEmpty": "{name} đã dùng mọi skill của Brain.",
+        "usedBySummary": "Được dùng bởi {summary}",
+        "reasonWorkspace": "Workspace",
+        "remove": "Gỡ",
+        "removeFromBox": "Đi kèm Box {box}. Hãy đổi trong Brain.",
+        "removeFromWorkspace": "Được chia sẻ cho cả workspace. Hãy đổi trong Brain.",
+        "addedFromBrain": "{name} giờ đã dùng {skill}",
+        "removedFromBrain": "{name} không còn dùng {skill}"
+    },
+    "shareAgentDialog": {
+        "titleLink": "Liên kết chia sẻ của bạn",
+        "titleShare": "Chia sẻ {name}",
+        "descriptionLink": "Gửi cho bất kỳ ai cần một bản sao. Họ chưa cần có tài khoản.",
+        "descriptionShare": "Chọn những gì đi kèm bản sao. Mọi thứ làm nên một coworker vốn đã được kèm theo.",
+        "done": "Xong",
+        "cancel": "Hủy",
+        "packing": "Đang đóng gói coworker…",
+        "createLink": "Tạo liên kết",
+        "carried": {
+            "memories": "{count, plural, other {# ký ức}}",
+            "database": "cơ sở dữ liệu của nó ({size}, chưa quét tìm bí mật)",
+            "files": "{count, plural, other {# file workspace}}"
+        },
+        "confirmTitle": "Gửi {name} kèm dữ liệu?",
+        "confirmDescription": "Bản sao sẽ gồm {items}. Bất kỳ ai có liên kết đều có thể đọc toàn bộ cho đến khi bạn thu hồi."
+    },
+    "shareAgentLink": {
+        "label": "Liên kết chia sẻ",
+        "reused": "Coworker này đã có sẵn một liên kết với đúng các câu trả lời này, nên đây là liên kết đó thay vì tạo thêm một bản sao.",
+        "fresh": "Bất kỳ ai có liên kết này đều có thể thêm một bản sao coworker này vào board của họ. Bạn có thể thu hồi bất cứ lúc nào.",
+        "copy": "Sao chép liên kết chia sẻ"
+    },
+    "shareAgentOptions": {
+        "memories": "Bộ nhớ",
+        "memoriesCount": "{count, plural, other {# mục ghi nhớ}} · {size}",
+        "memoriesEmpty": "Chưa ghi nhớ gì",
+        "database": "Cơ sở dữ liệu của coworker",
+        "databaseSize": "{size} · không quét bí mật",
+        "databaseEmpty": "Chưa có bảng nào",
+        "files": "File workspace",
+        "filesCount": "{count, plural, other {# file}} · {size}",
+        "filesEmpty": "Chưa có file nào"
+    },
+    "shareAgentSafety": {
+        "title": "Dữ liệu nhạy cảm sẽ được loại bỏ",
+        "description": "Khóa API, tài khoản đã kết nối và lịch sử chat không bao giờ rời khỏi workspace của bạn, dù bạn chọn gì ở trên. Các file có vẻ chứa thông tin xác thực sẽ bị bỏ qua, và các app sẽ được gửi đi ở trạng thái chưa kết nối để người mở liên kết tự cấp quyền."
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "Không thể thu hồi liên kết này",
+        "revoked": "Đã thu hồi liên kết",
+        "revokedDescription": "Bản sao đi kèm đã bị xóa. Ai mở liên kết lúc này sẽ không nhận được gì.",
+        "label": "Liên kết chia sẻ",
+        "helper": "Bất kỳ ai có liên kết đều có thể thêm một bản sao coworker này vào board của họ.",
+        "carried": {
+            "memories": "Bộ nhớ",
+            "database": "Cơ sở dữ liệu",
+            "files": "Tệp"
+        },
+        "notUsed": "Chưa được dùng",
+        "added": "Đã thêm {count, plural, other {# lần}}",
+        "agentOnly": "Chỉ coworker, không kèm dữ liệu",
+        "copy": "Sao chép liên kết chia sẻ",
+        "revokeTitle": "Thu hồi liên kết chia sẻ này?",
+        "revokeDescription": "Bản sao đi kèm sẽ bị xóa ngay. Những ai đã thêm coworker vẫn giữ bản của họ.",
+        "revoke": "Thu hồi",
+        "revokeLabel": "Thu hồi liên kết này"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, other {# mục ghi nhớ}}",
+        "memoriesSubtitle": "Mọi thứ nó đã học được cho đến nay",
+        "database": "Cơ sở dữ liệu của nó",
+        "databaseSubtitle": "Các bảng riêng của nó, kể cả các dòng",
+        "files": "{count, plural, other {# file workspace}}",
+        "keys": "{count, plural, other {# khóa API}}",
+        "keysSubtitle": "Bạn tự điền",
+        "mcpAuth": "{count, plural, other {# dịch vụ cần đăng nhập lại}}",
+        "mcpAuthSubtitle": "Trên tài khoản của riêng bạn",
+        "agentOnly": "Chỉ coworker",
+        "agentOnlySubtitle": "Không kèm dữ liệu nào",
+        "connectorsNote": "Bạn sẽ kết nối các mục này bằng tài khoản của riêng mình.",
+        "triggersNote": "Mỗi trigger sẽ có một URL mới riêng."
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "Yêu cầu không thành công. Hãy kiểm tra kết nối và thử lại."
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "Chat",
+            "description": "Trò chuyện với coworker này"
+        },
+        "actions": {
+            "label": "Cần xử lý",
+            "description": "Các mục cần bạn chú ý"
+        },
+        "services": {
+            "label": "Ứng dụng",
+            "description": "Các tích hợp có sẵn mà coworker này có thể dùng"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Các máy chủ Model Context Protocol"
+        },
+        "skills": {
+            "label": "Skill",
+            "description": "Các skill tái sử dụng mà coworker có thể chạy"
+        },
+        "data": {
+            "label": "Cơ sở dữ liệu",
+            "description": "Dữ liệu của coworker này"
+        },
+        "memories": {
+            "label": "Kiến thức",
+            "description": "Những gì coworker này ghi nhớ"
+        },
+        "files": {
+            "label": "Tệp",
+            "description": "File của coworker này"
+        },
+        "published": {
+            "label": "Đã xuất bản",
+            "description": "Những gì coworker này đã xuất bản, và ai có thể mở"
+        },
+        "scheduled": {
+            "label": "Tác vụ định kỳ",
+            "description": "Các tác vụ lặp lại và theo lịch"
+        },
+        "triggers": {
+            "label": "Trigger",
+            "description": "Các URL công khai khởi động một lượt chạy khi được gọi"
+        },
+        "tools": {
+            "label": "Khả năng",
+            "description": "Các công cụ coworker này có thể dùng"
+        },
+        "monitoring": {
+            "label": "Giám sát",
+            "description": "Mức dùng, chi phí và hoạt động của coworker này"
+        },
+        "logs": {
+            "label": "Nhật ký",
+            "description": "Nhật ký hoạt động và lượt chạy"
+        },
+        "setup": {
+            "label": "Cài đặt ban đầu",
+            "description": "Việc coworker này làm lần đầu tiên khi có người cài đặt"
+        },
+        "settings": {
+            "label": "Cài đặt",
+            "description": "Cấu hình coworker này"
+        }
+    },
+    "accessSummary": {
+        "youManage": "Bạn quản lý coworker này",
+        "youCanUse": "Bạn có thể dùng coworker này",
+        "youManageViaBox": "Bạn quản lý coworker này, qua Box {box}",
+        "youCanUseViaBox": "Bạn có thể dùng coworker này, qua Box {box}",
+        "viaBox": "qua Box {box}",
+        "everyone": "Mọi người trong workspace",
+        "adminsOnly": "Chỉ quản trị viên",
+        "peopleViaBox": "{count, plural, other {# người}}, qua Box {box}"
+    },
+    "agentLockedOverlay": {
+        "saved": "Các cuộc trò chuyện, bộ nhớ, skill, lịch và file của nó đều được lưu lại.",
+        "savedUntil": "Các cuộc trò chuyện, bộ nhớ, skill, lịch và file của nó được lưu lại đến {date}.",
+        "paused": {
+            "title": "{name} đang tạm dừng cùng workspace của bạn",
+            "subscribeToResume": "Đăng ký và {name} sẽ tiếp tục đúng chỗ đã dừng.",
+            "updatePaymentToResume": "Cập nhật thanh toán và {name} sẽ tiếp tục đúng chỗ đã dừng.",
+            "updatePayment": "Cập nhật thanh toán",
+            "subscribe": "Đăng ký để khôi phục"
+        },
+        "sandboxArchived": {
+            "title": "{name} đã được lưu trữ cùng sandbox của bạn",
+            "requestReactivation": "Hãy yêu cầu kích hoạt lại từ board và {name} sẽ tiếp tục đúng chỗ đã dừng."
+        },
+        "restoring": {
+            "title": "{name} sắp quay lại",
+            "description": "Workspace của bạn đang được khôi phục. {name} sẽ thức dậy cùng nó sau một hai phút."
+        },
+        "switchedOff": {
+            "title": "{name} đã bị tắt",
+            "nothingLost": "Nó không chạy và không tốn chi phí. SOUL, bộ nhớ, skill, tác vụ định kỳ và file của nó đều được giữ nguyên.",
+            "switchOn": "Bật"
+        },
+        "slot": {
+            "activateFailed": "Không thể kích hoạt coworker này",
+            "backOnline": "{name} đã hoạt động trở lại",
+            "inactive": "{name} không hoạt động",
+            "templateEnded": "Gói đăng ký mẫu mà coworker này đến từ đã kết thúc. Hãy mua lại mẫu để đưa nó trở lại.",
+            "nothingLost": "Không có gì bị mất: bộ nhớ, file và skill của nó vẫn còn đó. Nó chỉ cần một vị trí coworker trống để chạy lại.",
+            "fixedLimit": "Workspace này có giới hạn coworker cố định. Hãy liên hệ bộ phận hỗ trợ để nâng giới hạn.",
+            "upgradeToActivate": "Nâng cấp để kích hoạt",
+            "activeCount": "{active} trên {max} coworker đang hoạt động",
+            "activating": "Đang kích hoạt…",
+            "activate": "Kích hoạt"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "coworker của bạn",
+        "closePanel": "Đóng bảng"
+    },
+    "agentPanel": {
+        "threads": "Cuộc trò chuyện",
+        "coworkerCard": "Thẻ coworker"
+    },
+    "agentAccessRow": {
+        "label": "Quyền truy cập",
+        "manage": "Quản lý quyền truy cập"
+    },
+    "agentCombobox": {
+        "unassigned": "Chưa giao",
+        "selectMany": "Chọn coworker",
+        "selectOne": "Chọn một coworker",
+        "search": "Tìm coworker…",
+        "empty": "Không tìm thấy coworker nào"
+    },
+    "timezoneCombobox": {
+        "placeholder": "Chọn múi giờ",
+        "search": "Tìm múi giờ…",
+        "empty": "Không tìm thấy múi giờ nào"
+    },
+    "agentFileNavigation": {
+        "notFound": "Không tìm thấy file"
+    },
+    "agentSetupFields": {
+        "yes": "Có",
+        "no": "Không",
+        "resetToDefault": "Đặt lại về mẫu mặc định",
+        "useDefault": "Dùng mẫu mặc định",
+        "needsSetup": {
+            "label": "Coworker này có cần được cấu hình sau khi cài đặt không?",
+            "helper": "Chỉ cần trả lời một lần. Người cài đặt coworker này sẽ thấy kết quả, nên coworker chưa có câu trả lời thì không thể xuất bản."
+        },
+        "instructions": {
+            "label": "Hướng dẫn cài đặt",
+            "helper": "Viết cho coworker, không phải cho người dùng: coworker sẽ đọc và hướng dẫn họ từng bước trong chat.",
+            "dialogTitle": "Chỉnh sửa hướng dẫn cài đặt"
+        },
+        "resetConfirm": {
+            "title": "Đặt lại về mẫu mặc định?",
+            "description": "Nội dung đang viết ở đây sẽ được thay bằng hướng dẫn mặc định. Không thể hoàn tác.",
+            "confirm": "Đặt lại"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "Không thể kết nối engine của coworker này.",
+        "emptyTitle": "Chưa có bảng nào",
+        "emptyDescription": "Coworker của bạn có cơ sở dữ liệu riêng tư. Khi cần lưu dữ liệu có cấu trúc (liên hệ, kết quả, danh sách theo dõi), nó sẽ tạo các bảng tại đây để bạn xem bất cứ lúc nào.",
+        "dialogTitle": "Cơ sở dữ liệu của coworker",
+        "dialogDescription": "Cơ sở dữ liệu riêng của coworker này, ở kích thước đầy đủ."
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "một coworker khác",
+        "replyPlaceholder": "Trả lời trong {title}...",
+        "startedBy": "Phiên này do <b>{name}</b> bắt đầu"
+    },
+    "agentPanelChat": {
+        "notSetUp": "Coworker này chưa được thiết lập",
+        "setUp": "Thiết lập"
+    },
+    "agentPanelSetup": {
+        "unreachable": "Không thể kết nối với engine của coworker này.",
+        "saveFailed": "Lưu không thành công",
+        "intro": "Bản sao của coworker này sẽ đến tài khoản của người khác mà không có thông tin xác thực và chưa kết nối gì. Các hướng dẫn này là những gì nó tự chạy trong lần đầu họ mở nó.",
+        "saved": "Đã lưu",
+        "saving": "Đang lưu...",
+        "save": "Lưu"
+    },
+    "agentPanelSettings": {
+        "unreachable": "Không thể kết nối với engine của coworker này.",
+        "saveFailed": "Lưu không thành công",
+        "name": "Tên",
+        "inactive": "Coworker này đang tắt nên không thể tải hay thay đổi cấu hình.",
+        "active": {
+            "onLabel": "Đã bật",
+            "offLabel": "Đã tắt",
+            "onHelper": "Coworker trả lời, chạy các tác vụ định kỳ và phản ứng với trigger của mình.",
+            "offHelper": "Coworker không chạy và không tốn phí. Mọi thứ đều được giữ lại.",
+            "noFreeSlot": "Gói của bạn không còn chỗ trống cho coworker: hãy tắt một coworker khác hoặc nâng cấp.",
+            "switchedOn": "Đã bật {name}",
+            "switchedOff": "Đã tắt {name}",
+            "switchOnFailed": "Không thể bật coworker này",
+            "switchOffFailed": "Không thể tắt coworker này"
+        },
+        "soul": {
+            "label": "Soul (prompt hệ thống)",
+            "dialogTitle": "Chỉnh sửa prompt hệ thống",
+            "placeholder": "Bạn là..."
+        },
+        "verbosity": {
+            "label": "Độ chi tiết",
+            "helper": "Câu trả lời dài hay ngắn, không phải lượng việc coworker làm.",
+            "minimal": "Tối giản",
+            "concise": "Ngắn gọn",
+            "normal": "Bình thường",
+            "detailed": "Chi tiết"
+        },
+        "notifications": {
+            "label": "Thông báo",
+            "choose": "Chọn thông báo bạn nhận"
+        },
+        "delete": "Xóa coworker",
+        "saved": "Đã lưu",
+        "save": "Lưu thay đổi"
+    },
+    "coworkerLook": {
+        "color": "Màu sắc",
+        "material": "Chất liệu",
+        "eyes": "Mắt",
+        "mouth": "Miệng",
+        "face": "Khuôn mặt",
+        "sticker": "Nhãn dán",
+        "shuffle": "Ngẫu nhiên",
+        "reset": "Mặc định",
+        "customColor": "Màu tùy chỉnh",
+        "materialOptions": {
+            "classic": "Cổ điển",
+            "fluffy": "Bông xù",
+            "plush": "Nhung mềm",
+            "felt": "Nỉ",
+            "knit": "Len đan",
+            "clay": "Đất sét",
+            "rubber": "Cao su",
+            "glass": "Thủy tinh",
+            "chrome": "Chrome"
+        },
+        "colors": {
+            "sky": "Xanh da trời",
+            "blue": "Xanh dương",
+            "indigo": "Chàm",
+            "violet": "Tím violet",
+            "purple": "Tím",
+            "pink": "Hồng",
+            "rose": "Hồng đậm",
+            "orange": "Cam",
+            "brown": "Nâu",
+            "lime": "Xanh chanh",
+            "green": "Xanh lá",
+            "teal": "Xanh mòng két",
+            "graphite": "Xám than chì"
+        },
+        "eyesOptions": {
+            "pill": "Mắt viên nang",
+            "round": "Mắt tròn",
+            "happy": "Mắt vui",
+            "googly": "Mắt lồi",
+            "visor": "Kính che mặt",
+            "sleepy": "Mắt buồn ngủ",
+            "wink": "Nháy mắt",
+            "pixel": "Mắt pixel",
+            "star": "Mắt ngôi sao",
+            "heart": "Mắt trái tim",
+            "dot": "Mắt chấm",
+            "brows": "Mắt có lông mày",
+            "cyclops": "Một mắt",
+            "shades": "Kính râm",
+            "glasses": "Kính mắt",
+            "sparkle": "Mắt lấp lánh",
+            "line": "Mắt nhắm"
+        },
+        "mouthOptions": {
+            "none": "Không miệng",
+            "smile": "Mỉm cười",
+            "open": "Miệng mở",
+            "cat": "Miệng mèo",
+            "flat": "Miệng thẳng"
+        },
+        "tooClose": {
+            "working": "Gần với màu của coworker đang làm việc. Nó vẫn sẽ nảy và tỏa sáng khi làm việc.",
+            "error": "Gần với màu của coworker bị hỏng: sẽ khó nhận ra hơn khi có sự cố.",
+            "waiting": "Gần với màu của coworker đang chờ bạn: sẽ khó nhận ra hơn khi nó chờ."
+        },
+        "stickerPicker": {
+            "search": "Tìm nhãn dán",
+            "searchIcons": "Tìm trong {count, number} biểu tượng",
+            "searchEmoji": "Tìm trong {count, number} emoji",
+            "picturePlaceholder": "Hình ảnh của riêng bạn",
+            "sources": {
+                "icons": "Biểu tượng",
+                "emoji": "Emoji",
+                "picture": "Hình ảnh"
+            },
+            "popularIcons": "Biểu tượng phổ biến",
+            "allIcons": "Tất cả biểu tượng · {count, number}",
+            "icons": "Biểu tượng",
+            "emoji": "Emoji",
+            "typedEmoji": "Emoji của bạn",
+            "categories": {
+                "people": "Mặt cười và con người",
+                "nature": "Động vật và thiên nhiên",
+                "food": "Đồ ăn và thức uống",
+                "activities": "Hoạt động",
+                "travel": "Du lịch và địa điểm",
+                "objects": "Đồ vật và công việc",
+                "symbols": "Ký hiệu",
+                "flags": "Cờ"
+            },
+            "yourPicture": "Hình ảnh của bạn",
+            "nothing": "Không có kết quả cho “{query}”",
+            "dropTitle": "Thả hình ảnh vào đây hoặc duyệt tệp",
+            "replaceTitle": "Thay hình ảnh",
+            "dropHint": "PNG nền trong suốt sẽ in đẹp nhất. Được thu nhỏ về {size}×{size}.",
+            "dropOverlay": "Thả hình ảnh vào đây",
+            "counts": "{icons, number} biểu tượng · {emoji, number} emoji",
+            "remove": "Gỡ",
+            "errors": {
+                "unreadable": "Không thể đọc tệp này như một hình ảnh.",
+                "tooLarge": "Hình ảnh này quá chi tiết để in. Hãy thử hình đơn giản hơn."
+            }
+        }
+    },
+    "coworkerImage": {
+        "initials": "Chữ cái đầu",
+        "upload": "Tải lên",
+        "replaceUpload": "Thay thế",
+        "uploaded": "Hình ảnh của bạn"
+    },
+    "agentPanelLogs": {
+        "empty": {
+            "title": "Chưa có lượt chạy nào",
+            "description": "Mọi lượt chạy của coworker đều được ghi lại ở đây, để bạn xem từng bước nó đã làm gì và vì sao."
+        },
+        "tokens": "{total} token",
+        "tokensShort": "{total} tok",
+        "stepCount": "{count, plural, other {# bước}}",
+        "step": "Bước {number}",
+        "noSteps": "Lượt chạy này không có bước nào được ghi lại.",
+        "input": "Đầu vào",
+        "output": "Đầu ra"
+    },
+    "agentRunHistory": {
+        "tokens": "{total} token",
+        "stepCount": "{count, plural, other {# bước}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "ngủ đông",
+        "delete": {
+            "label": "Xóa bộ nhớ",
+            "confirmTitle": "Xóa bộ nhớ này?",
+            "confirmDescription": "Coworker sẽ quên hẳn điều này. Không thể hoàn tác."
+        },
+        "recallPlaceholder": "Gợi lại bộ nhớ...",
+        "new": "Mới",
+        "clearAll": "Xóa tất cả bộ nhớ",
+        "searching": "Đang tìm…",
+        "recalled": "{count, plural, other {# được gợi lại cho \"{query}\"}}",
+        "form": {
+            "contentPlaceholder": "Người dùng thích câu trả lời ngắn gọn.",
+            "kindPlaceholder": "loại (vd: sở thích)",
+            "tagsPlaceholder": "thẻ, cách nhau, bằng dấu phẩy",
+            "save": "Lưu bộ nhớ"
+        },
+        "empty": {
+            "noMatches": "Không có kết quả",
+            "title": "Chưa có bộ nhớ nào",
+            "description": "Coworker lưu tại đây những thông tin lâu dài về bạn và công việc của nó, để giữ ngữ cảnh qua các cuộc trò chuyện.",
+            "add": "Thêm bộ nhớ"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "Lượt chạy",
+            "kpiCost": "Tổng chi phí",
+            "kpiTokens": "Tổng token",
+            "kpiErrorRate": "Tỷ lệ lỗi",
+            "runsOverTime": "Lượt chạy theo thời gian",
+            "costOverTime": "Chi phí theo thời gian",
+            "avgDuration": "Thời lượng lượt chạy trung bình",
+            "runsByModel": "Lượt chạy theo model",
+            "topTools": "Công cụ được gọi nhiều nhất",
+            "toolErrors": "Lỗi công cụ"
+        },
+        "tokenUsage": {
+            "title": "Mức dùng token",
+            "subtitle": "Token mỗi ngày"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24 giờ",
+                "label": "24 giờ qua"
+            },
+            "7d": {
+                "short": "7 ngày",
+                "label": "7 ngày qua"
+            },
+            "30d": {
+                "short": "30 ngày",
+                "label": "30 ngày qua"
+            },
+            "90d": {
+                "short": "90 ngày",
+                "label": "90 ngày qua"
+            }
+        },
+        "empty": {
+            "title": "Chưa có hoạt động",
+            "description": "Mức dùng, chi phí và thống kê lượt chạy của coworker này sẽ hiện ở đây khi nó bắt đầu làm việc."
+        },
+        "expand": "Mở rộng {title}"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "Không thể xuất bản {name}",
+        "dropToUpload": "Thả tệp hoặc thư mục để tải lên",
+        "hideHidden": "Ẩn tệp ẩn",
+        "showHidden": "Hiện tệp ẩn",
+        "emptyDescription": "Đây là workspace của coworker. Các tệp coworker tải xuống, tạo hoặc chỉnh sửa trong các lượt chạy sẽ được lưu ở đây."
+    },
+    "shareCta": {
+        "placeLabel": "Đặt coworker",
+        "placeCaption": "Thả vào board của bạn, sẵn sàng chạy.",
+        "trialAdd": "Dùng thử miễn phí và thêm",
+        "planAdd": "Đăng ký {price}/tháng và thêm",
+        "add": "Thêm vào board của tôi"
+    },
+    "schedule": {
+        "onceOn": "Một lần, {date}",
+        "everyMinutes": "Mỗi {count} phút",
+        "everyDay": "Mỗi ngày lúc {time}",
+        "weekdays": "Các ngày trong tuần lúc {time}",
+        "everyWeekday": "Mỗi {day} lúc {time}",
+        "monthly": "Hằng tháng vào ngày {day} lúc {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Cách tuần một lần vào {day} lúc {time}} other {Mỗi # tuần vào {day} lúc {time}}}",
+        "everyWeeks": "{count, plural, =2 {Cách tuần một lần} other {Mỗi # tuần}}: {schedule}"
+    },
+    "mcpJsonPaste": {
+        "link": "Dán cấu hình JSON",
+        "linkVault": "hoặc dán cấu hình JSON",
+        "linkAgain": "Dán JSON khác",
+        "boxLabel": "Cấu hình JSON của MCP server",
+        "placeholder": "Dán JSON từ README của server\n{example}",
+        "close": "Đóng",
+        "unnamed": "chưa đặt tên",
+        "keysStored": "{count, plural, other {# giá trị sẽ được lưu dưới dạng khóa, không nằm trong cấu hình}}",
+        "errors": {
+            "invalidJson": "JSON không hợp lệ: {detail}",
+            "notAnObject": "Hãy dán một đối tượng JSON: {example}",
+            "containerNotObject": "\"mcpServers\" phải là một đối tượng chứa các server",
+            "noServer": "Không tìm thấy server: cần có \"mcpServers\", một server có tên hoặc một server có \"command\" hoặc \"url\"",
+            "emptyContainer": "\"mcpServers\" đang trống",
+            "serverNotObject": "{scope, select, named {\"{server}\" phải là một đối tượng} other {Server phải là một đối tượng}}",
+            "invalidName": "\"{server}\": tên chỉ gồm chữ cái, chữ số, - và _",
+            "unknownField": "{scope, select, named {\"{server}\": trường không xác định {fields}} other {Trường không xác định {fields}}}",
+            "notText": "{scope, select, named {\"{server}\": {field} phải là văn bản} other {{field} phải là văn bản}}",
+            "commandAndUrl": "{scope, select, named {\"{server}\" có cả command và url} other {Server có cả command và url}}",
+            "argsNotList": "{scope, select, named {\"{server}\": args phải là danh sách văn bản} other {args phải là danh sách văn bản}}",
+            "unknownTransport": "{scope, select, named {\"{server}\": transport không xác định \"{transport}\"} other {Transport không xác định \"{transport}\"}}",
+            "needsCommand": "{scope, select, named {\"{server}\": server stdio cần có command} other {Server stdio cần có command}}",
+            "needsUrl": "{scope, select, named {\"{server}\": server {transport} cần có url} other {Server {transport} cần có url}}",
+            "notMap": "{scope, select, named {\"{server}\": {field} phải là một đối tượng chứa các giá trị văn bản} other {{field} phải là một đối tượng chứa các giá trị văn bản}}",
+            "unresolvedRef": "{scope, select, named {\"{server}\": {field} dùng {ref}, hãy điền giá trị thật vào đó} other {{field} dùng {ref}, hãy điền giá trị thật vào đó}}",
+            "multiline": "{scope, select, named {\"{server}\": {field} phải nằm trên một dòng} other {{field} phải nằm trên một dòng}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "Hướng dẫn của bạn",
+        "helper": "Cách Chief of Staff nên xưng hô và làm việc với bạn. Chỉ bạn thấy các hướng dẫn này, và Chief of Staff sẽ làm theo trong mọi cuộc trò chuyện của bạn. Tối đa {max, number} ký tự.",
+        "dialogTitle": "Hướng dẫn của bạn cho Chief of Staff",
+        "placeholder": "Đừng gọi tôi bằng tên riêng. Hãy trả lời ngắn gọn."
+    }
+}

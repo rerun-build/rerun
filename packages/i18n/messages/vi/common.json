@@ -1,0 +1,21 @@
+{
+    "save": "Lưu",
+    "saving": "Đang lưu",
+    "cancel": "Hủy",
+    "somethingWentWrong": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "backToDashboard": "Quay lại dashboard",
+    "notFound": {
+        "title": "Không tìm thấy trang",
+        "body": "Trang này không tồn tại hoặc đã được chuyển đi. Hãy quay lại đúng hướng nhé."
+    },
+    "crash": {
+        "title": "Đã xảy ra lỗi",
+        "body": "Trang này gặp một lỗi không mong muốn. Các coworker và công việc của bạn vẫn an toàn. Hãy tải lại để tiếp tục từ chỗ bạn dừng.",
+        "reload": "Tải lại"
+    },
+    "readFailed": {
+        "title": "Không thể tải nội dung này",
+        "description": "Hãy kiểm tra kết nối rồi thử lại.",
+        "retry": "Thử lại"
+    }
+}

@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "Tệp này chỉ đọc",
+        "stillLoading": "Tệp này vẫn đang tải",
+        "previousFile": "Tệp trước",
+        "nextFile": "Tệp sau",
+        "editNotText": "Chỉ có thể chỉnh sửa tệp văn bản ở đây.",
+        "editTruncated": "Tệp này dài hơn {limit} ký tự nên không thể chỉnh sửa ở đây. Hãy tải xuống hoặc nhờ coworker chỉnh sửa.",
+        "editBinary": "Tệp này không phải văn bản, nên chỉnh sửa ở đây sẽ làm hỏng tệp."
+    },
+    "actions": {
+        "truncated": "Đã cắt bớt",
+        "edit": "Chỉnh sửa",
+        "download": "Tải xuống",
+        "deleteFile": "Xóa tệp"
+    },
+    "delete": {
+        "title": "Xóa {name}?",
+        "file": "Tệp sẽ bị xóa khỏi box. Không thể hoàn tác.",
+        "folder": "Thư mục và mọi thứ bên trong sẽ bị xóa khỏi box. Không thể hoàn tác."
+    },
+    "editor": {
+        "unsaved": "Chưa lưu",
+        "cancel": "Hủy",
+        "noChanges": "Không có thay đổi để lưu",
+        "save": "Lưu thay đổi",
+        "conflictTitle": "{name} đã thay đổi trên Box",
+        "conflictDescription": "Ai đó, hoặc một coworker, đã ghi vào tệp này sau khi bạn mở. Nếu lưu bây giờ, phiên bản của họ sẽ bị thay bằng phiên bản của bạn.",
+        "overwrite": "Ghi đè",
+        "keepTheirs": "Giữ bản của họ",
+        "discardTitle": "Bỏ các thay đổi của bạn?",
+        "discardDescription": "Các chỉnh sửa của bạn với {name} chưa được lưu. Đóng trình chỉnh sửa sẽ làm mất chúng.",
+        "discard": "Bỏ thay đổi",
+        "keepEditing": "Tiếp tục chỉnh sửa"
+    },
+    "preview": {
+        "noPreview": "Không có bản xem trước cho loại tệp này",
+        "download": "Tải xuống",
+        "readFailed": "Không thể đọc tệp này",
+        "showSource": "Hiện mã nguồn",
+        "showRendered": "Hiện dạng trang"
+    },
+    "publish": {
+        "publish": "Xuất bản",
+        "publishPublicly": "Xuất bản công khai",
+        "publishedLink": "Liên kết đã xuất bản",
+        "publicLink": "Liên kết công khai",
+        "open": "Mở",
+        "openPublicLink": "Mở liên kết công khai",
+        "copyLink": "Sao chép liên kết",
+        "copyPublicLink": "Sao chép liên kết công khai",
+        "shareSettings": "Cài đặt chia sẻ",
+        "unpublish": "Hủy xuất bản",
+        "unshare": "Ngừng chia sẻ",
+        "unpublishTitle": "Hủy xuất bản {name}?",
+        "unshareTitle": "Ngừng chia sẻ {name}?",
+        "unpublishDescription": "Liên kết ngừng hoạt động ngay, với tất cả mọi người đang có liên kết.",
+        "unshareDescription": "Liên kết công khai ngừng hoạt động ngay. Ai có liên kết sẽ thấy lỗi 404."
+    },
+    "empty": {
+        "title": "Thư mục trống",
+        "goUp": "Lên một cấp"
+    },
+    "grid": {
+        "parentDirectory": "Thư mục cha",
+        "openFolder": "Mở thư mục",
+        "open": "Mở",
+        "download": "Tải xuống",
+        "downloadZip": "Tải xuống dạng ZIP",
+        "rename": "Đổi tên",
+        "delete": "Xóa",
+        "published": "Đã xuất bản"
+    },
+    "list": {
+        "newName": "Tên mới",
+        "dropHere": "Thả tệp hoặc thư mục vào đây để tải lên",
+        "name": "Tên",
+        "size": "Kích thước",
+        "type": "Loại",
+        "empty": "Chưa có gì ở đây. Mọi thứ coworker tải xuống, tạo hoặc chỉnh sửa cho cả workspace đều nằm trong thư mục này, những gì bạn thả vào trang này cũng vậy.",
+        "actionsFor": "Thao tác cho {name}",
+        "folder": "Thư mục",
+        "file": "Tệp"
+    },
+    "uploadOutcome": {
+        "allFailed": "Tải lên thất bại",
+        "someFailed": "{failed} trên {total, plural, other {# tệp}} tải lên thất bại",
+        "uploaded": "Đã tải lên {count, plural, other {# tệp}}",
+        "sessionExpired": "Phiên của bạn đã hết hạn. Hãy tải lại trang và thử lại.",
+        "tooLarge": "Tệp này quá lớn để tải lên.",
+        "retryLater": "Tải lên thất bại. Hãy thử lại sau giây lát.",
+        "networkFailed": "Tải lên thất bại. Hãy kiểm tra kết nối và thử lại.",
+        "oversized": "{names}{more, plural, =0 {} other { và # tệp khác}} {count, plural, other {vượt}} quá giới hạn {limit} MB.",
+        "machineUpdating": "Máy của workspace này đang cập nhật. Hãy thử tải lên lại.",
+        "engineUpdateNeeded": "Workspace này chạy trên một máy cần cập nhật engine để nhận tệp trên {limit} MB. Máy tự cập nhật, nên hãy thử lại sau vài phút.",
+        "machineUnreachable": "Không thể tải {name} lên. Có thể máy của bạn không truy cập được."
+    }
+}

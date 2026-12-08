@@ -1,0 +1,46 @@
+{
+    "settings": {
+        "coworkersLanguage": "Ngôn ngữ của coworker",
+        "coworkersLanguageHint": "Ngôn ngữ coworker dùng khi tự làm việc, theo lịch hoặc theo trigger.",
+        "coworkersTimeZone": "Múi giờ của coworker",
+        "coworkersTimeZoneHint": "Mặc định cho ngày giờ của coworker và cho các tác vụ định kỳ mới. Mỗi tác vụ định kỳ vẫn có thể chọn múi giờ riêng.",
+        "fallbackName": "Workspace",
+        "adminOnly": "Chỉ quản trị viên mới đổi được cài đặt workspace",
+        "nameRequired": "Vui lòng nhập tên",
+        "nameTooLong": "Tối đa {max} ký tự",
+        "title": "Cài đặt workspace",
+        "description": "Tên và logo workspace, như nhóm và lời mời của bạn nhìn thấy.",
+        "uploadLogo": "Tải logo lên",
+        "name": "Tên",
+        "namePlaceholder": "VD: Acme Inc.",
+        "logoLink": "Logo từ website hoặc liên kết",
+        "noLogoFound": "Không tìm thấy logo tại địa chỉ này",
+        "pickIllustration": "Hoặc chọn một hình minh họa",
+        "showLess": "Thu gọn",
+        "showAll": "Xem tất cả {count}",
+        "illustrationOption": "Hình minh họa {number}",
+        "delete": {
+            "title": "Xóa workspace này",
+            "description": "Tài khoản và các workspace khác của bạn vẫn được giữ lại.",
+            "button": "Xóa workspace",
+            "buttonShort": "Xóa",
+            "openBilling": "Mở thanh toán",
+            "blocked": {
+                "organization": "Tổ chức của bạn đang quản lý workspace này.",
+                "member": "Chỉ quản trị viên của workspace này mới xóa được.",
+                "only": "Đây là workspace duy nhất của bạn. Hãy xóa tài khoản thay thế.",
+                "renews": "Gói đăng ký vẫn đang tự gia hạn. Hãy hủy gói trước.",
+                "busy": "Một coworker vẫn đang chạy. Hãy thử lại khi nó dừng."
+            }
+        }
+    },
+    "access": {
+        "paused": "Hãy đăng ký để khôi phục workspace trước",
+        "restoring": "Dùng được sau khi workspace được khôi phục",
+        "paymentFailed": "Hãy cập nhật thanh toán để khôi phục workspace trước",
+        "sandboxArchived": "Dùng được sau khi sandbox được kích hoạt lại",
+        "sandboxNone": "Sandbox của chuyên gia không có mục này",
+        "adminsOnly": "Chỉ dành cho quản trị viên",
+        "sandboxSingleBox": "Sandbox chỉ có một Box"
+    }
+}

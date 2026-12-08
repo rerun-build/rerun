@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Coworker phụ {index}",
+    "untitledAgent": "Coworker",
+    "trouble": {
+        "stalled": "{count} bị treo",
+        "failing": "{count} đang lỗi"
+    },
+    "progress": {
+        "step": "Bước {steps}",
+        "calls": "{count, plural, other {# lệnh gọi}}"
+    },
+    "headline": {
+        "messageSent": "Đã gửi tin nhắn cho {name}",
+        "calling": "Đang gọi {name}",
+        "callFailed": "{name} bị lỗi",
+        "callStopped": "{name} đã dừng",
+        "callAnswered": "{name} đã trả lời",
+        "building": "Đang tạo {name}",
+        "buildFailed": "Không thể tạo {name}",
+        "built": "Đã tạo {name}",
+        "buildingTeam": "Đang tạo đội của bạn · {count, plural, other {# coworker}}",
+        "delegating": "Đang giao việc · {count, plural, other {# tác vụ}}",
+        "doneOfTotal": "Xong {done}/{total}",
+        "coworkersBuilt": "Đã tạo {count, plural, other {# coworker}}",
+        "openFromBoard": "Mở một coworker từ board",
+        "tasksDone": "Xong {count, plural, other {# tác vụ}}",
+        "doneAndFailed": "{done} xong · {failed} lỗi",
+        "doneAndStopped": "{done} xong · {stopped} đã dừng"
+    }
+}

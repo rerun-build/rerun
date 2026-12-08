@@ -1,0 +1,551 @@
+{
+    "close": "Đóng",
+    "chat": {
+        "actionApproval": {
+            "title": "Cần phê duyệt",
+            "previous": "Phê duyệt trước",
+            "next": "Phê duyệt tiếp theo",
+            "decline": "Không phải bây giờ",
+            "explain": "Giải thích",
+            "approve": "Phê duyệt",
+            "approved": "Đã phê duyệt"
+        },
+        "alert": {
+            "title": "Thông báo",
+            "markAsRead": "Đánh dấu đã đọc",
+            "heldTitle": "Tin nhắn bị giữ lại",
+            "heldMessage": "Tin nhắn này giống những mệnh lệnh được cài sẵn cho coworker nên chưa được chạy. Hãy đọc ở trên, và chỉ chạy nếu bạn tin người gửi.",
+            "runAnyway": "Vẫn chạy"
+        },
+        "approval": {
+            "title": "Cần phê duyệt: {label}",
+            "responded": "Đã phản hồi: <b>{choice}</b>",
+            "choices": {
+                "once": "Cho phép một lần",
+                "session": "Phiên này",
+                "always": "Luôn luôn",
+                "deny": "Từ chối"
+            }
+        },
+        "decline": {
+            "placeholder": "Tại sao không? (không bắt buộc)",
+            "back": "Quay lại",
+            "confirm": "Xác nhận"
+        },
+        "question": {
+            "typeAnswer": "Nhập câu trả lời của bạn…",
+            "somethingElse": "Lựa chọn khác",
+            "attachFiles": "Đính kèm tệp",
+            "dropFiles": "Thả tệp để đính kèm",
+            "record": "Trả lời bằng giọng nói",
+            "useRecording": "Dùng bản ghi âm này",
+            "discardRecording": "Bỏ bản ghi âm",
+            "selectAll": "Chọn tất cả những mục phù hợp",
+            "dismiss": "Bỏ qua các câu hỏi",
+            "skip": "Bỏ qua",
+            "submit": "Gửi câu trả lời",
+            "next": "Câu hỏi tiếp theo"
+        },
+        "reasoning": {
+            "thinking": "Đang suy nghĩ...",
+            "thoughtFor": "Đã suy nghĩ trong {duration}",
+            "thought": "Đã suy nghĩ"
+        },
+        "secret": {
+            "saveFailed": "Không thể lưu thông tin xác thực",
+            "titleOne": "Cần thông tin xác thực",
+            "titleMany": "Cần các thông tin xác thực",
+            "dismiss": "Bỏ qua yêu cầu thông tin xác thực",
+            "storedAs": "Được lưu dưới tên {key}",
+            "replacePlaceholder": "Đã lưu. Nhập giá trị để thay thế",
+            "placeholder": "Dán giá trị",
+            "whereToFind": "Tìm ở đâu",
+            "storageNote": "Được lưu trên engine của bạn dưới dạng biến của coworker. Không bao giờ gửi cho model.",
+            "vaultNote": "Được lưu trong Vault của workspace. Không bao giờ gửi cho model.",
+            "skip": "Bỏ qua",
+            "saving": "Đang lưu…",
+            "save": "Lưu"
+        },
+        "skillProposal": {
+            "remembering": "Đang ghi nhớ",
+            "remembered": "Đã ghi nhớ",
+            "failed": "Không thể ghi nhớ điều này",
+            "retry": "Thử lại",
+            "dismiss": "Bỏ qua",
+            "notRemembered": "Không ghi nhớ",
+            "remember": "Ghi nhớ",
+            "no": "Không",
+            "view": "Xem",
+            "hideDetails": "Ẩn chi tiết",
+            "showDetails": "Hiện chi tiết"
+        },
+        "steps": {
+            "previous": "Bước trước",
+            "next": "Bước tiếp theo",
+            "goTo": "Đi đến bước {step}"
+        },
+        "table": {
+            "boxDatabase": "Cơ sở dữ liệu của Box",
+            "coworkerDatabase": "Cơ sở dữ liệu của coworker",
+            "rows": "{count, plural, other {# dòng}}",
+            "columnsHidden": "một số cột bị ẩn",
+            "groupedBy": "nhóm theo {column}",
+            "open": "Mở cơ sở dữ liệu",
+            "empty": "Chưa có dòng nào.",
+            "more": "+ {count} nữa",
+            "rating": "{value} trên 5"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Phóng to",
+        "zoomOut": "Thu nhỏ",
+        "recenter": "Căn giữa lại",
+        "recenterView": "Căn giữa lại khung nhìn"
+    },
+    "consent": {
+        "rejectAll": "Từ chối tất cả",
+        "acceptAll": "Chấp nhận tất cả",
+        "region": "Đồng ý về cookie",
+        "title": "Cookie",
+        "short": "Chúng tôi dùng {ads, select, true {cookie phân tích và quảng cáo} other {cookie phân tích}}. <policy>Chính sách cookie</policy>",
+        "long": "{ads, select, true {Chúng tôi dùng cookie phân tích và quảng cáo để hiểu cách {brand} được sử dụng và đo lường quảng cáo của mình.} other {Chúng tôi dùng cookie phân tích để hiểu cách {brand} được sử dụng.}} Các cookie cần thiết để đăng nhập, chạy chat hỗ trợ và ghi nhớ tùy chọn của bạn luôn được bật. <policy>Chính sách cookie</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Danh tính của bạn",
+                    "description": "Ảnh, ảnh bìa, tên và cách bạn làm việc."
+                },
+                "about": {
+                    "title": "Về bạn",
+                    "description": "Bạn ở đâu và làm gì."
+                },
+                "pricing": {
+                    "title": "Mức phí và lịch rảnh",
+                    "description": "Lịch rảnh và mức phí tham khảo của bạn."
+                },
+                "expertise": {
+                    "title": "Chuyên môn của bạn",
+                    "description": "Các kỹ năng và ngôn ngữ bạn làm việc. Không bắt buộc."
+                },
+                "links": {
+                    "title": "Liên kết và xuất bản",
+                    "description": "Thêm các liên kết, rồi xuất bản hồ sơ của bạn."
+                }
+            },
+            "name": "Tên",
+            "namePlaceholder": "ví dụ: Mira Labs",
+            "email": "Email",
+            "emailHelper": "Riêng tư. Chỉ đội ngũ Rerun mới thấy.",
+            "type": "Loại",
+            "location": "Địa điểm",
+            "locationPlaceholder": "ví dụ: Hà Nội",
+            "bio": "Giới thiệu",
+            "bioPlaceholder": "Bạn xây dựng gì và giúp ai.",
+            "availability": "Lịch rảnh",
+            "budget": "Ngân sách",
+            "budgetPlaceholder": "Chọn một khoảng",
+            "skills": "Kỹ năng",
+            "skillsPlaceholder": "Chọn kỹ năng",
+            "languages": "Ngôn ngữ",
+            "languagesPlaceholder": "Chọn ngôn ngữ",
+            "website": "Website",
+            "back": "Quay lại",
+            "continue": "Tiếp tục"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "Một agency hoặc đội ngũ làm việc cho khách hàng"
+            },
+            "freelancer": {
+                "title": "Freelancer",
+                "description": "Một cá nhân độc lập làm việc một mình"
+            },
+            "expert": {
+                "title": "Chuyên gia",
+                "description": "Một chuyên gia tư vấn và hướng dẫn"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Đang rảnh",
+                "hint": "Đang nhận việc mới"
+            },
+            "soon": {
+                "label": "Sắp rảnh",
+                "hint": "Sắp có lịch trống"
+            },
+            "unavailable": {
+                "label": "Không rảnh",
+                "hint": "Tạm thời kín lịch"
+            }
+        },
+        "validation": {
+            "nameRequired": "Cần nhập tên",
+            "nameTooLong": "Tên quá dài",
+            "nameInvalid": "Tên không được chứa < hoặc >",
+            "emailRequired": "Cần nhập email",
+            "emailInvalid": "Email không hợp lệ",
+            "bioTooLong": "Phần giới thiệu quá dài",
+            "budgetInvalid": "Ngân sách không hợp lệ",
+            "skillInvalid": "Kỹ năng không hợp lệ",
+            "languageInvalid": "Ngôn ngữ không hợp lệ"
+        },
+        "images": {
+            "title": "Ảnh và ảnh bìa",
+            "drop": "Thả",
+            "dropBanner": "Thả ảnh bìa của bạn",
+            "dropPhoto": "Thả ảnh của bạn",
+            "upload": "Tải lên",
+            "uploading": "Đang tải lên…",
+            "changeBanner": "Đổi ảnh bìa",
+            "uploadPhoto": "Tải ảnh lên",
+            "remove": "Gỡ",
+            "notAnImage": "Vui lòng chọn một tệp ảnh."
+        },
+        "card": {
+            "location": "Địa điểm",
+            "status": "Trạng thái",
+            "links": "Liên kết",
+            "namePlaceholder": "Tên của bạn",
+            "rolePlaceholder": "Chuyên gia Rerun"
+        },
+        "preview": {
+            "hire": "Thuê"
+        },
+        "skills": {
+            "agentDesign": "Thiết kế agent",
+            "workflowAutomation": "Tự động hóa quy trình",
+            "ragKnowledgeBases": "RAG và cơ sở kiến thức",
+            "integrationsApis": "Tích hợp và API",
+            "mcpServers": "Máy chủ MCP",
+            "promptEngineering": "Prompt engineering",
+            "dataPipelines": "Pipeline dữ liệu",
+            "chatbotsSupport": "Chatbot và hỗ trợ",
+            "voiceAgents": "Agent giọng nói",
+            "leadGenOutreach": "Tạo lead và tiếp cận",
+            "crmAutomation": "Tự động hóa CRM",
+            "webScraping": "Thu thập dữ liệu web",
+            "ecommerceAutomation": "Tự động hóa thương mại điện tử",
+            "analyticsReporting": "Phân tích và báo cáo",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "Tự động hóa no-code"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Hỏi Chief of Staff của bạn",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Hỏi bất cứ điều gì về workspace của bạn",
+            "description": "Chief of Staff của bạn cùng bạn xây dựng và vận hành các coworker"
+        },
+        "header": {
+            "closeChat": "Đóng cuộc trò chuyện",
+            "resize": "Đổi kích thước chat"
+        },
+        "tabs": {
+            "assistant": "Hỏi",
+            "tasks": "Tác vụ",
+            "routines": "Tác vụ định kỳ",
+            "card": "Thẻ"
+        },
+        "periods": {
+            "running": "Đang chạy",
+            "morning": "Sáng nay",
+            "afternoon": "Chiều nay",
+            "tonight": "Tối nay",
+            "tomorrow": "Ngày mai",
+            "week": "Tuần này",
+            "later": "Sau này",
+            "paused": "Tạm dừng"
+        },
+        "routines": {
+            "setupFirst": "Hãy hoàn tất thiết lập trước",
+            "pause": "Tạm dừng {name}",
+            "resume": "Tiếp tục {name}",
+            "nameLabel": "Tên tác vụ định kỳ",
+            "runningJustNow": "Đang chạy · <1 phút",
+            "runningMinutes": "Đang chạy · {minutes} phút",
+            "runningHours": "Đang chạy · {hours} giờ",
+            "startsNow": "Bắt đầu ngay",
+            "startsInMinutes": "Bắt đầu sau {minutes} phút",
+            "startsInHours": "Bắt đầu sau {hours} giờ"
+        },
+        "agentPicker": {
+            "openTab": "Mở {tab} cho {name}"
+        }
+    },
+    "forms": {
+        "optional": "Không bắt buộc",
+        "hidePassword": "Ẩn mật khẩu",
+        "showPassword": "Hiện mật khẩu",
+        "select": "Chọn…",
+        "search": "Nhập để tìm kiếm…",
+        "noResults": "Không có kết quả",
+        "dropFile": "Thả tệp của bạn vào đây",
+        "remove": "Gỡ {item}",
+        "colorPicker": {
+            "saturationBrightness": "Độ bão hòa và độ sáng",
+            "saturationBrightnessValue": "Độ bão hòa {saturation}%, độ sáng {brightness}%",
+            "hue": "Sắc độ",
+            "hex": "Màu hex"
+        },
+        "combobox": {
+            "placeholder": "Chọn một tùy chọn",
+            "placeholderMultiple": "Chọn các tùy chọn",
+            "search": "Tìm kiếm…",
+            "empty": "Không tìm thấy kết quả",
+            "selected": "Đã chọn",
+            "remove": "Gỡ {option}",
+            "reorder": "Sắp xếp lại {option}"
+        },
+        "filter": {
+            "search": "Tìm {label}…",
+            "empty": "Không có kết quả khớp",
+            "clear": "Xóa"
+        }
+    },
+    "primitives": {
+        "loading": "Đang tải",
+        "scrollLeft": "Cuộn sang trái",
+        "scrollRight": "Cuộn sang phải",
+        "carousel": {
+            "previous": "{label} trước",
+            "next": "{label} tiếp theo",
+            "goTo": "Đi đến {label} {index}"
+        },
+        "intelligence": "Trí tuệ: {tier, select, light {Nhẹ} balanced {Cân bằng} smart {Thông minh} other {Thông minh nhất}} ({power}/{max})",
+        "waveform": {
+            "live": "Dạng sóng âm thanh trực tiếp",
+            "processing": "Đang xử lý âm thanh",
+            "idle": "Dạng sóng âm thanh đang nghỉ"
+        },
+        "uploadProgress": "Tiến trình tải lên"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Số lượng",
+            "totalTokens": "Tổng token",
+            "inputTokens": "Token đầu vào",
+            "outputTokens": "Token đầu ra",
+            "cachedInputTokens": "Token đã lưu đệm",
+            "reasoningTokens": "Token suy luận",
+            "cost": "Chi phí",
+            "avgDurationMs": "Thời lượng trung bình",
+            "errorCount": "Lỗi",
+            "errorRate": "Tỷ lệ lỗi"
+        },
+        "live": "Trực tiếp",
+        "runStatus": {
+            "running": "Đang chạy",
+            "done": "Xong",
+            "error": "Lỗi",
+            "cancelled": "Đã hủy"
+        },
+        "runs": {
+            "emptyTitle": "Chưa có lượt chạy nào",
+            "emptyDescription": "Mọi lượt chạy của coworker đều được ghi lại ở đây",
+            "steps": "{count, plural, other {# bước}}",
+            "tokens": "{tokens} token"
+        },
+        "agentStatus": {
+            "idle": "Rảnh",
+            "working": "Đang làm việc",
+            "error": "Lỗi",
+            "waiting_human": "Đang chờ con người",
+            "offline": "Ngoại tuyến",
+            "empty": "Không có coworker nào để hiển thị."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count} lượt chạy",
+                "runSteps": "{count} bước chạy",
+                "toolCalls": "{count} lần gọi công cụ",
+                "sessions": "{count} phiên"
+            },
+            "other": "Khác",
+            "loading": "Đang tải...",
+            "noData": "Không có dữ liệu trong khoảng thời gian này."
+        },
+        "usage": {
+            "input": "Đầu vào",
+            "output": "Đầu ra",
+            "cached": "Đã lưu đệm",
+            "cost": "Chi phí",
+            "tokens": "Token",
+            "totalCost": "Tổng chi phí",
+            "totalTokens": "Tổng token",
+            "runs": "{count, plural, other {# lượt chạy}}",
+            "noUsage": "Không có lượt sử dụng nào trong khoảng thời gian này."
+        }
+    },
+    "inbox": {
+        "title": "Thông báo",
+        "resize": "Đổi kích thước thông báo",
+        "close": "Đóng thông báo",
+        "preferences": "Tùy chọn",
+        "preferencesUnavailable": "Không có tùy chọn ở đây",
+        "markAllRead": "Đánh dấu tất cả đã đọc",
+        "nothingToMark": "Không có gì để đánh dấu đã đọc",
+        "markRead": "Đánh dấu đã đọc",
+        "noUpdates": "Không có cập nhật",
+        "pillLabel": "Thông báo: {summary}",
+        "pillLabelEmpty": "Thông báo: không có cập nhật",
+        "needsYouRow": "Cần bạn",
+        "needsYouCount": "{count, plural, other {# cần bạn}}",
+        "doneCount": "{count, plural, other {# xong}}",
+        "needsYouRich": "{count, plural, other {<b>#</b> cần bạn}}",
+        "doneRich": "{count, plural, other {<b>#</b> xong}}",
+        "newUpdates": "{count, plural, other {<b>#</b> cập nhật mới}}",
+        "running": "{count, plural, other {<n>#</n> tác vụ đang chạy}}",
+        "empty": {
+            "title": "Không có gì cần xử lý",
+            "description": "Khi một coworker cần bạn hoặc hoàn thành tác vụ, nó sẽ xuất hiện ở đây."
+        },
+        "sections": {
+            "needsYou": "Cần bạn",
+            "headsUps": "Lưu ý",
+            "errors": "Lỗi",
+            "done": "Xong"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} đã hỏi bạn một câu hỏi",
+            "awaiting_approval": "{agent} cần bạn phê duyệt",
+            "awaiting_connector": "{agent} cần kết nối một ứng dụng",
+            "waiting_human": "{agent} đang chờ bạn",
+            "awaiting_ack": "{agent} đã đánh dấu một điều cho bạn",
+            "error": "{agent} gặp lỗi",
+            "done": "{agent} đã hoàn thành lượt chạy"
+        }
+    },
+    "richText": {
+        "bold": "In đậm",
+        "italic": "In nghiêng",
+        "heading": "Tiêu đề",
+        "subheading": "Tiêu đề phụ",
+        "bulletList": "Danh sách dấu đầu dòng",
+        "numberedList": "Danh sách đánh số",
+        "quote": "Trích dẫn",
+        "inlineCode": "Mã nội dòng",
+        "codeBlock": "Khối mã",
+        "link": "Liên kết",
+        "linkPrompt": "URL liên kết"
+    },
+    "theme": {
+        "label": "Giao diện",
+        "options": {
+            "system": "Hệ thống",
+            "light": "Sáng",
+            "dark": "Tối"
+        }
+    },
+    "newAgent": {
+        "create": "Tạo {name}",
+        "createCoworker": "Tạo coworker",
+        "createShort": "Tạo",
+        "apps": "Ứng dụng",
+        "pickedApps": "Ứng dụng: {apps}",
+        "or": "Hoặc",
+        "browseTemplates": "Duyệt các mẫu",
+        "job": {
+            "placeholder": "Mô tả công việc, như cách bạn giao việc cho một đồng nghiệp.",
+            "label": "Coworker mới của bạn nên làm gì?"
+        },
+        "name": {
+            "placeholder": "Đặt tên cho coworker",
+            "label": "Tên coworker"
+        },
+        "forYou": {
+            "heading": "Hoặc bắt đầu từ một mẫu được chọn cho bạn",
+            "closeToIdea": "Gần với ý tưởng của bạn",
+            "otherIdeas": "Ý tưởng khác"
+        },
+        "appsPicker": {
+            "search": "Tìm ứng dụng",
+            "all": "Tất cả",
+            "empty": "Không có ứng dụng nào mang tên đó.",
+            "limit": "Tối đa {max} ứng dụng để bắt đầu. Agent của bạn có thể kết nối thêm sau.",
+            "categories": {
+                "payments": "Thanh toán",
+                "ecommerce": "Thương mại điện tử",
+                "crm": "CRM",
+                "marketing": "Marketing",
+                "seo": "SEO",
+                "analytics": "Phân tích",
+                "dev": "Lập trình",
+                "productivity": "Năng suất",
+                "other": "Khác"
+            }
+        },
+        "schedule": {
+            "button": "Lên lịch",
+            "readFromDescription": "Đọc từ mô tả của bạn",
+            "onASchedule": "Theo lịch",
+            "custom": "Tùy chỉnh",
+            "noSchedule": "Không có lịch",
+            "onDemand": "Chỉ khi tôi yêu cầu",
+            "timeOfDay": "Giờ trong ngày",
+            "presets": {
+                "weekday": {
+                    "label": "Mỗi ngày làm việc lúc 9:00",
+                    "detail": "Thứ Hai đến thứ Sáu"
+                },
+                "monday": {
+                    "label": "Mỗi thứ Hai lúc 9:00",
+                    "detail": "Mỗi tuần một lần"
+                }
+            },
+            "everyDay": "Mỗi ngày lúc {time}",
+            "everyWeekday": "Mỗi ngày làm việc lúc {time}",
+            "everyDays": "Mỗi {days} lúc {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Board coworker",
+        "addBlock": "Thêm một khối ở cạnh này",
+        "status": {
+            "idle": "Rảnh",
+            "working": "Đang làm việc",
+            "error": "Lỗi",
+            "offline": "Ngoại tuyến",
+            "waiting_human": "Đang chờ bạn",
+            "disabled": "Không hoạt động",
+            "paused": "Tạm dừng",
+            "restoring": "Đang khôi phục"
+        },
+        "countdown": {
+            "seconds": "{count} giây",
+            "minutes": "{count} phút",
+            "hours": "{count} giờ",
+            "days": "{count} ngày"
+        },
+        "untitledBox": "Box chưa đặt tên",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} other {, # cần xử lý}}{results, plural, =0 {} other {, # kết quả mới}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Đang chạy",
+            "approval": "Cần bạn",
+            "success": "Xong",
+            "done": "Xong"
+        },
+        "approve": "Phê duyệt",
+        "edit": "Sửa"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Bán hàng",
+            "ops": "Vận hành"
+        },
+        "roles": {
+            "headOfGrowth": "Trưởng bộ phận tăng trưởng",
+            "accountExecutive": "Chuyên viên kinh doanh",
+            "operationsSpecialist": "Chuyên viên vận hành"
+        }
+    }
+}

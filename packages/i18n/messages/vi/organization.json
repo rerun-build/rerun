@@ -1,0 +1,1191 @@
+{
+    "nav": {
+        "label": "Tổ chức",
+        "workspaces": "Workspace",
+        "access": "Quyền truy cập",
+        "models": "Model",
+        "credit": "Credit",
+        "team": "Nhóm",
+        "brand": "Thương hiệu",
+        "domains": "Tên miền",
+        "api": "API",
+        "reserve": "{amount} <hint>dự trữ</hint>",
+        "switch": "{name}, đổi workspace",
+        "alerts": "{count, plural, other {# cần bạn}}",
+        "billing": "Thanh toán",
+        "offer": "White label",
+        "templates": "Mẫu"
+    },
+    "suspended": {
+        "title": "Tổ chức này đã bị tạm ngưng",
+        "description": "Các workspace của tổ chức đã dừng. Chỉ chủ sở hữu mới còn có thể thanh toán và thu hồi API key."
+    },
+    "blocked": {
+        "suspended": "Tổ chức này đã bị tạm ngưng",
+        "ownerOnly": "Chỉ chủ sở hữu mới làm được việc này"
+    },
+    "roles": {
+        "owner": "Chủ sở hữu",
+        "admin": "Quản trị viên",
+        "member": "Thành viên"
+    },
+    "status": {
+        "active": "Đang hoạt động",
+        "archived": "Đã lưu trữ",
+        "archiving": "Đang lưu trữ",
+        "restoring": "Đang khôi phục",
+        "provisioning": "Đang thiết lập",
+        "outOfCredit": "Hết credit",
+        "suspended": "Đã tạm ngưng",
+        "waitingAdmin": "Đang chờ quản trị viên của workspace"
+    },
+    "workspaces": {
+        "title": "Workspace",
+        "count": "{count} trên {max}",
+        "new": "Workspace mới",
+        "limitReached": "{max, plural, other {Tổ chức của bạn bị giới hạn ở # workspace}}",
+        "search": "Tìm workspace",
+        "noMatch": "Không có workspace nào khớp với “{query}”",
+        "showMore": "Xem thêm",
+        "board": "{count, plural, other {Board của {name}, # coworker}}",
+        "credit": "{count, plural, other {{amount} credit, {runway}}}",
+        "unnamed": "Workspace chưa đặt tên",
+        "ownAi": "AI riêng · không cấp credit"
+    },
+    "create": {
+        "title": "Workspace mới",
+        "question": "Dành cho ai?",
+        "close": "Đóng",
+        "logo": "Tải lên logo",
+        "name": "Khách hàng",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "Tối đa {max} ký tự",
+        "email": "Quản trị viên của họ",
+        "emailPlaceholder": "you@company.com",
+        "emailInvalid": "Nhập địa chỉ email hợp lệ",
+        "logoTooLarge": "Hình ảnh này lớn hơn 8 MB",
+        "credit": "Credit ban đầu",
+        "noCredit": "Không có",
+        "submit": "Tạo và mời",
+        "mailTo": "Gửi tới {email}",
+        "mailTitle": "Email mời",
+        "done": {
+            "title": "{name} đã sẵn sàng.",
+            "description": "{email} đã nhận lời mời. Liên kết này cũng có tác dụng tương tự:",
+            "sent": "{email} đã nhận lời mời.",
+            "copyLink": "Sao chép liên kết mời",
+            "creditFailed": "Không thể thêm credit. Hãy thêm từ workspace.",
+            "open": "Xem workspace"
+        },
+        "addPlace": {
+            "title": "Bạn đang dùng {count, plural, other {# workspace}}",
+            "description": "Hãy thêm một workspace ngay: sẽ tính phí hôm nay theo tỷ lệ, và mọi workspace giữ mức giá của tổng mới.",
+            "add": "Thêm một workspace với thêm {amount} mỗi tháng"
+        },
+        "noCreditHint": "Không có: coworker của họ chạy bằng Claude hoặc ChatGPT của riêng họ.",
+        "templates": "Mẫu",
+        "templatesHint": "Được cài sau khi workspace thiết lập xong. Mỗi cái là một bản sao."
+    },
+    "detail": {
+        "open": "Mở",
+        "more": "Thêm",
+        "notReady": "Workspace này chưa sẵn sàng",
+        "archived": "Hãy khôi phục workspace này trước",
+        "people": "Thành viên",
+        "usage": "Mức dùng",
+        "status": "Trạng thái",
+        "machine": "Máy",
+        "admin": "Quản trị viên",
+        "noAdmin": "Chưa có",
+        "paused": "Các coworker đã tạm dừng",
+        "noCredit": "Chưa có credit",
+        "unspent": "Chưa dùng",
+        "daysLeft": "{days, plural, =0 {Còn chưa đến một ngày} other {Còn khoảng # ngày}}",
+        "ownAi": "Không cấp credit: coworker của họ chạy bằng AI riêng.",
+        "installTemplate": "Cài mẫu"
+    },
+    "people": {
+        "you": "Bạn",
+        "unknown": "Người dùng không xác định",
+        "invite": "Mời",
+        "role": "Vai trò của {name}",
+        "remove": "Xóa {name}",
+        "pending": "Đã mời",
+        "revoke": "Hủy lời mời của {email}",
+        "lastAdmin": "Một workspace luôn có ít nhất một quản trị viên",
+        "lastOwner": "Một tổ chức luôn có ít nhất một chủ sở hữu",
+        "self": "Một chủ sở hữu khác có thể đổi vai trò của bạn",
+        "empty": "Chưa có ai tham gia",
+        "removeConfirm": {
+            "title": "Xóa {name}?",
+            "workspace": "Họ sẽ mất quyền truy cập vào workspace này.",
+            "team": "Họ sẽ mất quyền truy cập vào bảng điều khiển này và mọi workspace.",
+            "confirm": "Xóa"
+        },
+        "revokeConfirm": {
+            "title": "Hủy lời mời?",
+            "description": "Liên kết đã gửi tới {email} sẽ ngừng hoạt động.",
+            "confirm": "Hủy lời mời",
+            "keep": "Giữ lại"
+        },
+        "resent": "Đã gửi lời mời tới {email}",
+        "linkCopied": "Đã sao chép liên kết"
+    },
+    "invite": {
+        "workspaceTitle": "Mời vào {name}",
+        "description": "Họ sẽ nhận được lời mời qua email.",
+        "email": "Email",
+        "emailPlaceholder": "you@company.com",
+        "role": "Vai trò",
+        "submit": "Gửi lời mời",
+        "linkHint": "Gửi liên kết này tới {email}.",
+        "copyLink": "Sao chép liên kết mời",
+        "done": "Xong",
+        "roles": {
+            "workspaceAdmin": "Quản lý workspace và các thành viên",
+            "workspaceMember": "Làm việc với các coworker"
+        },
+        "teamPlaceholder": "colleague@company.com"
+    },
+    "usage": {
+        "empty": "Chưa chi tiêu gì"
+    },
+    "machine": {
+        "states": {
+            "running": "Đang chạy",
+            "stopped": "Đã dừng",
+            "error": "Lỗi",
+            "archiving": "Đang lưu trữ",
+            "archived": "Đã lưu trữ",
+            "restoring": "Đang khôi phục",
+            "none": "Chưa khởi động"
+        },
+        "notStarted": "Khởi động cùng coworker đầu tiên",
+        "restart": "Khởi động lại",
+        "restartConfirm": {
+            "title": "Khởi động lại máy?",
+            "description": "Các coworker sẽ dừng việc đang làm trong khoảng một phút.",
+            "confirm": "Khởi động lại"
+        },
+        "restarting": "Máy đang khởi động lại",
+        "summary": "{state}, ổ đĩa {percent}%"
+    },
+    "danger": {
+        "archive": "Lưu trữ",
+        "archiveConfirm": {
+            "title": "Lưu trữ {name}?",
+            "description": "Các thành viên mất quyền truy cập và các coworker dừng lại cho đến khi bạn khôi phục.",
+            "confirm": "Lưu trữ"
+        },
+        "restore": "Khôi phục",
+        "delete": "Xóa",
+        "deleteConfirm": {
+            "title": "Xóa workspace này?",
+            "description": "Các coworker, tệp và cuộc trò chuyện của workspace sẽ bị xóa vĩnh viễn. Credit bạn đã cấp mà chưa dùng sẽ quay về khoản dự trữ của bạn.",
+            "confirm": "Xóa"
+        },
+        "busy": "Hãy đợi đến khi xong",
+        "deleted": "Đã xóa {name}"
+    },
+    "credit": {
+        "title": "Credit",
+        "reserve": "Dự trữ",
+        "add": "Thêm credit",
+        "takeBack": "Thu hồi",
+        "reserveEmpty": "Khoản dự trữ đã hết",
+        "workspaceEmpty": "Workspace này không còn credit",
+        "nothingToTakeBack": "Không workspace nào còn credit",
+        "noWorkspace": "Hãy tạo một workspace trước",
+        "history": "Lịch sử",
+        "loadMore": "Xem thêm",
+        "kinds": {
+            "purchase": "Đã mua credit",
+            "adjustment": "Điều chỉnh",
+            "allocation": "Đã thêm vào {workspace}",
+            "take_back": "Đã thu hồi từ {workspace}"
+        },
+        "deletedWorkspace": "một workspace đã xóa",
+        "reversed": "Không thành công",
+        "reversal": "Đã về lại khoản dự trữ",
+        "empty": {
+            "title": "Chưa có biến động nào",
+            "description": "Credit bạn mua, cấp và thu hồi sẽ hiện ở đây."
+        },
+        "dialog": {
+            "allocateTitle": "Thêm credit",
+            "allocateDescription": "Từ khoản dự trữ của bạn sang một workspace.",
+            "takeBackTitle": "Thu hồi credit",
+            "takeBackDescription": "Từ một workspace về khoản dự trữ của bạn.",
+            "workspace": "Workspace",
+            "workspacePlaceholder": "Chọn một workspace",
+            "workspaceSearch": "Tìm workspace",
+            "amount": "Credit",
+            "reserve": "Dự trữ",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "Khoản dự trữ của bạn có {count, plural, other {# credit}}",
+            "tooMuchWorkspace": "Còn {count, plural, other {# credit}} có thể thu hồi",
+            "allocate": "Thêm {count, plural, =0 {credit} other {# credit}}",
+            "takeBack": "Thu hồi {count, plural, =0 {credit} other {# credit}}"
+        },
+        "tookLess": "{count, plural, =0 {Không còn credit nào để thu hồi} other {Chỉ còn # credit để thu hồi}}",
+        "withClients": "Với khách hàng",
+        "inReserve": "{amount} dự trữ",
+        "leftInReserve": "Còn {amount} dự trữ",
+        "becomes": "→ {amount}",
+        "amountLabel": "Credit cần thêm",
+        "more": "Thêm",
+        "columns": {
+            "workspace": "Workspace",
+            "lasts": "Dùng được",
+            "has": "Hiện có",
+            "give": "Cấp",
+            "then": "Sau đó"
+        },
+        "hasAndLasts": "{amount}, {runway}",
+        "give": "Credit cho {name}",
+        "giveAll": "{count, plural, other {Cấp # credit}}",
+        "clear": "Xóa",
+        "tooMuch": "Nhiều hơn khoản dự trữ",
+        "notGiven": "{count, plural, other {# workspace chưa nhận được credit}}",
+        "buy": {
+            "action": "Mua credit",
+            "title": "Mua credit",
+            "description": "Credit vào khoản dự trữ của bạn, rồi bạn phân phát.",
+            "credits": "{count, plural, other {# credit}}",
+            "other": "Khác",
+            "from": "Từ {price}",
+            "amountLabel": "Số tiền bằng đô la",
+            "goesToReserve": "Vào khoản dự trữ của bạn",
+            "dueToday": "Thanh toán hôm nay, chưa gồm thuế",
+            "footnote": "Thanh toán một lần. Credit không bao giờ hết hạn.",
+            "cancel": "Hủy",
+            "pay": "Thanh toán {price} qua Stripe",
+            "atLeast": "Tối thiểu {price}",
+            "atMost": "Tối đa {price}",
+            "emptyTitle": "Khoản dự trữ của bạn đã hết",
+            "emptyBody": "Hãy mua credit, rồi cấp cho các workspace của bạn.",
+            "first": "Hãy mua credit trước",
+            "forWorkspace": "Khoản dự trữ của bạn đã hết. Hãy mua credit để cấp cho {workspace}.",
+            "addedTitle": "Đã thêm credit vào khoản dự trữ của bạn",
+            "addedBody": "{count, plural, other {# credit đã sẵn sàng để cấp.}}"
+        }
+    },
+    "team": {
+        "title": "Nhóm",
+        "hint": "Khách hàng không bao giờ thấy họ",
+        "invited": "Đã mời",
+        "members": "Thành viên"
+    },
+    "brand": {
+        "title": "Thương hiệu",
+        "name": "Tên",
+        "nameInvalid": "Từ 1 đến 40 ký tự, không chứa {list}",
+        "icon": "Biểu tượng",
+        "iconHint": "Hình vuông, từ 512 px trở lên, có nền riêng.",
+        "iconUpload": "Tải lên biểu tượng",
+        "iconReplace": "Thay thế",
+        "iconProblems": {
+            "type": "Hãy dùng ảnh PNG, JPEG hoặc WebP",
+            "notSquare": "Ảnh này có kích thước {width} × {height} px: ảnh phải là hình vuông",
+            "tooSmall": "Ảnh này rộng {width} px: cần từ 512 px trở lên",
+            "tooLarge": "Ảnh này lớn hơn 8 MB",
+            "unreadable": "Không thể đọc ảnh này"
+        },
+        "color": "Màu sắc",
+        "colorPicker": "Chọn màu",
+        "colorClear": "Không có màu",
+        "colorHint": "Được điều chỉnh để vẫn dễ đọc. Nếu không chọn, app sẽ có màu đen trắng.",
+        "colorInvalid": "Hãy dùng màu hex, như #1668E3",
+        "guarded": "Màu này đã mang ý nghĩa {status, select, error {lỗi} waiting {một coworker đang chờ câu trả lời} other {một coworker đang làm việc}}, nên chỉ bong bóng chat dùng màu này.",
+        "support": "Email hỗ trợ",
+        "supportPlaceholder": "support@company.com",
+        "supportHint": "Nơi khách hàng của bạn gửi thư nhờ trợ giúp.",
+        "emailInvalid": "Hãy nhập địa chỉ email hợp lệ",
+        "docs": "Trung tâm trợ giúp",
+        "terms": "Điều khoản",
+        "privacy": "Chính sách bảo mật",
+        "paymentPage": "Trang thanh toán",
+        "paymentPageHint": "Cổng khách hàng Stripe của bạn, hoặc bất kỳ trang nào để khách hàng thanh toán.",
+        "urlInvalid": "Hãy dùng địa chỉ đầy đủ, bắt đầu bằng https://",
+        "unsaved": "Thay đổi chưa lưu",
+        "discard": "Bỏ thay đổi",
+        "leave": {
+            "title": "Rời đi mà không lưu?",
+            "description": "Các thay đổi đối với thương hiệu của bạn sẽ bị mất.",
+            "confirm": "Rời đi",
+            "stay": "Ở lại"
+        },
+        "identity": "Nhận diện",
+        "contact": "Liên hệ",
+        "legal": "Pháp lý",
+        "billing": "Thanh toán",
+        "compare": {
+            "light": "Sáng",
+            "dark": "Tối",
+            "handle": "Di chuyển đường chia giữa giao diện sáng và tối",
+            "handleValue": "{light}% sáng, {dark}% tối"
+        },
+        "images": {
+            "title": "Ảnh coworker",
+            "hint": "Khách hàng của bạn chọn một trong các ảnh này cho mỗi coworker. Ảnh vuông cho kết quả tốt nhất: chúng tôi sẽ cắt và đổi kích thước.",
+            "add": "Thêm ảnh",
+            "drop": "Thả ảnh để thêm",
+            "emptyTitle": "Chưa có ảnh nào",
+            "emptyHint": "Thả file PNG, JPEG hoặc WebP vào đây, hoặc nhấn để chọn.",
+            "name": "Tên ảnh",
+            "namePlaceholder": "Tên",
+            "remove": "Xóa {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Hiển thị trong mọi workspace bạn vận hành.",
+            "chiefOfStaffInitials": "Nếu không có ảnh, nó sẽ hiện chữ cái đầu.",
+            "upload": "Tải lên",
+            "replace": "Thay thế",
+            "useInitials": "Dùng chữ cái đầu",
+            "problems": {
+                "type": "{name} không phải ảnh PNG, JPEG hoặc WebP.",
+                "tooLarge": "{name} vượt quá {max} MB."
+            }
+        },
+        "themeLink": {
+            "title": "Giao diện",
+            "description": "Mọi màu sắc, phông chữ và góc bo của app, ở chế độ sáng và tối.",
+            "open": "Chỉnh sửa giao diện"
+        }
+    },
+    "domains": {
+        "title": "Tên miền",
+        "copyAddress": "Sao chép địa chỉ",
+        "add": "Thêm tên miền",
+        "status": {
+            "active": "Đang hoạt động"
+        },
+        "record": {
+            "type": "Loại",
+            "priority": "Độ ưu tiên {priority}",
+            "name": "Tên",
+            "value": "Giá trị",
+            "copyName": "Sao chép tên",
+            "copyValue": "Sao chép giá trị"
+        },
+        "checkedAt": "Lần kiểm tra gần nhất: {time}",
+        "check": "Kiểm tra ngay",
+        "remove": "Xóa",
+        "removeConfirm": {
+            "title": "Xóa {hostname}?",
+            "description": "Khách hàng của bạn sẽ không thể đăng nhập tại đó nữa. Địa chỉ mặc định vẫn hoạt động.",
+            "confirm": "Xóa"
+        },
+        "dialog": {
+            "title": "Thêm tên miền",
+            "description": "Một tên miền phụ của tên miền bạn sở hữu.",
+            "hostname": "Tên miền",
+            "invalid": "Hãy nhập một tên miền, như app.acme.com",
+            "apex": "Hãy dùng tên miền phụ, như app.{hostname}",
+            "submit": "Thêm tên miền"
+        },
+        "problems": {
+            "noRecord": "Chưa có bản ghi nào trỏ về đây.",
+            "elsewhere": "Tên miền này đang trỏ đến nơi khác.",
+            "noToken": "Thiếu bản ghi TXT.",
+            "taken": "Người khác đã xác minh tên miền này trước.",
+            "lookupFailed": "DNS của tên miền này không phản hồi. Chúng tôi sẽ thử lại."
+        },
+        "signInAt": "Khách hàng của bạn đăng nhập tại",
+        "moving": "Đang chuyển sang {hostname}",
+        "lost": "{hostname} không còn trỏ về đây",
+        "included": "Đã bao gồm",
+        "alsoAnswers": "Cũng phản hồi tại",
+        "more": "Thêm về {hostname}",
+        "steps": {
+            "records": "Thêm các bản ghi này tại nơi bạn mua tên miền",
+            "seen": "Chúng tôi thấy nó đã trỏ về đây",
+            "https": "Mở được qua HTTPS"
+        },
+        "email": {
+            "title": "Email",
+            "add": "Dùng tên miền của bạn",
+            "shared": "Địa chỉ dùng chung",
+            "own": "Tên miền của bạn",
+            "unavailable": "Tên miền gửi email không khả dụng ở đây.",
+            "moving": "Đang gửi từ {domain}",
+            "steps": {
+                "verified": "Email của bạn được gửi từ {address}"
+            },
+            "removeDescription": "Email của bạn sẽ quay về địa chỉ dùng chung.",
+            "problems": {
+                "records": "Các bản ghi chưa có hoặc chưa đúng. Hãy kiểm tra và thử lại.",
+                "removed": "Tên miền này không còn được thiết lập để gửi email. Hãy xóa và thêm lại."
+            },
+            "dialog": {
+                "title": "Gửi email từ tên miền của bạn",
+                "description": "Khách hàng của bạn nhận mã đăng nhập, lời mời và cảnh báo từ tên miền này.",
+                "domain": "Tên miền",
+                "invalid": "Hãy nhập một tên miền, như mail.acme.com",
+                "apex": "Hãy dùng tên miền phụ, như mail.{hostname}",
+                "submit": "Thêm tên miền"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "Vận hành workspace của khách hàng bằng code",
+        "reference": "Tài liệu tham khảo API",
+        "connect": {
+            "title": "Kết nối",
+            "rest": "REST API",
+            "mcp": "Máy chủ MCP",
+            "claudeCode": "Claude Code",
+            "curl": "Yêu cầu đầu tiên",
+            "copyRest": "Sao chép địa chỉ REST API",
+            "copyMcp": "Sao chép địa chỉ máy chủ MCP",
+            "copyClaudeCode": "Sao chép lệnh Claude Code",
+            "copyCurl": "Sao chép lệnh curl"
+        },
+        "keys": {
+            "title": "Khóa",
+            "create": "Tạo khóa",
+            "empty": "Chưa có khóa nào. Hãy tạo một khóa để gọi API.",
+            "access": {
+                "read": "Chỉ đọc",
+                "write": "Đọc và ghi"
+            },
+            "createdBy": "Tạo bởi {email}",
+            "lastUsed": "Dùng {time}",
+            "neverUsed": "Chưa từng dùng",
+            "expires": "Hết hạn {date}",
+            "noExpiry": "Không hết hạn",
+            "revoke": "Thu hồi {name}",
+            "revokeConfirm": {
+                "title": "Thu hồi {name}?",
+                "description": "Mọi thứ gọi API bằng khóa này sẽ ngừng hoạt động ngay lập tức.",
+                "confirm": "Thu hồi"
+            }
+        },
+        "dialog": {
+            "title": "Tạo khóa",
+            "description": "Cho một script, một tích hợp hoặc một agent AI",
+            "name": "Tên",
+            "namePlaceholder": "Zapier, backend, Claude…",
+            "access": "Quyền truy cập",
+            "read": {
+                "label": "Chỉ đọc",
+                "summary": "Liệt kê và đọc"
+            },
+            "write": {
+                "label": "Đọc và ghi",
+                "summary": "Cũng có thể tạo, thay đổi và xóa"
+            },
+            "expiry": "Hết hạn",
+            "never": "Không bao giờ",
+            "days": "{days, plural, other {Sau # ngày}}",
+            "submit": "Tạo khóa",
+            "created": {
+                "title": "Sao chép khóa của bạn",
+                "description": "Khóa sẽ không hiển thị lại",
+                "warning": "Hãy lưu nó ở nơi an toàn ngay bây giờ. Sau khi đóng cửa sổ này, không ai có thể đọc lại nó.",
+                "key": "Khóa",
+                "copyKey": "Sao chép khóa",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Sao chép lệnh Claude Code",
+                "done": "Xong"
+            }
+        }
+    },
+    "failed": {
+        "title": "Không thể tải trang này",
+        "retry": "Thử lại"
+    },
+    "missing": {
+        "title": "Không tìm thấy workspace",
+        "description": "Nó đã bị xóa, hoặc thuộc về người khác.",
+        "back": "Tất cả workspace"
+    },
+    "join": {
+        "metaTitle": "Lời mời tham gia đội",
+        "title": "Bạn được mời vào đội của {organization}",
+        "signIn": "Hãy đăng nhập hoặc tạo tài khoản bằng {email} để tham gia.",
+        "expired": "Lời mời này đã hết hạn. Hãy nhờ chủ sở hữu đội gửi lời mời mới.",
+        "failed": "Không thể tham gia đội"
+    },
+    "runway": {
+        "empty": "Hết",
+        "unused": "Chưa dùng",
+        "days": "{days, plural, other {# ngày}}",
+        "long": "99+ ngày",
+        "ownAi": "AI riêng"
+    },
+    "alerts": {
+        "outOfCredit": "Hết credit, các coworker đã bị tạm dừng",
+        "machine": "Máy cần được kiểm tra",
+        "disk": "Ổ đĩa đã đầy {percent}%",
+        "invite": "Đang chờ {email}",
+        "inviteExpired": "Lời mời của {email} đã hết hạn",
+        "lowCredit": "{days, plural, =0 {Credit còn dùng được chưa đến một ngày} other {Credit còn dùng được # ngày nữa}}",
+        "actions": {
+            "addCredit": "Thêm credit",
+            "seeMachine": "Xem máy",
+            "resend": "Gửi lại lời mời"
+        }
+    },
+    "firstVisit": {
+        "title": "{name} sắp sẵn sàng.",
+        "done": "Xong",
+        "start": "Bắt đầu",
+        "optional": "Tùy chọn",
+        "steps": {
+            "brand": "Thiết lập thương hiệu của bạn",
+            "domain": "Kết nối tên miền của bạn",
+            "emailDomain": "Gửi email từ tên miền của bạn",
+            "workspace": "Tạo workspace đầu tiên",
+            "team": "Mời đội của bạn"
+        }
+    },
+    "setup": {
+        "title": "Đưa vào hoạt động",
+        "progress": "{done} trên {total}",
+        "done": "Xong",
+        "created": "Đã tạo workspace",
+        "credit": "Đã thêm {amount} credit",
+        "creditMissing": "Đã thêm credit",
+        "adminJoins": "{email} tham gia",
+        "adminExpired": "Lời mời của {email} đã hết hạn",
+        "adminJoined": "Quản trị viên của nó đã tham gia",
+        "adminMissing": "Quản trị viên của nó tham gia",
+        "coworker": "Đã thuê coworker đầu tiên",
+        "copyLink": "Sao chép liên kết",
+        "resend": "Gửi lại",
+        "invite": "Mời"
+    },
+    "preview": {
+        "titles": {
+            "app": "Xem trước app",
+            "auth": "Xem trước trang đăng nhập",
+            "components": "Xem trước các thành phần của app",
+            "dialog": "Xem trước một hộp thoại"
+        },
+        "admin": "Quản trị",
+        "search": "Tìm kiếm",
+        "inbox": "Hộp thư",
+        "chief": "Chief of Staff",
+        "credits": "Credit",
+        "creditsLeft": "Còn {amount}",
+        "tier": "Cân bằng",
+        "composer": "Gửi tin nhắn...",
+        "attach": "Đính kèm file",
+        "ask": "Tìm 100 agency web ở Lyon, đưa vào `leads` và cho tôi biết điểm nổi bật. Cùng định dạng với https://example.com/report",
+        "tool": "Đang tìm kiếm trên web",
+        "toolSummary": "Đã đọc 40 trang",
+        "answer": "Tôi đã tìm được **100 agency web ở Lyon**, tất cả đều có email liên hệ công khai.\n\n- 38 agency có dưới 10 người\n- 7 agency đang tuyển dụng",
+        "question": "Tôi nên viết cho ai trước?",
+        "optionSmall": "38 đội nhỏ",
+        "optionHiring": "7 đội đang tuyển dụng",
+        "lines": {
+            "chief": "Đã điểm danh buổi sáng xong.",
+            "nova": "Bản nháp đã sẵn sàng: 900 từ, ba phần.",
+            "ledger": "Hóa đơn tháng Mười",
+            "pulse": "Duyệt các khách hàng tiềm năng ở Lyon",
+            "echo": "Đồng bộ CRM",
+            "vega": "Bốn lead mới trong tuần này."
+        },
+        "signIn": "Đăng nhập vào {name}",
+        "components": {
+            "title": "Báo cáo hằng tuần",
+            "subtitle": "Mọi thành phần của ứng dụng, theo giao diện của bạn.",
+            "buttons": "Nút",
+            "primary": "Coworker mới",
+            "secondary": "Phụ",
+            "outline": "Viền",
+            "ghost": "Trong suốt",
+            "destructive": "Xóa",
+            "disabled": "Vô hiệu hóa",
+            "fields": "Trường nhập",
+            "fieldLabel": "Tên công ty",
+            "fieldHint": "Như khách hàng của bạn thấy.",
+            "fieldValue": "Northwind",
+            "fieldError": "Email",
+            "fieldErrorText": "Nhập một địa chỉ email hợp lệ",
+            "choices": "Lựa chọn",
+            "day": "Ngày",
+            "week": "Tuần",
+            "month": "Tháng",
+            "toggle": "Tóm tắt hằng ngày",
+            "checkbox": "Gửi cho tôi một bản sao",
+            "tabAll": "Tất cả",
+            "tabMine": "Của tôi",
+            "cards": "Thẻ",
+            "cardTitle": "Chốt sổ tháng",
+            "cardBody": "Ledger đã đối chiếu 214 giao dịch.",
+            "credit": "Credit đã dùng",
+            "statuses": "Trạng thái",
+            "done": "Xong",
+            "working": "Đang làm việc",
+            "needsYou": "Cần bạn",
+            "failed": "Thất bại",
+            "badge": "Mới",
+            "brandText": "Chữ thương hiệu",
+            "text": "Văn bản",
+            "body": "Nova đã soạn câu trả lời và đang chờ bạn cho phép.",
+            "muted": "Cập nhật 3 phút trước",
+            "code": "npm run report",
+            "alertInfo": "Đang chờ engine",
+            "alertWarning": "Hiện đang chậm",
+            "alertError": "Gmail đã ngắt kết nối",
+            "alerts": "Cảnh báo"
+        },
+        "dialog": {
+            "title": "Mời một đồng đội",
+            "description": "Họ sẽ nhận được một email để tham gia workspace.",
+            "email": "Email",
+            "role": "Vai trò",
+            "member": "Thành viên",
+            "admin": "Quản trị viên",
+            "send": "Gửi lời mời"
+        }
+    },
+    "start": {
+        "title": "White label",
+        "close": "Đóng",
+        "question": "Mở tổ chức của bạn",
+        "lead": "Bán lại các coworker AI cho khách hàng của bạn, dưới thương hiệu của chính bạn.",
+        "name": "Tên tổ chức",
+        "namePlaceholder": "Studio Nordlys",
+        "nameInvalid": "Dùng từ 1 đến {max} ký tự, không chứa '{' '}' < > # hoặc |.",
+        "slug": "Địa chỉ",
+        "slugHelper": "Bạn có thể kết nối tên miền riêng sau.",
+        "slugStates": {
+            "available": "Có thể dùng",
+            "taken": "Đã có người dùng",
+            "reserved": "Địa chỉ này đã được dành riêng",
+            "invalid": "3 đến 40 chữ thường, chữ số và dấu gạch ngang đơn"
+        },
+        "workspaces": "Workspace của khách hàng",
+        "workspacesValue": "{count, plural, other {# workspace}}",
+        "fewer": "Bớt một workspace",
+        "more": "Thêm một workspace",
+        "moreThanMax": "Cần hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
+        "terms": "Tôi chấp nhận <terms>Điều khoản dịch vụ</terms> và <partner>Điều khoản đối tác White Label</partner> thay mặt doanh nghiệp của tôi.",
+        "submit": "Tiếp tục đến thanh toán",
+        "missing": {
+            "name": "Hãy đặt tên cho tổ chức của bạn",
+            "slug": "Chọn một địa chỉ còn trống",
+            "terms": "Hãy chấp nhận các điều khoản"
+        },
+        "canceled": {
+            "title": "Đã hủy thanh toán",
+            "description": "Chưa có khoản nào bị trừ. Các lựa chọn của bạn vẫn còn đây."
+        },
+        "signedInAs": "Đã đăng nhập bằng {email}",
+        "summary": {
+            "title": "Gói của bạn",
+            "perWorkspace": "Mỗi workspace",
+            "perMonth": "/ tháng",
+            "save": "Giảm <percent></percent>",
+            "saved": "Bạn tiết kiệm <amount></amount> mỗi tháng",
+            "line": "{count, plural, other {<n></n> workspace}} × <price></price>",
+            "total": "Tổng mỗi tháng",
+            "terms": "Thanh toán hằng tháng bằng đô la Mỹ, chưa gồm thuế. Tháng đầu tiên tính phí ngay hôm nay, hủy bất cứ lúc nào.",
+            "included": {
+                "brand": "Logo, màu sắc và tên miền riêng của bạn",
+                "clients": "Một workspace và một máy riêng cho mỗi khách hàng",
+                "team": "Đội của bạn có mặt trong mọi workspace khách hàng, mà khách không thấy",
+                "credit": "Credit model mua riêng, từ 20 $"
+            }
+        },
+        "owned": {
+            "title": "Bạn đã vận hành {name}",
+            "description": "Mở rộng từ bảng điều khiển của nó: thêm workspace, credit cho khách hàng, thương hiệu và đội của bạn.",
+            "open": "Mở bảng điều khiển"
+        }
+    },
+    "startDone": {
+        "title": "Đang mở tổ chức của bạn",
+        "pending": "Thanh toán của bạn đã hoàn tất. Tổ chức của bạn sẽ mở sau vài giây.",
+        "slow": {
+            "title": "Việc này đang mất nhiều thời gian hơn thường lệ",
+            "description": "Thanh toán của bạn an toàn và tổ chức sẽ tự mở. Chúng tôi sẽ gửi email khi sẵn sàng, hoặc bạn có thể <contact>viết thư cho chúng tôi</contact>."
+        },
+        "failed": {
+            "title": "Chúng tôi chưa thể kiểm tra tổ chức của bạn lúc này",
+            "description": "Thanh toán của bạn an toàn. Hãy tải lại trang này sau giây lát, hoặc <contact>viết thư cho chúng tôi</contact>."
+        },
+        "canceled": {
+            "title": "Đã hủy thanh toán",
+            "description": "Chưa có khoản nào bị trừ.",
+            "back": "Quay lại biểu mẫu"
+        }
+    },
+    "billing": {
+        "title": "Thanh toán",
+        "plan": "White label",
+        "payment": "Thanh toán",
+        "status": {
+            "active": "Đang hoạt động",
+            "past_due": "Đến hạn thanh toán",
+            "canceling": "Đã hủy",
+            "ended": "Đã kết thúc"
+        },
+        "seats": "{count, plural, other {# workspace khách hàng}}",
+        "running": "{count, plural, =0 {Chưa có workspace nào đang chạy} other {# đang chạy}}, không tính các workspace đã lưu trữ",
+        "change": "Thay đổi",
+        "monthly": "{amount} mỗi tháng",
+        "perWorkspace": "{amount} mỗi workspace, chưa gồm thuế",
+        "renews": "Gia hạn vào {date}",
+        "pastDue": "Lần thanh toán gần nhất của bạn đã thất bại",
+        "endsOn": "Kết thúc vào {date}",
+        "deletedOn": "Bị xóa vào {date}",
+        "cancelHint": "Để hủy, hãy mở Thẻ và hóa đơn. Khách hàng của bạn vẫn dùng được đến hết tháng đã thanh toán.",
+        "cancelingHint": "Các workspace khách hàng của bạn sẽ dừng vào ngày đó, rồi bị xóa sau 90 ngày.",
+        "endedHint": "Các workspace khách hàng của bạn đã dừng và được lưu trữ đến ngày đó.",
+        "pastDueHint": "Chúng tôi sẽ thử lại trong những ngày tới. Hãy cập nhật thẻ để các workspace khách hàng tiếp tục chạy.",
+        "settleFirst": "Hãy xử lý khoản thanh toán thất bại trước",
+        "endedFirst": "Hãy đăng ký lại trước",
+        "card": "{cardBrand} kết thúc bằng {last4}",
+        "noCard": "Chưa có thẻ nào được lưu",
+        "portalHint": "Thẻ, hóa đơn, thông tin thanh toán và việc hủy gói của bạn.",
+        "portal": "Thẻ và hóa đơn",
+        "keepLead": "Gói đăng ký của bạn kết thúc vào {date}.",
+        "keep": "Giữ gói đăng ký của tôi",
+        "renewLead": "Lấy lại các workspace của bạn trước {date}: {count, plural, other {# workspace}} với {amount} mỗi tháng.",
+        "renew": "Đăng ký lại",
+        "manual": {
+            "title": "Do đội ngũ của chúng tôi lập hóa đơn",
+            "description": "Tổ chức của bạn được đội ngũ của chúng tôi lập hóa đơn. Hãy viết thư đến <email></email> để thay đổi gói."
+        }
+    },
+    "seats": {
+        "title": "Workspace của khách hàng",
+        "description": "Mọi người trả theo mức giá mà tổng số đạt tới.",
+        "count": "Số workspace bạn trả tiền",
+        "fewer": "Bớt một workspace",
+        "more": "Thêm một workspace",
+        "floor": "Bạn đang chạy {count} workspace: hãy lưu trữ bớt để giảm xuống.",
+        "perWorkspace": "Mỗi workspace",
+        "monthly": "Mỗi tháng, chưa gồm thuế",
+        "up": "{amount} được tính phí hôm nay cho phần còn lại của tháng, sau đó là mức giá mới mỗi tháng.",
+        "down": "Số workspace của bạn giảm từ hôm nay. Mức giá mới bắt đầu từ {date}: {amount} mỗi tháng. Không hoàn tiền cho tháng này.",
+        "quoting": "Đang tính giá…",
+        "quoteFailed": "Không tính được giá. Hãy thử lại.",
+        "unchanged": "Hãy chọn một số khác",
+        "max": "Hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
+        "pay": "Thanh toán {amount}",
+        "confirm": "Xác nhận"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "Lần thanh toán gần nhất của bạn đã thất bại",
+            "description": "Hãy cập nhật thẻ hoặc thanh toán hóa đơn để các workspace khách hàng tiếp tục chạy.",
+            "action": "Sửa thanh toán"
+        },
+        "canceling": {
+            "title": "Gói đăng ký của bạn kết thúc vào {date}",
+            "description": "Các workspace khách hàng của bạn sẽ dừng vào ngày đó.",
+            "action": "Giữ lại"
+        },
+        "ended": {
+            "title": "Gói đăng ký của bạn đã kết thúc",
+            "description": "Các workspace khách hàng của bạn đã được lưu trữ, và sẽ bị xóa vào {date}.",
+            "action": "Đăng ký lại"
+        }
+    },
+    "access": {
+        "title": "Quyền truy cập",
+        "hint": "Những gì khách hàng của bạn làm được trong workspace của họ. Mỗi workspace theo các mặc định này trừ khi bạn thay đổi riêng cho nó.",
+        "unsaved": "Thay đổi chưa lưu",
+        "discard": "Bỏ thay đổi",
+        "presets": {
+            "label": "Bắt đầu từ",
+            "full": "Toàn quyền",
+            "standard": "Tiêu chuẩn",
+            "useOnly": "Chỉ sử dụng"
+        },
+        "coworkerConfig": {
+            "title": "Coworker",
+            "label": "Thiết lập coworker",
+            "description": "Hướng dẫn, skill, bộ nhớ và công cụ",
+            "edit": "Chỉnh sửa",
+            "view": "Xem",
+            "hidden": "Ẩn"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "coworkers": "Xây dựng",
+            "sharing": "Chia sẻ và nhà phát triển"
+        },
+        "features": {
+            "billing": {
+                "label": "Thanh toán",
+                "description": "Liên kết thanh toán và thước đo credit"
+            },
+            "aiProviders": {
+                "label": "Nhà cung cấp AI",
+                "description": "Model và gói đăng ký của riêng họ"
+            },
+            "modelPicker": {
+                "label": "Chọn model",
+                "description": "Chọn model cho một coworker hoặc một cuộc chat"
+            },
+            "inviteMembers": {
+                "label": "Mời mọi người",
+                "description": "Thêm thành viên vào workspace"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "Kiến thức công ty và file dùng chung"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "Khóa và app mà các coworker dùng chung"
+            },
+            "usage": {
+                "label": "Mức sử dụng",
+                "description": "Chi tiêu và hoạt động"
+            },
+            "auditLog": {
+                "label": "Nhật ký kiểm tra",
+                "description": "Ai đã làm gì trong workspace"
+            },
+            "createCoworkers": {
+                "label": "Tạo coworker",
+                "description": "Thêm, cài đặt và xóa coworker và Boxes"
+            },
+            "computer": {
+                "label": "Máy tính",
+                "description": "Màn hình, file và terminal của một coworker"
+            },
+            "connectApps": {
+                "label": "Ứng dụng",
+                "description": "Kết nối app, dịch vụ và máy chủ MCP"
+            },
+            "routines": {
+                "label": "Tác vụ định kỳ",
+                "description": "Tác vụ theo lịch và trigger"
+            },
+            "shareLinks": {
+                "label": "Liên kết chia sẻ",
+                "description": "Chia sẻ một coworker qua liên kết"
+            },
+            "publish": {
+                "label": "Trang đã xuất bản",
+                "description": "Xuất bản file thành trang web"
+            },
+            "apiKeys": {
+                "label": "Khóa API",
+                "description": "Khóa API và quyền truy cập MCP"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "description": "Gửi sự kiện đến các công cụ khác"
+            },
+            "rerunTemplates": {
+                "label": "Mẫu của Rerun",
+                "description": "Các mẫu miễn phí của Rerun trong thư viện"
+            }
+        },
+        "lockedByConfig": "Đang tắt khi phần thiết lập coworker bị ẩn",
+        "detail": {
+            "useDefaults": "Dùng mặc định của bạn",
+            "useDefaultsHint": "Đặt tại trang <link>Quyền truy cập</link>"
+        },
+        "leave": {
+            "title": "Rời đi mà không lưu?",
+            "description": "Các thay đổi về quyền truy cập của bạn sẽ bị mất.",
+            "confirm": "Rời đi",
+            "stay": "Ở lại"
+        }
+    },
+    "models": {
+        "title": "Model",
+        "hint": "Nơi các coworker trong workspace của bạn lấy model.",
+        "source": {
+            "title": "Thanh toán bởi",
+            "rerunCredit": {
+                "label": "Credit của bạn",
+                "summary": "Credit bạn cấp trả cho mọi model"
+            },
+            "ownKey": {
+                "label": "Khóa OpenRouter của bạn",
+                "summary": "Khóa của bạn trả cho các model, credit của bạn chỉ trả cho dữ liệu trả phí"
+            }
+        },
+        "key": {
+            "title": "Khóa OpenRouter",
+            "label": "Khóa",
+            "replace": "Khóa mới",
+            "current": "Khóa kết thúc bằng {hint}",
+            "save": "Lưu khóa",
+            "remove": "Xóa khóa",
+            "organization": {
+                "helper": "Được kiểm tra với OpenRouter, rồi lưu mã hóa. Khóa không bao giờ đến tay khách hàng của bạn.",
+                "refused": "OpenRouter đã từ chối khóa của bạn: các coworker của khách hàng đã bị dừng. Hãy dán khóa mới.",
+                "outOfFunds": "Khóa OpenRouter của bạn đã hết tiền: các coworker của khách hàng bị dừng cho đến khi bạn nạp thêm.",
+                "removeConfirm": {
+                    "title": "Xóa khóa OpenRouter của bạn?",
+                    "description": "Mọi workspace không có khóa riêng sẽ quay về dùng credit của bạn. Workspace nào không còn credit sẽ dừng."
+                }
+            },
+            "workspace": {
+                "helper": "Chi tiêu của workspace này sẽ tính vào khóa này thay vì khóa của bạn. Được lưu mã hóa, không bao giờ hiển thị cho khách hàng.",
+                "refused": "OpenRouter đã từ chối khóa của workspace này: các coworker của nó đã bị dừng. Hãy dán khóa mới.",
+                "outOfFunds": "Khóa của workspace này đã hết tiền: các coworker của nó bị dừng cho đến khi bạn nạp thêm.",
+                "removeConfirm": {
+                    "title": "Xóa khóa của workspace này?",
+                    "description": "Nó sẽ quay về dùng khóa của bạn, hoặc credit của bạn nếu không có khóa."
+                }
+            }
+        },
+        "tiers": {
+            "fast": "Nhanh",
+            "balanced": "Cân bằng",
+            "smart": "Thông minh",
+            "descriptions": {
+                "fast": "Trả lời nhanh và tác vụ đơn giản",
+                "balanced": "Hầu hết công việc, với mức giá hợp lý",
+                "smart": "Tác vụ dài và khó"
+            }
+        },
+        "cap": {
+            "title": "Hạn mức hằng tháng",
+            "none": "Không giới hạn",
+            "invalid": "Hãy nhập số tiền lớn hơn 0",
+            "defaultLabel": "Mặc định cho mỗi workspace, tính bằng đô la",
+            "defaultHelper": "Workspace nào chi tiêu đến mức này trong một tháng dương lịch sẽ dừng cho đến tháng sau. Mỗi workspace có thể có hạn mức riêng."
+        },
+        "catalog": {
+            "title": "Danh mục",
+            "hint": "Các model mà khách hàng của bạn có thể chọn. Ba model đầu tiên là các mức dựng sẵn: chúng giữ nguyên bí danh, nên các coworker đã đặt theo chúng vẫn tiếp tục chạy.",
+            "lockedHint": "Với credit của bạn, khách hàng chọn trong ba mức dựng sẵn.",
+            "needsKey": "Danh mục riêng của bạn chạy bằng khóa OpenRouter của bạn",
+            "add": "Thêm model",
+            "search": "Tìm trong {count, number} model OpenRouter",
+            "searchEmpty": "Không có model OpenRouter nào khớp",
+            "facts": "{context} · vào {input} · ra {output} mỗi 1M",
+            "context": "Ngữ cảnh {context}",
+            "level": "Dựng sẵn",
+            "noDescription": "Không có mô tả",
+            "edit": "Chỉnh sửa {name}",
+            "remove": "Xóa {name}",
+            "removeShort": "Xóa",
+            "done": "Xong",
+            "alias": "Bí danh {id}",
+            "changeModel": "Đổi model",
+            "useBuiltInModel": "Dùng model dựng sẵn",
+            "name": "Tên",
+            "description": "Mô tả ngắn",
+            "descriptionPlaceholder": "Nó giỏi việc gì"
+        },
+        "workspace": {
+            "title": "Model",
+            "useDefaults": "Dùng mặc định của bạn",
+            "useDefaultsHint": "Đặt tại trang <link>Model</link>",
+            "discard": "Bỏ thay đổi",
+            "allowedCount": "Cho phép {count, number} trên {total, number}",
+            "allow": "Cho phép {name}",
+            "default": "Mặc định",
+            "makeDefault": "Đặt làm mặc định",
+            "cap": "Hạn mức hằng tháng, tính bằng đô la",
+            "capHelper": "Các coworker của nó sẽ dừng khi đạt hạn mức, cho đến tháng sau.",
+            "capFollows": "Hạn mức mặc định của bạn.",
+            "capInvalid": "Hãy nhập số tiền lớn hơn 0",
+            "noCap": "Không giới hạn",
+            "spentLabel": "Tháng này",
+            "spentOf": "{spent} trên {cap}",
+            "key": {
+                "title": "Khóa OpenRouter riêng",
+                "onOwn": "Workspace này chạy bằng khóa riêng của nó.",
+                "onOrganization": "Nếu không có, nó chạy bằng khóa của bạn, hoặc bằng credit của bạn."
+            }
+        }
+    },
+    "theme": {
+        "title": "Giao diện",
+        "back": "Thương hiệu",
+        "light": "Sáng",
+        "dark": "Tối",
+        "changed": "Đã thay đổi",
+        "reset": "Đặt lại về mặc định",
+        "resetAll": "Đặt lại toàn bộ giao diện",
+        "resetAllConfirm": {
+            "title": "Đặt lại toàn bộ giao diện?",
+            "description": "Mọi màu sắc, phông chữ và CSS nâng cao sẽ quay về mặc định. Khách hàng của bạn sẽ không thấy thay đổi nào cho đến khi bạn lưu.",
+            "confirm": "Đặt lại"
+        },
+        "edit": "Chỉnh sửa {name}",
+        "value": "Giá trị",
+        "valueHint": "Một màu hex, hoặc bất kỳ màu CSS nào như oklch(0.6 0.2 260).",
+        "valueInvalid": "Không phải giá trị mà ô này nhận",
+        "tabs": {
+            "colors": "Màu sắc",
+            "fonts": "Phông chữ",
+            "shape": "Hình dạng",
+            "css": "CSS nâng cao"
+        },
+        "groups": {
+            "backgrounds": "Nền",
+            "text": "Văn bản",
+            "borders": "Viền",
+            "brand": "Thương hiệu",
+            "status": "Trạng thái",
+            "chat": "Chat",
+            "sidebar": "Thanh bên",
+            "radius": "Góc bo",
+            "shadows": "Bóng đổ"
+        },
+        "variables": {
+            "background": "Trang",
+            "card": "Thẻ",
+            "popover": "Menu",
+            "primary": "Nút chính",
+            "secondary": "Nút phụ",
+            "muted": "Bề mặt nhạt",
+            "accent": "Di chuột",
+            "frame": "Khung cửa sổ",
+            "foreground": "Văn bản",
+            "card-foreground": "Văn bản trên thẻ",
+            "popover-foreground": "Văn bản trong menu",
+            "primary-foreground": "Văn bản trên nút chính",
+            "secondary-foreground": "Văn bản trên nút phụ",
+            "muted-foreground": "Văn bản phụ",
+            "accent-foreground": "Văn bản khi di chuột",
+            "border": "Viền",
+            "input": "Ô nhập",
+            "ring": "Viền tiêu điểm",
+            "brand": "Thương hiệu",
+            "brand-text": "Văn bản thương hiệu",
+            "brand-tint": "Thương hiệu nhạt",
+            "brand-ink": "Văn bản trên màu thương hiệu",
+            "brand-chart": "Biểu đồ",
+            "success": "Hoàn tất",
+            "warning": "Cảnh báo",
+            "info": "Đang chờ",
+            "attention": "Cần một người",
+            "destructive": "Lỗi",
+            "destructive-foreground": "Văn bản trên lỗi",
+            "bubble": "Tin nhắn của bạn",
+            "bubble-ink": "Văn bản trong tin nhắn của bạn",
+            "sidebar": "Thanh bên",
+            "sidebar-foreground": "Văn bản thanh bên",
+            "sidebar-primary": "Mục đang chọn của thanh bên",
+            "sidebar-primary-foreground": "Văn bản trên mục đang chọn",
+            "sidebar-accent": "Di chuột trên thanh bên",
+            "sidebar-accent-foreground": "Văn bản khi di chuột trên thanh bên",
+            "sidebar-border": "Viền thanh bên",
+            "radius": "Bán kính góc bo",
+            "relief-solid": "Độ nổi của nút",
+            "relief-subtle": "Độ nổi của ô nhập"
+        },
+        "warnings": {
+            "title": "{count, plural, other {# điều cần kiểm tra}}",
+            "contrast": "{name} khó đọc trên {on} ({ratio}:1, nên đạt {least}:1)",
+            "status": "{name} trông giống màu trạng thái {status}",
+            "hint": "Vẫn có thể lưu: đây chỉ là gợi ý."
+        },
+        "fonts": {
+            "text": "Văn bản",
+            "heading": "Tiêu đề",
+            "code": "Mã",
+            "googleHint": "Phông chữ Google được sao chép sang máy chủ của chúng tôi khi bạn lưu: trình duyệt của khách hàng bạn không bao giờ gọi tới Google.",
+            "googlePlaceholder": "Tìm phông chữ",
+            "file": "Tải lên phông chữ",
+            "fileHint": "WOFF2, tối đa 2 MB.",
+            "fallback": "Tiếng Ả Rập và tiếng Do Thái giữ phông chữ riêng của chúng.",
+            "noResults": "Không có phông chữ phù hợp"
+        },
+        "css": {
+            "title": "CSS nâng cao",
+            "hint": "Được thêm sau giao diện, giữ nguyên như bạn viết. @import và liên kết tới các trang khác sẽ bị loại bỏ. Tối đa {max, number} ký tự.",
+            "risk": "Các quy tắc ở đây có thể làm hỏng ứng dụng của khách hàng bạn. Bảng điều khiển luôn đọc được, nên bạn có thể quay lại để sửa."
+        },
+        "transfer": {
+            "menu": "Nhập hoặc xuất",
+            "importJson": "Nhập giao diện JSON",
+            "pasteShadcn": "Dán giao diện shadcn",
+            "export": "Xuất dạng JSON",
+            "pasteTitle": "Dán giao diện shadcn",
+            "pasteDescription": "Các khối :root và .dark từ ui.shadcn.com/themes hoặc tweakcn, giữ nguyên.",
+            "pasteApply": "Áp dụng",
+            "pasteInvalid": "Không tìm thấy khối :root hoặc .dark",
+            "importInvalid": "Tệp này không phải là giao diện đã xuất."
+        },
+        "surfaces": {
+            "app": "Ứng dụng",
+            "auth": "Đăng nhập",
+            "components": "Thành phần",
+            "dialog": "Hộp thoại"
+        },
+        "split": "Chia đôi",
+        "groupHints": {
+            "backgrounds": "Trang, thẻ, menu và nút",
+            "text": "Mọi văn bản, trên từng nền",
+            "borders": "Đường kẻ, ô nhập và viền khi chọn",
+            "brand": "Màu của bạn: tín hiệu, huy hiệu, liên kết",
+            "status": "Hoàn tất, cảnh báo, đang chờ, lỗi",
+            "chat": "Bong bóng tin nhắn của khách hàng bạn",
+            "sidebar": "Cột bên trái của ứng dụng",
+            "radius": "Độ bo tròn của mọi góc",
+            "shadows": "Độ nổi của nút và ô nhập"
+        },
+        "previewTitle": "Xem trước",
+        "previewMode": "Sáng hoặc tối"
+    },
+    "templates": {
+        "title": "Mẫu",
+        "new": "Mẫu mới",
+        "empty": {
+            "title": "Chưa có mẫu nào",
+            "description": "Ghi lại các coworker bạn đã thiết lập một lần, rồi cài họ vào mọi workspace của khách hàng."
+        },
+        "board": "{name}, {count, plural, other {# coworker}}",
+        "noDescription": "Không có mô tả",
+        "coworkers": "{count, plural, other {# coworker}}",
+        "installs": "{count, plural, =0 {Chưa từng được cài} =1 {Đã cài một lần} other {Đã cài # lần}}",
+        "menu": "Thao tác cho {name}",
+        "recapture": "Ghi lại lần nữa",
+        "saved": "Đã lưu {name}. Hãy cung cấp nó cho khách hàng từ bảng điều khiển.",
+        "recaptureGone": "Workspace gốc đã bị xóa",
+        "delete": "Xóa",
+        "deleteConfirm": {
+            "title": "Xóa {name}?",
+            "description": "Khách hàng không thể cài nó nữa. Các coworker đã cài vẫn giữ nguyên.",
+            "confirm": "Xóa mẫu"
+        },
+        "reach": {
+            "label": "Ai có thể cài",
+            "internal": {
+                "label": "Nội bộ",
+                "summary": "Chỉ nhóm của bạn cài được"
+            },
+            "all": {
+                "label": "Mọi workspace",
+                "summary": "Có trong thư viện của mọi khách hàng"
+            },
+            "chosen": {
+                "label": "Workspace được chọn",
+                "summary": "Chỉ những workspace bạn chọn"
+            },
+            "chosenCount": "{count, plural, =0 {Không có workspace} other {# workspace}}",
+            "search": "Tìm workspace",
+            "noMatch": "Không có workspace phù hợp",
+            "dialogTitle": "Ai có thể cài {name}",
+            "dialogDescription": "Cài đặt tạo ra một bản sao: thay đổi ở đây không bao giờ ảnh hưởng đến các coworker đã cài."
+        },
+        "create": {
+            "title": "Mẫu mới",
+            "description": "Chọn workspace có các coworker mà template sẽ sao chép.",
+            "name": "Tên",
+            "namePlaceholder": "Lễ tân phòng khám nha khoa",
+            "summary": "Mô tả",
+            "summaryPlaceholder": "Những việc các coworker này làm cho khách hàng",
+            "source": "Ghi lại từ",
+            "coworkers": "{count, plural, other {# coworker}}",
+            "continue": "Chọn coworker"
+        },
+        "install": {
+            "title": "Cài vào {name}",
+            "description": "Mỗi mẫu thêm một bản sao các coworker của nó.",
+            "submit": "{count, plural, =0 {Cài} other {Cài # mẫu}}",
+            "started": "Đang cài vào {name}…",
+            "done": "Đã cài {count, plural, other {# coworker}} vào {name}"
+        }
+    }
+}
