@@ -40,6 +40,7 @@ describe('resolveLocale', () => {
         expect(matchLocale('vi-VN')).toBe('vi')
         expect(matchLocale('vi')).toBe('vi')
         expect(parseAcceptLanguage('vi-VN,vi;q=0.9,en-US;q=0.8')).toBe('vi')
+        expect(matchLocale('ja-JP')).toBe('ja')
         expect(parseAcceptLanguage('*, fr;q=0')).toBeNull()
     })
 
@@ -67,12 +68,13 @@ describe('resolveLocale', () => {
         expect(localeNativeName('uk')).toBe('Українська')
         expect(localeNativeName('nl')).toBe('Nederlands')
         expect(localeNativeName('vi')).toBe('Tiếng Việt')
+        expect(localeNativeName('ja')).toBe('日本語')
     })
 
     it('reads Arabic and Hebrew right to left, and only them', () => {
         expect(localeDirection('ar')).toBe('rtl')
         expect(localeDirection('he')).toBe('rtl')
-        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'en-XA'].map(localeDirection)).toEqual(Array(14).fill('ltr'))
+        expect(['en', 'fr', 'es', 'pt', 'de', 'tr', 'zh', 'zh-TW', 'ko', 'ro', 'uk', 'nl', 'vi', 'ja', 'en-XA'].map(localeDirection)).toEqual(Array(15).fill('ltr'))
     })
 
     it('names Chinese with its script for a model', () => {
@@ -84,6 +86,7 @@ describe('resolveLocale', () => {
         expect(languageName('uk')).toBe('Ukrainian')
         expect(languageName('nl')).toBe('Dutch')
         expect(languageName('vi')).toBe('Vietnamese')
+        expect(languageName('ja')).toBe('Japanese')
     })
 })
 

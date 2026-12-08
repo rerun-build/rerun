@@ -6,6 +6,7 @@ import english from 'i18n-iso-countries/langs/en.json'
 import spanish from 'i18n-iso-countries/langs/es.json'
 import french from 'i18n-iso-countries/langs/fr.json'
 import hebrew from 'i18n-iso-countries/langs/he.json'
+import japanese from 'i18n-iso-countries/langs/ja.json'
 import korean from 'i18n-iso-countries/langs/ko.json'
 import dutch from 'i18n-iso-countries/langs/nl.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
@@ -33,6 +34,7 @@ countries.registerLocale(hebrew)
 countries.registerLocale(korean)
 countries.registerLocale(romanian)
 countries.registerLocale(ukrainian)
+countries.registerLocale(japanese)
 // The Dutch and Vietnamese lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng quốc
 // Hoa Kỳ"): the picker shows the everyday one.
 function withEverydayNames({ locale, countries: names }: { locale: string; countries: Record<string, string | string[]> }) {
@@ -65,10 +67,26 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     uk: { AC: 'Острів Вознесіння', TA: 'Тристан-да-Кунья' },
     nl: { AC: 'Ascension', TA: 'Tristan da Cunha' },
     vi: { AC: 'Đảo Ascension', TA: 'Tristan da Cunha' },
+    ja: { AC: 'アセンション島', TA: 'トリスタン・ダ・クーニャ' },
 }
 
-// i18n-iso-countries only has European Portuguese: these are the names Brazil writes differently.
+// Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so
+// these are the names Brazil writes differently, and its Japanese list gives the official long names.
 const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>>>> = {
+    ja: {
+        BN: 'ブルネイ',
+        BO: 'ボリビア',
+        CN: '中国',
+        IR: 'イラン',
+        KP: '北朝鮮',
+        KR: '韓国',
+        LA: 'ラオス',
+        MD: 'モルドバ',
+        RU: 'ロシア',
+        SY: 'シリア',
+        SZ: 'エスワティニ',
+        VE: 'ベネズエラ',
+    },
     pt: {
         AM: 'Armênia',
         BA: 'Bósnia e Herzegovina',

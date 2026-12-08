@@ -74,6 +74,7 @@ describe('targetLocales', () => {
         expect(targetLocales()).toContain('uk')
         expect(targetLocales()).toContain('nl')
         expect(targetLocales()).toContain('vi')
+        expect(targetLocales()).toContain('ja')
         expect(targetLocales()).not.toContain('en')
     })
 })

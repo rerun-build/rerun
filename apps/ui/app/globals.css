@@ -780,10 +780,25 @@ html[data-desktop-shell] :is([data-radix-popper-content-wrapper], [role='dialog'
   --font-han: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic";
 }
 
+/* Kanji take the Japanese cut of the system fonts, never the mainland Chinese glyph shapes, and the
+   Han faces of the stack carry no kana. */
+:lang(ja) {
+  --font-han: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP";
+}
+
 /* In the base layer, so `break-all` and `wrap-anywhere` still win on the elements that ask for them. */
 @layer base {
   :lang(ko) {
     word-break: keep-all;
     overflow-wrap: break-word;
+  }
+
+  /* A Japanese line never opens on ー or a small kana, and a title breaks between phrases (Chrome). */
+  :lang(ja) {
+    line-break: strict;
+  }
+
+  :lang(ja) :is(h1, h2, h3) {
+    word-break: auto-phrase;
   }
 }

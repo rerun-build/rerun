@@ -1,0 +1,7 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerunはメッセージに写真を添付するために写真ライブラリを使用します。",
+        "NSCameraUsageDescription": "Rerunはメッセージに写真を添付するためにカメラを使用します。",
+        "NSMicrophoneUsageDescription": "Rerunはボイスメッセージを録音するためにマイクを使用します。"
+    }
+}
