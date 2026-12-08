@@ -41,9 +41,9 @@ describe('customEndpointFetch', () => {
     })
 
     it('leaves any other answer untouched', async () => {
-        const rateLimited = await customEndpointFetch(answering(429, '{"error":"slow down"}') as unknown as typeof fetch)('https://api.x.ai/v1/chat/completions')
-        expect(rateLimited.status).toBe(429)
-        expect(await rateLimited.text()).toBe('{"error":"slow down"}')
+        const down = await customEndpointFetch(answering(500, '{"error":"down"}') as unknown as typeof fetch)('https://api.x.ai/v1/chat/completions')
+        expect(down.status).toBe(500)
+        expect(await down.text()).toBe('{"error":"down"}')
 
         const ok = await customEndpointFetch(answering(200, '{"ok":true}') as unknown as typeof fetch)('https://api.x.ai/v1/chat/completions')
         expect(await ok.text()).toBe('{"ok":true}')
@@ -54,6 +54,89 @@ describe('customEndpointFetch', () => {
         await customEndpointFetch(inner as unknown as typeof fetch)('http://localhost:11434/v1/chat/completions')
         const init = (inner.mock.calls[0] as unknown as [string, RequestInit & { dispatcher?: unknown }])[1]
         expect(init.dispatcher).toBeDefined()
+    })
+})
+
+describe('customEndpointFetch on a 429', () => {
+    const RATE_LIMITED = '{"error":{"code":"429","message":"exceeded token rate limit"}}'
+    const url = 'https://gpt.openai.azure.com/openai/v1/chat/completions'
+
+    // Each call takes the next answer: the headers of a 429, or 'ok' for a 200.
+    function answeringInTurn(...answers: Array<Record<string, string> | 'ok'>) {
+        return vi.fn(async () => {
+            const next = answers.shift() ?? 'ok'
+            if (next === 'ok') return new Response('{"ok":true}', { status: 200, headers: { 'Content-Type': 'application/json' } })
+            return new Response(RATE_LIMITED, { status: 429, headers: { 'Content-Type': 'application/json', ...next } })
+        })
+    }
+
+    async function fetchThrough(inner: ReturnType<typeof answeringInTurn>, signal?: AbortSignal) {
+        const waits: number[] = []
+        const response = await customEndpointFetch(inner as unknown as typeof fetch, async ms => void waits.push(ms))(url, { method: 'POST', body: '{}', signal })
+        return { response, waits, requests: inner.mock.calls.length }
+    }
+
+    it('waits what the server asks for and goes through once the quota refills', async () => {
+        const { response, waits, requests } = await fetchThrough(answeringInTurn({ 'retry-after': '20' }, { 'retry-after': '20' }, { 'retry-after': '20' }, 'ok'))
+        expect(response.status).toBe(200)
+        expect(waits).toEqual([20_000, 20_000, 20_000])
+        expect(requests).toBe(4)
+    })
+
+    it('reads retry-after-ms first', async () => {
+        const { waits } = await fetchThrough(answeringInTurn({ 'retry-after-ms': '3500', 'retry-after': '4' }, 'ok'))
+        expect(waits).toEqual([3_500])
+    })
+
+    it('waits a little even when the server asks for nothing', async () => {
+        const { waits } = await fetchThrough(answeringInTurn({ 'retry-after': '0' }, 'ok'))
+        expect(waits).toEqual([2_000])
+    })
+
+    it('hands the 429 over at once when the server asks past its patience', async () => {
+        const { response, waits, requests } = await fetchThrough(answeringInTurn({ 'retry-after': '90' }, 'ok'))
+        expect(response.status).toBe(429)
+        expect(await response.text()).toBe(RATE_LIMITED)
+        expect(waits).toEqual([])
+        expect(requests).toBe(1)
+    })
+
+    it('backs off further when the server keeps asking for nothing', async () => {
+        const { waits } = await fetchThrough(answeringInTurn({ 'retry-after': '0' }, { 'retry-after': '0' }, { 'retry-after': '0' }, 'ok'))
+        expect(waits).toEqual([2_000, 4_000, 8_000])
+    })
+
+    it('hands a spent account over at once', async () => {
+        const spent = '{"error":{"code":"insufficient_quota","message":"You exceeded your current quota."}}'
+        const inner = vi.fn(async () => new Response(spent, { status: 429, headers: { 'Content-Type': 'application/json' } }))
+        const { response, waits, requests } = await fetchThrough(inner as unknown as ReturnType<typeof answeringInTurn>)
+        expect(response.status).toBe(429)
+        expect(await response.text()).toBe(spent)
+        expect(waits).toEqual([])
+        expect(requests).toBe(1)
+    })
+
+    it('backs off on its own without a header', async () => {
+        const { waits } = await fetchThrough(answeringInTurn({}, {}, 'ok'))
+        expect(waits).toEqual([2_000, 4_000])
+    })
+
+    it('hands the 429 over once its patience is spent', async () => {
+        const { response, waits, requests } = await fetchThrough(answeringInTurn({ 'retry-after': '30' }, { 'retry-after': '30' }, { 'retry-after': '30' }, 'ok'))
+        expect(response.status).toBe(429)
+        expect(await response.text()).toBe(RATE_LIMITED)
+        expect(waits).toEqual([30_000, 30_000])
+        expect(requests).toBe(3)
+    })
+
+    it('stops waiting when the run is stopped', async () => {
+        const inner = answeringInTurn({ 'retry-after': '20' }, 'ok')
+        const stop = new AbortController()
+        const waiting = customEndpointFetch(inner as unknown as typeof fetch)(url, { method: 'POST', body: '{}', signal: stop.signal })
+        await vi.waitFor(() => expect(inner).toHaveBeenCalledTimes(1))
+        stop.abort()
+        await expect(waiting).rejects.toMatchObject({ name: 'AbortError' })
+        expect(inner).toHaveBeenCalledTimes(1)
     })
 })
 

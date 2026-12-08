@@ -158,6 +158,13 @@ If the model answers but forgets its instructions, its context is too small. See
 
 The server of a **Custom endpoint** connection answered 402 (Payment Required). The message ends with what the server said, for example that its account has used all its credits or reached its spending limit. This is the account at that provider, not your Rerun credit: add credits there, or pick another model for the coworker.
 
+## A coworker on your own model stops on "exceeded token rate limit"
+
+The server of a **Custom endpoint** connection answered 429 (Too Many Requests): its quota of tokens or requests per minute was spent, often by several coworkers on the same deployment. The engine waits as long as the server asks (`Retry-After`, at least 2 seconds, twice as long each time the quota is still spent) and sends the request again, for up to a minute, three times over. The coworker stops only when the quota stays spent for about three minutes. It stops at once when the server asks to wait more than a minute, or says the account has no credit left (`insufficient_quota`): waiting would not help, add credits at the provider.
+
+- Raise the deployment's tokens-per-minute quota at the provider. On Azure, the models behind `model-router` have quotas of their own, often lower than the router's.
+- Or spread the coworkers over several deployments or connections.
+
 ## A coworker on OpenCode answers "Blocked by your OpenCode settings" or "No OpenCode Go subscription"
 
 OpenCode turned the model away because of the OpenCode account, not Rerun:

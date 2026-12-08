@@ -1,4 +1,5 @@
-import { CUSTOM_ENDPOINT_REFUSED } from '@rerun/contracts'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { CUSTOM_ENDPOINT_REFUSED, SUBSCRIPTION_LIMIT } from '@rerun/contracts'
 import { Agent as UndiciAgent } from 'undici'
 import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
 
@@ -93,12 +94,51 @@ async function withStringContentsResponse(response: Response): Promise<Response>
     return response
 }
 
+// A deployment behind a tokens-per-minute quota (Azure, a gateway) shares it between every coworker on
+// it: the SDK's three attempts, a few seconds apart, never let it refill. The wait the server asks for
+// is taken here, within about one quota window, before the SDK sees the 429 at all.
+const RATE_LIMIT_PATIENCE_MS = 60_000
+const RATE_LIMIT_MIN_WAIT_MS = 2_000
+
+type Wait = (ms: number, signal?: AbortSignal | null) => Promise<void>
+
+const waitOrStop: Wait = (ms, signal) => sleep(ms, undefined, signal ? { signal } : undefined)
+
+function retryAfterMs(headers: Headers): number | null {
+    const ms = Number.parseFloat(headers.get('retry-after-ms') ?? '')
+    if (Number.isFinite(ms)) return ms
+    const retryAfter = headers.get('retry-after')
+    if (!retryAfter) return null
+    const seconds = Number.parseFloat(retryAfter)
+    if (Number.isFinite(seconds)) return seconds * 1_000
+    const at = Date.parse(retryAfter)
+    return Number.isNaN(at) ? null : at - Date.now()
+}
+
+async function waitingOutRateLimits(send: () => Promise<Response>, signal: AbortSignal | null | undefined, wait: Wait): Promise<Response> {
+    let waitedMs = 0
+    let backoffMs = RATE_LIMIT_MIN_WAIT_MS
+    for (;;) {
+        const response = await send()
+        if (response.status !== 429) return response
+        // Azure can ask for 0 s and answer the next request with the same 429: the backoff grows anyway.
+        // A wait past the patience, or a spent account, is not lifted by waiting: the 429 goes on at once.
+        const delayMs = Math.max(retryAfterMs(response.headers) ?? 0, backoffMs)
+        if (waitedMs + delayMs > RATE_LIMIT_PATIENCE_MS) return response
+        if (SUBSCRIPTION_LIMIT.test(await response.clone().text())) return response
+        await response.body?.cancel()
+        await wait(delayMs, signal)
+        waitedMs += delayMs
+        backoffMs *= 2
+    }
+}
+
 // xAI answers a spent account with `{ error: "<sentence>" }`, which the OpenAI SDK skips for the bare
 // "Payment Required", and the chat reads that as Rerun credits used up. What a 402 means is up to
 // each server, so its own words are kept, under a sentence the chat shows as it is.
-export function customEndpointFetch(inner: typeof fetch = fetch): typeof fetch {
+export function customEndpointFetch(inner: typeof fetch = fetch, wait: Wait = waitOrStop): typeof fetch {
     return async (input, init) => {
-        const response = await inner(input, { ...init, dispatcher: customEndpointDispatcher } as RequestInit)
+        const response = await waitingOutRateLimits(() => inner(input, { ...init, dispatcher: customEndpointDispatcher } as RequestInit), init?.signal, wait)
         if (response.status !== 402) return withStringContentsResponse(response)
         const text = await response.text()
         return refusalResponse(response, text, `${CUSTOM_ENDPOINT_REFUSED}: ${reasonOf(text, response.statusText)}`, 'custom')
