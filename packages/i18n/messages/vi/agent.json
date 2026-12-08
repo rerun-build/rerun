@@ -171,7 +171,8 @@
         "emptyTitle": "Chưa có máy chủ MCP",
         "emptyDescription": "Máy chủ MCP cho coworker thêm công cụ ngoài các ứng dụng tích hợp sẵn. Hãy thêm một máy chủ để mở rộng khả năng của nó.",
         "appBadge": "Ứng dụng",
-        "count": "{count, plural, other {# máy chủ MCP}}"
+        "count": "{count, plural, other {# máy chủ MCP}}",
+        "summaryOnComputer": "{command} · trên {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Không dò được nhà cung cấp",
@@ -222,7 +223,8 @@
         "transportGuessed": "Suy ra từ địa chỉ",
         "incomplete": "Hãy đặt tên và nhập lệnh hoặc địa chỉ cho mỗi máy chủ",
         "duplicateName": "Có hai server cùng tên \"{name}\"",
-        "addServers": "Thêm {count} server"
+        "addServers": "Thêm {count} server",
+        "runsOnHelper": "Khởi động trên máy tính đó khi ứng dụng {brand} đang chạy ở đó, nếu cài đặt của máy cho phép chương trình này."
     },
     "mcpVariableToken": {
         "editVariable": "Sửa biến {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Chạy một lệnh thay thế, không dùng model",
             "instructionInstead": "Viết hướng dẫn thay thế",
-            "runsOn": "Chạy trên",
-            "workspaceMachine": "Máy của workspace",
-            "linkedComputer": "{name} (máy tính đã liên kết)",
-            "unlinkedComputer": "Một máy tính không còn liên kết",
             "onlineOnly": "Chỉ chạy khi máy tính này đang trực tuyến.",
             "command": "Lệnh",
             "folder": "Thư mục",

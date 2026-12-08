@@ -171,7 +171,8 @@
         "emptyTitle": "Nenhum servidor MCP ainda",
         "emptyDescription": "Servidores MCP dão ao seu coworker ferramentas extras além dos apps nativos. Adicione um para ampliar o que ele pode fazer.",
         "appBadge": "App",
-        "count": "{count, plural, one {# servidor MCP} other {# servidores MCP}}"
+        "count": "{count, plural, one {# servidor MCP} other {# servidores MCP}}",
+        "summaryOnComputer": "{command} · em {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Falha na descoberta",
@@ -222,7 +223,8 @@
         "transportGuessed": "Deduzido do endereço",
         "incomplete": "Dê a cada servidor um nome e um comando ou um endereço",
         "duplicateName": "Dois servidores se chamam \"{name}\"",
-        "addServers": "Adicionar {count} servidores"
+        "addServers": "Adicionar {count} servidores",
+        "runsOnHelper": "Inicia nesse computador enquanto o app {brand} estiver aberto nele, se as configurações dele permitirem o programa."
     },
     "mcpVariableToken": {
         "editVariable": "Editar variável {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Executar um comando em vez disso, sem modelo",
             "instructionInstead": "Escrever uma instrução em vez disso",
-            "runsOn": "Executa em",
-            "workspaceMachine": "Máquina do workspace",
-            "linkedComputer": "{name} (computador vinculado)",
-            "unlinkedComputer": "Um computador que não está mais vinculado",
             "onlineOnly": "Executa só enquanto este computador estiver online.",
             "command": "Comando",
             "folder": "Pasta",

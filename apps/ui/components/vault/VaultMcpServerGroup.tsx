@@ -30,6 +30,7 @@ function formOfEntry(server: EntryServer, name: string, unchanged: string): Vaul
         target,
         headers: headers.length > 0 ? headers : [EMPTY_HEADER],
         env: kept(server.env),
+        runsOn: server.runsOn ?? null,
         pasted: { text: target, url: server.url, transport: server.url ? (server.transport ?? 'http') : 'stdio', command: server.command, args: server.args },
     }
 }
@@ -52,7 +53,7 @@ function VaultEditMcp({ entry, server, onDone, onCancel }: { entry: VaultEntryVi
     })()
 
     const save = async () => {
-        const input = { name: form.name.trim(), ...where, headers: form.headers, env: form.env }
+        const input = { name: form.name.trim(), ...where, headers: form.headers, env: form.env, ...('command' in where ? { runsOn: form.runsOn ?? null } : {}) }
         if (!('url' in where)) {
             check.setPending(true)
             check.setError(null)
@@ -69,7 +70,7 @@ function VaultEditMcp({ entry, server, onDone, onCancel }: { entry: VaultEntryVi
 
     return (
         <div className="space-y-4">
-            <VaultMcpFields form={form} headers={form.headers} env={form.env} check={check} onName={name => setForm(current => ({ ...current, name }))} onTarget={target => update({ target })} onSecrets={update} editableRows />
+            <VaultMcpFields form={form} headers={form.headers} env={form.env} check={check} onName={name => setForm(current => ({ ...current, name }))} onTarget={target => update({ target })} onSecrets={update} onRunsOn={runsOn => update({ runsOn })} editableRows />
             {check.outage ? (
                 <div className="flex justify-end">
                     <Button size="sm" onClick={() => void onDone()}>

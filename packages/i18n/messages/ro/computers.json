@@ -107,5 +107,11 @@
         "cancel": "Anulați",
         "link": "Conectați",
         "linked": "Conectat. Coworkerii îl găsesc ca #{handle}"
+    },
+    "computerSelect": {
+        "label": "Rulează pe",
+        "workspaceMachine": "Mașina spațiului de lucru",
+        "linkedComputer": "{name} (computer asociat)",
+        "unlinkedComputer": "Un computer care nu mai este asociat"
     }
 }

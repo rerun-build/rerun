@@ -61,7 +61,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
     const list = useRoutines({ load: loadRoutines, agentId, onRunStarted: (routine, sessionId, runId) => onOpenSession(sessionId, routine.name, runId) })
     const schedulesRefreshKey = useBoardStore(s => s.schedulesRefreshKey)
     const { computers } = useMentionComputers()
-    const tScript = useTranslations('agent.agentPanelScheduled.script')
+    const tPlace = useTranslations('computers.computerSelect')
 
     // A routine opened from elsewhere lands on its editor, on the render that carries the request.
     const requestedFocus = focusSlug ?? null
@@ -138,10 +138,10 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
     const openEditor = (routine: WorkspaceRoutine) => setView({ mode: 'edit', slug: routine.slug })
     const placeOf = (routine: WorkspaceRoutine) => {
         if (routine.kind !== 'script') return undefined
-        if (!routine.runsOn) return tScript('workspaceMachine')
+        if (!routine.runsOn) return tPlace('workspaceMachine')
         // Unread, the list would call every computer unlinked.
         if (!computers) return undefined
-        return computers.find(computer => computer.id === routine.runsOn)?.name ?? tScript('unlinkedComputer')
+        return computers.find(computer => computer.id === routine.runsOn)?.name ?? tPlace('unlinkedComputer')
     }
     const routines = list.routines.map(routine => ({ ...routine, place: placeOf(routine) }))
     const newButton = (

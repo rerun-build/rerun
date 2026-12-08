@@ -107,5 +107,11 @@
         "cancel": "إلغاء",
         "link": "ربط",
         "linked": "تم الربط. يصل إليه الزملاء باسم #{handle}"
+    },
+    "computerSelect": {
+        "label": "يعمل على",
+        "workspaceMachine": "جهاز مساحة العمل",
+        "linkedComputer": "{name} (حاسوب مرتبط)",
+        "unlinkedComputer": "حاسوب لم يعد مرتبطًا"
     }
 }

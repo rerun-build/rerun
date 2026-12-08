@@ -4,6 +4,7 @@ import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
 import { McpJsonPasteSlot, McpPastedServers, PASTED_FIELD_TINT, useMcpJsonPaste } from '@/components/agent/McpJsonPaste'
 import { McpVarTextarea } from '@/components/agent/McpVarTextarea'
+import { ComputerSelect } from '@/components/computers/ComputerSelect'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -24,7 +25,7 @@ const VARIABLE_TOKEN = '${NAME}'
 
 type Transport = EngineMcpServer['transport']
 
-type ServerForm = { name: string; transport: Transport; command: string; argsText: string; url: string; envText: string; headersText: string }
+type ServerForm = { name: string; transport: Transport; command: string; argsText: string; url: string; envText: string; headersText: string; runsOn: string | null }
 
 const parseArgs = (text: string): string[] => text.split('\n').map(a => a.trim()).filter(Boolean)
 
@@ -53,6 +54,7 @@ function formOf(server: EngineMcpServer | undefined): ServerForm {
         url: server?.url ?? '',
         envText: pairsText(server?.env),
         headersText: pairsText(server?.headers),
+        runsOn: server?.runsOn ?? null,
     }
 }
 
@@ -64,6 +66,7 @@ const formOfPasted = (server: ParsedMcpServer): ServerForm => ({
     url: server.url ?? '',
     envText: pairsText(server.env),
     headersText: pairsText(server.headers),
+    runsOn: null,
 })
 
 // Secrets leave the config for the agent's keys: the config keeps a ${VAR} the engine resolves.
@@ -81,7 +84,7 @@ function buildServer(form: ServerForm, previous?: EngineMcpServer): { server: En
             args: stdioArgs?.value ?? [],
             env: env.value,
             headers: headers?.value ?? (isStdio ? (previous?.headers ?? {}) : {}),
-            ...(isStdio ? { command: form.command.trim() || undefined } : { url: httpUrl?.value || undefined }),
+            ...(isStdio ? { command: form.command.trim() || undefined, ...(form.runsOn ? { runsOn: form.runsOn } : {}) } : { url: httpUrl?.value || undefined }),
         },
         keys: { ...stdioArgs?.keys, ...httpUrl?.keys, ...env.keys, ...headers?.keys },
     }
@@ -208,6 +211,7 @@ export function McpServerEditor({
                     <>
                         <Input label={t('command')} hideRequired disabled={fieldsLocked} value={form.command} onChange={e => updateForm({ command: e.target.value })} onPaste={onFieldPaste} placeholder="npx" className={cn('h-8 font-mono text-sm', tint)} />
                         {canPaste && <McpJsonPasteSlot paste={paste} />}
+                        <ComputerSelect value={form.runsOn} onChange={runsOn => updateForm({ runsOn })} helperText={form.runsOn ? t('runsOnHelper') : undefined} disabled={fieldsLocked} hiddenWithoutComputers />
                         <McpVarTextarea
                             label={t('arguments')}
                             helperText={fieldsLocked ? t('argumentsHelper') : t('argumentsHelperEditable', { token: VARIABLE_TOKEN })}

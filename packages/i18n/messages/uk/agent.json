@@ -171,7 +171,8 @@
         "emptyTitle": "Серверів MCP ще немає",
         "emptyDescription": "Сервери MCP дають колезі додаткові інструменти понад вбудовані застосунки. Додайте сервер, щоб розширити його можливості.",
         "appBadge": "Застосунок",
-        "count": "{count, plural, one {# сервер MCP} few {# сервери MCP} many {# серверів MCP} other {# сервера MCP}}"
+        "count": "{count, plural, one {# сервер MCP} few {# сервери MCP} many {# серверів MCP} other {# сервера MCP}}",
+        "summaryOnComputer": "{command} · на {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Не вдалося знайти провайдера",
@@ -222,7 +223,8 @@
         "transportGuessed": "Визначено за адресою",
         "incomplete": "Вкажіть для кожного сервера назву та команду або адресу",
         "duplicateName": "Два сервери мають назву \"{name}\"",
-        "addServers": "Додати {count, plural, one {# сервер} few {# сервери} many {# серверів} other {# сервера}}"
+        "addServers": "Додати {count, plural, one {# сервер} few {# сервери} many {# серверів} other {# сервера}}",
+        "runsOnHelper": "Запускається на цьому комп'ютері, поки там працює застосунок {brand}, якщо його налаштування дозволяють програму."
     },
     "mcpVariableToken": {
         "editVariable": "Змінити змінну {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Виконати команду, без моделі",
             "instructionInstead": "Написати інструкцію",
-            "runsOn": "Де виконується",
-            "workspaceMachine": "Машина робочого простору",
-            "linkedComputer": "{name} (привʼязаний компʼютер)",
-            "unlinkedComputer": "Компʼютер, який більше не привʼязаний",
             "onlineOnly": "Виконується, лише коли цей компʼютер онлайн.",
             "command": "Команда",
             "folder": "Папка",

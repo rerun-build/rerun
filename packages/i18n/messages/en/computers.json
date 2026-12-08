@@ -114,5 +114,11 @@
         "cancel": "Cancel",
         "link": "Link",
         "linked": "Linked. Coworkers reach it as #{handle}"
+    },
+    "computerSelect": {
+        "label": "Runs on",
+        "workspaceMachine": "Workspace machine",
+        "linkedComputer": "{name} (linked computer)",
+        "unlinkedComputer": "A computer no longer linked"
     }
 }

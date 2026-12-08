@@ -171,7 +171,8 @@
         "emptyTitle": "还没有 MCP 服务器",
         "emptyDescription": "MCP 服务器能在内置应用之外为同事提供更多工具。添加一个，扩展它的能力。",
         "appBadge": "应用",
-        "count": "{count, plural, other {# 个 MCP 服务器}}"
+        "count": "{count, plural, other {# 个 MCP 服务器}}",
+        "summaryOnComputer": "{command} · 在 {computer} 上"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "发现失败",
@@ -222,7 +223,8 @@
         "transportGuessed": "根据地址推断",
         "incomplete": "请为每个服务器填写名称以及命令或地址",
         "duplicateName": "有两个服务器都名为“{name}”",
-        "addServers": "添加 {count} 个服务器"
+        "addServers": "添加 {count} 个服务器",
+        "runsOnHelper": "在该电脑上运行 {brand} 应用时启动，前提是其设置允许该程序。"
     },
     "mcpVariableToken": {
         "editVariable": "编辑变量 {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "改为运行命令，不使用模型",
             "instructionInstead": "改为编写指令",
-            "runsOn": "运行位置",
-            "workspaceMachine": "工作区机器",
-            "linkedComputer": "{name}（已关联的电脑）",
-            "unlinkedComputer": "已不再关联的电脑",
             "onlineOnly": "仅在这台电脑在线时运行。",
             "command": "命令",
             "folder": "文件夹",

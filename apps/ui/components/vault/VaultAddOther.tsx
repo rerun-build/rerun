@@ -112,7 +112,10 @@ function secretsOf(form: VaultMcpForm): { headers: Pair[]; env: Pair[] } {
     return { headers: [EMPTY_HEADER], env: [] }
 }
 
-const inputOf = (form: VaultMcpForm) => ({ name: form.name.trim(), ...whereOf(form), ...secretsOf(form) })
+function inputOf(form: VaultMcpForm) {
+    const where = whereOf(form)
+    return { name: form.name.trim(), ...where, ...secretsOf(form), ...('command' in where && form.runsOn ? { runsOn: form.runsOn } : {}) }
+}
 
 // A custom MCP server: an address (or a command the box starts) and, when it takes a key, the header
 // that carries it. A server with no key signs in from the entry once added. A pasted JSON config can
@@ -189,6 +192,7 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
                     updateForm({ target })
                 }}
                 onSecrets={editSecrets}
+                onRunsOn={runsOn => updateForm({ runsOn })}
                 onFieldPaste={paste.onFieldPaste}
                 belowTarget={<McpJsonPasteSlot paste={paste} idleLabel={tPaste('linkVault')} />}
             />

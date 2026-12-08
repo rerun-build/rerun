@@ -107,5 +107,11 @@
         "cancel": "ביטול",
         "link": "לקשר",
         "linked": "מקושר. העמיתים פונים אליו בתור #{handle}"
+    },
+    "computerSelect": {
+        "label": "רץ על",
+        "workspaceMachine": "מכונת סביבת העבודה",
+        "linkedComputer": "{name} (מחשב מקושר)",
+        "unlinkedComputer": "מחשב שכבר לא מקושר"
     }
 }

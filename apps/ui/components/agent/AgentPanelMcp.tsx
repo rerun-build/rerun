@@ -4,6 +4,7 @@ import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { getAgentDetailAction, patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { McpServerEditor } from '@/components/agent/McpServerEditor'
+import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { CustomMcpRow } from '@/components/services/CustomMcpRow'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
@@ -53,6 +54,12 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const [error, setError] = useState<string | null>(null)
     const errorText = useErrorText()
     const canManage = useCanManageAgent(agentId)
+    const { computers } = useMentionComputers()
+    // A stdio server started on a linked computer says which one, by the handle the chat names it with.
+    const summaryOf = (server: EngineMcpServer) => {
+        const computer = server.runsOn ? computers?.find(candidate => candidate.id === server.runsOn) : undefined
+        return computer ? t('summaryOnComputer', { command: serverSummary(server), computer: `#${computer.handle}` }) : serverSummary(server)
+    }
 
     const load = useCallback(async () => {
         setLoading(true)
@@ -193,7 +200,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                                             server={customServer}
                                             status={statuses.get(s.name)}
                                             statusLoading={statusesLoading}
-                                            description={serverSummary(s)}
+                                            description={summaryOf(s)}
                                             onConnect={() => setView({ mode: 'connect', server: customServer, popup: openPendingSignInPopup(customServer.displayName, tServices('signInPopup.connecting', { name: customServer.displayName })) })}
                                             onEdit={() => setView({ mode: 'edit', index: i, readOnly: false })}
                                             onRemove={() => void removeServer(s.name)}
@@ -207,7 +214,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                                         leading={<Icon {...(owner ? serviceIconProps(owner.icon, owner.category) : { icon: PlugIcon })} size="sm" />}
                                         onClick={() => setView({ mode: 'edit', index: i, readOnly: fromApp })}
                                         title={s.name}
-                                        description={serverSummary(s)}
+                                        description={summaryOf(s)}
                                         meta={
                                             fromApp ? (
                                                 <Badge size="xs" tone="neutral" glow={false} leading={<BlocksIcon className="size-2.5" />}>

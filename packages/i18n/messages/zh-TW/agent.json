@@ -171,7 +171,8 @@
         "emptyTitle": "還沒有 MCP 伺服器",
         "emptyDescription": "MCP 伺服器可為同事提供內建應用程式以外的工具。新增一個來擴充它能做的事。",
         "appBadge": "應用程式",
-        "count": "{count, plural, other {# 個 MCP 伺服器}}"
+        "count": "{count, plural, other {# 個 MCP 伺服器}}",
+        "summaryOnComputer": "{command} · 在 {computer} 上"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "探索失敗",
@@ -222,7 +223,8 @@
         "transportGuessed": "根據位址推測",
         "incomplete": "請為每個伺服器提供名稱，以及指令或位址",
         "duplicateName": "有兩個伺服器都叫「{name}」",
-        "addServers": "新增 {count} 個伺服器"
+        "addServers": "新增 {count} 個伺服器",
+        "runsOnHelper": "在該電腦上執行 {brand} App 時啟動，前提是其設定允許該程式。"
     },
     "mcpVariableToken": {
         "editVariable": "編輯變數 {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "改為執行指令，不使用模型",
             "instructionInstead": "改為撰寫指示",
-            "runsOn": "執行位置",
-            "workspaceMachine": "工作區機器",
-            "linkedComputer": "{name}（已連結的電腦）",
-            "unlinkedComputer": "已不再連結的電腦",
             "onlineOnly": "僅在這台電腦連線時執行。",
             "command": "指令",
             "folder": "資料夾",

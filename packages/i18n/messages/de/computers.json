@@ -107,5 +107,11 @@
         "cancel": "Abbrechen",
         "link": "Verknüpfen",
         "linked": "Verknüpft. Coworker erreichen ihn als #{handle}"
+    },
+    "computerSelect": {
+        "label": "Läuft auf",
+        "workspaceMachine": "Workspace-Maschine",
+        "linkedComputer": "{name} (verknüpfter Computer)",
+        "unlinkedComputer": "Ein nicht mehr verknüpfter Computer"
     }
 }

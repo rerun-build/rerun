@@ -115,6 +115,18 @@ describe('editVaultMcp', () => {
         expect(vi.mocked(patchVaultItem).mock.calls[1][2]).toEqual({ name: 'Company docs', mcpServers: WITH_KEY.mcpServers, oauth: null, status: 'active' })
     })
 
+    // RER-820: a command started on a linked computer stays there through an edit that does not move it.
+    it('keeps the computer a command runs on, and moves it back to the workspace machine when asked', async () => {
+        const resolve = { ...WITH_KEY, id: 'resolve', name: 'Resolve', mcpServers: [{ name: 'resolve', command: 'node', args: ['resolve-mcp.mjs'], env: {}, headers: {}, runsOn: 'studio-mac-id' }], envKeys: [] }
+        vi.mocked(getVaultItem).mockResolvedValue(resolve as never)
+        await editVaultMcp('resolve', { name: 'Resolve', command: 'node', args: ['resolve-mcp.mjs', '--verbose'] })
+        expect(edited()).toMatchObject({ mcpServers: [{ command: 'node', args: ['resolve-mcp.mjs', '--verbose'], runsOn: 'studio-mac-id' }] })
+
+        vi.mocked(patchVaultItem).mockClear()
+        await editVaultMcp('resolve', { name: 'Resolve', command: 'node', args: ['resolve-mcp.mjs'], runsOn: null })
+        expect(edited().mcpServers).toEqual([{ name: 'resolve', command: 'node', args: ['resolve-mcp.mjs'], headers: {}, env: {} }])
+    })
+
     it('refuses a name too long before writing anything', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce(WITH_KEY as never)
         await expect(editVaultMcp('docs', { name: 'x'.repeat(121), url: 'https://docs2.acme.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer new' }] })).rejects.toThrow()

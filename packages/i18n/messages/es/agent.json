@@ -171,7 +171,8 @@
         "emptyTitle": "Aún no hay servidores MCP",
         "emptyDescription": "Los servidores MCP dan a tu coworker herramientas extra además de las apps integradas. Añade uno para ampliar lo que puede hacer.",
         "appBadge": "App",
-        "count": "{count, plural, one {# servidor MCP} other {# servidores MCP}}"
+        "count": "{count, plural, one {# servidor MCP} other {# servidores MCP}}",
+        "summaryOnComputer": "{command} · en {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Falló el descubrimiento",
@@ -222,7 +223,8 @@
         "transportGuessed": "Deducido de la dirección",
         "incomplete": "Dale a cada servidor un nombre y un comando o una dirección",
         "duplicateName": "Dos servidores se llaman \"{name}\"",
-        "addServers": "Añadir {count} servidores"
+        "addServers": "Añadir {count} servidores",
+        "runsOnHelper": "Se inicia en ese ordenador mientras la app de {brand} esté abierta en él, si su configuración permite el programa."
     },
     "mcpVariableToken": {
         "editVariable": "Editar la variable {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Ejecutar un comando en su lugar, sin modelo",
             "instructionInstead": "Escribir una instrucción en su lugar",
-            "runsOn": "Se ejecuta en",
-            "workspaceMachine": "Máquina del espacio de trabajo",
-            "linkedComputer": "{name} (ordenador vinculado)",
-            "unlinkedComputer": "Un ordenador que ya no está vinculado",
             "onlineOnly": "Solo se ejecuta mientras este ordenador está en línea.",
             "command": "Comando",
             "folder": "Carpeta",

@@ -171,7 +171,8 @@
         "emptyTitle": "עדיין אין שרתי MCP",
         "emptyDescription": "שרתי MCP נותנים לעמית שלך כלים נוספים מעבר לאפליקציות המובנות. אפשר להוסיף אחד כדי להרחיב את מה שהוא יכול לעשות.",
         "appBadge": "אפליקציה",
-        "count": "{count, plural, one {שרת MCP אחד} two {שני שרתי MCP} other {# שרתי MCP}}"
+        "count": "{count, plural, one {שרת MCP אחד} two {שני שרתי MCP} other {# שרתי MCP}}",
+        "summaryOnComputer": "{command} · ב-{computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "האיתור נכשל",
@@ -222,7 +223,8 @@
         "transportGuessed": "נגזר מהכתובת",
         "incomplete": "לכל שרת צריך שם ופקודה או כתובת",
         "duplicateName": "לשני שרתים יש אותו שם, \"{name}\"",
-        "addServers": "{count, plural, one {להוסיף שרת אחד} two {להוסיף שני שרתים} other {להוסיף # שרתים}}"
+        "addServers": "{count, plural, one {להוסיף שרת אחד} two {להוסיף שני שרתים} other {להוסיף # שרתים}}",
+        "runsOnHelper": "מופעל במחשב הזה כל עוד אפליקציית {brand} פועלת בו, אם ההגדרות שלו מתירות את התוכנה."
     },
     "mcpVariableToken": {
         "editVariable": "לערוך את המשתנה {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "להריץ פקודה במקום, בלי מודל",
             "instructionInstead": "לכתוב הנחיה במקום",
-            "runsOn": "רץ על",
-            "workspaceMachine": "מכונת סביבת העבודה",
-            "linkedComputer": "{name} (מחשב מקושר)",
-            "unlinkedComputer": "מחשב שכבר לא מקושר",
             "onlineOnly": "רץ רק כשהמחשב הזה מחובר.",
             "command": "פקודה",
             "folder": "תיקייה",

@@ -107,5 +107,11 @@
         "cancel": "Cancelar",
         "link": "Vincular",
         "linked": "Vinculada. Los coworkers la usan como #{handle}"
+    },
+    "computerSelect": {
+        "label": "Se ejecuta en",
+        "workspaceMachine": "Máquina del espacio de trabajo",
+        "linkedComputer": "{name} (ordenador vinculado)",
+        "unlinkedComputer": "Un ordenador que ya no está vinculado"
     }
 }

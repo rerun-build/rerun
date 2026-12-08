@@ -107,5 +107,11 @@
         "cancel": "취소",
         "link": "연결",
         "linked": "연결했어요. 동료는 #{handle} 이름으로 접근해요"
+    },
+    "computerSelect": {
+        "label": "실행 위치",
+        "workspaceMachine": "워크스페이스 머신",
+        "linkedComputer": "{name} (연결된 컴퓨터)",
+        "unlinkedComputer": "더 이상 연결되지 않은 컴퓨터"
     }
 }

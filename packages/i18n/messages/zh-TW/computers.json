@@ -107,5 +107,11 @@
         "cancel": "取消",
         "link": "連結",
         "linked": "已連結。同事可透過 #{handle} 使用它"
+    },
+    "computerSelect": {
+        "label": "執行位置",
+        "workspaceMachine": "工作區機器",
+        "linkedComputer": "{name}（已連結的電腦）",
+        "unlinkedComputer": "已不再連結的電腦"
     }
 }

@@ -171,7 +171,8 @@
         "emptyTitle": "لا توجد خوادم MCP بعد",
         "emptyDescription": "تمنح خوادم MCP زميلك أدوات إضافية تتجاوز التطبيقات المدمجة. أضف خادمًا لتوسيع ما يمكنه فعله.",
         "appBadge": "تطبيق",
-        "count": "{count, plural, zero {# خادم MCP} one {خادم MCP واحد} two {خادما MCP} few {# خوادم MCP} many {# خادم MCP} other {# خادم MCP}}"
+        "count": "{count, plural, zero {# خادم MCP} one {خادم MCP واحد} two {خادما MCP} few {# خوادم MCP} many {# خادم MCP} other {# خادم MCP}}",
+        "summaryOnComputer": "{command} · على {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "فشل الاكتشاف",
@@ -222,7 +223,8 @@
         "transportGuessed": "مستنتج من العنوان",
         "incomplete": "أعطِ كل خادم اسمًا وأمرًا أو عنوانًا",
         "duplicateName": "خادمان يحملان الاسم \"{name}\"",
-        "addServers": "{count, plural, zero {إضافة # خادم} one {إضافة خادم واحد} two {إضافة خادمين} few {إضافة # خوادم} many {إضافة # خادمًا} other {إضافة # خادم}}"
+        "addServers": "{count, plural, zero {إضافة # خادم} one {إضافة خادم واحد} two {إضافة خادمين} few {إضافة # خوادم} many {إضافة # خادمًا} other {إضافة # خادم}}",
+        "runsOnHelper": "يبدأ على هذا الكمبيوتر ما دام تطبيق {brand} يعمل عليه، إذا كانت إعداداته تسمح بالبرنامج."
     },
     "mcpVariableToken": {
         "editVariable": "تعديل المتغير {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "تشغيل أمر بدلًا من ذلك، دون نموذج",
             "instructionInstead": "كتابة تعليمات بدلًا من ذلك",
-            "runsOn": "يعمل على",
-            "workspaceMachine": "جهاز مساحة العمل",
-            "linkedComputer": "{name} (حاسوب مرتبط)",
-            "unlinkedComputer": "حاسوب لم يعد مرتبطًا",
             "onlineOnly": "يعمل فقط عندما يكون هذا الحاسوب متصلًا.",
             "command": "الأمر",
             "folder": "المجلد",

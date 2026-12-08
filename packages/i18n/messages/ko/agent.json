@@ -171,7 +171,8 @@
         "emptyTitle": "아직 MCP 서버가 없어요",
         "emptyDescription": "MCP 서버는 기본 앱 외에 동료에게 도구를 더해 줘요. 하나 추가해서 할 수 있는 일을 늘리세요.",
         "appBadge": "앱",
-        "count": "{count, plural, other {MCP 서버 #개}}"
+        "count": "{count, plural, other {MCP 서버 #개}}",
+        "summaryOnComputer": "{command} · {computer}에서"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "검색 실패",
@@ -222,7 +223,8 @@
         "transportGuessed": "주소로 추정함",
         "incomplete": "각 서버에 이름과 명령 또는 주소를 입력하세요",
         "duplicateName": "이름이 \"{name}\"인 서버가 두 개 있어요",
-        "addServers": "서버 {count}개 추가"
+        "addServers": "서버 {count}개 추가",
+        "runsOnHelper": "해당 컴퓨터에서 {brand} 앱이 실행 중일 때, 설정에서 이 프로그램을 허용한 경우 시작됩니다."
     },
     "mcpVariableToken": {
         "editVariable": "{name} 변수 편집",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "대신 모델 없이 명령 실행",
             "instructionInstead": "대신 지시문 작성",
-            "runsOn": "실행 위치",
-            "workspaceMachine": "워크스페이스 머신",
-            "linkedComputer": "{name} (연결된 컴퓨터)",
-            "unlinkedComputer": "더 이상 연결되지 않은 컴퓨터",
             "onlineOnly": "이 컴퓨터가 온라인일 때만 실행돼요.",
             "command": "명령",
             "folder": "폴더",

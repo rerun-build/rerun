@@ -112,6 +112,7 @@ A coworker the secret is lent to is told the variable's name and the entry it co
 | --- | --- |
 | **Name** | What people read, like `Company docs` |
 | **Address or command** | An `https` address, or the command the machine starts |
+| **Runs on** | For a command, once a computer is linked: the workspace machine, or a [linked computer](/computers#an-mcp-server-on-the-computer) the server starts on |
 | **Header** and **Value** | Optional: a header the server needs, like `Authorization`, and its value. The value is kept as a variable of the entry |
 
 Click **Add server**. A remote server added with a header is tested at once, with the same [steps as an app](/agents/apps#the-connection-test): Rerun calls it with your header and lists its tools. When nothing answers at its address (no such host, a refused connection, a 404), the address is outlined with **Server unreachable** and the entry is not added; when it refuses the header (401 or 403), the header's value is outlined. A server that is down or slow is added all the same, marked **No answer**: **Close** opens its entry. A remote server with no key offers to sign in from its entry. One that turns away a call without a sign-in opens on **Sign-in required**: click **Connect**. One that answers without it shows **Connected**, and you can still sign in with **Reconnect** at the top right, then **Connect**. A coworker that needs the sign-in sends you there, it cannot start it from the chat. See [what a server of your own needs](/agents/apps#missing-an-app) to sign in by OAuth.

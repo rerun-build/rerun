@@ -107,5 +107,11 @@
         "cancel": "キャンセル",
         "link": "リンク",
         "linked": "リンクしました。コワーカーは#{handle}で利用できます"
+    },
+    "computerSelect": {
+        "label": "実行場所",
+        "workspaceMachine": "ワークスペースのマシン",
+        "linkedComputer": "{name}（リンクしたコンピューター）",
+        "unlinkedComputer": "リンクが解除されたコンピューター"
     }
 }

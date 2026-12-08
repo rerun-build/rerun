@@ -171,7 +171,8 @@
         "emptyTitle": "Nog geen MCP-servers",
         "emptyDescription": "MCP-servers geven je coworker extra tools naast de ingebouwde apps. Voeg er een toe om uit te breiden wat hij kan.",
         "appBadge": "App",
-        "count": "{count, plural, one {# MCP-server} other {# MCP-servers}}"
+        "count": "{count, plural, one {# MCP-server} other {# MCP-servers}}",
+        "summaryOnComputer": "{command} · op {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Detectie mislukt",
@@ -222,7 +223,8 @@
         "transportGuessed": "Afgeleid uit het adres",
         "incomplete": "Geef elke server een naam en een commando of adres",
         "duplicateName": "Twee servers heten \"{name}\"",
-        "addServers": "{count} servers toevoegen"
+        "addServers": "{count} servers toevoegen",
+        "runsOnHelper": "Start op die computer zolang de {brand}-app daar draait, als de instellingen het programma toestaan."
     },
     "mcpVariableToken": {
         "editVariable": "Variabele {name} bewerken",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Voer in plaats daarvan een commando uit, zonder model",
             "instructionInstead": "Schrijf in plaats daarvan een instructie",
-            "runsOn": "Draait op",
-            "workspaceMachine": "Machine van de workspace",
-            "linkedComputer": "{name} (gekoppelde computer)",
-            "unlinkedComputer": "Een computer die niet meer gekoppeld is",
             "onlineOnly": "Draait alleen als deze computer online is.",
             "command": "Commando",
             "folder": "Map",

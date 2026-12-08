@@ -107,5 +107,11 @@
         "cancel": "Annuler",
         "link": "Lier",
         "linked": "Lié. Les coworkers le joignent avec #{handle}"
+    },
+    "computerSelect": {
+        "label": "S'exécute sur",
+        "workspaceMachine": "Machine du workspace",
+        "linkedComputer": "{name} (ordinateur lié)",
+        "unlinkedComputer": "Un ordinateur qui n'est plus lié"
     }
 }

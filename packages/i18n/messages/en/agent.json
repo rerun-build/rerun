@@ -282,7 +282,8 @@
         "emptyTitle": "No MCP servers yet",
         "emptyDescription": "MCP servers give your coworker extra tools beyond built-in apps. Add one to extend what it can do.",
         "appBadge": "App",
-        "count": "{count, plural, one {# MCP server} other {# MCP servers}}"
+        "count": "{count, plural, one {# MCP server} other {# MCP servers}}",
+        "summaryOnComputer": "{command} · on {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Discovery failed",
@@ -333,7 +334,8 @@
         "transportGuessed": "Guessed from the address",
         "incomplete": "Give each server a name and a command or an address",
         "duplicateName": "Two servers are named \"{name}\"",
-        "addServers": "Add {count} servers"
+        "addServers": "Add {count} servers",
+        "runsOnHelper": "Starts on that computer while the {brand} app runs there, if its settings allow the program."
     },
     "mcpVariableToken": {
         "editVariable": "Edit variable {name}",
@@ -631,10 +633,6 @@
         "script": {
             "runInstead": "Run a command instead, without a model",
             "instructionInstead": "Write an instruction instead",
-            "runsOn": "Runs on",
-            "workspaceMachine": "Workspace machine",
-            "linkedComputer": "{name} (linked computer)",
-            "unlinkedComputer": "A computer no longer linked",
             "onlineOnly": "Runs only while this computer is online.",
             "command": "Command",
             "folder": "Folder",

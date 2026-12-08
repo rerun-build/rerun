@@ -171,7 +171,8 @@
         "emptyTitle": "MCPサーバーはまだありません",
         "emptyDescription": "MCPサーバーは、組み込みアプリ以外のツールをコワーカーに追加します。追加すると、できることが広がります。",
         "appBadge": "アプリ",
-        "count": "{count, plural, other {#個のMCPサーバー}}"
+        "count": "{count, plural, other {#個のMCPサーバー}}",
+        "summaryOnComputer": "{command} · {computer} 上"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "検出に失敗しました",
@@ -222,7 +223,8 @@
         "transportGuessed": "アドレスから推測しました",
         "incomplete": "各サーバーに名前と、コマンドまたはアドレスを指定してください",
         "duplicateName": "「{name}」という名前のサーバーが2つあります",
-        "addServers": "{count}個のサーバーを追加"
+        "addServers": "{count}個のサーバーを追加",
+        "runsOnHelper": "{brand} アプリがそのコンピューターで動いている間、設定でプログラムが許可されていれば、そこで起動します。"
     },
     "mcpVariableToken": {
         "editVariable": "変数{name}を編集",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "代わりにモデルを使わずコマンドを実行",
             "instructionInstead": "代わりに指示を書く",
-            "runsOn": "実行場所",
-            "workspaceMachine": "ワークスペースのマシン",
-            "linkedComputer": "{name}（リンクしたコンピューター）",
-            "unlinkedComputer": "リンクが解除されたコンピューター",
             "onlineOnly": "このコンピューターがオンラインのときのみ実行されます。",
             "command": "コマンド",
             "folder": "フォルダ",

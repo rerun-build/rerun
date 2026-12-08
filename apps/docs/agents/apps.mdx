@@ -193,7 +193,7 @@ Two ways forward.
 
 **Ask for it.** Under the library, click **Request an app**. Requests go to the Rerun team and the library grows from them.
 
-**Add the MCP server yourself.** Open the coworker card, then **Apps**, then the **MCP** tab, and click **New**. Register any Model Context Protocol server: HTTP, SSE or a local command, with its own arguments, headers or environment variables. A server that signs in by OAuth shows **Connect** next to its name once saved: click it to sign in. Its tools are merged as `<name>_<tool>`. To share a server between coworkers, add it to the [Vault](/vault#add-an-mcp-server) instead. Anything with an MCP server works with Rerun today, app or not.
+**Add the MCP server yourself.** Open the coworker card, then **Apps**, then the **MCP** tab, and click **New**. Register any Model Context Protocol server: HTTP, SSE or a local command, with its own arguments, headers or environment variables. A command runs on the workspace machine, or on one of your [linked computers](/computers#an-mcp-server-on-the-computer) when you pick it in **Runs on**, for a server that drives an app installed there. A server that signs in by OAuth shows **Connect** next to its name once saved: click it to sign in. Its tools are merged as `<name>_<tool>`. To share a server between coworkers, add it to the [Vault](/vault#add-an-mcp-server) instead. Anything with an MCP server works with Rerun today, app or not.
 
 **Sign in to a server of your own.** For an OAuth sign-in, the server has to be reachable on the public internet, and its authorization server has to support PKCE and register clients on its own: Dynamic Client Registration, or Client ID Metadata Documents. In Supabase Auth, that is **Allow Dynamic OAuth Apps**.
 

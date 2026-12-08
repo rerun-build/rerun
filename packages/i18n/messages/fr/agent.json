@@ -171,7 +171,8 @@
         "emptyTitle": "Aucun serveur MCP pour l'instant",
         "emptyDescription": "Les serveurs MCP donnent à votre coworker des outils en plus des apps intégrées. Ajoutez-en un pour étendre ce qu'il sait faire.",
         "appBadge": "App",
-        "count": "{count, plural, one {# serveur MCP} other {# serveurs MCP}}"
+        "count": "{count, plural, one {# serveur MCP} other {# serveurs MCP}}",
+        "summaryOnComputer": "{command} · sur {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Échec de la découverte",
@@ -222,7 +223,8 @@
         "transportGuessed": "Déduit de l’adresse",
         "incomplete": "Donnez à chaque serveur un nom et une commande ou une adresse",
         "duplicateName": "Deux serveurs s’appellent \"{name}\"",
-        "addServers": "Ajouter {count} serveurs"
+        "addServers": "Ajouter {count} serveurs",
+        "runsOnHelper": "Démarre sur cet ordinateur tant que l'app {brand} y tourne, si ses réglages autorisent le programme."
     },
     "mcpVariableToken": {
         "editVariable": "Modifier la variable {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Lancer une commande à la place, sans modèle",
             "instructionInstead": "Écrire une consigne à la place",
-            "runsOn": "S'exécute sur",
-            "workspaceMachine": "Machine du workspace",
-            "linkedComputer": "{name} (ordinateur lié)",
-            "unlinkedComputer": "Un ordinateur qui n'est plus lié",
             "onlineOnly": "S'exécute seulement quand cet ordinateur est en ligne.",
             "command": "Commande",
             "folder": "Dossier",

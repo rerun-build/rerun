@@ -171,7 +171,8 @@
         "emptyTitle": "Noch keine MCP-Server",
         "emptyDescription": "MCP-Server geben deinem Coworker zusätzliche Tools über die eingebauten Apps hinaus. Füge einen hinzu, um seine Möglichkeiten zu erweitern.",
         "appBadge": "App",
-        "count": "{count, plural, one {# MCP-Server} other {# MCP-Server}}"
+        "count": "{count, plural, one {# MCP-Server} other {# MCP-Server}}",
+        "summaryOnComputer": "{command} · auf {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Erkennung fehlgeschlagen",
@@ -222,7 +223,8 @@
         "transportGuessed": "Aus der Adresse abgeleitet",
         "incomplete": "Gib jedem Server einen Namen und einen Befehl oder eine Adresse",
         "duplicateName": "Zwei Server heißen \"{name}\"",
-        "addServers": "{count} Server hinzufügen"
+        "addServers": "{count} Server hinzufügen",
+        "runsOnHelper": "Startet auf diesem Computer, solange die {brand}-App dort läuft und seine Einstellungen das Programm erlauben."
     },
     "mcpVariableToken": {
         "editVariable": "Variable {name} bearbeiten",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Stattdessen einen Befehl ausführen, ohne Modell",
             "instructionInstead": "Stattdessen eine Anweisung schreiben",
-            "runsOn": "Läuft auf",
-            "workspaceMachine": "Workspace-Maschine",
-            "linkedComputer": "{name} (verknüpfter Computer)",
-            "unlinkedComputer": "Ein nicht mehr verknüpfter Computer",
             "onlineOnly": "Läuft nur, solange dieser Computer online ist.",
             "command": "Befehl",
             "folder": "Ordner",

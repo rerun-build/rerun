@@ -107,5 +107,11 @@
         "cancel": "Cancelar",
         "link": "Vincular",
         "linked": "Vinculado. Os coworkers o acessam como #{handle}"
+    },
+    "computerSelect": {
+        "label": "Executa em",
+        "workspaceMachine": "Máquina do workspace",
+        "linkedComputer": "{name} (computador vinculado)",
+        "unlinkedComputer": "Um computador que não está mais vinculado"
     }
 }

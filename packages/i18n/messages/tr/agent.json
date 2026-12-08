@@ -171,7 +171,8 @@
         "emptyTitle": "Henüz MCP sunucusu yok",
         "emptyDescription": "MCP sunucuları, coworker'ınıza yerleşik uygulamaların ötesinde ek araçlar sağlar. Yapabileceklerini genişletmek için bir tane ekleyin.",
         "appBadge": "Uygulama",
-        "count": "{count, plural, one {# MCP sunucusu} other {# MCP sunucusu}}"
+        "count": "{count, plural, one {# MCP sunucusu} other {# MCP sunucusu}}",
+        "summaryOnComputer": "{command} · {computer} üzerinde"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Keşif başarısız oldu",
@@ -222,7 +223,8 @@
         "transportGuessed": "Adresten çıkarıldı",
         "incomplete": "Her sunucuya bir ad ve bir komut ya da adres verin",
         "duplicateName": "İki sunucunun adı aynı: \"{name}\"",
-        "addServers": "{count} sunucu ekle"
+        "addServers": "{count} sunucu ekle",
+        "runsOnHelper": "{brand} uygulaması o bilgisayarda çalıştığı sürece, ayarları programa izin veriyorsa orada başlar."
     },
     "mcpVariableToken": {
         "editVariable": "Değişkeni düzenle: {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Bunun yerine modelsiz bir komut çalıştır",
             "instructionInstead": "Bunun yerine bir talimat yaz",
-            "runsOn": "Çalıştığı yer",
-            "workspaceMachine": "Çalışma alanı makinesi",
-            "linkedComputer": "{name} (bağlı bilgisayar)",
-            "unlinkedComputer": "Artık bağlı olmayan bir bilgisayar",
             "onlineOnly": "Yalnızca bu bilgisayar çevrimiçiyken çalışır.",
             "command": "Komut",
             "folder": "Klasör",

@@ -6,6 +6,7 @@ import { useState, type ClipboardEvent, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 
 import type { addVaultMcpAction } from '@/app/api/_actions/vault.actions'
+import { ComputerSelect } from '@/components/computers/ComputerSelect'
 import { ConnectionPassed, ConnectionTestSteps, faultyFieldOf, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -18,7 +19,8 @@ import { cn } from '@/lib/utils'
 // What a pasted server says about its target, kept whole so arguments with spaces survive.
 type PastedTarget = { text: string; url?: string; transport: ParsedMcpServer['transport']; command?: string; args: string[] }
 
-export type VaultMcpForm = { name: string; target: string; headers: Pair[]; env: Pair[]; pasted?: PastedTarget }
+// `runsOn`: the linked computer a command starts on, null for the workspace's machine.
+export type VaultMcpForm = { name: string; target: string; headers: Pair[]; env: Pair[]; runsOn?: string | null; pasted?: PastedTarget }
 
 export const EMPTY_HEADER: Pair = { name: 'Authorization', value: '' }
 
@@ -101,6 +103,7 @@ type FieldsProps = {
     onName: (name: string) => void
     onTarget: (target: string) => void
     onSecrets: (patch: Partial<Pick<VaultMcpForm, 'headers' | 'env'>>) => void
+    onRunsOn: (runsOn: string | null) => void
     tint?: string
     onFieldPaste?: (event: ClipboardEvent<HTMLInputElement>) => void
     // Under the address: the link that pastes a JSON config.
@@ -110,8 +113,9 @@ type FieldsProps = {
 }
 
 // The fields of a custom MCP server, the same whether it is added or edited, with its test under them.
-export function VaultMcpFields({ form, headers, env, check, onName, onTarget, onSecrets, tint, onFieldPaste, belowTarget, editableRows = false }: FieldsProps) {
+export function VaultMcpFields({ form, headers, env, check, onName, onTarget, onSecrets, onRunsOn, tint, onFieldPaste, belowTarget, editableRows = false }: FieldsProps) {
     const t = useTranslations('vault.addMcp')
+    const tEditor = useTranslations('agent.mcpServerEditor')
     const { faulty } = check
     const rows = (key: 'headers' | 'env', pairs: Pair[]) =>
         editableRows
@@ -137,6 +141,7 @@ export function VaultMcpFields({ form, headers, env, check, onName, onTarget, on
                 </Field>
                 {belowTarget}
             </div>
+            {form.target.trim() && 'command' in whereOf(form) && <ComputerSelect value={form.runsOn ?? null} onChange={onRunsOn} helperText={form.runsOn ? tEditor('runsOnHelper') : undefined} hiddenWithoutComputers />}
             <PairRows id="vault-mcp-header" pairs={headers} nameLabel={t('header')} valueLabel={t('headerValue')} optional valuePlaceholder="Bearer …" tint={tint} faulty={faulty === 'secret'} onChange={next => onSecrets({ headers: next })} {...rows('headers', headers)} />
             {env.length > 0 && <PairRows id="vault-mcp-env" pairs={env} nameLabel={t('variable')} valueLabel={t('headerValue')} tint={tint} faulty={faulty === 'secret'} onChange={next => onSecrets({ env: next })} {...rows('env', env)} />}
             {check.test && <ConnectionTestSteps state={check.test} />}

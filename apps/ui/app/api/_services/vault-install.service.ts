@@ -248,6 +248,9 @@ export type AddVaultMcpInput = {
     transport?: 'sse' | 'http'
     command?: string
     args?: string[]
+    // The linked computer the command starts on, by id; null or left out on add, the workspace's
+    // machine. Left out on edit, the server keeps the one it had.
+    runsOn?: string | null
     // Headers and environment variables whose values are secrets: kept in the entry's `.env`, the
     // server only names them.
     headers?: Array<{ name: string; value: string }>
@@ -299,7 +302,7 @@ export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor):
     }
     const headers = toVariables(input.headers)
     const serverEnv = toVariables(input.env)
-    const server = { name: serverName, ...(url ? { url, ...(input.transport ? { transport: input.transport } : {}) } : { command, args: input.args ?? [] }), headers, ...(Object.keys(serverEnv).length > 0 ? { env: serverEnv } : {}) }
+    const server = { name: serverName, ...(url ? { url, ...(input.transport ? { transport: input.transport } : {}) } : { command, args: input.args ?? [], ...(input.runsOn ? { runsOn: input.runsOn } : {}) }), headers, ...(Object.keys(serverEnv).length > 0 ? { env: serverEnv } : {}) }
     // Only a header has to fit what fetch can send; a variable of a command may hold any character.
     if (url) refuseMaskedKey(input.name, (input.headers ?? []).map(pair => pair.value))
     const signInUrl = url && Object.keys(headers).length === 0 ? url : null
@@ -378,9 +381,10 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
     const headers = toRefs(input.headers, server.headers)
     const env = toRefs(input.env, server.env)
     const args = input.args ?? []
-    const sameTarget = url ? url === server.url : command === server.command && JSON.stringify(args) === JSON.stringify(server.args)
+    const runsOn = url ? undefined : input.runsOn === undefined ? server.runsOn : (input.runsOn ?? undefined)
+    const sameTarget = url ? url === server.url : command === server.command && JSON.stringify(args) === JSON.stringify(server.args) && runsOn === server.runsOn
     const transport = input.transport ?? (url === server.url ? server.transport : undefined)
-    const next = { name: server.name, ...(url ? { url, ...(transport ? { transport } : {}), args: [] } : { command, args }), headers, env }
+    const next = { name: server.name, ...(url ? { url, ...(transport ? { transport } : {}), args: [] } : { command, args, ...(runsOn ? { runsOn } : {}) }), headers, env }
 
     if (sameTarget && sameRecord(headers, server.headers) && sameRecord(env, server.env)) return { item: await patchVaultItem(ctx.conn, itemId, { name }), test: null }
 

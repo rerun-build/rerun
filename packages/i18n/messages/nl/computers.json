@@ -107,5 +107,11 @@
         "cancel": "Annuleren",
         "link": "Koppelen",
         "linked": "Gekoppeld. Coworkers bereiken hem als #{handle}"
+    },
+    "computerSelect": {
+        "label": "Draait op",
+        "workspaceMachine": "Machine van de workspace",
+        "linkedComputer": "{name} (gekoppelde computer)",
+        "unlinkedComputer": "Een computer die niet meer gekoppeld is"
     }
 }

@@ -171,7 +171,8 @@
         "emptyTitle": "Niciun server MCP încă",
         "emptyDescription": "Serverele MCP oferă coworkerului instrumente suplimentare, pe lângă aplicațiile integrate. Adăugați unul pentru a extinde ce poate face.",
         "appBadge": "Aplicație",
-        "count": "{count, plural, one {# server MCP} few {# servere MCP} other {# de servere MCP}}"
+        "count": "{count, plural, one {# server MCP} few {# servere MCP} other {# de servere MCP}}",
+        "summaryOnComputer": "{command} · pe {computer}"
     },
     "mcpOAuthAuthorize": {
         "discoveryFailed": "Detectarea a eșuat",
@@ -222,7 +223,8 @@
         "transportGuessed": "Dedus din adresă",
         "incomplete": "Dați fiecărui server un nume și o comandă sau o adresă",
         "duplicateName": "Două servere se numesc „{name}”",
-        "addServers": "{count, plural, one {Adăugați # server} few {Adăugați # servere} other {Adăugați # de servere}}"
+        "addServers": "{count, plural, one {Adăugați # server} few {Adăugați # servere} other {Adăugați # de servere}}",
+        "runsOnHelper": "Pornește pe acel computer cât timp aplicația {brand} rulează acolo, dacă setările lui permit programul."
     },
     "mcpVariableToken": {
         "editVariable": "Editați variabila {name}",
@@ -520,10 +522,6 @@
         "script": {
             "runInstead": "Rulați mai bine o comandă, fără model",
             "instructionInstead": "Scrieți mai bine o instrucțiune",
-            "runsOn": "Rulează pe",
-            "workspaceMachine": "Mașina spațiului de lucru",
-            "linkedComputer": "{name} (computer asociat)",
-            "unlinkedComputer": "Un computer care nu mai este asociat",
             "onlineOnly": "Rulează doar cât timp acest computer este online.",
             "command": "Comandă",
             "folder": "Dosar",

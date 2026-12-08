@@ -107,5 +107,11 @@
         "cancel": "İptal",
         "link": "Bağla",
         "linked": "Bağlandı. Coworker'lar ona #{handle} olarak ulaşır"
+    },
+    "computerSelect": {
+        "label": "Çalıştığı yer",
+        "workspaceMachine": "Çalışma alanı makinesi",
+        "linkedComputer": "{name} (bağlı bilgisayar)",
+        "unlinkedComputer": "Artık bağlı olmayan bir bilgisayar"
     }
 }

@@ -62,6 +62,21 @@ A render, a training or a big download runs as a job: the coworker starts it, te
 
 A [scheduled task that runs a script](/agents/automations#run-a-script-without-a-model) can run on a linked computer, with no model: pick the computer in **Runs on**. It starts as a job, so it may last up to its **Stop after** limit (one hour at most), and its run keeps its exit code and the end of what it printed. It needs **Without anyone in the chat** on, and a program the approval mode lets through without a card: always allow it, or give the computer **Full access**. When the computer is offline, paused, or would ask first, nothing runs and the run fails with the reason. A computer that goes offline while the script runs fails the run a minute after its **Stop after** limit, and the script is stopped when the computer comes back. A restart of the workspace machine does not stop the script: it runs on, with the same limit.
 
+## An MCP server on the computer
+
+Some MCP servers have to run on your own machine, next to the app they drive: the MCP server of DaVinci Resolve, of a local model, of a program installed there. Add it as a command (stdio) MCP server, to a coworker (**Apps**, then **MCP**) or to the [Vault](/vault#add-an-mcp-server), and pick the computer in **Runs on**. The field shows once a computer is linked.
+
+The command starts on that computer, the coworker lists its tools and calls them as with any other server, and the server keeps running between calls. It stops after 10 minutes without a call, when the computer goes offline or is paused, and when the desktop app quits. It starts again at the next call.
+
+- Like a script on a schedule, it needs **Without anyone in the chat** on, and a program the approval mode lets through without a card: always allow it, or give the computer **Full access**. `npx` and `uvx` run another program the card cannot show, so they need **Full access**.
+- It gets only the environment variables you set on the server, on top of your account's own.
+- It starts in the computer's working folder.
+- A computer runs eight MCP servers at once at most, apart from its jobs.
+- A server that reads a secret as a file (`${file:NAME}`) cannot run on a computer: pass the secret as a variable.
+- When the computer is offline, the coworker is told so and goes on without that server's tools. Nothing starts on the workspace machine instead.
+
+It needs a desktop app recent enough to run MCP servers: an older one tells the coworker to update it.
+
 ## Files
 
 Coworkers work on your files where they are: a 14 GB rush stays on your computer, and the coworker reads only what it needs (a log, a list, the first lines of a file). It can copy a file of up to 100 MB to its own workspace, to show it to you, publish it or attach it to a message, and copy one of its files to your computer.
