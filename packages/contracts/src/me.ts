@@ -37,6 +37,15 @@ export const deviceTokenSchema = z.object({
     appVersion: z.string().max(64).optional(),
 })
 
+// The same token, said for the workspace the call is made in: `push` turns it on or off there, and
+// without it the call only refreshes the token. The answer says whether this phone rings for it.
+export const devicePushRequestSchema = deviceTokenSchema.extend({
+    push: z.boolean().optional(),
+})
+export const devicePushSchema = z.object({
+    on: z.boolean(),
+})
+
 // An id the app puts in a route or a hub path: a conversation, a coworker, `new`, `last`, the Foreman.
 // Anything else in a deep link or a push is dropped, it would land in another path of the hub.
 export const ROUTE_ID_PATTERN = /^[\w-]+$/

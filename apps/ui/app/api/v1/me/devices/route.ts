@@ -13,11 +13,13 @@ export const dynamic = 'force-dynamic'
 // phone, whoever held it before: a sign-out that never reached the hub must not silence the next
 // account for weeks (RER-675). A leaked token could only make its phone ring for someone else and stop
 // ringing for its owner; the pushes still reach that phone, never the caller. Clearing `revoked_at`
-// covers a reinstall handing back a token Expo had reported dead.
+// covers a reinstall handing back a token Expo had reported dead. The builds that call this route
+// predate turning push on one workspace at a time (`/me/devices/push`): their phone rings for every
+// workspace of the account, as it always did.
 export const POST = apiRoute(mobileApi.registerDevice, { auth: 'user' }, async ({ ctx, body }) => {
     const { error } = await createServiceRoleClient()
         .from('device_tokens')
-        .upsert<DeviceTokenInsert>({ user_id: ctx.user.id, token: body.token, platform: body.platform, app_version: body.appVersion ?? null, last_seen_at: new Date().toISOString(), revoked_at: null }, { onConflict: 'token' })
+        .upsert<DeviceTokenInsert>({ user_id: ctx.user.id, token: body.token, platform: body.platform, app_version: body.appVersion ?? null, last_seen_at: new Date().toISOString(), revoked_at: null, workspace_ids: null }, { onConflict: 'token' })
     if (error) throw new Error(`Failed to register the device: ${error.message}`)
 })
 

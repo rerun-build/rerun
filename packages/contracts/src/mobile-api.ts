@@ -42,7 +42,7 @@ import {
     foremanTrialResultSchema,
 } from './foreman.js'
 import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './hub-endpoint.js'
-import { deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
+import { devicePushRequestSchema, devicePushSchema, deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
@@ -172,6 +172,8 @@ export const mobileApi = {
     updateNotificationPrefs: hubEndpoint({ method: 'PATCH', path: '/api/v1/me/notifications', body: notificationPrefsPatchSchema, response: notificationPrefsSchema }),
     registerDevice: hubEndpoint({ method: 'POST', path: '/api/v1/me/devices', body: deviceTokenSchema, response: 'none' }),
     unregisterDevice: hubEndpoint({ method: 'DELETE', path: '/api/v1/me/devices', body: deviceTokenSchema, response: 'none' }),
+    // The builds that turn push on one workspace at a time: the older ones keep `registerDevice`, every workspace.
+    syncDevicePush: hubEndpoint({ method: 'POST', path: '/api/v1/me/devices/push', body: devicePushRequestSchema, response: devicePushSchema }),
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),

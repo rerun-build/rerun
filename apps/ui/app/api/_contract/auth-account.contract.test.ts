@@ -479,7 +479,7 @@ describe('signing in from the mobile app and its account', () => {
         it('registers it on launch', async () => {
             const { POST } = await import('@/app/api/v1/me/devices/route')
             await expectContract(mobileApi.registerDevice, await callRoute(POST, mobileApi.registerDevice, { body: { token: PUSH_TOKEN, platform: 'ios', appVersion: '1.0.2 (38)' } }))
-            expect(state.db?.writes('device_tokens')[0]).toMatchObject({ method: 'upsert', payload: { user_id: 'user-ada', token: PUSH_TOKEN, platform: 'ios', app_version: '1.0.2 (38)', revoked_at: null } })
+            expect(state.db?.writes('device_tokens')[0]).toMatchObject({ method: 'upsert', payload: { user_id: 'user-ada', token: PUSH_TOKEN, platform: 'ios', app_version: '1.0.2 (38)', revoked_at: null, workspace_ids: null } })
         })
 
         // RER-675: a phone switched to another account while the previous one never revoked its token.
@@ -488,6 +488,73 @@ describe('signing in from the mobile app and its account', () => {
             const { POST } = await import('@/app/api/v1/me/devices/route')
             await expectContract(mobileApi.registerDevice, await callRoute(POST, mobileApi.registerDevice, { body: { token: PUSH_TOKEN, platform: 'ios' } }))
             expect(state.db?.writes('device_tokens')).toEqual([expect.objectContaining({ method: 'upsert', payload: expect.objectContaining({ user_id: 'user-ada', token: PUSH_TOKEN, revoked_at: null }) })])
+        })
+
+        // RER-840: the builds that turn push on one workspace at a time.
+        describe('workspace by workspace', () => {
+            const sync = async (body: { push?: boolean } = {}) => {
+                const { POST } = await import('@/app/api/v1/me/devices/push/route')
+                return expectContract(mobileApi.syncDevicePush, await callRoute(POST, mobileApi.syncDevicePush, { body: { token: PUSH_TOKEN, platform: 'ios', appVersion: '1.0.3 (40)', ...body } }))
+            }
+            const written = () => state.db?.writes('device_tokens')[0]?.payload as { workspace_ids: number[] | null } | undefined
+
+            it('starts a token new to the account with no workspace, and only refreshes it on launch', async () => {
+                expect(await sync()).toEqual({ on: false })
+                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, platform: 'ios', app_version: '1.0.3 (40)', revoked_at: null, workspace_ids: [] })
+            })
+
+            // A toggle sent at the same moment must not be undone by a launch that read the list before it.
+            it('leaves the list of a token of the account alone on launch', async () => {
+                state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-ada', workspace_ids: null }] satisfies Rows<'device_tokens'>
+                expect(await sync()).toEqual({ on: true })
+                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, revoked_at: null })
+                expect(written()).not.toHaveProperty('workspace_ids')
+            })
+
+            // Expo rotated the token, the app was reinstalled or a phone restored: it rings where the last one did.
+            it('gives a token new to the account the workspaces of its last phone', async () => {
+                state.tables.device_tokens = [
+                    { token: 'ExponentPushToken[older]', user_id: 'user-ada', platform: 'ios', workspace_ids: [9], revoked_at: null, last_seen_at: '2026-11-01T00:00:00Z' },
+                    { token: 'ExponentPushToken[last]', user_id: 'user-ada', platform: 'android', workspace_ids: [7], revoked_at: null, last_seen_at: '2026-12-01T00:00:00Z' },
+                    { token: 'https://web.push.apple.com/browser', user_id: 'user-ada', platform: 'web', workspace_ids: null, revoked_at: null, last_seen_at: '2026-12-07T00:00:00Z' },
+                    { token: 'ExponentPushToken[grace]', user_id: 'user-grace', platform: 'ios', workspace_ids: [3], revoked_at: null, last_seen_at: '2026-12-08T00:00:00Z' },
+                ] satisfies Rows<'device_tokens'>
+                expect(await sync()).toEqual({ on: true })
+                expect(written()).toMatchObject({ user_id: 'user-ada', token: PUSH_TOKEN, workspace_ids: [7] })
+            })
+
+            it('turns it on for the workspace of the call, keeping the others', async () => {
+                state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-ada', workspace_ids: [3] }] satisfies Rows<'device_tokens'>
+                expect(await sync({ push: true })).toEqual({ on: true })
+                expect(written()?.workspace_ids).toEqual([3, 7])
+            })
+
+            it('turns it off for the workspace of the call only', async () => {
+                state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-ada', workspace_ids: [3, 7] }] satisfies Rows<'device_tokens'>
+                expect(await sync({ push: false })).toEqual({ on: false })
+                expect(written()?.workspace_ids).toEqual([3])
+            })
+
+            // A token an older build registered rings for every workspace: turned off in one, it keeps the others.
+            it('turns a token of every workspace off in this one, on in the rest of the account', async () => {
+                state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-ada', workspace_ids: null }] satisfies Rows<'device_tokens'>
+                state.tables.workspace_members = [...workspaceMembers, { workspace_id: 3, user_id: 'user-ada' }, { workspace_id: 9, user_id: 'user-grace' }]
+                expect(await sync({ push: false })).toEqual({ on: false })
+                expect(written()?.workspace_ids).toEqual([3])
+            })
+
+            it('never carries the workspaces of the account that held the token before', async () => {
+                state.tables.device_tokens = [{ token: PUSH_TOKEN, user_id: 'user-grace', workspace_ids: [7, 9] }] satisfies Rows<'device_tokens'>
+                expect(await sync()).toEqual({ on: false })
+                expect(written()).toMatchObject({ user_id: 'user-ada', workspace_ids: [] })
+            })
+
+            it('refuses a caller who is not a member of the workspace', async () => {
+                state.workspaceRefused = true
+                const { POST } = await import('@/app/api/v1/me/devices/push/route')
+                expect((await callRoute(POST, mobileApi.syncDevicePush, { body: { token: PUSH_TOKEN, platform: 'ios', push: true } })).status).toBe(403)
+                expect(state.db?.writes('device_tokens')).toEqual([])
+            })
         })
 
         it('revokes the caller\'s own token on sign-out', async () => {

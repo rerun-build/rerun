@@ -772,6 +772,7 @@ export type Database = {
           user_id: string
           web_push_auth: string | null
           web_push_p256dh: string | null
+          workspace_ids: number[] | null
         }
         Insert: {
           app_version?: string | null
@@ -784,6 +785,7 @@ export type Database = {
           user_id: string
           web_push_auth?: string | null
           web_push_p256dh?: string | null
+          workspace_ids?: number[] | null
         }
         Update: {
           app_version?: string | null
@@ -796,6 +798,7 @@ export type Database = {
           user_id?: string
           web_push_auth?: string | null
           web_push_p256dh?: string | null
+          workspace_ids?: number[] | null
         }
         Relationships: []
       }

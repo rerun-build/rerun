@@ -27,7 +27,7 @@ const PORTRAIT_WARM_MS = 20_000
 const WEB_PUSH_TTL_SECONDS = 24 * 60 * 60
 // The engine's webhook waits for the push: a push service that does not answer must not hold it.
 const WEB_PUSH_TIMEOUT_MS = 10_000
-const DEVICE_COLUMNS = ['token', 'platform', 'web_push_p256dh', 'web_push_auth'] as const
+const DEVICE_COLUMNS = ['token', 'platform', 'web_push_p256dh', 'web_push_auth', 'workspace_ids'] as const
 
 // Expo holds the APNs and FCM credentials, so the hub sends a plain POST rather than keeping an HTTP/2
 // connection open to Apple, which a route handler is in no position to do.
@@ -57,7 +57,12 @@ export type PushContext = {
     notificationIds?: Record<string, string>
 }
 
-type Device = { token: string; platform: string; web_push_p256dh: string | null; web_push_auth: string | null }
+type Device = { token: string; platform: string; web_push_p256dh: string | null; web_push_auth: string | null; workspace_ids: number[] | null }
+
+// A phone rings only for the workspaces it was turned on in; null is every workspace (RER-840).
+function ringsFor(device: Device, workspaceId: number): boolean {
+    return device.workspace_ids === null || device.workspace_ids.includes(workspaceId)
+}
 
 // What the service worker reads (`public/sw.js`). A browser has no subtitle: the title carries the state.
 // A tab showing `workspaceId` on screen shows it as a toast instead; `mustShow` overrides that.
@@ -104,7 +109,8 @@ async function pushToUser(supabase: SupabaseClient<Database>, userId: string, no
     ])
     if (!pushAllowed({ sourceCount: sourceCount.data ?? 0, userCount: userCount.data ?? 0 })) return
 
-    const { data: devices } = await selectMany(supabase, 'device_tokens', DEVICE_COLUMNS, { user_id: userId, revoked_at: { isNull: true } })
+    const { data: active } = await selectMany(supabase, 'device_tokens', DEVICE_COLUMNS, { user_id: userId, revoked_at: { isNull: true } })
+    const devices = active?.filter(device => ringsFor(device, context.workspaceId))
     if (!devices?.length) return
 
     const { notification } = context

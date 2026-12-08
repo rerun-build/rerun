@@ -11681,6 +11681,77 @@
                 "x-mobile-api": "registerDevice"
             }
         },
+        "/api/v1/me/devices/push": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "appVersion": {
+                                        "maxLength": 64,
+                                        "type": "string"
+                                    },
+                                    "platform": {
+                                        "enum": [
+                                            "ios",
+                                            "android"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "push": {
+                                        "type": "boolean"
+                                    },
+                                    "token": {
+                                        "maxLength": 256,
+                                        "pattern": "^ExponentPushToken\\[[\\w-]+\\]$",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "token",
+                                    "platform"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "on": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "on"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "syncDevicePush"
+            }
+        },
         "/api/v1/me/notifications": {
             "get": {
                 "parameters": [],

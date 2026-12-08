@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const counts = { source: 0, user: 0 }
-let devices: { token: string; platform: string; web_push_p256dh?: string | null; web_push_auth?: string | null }[] = []
+let devices: { token: string; platform: string; web_push_p256dh?: string | null; web_push_auth?: string | null; workspace_ids?: number[] | null }[] = []
 let userLocale: string | null = null
 let agentRow: { data: { look: unknown } | null; error?: unknown } = { data: { look: null } }
 vi.mock('@/supabase/supabase-helpers', () => ({
     selectMaybeSingle: async (_supabase: unknown, table: string) => (table === 'agents' ? agentRow : { data: table === 'users' ? { locale: userLocale } : { locale: 'en' } }),
     selectCount: async (_supabase: unknown, _table: string, filter: Record<string, unknown>) => ({ data: 'source_key' in filter ? counts.source : counts.user }),
-    selectMany: async () => ({ data: devices }),
+    selectMany: async () => ({ data: devices.map(device => ({ workspace_ids: null, ...device })) }),
 }))
 
 const warmImage = vi.fn()
@@ -68,6 +68,27 @@ describe('pushNotification', () => {
         const [, init] = expo.mock.calls[0]
         expect(JSON.parse(init.body)).toEqual([{ to: 'ExponentPushToken[a]', title: 'Scout', subtitle: 'Question', body: 'Which list first?', sound: 'default', _contentAvailable: true, data: { workspaceId: 1, agentId: 'agent-1', conversationId: 'conv-1', kind: 'question' } }])
         expect(inserted).toEqual([{ table: 'notification_push_dispatches', row: { user_id: 'user-1', source_key: 'question:agent-1' } }])
+    })
+
+    // RER-840: turned on in workspace 1 and not in 2, a phone rings only for 1. A browser, or a token an
+    // older build registered, holds no list and rings for every workspace.
+    it('rings only the devices turned on for the workspace the notification comes from', async () => {
+        devices = [
+            { token: 'ExponentPushToken[here]', platform: 'ios', workspace_ids: [1, 3] },
+            { token: 'ExponentPushToken[elsewhere]', platform: 'ios', workspace_ids: [2] },
+            { token: 'ExponentPushToken[none]', platform: 'android', workspace_ids: [] },
+            { token: 'ExponentPushToken[every]', platform: 'android', workspace_ids: null },
+        ]
+        expo.mockResolvedValue(new Response(JSON.stringify({ data: [{ status: 'ok' }, { status: 'ok' }] })))
+        await pushNotification(supabase, context())
+        expect(JSON.parse(expo.mock.calls[0][1].body).map((message: { to: string }) => message.to)).toEqual(['ExponentPushToken[here]', 'ExponentPushToken[every]'])
+    })
+
+    it('sends nothing and counts nothing when no device rings for the workspace', async () => {
+        devices = [{ token: 'ExponentPushToken[elsewhere]', platform: 'ios', workspace_ids: [2] }]
+        await pushNotification(supabase, context())
+        expect(expo).not.toHaveBeenCalled()
+        expect(inserted).toEqual([])
     })
 
     it('puts the approval buttons and the card they answer on both platforms', async () => {
