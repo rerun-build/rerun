@@ -227,7 +227,6 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                     <FloatingMessage
                                         key={message.id}
                                         message={message}
-                                        index={index}
                                         isActive={streaming && index === visible.length - 1}
                                         settled={index < visible.length - 1 || !(streaming || runHeld)}
                                         rawUrlFor={rawUrlFor}
