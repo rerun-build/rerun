@@ -136,3 +136,16 @@ export function toolHeadline(input: unknown, agentName?: string): string | undef
     const named = HEADLINE_ARGS.map(name => args[name]).find(isReadable)
     return named ?? (agentName || Object.values(args).find(isReadable))
 }
+
+const IMAGE_PATH = /\.(png|jpe?g|gif|webp|avif|bmp)$/i
+
+// The image a step looks at, and whether it already exists: a screenshot is only on disk once the
+// browser has taken it, while the file vision_analyze opens is there from the start.
+export function toolImagePathOf(toolName: string, input: unknown, done: boolean): string | null {
+    const args = argsOf(input)
+    if (!args) return null
+    const path = toolName === 'vision_analyze' ? args.imagePath : toolName === 'browser_navigate' ? args.screenshotPath : toolName === 'fs_read' ? args.path : undefined
+    if (typeof path !== 'string' || !IMAGE_PATH.test(path.trim())) return null
+    if (toolName === 'browser_navigate' && !done) return null
+    return path.trim()
+}
