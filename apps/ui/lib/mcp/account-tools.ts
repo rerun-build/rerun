@@ -542,7 +542,7 @@ const AGENT_TOOL_DEFS = [
     {
         name: 'list_tables',
         description:
-            'Structure of the coworker private database: every table with its columns, SQLite types, primary keys and not-null flags. Each coworker has exactly one private database, persistent across runs, and no other coworker can read it. The workspace has a separate database every one of its coworkers shares: see list_space_tables.',
+            'Structure of the coworker private database: every table with its columns, SQLite types, primary keys and not-null flags. Each coworker has exactly one private database, persistent across runs. It is its own, not a lock: any coworker with a shell on the workspace machine can read its file. The workspace has a separate database every one of its coworkers shares: see list_space_tables.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' } },

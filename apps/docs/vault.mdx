@@ -8,7 +8,7 @@ import { Shot, Loop } from '/snippets/media.jsx'
 
 The Vault is where your workspace keeps the accounts and keys its coworkers share: the apps you signed in to, the secrets you added and the MCP servers you registered. You sign in to an app once, then switch it on for the coworkers that need it, or for every coworker.
 
-Values never leave your workspace's machine and are never shown again once saved, in the Vault or anywhere else. See [Where credentials live](/agents/apps#where-credentials-live).
+Values never leave your workspace's machine and are never shown again once saved, in the Vault or anywhere else. A coworker with the shell can still read them on the machine: see [What members share](/teams#what-members-share) and [Where credentials live](/agents/apps#where-credentials-live).
 
 ## Open the Vault
 
@@ -104,7 +104,7 @@ Any app with an account can be added several times, one entry per account, and a
 
 Click **Add secret**.
 
-A coworker the secret is lent to sees the variable's name and the entry it comes from, never its value. It uses that variable in its commands and scripts before it asks you for a key. An MCP server the coworker registers itself cannot read it: to give a server the key, add that server to the Vault with the key as its **Header** value.
+A coworker the secret is lent to is told the variable's name and the entry it comes from, not its value. It uses that variable in its commands and scripts before it asks you for a key. An MCP server the coworker registers itself cannot read it: to give a server the key, add that server to the Vault with the key as its **Header** value.
 
 ### Add an MCP server
 

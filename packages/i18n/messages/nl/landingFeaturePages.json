@@ -287,7 +287,7 @@
                 },
                 "3": {
                     "question": "Waar bewaren ze wat ze delen?",
-                    "answer": "In de gedeelde database en de gedeelde map, allebei onder Brain, gemeenschappelijk voor elke Coworker van de workspace. Elk houdt ook een eigen database en map bij die geen andere Coworker kan lezen."
+                    "answer": "In de gedeelde database en de gedeelde map, allebei onder Brain, gemeenschappelijk voor elke Coworker van de workspace. Elk houdt ook een eigen database en map bij, zodat zijn werk gescheiden blijft van dat van de anderen."
                 },
                 "4": {
                     "question": "Kan één Coworker een grote taak opsplitsen?",

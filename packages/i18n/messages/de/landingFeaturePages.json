@@ -287,7 +287,7 @@
                 },
                 "3": {
                     "question": "Wo bewahren sie auf, was sie teilen?",
-                    "answer": "In der gemeinsamen Datenbank und im gemeinsamen Ordner, beide im Brain, für jeden Coworker des Workspace. Jeder hat außerdem eine private Datenbank und einen privaten Ordner, die kein anderer Coworker lesen kann."
+                    "answer": "In der gemeinsamen Datenbank und im gemeinsamen Ordner, beide im Brain, für jeden Coworker des Workspace. Jeder hat außerdem eine eigene Datenbank und einen eigenen Ordner, damit seine Arbeit von der der anderen getrennt bleibt."
                 },
                 "4": {
                     "question": "Kann ein Coworker eine große Aufgabe aufteilen?",

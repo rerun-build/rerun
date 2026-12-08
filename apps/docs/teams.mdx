@@ -61,11 +61,13 @@ Restricting a Box keeps the people already named on it and the admins. Admins al
 
 From **Members**, an admin also sees one person's Boxes and decides whether they use every Box open to everyone or only the Boxes named to them.
 
+Access decides who reaches a Box's coworkers, not what a coworker can read: every coworker runs on the same machine, and one with the shell can open the files and databases of the others. Data that some members must never reach belongs in a workspace of its own. See [Its own, not locked](/agents/data#its-own-not-locked).
+
 ## What members share
 
 Everyone in a workspace sees the same Boxes they reach and the same coworkers in them. That includes the conversations coworkers have had and the data they hold.
 
-Credentials are not readable by anyone, member or not: they live on the workspace machine and are never displayed back. But a coworker connected to your Gmail can be asked to act on it by anyone who can use its Box, so give access accordingly.
+Credentials are never displayed back to anyone, member or not: they live on the workspace machine. A coworker with the shell can still read them there, so a member who can use such a coworker can get them out of it. A coworker connected to your Gmail can also be asked to act on it by anyone who can use its Box, so give access accordingly.
 
 ## Leaving and removing
 

@@ -287,7 +287,7 @@
                 },
                 "3": {
                     "question": "¿Dónde guardan lo que comparten?",
-                    "answer": "En la base de datos compartida y la carpeta compartida, ambas dentro del Brain, comunes a todos los Coworkers del workspace. Cada uno guarda además una base de datos y una carpeta privadas que ningún otro Coworker puede leer."
+                    "answer": "En la base de datos compartida y la carpeta compartida, ambas dentro del Brain, comunes a todos los Coworkers del workspace. Cada uno guarda además una base de datos y una carpeta propias, para mantener su trabajo separado del de los demás."
                 },
                 "4": {
                     "question": "¿Puede un Coworker dividir una tarea grande?",

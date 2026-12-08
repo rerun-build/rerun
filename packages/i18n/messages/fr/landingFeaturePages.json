@@ -287,7 +287,7 @@
                 },
                 "3": {
                     "question": "Où gardent-ils ce qu’ils partagent ?",
-                    "answer": "Dans la base de données partagée et le dossier partagé, tous deux sous Brain, communs à chaque Coworker du workspace. Chacun garde aussi une base et un dossier privés qu’aucun autre Coworker ne peut lire."
+                    "answer": "Dans la base de données partagée et le dossier partagé, tous deux sous Brain, communs à chaque Coworker du workspace. Chacun garde aussi une base et un dossier à lui, pour que son travail reste à part de celui des autres."
                 },
                 "4": {
                     "question": "Un Coworker peut-il découper une grosse tâche ?",

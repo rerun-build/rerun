@@ -39,14 +39,16 @@ describe('buildSystemPrompt database sections', () => {
     it('drops the "only one database" claim once the shared one is reachable', async () => {
         const prompt = await buildSystemPrompt(agentWith({ db: true, sharedDb: true }), { source: 'chat' })
         expect(prompt).toContain('<shared_database>')
-        expect(prompt).toContain('private SQL database that no other coworker can read')
-        expect(prompt).not.toContain('one private SQL database, and only one')
+        expect(prompt).not.toContain('no other coworker can read')
+        expect(prompt).toContain('it does not lock it')
+        expect(prompt).not.toContain('one SQL database of your own, and only one')
         expect(prompt).toContain('RERUN_SHARED_DB')
     })
 
     it('keeps the single-database wording and says nothing about sharing when the gate is off', async () => {
         const prompt = await buildSystemPrompt(agentWith({ db: true, sharedDb: false }), { source: 'chat' })
-        expect(prompt).toContain('one private SQL database, and only one')
+        expect(prompt).toContain('one SQL database of your own, and only one')
+        expect(prompt).toContain('it does not lock it')
         expect(prompt).not.toContain('<shared_database>')
         expect(prompt).not.toContain('RERUN_SHARED_DB')
     })

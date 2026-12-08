@@ -7,7 +7,7 @@ import { Shot } from '/snippets/media.jsx'
 
 A coworker has five places to put things: its own database, the shared database, its own folder, the shared folder, and the [Brain](/brain) of the workspace.
 
-| Place | Private to the coworker | Shared by every coworker |
+| Place | The coworker's own | Shared by every coworker |
 | --- | --- | --- |
 | Rows | Its database: the **Database** screen of its card | The shared database: **Brain** > **Database** |
 | Files | Its folder: the **Files** screen of its card | The shared folder: **Brain** > **Files** |
@@ -21,7 +21,7 @@ Structured data goes in a database. It is plain SQLite, and it is the default ho
 
 <CardGroup cols={2}>
   <Card title="The coworker database" icon="database">
-    Private to one coworker. No other coworker can read it.
+    One coworker's own, apart from the others'. See [Its own, not locked](#its-own-not-locked).
   </Card>
   <Card title="The shared database" icon="database">
     Shared by every coworker of the workspace, whichever Box they sit in. This is how a group of coworkers works from the same tables.
@@ -81,12 +81,18 @@ Files are for deliverables and scratch: a report, a chart, a PDF, an export, a p
 
 | | Reach |
 | --- | --- |
-| **The coworker folder** | Private to one coworker. It is also the working directory of any shell command it runs |
+| **The coworker folder** | One coworker's own, apart from the others'. It is also the working directory of any shell command it runs |
 | **The shared folder** | Every coworker of the workspace reads and writes it. This is how coworkers hand files to each other |
 
 Browse the coworker's folder on the **Files** tab of its **Files** screen, and the shared folder in **Brain** > **Files**. Drop files or folders there to upload them: dropping a file into a coworker's folder is how you give it something to work on. You can also attach files to a message, or record a voice message, from the message box. A voice message reaches the coworker already transcribed: it works from the transcript, and opens the recording only when you ask about the audio itself.
 
 To keep a copy on your computer, right-click a file and choose **Download**, or right-click a folder and choose **Download as ZIP** (in **Brain** > **Files**, the **...** menu of the line). A folder comes down as one `.zip` of up to 4 GB and 65,535 files, without its links, `node_modules` and `.git`; for a larger one, download its subfolders one by one.
+
+## Its own, not locked
+
+A coworker's database and folder keep its work apart from the others', so nothing gets mixed up. They do not hide it: every coworker of the workspace runs on the same machine, and any coworker with the shell can open any file there, another coworker's database included. [Access by Box](/teams#access-by-box) decides who chats with a coworker, not what a coworker can read on the machine.
+
+Data that some members must never reach, such as pay or HR records, belongs in a workspace of its own, with only the people who may see it.
 
 ## Publishing a file
 

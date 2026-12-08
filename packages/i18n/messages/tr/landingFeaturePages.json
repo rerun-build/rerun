@@ -287,7 +287,7 @@
                 },
                 "3": {
                     "question": "Paylaştıklarını nerede tutarlar?",
-                    "answer": "Brain altındaki ortak veritabanında ve ortak klasörde; ikisi de çalışma alanındaki her Coworker için ortaktır. Her birinin ayrıca başka hiçbir Coworker'ın okuyamadığı özel bir veritabanı ve klasörü vardır."
+                    "answer": "Brain altındaki ortak veritabanında ve ortak klasörde; ikisi de çalışma alanındaki her Coworker için ortaktır. Her birinin ayrıca, işini diğerlerininkinden ayrı tutmak için kendine ait bir veritabanı ve klasörü vardır."
                 },
                 "4": {
                     "question": "Bir Coworker büyük bir görevi bölebilir mi?",

@@ -457,7 +457,7 @@
                 },
                 "3": {
                     "question": "Where do they keep what they share?",
-                    "answer": "In the shared database and the shared folder, both under Brain, common to every Coworker of the workspace. Each one also keeps a private database and folder that no other Coworker can read."
+                    "answer": "In the shared database and the shared folder, both under Brain, common to every Coworker of the workspace. Each one also keeps a database and a folder of its own, to keep its work apart from the others'."
                 },
                 "4": {
                     "question": "Can one Coworker split a big task?",

@@ -287,7 +287,7 @@
                 },
                 "3": {
                     "question": "Onde eles guardam o que compartilham?",
-                    "answer": "No banco de dados e na pasta compartilhados, ambos no Brain, comuns a todos os Coworkers do workspace. Cada um também tem um banco de dados e uma pasta privados que nenhum outro Coworker pode ler."
+                    "answer": "No banco de dados e na pasta compartilhados, ambos no Brain, comuns a todos os Coworkers do workspace. Cada um também tem um banco de dados e uma pasta próprios, para manter seu trabalho separado do trabalho dos outros."
                 },
                 "4": {
                     "question": "Um Coworker pode dividir uma tarefa grande?",

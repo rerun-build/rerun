@@ -14,7 +14,7 @@ export function dbTools(ctx: RunContext): ToolSet {
     return {
         db_query: tool({
             description:
-                'Run a single read-only SQL SELECT against your own private SQLite database and get the rows back as JSON. Use ? placeholders with the params array for values instead of concatenating them into the SQL. This database is yours alone and persists across conversations. Create or change tables with db_execute first.',
+                'Run a single read-only SQL SELECT against your own SQLite database and get the rows back as JSON. Use ? placeholders with the params array for values instead of concatenating them into the SQL. This database is your own and persists across conversations. Create or change tables with db_execute first.',
             inputSchema: z.object({
                 sql: z.string().describe('A single SELECT statement. Use ? placeholders for values.'),
                 params: paramSchema.describe('Values bound to the ? placeholders, in order'),

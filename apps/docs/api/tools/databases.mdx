@@ -3,7 +3,7 @@ title: "Databases"
 description: "Read and write the private database of a coworker and the database shared by a workspace."
 ---
 
-Each coworker has one private SQLite database that no other coworker can read. The workspace has a second database that every coworker in it reads and writes, whichever Box they sit in. These tools reach both, so you can lay out the tables a coworker works from before it ever runs.
+Each coworker has one SQLite database of its own. It keeps the coworker's data apart, it does not lock it: any coworker with a shell on the workspace machine can read its file. The workspace has a second database that every coworker in it reads and writes, whichever Box they sit in. These tools reach both, so you can lay out the tables a coworker works from before it ever runs.
 
 It is plain SQLite. Column types are `TEXT`, `INTEGER`, `REAL`, `BLOB` or `NUMERIC`.
 
