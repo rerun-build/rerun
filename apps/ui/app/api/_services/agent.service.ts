@@ -16,6 +16,7 @@ import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
+import { grownSpaceRect, spaceBounds, type NewSpaceRect } from '@/lib/board/space-layout'
 import type { GridPosition } from '@/lib/board/types'
 import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
@@ -43,7 +44,7 @@ type CreateAgentParams = {
     workspaceId: number
     spaceId: string
     // Explicit grid anchor chosen by the user during placement. When omitted we fall
-    // back to findFreeCellInSpace (programmatic creation without a placement step).
+    // back to landingCell (programmatic creation without a placement step).
     position?: GridPosition
     // Model, tool families and self-improvement flags to apply at creation rather than in a
     // follow-up patch, so an agent is never briefly live under settings nobody asked for.
@@ -56,40 +57,64 @@ type CreateAgentParams = {
     enabled?: boolean
 }
 
-// Scan the space for a free anchor (top/north cell) where the agent's footprint fits without
-// overlapping an existing one, so a freshly created agent lands inside its space instead of
-// waiting in the unplaced toolbar. Returns null when nothing fits, in which case we leave the
-// agent unplaced for manual placement.
-export async function findFreeCellInSpace(supabase: ReturnType<typeof createServiceRoleClient>, spaceId: string): Promise<GridPosition | null> {
-    const [cell] = await findFreeCellsInSpace(supabase, spaceId, 1)
-    return cell ?? null
-}
+type ServiceRoleClient = ReturnType<typeof createServiceRoleClient>
 
-// The same scan for several agents landing in one pass: each cell handed out counts as taken for the
-// next, which a per-agent re-read cannot see before the rows are inserted. Shorter than `count` when
-// the space runs out of room.
-export async function findFreeCellsInSpace(supabase: ReturnType<typeof createServiceRoleClient>, spaceId: string, count: number): Promise<GridPosition[]> {
-    const { data: space } = await selectSingle(supabase, 'spaces', ['col_start', 'row_start', 'col_end', 'row_end'] as const, { id: spaceId })
-    if (!space) return []
-
-    const colMin = Math.min(space.col_start, space.col_end)
-    const colMax = Math.max(space.col_start, space.col_end)
-    const rowMin = Math.min(space.row_start, space.row_end)
-    const rowMax = Math.max(space.row_start, space.row_end)
-
-    const { data: occupants } = await selectMany(supabase, 'agents', ['col', 'row'] as const, { space_id: spaceId })
-    const anchors = (occupants ?? []).filter(a => isPlaced(a)).map(a => ({ col: a.col, row: a.row }))
-
-    const cells: GridPosition[] = []
-    for (let row = rowMin; row <= rowMax - (AGENT_SPAN - 1) && cells.length < count; row++) {
-        for (let col = colMin; col <= colMax - (AGENT_SPAN - 1) && cells.length < count; col++) {
-            if (anchors.some(o => agentsOverlap({ col, row }, o))) continue
-            cells.push({ col, row })
-            anchors.push({ col, row })
+// The first free anchor (top/north cell) of `bounds` where a coworker's footprint fits without
+// overlapping one already there, read row by row.
+function firstFreeCell(bounds: NewSpaceRect, anchors: GridPosition[]): GridPosition | null {
+    for (let row = bounds.rowStart; row <= bounds.rowEnd - (AGENT_SPAN - 1); row++) {
+        for (let col = bounds.colStart; col <= bounds.colEnd - (AGENT_SPAN - 1); col++) {
+            if (!anchors.some(o => agentsOverlap({ col, row }, o))) return { col, row }
         }
     }
+    return null
+}
 
-    return cells
+// Where a coworker arriving in a Box without a chosen cell lands, so it sits on the grid instead of
+// waiting in the unplaced toolbar. A full Box grows by one coworker's strip on a face no other Box
+// blocks (`grownSpaceRect`), and the coworker takes a cell of that strip. Null only when the Box is
+// boxed in on every face.
+// The growth is written only if the Box still has the bounds it was read with: two coworkers landing
+// at once would otherwise each grow it from the same rect, and one of them would sit outside it.
+export async function takeFreeCellInSpace(supabase: ServiceRoleClient, spaceId: string): Promise<GridPosition | null> {
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const { data: space } = await selectSingle(supabase, 'spaces', ['workspace_id', 'col_start', 'row_start', 'col_end', 'row_end'] as const, { id: spaceId })
+        if (!space) return null
+
+        const { data: occupants } = await selectMany(supabase, 'agents', ['col', 'row'] as const, { space_id: spaceId })
+        const anchors = (occupants ?? []).filter(a => isPlaced(a)).map(a => ({ col: a.col, row: a.row }))
+
+        const free = firstFreeCell(spaceBounds(space), anchors)
+        if (free) return free
+
+        const { data: neighbours, error: neighboursError } = await selectMany(supabase, 'spaces', ['col_start', 'row_start', 'col_end', 'row_end'] as const, { workspace_id: space.workspace_id, id: { neq: spaceId } })
+        if (neighboursError) throw new Error(`Failed to read the Boxes around the Box: ${neighboursError.message}`)
+        const grown = grownSpaceRect(space, neighbours ?? [])
+        if (!grown) return null
+
+        const { data: written, error } = await supabase
+            .from('spaces')
+            .update<Database['public']['Tables']['spaces']['Update']>({ col_start: grown.colStart, row_start: grown.rowStart, col_end: grown.colEnd, row_end: grown.rowEnd })
+            .eq('id', spaceId)
+            .eq('col_start', space.col_start)
+            .eq('row_start', space.row_start)
+            .eq('col_end', space.col_end)
+            .eq('row_end', space.row_end)
+            .select('id')
+        if (error) throw new Error(`Failed to grow the Box: ${error.message}`)
+        if (written?.length) return firstFreeCell(grown, anchors)
+    }
+    return null
+}
+
+// A creation already has its coworker on the engine when it looks for a cell: a Box that cannot be
+// grown right now leaves it unplaced, as before Boxes grew, rather than failing past the rollback.
+export async function landingCell(supabase: ServiceRoleClient, spaceId: string, position: GridPosition | undefined): Promise<GridPosition | null> {
+    if (position) return position
+    return takeFreeCellInSpace(supabase, spaceId).catch(err => {
+        reportBestEffortFailure(err, 'coworker left unplaced: its Box could not grow', { spaceId })
+        return null
+    })
 }
 
 // Moving an agent between two Boxes is three columns: a Box is a rectangle on the board, the whole
@@ -108,7 +133,7 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     if (to === 'none') return failure(BOX_NOT_FOUND)
     if (from !== 'manage' || to !== 'manage') return failure(BOX_MANAGE_ONLY)
 
-    const position = (await findFreeCellInSpace(supabase, spaceId)) ?? (await cellOutsideTheGrid(supabase, agent.workspace_id))
+    const position = (await takeFreeCellInSpace(supabase, spaceId)) ?? (await cellOutsideTheGrid(supabase, agent.workspace_id))
     if (!position) return failure('boxFull')
 
     const { error } = await supabase.from('agents').update<Database['public']['Tables']['agents']['Update']>({ space_id: spaceId, col: position.col, row: position.row, sidebar_order: sidebarOrder ?? null }).eq('id', agentId)
@@ -121,10 +146,10 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     return { ok: true, position }
 }
 
-// A full Box refuses a move rather than taking the coworker unplaced: on the board an unplaced agent
-// leaves the grid, and the toolbar badge that brings it back is a worse place than the one it had.
-// A workspace an organization runs has no grid to make room on, so there the coworker goes unplaced,
-// as a creation into a full Box already does.
+// A Box boxed in on every face, which cannot grow, refuses a move rather than taking the coworker
+// unplaced: on the board an unplaced agent leaves the grid, and the toolbar badge that brings it back
+// is a worse place than the one it had. A workspace an organization runs has no grid to make room on,
+// so there the coworker goes unplaced, as a creation into such a Box already does.
 async function cellOutsideTheGrid(supabase: ReturnType<typeof createServiceRoleClient>, workspaceId: number): Promise<GridPosition | null> {
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['organization_id'] as const, { id: workspaceId })
     return isManagedWorkspace(workspace) ? { col: UNPLACED_COL, row: UNPLACED_COL } : null
@@ -193,7 +218,7 @@ export async function createAgent(params: CreateAgentParams) {
         install: installMd || undefined,
     })
 
-    const cell = position ?? (await findFreeCellInSpace(supabase, spaceId))
+    const cell = await landingCell(supabase, spaceId, position)
     const { data: agent, error } = await supabase
         .from('agents')
         .insert<Database['public']['Tables']['agents']['Insert']>({
@@ -257,7 +282,7 @@ export async function importAgent(params: ImportAgentParams) {
     const [language, timezone] = await Promise.all([coworkerLanguageFor(supabase, workspaceId), workspaceTimezoneFor(supabase, workspaceId)])
     await enginePatchAgent(conn, imported.id, { ...(enabled ? {} : { enabled: false }), language, timezone })
 
-    const cell = position ?? (await findFreeCellInSpace(supabase, spaceId))
+    const cell = await landingCell(supabase, spaceId, position)
     const { data: agent, error } = await supabase
         .from('agents')
         .insert<Database['public']['Tables']['agents']['Insert']>({
@@ -343,7 +368,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
     // than passed in, exactly as for an import.
     if (!enabled) await enginePatchAgent(conn, copy.id, { enabled: false })
 
-    const cell = position ?? (await findFreeCellInSpace(supabase, spaceId))
+    const cell = await landingCell(supabase, spaceId, position)
     const { data: agent, error } = await supabase
         .from('agents')
         .insert<Database['public']['Tables']['agents']['Insert']>({

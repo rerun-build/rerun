@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOXES_PER_ROW, SPACE_SIZE, findFreeRect, findRadialRect, freeRectOnSide, rectOnSide, type SpaceRect } from './space-layout'
+import { BOXES_PER_ROW, SPACE_SIZE, findFreeRect, findRadialRect, freeRectOnSide, grownSpaceRect, rectOnSide, type SpaceRect } from './space-layout'
 
 const rect = (colStart: number, rowStart: number, size = SPACE_SIZE): SpaceRect => ({
     col_start: colStart,
@@ -164,5 +164,37 @@ describe('rectOnSide', () => {
     it('falls back to stacking below when the side is blocked', () => {
         const spaces = [source, rect(9, 0)]
         expect(rectOnSide(source, 'bottom-right', spaces)).toEqual(findFreeRect(spaces))
+    })
+})
+
+describe('grownSpaceRect', () => {
+    const box = rect(0, 0)
+
+    it('grows a lone Box by one coworker strip, on the far column end first', () => {
+        expect(grownSpaceRect(box, [])).toEqual({ colStart: 0, rowStart: 0, colEnd: 9, rowEnd: 7 })
+    })
+
+    it('grows the shorter side, so a Box already wider gains rows', () => {
+        const wide = { col_start: 0, row_start: 0, col_end: 9, row_end: 7 }
+        expect(grownSpaceRect(wide, [])).toEqual({ colStart: 0, rowStart: 0, colEnd: 9, rowEnd: 9 })
+    })
+
+    it('turns to another face when a neighbour sits against the first one', () => {
+        expect(grownSpaceRect(box, [rect(9, 0)])).toEqual({ colStart: -2, rowStart: 0, colEnd: 7, rowEnd: 7 })
+        expect(grownSpaceRect(box, [rect(9, 0), rect(-9, 0)])).toEqual({ colStart: 0, rowStart: 0, colEnd: 7, rowEnd: 9 })
+    })
+
+    it('never glues the grown Box to a neighbour: the strip keeps SPACE_GAP away from it', () => {
+        expect(grownSpaceRect(box, [rect(10, 0)])).toEqual({ colStart: -2, rowStart: 0, colEnd: 7, rowEnd: 7 })
+        expect(grownSpaceRect(box, [rect(11, 0)])).toEqual({ colStart: 0, rowStart: 0, colEnd: 9, rowEnd: 7 })
+    })
+
+    it('reads unordered bounds, as a Box drawn upward stores them', () => {
+        const upward = { col_start: 7, row_start: 7, col_end: 0, row_end: 0 }
+        expect(grownSpaceRect(upward, [])).toEqual({ colStart: 0, rowStart: 0, colEnd: 9, rowEnd: 7 })
+    })
+
+    it('gives up when every face is blocked', () => {
+        expect(grownSpaceRect(box, [rect(9, 0), rect(-9, 0), rect(0, 9), rect(0, -9)])).toBeNull()
     })
 })

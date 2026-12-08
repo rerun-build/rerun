@@ -132,8 +132,8 @@ function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
 type Creator = Pick<BoardState, 'finalizeAgentCreation' | 'selectAgentWhenReady'>
 
 // Creates what a placement or a Box picked in the list holds, in `space`. `positions` are the cells
-// dropped on the grid; without them the server finds free ones, and a full Box leaves the coworker
-// unplaced, listed, for the 3D view to offer a spot.
+// dropped on the grid; without them the server finds free ones, growing a full Box by a strip. Only a
+// Box boxed in by its neighbours leaves the coworker unplaced, listed, for the 3D view to offer a spot.
 async function createFromSource(store: Creator, source: PlacementSource, space: Pick<SpacePublic, 'id' | 'workspace_id'>, positions: GridPosition[] | null): Promise<void> {
     const position = positions?.[0]
     try {

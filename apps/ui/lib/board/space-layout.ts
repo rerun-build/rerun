@@ -1,7 +1,7 @@
 // Where a Box lands on the grid. Pure module, shared by the server action that creates the Box and
 // by the board, which must be able to draw the ghost at the same spot before the click.
 
-import { CONTAINER_SIDES, containerFaceCenter, type ContainerSide } from '@/lib/board/iso'
+import { AGENT_SPAN, CONTAINER_SIDES, containerCellRange, containerFaceCenter, type ContainerSide } from '@/lib/board/iso'
 
 export const SPACE_SIZE = 8
 export const SPACE_GAP = 1
@@ -12,6 +12,12 @@ export type SpaceSide = ContainerSide
 
 export type SpaceRect = { col_start: number; row_start: number; col_end: number; row_end: number }
 export type NewSpaceRect = { colStart: number; rowStart: number; colEnd: number; rowEnd: number }
+
+// A Box drawn from any corner stores its ends in either order: its bounds, smallest first.
+export function spaceBounds(space: SpaceRect): NewSpaceRect {
+    const { colMin, colMax, rowMin, rowMax } = containerCellRange(space)
+    return { colStart: colMin, colEnd: colMax, rowStart: rowMin, rowEnd: rowMax }
+}
 
 // How many Boxes per row before starting the next. An organisation of six divisions stacked in a
 // column becomes, in iso, a diagonal of fifty rows: the camera zooms out until no tile is readable.
@@ -74,10 +80,7 @@ const sameRect = (a: SpaceRect, b: SpaceRect) => a.col_start === b.col_start && 
 // the Box to land somewhere unrelated to the clicked face. The source is excluded from the test, it
 // is adjacent by construction.
 export function freeRectOnSide(source: SpaceRect, side: SpaceSide, existing: SpaceRect[]): NewSpaceRect | null {
-    const colStart = Math.min(source.col_start, source.col_end)
-    const colEnd = Math.max(source.col_start, source.col_end)
-    const rowStart = Math.min(source.row_start, source.row_end)
-    const rowEnd = Math.max(source.row_start, source.row_end)
+    const { colStart, colEnd, rowStart, rowEnd } = spaceBounds(source)
 
     // SPACE_SIZE is even: the rect's centre falls on a grid line. The middle of an odd-length face
     // falls on a half, so we round, to within half a cell.
@@ -148,6 +151,28 @@ export function findRadialRect(spaces: SpaceRect[]): NewSpaceRect {
     // No free face anywhere: a board whose Boxes were enlarged until they block each other. The lattice
     // always has a slot.
     return best?.rect ?? findFreeRect(spaces)
+}
+
+// The rect of a full Box grown by one coworker's strip, so the coworker arriving lands on the grid
+// instead of off it. The shorter side grows first, keeping the Box roughly square rather than
+// stretching it into a corridor, and toward its far ends first, the ones the board reads as "below".
+// Only the strip is tested against the neighbours: a Box already resized closer than SPACE_GAP to one
+// still grows on its other faces. `null` when every face is blocked. `others` excludes the Box itself.
+export function grownSpaceRect(space: SpaceRect, others: SpaceRect[]): NewSpaceRect | null {
+    const box = spaceBounds(space)
+
+    const colwise = [
+        { strip: { ...box, colStart: box.colEnd + 1, colEnd: box.colEnd + AGENT_SPAN }, grown: { ...box, colEnd: box.colEnd + AGENT_SPAN } },
+        { strip: { ...box, colStart: box.colStart - AGENT_SPAN, colEnd: box.colStart - 1 }, grown: { ...box, colStart: box.colStart - AGENT_SPAN } },
+    ]
+    const rowwise = [
+        { strip: { ...box, rowStart: box.rowEnd + 1, rowEnd: box.rowEnd + AGENT_SPAN }, grown: { ...box, rowEnd: box.rowEnd + AGENT_SPAN } },
+        { strip: { ...box, rowStart: box.rowStart - AGENT_SPAN, rowEnd: box.rowStart - 1 }, grown: { ...box, rowStart: box.rowStart - AGENT_SPAN } },
+    ]
+    const wider = box.colEnd - box.colStart > box.rowEnd - box.rowStart
+    const candidates = wider ? [...rowwise, ...colwise] : [...colwise, ...rowwise]
+
+    return candidates.find(({ strip }) => !others.some(other => collides(strip, other)))?.grown ?? null
 }
 
 // Same, but always a slot: used by the creation path, where the slot may have been taken between the

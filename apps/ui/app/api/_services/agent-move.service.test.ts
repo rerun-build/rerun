@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
     selectSingle: vi.fn(),
     selectMany: vi.fn(),
     update: vi.fn(),
+    growBox: vi.fn(),
     syncCoworkerBoxes: vi.fn(),
     emitCoworkerChange: vi.fn(),
 }))
@@ -29,42 +30,60 @@ vi.mock('./capacity.service', () => ({ PLAN_LIMIT_REASON: 'plan_limit', hasFreeA
 vi.mock('./space.service', () => ({ getSpaceConnection: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn() }))
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitCoworkerChange: mocks.emitCoworkerChange, emitCoworkerDeleted: vi.fn() }))
+// A Box grows through a conditional write, `.eq` per bound it was read with, then `.select`.
+function growthWrite(payload: unknown) {
+    const chain = { eq: () => chain, select: () => mocks.growBox(payload) }
+    return chain
+}
 vi.mock('@/supabase/serviceRole', () => ({
-    createServiceRoleClient: () => ({ from: () => ({ update: (payload: unknown) => ({ eq: () => mocks.update(payload) }) }) }),
+    createServiceRoleClient: () => ({
+        from: (table: string) => ({ update: (payload: unknown) => (table === 'spaces' ? growthWrite(payload) : { eq: () => mocks.update(payload) }) }),
+    }),
 }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: mocks.selectSingle, selectMany: mocks.selectMany, selectMaybeSingle: vi.fn() }))
 
 const { moveAgentToBox } = await import('./agent.service')
 
 const ADMIN: Actor = { kind: 'user', userId: 'u-ada', workspaceId: 7, role: 'admin', boxScope: 'all' }
-const TARGET = { col_start: 0, row_start: 0, col_end: 7, row_end: 7 }
+const TARGET = { workspace_id: 7, col_start: 0, row_start: 0, col_end: 7, row_end: 7 }
 // Every anchor of an 8×8 Box taken by a 2×2 coworker.
 const FULL = Array.from({ length: 16 }, (_, i) => ({ col: (i % 4) * 2, row: Math.floor(i / 4) * 2 }))
+const box = (colStart: number, rowStart: number) => ({ col_start: colStart, row_start: rowStart, col_end: colStart + 7, row_end: rowStart + 7 })
+// Four Boxes against the four faces of TARGET: it has nowhere to grow.
+const BOXED_IN = [box(9, 0), box(-9, 0), box(0, 9), box(0, -9)]
 
-function readRows(organizationId: string | null, occupants: { col: number; row: number }[]) {
+function readRows(organizationId: string | null, occupants: { col: number; row: number }[], neighbours: ReturnType<typeof box>[] = []) {
     mocks.selectSingle.mockImplementation(async (_client: unknown, table: string) => {
         if (table === 'agents') return { data: { space_id: 'from', workspace_id: 7 } }
         if (table === 'spaces') return { data: TARGET }
         return { data: { organization_id: organizationId } }
     })
-    mocks.selectMany.mockResolvedValue({ data: occupants })
+    mocks.selectMany.mockImplementation(async (_client: unknown, table: string) => ({ data: table === 'spaces' ? neighbours : occupants }))
 }
 
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.readSpaceAccess.mockResolvedValue('manage')
     mocks.update.mockResolvedValue({ error: null })
+    mocks.growBox.mockResolvedValue({ data: [{ id: 'full' }], error: null })
 })
 
 describe('moveAgentToBox into a full Box', () => {
+    it('grows the Box by one strip and seats the coworker in it', async () => {
+        readRows(null, FULL)
+        await expect(moveAgentToBox('scout', 'full', ADMIN)).resolves.toEqual({ ok: true, position: { col: 8, row: 0 } })
+        expect(mocks.growBox).toHaveBeenCalledWith({ col_start: 0, row_start: 0, col_end: 9, row_end: 7 })
+        expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({ space_id: 'full', col: 8, row: 0 }))
+    })
+
     it('takes the coworker unplaced in a workspace an organization runs, which has no grid to make room on', async () => {
-        readRows('org-1', FULL)
+        readRows('org-1', FULL, BOXED_IN)
         await expect(moveAgentToBox('scout', 'full', ADMIN)).resolves.toEqual({ ok: true, position: { col: UNPLACED_COL, row: UNPLACED_COL } })
         expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({ space_id: 'full', col: UNPLACED_COL, row: UNPLACED_COL }))
     })
 
-    it('refuses it in a workspace with a board, where the coworker keeps its place', async () => {
-        readRows(null, FULL)
+    it('refuses it in a workspace with a board when the Box cannot grow, where the coworker keeps its place', async () => {
+        readRows(null, FULL, BOXED_IN)
         await expect(moveAgentToBox('scout', 'full', ADMIN)).resolves.toMatchObject({ ok: false, code: 'boxFull' })
         expect(mocks.update).not.toHaveBeenCalled()
     })
