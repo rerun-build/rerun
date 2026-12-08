@@ -300,6 +300,11 @@ describe('customer.subscription.*', () => {
         expect(reportSubscriptionCancelRequested).not.toHaveBeenCalled()
     })
 
+    it('hands the sync the status the event left behind, so a delivery sent again still knows a trial just ended', async () => {
+        await deliver('customer.subscription.updated', planSubscription, { previous_attributes: { status: 'trialing' } })
+        expect(applySubscriptionToWorkspace).toHaveBeenCalledWith(expect.objectContaining({ id: 'sub_plan' }), { adopt: false, statusBeforeEvent: 'trialing' })
+    })
+
     it('reports a cancellation requested from the portal', async () => {
         await deliver('customer.subscription.updated', { ...planSubscription, cancel_at_period_end: true }, { previous_attributes: { cancel_at_period_end: false } })
         expect(reportSubscriptionCancelRequested).toHaveBeenCalledWith(expect.objectContaining({ id: 'sub_plan' }), 'evt_1')

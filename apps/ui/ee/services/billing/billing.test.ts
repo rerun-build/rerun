@@ -343,6 +343,21 @@ describe('applySubscriptionToWorkspace', () => {
         expect(m.requestAgentActivationSync).toHaveBeenCalledWith(['a4'], { switchOn: true })
     })
 
+    it('switches them back on when Stripe sends the event again after the workspace write landed', async () => {
+        useDb({ row: { current_period_end: null, subscription_status: 'active', rerun_budget_micros: 0 } })
+        m.wakePlanLimitedAgents.mockResolvedValue({ woken: ['a4'], active: ['a1', 'a2', 'a3'] })
+        await applySubscriptionToWorkspace(sub({ status: 'active' }), { adopt: false, statusBeforeEvent: 'trialing' })
+        expect(m.requestAgentActivationSync).toHaveBeenCalledWith(['a4'], { switchOn: true })
+    })
+
+    it('reports the transition before the steps that can fail', async () => {
+        useDb({ row: { current_period_end: null, subscription_status: 'trialing', rerun_budget_micros: 0 } })
+        m.wakePlanLimitedAgents.mockRejectedValue(new Error('agents unreadable'))
+        const subscription = sub({ status: 'active' })
+        await expect(applySubscriptionToWorkspace(subscription)).rejects.toThrow('agents unreadable')
+        expect(m.reportSubscriptionTransition).toHaveBeenCalledWith(subscription, WORKSPACE_ID, 'trialing')
+    })
+
     it.each([
         ['active', 'active'],
         ['trialing', 'trialing'],

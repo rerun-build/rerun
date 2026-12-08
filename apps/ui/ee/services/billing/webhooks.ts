@@ -118,7 +118,7 @@ type ExistingWorkspaceRow = {
 // not already. True for a deliberate purchase (Checkout completed, subscription created); false for
 // the lifecycle events of a subscription that merely shares the customer, which must never rewrite
 // the snapshot of the one being billed.
-export async function applySubscriptionToWorkspace(subscription: Stripe.Subscription, { adopt = true }: { adopt?: boolean } = {}): Promise<void> {
+export async function applySubscriptionToWorkspace(subscription: Stripe.Subscription, { adopt = true, statusBeforeEvent }: { adopt?: boolean; statusBeforeEvent?: string } = {}): Promise<void> {
     if (isTemplateSubscription(subscription) || isLifetimeAddonsSubscription(subscription)) return
 
     const workspaceId = await findWorkspaceId(subscription)
@@ -193,6 +193,10 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
     const { error } = await supabase.from('workspaces').update<WorkspaceUpdate>(update).eq('id', workspaceId)
     if (error) throw error
 
+    // Before the steps that can fail: a delivery Stripe sends again reads the status this one just
+    // wrote, and would find no transition left to report.
+    await reportSubscriptionTransition(subscription, workspaceId, existing?.subscription_status ?? null)
+
     await syncWorkspaceAppSlots(supabase, workspaceId, quantities, { periodAdvanced: advanced })
     await applyMachineSize(workspaceId)
 
@@ -201,13 +205,14 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
     await requestAgentActivationSync(await reconcileAgentActivation(workspaceId))
 
     // The other way round: a trial turning into a plan lifts its cap on active coworkers, and the
-    // ones the cap had switched off come back on with it rather than waiting for a click each.
-    if (existing?.subscription_status === 'trialing' && subscription.status === 'active') {
+    // ones the cap had switched off come back on with it rather than waiting for a click each. The
+    // status the event itself left behind counts too: a delivery that failed after the workspace
+    // write is sent again with the row already `active`.
+    const wasTrialing = existing?.subscription_status === 'trialing' || statusBeforeEvent === 'trialing'
+    if (wasTrialing && subscription.status === 'active') {
         const { woken } = await wakePlanLimitedAgents(workspaceId)
         await requestAgentActivationSync(woken, { switchOn: true })
     }
-
-    await reportSubscriptionTransition(subscription, workspaceId, existing?.subscription_status ?? null)
 
     // Only the cardless trial is cancelled for a missing card: a Checkout trial always has one.
     if (subscription.status === 'trialing' && trialEndsAt) await sendTrialStartedReceipt(supabase, workspaceId, trialEndsAt, TRIAL_DAYS, subscription.trial_settings?.end_behavior?.missing_payment_method !== 'cancel')

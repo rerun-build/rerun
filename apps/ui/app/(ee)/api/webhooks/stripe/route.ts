@@ -139,7 +139,7 @@ export async function POST(req: Request) {
                     // subscription, never replace it. Anything else on the customer is a leftover whose
                     // retries and cancellation must not touch a workspace that is paid and current.
                     plan: async subscription => {
-                        await applySubscriptionToWorkspace(subscription, { adopt: false })
+                        await applySubscriptionToWorkspace(subscription, { adopt: false, statusBeforeEvent: previousAttributes?.status })
                         // A portal cancel schedules the end without deleting anything: the only trace is
                         // cancel_at_period_end flipping to true on this event.
                         if (previousAttributes?.cancel_at_period_end === false && subscription.cancel_at_period_end) {
