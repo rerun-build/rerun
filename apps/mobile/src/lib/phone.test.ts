@@ -38,6 +38,9 @@ describe('phone helpers', () => {
         expect(countryByCode('DE', 'nl').name).toBe('Duitsland')
         expect(countryByCode('BE', 'nl').name).toBe('België')
         expect(countryByCode('AC', 'nl').name).toBe('Ascension')
+        expect(countryByCode('DE', 'vi').name).toBe('Đức')
+        expect(countryByCode('US', 'vi').name).toBe('Mỹ')
+        expect(countryByCode('AC', 'vi').name).toBe('Đảo Ascension')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

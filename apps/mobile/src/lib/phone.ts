@@ -12,6 +12,7 @@ import portuguese from 'i18n-iso-countries/langs/pt.json'
 import romanian from 'i18n-iso-countries/langs/ro.json'
 import turkish from 'i18n-iso-countries/langs/tr.json'
 import ukrainian from 'i18n-iso-countries/langs/uk.json'
+import vietnamese from 'i18n-iso-countries/langs/vi.json'
 import chinese from 'i18n-iso-countries/langs/zh.json'
 import { getLocales } from 'expo-localization'
 import taiwanese from './countries-zh-TW.json'
@@ -32,8 +33,13 @@ countries.registerLocale(hebrew)
 countries.registerLocale(korean)
 countries.registerLocale(romanian)
 countries.registerLocale(ukrainian)
-// The Dutch list puts the official name first ("Bondsrepubliek Duitsland"): the picker shows the everyday one.
-countries.registerLocale({ locale: 'nl', countries: Object.fromEntries(Object.entries(dutch.countries).map(([code, names]) => [code, Array.isArray(names) ? names[1] : names])) })
+// The Dutch and Vietnamese lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng quốc
+// Hoa Kỳ"): the picker shows the everyday one.
+function withEverydayNames({ locale, countries: names }: { locale: string; countries: Record<string, string | string[]> }) {
+    return { locale, countries: Object.fromEntries(Object.entries(names).map(([code, name]) => [code, Array.isArray(name) ? name[1] : name])) }
+}
+countries.registerLocale(withEverydayNames(dutch))
+countries.registerLocale(withEverydayNames(vietnamese))
 
 export type PhoneCountry = { code: CountryCode; name: string; callingCode: string; flag: string }
 
@@ -58,6 +64,7 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     ro: { AC: 'Insula Ascension', TA: 'Tristan da Cunha' },
     uk: { AC: 'Острів Вознесіння', TA: 'Тристан-да-Кунья' },
     nl: { AC: 'Ascension', TA: 'Tristan da Cunha' },
+    vi: { AC: 'Đảo Ascension', TA: 'Tristan da Cunha' },
 }
 
 // i18n-iso-countries only has European Portuguese: these are the names Brazil writes differently.

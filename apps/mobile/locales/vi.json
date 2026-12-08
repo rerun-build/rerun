@@ -1,0 +1,7 @@
+{
+    "ios": {
+        "NSPhotoLibraryUsageDescription": "Rerun dùng thư viện ảnh của bạn để đính kèm ảnh vào tin nhắn.",
+        "NSCameraUsageDescription": "Rerun dùng camera để đính kèm ảnh vào tin nhắn.",
+        "NSMicrophoneUsageDescription": "Rerun dùng micrô để ghi âm tin nhắn thoại."
+    }
+}

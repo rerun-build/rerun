@@ -11,6 +11,7 @@ import portuguese from "@rerun/i18n/messages/pt/emails.json";
 import romanian from "@rerun/i18n/messages/ro/emails.json";
 import turkish from "@rerun/i18n/messages/tr/emails.json";
 import ukrainian from "@rerun/i18n/messages/uk/emails.json";
+import vietnamese from "@rerun/i18n/messages/vi/emails.json";
 import chinese from "@rerun/i18n/messages/zh/emails.json";
 import taiwanese from "@rerun/i18n/messages/zh-TW/emails.json";
 import { createTranslator } from "use-intl/core";
@@ -32,6 +33,7 @@ const PACKS: Record<Locale, typeof english | Partial<typeof english>> = {
   ro: romanian,
   uk: ukrainian,
   nl: dutch,
+  vi: vietnamese,
 };
 
 // Built synchronously: an email is rendered once, outside any request, by code that already knows
