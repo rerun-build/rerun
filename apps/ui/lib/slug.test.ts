@@ -29,6 +29,13 @@ describe('engineSlug', () => {
         expect(engineSlug('a'.repeat(80))).toHaveLength(64)
     })
 
+    it('drops the capitals a symbol decomposes into, as the folders already on disk do', () => {
+        expect(engineSlug('Acme™ weekly digest')).toBe('acme-weekly-digest')
+        expect(engineSlug('Rapport №5')).toBe('rapport-o5')
+        expect(engineSlug('Météo 25℃')).toBe('meteo-25')
+        expect(slugify('Acme™ weekly digest')).toBe('acmetm-weekly-digest')
+    })
+
     it('keeps the dash a cut at 64 leaves, as the folders already on disk do', () => {
         expect(engineSlug(`${'a'.repeat(63)} b`)).toBe(`${'a'.repeat(63)}-`)
     })
