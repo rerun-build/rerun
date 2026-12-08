@@ -4,10 +4,10 @@ import { createLiveActivity, type LiveActivityEnvironment } from 'expo-widgets'
 
 import type { CrewWidgetMember, CrewWidgetProps } from './crew-props'
 
-// The lock screen banner is the lab's line-up (render/lab/live-activity, variant C): one column per coworker on
-// the material iOS draws under every notification, the column of whoever waits opening its conversation. The
-// Dynamic Island keeps the crew island of render/lab/outside-app. The clocks are SwiftUI's own timers: they run
-// without any update from the app. Everything lives inside the function: it ships to the widget as text.
+// The lock screen banner is a line-up: one column per coworker on the material iOS draws under every
+// notification, the column of whoever waits opening its conversation. The Dynamic Island shows the
+// crew as an island. The clocks are SwiftUI's own timers: they run without any update from the app.
+// Everything lives inside the function: it ships to the widget as text.
 const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironment) => {
     'widget'
     // iOS cuts a lock screen Live Activity taller than 160 pt: crew-activity-height.test.ts reads these sizes and

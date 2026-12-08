@@ -52,7 +52,7 @@ export type AppAccountPickerViewProps = {
 // The coworker's whole sign-in to a paid app: the accounts were connected once for the workspace, the
 // coworker only picks those it acts with, and whether the events of each wake it up. Every choice is
 // saved as it is made: Done only closes, once there are several accounts to choose from.
-export function AppAccountPickerView({ title, ...props }: AppAccountPickerViewProps) {
+function AppAccountPickerView({ title, ...props }: AppAccountPickerViewProps) {
     const t = useTranslations('services.appAccount')
     const accounts = pickableAccounts(props.overview)
 

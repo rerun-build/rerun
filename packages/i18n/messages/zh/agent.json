@@ -1241,7 +1241,6 @@
         "add": "添加到我的看板"
     },
     "schedule": {
-        "once": "一次 · {date}",
         "onceOn": "一次，{date}",
         "everyMinutes": "每 {count} 分钟",
         "everyDay": "每天 {time}",

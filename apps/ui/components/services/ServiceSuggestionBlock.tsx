@@ -173,7 +173,7 @@ function ServiceSuggestionUnreachable({ onSkip }: { onSkip: () => void }) {
     )
 }
 
-export function ServiceSuggestionLoading() {
+function ServiceSuggestionLoading() {
     const t = useTranslations('services.suggestion')
     return (
         <div className="flex items-center gap-2 rounded-md border border-border bg-muted/30 p-3 text-sm text-muted-foreground">

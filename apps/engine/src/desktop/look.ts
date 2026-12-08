@@ -16,8 +16,7 @@ export type DesktopLook = { wallpaper: string | null; iconsDir: string; accent: 
 
 export const RERUN_LOOK: DesktopLook = { wallpaper: resolve(DESKTOP_ASSETS_DIR, 'wallpaper.png'), iconsDir: resolve(DESKTOP_ASSETS_DIR, 'icons'), accent: '#4d34f7' }
 
-// The values of the "Agency signature" scene of the render lab (white-label-desktop), on the 1920x1080
-// screen of virtual-display.ts.
+// The values of the "Agency signature" desktop, on the 1920x1080 screen of virtual-display.ts.
 const SCREEN_WIDTH = 1920
 const SCREEN_HEIGHT = 1080
 export const GROUND = '#0a0a0a'

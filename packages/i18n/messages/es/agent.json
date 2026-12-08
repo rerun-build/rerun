@@ -1241,7 +1241,6 @@
         "add": "Añadir a mi tablero"
     },
     "schedule": {
-        "once": "una vez · {date}",
         "onceOn": "Una vez, {date}",
         "everyMinutes": "Cada {count} minutos",
         "everyDay": "Todos los días a las {time}",

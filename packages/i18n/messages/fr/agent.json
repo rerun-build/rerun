@@ -1241,7 +1241,6 @@
         "add": "Ajouter à mon board"
     },
     "schedule": {
-        "once": "une fois · {date}",
         "onceOn": "Une fois, {date}",
         "everyMinutes": "Toutes les {count} minutes",
         "everyDay": "Tous les jours à {time}",

@@ -95,7 +95,6 @@
         "threadBranch.opener.askedBy": "Stands in for the first message of a thread another coworker asked for. {name} is that coworker's name.",
         "threadBranch.opener.schedule": "Stands in for the first message of a thread a schedule started. {name} is the routine's name.",
         "threadBranch.opener.trigger": "Stands in for the first message of a thread a webhook started. {name} is the trigger's name.",
-        "schedule.once": "Description of a task that runs a single time. {date} is a formatted date and time.",
         "schedule.everyMinutes": "{count} is a number of minutes, such as 15.",
         "schedule.everyWeekday": "{day} is a weekday name such as Monday; {time} a clock time such as 9:00 AM.",
         "schedule.monthly": "{day} is a day of the month, a number such as 1 or 15; {time} a clock time.",
@@ -1353,7 +1352,6 @@
         "add": "Add to my board"
     },
     "schedule": {
-        "once": "once · {date}",
         "onceOn": "Once, {date}",
         "everyMinutes": "Every {count} minutes",
         "everyDay": "Every day at {time}",

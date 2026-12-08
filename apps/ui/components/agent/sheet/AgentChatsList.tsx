@@ -387,7 +387,7 @@ export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename
     )
 }
 
-export function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
+function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
     const t = useTranslations('agent.agentChatsList')
     const locale = useLocale()
     const SourceIcon = entry.source === 'trigger' ? WebhookIcon : CalendarClock

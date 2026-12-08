@@ -1241,7 +1241,6 @@
         "add": "أضفه إلى لوحتي"
     },
     "schedule": {
-        "once": "مرة واحدة · {date}",
         "onceOn": "مرة واحدة، {date}",
         "everyMinutes": "كل {count} دقيقة",
         "everyDay": "كل يوم الساعة {time}",

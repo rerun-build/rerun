@@ -4,7 +4,7 @@ import { createWidget, type WidgetEnvironment } from 'expo-widgets'
 
 import { EMPTY_CREW_WIDGET, type CrewWidgetProps } from './crew-props'
 
-// The lab's flat look (render/lab/outside-app): system backgrounds, one idea per size, the brand's
+// A flat look: system backgrounds, one idea per size, the brand's
 // indigo only on a solid chip, the buddy large and cropped by the edge. On the lock screen iOS draws
 // it all in its own translucent white.
 const CrewWidget = (props: CrewWidgetProps, environment: WidgetEnvironment) => {

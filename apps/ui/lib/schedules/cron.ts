@@ -22,7 +22,7 @@ type ScheduleTiming = Pick<EngineSchedule, 'enabled' | 'cron' | 'runAt' | 'timez
 
 // The `agent` namespace, as far as a routine's timing reads it.
 export type ScheduleCopy = (
-    key: `schedule.${'once' | 'onceOn' | 'everyMinutes' | 'everyDay' | 'weekdays' | 'everyWeekday' | 'monthly' | 'everyWeeksWeekday' | 'everyWeeks'}`,
+    key: `schedule.${'onceOn' | 'everyMinutes' | 'everyDay' | 'weekdays' | 'everyWeekday' | 'monthly' | 'everyWeeksWeekday' | 'everyWeeks'}`,
     values?: Record<string, string | number>,
 ) => string
 
@@ -35,15 +35,6 @@ export function humanCron(cron: string, locale = 'en'): string | null {
     } catch {
         return null
     }
-}
-
-export function scheduleSummary(schedule: Pick<EngineSchedule, 'cron' | 'runAt' | 'timezone'>, t: ScheduleCopy, locale?: string): string {
-    if (schedule.cron) {
-        const human = humanCron(schedule.cron, locale)
-        return `${human ?? schedule.cron}${schedule.timezone ? ` · ${schedule.timezone}` : ''}`
-    }
-    if (schedule.runAt) return t('schedule.once', { date: formatDate(schedule.runAt, locale) })
-    return '—'
 }
 
 function clockTime(hour: number, minute: number, locale?: string): string {

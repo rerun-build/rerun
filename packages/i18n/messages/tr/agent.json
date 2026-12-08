@@ -1241,7 +1241,6 @@
         "add": "Panoma ekle"
     },
     "schedule": {
-        "once": "bir kez · {date}",
         "onceOn": "Bir kez, {date}",
         "everyMinutes": "Her {count} dakikada bir",
         "everyDay": "Her gün saat {time}",

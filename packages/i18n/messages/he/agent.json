@@ -1241,7 +1241,6 @@
         "add": "להוסיף ללוח שלי"
     },
     "schedule": {
-        "once": "פעם אחת · {date}",
         "onceOn": "פעם אחת, {date}",
         "everyMinutes": "כל {count} דקות",
         "everyDay": "כל יום ב-{time}",

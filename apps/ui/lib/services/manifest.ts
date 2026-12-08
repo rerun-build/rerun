@@ -102,7 +102,7 @@ export const authMethodSchema = z.object({
 })
 export type AuthMethod = z.infer<typeof authMethodSchema>
 
-export { SERVICE_CATEGORIES, SERVICE_CATEGORY_LABELS, type ServiceCategory } from '@rerun/contracts'
+export { SERVICE_CATEGORIES, type ServiceCategory } from '@rerun/contracts'
 
 // Infer the auth `kind` of a legacy flat manifest (or a method built from one) from its
 // shape — the same derivation the code used before auth methods existed.

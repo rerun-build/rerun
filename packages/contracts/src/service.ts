@@ -144,14 +144,3 @@ export const SERVICE_CATEGORIES = [
 ] as const
 export type ServiceCategory = (typeof SERVICE_CATEGORIES)[number]
 
-export const SERVICE_CATEGORY_LABELS: Record<ServiceCategory, string> = {
-    payments: 'Payments',
-    ecommerce: 'E-commerce',
-    crm: 'CRM',
-    marketing: 'Marketing',
-    seo: 'SEO',
-    analytics: 'Analytics',
-    dev: 'Developer',
-    productivity: 'Productivity',
-    other: 'Other',
-}

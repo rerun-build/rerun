@@ -1241,7 +1241,6 @@
         "add": "Adicionar ao meu quadro"
     },
     "schedule": {
-        "once": "uma vez · {date}",
         "onceOn": "Uma vez, {date}",
         "everyMinutes": "A cada {count} minutos",
         "everyDay": "Todo dia às {time}",

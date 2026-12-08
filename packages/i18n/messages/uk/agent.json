@@ -1241,7 +1241,6 @@
         "add": "Додати на мою дошку"
     },
     "schedule": {
-        "once": "один раз · {date}",
         "onceOn": "Один раз, {date}",
         "everyMinutes": "{count, plural, one {Кожну # хвилину} few {Кожні # хвилини} many {Кожні # хвилин} other {Кожні # хвилини}}",
         "everyDay": "Щодня о {time}",

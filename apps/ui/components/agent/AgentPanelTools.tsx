@@ -61,7 +61,7 @@ const CAPABILITY_ICONS = {
 
 type CapabilityFamily = keyof typeof CAPABILITY_ICONS
 
-export function useCapabilityMeta(): Record<string, CapabilityMeta> {
+function useCapabilityMeta(): Record<string, CapabilityMeta> {
     const t = useTranslations('agent.agentPanelTools.capabilities')
     return useMemo(
         () =>

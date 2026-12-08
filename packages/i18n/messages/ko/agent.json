@@ -1241,7 +1241,6 @@
         "add": "내 보드에 추가"
     },
     "schedule": {
-        "once": "1회 · {date}",
         "onceOn": "1회, {date}",
         "everyMinutes": "{count}분마다",
         "everyDay": "매일 {time}",

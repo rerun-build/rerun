@@ -89,7 +89,7 @@ export function ForemanCheckinsRow({ active, onOpen }: { active: boolean; onOpen
     return <ForemanCheckinsRowView checkins={checkins} onOpen={onOpen} />
 }
 
-export function ForemanCheckinsRowView({ checkins, onOpen, now }: { checkins: Checkins; onOpen: () => void; now?: Date }) {
+function ForemanCheckinsRowView({ checkins, onOpen, now }: { checkins: Checkins; onOpen: () => void; now?: Date }) {
     const t = useTranslations('workspaceView.checkins')
     return <CardRowButton icon={Sunrise} label={t('title')} detail={useCheckinsStatus(checkins, now)} onClick={onOpen} />
 }
@@ -110,7 +110,7 @@ export function ForemanCheckinsScreen({ name, avatar, onBack, onClose }: { name:
     )
 }
 
-export function ForemanCheckinsSkeleton() {
+function ForemanCheckinsSkeleton() {
     return (
         <div className="space-y-5 p-4" aria-busy>
             <div className="flex items-center justify-between gap-3">

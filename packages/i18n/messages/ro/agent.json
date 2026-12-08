@@ -1241,7 +1241,6 @@
         "add": "Adăugați pe panoul meu"
     },
     "schedule": {
-        "once": "o dată · {date}",
         "onceOn": "O dată, {date}",
         "everyMinutes": "{count, plural, one {În fiecare minut} few {La fiecare # minute} other {La fiecare # de minute}}",
         "everyDay": "Zilnic la {time}",

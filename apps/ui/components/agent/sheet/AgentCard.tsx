@@ -257,7 +257,7 @@ export function DestinationTile({ tab, dot = false, onClick }: { tab: CardDestin
     )
 }
 
-export function DestinationRow({ tab, onClick }: { tab: CardDestination; onClick: (event: MouseEvent<HTMLButtonElement>) => void }) {
+function DestinationRow({ tab, onClick }: { tab: CardDestination; onClick: (event: MouseEvent<HTMLButtonElement>) => void }) {
     const { label, icon } = useDestination(tab)
     return <CardRowButton icon={icon} label={label} onClick={onClick} />
 }

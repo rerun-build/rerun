@@ -12,10 +12,6 @@ export type SessionStatus = Database['public']['Enums']['session_status']
 export type AgentStatus = Database['public']['Enums']['agent_status']
 export type InteractionMode = 'select' | 'space'
 
-// A Box created before the server started naming them, or one renamed to nothing. Every screen that
-// prints a Box name goes through this rather than showing an empty label.
-export const UNNAMED_BOX_LABEL = 'Untitled Box'
-
 export const BOX_NAME_MAX = 60
 
 

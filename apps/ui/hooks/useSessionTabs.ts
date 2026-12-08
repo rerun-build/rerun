@@ -20,7 +20,7 @@ export type SessionTabsState = {
     hubRevision?: number
 }
 
-export const GENERAL_TAB_TITLE = 'General'
+const GENERAL_TAB_TITLE = 'General'
 export const NEW_THREAD_TITLE = 'New conversation'
 
 export const isGeneralTab = (tab: SessionTab | undefined): boolean => tab?.kind === 'general'

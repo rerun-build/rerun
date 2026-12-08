@@ -1241,7 +1241,6 @@
         "add": "Aan mijn bord toevoegen"
     },
     "schedule": {
-        "once": "eenmalig · {date}",
         "onceOn": "Eenmalig, {date}",
         "everyMinutes": "Elke {count} minuten",
         "everyDay": "Elke dag om {time}",
