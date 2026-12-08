@@ -1,13 +1,13 @@
 import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
-import { type SecretVaultTarget, type VaultItemSummary, slugify } from '@rerun/contracts'
+import { bestEffort, mcpPlaceholderNames, type SecretVaultTarget, type VaultItemSummary, slugify, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { appInfo } from '@/lib/apps/catalog'
 import { asksForSignIn } from '@/lib/mcp-oauth'
 import { APP_SLUGS, isAppSlug, type AppSlug } from '@/lib/apps/types'
-import { attachVaultItem, createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
+import { attachVaultItem, createVaultItem, deleteVaultItem, deleteVaultToken, getVaultItem, getVaultItemMcpStatuses, listVaultItems, patchVaultItem, putVaultItemHealth, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { appTarget, getMethod, goesThroughThirdParty, missingRequiredInputs, serviceManifestSchema, takesSeveralAccounts, type AuthMethod } from '@/lib/services/manifest'
 import type { ConnectionTest } from '@/lib/services/connection-test'
 import { sanitizeIlike } from '@/lib/search/ilike'
@@ -323,5 +323,93 @@ export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor):
         await deleteVaultItem(ctx.conn, item.id)
     })
     recordVaultAdded(ctx, item)
+    return { item, test }
+}
+
+export type EditVaultMcpInput = Omit<AddVaultMcpInput, 'agentIds' | 'sharedWithAll'>
+
+type McpServerOf = VaultItemSummary['mcpServers'][number]
+
+const referencedVariables = (server: Pick<McpServerOf, 'headers' | 'env'>) => [...Object.values(server.headers), ...Object.values(server.env)].flatMap(mcpPlaceholderNames)
+
+function freeVariable(base: string, taken: Set<string>): string {
+    if (!taken.has(base)) return base
+    for (let n = 2; ; n++) if (!taken.has(`${base}_${n}`)) return `${base}_${n}`
+}
+
+const sameRecord = (a: Record<string, string>, b: Record<string, string>) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort())
+
+// The custom MCP server of an entry changed in place: its coworkers stay, and so does its server name,
+// so their tools keep theirs. A value left empty keeps the one stored, a new one goes to a variable of
+// its own until the change holds. A new address never gets the old sign-in's token, and a change the
+// test turns away gives the entry back as it was, signed out if that token is gone.
+export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, actor?: Actor): Promise<{ item: VaultItemSummary; test: ConnectionTest | null }> {
+    const ctx = await vaultContext(actor)
+    const current = await getVaultItem(ctx.conn, itemId)
+    await assertCanChangeItem(ctx.actor, current, ctx)
+    const [server] = current.mcpServers
+    if (current.kind !== 'mcp' || current.mcpServers.length !== 1) throw new Error('Only the server of a custom MCP entry is edited')
+    const name = input.name.trim()
+    if (!name) throw new Error('An MCP server needs a name')
+    if (name.length > VAULT_ENTRY_NAME_MAX) throw new Error(`An entry name holds at most ${VAULT_ENTRY_NAME_MAX} characters`)
+    const url = input.url?.trim()
+    const command = input.command?.trim()
+    if (!url === !command) throw new AccessDeniedError('vaultMcpTarget')
+    if (url) refuseMaskedKey(name, (input.headers ?? []).map(pair => pair.value))
+
+    const taken = new Set(current.envKeys)
+    const written: Record<string, string> = {}
+    const toRefs = (pairs: Array<{ name: string; value: string }> = [], stored: Record<string, string>) => {
+        const refs: Record<string, string> = {}
+        for (const pair of pairs) {
+            const key = pair.name.trim()
+            if (!key) continue
+            if (!pair.value) {
+                if (stored[key] !== undefined) refs[key] = stored[key]
+                continue
+            }
+            const variable = freeVariable(entryVariable(server.name, key), taken)
+            taken.add(variable)
+            written[variable] = pair.value
+            refs[key] = `\${${variable}}`
+        }
+        return refs
+    }
+    const headers = toRefs(input.headers, server.headers)
+    const env = toRefs(input.env, server.env)
+    const args = input.args ?? []
+    const sameTarget = url ? url === server.url : command === server.command && JSON.stringify(args) === JSON.stringify(server.args)
+    const transport = input.transport ?? (url === server.url ? server.transport : undefined)
+    const next = { name: server.name, ...(url ? { url, ...(transport ? { transport } : {}), args: [] } : { command, args }), headers, env }
+
+    if (sameTarget && sameRecord(headers, server.headers) && sameRecord(env, server.env)) return { item: await patchVaultItem(ctx.conn, itemId, { name }), test: null }
+
+    const signInUrl = url && Object.keys(headers).length === 0 ? url : null
+    const keepsToken = !!signInUrl && signInUrl === current.oauth?.url
+    const signInFirst = signInUrl && !keepsToken ? await asksForSignIn(signInUrl) : false
+    const dropsToken = !keepsToken && current.tokens.includes(server.name)
+    if (dropsToken) await deleteVaultToken(ctx.conn, itemId, server.name)
+    if (Object.keys(written).length > 0) await updateVaultItemEnv(ctx.conn, itemId, { set: written })
+    const oauth = signInUrl ? (keepsToken ? current.oauth : { serverName: server.name, url: signInUrl }) : null
+    const status = keepsToken ? current.status : signInFirst ? 'needs_auth' : 'active'
+    // The entry as it was, its last verdict included: the patch to `active` cleared it. A token
+    // already forgot leaves it signed out, lost from the moment the box recorded.
+    const restore = async () => {
+        await patchVaultItem(ctx.conn, itemId, { name: current.name, mcpServers: current.mcpServers, oauth: current.oauth ?? null, status: dropsToken ? 'needs_auth' : current.status })
+        if (Object.keys(written).length > 0) await updateVaultItemEnv(ctx.conn, itemId, { remove: Object.keys(written) })
+        if (current.health) {
+            const { testedAt, passedAt, toolCount, problem, error, host, lostAt } = current.health
+            await putVaultItemHealth(ctx.conn, itemId, { testedAt, passedAt, toolCount, problem, error: error ?? null, host, ...(dropsToken ? {} : { lostAt }) })
+        }
+    }
+    const item = await rethrowConflict(ctx, () => patchVaultItem(ctx.conn, itemId, { name, mcpServers: [next], oauth, status })).catch(err => {
+        bestEffort(restore(), 'vault: restore an MCP edit', { itemId })
+        throw err
+    })
+
+    const test = !url || signInFirst ? null : await testVaultEntry(ctx.conn, name, item, true, restore)
+    const stillUsed = new Set(referencedVariables({ headers, env }))
+    const unused = referencedVariables(server).filter(variable => !stillUsed.has(variable))
+    if (unused.length > 0) await updateVaultItemEnv(ctx.conn, itemId, { remove: unused })
     return { item, test }
 }
