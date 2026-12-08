@@ -11,11 +11,12 @@ import { Jobs } from './jobs'
 import { randomBytes } from 'node:crypto'
 import { LinkConnection } from './link-connection'
 import { resolveLoginEnv } from './login-env'
+import { McpProcs } from './mcp-procs'
 import { runCommand, shellFor, type ShellSpec } from './shell'
 
 // What this build of the worker can do. A capability the person switched off in the app is left out
 // of what the computer offers, and refused if the engine asks anyway.
-export const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen']
+export const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp']
 
 export type ComputerWorkerOptions = {
     dataDir: string
@@ -43,6 +44,7 @@ export class ComputerWorker {
     private facts: Promise<RemoteFacts> | null = null
     private readonly files: ComputerFiles
     private readonly jobs: Jobs
+    private readonly mcp: McpProcs
     private readonly resendTimers = new Map<string, NodeJS.Timeout>()
 
     constructor(private readonly options: ComputerWorkerOptions) {
@@ -61,6 +63,7 @@ export class ComputerWorker {
             onCountChange: running => this.jobCountChanged(running),
         })
         void this.jobs.load().then(() => this.jobCountChanged(this.jobs.count()))
+        this.mcp = new McpProcs({ env: () => this.env, platform: this.platform, tell: (computerId, frame) => this.links.get(computerId)?.send(frame) })
     }
 
     private jobCountChanged(running: number): void {
@@ -104,6 +107,7 @@ export class ComputerWorker {
             if (next && next.token === connection.link.token && next.hubOrigin === connection.link.hubOrigin) continue
             connection.stop()
             this.links.delete(id)
+            this.mcp.stopLink(id)
         }
         for (const link of links) {
             if (this.links.has(link.computerId)) continue
@@ -136,11 +140,13 @@ export class ComputerWorker {
             for (const controller of this.running.values()) controller.abort()
             void this.jobs.stopAll()
         }
+        if (settings.paused || !settings.capabilities.includes('mcp')) this.mcp.stopAll()
     }
 
     shutdown(): void {
         for (const controller of this.running.values()) controller.abort()
         void this.jobs.stopAll()
+        this.mcp.stopAll()
         for (const timer of this.resendTimers.values()) clearTimeout(timer)
         for (const connection of this.links.values()) connection.stop()
         this.links.clear()
@@ -152,6 +158,7 @@ export class ComputerWorker {
 
     private linkChanged(state: WorkerLinkState): void {
         if (state.status === 'revoked') this.options.send({ type: 'revoked', computerId: state.computerId })
+        if (state.status !== 'online') this.mcp.stopLink(state.computerId)
         this.publishState()
     }
 
@@ -208,6 +215,9 @@ export class ComputerWorker {
         if (method.startsWith('fs.')) return this.file(method, params, link)
         if (method.startsWith('job.')) return this.job(method, params, link)
         if (method.startsWith('screen.')) return this.screen(method, params, link)
+        if (method === 'mcp.send') return this.mcp.send(link.computerId, params.procId as string, params.data as string)
+        if (method === 'mcp.stop') return this.mcp.stop(link.computerId, params.procId as string)
+        if (method === 'mcp.start') return this.startMcp(params as { procId: string; command: string; args: string[]; env: Record<string, string>; cwd?: string; author?: string }, link)
         throw new RemoteFailure('unsupported', `This computer does not run ${method} yet. Update Rerun on it.`)
     }
 
@@ -280,6 +290,20 @@ export class ComputerWorker {
             const job = await this.jobs.start({ command, cwd, label: params.label as string | undefined, author: params.author as string | undefined, context: params.context as string | undefined }, link.computerId, randomBytes(8).toString('hex'))
             this.record({ ...base, outcome: 'ok' })
             return { job }
+        } catch (err) {
+            this.record({ ...base, outcome: 'failed' })
+            throw err
+        }
+    }
+
+    // The arguments stay out of the activity: the engine resolved the server's secrets into them.
+    private async startMcp(params: { procId: string; command: string; args: string[]; env: Record<string, string>; cwd?: string; author?: string }, link: WorkerLink) {
+        const base = { computerId: link.computerId, author: params.author ?? null, kind: 'mcp' as const, summary: `MCP server ${summarize(params.command)}` }
+        try {
+            const cwd = await this.resolveCwd(params.cwd)
+            const result = await this.mcp.start(link.computerId, { procId: params.procId, command: params.command, args: params.args, env: params.env, cwd })
+            this.record({ ...base, outcome: 'ok' })
+            return result
         } catch (err) {
             this.record({ ...base, outcome: 'failed' })
             throw err

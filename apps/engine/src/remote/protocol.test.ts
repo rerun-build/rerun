@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { REMOTE_MAX_TEXT_FRAME_BYTES, findScreenWindow, normalizeScreenCombo, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
+import { REMOTE_MAX_TEXT_FRAME_BYTES, REMOTE_PROTOCOL_MAX, remoteCapabilitiesFor, findScreenWindow, normalizeScreenCombo, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
 
 describe('the remote computer protocol', () => {
     it('agrees on the highest version both ends speak, and on none when their ranges do not meet', () => {
@@ -7,7 +7,13 @@ describe('the remote computer protocol', () => {
         expect(negotiateRemoteProtocol({ min: 1, max: 4 }, { min: 2, max: 3 })).toBe(3)
         expect(negotiateRemoteProtocol({ min: 1, max: 2 }, { min: 3, max: 5 })).toBeNull()
         expect(negotiateRemoteProtocol({ min: 6, max: 9 }, { min: 3, max: 5 })).toBeNull()
-        expect(negotiateRemoteProtocol({ min: 1, max: 9 })).toBe(1)
+        expect(negotiateRemoteProtocol({ min: 1, max: 9 })).toBe(REMOTE_PROTOCOL_MAX)
+        expect(negotiateRemoteProtocol({ min: 1, max: 1 })).toBe(1)
+    })
+
+    it('names in a hello only the capabilities every engine reads, and the later ones to an engine that speaks their version', () => {
+        expect(remoteCapabilitiesFor(['shell', 'mcp', 'screen'], 1)).toEqual(['shell', 'screen'])
+        expect(remoteCapabilitiesFor(['shell', 'mcp', 'screen'], 2)).toEqual(['shell', 'mcp', 'screen'])
     })
 
     it('reads a frame only when it is JSON, of the shape asked, and not too big', () => {

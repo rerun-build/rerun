@@ -18,7 +18,7 @@ import { askScreenPermissions, openScreenPermission, screenController, screenPer
 // process keeps the tokens and the person's settings, the worker (`src/worker/`) the sockets and the
 // commands. Linked, the app stays alive with its windows closed, on every system.
 
-const LOCAL_CAPABILITIES: RemoteCapability[] = ['shell', 'files', 'jobs']
+const LOCAL_CAPABILITIES: RemoteCapability[] = ['shell', 'files', 'jobs', 'mcp']
 
 const screenEnabled = (): boolean => screenSupported() && readSettings().remoteComputer?.screen === true
 

@@ -110,7 +110,7 @@ describe.runIf(available)('a linked computer against the real engine', () => {
         worker.setLinks([{ computerId: computer.id, hubOrigin, token: 'rrn_computer_bench' }])
         await vi.waitFor(() => expect(linkState()?.status).toBe('online'), { timeout: 30_000 })
         const view = await engineView()
-        expect(view).toMatchObject({ ...computer, online: true, paused: false, appVersion: '0.9.0', protocol: 1, capabilities: ['shell'], facts: { workDir: join(workerDir, 'Rerun') } })
+        expect(view).toMatchObject({ ...computer, online: true, paused: false, appVersion: '0.9.0', protocol: 2, capabilities: ['shell'], facts: { workDir: join(workerDir, 'Rerun') } })
     }, 60_000)
 
     it('carries the pause the person sets on the computer to the engine', async () => {

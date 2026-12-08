@@ -6,7 +6,9 @@ import {
     REMOTE_PING_INTERVAL_MS,
     REMOTE_PROTOCOL_MAX,
     REMOTE_PROTOCOL_MIN,
+    bestEffort,
     parseRemoteFrame,
+    remoteCapabilitiesFor,
     remoteEngineFrameSchema,
     type RemoteCapability,
     type RemoteEventFrame,
@@ -48,6 +50,7 @@ export class LinkConnection {
     private pinger: NodeJS.Timeout | null = null
     private missed = 0
     private onlineSince = 0
+    private protocol = REMOTE_PROTOCOL_MIN
     private state: WorkerLinkState
 
     constructor(
@@ -75,7 +78,8 @@ export class LinkConnection {
 
     send(frame: RemoteEventFrame): boolean {
         if (this.state.status !== 'online' || this.ws?.readyState !== WebSocket.OPEN) return false
-        this.ws.send(JSON.stringify(frame))
+        const told = frame.event === 'status' && frame.capabilities ? { ...frame, capabilities: remoteCapabilitiesFor(frame.capabilities, this.protocol) } : frame
+        this.ws.send(JSON.stringify(told))
         return true
     }
 
@@ -157,7 +161,7 @@ export class LinkConnection {
         ws.on('open', async () => {
             try {
                 const hello = await this.deps.hello()
-                ws.send(JSON.stringify({ type: 'hello', protocol: { min: REMOTE_PROTOCOL_MIN, max: REMOTE_PROTOCOL_MAX }, app: { version: hello.appVersion }, capabilities: hello.capabilities, facts: hello.facts, paused: hello.paused, runningJobs: hello.runningJobs ?? 0 }))
+                ws.send(JSON.stringify({ type: 'hello', protocol: { min: REMOTE_PROTOCOL_MIN, max: REMOTE_PROTOCOL_MAX }, app: { version: hello.appVersion }, capabilities: remoteCapabilitiesFor(hello.capabilities, REMOTE_PROTOCOL_MIN), facts: hello.facts, paused: hello.paused, runningJobs: hello.runningJobs ?? 0 }))
             } catch {
                 ws.close(1011, 'no hello')
             }
@@ -169,9 +173,11 @@ export class LinkConnection {
             if (!frame) return
             if (frame.type === 'welcome') {
                 welcomed = true
+                this.protocol = frame.protocol
                 this.onlineSince = Date.now()
                 this.startPings(ws)
                 this.setState('online')
+                if (frame.protocol > REMOTE_PROTOCOL_MIN) bestEffort(this.tellLaterCapabilities(), 'remote-link: later capabilities')
                 this.deps.onWelcome?.()
                 return
             }
@@ -194,6 +200,14 @@ export class LinkConnection {
             if (welcomed && Date.now() - this.onlineSince >= STABLE_MS) this.attempt = 0
             this.retry(`socket closed: ${code}${reason.length ? ` ${reason.toString()}` : ''}`, code === REMOTE_CLOSE.protocol ? 60 * 60_000 : null)
         })
+    }
+
+    // What the hello could not name (a capability of a later protocol) for an engine that speaks it.
+    private async tellLaterCapabilities(): Promise<void> {
+        const hello = await this.deps.hello()
+        const capabilities = remoteCapabilitiesFor(hello.capabilities, this.protocol)
+        if (capabilities.length === remoteCapabilitiesFor(hello.capabilities, REMOTE_PROTOCOL_MIN).length) return
+        this.send({ type: 'event', event: 'status', paused: hello.paused, capabilities, runningJobs: hello.runningJobs })
     }
 
     private async answer(ws: WebSocket, request: RemoteRequestFrame): Promise<void> {

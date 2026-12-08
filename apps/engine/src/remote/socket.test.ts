@@ -12,7 +12,7 @@ process.env.RERUN_REMOTE_COMPUTERS = 'on'
 const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest')
 const { rm } = await import('node:fs/promises')
 const { WebSocket, WebSocketServer } = await import('ws')
-const { REMOTE_CLOSE, REMOTE_WS_PATH } = await import('@rerun/contracts')
+const { REMOTE_CLOSE, REMOTE_PROTOCOL_MAX, REMOTE_WS_PATH } = await import('@rerun/contracts')
 const { attachUpgradeRouter } = await import('../http/upgrade.js')
 const { remoteUpgradeHandler, acceptComputer } = await import('./socket.js')
 const { forgetComputer, listComputerViews, liveConnection, liveConnectionCount } = await import('./registry.js')
@@ -71,8 +71,8 @@ async function connected(options: Parameters<typeof connectFakeComputer>[1] = {}
 describe('the computer socket', () => {
     it('welcomes a computer with the version both speak, and lists it online with what it said', async () => {
         const fake = await connectFakeComputer(url(), { protocol: { min: 1, max: 9 }, appVersion: '0.3.0' })
-        expect(await fake.welcome).toEqual({ protocol: 1, computerId: 'c1' })
-        await vi.waitFor(async () => expect((await listComputerViews())[0]).toMatchObject({ ...computer, online: true, paused: false, appVersion: '0.3.0', protocol: 1, capabilities: ['shell', 'files', 'jobs'] }))
+        expect(await fake.welcome).toEqual({ protocol: REMOTE_PROTOCOL_MAX, computerId: 'c1' })
+        await vi.waitFor(async () => expect((await listComputerViews())[0]).toMatchObject({ ...computer, online: true, paused: false, appVersion: '0.3.0', protocol: REMOTE_PROTOCOL_MAX, capabilities: ['shell', 'files', 'jobs'] }))
         const [view] = await listComputerViews()
         expect(view.facts).toMatchObject({ os: 'mac', shell: 'zsh' })
         expect(view.settings).toEqual({ mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false })
@@ -106,7 +106,7 @@ describe('the computer socket', () => {
         const binary = await connectFakeComputer(url(), { skipHello: true })
         binary.ws.send(Buffer.from([1, 2, 3]))
         expect((await binary.closed).code).toBe(REMOTE_CLOSE.badHello)
-        expect((await (await connectFakeComputer(url(), { protocol: { min: 2, max: 3 } })).closed).code).toBe(REMOTE_CLOSE.protocol)
+        expect((await (await connectFakeComputer(url(), { protocol: { min: REMOTE_PROTOCOL_MAX + 1, max: REMOTE_PROTOCOL_MAX + 2 } })).closed).code).toBe(REMOTE_CLOSE.protocol)
         expect(await listComputerViews()).toEqual([])
     })
 

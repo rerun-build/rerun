@@ -26,7 +26,7 @@ export type WorkerLinkStatus = 'connecting' | 'online' | 'offline' | 'revoked'
 
 export type WorkerLinkState = { computerId: string; status: WorkerLinkStatus; since: string; error?: string; retryAt?: string }
 
-export type ActivityEntry = { at: string; computerId: string; author: string | null; kind: 'command' | 'job' | 'file' | 'screen'; summary: string; outcome: 'ok' | 'failed' | 'refused' }
+export type ActivityEntry = { at: string; computerId: string; author: string | null; kind: 'command' | 'job' | 'file' | 'screen' | 'mcp'; summary: string; outcome: 'ok' | 'failed' | 'refused' }
 
 export type WorkerToMain =
     | { type: 'ready' }
