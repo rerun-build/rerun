@@ -135,7 +135,16 @@
         "add": "Server hinzufügen",
         "addServers": "{count} Server hinzufügen",
         "incomplete": "Gib jedem Server einen Namen und eine Adresse oder einen Befehl",
-        "partlyAdded": "{count, plural, one {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}} other {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}}}"
+        "partlyAdded": "{count, plural, one {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}} other {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}}}",
+        "addHeader": "Header hinzufügen"
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Bearbeiten",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "unchanged": "Unverändert",
+        "incomplete": "Gib dem Server einen Namen und eine Adresse oder einen Befehl"
     },
     "paid": {
         "managedInApp": "Slot und Abrechnung verwaltest du im Fenster {provider} des Apps-Menüs.",

@@ -33,6 +33,7 @@ import { useForemanStore } from '@/stores/foreman.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } from './VaultConnectionHealth'
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
+import { VaultMcpServerGroup } from './VaultMcpServerGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { vaultSetupDriver } from './vault-setup-driver'
 
@@ -69,6 +70,8 @@ export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChang
         <div className="flex h-full flex-col">
             <PanelScroller className="space-y-6 p-4">
                 <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />
+
+                <VaultMcpServerGroup entry={entry} editReason={changeReason(entry, t)} onChanged={onChanged} />
 
                 {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
 

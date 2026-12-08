@@ -135,7 +135,16 @@
         "add": "서버 추가",
         "addServers": "서버 {count}개 추가",
         "incomplete": "각 서버에 이름과 주소 또는 명령을 지정하세요",
-        "partlyAdded": "{count, plural, other {서버 #개를 추가했지만 다음 서버는 실패했어요: {reason}}}"
+        "partlyAdded": "{count, plural, other {서버 #개를 추가했지만 다음 서버는 실패했어요: {reason}}}",
+        "addHeader": "헤더 추가"
+    },
+    "editMcp": {
+        "title": "서버",
+        "edit": "편집",
+        "save": "저장",
+        "cancel": "취소",
+        "unchanged": "변경 없음",
+        "incomplete": "서버에 이름과 주소 또는 명령을 지정하세요"
     },
     "paid": {
         "managedInApp": "슬롯과 결제는 앱 메뉴의 {provider} 창에서 관리해요.",

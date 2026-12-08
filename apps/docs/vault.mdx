@@ -118,6 +118,12 @@ Click **Add server**. A remote server added with a header is tested at once, wit
 
 To copy a server's JSON config instead, click **or paste a JSON config** under **Address or command** and paste it, or paste it straight into **Name** or **Address or command**. The fields fill in, with one line per header and per environment variable: check each value and change it before adding, they are kept as variables of the entry. Change the address or the command to another server's and those lines go away. A config with several servers adds one entry per server with **Add N servers**. If one fails, the ones before it are already in the Vault and the form keeps the rest. The formats accepted are the same as [for a coworker](/agents/apps#missing-an-app).
 
+### Edit an MCP server
+
+To fix a wrong address or rename a server, open its entry and click **Edit** in its **Server** group. The fields of the add form come back filled in: the name, the address or command, and one line per header and per environment variable. Their values are never shown again: a value left empty keeps the one stored, and a value you type replaces it. Remove a line to drop a header, or click **Add a header**. A header already stored keeps its name: to rename it, remove its line and add a new one. Click **Save**.
+
+The entry keeps its coworkers, and their tools keep their names. A remote server is tested again, with the same steps as when it was added: if nothing answers at the new address, or the server refuses the header, the address or the header is outlined and the entry stays as it was, except that a server you had signed in to asks for its sign-in again. At a new address, or when you add or remove a header, the old sign-in is forgotten: a server that asks for one opens on **Sign-in required**, and you click **Connect** to sign in again. A change of name alone keeps the sign-in.
+
 ## Share an entry
 
 Open an entry to see its **Coworkers**:

@@ -135,7 +135,16 @@
         "add": "Sunucu ekle",
         "addServers": "{count} sunucu ekle",
         "incomplete": "Her sunucuya bir ad ve bir adres ya da komut verin",
-        "partlyAdded": "{count, plural, one {# sunucu eklendi, sonraki başarısız oldu: {reason}} other {# sunucu eklendi, sonraki başarısız oldu: {reason}}}"
+        "partlyAdded": "{count, plural, one {# sunucu eklendi, sonraki başarısız oldu: {reason}} other {# sunucu eklendi, sonraki başarısız oldu: {reason}}}",
+        "addHeader": "Başlık ekle"
+    },
+    "editMcp": {
+        "title": "Sunucu",
+        "edit": "Düzenle",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "unchanged": "Değişmedi",
+        "incomplete": "Sunucuya bir ad ve bir adres ya da komut verin"
     },
     "paid": {
         "managedInApp": "Yer ve faturalandırma, Uygulamalar menüsündeki {provider} penceresinde yönetilir.",

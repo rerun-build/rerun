@@ -78,7 +78,7 @@ export function PairRows({ id, pairs, nameLabel, valueLabel, optional, namePlace
                                             onBlur={() => onBlurRow?.(index)}
                                             placeholder={pair.valuePlaceholder ?? valuePlaceholder}
                                         />
-                                        {faulty && pair.value && <BorderBeam pattern="arcs" tone="red" width={1} outset={1} />}
+                                        {faulty && (pair.value || pair.valuePlaceholder) && <BorderBeam pattern="arcs" tone="red" width={1} outset={1} />}
                                     </div>
                                     {onRemove && (
                                         <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" aria-label={t('forms.remove', { item: pair.name || valueLabel })} onMouseDown={keepFocusOnTheRow} onClick={() => onRemove(index)}>

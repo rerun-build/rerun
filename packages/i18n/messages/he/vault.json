@@ -135,7 +135,16 @@
         "add": "להוסיף שרת",
         "addServers": "{count, plural, one {להוסיף שרת אחד} two {להוסיף שני שרתים} other {להוסיף # שרתים}}",
         "incomplete": "לכל שרת צריך שם וכתובת או פקודה",
-        "partlyAdded": "{count, plural, one {שרת אחד נוסף, הבא נכשל: {reason}} two {שני שרתים נוספו, הבא נכשל: {reason}} other {# שרתים נוספו, הבא נכשל: {reason}}}"
+        "partlyAdded": "{count, plural, one {שרת אחד נוסף, הבא נכשל: {reason}} two {שני שרתים נוספו, הבא נכשל: {reason}} other {# שרתים נוספו, הבא נכשל: {reason}}}",
+        "addHeader": "הוספת כותרת"
+    },
+    "editMcp": {
+        "title": "שרת",
+        "edit": "עריכה",
+        "save": "שמירה",
+        "cancel": "ביטול",
+        "unchanged": "ללא שינוי",
+        "incomplete": "לשרת צריך שם וכתובת או פקודה"
     },
     "paid": {
         "managedInApp": "המשבצת והחיוב שלה נמצאים בחלון {provider} של תפריט האפליקציות.",

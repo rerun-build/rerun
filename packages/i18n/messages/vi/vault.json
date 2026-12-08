@@ -135,7 +135,16 @@
         "add": "Thêm máy chủ",
         "addServers": "Thêm {count} máy chủ",
         "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho mỗi máy chủ",
-        "partlyAdded": "{count, plural, other {Đã thêm # máy chủ, máy chủ kế tiếp bị lỗi: {reason}}}"
+        "partlyAdded": "{count, plural, other {Đã thêm # máy chủ, máy chủ kế tiếp bị lỗi: {reason}}}",
+        "addHeader": "Thêm header"
+    },
+    "editMcp": {
+        "title": "Máy chủ",
+        "edit": "Sửa",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "unchanged": "Giữ nguyên",
+        "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho máy chủ"
     },
     "paid": {
         "managedInApp": "Slot và thanh toán của nó nằm trong cửa sổ {provider} ở menu Ứng dụng.",

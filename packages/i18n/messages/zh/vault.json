@@ -135,7 +135,16 @@
         "add": "添加服务器",
         "addServers": "添加 {count} 个服务器",
         "incomplete": "请为每个服务器填写名称以及地址或命令",
-        "partlyAdded": "{count, plural, other {已添加 # 个服务器，下一个失败：{reason}}}"
+        "partlyAdded": "{count, plural, other {已添加 # 个服务器，下一个失败：{reason}}}",
+        "addHeader": "添加请求头"
+    },
+    "editMcp": {
+        "title": "服务器",
+        "edit": "编辑",
+        "save": "保存",
+        "cancel": "取消",
+        "unchanged": "保持不变",
+        "incomplete": "请为服务器填写名称以及地址或命令"
     },
     "paid": {
         "managedInApp": "它的席位和计费都在“应用”菜单的 {provider} 窗口中。",

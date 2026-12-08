@@ -135,7 +135,16 @@
         "add": "Server toevoegen",
         "addServers": "{count} servers toevoegen",
         "incomplete": "Geef elke server een naam en een adres of commando",
-        "partlyAdded": "{count, plural, one {# server toegevoegd, de volgende mislukte: {reason}} other {# servers toegevoegd, de volgende mislukte: {reason}}}"
+        "partlyAdded": "{count, plural, one {# server toegevoegd, de volgende mislukte: {reason}} other {# servers toegevoegd, de volgende mislukte: {reason}}}",
+        "addHeader": "Header toevoegen"
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Bewerken",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "unchanged": "Ongewijzigd",
+        "incomplete": "Geef de server een naam en een adres of commando"
     },
     "paid": {
         "managedInApp": "Het slot en de facturering staan in het {provider}-venster van het menu Apps.",

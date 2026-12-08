@@ -151,7 +151,16 @@
         "add": "Add server",
         "addServers": "Add {count} servers",
         "incomplete": "Give each server a name and an address or a command",
-        "partlyAdded": "{count, plural, one {# server added, the next one failed: {reason}} other {# servers added, the next one failed: {reason}}}"
+        "partlyAdded": "{count, plural, one {# server added, the next one failed: {reason}} other {# servers added, the next one failed: {reason}}}",
+        "addHeader": "Add a header"
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Edit",
+        "save": "Save",
+        "cancel": "Cancel",
+        "unchanged": "Unchanged",
+        "incomplete": "Give the server a name and an address or a command"
     },
     "paid": {
         "managedInApp": "Its slot and billing live in the {provider} window of the Apps menu.",

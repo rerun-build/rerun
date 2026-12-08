@@ -135,7 +135,16 @@
         "add": "新增伺服器",
         "addServers": "新增 {count} 個伺服器",
         "incomplete": "請為每個伺服器提供名稱，以及位址或指令",
-        "partlyAdded": "{count, plural, other {已新增 # 個伺服器，下一個失敗：{reason}}}"
+        "partlyAdded": "{count, plural, other {已新增 # 個伺服器，下一個失敗：{reason}}}",
+        "addHeader": "新增標頭"
+    },
+    "editMcp": {
+        "title": "伺服器",
+        "edit": "編輯",
+        "save": "儲存",
+        "cancel": "取消",
+        "unchanged": "保持不變",
+        "incomplete": "請為伺服器提供名稱，以及位址或指令"
     },
     "paid": {
         "managedInApp": "它的名額和帳單都在「應用程式」選單的 {provider} 視窗中。",

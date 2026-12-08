@@ -135,7 +135,16 @@
         "add": "Adăugați serverul",
         "addServers": "{count, plural, one {Adăugați # server} few {Adăugați # servere} other {Adăugați # de servere}}",
         "incomplete": "Dați fiecărui server un nume și o adresă sau o comandă",
-        "partlyAdded": "{count, plural, one {# server adăugat, următorul a eșuat: {reason}} few {# servere adăugate, următorul a eșuat: {reason}} other {# de servere adăugate, următorul a eșuat: {reason}}}"
+        "partlyAdded": "{count, plural, one {# server adăugat, următorul a eșuat: {reason}} few {# servere adăugate, următorul a eșuat: {reason}} other {# de servere adăugate, următorul a eșuat: {reason}}}",
+        "addHeader": "Adăugați un antet"
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Editați",
+        "save": "Salvați",
+        "cancel": "Anulați",
+        "unchanged": "Neschimbată",
+        "incomplete": "Dați serverului un nume și o adresă sau o comandă"
     },
     "paid": {
         "managedInApp": "Locul și facturarea sa se gestionează în fereastra {provider} din meniul Aplicații.",

@@ -135,7 +135,16 @@
         "add": "Adicionar servidor",
         "addServers": "Adicionar {count} servidores",
         "incomplete": "Dê a cada servidor um nome e um endereço ou um comando",
-        "partlyAdded": "{count, plural, one {# servidor adicionado, o próximo falhou: {reason}} other {# servidores adicionados, o próximo falhou: {reason}}}"
+        "partlyAdded": "{count, plural, one {# servidor adicionado, o próximo falhou: {reason}} other {# servidores adicionados, o próximo falhou: {reason}}}",
+        "addHeader": "Adicionar um cabeçalho"
+    },
+    "editMcp": {
+        "title": "Servidor",
+        "edit": "Editar",
+        "save": "Salvar",
+        "cancel": "Cancelar",
+        "unchanged": "Sem alteração",
+        "incomplete": "Dê ao servidor um nome e um endereço ou um comando"
     },
     "paid": {
         "managedInApp": "O slot e a cobrança ficam na janela {provider} do menu Apps.",
