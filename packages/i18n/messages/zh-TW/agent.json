@@ -295,6 +295,11 @@
                 "blurb": "搜尋並閱讀網頁",
                 "help": "讓同事搜尋網路並閱讀網頁來尋找資訊。"
             },
+            "browser": {
+                "label": "使用瀏覽器",
+                "blurb": "在真實瀏覽器中開啟網站",
+                "help": "讓同事在真實的 Chromium 瀏覽器中開啟網頁，包括需要 JavaScript 或登入的網站，擷取螢幕畫面，並在需要登入或驗證碼時把瀏覽器交給您。"
+            },
             "memory": {
                 "label": "記住事情",
                 "blurb": "儲存並回想資訊",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "無需詢問即可花費",
             "description": "略過費用核准，讓排程執行和委派任務在您不在時也能使用付費資料。"
+        },
+        "allowedSites": {
+            "title": "允許的網站",
+            "subdomains": "子網域也包含在內。按 Enter 鍵新增。",
+            "inputLabel": "要允許的網站",
+            "placeholderEnter": "新增網站，例如 yorby.ai",
+            "remove": "移除 {site}",
+            "modeAny": "任何網站",
+            "modeOnly": "僅限這些網站",
+            "invalid": "請輸入類似 yorby.ai 的網站。"
         }
     },
     "agentPanelTriggers": {

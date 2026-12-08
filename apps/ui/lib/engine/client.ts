@@ -10,6 +10,7 @@ export {
     supportsAutomationEffort,
     supportsBrainSearch,
     supportsBrainSkillAudience,
+    supportsBrowserAllowedSites,
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,

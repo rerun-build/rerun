@@ -1,7 +1,9 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
+import { BrowserAllowedSites } from '@/components/agent/BrowserAllowedSites'
 import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
+import { getBrowserAllowedSitesSupportAction, updateBrowserAllowedSitesAction } from '@/app/api/_actions/browser-sites.actions'
 import { Icon } from '@/components/ui/icon'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -9,7 +11,8 @@ import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import { ENGINE_SELF_IMPROVEMENT_KEYS } from '@/lib/engine/constants'
 import type { EngineSelfImprovement, EngineToolFamily } from '@/lib/engine/types'
-import { ActivityIcon, BrainIcon, CalendarClockIcon, CardsIcon, CircleCheckIcon, CoinsIcon, DatabaseIcon, FolderIcon, GaugeIcon, GlobeIcon, InfoIcon, LayersIcon, Loader2Icon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UsersIcon, WandSparklesIcon, WebhookIcon, WrenchIcon } from '@/lib/icons'
+import type { SuccessResult } from '@/lib/i18n/action-error'
+import { ActivityIcon, BrainIcon, CalendarClockIcon, CardsIcon, CircleCheckIcon, CoinsIcon, CompassIcon, DatabaseIcon, FolderIcon, GaugeIcon, GlobeIcon, InfoIcon, LayersIcon, Loader2Icon, LockIcon, type LucideIcon, MessageCircleQuestionIcon, MonitorIcon, QuickReplyIcon, TerminalIcon, UsersIcon, WandSparklesIcon, WebhookIcon, WrenchIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelGrid, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@/components/ui/panel-row'
@@ -38,6 +41,7 @@ const CAPABILITY_ICONS = {
     filesystem: FolderIcon,
     shell: TerminalIcon,
     web: GlobeIcon,
+    browser: CompassIcon,
     memory: BrainIcon,
     db: DatabaseIcon,
     brain: BrainIcon,
@@ -88,6 +92,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [families, setFamilies] = useState<EngineToolFamily[]>([])
     const [selfImprovement, setSelfImprovement] = useState<EngineSelfImprovement | null>(null)
     const [paidDataAlwaysAllow, setPaidDataAlwaysAllow] = useState(false)
+    const [allowedSites, setAllowedSites] = useState<string[]>([])
+    const [allowedSitesSupported, setAllowedSitesSupported] = useState(false)
     const [loading, setLoading] = useState(true)
     const [pending, setPending] = useState<Set<string>>(new Set())
     const [error, setError] = useState<string | null>(null)
@@ -101,8 +107,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     useEffect(() => {
         setLoading(true)
         setError(null)
-        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId)])
-            .then(([tools, detail]) => {
+        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserAllowedSitesSupportAction(agentId)])
+            .then(([tools, detail, sitesSupported]) => {
                 if (tools.length === 0 || !detail) {
                     setError(t('unreachable'))
                     return
@@ -110,15 +116,17 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 setFamilies(tools)
                 setSelfImprovement(detail.config.selfImprovement)
                 setPaidDataAlwaysAllow(detail.config.paidDataAlwaysAllow)
+                setAllowedSites(detail.config.browserAllowedSites)
+                setAllowedSitesSupported(sitesSupported)
             })
             .catch(() => setError(t('unreachable')))
             .finally(() => setLoading(false))
     }, [agentId, t])
 
-    const withPending = useCallback(async (key: string, apply: () => void, revert: () => void, patch: Parameters<typeof updateAgentConfigAction>[1]) => {
+    const withPending = useCallback(async (key: string, apply: () => void, revert: () => void, save: Parameters<typeof updateAgentConfigAction>[1] | (() => Promise<SuccessResult>)) => {
         apply()
         setPending(prev => new Set(prev).add(key))
-        const result = await updateAgentConfigAction(agentId, patch)
+        const result = typeof save === 'function' ? await save() : await updateAgentConfigAction(agentId, save)
         if (!result.success) {
             revert()
             setError(errorText(result, t('updateFailed')))
@@ -181,6 +189,19 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
         [withPending]
     )
 
+    const handleAllowedSites = useCallback(
+        async (next: string[]) => {
+            const previous = allowedSites
+            await withPending(
+                'browserAllowedSites',
+                () => setAllowedSites(next),
+                () => setAllowedSites(previous),
+                () => updateBrowserAllowedSitesAction(agentId, next)
+            )
+        },
+        [agentId, allowedSites, withPending]
+    )
+
     if (loading) {
         return <SkeletonCardGrid rows={6} className="p-3" />
     }
@@ -203,7 +224,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                     const meta = metaFor(family, capabilities)
                     const isSelf = family.family === 'self'
                     const isPaidData = family.family === 'paidData'
-                    const expanded = (isSelf || isPaidData) && checked
+                    const isBrowser = family.family === 'browser' && allowedSitesSupported
+                    const expanded = (isSelf || isPaidData || isBrowser) && checked
                     return (
                         <div key={family.family} className={cn('flex flex-col gap-2 p-3', PANEL_CARD, PANEL_CARD_INTERACTIVE, expanded && 'col-span-2')}>
                             <div className="flex items-start justify-between gap-2">
@@ -244,6 +266,13 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                                 </div>
                                 <span className="text-xs text-muted-foreground block line-clamp-2">{meta.blurb}</span>
                             </div>
+                            {expanded && isBrowser && (
+                                <div className="mt-1 border-t border-border pt-3">
+                                    <TooltipDisabledReason reason={manageReason} className="block">
+                                        <BrowserAllowedSites sites={allowedSites} disabled={!canManage} onChange={handleAllowedSites} />
+                                    </TooltipDisabledReason>
+                                </div>
+                            )}
                             {expanded && isPaidData && (
                                 <div className="mt-1 flex flex-col border-t border-border pt-1">
                                     <label className="flex items-center gap-2 py-1.5 px-1 rounded-md hover:bg-accent/40 transition-colors cursor-pointer">

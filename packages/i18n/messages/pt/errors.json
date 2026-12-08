@@ -299,6 +299,7 @@
     "renameRoutineNeedsUpdate": "Atualize este coworker para renomear as rotinas dele",
     "scriptRoutineNeedsUpdate": "Atualize este coworker para executar comandos agendados",
     "everyWeeksRoutineNeedsUpdate": "Atualize este coworker para executar uma rotina a cada algumas semanas",
+    "browserSitesNeedUpdate": "A máquina do seu workspace ainda não consegue limitar o navegador a uma lista de sites. Vai conseguir depois da próxima atualização.",
     "describeSchedule": "Descreva quando a tarefa deve rodar",
     "scheduleNotUnderstood": "Não entendemos esse agendamento. Tente reformular.",
     "runScheduleFailed": "Falha ao executar o agendamento",

@@ -295,6 +295,11 @@
                 "blurb": "搜索并阅读网页",
                 "help": "允许同事搜索互联网并阅读网页来查找信息。"
             },
+            "browser": {
+                "label": "使用浏览器",
+                "blurb": "在真实浏览器中打开网站",
+                "help": "允许同事在真实的 Chromium 浏览器中打开网页，包括需要 JavaScript 或登录的网站，截取屏幕截图，并在需要登录或验证码时把浏览器交给您。"
+            },
             "memory": {
                 "label": "记住信息",
                 "blurb": "保存和回忆信息",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "无需询问即可消费",
             "description": "跳过费用审批，让定时运行和委派任务在您不在时也能使用付费数据。"
+        },
+        "allowedSites": {
+            "title": "允许的网站",
+            "subdomains": "子域名也包含在内。按 Enter 键添加。",
+            "inputLabel": "要允许的网站",
+            "placeholderEnter": "添加网站，例如 yorby.ai",
+            "remove": "移除 {site}",
+            "modeAny": "任何网站",
+            "modeOnly": "仅限这些网站",
+            "invalid": "请输入类似 yorby.ai 的网站。"
         }
     },
     "agentPanelTriggers": {

@@ -295,6 +295,11 @@
                 "blurb": "웹 페이지 검색 및 읽기",
                 "help": "동료가 인터넷을 검색하고 웹 페이지를 읽어 정보를 찾을 수 있어요."
             },
+            "browser": {
+                "label": "브라우저 사용",
+                "blurb": "실제 브라우저로 사이트 열기",
+                "help": "동료가 실제 Chromium 브라우저에서 페이지를 열 수 있어요. JavaScript나 로그인이 필요한 사이트도 열고, 스크린샷을 찍고, 로그인이나 captcha가 필요할 때 브라우저를 넘겨줄 수 있어요."
+            },
             "memory": {
                 "label": "기억하기",
                 "blurb": "정보 저장 및 불러오기",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "묻지 않고 지출",
             "description": "비용 승인을 건너뛰어서, 내가 없는 동안에도 예약 실행과 위임된 작업이 유료 데이터를 쓸 수 있어요."
+        },
+        "allowedSites": {
+            "title": "허용된 사이트",
+            "subdomains": "하위 도메인도 포함돼요. Enter를 눌러 추가하세요.",
+            "inputLabel": "허용할 사이트",
+            "placeholderEnter": "사이트 추가 (예: yorby.ai)",
+            "remove": "{site} 제거",
+            "modeAny": "모든 사이트",
+            "modeOnly": "이 사이트만",
+            "invalid": "yorby.ai 같은 사이트를 입력하세요."
         }
     },
     "agentPanelTriggers": {

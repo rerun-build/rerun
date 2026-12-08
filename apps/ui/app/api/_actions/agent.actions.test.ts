@@ -66,12 +66,14 @@ vi.mock('@/lib/engine/client', () => ({
     supportsScheduleRename: vi.fn(async () => true),
     supportsScriptRoutines: vi.fn(async () => true),
     supportsScheduleWeeks: vi.fn(async () => true),
+    supportsBrowserAllowedSites: vi.fn(async () => true),
     createSchedule: vi.fn(async () => ({ slug: 'sync', kind: 'script' })),
     updateSchedule: vi.fn(async () => ({ slug: 'sync', name: 'Sync', kind: 'script' })),
 }))
 
 const engine = await import('@/lib/engine/client')
 const actions = await import('./agent.actions')
+const browserSites = await import('./browser-sites.actions')
 
 const conn = { baseUrl: 'https://engine.test', apiKey: 'key' }
 const MEMBER: Actor = { kind: 'user', userId: 'user-2', workspaceId: 7, role: 'member', boxScope: 'all' }
@@ -193,6 +195,22 @@ describe('the content of a coworker installed from a template', () => {
 
         await actions.updateAgentConfigAction(AGENT, { soul: 'New soul' })
         expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { soul: 'New soul' })
+    })
+})
+
+describe('the sites a coworker\'s browser may open (RER-784)', () => {
+    it('saves the list on a box that holds a browser to it', async () => {
+        await expect(browserSites.updateBrowserAllowedSitesAction(AGENT, ['yorby.ai'])).resolves.toEqual({ success: true })
+        expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { browserAllowedSites: ['yorby.ai'] })
+        await expect(browserSites.getBrowserAllowedSitesSupportAction(AGENT)).resolves.toBe(true)
+    })
+
+    it('says the machine needs its update rather than a save an older box would drop', async () => {
+        vi.mocked(engine.supportsBrowserAllowedSites).mockResolvedValue(false)
+        await expect(browserSites.updateBrowserAllowedSitesAction(AGENT, ['yorby.ai'])).resolves.toMatchObject({ success: false, code: 'browserSitesNeedUpdate' })
+        expect(engine.patchAgent).not.toHaveBeenCalled()
+        await expect(browserSites.getBrowserAllowedSitesSupportAction(AGENT)).resolves.toBe(false)
+        vi.mocked(engine.supportsBrowserAllowedSites).mockResolvedValue(true)
     })
 })
 

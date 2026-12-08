@@ -295,6 +295,11 @@
                 "blurb": "Webpagina's zoeken en lezen",
                 "help": "Laat de coworker op internet zoeken en webpagina's lezen om informatie te vinden."
             },
+            "browser": {
+                "label": "Een browser gebruiken",
+                "blurb": "Sites openen in een echte browser",
+                "help": "Laat de coworker pagina's openen in een echte Chromium-browser, ook sites die JavaScript of inloggen nodig hebben, schermafbeeldingen maken en de browser aan jou overgeven voor een login of een captcha."
+            },
             "memory": {
                 "label": "Dingen onthouden",
                 "blurb": "Informatie opslaan en terughalen",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "Uitgeven zonder te vragen",
             "description": "Sla de goedkeuring van de kosten over, zodat geplande runs en gedelegeerde taken betaalde data kunnen gebruiken terwijl jij weg bent."
+        },
+        "allowedSites": {
+            "title": "Toegestane sites",
+            "subdomains": "Subdomeinen zijn inbegrepen. Druk op Enter om toe te voegen.",
+            "inputLabel": "Site om toe te staan",
+            "placeholderEnter": "Voeg een site toe, bijv. yorby.ai",
+            "remove": "{site} verwijderen",
+            "modeAny": "Elke site",
+            "modeOnly": "Alleen deze sites",
+            "invalid": "Voer een site in zoals yorby.ai."
         }
     },
     "agentPanelTriggers": {

@@ -46,6 +46,7 @@ export function Segmented<T extends string>({
     onChange,
     variant = 'field',
     label,
+    disabled,
     className,
 }: {
     options: SegmentedOption<T>[]
@@ -53,6 +54,7 @@ export function Segmented<T extends string>({
     onChange: (value: T) => void
     variant?: SegmentedVariant
     label?: string
+    disabled?: boolean
     className?: string
 }) {
     const styles = OPTION[variant]
@@ -72,8 +74,9 @@ export function Segmented<T extends string>({
                         title={OptionIcon ? option.label : undefined}
                         data-value={option.value}
                         data-state={active ? 'active' : 'inactive'}
+                        disabled={disabled}
                         onClick={() => onChange(option.value)}
-                        className={cn(styles.base, active ? styles.active : styles.idle, OptionIcon && styles.icon)}
+                        className={cn(styles.base, active ? styles.active : styles.idle, OptionIcon && styles.icon, 'disabled:pointer-events-none disabled:opacity-50')}
                     >
                         {variant === 'floating' && active && <BorderBeam animated pattern="arcs" tone="white" glow duration={11} />}
                         {OptionIcon ? <OptionIcon className="size-4" /> : (option.content ?? option.label)}

@@ -189,7 +189,7 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Work with other coworkers** | `callAgent` | Message another coworker of the workspace by its handle. It is told who is calling. A chain of calls stops at 5 coworkers, the first caller included, and a coworker called may answer the one that called it once but never call back a coworker already in the chain, so two coworkers cannot keep calling each other |
 | **See other coworkers** | `team` | Read the other coworkers' status, scheduled tasks, triggers and recent runs. It cannot change anything |
 | **See its AI providers** | `aiProviders` | See the provider and model it runs on, the other connections of the workspace, and what is left on each. It cannot change anything |
-| **Browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, take screenshots, and hand the browser to you for a sign-in or a captcha |
+| **Use a browser** | `browser` | Drive a real browser for JavaScript-heavy or bot-protected pages, take screenshots, and hand the browser to you for a sign-in or a captcha. See [Allowed sites](#allowed-sites) |
 | **Vision** | `vision` | Analyse images in its folder |
 | **Use its computer** | `computer` | See and drive its own screen: click, type and scroll in its browser, its files and its terminal. See [Its computer](#its-computer) |
 | **Use linked computers** | `remoteComputers` | Run commands, use files and start long jobs on the computers people linked from the desktop app, with their yes. On by default. See [Computers](/computers) |
@@ -209,6 +209,16 @@ See [Human in the loop](/agents/human-in-the-loop) for the families that pause t
 When a coworker or the Chief of Staff looks at an image (with **Vision**, a screenshot of its **Browser** once taken, or an image file it reads), its step in the chat shows a small thumbnail of that image in place of the tool's icon, on the web, the desktop app and the mobile app. Click or tap it to open the image full screen. If the file is gone or cannot be read, the step shows the tool's icon instead. The thumbnail shows the file as it is now: if the coworker writes another image at the same path later, the earlier steps show the newer one.
 
 A coworker that calls the same tool in a loop is held back for the rest of the minute. Each minute, a workspace makes at most 300 web searches, and each coworker at most 600 calls to the hub's tools, 1,200 for the whole workspace: past them, the call fails and says how many seconds to wait. A workspace also gets at most 120 page reads a minute through the hub, the second try for a site that refused the machine itself: past them, the page keeps the answer the site gave the machine.
+
+### Allowed sites
+
+Under **Use a browser**, **Allowed sites** keeps the coworker's browser on the sites you name. **Any site**, the default, changes nothing. Pick **Only these sites** and add each site, `yorby.ai` for example: a link you paste is kept as its site, and each site includes its subdomains (`yorby.ai` opens `app.yorby.ai`, never `evilyorby.ai`).
+
+Any other site is refused, whether the coworker asks for it, follows a link, is redirected there or a page opens it in a new tab. The coworker is told which sites it may open, and a refused page says why, to the coworker and on its screen when you are watching. What an allowed site loads from elsewhere (scripts, images, an embedded video) still loads, and the apps the coworker runs on its own machine (`127.0.0.1`, `localhost`) still open.
+
+- A site that signs you in through another one, Google or a company login for example, needs that site in the list too (`accounts.google.com`).
+- The list holds the browser only: **Browse the web** (reading pages and downloading files) and **Run commands** are not held to it. Turn them off as well to keep the coworker on its sites.
+- A browser already open on its screen keeps the list it opened with until it closes.
 
 ### Paid data
 

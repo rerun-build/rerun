@@ -295,6 +295,11 @@
                 "blurb": "Web sayfalarında arar ve okur",
                 "help": "Coworker'ın bilgi bulmak için internette arama yapmasına ve web sayfalarını okumasına izin verir."
             },
+            "browser": {
+                "label": "Tarayıcı kullanma",
+                "blurb": "Siteleri gerçek bir tarayıcıda açar",
+                "help": "Coworker'ın sayfaları gerçek bir Chromium tarayıcısında açmasına, JavaScript veya oturum açma gerektiren siteler dahil, ekran görüntüsü almasına ve oturum açmanız ya da captcha çözmeniz için tarayıcıyı size devretmesine izin verir."
+            },
             "memory": {
                 "label": "Hatırlama",
                 "blurb": "Bilgileri kaydeder ve hatırlar",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "Sormadan harca",
             "description": "Maliyet onayını atlar; böylece siz yokken zamanlanmış çalıştırmalar ve devredilen görevler ücretli verileri kullanabilir."
+        },
+        "allowedSites": {
+            "title": "İzin verilen siteler",
+            "subdomains": "Alt alan adları dahildir. Eklemek için Enter'a basın.",
+            "inputLabel": "İzin verilecek site",
+            "placeholderEnter": "Bir site ekleyin, örn. yorby.ai",
+            "remove": "{site} sitesini kaldır",
+            "modeAny": "Herhangi bir site",
+            "modeOnly": "Yalnızca bu siteler",
+            "invalid": "yorby.ai gibi bir site girin."
         }
     },
     "agentPanelTriggers": {

@@ -295,6 +295,11 @@
                 "blurb": "Tìm kiếm và đọc trang web",
                 "help": "Cho phép coworker tìm kiếm trên internet và đọc trang web để tìm thông tin."
             },
+            "browser": {
+                "label": "Dùng trình duyệt",
+                "blurb": "Mở trang web trong trình duyệt thật",
+                "help": "Cho phép coworker mở trang trong trình duyệt Chromium thật, kể cả các trang cần JavaScript hoặc đăng nhập, chụp ảnh màn hình và chuyển trình duyệt cho bạn để đăng nhập hoặc giải captcha."
+            },
             "memory": {
                 "label": "Ghi nhớ mọi thứ",
                 "blurb": "Lưu và nhớ lại thông tin",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "Chi tiêu không cần hỏi",
             "description": "Bỏ qua bước duyệt chi phí, để các lượt chạy theo lịch và tác vụ được giao có thể dùng dữ liệu trả phí khi bạn vắng mặt."
+        },
+        "allowedSites": {
+            "title": "Trang được phép",
+            "subdomains": "Bao gồm cả tên miền phụ. Nhấn Enter để thêm.",
+            "inputLabel": "Trang cho phép",
+            "placeholderEnter": "Thêm một trang, ví dụ yorby.ai",
+            "remove": "Xóa {site}",
+            "modeAny": "Mọi trang",
+            "modeOnly": "Chỉ các trang này",
+            "invalid": "Nhập một trang như yorby.ai."
         }
     },
     "agentPanelTriggers": {

@@ -406,6 +406,11 @@
                 "blurb": "Search and read web pages",
                 "help": "Lets the coworker search the internet and read web pages to find information."
             },
+            "browser": {
+                "label": "Use a browser",
+                "blurb": "Open sites in a real browser",
+                "help": "Lets the coworker open pages in a real Chromium browser, including sites that need JavaScript or a sign-in, take screenshots, and hand the browser to you for a sign-in or a captcha."
+            },
             "memory": {
                 "label": "Remember things",
                 "blurb": "Save and recall information",
@@ -505,6 +510,16 @@
         "paidDataAlwaysAllow": {
             "label": "Spend without asking",
             "description": "Skip the cost approval, so scheduled runs and delegated tasks can use paid data while you are away."
+        },
+        "allowedSites": {
+            "title": "Allowed sites",
+            "subdomains": "Subdomains are included. Press Enter to add.",
+            "inputLabel": "Site to allow",
+            "placeholderEnter": "Add a site, e.g. yorby.ai",
+            "remove": "Remove {site}",
+            "modeAny": "Any site",
+            "modeOnly": "Only these sites",
+            "invalid": "Enter a site like yorby.ai."
         }
     },
     "agentPanelTriggers": {

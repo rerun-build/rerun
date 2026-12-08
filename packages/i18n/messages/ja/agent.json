@@ -295,6 +295,11 @@
                 "blurb": "Webページを検索して読む",
                 "help": "コワーカーがインターネットを検索し、Webページを読んで情報を探せるようにします。"
             },
+            "browser": {
+                "label": "ブラウザを使う",
+                "blurb": "実際のブラウザでサイトを開く",
+                "help": "コワーカーが実際のChromiumブラウザでページを開けるようにします。JavaScriptやサインインが必要なサイトも開け、スクリーンショットを撮り、サインインやCAPTCHAのためにブラウザをあなたに渡せます。"
+            },
             "memory": {
                 "label": "記憶",
                 "blurb": "情報を保存して思い出す",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "確認なしで支払う",
             "description": "費用の承認を省略し、あなたが不在の間もスケジュール実行や委任されたタスクが有料データを使えるようにします。"
+        },
+        "allowedSites": {
+            "title": "許可するサイト",
+            "subdomains": "サブドメインも含まれます。Enterキーで追加します。",
+            "inputLabel": "許可するサイト",
+            "placeholderEnter": "サイトを追加（例：yorby.ai）",
+            "remove": "{site}を削除",
+            "modeAny": "すべてのサイト",
+            "modeOnly": "これらのサイトのみ",
+            "invalid": "yorby.aiのようなサイトを入力してください。"
         }
     },
     "agentPanelTriggers": {

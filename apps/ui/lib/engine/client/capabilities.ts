@@ -2,6 +2,7 @@ import {
     commonReasoningEffort,
     ENGINE_CAPABILITY_AUTOMATION_EFFORT,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
+    ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
     ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
     ENGINE_CAPABILITY_CUSTOM,
     ENGINE_CAPABILITY_CUSTOM_HEADERS,
@@ -102,6 +103,8 @@ const CAPABILITY_CHECKS = {
     // The Chief of Staff wakes on its own, and its settings and log answer under /checkins.
     supportsForemanCheckins: ENGINE_CAPABILITY_FOREMAN_CHECKINS,
     supportsRemoteComputers: ENGINE_CAPABILITY_REMOTE_COMPUTERS,
+    // The coworker's browser holds to `browserAllowedSites`: an older box drops the list without a word.
+    supportsBrowserAllowedSites: ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
 } as const
 
 type CapabilityCheck = (conn: EngineConnection) => Promise<boolean>
@@ -141,6 +144,7 @@ export const {
     supportsServiceTarget,
     supportsForemanCheckins,
     supportsRemoteComputers,
+    supportsBrowserAllowedSites,
 } = capabilityChecks(CAPABILITY_CHECKS)
 
 // A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as

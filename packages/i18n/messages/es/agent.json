@@ -295,6 +295,11 @@
                 "blurb": "Buscar y leer páginas web",
                 "help": "Permite al coworker buscar en internet y leer páginas web para encontrar información."
             },
+            "browser": {
+                "label": "Usar un navegador",
+                "blurb": "Abrir sitios en un navegador real",
+                "help": "Permite al coworker abrir páginas en un navegador Chromium real, incluidos sitios que necesitan JavaScript o inicio de sesión, hacer capturas de pantalla y pasarte el navegador para un inicio de sesión o un captcha."
+            },
             "memory": {
                 "label": "Recordar cosas",
                 "blurb": "Guardar y recuperar información",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "Gastar sin preguntar",
             "description": "Omite la aprobación del costo, para que las tareas programadas y delegadas usen datos de pago mientras no estás."
+        },
+        "allowedSites": {
+            "title": "Sitios permitidos",
+            "subdomains": "Los subdominios están incluidos. Pulsa Intro para añadir.",
+            "inputLabel": "Sitio que permitir",
+            "placeholderEnter": "Añade un sitio, p. ej. yorby.ai",
+            "remove": "Quitar {site}",
+            "modeAny": "Cualquier sitio",
+            "modeOnly": "Solo estos sitios",
+            "invalid": "Introduce un sitio como yorby.ai."
         }
     },
     "agentPanelTriggers": {

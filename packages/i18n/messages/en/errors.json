@@ -390,6 +390,7 @@
     "renameRoutineNeedsUpdate": "Update this coworker to rename its routines",
     "scriptRoutineNeedsUpdate": "Update this coworker to run commands on a schedule",
     "everyWeeksRoutineNeedsUpdate": "Update this coworker to run a routine every few weeks",
+    "browserSitesNeedUpdate": "Your workspace's machine can't hold a browser to a list of sites yet. It can with its next update.",
     "describeSchedule": "Describe when the task should run",
     "scheduleNotUnderstood": "Couldn't understand that schedule. Try rephrasing.",
     "runScheduleFailed": "Failed to run schedule",

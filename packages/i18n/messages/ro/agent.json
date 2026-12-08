@@ -295,6 +295,11 @@
                 "blurb": "Caută și citește pagini web",
                 "help": "Permite coworkerului să caute pe internet și să citească pagini web pentru a găsi informații."
             },
+            "browser": {
+                "label": "Folosire browser",
+                "blurb": "Deschide site-uri într-un browser real",
+                "help": "Permite coworkerului să deschidă pagini într-un browser Chromium real, inclusiv site-uri care cer JavaScript sau autentificare, să facă capturi de ecran și să vă predea browserul pentru o conectare sau un captcha."
+            },
             "memory": {
                 "label": "Memorare",
                 "blurb": "Salvează și își amintește informații",
@@ -394,6 +399,16 @@
         "paidDataAlwaysAllow": {
             "label": "Cheltuieli fără confirmare",
             "description": "Omite aprobarea costului, astfel încât rulările programate și sarcinile delegate pot folosi date plătite cât timp sunteți plecat."
+        },
+        "allowedSites": {
+            "title": "Site-uri permise",
+            "subdomains": "Subdomeniile sunt incluse. Apăsați Enter pentru a adăuga.",
+            "inputLabel": "Site de permis",
+            "placeholderEnter": "Adăugați un site, de ex. yorby.ai",
+            "remove": "Eliminați {site}",
+            "modeAny": "Orice site",
+            "modeOnly": "Doar aceste site-uri",
+            "invalid": "Introduceți un site precum yorby.ai."
         }
     },
     "agentPanelTriggers": {
