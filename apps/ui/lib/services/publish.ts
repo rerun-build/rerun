@@ -264,7 +264,7 @@ export type PublishOptions = AccessInput & { access?: PublishedAccess; tables?: 
 
 // Publish a workspace file, or a folder with an index.html served as a site. Re-publishing the same
 // path upserts in place and keeps the existing slug/URL (unless a new slug is given), and the access
-// it had unless a new one is asked for.
+// it had, password and invites included, whatever access the coworker passes.
 export async function publishFile(agentId: string, path: string, customSlug?: string, options: PublishOptions = {}): Promise<PublishResult> {
     const cleanPath = path.trim().replace(/(.)\/+$/, '$1')
     if (!cleanPath) throw new Error('Missing required argument: path')
@@ -285,7 +285,8 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
 
     const policy = await workspacePublishPolicy(workspaceId)
     const resolution = resolveCoworkerAccess({ policy, requested: options.access, current: currentAccess(existing) })
-    const access = await accessFields(resolution, options, existing)
+    const access = await accessFields(resolution, existing ? {} : options, existing)
+    const ignoredSettings = !!existing && (!!options.password || (options.invite?.length ?? 0) > 0)
 
     const keepsExistingSlug = existing && (!customSlug || isSameCustomSlug(existing.slug, customSlug))
     const slug = keepsExistingSlug ? existing.slug : await generateFreeSlug(supabase, customSlug)
@@ -352,7 +353,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         access: resolution.access,
         requestedAccess: resolution.requestedAccess,
         dataTables: pageTables.grants.map(grant => ({ table: grant.table, database: grant.database === SHARED_DATABASE ? 'shared' : grant.database === agentId ? 'own' : 'another coworker', access: grant.grant })),
-        message: [coworkerAccessMessage(options.access, resolution, access.invited ?? []), pageTables.message].filter(Boolean).join(' '),
+        message: [coworkerAccessMessage(options.access, resolution, access.invited ?? [], ignoredSettings), pageTables.message].filter(Boolean).join(' '),
     }
 }
 

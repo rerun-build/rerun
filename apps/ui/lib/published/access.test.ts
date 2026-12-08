@@ -36,9 +36,27 @@ describe('resolveCoworkerAccess', () => {
         expect(resolveCoworkerAccess({ policy: 'never', requested: 'public' })).toEqual({ access: 'workspace', requestedAccess: null })
     })
 
-    it('grants the narrower modes as asked', () => {
+    it('grants the narrower modes as asked on a first publish', () => {
         expect(resolveCoworkerAccess({ policy: 'never', requested: 'invited' })).toEqual({ access: 'invited', requestedAccess: null })
-        expect(resolveCoworkerAccess({ policy: 'people', requested: 'password', current: { access: 'workspace', requestedAccess: 'public' } })).toEqual({ access: 'password', requestedAccess: null })
+        expect(resolveCoworkerAccess({ policy: 'people', requested: 'password' })).toEqual({ access: 'password', requestedAccess: null })
+    })
+
+    it('keeps a public link public when a republish names a narrower access', () => {
+        const current = { access: 'public' as const, requestedAccess: null }
+        for (const policy of ['people', 'anyone'] as const)
+            for (const requested of ['workspace', 'password', 'invited'] as const) expect(resolveCoworkerAccess({ policy, requested, current })).toEqual(current)
+    })
+
+    it('keeps whatever access the link had on a republish, a pending ask included', () => {
+        const password = { access: 'password' as const, requestedAccess: null }
+        expect(resolveCoworkerAccess({ policy: 'people', requested: 'workspace', current: password })).toEqual(password)
+        const waiting = { access: 'workspace' as const, requestedAccess: 'public' as const }
+        expect(resolveCoworkerAccess({ policy: 'people', requested: 'invited', current: waiting })).toEqual(waiting)
+    })
+
+    it('still lets a republish ask for public', () => {
+        expect(resolveCoworkerAccess({ policy: 'people', requested: 'public', current: { access: 'workspace', requestedAccess: null } })).toEqual({ access: 'workspace', requestedAccess: 'public' })
+        expect(resolveCoworkerAccess({ policy: 'anyone', requested: 'public', current: { access: 'workspace', requestedAccess: null } })).toEqual({ access: 'public', requestedAccess: null })
     })
 })
 
@@ -76,6 +94,30 @@ describe('coworkerAccessMessage', () => {
         expect(coworkerAccessMessage('public', resolveCoworkerAccess({ policy: 'anyone', requested: 'public' }), [])).toBe('Anyone with the link can open it.')
         expect(coworkerAccessMessage('public', resolveCoworkerAccess({ policy: 'people', requested: 'public' }), [])).toMatch(/^Live for the workspace members only/)
         expect(coworkerAccessMessage(undefined, resolveCoworkerAccess({ policy: 'never' }), [])).toBe('Only the members of this workspace can open it, once signed in.')
+    })
+
+    it('tells the coworker a republish kept who can open the link', () => {
+        const current = { access: 'public' as const, requestedAccess: null }
+        const message = coworkerAccessMessage('workspace', resolveCoworkerAccess({ policy: 'people', requested: 'workspace', current }), [])
+        expect(message).toMatch(/^Republished, and the link kept who can open it\./)
+        expect(message).toContain('Share settings')
+        expect(message).not.toContain('not applied')
+        expect(message).toContain('Anyone with the link can open it.')
+    })
+
+    it('warns the coworker that a password or invites passed on a republish were not applied', () => {
+        const current = { access: 'password' as const, requestedAccess: null }
+        const message = coworkerAccessMessage('password', resolveCoworkerAccess({ policy: 'people', requested: 'password', current }), [], true)
+        expect(message).toMatch(/^Republished, and the link kept who can open it\./)
+        expect(message).toContain('were not applied')
+        expect(message).toContain('never hand that password to anyone')
+        expect(coworkerAccessMessage(undefined, resolveCoworkerAccess({ policy: 'people', current }), [], true)).toContain('were not applied')
+    })
+
+    it('says nothing of a kept access when the coworker asked for the one the link has', () => {
+        const current = { access: 'workspace' as const, requestedAccess: null }
+        expect(coworkerAccessMessage('workspace', resolveCoworkerAccess({ policy: 'people', requested: 'workspace', current }), [])).toBe('Only the members of this workspace can open it, once signed in.')
+        expect(coworkerAccessMessage('workspace', resolveCoworkerAccess({ policy: 'people', requested: 'workspace' }), [])).toBe('Only the members of this workspace can open it, once signed in.')
     })
 
     it('points the coworker at the button of the card rather than a reply or an admin', () => {

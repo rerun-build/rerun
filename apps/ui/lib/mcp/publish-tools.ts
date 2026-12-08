@@ -16,7 +16,7 @@ export const PUBLISH_TOOL_DEFS = [
     {
         name: 'publish_file',
         description:
-            'Put a file of a coworker folder online at an address of its own, the way Publish does in its Files tab: a PDF, an image or a report as a file, an HTML file or a folder holding an index.html as a page. It opens with the access the workspace gives a new link; change who can open it, and the tables a page may read or write, with update_published_page. Publishing the same path again replaces what the link serves and keeps its address.',
+            'Put a file of a coworker folder online at an address of its own, the way Publish does in its Files tab: a PDF, an image or a report as a file, an HTML file or a folder holding an index.html as a page. It opens with the access the workspace gives a new link; change who can open it, and the tables a page may read or write, with update_published_page. Publishing the same path again replaces what the link serves and keeps its address and who can open it.',
         inputSchema: {
             type: 'object',
             properties: {

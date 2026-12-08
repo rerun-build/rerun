@@ -28,15 +28,14 @@ type CoworkerRequest = {
     current?: { access: PublishedAccess; requestedAccess: 'public' | null }
 }
 
-// What a coworker gets when it publishes. A republish that names no access keeps the link as it is:
-// a coworker never takes back a public link a person gave. A public link asked under the default
-// policy goes live for the members only, and waits for a person to open it wider.
+// What a coworker gets when it publishes. A republish keeps who can open the link, whatever the
+// coworker passes: a scheduled task that names "workspace" every morning never takes back a public
+// link a person gave. Only asking for public still goes through, since it takes nothing from anyone.
+// A public link asked under the default policy goes live for the members only, and waits for a
+// person to open it wider.
 export function resolveCoworkerAccess({ policy, requested, current }: CoworkerRequest): AccessResolution {
-    if (!requested) {
-        if (current) return current
-        return { access: 'workspace', requestedAccess: null }
-    }
-    if (requested !== 'public') return { access: requested, requestedAccess: null }
+    if (current && requested !== 'public') return current
+    if (requested !== 'public') return { access: requested ?? 'workspace', requestedAccess: null }
     if (policy === 'anyone' || current?.access === 'public') return { access: 'public', requestedAccess: null }
 
     const fallback = current?.access ?? 'workspace'
@@ -61,12 +60,15 @@ function accessSentence(access: PublishedAccess, invited: readonly string[]): st
 }
 
 // What the publish tool tells the coworker. A public link refused outright says so, or the coworker
-// makes up a way it could still go public.
-export function coworkerAccessMessage(requested: PublishedAccess | undefined, resolution: AccessResolution, invited: readonly string[]): string {
+// makes up a way it could still go public. A republish that passed a password or invites says they
+// were not applied, or the coworker hands over a password that does not open the link.
+export function coworkerAccessMessage(requested: PublishedAccess | undefined, resolution: AccessResolution, invited: readonly string[], ignoredSettings = false): string {
     if (resolution.requestedAccess === 'public') return 'Live for the workspace members only: its policy keeps a coworker from opening a link to everyone. The card of the link under your message asks the user, with a button that makes it public, which any member can click: no setting and no admin needed. Tell them to click it there. Nothing typed in the chat makes it public and publishing again changes nothing, so offer no quick reply and no approval card for it.'
     const sentence = accessSentence(resolution.access, invited)
     if (requested === 'public' && resolution.access !== 'public') return `Public links are turned off for this workspace, so the link was not made public and nobody was asked to. Tell the user plainly; only a workspace admin can turn public links back on, in the workspace settings. ${sentence}`
-    return sentence
+    if (!ignoredSettings && !(requested && requested !== resolution.access)) return sentence
+    const ignored = ignoredSettings ? ' The password and invites you passed were not applied: the link keeps its own, so never hand that password to anyone.' : ''
+    return `Republished, and the link kept who can open it.${ignored} Publishing again never narrows a link nor changes its password or invites, so leave access, password and invite out next time; a person changes them in the Share settings of the link. ${sentence}`
 }
 
 export function inviteAllows(invited: readonly string[], email: string): boolean {
