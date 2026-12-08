@@ -7,6 +7,9 @@ import { builtinRules } from 'eslint/use-at-your-own-risk'
 
 const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url))
 
+// Past this, a file warns in apps/ui and `pnpm hygiene:diff` refuses to let a change grow it, in any app.
+export const MAX_LINES_WARN = 600
+
 const TEST_FILES = ['**/*.test.{ts,tsx,mts,mjs}']
 // Only extensions both configs already lint: a bare `**` would make ESLint try every other file of the folder.
 const SOURCE_FILES = '**/*.{js,mjs,cjs,ts,tsx,mts}'

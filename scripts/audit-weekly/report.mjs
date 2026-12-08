@@ -50,6 +50,10 @@ export function cloudUsageOf(sources) {
 
 const appPathOf = file => file.replace(/^apps\/ui\//, '').replace(/\.(tsx?|mts|mjs|js)$/, '').replace(/\/index$/, '')
 
+export const fileUsedByCloud = (cloudUsage, file) => Boolean(cloudUsage) && file.startsWith('apps/ui/') && cloudUsage.appPaths.has(appPathOf(file))
+
+export const nameUsedByCloud = (cloudUsage, name) => Boolean(cloudUsage?.identifiers.has(name))
+
 export function summarizeKnip(json, cloudUsage = null) {
     const usedByCloud = { files: 0, exports: 0 }
     const unusedFiles = []
@@ -58,13 +62,13 @@ export function summarizeKnip(json, cloudUsage = null) {
     let typeCount = 0
     const dependencies = []
     const deadHere = name => {
-        if (!cloudUsage?.identifiers.has(name)) return true
+        if (!nameUsedByCloud(cloudUsage, name)) return true
         usedByCloud.exports++
         return false
     }
     for (const row of json.issues ?? []) {
         if (row.files?.length) {
-            if (cloudUsage && row.file.startsWith('apps/ui/') && cloudUsage.appPaths.has(appPathOf(row.file))) usedByCloud.files++
+            if (fileUsedByCloud(cloudUsage, row.file)) usedByCloud.files++
             else unusedFiles.push(row.file)
         }
         const exports = (row.exports ?? []).map(issue => issue.name).filter(deadHere)

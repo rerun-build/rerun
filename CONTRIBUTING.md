@@ -82,6 +82,12 @@ ESLint (problems per rule, `max-lines` included, and the size of each frozen lis
 `.context/audit/weekly-<date>.md` with each number and its change since the previous weekly report there.
 Only the outdated check needs the network, and a tool that fails only fails its own section of the report.
 
+`pnpm hygiene:diff` runs the same checks on one change: the workspace against `origin/dev` (`--base` to
+change it), committed or not, `cloud/` included. It keeps only what the change brought in (a file it takes or
+keeps over 600 lines, a name it declares that already exists elsewhere, a copy it writes, an export it leaves
+without a reader, a lint break on a line it wrote, a frozen entry it fixed) and writes
+`.context/hygiene-diff.md` (`--out` to change it).
+
 In `apps/ui`, ESLint warns on a file over 600 lines and fails on one over 1000. The files already longer
 are listed in `FROZEN_LONG_FILES` of `apps/ui/eslint.config.mjs`, each held at its current size: lower the
 number when a file gets shorter, never raise it.

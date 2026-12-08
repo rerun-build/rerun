@@ -3,9 +3,8 @@ import { builtinRules } from "eslint/use-at-your-own-risk";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-import { repoRuleConfigs } from "../../scripts/lint/repo-rules.mjs";
+import { MAX_LINES_WARN, repoRuleConfigs } from "../../scripts/lint/repo-rules.mjs";
 
-const MAX_LINES_WARN = 600;
 const MAX_LINES_ERROR = 1000;
 // The files already over MAX_LINES_ERROR, each held at its size of 07/12/2026: it may only shrink. Lower the
 // number when a split makes it shorter, and drop the entry once the file is under MAX_LINES_ERROR.
