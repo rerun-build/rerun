@@ -39,7 +39,9 @@
             "off": "Uit",
             "turnOn": "Aanzetten",
             "openSettings": "{platform, select, android {Android-instellingen openen} other {iOS-instellingen openen}}",
-            "footnote": "{platform, select, android {Niets hieronder bereikt deze telefoon zolang push uit staat.} other {Niets hieronder bereikt deze iPhone zolang push uit staat.}}"
+            "footnote": "{platform, select, android {Niets hieronder bereikt deze telefoon zolang push uit staat.} other {Niets hieronder bereikt deze iPhone zolang push uit staat.}}",
+            "workspaceOn": "{platform, select, android {Deze telefoon krijgt meldingen van {workspace}. Elke workspace heeft een eigen schakelaar.} other {Deze iPhone krijgt meldingen van {workspace}. Elke workspace heeft een eigen schakelaar.}}",
+            "workspaceOff": "{platform, select, android {Niets uit {workspace} bereikt deze telefoon zolang push hier uit staat.} other {Niets uit {workspace} bereikt deze iPhone zolang push hier uit staat.}}"
         },
         "channels": {
             "messages": {

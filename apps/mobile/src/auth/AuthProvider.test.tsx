@@ -81,7 +81,7 @@ jest.mock('expo-secure-store', () => ({
 }))
 jest.mock('@/auth/google', () => ({ forgetGoogleAccount: () => {} }))
 jest.mock('@/lib/analytics', () => ({ identifyPerson: () => {}, registerWorkspace: () => {}, forgetPerson: async () => {} }))
-jest.mock('@/notifications/push', () => ({ registerDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device registered with ${accessToken}`), unregisterDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device unregistered with ${accessToken}`) }))
+jest.mock('@/notifications/push', () => ({ registerDevice: async ({ accessToken }: { accessToken: string }, push?: boolean) => void mockSignOutSteps.push(`device registered with ${accessToken}${push === undefined ? '' : `, push ${push}`}`), unregisterDevice: async ({ accessToken }: { accessToken: string }) => void mockSignOutSteps.push(`device unregistered with ${accessToken}`) }))
 const mockClearWidgets = jest.fn(async () => {})
 jest.mock('@/widgets/refresh', () => ({ clearWidgets: () => mockClearWidgets() }))
 const mockForgetSupportChat = jest.fn()

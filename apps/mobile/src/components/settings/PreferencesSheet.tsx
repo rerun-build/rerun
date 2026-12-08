@@ -53,7 +53,7 @@ export function PreferencesSheet() {
     const [appearance, chooseAppearance] = useAppearancePreference()
     const [group, chooseGroup] = useGroupMode()
     const [linkTarget, chooseLinkTarget] = useLinkTarget()
-    const push = usePushPermission().status
+    const push = usePushPermission()
     const t = useTranslations('mobileSettings.preferences')
     const locale = useLocale()
 
@@ -121,7 +121,7 @@ export function PreferencesSheet() {
             </Section>
 
             <Section>
-                <SettingsRow testID="row-notifications" label={t('notifications')} value={push !== null && push !== 'granted' ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />
+                <SettingsRow testID="row-notifications" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />
             </Section>
 
             <Section title={t('support')}>

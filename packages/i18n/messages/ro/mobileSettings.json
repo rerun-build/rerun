@@ -39,7 +39,9 @@
             "off": "Dezactivate",
             "turnOn": "Activați",
             "openSettings": "{platform, select, android {Deschideți setările Android} other {Deschideți Setările iOS}}",
-            "footnote": "{platform, select, android {Nimic de mai jos nu ajunge pe acest telefon până nu activați notificările push.} other {Nimic de mai jos nu ajunge pe acest iPhone până nu activați notificările push.}}"
+            "footnote": "{platform, select, android {Nimic de mai jos nu ajunge pe acest telefon până nu activați notificările push.} other {Nimic de mai jos nu ajunge pe acest iPhone până nu activați notificările push.}}",
+            "workspaceOn": "{platform, select, android {Acest telefon primește notificări de la {workspace}. Fiecare spațiu de lucru are propriul comutator.} other {Acest iPhone primește notificări de la {workspace}. Fiecare spațiu de lucru are propriul comutator.}}",
+            "workspaceOff": "{platform, select, android {Nimic din {workspace} nu ajunge pe acest telefon până nu activați notificările push aici.} other {Nimic din {workspace} nu ajunge pe acest iPhone până nu activați notificările push aici.}}"
         },
         "channels": {
             "messages": {

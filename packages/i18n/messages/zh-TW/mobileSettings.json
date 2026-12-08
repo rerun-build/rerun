@@ -39,7 +39,9 @@
             "off": "關閉",
             "turnOn": "開啟",
             "openSettings": "{platform, select, android {開啟 Android 設定} other {開啟 iOS 設定}}",
-            "footnote": "{platform, select, android {開啟推播前，以下通知都不會傳到這支手機。} other {開啟推播前，以下通知都不會傳到這支 iPhone。}}"
+            "footnote": "{platform, select, android {開啟推播前，以下通知都不會傳到這支手機。} other {開啟推播前，以下通知都不會傳到這支 iPhone。}}",
+            "workspaceOn": "{platform, select, android {這支手機會收到 {workspace} 的推播。每個工作區都有各自的開關。} other {這支 iPhone 會收到 {workspace} 的推播。每個工作區都有各自的開關。}}",
+            "workspaceOff": "{platform, select, android {在這裡開啟推播前，{workspace} 的通知都不會傳到這支手機。} other {在這裡開啟推播前，{workspace} 的通知都不會傳到這支 iPhone。}}"
         },
         "channels": {
             "messages": {

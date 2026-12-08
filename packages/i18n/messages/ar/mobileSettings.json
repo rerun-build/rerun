@@ -39,7 +39,9 @@
             "off": "متوقفة",
             "turnOn": "تفعيل",
             "openSettings": "{platform, select, android {فتح إعدادات Android} other {فتح إعدادات iOS}}",
-            "footnote": "{platform, select, android {لن يصل أي مما يلي إلى هذا الهاتف حتى تفعّل الإشعارات الفورية.} other {لن يصل أي مما يلي إلى هذا الـ iPhone حتى تفعّل الإشعارات الفورية.}}"
+            "footnote": "{platform, select, android {لن يصل أي مما يلي إلى هذا الهاتف حتى تفعّل الإشعارات الفورية.} other {لن يصل أي مما يلي إلى هذا الـ iPhone حتى تفعّل الإشعارات الفورية.}}",
+            "workspaceOn": "{platform, select, android {يتلقى هذا الهاتف إشعارات {workspace}. لكل مساحة عمل لديك مفتاحها الخاص.} other {يتلقى هذا الـ iPhone إشعارات {workspace}. لكل مساحة عمل لديك مفتاحها الخاص.}}",
+            "workspaceOff": "{platform, select, android {لن يصل أي شيء من {workspace} إلى هذا الهاتف حتى تفعّل الإشعارات الفورية هنا.} other {لن يصل أي شيء من {workspace} إلى هذا الـ iPhone حتى تفعّل الإشعارات الفورية هنا.}}"
         },
         "channels": {
             "messages": {

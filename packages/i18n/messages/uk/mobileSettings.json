@@ -39,7 +39,9 @@
             "off": "Вимкнено",
             "turnOn": "Увімкнути",
             "openSettings": "{platform, select, android {Відкрити налаштування Android} other {Відкрити Параметри iOS}}",
-            "footnote": "{platform, select, android {Поки push вимкнено, ніщо з наведеного нижче не надходить на цей телефон.} other {Поки push вимкнено, ніщо з наведеного нижче не надходить на цей iPhone.}}"
+            "footnote": "{platform, select, android {Поки push вимкнено, ніщо з наведеного нижче не надходить на цей телефон.} other {Поки push вимкнено, ніщо з наведеного нижче не надходить на цей iPhone.}}",
+            "workspaceOn": "{platform, select, android {Цей телефон отримує сповіщення з {workspace}. Кожен ваш робочий простір має власний перемикач.} other {Цей iPhone отримує сповіщення з {workspace}. Кожен ваш робочий простір має власний перемикач.}}",
+            "workspaceOff": "{platform, select, android {Поки push тут вимкнено, ніщо з {workspace} не надходить на цей телефон.} other {Поки push тут вимкнено, ніщо з {workspace} не надходить на цей iPhone.}}"
         },
         "channels": {
             "messages": {

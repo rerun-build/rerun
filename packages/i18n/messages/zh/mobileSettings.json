@@ -39,7 +39,9 @@
             "off": "已关闭",
             "turnOn": "开启",
             "openSettings": "{platform, select, android {打开 Android 设置} other {打开 iOS 设置}}",
-            "footnote": "{platform, select, android {开启推送前，以下通知都不会发送到此手机。} other {开启推送前，以下通知都不会发送到此 iPhone。}}"
+            "footnote": "{platform, select, android {开启推送前，以下通知都不会发送到此手机。} other {开启推送前，以下通知都不会发送到此 iPhone。}}",
+            "workspaceOn": "{platform, select, android {此手机会接收 {workspace} 的推送。每个工作区都有各自的开关。} other {此 iPhone 会接收 {workspace} 的推送。每个工作区都有各自的开关。}}",
+            "workspaceOff": "{platform, select, android {在这里开启推送前，{workspace} 的通知都不会发送到此手机。} other {在这里开启推送前，{workspace} 的通知都不会发送到此 iPhone。}}"
         },
         "channels": {
             "messages": {

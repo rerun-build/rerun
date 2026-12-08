@@ -39,7 +39,9 @@
             "off": "Off",
             "turnOn": "Turn on",
             "openSettings": "{platform, select, android {Open Android settings} other {Open iOS Settings}}",
-            "footnote": "{platform, select, android {Nothing below reaches this phone until push is on.} other {Nothing below reaches this iPhone until push is on.}}"
+            "footnote": "{platform, select, android {Nothing below reaches this phone until push is on.} other {Nothing below reaches this iPhone until push is on.}}",
+            "workspaceOn": "{platform, select, android {This phone rings for {workspace}. Each of your workspaces has its own switch.} other {This iPhone rings for {workspace}. Each of your workspaces has its own switch.}}",
+            "workspaceOff": "{platform, select, android {Nothing from {workspace} reaches this phone until push is on here.} other {Nothing from {workspace} reaches this iPhone until push is on here.}}"
         },
         "channels": {
             "messages": {

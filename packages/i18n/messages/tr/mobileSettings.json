@@ -39,7 +39,9 @@
             "off": "Kapalı",
             "turnOn": "Aç",
             "openSettings": "{platform, select, android {Android ayarlarını aç} other {iOS Ayarlarını aç}}",
-            "footnote": "{platform, select, android {Anlık bildirimler açılana kadar aşağıdakilerin hiçbiri bu telefona ulaşmaz.} other {Anlık bildirimler açılana kadar aşağıdakilerin hiçbiri bu iPhone'a ulaşmaz.}}"
+            "footnote": "{platform, select, android {Anlık bildirimler açılana kadar aşağıdakilerin hiçbiri bu telefona ulaşmaz.} other {Anlık bildirimler açılana kadar aşağıdakilerin hiçbiri bu iPhone'a ulaşmaz.}}",
+            "workspaceOn": "{platform, select, android {Bu telefon {workspace} için bildirim alır. Her çalışma alanınızın kendi anahtarı var.} other {Bu iPhone {workspace} için bildirim alır. Her çalışma alanınızın kendi anahtarı var.}}",
+            "workspaceOff": "{platform, select, android {Anlık bildirimler burada açılana kadar {workspace} içinden hiçbir şey bu telefona ulaşmaz.} other {Anlık bildirimler burada açılana kadar {workspace} içinden hiçbir şey bu iPhone'a ulaşmaz.}}"
         },
         "channels": {
             "messages": {

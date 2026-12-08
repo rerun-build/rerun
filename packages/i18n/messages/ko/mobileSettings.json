@@ -39,7 +39,9 @@
             "off": "꺼짐",
             "turnOn": "켜기",
             "openSettings": "{platform, select, android {Android 설정 열기} other {iOS 설정 열기}}",
-            "footnote": "{platform, select, android {푸시를 켜기 전에는 아래 알림이 이 휴대폰에 오지 않아요.} other {푸시를 켜기 전에는 아래 알림이 이 iPhone에 오지 않아요.}}"
+            "footnote": "{platform, select, android {푸시를 켜기 전에는 아래 알림이 이 휴대폰에 오지 않아요.} other {푸시를 켜기 전에는 아래 알림이 이 iPhone에 오지 않아요.}}",
+            "workspaceOn": "{platform, select, android {이 휴대폰은 {workspace} 알림을 받아요. 워크스페이스마다 스위치가 따로 있어요.} other {이 iPhone은 {workspace} 알림을 받아요. 워크스페이스마다 스위치가 따로 있어요.}}",
+            "workspaceOff": "{platform, select, android {여기서 푸시를 켜기 전에는 {workspace}의 알림이 이 휴대폰에 오지 않아요.} other {여기서 푸시를 켜기 전에는 {workspace}의 알림이 이 iPhone에 오지 않아요.}}"
         },
         "channels": {
             "messages": {

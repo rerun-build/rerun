@@ -39,7 +39,9 @@
             "off": "Aus",
             "turnOn": "Einschalten",
             "openSettings": "{platform, select, android {Android-Einstellungen öffnen} other {iOS-Einstellungen öffnen}}",
-            "footnote": "{platform, select, android {Solange Push aus ist, kommt nichts davon auf diesem Telefon an.} other {Solange Push aus ist, kommt nichts davon auf diesem iPhone an.}}"
+            "footnote": "{platform, select, android {Solange Push aus ist, kommt nichts davon auf diesem Telefon an.} other {Solange Push aus ist, kommt nichts davon auf diesem iPhone an.}}",
+            "workspaceOn": "{platform, select, android {Dieses Telefon klingelt für {workspace}. Jeder deiner Workspaces hat einen eigenen Schalter.} other {Dieses iPhone klingelt für {workspace}. Jeder deiner Workspaces hat einen eigenen Schalter.}}",
+            "workspaceOff": "{platform, select, android {Solange Push hier aus ist, kommt nichts aus {workspace} auf diesem Telefon an.} other {Solange Push hier aus ist, kommt nichts aus {workspace} auf diesem iPhone an.}}"
         },
         "channels": {
             "messages": {

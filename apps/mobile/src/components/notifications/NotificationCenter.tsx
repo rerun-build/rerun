@@ -34,7 +34,13 @@ type NotificationCenterProps = {
     failed: boolean
     coworkers: CoworkerOption[] | null
     push: PermissionStatus | null
+    // Whether this phone rings for the open workspace, unknown until it has a push token.
+    pushOn: boolean | null
+    pushLoading: boolean
+    pushFailed: boolean
+    workspaceName: string
     onEnablePush: () => void
+    onDisablePush: () => void
     onOpenSettings: () => void
     onPatch: (patch: NotificationPrefsPatch) => void
     onOpenCoworker: (coworker: CoworkerOption) => void
@@ -60,6 +66,41 @@ function PushOff({ push, onEnablePush, onOpenSettings }: Pick<NotificationCenter
             <Footnote>{t('footnote', { platform: Platform.OS })}</Footnote>
         </View>
     )
+}
+
+// Allowed on the phone, push is still turned on one workspace at a time (RER-840). When the hub did not
+// answer, the switch still works: flipping it asks again.
+function PushSwitch({ on, failed, workspaceName, onEnablePush, onDisablePush }: Pick<NotificationCenterProps, 'workspaceName' | 'onEnablePush' | 'onDisablePush'> & { on: boolean; failed: boolean }) {
+    const t = useTranslations('mobileSettings.notifications')
+    return (
+        <View style={{ gap: spacing.sm }}>
+            <Card>
+                <SwitchRow testID="switch-push" label={t('push.label')} value={on} onValueChange={value => (value ? onEnablePush() : onDisablePush())} />
+            </Card>
+            <Footnote>{failed ? t('loadFailed') : t(on ? 'push.workspaceOn' : 'push.workspaceOff', { workspace: workspaceName, platform: Platform.OS })}</Footnote>
+        </View>
+    )
+}
+
+function PushSkeleton() {
+    return (
+        <View testID="push-skeleton" style={{ gap: spacing.sm }}>
+            <Card>
+                <View style={{ height: GROUPED_ROW_HEIGHT, justifyContent: 'center', paddingHorizontal: spacing.lg }}>
+                    <Skeleton style={{ width: '45%', height: 14 }} />
+                </View>
+            </Card>
+            <Skeleton style={{ width: '70%', height: 12, marginLeft: spacing.lg }} />
+        </View>
+    )
+}
+
+function PushBlock({ push, pushOn, pushLoading, pushFailed, workspaceName, onEnablePush, onDisablePush, onOpenSettings }: Pick<NotificationCenterProps, 'pushOn' | 'pushLoading' | 'pushFailed' | 'workspaceName' | 'onEnablePush' | 'onDisablePush' | 'onOpenSettings'> & { push: PermissionStatus }) {
+    if (push !== 'granted') return <PushOff push={push} onEnablePush={onEnablePush} onOpenSettings={onOpenSettings} />
+    if (pushLoading) return <PushSkeleton />
+    if (pushFailed) return <PushSwitch on={false} failed workspaceName={workspaceName} onEnablePush={onEnablePush} onDisablePush={onDisablePush} />
+    if (pushOn === null) return null
+    return <PushSwitch on={pushOn} failed={false} workspaceName={workspaceName} onEnablePush={onEnablePush} onDisablePush={onDisablePush} />
 }
 
 // The rule is what the row is for: a long name gives way before it does.
@@ -100,16 +141,18 @@ function CenterSkeleton() {
 
 // The web's notification settings: which runs are worth hearing about, the email, a rule for a
 // coworker apart, and the account emails. Toast and sound live in the browser, so they stay there.
-export function NotificationCenter({ prefs, failed, coworkers, push, onEnablePush, onOpenSettings, onPatch, onOpenCoworker }: NotificationCenterProps) {
+export function NotificationCenter({ prefs, failed, coworkers, push, pushOn, pushLoading, pushFailed, workspaceName, onEnablePush, onDisablePush, onOpenSettings, onPatch, onOpenCoworker }: NotificationCenterProps) {
     const t = useTranslations('mobileSettings.notifications')
     const tSettings = useTranslations('mobileSettings')
-    const pushOff = push !== null && push !== 'granted' && <PushOff push={push} onEnablePush={onEnablePush} onOpenSettings={onOpenSettings} />
+    // The push block already says the hub did not answer: the page does not say it a second time.
+    const pushSaysFailed = push === 'granted' && !pushLoading && pushFailed
+    const pushOff = push !== null && <PushBlock push={push} pushOn={pushOn} pushLoading={pushLoading} pushFailed={pushFailed} workspaceName={workspaceName} onEnablePush={onEnablePush} onDisablePush={onDisablePush} onOpenSettings={onOpenSettings} />
 
     if (!prefs) {
         return (
             <>
                 {pushOff}
-                {failed ? <Footnote>{t('loadFailed')}</Footnote> : <CenterSkeleton />}
+                {failed ? !pushSaysFailed && <Footnote>{t('loadFailed')}</Footnote> : <CenterSkeleton />}
             </>
         )
     }

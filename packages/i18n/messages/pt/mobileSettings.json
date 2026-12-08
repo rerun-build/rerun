@@ -39,7 +39,9 @@
             "off": "Desativadas",
             "turnOn": "Ativar",
             "openSettings": "{platform, select, android {Abrir configurações do Android} other {Abrir Ajustes do iOS}}",
-            "footnote": "{platform, select, android {Nada abaixo chega a este telefone até o push ser ativado.} other {Nada abaixo chega a este iPhone até o push ser ativado.}}"
+            "footnote": "{platform, select, android {Nada abaixo chega a este telefone até o push ser ativado.} other {Nada abaixo chega a este iPhone até o push ser ativado.}}",
+            "workspaceOn": "{platform, select, android {Este telefone toca para {workspace}. Cada um dos seus workspaces tem a própria chave.} other {Este iPhone toca para {workspace}. Cada um dos seus workspaces tem a própria chave.}}",
+            "workspaceOff": "{platform, select, android {Nada de {workspace} chega a este telefone até o push ser ativado aqui.} other {Nada de {workspace} chega a este iPhone até o push ser ativado aqui.}}"
         },
         "channels": {
             "messages": {

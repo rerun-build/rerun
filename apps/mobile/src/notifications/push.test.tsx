@@ -7,11 +7,12 @@ import { Platform } from 'react-native'
 import appJson from '../../app.json'
 import { brand } from '@/theme/tokens'
 
-import { askForPushOnce, pushAvailable, registerDevice, setConversationOnScreen, turnOnPush, unregisterDevice } from './push'
+import { askForPushOnce, pushAvailable, pushSyncSnapshot, registerDevice, setConversationOnScreen, turnOffPush, turnOnPush, unregisterDevice } from './push'
 import { OpenPushTarget, usePushTarget, useShortcutTarget } from './PushRouting'
 import { holdShortcut } from './shortcut-link'
 
-const mockApi = jest.fn().mockResolvedValue(undefined)
+// The hub answers whether the phone rings for the workspace (RER-840), and nothing to a sign-out.
+const mockApi = jest.fn(async (...args: unknown[]): Promise<unknown> => (args[0] === '/api/v1/me/devices/push' ? { on: true } : undefined))
 jest.mock('@/api/client', () => ({ hub: jest.requireActual('@/api/client').createHubClient((...args: unknown[]) => mockApi(...args)), appBuild: 7 }))
 jest.mock('expo-application', () => ({ nativeApplicationVersion: '1.0.0' }))
 const RERUN_CLOUD_CONFIG = { extra: { eas: { projectId: 'project-1' } }, android: { googleServicesFile: './google-services.json' } }
@@ -113,12 +114,73 @@ describe('push registration', () => {
     })
 
     it('registers the token of an allowed phone, and nothing from a simulator', async () => {
-        await registerDevice(caller)
-        expect(mockApi).toHaveBeenCalledWith('/api/v1/me/devices', { ...caller, method: 'POST', body: { token: 'ExponentPushToken[abc]', platform: Platform.OS, appVersion: '1.0.0 (7)' } })
+        expect(await registerDevice(caller)).toBe(true)
+        expect(mockApi).toHaveBeenCalledWith('/api/v1/me/devices/push', { ...caller, method: 'POST', body: { token: 'ExponentPushToken[abc]', platform: Platform.OS, appVersion: '1.0.0 (7)' } })
         mockApi.mockClear()
         mockDevice.isDevice = false
-        await registerDevice(caller)
+        expect(await registerDevice(caller)).toBeNull()
         expect(mockApi).not.toHaveBeenCalled()
+    })
+
+    // RER-840: turning push on or off speaks for the workspace of the caller only; a launch changes nothing.
+    it('turns push on and off for the workspace it is asked in', async () => {
+        mockPermissions.status = 'undetermined'
+        mockRequestPermissions.mockImplementationOnce(async () => {
+            mockPermissions.status = 'granted'
+            return mockPermissions
+        })
+        expect(await turnOnPush(caller)).toBe('granted')
+        expect(pushSyncSnapshot()).toMatchObject({ workspaceId: 7, on: true, loading: false, failed: false })
+        expect(mockApi).toHaveBeenLastCalledWith('/api/v1/me/devices/push', expect.objectContaining({ workspaceId: 7, body: expect.objectContaining({ push: true }) }))
+        mockApi.mockImplementationOnce(async () => ({ on: false }))
+        expect(await turnOffPush(caller)).toBe(false)
+        expect(pushSyncSnapshot().on).toBe(false)
+        expect(mockApi).toHaveBeenLastCalledWith('/api/v1/me/devices/push', expect.objectContaining({ workspaceId: 7, body: expect.objectContaining({ push: false }) }))
+    })
+
+    // Review of RER-840: a refresh that left before a toggle must not put back what the toggle changed,
+    // and the calls leave one after the other so the hub never reads a list another call is writing.
+    it('sends one call at a time and keeps what a toggle said over a refresh answering meanwhile', async () => {
+        await registerDevice(caller)
+        const order: string[] = []
+        let answerRefresh: (value: unknown) => void = () => {}
+        mockApi.mockImplementationOnce(async () => {
+            order.push('refresh')
+            return new Promise(resolve => (answerRefresh = resolve))
+        })
+        mockApi.mockImplementationOnce(async () => {
+            order.push('toggle')
+            return { on: false }
+        })
+        const refresh = registerDevice(caller)
+        const toggle = turnOffPush(caller)
+        expect(pushSyncSnapshot().on).toBe(false)
+        await settle()
+        expect(order).toEqual(['refresh'])
+        answerRefresh({ on: true })
+        await Promise.all([refresh, toggle])
+        expect(order).toEqual(['refresh', 'toggle'])
+        expect(pushSyncSnapshot().on).toBe(false)
+    })
+
+    it('puts the switch back when a toggle fails, and says a refresh failed', async () => {
+        await registerDevice(caller)
+        expect(pushSyncSnapshot().on).toBe(true)
+        mockApi.mockImplementationOnce(async () => {
+            throw new Error('offline')
+        })
+        await expect(turnOffPush(caller)).rejects.toThrow('offline')
+        expect(pushSyncSnapshot()).toMatchObject({ on: true, failed: false })
+        mockApi.mockImplementationOnce(async () => {
+            throw new Error('offline')
+        })
+        await expect(registerDevice({ ...caller, workspaceId: 8 })).rejects.toThrow('offline')
+        expect(pushSyncSnapshot()).toMatchObject({ workspaceId: 8, on: null, loading: false, failed: true })
+    })
+
+    it('turns push on for the workspace of the first message once it is allowed', async () => {
+        await askForPushOnce(caller)
+        expect(mockApi).toHaveBeenCalledWith('/api/v1/me/devices/push', expect.objectContaining({ workspaceId: 7, body: expect.objectContaining({ push: true }) }))
     })
 
     it('asks for permission once, ever', async () => {
@@ -130,7 +192,7 @@ describe('push registration', () => {
     it('registers at launch where the permission comes with the install (Android before 13), without asking', async () => {
         await registerDevice(caller)
         expect(mockRequestPermissions).not.toHaveBeenCalled()
-        expect(mockApi).toHaveBeenCalledWith('/api/v1/me/devices', expect.objectContaining({ method: 'POST', body: expect.objectContaining({ platform: Platform.OS }) }))
+        expect(mockApi).toHaveBeenCalledWith('/api/v1/me/devices/push', expect.objectContaining({ method: 'POST', body: expect.not.objectContaining({ push: expect.anything() }) }))
     })
 
     it('creates the Android channels before it asks (Android 13 shows no prompt without one), and none on iOS', async () => {
@@ -161,7 +223,7 @@ describe('push registration', () => {
 
     it('stays quiet when the phone has no token to give, as an Android phone without Play Services', async () => {
         mockPushToken.mockRejectedValueOnce(new Error('Default FirebaseApp is not initialized in this process'))
-        await expect(registerDevice(caller)).resolves.toBeUndefined()
+        await expect(registerDevice(caller)).resolves.toBeNull()
         expect(mockApi).not.toHaveBeenCalled()
     })
 

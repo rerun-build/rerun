@@ -39,7 +39,9 @@
             "off": "כבוי",
             "turnOn": "להפעיל",
             "openSettings": "{platform, select, android {לפתוח את הגדרות Android} other {לפתוח את הגדרות iOS}}",
-            "footnote": "{platform, select, android {שום דבר מלמטה לא יגיע לטלפון הזה עד שהתראות הפוש יופעלו.} other {שום דבר מלמטה לא יגיע ל-iPhone הזה עד שהתראות הפוש יופעלו.}}"
+            "footnote": "{platform, select, android {שום דבר מלמטה לא יגיע לטלפון הזה עד שהתראות הפוש יופעלו.} other {שום דבר מלמטה לא יגיע ל-iPhone הזה עד שהתראות הפוש יופעלו.}}",
+            "workspaceOn": "{platform, select, android {הטלפון הזה מקבל התראות מ{workspace}. לכל סביבת עבודה שלך יש מתג משלה.} other {ה-iPhone הזה מקבל התראות מ{workspace}. לכל סביבת עבודה שלך יש מתג משלה.}}",
+            "workspaceOff": "{platform, select, android {שום דבר מ{workspace} לא יגיע לטלפון הזה עד שהתראות הפוש יופעלו כאן.} other {שום דבר מ{workspace} לא יגיע ל-iPhone הזה עד שהתראות הפוש יופעלו כאן.}}"
         },
         "channels": {
             "messages": {

@@ -86,27 +86,82 @@ async function allowedPushToken(): Promise<string | null> {
     return status === 'granted' ? expoPushToken() : null
 }
 
-// Registered on every launch once allowed: Expo can rotate the token, and the hub keeps the last
-// time it was seen. A simulator has no token to give.
-export async function registerDevice(caller: Caller): Promise<void> {
-    if (!pushAvailable) return
+// Whether this phone rings for a workspace (RER-840), one copy for every screen that shows it and for the
+// launch that registers the token. `on` is null where the phone has no token to give.
+type PushSync = { workspaceId: number | null; on: boolean | null; loading: boolean; failed: boolean }
+const NO_SYNC: PushSync = { workspaceId: null, on: null, loading: false, failed: false }
+let pushSync = NO_SYNC
+const pushListeners = new Set<() => void>()
+// The calls to the hub go out one after the other, and a refresh answering while a toggle is on its way
+// is dropped: it would put back what the toggle just changed.
+let syncQueue: Promise<unknown> = Promise.resolve()
+let toggles = 0
+
+function setPushSync(next: Partial<PushSync>) {
+    pushSync = { ...pushSync, ...next }
+    pushListeners.forEach(listener => listener())
+}
+
+export function subscribePushSync(listener: () => void) {
+    pushListeners.add(listener)
+    return () => {
+        pushListeners.delete(listener)
+    }
+}
+
+export function pushSyncSnapshot(): PushSync {
+    return pushSync
+}
+
+async function syncDevice(caller: Caller, push: boolean | undefined): Promise<boolean | null> {
+    if (!pushAvailable) return null
     await registerPushCategories()
-    if (!Device.isDevice) return
+    if (!Device.isDevice) return null
     await createAndroidChannels()
     const token = await allowedPushToken()
-    if (!token) return
-    await hub(mobileApi.registerDevice, { ...caller, body: { token, platform: clientPlatform, appVersion: `${Application.nativeApplicationVersion ?? '0.0.0'} (${appBuild})` } })
+    if (!token) return null
+    const { on } = await hub(mobileApi.syncDevicePush, { ...caller, body: { token, platform: clientPlatform, appVersion: `${Application.nativeApplicationVersion ?? '0.0.0'} (${appBuild})`, ...(push === undefined ? {} : { push }) } })
     registeredToken = token
+    return on
+}
+
+// Registered on every launch once allowed: Expo can rotate the token, and the hub keeps the last
+// time it was seen. A simulator has no token to give. Without `push` the call only refreshes the token:
+// the workspaces this phone rings for change when the person turns push on or off in one (RER-840).
+// Answers whether it rings for the caller's workspace, null where this phone has no token.
+export async function registerDevice(caller: Caller, push?: boolean): Promise<boolean | null> {
+    const toggle = push !== undefined
+    const before = pushSync.workspaceId === caller.workspaceId ? pushSync.on : null
+    if (toggle) {
+        toggles += 1
+        setPushSync({ workspaceId: caller.workspaceId, on: push, loading: false, failed: false })
+    } else if (pushSync.workspaceId !== caller.workspaceId || pushSync.on === null) {
+        setPushSync({ workspaceId: caller.workspaceId, on: null, loading: true, failed: false })
+    }
+    const last = () => pushSync.workspaceId === caller.workspaceId && toggles === (toggle ? 1 : 0)
+    const run = syncQueue.then(() => syncDevice(caller, push))
+    syncQueue = run.catch(() => {})
+    try {
+        const on = await run
+        if (last()) setPushSync({ on, loading: false, failed: false })
+        return on
+    } catch (error) {
+        if (last()) setPushSync(toggle ? { on: before } : { loading: false, failed: true })
+        throw error
+    } finally {
+        if (toggle) toggles -= 1
+    }
 }
 
 // Asked once, after the first message the person sends: by then a coworker has something to say back.
+// Allowed, push is on for the workspace the message was sent in.
 export async function askForPushOnce(caller: Caller): Promise<void> {
     if (!pushAvailable) return
     if (await SecureStore.getItemAsync(ASKED_KEY)) return
     await SecureStore.setItemAsync(ASKED_KEY, '1')
     await createAndroidChannels()
     const { status } = await Notifications.requestPermissionsAsync()
-    if (status === 'granted') await registerDevice(caller)
+    if (status === 'granted') await registerDevice(caller, true)
 }
 
 export async function pushPermission(): Promise<Notifications.PermissionStatus> {
@@ -117,8 +172,13 @@ export async function turnOnPush(caller: Caller): Promise<Notifications.Permissi
     await SecureStore.setItemAsync(ASKED_KEY, '1')
     await createAndroidChannels()
     const { status } = await Notifications.requestPermissionsAsync()
-    if (status === 'granted') await registerDevice(caller)
+    if (status === 'granted') await registerDevice(caller, true)
     return status
+}
+
+// The phone keeps ringing for the other workspaces it was turned on in.
+export async function turnOffPush(caller: Caller): Promise<boolean | null> {
+    return registerDevice(caller, false)
 }
 
 // The sign-out waits for Expo and the hub: one that does not answer must not keep the person signed in.
@@ -133,6 +193,7 @@ export async function unregisterDevice(caller: Pick<Caller, 'accessToken'>): Pro
     try {
         const token = registeredToken ?? (pushAvailable && Device.isDevice ? await Promise.race([allowedPushToken(), givenUp]) : null)
         registeredToken = null
+        setPushSync(NO_SYNC)
         if (!token) return
         await hub(mobileApi.unregisterDevice, { ...caller, signal: controller.signal, body: { token, platform: clientPlatform } })
     } finally {
