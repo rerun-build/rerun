@@ -195,6 +195,20 @@ describe('prepareRunHistory', () => {
         expect(JSON.stringify(history[0])).toContain('Condensed history.')
     })
 
+    // An API has no prompt of its own the engine cannot see: what the measure holds over the estimate
+    // is the estimate's error, and the history is summarised all the same.
+    it('compacts an API model whose measure runs far past the estimate of its history', async () => {
+        state.rows = shortHistory()
+        state.lastRun = { id: 'run-1', model: 'gpt-4o', provider: 'openai', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: null }
+        state.lastStep = { inputTokens: 98_000, outputTokens: 2_000 }
+        const { ctx } = context()
+
+        await prepareRunHistory(ctx, 'system')
+
+        expect(state.prompts).toHaveLength(1)
+        expect(state.saved).toHaveLength(1)
+    })
+
     it('takes the context gauge of a CLI run, never its step, which adds up every call of the turn', async () => {
         state.rows = shortHistory()
         state.lastRun = { id: 'run-1', model: 'gpt-4o', provider: 'codex', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: JSON.stringify({ inputTokens: 900_000, context: { usedTokens: 50_000, maxTokens: 272_000 } }) }
@@ -204,6 +218,37 @@ describe('prepareRunHistory', () => {
         await prepareRunHistory(ctx, 'system')
 
         expect(state.prompts).toHaveLength(0)
+    })
+
+    // RER-851, the shape of a coworker on the Claude subscription (08/12/2026): its CLI read 402K tokens
+    // on a brand-new session, its own prompt and servers, which no summary can shrink.
+    const CLI_GAUGE = JSON.stringify({ context: { usedTokens: 402_225, maxTokens: 1_000_000 } })
+    const claudeContext = () => context('claude-opus-5-5', { provider: 'claude' })
+
+    it('leaves a short conversation whole when the CLI measures its own prompt past the threshold', async () => {
+        state.rows = [
+            row(0, 'user', [
+                { type: 'text', text: 'hello' },
+                { type: 'text', text: `<workspace_state>\n${'s'.repeat(117_000)}\n</workspace_state>`, providerOptions: { rerun: { context: true } } },
+            ]),
+            row(1, 'assistant', `hi ${'y'.repeat(42_000)}`),
+        ]
+        state.lastRun = { id: 'run-1', model: 'claude-opus-5-5', provider: 'claude', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: CLI_GAUGE }
+
+        await prepareRunHistory(claudeContext().ctx, 'system')
+
+        expect(state.prompts).toHaveLength(0)
+    })
+
+    it('does not summarise again on the turn after a summary when the CLI still measures past the threshold', async () => {
+        state.checkpoint = { summaryJson: JSON.stringify({ role: 'user', content: SUMMARY }), throughCreatedAt: 't', createdAt: '2026-01-01T00:00:30.000Z' } as never
+        state.rows = Array.from({ length: 4 }, (_, i) => row(20 + i, i % 2 ? 'assistant' : 'user', `${i}`.padEnd(30_000, '.')))
+        state.lastRun = { id: 'run-1', model: 'claude-opus-5-5', provider: 'claude', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: CLI_GAUGE }
+
+        await prepareRunHistory(claudeContext().ctx, 'system')
+
+        expect(state.prompts).toHaveLength(0)
+        expect(state.saved).toHaveLength(0)
     })
 
     it('leaves aside a measure taken before the latest summary, or on another model', async () => {

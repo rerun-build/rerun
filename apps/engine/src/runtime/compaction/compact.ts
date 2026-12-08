@@ -275,7 +275,11 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.
     const measured = (await measuredContextTokens(ctx, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
-    if (Math.max(measured, estimateTokens(working, system, toolChars, charsPerToken)) < threshold) return working
+    const estimated = estimateTokens(working, system, toolChars, charsPerToken)
+    if (Math.max(measured, estimated) < threshold) return working
+    // A summary only shrinks the history. When the measure stays over the threshold without it (a CLI
+    // that loads its own prompt and servers), every turn would be summarised again for nothing (RER-851).
+    if (CLI_PROVIDERS.has(ctx.provider) && estimated < threshold && measured -estimateTokens(working, undefined, 0, charsPerToken) + COMPACTION_TAIL_TOKEN_BUDGET + COMPACTION_SUMMARY_TEXT_TOKENS >= threshold) return working
 
     const offset = priorSummary ? 1 : 0
     const tailStart = tailStartIndex(working, COMPACTION_TAIL_TOKEN_BUDGET, charsPerToken)
