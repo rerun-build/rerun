@@ -16,7 +16,7 @@ import { MAX_TRIGGER_BODY_BYTES, triggerWebhookUrl } from '@/lib/triggers/webhoo
 
 import { resolveAgentTarget } from '../chat.service'
 import { followCoworker } from '../notification-audience.service'
-import type { AccountToolHandler } from './context'
+import { agentIdArgs, agentSlugArgs, type AccountToolHandler } from './context'
 import { automationEffort, checkedModelPin } from './model-pin'
 
 function parseTriggerMethod(value: string): EngineTriggerMethod {
@@ -62,8 +62,6 @@ async function projectTrigger(agentId: string, workspaceId: number, trigger: Eng
     }
 }
 
-const agentIdArgs = z.object({ agentId: mcpArg.required('agentId') })
-const triggerArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug') })
 
 // A name and a body are required only to create a trigger, so they are checked once the call is
 // known to create one.
@@ -154,7 +152,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
     },
 
     rotate_trigger_token: async ({ actor, workspaceId, args }) => {
-        const { agentId, slug } = parseArgs(triggerArgs, args)
+        const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
         const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
         return { ...(await projectTrigger(agentId, workspaceId, trigger)), note: 'The previous URL no longer fires. Update every service configured with it.' }
@@ -162,7 +160,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
 
     delete_trigger: async ({ actor, args }) => {
         requireConfirmation(args, 'the webhook trigger and its URL')
-        const { agentId, slug } = parseArgs(triggerArgs, args)
+        const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
         await engineDeleteTrigger(conn, engineAgentId, slug)
         return { slug, deleted: true }

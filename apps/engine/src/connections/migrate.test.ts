@@ -10,7 +10,8 @@ const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { RERUN_CONNECTION_ID } = await import('@rerun/contracts')
 const { agentDir, agentEnvPath, codexAuthPath, configPath, connectionConfigPath, connectionDir, connectionsDir, connectionsMigratedPath } = await import('../config/paths.js')
 const { readEnvFile, writeEnvFile } = await import('../lib/env-file.js')
-const { foldAgentKeysIntoConnections, reconcileConnections } = await import('./migrate.js')
+const { reconcileConnections } = await import('./migrate.js')
+const { DATA_DIR_MIGRATIONS } = await import('../datadir/migrations.js')
 const { listConnections, unloadConnection } = await import('./registry.js')
 const { toSummary, loadConnectionFromDisk } = await import('./loader.js')
 const { readBoxDefault, writeBoxDefault } = await import('./default.js')
@@ -35,8 +36,11 @@ async function connections() {
     return (await listConnections()).filter(c => c.id !== RERUN_CONNECTION_ID).map(toSummary)
 }
 
+// The fold is step 1 of the data-dir ladder, frozen: what runs on a box is that step.
+const baseline = DATA_DIR_MIGRATIONS.find(step => step.id === 'baseline')!
+
 async function migrateConnections() {
-    await foldAgentKeysIntoConnections()
+    await baseline.up()
     await reconcileConnections()
 }
 

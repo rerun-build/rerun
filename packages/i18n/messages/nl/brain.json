@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "Het Brain staat nog niet op deze box",
-        "description": "Je box draait een versie van {brand} van vóór het Brain. Het verschijnt hier zodra de box is bijgewerkt."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "Bedrijf",

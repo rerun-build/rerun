@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "Brain nu este încă pe această mașină",
-        "description": "Mașina dvs. rulează o versiune {brand} anterioară lansării Brain. Acesta apare aici după actualizarea mașinii."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "Companie",

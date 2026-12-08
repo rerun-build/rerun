@@ -147,11 +147,6 @@
         "showLess": "Afficher moins",
         "showMore": "Afficher plus",
         "openFile": "Ouvrir {path}",
-        "branch": {
-            "previous": "Branche précédente",
-            "next": "Branche suivante",
-            "page": "{current} sur {total}"
-        },
         "goodResponse": "Bonne réponse",
         "badResponse": "Mauvaise réponse",
         "regenerate": "Régénérer",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} est trop volumineux pour être joint.} =2 {{names} sont trop volumineux pour être joints.} other {{names} et {more} autres sont trop volumineux pour être joints.}}",
-        "addFiles": "Ajouter des photos ou des fichiers",
-        "takeScreenshot": "Faire une capture d'écran",
         "noMatchingFiles": "Aucun fichier ne correspond aux types acceptés.",
         "tooManyFiles": "Vous pouvez joindre jusqu'à {max} fichiers. {rejected} n'ont pas été ajoutés.",
         "uploadFiles": "Envoyer des fichiers",

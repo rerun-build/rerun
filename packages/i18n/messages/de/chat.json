@@ -147,11 +147,6 @@
         "showLess": "Weniger anzeigen",
         "showMore": "Mehr anzeigen",
         "openFile": "{path} öffnen",
-        "branch": {
-            "previous": "Vorherige Variante",
-            "next": "Nächste Variante",
-            "page": "{current} von {total}"
-        },
         "goodResponse": "Gute Antwort",
         "badResponse": "Schlechte Antwort",
         "regenerate": "Neu generieren",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} ist zu groß zum Anhängen.} =2 {{names} sind zu groß zum Anhängen.} other {{names} und {more} weitere sind zu groß zum Anhängen.}}",
-        "addFiles": "Fotos oder Dateien hinzufügen",
-        "takeScreenshot": "Screenshot aufnehmen",
         "noMatchingFiles": "Keine Dateien entsprechen den erlaubten Typen.",
         "tooManyFiles": "Du kannst bis zu {max} Dateien anhängen. {rejected} wurden nicht hinzugefügt.",
         "uploadFiles": "Dateien hochladen",

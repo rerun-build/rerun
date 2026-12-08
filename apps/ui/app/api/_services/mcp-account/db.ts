@@ -6,7 +6,7 @@ import { mcpArg, parseArgs } from '@/lib/mcp/args'
 
 import { resolveAgentTarget } from '../chat.service'
 import { resolveSpaceTarget } from '../space.service'
-import type { AccountToolHandler } from './context'
+import { agentIdArgs, type AccountToolHandler } from './context'
 
 type SqlParam = string | number | boolean | null
 
@@ -28,7 +28,6 @@ function asSqlStatements(v: unknown): { sql: string; params: SqlParam[] }[] | un
 const queryFields = { sql: mcpArg.required('sql'), params: mcpArg.read(asSqlParams), limit: mcpArg.clamped(100, 1000) }
 const executeFields = { statements: mcpArg.read(asSqlStatements), sql: mcpArg.string(), params: mcpArg.read(asSqlParams) }
 
-const agentArgs = z.object({ agentId: mcpArg.required('agentId') })
 const agentQueryArgs = z.object({ agentId: mcpArg.required('agentId'), ...queryFields })
 const agentExecuteArgs = z.object({ agentId: mcpArg.required('agentId'), ...executeFields })
 const spaceArgs = z.object({ spaceId: mcpArg.required('spaceId') })
@@ -45,7 +44,7 @@ async function execute(conn: EngineConnection, base: string, { statements, sql, 
 // A coworker's own database, and the one every coworker of the workspace shares.
 export const dbTools: Record<string, AccountToolHandler> = {
     list_tables: async ({ actor, args }) => {
-        const { agentId } = parseArgs(agentArgs, args)
+        const { agentId } = parseArgs(agentIdArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
         return { tables: await engineListDbTables(conn, agentDataBase(engineAgentId)) }
     },

@@ -147,11 +147,6 @@
         "showLess": "Afișați mai puțin",
         "showMore": "Afișați mai mult",
         "openFile": "Deschideți {path}",
-        "branch": {
-            "previous": "Varianta anterioară",
-            "next": "Varianta următoare",
-            "page": "{current} din {total}"
-        },
         "goodResponse": "Răspuns bun",
         "badResponse": "Răspuns slab",
         "regenerate": "Regenerați",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} este prea mare pentru a fi atașat.} =2 {{names} sunt prea mari pentru a fi atașate.} few {{names} și încă {more} sunt prea mari pentru a fi atașate.} other {{names} și încă {more} sunt prea mari pentru a fi atașate.}}",
-        "addFiles": "Adăugați fotografii sau fișiere",
-        "takeScreenshot": "Faceți o captură de ecran",
         "noMatchingFiles": "Niciun fișier nu corespunde tipurilor acceptate.",
         "tooManyFiles": "Puteți atașa cel mult {max} fișiere. {rejected, plural, one {# fișier nu a fost adăugat.} few {# fișiere nu au fost adăugate.} other {# de fișiere nu au fost adăugate.}}",
         "uploadFiles": "Încărcați fișiere",

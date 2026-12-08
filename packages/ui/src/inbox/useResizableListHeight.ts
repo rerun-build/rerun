@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 
 import { clampListHeight, DRAG_THRESHOLD, heightAfterResizeKey, isResizeKey, LIST_MAX_HEIGHT, LIST_MIN_HEIGHT, listMaxHeightFor } from './list-height'

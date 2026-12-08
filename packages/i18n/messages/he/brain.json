@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "ה-Brain עדיין לא זמין ב-Box הזה",
-        "description": "ה-Box שלך מריץ גרסה של {brand} מלפני ה-Brain. הוא יופיע כאן אחרי שה-Box יעודכן."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "החברה",

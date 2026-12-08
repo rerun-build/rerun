@@ -7,7 +7,7 @@ import { connectorSkillOwners, readRegistry } from '@/lib/services/registry'
 import { describeSkillFiles, normalizeSkillFilePath, planSkillFileRemovals, readSkillReferenceFile, removeSkillFiles } from '@/lib/skills/reference-files'
 
 import { resolveAgentTarget } from '../chat.service'
-import type { AccountToolHandler } from './context'
+import { agentIdArgs, agentSlugArgs, type AccountToolHandler } from './context'
 
 type SkillFile = { path: string; content: string }
 
@@ -39,8 +39,6 @@ function toSkillMarkdown(body: string): string {
     return `---\n---\n\n${body.trim()}\n`
 }
 
-const agentIdArgs = z.object({ agentId: mcpArg.required('agentId') })
-const skillArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug') })
 const skillFileArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug'), offset: mcpArg.read(readOffset), path: mcpArg.required('path') })
 
 const upsertSkillArgs = z.object({
@@ -74,7 +72,7 @@ export const skillTools: Record<string, AccountToolHandler> = {
     },
 
     get_skill: async ({ actor, args }) => {
-        const { agentId, slug } = parseArgs(skillArgs, args)
+        const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
         const skill = await engineGetSkill(conn, engineAgentId, slug)
         const files = await describeSkillFiles(conn, engineAgentId, skill.slug, skill.files)
@@ -124,7 +122,7 @@ export const skillTools: Record<string, AccountToolHandler> = {
 
     delete_skill: async ({ actor, args }) => {
         requireConfirmation(args, 'the skill and its reference files')
-        const { agentId, slug } = parseArgs(skillArgs, args)
+        const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
         const owner = connectorSkillOwners(await readRegistry(conn, engineAgentId)).get(slug)
         if (owner) throw new Error(connectorSkillReadOnlyError(slug, owner))

@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "이 머신에는 아직 브레인이 없어요",
-        "description": "이 머신에서 실행 중인 {brand} 버전은 브레인보다 오래됐어요. 머신을 업데이트하면 여기에 나타나요."
-    },
     "crumbs": {
         "brain": "브레인",
         "company": "회사",

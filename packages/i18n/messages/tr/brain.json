@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "Brain henüz bu Box'ta yok",
-        "description": "Box'ınız, Brain'den önceki bir {brand} sürümünü çalıştırıyor. Box güncellendiğinde burada görünür."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "Şirket",

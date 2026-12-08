@@ -147,11 +147,6 @@
         "showLess": "Minder tonen",
         "showMore": "Meer tonen",
         "openFile": "{path} openen",
-        "branch": {
-            "previous": "Vorige versie",
-            "next": "Volgende versie",
-            "page": "{current} van {total}"
-        },
         "goodResponse": "Goed antwoord",
         "badResponse": "Slecht antwoord",
         "regenerate": "Opnieuw genereren",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} is te groot om bij te voegen.} =2 {{names} zijn te groot om bij te voegen.} other {{names} en nog {more} zijn te groot om bij te voegen.}}",
-        "addFiles": "Foto's of bestanden toevoegen",
-        "takeScreenshot": "Screenshot maken",
         "noMatchingFiles": "Geen bestanden van de toegestane types.",
         "tooManyFiles": "Je kunt maximaal {max} bestanden bijvoegen. {rejected} zijn niet toegevoegd.",
         "uploadFiles": "Bestanden uploaden",

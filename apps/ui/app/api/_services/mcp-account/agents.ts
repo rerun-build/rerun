@@ -19,7 +19,7 @@ import { installServiceSlugs } from '../agent-setup.service'
 import { resolveAgentTarget } from '../chat.service'
 import { listInstalledServices } from '../services.service'
 import { readTeamStatus } from '../team-status.service'
-import { connectorView, listWorkspaceAgents, type AccountToolHandler } from './context'
+import { agentIdArgs, connectorView, listWorkspaceAgents, type AccountToolHandler } from './context'
 import { checkedModelPin, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch } from './model-pin'
 
 // Only the Boxes the caller manages are candidates: a coworker is created where it can be set up.
@@ -94,7 +94,6 @@ async function withWornSticker(agentId: string, { look, keepsSticker }: { look: 
     return worn ? { ...look, sticker: worn } : look
 }
 
-const agentIdArgs = z.object({ agentId: mcpArg.required('agentId') })
 const listAgentsArgs = z.object({ spaceId: mcpArg.string() })
 const teamStatusArgs = z.object({ spaceId: mcpArg.string(), agentId: mcpArg.string() })
 

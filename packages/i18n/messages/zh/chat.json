@@ -147,11 +147,6 @@
         "showLess": "收起",
         "showMore": "展开",
         "openFile": "打开 {path}",
-        "branch": {
-            "previous": "上一个分支",
-            "next": "下一个分支",
-            "page": "{current} / {total}"
-        },
         "goodResponse": "回答很好",
         "badResponse": "回答不好",
         "regenerate": "重新生成",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} 太大，无法附加。} =2 {{names} 太大，无法附加。} other {{names} 及其他 {more} 个文件太大，无法附加。}}",
-        "addFiles": "添加照片或文件",
-        "takeScreenshot": "截图",
         "noMatchingFiles": "没有符合可接受类型的文件。",
         "tooManyFiles": "最多可附加 {max} 个文件。有 {rejected} 个未添加。",
         "uploadFiles": "上传文件",

@@ -1,8 +1,10 @@
 import { parseCoworkerLook } from '@rerun/contracts'
+import { z } from 'zod'
 
 import type { Actor } from '@/app/api/_auth/access'
 import type { Json } from '@/app/api/database.types'
 import type { BoxConnectionsList, EngineConnection } from '@/lib/engine/types'
+import { mcpArg } from '@/lib/mcp/args'
 import type { InstalledService } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
@@ -21,6 +23,10 @@ export type AccountToolContext = {
 }
 
 export type AccountToolHandler = (ctx: AccountToolContext) => Promise<unknown>
+
+// What the tools of one coworker take, and those of one of its skills, routines or triggers.
+export const agentIdArgs = z.object({ agentId: mcpArg.required('agentId') })
+export const agentSlugArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug') })
 
 // `key` is what detach_connector and the app address one account by, `slug` the app it belongs to.
 export function connectorView({ key, slug, name, label, status }: InstalledService) {

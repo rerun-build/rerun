@@ -35,7 +35,6 @@ export const FROZEN = {
         'apps/ui/components/agent/sheet/ThreadArchive.tsx',
         'apps/ui/components/brand/WorkspaceBrandProvider.tsx',
         'apps/ui/components/changelog/useChangelogFeed.ts',
-        'apps/ui/components/chat/AgentChat.tsx',
         'apps/ui/components/chat/ChatComposer.tsx',
         'apps/ui/components/chat/QuestionForm.tsx',
         'apps/ui/components/chat/feature-request/FeatureRequestReceipt.tsx',

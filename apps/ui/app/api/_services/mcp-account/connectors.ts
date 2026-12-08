@@ -10,7 +10,7 @@ import { selectCount } from '@/supabase/supabase-helpers'
 import { resolveAgentTarget } from '../chat.service'
 import { declareService } from '../agent-setup.service'
 import { allocateServiceInstance, listCatalogServices, listInstalledServices, loadManifest, searchCatalogServices, toAuthMethodSummaries, uninstallService } from '../services.service'
-import { connectorView, type AccountToolHandler } from './context'
+import { agentIdArgs, connectorView, type AccountToolHandler } from './context'
 
 const searchArgs = z.object({ query: mcpArg.string(), category: mcpArg.string() })
 const catalogPageArgs = z.object({
@@ -18,7 +18,6 @@ const catalogPageArgs = z.object({
     offset: mcpArg.read(v => Math.max(Math.trunc(asNumber(v) ?? 0), 0)),
     category: mcpArg.string(),
 })
-const agentIdArgs = z.object({ agentId: mcpArg.required('agentId') })
 const attachArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug'), newInstance: mcpArg.boolean() })
 const detachArgs = z.object({ agentId: mcpArg.required('agentId'), key: mcpArg.string(), slug: mcpArg.string() })
 

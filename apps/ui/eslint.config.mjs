@@ -42,6 +42,7 @@ const EE_IMPORTERS = [
   'app/api/_services/user-provisioning.service.ts',
   'app/api/_services/workspace-deletion.service.test.ts',
   'app/api/_services/workspace-deletion.service.ts',
+  'app/api/_services/workspace-engine.service.ts',
   'app/api/brand/theme/route.ts',
   'app/api/paid-data/estimate/route.test.ts',
   'app/api/paid-data/estimate/route.ts',
@@ -68,6 +69,9 @@ const EE_IMPORTERS = [
   'trigger/settle-paid-generations.ts',
 ];
 
+const EE_IMPORT_MESSAGE =
+  "ee/ is compiled into every build and switched on at run time by @rerun/cloud/billing, never by an import. Reach it through @rerun/cloud/<domain> and its cloud-oss twin, or move this file into ee/.";
+
 // A route path is a glob to ESLint: `[id]` would match the letter i or d, `(ee)` could start an extglob.
 const exactPath = (path) => path.replace(/[[\](){}*?!+@]/g, '\\$&');
 
@@ -88,18 +92,17 @@ const eslintConfig = defineConfig([
   {
     ignores: ['ee/**', 'app/\\(ee\\)/**', ...EE_IMPORTERS.map(exactPath)],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              regex: '^(@/|(\\.{1,2}/)+)(ee|\\(ee\\)|app/\\(ee\\))(/|$)',
-              caseSensitive: true,
-              message: "ee/ is compiled into every build and switched on at run time by @rerun/cloud/billing, never by an import. Reach it through @rerun/cloud/<domain> and its cloud-oss twin, or move this file into ee/.",
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { patterns: [{ regex: '^(@/|(\\.{1,2}/)+)(ee|\\(ee\\)|app/\\(ee\\))(/|$)', caseSensitive: true, message: EE_IMPORT_MESSAGE }] }],
+    },
+  },
+  // `no-restricted-imports` reads declarations only, so `await import('@/ee/…')` gets its own copy of
+  // `no-restricted-syntax`: one rule holds one set of options, and `*actions.ts` already has another.
+  // Tests are left out: they load the module under test after their mocks, with a dynamic import.
+  {
+    ignores: ['ee/**', 'app/\\(ee\\)/**', ...EE_IMPORTERS.map(exactPath), ...TEST_FILES],
+    plugins: { 'ee-boundary': { rules: { 'no-dynamic-import': builtinRules.get('no-restricted-syntax') } } },
+    rules: {
+      'ee-boundary/no-dynamic-import': ['error', { selector: 'ImportExpression[source.value=/^(@\\/|(\\.{1,2}\\/)+)(ee|\\(ee\\)|app\\/\\(ee\\))(\\/|$)/]', message: EE_IMPORT_MESSAGE }],
     },
   },
   // The app's images are user files and proxied bytes, data URLs, logos from any origin and Satori renders:

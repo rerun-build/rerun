@@ -147,11 +147,6 @@
         "showLess": "عرض أقل",
         "showMore": "عرض المزيد",
         "openFile": "فتح {path}",
-        "branch": {
-            "previous": "الفرع السابق",
-            "next": "الفرع التالي",
-            "page": "{current} من {total}"
-        },
         "goodResponse": "رد جيد",
         "badResponse": "رد سيئ",
         "regenerate": "إعادة الإنشاء",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, =2 {{names} كبيران جدًا للإرفاق.} zero {الملفات كبيرة جدًا للإرفاق.} one {{names} كبير جدًا للإرفاق.} two {{names} كبيران جدًا للإرفاق.} few {{names} و{more} ملفات أخرى كبيرة جدًا للإرفاق.} many {{names} و{more} ملفًا آخر كبيرة جدًا للإرفاق.} other {{names} و{more} ملف آخر كبيرة جدًا للإرفاق.}}",
-        "addFiles": "إضافة صور أو ملفات",
-        "takeScreenshot": "التقاط لقطة شاشة",
         "noMatchingFiles": "لا توجد ملفات تطابق الأنواع المقبولة.",
         "tooManyFiles": "يمكنك إرفاق {max} ملفات كحد أقصى. لم تتم إضافة {rejected}.",
         "uploadFiles": "رفع ملفات",

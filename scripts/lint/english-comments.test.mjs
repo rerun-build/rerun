@@ -9,8 +9,11 @@ import { describe, expect, it } from 'vitest'
 
 const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ROOTS = ['apps', 'packages']
-const SOURCE = /\.(ts|tsx|js|mjs|cjs|mts|jsx)$/
-const SKIPPED_DIRS = new Set(['node_modules', '.next', '.turbo', '.expo', '.vercel', 'dist', 'build', 'out', 'coverage', 'Pods'])
+const SOURCE = /\.(ts|tsx|js|mjs|cjs|mts|jsx|css)$/
+const SKIPPED_DIRS = new Set(['node_modules', '.next', '.turbo', '.expo', '.vercel', 'dist', 'build', 'out', 'coverage', 'Pods', 'release', '.react-email'])
+// The data-dir of a local engine (`RERUN_DATA_DIR=./data` of its .env.example): files its coworkers
+// wrote, git-ignored, in whatever language their owner speaks.
+const SKIPPED_PATHS = new Set(['apps/engine/data'])
 const FRENCH_LETTER = /[éèêàùçôîûïëâœ]/iu
 
 // English comments that quote French on purpose, with the exact words they may hold.
@@ -46,7 +49,7 @@ function sourceFiles(dir) {
     for (const entry of readdirSync(path.join(REPO_ROOT, dir), { withFileTypes: true })) {
         const relative = path.posix.join(dir, entry.name)
         if (entry.isDirectory()) {
-            if (!SKIPPED_DIRS.has(entry.name)) files.push(...sourceFiles(relative))
+            if (!SKIPPED_DIRS.has(entry.name) && !SKIPPED_PATHS.has(relative)) files.push(...sourceFiles(relative))
         } else if (SOURCE.test(entry.name)) {
             files.push(relative)
         }
@@ -54,7 +57,12 @@ function sourceFiles(dir) {
     return files
 }
 
+function cssComments(text) {
+    return [...text.matchAll(/\/\*[\s\S]*?\*\//g)].map(match => ({ line: text.slice(0, match.index).split('\n').length, text: match[0] }))
+}
+
 function comments(file, text) {
+    if (file.endsWith('.css')) return cssComments(text)
     const kind = /\.[jt]sx$/.test(file) ? ts.ScriptKind.TSX : /\.(ts|mts)$/.test(file) ? ts.ScriptKind.TS : ts.ScriptKind.JS
     const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false, kind)
     const ranges = new Map()
@@ -95,6 +103,11 @@ describe('comments in English', () => {
     it('reads the comments of JSX', () => {
         const code = 'export const Row = () => (\n    <div>\n        {/* Décalé d’un cran */}\n        <span>Créer</span>\n    </div>\n)'
         expect(frenchComments('apps/ui/components/NewFile.tsx', code)).toEqual(['apps/ui/components/NewFile.tsx:3 /* Décalé d’un cran */'])
+    })
+
+    it('reads the comments of a stylesheet, not its strings', () => {
+        const css = ".tile {\n    content: 'Créer';\n    /* Le liseré de la tuile */\n    border: 1px solid;\n}"
+        expect(frenchComments('packages/ui/src/new.css', css)).toEqual(['packages/ui/src/new.css:3 /* Le liseré de la tuile */'])
     })
 
     it('lets an allowed quote through, but nothing else in the same file', () => {

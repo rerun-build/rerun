@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "Le Brain n'est pas encore sur cette Box",
-        "description": "Votre Box exécute une version de {brand} antérieure au Brain. Il apparaîtra ici une fois la Box mise à jour."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "Entreprise",

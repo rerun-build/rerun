@@ -1,3 +1,5 @@
+'use client'
+
 import { startTransition, useEffect, useState } from 'react'
 
 // More than the tallest list shows: the rest of the rows mount once the card is on screen.

@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { sectionsOf } from './sections'

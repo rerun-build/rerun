@@ -56,7 +56,6 @@
         "mcpServer.customWithHost": "{host} is the domain of a custom MCP server.",
         "mentions.coworkers": "Header of the autocomplete list after typing @.",
         "mentions.skills": "Header of the autocomplete list after typing /.",
-        "message.branch.page": "Position among alternative answers, e.g. '2 of 3'.",
         "message.regenerate": "Tooltip: write this AI answer again.",
         "paidSources.count": "Pill under a reply that used paid data sources.",
         "pendingHitl.goTo": "Accessible label of a pill that scrolls to what the coworker is waiting for. {label} says what it waits for (e.g. 'Approval needed').",
@@ -282,11 +281,6 @@
         "showLess": "Show less",
         "showMore": "Show more",
         "openFile": "Open {path}",
-        "branch": {
-            "previous": "Previous branch",
-            "next": "Next branch",
-            "page": "{current} of {total}"
-        },
         "goodResponse": "Good response",
         "badResponse": "Bad response",
         "regenerate": "Regenerate",
@@ -749,8 +743,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} is too large to attach.} =2 {{names} are too large to attach.} other {{names} and {more} more are too large to attach.}}",
-        "addFiles": "Add photos or files",
-        "takeScreenshot": "Take screenshot",
         "noMatchingFiles": "No files match the accepted types.",
         "tooManyFiles": "You can attach up to {max} files. {rejected} were not added.",
         "uploadFiles": "Upload files",

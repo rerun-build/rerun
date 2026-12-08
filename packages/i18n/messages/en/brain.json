@@ -50,10 +50,6 @@
         "skills.audience.itsSkill": "Beside the coworker a skill comes from, which cannot be unticked when sharing it.",
         "skills.shareDialog.help": "{coworker} is the coworker the skill comes from: it keeps using it."
     },
-    "unavailable": {
-        "title": "The Brain is not on this box yet",
-        "description": "Your box runs a version of {brand} from before the Brain. It shows up here once the box is updated."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "Company",

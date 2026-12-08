@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "此 Box 上还没有 Brain",
-        "description": "您的 Box 运行的 {brand} 版本早于 Brain。Box 更新后，它会显示在这里。"
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "公司",

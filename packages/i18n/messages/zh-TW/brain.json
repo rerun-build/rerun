@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "這台機器上還沒有 Brain",
-        "description": "您的機器執行的是 Brain 推出前的 {brand} 版本。機器更新後，Brain 就會出現在這裡。"
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "公司",

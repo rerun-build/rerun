@@ -188,16 +188,9 @@ describe('unlinkByToken', () => {
 })
 
 describe('managing a computer', () => {
-    it('renames it without touching its handle', async () => {
-        const { computer } = await link()
-        await service.renameComputer(7, computer.id, '  Edit   suite ')
-        expect(computers[0]).toMatchObject({ name: 'Edit suite', handle: 'studio-pc' })
-        expect(upsertRemoteComputer).toHaveBeenLastCalledWith(expect.anything(), 'c1', { handle: 'studio-pc', name: 'Edit suite' })
-    })
-
     it('refuses to touch a computer of another workspace or one already unlinked', async () => {
         const { computer } = await link()
-        await expect(service.renameComputer(8, computer.id, 'Mine')).rejects.toMatchObject({ code: 'computerNotFound' })
+        await expect(service.updateComputerSettings(8, computer.id, { mode: 'ask' })).rejects.toMatchObject({ code: 'computerNotFound' })
         await service.revokeComputer(7, computer.id)
         await expect(service.updateComputerSettings(7, computer.id, { mode: 'ask' })).rejects.toMatchObject({ code: 'computerNotFound' })
     })

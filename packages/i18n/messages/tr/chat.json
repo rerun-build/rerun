@@ -147,11 +147,6 @@
         "showLess": "Daha az göster",
         "showMore": "Daha fazla göster",
         "openFile": "{path} dosyasını aç",
-        "branch": {
-            "previous": "Önceki dal",
-            "next": "Sonraki dal",
-            "page": "{current} / {total}"
-        },
         "goodResponse": "İyi yanıt",
         "badResponse": "Kötü yanıt",
         "regenerate": "Yeniden oluştur",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} eklenemeyecek kadar büyük.} =2 {{names} eklenemeyecek kadar büyük.} other {{names} ve {more} dosya daha eklenemeyecek kadar büyük.}}",
-        "addFiles": "Fotoğraf veya dosya ekle",
-        "takeScreenshot": "Ekran görüntüsü al",
         "noMatchingFiles": "Kabul edilen türlere uyan dosya yok.",
         "tooManyFiles": "En fazla {max} dosya ekleyebilirsiniz. Eklenmeyen: {rejected}.",
         "uploadFiles": "Dosya yükle",

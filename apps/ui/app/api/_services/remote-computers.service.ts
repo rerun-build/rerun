@@ -165,15 +165,6 @@ export async function revokeMemberComputers(workspaceId: number, userId: string)
     for (const { id } of data ?? []) await revokeComputer(workspaceId, id)
 }
 
-// The handle stays: a schedule or a message that names the computer still does.
-export async function renameComputer(workspaceId: number, computerId: string, name: string): Promise<void> {
-    const row = await liveRow(workspaceId, computerId)
-    const clean = cleanName(name)
-    const { error } = await createServiceRoleClient().from('remote_computers').update<ComputerUpdate>({ name: clean, updated_at: new Date().toISOString() }).eq('id', row.id)
-    if (error) throw new Error(error.message)
-    await syncToEngine(workspaceId, { ...row, name: clean })
-}
-
 // A box that does not answer offers nothing either: told apart from one too old for computers.
 const engineAnswers = (conn: EngineConnection) => getEngineHealth(conn).then(
     () => true,

@@ -147,11 +147,6 @@
         "showLess": "להציג פחות",
         "showMore": "להציג עוד",
         "openFile": "לפתוח את {path}",
-        "branch": {
-            "previous": "הענף הקודם",
-            "next": "הענף הבא",
-            "page": "{current} מתוך {total}"
-        },
         "goodResponse": "תשובה טובה",
         "badResponse": "תשובה גרועה",
         "regenerate": "ליצור מחדש",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} גדול מדי לצירוף.} =2 {{names} גדולים מדי לצירוף.} two {{names} גדולים מדי לצירוף.} other {{names} ועוד {more} גדולים מדי לצירוף.}}",
-        "addFiles": "להוסיף תמונות או קבצים",
-        "takeScreenshot": "לצלם מסך",
         "noMatchingFiles": "אין קבצים שתואמים לסוגים המותרים.",
         "tooManyFiles": "אפשר לצרף עד {max} קבצים. {rejected} לא נוספו.",
         "uploadFiles": "להעלות קבצים",

@@ -147,11 +147,6 @@
         "showLess": "간략히",
         "showMore": "더 보기",
         "openFile": "{path} 열기",
-        "branch": {
-            "previous": "이전 답변",
-            "next": "다음 답변",
-            "page": "{current}/{total}"
-        },
         "goodResponse": "좋은 답변",
         "badResponse": "나쁜 답변",
         "regenerate": "다시 생성",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, =1 {{names} 파일은 너무 커서 첨부할 수 없어요.} =2 {{names} 파일은 너무 커서 첨부할 수 없어요.} other {{names} 외 {more}개 파일은 너무 커서 첨부할 수 없어요.}}",
-        "addFiles": "사진 또는 파일 추가",
-        "takeScreenshot": "스크린샷 찍기",
         "noMatchingFiles": "허용된 형식의 파일이 없어요.",
         "tooManyFiles": "파일은 최대 {max}개까지 첨부할 수 있어요. {rejected}개는 추가되지 않았어요.",
         "uploadFiles": "파일 업로드",

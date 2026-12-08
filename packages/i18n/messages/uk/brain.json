@@ -1,8 +1,4 @@
 {
-    "unavailable": {
-        "title": "На цій машині ще немає Brain",
-        "description": "Ваша машина працює на версії {brand}, старшій за Brain. Він зʼявиться тут, щойно машину оновлять."
-    },
     "crumbs": {
         "brain": "Brain",
         "company": "Компанія",

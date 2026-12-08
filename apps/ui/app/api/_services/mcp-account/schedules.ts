@@ -15,7 +15,7 @@ import { mcpArg, parseArgs, requireConfirmation, requireString } from '@/lib/mcp
 
 import { resolveAgentTarget } from '../chat.service'
 import { followCoworker } from '../notification-audience.service'
-import type { AccountToolHandler } from './context'
+import { agentIdArgs, agentSlugArgs, type AccountToolHandler } from './context'
 import { automationEffort, checkedModelPin, namesModelPin } from './model-pin'
 
 function readScriptInput(value: unknown): AgentScriptInput | undefined {
@@ -31,8 +31,6 @@ function scriptOf(input: AgentScriptInput, current: ScheduleScript | null): Sche
     return script
 }
 
-const agentIdArgs = z.object({ agentId: mcpArg.required('agentId') })
-const scheduleArgs = z.object({ agentId: mcpArg.required('agentId'), slug: mcpArg.required('slug') })
 
 // A name and a body are required only to create a task, so they are checked once the call is known
 // to create one.
@@ -105,14 +103,14 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
     },
 
     run_schedule_now: async ({ actor, args }) => {
-        const { agentId, slug } = parseArgs(scheduleArgs, args)
+        const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
         return await engineRunScheduleNow(conn, engineAgentId, slug)
     },
 
     delete_schedule: async ({ actor, args }) => {
         requireConfirmation(args, 'the scheduled task')
-        const { agentId, slug } = parseArgs(scheduleArgs, args)
+        const { agentId, slug } = parseArgs(agentSlugArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
         await engineDeleteSchedule(conn, engineAgentId, slug)
         return { slug, deleted: true }

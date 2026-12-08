@@ -13,7 +13,6 @@ const { connectionEnvPath } = await import('../config/paths.js')
 const { createConnection, updateConnectionKeys } = await import('./store.js')
 const { findConnection, getConnection, listConnections, unloadConnection } = await import('./registry.js')
 const { readConnectionConfig } = await import('./loader.js')
-const { switchOnModels } = await import('./migrate.js')
 const { resetKeyringForTests, setDataKeysForTests } = await import('../secrets/keyring.js')
 const { SealedSecretError, sealContent } = await import('../secrets/seal.js')
 
@@ -43,10 +42,8 @@ describe('a connection whose keys are sealed', () => {
         expect(await readFile(connectionEnvPath(id), 'utf8')).toBe(before)
     })
 
-    it('still says what it is, and switches models on, without its key', async () => {
-        await expect(readConnectionConfig(id)).resolves.toMatchObject({ provider: 'anthropic' })
-        await switchOnModels({ anthropic: ['claude-opus-4-8'] })
-        await expect(readConnectionConfig(id)).resolves.toMatchObject({ models: ['claude-sonnet-4-5'] })
+    it('still says what it is without its key', async () => {
+        await expect(readConnectionConfig(id)).resolves.toMatchObject({ provider: 'anthropic', models: ['claude-sonnet-4-5'] })
     })
 
     it('opens with the key', async () => {

@@ -147,11 +147,6 @@
         "showLess": "Mostrar menos",
         "showMore": "Mostrar mais",
         "openFile": "Abrir {path}",
-        "branch": {
-            "previous": "Versão anterior",
-            "next": "Próxima versão",
-            "page": "{current} de {total}"
-        },
         "goodResponse": "Boa resposta",
         "badResponse": "Resposta ruim",
         "regenerate": "Gerar de novo",
@@ -614,8 +609,6 @@
     },
     "promptInput": {
         "tooLarge": "{count, plural, one {{names} é grande demais para anexar.} =2 {{names} são grandes demais para anexar.} other {{names} e mais {more} são grandes demais para anexar.}}",
-        "addFiles": "Adicionar fotos ou arquivos",
-        "takeScreenshot": "Fazer captura de tela",
         "noMatchingFiles": "Nenhum arquivo corresponde aos tipos aceitos.",
         "tooManyFiles": "Você pode anexar até {max} arquivos. {rejected} não foram adicionados.",
         "uploadFiles": "Enviar arquivos",

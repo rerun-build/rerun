@@ -1,4 +1,5 @@
 import { ENGINE_CAPABILITY_FILES_STREAM, ENGINE_CAPABILITY_MESSAGE_PAGE, ENGINE_CAPABILITY_VAULT, MESSAGE_NOT_FOUND } from '@rerun/contracts'
+import * as contracts from '@rerun/contracts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import * as engine from './client'
@@ -348,6 +349,49 @@ describe('engine capabilities', () => {
 
         stubFetch(url => (url.endsWith('/health') ? Response.json({ status: 'ok', activeAgents: 0, capabilities: [ENGINE_CAPABILITY_MESSAGE_PAGE] }) : new Response('boom', { status: 500 })))
         await expect(engine.getSessionMessagePage(box, 'a1', 's1', { from: 'm1' })).rejects.toMatchObject({ status: 500 })
+    })
+
+    // Written out on purpose rather than read from the client's table: a row of it pointing at the
+    // wrong capability would send a write to a box that lacks the route, or hide what the box has.
+    const CHECK_OF_CAPABILITY: Array<[string, string]> = [
+        ['supportsStreamedUploads', contracts.ENGINE_CAPABILITY_FILES_STREAM],
+        ['supportsFolderZip', contracts.ENGINE_CAPABILITY_FILES_ZIP],
+        ['supportsMessageEdit', contracts.ENGINE_CAPABILITY_MESSAGE_EDIT],
+        ['supportsMessagePaging', contracts.ENGINE_CAPABILITY_MESSAGE_PAGE],
+        ['supportsSessionArchive', contracts.ENGINE_CAPABILITY_SESSION_ARCHIVE],
+        ['supportsSideQuestion', contracts.ENGINE_CAPABILITY_SIDE_QUESTION],
+        ['supportsForemanFiles', contracts.ENGINE_CAPABILITY_FOREMAN_FILES],
+        ['supportsForemanCoworker', contracts.ENGINE_CAPABILITY_FOREMAN_COWORKER],
+        ['supportsForemanAgent', contracts.ENGINE_CAPABILITY_FOREMAN_AGENT],
+        ['supportsDesktop', contracts.ENGINE_CAPABILITY_DESKTOP],
+        ['supportsOpencode', contracts.ENGINE_CAPABILITY_OPENCODE],
+        ['supportsGrok', contracts.ENGINE_CAPABILITY_GROK],
+        ['supportsCustomProvider', contracts.ENGINE_CAPABILITY_CUSTOM],
+        ['supportsCustomHeaders', contracts.ENGINE_CAPABILITY_CUSTOM_HEADERS],
+        ['supportsScheduleRename', contracts.ENGINE_CAPABILITY_SCHEDULE_RENAME],
+        ['supportsMemoryUpdate', contracts.ENGINE_CAPABILITY_MEMORY_UPDATE],
+        ['supportsMemberInstructions', contracts.ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS],
+        ['supportsBrainSearch', contracts.ENGINE_CAPABILITY_BRAIN_SEARCH],
+        ['supportsBrainSkillAudience', contracts.ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE],
+        ['supportsScriptRoutines', contracts.ENGINE_CAPABILITY_SCRIPT_ROUTINES],
+        ['supportsScheduleWeeks', contracts.ENGINE_CAPABILITY_SCHEDULE_WEEKS],
+        ['supportsAutomationEffort', contracts.ENGINE_CAPABILITY_AUTOMATION_EFFORT],
+        ['supportsMcpFileSecrets', contracts.ENGINE_CAPABILITY_MCP_FILE_SECRETS],
+        ['supportsVault', contracts.ENGINE_CAPABILITY_VAULT],
+        ['supportsVaultRename', contracts.ENGINE_CAPABILITY_VAULT_RENAME],
+        ['supportsVaultInstance', contracts.ENGINE_CAPABILITY_VAULT_INSTANCE],
+        ['supportsForemanVault', contracts.ENGINE_CAPABILITY_FOREMAN_VAULT],
+        ['supportsServiceTarget', contracts.ENGINE_CAPABILITY_SERVICE_TARGET],
+        ['supportsForemanCheckins', contracts.ENGINE_CAPABILITY_FOREMAN_CHECKINS],
+        ['supportsRemoteComputers', contracts.ENGINE_CAPABILITY_REMOTE_COMPUTERS],
+    ]
+
+    it.each(CHECK_OF_CAPABILITY)('%s answers for its own capability and no other', async (check, capability) => {
+        const box = { baseUrl: `https://only-${check.toLowerCase()}.test`, apiKey: null }
+        stubBox([capability])
+        const checks = engine as unknown as Record<string, (conn: typeof box) => Promise<boolean>>
+        const answers = await Promise.all(CHECK_OF_CAPABILITY.map(async ([name]) => [name, await checks[name](box)] as const))
+        expect(answers.filter(([, supported]) => supported).map(([name]) => name)).toEqual([check])
     })
 
     it('exports one check per capability the hub reads', () => {

@@ -60,7 +60,7 @@ For a lead magnet, I prefer **few declared apps + the catalog at runtime**: the 
 
 ## What the engine already says (never rewrite it)
 
-Every system prompt already contains these sections (`apps/engine/src/agents/systemPrompt.ts`). If my SOUL, my INSTALL.md or my skill repeats them, I delete.
+Every system prompt already contains these sections (one file each in `apps/engine/src/agents/prompt/sections/`, put in order by `prompt/build.ts`). If my SOUL, my INSTALL.md or my skill repeats them, I delete.
 
 | Section | What it already enforces |
 |---|---|
