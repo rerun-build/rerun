@@ -131,16 +131,17 @@ function AssistantBubbles({ text, streaming, owner, messageId }: { text: string;
     return (
         <View style={{ alignItems: 'flex-start', gap: BUBBLE_GAP }}>
             {bubbles.map((bubble, i) => {
+                // A code block or a table scrolls sideways: only a bubble of prose is swiped to quote it.
+                const swipeable = bubble.frame === 'bubble' && !!messageId
                 // Keyed by position: a stream only ever grows the last bubble or opens a new one after it.
                 const frame = (
-                    <View key={i} style={frames[bubble.frame]}>
+                    <View key={i} style={swipeable ? { ...frames.bubble, maxWidth: undefined } : frames[bubble.frame]}>
                         <Markdown text={bubble.markdown} streaming={streaming && i === bubbles.length - 1} surface={bubble.frame === 'bubble' ? 'bubble' : 'page'} owner={owner} />
                     </View>
                 )
-                // A code block or a table scrolls sideways: only a bubble of prose is swiped to quote it.
-                if (bubble.frame !== 'bubble' || !messageId) return frame
+                if (!swipeable) return frame
                 return (
-                    <SwipeToQuote key={i} side="assistant" messageId={messageId} text={plainQuoteOf(bubble.markdown)}>
+                    <SwipeToQuote key={i} side="assistant" messageId={messageId} text={plainQuoteOf(bubble.markdown)} maxWidth={frames.bubble.maxWidth}>
                         {frame}
                     </SwipeToQuote>
                 )

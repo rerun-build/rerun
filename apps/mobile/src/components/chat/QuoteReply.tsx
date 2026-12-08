@@ -1,6 +1,6 @@
 import { QUOTE_FROM_USER, quotePreview, type MessageQuote } from '@rerun/contracts'
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { Pressable, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native'
+import { Pressable, StyleSheet, View, type DimensionValue, type ScrollViewInstance, type ViewInstance } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { FadeIn, FadeInDown, FadeOut, FadeOutDown, interpolate, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { useTranslations } from 'use-intl'
@@ -110,11 +110,13 @@ export function useQuoteReply({ enabled, authorOf, scroll, scrollOffset, onLeave
     return { quote, setQuote, showSource, context }
 }
 
-type SwipeToQuoteProps = { side: QuoteSide; messageId: string; text: string; children: ReactNode }
+// `maxWidth` caps the bubble here, against the full-width row: a percentage set on the bubble itself
+// would resolve against this content-sized view and cut a short reply mid-word.
+type SwipeToQuoteProps = { side: QuoteSide; messageId: string; text: string; maxWidth?: DimensionValue; children: ReactNode }
 
 // One bubble, quoted on its own with a swipe to the right: an arrow comes up behind it, grows with
 // the swipe and turns brand once letting go quotes it. A vertical move scrolls the thread.
-export function SwipeToQuote({ side, messageId, text, children }: SwipeToQuoteProps) {
+export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', children }: SwipeToQuoteProps) {
     const reply = useContext(QuoteReplyContext)
     const key = useId()
     const theme = useTheme()
@@ -190,7 +192,7 @@ export function SwipeToQuote({ side, messageId, text, children }: SwipeToQuotePr
                 </Animated.View>
             )}
             <GestureDetector gesture={pan}>
-                <Animated.View ref={viewRef} collapsable={false} style={[{ maxWidth: '100%' }, bubbleStyle]}>
+                <Animated.View ref={viewRef} collapsable={false} style={[{ maxWidth }, bubbleStyle]}>
                     {children}
                     {flashing && <Animated.View entering={FadeIn.duration(150)} exiting={FadeOut.duration(400)} pointerEvents="none" style={{ ...StyleSheet.absoluteFill, borderRadius: radius.xl, backgroundColor: withAlpha(brand.base, 0.12) }} />}
                 </Animated.View>
