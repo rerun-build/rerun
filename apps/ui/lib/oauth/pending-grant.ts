@@ -20,17 +20,27 @@ export type ParkedSignIn =
     | { kind: 'managed'; key: string; provider: string; serverName: string; token: Pick<McpTokenBundle, 'accessToken' | 'refreshToken' | 'expiresAt' | 'scope'>; email?: string }
     | { kind: 'composio'; key: string; connectedAccountId: string; accountLabel?: string }
 
+// A provider that answers `null` for a field it has nothing to put in means the field is absent.
+const optionalText = z
+    .string()
+    .nullish()
+    .transform(value => value ?? undefined)
+const optionalNumber = z
+    .number()
+    .nullish()
+    .transform(value => value ?? undefined)
+
 // Loose: the token goes on to the engine with whatever else the provider's exchange put in it.
 const tokenSchema = z.looseObject({
     accessToken: z.string(),
-    refreshToken: z.string().optional(),
-    expiresAt: z.number().optional(),
-    scope: z.string().optional(),
-    tokenEndpoint: z.string().optional(),
-    clientId: z.string().optional(),
-    clientSecret: z.string().optional(),
-    resource: z.string().optional(),
-    obtainedAt: z.number().optional(),
+    refreshToken: optionalText,
+    expiresAt: optionalNumber,
+    scope: optionalText,
+    tokenEndpoint: optionalText,
+    clientId: optionalText,
+    clientSecret: optionalText,
+    resource: optionalText,
+    obtainedAt: optionalNumber,
 })
 
 const parkedSignInSchema: z.ZodType<ParkedSignIn> = z.discriminatedUnion('kind', [

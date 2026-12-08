@@ -318,9 +318,10 @@ export async function registerClient(registrationEndpoint: string, redirectUri: 
     let res = await register(scope)
     if (!res.ok && scope) res = await register()
     if (!res.ok) throw await registrationRefusal(res, registrationEndpoint, clientName)
-    const data = (await res.json()) as { client_id?: string; client_secret?: string }
+    const data = (await res.json()) as { client_id?: string; client_secret?: unknown }
     if (!data.client_id) throw new Error('client registration returned no client_id')
-    return { clientId: data.client_id, clientSecret: data.client_secret }
+    // A server that registers a public client may answer `"client_secret": null`.
+    return { clientId: data.client_id, clientSecret: typeof data.client_secret === 'string' ? data.client_secret : undefined }
 }
 
 // A public client has no clientSecretEnv: PKCE proves it at sign-in, and a refresh sends its id alone.

@@ -64,6 +64,14 @@ describe('claimSignIn', () => {
         expect(await claimSignIn('row-1', CLAIMANT)).toEqual(MANAGED)
     })
 
+    it('reads a field a provider left null as absent, instead of calling the sign-in expired', async () => {
+        const mcp = { kind: 'mcp', serverName: 'notion', token: { accessToken: 'at', clientId: 'c', clientSecret: null, refreshToken: null, expiresAt: null } }
+        withRows(row({ payload: mcp }))
+        const parked = await claimSignIn('row-1', CLAIMANT)
+        expect(parked).toEqual({ kind: 'mcp', serverName: 'notion', token: { accessToken: 'at', clientId: 'c' } })
+        expect(parked.kind === 'mcp' && parked.token.clientSecret).toBeUndefined()
+    })
+
     it('keeps what else the provider put in the token', async () => {
         const managed = { ...MANAGED, token: { accessToken: 'at', tokenType: 'bearer' } }
         withRows(row({ payload: managed }))

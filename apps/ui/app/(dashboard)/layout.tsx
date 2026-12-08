@@ -65,6 +65,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     // Started here and left running: the page streams on, and the workspace menu reads them when it opens.
     const menuWorkspace = session.user ? session.workspace : null
     const menuReads: WorkspaceMenuReads = {
+        workspaceId: menuWorkspace?.id ?? null,
         vaultSignedOut: menuWorkspace ? vaultSignedOutCount() : Promise.resolve(0),
         appAccounts:
             menuWorkspace && !menuWorkspace.is_sandbox && !managedWorkspace

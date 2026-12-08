@@ -413,6 +413,13 @@ describe('registerClient', () => {
         await expect(registerClient('https://auth/register', CTX.redirectUri)).resolves.toEqual({ clientId: 'c', clientSecret: 's' })
     })
 
+    it('reads a public client registered with a null secret as one without a secret', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ client_id: 'c', client_secret: null })))
+        const client = await registerClient('https://auth/register', CTX.redirectUri)
+        expect(client).toEqual({ clientId: 'c', clientSecret: undefined })
+        expect(client.clientSecret).toBeUndefined()
+    })
+
     it('registers the scopes the authorize step asks for, as Fiskl grants a client registered without them five read scopes only', async () => {
         const fetchMock = vi.fn().mockResolvedValue(Response.json({ client_id: 'c' }))
         vi.stubGlobal('fetch', fetchMock)
