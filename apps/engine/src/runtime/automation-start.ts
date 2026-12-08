@@ -7,12 +7,17 @@ import { budgetExhausted, subscriptionLimited } from '../lib/errors.js'
 import { isBudgetLatched } from './budget-latch.js'
 import { sendNotification } from './notify.js'
 
-// The one check before a run nobody started by hand: a schedule, a webhook trigger, a held trigger,
-// a check-in. Only the managed provider burns the Rerun credit, so a coworker on its own key still
-// runs. A subscription that ran out still lets the run start when a backup is free: the run moves
-// there on its own.
-export async function refuseLatchedAutomation(override: ModelOverride): Promise<void> {
+// Only the managed provider burns the Rerun credit, so a coworker on its own key still runs.
+export function refuseSpentBudget(override: ModelOverride): void {
     if (override.provider === 'rerun' && isBudgetLatched()) throw budgetExhausted()
+}
+
+// The check before a run that comes back by itself: a schedule stays due and a check-in is promised
+// again, so neither starts on a subscription that ran out, unless a backup is free for the run to move
+// to. A webhook call and a held message only check the budget: nothing would bring them back, so
+// their run starts and waits for the plan (`pausesOnLimit`).
+export async function refuseLatchedAutomation(override: ModelOverride): Promise<void> {
+    refuseSpentBudget(override)
     if (override.connectionId && isPlanLimitLatched(override.connectionId) && !(await pickBackup(new Set([override.connectionId])))) throw subscriptionLimited()
 }
 

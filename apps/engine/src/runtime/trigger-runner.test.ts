@@ -13,7 +13,6 @@ const state = vi.hoisted(() => ({
     agents: {} as Record<string, { id: string; config: { enabled: boolean } }>,
     provider: 'rerun' as string,
     connectionId: undefined as string | undefined,
-    backupFree: false,
     sent: [] as Array<Record<string, unknown>>,
     sessions: [] as Array<{ agentId: string; title: string; source: string }>,
     runs: [] as Array<{ agentId: string; sessionId: string; message: string; override: unknown; trigger: unknown; runId: string; finish: (o: Outcome) => void }>,
@@ -23,7 +22,6 @@ const state = vi.hoisted(() => ({
 vi.mock('../agents/availability.js', () => ({
     automationModel: async () => ({ provider: state.provider, model: 'm', ...(state.connectionId ? { connectionId: state.connectionId } : {}) }),
 }))
-vi.mock('../agents/backups.js', () => ({ pickBackup: async () => (state.backupFree ? { connection: { id: 'codex-sub' }, provider: 'codex', model: 'gpt-6-sol' } : null) }))
 vi.mock('../agents/registry.js', () => ({
     getAgent: async (id: string) => state.agents[id],
 }))
@@ -67,7 +65,6 @@ beforeEach(() => {
     state.agents = { on: { id: 'on', config: { enabled: true } }, off: { id: 'off', config: { enabled: false } } }
     state.provider = 'rerun'
     state.connectionId = undefined
-    state.backupFree = false
 })
 
 afterEach(() => {
@@ -103,28 +100,17 @@ describe('fireTrigger', () => {
         expect(state.runs).toHaveLength(1)
     })
 
-    it('refuses a run on a spent subscription with no backup free, like a schedule', async () => {
+    it('starts on a spent subscription with no backup free: the run waits for the plan, the call is not lost', async () => {
         state.provider = 'claude'
         state.connectionId = 'claude-sub'
         armPlanLimitLatch('claude-sub')
 
-        await expect(fireTrigger('on', hook, 'hi')).rejects.toMatchObject({ status: 429, code: 'subscription_limited' })
-        expect(state.sessions).toHaveLength(0)
-        expect(state.sent).toHaveLength(0)
-        expect(state.markFired).not.toHaveBeenCalled()
-        expect(state.runs).toHaveLength(0)
-    })
+        const fired = await fireTrigger('on', hook, 'hi')
 
-    it('fires on a spent subscription when a backup is free, and on a subscription that is not spent', async () => {
-        state.provider = 'claude'
-        state.connectionId = 'claude-sub'
-        await fireTrigger('on', hook, 'not spent')
-
-        armPlanLimitLatch('claude-sub')
-        state.backupFree = true
-        await fireTrigger('on', hook, 'spent, backup free')
-
-        expect(state.runs.map(r => r.message)).toEqual(['not spent', 'spent, backup free'])
+        expect(fired).toEqual({ runId: 'run-1', sessionId: 'sess-1' })
+        expect(state.runs.map(r => r.message)).toEqual(['hi'])
+        expect(state.runs[0]!.trigger).toMatchObject({ source: 'trigger', slug: 'inbound' })
+        expect(state.markFired).toHaveBeenCalledOnce()
     })
 
     it('opens a trigger session, announces it and runs the given message', async () => {

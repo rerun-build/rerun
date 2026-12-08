@@ -2,7 +2,7 @@ import { automationModel } from '../agents/availability.js'
 import { getAgent } from '../agents/registry.js'
 import { markFired, type Trigger } from '../triggers/loader.js'
 import { startHeadlessRun } from './headless-run.js'
-import { openAutomationSession, refuseLatchedAutomation } from './automation-start.js'
+import { openAutomationSession, refuseSpentBudget } from './automation-start.js'
 import { nowIso } from '../lib/ids.js'
 import { agentDisabled } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
@@ -13,7 +13,7 @@ export async function fireTrigger(agentId: string, trigger: Trigger, message: st
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
     const override = await automationModel(agent, trigger, 'trigger')
-    await refuseLatchedAutomation(override)
+    refuseSpentBudget(override)
     const session = await openAutomationSession(agentId, 'trigger', trigger.slug, { message: `Triggered run: ${trigger.name}`, title: trigger.name })
     void markFired(agentId, trigger.slug, nowIso()).catch(err => logger.warn({ agent: agentId, trigger: trigger.slug, err }, 'markFired failed'))
     const { runId, settled } = await startHeadlessRun(agent, session.id, message, override, { source: 'trigger', slug: trigger.slug, name: trigger.name })

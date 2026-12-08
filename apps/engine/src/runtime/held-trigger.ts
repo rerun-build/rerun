@@ -10,7 +10,7 @@ import { newId, nowIso } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { productText } from '../brand/brand.js'
 import { markFired, readTrigger, triggerExists, type Trigger } from '../triggers/loader.js'
-import { refuseLatchedAutomation } from './automation-start.js'
+import { refuseSpentBudget } from './automation-start.js'
 import { startHeadlessRun } from './headless-run.js'
 import { sendNotification } from './notify.js'
 
@@ -105,7 +105,7 @@ export async function runHeldTrigger(agentId: string, sessionId: string): Promis
     if (!agent.config.enabled) throw agentDisabled()
     const trigger = await readTrigger(agentId, held.slug)
     const override = await automationModel(agent, trigger, 'trigger')
-    await refuseLatchedAutomation(override)
+    refuseSpentBudget(override)
     const at = rows.findIndex(row => row.id === held.id)
     await truncateSessionFrom(agentId, sessionId, held.id)
     const { runId } = await startHeadlessRun(agent, sessionId, held.text, override, { source: 'trigger', slug: trigger.slug, name: trigger.name }).catch(async err => {

@@ -33,7 +33,7 @@ vi.mock('./notify.js', () => ({
 }))
 
 const { afterEach, describe, expect, it } = await import('vitest')
-const { openAutomationSession, refuseLatchedAutomation } = await import('./automation-start.js')
+const { openAutomationSession, refuseLatchedAutomation, refuseSpentBudget } = await import('./automation-start.js')
 const { armBudgetLatch, clearBudgetLatch } = await import('./budget-latch.js')
 const { armPlanLimitLatch, clearPlanLimitLatch } = await import('../connections/plan-limits.js')
 
@@ -77,6 +77,19 @@ describe('refuseLatchedAutomation', () => {
     it('asks for no backup when the subscription is not the latched one', async () => {
         armPlanLimitLatch('claude-sub')
         await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'other-sub', model: 'opus' })).resolves.toBeUndefined()
+        expect(state.backupAsked).toEqual([])
+    })
+})
+
+describe('refuseSpentBudget', () => {
+    it('refuses a run on the Rerun models while the budget is latched, with a 402', () => {
+        armBudgetLatch()
+        expect(() => refuseSpentBudget({ provider: 'rerun', model: 'm' })).toThrowError(expect.objectContaining({ status: 402, code: 'budget_latched' }))
+    })
+
+    it('lets a run start on a spent subscription, without asking for a backup', () => {
+        armPlanLimitLatch('claude-sub')
+        expect(() => refuseSpentBudget({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' })).not.toThrow()
         expect(state.backupAsked).toEqual([])
     })
 })
