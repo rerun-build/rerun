@@ -64,6 +64,7 @@ jest.mock('@/data/InboxProvider', () => ({ useInbox: () => ({ state: 'loading', 
 jest.mock('@/data/local-cache', () => ({
     cachedBoard: () => ({ read: () => null }),
     cachedForeman: () => ({ read: () => null }),
+    cachedDraft: () => ({ read: () => null, save: () => {}, forget: () => {} }),
 }))
 jest.mock('@/components/chat/screen/useAgentScreen', () => {
     const screen = { status: 'idle', uri: null, attachWebView: () => {}, onMessage: () => {}, frames: null, mirror: () => {} }
