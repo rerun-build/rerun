@@ -384,7 +384,7 @@
         "vision": "Model nhìn được hình ảnh",
         "visionHelper": "Ảnh chụp màn hình và máy tính cần tính năng này",
         "responsesApi": "Dùng Responses API",
-        "responsesApiHelper": "Cho các model suy luận từ chối công cụ qua chat, như GPT trên Azure",
+        "responsesApiHelper": "Cho mọi model. Model nào cần sẽ tự chuyển sang",
         "probe": {
             "unreachableCloud": "Không thể kết nối đến {host}. Nó phải là một địa chỉ công khai có phản hồi.",
             "unreachableLocal": "Không thể kết nối đến {host}. Hãy kiểm tra máy chủ đang chạy và engine có thể truy cập được.",
