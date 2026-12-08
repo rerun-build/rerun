@@ -3,6 +3,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { chromium, type BrowserContext, type Page, type Response as PageResponse } from 'patchright'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
+import { bestEffort, siteAllows } from '@rerun/contracts'
 import { resolveInWorkspace } from '../sandbox.js'
 import { HostBreaker, hostOf, isFailureStatus, withHostBreaker, type HostAttempt } from '../host-breaker.js'
 import { detectBotWall, type BotWall } from '../bot-wall.js'
@@ -55,7 +56,7 @@ const CONSENT_BUTTON_NAME = /^(accept all|accept|allow all|i agree|agree|tout ac
 type LaunchOptions = NonNullable<Parameters<typeof chromium.launchPersistentContext>[1]>
 type RouteHandler = Parameters<BrowserContext['route']>[1]
 // agentId: whose workspace http://workspace.localhost serves; without it, that address stays closed.
-type ContextGuards = { blockHeavyResources?: boolean; agentId?: string }
+type ContextGuards = { blockHeavyResources?: boolean; agentId?: string; allowedSites?: readonly string[] }
 type PageRequest = ReturnType<Parameters<RouteHandler>[0]['request']>
 
 function requestingPage(request: PageRequest): { url: string; isMainFrame: boolean } | null {
@@ -127,11 +128,35 @@ async function workspaceResponse(agentId: string, url: string): Promise<PreviewR
     return { path: found.file }
 }
 
+// The page a tab shows, from the address bar, a link or a pop-up. Sub-frames and assets are not: an
+// allowed site keeps the scripts and the embeds it loads from elsewhere. The route only sees the first
+// url of a redirect: the page a redirect lands on is judged once it shows (keepTabsOnAllowedSites, readPage).
+function opensPageOfTab(request: PageRequest): boolean {
+    if (!request.isNavigationRequest()) return false
+    const page = requestingPage(request)
+    return !page || page.isMainFrame
+}
+
+// Null when the coworker may open the url: no list, a site of the list, an app or a file of its own
+// machine, or a page that is not on the web (about:blank, an extension).
+function outsideAllowedSites(allowedSites: readonly string[], url: string): string | null {
+    if (allowedSites.length === 0 || !isHttpUrl(url) || isOnTheMachine(url)) return null
+    const { hostname } = new URL(url)
+    if (siteAllows(allowedSites, hostname)) return null
+    return `${hostname} is not one of the sites this coworker may open (${allowedSites.join(', ')}). Ask the person who manages it to add ${hostname} in Settings > Capabilities > Use a browser.`
+}
+
+const refusedVisit = (reason: string): HostAttempt => ({ text: `Navigation refused: ${reason}`, failed: false })
+
+const refusalPage = (reason: string): string => `<!doctype html><html><head><meta charset="utf-8"><title>Site not allowed</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.5"><h1 style="font-size:1.25rem">Site not allowed</h1><p>${reason}</p></body></html>`
+
 // Every request of the context, main document, redirect hop, sub-frame or asset, goes to a public
 // host over http(s), judged by where its name resolves. One verdict per hostname for the life of the context.
 // The apps of the machine itself are the exception: see reachesTheMachineOnItsOwn.
 // The files of the agent's workspace are served from its disk at http://workspace.localhost, under the same rule.
-export function publicRequestsOnly({ blockHeavyResources = false, agentId }: ContextGuards = {}): RouteHandler {
+// With a list of sites, the page of a tab outside it shows why instead, to the coworker reading it and to a
+// person on its screen.
+export function publicRequestsOnly({ blockHeavyResources = false, agentId, allowedSites = [] }: ContextGuards = {}): RouteHandler {
     const verdicts = new Map<string, Promise<boolean>>()
     const allowed = (hostname: string): Promise<boolean> => {
         const known = verdicts.get(hostname)
@@ -152,6 +177,8 @@ export function publicRequestsOnly({ blockHeavyResources = false, agentId }: Con
         if (!isHttpUrl(url) || isEngineAddress(url) || spellsLocalhostName(url)) return route.abort('blockedbyclient')
         const reachable = isLoopbackSpelling(url) ? reachesTheMachineOnItsOwn(request) : await allowed(new URL(url).hostname)
         if (!reachable) return route.abort('blockedbyclient')
+        const outside = opensPageOfTab(request) ? outsideAllowedSites(allowedSites, url) : null
+        if (outside) return route.fulfill({ status: 403, contentType: 'text/html; charset=utf-8', body: refusalPage(outside) })
         if (blockHeavyResources && BLOCKED_RESOURCE_TYPES.has(request.resourceType())) return route.abort()
         return route.continue()
     }
@@ -198,7 +225,36 @@ export async function launchContext(profileDir: string, display: string | null, 
     await clearPageZoom(profileDir)
     const context = await launchPersistentContext(profileDir, options)
     await context.route('**/*', publicRequestsOnly(guards))
+    if (guards.allowedSites?.length) keepTabsOnAllowedSites(context, guards.allowedSites)
     return context
+}
+
+// The route only sees the first url of a redirect. A tab a redirect takes outside the list is marked by
+// that step, then opened again on the same url once it shows: the route sees it this time, and shows why.
+function keepTabsOnAllowedSites(context: BrowserContext, allowedSites: readonly string[]): void {
+    const redirectedOutside = new WeakSet<Page>()
+    context.on('request', request => {
+        if (!request.redirectedFrom() || !opensPageOfTab(request) || !outsideAllowedSites(allowedSites, request.url())) return
+        const page = tabOf(request)
+        if (page) redirectedOutside.add(page)
+    })
+    const watch = (page: Page) => {
+        page.on('framenavigated', frame => {
+            if (frame !== page.mainFrame() || !redirectedOutside.has(page) || !outsideAllowedSites(allowedSites, frame.url())) return
+            redirectedOutside.delete(page)
+            bestEffort(page.goto(frame.url(), { waitUntil: 'domcontentloaded' }), 'showing why a redirect left the allowed sites failed')
+        })
+    }
+    context.pages().forEach(watch)
+    context.on('page', watch)
+}
+
+function tabOf(request: PageRequest): Page | null {
+    try {
+        return request.frame().page()
+    } catch {
+        return null
+    }
 }
 
 export async function dropProfileCaches(agentId: string): Promise<void> {
@@ -268,13 +324,26 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
         if (response.request().resourceType() === 'document' && response.frame() === page.mainFrame()) documentStatus = response.status()
     }
     page.on('response', onResponse)
+    // Judged on the page the tab landed on: a redirect is not seen by the browser's route.
+    const allowedSites = ctx.agent.config.browserAllowedSites ?? []
+    const landedOutside = () => outsideAllowedSites(allowedSites, page.url())
     try {
-        const response = reload ? await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs }) : null
+        // A tab a redirect took outside the list is opened again on its refusal, which interrupts this goto.
+        const response = reload
+            ? await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs }).catch((e: unknown) => {
+                  if (landedOutside()) return null
+                  throw e
+              })
+            : null
+        const outsideOnArrival = landedOutside()
+        if (outsideOnArrival) return refusedVisit(outsideOnArrival)
         const wall = await waitOutBotWall(page, timeoutMs)
         if (!wall) {
             await settle(page)
             if (await acceptCookieBanner(page, timeoutMs)) await settle(page)
         }
+        const outsideOnceSettled = landedOutside()
+        if (outsideOnceSettled) return refusedVisit(outsideOnceSettled)
         const status = documentStatus ?? response?.status() ?? (reload ? 0 : undefined)
         const body = wall
             ? `Blocked by ${wall.provider} bot protection, so this page cannot be read from here. ${offersTakeover(ctx.agent.config) ? 'If the user can get past it by hand, call request_takeover with this URL; otherwise use another source.' : 'Use another source.'}`
@@ -344,9 +413,11 @@ export const MEMORY_FULL_BROWSER = 'No browser opened: the memory of the machine
 export function browserTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const breaker = ctx.hostBreaker ?? new HostBreaker()
+    const allowedSites = ctx.agent.config.browserAllowedSites ?? []
+    const onlySites = allowedSites.length ? ` You may only open these sites (their subdomains included): ${allowedSites.join(', ')}.` : ''
     return {
         browser_navigate: tool({
-            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace to inspect later with vision_analyze.`,
+            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace to inspect later with vision_analyze.${onlySites}`,
             inputSchema: z.object({
                 url: browserUrl.optional().describe('The page to open. Give url or path, not both'),
                 path: z.string().optional().describe('Workspace-relative path of an HTML file to open privately in your own browser, never published'),
@@ -367,6 +438,8 @@ export function browserTools(ctx: RunContext): ToolSet {
                         if (e instanceof NonPublicHostError) return navigationRefused(e, visit.url)
                         throw e
                     }
+                    const outside = outsideAllowedSites(allowedSites, visit.url)
+                    if (outside) return refusedVisit(outside)
                     // Nothing is awaited when there is no window to join, so the lock below is
                     // taken before a session opening right now can take it and be missed.
                     const joining = joinableBrowser(id)
@@ -387,7 +460,7 @@ export function browserTools(ctx: RunContext): ToolSet {
                         let screen: DisplayHold | undefined
                         try {
                             screen = await holdDisplay(id)
-                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id })
+                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id, allowedSites })
                             return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
                         } catch (e) {
                             return navigationFailed(e)

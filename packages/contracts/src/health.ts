@@ -150,6 +150,10 @@ export const ENGINE_CAPABILITY_FOREMAN_VAULT = 'foreman.vault'
 // (`AGENT_KIND_POLICY.foreman`): its activity, its tool switches and its response length included.
 export const ENGINE_CAPABILITY_FOREMAN_AGENT = 'foreman.agent'
 
+// An agent's config keeps `browserAllowedSites`, and its browser holds to them. An older engine drops
+// the field from a PATCH without a word, so the hub only offers the setting to a box that lists this.
+export const ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES = 'browser.allowedSites'
+
 // The engine accepts linked computers on `/remote/ws` and answers `/remote/computers`.
 export const ENGINE_CAPABILITY_REMOTE_COMPUTERS = 'remote.computers'
 

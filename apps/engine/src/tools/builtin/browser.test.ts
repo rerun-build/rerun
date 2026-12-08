@@ -657,7 +657,7 @@ describe('browser_navigate', () => {
 
     it('keeps its own breaker when the run has none', async () => {
         pw.page.status = 429
-        const tools = browserTools({ agent: { id: agentId } } as any)
+        const tools = browserTools({ agent: { id: agentId, config: {} } } as never)
         for (let i = 0; i < 3; i++) await (tools.browser_navigate as any).execute({ url: 'https://rate.example/', timeoutMs: 1000 }, {})
         expect(await (tools.browser_navigate as any).execute({ url: 'https://rate.example/', timeoutMs: 1000 }, {})).toMatch(new RegExp(`^${BLOCKED_SOURCE_PREFIX}`))
         expect(pw.launches).toHaveLength(3)

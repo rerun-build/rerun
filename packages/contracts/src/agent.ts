@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { siteOfInput } from './browser-sites.js'
 import { coworkerLookSchema } from './coworker-look.js'
 import { OPENCODE_DEFAULT_MODEL } from './opencode.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
@@ -203,6 +204,9 @@ export const agentConfigSchema = z.object({
     // Set when the user picks "Always allow" on a spend approval: paid data then runs without asking
     // again, which is what lets a delegate spend credit with nobody watching.
     paidDataAlwaysAllow: z.boolean().default(false),
+    // The sites its browser may open, each with its subdomains (`siteAllows`); empty opens every site.
+    // Only the browser: web_fetch, download and the shell are not held to it.
+    browserAllowedSites: z.array(z.string().refine(site => siteOfInput(site) === site, 'must be a site like yorby.ai')).default([]),
     proactive: proactiveSchema.prefault({}),
     // A self-hosted setting: the X display this agent always draws on (":0", the machine's own
     // screen, or a fixed ":N" the engine starts an Xvfb on). Null takes the engine's DISPLAY, or an

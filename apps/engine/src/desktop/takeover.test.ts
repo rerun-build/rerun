@@ -12,7 +12,8 @@ vi.mock('node:dns/promises', () => ({
 type FakeContext = EventEmitter & { pages: () => Array<{ url: () => string; goto: (url: string) => Promise<void> }>; newPage: () => Promise<unknown>; close: () => Promise<void>; closed: boolean }
 
 const state = vi.hoisted(() => ({
-    launches: [] as Array<{ dir: string; display: string | null; extra: Record<string, unknown>; guards?: Record<string, unknown> }>,
+    launches: [] as Array<{ dir: string; display: string | null; extra: Record<string, unknown>; guards: Record<string, unknown> }>,
+    allowedSites: {} as Record<string, string[]>,
     contexts: [] as unknown[],
     url: 'about:blank',
     launchError: null as Error | null,
@@ -26,7 +27,7 @@ const state = vi.hoisted(() => ({
 }))
 
 vi.mock('../tools/builtin/browser.js', () => ({
-    launchContext: async (dir: string, display: string | null, extra: Record<string, unknown>, guards?: Record<string, unknown>) => {
+    launchContext: async (dir: string, display: string | null, extra: Record<string, unknown>, guards: Record<string, unknown>) => {
         state.launches.push({ dir, display, extra, guards })
         state.beforeLaunch?.()
         if (state.launchError) throw state.launchError
@@ -64,6 +65,7 @@ vi.mock('./session.js', () => ({
     },
 }))
 vi.mock('../lib/logger.js', () => ({ logger: { info() {}, warn() {} } }))
+vi.mock('../agents/loader.js', () => ({ readAgentConfig: async (agentId: string) => ({ browserAllowedSites: state.allowedSites[agentId] ?? [] }) }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { withKeyedLock } = await import('../lib/lock.js')
@@ -83,6 +85,7 @@ beforeEach(() => {
     state.viewers = 0
     state.onGoto = null
     state.beforeLaunch = null
+    state.allowedSites = {}
 })
 
 afterEach(async () => {
@@ -104,6 +107,16 @@ describe('takeover', () => {
         expect(state.url).toBe(url)
     })
 
+    it('holds the window on its screen to the sites of the coworker, read when it opens (RER-784)', async () => {
+        state.allowedSites = { a1: ['yorby.ai'] }
+        await startTakeover('a1', 'https://yorby.ai/')
+        expect(state.launches[0]!.guards).toEqual({ agentId: 'a1', allowedSites: ['yorby.ai'] })
+        await finishTakeover('a1')
+        state.allowedSites = {}
+        await startTakeover('a1')
+        expect(state.launches[1]!.guards).toEqual({ agentId: 'a1', allowedSites: [] })
+    })
+
     it('leaves the window blank rather than on the engine itself (RER-782)', async () => {
         await startTakeover('a1', 'http://127.0.0.1:3000/')
         expect(state.url).toBe('about:blank')
@@ -122,7 +135,7 @@ describe('takeover', () => {
         expect(state.desktops).toEqual(['a1'])
         expect(state.launches[0]!.display).toBe(':42')
         expect(state.launches[0]!.extra).toMatchObject({ viewport: null })
-        expect(state.launches[0]!.guards).toEqual({ agentId: 'a1' })
+        expect(state.launches[0]!.guards).toEqual({ agentId: 'a1', allowedSites: [] })
         expect(activeTakeovers()).toEqual(['a1'])
         expect(state.holds).toBe(1)
 

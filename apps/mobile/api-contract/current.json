@@ -2279,6 +2279,13 @@
                                             "properties": {
                                                 "config": {
                                                     "properties": {
+                                                        "browserAllowedSites": {
+                                                            "default": [],
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "type": "array"
+                                                        },
                                                         "connectionId": {
                                                             "default": null,
                                                             "nullable": true,
