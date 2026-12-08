@@ -1,10 +1,10 @@
+import { coworkerImagesOfWorkspace, hostCoworkerImage } from '@rerun/cloud/organizations.server'
 import { agentKindPolicy, type CoworkerImageRef, type CoworkerLook } from '@rerun/contracts'
 
 import type { AccessedAgent } from '@/app/api/_auth/access'
 import { readAgentLook, setAgentPicture } from '@/app/api/_services/agent.service'
-import { coworkerImagesOfWorkspace, hostCoworkerImage, type ImageFile } from '@/ee/services/organization-coworker-images.service'
 import { AppError } from '@/lib/i18n/action-error'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
+import type { ImageFile } from '@/lib/images/upload'
 
 // The picture of a coworker of a white label workspace: an image of its organization's library, the
 // one uploaded for it, or null for its initials. The Chief of Staff's is its agency's to set.
@@ -26,7 +26,7 @@ export async function wearCoworkerImage(agent: AccessedAgent, imageId: string | 
 
 export async function uploadCoworkerImage(agent: AccessedAgent, file: ImageFile): Promise<CoworkerLook | null> {
     const { organizationId } = await libraryOf(agent)
-    const url = await hostCoworkerImage(createServiceRoleClient(), organizationId, `agents/${agent.id}`, file)
+    const url = await hostCoworkerImage(organizationId, `agents/${agent.id}`, file)
     const image: CoworkerImageRef = { id: `upload-${agent.id}-${Date.now().toString(36)}`.slice(0, 64), url }
     await setAgentPicture(agent.id, { image, upload: image })
     return readAgentLook(agent.id)

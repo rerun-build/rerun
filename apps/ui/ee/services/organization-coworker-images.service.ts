@@ -4,7 +4,7 @@ import { COWORKER_IMAGE_LIMIT, parseCoworkerImageLibrary, type OrganizationCowor
 import type { Database } from '@/app/api/database.types'
 import { BRAND_ICON_ACCEPT } from '@/ee/components/organization/input'
 import { AppError } from '@/lib/i18n/action-error'
-import { uploadPublicImage } from '@/lib/images/upload'
+import { uploadPublicImage, type ImageFile } from '@/lib/images/upload'
 import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -14,8 +14,6 @@ type Client = SupabaseClient<Database>
 const BUCKET = 'coworker-images'
 // Three times the largest portrait, the coworker's card.
 const SIDE = 256
-
-export type ImageFile = { bytes: Uint8Array; type: string }
 
 // Where the Brand page puts a picture before the save that names it.
 export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff'] as const
@@ -27,10 +25,6 @@ export function isHostedOrganizationImage(supabase: Client, organizationId: stri
     const prefix = supabase.storage.from(BUCKET).getPublicUrl(`${organizationId}/${folder}/x.webp`).data.publicUrl.slice(0, -'x.webp'.length)
     const rest = url.startsWith(prefix) ? url.slice(prefix.length) : ''
     return /^[\w-]+\.webp$/.test(rest)
-}
-
-export async function imageFileOf(file: File): Promise<ImageFile> {
-    return { bytes: new Uint8Array(await file.arrayBuffer()), type: file.type }
 }
 
 // Cut to its centred square and stored in the organization's folder of the public bucket.

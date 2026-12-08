@@ -1,6 +1,8 @@
 import type { User } from '@supabase/supabase-js'
-import type { Brand } from '@rerun/contracts'
+import type { Brand, OrganizationCoworkerImage } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
+
+import type { ImageFile } from '@/lib/images/upload'
 
 // No organization in this build: every workspace carries Rerun's own brand, every host is Rerun's, and
 // nobody's account is tied to the team of one. No 'server-only', like its Rerun Cloud twin: the emails
@@ -80,6 +82,15 @@ export async function restartOrganizationMachine(_workspaceId: number): Promise<
 }
 
 export type NewOrganization = { organizationId: string; name: string; slug: string; workspaces: number; email: string | null; ownerMissing: boolean }
+
+// No workspace answers to an organization here, so none has a library of coworker images.
+export async function coworkerImagesOfWorkspace(_workspaceId: number): Promise<{ organizationId: string; images: OrganizationCoworkerImage[] } | null> {
+    return null
+}
+
+export async function hostCoworkerImage(_organizationId: string, _folder: string, _file: ImageFile): Promise<string> {
+    throw new Error(NO_ORGANIZATIONS)
+}
 
 // Who would be told: nobody runs organizations here.
 export async function announceNewOrganization(_organization: NewOrganization): Promise<void> {}

@@ -7,6 +7,12 @@ const IMMUTABLE_CACHE_CONTROL = '31536000'
 
 const DEFAULT_MAX_SIZE = 1600
 
+export type ImageFile = { bytes: Uint8Array; type: string }
+
+export async function imageFileOf(file: File): Promise<ImageFile> {
+    return { bytes: new Uint8Array(await file.arrayBuffer()), type: file.type }
+}
+
 export type PublicImageOptions = {
     maxSize?: number
     // Downscaling from a much larger source softens the edges; a light pass gets the bite back.
