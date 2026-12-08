@@ -144,6 +144,8 @@ The open standard Rerun apps are built on. When the library does not have what y
 
 One execution of a coworker. It starts when you send a message, when a routine fires, when a webhook is called, or when another coworker calls it. It ends when the coworker is done, when it fails, when you cancel it, or when it pauses to ask you something.
 
+A run also stops by itself when the coworker calls the same tool 20 times in a row with the same input and gets the same answer each time: some models, often the smaller ones, can go round in circles like this for hours. The chat says the coworker got stuck in a loop and offers to switch model or try again.
+
 Every run records its steps, its tool calls, its tokens, its cost and who started it. Read them in the **Monitoring** and **Logs** tabs of the coworker's **Activity** screen, for every coworker at once in [Usage](/usage), or with [`get_run`](/api/tools/runs#get_run).
 
 ## Session

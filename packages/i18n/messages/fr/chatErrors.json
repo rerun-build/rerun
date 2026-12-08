@@ -27,7 +27,8 @@
         "machine_memory": "Mémoire de la machine pleine",
         "machine_disk": "Disque de la machine plein",
         "machine_busy": "Machine trop occupée",
-        "machine_starting": "Machine en cours de démarrage"
+        "machine_starting": "Machine en cours de démarrage",
+        "tool_loop": "Coworker bloqué dans une boucle"
     },
     "messages": {
         "budget": "Crédits {brand} épuisés pour cette période. Ajoutez des crédits ou attendez la remise à zéro mensuelle.",
@@ -42,7 +43,8 @@
         "machine_memory": "La mémoire de votre machine s’est remplie et une commande a été arrêtée. Fermez les navigateurs dont les coworkers n’ont plus besoin, donnez-leur des étapes plus petites, ou passez à une machine plus grande.",
         "machine_disk": "Le disque de votre machine est plein : plus rien ne peut être enregistré. Supprimez les fichiers dont les coworkers n’ont plus besoin, ou ajoutez du stockage.",
         "machine_busy": "Votre machine était trop occupée pour répondre à temps : trop de choses y tournent à la fois. Réessayez dans un instant, ou passez à une machine plus grande.",
-        "machine_starting": "Votre machine redémarre et n’est pas encore prête. Réessayez dans un instant."
+        "machine_starting": "Votre machine redémarre et n’est pas encore prête. Réessayez dans un instant.",
+        "tool_loop": "Le coworker répétait le même appel et recevait la même réponse, l’exécution a donc été arrêtée. Passez à un modèle plus puissant, ou reformulez votre demande."
     },
     "limits": {
         "titles": {

@@ -3,7 +3,7 @@ import { RERUN_BUDGET_ERROR_CODE } from './run-errors.js'
 
 // What the chat can say something useful about. `generic` is the catch-all, and still gets a block
 // of its own rather than the raw provider text.
-export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'session_archived' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'machine_starting' | 'generic'
+export type ChatErrorKind = 'budget' | 'usage_limit' | 'unauthorized' | 'overloaded' | 'context_window' | 'provider_error' | 'thinking_replay' | 'interrupted' | 'run_in_flight' | 'session_gone' | 'session_archived' | 'machine_memory' | 'machine_disk' | 'machine_busy' | 'machine_starting' | 'tool_loop' | 'generic'
 
 // The AI SDK throws `new Error(await response.text())` on a failed /api/chat request, so
 // what reaches the UI is the raw response body: the `Response.json({ error })` envelope of
@@ -170,6 +170,7 @@ export function classifyChatError(message: string): ChatErrorKind {
     // Anthropic refusing a thinking block the engine replayed against another tool list: the engine
     // built the request wrong, so another model fails the same way while a fresh run starts clean.
     if (THINKING_REPLAY_REJECTED.test(m)) return 'thinking_replay'
+    if (TOOL_LOOP.test(m)) return 'tool_loop'
     if (isRerunCreditRefusal(m)) return 'budget'
     if (m.includes('run_in_flight')) return 'run_in_flight'
     if (m.includes(SESSION_ARCHIVED)) return 'session_archived'

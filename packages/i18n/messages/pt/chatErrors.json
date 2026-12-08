@@ -27,7 +27,8 @@
         "machine_memory": "Memória da máquina cheia",
         "machine_disk": "Disco da máquina cheio",
         "machine_busy": "Máquina ocupada demais",
-        "machine_starting": "Máquina iniciando"
+        "machine_starting": "Máquina iniciando",
+        "tool_loop": "Coworker preso em um loop"
     },
     "messages": {
         "budget": "Os créditos {brand} deste período acabaram. Adicione créditos ou aguarde a renovação mensal.",
@@ -42,7 +43,8 @@
         "machine_memory": "A memória da sua máquina encheu e um comando foi interrompido. Feche os navegadores de que os coworkers não precisam mais, dê etapas menores a eles ou passe para uma máquina maior.",
         "machine_disk": "O disco da sua máquina está cheio: nada mais pode ser salvo. Apague os arquivos de que os coworkers não precisam mais ou adicione armazenamento.",
         "machine_busy": "Sua máquina estava ocupada demais para responder a tempo: há coisas demais rodando ao mesmo tempo. Tente de novo em instantes ou passe para uma máquina maior.",
-        "machine_starting": "Sua máquina está reiniciando e ainda não está pronta. Tente de novo em instantes."
+        "machine_starting": "Sua máquina está reiniciando e ainda não está pronta. Tente de novo em instantes.",
+        "tool_loop": "O coworker repetia a mesma chamada e recebia a mesma resposta, então a execução foi interrompida. Mude para um modelo mais forte ou reformule seu pedido."
     },
     "limits": {
         "titles": {

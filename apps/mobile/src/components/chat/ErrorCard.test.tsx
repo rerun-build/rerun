@@ -8,6 +8,7 @@ const SIGNED_OUT = 'claude 401: {"type":"error","error":{"type":"authentication_
 const SESSION_LIMIT = "You've hit your session limit · resets 4pm"
 const CREDITS = '402 Payment Required: {"error":"rerun_budget_exhausted"}'
 const THINKING_REPLAY = 'ProviderRefusedError: Provider returned error: messages.1.content.0: Invalid `signature` in `thinking` block. The block is bound to a different conversation.'
+const TOOL_LOOP = 'Stopped: the coworker called mcp_search 20 times in a row with the same input and got the same answer each time.'
 
 const actions = () => ({ onRetry: jest.fn(), onReconnect: jest.fn(), onSwitchModel: jest.fn(), onConnect: jest.fn() })
 
@@ -42,6 +43,15 @@ describe('ErrorCard', () => {
         expect(screen.queryByText('Switch model')).toBeNull()
         await fireEvent.press(screen.getByText('Try again'))
         expect(handlers.onRetry).toHaveBeenCalled()
+    })
+
+    it('offers a stronger model and a retry to a run stopped in a loop', async () => {
+        const handlers = actions()
+        await render(<ErrorCard message={TOOL_LOOP} {...handlers} />)
+        expect(screen.getByText('Coworker stuck in a loop')).toBeTruthy()
+        expect(screen.getByText('Try again')).toBeTruthy()
+        await fireEvent.press(screen.getByText('Switch model'))
+        expect(handlers.onSwitchModel).toHaveBeenCalled()
     })
 
     it('falls back to Try again where the screen offers no fix', async () => {

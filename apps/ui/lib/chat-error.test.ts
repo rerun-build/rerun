@@ -53,6 +53,22 @@ describe('machine errors', () => {
     })
 })
 
+describe('a run stopped in a loop', () => {
+    // The engine's `ToolLoopError`, as it is stored on the run (RER-817).
+    const LOOP = 'Stopped: the coworker called mcp_search 20 times in a row with the same input and got the same answer each time.'
+
+    it('says the coworker was stuck, and offers a stronger model rather than the bare sentence', () => {
+        expect(classifyChatError(LOOP)).toBe('tool_loop')
+        expect(classifyChatError(`Error: ${LOOP}`)).toBe('tool_loop')
+        expect(chatErrorTitle('tool_loop', LOOP)).toBe('Coworker stuck in a loop')
+        expect(friendlyError(LOOP)).toMatch(/same call and getting the same answer.*stronger model/)
+    })
+
+    it('is not mistaken for an expired sign-in when the tool is named after one', () => {
+        expect(classifyChatError('Stopped: the coworker called github_unauthorized_check 20 times in a row with the same input and got the same answer each time.')).toBe('tool_loop')
+    })
+})
+
 describe('friendlyError', () => {
     it('falls back to a generic message when the error carries no text', () => {
         expect(friendlyError('')).toBe('Something went wrong. Try sending your message again.')

@@ -27,7 +27,8 @@
         "machine_memory": "Makinenin belleği dolu",
         "machine_disk": "Makinenin diski dolu",
         "machine_busy": "Makine çok meşgul",
-        "machine_starting": "Makine başlatılıyor"
+        "machine_starting": "Makine başlatılıyor",
+        "tool_loop": "Coworker bir döngüye takıldı"
     },
     "messages": {
         "budget": "Bu dönemin {brand} kredileri tükendi. Kredi ekleyin veya aylık yenilenmeyi bekleyin.",
@@ -42,7 +43,8 @@
         "machine_memory": "Makinenizin belleği doldu ve bir komut durduruldu. Coworker'ların artık ihtiyaç duymadığı tarayıcıları kapatın, onlara daha küçük adımlar verin ya da daha büyük bir makineye geçin.",
         "machine_disk": "Makinenizin diski dolu, artık hiçbir şey kaydedilemiyor. Coworker'ların artık ihtiyaç duymadığı dosyaları silin ya da depolama ekleyin.",
         "machine_busy": "Makineniz zamanında yanıt veremeyecek kadar meşguldü: aynı anda çok fazla şey çalışıyor. Birazdan tekrar deneyin ya da daha büyük bir makineye geçin.",
-        "machine_starting": "Makineniz yeniden başlıyor ve henüz hazır değil. Birazdan tekrar deneyin."
+        "machine_starting": "Makineniz yeniden başlıyor ve henüz hazır değil. Birazdan tekrar deneyin.",
+        "tool_loop": "Coworker aynı çağrıyı tekrarlayıp aynı yanıtı aldığı için çalıştırma durduruldu. Daha güçlü bir modele geçin veya isteğinizi yeniden yazın."
     },
     "limits": {
         "titles": {

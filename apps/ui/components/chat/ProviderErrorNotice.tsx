@@ -4,7 +4,7 @@ import { NoticeActions, type NoticeAction } from '@/components/chat/NoticeAction
 import { Icon } from '@/components/ui/icon'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { BorderBeam } from '@rerun/ui'
-import { AlertTriangleIcon, ArchiveIcon, GaugeIcon, InboxIcon, MessagePlusIcon, MessageSquareIcon, PlugIcon, RotateCwIcon, ScrollTextIcon, ServerIcon, SquareIcon, UnplugIcon } from '@/lib/icons'
+import { AlertTriangleIcon, ArchiveIcon, GaugeIcon, InboxIcon, MessagePlusIcon, MessageSquareIcon, PlugIcon, RefreshCcwIcon, RotateCwIcon, ScrollTextIcon, ServerIcon, SquareIcon, UnplugIcon } from '@/lib/icons'
 import { chatErrorTitle, describeSubscriptionLimit, friendlyError, isAnthropicKeyNotScoped, type ChatErrorCopy, type ChatErrorKind } from '@/lib/chat-error'
 import { SUBSCRIPTION_PLAN_PROVIDERS } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
@@ -35,6 +35,7 @@ const ICONS: Record<NoticeKind, ComponentType<{ className?: string }>> = {
     machine_disk: ServerIcon,
     machine_busy: ServerIcon,
     machine_starting: ServerIcon,
+    tool_loop: RefreshCcwIcon,
     generic: AlertTriangleIcon,
 }
 
@@ -109,7 +110,7 @@ export function ProviderErrorNotice({ kind, message, onSwitchModel, switchDisabl
     // thinking replay is the engine's, and a fresh run does not carry it. A busy machine or a full
     // memory clears up as the load drops, a machine that restarts is back in a moment; a full disk
     // stays full until someone frees it.
-    if ((kind === 'overloaded' || kind === 'generic' || kind === 'thinking_replay' || kind === 'machine_busy' || kind === 'machine_starting' || kind === 'machine_memory') && onRetry) {
+    if ((kind === 'overloaded' || kind === 'generic' || kind === 'thinking_replay' || kind === 'machine_busy' || kind === 'machine_starting' || kind === 'machine_memory' || kind === 'tool_loop') && onRetry) {
         actions.push({
             key: 'retry',
             leading: <Icon icon={RotateCwIcon} size="sm" />,
@@ -120,7 +121,7 @@ export function ProviderErrorNotice({ kind, message, onSwitchModel, switchDisabl
         })
     }
     const switchModel = onSwitchModel ?? onOpenConnections
-    if ((kind === 'usage_limit' || kind === 'provider_error' || kind === 'context_window' || kind === 'overloaded' || kind === 'generic') && switchModel) {
+    if ((kind === 'usage_limit' || kind === 'provider_error' || kind === 'context_window' || kind === 'overloaded' || kind === 'tool_loop' || kind === 'generic') && switchModel) {
         actions.push({
             key: 'switch',
             leading: <Icon icon={GaugeIcon} size="sm" />,
