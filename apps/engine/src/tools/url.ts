@@ -36,8 +36,17 @@ export class EngineAddressError extends NonPublicHostError {
     }
 }
 
-// The browser opens the apps the coworker runs on its own machine, and public hosts.
+// The files of the coworker's workspace, served to its own browser by the browser itself: Chromium
+// never looks a *.localhost name up, and nothing listens behind it (RER-755).
+export const WORKSPACE_PREVIEW_ORIGIN = 'http://workspace.localhost'
+
+export function isWorkspacePreview(url: string): boolean {
+    return URL.canParse(url) && new URL(url).origin === WORKSPACE_PREVIEW_ORIGIN
+}
+
+// The browser opens the apps the coworker runs on its own machine, the files of its workspace, and public hosts.
 export async function assertOpenableUrl(url: string): Promise<void> {
+    if (isWorkspacePreview(url)) return
     if (isHttpUrl(url) && isEngineAddress(url)) throw new EngineAddressError(url)
     if (isHttpUrl(url) && isLoopbackSpelling(url)) return
     await assertPublicUrl(url)

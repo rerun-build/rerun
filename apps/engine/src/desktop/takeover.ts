@@ -83,7 +83,7 @@ export async function startTakeover(agentId: string, url?: string, { endWhenUnwa
         let watch: NodeJS.Timeout | undefined
         let unwatchedChecks = 0
         try {
-            context = await launchContext(browserProfileDir(agentId), display, { viewport: null, args: ['--start-maximized'], env: { RERUN_AGENT_ID: agentId, ...INTERACTIVE_ENV } })
+            context = await launchContext(browserProfileDir(agentId), display, { viewport: null, args: ['--start-maximized'], env: { RERUN_AGENT_ID: agentId, ...INTERACTIVE_ENV } }, { agentId })
             context.once('close', finish)
             const page = context.pages()[0] ?? (await context.newPage())
             if (url && (await openable(url))) await page.goto(url, { waitUntil: 'domcontentloaded', timeout: OPEN_TIMEOUT_MS }).catch(() => {})

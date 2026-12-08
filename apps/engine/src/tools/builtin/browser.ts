@@ -1,5 +1,5 @@
-import { mkdir, readFile, rm } from 'node:fs/promises'
-import { dirname, resolve } from 'node:path'
+import { mkdir, readFile, rm, stat } from 'node:fs/promises'
+import { dirname, join, relative, resolve } from 'node:path'
 import { chromium, type BrowserContext, type Page, type Response as PageResponse } from 'patchright'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
@@ -8,12 +8,12 @@ import { HostBreaker, hostOf, isFailureStatus, withHostBreaker, type HostAttempt
 import { detectBotWall, type BotWall } from '../bot-wall.js'
 import { holdDisplay, type DisplayHold } from '../virtual-display.js'
 import { offersTakeover } from './hitl.js'
-import { browserProfileDir } from '../../config/paths.js'
+import { browserProfileDir, workspaceDir } from '../../config/paths.js'
 import { memoryIsFull } from '../../runtime/resources/monitor.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { withKeyedLock } from '../../lib/lock.js'
 import { NonPublicHostError, isHttpUrl, resolvesToPublicAddresses } from '../../lib/public-fetch.js'
-import { EngineAddressError, assertOpenableUrl, isEngineAddress, isLoopbackSpelling, publicHttpUrl } from '../url.js'
+import { EngineAddressError, WORKSPACE_PREVIEW_ORIGIN, assertOpenableUrl, isEngineAddress, isLoopbackSpelling, isWorkspacePreview } from '../url.js'
 import type { RunContext } from '../../runtime/context.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
@@ -37,6 +37,9 @@ const SOFTWARE_WEBGL_ARG = '--enable-unsafe-swiftshader'
 // Served by an extension installed in the profile, never by the network: a web page only reaches the
 // files that extension exposes to it, as in any Chrome. Aborting them left the extension blank (RER-633).
 const EXTENSION_SCHEME = 'chrome-extension:'
+const INDEX_FILE = 'index.html'
+// route.fulfill reads the whole file into the engine's memory and sends it base64-encoded.
+const MAX_PREVIEW_FILE_BYTES = 50 * 1024 * 1024
 
 const CONSENT_SELECTORS = [
     '#L2AGLb',
@@ -51,32 +54,84 @@ const CONSENT_BUTTON_NAME = /^(accept all|accept|allow all|i agree|agree|tout ac
 
 type LaunchOptions = NonNullable<Parameters<typeof chromium.launchPersistentContext>[1]>
 type RouteHandler = Parameters<BrowserContext['route']>[1]
-type ContextGuards = { blockHeavyResources?: boolean }
+// agentId: whose workspace http://workspace.localhost serves; without it, that address stays closed.
+type ContextGuards = { blockHeavyResources?: boolean; agentId?: string }
 type PageRequest = ReturnType<Parameters<RouteHandler>[0]['request']>
 
 function requestingPage(request: PageRequest): { url: string; isMainFrame: boolean } | null {
     try {
         const frame = request.frame()
-        return { url: frame.url(), isMainFrame: frame.parentFrame() === null }
+        const parent = frame.parentFrame()
+        // A sub-frame loading its first document has no URL yet: the page that frames it asks for it.
+        return { url: frame.url() || parent?.url() || '', isMainFrame: parent === null }
     } catch {
         return null
     }
 }
 
-// An app running on the machine, opened in the tab, or anything that app asks for itself. A page
-// from the internet does not reach it with a fetch, an asset, a frame or a POST. It can still send
-// the tab there with a GET (a link, a script, a GET form): the route cannot tell it from the address bar.
-// The first request of a tab just opened (target="_blank", window.open) has no frame yet.
-function reachesLoopbackOnItsOwn(request: PageRequest): boolean {
+const isOnTheMachine = (url: string): boolean => isLoopbackSpelling(url) || isWorkspacePreview(url)
+
+// An app running on the machine or a file of the workspace, opened in the tab, or anything that page
+// asks for itself. A page from the internet does not reach them with a fetch, an asset, a frame or a
+// POST. It can still send the tab there with a GET (a link, a script, a GET form): the route cannot
+// tell it from the address bar. The first request of a tab just opened (target="_blank", window.open)
+// has no frame yet.
+function reachesTheMachineOnItsOwn(request: PageRequest): boolean {
     const page = requestingPage(request)
     if (!page) return request.isNavigationRequest() && request.method() === 'GET'
-    return isLoopbackSpelling(page.url) || (page.isMainFrame && request.isNavigationRequest() && request.method() === 'GET')
+    return isOnTheMachine(page.url) || (page.isMainFrame && request.isNavigationRequest() && request.method() === 'GET')
+}
+
+// Chromium sends every *.localhost name to the machine itself without asking DNS, so where the name
+// resolves says nothing: only the workspace address is served, the others are closed.
+const spellsLocalhostName = (url: string): boolean => new URL(url).hostname.endsWith('.localhost')
+
+const workspacePathOf = (url: string): string => decodeURIComponent(new URL(url).pathname).replace(/^\/+/, '')
+
+// The engine keeps under .rerun/ every page the browser read, scripts included, at a path anyone can
+// guess: served, such a page would run in this origin and read the whole workspace. Hidden files
+// (.env, .git) have no place in a preview either.
+const isHidden = (path: string): boolean => path.split('/').some(segment => segment.startsWith('.') && segment !== '.')
+
+async function previewFileOf(agentId: string, path: string): Promise<{ file: string; size: number } | null> {
+    try {
+        const file = await resolveInWorkspace(agentId, path || '.')
+        const info = await stat(file)
+        if (info.isFile()) return { file, size: info.size }
+        if (!info.isDirectory()) return null
+        const index = await resolveInWorkspace(agentId, join(path, INDEX_FILE))
+        const indexInfo = await stat(index)
+        return indexInfo.isFile() ? { file: index, size: indexInfo.size } : null
+    } catch {
+        return null
+    }
+}
+
+type PreviewResponse = { path: string } | { status: number; contentType: string; body: string }
+
+// A folder serves its index.html. Missing, hidden, outside the workspace, or reached through a link
+// that leaves it: 404. Too large to pass through the engine's memory: 413.
+async function workspaceResponse(agentId: string, url: string): Promise<PreviewResponse> {
+    const { pathname } = new URL(url)
+    const notFound = { status: 404, contentType: 'text/plain', body: `No file ${pathname} in your workspace (hidden files and folders, whose name starts with a dot, are not served).` }
+    let path: string
+    try {
+        path = workspacePathOf(url)
+    } catch {
+        return notFound
+    }
+    if (isHidden(path)) return notFound
+    const found = await previewFileOf(agentId, path)
+    if (!found) return notFound
+    if (found.size > MAX_PREVIEW_FILE_BYTES) return { status: 413, contentType: 'text/plain', body: `${pathname} is over ${MAX_PREVIEW_FILE_BYTES / 1024 / 1024} MB, too large to preview.` }
+    return { path: found.file }
 }
 
 // Every request of the context, main document, redirect hop, sub-frame or asset, goes to a public
 // host over http(s), judged by where its name resolves. One verdict per hostname for the life of the context.
-// The apps of the machine itself are the exception: see reachesLoopbackOnItsOwn.
-export function publicRequestsOnly({ blockHeavyResources = false }: ContextGuards = {}): RouteHandler {
+// The apps of the machine itself are the exception: see reachesTheMachineOnItsOwn.
+// The files of the agent's workspace are served from its disk at http://workspace.localhost, under the same rule.
+export function publicRequestsOnly({ blockHeavyResources = false, agentId }: ContextGuards = {}): RouteHandler {
     const verdicts = new Map<string, Promise<boolean>>()
     const allowed = (hostname: string): Promise<boolean> => {
         const known = verdicts.get(hostname)
@@ -89,8 +144,13 @@ export function publicRequestsOnly({ blockHeavyResources = false }: ContextGuard
         const request = route.request()
         const url = request.url()
         if (url.startsWith(EXTENSION_SCHEME)) return route.continue()
-        if (!isHttpUrl(url) || isEngineAddress(url)) return route.abort('blockedbyclient')
-        const reachable = isLoopbackSpelling(url) ? reachesLoopbackOnItsOwn(request) : await allowed(new URL(url).hostname)
+        if (isWorkspacePreview(url)) {
+            if (!agentId || !reachesTheMachineOnItsOwn(request)) return route.abort('blockedbyclient')
+            if (blockHeavyResources && BLOCKED_RESOURCE_TYPES.has(request.resourceType())) return route.abort()
+            return route.fulfill(await workspaceResponse(agentId, url))
+        }
+        if (!isHttpUrl(url) || isEngineAddress(url) || spellsLocalhostName(url)) return route.abort('blockedbyclient')
+        const reachable = isLoopbackSpelling(url) ? reachesTheMachineOnItsOwn(request) : await allowed(new URL(url).hostname)
         if (!reachable) return route.abort('blockedbyclient')
         if (blockHeavyResources && BLOCKED_RESOURCE_TYPES.has(request.resourceType())) return route.abort()
         return route.continue()
@@ -239,9 +299,27 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
 
 const navigationFailed = (e: unknown): HostAttempt => ({ text: `Navigation failed: ${(e as Error).message}`, failed: true })
 const navigationRefused = (e: NonPublicHostError, url: string): HostAttempt => ({
-    text: e instanceof EngineAddressError ? `Navigation refused: ${e.message}` : `Navigation refused: ${e.message} (${url}), only http and https URLs on public hosts or on this machine (127.0.0.1, localhost) are accepted.`,
+    text: e instanceof EngineAddressError ? `Navigation refused: ${e.message}` : `Navigation refused: ${e.message} (${url}), only http and https URLs on public hosts or on this machine (127.0.0.1, localhost) are accepted, and the files of your workspace through path.`,
     failed: false,
 })
+
+const BROWSER_URL_MESSAGE = 'only http and https URLs are accepted; to open a file of your workspace, give its workspace-relative path in path'
+const browserUrl = z.string().url().refine(isHttpUrl, { message: BROWSER_URL_MESSAGE })
+
+type NavigateInput = Omit<Visit, 'url'> & { url?: string; path?: string }
+
+// Whatever form the path comes in, the address is the file's place in the workspace; one outside it is null.
+// A folder ends in a slash, so the styles and images next to its index.html resolve inside it.
+async function workspacePreviewUrl(agentId: string, path: string): Promise<string | null> {
+    try {
+        const resolved = await resolveInWorkspace(agentId, path)
+        const file = relative(workspaceDir(agentId), resolved)
+        const folder = file && (await stat(resolved).catch(() => null))?.isDirectory() ? '/' : ''
+        return `${WORKSPACE_PREVIEW_ORIGIN}/${file.split('/').map(encodeURIComponent).join('/')}${folder}`
+    } catch {
+        return null
+    }
+}
 
 const originOf = (url: string): string | null => (URL.canParse(url) ? new URL(url).origin : null)
 const withoutHash = (url: string): string => Object.assign(new URL(url), { hash: '' }).href
@@ -254,7 +332,8 @@ async function readInOpenBrowser(ctx: RunContext, context: BrowserContext, visit
         const tab = context.pages().findLast(page => originOf(page.url()) === originOf(visit.url))
         if (!tab) return await readPage(ctx, await context.newPage(), visit)
         await tab.bringToFront()
-        return await readPage(ctx, tab, visit, { reload: withoutHash(tab.url()) !== withoutHash(visit.url) })
+        // A file of the workspace is opened again to see what changed in it.
+        return await readPage(ctx, tab, visit, { reload: isWorkspacePreview(visit.url) || withoutHash(tab.url()) !== withoutHash(visit.url) })
     } catch (e) {
         return navigationFailed(e)
     }
@@ -267,15 +346,20 @@ export function browserTools(ctx: RunContext): ToolSet {
     const breaker = ctx.hostBreaker ?? new HostBreaker()
     return {
         browser_navigate: tool({
-            description: 'Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works. Optionally save a screenshot into your workspace to inspect later with vision_analyze.',
+            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace to inspect later with vision_analyze.`,
             inputSchema: z.object({
-                url: publicHttpUrl,
+                url: browserUrl.optional().describe('The page to open. Give url or path, not both'),
+                path: z.string().optional().describe('Workspace-relative path of an HTML file to open privately in your own browser, never published'),
                 screenshotPath: z.string().optional().describe('Workspace-relative path to save a full-page PNG screenshot'),
                 links: z.boolean().default(false).describe('Also list the links on the page (text and URL), e.g. to open the results of a search'),
                 timeoutMs: z.number().int().positive().max(120_000).default(30_000),
             }),
-            execute: async (visit: Visit) => {
-                const host = hostOf(visit.url)
+            execute: async ({ url, path, ...rest }: NavigateInput) => {
+                if (!url === !path) return 'Give url (a web page) or path (a file of your workspace), one of the two.'
+                const target = path ? await workspacePreviewUrl(id, path) : url!
+                if (!target) return `Navigation refused: ${path} is not in your workspace.`
+                const visit: Visit = { ...rest, url: target }
+                const host = isWorkspacePreview(target) ? null : hostOf(target)
                 return withHostBreaker(breaker, host ? [host] : [], async (): Promise<HostAttempt> => {
                     try {
                         await assertOpenableUrl(visit.url)
@@ -303,7 +387,7 @@ export function browserTools(ctx: RunContext): ToolSet {
                         let screen: DisplayHold | undefined
                         try {
                             screen = await holdDisplay(id)
-                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath })
+                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id })
                             return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
                         } catch (e) {
                             return navigationFailed(e)

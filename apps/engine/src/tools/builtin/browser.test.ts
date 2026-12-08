@@ -286,13 +286,13 @@ describe('browser_navigate', () => {
         const schema = (browserTools(ctxWith()).browser_navigate as any).inputSchema
         const result = schema.safeParse({ url, timeoutMs: 1000 })
         expect(result.success).toBe(false)
-        expect(JSON.stringify(result.error?.issues)).toContain('only http and https URLs on public hosts are accepted')
+        expect(JSON.stringify(result.error?.issues)).toContain('only http and https URLs are accepted; to open a file of your workspace, give its workspace-relative path in path')
         expect(schema.safeParse({ url: 'https://example.com/', timeoutMs: 1000 }).success).toBe(true)
     })
 
     it.each(['file:///etc/passwd', 'http://10.0.0.5:8765/', 'http://169.254.169.254/latest/meta-data/', 'http://internal.example/admin', 'http://rebound.example:8765/'])('refuses %s before opening a browser, as a result the model reads', async url => {
         const out = await navigate(ctxWith(), { url })
-        expect(out).toMatch(/^Navigation refused: .* is not a public host \(.*\), only http and https URLs on public hosts or on this machine \(127\.0\.0\.1, localhost\) are accepted\.$/)
+        expect(out).toMatch(/^Navigation refused: .* is not a public host \(.*\), only http and https URLs on public hosts or on this machine \(127\.0\.0\.1, localhost\) are accepted, and the files of your workspace through path\.$/)
         expect(out).not.toContain('failed in this run')
         expect(pw.launches).toEqual([])
         expect(pw.gotos).toEqual([])
