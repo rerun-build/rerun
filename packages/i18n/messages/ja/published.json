@@ -1,0 +1,141 @@
+{
+    "access": {
+        "short": {
+            "public": "公開",
+            "workspace": "ワークスペース",
+            "password": "パスワード",
+            "invited": "招待者"
+        },
+        "hint": {
+            "public": "サインイン不要",
+            "workspace": "サインインしたメンバーのみ",
+            "password": "訪問者は一度入力するだけ",
+            "invited": "訪問者がメールアドレスを確認"
+        },
+        "label": {
+            "public": "リンクを知っている全員",
+            "workspace": "{workspace}のメンバー",
+            "password": "パスワードを知っている全員",
+            "invited": "招待した人のみ"
+        },
+        "anyoneAt": "{domain}の全員",
+        "workspaceFallback": "ワークスペース"
+    },
+    "gate": {
+        "madeWith": "{brand}で作成",
+        "locked": "{workspace}のページ（ロック中）",
+        "code": "コード",
+        "switchAccount": "アカウントを切り替え"
+    },
+    "viewer": {
+        "download": "ダウンロード",
+        "report": "報告",
+        "updated": "{when}に更新",
+        "slides": "{count, plural, other {#枚のスライド}}",
+        "page": "{page}ページ",
+        "previousSlide": "前のスライド",
+        "nextSlide": "次のスライド"
+    },
+    "csv": {
+        "meta": "{rows, plural, other {#行}}{truncated, select, true {+} other {}} · {columns, plural, other {#列}}",
+        "truncated": "最初の{rows, plural, other {#行}}を表示しています。残りはファイルをダウンロードしてください。"
+    },
+    "row": {
+        "more": "その他",
+        "open": "開く",
+        "copyLink": "リンクをコピー",
+        "shareSettings": "共有設定",
+        "unpublish": "公開停止",
+        "unpublishFailed": "公開を停止できませんでした"
+    },
+    "unpublishConfirm": {
+        "title": "{title}の公開を停止しますか？",
+        "description": "リンクを持っている全員に対して、リンクはすぐに使えなくなります。",
+        "confirm": "公開停止"
+    },
+    "panel": {
+        "emptyTitle": "公開されたものはまだありません",
+        "emptyDescription": "{agent}が共有したページ、レポート、ファイルがここに表示されます。",
+        "updated": "{when}に更新",
+        "copyLink": "リンクをコピー"
+    },
+    "list": {
+        "filterAll": "すべて {count}",
+        "emptyTitle": "公開されたものはまだありません",
+        "emptyDescription": "コワーカーが共有したページ、レポート、ファイルがここに表示されます。",
+        "fallbackCoworker": "コワーカー"
+    },
+    "chat": {
+        "unpublished": "公開停止済み",
+        "updateFailed": "リンクを更新できませんでした",
+        "copy": "コピー",
+        "open": "開く",
+        "fallbackCoworker": "コワーカー",
+        "asksPublic": "{coworker}は、リンクを知っている全員が開けるようにしたいと考えています",
+        "keepPrivate": "非公開のままにする",
+        "makePublic": "公開する",
+        "madePublicByYou": "あなたが公開しました",
+        "madePublic": "公開済み",
+        "keptFor": "{workspace}のメンバー限定のまま"
+    },
+    "share": {
+        "title": "共有",
+        "description": "このページを開ける人と、ページがデータに対してできること。",
+        "updateFailed": "リンクを更新できませんでした",
+        "unpublishFailed": "公開を停止できませんでした",
+        "unpublish": "公開停止",
+        "publicOff": "{workspace}ではオフになっています",
+        "noEmail": "このサーバーはメールを送信しません",
+        "passwordSet": "パスワード設定済み",
+        "setPassword": "パスワードを設定",
+        "password": "パスワード",
+        "invitePlaceholder": "メールアドレスまたは@company.com",
+        "invite": "メールアドレスやドメインを招待",
+        "removeInvite": "{entry}を削除",
+        "copyLink": "リンクをコピー",
+        "copied": "コピーしました",
+        "data": {
+            "title": "ライブデータ",
+            "empty": "このページは公開時点の内容を表示します。",
+            "addTable": "テーブルを追加",
+            "rows": "{count, plural, other {#行}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "ワークスペース",
+            "grant": {
+                "read": {
+                    "label": "閲覧可",
+                    "hint": "訪問者は行をリアルタイムで閲覧できます"
+                },
+                "write": {
+                    "label": "閲覧・追加可",
+                    "hint": "訪問者は行の追加や編集もできます"
+                },
+                "off": {
+                    "label": "アクセス不可",
+                    "hint": "ページはこのテーブルを参照できません"
+                }
+            },
+            "publicWrite": "リンクを知っている全員が、このページのテーブルに行を追加できます。",
+            "updateFailed": "このページがデータに対してできることを変更できませんでした",
+            "loadFailed": "このワークスペースのテーブルを読み込めませんでした"
+        }
+    },
+    "policy": {
+        "label": "公開リンク",
+        "people": {
+            "title": "リンクを公開できるのは人のみ",
+            "hint": "コワーカーは{workspace}向けに公開し、一般公開の前に確認します"
+        },
+        "anyone": {
+            "title": "コワーカーもリンクを公開できる",
+            "hint": "アクセス範囲はコワーカー自身が選びます"
+        },
+        "never": {
+            "title": "一般公開しない",
+            "hint": "ワークスペース、パスワード、招待者向けのリンクのみ"
+        },
+        "turnOffTitle": "公開リンクをオフにしますか？",
+        "turnOffDescription": "{count, plural, other {保存すると、#件の公開リンクが{workspace}のメンバー限定に切り替わります。}}",
+        "turnOff": "オフにする"
+    }
+}

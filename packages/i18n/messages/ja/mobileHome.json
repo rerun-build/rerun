@@ -1,0 +1,179 @@
+{
+    "title": "コワーカー",
+    "loadFailed": "コワーカーを読み込めませんでした。",
+    "retry": "再試行",
+    "empty": "コワーカーはまだいません。",
+    "loadingCoworkers": "コワーカーを読み込み中",
+    "newCoworker": "新しいコワーカー",
+    "untitledBox": "無題のBox",
+    "teammate": "チームメイト",
+    "pinned": {
+        "dragToReorder": "ドラッグして並べ替え",
+        "done": "完了",
+        "unpin": "ピンを外す",
+        "details": "コワーカーの詳細",
+        "edit": "ピンを編集",
+        "unreadLabel": "{name}、未読"
+    },
+    "row": {
+        "label": "{name}、{line}",
+        "opensConversation": "会話を開きます",
+        "pin": "ピン留め",
+        "unpin": "ピンを外す",
+        "pinToTop": "先頭にピン留め"
+    },
+    "line": {
+        "paused": "一時停止中",
+        "waiting": "あなたの対応待ち",
+        "error": "問題が発生しました",
+        "working": "作業中",
+        "workingOn": "作業中 · {detail}",
+        "asleep": "スリープ中",
+        "asleepAbout": "スリープ中 · {about}",
+        "you": "あなた：{message}"
+    },
+    "foreman": {
+        "askAnything": "何でも聞いてください"
+    },
+    "header": {
+        "account": "アカウント"
+    },
+    "account": {
+        "preferences": "環境設定",
+        "contactSupport": "サポートに連絡",
+        "signOut": "サインアウト",
+        "subscriptionTitle": "先にサブスクリプションを解約してください",
+        "subscriptionMessage": "{workspaces}はまだ更新が続きます。rerun.buildの「請求」から解約してから、アカウントを削除してください。",
+        "deleteTitle": "アカウントを削除しますか？",
+        "deleteMessage": "共有しているワークスペースからは退出します。あなただけが参加しているワークスペースは、コワーカーとファイルごと完全に停止します。この操作は元に戻せません。",
+        "delete": "削除",
+        "cancel": "キャンセル",
+        "reauthTitle": "アカウントを削除するには再度サインインしてください",
+        "reauthMessage": "安全のため、アカウントの削除には新しいサインインが必要です。再度サインインしてから、ここで削除してください。",
+        "deleteFailedTitle": "アカウントを削除できませんでした",
+        "deleteFailedMessage": "しばらくしてからもう一度お試しください。",
+        "leaveServerTitle": "{host}から退出しますか？",
+        "leaveServerMessage": "サインアウトされ、RerunはRerun Cloudで再び開きます。",
+        "leaveServer": "退出"
+    },
+    "workspace": {
+        "untitled": "マイワークスペース",
+        "menuLabel": "ワークスペース{name}"
+    },
+    "section": {
+        "label": "{label}、{count}"
+    },
+    "search": {
+        "title": "検索",
+        "back": "戻る",
+        "placeholder": "コワーカーと会話を検索",
+        "askRerun": "{named, select, yes {{name}に聞く} other {Chief of Staffに聞く}}",
+        "quotedAsk": "「{query}」",
+        "coworkers": "コワーカー",
+        "conversations": "会話",
+        "noCoworker": "その名前のコワーカーはいません。",
+        "newConversation": "新しい会話",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "通知",
+        "bellLabel": "通知、{count}",
+        "close": "閉じる",
+        "settings": "通知設定",
+        "markLabel": "通知を既読にする",
+        "markRead": "{count, plural, other {#件の通知を既読にする}}",
+        "nothingToMark": "既読にする通知はありません",
+        "clearAll": "{count, plural, other {#件のリクエストを含めてすべてクリア}}",
+        "clearAllTitle": "すべての通知をクリアしますか？",
+        "clearAllMessage": "{count, plural, other {対応待ちのリクエスト#件が回答されないまま受信トレイから消え、コワーカーは待ち続けることになります。}}",
+        "clearAllConfirm": "すべてクリア",
+        "cancel": "キャンセル",
+        "running": "{count, plural, other {#件のタスクを実行中}}",
+        "loadFailed": "通知を読み込めませんでした。",
+        "retry": "再試行",
+        "emptyTitle": "対応することはありません",
+        "emptyDescription": "コワーカーがあなたを必要とするときや、タスクを終えたときにここに表示されます。",
+        "undo": "元に戻す",
+        "ok": "OK",
+        "sections": {
+            "needsYou": "対応が必要",
+            "headsUps": "お知らせ",
+            "errors": "エラー",
+            "done": "完了"
+        },
+        "sentences": {
+            "awaiting_question": "{agent}から質問があります",
+            "awaiting_approval": "{agent}があなたの承認を待っています",
+            "awaiting_connector": "{agent}はアプリの接続を必要としています",
+            "waiting_human": "{agent}があなたを待っています",
+            "awaiting_ack": "{agent}からお知らせがあります",
+            "error": "{agent}でエラーが発生しました",
+            "done": "{agent}が実行を終えました"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}、{detail}",
+            "read": "既読",
+            "markRead": "既読にする",
+            "opensConversation": "会話を開きます",
+            "unfollow": "予定タスクのフォローを解除",
+            "unfollowed": "{name}の予定タスクのフォローを解除しました。",
+            "mute": "{name}をミュート",
+            "muted": "{name}をミュートしました。",
+            "settings": "通知設定",
+            "cancel": "キャンセル"
+        },
+        "mention": {
+            "title": "{name}があなたをメンションしました",
+            "detail": "{agent}内：{message}"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, other {#件が対応待ち}} · {working}件が作業中",
+            "waiting": "{waiting, plural, other {#件が対応待ち}}",
+            "working": "{working}件が作業中",
+            "none": "すべて完了",
+            "stopped": "{done, plural, =0 {} other {#件完了 · }}{stopped}件停止"
+        },
+        "crew": "チーム",
+        "needsYou": "要対応",
+        "atWork": "作業中",
+        "allDone": "すべて完了",
+        "you": "あなた",
+        "stopped": "停止",
+        "done": "完了",
+        "review": "確認",
+        "minutes": "{count}分",
+        "asks": "{name}からの依頼",
+        "othersAtWork": "ほか{count}件が作業中"
+    },
+    "machine": {
+        "saturated": {
+            "title": "マシンが飽和状態です",
+            "body": "同時に多くの処理が動いているため、応答できません。負荷が下がると自動で回復します。"
+        },
+        "memory": {
+            "title": "マシンのメモリがいっぱいです",
+            "body": "コワーカーが共有する{limit}GBを使い切ると、コマンドが停止されます。不要になったブラウザーを閉じるか、作業を小さなステップに分けてください。"
+        },
+        "cpu": {
+            "title": "マシンがフル稼働しています",
+            "body": "すべてのプロセッサーが使用中です。コワーカーの動作は遅くなり、メッセージを書いている人が優先されます。"
+        },
+        "diskFull": {
+            "title": "マシンのディスクがほぼいっぱいです"
+        },
+        "diskFilling": {
+            "title": "マシンのディスクが{percent}使用されています"
+        },
+        "disk": {
+            "body": "{total}GB中{used}GBを使用中です。コワーカーが不要になったファイルを削除してください。"
+        }
+    },
+    "machineRecap": {
+        "title": "マシンが満杯：{duration}",
+        "details": "過去24時間{count, plural, =0 {} other { · #件のタスクが失敗}}",
+        "dismiss": "閉じる"
+    }
+}

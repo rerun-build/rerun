@@ -1,0 +1,1191 @@
+{
+    "nav": {
+        "label": "組織",
+        "workspaces": "ワークスペース",
+        "access": "アクセス",
+        "models": "モデル",
+        "credit": "クレジット",
+        "team": "チーム",
+        "brand": "ブランド",
+        "domains": "ドメイン",
+        "api": "API",
+        "reserve": "{amount} <hint>予備</hint>",
+        "switch": "{name}、ワークスペースを切り替え",
+        "alerts": "{count, plural, other {#件の対応が必要}}",
+        "billing": "請求",
+        "offer": "ホワイトラベル",
+        "templates": "テンプレート"
+    },
+    "suspended": {
+        "title": "この組織は停止されています",
+        "description": "ワークスペースは停止中です。支払いとAPIキーの取り消しは、オーナーのみ行えます。"
+    },
+    "blocked": {
+        "suspended": "この組織は停止されています",
+        "ownerOnly": "この操作はオーナーのみ行えます"
+    },
+    "roles": {
+        "owner": "オーナー",
+        "admin": "管理者",
+        "member": "メンバー"
+    },
+    "status": {
+        "active": "稼働中",
+        "archived": "アーカイブ済み",
+        "archiving": "アーカイブ中",
+        "restoring": "復元中",
+        "provisioning": "準備中",
+        "outOfCredit": "クレジット不足",
+        "suspended": "停止中",
+        "waitingAdmin": "管理者の対応待ち"
+    },
+    "workspaces": {
+        "title": "ワークスペース",
+        "count": "{count}/{max}",
+        "new": "新しいワークスペース",
+        "limitReached": "{max, plural, other {この組織のワークスペースは#件までです}}",
+        "search": "ワークスペースを検索",
+        "noMatch": "「{query}」に一致するワークスペースはありません",
+        "showMore": "さらに表示",
+        "board": "{count, plural, other {{name}のボード、コワーカー#人}}",
+        "credit": "{count, plural, other {{amount}クレジット、{runway}}}",
+        "unnamed": "無題のワークスペース",
+        "ownAi": "独自のAI · クレジット付与なし"
+    },
+    "create": {
+        "title": "新しいワークスペース",
+        "question": "どなたのためのワークスペースですか？",
+        "close": "閉じる",
+        "logo": "ロゴをアップロード",
+        "name": "クライアント",
+        "namePlaceholder": "Acme",
+        "nameTooLong": "{max}文字以内",
+        "email": "クライアントの管理者",
+        "emailPlaceholder": "you@company.com",
+        "emailInvalid": "有効なメールアドレスを入力してください",
+        "logoTooLarge": "この画像は8 MBを超えています",
+        "credit": "初期クレジット",
+        "noCredit": "なし",
+        "submit": "作成して招待",
+        "mailTo": "宛先：{email}",
+        "mailTitle": "招待メール",
+        "done": {
+            "title": "{name}の準備ができました。",
+            "description": "{email}に招待を送りました。このリンクからも参加できます：",
+            "sent": "{email}に招待を送りました。",
+            "copyLink": "招待リンクをコピー",
+            "creditFailed": "クレジットを追加できませんでした。ワークスペースから追加してください。",
+            "open": "ワークスペースを表示"
+        },
+        "addPlace": {
+            "title": "{count, plural, other {#件のワークスペースをすべて使用中です}}",
+            "description": "今すぐ追加できます。本日日割りで請求され、すべてのワークスペースに新しい合計数の料金が適用されます。",
+            "add": "月額{amount}追加でワークスペースを追加"
+        },
+        "noCreditHint": "なし：コワーカーはクライアント自身のClaudeまたはChatGPTで動きます。",
+        "templates": "テンプレート",
+        "templatesHint": "ワークスペースの準備が整うとインストールされます。それぞれが個別のコピーです。"
+    },
+    "detail": {
+        "open": "開く",
+        "more": "その他",
+        "notReady": "このワークスペースはまだ準備ができていません",
+        "archived": "先にこのワークスペースを復元してください",
+        "people": "メンバー",
+        "usage": "使用量",
+        "status": "ステータス",
+        "machine": "マシン",
+        "admin": "管理者",
+        "noAdmin": "まだいません",
+        "paused": "コワーカーは一時停止中です",
+        "noCredit": "クレジットはまだありません",
+        "unspent": "まだ使用していません",
+        "daysLeft": "{days, plural, =0 {残り1日未満} other {残り約#日}}",
+        "ownAi": "クレジット付与なし：コワーカーはクライアント自身のAIで動きます。",
+        "installTemplate": "テンプレートをインストール"
+    },
+    "people": {
+        "you": "あなた",
+        "unknown": "不明なユーザー",
+        "invite": "招待",
+        "role": "{name}のロール",
+        "remove": "{name}を削除",
+        "pending": "招待済み",
+        "revoke": "{email}への招待を取り消す",
+        "lastAdmin": "ワークスペースには少なくとも1人の管理者が必要です",
+        "lastOwner": "組織には少なくとも1人のオーナーが必要です",
+        "self": "あなたのロールは別のオーナーが変更できます",
+        "empty": "まだ誰も参加していません",
+        "removeConfirm": {
+            "title": "{name}を削除しますか？",
+            "workspace": "このワークスペースにアクセスできなくなります。",
+            "team": "このコンソールとすべてのワークスペースにアクセスできなくなります。",
+            "confirm": "削除"
+        },
+        "revokeConfirm": {
+            "title": "招待を取り消しますか？",
+            "description": "{email}に送ったリンクは使えなくなります。",
+            "confirm": "招待を取り消す",
+            "keep": "残す"
+        },
+        "resent": "{email}に招待を送りました",
+        "linkCopied": "リンクをコピーしました"
+    },
+    "invite": {
+        "workspaceTitle": "{name}に招待",
+        "description": "メールで招待が届きます。",
+        "email": "メール",
+        "emailPlaceholder": "you@company.com",
+        "role": "ロール",
+        "submit": "招待を送信",
+        "linkHint": "このリンクを{email}に送ってください。",
+        "copyLink": "招待リンクをコピー",
+        "done": "完了",
+        "roles": {
+            "workspaceAdmin": "ワークスペースとメンバーを管理します",
+            "workspaceMember": "コワーカーと一緒に作業します"
+        },
+        "teamPlaceholder": "colleague@company.com"
+    },
+    "usage": {
+        "empty": "まだ使用していません"
+    },
+    "machine": {
+        "states": {
+            "running": "稼働中",
+            "stopped": "停止",
+            "error": "エラー",
+            "archiving": "アーカイブ中",
+            "archived": "アーカイブ済み",
+            "restoring": "復元中",
+            "none": "未起動"
+        },
+        "notStarted": "最初のコワーカーとともに起動します",
+        "restart": "再起動",
+        "restartConfirm": {
+            "title": "マシンを再起動しますか？",
+            "description": "コワーカーは約1分間、作業を中断します。",
+            "confirm": "再起動"
+        },
+        "restarting": "マシンを再起動しています",
+        "summary": "{state}、ディスク{percent}%"
+    },
+    "danger": {
+        "archive": "アーカイブ",
+        "archiveConfirm": {
+            "title": "{name}をアーカイブしますか？",
+            "description": "復元するまで、メンバーはアクセスできなくなり、コワーカーは停止します。",
+            "confirm": "アーカイブ"
+        },
+        "restore": "復元",
+        "delete": "削除",
+        "deleteConfirm": {
+            "title": "このワークスペースを削除しますか？",
+            "description": "コワーカー、ファイル、会話は完全に消去されます。付与したクレジットのうち未使用の分は、予備に戻ります。",
+            "confirm": "削除"
+        },
+        "busy": "完了するまでお待ちください",
+        "deleted": "{name}を削除しました"
+    },
+    "credit": {
+        "title": "クレジット",
+        "reserve": "予備",
+        "add": "クレジットを追加",
+        "takeBack": "回収",
+        "reserveEmpty": "予備は空です",
+        "workspaceEmpty": "このワークスペースにはクレジットが残っていません",
+        "nothingToTakeBack": "クレジットが残っているワークスペースはありません",
+        "noWorkspace": "先にワークスペースを作成してください",
+        "history": "履歴",
+        "loadMore": "さらに表示",
+        "kinds": {
+            "purchase": "クレジット購入",
+            "adjustment": "調整",
+            "allocation": "{workspace}に追加",
+            "take_back": "{workspace}から回収"
+        },
+        "deletedWorkspace": "削除されたワークスペース",
+        "reversed": "処理されませんでした",
+        "reversal": "予備に戻りました",
+        "empty": {
+            "title": "まだ動きはありません",
+            "description": "購入、付与、回収したクレジットがここに表示されます。"
+        },
+        "dialog": {
+            "allocateTitle": "クレジットを追加",
+            "allocateDescription": "予備からワークスペースへ。",
+            "takeBackTitle": "クレジットを回収",
+            "takeBackDescription": "ワークスペースから予備へ。",
+            "workspace": "ワークスペース",
+            "workspacePlaceholder": "ワークスペースを選択",
+            "workspaceSearch": "ワークスペースを検索",
+            "amount": "クレジット",
+            "reserve": "予備",
+            "change": "{before} → {after}",
+            "tooMuchReserve": "{count, plural, other {予備にあるのは#クレジットです}}",
+            "tooMuchWorkspace": "{count, plural, other {回収できるのは残り#クレジットです}}",
+            "allocate": "{count, plural, =0 {クレジットを追加} other {#クレジットを追加}}",
+            "takeBack": "{count, plural, =0 {クレジットを回収} other {#クレジットを回収}}"
+        },
+        "tookLess": "{count, plural, =0 {回収できるクレジットは残っていませんでした} other {回収できたのは#クレジットだけでした}}",
+        "withClients": "クライアント保有分",
+        "inReserve": "予備：{amount}",
+        "leftInReserve": "予備の残り：{amount}",
+        "becomes": "→ {amount}",
+        "amountLabel": "追加するクレジット",
+        "more": "その他",
+        "columns": {
+            "workspace": "ワークスペース",
+            "lasts": "持続期間",
+            "has": "保有",
+            "give": "付与",
+            "then": "付与後"
+        },
+        "hasAndLasts": "{amount}、{runway}",
+        "give": "{name}へのクレジット",
+        "giveAll": "{count, plural, other {#クレジットを付与}}",
+        "clear": "クリア",
+        "tooMuch": "予備を超えています",
+        "notGiven": "{count, plural, other {#件のワークスペースにクレジットを付与できませんでした}}",
+        "buy": {
+            "action": "クレジットを購入",
+            "title": "クレジットを購入",
+            "description": "予備に追加され、そこから配分します。",
+            "credits": "{count, plural, other {#クレジット}}",
+            "other": "その他",
+            "from": "{price}から",
+            "amountLabel": "金額（ドル）",
+            "goesToReserve": "予備に追加",
+            "dueToday": "本日のお支払い（税抜）",
+            "footnote": "1回限りのお支払いです。クレジットに有効期限はありません。",
+            "cancel": "キャンセル",
+            "pay": "Stripeで{price}を支払う",
+            "atLeast": "{price}以上",
+            "atMost": "{price}以下",
+            "emptyTitle": "予備は空です",
+            "emptyBody": "クレジットを購入して、ワークスペースに付与しましょう。",
+            "first": "先にクレジットを購入",
+            "forWorkspace": "予備は空です。{workspace}に付与するクレジットを購入してください。",
+            "addedTitle": "クレジットを予備に追加しました",
+            "addedBody": "{count, plural, other {#クレジットを付与できます。}}"
+        }
+    },
+    "team": {
+        "title": "チーム",
+        "hint": "クライアントには表示されません",
+        "invited": "招待済み",
+        "members": "メンバー"
+    },
+    "brand": {
+        "title": "ブランド",
+        "name": "名前",
+        "nameInvalid": "1〜40文字、{list}は使用できません",
+        "icon": "アイコン",
+        "iconHint": "正方形、512 px以上、背景付き。",
+        "iconUpload": "アイコンをアップロード",
+        "iconReplace": "置き換え",
+        "iconProblems": {
+            "type": "PNG、JPEG、WebPの画像を使用してください",
+            "notSquare": "この画像は{width} × {height} pxです。正方形にしてください",
+            "tooSmall": "この画像の幅は{width} pxです。512 px以上が必要です",
+            "tooLarge": "この画像は8 MBを超えています",
+            "unreadable": "この画像を読み込めませんでした"
+        },
+        "color": "カラー",
+        "colorPicker": "カラーを選択",
+        "colorClear": "カラーなし",
+        "colorHint": "読みやすさを保つよう調整されます。指定しない場合、アプリは白黒になります。",
+        "colorInvalid": "#1668E3のような16進数カラーを使用してください",
+        "guarded": "このカラーはすでに{status, select, error {エラー} waiting {返答を待っているコワーカー} other {作業中のコワーカー}}を表しているため、チャットの吹き出しにのみ使われます。",
+        "support": "サポートメール",
+        "supportPlaceholder": "support@company.com",
+        "supportHint": "クライアントがサポートを依頼する宛先です。",
+        "emailInvalid": "有効なメールアドレスを入力してください",
+        "docs": "ヘルプセンター",
+        "terms": "利用規約",
+        "privacy": "プライバシーポリシー",
+        "paymentPage": "支払いページ",
+        "paymentPageHint": "Stripeのカスタマーポータル、またはクライアントが支払いを行う任意のページ。",
+        "urlInvalid": "https://から始まる完全なアドレスを使用してください",
+        "unsaved": "未保存の変更",
+        "discard": "破棄",
+        "leave": {
+            "title": "保存せずに移動しますか？",
+            "description": "ブランドへの変更は失われます。",
+            "confirm": "移動",
+            "stay": "とどまる"
+        },
+        "identity": "アイデンティティ",
+        "contact": "連絡先",
+        "legal": "法務",
+        "billing": "請求",
+        "compare": {
+            "light": "ライト",
+            "dark": "ダーク",
+            "handle": "ライトテーマとダークテーマの境界を動かす",
+            "handleValue": "ライト{light}%、ダーク{dark}%"
+        },
+        "images": {
+            "title": "コワーカーの画像",
+            "hint": "クライアントはコワーカーごとにこの中から1枚を選びます。正方形の画像が最適です。切り抜きとサイズ調整はこちらで行います。",
+            "add": "画像を追加",
+            "drop": "画像をドロップして追加",
+            "emptyTitle": "画像はまだありません",
+            "emptyHint": "PNG、JPEG、WebPファイルをここにドロップするか、クリックして選択してください。",
+            "name": "画像の名前",
+            "namePlaceholder": "名前",
+            "remove": "{name}を削除",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "運営するすべてのワークスペースに表示されます。",
+            "chiefOfStaffInitials": "画像がない場合はイニシャルが表示されます。",
+            "upload": "アップロード",
+            "replace": "置き換え",
+            "useInitials": "イニシャルを使用",
+            "problems": {
+                "type": "{name}はPNG、JPEG、WebPの画像ではありません。",
+                "tooLarge": "{name}は{max} MBを超えています。"
+            }
+        },
+        "themeLink": {
+            "title": "テーマ",
+            "description": "アプリのすべてのカラー、フォント、角丸を、ライトとダークで。",
+            "open": "テーマを編集"
+        }
+    },
+    "domains": {
+        "title": "ドメイン",
+        "copyAddress": "アドレスをコピー",
+        "add": "ドメインを追加",
+        "status": {
+            "active": "稼働中"
+        },
+        "record": {
+            "type": "タイプ",
+            "priority": "優先度{priority}",
+            "name": "名前",
+            "value": "値",
+            "copyName": "名前をコピー",
+            "copyValue": "値をコピー"
+        },
+        "checkedAt": "最終確認：{time}",
+        "check": "今すぐ確認",
+        "remove": "削除",
+        "removeConfirm": {
+            "title": "{hostname}を削除しますか？",
+            "description": "クライアントはこのドメインでサインインできなくなります。デフォルトのアドレスは引き続き使えます。",
+            "confirm": "削除"
+        },
+        "dialog": {
+            "title": "ドメインを追加",
+            "description": "所有しているドメインのサブドメイン。",
+            "hostname": "ドメイン",
+            "invalid": "app.acme.comのようなドメインを入力してください",
+            "apex": "app.{hostname}のようなサブドメインを使用してください",
+            "submit": "ドメインを追加"
+        },
+        "problems": {
+            "noRecord": "まだこちらを指しているレコードはありません。",
+            "elsewhere": "このドメインは別の場所を指しています。",
+            "noToken": "TXTレコードがありません。",
+            "taken": "このドメインは先に別のユーザーが所有を証明しています。",
+            "lookupFailed": "このドメインのDNSが応答しませんでした。再度確認します。"
+        },
+        "signInAt": "クライアントのサインイン先",
+        "moving": "{hostname}に移行中",
+        "lost": "{hostname}がこちらを指さなくなりました",
+        "included": "付属",
+        "alsoAnswers": "こちらでも応答",
+        "more": "{hostname}の詳細",
+        "steps": {
+            "records": "ドメインを購入したサービスでこれらのレコードを追加",
+            "seen": "こちらを指していることを確認",
+            "https": "HTTPSで開ける"
+        },
+        "email": {
+            "title": "メール",
+            "add": "独自ドメインを使用",
+            "shared": "共有アドレス",
+            "own": "独自ドメイン",
+            "unavailable": "送信ドメインはここでは利用できません。",
+            "moving": "{domain}から送信",
+            "steps": {
+                "verified": "メールは{address}から送信されます"
+            },
+            "removeDescription": "メールは共有アドレスからの送信に戻ります。",
+            "problems": {
+                "records": "レコードがまだないか、正しくありません。確認してから再試行してください。",
+                "removed": "このドメインは送信用に設定されていません。削除してから再度追加してください。"
+            },
+            "dialog": {
+                "title": "独自ドメインからメールを送信",
+                "description": "クライアントは、サインインコード、招待、アラートをこのドメインから受け取ります。",
+                "domain": "ドメイン",
+                "invalid": "mail.acme.comのようなドメインを入力してください",
+                "apex": "mail.{hostname}のようなサブドメインを使用してください",
+                "submit": "ドメインを追加"
+            }
+        }
+    },
+    "api": {
+        "title": "API",
+        "hint": "クライアントのワークスペースをコードから操作",
+        "reference": "APIリファレンス",
+        "connect": {
+            "title": "接続",
+            "rest": "REST API",
+            "mcp": "MCPサーバー",
+            "claudeCode": "Claude Code",
+            "curl": "最初のリクエスト",
+            "copyRest": "REST APIのアドレスをコピー",
+            "copyMcp": "MCPサーバーのアドレスをコピー",
+            "copyClaudeCode": "Claude Codeのコマンドをコピー",
+            "copyCurl": "curlコマンドをコピー"
+        },
+        "keys": {
+            "title": "キー",
+            "create": "キーを作成",
+            "empty": "キーはまだありません。APIを呼び出すにはキーを作成してください。",
+            "access": {
+                "read": "読み取り専用",
+                "write": "読み取りと書き込み"
+            },
+            "createdBy": "作成者：{email}",
+            "lastUsed": "{time}に使用",
+            "neverUsed": "未使用",
+            "expires": "有効期限：{date}",
+            "noExpiry": "有効期限なし",
+            "revoke": "{name}を取り消す",
+            "revokeConfirm": {
+                "title": "{name}を取り消しますか？",
+                "description": "このキーでAPIを呼び出しているものは、すぐに動かなくなります。",
+                "confirm": "取り消す"
+            }
+        },
+        "dialog": {
+            "title": "キーを作成",
+            "description": "スクリプト、連携、AIエージェント用",
+            "name": "名前",
+            "namePlaceholder": "Zapier、バックエンド、Claude…",
+            "access": "アクセス",
+            "read": {
+                "label": "読み取り専用",
+                "summary": "一覧表示と読み取り"
+            },
+            "write": {
+                "label": "読み取りと書き込み",
+                "summary": "作成、変更、削除も可能"
+            },
+            "expiry": "有効期限",
+            "never": "なし",
+            "days": "{days, plural, other {#日後}}",
+            "submit": "キーを作成",
+            "created": {
+                "title": "キーをコピー",
+                "description": "再度表示されることはありません",
+                "warning": "今すぐ安全な場所に保管してください。このウィンドウを閉じると、誰も再び読むことはできません。",
+                "key": "キー",
+                "copyKey": "キーをコピー",
+                "claudeCode": "Claude Code",
+                "copyClaudeCode": "Claude Codeのコマンドをコピー",
+                "done": "完了"
+            }
+        }
+    },
+    "failed": {
+        "title": "このページを読み込めませんでした",
+        "retry": "再試行"
+    },
+    "missing": {
+        "title": "ワークスペースが見つかりません",
+        "description": "削除されたか、別のユーザーのものです。",
+        "back": "すべてのワークスペース"
+    },
+    "join": {
+        "metaTitle": "チームへの招待",
+        "title": "{organization}のチームに招待されています",
+        "signIn": "参加するには、{email}でサインインするかアカウントを作成してください。",
+        "expired": "この招待は期限切れです。チームのオーナーに新しい招待を依頼してください。",
+        "failed": "チームに参加できませんでした"
+    },
+    "runway": {
+        "empty": "なし",
+        "unused": "未使用",
+        "days": "{days, plural, other {#日}}",
+        "long": "99日以上",
+        "ownAi": "独自のAI"
+    },
+    "alerts": {
+        "outOfCredit": "クレジット不足のため、コワーカーは一時停止中です",
+        "machine": "マシンの確認が必要です",
+        "disk": "ディスク使用率{percent}%",
+        "invite": "{email}の参加待ち",
+        "inviteExpired": "{email}への招待の期限が切れました",
+        "lowCredit": "{days, plural, =0 {クレジットの残りは1日未満} other {クレジットの残りはあと#日分}}",
+        "actions": {
+            "addCredit": "クレジットを追加",
+            "seeMachine": "マシンを表示",
+            "resend": "招待を再送信"
+        }
+    },
+    "firstVisit": {
+        "title": "{name}の公開まであと少しです。",
+        "done": "完了",
+        "start": "開始",
+        "optional": "任意",
+        "steps": {
+            "brand": "ブランドを設定",
+            "domain": "ドメインを接続",
+            "emailDomain": "独自ドメインからメールを送信",
+            "workspace": "最初のワークスペースを作成",
+            "team": "チームを招待"
+        }
+    },
+    "setup": {
+        "title": "公開までの手順",
+        "progress": "{done}/{total}",
+        "done": "完了",
+        "created": "ワークスペースを作成しました",
+        "credit": "{amount}クレジットを追加しました",
+        "creditMissing": "クレジットの追加",
+        "adminJoins": "{email}の参加",
+        "adminExpired": "{email}への招待の期限が切れました",
+        "adminJoined": "管理者が参加しました",
+        "adminMissing": "管理者の参加",
+        "coworker": "最初のコワーカーを迎えました",
+        "copyLink": "リンクをコピー",
+        "resend": "再送信",
+        "invite": "招待"
+    },
+    "preview": {
+        "titles": {
+            "app": "アプリのプレビュー",
+            "auth": "サインインページのプレビュー",
+            "components": "アプリのコンポーネントのプレビュー",
+            "dialog": "ダイアログのプレビュー"
+        },
+        "admin": "管理者",
+        "search": "検索",
+        "inbox": "受信箱",
+        "chief": "Chief of Staff",
+        "credits": "クレジット",
+        "creditsLeft": "残り{amount}",
+        "tier": "バランス",
+        "composer": "メッセージを送信...",
+        "attach": "ファイルを添付",
+        "ask": "リヨンのWeb制作会社を100社探して`leads`に入れ、目立つ点を教えてください。形式はhttps://example.com/reportと同じでお願いします",
+        "tool": "Webを検索中",
+        "toolSummary": "40ページを読みました",
+        "answer": "**リヨンのWeb制作会社を100社**見つけました。すべて公開の連絡先メールがあります。\n\n- 38社は10人未満です\n- 7社は現在採用中です",
+        "question": "最初に誰に連絡すべきですか？",
+        "optionSmall": "38社の小規模チーム",
+        "optionHiring": "採用中の7社",
+        "lines": {
+            "chief": "朝の確認が完了しました。",
+            "nova": "下書きができました：900語、3セクションです。",
+            "ledger": "10月の請求書",
+            "pulse": "リヨンの見込み客を承認",
+            "echo": "CRMを同期",
+            "vega": "今週は新しいリードが4件です。"
+        },
+        "signIn": "{name}にサインイン",
+        "components": {
+            "title": "週次レポート",
+            "subtitle": "アプリのすべての要素を、あなたのテーマで。",
+            "buttons": "ボタン",
+            "primary": "新しいコワーカー",
+            "secondary": "セカンダリ",
+            "outline": "アウトライン",
+            "ghost": "ゴースト",
+            "destructive": "削除",
+            "disabled": "無効",
+            "fields": "フィールド",
+            "fieldLabel": "会社名",
+            "fieldHint": "クライアントに表示される名前。",
+            "fieldValue": "Northwind",
+            "fieldError": "メール",
+            "fieldErrorText": "有効なメールアドレスを入力してください",
+            "choices": "選択肢",
+            "day": "日",
+            "week": "週",
+            "month": "月",
+            "toggle": "毎日のサマリー",
+            "checkbox": "自分にコピーを送信",
+            "tabAll": "すべて",
+            "tabMine": "自分",
+            "cards": "カード",
+            "cardTitle": "月次決算",
+            "cardBody": "Ledgerが214件の取引を照合しました。",
+            "credit": "使用したクレジット",
+            "statuses": "ステータス",
+            "done": "完了",
+            "working": "作業中",
+            "needsYou": "対応が必要",
+            "failed": "失敗",
+            "badge": "New",
+            "brandText": "ブランドテキスト",
+            "text": "テキスト",
+            "body": "Novaが返信の下書きを作成し、あなたの承認を待っています。",
+            "muted": "3分前に更新",
+            "code": "npm run report",
+            "alertInfo": "エンジンを待機中",
+            "alertWarning": "現在、動作が遅くなっています",
+            "alertError": "Gmailの接続が切れました",
+            "alerts": "アラート"
+        },
+        "dialog": {
+            "title": "チームメンバーを招待",
+            "description": "ワークスペースへの参加案内がメールで届きます。",
+            "email": "メール",
+            "role": "ロール",
+            "member": "メンバー",
+            "admin": "管理者",
+            "send": "招待を送信"
+        }
+    },
+    "start": {
+        "title": "ホワイトラベル",
+        "close": "閉じる",
+        "question": "組織を開設",
+        "lead": "AIコワーカーを、あなたのブランドでクライアントに再販しましょう。",
+        "name": "組織名",
+        "namePlaceholder": "Nordlys Studio",
+        "nameInvalid": "1〜{max}文字で入力してください。'{' '}' < > # |は使用できません。",
+        "slug": "アドレス",
+        "slugHelper": "独自ドメインは後から接続できます。",
+        "slugStates": {
+            "available": "使用可能",
+            "taken": "すでに使用されています",
+            "reserved": "このアドレスは予約されています",
+            "invalid": "3〜40文字の英小文字、数字、単独のハイフン"
+        },
+        "workspaces": "クライアントのワークスペース",
+        "workspacesValue": "{count, plural, other {#ワークスペース}}",
+        "fewer": "ワークスペースを1つ減らす",
+        "more": "ワークスペースを1つ増やす",
+        "moreThanMax": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
+        "terms": "事業者として<terms>利用規約</terms>と<partner>ホワイトラベルパートナー規約</partner>に同意します。",
+        "submit": "お支払いへ進む",
+        "missing": {
+            "name": "組織に名前を付けてください",
+            "slug": "使用可能なアドレスを選んでください",
+            "terms": "規約に同意してください"
+        },
+        "canceled": {
+            "title": "お支払いがキャンセルされました",
+            "description": "料金は請求されていません。選択内容はそのまま残っています。"
+        },
+        "signedInAs": "{email}でサインイン中",
+        "summary": {
+            "title": "ご利用プラン",
+            "perWorkspace": "ワークスペースあたり",
+            "perMonth": "/月",
+            "save": "<percent></percent>オフ",
+            "saved": "毎月<amount></amount>お得",
+            "line": "{count, plural, other {<n></n>ワークスペース}} × <price></price>",
+            "total": "月額合計",
+            "terms": "米ドルで毎月請求、税抜。初月分は本日請求され、いつでも解約できます。",
+            "included": {
+                "brand": "あなたのロゴ、カラー、独自ドメイン",
+                "clients": "クライアントごとにワークスペースと専用マシン",
+                "team": "クライアントからは見えない形で、すべてのワークスペースにあなたのチームが参加",
+                "credit": "モデル用クレジットは別途購入、$20から"
+            }
+        },
+        "owned": {
+            "title": "すでに{name}を運営しています",
+            "description": "コンソールから拡大しましょう：ワークスペースの追加、クライアントへのクレジット、ブランド、チーム。",
+            "open": "コンソールを開く"
+        }
+    },
+    "startDone": {
+        "title": "組織を開設しています",
+        "pending": "お支払いが完了しました。数秒で組織が開設されます。",
+        "slow": {
+            "title": "通常より時間がかかっています",
+            "description": "お支払いは問題なく、組織は自動的に開設されます。準備ができたらメールでお知らせします。<contact>お問い合わせ</contact>もご利用ください。"
+        },
+        "failed": {
+            "title": "現在、組織を確認できません",
+            "description": "お支払いは問題ありません。しばらくしてからこのページを再読み込みするか、<contact>お問い合わせ</contact>ください。"
+        },
+        "canceled": {
+            "title": "お支払いがキャンセルされました",
+            "description": "料金は請求されていません。",
+            "back": "フォームに戻る"
+        }
+    },
+    "billing": {
+        "title": "請求",
+        "plan": "ホワイトラベル",
+        "payment": "お支払い",
+        "status": {
+            "active": "有効",
+            "past_due": "支払い期限超過",
+            "canceling": "解約済み",
+            "ended": "終了"
+        },
+        "seats": "{count, plural, other {#件のクライアントワークスペース}}",
+        "running": "{count, plural, =0 {稼働中のものはまだありません} other {#件が稼働中}}（アーカイブ済みを除く）",
+        "change": "変更",
+        "monthly": "月額{amount}",
+        "perWorkspace": "ワークスペースあたり{amount}、税抜",
+        "renews": "{date}に更新",
+        "pastDue": "前回のお支払いに失敗しました",
+        "endsOn": "{date}に終了",
+        "deletedOn": "{date}に削除",
+        "cancelHint": "解約するには「カードと請求書」を開いてください。クライアントは支払い済みの月末まで引き続き利用できます。",
+        "cancelingHint": "クライアントのワークスペースはその日に停止し、90日後に削除されます。",
+        "endedHint": "クライアントのワークスペースは停止され、その日までアーカイブされます。",
+        "pastDueHint": "数日以内に再度お支払いを試みます。クライアントのワークスペースを動かし続けるには、カードを更新してください。",
+        "settleFirst": "先に失敗したお支払いを完了してください",
+        "endedFirst": "先に再度ご契約ください",
+        "card": "{cardBrand}（末尾{last4}）",
+        "noCard": "登録済みのカードはありません",
+        "portalHint": "カード、請求書、請求先情報、解約。",
+        "portal": "カードと請求書",
+        "keepLead": "ご契約は{date}に終了します。",
+        "keep": "契約を継続",
+        "renewLead": "{date}までにワークスペースを取り戻しましょう：{count, plural, other {#ワークスペース}}で月額{amount}。",
+        "renew": "再度契約",
+        "manual": {
+            "title": "当社チームによる請求",
+            "description": "この組織は当社チームから請求されます。プランを変更するには<email></email>までご連絡ください。"
+        }
+    },
+    "seats": {
+        "title": "クライアントのワークスペース",
+        "description": "全ワークスペースに、合計数に応じた料金が適用されます。",
+        "count": "支払い対象のワークスペース",
+        "fewer": "ワークスペースを1つ減らす",
+        "more": "ワークスペースを1つ増やす",
+        "floor": "現在{count}件のワークスペースを運用中です。減らすには一部をアーカイブしてください。",
+        "perWorkspace": "ワークスペースあたり",
+        "monthly": "月額、税抜",
+        "up": "今月の残り期間分として本日{amount}が請求され、以降は毎月新しい料金になります。",
+        "down": "ワークスペース数は本日から減ります。新しい料金は{date}から適用され、月額{amount}です。今月分の返金はありません。",
+        "quoting": "料金を計算中…",
+        "quoteFailed": "料金を計算できませんでした。再試行してください。",
+        "unchanged": "別の数を選んでください",
+        "max": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
+        "pay": "{amount}を支払う",
+        "confirm": "確定"
+    },
+    "billingNotice": {
+        "past_due": {
+            "title": "前回のお支払いに失敗しました",
+            "description": "クライアントのワークスペースを動かし続けるには、カードを更新するか請求書をお支払いください。",
+            "action": "お支払いを修正"
+        },
+        "canceling": {
+            "title": "ご契約は{date}に終了します",
+            "description": "クライアントのワークスペースはその日に停止します。",
+            "action": "継続する"
+        },
+        "ended": {
+            "title": "ご契約は終了しました",
+            "description": "クライアントのワークスペースはアーカイブされ、{date}に削除されます。",
+            "action": "再度契約"
+        }
+    },
+    "access": {
+        "title": "アクセス",
+        "hint": "クライアントがワークスペースでできること。各ワークスペースは、個別に変更しない限りこのデフォルトに従います。",
+        "unsaved": "未保存の変更",
+        "discard": "破棄",
+        "presets": {
+            "label": "テンプレート",
+            "full": "フルアクセス",
+            "standard": "標準",
+            "useOnly": "利用のみ"
+        },
+        "coworkerConfig": {
+            "title": "コワーカー",
+            "label": "コワーカーの設定",
+            "description": "指示、スキル、メモリ、ツール",
+            "edit": "編集",
+            "view": "閲覧",
+            "hidden": "非表示"
+        },
+        "groups": {
+            "workspace": "ワークスペース",
+            "coworkers": "構築",
+            "sharing": "共有と開発者"
+        },
+        "features": {
+            "billing": {
+                "label": "請求",
+                "description": "請求リンクとクレジットのゲージ"
+            },
+            "aiProviders": {
+                "label": "AIプロバイダー",
+                "description": "クライアント独自のモデルとサブスクリプション"
+            },
+            "modelPicker": {
+                "label": "モデルの選択",
+                "description": "コワーカーやチャットのモデルを選ぶ"
+            },
+            "inviteMembers": {
+                "label": "メンバーの招待",
+                "description": "ワークスペースにメンバーを追加"
+            },
+            "brain": {
+                "label": "Brain",
+                "description": "社内のナレッジと共有ファイル"
+            },
+            "vault": {
+                "label": "Vault",
+                "description": "コワーカーが共有するキーとアプリ"
+            },
+            "usage": {
+                "label": "使用量",
+                "description": "支出とアクティビティ"
+            },
+            "auditLog": {
+                "label": "監査ログ",
+                "description": "ワークスペースで誰が何をしたか"
+            },
+            "createCoworkers": {
+                "label": "コワーカーの作成",
+                "description": "コワーカーとBoxesの追加、インストール、削除"
+            },
+            "computer": {
+                "label": "コンピューター",
+                "description": "コワーカーの画面、ファイル、ターミナル"
+            },
+            "connectApps": {
+                "label": "アプリ",
+                "description": "アプリ、サービス、MCPサーバーを接続"
+            },
+            "routines": {
+                "label": "ルーティン",
+                "description": "スケジュールされたタスクとトリガー"
+            },
+            "shareLinks": {
+                "label": "共有リンク",
+                "description": "リンクでコワーカーを共有"
+            },
+            "publish": {
+                "label": "公開ページ",
+                "description": "ファイルをWebページとして公開"
+            },
+            "apiKeys": {
+                "label": "APIキー",
+                "description": "APIキーとMCPアクセス"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "description": "他のツールにイベントを送信"
+            },
+            "rerunTemplates": {
+                "label": "Rerunのテンプレート",
+                "description": "ライブラリにあるRerunの無料テンプレート"
+            }
+        },
+        "lockedByConfig": "コワーカーの設定が非表示の間はオフ",
+        "detail": {
+            "useDefaults": "デフォルトを使用",
+            "useDefaultsHint": "<link>アクセス</link>ページで設定"
+        },
+        "leave": {
+            "title": "保存せずに移動しますか？",
+            "description": "アクセスへの変更は失われます。",
+            "confirm": "移動",
+            "stay": "とどまる"
+        }
+    },
+    "models": {
+        "title": "モデル",
+        "hint": "ワークスペースのコワーカーがモデルを利用する方法。",
+        "source": {
+            "title": "支払い元",
+            "rerunCredit": {
+                "label": "あなたのクレジット",
+                "summary": "配分したクレジットですべてのモデルの料金を支払います"
+            },
+            "ownKey": {
+                "label": "あなたのOpenRouterキー",
+                "summary": "モデルの料金はキーで、有料データだけをクレジットで支払います"
+            }
+        },
+        "key": {
+            "title": "OpenRouterキー",
+            "label": "キー",
+            "replace": "新しいキー",
+            "current": "末尾{hint}のキー",
+            "save": "キーを保存",
+            "remove": "キーを削除",
+            "organization": {
+                "helper": "OpenRouterで確認したうえで暗号化して保管します。クライアントに渡ることはありません。",
+                "refused": "OpenRouterがキーを拒否したため、クライアントのコワーカーは停止しています。新しいキーを貼り付けてください。",
+                "outOfFunds": "OpenRouterキーの残高がありません。残高を追加するまで、クライアントのコワーカーは停止します。",
+                "removeConfirm": {
+                    "title": "OpenRouterキーを削除しますか？",
+                    "description": "独自のキーがないワークスペースはすべて、あなたのクレジットに戻ります。クレジットがないワークスペースは停止します。"
+                }
+            },
+            "workspace": {
+                "helper": "このワークスペースの支出は、あなたのキーではなくこのキーに請求されます。暗号化して保管し、クライアントには表示されません。",
+                "refused": "OpenRouterがこのワークスペースのキーを拒否したため、コワーカーは停止しています。新しいキーを貼り付けてください。",
+                "outOfFunds": "このワークスペースのキーの残高がありません。残高を追加するまで、コワーカーは停止します。",
+                "removeConfirm": {
+                    "title": "このワークスペースのキーを削除しますか？",
+                    "description": "あなたのキー、キーがない場合はあなたのクレジットに戻ります。"
+                }
+            }
+        },
+        "tiers": {
+            "fast": "高速",
+            "balanced": "バランス",
+            "smart": "高性能",
+            "descriptions": {
+                "fast": "すばやい回答と簡単なタスク",
+                "balanced": "ほとんどの作業を手頃な価格で",
+                "smart": "長く難しいタスク"
+            }
+        },
+        "cap": {
+            "title": "月間上限",
+            "none": "上限なし",
+            "invalid": "0より大きい金額を入力してください",
+            "defaultLabel": "ワークスペースごとのデフォルト（ドル）",
+            "defaultHelper": "暦月内にこの金額を使ったワークスペースは、翌月まで停止します。ワークスペースごとに個別に設定できます。"
+        },
+        "catalog": {
+            "title": "カタログ",
+            "hint": "クライアントが選べるモデル。最初の3つは組み込みのレベルで、エイリアスが維持されるため、それに設定されたコワーカーは引き続き動作します。",
+            "lockedHint": "あなたのクレジットを使う場合、クライアントは組み込みの3つのレベルから選びます。",
+            "needsKey": "独自のカタログはOpenRouterキーで動作します",
+            "add": "モデルを追加",
+            "search": "{count, number}件のOpenRouterモデルを検索",
+            "searchEmpty": "一致するOpenRouterモデルはありません",
+            "facts": "{context} · 100万あたり入力{input}・出力{output}",
+            "context": "コンテキスト{context}",
+            "level": "組み込み",
+            "noDescription": "説明なし",
+            "edit": "{name}を編集",
+            "remove": "{name}を削除",
+            "removeShort": "削除",
+            "done": "完了",
+            "alias": "エイリアス{id}",
+            "changeModel": "モデルを変更",
+            "useBuiltInModel": "組み込みモデルを使用",
+            "name": "名前",
+            "description": "短い説明",
+            "descriptionPlaceholder": "得意なこと"
+        },
+        "workspace": {
+            "title": "モデル",
+            "useDefaults": "デフォルトを使用",
+            "useDefaultsHint": "<link>モデル</link>ページで設定",
+            "discard": "破棄",
+            "allowedCount": "{total, number}件中{count, number}件を許可",
+            "allow": "{name}を許可",
+            "default": "デフォルト",
+            "makeDefault": "デフォルトにする",
+            "cap": "月間上限（ドル）",
+            "capHelper": "上限に達するとコワーカーは翌月まで停止します。",
+            "capFollows": "デフォルトの上限。",
+            "capInvalid": "0より大きい金額を入力してください",
+            "noCap": "上限なし",
+            "spentLabel": "今月",
+            "spentOf": "{spent}/{cap}",
+            "key": {
+                "title": "専用のOpenRouterキー",
+                "onOwn": "このワークスペースは専用のキーで動作しています。",
+                "onOrganization": "専用のキーがない場合は、あなたのキーまたはクレジットで動作します。"
+            }
+        }
+    },
+    "theme": {
+        "title": "テーマ",
+        "back": "ブランド",
+        "light": "ライト",
+        "dark": "ダーク",
+        "changed": "変更あり",
+        "reset": "デフォルトに戻す",
+        "resetAll": "テーマ全体をリセット",
+        "resetAllConfirm": {
+            "title": "テーマ全体をリセットしますか？",
+            "description": "すべてのカラー、フォント、高度なCSSがデフォルトに戻ります。保存するまで、クライアントには何も変わりません。",
+            "confirm": "リセット"
+        },
+        "edit": "{name}を編集",
+        "value": "値",
+        "valueHint": "16進数カラー、またはoklch(0.6 0.2 260)のような任意のCSSカラー。",
+        "valueInvalid": "このフィールドで使用できない値です",
+        "tabs": {
+            "colors": "カラー",
+            "fonts": "フォント",
+            "shape": "形状",
+            "css": "高度なCSS"
+        },
+        "groups": {
+            "backgrounds": "背景",
+            "text": "テキスト",
+            "borders": "枠線",
+            "brand": "ブランド",
+            "status": "ステータス",
+            "chat": "チャット",
+            "sidebar": "サイドバー",
+            "radius": "角丸",
+            "shadows": "影"
+        },
+        "variables": {
+            "background": "ページ",
+            "card": "カード",
+            "popover": "メニュー",
+            "primary": "メインボタン",
+            "secondary": "セカンダリボタン",
+            "muted": "控えめな面",
+            "accent": "ホバー",
+            "frame": "ウィンドウ枠",
+            "foreground": "テキスト",
+            "card-foreground": "カード上のテキスト",
+            "popover-foreground": "メニュー内のテキスト",
+            "primary-foreground": "メインボタン上のテキスト",
+            "secondary-foreground": "セカンダリボタン上のテキスト",
+            "muted-foreground": "補助テキスト",
+            "accent-foreground": "ホバー時のテキスト",
+            "border": "枠線",
+            "input": "フィールド",
+            "ring": "フォーカスリング",
+            "brand": "ブランド",
+            "brand-text": "ブランドテキスト",
+            "brand-tint": "ブランド（淡色）",
+            "brand-ink": "ブランド上のテキスト",
+            "brand-chart": "グラフ",
+            "success": "完了",
+            "warning": "警告",
+            "info": "待機中",
+            "attention": "人の対応が必要",
+            "destructive": "エラー",
+            "destructive-foreground": "エラー上のテキスト",
+            "bubble": "自分のメッセージ",
+            "bubble-ink": "自分のメッセージのテキスト",
+            "sidebar": "サイドバー",
+            "sidebar-foreground": "サイドバーのテキスト",
+            "sidebar-primary": "サイドバーの選択",
+            "sidebar-primary-foreground": "選択部分のテキスト",
+            "sidebar-accent": "サイドバーのホバー",
+            "sidebar-accent-foreground": "サイドバーのホバー時のテキスト",
+            "sidebar-border": "サイドバーの枠線",
+            "radius": "角の丸み",
+            "relief-solid": "ボタンの立体感",
+            "relief-subtle": "フィールドの立体感"
+        },
+        "warnings": {
+            "title": "{count, plural, other {#件の確認事項}}",
+            "contrast": "{name}は{on}の上で読みにくくなっています（{ratio}:1、推奨は{least}:1）",
+            "status": "{name}はステータスカラーの{status}に似ています",
+            "hint": "保存はできます。これらはアドバイスです。"
+        },
+        "fonts": {
+            "text": "テキスト",
+            "heading": "見出し",
+            "code": "コード",
+            "googleHint": "Googleフォントは保存時に当社サーバーへコピーされるため、クライアントのブラウザがGoogleを呼び出すことはありません。",
+            "googlePlaceholder": "フォントを検索",
+            "file": "フォントをアップロード",
+            "fileHint": "WOFF2、2 MBまで。",
+            "fallback": "アラビア語とヘブライ語は専用のフォントを維持します。",
+            "noResults": "一致するフォントはありません"
+        },
+        "css": {
+            "title": "高度なCSS",
+            "hint": "テーマの後にそのまま追加されます。@importと他サイトへのリンクは削除されます。{max, number}文字まで。",
+            "risk": "ここに書いたルールで、クライアントのアプリが壊れることがあります。コンソールは常に読める状態を保つので、戻って修正できます。"
+        },
+        "transfer": {
+            "menu": "インポートまたはエクスポート",
+            "importJson": "JSONテーマをインポート",
+            "pasteShadcn": "shadcnテーマを貼り付け",
+            "export": "JSONでエクスポート",
+            "pasteTitle": "shadcnテーマを貼り付け",
+            "pasteDescription": "ui.shadcn.com/themesまたはtweakcnの:rootと.darkブロックをそのまま。",
+            "pasteApply": "適用",
+            "pasteInvalid": ":rootまたは.darkブロックが見つかりません",
+            "importInvalid": "このファイルはエクスポートされたテーマではありません。"
+        },
+        "surfaces": {
+            "app": "アプリ",
+            "auth": "サインイン",
+            "components": "コンポーネント",
+            "dialog": "ダイアログ"
+        },
+        "split": "分割",
+        "groupHints": {
+            "backgrounds": "ページ、カード、メニュー、ボタン",
+            "text": "各背景上のすべてのテキスト",
+            "borders": "線、フィールド、フォーカスリング",
+            "brand": "あなたのカラー：シグナル、バッジ、リンク",
+            "status": "完了、警告、待機中、エラー",
+            "chat": "クライアントのメッセージの吹き出し",
+            "sidebar": "アプリの左側の列",
+            "radius": "すべての角の丸み",
+            "shadows": "ボタンとフィールドの立体感"
+        },
+        "previewTitle": "プレビュー",
+        "previewMode": "ライトまたはダーク"
+    },
+    "templates": {
+        "title": "テンプレート",
+        "new": "新しいテンプレート",
+        "empty": {
+            "title": "テンプレートはまだありません",
+            "description": "一度設定したコワーカーを保存して、すべてのクライアントのワークスペースにインストールできます。"
+        },
+        "board": "{name}、{count, plural, other {コワーカー#人}}",
+        "noDescription": "説明なし",
+        "coworkers": "{count, plural, other {コワーカー#人}}",
+        "installs": "{count, plural, =0 {インストール実績なし} other {#回インストール}}",
+        "menu": "{name}の操作",
+        "recapture": "再取得",
+        "saved": "{name}を保存しました。コンソールからクライアントに提供できます。",
+        "recaptureGone": "元のワークスペースは削除されました",
+        "delete": "削除",
+        "deleteConfirm": {
+            "title": "{name}を削除しますか？",
+            "description": "クライアントはインストールできなくなります。インストール済みのコワーカーはそのまま残ります。",
+            "confirm": "テンプレートを削除"
+        },
+        "reach": {
+            "label": "インストールできる対象",
+            "internal": {
+                "label": "社内",
+                "summary": "あなたのチームのみインストール可能"
+            },
+            "all": {
+                "label": "すべてのワークスペース",
+                "summary": "すべてのクライアントのライブラリに表示"
+            },
+            "chosen": {
+                "label": "選択したワークスペース",
+                "summary": "選んだワークスペースのみ"
+            },
+            "chosenCount": "{count, plural, =0 {ワークスペースなし} other {#ワークスペース}}",
+            "search": "ワークスペースを検索",
+            "noMatch": "一致するワークスペースはありません",
+            "dialogTitle": "{name}をインストールできる対象",
+            "dialogDescription": "インストールするとコピーが作成されます。ここでの変更が、インストール済みのコワーカーに影響することはありません。"
+        },
+        "create": {
+            "title": "新しいテンプレート",
+            "description": "コピー元のコワーカーがいるワークスペースを選んでください。",
+            "name": "名前",
+            "namePlaceholder": "歯科の受付",
+            "summary": "説明",
+            "summaryPlaceholder": "これらのコワーカーがクライアントのために行うこと",
+            "source": "取得元",
+            "coworkers": "{count, plural, other {コワーカー#人}}",
+            "continue": "コワーカーを選択"
+        },
+        "install": {
+            "title": "{name}にインストール",
+            "description": "テンプレートごとに、コワーカーのコピーが追加されます。",
+            "submit": "{count, plural, =0 {インストール} other {#件のテンプレートをインストール}}",
+            "started": "{name}にインストール中…",
+            "done": "{name}に{count, plural, other {#人のコワーカーをインストールしました}}"
+        }
+    }
+}

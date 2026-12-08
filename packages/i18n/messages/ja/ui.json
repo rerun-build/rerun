@@ -1,0 +1,35 @@
+{
+    "close": "閉じる",
+    "back": "戻る",
+    "deleteConfirmTitle": "{label}しますか？",
+    "command": {
+        "title": "コマンドパレット",
+        "description": "実行するコマンドを検索..."
+    },
+    "phone": {
+        "code": "国番号。番号か国名を入力してください",
+        "noCountry": "国が見つかりません"
+    },
+    "markdown": {
+        "openEditor": "フルエディタを開く",
+        "done": "完了"
+    },
+    "upload": {
+        "menu": "アップロード",
+        "files": "ファイルをアップロード",
+        "folder": "フォルダをアップロード",
+        "failed": "アップロードに失敗しました",
+        "finishing": "完了処理中",
+        "waiting": "待機中 · {size}",
+        "uploadingFile": "{name}をアップロード中",
+        "totalProgress": "アップロード全体の進行状況",
+        "retry": "再試行",
+        "cancel": "キャンセル",
+        "cancelAll": "すべてキャンセル",
+        "dismiss": "閉じる",
+        "headingFailed": "{total}件中{failed}件のファイルをアップロードできませんでした",
+        "headingDone": "{count, plural, other {#件のファイルをアップロードしました}}",
+        "headingUploading": "{total}件中{current}件目をアップロード中",
+        "more": "+ 他{count}件"
+    }
+}

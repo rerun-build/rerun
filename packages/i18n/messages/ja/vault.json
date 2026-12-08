@@ -1,0 +1,147 @@
+{
+    "title": "Vault",
+    "description": "アプリに一度サインインして、使用するコワーカーを選びます。",
+    "search": "Vaultを検索",
+    "noMatch": "一致する項目がありません",
+    "groups": {
+        "apps": "アプリ"
+    },
+    "add": "追加",
+    "emptyTitle": "一度サインインして、コワーカーと共有",
+    "otherApp": "その他のアプリ",
+    "row": {
+        "everyone": "すべてのコワーカー",
+        "everyoneShort": "全員",
+        "unused": "まだコワーカーなし",
+        "usedBy": "{names}",
+        "usedByMore": "{names}、ほか{count, plural, other {#人}}"
+    },
+    "status": {
+        "connected": "接続済み",
+        "needsAuth": "サインアウト済み",
+        "signInRequired": "サインインが必要",
+        "needsConfig": "未設定"
+    },
+    "health": {
+        "title": "接続",
+        "test": "接続をテスト",
+        "testAgain": "再テスト",
+        "testing": "テスト中…",
+        "stage": {
+            "saved": "保存済み",
+            "authorized": "認証済み",
+            "connected": "接続済み",
+            "operational": "稼働中"
+        },
+        "running": {
+            "authorized": "キーを確認中…",
+            "connected": "サーバーに接続中…",
+            "operational": "ツールを取得中…"
+        },
+        "badge": {
+            "operational": "稼働中",
+            "connected": "接続済み",
+            "noTools": "ツールなし",
+            "notTested": "未テスト",
+            "noAnswer": "応答なし",
+            "failing": "エラー"
+        },
+        "key": "キー",
+        "tools": "{count, plural, other {#個のツール}}",
+        "coworkers": "{count, plural, =0 {コワーカーなし} other {#人のコワーカー}}",
+        "block": {
+            "notSetUp": "まだ設定されていません。",
+            "signedOut": "{when}にサインアウトされました。誰かが再度サインインするまで、コワーカーは使用できません。",
+            "neverTested": "まだテストしていません。テストを実行して、コワーカーが使用できるか確認してください。",
+            "noTools": "サーバーは応答していますが、ツールがありません。コワーカーが呼び出せるものがありません。",
+            "noCoworker": "動作していますが、まだどのコワーカーにも割り当てられていません。"
+        },
+        "rawError": "サーバーの応答",
+        "testedAgo": "{when}にテスト",
+        "passedAgo": "{when}に成功",
+        "signIn": {
+            "rejected": {
+                "title": "{name}がサインインを拒否しました。",
+                "detail": "再接続して、もう一度サインインしてください。"
+            },
+            "forbidden": {
+                "detail": "このサインインでは{name}アカウントを読み取れません。"
+            },
+            "outage": {
+                "detail": "サインインは保持されています。1分後にもう一度お試しください。"
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "サインアウトされています。誰かが再度サインインするまで、コワーカーは{name}を使用できません。",
+        "signInRequired": "コワーカーが使用できるように、{name}にサインインしてください。",
+        "moreScopes": "コワーカーには、{name}が許可していない権限が{count, plural, other {#件}}必要です。再接続して許可してください。",
+        "notSetUp": "{name}はまだ設定されていません。",
+        "reconnect": "再接続",
+        "everyone": "すべてのコワーカー",
+        "everyoneHint": "今後追加されるコワーカーにも付与されます。",
+        "coworkers": "コワーカー",
+        "noCoworkers": "このワークスペースにはまだコワーカーがいません。",
+        "hiddenCoworkers": "表示できないBoxesにいる{count, plural, other {#人のコワーカー}}",
+        "variables": "変数",
+        "rename": "アカウント名を変更",
+        "accountName": "アカウント名",
+        "namePlaceholder": "このアカウントに名前を付ける",
+        "renameSecret": "シークレット名を変更",
+        "secretName": "シークレット名"
+    },
+    "delete": {
+        "button": "削除",
+        "title": "{name}を削除しますか？",
+        "loses": "次のコワーカーが使用できなくなります：{names}。",
+        "nobody": "使用しているコワーカーはいません。",
+        "confirm": "削除",
+        "deleted": "{name}を削除しました"
+    },
+    "reasons": {
+        "adminOnly": "この操作は管理者のみ可能です",
+        "manageBox": "このコワーカーのBoxを管理する権限がありません",
+        "manageAny": "Vaultに追加するには、Boxの管理権限が必要です",
+        "paidAppEveryone": "有料アプリはコワーカーごとに割り当てます",
+        "updateBox": "次回のアップデート後、ワークスペースのマシンでアカウント名を変更できるようになります"
+    },
+    "addPage": {
+        "title": "Vaultに追加",
+        "search": "アプリを検索",
+        "mcp": "MCPサーバー",
+        "secret": "シークレット"
+    },
+    "errors": {
+        "changeFailed": "変更を保存できませんでした"
+    },
+    "addSecret": {
+        "name": "名前",
+        "namePlaceholder": "Stripe本番キー",
+        "variable": "変数",
+        "variableHint": "コワーカーはこの名前で読み取ります。",
+        "variableInvalid": "英字、数字、アンダースコアのみ。数字で始めることはできません",
+        "value": "値",
+        "valueHint": "再表示されることはありません。",
+        "add": "シークレットを追加"
+    },
+    "addMcp": {
+        "name": "名前",
+        "namePlaceholder": "社内ドキュメント",
+        "target": "アドレスまたはコマンド",
+        "targetHint": "httpsアドレス、またはマシンが起動するコマンド。",
+        "header": "ヘッダー",
+        "headerValue": "値",
+        "variable": "変数",
+        "add": "サーバーを追加",
+        "addServers": "{count}件のサーバーを追加",
+        "incomplete": "各サーバーに名前と、アドレスまたはコマンドを入力してください",
+        "partlyAdded": "{count, plural, other {#件のサーバーを追加しましたが、次のサーバーで失敗しました：{reason}}}"
+    },
+    "paid": {
+        "managedInApp": "枠と請求は、アプリメニューの{provider}ウィンドウで管理します。",
+        "paused": "一時停止中",
+        "connecting": "接続中",
+        "disconnectDescription": "コワーカーは{provider}のツールをすぐに使えなくなります。枠はプランに残り、別のアカウントで使用できます。",
+        "disconnected": "{name}の接続を解除しました"
+    }
+}

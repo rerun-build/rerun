@@ -1,0 +1,80 @@
+{
+    "switch": {
+        "label": "表示",
+        "board": "ボード",
+        "simple": "クラシック"
+    },
+    "list": {
+        "label": "コワーカー",
+        "search": "検索",
+        "empty": "コワーカーはまだいません",
+        "newBox": "新しいBox",
+        "emptyBox": "コワーカーなし",
+        "boxMore": "{name}の操作"
+    },
+    "tile": {
+        "more": "{name}のその他の操作",
+        "newConversation": "新しい会話",
+        "allConversations": "すべての会話",
+        "card": "コワーカーのカード",
+        "pin": "上部に固定",
+        "unpin": "固定を解除"
+    },
+    "chat": {
+        "allConversations": "すべての会話",
+        "pick": "左側でコワーカーを選んでください。",
+        "card": "コワーカーのカード"
+    },
+    "line": {
+        "paused": "一時停止中",
+        "waiting": "あなたの返信待ち",
+        "error": "問題が発生しました",
+        "working": "作業中",
+        "workingOn": "作業中 · {detail}",
+        "asleep": "スリープ中",
+        "asleepAbout": "スリープ中 · {about}",
+        "you": "あなた：{message}"
+    },
+    "state": {
+        "waiting": "あなたの番です",
+        "waitingOn": "あなたの番です · {detail}",
+        "done": "完了",
+        "doneWith": "完了 · {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "何でも聞いてください",
+        "card": "{named, select, yes {{name}のカード} other {Chief of Staffのカード}}",
+        "rename": "Chief of Staffに名前を付ける"
+    },
+    "details": {
+        "label": "{name}のカード"
+    },
+    "phone": {
+        "pinned": "固定済み",
+        "recent": "最近",
+        "byBox": "Box別",
+        "section": "{label}、{count}"
+    },
+    "checkins": {
+        "title": "チェックイン",
+        "toggle": "自動でチェックイン",
+        "next": "次回の確認：{when}",
+        "waiting": "誰かが最初に書き込むのを待っています",
+        "off": "オフ",
+        "unavailable": "このサーバーでは無効です",
+        "switchedOff": "先にチェックインをオンにしてください",
+        "recent": "最近",
+        "runNow": "今すぐチェックイン",
+        "started": "チェックインしています。伝えることがある場合のみメッセージが届きます。",
+        "empty": "チェックインはまだありません",
+        "reasons": {
+            "pulse": "毎日の確認、特に報告なし",
+            "promise": "約束どおり再確認、新しい情報なし",
+            "manual": "チェックイン済み、特に報告なし"
+        },
+        "failed": "チェックインが完了しませんでした",
+        "running": "チェックイン中",
+        "stopped": "チェックインを停止しました"
+    }
+}

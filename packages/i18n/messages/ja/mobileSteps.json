@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, other {#ステップ}}",
+        "stepsWithFailures": "{count, plural, other {#ステップ}}、{failed}件失敗",
+        "failed": "{failed}件失敗"
+    },
+    "tool": {
+        "input": "入力",
+        "error": "エラー",
+        "output": "出力",
+        "completedInMs": "{ms}ミリ秒で完了",
+        "completedInSeconds": "{seconds}秒で完了"
+    },
+    "reasoning": {
+        "thinking": "考え中...",
+        "thought": "思考"
+    },
+    "compaction": {
+        "running": "コンテキストを圧縮しています…",
+        "failed": "コンテキストの圧縮に失敗しました",
+        "done": "コンテキストを圧縮しました",
+        "summarized": "以前のメッセージ{count}件を要約しました",
+        "recovered": "約{count}トークンを解放しました"
+    },
+    "subRun": {
+        "failures": "{count, plural, other {#件の失敗}}",
+        "idle": "{minutes}分間待機中",
+        "stop": "このタスクを停止",
+        "failed": "失敗",
+        "stopped": "停止しました。途中までの作業は保持されています",
+        "stoppedWithRun": "実行とともに停止しました",
+        "earlier": "以前の{count}件",
+        "verbs": {
+            "web_search": "{summary}を検索中",
+            "web_fetch": "{summary}を読み込み中",
+            "browser_navigate": "{summary}を閲覧中",
+            "shell_exec": "{summary}を実行中",
+            "fs_read": "{summary}を読み込み中",
+            "fs_write": "{summary}を書き込み中",
+            "fs_edit": "{summary}を編集中"
+        }
+    }
+}

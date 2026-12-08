@@ -1,0 +1,136 @@
+{
+    "update": {
+        "ready": "Rerun {version}の準備ができました",
+        "description": "新しいバージョンを使うには、アプリを再起動してください。",
+        "restart": "再起動"
+    },
+    "downloads": {
+        "done": "{filename}をダウンロードしました",
+        "failed": "{filename}をダウンロードできませんでした",
+        "show": "フォルダに表示"
+    },
+    "handoff": {
+        "title": "{app}にサインイン",
+        "body": "{account}として{app}に進みますか？",
+        "continue": "続ける",
+        "switchAccount": "別のアカウントを使用",
+        "doneTitle": "{app}に戻る",
+        "doneBody": "{app}のサインインは自動で完了します。このタブは閉じてかまいません。",
+        "codeHint": "{app}が開かない場合は、次のコードを貼り付けてください：",
+        "copyCode": "コードをコピー",
+        "failed": "アプリにサインインできませんでした。もう一度お試しください。",
+        "invalidTitle": "このリンクは有効期限が切れています",
+        "invalidBody": "デスクトップアプリからもう一度サインインを始めてください。"
+    },
+    "signIn": {
+        "waitingTitle": "ブラウザで続行してください",
+        "waitingBody": "開いたブラウザウィンドウでサインインしてから、ここに戻ってください。",
+        "reopen": "ブラウザをもう一度開く",
+        "pasteCode": "代わりにコードを貼り付ける",
+        "codeLabel": "ブラウザに表示されたコード",
+        "submit": "サインイン",
+        "back": "戻る",
+        "errors": {
+            "expired": "このコードは有効期限が切れています。最初からやり直してください。",
+            "invalid": "このコードは無効です。最初からやり直してください。",
+            "state-mismatch": "このサインインは別のウィンドウから開始されました。最初からやり直してください。",
+            "network": "Rerunに接続できませんでした。接続を確認してください。",
+            "cancelled": "サインインはキャンセルされました。"
+        }
+    },
+    "settings": {
+        "openAtLogin": "ログイン時に起動",
+        "openAtLoginMac": "Mac起動時に、Rerunがメニューバーで起動します。",
+        "openAtLoginOther": "パソコン起動時に、Rerunが通知領域で起動します。",
+        "closeToTray": "閉じても実行を続ける",
+        "closeToTrayHint": "ウィンドウを閉じてもRerunは通知領域に残るため、通知は引き続き届きます。",
+        "updates": "アップデート",
+        "version": "Rerun {version}",
+        "checking": "アップデートを確認中…",
+        "downloading": "アップデートをダウンロード中… {percent}%",
+        "updateFailed": "アップデートを確認できませんでした。",
+        "check": "アップデートを確認",
+        "restart": "再起動して{version}にアップデート",
+        "quickAsk": "クイック質問",
+        "quickAskHint": "{shortcut}で、どのアプリからでもChief of Staffへの入力欄を開きます。",
+        "quickAskOn": "どのアプリからでもChief of Staffへの入力欄を開きます。",
+        "quickAskOff": "オフです。ショートカットを登録すると有効になります。",
+        "shortcut": {
+            "record": "ショートカットを登録",
+            "typing": "ショートカットを入力",
+            "tryAnother": "別のキーを試す",
+            "recordingHint": "Escでキャンセル、⌫でオフ",
+            "change": "ショートカット {keys}、クリックして変更",
+            "needsModifier": "{key}などの修飾キーを追加してください",
+            "reserved": "{keys}は{owner, select, spotlight {Spotlight} finder {Finder検索} inputSources {入力ソース} appSwitcher {アプリ切り替え} screenshot {スクリーンショット} windowMenu {ウィンドウメニュー} system {システム} other {すべてのアプリ}}で使用されています",
+            "taken": "{keys}は別のアプリで使用されています"
+        },
+        "quickAskVoice": "音声クイック質問",
+        "quickAskVoiceOn": "どのアプリからでもChief of Staffに話しかけられます。",
+        "coworkerDock": "コワーカードック",
+        "coworkerDockHint": "画面の端に、すべてのアプリの前面にコワーカーを表示します。",
+        "links": "リンクを開く場所",
+        "linksHint": "チャット内のリンクを開く場所です。アプリへのサインインには常にブラウザを使用します。",
+        "linksInApp": "Rerun内",
+        "linksInBrowser": "ブラウザ"
+    },
+    "browser": {
+        "back": "戻る",
+        "forward": "進む",
+        "reload": "再読み込み",
+        "copyLink": "リンクをコピー",
+        "openInBrowser": "ブラウザで開く",
+        "close": "閉じる",
+        "secure": "安全な接続",
+        "notSecure": "保護されていない通信"
+    },
+    "openInApp": {
+        "title": "このページを{app}で開きますか？",
+        "open": "開く"
+    },
+    "quickAsk": {
+        "placeholder": "Chief of Staffに質問…",
+        "hint": "Enterで送信、Escで閉じる",
+        "send": "送信",
+        "holdToTalk": "<key>Space</key>を押したまま話す",
+        "releaseToSend": "離すと送信、Escでキャンセル",
+        "sent": "Chief of Staffに送信しました",
+        "nothingHeard": "音声が聞き取れませんでした。Spaceを押したまま話してください。",
+        "transcriptionFailed": "テキストに変換できませんでした。もう一度試すか、入力してください。",
+        "micDeniedTitle": "Rerunがマイクを使用できません",
+        "micDeniedBody": "システム設定で、Rerunにマイクの使用を許可してください。",
+        "openSettings": "設定を開く",
+        "typeInstead": "テキストで入力",
+        "toggleHint": "Enterで送信、Escでキャンセル",
+        "cancel": "キャンセル"
+    },
+    "server": {
+        "otherServer": "別のRerunサーバーを使用"
+    },
+    "coworkerDock": {
+        "newCoworker": "新しいコワーカー",
+        "move": "移動",
+        "show": "コワーカーを表示",
+        "resize": "サイズを変更",
+        "allNotifications": "すべての通知",
+        "allCoworkers": "すべてのコワーカー",
+        "nothingWaiting": "対応待ちの項目はありません。",
+        "openInRerun": "Rerunで開く",
+        "replyTo": "{name}に返信",
+        "send": "送信",
+        "markRead": "既読にする",
+        "dismiss": "閉じる",
+        "said": "<who>{name}</who>が<verb>{status, select, awaiting_question {質問しています} awaiting_approval {あなたの承認を待っています} done {完了しました} error {行き詰まっています} other {あなたを待っています}}</verb>",
+        "chats": "チャット",
+        "newChat": "新しいチャット",
+        "general": "全般",
+        "messageTo": "{name}にメッセージ",
+        "askAnything": "{name}に何でも聞く",
+        "noChats": "まだチャットはありません",
+        "notesWaiting": "{count, plural, other {あなたを待っているメモが#件あります}}",
+        "notifications": "通知",
+        "typing": "入力中",
+        "waitingAbove": "上に、あなたを待っているコワーカーが{count, plural, other {#人}}います",
+        "waitingBelow": "下に、あなたを待っているコワーカーが{count, plural, other {#人}}います"
+    }
+}

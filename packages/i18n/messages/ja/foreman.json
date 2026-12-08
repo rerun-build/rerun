@@ -1,0 +1,201 @@
+{
+    "header": {
+        "move": "移動",
+        "moveChat": "チャットを移動",
+        "position": {
+            "dockLeft": "左にドック",
+            "dockRight": "右にドック",
+            "float": "フロート"
+        },
+        "newConversation": "新しい会話",
+        "conversations": "会話"
+    },
+    "threads": {
+        "general": "全般",
+        "back": "全般に戻る",
+        "untitled": "新しい会話"
+    },
+    "history": {
+        "title": "会話",
+        "close": "閉じる",
+        "empty": "スレッドはまだありません。",
+        "moreForGeneral": "全般のその他の操作",
+        "clear": "会話をクリア",
+        "clearEmpty": "クリアする内容はまだありません",
+        "clearBusy": "回答が終わるまでお待ちください",
+        "clearOutdated": "全般をクリアするには、このワークスペースのマシンを更新してください。",
+        "cleared": "全般をクリアしました",
+        "clearConfirm": {
+            "title": "全般をクリアしますか？",
+            "description": "全般のメッセージはすべて完全に削除されます。あなたと{named, select, yes {{name}} other {Chief of Staff}}の両方から消えます。スレッドは残ります。",
+            "confirm": "クリア"
+        }
+    },
+    "resize": "チャットのサイズを変更",
+    "dock": {
+        "tooltip": "{named, select, yes {検索、または{name}に質問} other {検索、またはChief of Staffに質問}} <key>{shortcut}</key>",
+        "failedReply": "この回答で問題が発生しました。"
+    },
+    "nudge": {
+        "approval": "承認が必要です",
+        "question": "回答が必要です",
+        "more": "ほか{count}件",
+        "review": "確認",
+        "answer": "回答",
+        "later": "後で"
+    },
+    "reply": {
+        "open": "会話を開く",
+        "dismiss": "閉じる"
+    },
+    "voice": {
+        "listening": "聞き取り中 · Spaceを離すと送信",
+        "transcribing": "文字起こし中...",
+        "nothingHeard": "録音から音声を聞き取れませんでした。",
+        "sendFailed": "音声メッセージを送信できませんでした。"
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "昨夜は何が実行された？",
+            "failedRun": "あの実行はなぜ失敗した？",
+            "newCoworker": "新しいコワーカーを作って"
+        },
+        "ask": "{named, select, yes {{name}に質問} other {Chief of Staffに質問}}",
+        "send": "送信"
+    },
+    "routines": {
+        "resumeFailed": "{name}を再開できませんでした",
+        "pauseFailed": "{name}を一時停止できませんでした",
+        "renameFailed": "{name}の名前を変更できませんでした",
+        "runFailed": "{name}を実行できませんでした",
+        "started": "{name}を開始しました",
+        "emptyTitle": "ルーティンはまだありません",
+        "emptyDescription": "コワーカーに定期的な作業（日次レポート、週次ダイジェストなど）を頼むと、ここに表示されます。",
+        "unknownCoworker": "不明なコワーカー",
+        "options": "{name}のオプション",
+        "rename": "名前を変更",
+        "edit": "編集",
+        "runNow": "今すぐ実行"
+    },
+    "gettingStarted": {
+        "title": "はじめに",
+        "hide": "非表示",
+        "pillLabel": "はじめに：{total}件中{done}件完了",
+        "steps": {
+            "phone": {
+                "title": "電話番号を認証",
+                "description": "アカウントを保護し、WhatsAppやSMSでコワーカーから連絡を受け取れます。"
+            },
+            "first_agent": {
+                "title": "最初のコワーカーを作成",
+                "description": "あなたの不在中も働くチームメイトです。"
+            },
+            "ai_provider": {
+                "title": "AIサブスクリプションを接続",
+                "description": "Claude、ChatGPT、SuperGrok、またはご自身のAPIキー。"
+            },
+            "invite": {
+                "title": "チームメイトを招待",
+                "description": "一緒に働く人とコワーカーを共有しましょう。"
+            },
+            "schedule": {
+                "title": "定期タスクをスケジュール",
+                "description": "コワーカーの1人を自動運転にしましょう。"
+            },
+            "payment_method": {
+                "title": "支払い方法を追加",
+                "description": "トライアル終了後もコワーカーが動き続けます。今日は請求されません。"
+            }
+        },
+        "reward": {
+            "grantedTitle": "トライアルが{days}日延長されました",
+            "grantedDescription": "ワークスペースの準備が整いました。追加の期間をお楽しみください。",
+            "claimingTitle": "トライアルを{days}日延長しています",
+            "claimingDescription": "少々お待ちください。",
+            "doneTitle": "ワークスペースの準備が整いました",
+            "doneDescription": "コワーカーが自分で動けるようになりました。",
+            "lockedTitle": "無料トライアルをさらに{days}日延長",
+            "lockedDescription": "上の{total}つのステップを完了してください。残り{remaining}つです。"
+        },
+        "prompts": {
+            "first_agent": "最初のコワーカーを作るのを手伝って",
+            "ai_provider": "Claude、ChatGPT、SuperGrokのサブスクリプション、またはAPIキーの接続を手伝って",
+            "invite": "ワークスペースにチームメイトを招待するのを手伝って",
+            "schedule": "コワーカーの1人に定期タスクをスケジュールして"
+        }
+    },
+    "agentTabs": {
+        "chat": "チャット",
+        "actions": "対応待ち",
+        "services": "アプリ",
+        "mcp": "MCP",
+        "skills": "スキル",
+        "data": "データベース",
+        "memories": "ナレッジ",
+        "files": "ファイル",
+        "published": "公開済み",
+        "scheduled": "ルーティン",
+        "triggers": "トリガー",
+        "tools": "機能",
+        "monitoring": "モニタリング",
+        "logs": "ログ",
+        "setup": "インストール",
+        "settings": "設定"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, other {#人のコワーカー}}",
+        "working": "{count}人が稼働中"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {こんにちは、{name}です} other {こんにちは、あなたのChief of Staffです}}",
+        "greetingNamed": "{named, select, yes {{firstName}さん、こんにちは。{name}です} other {{firstName}さん、こんにちは。あなたのChief of Staffです}}",
+        "greetingWithTeam": "{greeting}。こちらがあなたのチームです。",
+        "emptySubtitle": "まだコワーカーがいません。任せたい仕事を教えてください。最初の1人を作ります。",
+        "buildPrompt": "次のことをするコワーカーを作って：",
+        "buildFirst": {
+            "title": "最初のコワーカーを作る",
+            "description": "仕事を一文で説明してください"
+        },
+        "template": {
+            "title": "テンプレートから始める",
+            "description": "あなたの業種向けの既製コワーカー",
+            "send": "私のビジネスに合うテンプレートを見せて"
+        },
+        "guide": {
+            "title": "どのような仕組みですか？",
+            "description": "コワーカー、Boxes、ルーティンを2分で",
+            "send": "{brand}の仕組みを教えて"
+        },
+        "checkWorking": {
+            "title": "{name}は何をしていますか？",
+            "description": "現在稼働中",
+            "send": "{mention}は今何をしている？"
+        },
+        "checkIdle": {
+            "title": "{name}は今日何をしましたか？",
+            "description": "最近の実行を確認",
+            "send": "{mention}は今日何をした？"
+        },
+        "handOff": {
+            "title": "{name}にタスクを任せる",
+            "description": "指示を伝えて最後までフォローします",
+            "prefill": "{mention}に次を依頼："
+        },
+        "build": {
+            "title": "新しいコワーカーを作る",
+            "description": "チームの誰もまだ担当していない仕事に"
+        }
+    },
+    "subscriptionCard": {
+        "title": "ご自身のプランでコワーカーを動かす",
+        "creditLeft": "残り{left}/{total}クレジット",
+        "ownPlan": "ご自身のプランなら、実行にクレジットはかかりません",
+        "connect": "接続",
+        "apiKey": "APIキーを使う",
+        "notNow": "今はしない",
+        "connected": "{name}を接続しました",
+        "connectedDetail": "コワーカーはこれからこのプランで動きます。",
+        "declined": "当面は{brand}のクレジットを使います",
+        "connectLater": "プランを接続"
+    }
+}

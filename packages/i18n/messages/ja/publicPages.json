@@ -1,0 +1,58 @@
+{
+    "linkOff": {
+        "title": "このリンクは無効になりました",
+        "subtitle": "共有した人がリンクを無効にしました。"
+    },
+    "unsubscribe": {
+        "title": "メールの設定",
+        "subtitle": "{brand}から届くメールを変更できます。サインインは不要です。",
+        "subtitleRuns": "コワーカーからのメールを受け取るかどうかを選べます。サインインは不要です。",
+        "subtitleAlerts": "設定したアラートのメールを停止します。アラートは引き続きアプリに表示されます。サインインは不要です。",
+        "invalid": "この配信停止リンクは無効か、有効期限が切れています。",
+        "logIn": "サインインして設定を管理",
+        "stopAlerts": "アラートメールを停止",
+        "alertsStopped": "完了しました。今後、アラートはアプリにのみ表示されます。"
+    },
+    "publishedView": {
+        "protectedTitle": "保護されたページ",
+        "protectedDescription": "{workspace}が共有したページです。開くにはサインインするか、メールアドレスを確認してください。",
+        "publishedBy": "{workspace}の{agent}が公開",
+        "publishedByUnknown": "{workspace}のコワーカーが公開",
+        "untitled": "公開ページ"
+    },
+    "publishedAuth": {
+        "metaTitle": "ページを開く",
+        "noAccess": "アクセス権がありません",
+        "signedInAs": "{email}でサインインしています。このページは{workspace}のメンバー専用です。",
+        "signedInAsOther": "別のアカウントでサインインしています。このページは{workspace}のメンバー専用です。"
+    },
+    "gate": {
+        "open": "開く",
+        "errors": {
+            "limited": "試行回数が多すぎます。数分待ってからお試しください。",
+            "password": "パスワードが正しくありません",
+            "code": "コードが正しくないか、有効期限が切れています",
+            "email": "有効なメールアドレスを入力してください"
+        },
+        "password": {
+            "subtitle": "{workspace}がこのページをパスワードで保護しています",
+            "placeholder": "パスワード"
+        },
+        "code": {
+            "title": "受信トレイを確認してください",
+            "subtitle": "{email}がこのページを開ける場合、コードが送信されます",
+            "otherEmail": "別のメールアドレスを使う"
+        },
+        "email": {
+            "subtitle": "開くにはメールアドレスを確認してください",
+            "submit": "コードを送信"
+        },
+        "members": {
+            "subtitle": "{workspace}のメンバー専用",
+            "continue": "{brand}で続ける"
+        }
+    },
+    "publishedSite": {
+        "notFound": "見つかりません"
+    }
+}

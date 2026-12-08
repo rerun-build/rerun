@@ -1,0 +1,558 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "「{title}」は利用できなくなりました",
+        "buyFailed": "「{title}」を購入できませんでした",
+        "alreadyOnBoard": "「{title}」はすでにボードにあります",
+        "alreadyOnBoardHint": "コワーカーは前回の場所で開きます。",
+        "notImported": "{name}をインポートできませんでした。",
+        "inactiveCount": "{count, plural, other {そのうち#人は無効です：プランにコワーカーの空き枠がありません。}}",
+        "landed": "{count, plural, other {「{title}」のコワーカー#人がボードに追加されました}}",
+        "openOne": "1人を開いてインストールを始めてください。必要なものをあなたと一緒に接続します。",
+        "landedInactive": "無効の状態で追加されました：プランにコワーカーの空き枠がありません。",
+        "agentLanded": "「{name}」がボードに追加されました",
+        "openIt": "開いてインストールを始めてください。必要なものをあなたと一緒に接続します。",
+        "webhooksMoved": "{count, plural, other {#件のWebhookに新しいURLが割り当てられました。サービスの送信先をコピーのアドレスに変更してください。}}",
+        "schedulesDoubled": "{count, plural, other {#件のスケジュールがコピーでも実行されます。同じ作業を二重に行うべきでない場合はオフにしてください。}}",
+        "copyReady": "元のコワーカーの内容をすべて引き継いでおり、すぐに実行できます。",
+        "prepareBoxFailed": "Boxを準備できませんでした",
+        "settingUp": "「{title}」をセットアップ中",
+        "settingUpHint": "まもなくボードにコワーカーが表示されます。",
+        "setUpFailed": "「{title}」をセットアップできませんでした"
+    },
+    "price": {
+        "free": "無料",
+        "monthly": "{amount}/月",
+        "useForFree": "無料で使う",
+        "hire": "{count, plural, other {このコワーカー#人を採用 · {price}}}",
+        "hireCard": "採用 · {price}",
+        "purchased": "購入済み",
+        "expired": "期限切れ",
+        "install": "インストール",
+        "renew": "更新"
+    },
+    "connectors": {
+        "none": "アプリ不要",
+        "label": "アプリ：{names}"
+    },
+    "creator": {
+        "templateCount": "{count, plural, other {#件のテンプレート}}",
+        "rerunTeam": "{brand}チーム",
+        "verified": "認証済みクリエイター"
+    },
+    "spotlight": {
+        "viewProfile": "{name}のプロフィールを見る",
+        "workWith": "{name}に依頼",
+        "badge": "今週のクリエイター",
+        "website": "ウェブサイト",
+        "socialLabel": "{network}の{name}",
+        "openTemplate": "テンプレートを開く",
+        "recognizedFor": "代表作"
+    },
+    "about": {
+        "showMore": "もっと見る",
+        "showLess": "折りたたむ"
+    },
+    "agentCard": {
+        "comesWith": "付属するもの",
+        "apps": "アプリ",
+        "skills": "スキル",
+        "schedules": "スケジュールタスク",
+        "webhooks": "Webhook",
+        "more": "ほか{count}件"
+    },
+    "detail": {
+        "price": "価格",
+        "coworkers": "コワーカー",
+        "useCases": "ユースケース",
+        "alsoDoes": "{coworker}ができるその他のこと",
+        "apps": "アプリ",
+        "setupTime": "セットアップ時間",
+        "minutes": "{minutes}分",
+        "category": "カテゴリ",
+        "about": "概要",
+        "whatYouNeed": "必要なもの",
+        "carousel": "このテンプレートのコワーカー",
+        "securityTitle": "セキュリティ",
+        "securityBody": "このテンプレートから認証情報と個人データは削除されています。アプリは未接続の状態で届くので、インポート後に認可してください。",
+        "cancelAnytime": "請求設定からいつでも解約できます。"
+    },
+    "library": {
+        "title": "テンプレートライブラリ",
+        "templates": "テンプレート",
+        "hideDetails": "詳細を隠す",
+        "newCoworker": "新しいコワーカー",
+        "createCoworker": "新しいコワーカーを作成",
+        "viewProfile": "プロフィールを見る",
+        "filters": {
+            "app": "アプリ",
+            "status": "ステータス"
+        },
+        "search": {
+            "placeholder": "テンプレートを検索",
+            "clear": "検索をクリア"
+        },
+        "mode": {
+            "coworkers": "コワーカー",
+            "use-cases": "ユースケース"
+        },
+        "nav": {
+            "discover": "見つける",
+            "all": "すべて"
+        },
+        "heading": {
+            "coworkers": "{count, plural, other {#人のコワーカー}}",
+            "useCases": "{count, plural, other {#件のユースケース}}",
+            "results": "「{query}」の検索結果",
+            "discoverEmpty": "作成したテンプレートはここに表示されます。",
+            "discover": "実際に運用している人が作った、既製のコワーカー。",
+            "creator": "クリエイター"
+        },
+        "discover": {
+            "seeAll": "すべて表示",
+            "creators": "クリエイター",
+            "creatorsSubtitle": "テンプレートを作っている人たち。",
+            "allCreators": "すべてのクリエイター",
+            "forYou": "おすすめ",
+            "forYouSubtitle": "あなたの業界と使っているアプリに合わせて選びました。",
+            "featured": "注目",
+            "featuredSubtitle": "まず見ておきたい厳選セットアップ。",
+            "justAdded": "新着",
+            "justAddedSubtitle": "{brand}で公開された最新のテンプレート。"
+        },
+        "empty": {
+            "filtered": "この条件に一致するテンプレートはありません",
+            "none": "ここにはまだテンプレートがありません",
+            "selfHosted": "コワーカーを採用して、テンプレートとして保存しましょう。",
+            "cloud": "自分で作って、Rerunで販売しましょう。",
+            "become": "Rerunエキスパートになる"
+        }
+    },
+    "scratch": {
+        "title": "ゼロから始める",
+        "description": "テンプレートなし。コワーカーに名前を付けてグリッドに配置します。"
+    },
+    "section": {
+        "back": "すべてのテンプレートに戻る",
+        "filterBy": "{title}で絞り込む"
+    },
+    "authoring": {
+        "prefill": "AIで自動入力",
+        "altText": "代替テキストを書く",
+        "content": {
+            "title": "コンテンツ",
+            "tagline": "キャッチコピー",
+            "taglineHelp": "{count}/{limit}、一文で。",
+            "taglinePlaceholder": "見込み客を探し、最初の連絡を書き、返信があるまでフォローアップします。",
+            "longDescription": "詳細な説明",
+            "longDescriptionPlaceholder": "このテンプレートでできること、対象となる人、実行に必要なもの。"
+        },
+        "faq": {
+            "title": "FAQ",
+            "hint": "公開ページに表示され、FAQの構造化データとして検索エンジンに送信されます。",
+            "empty": "まだ質問はありません。自動入力するか、手動で追加してください。",
+            "question": "質問",
+            "questionPlaceholder": "どのアカウントを接続する必要がありますか？",
+            "answer": "回答",
+            "answerPlaceholder": "それだけで答えになる2〜3文。",
+            "remove": "この質問を削除",
+            "add": "質問を追加"
+        },
+        "media": {
+            "title": "メディア",
+            "videoUrl": "動画URL",
+            "videoPlaceholder": "https://youtube.com/watch?v=… またはLoomのリンク",
+            "ogImage": "OG画像の上書き",
+            "ogImagePlaceholder": "空欄にすると自動生成されます",
+            "ogImageHelp": "専用のソーシャルカードを使う場合のみ設定してください。",
+            "gallery": "ギャラリー",
+            "galleryHelp": "任意：カードにはコワーカーのボードが表示されます。これらの画像は詳細ページを彩るもので、1枚目が先頭に、自動生成された画像がその後に表示されます。保存すると反映されます。インデックスされるページに掲載されるため、代替テキストの入力をおすすめします。",
+            "altCover": "代替テキスト（カバー）",
+            "alt": "代替テキスト",
+            "cover": "カバー",
+            "remove": "削除",
+            "dropOverlay": "画像をドロップ",
+            "uploading": "アップロード中…",
+            "drop": "ここに画像をドロップするか、クリックして選択"
+        },
+        "meta": {
+            "title": "メタデータ",
+            "titleLabel": "タイトル",
+            "titlePlaceholder": "アウトバウンドSDR",
+            "slug": "スラッグ",
+            "category": "カテゴリ",
+            "setupTime": "セットアップ時間（分）",
+            "setupTimeHelp": "公開ページに表示されます。アプリの設定時間も正直に含めてください。",
+            "tags": "タグ",
+            "tagsPlaceholder": "outreach, sales, automation",
+            "tagsHelp": "カンマ区切り。公開ページでの絞り込みに使われます。",
+            "metaTitle": "メタタイトル",
+            "metaTitlePlaceholder": "{title}、AIコワーカーのテンプレート",
+            "metaTitleDefault": "デフォルトはタイトル",
+            "metaDescription": "メタディスクリプション",
+            "metaDescriptionHelp": "{count}/{limit}、公開するには{min}〜{limit}文字が必要です。",
+            "metaDescriptionPlaceholder": "検索結果向けの1〜2文。"
+        }
+    },
+    "capture": {
+        "failedRequest": "リクエストを送信できませんでした。接続を確認して、もう一度お試しください。",
+        "steps": {
+            "select": {
+                "title": "コワーカーをキャプチャ",
+                "description": "このテンプレートにするフォルダのコワーカーを選んでください。"
+            },
+            "review": {
+                "title": "セキュリティレビュー",
+                "description": "各コワーカーが持っているものを確認し、キャプチャ前に承認してください。"
+            },
+            "done": {
+                "title": "キャプチャ完了",
+                "description": "アーカイブが保存され、テンプレートがこれらのコワーカーの内容になりました。"
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "テンプレートに名前を付ける",
+                "description": "確定するとすぐに下書きが保存されます。",
+                "points": {
+                    "private": "公開するまで非公開",
+                    "signed": "あなたの名前で署名"
+                }
+            },
+            "select": {
+                "title": "コワーカーを選ぶ",
+                "description": "コワーカーのフォルダを現在の状態でスナップショットします。",
+                "points": {
+                    "snapshot": "リンクではなくスナップショット",
+                    "edits": "後からの編集はあなたの側に残ります"
+                }
+            },
+            "review": {
+                "title": "セキュリティレビュー",
+                "description": "Boxから何かが出る前に、シークレットは削除されます。",
+                "points": {
+                    "env": "環境変数の値を消去",
+                    "apps": "アプリをリセット",
+                    "scan": "ファイルとパスのシークレットスキャン",
+                    "memories": "記憶は含めない"
+                }
+            },
+            "done": {
+                "title": "キャプチャ",
+                "description": "アーカイブは非公開で保存され、テンプレートの内容になります。",
+                "points": {
+                    "stored": "手の届かない場所に保存",
+                    "warnings": "想定外ではなく、事前に警告"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "キャプチャできるコワーカーがいません",
+            "emptyDescription": "まずBoxでコワーカーを作成してから、ここに戻ってください。",
+            "box": "Box",
+            "boxPlaceholder": "コワーカーがいるBoxを選択",
+            "boxFallback": "Box",
+            "coworkers": "コワーカー",
+            "coworkersIn": "{box}のコワーカー",
+            "search": "名前またはハンドルで検索",
+            "selected": "{total}件中{selected}件を選択",
+            "clear": "クリア",
+            "selectAll": "すべて選択",
+            "noMatch": "この検索に一致するコワーカーはいません。"
+        },
+        "review": {
+            "reviewed": "{total, plural, other {#人のコワーカー}}のうち{approved}人を確認済み",
+            "files": "{total}件中{kept}件のファイル、{size}",
+            "tools": "ツール",
+            "apps": "アプリ",
+            "skills": "スキル",
+            "schedules": "スケジュール",
+            "oneShot": "単発",
+            "webhooks": "Webhook",
+            "memories": "記憶",
+            "memoriesNote": "{count}件を記録済み、デフォルトでアーカイブから除外",
+            "removed": "書き出し時に削除",
+            "toProvide": "コピー時に再入力が必要",
+            "envKeys": "環境変数のキー",
+            "flagged": "警告されたファイル",
+            "flaggedKept": "認証情報を含むと思われるファイル{total}件のうち、{kept}件がまだ含まれています。これらはアーカイブに含まれて配布されます。",
+            "flaggedOut": "{count, plural, other {#件のファイル}}が認証情報を含んでいるようです。これらはアーカイブから除外されます。",
+            "install": "インストール",
+            "filesGroup": "ファイル",
+            "hideFolder": "フォルダを隠す",
+            "showFolder": "フォルダを表示",
+            "kept": "{total}件中{kept}件を保持",
+            "confirm": "このコワーカーが持っているものを確認しました",
+            "answerFirst": "先に上のインストールの質問に回答してください。",
+            "writeFirst": "先に上のインストール手順を書いてください。",
+            "flaggedTravel": "警告されたファイル{count}件がアーカイブに含まれて配布されます。",
+            "nothingSecret": "このリストに、配布すべきでないシークレットはありません。",
+            "more": "ほか{count}件"
+        },
+        "tree": {
+            "collapse": "折りたたむ",
+            "expand": "展開",
+            "flagged": "{count}件に警告"
+        },
+        "done": "{count, plural, other {#人のコワーカー}}をキャプチャしました。そのスキル、スケジュール、アプリがこのテンプレートの内容になりました。",
+        "panel": {
+            "inspect": "{count, plural, =0 {コワーカーを確認} other {#人のコワーカーを確認}}",
+            "reviewEach": "キャプチャを有効にするには、各エージェントを確認してください（{approved}/{total}）",
+            "back": "戻る",
+            "capture": "キャプチャ"
+        },
+        "dialog": {
+            "cancel": "キャンセル",
+            "done": "完了"
+        }
+    },
+    "expert": {
+        "agents": {
+            "title": "コワーカー（{count}）",
+            "empty": "まだキャプチャされたコワーカーはいません。このセットアップをインストールできるように、サンドボックスからキャプチャしてください。",
+            "noRole": "役割は未設定",
+            "connectors": "{count, plural, other {#件のコネクタ}}",
+            "setup": {
+                "guided": "ガイド付きインストール",
+                "none": "インストールなし",
+                "missing": "インストールの回答がありません"
+            },
+            "removeTitle": "{name}を削除しますか？",
+            "removeDescription": "フォルダからキャプチャしたアーカイブも削除されます。コワーカーを戻すには、もう一度キャプチャする必要があります。",
+            "removeConfirm": "削除",
+            "removeLabel": "{name}を削除",
+            "capture": "サンドボックスからキャプチャ",
+            "removeNote": "コワーカーを削除すると、そのフォルダからキャプチャしたアーカイブも削除されます。戻すにはもう一度キャプチャする必要があります。"
+        },
+        "list": {
+            "newTemplate": "新しいテンプレート",
+            "emptyTitle": "テンプレートはまだありません",
+            "emptyDescription": "コワーカーのセットアップを一度説明してください。マーケットプレイスに掲載する前に私たちが審査します。"
+        },
+        "row": {
+            "agents": "{count, plural, other {#件のエージェント}}"
+        },
+        "tabs": {
+            "details": "詳細",
+            "pricing": "価格",
+            "media": "メディア",
+            "faq": "FAQ",
+            "agents": "コワーカー"
+        },
+        "dialog": {
+            "title": "マイテンプレート",
+            "description": "サンドボックスからテンプレートの下書きを作り、提出してください。公開前に私たちが審査します。",
+            "pickTitle": "テンプレートを選択",
+            "pickDescription": "または、新しいテンプレートを作成して、サンドボックスからコワーカーをキャプチャしてください。"
+        },
+        "toasts": {
+            "saved": "テンプレートを保存しました。",
+            "submitted": "提出しました。追ってご連絡します。"
+        },
+        "footer": {
+            "requirements": {
+                "title": "タイトル",
+                "tagline": "キャッチコピー",
+                "description": "説明",
+                "metaDescription": "{min}〜{max}文字のメタディスクリプション",
+                "agent": "キャプチャ済みのコワーカー1人以上",
+                "installAnswers": "すべてのコワーカーのインストールの回答",
+                "payouts": "支払いを受け取れるStripeアカウント"
+            },
+            "live": "このテンプレートはマーケットプレイスで公開中です。変更するにはRerunチームにご連絡ください。",
+            "inReview": "このテンプレートは審査中です。編集を続けるには取り下げてください。",
+            "withdraw": "取り下げ",
+            "completeChecklist": "先にチェックリストを完了してください",
+            "saveFirst": "先に変更を保存してください",
+            "sentBack": "このテンプレートは差し戻されました",
+            "deleteTitle": "このテンプレートを完全に削除しますか？",
+            "deleteDescription": "テンプレート、そのメディア、キャプチャしたすべてのコワーカーが削除されます。この操作は元に戻せません。",
+            "deleteTooltip": "このテンプレートを完全に削除",
+            "deleteLabel": "テンプレートを削除",
+            "checklistLabel": "提出チェックリスト：{total}件中{met}件完了",
+            "ready": "提出できます",
+            "checklistHint": "審査の前にテンプレートに必要なもの。",
+            "setUpPayouts": "支払いを設定",
+            "save": "保存",
+            "submit": "審査に提出"
+        }
+    },
+    "pricing": {
+        "title": "価格",
+        "models": {
+            "free": "無料",
+            "one_time": "買い切り",
+            "recurring": "月額サブスクリプション"
+        },
+        "helpers": {
+            "free": "Rerunのプランを利用している人なら誰でもインストールできます。",
+            "one_time": "1回のみ請求されます。購入者はずっと使えます。",
+            "recurring": "毎月請求されます。購入者が解約するとアクセスは終了します。"
+        },
+        "modelHelp": "{helper}テンプレートをインストールするには、購入者にも有効なRerunプランが必要です。",
+        "priceLabel": "価格（USD）",
+        "priceHelp": "最低{min}。後から変更しても、適用されるのは新しい購入者のみです。",
+        "payoutsTitle": "支払いが有効になっていません",
+        "payoutsBody": "この価格は今保存できますが、Stripeの支払いが有効になるまで有料テンプレートを審査に提出することはできません。",
+        "setUpPayouts": "支払いを設定",
+        "payout": {
+            "yourPrice": "{recurring, select, true {月額の} other {}}あなたの価格",
+            "fee": "Rerun手数料（{fee}）",
+            "earn": "{recurring, select, true {月額の} other {}}あなたの収益",
+            "vat": "VATは決済時にあなたの価格に上乗せされて購入者が支払うため、あなたの取り分から差し引かれることはありません。購入者がどこにいても、収益は同じです。"
+        }
+    },
+    "payouts": {
+        "expired": "設定リンクの有効期限が切れたため、Stripeを再度開いています。",
+        "title": "支払い",
+        "subtitle": "有料テンプレートの売上の受取先。",
+        "yourPrice": "あなたの価格",
+        "yourPriceValue": "テンプレートごとに設定（VAT別）",
+        "commission": "Rerunの手数料",
+        "schedule": "支払いスケジュール",
+        "scheduleValue": "Stripeの標準",
+        "planNote": "テンプレートをインストールするには、購入者にも有効なRerunプランが必要です。購入で利用できるようになるのはテンプレートのみです。",
+        "states": {
+            "not_started": {
+                "headline": "テンプレートで収益を得る",
+                "body": "Rerunは各売上の{fee}を受け取ります。残りはStripe経由であなたの銀行口座に入金されます。",
+                "cta": "支払いを設定"
+            },
+            "incomplete": {
+                "headline": "Stripeの設定を完了してください",
+                "body": "支払いを行うには、Stripeにいくつか詳細情報が必要です。",
+                "cta": "設定を完了"
+            },
+            "pending_verification": {
+                "headline": "Stripeが情報を確認しています",
+                "body": "通常は数分で完了します。その間もテンプレートの下書きを続けられます。",
+                "cta": "ステータスを確認"
+            },
+            "restricted": {
+                "headline": "支払いが一時停止されています",
+                "body": "Stripeがこのアカウントを制限しました。公開済みのテンプレートは引き続き表示されますが、解決するまで誰も購入できません。",
+                "cta": "Stripeで解決"
+            },
+            "ready": {
+                "headline": "支払いの設定が完了しました",
+                "body": "テンプレートに価格を設定すると、審査後に販売が始まります。Rerunは各売上の{fee}を受け取ります。",
+                "cta": "Stripeダッシュボードを開く"
+            }
+        },
+        "stripeReported": "Stripeからの報告：{reason}",
+        "terms": "続行すると、返金とチャージバックの精算方法を含む<link>マーケットプレイスクリエイター規約</link>に同意したことになります。",
+        "sidebar": {
+            "payouts": "支払い",
+            "revenue": "収益"
+        },
+        "stateLabels": {
+            "not_started": "未設定",
+            "incomplete": "対応が必要",
+            "pending_verification": "確認中",
+            "restricted": "制限中",
+            "ready": "準備完了"
+        },
+        "requirements": {
+            "business_profile": {
+                "url": "事業のウェブサイト",
+                "mcc": "事業の業種"
+            },
+            "external_account": "銀行口座",
+            "individual": {
+                "verification": {
+                    "document": "本人確認書類",
+                    "additional_document": "住所の証明書類"
+                },
+                "id_number": "国民識別番号",
+                "address": {
+                    "line1": "住所"
+                },
+                "dob": {
+                    "day": "生年月日"
+                }
+            },
+            "tos_acceptance": {
+                "date": "Stripe規約への同意"
+            }
+        },
+        "saleKinds": {
+            "one_time": "買い切り",
+            "recurring": "月額",
+            "refund": "返金"
+        }
+    },
+    "revenue": {
+        "ranges": {
+            "30d": "30日間",
+            "12m": "12か月",
+            "all": "全期間"
+        },
+        "noAccountTitle": "支払いアカウントはまだありません",
+        "noAccountDescription": "テンプレートの販売を始めるには、支払いを設定してください。",
+        "setUpPayouts": "支払いを設定",
+        "title": "収益",
+        "openDashboard": "Stripeダッシュボードを開く",
+        "youEarned": "あなたの収益",
+        "noSales": "この期間の売上はありません。",
+        "recentSales": "最近の売上",
+        "date": "日付",
+        "template": "テンプレート",
+        "type": "種類",
+        "sales": "売上件数",
+        "gross": "総額",
+        "fee": "Rerun手数料",
+        "pending": "支払い保留中",
+        "available": "現在利用可能",
+        "subscriptions": "{count, plural, other {有効なサブスクリプション#件}}",
+        "perMonth": "{amount}/月"
+    },
+    "categories": {
+        "agencies": "エージェンシー",
+        "ecommerce": "EC",
+        "saas": "SaaS",
+        "sales": "営業",
+        "recruiting": "採用",
+        "real-estate": "不動産",
+        "legal": "法務・コンプライアンス",
+        "creators": "クリエイター",
+        "productivity": "生産性",
+        "other": "その他"
+    },
+    "status": {
+        "draft": "下書き",
+        "in_review": "審査中",
+        "published": "公開済み",
+        "unlisted": "限定公開",
+        "archived": "アーカイブ済み"
+    },
+    "creatorKind": {
+        "studio": "スタジオ",
+        "freelancer": "フリーランス",
+        "expert": "エキスパート"
+    },
+    "cta": {
+        "place": "{count, plural, other {コワーカー#人を配置}}",
+        "placeCaption": "{count, plural, other {ボードにドラッグすれば、すぐに実行できます。}}",
+        "trialInstall": "無料トライアルを開始してインストール",
+        "trialThenSubscribe": "無料トライアルを開始し、{price}/月で購読",
+        "trialThenPay": "無料トライアルを開始し、{price}を支払う",
+        "planInstall": "{plan}/月で購読してインストール",
+        "planThenSubscribe": "{plan}/月で購読し、{price}/月で購読",
+        "planThenPay": "{plan}/月で購読し、{price}を支払う",
+        "subscribe": "{price}/月で購読",
+        "pay": "{price}を支払う",
+        "payCaption": "このテンプレートは別途請求されます。",
+        "useTemplate": "このテンプレートを使う",
+        "nothingCaptured": "このテンプレートにはまだコワーカーがキャプチャされていません。",
+        "open": "{name}を開く",
+        "alreadyOnBoard": "すでにボードにあります。",
+        "installAgain": "再インストール",
+        "sandboxCannotBuy": "テンプレートを購入するには、ワークスペースに切り替えてください。",
+        "trialBilledSeparately": "{terms}このテンプレートは別途請求されます。",
+        "trialUsedBilledSeparately": "無料トライアルは利用済みです。本日請求されます。このテンプレートは別途請求されます。",
+        "resubscribe": "{price}/月で再購読",
+        "lapsed": "サブスクリプションが終了しました。このテンプレートでインストールしたコワーカーは無効になっています。",
+        "billedTo": "{workspace}に請求されます。{brand}プランはすでに有効です。",
+        "yours": "あなたのテンプレートです。料金はかかりません。"
+    },
+    "boardAlt": "{title}のコワーカーボード"
+}

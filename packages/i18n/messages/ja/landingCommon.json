@@ -1,0 +1,511 @@
+{
+    "site": {
+        "title": "Rerun：ChatGPTやClaudeのプランで働くAI社員",
+        "description": "営業、サポート、マーケティング、事務を担うAI社員を採用しましょう。ChatGPTやClaudeのプラン、付属のクレジット、またはご自身のAPIキーで動作します。{trialDays}日間の無料トライアル付き。"
+    },
+    "nav": {
+        "items": {
+            "features": "機能",
+            "useCases": "活用例",
+            "industries": "業界",
+            "templates": "テンプレート",
+            "whiteLabel": "ホワイトラベル",
+            "pricing": "料金",
+            "community": "コミュニティ",
+            "resources": "リソース"
+        },
+        "features": {
+            "coworkers": {
+                "label": "コワーカー",
+                "description": "仕事を任せれば、完了させて戻ってきます。"
+            },
+            "coworker-manager": {
+                "label": "コワーカーマネージャー",
+                "description": "必要なことを伝えれば、適切なコワーカーに指示します。"
+            },
+            "computer-use": {
+                "label": "コンピューター操作",
+                "description": "人と同じようにアプリを操作して働きます。"
+            },
+            "tools": {
+                "label": "{count}以上のツールを搭載",
+                "description": "Gmail、Stripe、HubSpot、そしてあらゆるMCPサーバー。"
+            },
+            "human-in-the-loop": {
+                "label": "ヒューマン・イン・ザ・ループ",
+                "description": "重要な操作の前には必ず確認します。"
+            },
+            "runs-24-7": {
+                "label": "ヨーロッパで24時間365日稼働",
+                "description": "夜も週末も、ノートPCを閉じていても動き続けます。"
+            },
+            "second-brain": {
+                "label": "セカンドブレイン",
+                "description": "あなたのサービス、市場、トーンを把握しています。"
+            },
+            "workspaces": {
+                "label": "ワークスペース",
+                "description": "1つのアカウントで、事業ごとにワークスペース。"
+            },
+            "invite-your-team": {
+                "label": "チーム全員を招待",
+                "description": "全員を追加料金なしで、同じボードに。"
+            },
+            "coworkers-work-together": {
+                "label": "コワーカー同士の連携",
+                "description": "1人がリードを見つけ、次の1人が連絡します。"
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "エージェンシー",
+                "description": "新規開拓、納品、クライアントへのレポート。"
+            },
+            "freelancers": {
+                "label": "フリーランス",
+                "description": "手が回らなかったバックオフィス業務を。"
+            },
+            "ecommerce": {
+                "label": "EC",
+                "description": "注文、在庫、レビュー、競合の動向。"
+            },
+            "real-estate": {
+                "label": "不動産",
+                "description": "売主、問い合わせ、物件掲載、賃貸。"
+            },
+            "startups": {
+                "label": "スタートアップ",
+                "description": "パイプライン、ローンチ、指標、サポート。"
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "解約、フィードバック、リリース、インバウンド。"
+            },
+            "legal": {
+                "label": "法務・コンプライアンス",
+                "description": "契約、義務、期限、監査。"
+            },
+            "recruiting": {
+                "label": "採用・人事",
+                "description": "書類選考、面接、候補者のフォローアップ。"
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "リードを見つける",
+                "description": "求人情報、従業員数、CRMを掛け合わせて。"
+            },
+            "trackSales": {
+                "label": "売上を追跡する",
+                "description": "売上、パイプライン、シートを毎朝更新。"
+            },
+            "runAds": {
+                "label": "広告を運用する",
+                "description": "広告費を毎日確認し、赤字の広告は停止。"
+            },
+            "watchCompetitors": {
+                "label": "競合を監視する",
+                "description": "競合の価格、新製品、あなたのキーワードの穴。"
+            },
+            "createContent": {
+                "label": "コンテンツを作る",
+                "description": "順位が落ちた検索クエリから、記事の再公開まで。"
+            },
+            "postSocial": {
+                "label": "SNSに投稿する",
+                "description": "毎朝1件投稿し、コメントにも返信。"
+            },
+            "replyCustomers": {
+                "label": "顧客に返信する",
+                "description": "未読のスレッドを仕分け、あなたのトーンで返信。"
+            },
+            "triageInbox": {
+                "label": "受信トレイを整理する",
+                "description": "ラベル付けと返信の下書きを済ませ、残り2件だけあなたに。"
+            },
+            "prepareMeetings": {
+                "label": "会議の準備をする",
+                "description": "通話の前に、相手についての短い資料を。"
+            },
+            "trackOrders": {
+                "label": "注文を追跡する",
+                "description": "遅れを見つけ、まず顧客に連絡。"
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "エキスパート",
+                "description": "審査済みのコワーカー開発者を探して依頼できます。"
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "コミュニティに参加して、リアルタイムでサポートを受けられます。"
+            }
+        },
+        "resources": {
+            "docs": {
+                "label": "ドキュメント",
+                "description": "コワーカーを作り、接続し、公開する。"
+            },
+            "blog": {
+                "label": "ブログ",
+                "description": "製品ニュース、ガイド、コワーカーの活用法。"
+            }
+        },
+        "faq": "よくある質問",
+        "solution": "ソリューション",
+        "trialCta": "$0でトライアルを開始",
+        "openMenu": "メニューを開く",
+        "closeMenu": "メニューを閉じる",
+        "menu": "メニュー",
+        "main": "メイン",
+        "starOnGithub": "GitHubでStar",
+        "login": "サインイン",
+        "download": "ダウンロード",
+        "openWebApp": "Webアプリを開く",
+        "browseAll": {
+            "label": "すべてのテンプレートを見る",
+            "description": "ライブラリ全体を、全カテゴリ1ページで。"
+        },
+        "becomeExpert": "エキスパートになる",
+        "startFree": "無料で始める",
+        "goToApp": "アプリへ",
+        "logo": {
+            "brandKit": "ブランドキットを見る",
+            "copy": "ロゴをコピー（SVG）",
+            "download": "ロゴをダウンロード"
+        },
+        "featureGroups": {
+            "coworkers": "あなたのコワーカー",
+            "how": "働き方",
+            "everywhere": "どこでも",
+            "control": "主導権はあなたに"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "コワーカー",
+                "description": "仕事を任せれば、完了させて戻ってきます。"
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "必要なことを伝えれば、適切なコワーカーに指示を出します。"
+            },
+            "coworkers-work-together": {
+                "label": "コワーカー同士の連携",
+                "description": "1人がリードを見つけ、次の1人が連絡します。"
+            },
+            "second-brain": {
+                "label": "セカンドブレイン",
+                "description": "あなたのサービス、市場、トーンを1か所に。"
+            },
+            "computer-use": {
+                "label": "コンピューター操作",
+                "description": "人と同じようにアプリを操作して働きます。"
+            },
+            "your-computer": {
+                "label": "あなたのパソコン",
+                "description": "MacやPCを接続し、チャットで#を付けて呼び出せます。"
+            },
+            "tools": {
+                "label": "{connectors}以上のツール",
+                "description": "Gmail、Stripe、LinkedIn、WhatsApp、そしてあらゆるMCPサーバー。"
+            },
+            "lead-data": {
+                "label": "リード・SEOデータ",
+                "description": "メールアドレス、電話番号、検索順位をすぐに取得。"
+            },
+            "desktop-app": {
+                "label": "デスクトップアプリ",
+                "description": "どのアプリからでもクイック質問、ドックにはコワーカー。"
+            },
+            "mobile-app": {
+                "label": "モバイルアプリ",
+                "description": "iPhone、iPad、Androidに対応。ウィジェット付き。"
+            },
+            "runs-24-7": {
+                "label": "ヨーロッパで24時間365日稼働",
+                "description": "ルーティンとWebhookで、ノートPCを閉じていても動きます。"
+            },
+            "human-in-the-loop": {
+                "label": "ヒューマン・イン・ザ・ループ",
+                "description": "重要な操作の前には必ず確認します。"
+            },
+            "bring-your-own-ai": {
+                "label": "お使いのAIをそのまま",
+                "description": "ClaudeやChatGPTのプラン、またはご自身のAPIキーで。"
+            },
+            "security": {
+                "label": "セキュリティ",
+                "description": "毎晩の暗号化バックアップ、ヨーロッパのサーバー。"
+            },
+            "workspaces": {
+                "label": "ワークスペースとチーム",
+                "description": "事業ごとにワークスペース、チーム全員が無料。"
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "エージェンシー",
+                "description": "新規開拓、納品、クライアントへのレポート。"
+            },
+            "freelancers": {
+                "label": "フリーランス",
+                "description": "手が回らなかったバックオフィス業務を。"
+            },
+            "ecommerce": {
+                "label": "EC",
+                "description": "注文、在庫、レビュー、競合の動向。"
+            },
+            "real-estate": {
+                "label": "不動産",
+                "description": "売主、問い合わせ、物件掲載、賃貸。"
+            },
+            "startups": {
+                "label": "スタートアップ",
+                "description": "資金調達、パイプライン、ローンチ。"
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "解約、サポート、オンボーディング、リリース。"
+            },
+            "legal": {
+                "label": "法務・コンプライアンス",
+                "description": "契約、義務、期限、監査。"
+            },
+            "recruiting": {
+                "label": "採用・人事",
+                "description": "書類選考、面接、候補者のフォローアップ。"
+            },
+            "creators": {
+                "label": "クリエイター・メディア",
+                "description": "台本、編集、スポンサー、コミュニティ。"
+            },
+            "consulting": {
+                "label": "コンサルティング・コーチング",
+                "description": "ヒアリング、成果物、フォローアップ。"
+            },
+            "accounting": {
+                "label": "会計・財務",
+                "description": "売掛金、買掛金、決算、税務。"
+            },
+            "marketing": {
+                "label": "マーケティングチーム",
+                "description": "キャンペーン、コンテンツ、SEO、数値管理。"
+            },
+            "sales": {
+                "label": "営業チーム",
+                "description": "見込み客開拓、パイプライン、既存顧客のフォロー。"
+            },
+            "hospitality": {
+                "label": "ホスピタリティ",
+                "description": "ゲスト、レビュー、スタッフ、イベント。"
+            },
+            "local-business": {
+                "label": "地域ビジネス",
+                "description": "問い合わせ、レビュー、請求書、帳簿。"
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "リードを見つける",
+                "description": "求人情報、従業員数、CRMを掛け合わせて。"
+            },
+            "track-sales": {
+                "label": "売上を追跡する",
+                "description": "売上、パイプライン、シートを毎朝更新。"
+            },
+            "run-ads": {
+                "label": "広告を運用する",
+                "description": "広告費を毎日確認し、赤字の広告は停止。"
+            },
+            "watch-competitors": {
+                "label": "競合を監視する",
+                "description": "競合の価格、新製品、あなたのキーワードの穴。"
+            },
+            "create-content": {
+                "label": "コンテンツを作る",
+                "description": "順位が落ちた検索クエリから、記事の再公開まで。"
+            },
+            "post-on-social": {
+                "label": "SNSに投稿する",
+                "description": "毎朝1件投稿し、コメントにも返信。"
+            },
+            "reply-to-customers": {
+                "label": "顧客に返信する",
+                "description": "未読のスレッドを仕分け、あなたのトーンで返信。"
+            },
+            "triage-inbox": {
+                "label": "受信トレイを整理する",
+                "description": "ラベル付けと返信の下書きを済ませ、残り2件だけあなたに。"
+            },
+            "prepare-meetings": {
+                "label": "会議の準備をする",
+                "description": "通話の前に、相手についての短い資料を。"
+            },
+            "track-orders": {
+                "label": "注文を追跡する",
+                "description": "遅れを見つけ、まず顧客に連絡。"
+            },
+            "chase-invoices": {
+                "label": "請求書を督促する",
+                "description": "期限切れの請求書をフォローし、入金を照合。"
+            },
+            "screen-candidates": {
+                "label": "候補者を選考する",
+                "description": "応募書類を読み、理由付きの候補者リストを。"
+            }
+        },
+        "breadcrumb": "パンくずリスト"
+    },
+    "github": {
+        "star": "Star",
+        "ariaStar": "GitHubでRerunにStarを付ける",
+        "ariaCount": "GitHubのRerun、{count}個のStar"
+    },
+    "heroCta": "今すぐ無料で始める",
+    "finalCta": {
+        "proof": "{count}社以上がRerunで事業を運営",
+        "titleLead": "<switch></switch>のプランでコワーカーを採用。",
+        "titleTail": "<mark>今お支払い中のプランのままで。</mark>",
+        "steps": {
+            "plug": "サブスクリプションを接続",
+            "hire": "コワーカーを設定",
+            "run": "コワーカーと事業を運営"
+        },
+        "step": "{rank}. {label}"
+    },
+    "openSource": {
+        "announce": "Rerunがオープンソースになりました<wide>（AGPL-3.0）</wide>",
+        "cta": "GitHubでStarを付ける"
+    },
+    "footer": {
+        "ctaTitle": "最初のコワーカーまで<br></br>あと3分",
+        "ctaButton": "無料で始める",
+        "tagline": "仕事はコワーカーに。作って、働く様子を見て、すべてを把握できます。",
+        "productHuntAlt": "Rerun - 実際に仕事をこなすオープンソースのAIコワーカー | Product Hunt",
+        "columns": {
+            "features": "機能",
+            "industries": "業界",
+            "solutions": "ソリューション",
+            "compare": "比較",
+            "guides": "ガイド",
+            "resources": "リソース",
+            "legal": "法的情報"
+        },
+        "resources": {
+            "about": "会社概要",
+            "docs": "ドキュメント",
+            "github": "GitHub",
+            "pricing": "料金",
+            "support": "サポート",
+            "templates": "テンプレート",
+            "compare": "比較",
+            "blog": "ブログ",
+            "findExpert": "エキスパートを探す",
+            "becomeExpert": "エキスパートになる",
+            "whatsNew": "最新情報",
+            "brandKit": "ブランドキット",
+            "community": "コミュニティ",
+            "affiliate": "アフィリエイトプログラム",
+            "partnerBadge": "パートナーバッジ"
+        },
+        "compareLink": "Rerun vs {name}",
+        "guides": {
+            "aiEmployees": "AI社員",
+            "smallBusiness": "中小企業向けAIエージェント",
+            "cost": "AI社員のコスト",
+            "noCode": "ノーコードAIエージェントビルダー",
+            "n8n": "n8nの代替ツール",
+            "personal": "パーソナルAIエージェント",
+            "hermes": "Hermesの代替ツール"
+        },
+        "legal": {
+            "terms": "利用規約",
+            "refunds": "返金ポリシー",
+            "acceptableUse": "利用ポリシー",
+            "creatorTerms": "クリエイター規約",
+            "privacy": "プライバシーポリシー",
+            "cookies": "Cookieポリシー",
+            "dpa": "DPA",
+            "partnerTerms": "ホワイトラベル規約"
+        },
+        "copyright": "© {year} Rerun by {legalName}. All rights reserved.",
+        "language": "言語",
+        "categories": {
+            "agencies": "エージェンシー",
+            "ecommerce": "EC",
+            "saas": "SaaS",
+            "sales": "営業",
+            "recruiting": "採用",
+            "real-estate": "不動産",
+            "legal": "法務・コンプライアンス",
+            "creators": "クリエイター",
+            "productivity": "生産性",
+            "other": "その他"
+        },
+        "cookieSettings": "Cookie設定"
+    },
+    "discord": "Discordに参加",
+    "tabNudge": {
+        "firstCoworker": "最初のコワーカーまで3分",
+        "allDay": "24時間365日働くコワーカー",
+        "welcomeGuest": "おかえりなさい。最初のコワーカーまであと3分です。",
+        "welcomeMember": "おかえりなさい。コワーカーがアプリで稼働中です。",
+        "start": "無料で始める",
+        "goToApp": "アプリへ",
+        "dismiss": "閉じる"
+    },
+    "notFound": {
+        "homeAria": "Rerunホーム",
+        "title": "このページは台本から外れてしまいました。",
+        "body": "お探しのページは存在しないか、移動しました。元の場所に戻りましょう。",
+        "back": "ホームに戻る"
+    },
+    "crash": {
+        "title": "問題が発生しました。",
+        "body": "このページで予期しないエラーが発生しました。再読み込みすると、中断したところから再開できます。",
+        "reload": "再読み込み",
+        "back": "ホームに戻る"
+    },
+    "og": {
+        "default": {
+            "line1": "あなたのタスクを",
+            "line2": "AIが片付けます",
+            "accent": "寝ている間にも。"
+        },
+        "experts": {
+            "line1": "最高の",
+            "accent": "AIエキスパートを採用",
+            "cta": "エキスパートに依頼",
+            "hire": "依頼",
+            "badges": {
+                "Studio": "スタジオ",
+                "Freelancer": "フリーランス",
+                "Expert": "エキスパート"
+            }
+        },
+        "compare": {
+            "vs": "Rerun vs",
+            "cta": "比較を見る"
+        }
+    },
+    "composerPlaceholder": "メッセージを送信...",
+    "dialog": {
+        "close": "閉じる"
+    },
+    "app": {
+        "download": "アプリをダウンロード",
+        "appStore": "App Storeからダウンロード",
+        "playStore": "Google Playで手に入れよう",
+        "menu": "macOS、Windows、Linux",
+        "desktop": "デスクトップアプリ",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

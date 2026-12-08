@@ -1,0 +1,230 @@
+{
+    "appAccount": {
+        "addAccount": "アカウントを追加",
+        "connectTitle": "{provider}アカウントを接続",
+        "connectHint": "ワークスペースで一度接続すれば、どのコワーカーもそのアカウントで操作できます。",
+        "connect": "{provider}を接続",
+        "actsAs": "操作するアカウント",
+        "accountName": "{provider}アカウント",
+        "selected": "このコワーカーはこのアカウントで操作します",
+        "lastAccount": "このコワーカーの最後のアカウントを削除するには、{app}をアンインストールしてください",
+        "appAccount": "{app}アカウント",
+        "needsAttention": "{app}で対応が必要です",
+        "wakeWhen": "このコワーカーを起動するタイミング",
+        "wakeWhenAccount": "{account}でこのコワーカーを起動するタイミング",
+        "done": "完了",
+        "timing": {
+            "rightAway": "すぐに",
+            "everyFewHours": "数時間ごとに確認"
+        },
+        "unavailable": "{app}はこのワークスペースではまだ利用できません。",
+        "wakeEvents": {
+            "message_received": "メッセージを受信したとき",
+            "accepted_invitation": "招待が承認されたとき",
+            "invitation_received": "招待を受け取ったとき"
+        },
+        "slackOwnApp": "Slackでは、コワーカーはその名前の独立したアプリになります。Slack Proから追加してください。",
+        "slackOpen": "Slack Proを開く"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "ログイン",
+            "key": "APIキー",
+            "stdio": "ローカル",
+            "app": "ワークスペースのアカウント",
+            "other": "接続"
+        },
+        "description": {
+            "oauth": "安全なポップアップからログインします。",
+            "key": "サービスのAPIキーを貼り付けます。",
+            "stdio": "エンジン上でローカルに実行します。",
+            "app": "ワークスペースに接続済みのアカウントを選びます。",
+            "other": "認証情報は不要です。"
+        }
+    },
+    "connect": {
+        "authorizationFailed": "認可に失敗しました",
+        "startFailed": "接続を開始できませんでした",
+        "startOAuthFailed": "OAuthを開始できませんでした",
+        "connectedAs": "{account}として接続済み",
+        "connected": "接続済み",
+        "retry": "再試行",
+        "secureTitle": "安全な接続",
+        "secureBody": "この接続は信頼できるパートナーが処理します。",
+        "waiting": "認可を待っています…",
+        "connect": "接続"
+    },
+    "credentialGuide": {
+        "title": "{label}の取得方法"
+    },
+    "customMcp": {
+        "custom": "カスタム",
+        "connect": "接続",
+        "edit": "{name}を編集",
+        "remove": "{name}を削除",
+        "removeTitle": "{name}を削除しますか？",
+        "removeDescription": "コワーカーはこのサーバーが提供するすべてのツールを失い、ログイン情報も消去されます。",
+        "removeConfirm": "削除",
+        "status": {
+            "connected": "接続済み · {count, plural, other {#個のツール}}",
+            "needsAuth": "ログインが必要",
+            "unreachable": "接続できません",
+            "noAnswer": "サーバーから応答がありませんでした。"
+        }
+    },
+    "requestApp": {
+        "required": "必要なアプリについて入力してください",
+        "sent": "リクエストを送信しました。ありがとうございます。検討いたします。",
+        "title": "アプリをリクエスト",
+        "description": "必要なアプリと使い方を教えてください。あとはこちらで対応します。",
+        "placeholder": "必要なアプリについて入力…",
+        "cancel": "キャンセル",
+        "send": "リクエストを送信"
+    },
+    "alternatives": {
+        "label": "こちらにも対応"
+    },
+    "configForm": {
+        "configured": "{name}を設定しました",
+        "connectTitle": "{name}を接続",
+        "signInOAuth": "エージェントが使えるように{name}にログインしてください。",
+        "signInManaged": "エージェントが使えるように{name}でログインしてください。接続は{brand}が処理します。",
+        "setUp": "{name}を設定",
+        "authentication": "認証",
+        "backToMethods": "方法の選択に戻る",
+        "connecting": "接続中…",
+        "connect": "接続",
+        "installing": "インストール中…",
+        "chooseAccount": "アカウントを選択",
+        "install": "インストール",
+        "noTarget": "このサービスはログインが必要ですが、接続先が返されませんでした。",
+        "missingFields": "必須項目がまだ入力されていません。"
+    },
+    "fields": {
+        "selectPlaceholder": "選択…",
+        "chooseFile": "またはファイルを選択",
+        "dropFile": "ファイルをドロップしてこの項目に入力",
+        "fileTooLarge": "このファイルは認証情報としては大きすぎます。"
+    },
+    "installed": {
+        "title": "{name}をインストールしました",
+        "nextTurn": "次のターンから利用可能：{tools}"
+    },
+    "list": {
+        "addAccount": "アカウントを追加",
+        "needsSignIn": "ログインが必要",
+        "needsSetup": "設定が必要",
+        "add": "追加"
+    },
+    "suggestion": {
+        "loading": "おすすめのアプリを読み込み中…",
+        "loadFailed": "{name}を読み込めませんでした。",
+        "notFoundSkipped": "カタログに見つからないため、スキップしました。",
+        "notNow": "今はしない",
+        "unreachable": "このチャットからはこのコワーカーにアクセスできません。",
+        "connect": "接続",
+        "cancel": "キャンセル",
+        "connected": "{name}を接続しました",
+        "reconnect": "再接続",
+        "notFound": "カタログに見つかりません。",
+        "skipped": "スキップしました。",
+        "skip": "スキップ",
+        "finish": "完了",
+        "nextApp": "次のアプリ",
+        "fromVault": "Vaultに登録済み",
+        "useAccount": "{label}を使用",
+        "connectNew": "新しいアカウント",
+        "otherAccountHint": "別のアカウントを選ぶには、まずこのブラウザで{name}からログアウトしてください。",
+        "computer": {
+            "divider": "または無料で",
+            "or": "または",
+            "use": "コンピューターで{site}を使う",
+            "chosenTitle": "コンピューターの{site}で",
+            "chosenHint": "私が開いて、ログインをお任せします。"
+        }
+    },
+    "signInPopup": {
+        "connecting": "{name}に接続中…",
+        "connected": "接続しました。このウィンドウは閉じてかまいません。",
+        "connectedAs": "{account}として接続しました。このウィンドウは閉じてかまいません。"
+    },
+    "categories": {
+        "payments": "決済",
+        "ecommerce": "EC",
+        "crm": "CRM",
+        "marketing": "マーケティング",
+        "seo": "SEO",
+        "analytics": "分析",
+        "dev": "開発者",
+        "productivity": "生産性",
+        "other": "その他"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "テスト中",
+            "success": "成功",
+            "danger": "失敗",
+            "warning": "応答なし"
+        },
+        "step": {
+            "key": "キー",
+            "server": "サーバー",
+            "tools": "ツール"
+        },
+        "running": {
+            "key": "キーを確認中…",
+            "server": "サーバーに接続中…",
+            "tools": "ツールを取得中…"
+        },
+        "value": {
+            "key": "完全なキー"
+        },
+        "problem": {
+            "masked": {
+                "title": "このキーは伏せ字になっているようです。",
+                "detail": "{name}から完全なキーをコピーしてください。"
+            },
+            "rejected": {
+                "title": "{name}がこのキーを拒否しました。",
+                "detail": "正しいキーをコピーしたか確認してください。"
+            },
+            "forbidden": {
+                "title": "権限が不足しています。",
+                "detail": "このキーでは{name}アカウントを読み取れません。"
+            },
+            "unreachable": {
+                "title": "サーバーに接続できません。",
+                "detail": "{host}から応答がありません。"
+            },
+            "outage": {
+                "title": "{name}が応答していません。",
+                "detail": "キーは保存しました。1分後にもう一度お試しください。"
+            },
+            "failed": {
+                "title": "{name}はテストに合格しませんでした。",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "接続テストに合格しました。",
+        "connected": "{name}は接続済みです",
+        "tools": "{count, plural, other {#個のツール}}",
+        "badge": {
+            "testing": "テスト中",
+            "connected": "接続済み",
+            "notTested": "未テスト",
+            "notConnected": "未接続"
+        },
+        "close": "閉じる",
+        "tryAgain": "再試行"
+    },
+    "thirdParty": {
+        "filter": "フィルター",
+        "direct": "直接",
+        "premium": "プレミアム",
+        "through": "{name}経由",
+        "directHint": "第三者を経由しない",
+        "premiumHint": "LinkedIn Proなどの有料アプリ",
+        "hiddenByFilter": "{count, plural, other {#個のアプリがフィルターで非表示になっています}}",
+        "clearFilters": "フィルターをクリア"
+    }
+}

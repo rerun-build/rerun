@@ -1,0 +1,46 @@
+{
+    "settings": {
+        "coworkersLanguage": "コワーカーの言語",
+        "coworkersLanguageHint": "コワーカーがスケジュールやトリガーで単独で作業するときに使う言語です。",
+        "coworkersTimeZone": "コワーカーのタイムゾーン",
+        "coworkersTimeZoneHint": "コワーカーが示す日時と、新しいルーティンの既定値です。ルーティンごとに個別に選ぶこともできます。",
+        "fallbackName": "ワークスペース",
+        "adminOnly": "ワークスペースの設定を変更できるのは管理者のみです",
+        "nameRequired": "名前は必須です",
+        "nameTooLong": "{max}文字以内で入力してください",
+        "title": "ワークスペースの設定",
+        "description": "チームや招待状に表示される、ワークスペースの名前とロゴです。",
+        "uploadLogo": "ロゴをアップロード",
+        "name": "名前",
+        "namePlaceholder": "例：Acme株式会社",
+        "logoLink": "Webサイトまたはリンクからロゴを取得",
+        "noLogoFound": "このアドレスにロゴが見つかりません",
+        "pickIllustration": "またはイラストを選択",
+        "showLess": "表示を減らす",
+        "showAll": "すべて表示（{count}件）",
+        "illustrationOption": "イラスト{number}",
+        "delete": {
+            "title": "このワークスペースを削除",
+            "description": "アカウントとほかのワークスペースはそのまま残ります。",
+            "button": "ワークスペースを削除",
+            "buttonShort": "削除",
+            "openBilling": "請求を開く",
+            "blocked": {
+                "organization": "このワークスペースは組織が管理しています。",
+                "member": "このワークスペースを削除できるのは管理者のみです。",
+                "only": "唯一のワークスペースです。代わりにアカウントを削除してください。",
+                "renews": "サブスクリプションがまだ更新されます。先に解約してください。",
+                "busy": "実行中のコワーカーがいます。停止してから再試行してください。"
+            }
+        }
+    },
+    "access": {
+        "paused": "ワークスペースを復元するには、先にサブスクリプションを登録してください",
+        "restoring": "ワークスペースの復元後に利用できます",
+        "paymentFailed": "ワークスペースを復元するには、先に支払い情報を更新してください",
+        "sandboxArchived": "サンドボックスの再有効化後に利用できます",
+        "sandboxNone": "エキスパートのサンドボックスには独自の設定がありません",
+        "adminsOnly": "管理者のみ",
+        "sandboxSingleBox": "サンドボックスのBoxは1つだけです"
+    }
+}

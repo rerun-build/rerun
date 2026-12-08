@@ -1,0 +1,246 @@
+{
+    "menu": {
+        "label": "アプリ"
+    },
+    "linkedToRerun": "{provider}と{brand}の連携",
+    "slotPrice": {
+        "monthly": "{price}/月",
+        "yearly": "{price}/年"
+    },
+    "blocked": {
+        "notSubscribed": "先に{brand}を購読してください",
+        "paused": "ワークスペースは一時停止中です",
+        "trialSlot": "トライアルでは{provider}の枠を1つ利用できます。追加するにはプランをアップグレードしてください。",
+        "lifetimeTrialSlot": "無料トライアルでは{provider}の枠を1つ利用できます。トライアル終了後に追加できます。",
+        "adminOnly": "有料アプリを管理できるのは管理者のみです"
+    },
+    "slots": {
+        "footer": "<b>{total, plural, other {#枠}}中{used}枠を使用</b>、{description}",
+        "subscriberTrial": "1枠目は{date}まで無料、その後{price}",
+        "workspaceTrial": "トライアル中は$0、その後はプランと一緒に請求",
+        "paid": "1枠{price}、プランと一緒に請求",
+        "lifetime": "1枠{price}、毎月請求",
+        "lifetimeTrial": "トライアル中は無料、その後1枠{price}",
+        "lifetimeEnding": "{date}に終了します"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "{days}日間無料",
+            "detail": "その後1アカウントにつき{price}、プランと一緒に請求"
+        },
+        "workspaceTrial": {
+            "headline": "トライアル中は$0",
+            "detail": "その後1アカウントにつき{price}、プランと一緒に請求"
+        },
+        "lifetimeTrial": {
+            "detail": "その後1アカウントにつき{price}、毎月請求"
+        },
+        "freeSlot": {
+            "headline": "空いている枠があります",
+            "detail": "すでにプランに含まれています",
+            "detailLifetime": "すでに毎月の枠に含まれています",
+            "detailLifetimeEnding": "枠は{date}に終了します"
+        },
+        "buySlot": {
+            "headline": "1アカウントにつき{price}",
+            "detail": "プランに追加され、今期の残り期間分が本日請求されます"
+        },
+        "lifetimeSlot": {
+            "detail": "ライフタイムプランとは別に毎月請求"
+        },
+        "perCoworker": {
+            "subscriberTrial": "その後コワーカー1人につき{price}、プランと一緒に請求",
+            "workspaceTrial": "その後コワーカー1人につき{price}、プランと一緒に請求",
+            "lifetimeTrial": "その後コワーカー1人につき{price}、毎月請求",
+            "buySlot": "コワーカー1人につき{price}"
+        }
+    },
+    "connectHint": {
+        "reconnect": "{label}として再度サインイン",
+        "subscriberTrial": "{days}日間無料、その後{price}",
+        "workspaceTrial": "トライアル中は$0、その後はプランと一緒に{price}",
+        "default": "コワーカーが使用するアカウント"
+    },
+    "addSlot": {
+        "title": "{provider}の枠を追加しますか？",
+        "description": "{price}がプランに追加されます。今期の残り期間分が本日請求されます。",
+        "descriptionLifetime": "{price}が毎月の枠に追加されます。今月の残り期間分が本日請求されます。",
+        "confirm": "枠を追加",
+        "button": "枠を追加",
+        "startTrial": "無料トライアルを開始"
+    },
+    "intro": {
+        "connect": "{provider}を接続"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "コワーカーがあなたのLinkedInアカウントから見込み客を開拓します。メッセージの作成、つながりの申請、フォローアップを代わりに行います。",
+            "whatsapp": "コワーカーがあなたのWhatsApp番号から返信します。会話を読み、返信し、フォローアップを代わりに行います。",
+            "slack": "コワーカーが自分の名前でSlackに参加します。誰でもメンションしたり、DMを送ったりできます。"
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "メッセージと招待",
+                "text": "LinkedInの1日の上限内で、見込み客にメッセージを送り、フォローアップします。"
+            },
+            "linkedinSearch": {
+                "title": "プロフィールの検索と閲覧",
+                "text": "適切な人を見つけ、メッセージを書く前にプロフィールを確認します。"
+            },
+            "linkedinReplies": {
+                "title": "返信で起動",
+                "text": "返信や招待の承認があると、コワーカーがすぐに動き出します。"
+            },
+            "whatsappReplies": {
+                "title": "返信とフォローアップ",
+                "text": "メッセージをくれた人に、テキスト、ファイル、ボイスメッセージで返信します。"
+            },
+            "whatsappMessages": {
+                "title": "メッセージで起動",
+                "text": "新しいメッセージが届くと、コワーカーがすぐに動き出します。"
+            },
+            "whatsappCareful": {
+                "title": "番号を大切に扱います",
+                "text": "WhatsAppの1日の上限を守り、知らない人には決してメッセージを送りません。"
+            },
+            "slackProfile": {
+                "title": "専用のプロフィール",
+                "text": "各コワーカーは、名前と顔を持つSlackのアプリになります。"
+            },
+            "slackThreads": {
+                "title": "スレッドで返信",
+                "text": "メンションやDMでコワーカーが動き出し、回答は同じスレッドに届きます。"
+            },
+            "slackApprovals": {
+                "title": "質問はボタンで",
+                "text": "承認や質問はボタンで届き、会話は{brand}にも残ります。"
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "ワークスペースが一時停止中のため、{provider}アカウントはサインアウトされています。ワークスペースを再開してから、再接続してください。",
+        "freeSlot": "空き枠",
+        "freeSlotHint": {
+            "subscriberTrial": "アカウントを接続、{days}日間無料",
+            "workspaceTrial": "アカウントを接続、トライアル中は$0",
+            "default": "{provider}アカウントを接続して使用",
+            "slack": "コワーカーをSlackに追加して使用"
+        },
+        "addAnother": "別のアカウントを追加",
+        "addAnotherCoworker": "別のコワーカーを追加",
+        "addAnotherHint": "{price}の枠をプランに追加します",
+        "addAnotherHintLifetime": "{price}の枠を追加します",
+        "status": {
+            "connected": "準備完了",
+            "needsReconnect": "再サインインが必要",
+            "paused": "一時停止中",
+            "connecting": "接続中",
+            "disconnected": "切断済み"
+        },
+        "summary": {
+            "signedOutWhilePaused": "ワークスペースの一時停止中にサインアウトされました",
+            "signedOut": "{provider}がこのアカウントをサインアウトしました",
+            "rateLimited": "{provider}からペースを落とすよう求められたため、1日休止中です",
+            "unpaid": "この枠は未払いです",
+            "unused": "まだどのコワーカーも使用していません。コワーカーの「サービス」で選択してください。",
+            "usedBy": "使用中：{names}",
+            "slackIn": "Slackに参加中",
+            "slackWaiting": "Slackでの許可を待っています",
+            "slackRemoved": "Slackから削除されました。再度許可してください"
+        },
+        "defaultName": "{provider}アカウント",
+        "reconnect": "再接続",
+        "resume": "再開",
+        "disconnectLabel": "{name}を切断",
+        "routing": "{name}で応答する担当",
+        "routingTooltip": "応答する担当",
+        "disconnectTitle": "{name}を切断しますか？",
+        "disconnectDescription": "このアカウントを使うコワーカーは、すぐに{provider}のツールを使えなくなります。枠は「請求」から削除するまでプランに残ります。",
+        "disconnectDescriptionLifetime": "このアカウントを使うコワーカーは、すぐに{provider}のツールを使えなくなります。枠はここで返却するまで保持されます。",
+        "disconnect": "切断",
+        "disconnectTooltip": "このアカウントを切断",
+        "giveBack": "返却",
+        "giveBackTitle": "この{provider}の枠を返却しますか？",
+        "giveBackDescription": "次回の更新から請求されなくなり、それまでは引き続き使用できます。"
+    },
+    "success": {
+        "connectedIcon": "{provider}を接続しました",
+        "title": "{app}が有効になりました",
+        "body": "<b>{label}</b>を接続しました。コワーカーの「サービス」で選択すると、仕事に使えるようになります。",
+        "bodySlack": "<b>{label}</b>がSlackに参加しました。DMを送るか、チャンネルに招待してメンションしてください。",
+        "yourAccount": "あなたのアカウント",
+        "done": "完了"
+    },
+    "linkedin": {
+        "method": {
+            "password": "メールアドレスとパスワード",
+            "cookie": "セッションCookie"
+        },
+        "cookieLabel": "セッションCookie（li_at）",
+        "cookieHelp": "GoogleやAppleでログインするアカウント向けです。ブラウザからlinkedin.comのli_at Cookieをコピーしてください。",
+        "emailLabel": "LinkedInのメールアドレス",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "LinkedInのパスワード",
+        "passwordPlaceholder": "LinkedInのパスワード",
+        "signInFrom": "サインイン元の国",
+        "signInFromHelp": "LinkedInは、普段仕事をしている国からのサインインを信頼します。",
+        "searchCountry": "国を検索",
+        "noCountry": "国が見つかりません",
+        "neverStored": "{brand}がパスワードやCookieを保存することはありません。",
+        "connect": "接続",
+        "approval": {
+            "figureLabel": "サインインのリクエストを表示し、承認ボタンが光っているスマートフォン",
+            "title": "スマートフォンで承認してください",
+            "body": "LinkedInがスマートフォンにサインインのリクエストを送信しました。LinkedInアプリを開き、<b>はい</b>をタップしてください。",
+            "approved": "承認しました",
+            "polling": "承認を待っています",
+            "slow": "まだ届きませんか？LinkedInアプリを確認してから、下をタップしてください。"
+        },
+        "code": {
+            "title": "コードを入力",
+            "description": "{where}{length}桁のコード。",
+            "where": {
+                "authenticator": "認証アプリに表示された",
+                "sentTo": "LinkedInが{sentTo}に送信した",
+                "sms": "LinkedInがSMSで送信した",
+                "email": "LinkedInがメールで送信した"
+            },
+            "resend": "新しいコードを送信",
+            "verify": "確認"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "WhatsApp番号",
+            "invalidPhone": "完全な電話番号ではないようです。",
+            "linkBy": "リンク方法",
+            "linkByQr": "ここに表示されるコードをスマートフォンでスキャンします。",
+            "linkByCode": "このページをそのスマートフォンで開いている場合：代わりにWhatsAppでコードを入力します。",
+            "method": {
+                "qr": "QRコードをスキャン",
+                "code": "コードを入力"
+            },
+            "linkedDevice": "{brand}はWhatsApp Webと同じように、リンク済みデバイスとして参加します。スマートフォンはこれまでどおり使えます。",
+            "submit": "コードを取得"
+        },
+        "link": {
+            "steps": {
+                "open": "スマートフォンでWhatsAppを開く",
+                "settings": "設定、リンク済みデバイス、デバイスをリンクの順に進む",
+                "pointQr": "スマートフォンをこのコードに向ける",
+                "typeCode": "代わりに「電話番号でリンクする」をタップし、このコードを入力する"
+            },
+            "expiredTitle": "このコードは期限切れです",
+            "scanTitle": "WhatsAppでスキャン",
+            "typeTitle": "このコードをWhatsAppに入力",
+            "expiredBody": "コードの有効期間は3分です。新しいコードを取得して、すぐにスマートフォンをリンクしてください。",
+            "onPhone": "<b>{phone}</b>のスマートフォンで",
+            "waiting": "スマートフォンを待っています",
+            "switchToCode": "代わりにコードを入力",
+            "switchToQr": "代わりにQRコードをスキャン",
+            "newCode": "新しいコード",
+            "codeLabel": "コード{code}",
+            "qrAlt": "WhatsAppをリンクするためのQRコード"
+        }
+    }
+}

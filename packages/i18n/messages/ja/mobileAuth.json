@@ -1,0 +1,132 @@
+{
+    "start": {
+        "title": "Rerunへようこそ",
+        "continueWithApple": "Appleで続ける",
+        "continueWithGoogle": "Googleで続ける",
+        "continueWithPhone": "電話番号で続ける",
+        "continueWithEmail": "メールで続ける",
+        "continueWithPasskey": "パスキーで続ける",
+        "or": "または",
+        "welcome": "Rerunへようこそ",
+        "ownServer": "自分のサーバーを使う",
+        "useCloud": "Rerun Cloudを使う"
+    },
+    "back": "戻る",
+    "phone": {
+        "title": "電話番号",
+        "unsupportedCountry": "この国にはまだコードを送信できません。",
+        "consent": "続行すると、RerunからWhatsAppまたはSMSで連絡が届くことに同意したものとみなされます。",
+        "sendByWhatsapp": "WhatsAppで送信",
+        "sendBySms": "SMSで送信",
+        "countryLabel": "国、{name}",
+        "numberLabel": "電話番号"
+    },
+    "email": {
+        "title": "メールで続ける",
+        "label": "メールアドレス",
+        "placeholder": "you@company.com",
+        "send": "コードを送信"
+    },
+    "code": {
+        "title": "コードを入力",
+        "sentByPhone": "{channel}で{number}に送信しました",
+        "sentByEmail": "{email}に送信しました",
+        "fieldLabel": "認証コード",
+        "continue": "続ける",
+        "resendIn": "{seconds}秒後にコードを再送信",
+        "resend": "コードを再送信",
+        "switchChannel": "{channel}で送信する",
+        "differentNumber": "別の番号を使う",
+        "differentEmail": "別のメールアドレスを使う"
+    },
+    "country": {
+        "search": "検索",
+        "searchLabel": "国を検索"
+    },
+    "errors": {
+        "generic": "問題が発生しました。もう一度お試しください。",
+        "offline": "Rerunに接続できませんでした。接続を確認して、もう一度お試しください。",
+        "session": "セッションを開始できませんでした。もう一度お試しください。",
+        "apple": "Appleでサインインできませんでした。もう一度お試しください。",
+        "google": "Googleでサインインできませんでした。もう一度お試しください。",
+        "phone": {
+            "taken": "この番号はすでに別のRerunアカウントのサインインに使われています。",
+            "same_number": "この番号はすでにあなたのアカウントの番号です。",
+            "not_required": "電話番号はすでに認証済みです。",
+            "too_soon": "コードはすでに送信中です。少し待ってから新しいコードをリクエストしてください。",
+            "too_many": "この番号へのコードのリクエストが多すぎます。しばらくしてからもう一度お試しください。",
+            "invalid_number": "有効な携帯電話番号を入力してください。",
+            "unsupported_country": "この国にはまだコードを送信できません。メールまたはGoogleをご利用ください。",
+            "undeliverable": "この番号にコードを届けられませんでした。別の送信方法を試すか、メールまたはGoogleをご利用ください。",
+            "blocked": "この番号にはコードを送信できません。メールまたはGoogleをご利用ください。",
+            "rate_limited": "この番号での試行が多すぎます。しばらくしてからもう一度お試しください。",
+            "wrong_code": "このコードは間違っているか、有効期限が切れています。",
+            "expired": "このコードは有効期限が切れています。新しいコードをリクエストしてください。",
+            "unavailable": "お使いの電話に接続できませんでした。もう一度試すか、別の送信方法をご利用ください。",
+            "busy": "現在、電話番号でのサインインが混み合っています。メールまたはGoogleをご利用ください。",
+            "captcha_failed": "ロボットではないことを確認できませんでした。もう一度お試しください。",
+            "signed_out": "先にアカウントを作成してください。"
+        },
+        "email": {
+            "invalid_email": "有効なメールアドレスを入力してください",
+            "captcha_failed": "ロボットではないことを確認できませんでした。もう一度お試しください。",
+            "blocked_domain": "このメールドメインは使用できません。別のアドレスをご利用ください。",
+            "too_many": "お使いのネットワークから作成されたアカウントが多すぎます。しばらくしてからもう一度お試しください。",
+            "too_many_codes": "お使いのネットワークからのコードのリクエストが多すぎます。しばらくしてからもう一度お試しください。",
+            "unavailable": "コードを送信できませんでした。もう一度お試しください。",
+            "rate_limited": "このアドレスへのコードのリクエストが多すぎます。しばらくしてからもう一度お試しください。",
+            "wrong_code": "このコードは間違っているか、有効期限が切れています。"
+        },
+        "passkey": {
+            "refused": "このパスキーではここにサインインできません。別の方法でサインインしてから、Webでパスキーを確認してください。",
+            "too_many": "試行回数が多すぎます。数分待ってから、もう一度お試しください。"
+        }
+    },
+    "consent": {
+        "title": "コワーカーはAIで動いています",
+        "body": "タスクを実行するため、Rerunはメッセージ、写真、音声メッセージ、ファイル、Webサイトの情報をAIプロバイダーに送信します：OpenRouter経由のOpenAI、Anthropic、Google、およびお客様が自分で接続したプロバイダーです。",
+        "noTraining": "Rerunのプロバイダーは、お客様のデータを学習に使用しません。",
+        "privacy": "プライバシーポリシー",
+        "notNow": "今はしない",
+        "agree": "同意して続ける"
+    },
+    "server": {
+        "title": "Rerunサーバー",
+        "address": "サーバーアドレス",
+        "connect": "接続",
+        "problems": {
+            "invalid": "Rerunサーバーのアドレスを入力してください。",
+            "insecure": "ローカルネットワーク以外ではhttps://を使用してください。",
+            "unreachable": "このサーバーに接続できませんでした。",
+            "not-rerun": "このアドレスはRerunサーバーではありません。",
+            "outdated": "アプリから使うには、このRerunサーバーを更新してください。"
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "あと1ステップ",
+            "subtitle": "認証アプリに表示されている6桁のコードを入力してください。",
+            "wrong": "コードが間違っています。アプリに今表示されているコードを入力してください。",
+            "verify": "確認"
+        },
+        "passkey": {
+            "title": "本人確認",
+            "subtitle": "このデバイスのパスキーを使用してください：Face ID、Touch ID、またはセキュリティキー。",
+            "use": "パスキーを使う",
+            "failed": "パスキーが応答しませんでした。もう一度試すか、別の方法をご利用ください。"
+        },
+        "backup": {
+            "title": "バックアップコードを使う",
+            "subtitle": "各コードは1回だけ使えます。保存したコードのいずれかを入力してください。",
+            "placeholder": "XXXX-XXXX",
+            "verify": "確認",
+            "wrong": "このコードは使えません。確認するか、別のコードをお試しください。",
+            "tooMany": "試行回数が多すぎます。数分待ってから、もう一度お試しください。",
+            "back": "ほかの方法に戻る"
+        },
+        "useApp": "認証アプリを使う",
+        "usePasskey": "パスキーを使う",
+        "useBackup": "バックアップコードを使う",
+        "otherAccount": "別のアカウントでサインイン"
+    }
+}

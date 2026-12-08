@@ -1,0 +1,264 @@
+{
+    "toast": {
+        "close": "通知を閉じる",
+        "openConversation": "会話を開く",
+        "coworker": "コワーカー",
+        "scheduledTask": "{name} · スケジュールタスク"
+    },
+    "inbox": {
+        "unknownCoworker": "コワーカー",
+        "detail": {
+            "close": "閉じる",
+            "back": "戻る",
+            "seeAll": "すべて表示",
+            "seeAllCount": "{count}件をすべて表示",
+            "markRead": "既読にする",
+            "notInList": "この更新はまだリストにありません",
+            "openConversation": "会話を開く",
+            "noCoworker": "この更新はコワーカーに紐づいていません",
+            "status": {
+                "error": "エラー",
+                "awaiting_question": "質問",
+                "awaiting_approval": "承認",
+                "awaiting_ack": "未読",
+                "done": "完了",
+                "waiting_human": "待機中"
+            }
+        },
+        "peek": {
+            "close": "閉じる",
+            "back": "戻る",
+            "openConversation": "会話を開く",
+            "showMore": "もっと見る",
+            "showLess": "折りたたむ",
+            "sent": "{agent}に送信しました",
+            "stale": "これはすでに回答済みです。",
+            "openToAnswer": "回答するには会話を開いてください。",
+            "answeredInConversation": "これは会話内で回答します。",
+            "busy": "{agent}はまだ作業中です。しばらくしてからもう一度お試しください。",
+            "failed": "回答を送信できませんでした。もう一度お試しください。"
+        },
+        "quickReply": {
+            "start": "クイック返信",
+            "title": "対応が必要",
+            "progress": "{position} / {total}",
+            "progressLabel": "リクエスト {position}/{total}",
+            "skip": "スキップ",
+            "waitingInConversation": "{agent}が会話内であなたを待っています。",
+            "allCaughtUp": "すべて対応済みです",
+            "passDone": "ひと通り完了",
+            "summary": "{which, select, both {{answered, plural, other {#件回答}} · {skipped, plural, other {#件スキップ}}} answered {{answered, plural, other {#件回答}}} skipped {{skipped, plural, other {#件スキップ}}} other {}}",
+            "stillWaiting": "まだ対応を待っています",
+            "backToInbox": "受信トレイに戻る",
+            "goThroughSkipped": "スキップしたものを確認"
+        },
+        "markAll": {
+            "label": "通知を既読にする",
+            "markRead": "{count, plural, other {#件の通知を既読にする}}",
+            "nothingToMark": "既読にする通知はありません",
+            "clearAll": "{count, plural, other {すべてクリア（リクエスト#件を含む）}}",
+            "confirmTitle": "すべての通知をクリアしますか？",
+            "confirmDescription": "{count, plural, other {回答待ちのリクエスト#件が未回答のまま受信トレイから消え、コワーカーは待ち続けます。}}",
+            "confirm": "すべてクリア"
+        },
+        "rowMenu": {
+            "options": "通知のオプション",
+            "undo": "元に戻す",
+            "unfollow": "スケジュールタスクのフォローを解除",
+            "unfollowed": "{name}のスケジュールタスクのフォローを解除しました。",
+            "mute": "{name}をミュート",
+            "muted": "{name}をミュートしました。",
+            "settings": "通知設定"
+        },
+        "untitledSession": "無題のセッション",
+        "reasons": {
+            "mine": "あなたが開始した実行です",
+            "participant": "あなたが参加している会話です",
+            "followed": "{agentName}のスケジュールタスクをフォローしています",
+            "allActivity": "{agentName}のすべてのアクティビティを受け取っています",
+            "everything": "ワークスペースのすべての実行を受け取っています",
+            "workspace": "あなたのワークスペースに関する通知です",
+            "mentioned": "あなたがメンションされました"
+        },
+        "mention": {
+            "title": "{name}があなたをメンションしました",
+            "body": "{agent}内 · {message}"
+        }
+    },
+    "settings": {
+        "scopeTitle": "通知する内容",
+        "recommended": "おすすめ",
+        "notificationsFor": "{name}の通知",
+        "scopes": {
+            "everything": {
+                "label": "すべて",
+                "detail": "誰が開始したかに関係なく、ワークスペースのすべての実行。"
+            },
+            "mine": {
+                "label": "自分の実行とフォロー中のもの",
+                "detail": "自分が開始した実行、参加している会話、フォロー中のコワーカー。"
+            },
+            "needed": {
+                "label": "自分が必要なときだけ",
+                "detail": "自分の実行での質問、承認、エラー、およびメンション。完了した実行は通知しません。"
+            },
+            "nothing": {
+                "label": "なし",
+                "detail": "受信トレイは自分で確認します。"
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "デフォルト",
+                "yourSetting": "現在の設定：「{scope}」"
+            },
+            "everything": {
+                "label": "すべてのアクティビティ",
+                "hint": "誰が開始したかに関係なく、すべての実行。"
+            },
+            "muted": {
+                "label": "ミュート",
+                "hint": "通知なし。ボードには引き続き表示されます。"
+            }
+        },
+        "bell": {
+            "title": "{name}について通知",
+            "follow": "スケジュールタスクをフォロー",
+            "noSchedule": "{name}にはまだスケジュールタスクがありません",
+            "nothingScheduled": "まだ何もスケジュールされていません。",
+            "scheduled": "{count}件がスケジュール済みです。自分の実行と同じように通知されます。",
+            "allSettings": "すべての通知設定"
+        },
+        "perCoworker": {
+            "title": "コワーカーごと",
+            "detail": "各コワーカーのベルからも設定できます。",
+            "add": "追加",
+            "allListed": "すべてのコワーカーがすでに一覧にあります",
+            "empty": "すべてのコワーカーが上のルールに従います。",
+            "following": "スケジュールタスクをフォロー中",
+            "alreadyDefault": "{name}はすでにあなたの設定に従っています",
+            "reset": "{name}をリセット"
+        },
+        "channels": {
+            "title": "通知方法",
+            "toast": {
+                "label": "アプリ内のトースト",
+                "description": "{brand}を開いている間、受信トレイの上に表示されます。"
+            },
+            "sound": {
+                "label": "サウンド",
+                "description": "コワーカーがあなたを必要とするとき、または問題が起きたときのみ。",
+                "play": "通知音を再生"
+            },
+            "email": {
+                "label": "メール",
+                "description": "不在中にあなたの対応が必要になったとき。1件の事象につきメール1通、1日3通までです。"
+            }
+        },
+        "accountEmails": {
+            "title": "アカウントのメール",
+            "billing": {
+                "label": "トライアルと請求",
+                "description": "トライアルのリマインダー、請求のお知らせ、AIアカウントやクレジットが原因でコワーカーが停止したときのアラート。"
+            },
+            "product": {
+                "label": "製品のアップデート",
+                "description": "新機能、使い方のヒント、ときどき製品ニュース。"
+            }
+        },
+        "saveFailed": "通知設定を保存できませんでした",
+        "networkError": "ネットワークエラー",
+        "alerts": {
+            "title": "アラートの条件",
+            "detail": "あなたが閲覧できる実行を対象に集計します。",
+            "kinds": {
+                "failures": {
+                    "label": "実行の失敗"
+                },
+                "routine": {
+                    "label": "ルーティンが成功しない"
+                },
+                "approvals": {
+                    "label": "承認の待機"
+                }
+            },
+            "windowNames": {
+                "1": "1時間",
+                "24": "24時間",
+                "168": "7日間"
+            },
+            "summary": {
+                "failures": "<b>{scope}</b>で<b>{window}</b>以内に<b>{count, plural, other {#件の実行が失敗}}</b>",
+                "routine": "<b>{scope}</b>で<b>{count, plural, =1 {ルーティンが失敗} other {ルーティンが#回連続で失敗}}</b>",
+                "approvals": "<b>{scope}</b>で承認が<b>{wait}</b>以上待機"
+            },
+            "scope": {
+                "every": "すべてのコワーカー",
+                "inSentence": "すべてのコワーカー",
+                "many": "{count, plural, other {#人のコワーカー}}"
+            },
+            "channel": {
+                "app": "アプリ内",
+                "email": "アプリとメール",
+                "appInSentence": "アプリ内",
+                "emailInSentence": "アプリ内とメール"
+            },
+            "estimate": "{count, plural, =0 {過去7日間では発生しませんでした。} other {過去7日間で#回発生していました。}}",
+            "rules": {
+                "add": "新しいアラート",
+                "toggle": "このアラートのオン・オフを切り替え",
+                "fired": "{count, plural, =0 {今週は発生なし} other {今週#回発生}}",
+                "startTitle": "まずは1つから",
+                "startDetail": "1つ選んで、あとから調整してください。",
+                "use": "このアラートを使う",
+                "limit": "アラートは{max}件まで設定できます。追加するには1件削除してください。"
+            },
+            "values": {
+                "failures": "{count, plural, other {#件の実行}}",
+                "routine": "{count, plural, =1 {ルーティンが失敗} other {ルーティンが#回連続で失敗}}",
+                "approvals": "{count, plural, =24 {1日} =48 {2日} other {#時間}}"
+            },
+            "sentence": {
+                "failures": "<scopeToken></scopeToken>で<windowToken></windowToken>以内に<countToken></countToken>が{count, plural, other {失敗}}したら、<channelToken></channelToken>で通知します。",
+                "routine": "<scopeToken></scopeToken>で<countToken></countToken>したら、<channelToken></channelToken>で通知します。",
+                "approvals": "<scopeToken></scopeToken>で承認が<countToken></countToken>以上待機したら、<channelToken></channelToken>で通知します。"
+            },
+            "editor": {
+                "description": "変更は自動で保存されます。",
+                "back": "アラート",
+                "delete": "アラートを削除",
+                "confirmTitle": "このアラートを削除しますか？",
+                "confirmDescription": "発生しても通知されなくなります。"
+            },
+            "loadFailed": "アラートを読み込めませんでした。",
+            "retry": "再試行"
+        }
+    },
+    "emailPreferences": {
+        "coworkerTitle": "コワーカーの通知",
+        "email": {
+            "label": "メール",
+            "description": "不在中にコワーカーがあなたを必要としたとき、または停止したとき。1件の事象につきメール1通、1日3通までです。"
+        },
+        "saveFailed": "設定を保存できませんでした",
+        "saving": "保存中…",
+        "saved": "すべての変更を保存しました"
+    },
+    "notices": {
+        "slotsPaused": "プランの{provider}スロットが{slots, plural, other {#件}}になったため、{paused, plural, other {接続中のアカウント#件}}が一時停止されています。元に戻すには、請求ページでスロットを追加してください。",
+        "workspaceBack": "ワークスペースが復旧しました。コワーカーが再び使えるように、設定 → アプリから{provider}アカウントを再接続してください。",
+        "trialEndsSoon": "{provider}の無料スロットは{endsAt, date, long}に終了し、その後はプランの有料スロットになります。継続しない場合は、それまでに設定 → アプリからアカウントの接続を解除してください。",
+        "trialEndedPlanInactive": "プランが有効でない間に{provider}の無料スロットが終了したため、{account, select, none {アカウント} other {{account}}}は一時停止されています。1週間以内に請求ページでスロットを追加して維持してください。追加しない場合は接続が解除されます。",
+        "trialEndedDeclined": "{provider}の無料スロットが終了し、カードが拒否されたため、{account, select, none {アカウント} other {{account}}}は一時停止されています。1週間以内に請求ページでスロットを追加して維持してください。追加しない場合は接続が解除されます。",
+        "rateLimited": "{provider}から{account, select, none {アカウントの1つ} other {{account}}}の利用ペースを落とすよう求められました。アカウントを安全に保つため、コワーカーは24時間このアカウントを使いません。",
+        "signedOut": "{provider}で{account, select, none {アカウントの1つ} other {{account}}}がサインアウトされました。コワーカーが再び使えるように、設定 → アプリから再接続してください。",
+        "budgetExhausted": "今月の{brand}クレジットを使い切りました。クレジットがリセットされるか追加されるまで、{brand}モデルでのスケジュール実行とトリガー実行は一時停止され、コワーカーはリード、SEO、ソーシャルデータを購入できません。",
+        "rerunCreditNotIncluded": "ご利用のプランには{brand}クレジットが含まれていないため、コワーカーは{brand}モデルで実行できず、リード、SEO、ソーシャルデータも購入できません。AIプロバイダーでご自身のAIを使って実行するか、{brand}クレジットを購入してください。",
+        "managedCreditOut": "このワークスペースのクレジットがなくなりました。追加するには{manager}にお問い合わせください。それまでは、スケジュール実行とトリガー実行は一時停止され、コワーカーはリード、SEO、ソーシャルデータを購入できません。",
+        "managedCreditNotGiven": "{manager}はこのワークスペースにクレジットを付与していないため、コワーカーは{manager}モデルで実行できず、リード、SEO、ソーシャルデータも購入できません。AIプロバイダーでご自身のAIを使って実行してください。",
+        "vaultLost": "{app}が動作しなくなりました。コワーカーが再び使えるように、Vaultで再接続してください。",
+        "runAlertFailures": "{agent, select, none {} other {{agent}で}}過去{hours, select, 1 {1時間} 24 {24時間} other {7日間}}に{count, plural, other {#件の実行}}が失敗しました。",
+        "runAlertRoutine": "{count, plural, =1 {{agent}で{routine}が失敗しました。} other {{agent}で{routine}が#回連続で失敗しました。}}",
+        "runAlertApprovals": "{agent, select, none {} other {{agent}で}}{count, plural, other {#件のリクエスト}}が{hours, plural, =24 {1日} =48 {2日} other {#時間}}以上待機しています。"
+    }
+}

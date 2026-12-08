@@ -1,0 +1,363 @@
+{
+    "common": {
+        "footer": {
+            "tagline": "仕事はコワーカーに任せましょう。作って、働く様子を見て、すべてを把握できます。",
+            "copyright": "© 2026 {brand}",
+            "unsubscribe": "配信停止"
+        },
+        "openConversation": "会話を開く",
+        "openRerun": "{brand}を開く",
+        "useThisCoworker": "このコワーカーを使う",
+        "yourWorkspace": "あなたのワークスペース",
+        "dateAtTime": "{date} {time} UTC",
+        "meta": {
+            "accessEnds": "アクセス終了日",
+            "amount": "金額",
+            "archivedOn": "アーカイブ日",
+            "archivedSince": "アーカイブ開始日",
+            "coworker": "コワーカー",
+            "coworkers": "コワーカー",
+            "coworkersSaved": "保存済みのコワーカー",
+            "created": "作成日",
+            "deletedOn": "削除日",
+            "included": "含まれるもの",
+            "lastOpened": "最終利用日",
+            "pausedSince": "一時停止日",
+            "renewsOn": "更新日",
+            "runs": "実行",
+            "savedUntil": "保存期限",
+            "then": "その後",
+            "trialEnded": "トライアル終了日",
+            "trialEnds": "トライアル終了日",
+            "workspace": "ワークスペース",
+            "workspacePaused": "ワークスペースの一時停止"
+        }
+    },
+    "subjects": {
+        "signInCode": "{brand}のコード：{code}",
+        "publishedAccessCode": "{pageTitle}を開くためのコード：{code}",
+        "lifetimeCode": "Rerunのライフタイムコード：{code}",
+        "workspaceInvite": "{brand}の{workspaceName}に招待されました",
+        "appNotice": "{appName}：対応が必要です",
+        "budgetExhausted": "{workspace}の{brand}クレジットがなくなりました",
+        "onboardingResume": "{brand}のセットアップが完了していません",
+        "agentRecommendations": "{count, plural, other {{company}に合う{brand}のコワーカー#人}}",
+        "agentIdle": "{agentName}は準備ができていますが、まだ実行されていません",
+        "teamInvite": "{workspaceName}にチームを招待しましょう",
+        "automateAgent": "{agentName}を手動で{manualRuns, plural, other {#回}}実行しました。次回はスケジュールに任せましょう",
+        "trialStarted": "{brand}の{trialDays}日間トライアルが有効になりました",
+        "trialEnding": "{daysLeft, plural, =1 {{brand}のトライアルは明日終了します} other {{brand}のトライアルは#日後に終了します}}",
+        "trialFinalNoticeCard": "{brand}のプランが2時間後に始まります",
+        "trialFinalNoticeNoCard": "{brand}のトライアルは2時間後に終了します。コワーカーを動かし続けるにはカードを追加してください",
+        "trialEndedPaymentFailed": "{brand}の初回のお支払いに失敗しました。ワークスペースは24時間後に一時停止されます",
+        "trialEndedNoCard": "{brand}のトライアルが終了しました。ワークスペースは2時間後に一時停止されます",
+        "paymentFailed": "お支払いが拒否されました：ワークスペースは{days, plural, =1 {1日} other {#日}}後に一時停止されます",
+        "subscriptionEnding": "{daysLeft, plural, =1 {{brand}のサブスクリプションは明日終了します} other {{brand}のサブスクリプションは#日後に終了します}}",
+        "archiveExpiring": "{kind, select, sandbox {アーカイブされた{brand}のサンドボックスは{date}に削除されます} other {一時停止中の{brand}ワークスペースは{date}に削除されます}}",
+        "sandboxIdle": "{brand}のサンドボックスは、開かない場合{date}にアーカイブされます",
+        "renewalReminder": "{daysLeft, plural, =1 {{brand}のプランは明日更新されます} other {{brand}のプランは#日後に更新されます}}",
+        "creatorPitch": "Rerunで作ったコワーカーを販売しましょう",
+        "organizationCreditOut": "{workspaceName}のクレジットがなくなりました",
+        "organizationBillingWelcome": "{brand}で{organization}の準備ができました",
+        "organizationBillingPaymentFailed": "{organization}のお支払いが拒否されました",
+        "organizationBillingSuspended": "{organization}は停止されました",
+        "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
+        "machineDisk": "{level, select, nearlyFull {{workspace}のディスクがほぼいっぱいです} other {{workspace}のディスク使用率が{percent}に達しました}}",
+        "runAlert": "アラート：{sentence}"
+    },
+    "reasons": {
+        "mine": "あなたが開始した実行です。",
+        "participant": "あなたはこの会話に参加しています。",
+        "followed": "{agentName}のスケジュールタスクをフォローしています。",
+        "allActivity": "{agentName}のすべてのアクティビティを受け取っています。",
+        "everything": "ワークスペースのすべての実行を受け取っています。",
+        "workspace": "あなたのワークスペースに関するお知らせです。",
+        "mentioned": "チームメイトが会話であなたをメンションしました。"
+    },
+    "signInCode": {
+        "preview": "{brand}のコードは{code}です",
+        "headingSignIn": "{brand}にサインイン",
+        "headingConfirm": "新しいメールアドレスの確認",
+        "bodySignIn": "リクエストしたタブにこのコードを入力するか、下のボタンからすぐにサインインしてください。",
+        "bodyConfirm": "{brand}のアカウント設定にこのコードを入力すると、このメールアドレスがアカウントのメールアドレスになります。",
+        "button": "{brand}にサインイン",
+        "footnoteSignIn": "コードとボタンの有効期限は{minutes, plural, other {#分}}で、1回のみ使用できます。心当たりがない場合は、このメールを無視してください。",
+        "footnoteConfirm": "コードの有効期限は{minutes, plural, other {#分}}で、1回のみ使用できます。心当たりがない場合は、このメールを無視してください。"
+    },
+    "publishedAccessCode": {
+        "preview": "{pageTitle}を開くためのコード：{code}",
+        "heading": "{pageTitle}を開く",
+        "body": "{workspaceName}がこのページをあなたと共有しました。ページでこのコードを入力すると開けます。",
+        "footnote": "コードの有効期限は{minutes, plural, other {#分}}で、1回のみ使用できます。心当たりがない場合は、このメールを無視してください。",
+        "untitledPage": "ページ"
+    },
+    "lifetimeCode": {
+        "preview": "Rerunのライフタイムコードは{code}です",
+        "heading": "ライフタイムアクセスの準備ができました",
+        "body": "ご購入ありがとうございます。コードはこちらです。Rerunのワークスペースで引き換えると、ライフタイムプランに切り替わります。",
+        "button": "コードを引き換える",
+        "footnote": "コードは1つのワークスペースで1回のみ使用できます。購入の証明になるため、このメールは保管してください。ご質問はこのメールに返信してください。"
+    },
+    "workspaceInvite": {
+        "preview": "{brand}の{workspaceName}に招待されました",
+        "heading": "招待が届いています",
+        "bodyWithInviter": "<strong>{inviter}</strong>さんが{brand}の<strong>{workspaceName}</strong>にあなたを招待しました。",
+        "bodyAnonymous": "{brand}の<strong>{workspaceName}</strong>に招待されました。",
+        "pitch": "{brand}は自律型AIコワーカーでビジネスを動かします。招待を承諾して、このワークスペースで共同作業を始めましょう。",
+        "button": "{workspaceName}に参加",
+        "footnote": "この招待の有効期限は7日間です。心当たりがない場合は、このメールを無視してください。"
+    },
+    "teamInvite": {
+        "preview": "{workspaceName}にチームを招待しましょう",
+        "heading": "{workspaceName}にチームを招待しましょう",
+        "firstRun": "<strong>{agentName}</strong>が初めての実行に成功しました。このワークスペースにいるのはまだあなただけです。",
+        "access": "結果を読む、これから行う操作を承認する、あなたの不在中にワークフローを回すなど、他の人にも関わってもらうには、その人自身のアクセス権が必要です。",
+        "button": "チームを招待",
+        "footnote": "誰を招待するかはあなたが決めます。招待を送るまで何も共有されません。",
+        "fallbackAgent": "あなたのコワーカー"
+    },
+    "runFailed": {
+        "heading": "{agentName}がエラーで停止しました",
+        "button": "原因を確認"
+    },
+    "budgetExhausted": {
+        "heading": "{brand}のクレジットがなくなりました",
+        "body": "{brand}のモデルを使うスケジュール実行とトリガー実行は、{date}まで、またはクレジットを追加するまで一時停止されます。独自のAPIキーを使うコワーカーは引き続き動きます。",
+        "bodyNoReset": "{brand}のモデルを使うスケジュール実行とトリガー実行は、クレジットを追加するまで一時停止されます。独自のAPIキーを使うコワーカーは引き続き動きます。",
+        "button": "クレジットを追加"
+    },
+    "agentNotification": {
+        "question": {
+            "heading": "{agentName}から質問があります",
+            "button": "回答する"
+        },
+        "approval": {
+            "heading": "{agentName}があなたの承認を待っています",
+            "button": "承認または拒否"
+        },
+        "connector": {
+            "heading": "{agentName}が{app}を必要としています",
+            "headingUnnamed": "{agentName}がアプリを必要としています",
+            "button": "{app}を接続"
+        }
+    },
+    "accountSignedOut": {
+        "more": "{count, plural, other {他#件}}",
+        "subscription": {
+            "subject": "{account}からログアウトしました：{count, plural, other {#人のコワーカーが停止}}",
+            "heading": "{account}からログアウトしました",
+            "body": "{count, plural, other {ログインするとすぐに、{workspace}の{coworkers}が再開します。}}",
+            "bodyUnnamed": "ログインするとすぐに、{account}で動く{workspace}のコワーカーが再開します。",
+            "button": "{account}にログイン"
+        },
+        "key": {
+            "subject": "{account}がキーを拒否しました：{count, plural, other {#人のコワーカーが停止}}",
+            "heading": "{account}がキーを拒否しました",
+            "body": "{count, plural, other {キーを更新するとすぐに、{workspace}の{coworkers}が再開します。}}",
+            "bodyUnnamed": "キーを更新するとすぐに、{account}で動く{workspace}のコワーカーが再開します。",
+            "button": "キーを更新"
+        },
+        "app": {
+            "subject": "{account}が動作しなくなりました：{count, plural, other {#人のコワーカーが使用できません}}",
+            "heading": "{account}が動作しなくなりました",
+            "body": "{count, plural, other {Vaultで再接続するまで、{workspace}の{coworkers}はこれを使用できません。}}",
+            "bodyUnnamed": "Vaultで再接続するまで、{account}を使う{workspace}のコワーカーはこれを使用できません。",
+            "button": "Vaultを開く"
+        }
+    },
+    "agentIdle": {
+        "preview": "{agentName}は準備ができていますが、まだ実行されていません",
+        "heading": "{agentName}はまだ実行されていません",
+        "body": "<strong>{agentName}</strong>を作成しましたが、一度も実行されていません。まずは小さなタスクを1つ任せてみてください。1分で読める結果があれば、スケジュールに組み込む前に設定が正しいかどうかを判断できます。",
+        "button": "{agentName}を開く",
+        "footnote": "このページを開いても実行は始まりません。",
+        "createdHoursAgo": "{count, plural, other {#時間前}}",
+        "createdYesterday": "昨日",
+        "createdDaysAgo": "{count, plural, other {#日前}}"
+    },
+    "agentRecommendations": {
+        "preview": "{count, plural, other {{company}に合う{brand}のコワーカー#人}}",
+        "yourCompany": "あなたの会社",
+        "heading": "{company}でまず始めるなら",
+        "bodyWithSite": "セットアップ中に<strong>{domain}</strong>を共有していただきました。そこに書かれた定型業務と、お使いのツールをもとに、最初に始めやすい構成を選びました。",
+        "bodyWithoutSite": "お使いのツールをもとに、最初に始めやすい構成を選びました。",
+        "button": "ライブラリを見る",
+        "footnote": "選んで設定を確認するまで、何も実行されません。"
+    },
+    "automateAgent": {
+        "preview": "{agentName}を手動で{manualRuns, plural, other {#回}}開始しました",
+        "heading": "{agentName}を自動で開始させましょう",
+        "body": "{period}に<strong>{agentName}</strong>を<strong>{manualRuns, plural, other {#回}}</strong>手動で開始し、すべて完了しました。",
+        "workflowWorks": "ワークフローは機能しています。スケジュールを設定すれば、アプリを開いて起動しなくても同じ仕事をこなします。",
+        "button": "次の実行をスケジュール",
+        "footnote": "スケジュールは保存前に確認でき、いつでも一時停止できます。",
+        "periods": {
+            "lastWeek": "この1週間",
+            "lastTwoWeeks": "この2週間"
+        }
+    },
+    "onboardingResume": {
+        "preview": "{brand}のセットアップが完了していません",
+        "headingNamed": "{firstName}さん、セットアップが完了していません",
+        "heading": "セットアップが完了していません",
+        "leftEarly": "ワークスペースは作成されましたが、セットアップの途中で離れてしまいました。残りは1分ほどです。あなたのサイトと、すでにお使いのツールを教えてください。",
+        "whyItMatters": "この2つの回答をもとに、{brand}がおすすめするコワーカーが決まります。回答がないと、一般的なリストが表示されます。",
+        "button": "セットアップを完了",
+        "footnote": "ワークスペースを開くと、質問が自動で再表示されます。"
+    },
+    "archiveExpiring": {
+        "preview": "{kind, select, sandbox {アーカイブされた{brand}のサンドボックスは{date}に削除されます} other {一時停止中の{brand}ワークスペースは{date}に削除されます}}",
+        "heading": "{kind, select, sandbox {アーカイブされたサンドボックスは{date}に削除されます} other {一時停止中のワークスペースは{date}に削除されます}}",
+        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong>は<strong>{pausedOn}</strong>からアーカイブされています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。} other {<strong>{workspaceName}</strong>は<strong>{pausedOn}</strong>から一時停止されています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。}}",
+        "statusUnnamed": "{kind, select, sandbox {あなたのワークスペースは<strong>{pausedOn}</strong>からアーカイブされています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。} other {あなたのワークスペースは<strong>{pausedOn}</strong>から一時停止されています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。}}",
+        "deletion": "{kind, select, sandbox {<strong>{date}</strong>に保存データは完全に削除され、復元できなくなります。それまでにサンドボックスを開いて再開をリクエストすれば、離れたときのままの状態で戻ります。} other {<strong>{date}</strong>に保存データは完全に削除され、復元できなくなります。それまでに登録すれば、ワークスペースは離れたときのままの状態で戻ります。}}",
+        "button": "{kind, select, sandbox {サンドボックスを開く} other {ワークスペースを復元}}",
+        "footnote": "{kind, select, sandbox {このサンドボックスに関する最後のメールです。} other {このワークスペースに関する最後のメールです。}}"
+    },
+    "creatorInvite": {
+        "previewOutreach": "公開されている実績をもとに作成しました。プロフィールとサンドボックスを受け取りましょう。",
+        "previewApplication": "採用されました。サンドボックスを受け取って、テンプレート作りを始めましょう。",
+        "headingOutreach": "おめでとうございます、{firstName}さん",
+        "headingApplication": "ようこそ、{firstName}さん",
+        "introOutreach": "AIコワーカーを設計・導入するプロフェッショナルのディレクトリに、あなたのプロフィールが追加されました。掲載内容は公開されている実績をもとに事前に入力しています。",
+        "introApplication": "Rerun Creatorプログラムへのご応募を確認しました。ぜひ参加していただきたいと考えています。",
+        "cardAlt": "{firstName}さんのRerunエキスパートカード",
+        "sandbox": "下のリンクからクリエイターアカウントが作成され、サンドボックスが用意されます。無制限のワークスペースで、コワーカーを作り、テンプレートとして保存し、マーケットプレイスに公開できます。有料テンプレートの売上はクリエイターのものです。",
+        "button": "自分のBoxを受け取る",
+        "conditions": "サンドボックスを開く前に、プログラムの条件への同意をお願いします。1分ほどで終わります。公開中の掲載内容は、いつでもアプリから編集できます。",
+        "fallbackLink": "ボタンが機能しない場合は、こちらをブラウザに貼り付けてください：<link>{url}</link>",
+        "signoff": "Rerunチーム",
+        "unsubscribe": "プロフィールを削除"
+    },
+    "creatorPitch": {
+        "preview": "Rerunで作ったコワーカーを販売しましょう",
+        "headingNamed": "{firstName}さん、作ったものを販売しましょう",
+        "heading": "作ったものを販売しましょう",
+        "bodyWithAgent": "Rerunで<strong>{agentName}</strong>を作成しました。ほかの人も抱えている課題を解決できるなら、ワンクリックでインストールできるテンプレートにまとめられます。",
+        "bodyWithoutAgent": "Rerunで動くコワーカーを作成しました。そのうちの1つがほかの人も抱えている課題を解決できるなら、ワンクリックでインストールできるテンプレートにまとめられます。",
+        "creator": "Rerun Creatorなら価格はあなたが決め、決済と支払いは当社が担当します。購入者はすぐに動く構成を手に入れられます。",
+        "button": "Creatorになる",
+        "footnoteWithAgent": "{agentName}から始めるか、マーケットプレイス向けにゼロから作りましょう。",
+        "footnoteWithoutAgent": "既存のコワーカーから始めるか、マーケットプレイス向けにゼロから作りましょう。"
+    },
+    "paymentFailed": {
+        "heading": "お支払いが拒否されました",
+        "renewal": {
+            "bodyWithAmount": "{workspace}の更新料金{amount}のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。",
+            "body": "{workspace}の更新料金のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。"
+        },
+        "first": {
+            "bodyWithAmount": "{workspace}の初回料金{amount}のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。",
+            "body": "{workspace}の初回料金のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。"
+        },
+        "button": "請求書を支払う"
+    },
+    "renewalReminder": {
+        "preview": "{brand}のプランは{date}に更新されます",
+        "heading": "プランは{daysLeft, plural, =1 {1日} other {#日}}後に更新されます",
+        "body": "<strong>{workspace}</strong>のプラン更新前にお知らせするよう設定されています。プランは<strong>{date}</strong>に更新され、その際に登録済みのカードに請求されます。それまで、コワーカーはこれまでどおり動き続けます。",
+        "button": "プランを確認",
+        "footnote": "解約をご希望ですか？{date}までにワークスペースメニューの「請求」から解約すれば、カードに再度請求されることはありません。"
+    },
+    "sandboxIdle": {
+        "preview": "{brand}のサンドボックスは、開かない場合{date}にアーカイブされます",
+        "heading": "サンドボックスは{date}にアーカイブされます",
+        "unused": "{brand}のサンドボックスは<strong>{lastActive}</strong>以降開かれていません。サンドボックスはあなたのためにマシンを動かし続けるため、30日間使われないとアーカイブしてマシンを解放します。",
+        "openBefore": "<strong>{date}</strong>までにサンドボックスを開けば、何も変わりません。その日以降もコワーカーとデータは保存されますが、元に戻すには再開を当社にリクエストする必要があります。",
+        "button": "サンドボックスを開く"
+    },
+    "subscriptionEnding": {
+        "preview": "{brand}のサブスクリプションは{date}に終了します",
+        "heading": "{daysLeft, plural, =1 {サブスクリプションは明日終了します} other {サブスクリプションは#日後に終了します}}",
+        "cancelled": "<strong>{workspace}</strong>のサブスクリプションは解約済みで、<strong>{date}</strong>に終了します。その日にコワーカーは停止し、ワークスペースは一時停止されます。",
+        "nothingDeleted": "データは削除されません。コワーカー、その記憶、ファイル、履歴は<strong>{keptUntil}</strong>まで保存され、再登録すれば離れたときのままの状態ですべて戻ります。",
+        "button": "サブスクリプションを継続",
+        "footnote": "気が変わりましたか？{date}までに再開すれば、すべてがそのまま動き続け、復元の必要もありません。"
+    },
+    "trialEnded": {
+        "preview": "{reason, select, payment_failed {{brand}の初回のお支払いに失敗しました。ワークスペースは{pausedAt}に一時停止されます} other {{brand}のトライアルが終了しました。ワークスペースは{pausedAt}に一時停止されます}}",
+        "heading": "{reason, select, payment_failed {初回のお支払いに失敗しました} other {トライアルが終了しました}}",
+        "ended": "{reason, select, payment_failed {<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了しましたが、カードへの初回請求が完了しませんでした。銀行から確認を求められているだけかもしれません。} other {<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了し、コワーカーは停止しました。}}",
+        "paused": "{reason, select, payment_failed {ワークスペースは<strong>{pausedAt}に一時停止</strong>されます。データは削除されません。コワーカーとその知識は<strong>{keptUntil}</strong>まで保存されます。一時停止前に請求書を支払えば動き続け、それまでにいつ登録しても、離れたときのままの状態ですべて戻ります。} other {ワークスペースは<strong>{pausedAt}に一時停止</strong>されます。データは削除されません。コワーカーとその知識は<strong>{keptUntil}</strong>まで保存されます。それまでにいつ登録しても、離れたときのままの状態ですべて戻ります。}}",
+        "button": "{reason, select, payment_failed {請求書を支払う} other {プランを開始}}",
+        "footnote": "今はタイミングではありませんか？このままにしておいても、これ以上の請求はありません。ワークスペースは{keptUntil}まで保存されます。"
+    },
+    "trialEnding": {
+        "preview": "{brand}のトライアルは{date}に終了します",
+        "heading": "トライアルは{daysLeft, plural, =1 {1日} other {#日}}後に終了します",
+        "endsOn": "<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了します。それ以降は、登録済みのカードに毎月プラン料金が請求されます。カードが登録されていない場合、トライアル終了の2時間後にコワーカーは停止し、ワークスペースは一時停止されます。",
+        "nothingDeleted": "データは削除されません。コワーカーとその知識は{keptUntil}まで保存され、登録すれば離れたときのままの状態ですべて戻ります。",
+        "button": "プランを開始",
+        "footnote": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。"
+    },
+    "trialFinalNotice": {
+        "previewCard": "{brand}のプランは{date}に始まります",
+        "previewNoCard": "{brand}のコワーカーを動かし続けるには、{date}までにカードを追加してください",
+        "heading": "トライアルは2時間後に終了します",
+        "bodyCard": "<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了します。その時点でプランが始まり、登録済みのカードに最初の1か月分が請求されます。コワーカーは動き続けるので、何もする必要はありません。",
+        "noCard": "<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了しますが、カードが登録されていません。",
+        "noCardPause": "プランがない場合、トライアル終了時にコワーカーは停止し、ワークスペースは<strong>{pausedAt}に一時停止</strong>されます。データは削除されません。コワーカーとその知識は{keptUntil}まで保存され、登録すれば離れたときのままの状態ですべて戻ります。",
+        "buttonCard": "プランを確認",
+        "buttonNoCard": "プランを開始",
+        "footnoteCard": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、カードに請求されません。"
+    },
+    "trialStarted": {
+        "preview": "{brand}の{trialDays}日間トライアルが有効になりました",
+        "heading": "トライアルが有効になりました",
+        "body": "<strong>{workspace}</strong>は{trialDays}日間の無料トライアル中です。コワーカーが動き、スケジュールも実行されますが、今日は何も請求されません。",
+        "included": "{coworkers, plural, other {コワーカー#人}}と{credits, plural, other {#クレジット}}",
+        "perMonth": "{price}/月",
+        "button": "ワークスペースを開く",
+        "footnoteCard": "プランは{date}に自動で始まり、追加したカードに{price}が請求され、その後は毎月請求されます。続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。",
+        "footnoteNoCard": "トライアルにカードは不要です。{date}以降も続けるには、ワークスペースメニューの「請求」からカードを追加すると、月額{price}でプランが始まります。追加しない場合、コワーカーは停止し、請求は発生しません。"
+    },
+    "organizationCreditOut": {
+        "preview": "ワークスペースの1つでクレジットがなくなりました",
+        "heading": "ワークスペースのクレジットがなくなりました",
+        "bodyNamed": "<strong>{workspaceName}</strong>は割り当てたクレジットを使い切りました。クレジットを追加するまで、スケジュール実行とトリガー実行は一時停止されます。",
+        "bodyUnnamed": "ワークスペースの1つが割り当てたクレジットを使い切りました。クレジットを追加するまで、スケジュール実行とトリガー実行は一時停止されます。",
+        "members": "メンバーにはクレジットがなくなったことが表示され、あなたに連絡するよう案内されます。",
+        "button": "クレジットを追加"
+    },
+    "organizationBilling": {
+        "welcome": {
+            "heading": "{brand}へようこそ、{organization}",
+            "body": "組織の準備ができました。{count, plural, other {クライアントワークスペースを#件}}まで作成できます。ロゴとカラーを追加し、ドメインを接続してチームを招待したら、最初のクライアントを開きましょう。",
+            "button": "コンソールを開く"
+        },
+        "paymentFailed": {
+            "heading": "お支払いが拒否されました",
+            "bodyWithAmount": "{organization}の{amount}を請求できませんでした。数日以内に再度請求を試みます。クライアントワークスペースを動かし続けるには、請求書を支払うか、カードを変更してください。",
+            "body": "{organization}のサブスクリプション料金を請求できませんでした。数日以内に再度請求を試みます。クライアントワークスペースを動かし続けるには、請求書を支払うか、カードを変更してください。",
+            "button": "請求書を支払う"
+        },
+        "suspended": {
+            "heading": "{organization}は停止されました",
+            "body": "サブスクリプションが終了したため、クライアントワークスペースは停止し、マシンはアーカイブされました。{date}までに再登録すれば、すべて元に戻ります。その日を過ぎると、組織、そのワークスペース、アーカイブは削除されます。",
+            "button": "再登録する"
+        },
+        "deletion": {
+            "heading": "{organization}は{date}に削除されます",
+            "body": "サブスクリプションが終了し、クライアントワークスペースはアーカイブされています。{date}に、組織、そのワークスペース、アーカイブは完全に削除されます。残したい場合は、それまでに再登録してください。",
+            "button": "再登録する"
+        }
+    },
+    "machineDisk": {
+        "filling": {
+            "heading": "マシンのディスク使用率が{percent}に達しました",
+            "canAdd": "{total}GB中{used}GBを使用中です。いっぱいになる前に、月額{price}で{gb}GBを追加してください。ディスクはすぐに拡張され、再起動は不要です。",
+            "cannotAdd": "{total}GB中{used}GBを使用中です。いっぱいになる前に、コワーカーが不要になったファイルを削除してください。"
+        },
+        "nearlyFull": {
+            "heading": "マシンのディスクがほぼいっぱいです",
+            "canAdd": "{total}GB中{used}GBを使用中です。いっぱいになると、コワーカーは作業を保存できなくなります。月額{price}で{gb}GBを追加してください。ディスクはすぐに拡張され、再起動は不要です。",
+            "cannotAdd": "{total}GB中{used}GBを使用中です。いっぱいになると、コワーカーは作業を保存できなくなります。不要になったファイルを削除してください。"
+        },
+        "addStorage": "ストレージを追加"
+    },
+    "runAlert": {
+        "body": "このアラートは「通知」の「アラート」で設定されています。変更やオフはそこから行えます。",
+        "openRuns": "実行を確認",
+        "openRequests": "保留中の項目を確認"
+    }
+}

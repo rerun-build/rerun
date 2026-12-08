@@ -1,0 +1,147 @@
+{
+    "contextMenu": {
+        "newCoworker": "新しいコワーカー",
+        "openChat": "チャットを開く",
+        "rename": "名前を変更",
+        "settings": "設定",
+        "share": "共有",
+        "duplicate": "複製",
+        "saveAsTemplate": "テンプレートとして保存",
+        "moveToBox": "Boxに移動",
+        "noOtherBox": "管理している他のBoxはありません",
+        "delete": "削除",
+        "manageAccess": "アクセスを管理",
+        "boxAccessAdminOnly": "Boxにアクセスできるユーザーを変更できるのは管理者のみです",
+        "manageReason": "この操作ができるのは、このBoxの管理者またはマネージャーのみです",
+        "untitledBox": "無題のBox",
+        "thisCoworker": "このコワーカー"
+    },
+    "toolbar": {
+        "placementPrompt": "{name}をBoxに配置",
+        "placementPromptDefault": "コワーカーをBoxに配置",
+        "placementProgress": "コワーカー{current}/{total}",
+        "newCoworker": "新しいコワーカー",
+        "template": "テンプレート",
+        "create": "作成",
+        "search": "検索",
+        "unplaced": "未配置：{count}"
+    },
+    "isoBoard": {
+        "boxCta": "{name}のテンプレートを見る",
+        "boxCtaFallback": "テンプレートを見る",
+        "recruitFirst": "クリックして最初のコワーカーを採用",
+        "createBox": "クリックしてBoxを作成",
+        "preparingSandbox": "サンドボックスを準備しています…",
+        "settingUpTemplate": "{title}を準備しています…",
+        "settingUpCoworker": "コワーカーを準備しています…",
+        "installTemplate": "クリックして{title}をインストール",
+        "addBoxOnSide": "この側にBoxを追加",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "ボード全体",
+            "noBox": "Box {number}はありません"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "{name}について調べています",
+        "statusDone": "{name}の概要",
+        "found": "{count}件見つかりました",
+        "sources": {
+            "website": "Webサイト",
+            "domain": "ドメイン",
+            "registry": "公的登記",
+            "web": "Web"
+        },
+        "teasers": {
+            "profile": "{domain}を読んでいます…",
+            "stack": "{domain}の裏側をのぞいています…",
+            "dns": "メールの運用方法を確認しています…",
+            "registry": "公的登記で検索しています…",
+            "site": "{domain}の全ページを読んでいます…",
+            "search": "Webで{name}を検索しています…",
+            "linkedinPerson": "LinkedInであなたを探しています…",
+            "linkedinCompany": "LinkedInで{name}を探しています…",
+            "googleBusiness": "Googleのクチコミを読んでいます…",
+            "catalog": "{domain}のショップを見ています…",
+            "synthesis": "すべてをまとめています…"
+        },
+        "cards": {
+            "identity": {
+                "title": "見つかりました"
+            },
+            "audience": {
+                "title": "販売先"
+            },
+            "tools": {
+                "title": "見つかったツール"
+            },
+            "mail": {
+                "title": "メール",
+                "runsOn": "メールは<b>{provider}</b>で運用されています"
+            },
+            "social": {
+                "title": "掲載先"
+            },
+            "brand": {
+                "title": "ブランド"
+            },
+            "registry": {
+                "title": "登記情報",
+                "since": "<b>{year}</b>年から",
+                "people": "従業員<b>{headcount}</b>人"
+            },
+            "person": {
+                "title": "{firstName}さんですか？"
+            },
+            "linkedin": {
+                "title": "LinkedInページ",
+                "followers": "フォロワー",
+                "team": "メンバー"
+            },
+            "reviews": {
+                "title": "顧客の声",
+                "count": "Googleのクチコミ<n>{count}</n>件"
+            },
+            "products": {
+                "title": "販売しているもの"
+            },
+            "competitors": {
+                "title": "競合"
+            },
+            "customers": {
+                "title": "既存の顧客"
+            },
+            "brain": {
+                "title": "Company Brain",
+                "pages": "コワーカーが作業前に読む{count, plural, other {#ページ}}",
+                "productsAndCompetitors": "+ {products, plural, other {#件の製品}}、{competitors, plural, other {#社の競合}}",
+                "productsOnly": "+ {products, plural, other {#件の製品}}",
+                "competitorsOnly": "+ {competitors, plural, other {#社の競合}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "「{name}」を作成しましたが、無効になっています",
+        "createdInactiveHint": "ご利用のプランには空きのコワーカー枠がありません。コワーカーパネルから有効にしてください。",
+        "addFailed": "このコワーカーを追加できませんでした",
+        "lookFailed": "このコワーカーの見た目を変更できませんでした",
+        "duplicateFailed": "このコワーカーを複製できませんでした",
+        "importFailed": "このテンプレートをインポートできませんでした",
+        "importInterrupted": "インポートが中断されました",
+        "importInterruptedHint": "再度インポートする前に、マシンを確認してください。",
+        "moveAgentFailed": "このコワーカーを移動できませんでした",
+        "moveBoxFailed": "このBoxを移動できませんでした",
+        "renameAgentFailed": "このコワーカーの名前を変更できませんでした",
+        "renameBoxFailed": "このBoxの名前を変更できませんでした",
+        "resizeBoxFailed": "このBoxのサイズを変更できませんでした",
+        "markReadFailed": "既読にできませんでした",
+        "deleteBoxFailed": "このBoxを削除できませんでした",
+        "checkConnection": "接続を確認して、再試行してください。",
+        "shareLinkGone": "この共有リンクは利用できなくなりました",
+        "prepareBoxFailed": "Boxを準備できませんでした",
+        "startCoworkerFailed": "コワーカーを開始できませんでした",
+        "placeOutsideBox": "Box内の空いている場所をタップしてください",
+        "placeOnTakenSpot": "この場所は使用中です。空いている場所をタップしてください。",
+        "placeInBox": "{box}内の空いている場所をタップしてください"
+    }
+}

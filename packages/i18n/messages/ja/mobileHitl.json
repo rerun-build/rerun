@@ -1,0 +1,181 @@
+{
+    "actions": {
+        "notNow": "今はしない",
+        "explain": "理由を伝える",
+        "skip": "スキップ",
+        "connect": "接続",
+        "connectNew": "新しいアカウント",
+        "connecting": "接続中…",
+        "continue": "続行",
+        "loading": "読み込み中…",
+        "openOnWeb": "Webで開く",
+        "back": "戻る",
+        "confirm": "確認",
+        "send": "送信",
+        "next": "次へ",
+        "save": "保存",
+        "saving": "保存中…"
+    },
+    "pending": {
+        "question": "{count, plural, =0 {回答待ちの質問} other {#件の回答待ちの質問}}",
+        "approval": "{count, plural, =0 {承認が必要} other {#件の承認が必要}}",
+        "secret": "{count, plural, =0 {認証情報が必要} other {#件の認証情報が必要}}",
+        "mcpNamed": "{name}にサインイン",
+        "mcp": "サインインが必要",
+        "service": "{count, plural, =0 {接続するアプリ} other {接続するアプリ：#件}}",
+        "takeover": "画面の操作をお願いします",
+        "jumpTo": "{label}、移動する",
+        "spend": "支出の承認",
+        "computer": "#{computer}でのコマンドを承認",
+        "computerLink": "コンピューターをリンク",
+        "feature": "Rerunチームへ送るリクエスト"
+    },
+    "alert": {
+        "label": "通知",
+        "failed": "既読にできませんでした。もう一度お試しください。",
+        "marking": "既読にしています…",
+        "markAsRead": "既読にする"
+    },
+    "approval": {
+        "label": "承認が必要です",
+        "approved": "承認済み",
+        "approve": "承認"
+    },
+    "decline": {
+        "placeholder": "理由は？（任意）",
+        "reason": "理由"
+    },
+    "fallback": {
+        "replyBelow": "下で返信するか、",
+        "typeOnWeb": "このチャットではなく、Web版のRerunから入力してください。",
+        "needsYou": "{name}があなたの対応を待っています"
+    },
+    "steps": {
+        "previous": "前のステップ",
+        "next": "次のステップ",
+        "goTo": "ステップ{step}/{count}へ移動",
+        "position": "{step} / {count}"
+    },
+    "mcp": {
+        "label": "サインインが必要",
+        "connected": "接続済み",
+        "signInNeeded": "サインインが必要",
+        "unreachable": "接続できません",
+        "customServer": "カスタムMCPサーバー",
+        "customServerAt": "カスタムMCPサーバー · {host}",
+        "signInTo": "{name}にサインイン",
+        "loadFailed": "このサーバーを読み込めませんでした。Webで接続するか、スキップしてください。"
+    },
+    "question": {
+        "dismiss": "質問を閉じる",
+        "selectAll": "当てはまるものをすべて選択",
+        "typeAnswer": "回答を入力…",
+        "somethingElse": "その他",
+        "yourAnswer": "あなたの回答",
+        "record": "音声で回答",
+        "useRecording": "この録音を使う",
+        "discardRecording": "録音を破棄",
+        "retryRecording": "文字起こしを再試行",
+        "uploadFailed": "ファイルを添付できませんでした。もう一度お試しください。"
+    },
+    "secret": {
+        "labelOne": "認証情報が必要",
+        "labelMany": "認証情報が必要",
+        "dismiss": "認証情報のリクエストを閉じる",
+        "storedAs": "{key}として保存",
+        "alreadySaved": "保存済みです。入力すると置き換えます",
+        "paste": "値を貼り付け",
+        "whereToFind": "確認する場所",
+        "storedNote": "コワーカーの変数としてBoxに保存されます。モデルには送信されません。",
+        "saveFailed": "認証情報を保存できませんでした"
+    },
+    "service": {
+        "label": "接続するアプリ",
+        "loadFailed": "アプリを読み込めませんでした。Webで接続するか、スキップしてください。",
+        "loading": "アプリを読み込み中…",
+        "webOnly": "このアプリはWebでアカウントを選びます。Webで接続するか、スキップしてください。",
+        "connectFailed": "アプリを接続できませんでした",
+        "connected": "{name}を接続しました",
+        "notFound": "カタログに見つからないため、スキップしました。",
+        "skipped": "スキップしました。",
+        "orFree": "または無料で",
+        "useComputer": "コンピューターで{site}を使う",
+        "onComputer": "コンピューター上の{site}で。私が開いて、サインインをお任せします。"
+    },
+    "receipts": {
+        "cancelled": {
+            "question": "質問をスキップしました",
+            "service": "アプリの設定を閉じました",
+            "secret": "キーの共有を断りました",
+            "mcp": "サインインをスキップしました",
+            "takeover": "ブラウザーをコワーカーに戻しました",
+            "feature": "リクエストは送信されていません",
+            "computerLink": "今はリンクしていません"
+        },
+        "answer": "回答",
+        "answers": "回答",
+        "answeredCount": "{total}件中{answered}件に回答",
+        "skipped": "スキップ",
+        "approval": "承認",
+        "approvals": "承認",
+        "approvalCount": "承認{approved}件、見送り{declined}件",
+        "approved": "承認済み",
+        "notNow": "今はしない",
+        "quotedNote": "「{note}」",
+        "connected": "接続済み",
+        "notReconnected": "再接続されていません",
+        "notFound": "見つかりません",
+        "onComputer": "コンピューター上",
+        "inSite": "{site}の{name}",
+        "apps": "アプリ",
+        "appsConnected": "{total}件中{connected}件を接続済み",
+        "instead": "{name}（{replaced}の代わり）",
+        "keys": "キー",
+        "keysStored": "{total}件中{stored}件を保存済み",
+        "stored": "保存済み",
+        "storedOnBox": "Boxに保存されました。コワーカーには名前だけが見えます。",
+        "mcpServer": "MCPサーバー",
+        "handedBackOn": "{url}でブラウザーを戻しました",
+        "handedBack": "ブラウザーを戻しました",
+        "spend": "有料データ",
+        "approvedOnce": "今回のみ承認",
+        "alwaysAllowed": "常に許可",
+        "featureSent": "Rerunチームに送信しました：{title}",
+        "computerLinked": "#{handle}をリンクしました"
+    },
+    "spend": {
+        "estimatedTotal": "見積もり合計",
+        "creditsUnit": "{count, plural, other {クレジット}}",
+        "creditsShort": "残りは{amount}{count, plural, other {クレジット}}のみです。Webでクレジットを追加するか、「今はしない」を選んでください。",
+        "alwaysAllow": "常に許可",
+        "approveOnce": "今回のみ承認",
+        "addCredits": "クレジットを追加",
+        "alwaysAllowFailed": "「確認なしで支出」をオンにできませんでした。この承認は見積もりの範囲内で有効です。"
+    },
+    "computer": {
+        "runOn": "#{computer}で実行",
+        "filesOn": "#{computer}のファイルを使用",
+        "deny": "拒否",
+        "allow": "許可",
+        "alwaysProgram": "{program}を常に許可",
+        "alwaysFolder": "このフォルダーを常に許可",
+        "interpreterWarning": "{program}を常に許可すると、それが実行するあらゆるコードを許可することになります",
+        "alwaysFailed": "コンピューターにルールを保存できませんでした。今回のみ許可しました。",
+        "inFolder": "{folder}内",
+        "folderNote": "「常に」を選ぶと{folder}内のすべてのファイルを許可します"
+    },
+    "feature": {
+        "kinds": {
+            "feature": "機能",
+            "bug": "バグ",
+            "improvement": "改善"
+        },
+        "today": "<strong>現在：</strong>{workaround}",
+        "edit": "編集",
+        "done": "完了",
+        "send": "チームに送信",
+        "titleLabel": "タイトル",
+        "descriptionLabel": "説明",
+        "sendFailed": "リクエストを送信できませんでした。もう一度お試しください。"
+    }
+}

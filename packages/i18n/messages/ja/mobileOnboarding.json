@@ -1,0 +1,80 @@
+{
+    "intake": {
+        "steps": {
+            "company": {
+                "title": "会社のウェブサイトを教えてください",
+                "description": "販売しているものと顧客を把握するために読み込みます。"
+            },
+            "industry": {
+                "title": "どの業界でお仕事をされていますか？",
+                "description": "ボードに配置するチームが決まります。"
+            },
+            "role": {
+                "title": "そこでのご担当は？",
+                "description": "最初に用意するコワーカーが決まります。"
+            },
+            "name": {
+                "title": "最後に、お名前（名）を教えてください",
+                "description": "ワークスペースではなく、あなたに話しかけるためです。"
+            }
+        },
+        "progress": "質問 {current}/{total}",
+        "website": {
+            "label": "会社のウェブサイト",
+            "placeholder": "acme.com",
+            "none": "ウェブサイトはありません"
+        },
+        "industry": {
+            "placeholder": "業界"
+        },
+        "industries": {
+            "agencies": "エージェンシー",
+            "ecommerce": "EC",
+            "saas": "SaaS",
+            "sales": "営業",
+            "recruiting": "採用",
+            "real-estate": "不動産",
+            "legal": "法務・コンプライアンス",
+            "creators": "クリエイター",
+            "productivity": "生産性",
+            "other": "その他"
+        },
+        "role": {
+            "placeholder": "グロース責任者"
+        },
+        "name": {
+            "placeholder": "太郎"
+        },
+        "back": "戻る",
+        "next": "次へ",
+        "continue": "続ける",
+        "saveFailed": "保存できませんでした。もう一度お試しください。"
+    },
+    "setup": {
+        "starting": {
+            "title": "ワークスペースを準備しています",
+            "body": "Chief of Staffを起動しています…"
+        },
+        "failed": {
+            "title": "うまくいきませんでした",
+            "body": "データは失われていません。しばらくしてからもう一度お試しください。"
+        },
+        "blocked": {
+            "title": "このワークスペースはここでは開始できません",
+            "body": "{host}で設定を完了してください。"
+        },
+        "tryAgain": "再試行"
+    },
+    "waitlist": {
+        "title": "現在、利用枠が満員です",
+        "body": "すべてのマシンが使用中です。ウェイトリストに登録されました。回答は保存済みで、空きが出しだい自動的に開きます。"
+    },
+    "noPlan": {
+        "title": "このワークスペースは一時停止中です",
+        "body": "上のメニューからワークスペースまたはアカウントを切り替えてください。"
+    },
+    "update": {
+        "title": "アップデートが必要です",
+        "body": "このバージョンはサポートが終了しました。"
+    }
+}

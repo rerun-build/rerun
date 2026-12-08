@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "今日",
+        "yesterday": "昨日",
+        "now": "たった今",
+        "minutesAgo": "{count}分",
+        "hoursAgo": "{count}時間",
+        "daysAgo": "{count}日"
+    },
+    "actions": {
+        "close": "閉じる",
+        "cancel": "キャンセル",
+        "done": "完了",
+        "share": "共有",
+        "update": "アップデート"
+    },
+    "errors": {
+        "tryAgainShortly": "しばらくしてからもう一度お試しください。",
+        "generic": "問題が発生しました。もう一度お試しください。",
+        "requestFailed": "リクエストに失敗しました（{status}）",
+        "uploadFailed": "アップロードに失敗しました（{status}）"
+    },
+    "unread": "未読",
+    "viewer": {
+        "shareFailed": "ファイルを共有できませんでした",
+        "noPreview": "このファイルはプレビューできません。共有して別のアプリで開いてください。",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Vaultに登録済み",
+        "useAccount": "{label}を使用",
+        "manageBox": "このコワーカーのBoxを管理する権限がありません",
+        "lendFailed": "このアカウントを使用できませんでした"
+    }
+}

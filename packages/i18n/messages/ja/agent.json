@@ -1,0 +1,1288 @@
+{
+    "untitledBox": "無題のBox",
+    "agentCard": {
+        "destinations": {
+            "services": "アプリ",
+            "skills": "スキル",
+            "memories": "ナレッジ",
+            "scheduled": "ルーティン",
+            "files": "ファイル",
+            "data": "データベース",
+            "monitoring": "アクティビティ",
+            "settings": "設定"
+        },
+        "delete": "このコワーカーを削除",
+        "share": "共有",
+        "close": "カードを閉じる",
+        "nameField": "コワーカー名",
+        "rename": "{name}の名前を変更",
+        "customize": "カスタマイズ",
+        "customizeMe": "カスタマイズしてね！",
+        "customizeName": "{name}をカスタマイズ",
+        "lookTitle": "{name}の見た目",
+        "lookDescription": "色、素材、顔"
+    },
+    "agentChatsList": {
+        "title": "スレッド",
+        "newThread": "新しいスレッド",
+        "close": "閉じる",
+        "filters": {
+            "all": "すべて",
+            "chats": "チャット",
+            "automations": "自動化",
+            "needs": "対応待ち"
+        },
+        "markAllRead": {
+            "title": "すべて既読にしますか？",
+            "description": "{count, plural, other {#件のスレッド}}がこの一覧から消えます。回答待ちのリクエストも、回答されないままクリアされます。",
+            "confirm": "すべて既読にする"
+        },
+        "emptyNeeds": "対応待ちのものはありません。",
+        "emptyThreads": "スレッドはまだありません。",
+        "emptyAutomations": "自動実行はまだありません。",
+        "running": "実行中",
+        "startedBy": "{name}が開始",
+        "moreFor": "{title}のその他の操作",
+        "loadOlderFailed": "以前のスレッドを読み込めませんでした。もう一度お試しください",
+        "fromSlack": "Slackで開始",
+        "archive": "アーカイブ",
+        "stopAndArchive": "停止してアーカイブ",
+        "archiveFor": "{title}をアーカイブ",
+        "restore": "復元",
+        "delete": "削除",
+        "archived": "アーカイブ済み",
+        "toast": {
+            "archived": "スレッドをアーカイブしました",
+            "restored": "スレッドを復元しました",
+            "deleted": "スレッドを削除しました",
+            "undo": "元に戻す",
+            "dismiss": "閉じる"
+        },
+        "deleteConfirm": {
+            "title": "このスレッドを削除しますか？",
+            "description": "メッセージは完全に削除されます。残したい場合はアーカイブしてください。",
+            "confirm": "削除"
+        }
+    },
+    "agentComputerThumbnail": {
+        "working": "コンピューターで作業中",
+        "live": "コワーカーのコンピューター",
+        "computer": "コンピューター",
+        "wentAway": "画面が切断されました"
+    },
+    "agentView": {
+        "closePanel": "パネルを閉じる",
+        "views": {
+            "apps": "アプリ",
+            "skills": "スキル",
+            "knowledge": "ナレッジ",
+            "files": "ファイル",
+            "data": "データベース",
+            "routines": "ルーティン",
+            "activity": "アクティビティ",
+            "settings": "設定"
+        },
+        "tabs": {
+            "services": "アプリ",
+            "mcp": "MCP",
+            "skills": "スキル",
+            "memories": "ナレッジ",
+            "files": "ファイル",
+            "published": "公開済み",
+            "data": "データベース",
+            "scheduled": "スケジュール",
+            "triggers": "トリガー",
+            "monitoring": "モニタリング",
+            "logs": "ログ",
+            "settings": "一般",
+            "tools": "機能",
+            "setup": "インストール"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "{title}を閉じる",
+        "closeTabMenu": "タブを閉じる",
+        "newThread": "新しいスレッド",
+        "general": "全般"
+    },
+    "resumeChat": {
+        "continue": "<name>{title}</name>を<verb>続ける</verb>",
+        "dismiss": "閉じる",
+        "untitled": "新しい会話"
+    },
+    "sessionRename": {
+        "rename": "名前を変更",
+        "label": "会話の名前",
+        "failed": "名前を変更できませんでした。もう一度お試しください。"
+    },
+    "threadBranch": {
+        "needs": "対応待ち",
+        "error": "エラー",
+        "opener": {
+            "schedule": "スケジュール実行 · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "{name}からの依頼",
+            "askedByUnknown": "別のコワーカーからの依頼",
+            "started": "スレッドを開始しました"
+        }
+    },
+    "floating": {
+        "backToChat": "チャットに戻る"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "アプリをアンインストールできませんでした",
+        "removeServerFailed": "サーバーを削除できませんでした",
+        "loadServerFailed": "エンジンからこのサーバーを読み込めませんでした。",
+        "alternativeLoadFailed": "{name}を読み込めませんでした。",
+        "signInHint": "コワーカーがツールを使えるように{host}にログインしてください。",
+        "searchPlaceholder": "アプリを検索…",
+        "installed": "インストール済み",
+        "library": "ライブラリ",
+        "libraryHint": "新しいアプリを接続します。",
+        "vault": "Vault",
+        "noMatch": "「{query}」に一致するアプリはありません",
+        "needsAuthHint": "コワーカーがこのアプリを使うには、ログインが必要です。「接続」をクリックしてください。",
+        "needsConfigHint": "コワーカーがこのアプリを使うには、認証情報が必要です。「設定」をクリックして設定してください。",
+        "errorHint": "このアプリは動作しなくなりました。開いて設定し直してください。",
+        "configure": "設定",
+        "connect": "接続",
+        "account": "アカウント",
+        "reconnect": "再接続",
+        "edit": "編集",
+        "accounts": "{count, plural, other {#件のアカウント}}",
+        "uninstallConfirm": "{name}をアンインストールしますか？",
+        "uninstallLabeledConfirm": "{name}（{label}）をアンインストールしますか？",
+        "uninstallDescription": "コワーカーはこのサービスとそのツールを使えなくなります。接続は取り消されるため、再インストールする場合はもう一度接続が必要です。",
+        "uninstallAction": "アンインストール",
+        "requestHint": "見つかりませんか？必要なアプリを追加できます。",
+        "requestApp": "アプリをリクエスト",
+        "vaultAdd": "追加",
+        "vaultShared": "すべてのコワーカーがVaultから受け取ります。変更はVaultで行ってください。",
+        "vaultReady": "このコワーカーで利用可能",
+        "vaultRemoveConfirm": "このコワーカーから{name}を削除しますか？",
+        "vaultRemoveDescription": "Vaultには残るため、他のコワーカーや後で使えます。",
+        "vaultRemoveAction": "削除",
+        "vaultAttachFailed": "{name}を追加できませんでした"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "エンジンに接続できません",
+        "unreachableDescription": "このコワーカーのエンジンに接続できませんでした。",
+        "new": "新規",
+        "emptyTitle": "MCPサーバーはまだありません",
+        "emptyDescription": "MCPサーバーは、組み込みアプリ以外のツールをコワーカーに追加します。追加すると、できることが広がります。",
+        "appBadge": "アプリ",
+        "count": "{count, plural, other {#個のMCPサーバー}}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "検出に失敗しました",
+        "authorizationFailed": "認可に失敗しました",
+        "startFailed": "OAuthを開始できませんでした",
+        "discovering": "OAuthプロバイダーを検出中...",
+        "connected": "接続済み",
+        "retry": "再試行",
+        "waiting": "認可を待っています…",
+        "connect": "接続",
+        "askCoworker": "コワーカーに頼む",
+        "askNamed": "{name}に頼む",
+        "useBrowserPrompt": "{app}は{brand}からMCPサーバーへの接続を許可していません。代わりにブラウザで{app}を開いて、ログインが必要なときは声をかけて。"
+    },
+    "mcpServerEditor": {
+        "invalidName": "名前は1〜64文字で、英字、数字、アンダースコア、ハイフンのみ使えます。",
+        "storeCredentialsFailed": "認証情報を保存できませんでした",
+        "saveFailed": "保存できませんでした",
+        "deleteFailed": "削除できませんでした",
+        "secretWarning": "ここでシークレットが検出されました。保存するとエンジンに移され、{token}になります。",
+        "titleReadOnly": "MCPサーバー",
+        "titleEdit": "MCPサーバーを編集",
+        "titleNew": "新しいMCPサーバー",
+        "providedByApp": "このMCPサーバーはアプリが提供しており、自動で管理されます。",
+        "name": "名前",
+        "nameHelper": "ツールは「{prefix}_{tool}」として統合されます。",
+        "namePrefixFallback": "name",
+        "transport": "トランスポート",
+        "command": "コマンド",
+        "arguments": "引数",
+        "argumentsHelper": "1行に1つの引数を入力します。",
+        "argumentsHelperEditable": "1行に1つの引数を入力します。ハイライトされた{token}をクリックすると、その値を変更できます。",
+        "url": "URL",
+        "urlHelper": "ハイライトされた{token}をクリックすると、その値を変更できます。",
+        "environment": "環境変数",
+        "environmentHelper": "1行に1つのKEY=valueを入力します。値はエンジンに保存されます。",
+        "environmentHelperEditable": "1行に1つのKEY=valueを入力します。値はエンジンに保存されます。ハイライトされた{token}をクリックすると、その値を変更できます。",
+        "headers": "ヘッダー",
+        "headersHelper": "1行に1つのHeader=valueを入力します。リクエストごとに送信されます（認証用）。",
+        "headersHelperEditable": "1行に1つのHeader=valueを入力します。リクエストごとに送信されます（認証用）。ハイライトされた{token}をクリックすると、その値を変更できます。",
+        "deleteServer": "サーバーを削除",
+        "deleteConfirm": "{name}を削除しますか？",
+        "deleteConfirmUnnamed": "このサーバーを削除しますか？",
+        "deleteDescription": "コワーカーはこのサーバーが提供するすべてのツールを失います。保存された変数も一緒に削除されます。",
+        "saveChanges": "変更を保存",
+        "createServer": "サーバーを作成",
+        "nameProposed": "{source, select, address {アドレスから提案された名前です。必要に応じて変更してください} other {パッケージから提案された名前です。必要に応じて変更してください}}",
+        "transportGuessed": "アドレスから推測しました",
+        "incomplete": "各サーバーに名前と、コマンドまたはアドレスを指定してください",
+        "duplicateName": "「{name}」という名前のサーバーが2つあります",
+        "addServers": "{count}個のサーバーを追加"
+    },
+    "mcpVariableToken": {
+        "editVariable": "変数{name}を編集",
+        "statusSaved": "保存済み",
+        "statusEngine": "エンジンで設定済み",
+        "statusUnset": "未設定",
+        "placeholderOverride": "上書きする値を入力",
+        "placeholderNew": "値を入力",
+        "helperSaved": "エンジンに保存され、二度と表示されません。置き換えるには新しい値を入力してください。",
+        "helperEngine": "エンジンの環境変数から提供されています。値を保存すると、このコワーカーでは上書きされます。",
+        "helperUnset": "エンジンに保存され、ブラウザやデータベースからはアクセスできません。",
+        "remove": "{name}を削除",
+        "save": "保存",
+        "removeConfirm": "{name}を削除しますか？",
+        "removeDescription": "値はエンジンから削除されます。この変数を使うサーバーは、再度設定するまで動作しなくなります。",
+        "removeAction": "削除"
+    },
+    "agentVariables": {
+        "title": "変数",
+        "hint": "このコワーカーがマシン上に保持するキーです。値は表示されません。",
+        "usedBy": "使用元：{names}",
+        "unused": "どのアプリでも使われていません",
+        "ownedByApp": "{app}が設定しています。変更は「アプリ」タブから行ってください。",
+        "empty": "まだ何も保存されていません。コワーカーがチャットで求めたキーがここに表示されます。",
+        "replaceLabel": "{name}を置き換え",
+        "placeholder": "新しい値を貼り付け",
+        "replaceHelper": "マシン上の値を上書きします。値は表示されません。",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "removeLabel": "{name}を削除",
+        "removeConfirm": "{name}を削除しますか？",
+        "removeDescription": "値はマシンから消去されます。これを使うものは、再度設定するまで動作しなくなります。",
+        "removeAction": "削除"
+    },
+    "agentPanelTools": {
+        "unreachable": "このコワーカーのエンジンに接続できませんでした。",
+        "updateFailed": "更新できませんでした",
+        "lockedByKind": "Chief of Staffでは常に有効です。",
+        "unavailableTitle": "機能を利用できません",
+        "intro": "このコワーカーができることを選びます。変更は次回の実行から反映されます。",
+        "about": "{capability}について",
+        "includes": "含まれるもの",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "ツールとMCPのインストール",
+                "description": "コワーカーがnpmでパッケージをインストールし、MCPサーバーを登録できるようにします。"
+            },
+            "allowSoulEdit": {
+                "label": "自分のソウルを編集",
+                "description": "コワーカーが自分のSOUL.mdのアイデンティティを書き換えられるようにします。"
+            },
+            "autoMemory": {
+                "label": "自動メモリ",
+                "description": "各ターンの後にメモリを自動で整理します。"
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "ファイルの読み書き",
+                "blurb": "ワークスペース内のファイルを扱う",
+                "help": "コワーカーが自分のワークスペース内でファイルを開き、作成し、編集できるようにします。"
+            },
+            "shell": {
+                "label": "コマンドの実行",
+                "blurb": "マシン上でコマンドを実行する",
+                "help": "コワーカーがターミナルコマンドを実行して、ツールのインストールやタスクの自動化をできるようにします。"
+            },
+            "web": {
+                "label": "Webの閲覧",
+                "blurb": "Webページを検索して読む",
+                "help": "コワーカーがインターネットを検索し、Webページを読んで情報を探せるようにします。"
+            },
+            "memory": {
+                "label": "記憶",
+                "blurb": "情報を保存して思い出す",
+                "help": "コワーカーが実行をまたいで事実を保存し、後で思い出せるようにします。"
+            },
+            "db": {
+                "label": "データへのアクセス",
+                "blurb": "自分のデータベースを照会する",
+                "help": "コワーカーが自分のデータベースの構造化データを読み書きできるようにします。"
+            },
+            "brain": {
+                "label": "会社のBrainを使う",
+                "blurb": "会社が承認した内容を読む",
+                "help": "コワーカーが、チームが承認した会社についてのページであるBrainを検索して読み、変更を提案できるようにします。提案はレビューを経てから保存されます。"
+            },
+            "sharedDb": {
+                "label": "共有データへのアクセス",
+                "blurb": "共有データベースを照会する",
+                "help": "コワーカーが、ワークスペースのすべてのコワーカーが共有するデータベースを読み書きできるようにします。"
+            },
+            "skills": {
+                "label": "スキルの使用",
+                "blurb": "インストール済みのスキルを実行する",
+                "help": "コワーカーが、専門的なタスク向けにインストールしたスキルを使えるようにします。"
+            },
+            "self": {
+                "label": "自己改善",
+                "blurb": "自分の設定を調整する",
+                "help": "コワーカーが自分の指示や設定を少しずつ改善できるようにします。"
+            },
+            "schedule": {
+                "label": "タスクのスケジュール",
+                "blurb": "後で行う作業を計画する",
+                "help": "コワーカーが、指定した時刻に自動で実行されるタスクをスケジュールできるようにします。"
+            },
+            "trigger": {
+                "label": "Webhookへの反応",
+                "blurb": "他のアプリから呼ばれたときに実行する",
+                "help": "コワーカーが公開URLを用意し、外部サービスから呼ばれたときに実行を開始できるようにします。"
+            },
+            "callAgent": {
+                "label": "他のコワーカーとの協力",
+                "blurb": "チームメイトに任せる",
+                "help": "コワーカーがワークスペースの他のコワーカーに作業を引き継げるようにします。"
+            },
+            "team": {
+                "label": "他のコワーカーの確認",
+                "blurb": "ルーティンと実行を読む",
+                "help": "コワーカーがワークスペースの他のコワーカーを確認できるようにします。状態、スケジュールされたタスク、トリガー、最近の実行のほか、失敗の原因を調べる必要があるときは各実行が呼び出したツールも確認できます。変更は一切できません。実行には、相手のコワーカーが接続したアプリのデータが含まれることがあります。"
+            },
+            "aiProviders": {
+                "label": "AIプロバイダーの確認",
+                "blurb": "使用中のモデル、クレジット、上限",
+                "help": "コワーカーが、自分が動いているAIプロバイダーとモデル、ワークスペースに接続された他のプロバイダー、それぞれの残量（{brand}のクレジットと、Claude、Codex、OpenCodeのサブスクリプションの上限）を確認できるようにします。変更は一切できません。"
+            },
+            "askUser": {
+                "label": "あなたへの質問",
+                "blurb": "一時停止して選択肢付きで質問する",
+                "help": "コワーカーが作業を一時停止し、選択肢付きで質問してから続行できるようにします。"
+            },
+            "requestApproval": {
+                "label": "承認のリクエスト",
+                "blurb": "一時停止してあなたの許可を待つ",
+                "help": "コワーカーが操作を実行する前に一時停止し、承認するか却下するかをあなたに尋ねられるようにします。"
+            },
+            "cards": {
+                "label": "チャットでのカード表示",
+                "blurb": "テーブルやファイルをその場でプレビュー",
+                "help": "コワーカーが会話にプレビューカードを表示できるようにします。自分のテーブルの最初の数行や、ワークスペースのファイルを、ワンクリックで開けます。"
+            },
+            "quickReplies": {
+                "label": "返信の提案",
+                "blurb": "ワンクリックで送れる返信を提示する",
+                "help": "コワーカーがメッセージの最後に、ワンクリックで送れる短い返信を最大3つ提示できるようにします（例：「さらに100件探して」）。"
+            },
+            "computer": {
+                "label": "コンピューターの使用",
+                "blurb": "自分の画面を見て操作する",
+                "help": "コワーカーが自分のデスクトップを見て、ブラウザ、ファイル、ターミナルでクリック、入力、スクロールできるようにします。アプリやサイトで手作業が必要な作業に使います。様子はリアルタイムで見られ、あなたが画面を操作している間は一時停止します。"
+            },
+            "remoteComputers": {
+                "label": "リンクしたコンピューターの使用",
+                "blurb": "メンバーがリンクしたPCで作業する",
+                "help": "メンバーが{brand}デスクトップアプリからワークスペースにリンクしたコンピューター（#で名前を指定）で、コワーカーがコマンドを実行し、ファイルを読み書きし、長時間のジョブを開始できるようにします。すべてのコマンドと、許可されたフォルダ以外へのアクセスは、コンピューターの所有者が別の設定をしていない限り、チャットでその人の許可を待ちます。"
+            },
+            "paidData": {
+                "label": "見込み客、データ、メディア",
+                "blurb": "{brand}のクレジットで支払い",
+                "help": "コワーカーが見込み客、その仕事用メールアドレスや電話番号、企業データを探し、検索ボリューム、キーワード候補、被リンクを調べ、Googleの検索結果や地域のビジネスを読み、LinkedIn、TikTok、Instagram、X、YouTube、Facebook、Redditの公開プロフィールや投稿を読めるようにします。Apollo、Semrush、スクレイピングのサブスクリプションは不要です。リクエストに応じて動画、音楽、画像も作成でき、Pikaやfal.aiのアカウントも不要です。各呼び出しは{brand}のクレジットで支払われ、コワーカーは事前に見積もり費用の承認をあなたに求めます。"
+            },
+            "requestSecret": {
+                "label": "認証情報のリクエスト",
+                "blurb": "一時停止してキーを安全に入力してもらう",
+                "help": "コワーカーが一時停止し、マスクされたフォームでAPIキーやトークンを求められるようにします。値はコワーカーの変数として保存され、会話には含まれません。"
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "確認なしで支払う",
+            "description": "費用の承認を省略し、あなたが不在の間もスケジュール実行や委任されたタスクが有料データを使えるようにします。"
+        }
+    },
+    "agentPanelTriggers": {
+        "new": "新規",
+        "emptyTitle": "トリガーはまだありません",
+        "emptyDescription": "トリガーはコワーカーに公開URLを与えます。他のサービスがそのURLを呼び出すたびに、受け取ったペイロードでコワーカーが実行されます。",
+        "summary": "{methods} · {count, plural, other {#回の呼び出し}}",
+        "paused": "一時停止中",
+        "neverCalled": "まだ呼び出されていません",
+        "count": "{count, plural, other {#件のトリガー}}"
+    },
+    "triggerEditor": {
+        "saveFailed": "保存できませんでした",
+        "rotateFailed": "シークレットをローテーションできませんでした",
+        "deleteFailed": "削除できませんでした",
+        "titleEdit": "トリガーを編集",
+        "titleReadOnly": "トリガー",
+        "titleNew": "新しいトリガー",
+        "history": "履歴",
+        "name": "名前",
+        "nameLockedHelper": "名前はURLを決めるため変更できません。",
+        "nameHelper": "URLはこの名前から作られます。",
+        "namePlaceholder": "GitHubへのプッシュ",
+        "description": "説明",
+        "descriptionPlaceholder": "mainにコミットが入ったときに実行",
+        "methods": "受け付けるメソッド",
+        "methodsGetHelper": "GETは単純なURLしか呼び出せないサービス向けです。リンクプレビューやブラウザでのアクセスは無視されます。",
+        "methodsHelper": "ほとんどのサービスはPOSTを送信します。",
+        "modelHelper": "このトリガーが実行されるときに使うモデルです。プロバイダーのAPIキーが必要です。",
+        "enabled": "有効",
+        "prompt": "トリガーのプロンプト",
+        "promptDialogTitle": "トリガーのプロンプトを編集",
+        "promptHelper": "URLが呼び出されたときにコワーカーが実行する内容です（毎回新しいセッション）。呼び出し元のペイロードはその下に添付されます。",
+        "promptPlaceholder": "コミットが入りました。ペイロードの差分をレビューして、要約をSlackに投稿してください。",
+        "delete": "トリガーを削除",
+        "deleteConfirm": "{name}を削除しますか？",
+        "deleteConfirmUnnamed": "このトリガーを削除しますか？",
+        "deleteDescription": "Webhook URLはすぐに応答しなくなります。まだ呼び出しているものはすべて失敗し始めます。",
+        "saveChanges": "変更を保存",
+        "create": "トリガーを作成",
+        "verification": "送信元の検証",
+        "verificationNone": "URLのみ",
+        "verificationHmac": "署名（HMAC-SHA256）",
+        "verificationBodyToken": "本文内のトークン",
+        "verificationNoneHelper": "URLを知っている人なら誰でも実行を開始できます。",
+        "verificationHmacHelper": "送信元は共有シークレットで元の本文に署名します。署名が間違っているか、ない呼び出しは拒否されます。",
+        "verificationBodyTokenHelper": "送信元は共有トークンを本文に含めます。トークンは確認された後、コワーカーがペイロードを見る前に取り除かれます。",
+        "secret": "Vaultのシークレット",
+        "secretPlaceholder": "変数を選択",
+        "secretHelper": "このコワーカーに紐づけた変数のみ表示されます。",
+        "secretNone": "まずVaultのシークレットをこのコワーカーに紐づけてください。",
+        "secretDetached": "{name}はこのコワーカーに紐づいていないため、すべての呼び出しが拒否されます。",
+        "signatureHeader": "署名ヘッダー",
+        "signatureHeaderPlaceholder": "X-Signature",
+        "signaturePrefix": "署名のプレフィックス",
+        "signaturePrefixHelper": "sha256=のような、署名の前に付くテキストです。16進数とbase64のどちらの署名にも対応します。",
+        "tokenField": "トークンのフィールド",
+        "tokenFieldHelper": "トークンを含む、JSONまたはフォーム本文のフィールドです。",
+        "deliveryHeader": "配信IDヘッダー",
+        "deliveryHeaderPlaceholder": "X-Delivery-Id",
+        "deliveryHeaderHelper": "同じ配信が2回送られても、実行は1回だけです。",
+        "headerInvalid": "英字、数字、ハイフン、アンダースコアのみ使えます。",
+        "verificationNeedsUpdate": "このコワーカーのエンジンは古いため、呼び出しを検証できません。更新してから、もう一度保存してください。",
+        "verificationUnreadableTitle": "すべての呼び出しが拒否されます",
+        "verificationUnreadable": "このトリガーの検証設定を読み取れないため、どの呼び出しでも実行は開始されません。下でモードを選んで保存し、置き換えてください。"
+    },
+    "triggerUrlField": {
+        "label": "Webhook URL",
+        "noSecretHelper": "ローテーションすると、新しいシークレットと対応するURLが発行されます。",
+        "noSecret": "このトリガーにはまだシークレットがないため、URLもありません。",
+        "getUrl": "URLを取得",
+        "helper": "このURLを知っている人なら誰でも実行を開始できます。シークレットとして扱ってください。コピーやチャットでのプレビュー、ブラウザで開くだけでは何も開始されません。",
+        "verifiedHelper": "下の検証を通過した呼び出しのみ実行を開始します。コピーやチャットでのプレビュー、ブラウザで開くだけでは何も開始されません。",
+        "copy": "Webhook URLをコピー",
+        "rotateConfirm": "Webhookのシークレットをローテーションしますか？",
+        "rotateDescription": "現在のURLはすぐに使えなくなります。このトリガーを呼び出しているすべての場所に、新しいURLを貼り付ける必要があります。",
+        "rotateAction": "ローテーション",
+        "rotate": "シークレットをローテーション"
+    },
+    "agentPanelScheduled": {
+        "new": "新規",
+        "emptyTitle": "スケジュールされたタスクはまだありません",
+        "emptyDescription": "コワーカーに定期的な作業（毎日のレポート、週次のまとめなど）を頼むと、繰り返しのタスクがここに表示されます。",
+        "paused": "一時停止中",
+        "noExecutions": "まだ実行されていません",
+        "picker": {
+            "when": "タイミング",
+            "notSet": "未設定",
+            "describe": "スケジュールを説明",
+            "describePlaceholder": "平日の毎朝8時",
+            "update": "スケジュールを更新"
+        },
+        "editor": {
+            "saveFailed": "保存できませんでした",
+            "runFailed": "タスクを実行できませんでした",
+            "deleteFailed": "削除できませんでした",
+            "titleEdit": "タスクを編集",
+            "titleReadOnly": "タスク",
+            "titleNew": "新しいタスク",
+            "history": "履歴",
+            "name": "名前",
+            "nameLockedHelper": "名前はスラッグを決めるため変更できません。",
+            "namePlaceholder": "毎日のまとめ",
+            "description": "説明",
+            "descriptionPlaceholder": "朝の要約",
+            "timezone": "タイムゾーン",
+            "modelHelper": "このタスクが実行されるときに使うモデルです。プロバイダーのAPIキーが必要です。",
+            "enabled": "有効",
+            "prompt": "タスクのプロンプト",
+            "promptDialogTitle": "タスクのプロンプトを編集",
+            "promptHelper": "タスクが実行されるときにコワーカーが実行するプロンプトです（毎回新しいセッション）。",
+            "promptPlaceholder": "昨日のメモを要約して、まとめをメールで送ってください。",
+            "setupPendingContinue": "テスト実行はセットアップが完了すると使えます。<link>セットアップを続ける</link>",
+            "setupPendingStart": "テスト実行はセットアップが完了すると使えます。まずチャットからセットアップを始めてください。",
+            "delete": "タスクを削除",
+            "deleteConfirm": "{name}を削除しますか？",
+            "deleteConfirmUnnamed": "このタスクを削除しますか？",
+            "deleteDescription": "タスクは実行されなくなり、スケジュールも削除されます。すでに行われた実行は残ります。",
+            "testRun": "テスト実行",
+            "saveChanges": "変更を保存",
+            "create": "タスクを作成"
+        },
+        "count": "{count, plural, other {#件のスケジュールされたタスク}}",
+        "script": {
+            "runInstead": "代わりにモデルを使わずコマンドを実行",
+            "instructionInstead": "代わりに指示を書く",
+            "runsOn": "実行場所",
+            "workspaceMachine": "ワークスペースのマシン",
+            "linkedComputer": "{name}（リンクしたコンピューター）",
+            "unlinkedComputer": "リンクが解除されたコンピューター",
+            "onlineOnly": "このコンピューターがオンラインのときのみ実行されます。",
+            "command": "コマンド",
+            "folder": "フォルダ",
+            "stopAfter": "停止までの時間",
+            "timeoutMinutes": "{minutes}分",
+            "timeoutHours": "{hours, plural, other {#時間}}",
+            "notifyFailures": "失敗したときのみ通知",
+            "notifyHelper": "各実行の出力と終了コードが残ります。",
+            "runNow": "今すぐ実行",
+            "neverRan": "未実行",
+            "rowSucceeded": "終了コード0（{duration}） · {time}",
+            "rowFailed": "失敗、終了コード{code} · {time}",
+            "rowFailedNoCode": "失敗 · {time}",
+            "cardSucceeded": "成功",
+            "cardFailed": "失敗、終了コード{code}",
+            "cardFailedNoCode": "失敗",
+            "running": "実行中",
+            "exitCode": "終了コード{code}",
+            "noExitCode": "終了コードなし",
+            "noOutput": "何も出力されませんでした。"
+        }
+    },
+    "taskNotifyField": {
+        "label": "通知を受け取る",
+        "muted": "このコワーカーはミュート中です"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "最終実行：{time}前",
+        "neverRan": "未実行",
+        "failed": "失敗",
+        "done": "完了"
+    },
+    "modelsShared": {
+        "boxManageReason": "このBoxの管理者またはマネージャーのみ変更できます",
+        "creditPaused": "{brand}のクレジットは一時停止中です",
+        "creditNotIncluded": "ご利用のプランには{brand}のクレジットが含まれていません"
+    },
+    "modelSelector": {
+        "setUp": "モデルを設定",
+        "defaultLabel": "デフォルト · {model}",
+        "select": "モデルを選択",
+        "loading": "読み込み中",
+        "empty": "利用できるモデルがありません",
+        "workspaceDefault": "ワークスペースのデフォルト",
+        "coworkerDefault": "コワーカーのデフォルト",
+        "refused": "{model} · {reason}。下で別のモデルを選んでください。",
+        "refusedLocked": "{model} · {reason}。別のモデルを選べるのは、このBoxの管理者またはマネージャーのみです。",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "推論",
+        "reasoningOf": "{model}の推論",
+        "effortDefault": "デフォルト",
+        "effortLow": "低",
+        "effortMedium": "中",
+        "effortHigh": "高",
+        "effortXhigh": "最高",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "effortDefaultHint": "プロバイダーにおまかせ",
+        "effortLowHint": "すばやく回答",
+        "effortMediumHint": "バランス重視",
+        "effortHighHint": "じっくり考える",
+        "defaultFor": "{name}のデフォルトに設定",
+        "effortXhighHint": "さらにじっくり考える",
+        "effortMaxHint": "最も深く考える",
+        "effortUltraHint": "最も長く、最も高コストな実行"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude ProまたはMax",
+                "hint": "Claudeアカウントでログイン",
+                "nudge": "Claude ProやMaxをお持ちですか？"
+            },
+            "codex": {
+                "plan": "ChatGPT PlusまたはPro",
+                "hint": "ChatGPTアカウントでログイン",
+                "nudge": "ChatGPT PlusやProをお持ちですか？"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "xAIアカウントでログイン",
+                "nudge": "SuperGrokをお持ちですか？"
+            }
+        },
+        "hints": {
+            "claude": "ProまたはMax",
+            "codex": "PlusまたはPro",
+            "anthropic": "Claudeモデル",
+            "openai": "GPTモデル",
+            "google": "Geminiモデル",
+            "openrouter": "すべてのモデル",
+            "grok": "SuperGrok"
+        },
+        "pitchHeading": "すでに契約中のプランで実行",
+        "connect": "接続",
+        "addProvider": "プロバイダーを追加",
+        "sections": {
+            "subscription": "サブスクリプション",
+            "api": "APIキー"
+        },
+        "connected": "接続済み",
+        "manage": "接続を管理"
+    },
+    "runModelField": {
+        "label": "モデル",
+        "placeholder": "モデルを選択",
+        "coworkerDefault": "コワーカーのデフォルト",
+        "coworkerDefaultWithModel": "コワーカーのデフォルト · {model}",
+        "current": "現在"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "セッション",
+            "fiveHour": "5時間",
+            "weekly": "週間",
+            "monthly": "月間",
+            "modelWeekly": "{label}の週間",
+            "modelWeeklyUnnamed": "モデル別の週間"
+        },
+        "windowUsed": "{name}：{percent}使用済み",
+        "windowResets": "{name}：{percent}使用済み、{when}にリセット",
+        "paused": "一時停止中",
+        "notIncluded": "含まれていません",
+        "credit": {
+            "usedUpOn": "今月のクレジットを使い切りました。{date}に復活します",
+            "usedUpNextMonth": "今月のクレジットを使い切りました。来月に復活します",
+            "usageOn": "月間クレジット：{percent}%使用済み、{date}にリセット",
+            "usageNextMonth": "月間クレジット：{percent}%使用済み、来月にリセット"
+        }
+    },
+    "skillEditor": {
+        "titleView": "スキル",
+        "titleEdit": "スキルを編集",
+        "titleNew": "新しいスキル",
+        "download": "スキルをダウンロード",
+        "connectorManaged": "このスキルはアプリが提供しており、自動で管理されます。",
+        "name": "名前",
+        "nameLocked": "名前はスラッグを決めるため変更できません。",
+        "namePlaceholder": "Webリサーチ",
+        "description": "説明",
+        "descriptionPlaceholder": "テーマのリサーチ方法",
+        "procedure": "手順",
+        "procedureDialogTitle": "手順を編集",
+        "procedurePlaceholder": "1. 情報源を特定する\n2. 取得する\n3. 要約する",
+        "delete": "スキルを削除",
+        "deleteTitle": "{name}を削除しますか？",
+        "deleteTitleUnnamed": "このスキルを削除しますか？",
+        "deleteDescription": "スキルと、それに含まれるすべてのファイルがコワーカーから削除されます。この操作は元に戻せません。",
+        "saveChanges": "変更を保存",
+        "create": "スキルを作成",
+        "saveFailed": "保存できませんでした",
+        "downloadFailed": "スキルをダウンロードできませんでした",
+        "deleteFailed": "削除できませんでした"
+    },
+    "skillFileEditor": {
+        "readFailed": "このファイルを読み込めませんでした",
+        "saveFailed": "保存できませんでした",
+        "deleteFailed": "削除できませんでした",
+        "truncated": "このファイルは大きすぎるため、ここでは編集できません。最初の100 000文字のみ表示しています。",
+        "delete": "ファイルを削除",
+        "deleteTitle": "{path}を削除しますか？",
+        "deleteDescription": "ファイルはスキルから削除されます。この操作は元に戻せません。",
+        "saveChanges": "変更を保存"
+    },
+    "skillFilesSection": {
+        "label": "同梱ファイル",
+        "helper": "長いチェックリスト、資料集、コーパスはここに置きます。コワーカーは手順で指定されたときだけ読み込みます。",
+        "empty": "同梱ファイルはありません。",
+        "pathRequired": "ファイルパスを入力してください（例：references/checklist.md）",
+        "createFailed": "ファイルを作成できませんでした",
+        "deleteFailed": "ファイルを削除できませんでした",
+        "deleteLabel": "{path}を削除",
+        "deleteTitle": "{path}を削除しますか？",
+        "deleteDescription": "ファイルはスキルから削除されます。この操作は元に戻せません。",
+        "add": "追加",
+        "cancel": "キャンセル",
+        "addFile": "ファイルを追加"
+    },
+    "agentPanelSkills": {
+        "notFound": "スキルが見つかりません",
+        "fileTooLarge": "ファイルが大きすぎます（最大10 MB）",
+        "importFailed": "スキルをインポートできませんでした",
+        "folderImportFailed": "インポートに失敗しました",
+        "folderFailure": "{name}：{error}",
+        "readFolderFailed": "フォルダを読み込めませんでした",
+        "imported": "{count, plural, other {#個のスキル}}をインポートしました",
+        "importedSkipped": "{count, plural, other {#個のスキル}}をインポートし、{skipped, plural, other {#個のテキスト以外のファイル}}をスキップしました",
+        "upload": "アップロード",
+        "markdownFile": "Markdownファイル",
+        "skillFolder": "スキルフォルダ",
+        "newSkill": "新規",
+        "emptyTitle": "スキルはまだありません",
+        "emptyDescription": "スキルは、コワーカーが覚える再利用可能な手順です。繰り返しのタスクを毎回同じやり方でこなせるようになります。",
+        "appBadge": "アプリ",
+        "count": "{count, plural, other {#個のスキル}}",
+        "ownGroup": "{name}のみ",
+        "brainGroup": "Brainから",
+        "toBrain": "Brainへ",
+        "toBrainHint": "Brainに移動して、他に使う人を選ぶ",
+        "fromBrain": "Brainから",
+        "fromBrainSearch": "Brainのスキルを検索",
+        "fromBrainHeading": "{name}がまだ使っていないスキル",
+        "fromBrainEmpty": "{name}はBrainのすべてのスキルをすでに使っています。",
+        "usedBySummary": "使用：{summary}",
+        "reasonWorkspace": "ワークスペース",
+        "remove": "削除",
+        "removeFromBox": "Box {box}に含まれています。変更はBrainで行ってください。",
+        "removeFromWorkspace": "ワークスペース全体で共有されています。変更はBrainで行ってください。",
+        "addedFromBrain": "{name}が{skill}を使うようになりました",
+        "removedFromBrain": "{name}は{skill}を使わなくなりました"
+    },
+    "shareAgentDialog": {
+        "titleLink": "共有リンク",
+        "titleShare": "{name}を共有",
+        "descriptionLink": "コピーを渡したい人に送ってください。相手はまだアカウントがなくてもかまいません。",
+        "descriptionShare": "コピーに含めるものを選んでください。コワーカーとして必要なものはすべて最初から含まれています。",
+        "done": "完了",
+        "cancel": "キャンセル",
+        "packing": "コワーカーをまとめています…",
+        "createLink": "リンクを作成",
+        "carried": {
+            "memories": "{count, plural, other {#件のメモリ}}",
+            "database": "データベース（{size}、シークレットのスキャンなし）",
+            "files": "{count, plural, other {#件のワークスペースファイル}}"
+        },
+        "confirmTitle": "{name}をデータと一緒に送りますか？",
+        "confirmDescription": "コピーには{items}が含まれます。取り消すまで、リンクを持っている人は誰でもそのすべてを読めます。"
+    },
+    "shareAgentLink": {
+        "label": "共有リンク",
+        "reused": "このコワーカーには同じ回答のリンクがすでにあったため、2つ目のコピーを作らずにそちらを表示しています。",
+        "fresh": "このリンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。いつでも取り消せます。",
+        "copy": "共有リンクをコピー"
+    },
+    "shareAgentOptions": {
+        "memories": "メモリ",
+        "memoriesCount": "{count, plural, other {#件のメモリ}} · {size}",
+        "memoriesEmpty": "まだ何も記憶していません",
+        "database": "コワーカーのデータベース",
+        "databaseSize": "{size} · シークレットのスキャンなし",
+        "databaseEmpty": "テーブルはまだありません",
+        "files": "ワークスペースのファイル",
+        "filesCount": "{count, plural, other {#件のファイル}} · {size}",
+        "filesEmpty": "ファイルはまだありません"
+    },
+    "shareAgentSafety": {
+        "title": "機密データは除外されます",
+        "description": "上で何を選んでも、APIキー、接続済みのアカウント、チャット履歴がワークスペースの外に出ることはありません。認証情報を含んでいそうなファイルは除外され、アプリは未接続の状態で届くため、リンクを開いた人が自分で認可します。"
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "このリンクを取り消せませんでした",
+        "revoked": "リンクを取り消しました",
+        "revokedDescription": "リンクに含まれていたコピーは削除されました。今リンクを開いても何も得られません。",
+        "label": "共有リンク",
+        "helper": "リンクを持っている人は誰でも、このコワーカーのコピーを自分のボードに追加できます。",
+        "carried": {
+            "memories": "メモリ",
+            "database": "データベース",
+            "files": "ファイル"
+        },
+        "notUsed": "まだ使われていません",
+        "added": "{count, plural, other {#回追加されました}}",
+        "agentOnly": "コワーカーのみ、データなし",
+        "copy": "共有リンクをコピー",
+        "revokeTitle": "この共有リンクを取り消しますか？",
+        "revokeDescription": "リンクに含まれるコピーはすぐに削除されます。すでにコワーカーを追加した人の分はそのまま残ります。",
+        "revoke": "取り消す",
+        "revokeLabel": "このリンクを取り消す"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, other {#件のメモリ}}",
+        "memoriesSubtitle": "これまでに学んだすべて",
+        "database": "データベース",
+        "databaseSubtitle": "自身のテーブル（行を含む）",
+        "files": "{count, plural, other {#件のワークスペースファイル}}",
+        "keys": "{count, plural, other {#件のAPIキー}}",
+        "keysSubtitle": "あなたが入力します",
+        "mcpAuth": "{count, plural, other {再ログインが必要な#件のサービス}}",
+        "mcpAuthSubtitle": "ご自身のアカウントで",
+        "agentOnly": "コワーカーのみ",
+        "agentOnlySubtitle": "データは含まれません",
+        "connectorsNote": "これらはご自身のアカウントで接続します。",
+        "triggersNote": "それぞれに新しいURLが発行されます。"
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "リクエストを送信できませんでした。接続を確認して、もう一度お試しください。"
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "チャット",
+            "description": "このコワーカーと話す"
+        },
+        "actions": {
+            "label": "対応待ち",
+            "description": "あなたの対応が必要な項目"
+        },
+        "services": {
+            "label": "アプリ",
+            "description": "このコワーカーが使える既製の連携"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Model Context Protocolサーバー"
+        },
+        "skills": {
+            "label": "スキル",
+            "description": "コワーカーが実行できる再利用可能なスキル"
+        },
+        "data": {
+            "label": "データベース",
+            "description": "このコワーカーのデータ"
+        },
+        "memories": {
+            "label": "ナレッジ",
+            "description": "このコワーカーが覚えていること"
+        },
+        "files": {
+            "label": "ファイル",
+            "description": "このコワーカーのファイル"
+        },
+        "published": {
+            "label": "公開済み",
+            "description": "このコワーカーが公開したものと、それを開ける人"
+        },
+        "scheduled": {
+            "label": "ルーティン",
+            "description": "繰り返しやスケジュールされたタスク"
+        },
+        "triggers": {
+            "label": "トリガー",
+            "description": "呼び出されると実行を開始する公開URL"
+        },
+        "tools": {
+            "label": "機能",
+            "description": "このコワーカーが使えるツール"
+        },
+        "monitoring": {
+            "label": "モニタリング",
+            "description": "このコワーカーの使用量、コスト、アクティビティ"
+        },
+        "logs": {
+            "label": "ログ",
+            "description": "アクティビティと実行のログ"
+        },
+        "setup": {
+            "label": "インストール",
+            "description": "誰かが初めてインストールしたときに、このコワーカーが行うこと"
+        },
+        "settings": {
+            "label": "設定",
+            "description": "このコワーカーを設定"
+        }
+    },
+    "accessSummary": {
+        "youManage": "あなたはこのコワーカーを管理しています",
+        "youCanUse": "あなたはこのコワーカーを利用できます",
+        "youManageViaBox": "Box {box}を通じて、あなたはこのコワーカーを管理しています",
+        "youCanUseViaBox": "Box {box}を通じて、あなたはこのコワーカーを利用できます",
+        "viaBox": "Box {box}経由",
+        "everyone": "ワークスペースの全員",
+        "adminsOnly": "管理者のみ",
+        "peopleViaBox": "{count, plural, other {#人}}、Box {box}経由"
+    },
+    "agentLockedOverlay": {
+        "saved": "会話、メモリ、スキル、スケジュール、ファイルは保存されています。",
+        "savedUntil": "会話、メモリ、スキル、スケジュール、ファイルは{date}まで保存されています。",
+        "paused": {
+            "title": "ワークスペースとともに{name}は一時停止中です",
+            "subscribeToResume": "購読すると、{name}は止まったところからそのまま再開します。",
+            "updatePaymentToResume": "お支払い情報を更新すると、{name}は止まったところからそのまま再開します。",
+            "updatePayment": "支払い情報を更新",
+            "subscribe": "購読して復元"
+        },
+        "sandboxArchived": {
+            "title": "サンドボックスとともに{name}はアーカイブされています",
+            "requestReactivation": "ボードから再有効化をリクエストすると、{name}は止まったところからそのまま再開します。"
+        },
+        "restoring": {
+            "title": "{name}はまもなく戻ります",
+            "description": "ワークスペースを復元しています。1〜2分で{name}も一緒に起動します。"
+        },
+        "switchedOff": {
+            "title": "{name}はオフです",
+            "nothingLost": "実行されず、費用もかかりません。SOUL、メモリ、スキル、ルーティン、ファイルはすべて保持されています。",
+            "switchOn": "オンにする"
+        },
+        "slot": {
+            "activateFailed": "このコワーカーを有効化できませんでした",
+            "backOnline": "{name}がオンラインに戻りました",
+            "inactive": "{name}は無効です",
+            "templateEnded": "このコワーカーの元になったテンプレートのサブスクリプションが終了しました。戻すにはテンプレートをもう一度購入してください。",
+            "nothingLost": "何も失われていません。メモリ、ファイル、スキルはすべて残っています。再び動かすには、コワーカーの空き枠が必要なだけです。",
+            "fixedLimit": "このワークスペースのコワーカー数の上限は固定です。引き上げるにはサポートにお問い合わせください。",
+            "upgradeToActivate": "アップグレードして有効化",
+            "activeCount": "{max}人中{active}人のコワーカーが有効",
+            "activating": "有効化中…",
+            "activate": "有効化"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "あなたのコワーカー",
+        "closePanel": "パネルを閉じる"
+    },
+    "agentPanel": {
+        "threads": "スレッド",
+        "coworkerCard": "コワーカーカード"
+    },
+    "agentAccessRow": {
+        "label": "アクセス",
+        "manage": "アクセスを管理"
+    },
+    "agentCombobox": {
+        "unassigned": "未割り当て",
+        "selectMany": "コワーカーを選択",
+        "selectOne": "コワーカーを選択",
+        "search": "コワーカーを検索…",
+        "empty": "コワーカーが見つかりません"
+    },
+    "timezoneCombobox": {
+        "placeholder": "タイムゾーンを選択",
+        "search": "タイムゾーンを検索…",
+        "empty": "タイムゾーンが見つかりません"
+    },
+    "agentFileNavigation": {
+        "notFound": "ファイルが見つかりません"
+    },
+    "agentSetupFields": {
+        "yes": "はい",
+        "no": "いいえ",
+        "resetToDefault": "デフォルトのテンプレートに戻す",
+        "useDefault": "デフォルトのテンプレートを使う",
+        "needsSetup": {
+            "label": "このコワーカーはインストール後に設定が必要ですか？",
+            "helper": "一度だけ回答してください。インストールする人に結果が表示されるため、未回答のコワーカーは公開できません。"
+        },
+        "instructions": {
+            "label": "インストール手順",
+            "helper": "ユーザーではなくコワーカーに向けて書きます。コワーカーがこれを読み、チャットでユーザーを案内します。",
+            "dialogTitle": "インストール手順を編集"
+        },
+        "resetConfirm": {
+            "title": "デフォルトのテンプレートに戻しますか？",
+            "description": "ここに書かれた内容はデフォルトの手順に置き換えられます。この操作は元に戻せません。",
+            "confirm": "戻す"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "このコワーカーのエンジンに接続できませんでした。",
+        "emptyTitle": "テーブルはまだありません",
+        "emptyDescription": "コワーカーには専用のプライベートなデータベースがあります。構造化データ（連絡先、結果、追跡リストなど）を保存する必要があるときは、ここにテーブルを作成し、いつでも閲覧できます。",
+        "dialogTitle": "コワーカーのデータベース",
+        "dialogDescription": "このコワーカーのプライベートなデータベースを全画面で表示しています。"
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "別のコワーカー",
+        "replyPlaceholder": "{title}に返信...",
+        "startedBy": "このセッションは<b>{name}</b>が開始しました"
+    },
+    "agentPanelChat": {
+        "notSetUp": "このコワーカーはまだ設定されていません",
+        "setUp": "設定する"
+    },
+    "agentPanelSetup": {
+        "unreachable": "このコワーカーのエンジンに接続できませんでした。",
+        "saveFailed": "保存できませんでした",
+        "intro": "このエージェントのコピーは、認証情報も接続も一切ない状態で他の人のアカウントに届きます。この手順は、その人が初めて開いたときにコピーが自分で実行する内容です。",
+        "saved": "保存しました",
+        "saving": "保存中...",
+        "save": "保存"
+    },
+    "agentPanelSettings": {
+        "unreachable": "このコワーカーのエンジンに接続できませんでした。",
+        "saveFailed": "保存できませんでした",
+        "name": "名前",
+        "inactive": "このコワーカーは無効なため、設定の読み込みも変更もできません。",
+        "active": {
+            "onLabel": "オン",
+            "offLabel": "オフ",
+            "onHelper": "応答し、ルーティンを実行し、トリガーに反応します。",
+            "offHelper": "実行されず、費用もかかりません。すべて保持されます。",
+            "noFreeSlot": "プランにコワーカーの空き枠がありません。他のコワーカーをオフにするか、アップグレードしてください。",
+            "switchedOn": "{name}をオンにしました",
+            "switchedOff": "{name}をオフにしました",
+            "switchOnFailed": "このコワーカーをオンにできませんでした",
+            "switchOffFailed": "このコワーカーをオフにできませんでした"
+        },
+        "soul": {
+            "label": "ソウル（システムプロンプト）",
+            "dialogTitle": "システムプロンプトを編集",
+            "placeholder": "あなたは..."
+        },
+        "verbosity": {
+            "label": "回答の長さ",
+            "helper": "作業量ではなく、回答の長さを決めます。",
+            "minimal": "最小",
+            "concise": "簡潔",
+            "normal": "標準",
+            "detailed": "詳細"
+        },
+        "notifications": {
+            "label": "通知",
+            "choose": "受け取る通知を選択"
+        },
+        "delete": "コワーカーを削除",
+        "saved": "保存しました",
+        "save": "変更を保存"
+    },
+    "coworkerLook": {
+        "color": "色",
+        "material": "素材",
+        "eyes": "目",
+        "mouth": "口",
+        "face": "顔",
+        "sticker": "ステッカー",
+        "shuffle": "シャッフル",
+        "reset": "デフォルト",
+        "customColor": "カスタムカラー",
+        "materialOptions": {
+            "classic": "クラシック",
+            "fluffy": "ふわふわ",
+            "plush": "ぬいぐるみ",
+            "felt": "フェルト",
+            "knit": "ニット",
+            "clay": "粘土",
+            "rubber": "ゴム",
+            "glass": "ガラス",
+            "chrome": "クローム"
+        },
+        "colors": {
+            "sky": "スカイ",
+            "blue": "ブルー",
+            "indigo": "インディゴ",
+            "violet": "バイオレット",
+            "purple": "パープル",
+            "pink": "ピンク",
+            "rose": "ローズ",
+            "orange": "オレンジ",
+            "brown": "ブラウン",
+            "lime": "ライム",
+            "green": "グリーン",
+            "teal": "ティール",
+            "graphite": "グラファイト"
+        },
+        "eyesOptions": {
+            "pill": "楕円の目",
+            "round": "丸い目",
+            "happy": "にっこり目",
+            "googly": "ぎょろ目",
+            "visor": "バイザー",
+            "sleepy": "眠そうな目",
+            "wink": "ウインク",
+            "pixel": "ピクセルの目",
+            "star": "星の目",
+            "heart": "ハートの目",
+            "dot": "点の目",
+            "brows": "眉付きの目",
+            "cyclops": "ひとつ目",
+            "shades": "サングラス",
+            "glasses": "メガネ",
+            "sparkle": "キラキラの目",
+            "line": "閉じた目"
+        },
+        "mouthOptions": {
+            "none": "口なし",
+            "smile": "笑顔",
+            "open": "開いた口",
+            "cat": "猫の口",
+            "flat": "まっすぐな口"
+        },
+        "tooClose": {
+            "working": "作業中のコワーカーの色に近い色です。それでも作業中は弾んで光ります。",
+            "error": "故障したコワーカーの色に近い色です。故障したときに見分けにくくなります。",
+            "waiting": "あなたを待っているコワーカーの色に近い色です。待っているときに見分けにくくなります。"
+        },
+        "stickerPicker": {
+            "search": "ステッカーを検索",
+            "searchIcons": "{count, number}個のアイコンを検索",
+            "searchEmoji": "{count, number}個の絵文字を検索",
+            "picturePlaceholder": "あなたの画像",
+            "sources": {
+                "icons": "アイコン",
+                "emoji": "絵文字",
+                "picture": "画像"
+            },
+            "popularIcons": "人気のアイコン",
+            "allIcons": "すべてのアイコン · {count, number}",
+            "icons": "アイコン",
+            "emoji": "絵文字",
+            "typedEmoji": "入力した絵文字",
+            "categories": {
+                "people": "スマイリーと人",
+                "nature": "動物と自然",
+                "food": "食べ物と飲み物",
+                "activities": "アクティビティ",
+                "travel": "旅行と場所",
+                "objects": "物と仕事",
+                "symbols": "記号",
+                "flags": "旗"
+            },
+            "yourPicture": "あなたの画像",
+            "nothing": "「{query}」に一致するものはありません",
+            "dropTitle": "画像をドロップまたは選択",
+            "replaceTitle": "画像を置き換え",
+            "dropHint": "背景が透明なPNGが最もきれいに表示されます。{size}×{size}に縮小されます。",
+            "dropOverlay": "画像をドロップ",
+            "counts": "{icons, number}個のアイコン · {emoji, number}個の絵文字",
+            "remove": "削除",
+            "errors": {
+                "unreadable": "このファイルは画像として読み込めません。",
+                "tooLarge": "この画像は細かすぎて表示できません。もっとシンプルな画像をお試しください。"
+            }
+        }
+    },
+    "coworkerImage": {
+        "initials": "イニシャル",
+        "upload": "アップロード",
+        "replaceUpload": "置き換え",
+        "uploaded": "あなたの画像"
+    },
+    "agentPanelLogs": {
+        "empty": {
+            "title": "実行はまだありません",
+            "description": "コワーカーのすべての実行がここに記録されるため、何をなぜ行ったのかをステップごとに確認できます。"
+        },
+        "tokens": "{total}トークン",
+        "tokensShort": "{total} tok",
+        "stepCount": "{count, plural, other {#ステップ}}",
+        "step": "ステップ{number}",
+        "noSteps": "この実行で記録されたステップはありません。",
+        "input": "入力",
+        "output": "出力"
+    },
+    "agentRunHistory": {
+        "tokens": "{total}トークン",
+        "stepCount": "{count, plural, other {#ステップ}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "休眠中",
+        "delete": {
+            "label": "メモリを削除",
+            "confirmTitle": "このメモリを削除しますか？",
+            "confirmDescription": "コワーカーはこれを完全に忘れます。この操作は元に戻せません。"
+        },
+        "recallPlaceholder": "メモリを検索...",
+        "new": "新規",
+        "clearAll": "すべてのメモリを消去",
+        "searching": "検索中…",
+        "recalled": "{count, plural, other {「{query}」で#件を想起}}",
+        "form": {
+            "contentPlaceholder": "ユーザーは簡潔な回答を好む。",
+            "kindPlaceholder": "種類（例：preference）",
+            "tagsPlaceholder": "タグ（カンマ区切り）",
+            "save": "メモリを保存"
+        },
+        "empty": {
+            "noMatches": "一致するものはありません",
+            "title": "メモリはまだありません",
+            "description": "コワーカーは、あなたや自分の仕事についての長期的な事実をここに保存し、会話をまたいで文脈を保ちます。",
+            "add": "メモリを追加"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "実行",
+            "kpiCost": "合計コスト",
+            "kpiTokens": "合計トークン",
+            "kpiErrorRate": "エラー率",
+            "runsOverTime": "実行数の推移",
+            "costOverTime": "コストの推移",
+            "avgDuration": "平均実行時間",
+            "runsByModel": "モデル別の実行数",
+            "topTools": "よく使われるツール",
+            "toolErrors": "ツールのエラー"
+        },
+        "tokenUsage": {
+            "title": "トークン使用量",
+            "subtitle": "1日あたりのトークン"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24時間",
+                "label": "過去24時間"
+            },
+            "7d": {
+                "short": "7日",
+                "label": "過去7日間"
+            },
+            "30d": {
+                "short": "30日",
+                "label": "過去30日間"
+            },
+            "90d": {
+                "short": "90日",
+                "label": "過去90日間"
+            }
+        },
+        "empty": {
+            "title": "アクティビティはまだありません",
+            "description": "このコワーカーが作業を始めると、使用量、コスト、実行の分析がここに表示されます。"
+        },
+        "expand": "{title}を拡大"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "{name}を公開できませんでした",
+        "dropToUpload": "ファイルやフォルダをドロップしてアップロード",
+        "hideHidden": "隠しファイルを非表示",
+        "showHidden": "隠しファイルを表示",
+        "emptyDescription": "ここはコワーカーのワークスペースです。実行中にダウンロード、作成、編集したファイルがここに保存されます。"
+    },
+    "shareCta": {
+        "placeLabel": "コワーカーを配置",
+        "placeCaption": "ボードに置けば、すぐに動かせます。",
+        "trialAdd": "無料トライアルを始めて追加",
+        "planAdd": "月額{price}で購読して追加",
+        "add": "ボードに追加"
+    },
+    "schedule": {
+        "onceOn": "1回のみ、{date}",
+        "everyMinutes": "{count}分ごと",
+        "everyDay": "毎日{time}",
+        "weekdays": "平日の{time}",
+        "everyWeekday": "毎週{day}の{time}",
+        "monthly": "毎月{day}日の{time}",
+        "everyWeeksWeekday": "{count, plural, =2 {隔週{day}の{time}} other {#週間ごとの{day}の{time}}}",
+        "everyWeeks": "{count, plural, =2 {隔週} other {#週間ごと}}：{schedule}"
+    },
+    "mcpJsonPaste": {
+        "link": "JSON設定を貼り付け",
+        "linkVault": "またはJSON設定を貼り付け",
+        "linkAgain": "別のJSONを貼り付け",
+        "boxLabel": "MCPサーバーのJSON設定",
+        "placeholder": "サーバーのREADMEにあるJSONを貼り付けてください\n{example}",
+        "close": "閉じる",
+        "unnamed": "名前なし",
+        "keysStored": "{count, plural, other {#個の値は設定ではなくキーとして保存されます}}",
+        "errors": {
+            "invalidJson": "有効なJSONではありません：{detail}",
+            "notAnObject": "JSONオブジェクトを貼り付けてください：{example}",
+            "containerNotObject": "「mcpServers」はサーバーのオブジェクトである必要があります",
+            "noServer": "サーバーが見つかりません。「mcpServers」、名前付きのサーバー、または「command」か「url」を持つサーバーが必要です",
+            "emptyContainer": "「mcpServers」が空です",
+            "serverNotObject": "{scope, select, named {「{server}」はオブジェクトである必要があります} other {サーバーはオブジェクトである必要があります}}",
+            "invalidName": "「{server}」：名前には英字、数字、-、_のみ使えます",
+            "unknownField": "{scope, select, named {「{server}」：不明なフィールド{fields}} other {不明なフィールド{fields}}}",
+            "notText": "{scope, select, named {「{server}」：{field}はテキストである必要があります} other {{field}はテキストである必要があります}}",
+            "commandAndUrl": "{scope, select, named {「{server}」にcommandとurlの両方があります} other {サーバーにcommandとurlの両方があります}}",
+            "argsNotList": "{scope, select, named {「{server}」：argsはテキストのリストである必要があります} other {argsはテキストのリストである必要があります}}",
+            "unknownTransport": "{scope, select, named {「{server}」：不明なトランスポート「{transport}」} other {不明なトランスポート「{transport}」}}",
+            "needsCommand": "{scope, select, named {「{server}」：stdioサーバーにはcommandが必要です} other {stdioサーバーにはcommandが必要です}}",
+            "needsUrl": "{scope, select, named {「{server}」：{transport}サーバーにはurlが必要です} other {{transport}サーバーにはurlが必要です}}",
+            "notMap": "{scope, select, named {「{server}」：{field}はテキスト値のオブジェクトである必要があります} other {{field}はテキスト値のオブジェクトである必要があります}}",
+            "unresolvedRef": "{scope, select, named {「{server}」：{field}は{ref}を使っています。実際の値に置き換えてください} other {{field}は{ref}を使っています。実際の値に置き換えてください}}",
+            "multiline": "{scope, select, named {「{server}」：{field}は1行に収める必要があります} other {{field}は1行に収める必要があります}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "あなたの指示",
+        "helper": "Chief of Staffがあなたをどう呼び、どう一緒に働くか。あなたにだけ表示され、あなたのすべての会話でChief of Staffが従います。最大{max, number}文字です。",
+        "dialogTitle": "Chief of Staffへのあなたの指示",
+        "placeholder": "下の名前で呼ばないでください。回答は短くしてください。"
+    }
+}

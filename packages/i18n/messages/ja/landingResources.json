@@ -1,0 +1,45 @@
+{
+    "metadata": {
+        "title": "バナーテクスチャ",
+        "description": "Rerunのエキスパートプロフィール用の無料バナーテクスチャ。既製の背景をダウンロードして、公開エキスパートページにすぐ追加できます。"
+    },
+    "banners": {
+        "eyebrow": "エキスパート向け",
+        "title": "バナーテクスチャ",
+        "description": "Rerunのエキスパートプロフィールで使っている流体ガラスのテクスチャ集です。無料でダウンロードでき、自由にお使いいただけます。",
+        "download": "ダウンロード",
+        "downloadFile": "{file}をダウンロード",
+        "alts": {
+            "lime-glass-crumple": "くしゃっと折り重なった明るいライムグリーンのガラス",
+            "pastel-holographic-knot": "結ばれたホログラフィックなパステルのガラスリボン",
+            "blue-glass-crystal": "エレクトリックブルーの多面体結晶ガラス",
+            "violet-lime-swirl": "紫とライムグリーンの渦巻くガラスの渦",
+            "crimson-fluid-blob": "光沢のあるクリムゾンとマゼンタの流体",
+            "amber-droplet-blob": "光沢のある膨らみをもつアンバーオレンジのガラスの雫",
+            "amber-chrome-swirl": "オレンジと黒のクロームの渦",
+            "dark-lime-crumple": "アシッドグリーンの筋が走る、くしゃっとした黒いガラス",
+            "pastel-iridescent-bloom": "ホログラフィックなパステルに輝く玉虫色のガラスの花",
+            "violet-lime-vortex": "紫とライムグリーンのガラスの渦のトンネル",
+            "lavender-glass-vortex": "渦巻くラベンダーのガラスの渦",
+            "violet-lime-crystal": "紫と緑の結晶ガラスの塊",
+            "pink-swirl-vortex": "ホットピンクと赤のガラスの渦",
+            "violet-lime-knot": "紫とライムグリーンの結ばれたトーラスのループ",
+            "lavender-glass-crystal": "ラベンダーの多面体結晶ガラス",
+            "blue-chrome-knot": "青いクロームの結ばれたトーラスのループ",
+            "blue-plasma-smoke": "ガラスにかかるエレクトリックブルーのプラズマの煙",
+            "violet-iridescent-vortex": "紫の玉虫色に渦巻く渦",
+            "dark-lime-knot": "アシッドグリーンに光る黒いガラスの結び目",
+            "pastel-holographic-vortex": "パステルのホログラフィックな渦",
+            "blue-liquid-ripple": "玉虫色に輝く青い波紋の液体ガラス",
+            "blue-glass-bloom": "コバルトブルーのガラスのフリル状の花びら",
+            "blue-chrome-vortex": "青いクロームの渦巻くガラスの渦",
+            "pastel-holographic-smoke": "パステルのホログラフィックな、かすかな煙のガラス",
+            "crimson-swirl-vortex": "深紅とマゼンタの渦",
+            "amethyst-crystal-facets": "アメジストパープルの結晶の面",
+            "violet-iridescent-crumple": "紫の玉虫色にくしゃっとした結晶の塊",
+            "violet-glossy-bloom": "光沢のある紫のガラスの花びら",
+            "violet-lime-fluid-blob": "紫とアシッドグリーンの光沢のある流体",
+            "dark-green-swirl-vortex": "ダークグリーンと黒の光沢のある渦"
+        }
+    }
+}

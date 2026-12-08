@@ -1,0 +1,17 @@
+{
+    "states": {
+        "done": "完了",
+        "error": "失敗",
+        "question": "質問",
+        "approval": "承認待ち",
+        "connector": "アプリの接続が必要",
+        "info": "更新"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "あなたのコワーカー",
+    "mention": {
+        "title": "{name}さんがあなたをメンションしました",
+        "body": "{agent}の会話：{message}"
+    }
+}

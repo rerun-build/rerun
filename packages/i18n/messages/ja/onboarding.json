@@ -1,0 +1,276 @@
+{
+    "metaTitle": "ようこそ",
+    "back": "戻る",
+    "continue": "続ける",
+    "sector": {
+        "title": "お仕事を教えてください",
+        "description": "近いものを選ぶか、検索してください。",
+        "search": "業種を検索",
+        "placeholder": "検索（例：学生、パン屋…）",
+        "more": "もっと見る",
+        "use": "「{words}」を使う",
+        "notListed": "その名前の業種はありませんが、大丈夫です。入力された言葉で進めます。",
+        "panel": {
+            "heading": "最初のチーム",
+            "anyone": "あらゆるビジネス",
+            "title": "業種に合わせてチームが変わります。",
+            "line": "代理店なら顧客を探す担当、ショップなら売上を読む担当、法律事務所なら契約書を確認する担当から始まります。どれも後から変更できます。"
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "フリーランス",
+            "keywords": "個人事業主 フリーランサー 独立 業務委託 一人 ソロ 副業"
+        },
+        "agency": {
+            "label": "代理店",
+            "keywords": "制作会社 スタジオ マーケティング デザイン ブランディング Web制作 広報 PR 広告 コミュニケーション"
+        },
+        "consulting": {
+            "label": "コンサル・コーチング",
+            "keywords": "コンサルタント コーチ アドバイザー 講師 トレーナー メンター 顧問"
+        },
+        "creators": {
+            "label": "クリエイター・メディア",
+            "keywords": "YouTuber ユーチューバー ポッドキャスト ニュースレター インフルエンサー ライター 作家 アーティスト ミュージシャン カメラマン"
+        },
+        "ecommerce": {
+            "label": "ネットショップ",
+            "keywords": "EC 通販 ショップ Shopify Amazon 楽天 Etsy 小売 D2C ブランド ドロップシッピング"
+        },
+        "saas": {
+            "label": "ソフトウェア・IT",
+            "keywords": "スタートアップ ソフトウェア アプリ SaaS 開発者 エンジニア IT プラットフォーム"
+        },
+        "sales": {
+            "label": "営業・B2B",
+            "keywords": "営業 セールス 法人営業 事業開発 リード獲得 新規開拓 インサイドセールス"
+        },
+        "real-estate": {
+            "label": "不動産",
+            "keywords": "不動産会社 仲介 物件 賃貸 大家 管理会社 民泊 Airbnb"
+        },
+        "legal": {
+            "label": "法務・コンプライアンス",
+            "keywords": "弁護士 法律事務所 司法書士 行政書士 公証人 法務"
+        },
+        "finance": {
+            "label": "会計・財務",
+            "keywords": "会計士 税理士 経理 簿記 税務 CFO 投資 銀行 保険"
+        },
+        "recruiting": {
+            "label": "採用・人事",
+            "keywords": "リクルーター 採用担当 人材紹介 人材派遣 タレント 人事 HR"
+        },
+        "health": {
+            "label": "健康・ウェルネス",
+            "keywords": "医師 歯科 クリニック セラピスト 整体 理学療法 ジム ヨガ フィットネス 美容室 サロン エステ スパ"
+        },
+        "education": {
+            "label": "教育・研修",
+            "keywords": "学校 教師 先生 家庭教師 塾 講座 スクール アカデミー"
+        },
+        "hospitality": {
+            "label": "飲食・ホスピタリティ",
+            "keywords": "カフェ バー パン屋 レストラン 飲食店 ホテル 旅館 ケータリング イベント ウェディング"
+        },
+        "trades": {
+            "label": "職人・住まいのサービス",
+            "keywords": "配管工 電気工事 工務店 建設 リフォーム 清掃 修理 造園 塗装"
+        },
+        "nonprofit": {
+            "label": "非営利団体",
+            "keywords": "協会 NPO NGO 慈善団体 財団 教会 クラブ サークル"
+        },
+        "personal": {
+            "label": "個人利用",
+            "keywords": "自分 個人 生活 趣味 サイドプロジェクト 家族 家庭"
+        },
+        "student": {
+            "label": "学生",
+            "keywords": "勉強 学業 学校 大学 大学院 博士 論文 研究 学習"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "毎朝ブリーフィングしてほしい",
+        "chaseMyUnpaidInvoices": "未払いの請求書を催促したい",
+        "keepMyProjectsOnTrack": "プロジェクトを予定どおりに進めたい",
+        "closeMyBooksEveryMonth": "毎月の締め作業を終わらせたい",
+        "findMyNextHire": "次の採用候補を見つけたい",
+        "findOwnersAboutToSell": "売却を考えているオーナーを見つける",
+        "runYourRentalsWithoutTheChasing": "催促なしで賃貸物件を管理する",
+        "knowIfADealIsWorthIt": "その案件に価値があるか見極める",
+        "findYourNextClients": "次の顧客を見つける",
+        "getFoundOnGoogle": "Googleで見つけてもらう",
+        "deliverClientProjectsOnTime": "顧客案件を期限どおりに納品する",
+        "bookMoreDemos": "デモの予約を増やす",
+        "saveAccountsBeforeTheyChurn": "解約される前に顧客を引き留める",
+        "makeTheNextLaunchLand": "次のローンチを成功させる",
+        "bookMoreMeetings": "商談の予約を増やす",
+        "seeThePipelineBeforeYourMondayCall": "月曜の会議の前にパイプラインを把握する",
+        "walkIntoEveryMeetingPrepared": "どの会議にも準備万端で臨む",
+        "knowWhatYourStoreDidThisWeek": "今週のストアの実績を把握する",
+        "winBackTheAbandonedCarts": "カゴ落ちしたお客様を取り戻す",
+        "getTheOrdersOutTheDoor": "注文を確実に発送する",
+        "postEverywhereWithoutDoingItTwice": "二度手間なしですべてに投稿する",
+        "neverRunOutOfContentIdeas": "コンテンツのアイデアを切らさない",
+        "turnOneIdeaIntoAFinishedArticle": "ひとつのアイデアを完成した記事にする",
+        "reviewContractsBeforeYouSign": "署名の前に契約書を確認する",
+        "stayAuditReady": "いつでも監査に対応できるようにする",
+        "buildACaseFileFromAClientMatter": "依頼案件から事件記録をまとめる",
+        "findAndScreenYourNextHires": "次の採用候補を探して選考する",
+        "onboardEveryNewHireProperly": "新入社員を一人ひとりきちんと迎え入れる",
+        "runPayrollWithoutTheErrors": "ミスなく給与計算をする",
+        "keepMyCourseworkOnTrack": "課題を予定どおりに進めたい"
+    },
+    "team": {
+        "title": "チームを招待",
+        "description": "コワーカーは全員のために働きます。",
+        "label": "チームメンバーのメールアドレス",
+        "placeholder": "name@company.com",
+        "invite": "招待",
+        "invited": "招待済み",
+        "link": "招待リンク",
+        "copy": "コピー",
+        "copied": "コピーしました",
+        "skip": "あとで",
+        "panel": {
+            "title": "全員でひとつのチーム。",
+            "line": "招待した全員が同じコワーカーと働き、その仕事内容を確認し、仕事を任せられます。チーム全員を無料で招待できます。",
+            "shared": "すべてのコワーカーが全員のために働きます",
+            "more": "{count, plural, other {ほか#人}}"
+        }
+    },
+    "view": {
+        "title": "チームをどのように表示しますか？",
+        "description": "ひとつ選んでください。いつでも切り替えられます。",
+        "options": {
+            "simple": {
+                "line": "コワーカーを一覧で表示し、その横にチャット。"
+            },
+            "board": {
+                "line": "チームや顧客ごとのBoxに分けて、3Dボードにチームを表示。"
+            }
+        },
+        "perks": {
+            "messaging": "メッセージアプリのような使い心地",
+            "smallScreen": "小さな画面でも快適",
+            "glance": "全員をひと目で確認",
+            "live": "働く様子をリアルタイムで見る"
+        },
+        "continue": {
+            "simple": "クラシックで続ける",
+            "board": "ボードで続ける"
+        },
+        "hint": "ワークスペースのメニューからいつでも切り替えられます。",
+        "panel": {
+            "simple": {
+                "title": "チームと話す。",
+                "line": "コワーカーを一覧で表示し、その横にチャット。いつものメッセージアプリと同じ感覚です。"
+            },
+            "board": {
+                "title": "働く様子を見る。",
+                "line": "コワーカーはBoxes（チームや顧客ごとに1つ）にいて、チームメンバーもその横で働きます。作業中は光り、あなたが必要なときは手を挙げます。"
+            },
+            "app": {
+                "growth": "グロース",
+                "backOffice": "バックオフィス",
+                "triage": "受信トレイの仕分け",
+                "report": "週次レポート",
+                "now": "今",
+                "lines": {
+                    "nova": "あなた：その2件を送って。",
+                    "atlas": "今朝14件のリードを選別しました",
+                    "iris": "木曜日分の下書きが完成しました",
+                    "pico": "請求書#2214を催促中"
+                },
+                "messages": {
+                    "first": "夜のうちに届いた34通のメールを確認しました。そのうち9通は料金に関するスレッドへの返信だったので、返信の下書きを作成して下書きフォルダに入れてあります。",
+                    "second": "Acmeからの2件は送って、残りは保留にして。",
+                    "third": "送信しました。残りの7件はGmailでお待ちしています。次の確認は午前9時に行います。",
+                    "fourth": "先週の見積もり2件の催促もお願いできる？",
+                    "fifth": "完了しました。すでに1件返信が届いたので、受信トレイの一番上に置いておきました。もう1件は、返信がなければ木曜日にフォローします。"
+                },
+                "foreman": "あなたと一緒にワークスペースを運営",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "{count}のチームがすでにコワーカーを採用しています",
+            "line": "どのチームも同じように始めました。数日間のトライアルのあと、コワーカーはそのまま働き続けています。"
+        }
+    },
+    "engine": {
+        "title": "ワークスペースを準備しています",
+        "milestones": {
+            "trial": "トライアルを確認しています…",
+            "machine": "マシンを確保しています…",
+            "engine": "Chief of Staffを起動しています…"
+        },
+        "ready": "一緒にチームをつくりましょう。",
+        "greeting": "こんにちは、あなたのChief of Staffです",
+        "greetingNamed": "{name}さん、こんにちは。あなたのChief of Staffです",
+        "failed": "マシンの準備にいつもより時間がかかっています。",
+        "retry": "再試行",
+        "enterAnyway": "このまま進む",
+        "enter": "始める",
+        "wait": "少々お待ちください"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "AIプラン",
+            "title": "AIのサブスクリプションを接続。",
+            "line": "コワーカーは、すでにお支払いのClaude、ChatGPT、SuperGrok、OpenCodeのプランで動きます。トークン単位の課金がよければ、Anthropic、OpenAI、Google、OpenRouterのキー、またはご自身でホストするモデルも使えます。"
+        },
+        "create": {
+            "tab": "コワーカー",
+            "title": "コワーカーをつくる。",
+            "line": "お使いのアプリと接続できます。Gmail、Slack、Notion、HubSpotなどカタログの200以上のアプリに加え、APIやMCPサーバーを持つツールなら、どこにも載っていないものでも接続できます。",
+            "job": "{when}にGmailで顧客からのメールに返信して、Slackにまとめを投稿して",
+            "when": "平日の毎朝8時",
+            "schedule": "平日の8:00"
+        },
+        "task": {
+            "tab": "どんなタスクも",
+            "title": "どんなタスクでも任せられます。",
+            "line": "ひと言で伝えるだけ。一度きりでも、毎週月曜の9時でも。",
+            "conversation": "ドバイのCFO",
+            "placeholder": "{name}に何でも聞いてください…",
+            "ask": "ドバイの物流会社のCFOを30人探して、HubSpotに追加して。",
+            "answer": "CFOを30人見つけてHubSpotに追加しました。一人ひとりに向けた紹介メールの下書きをGmailに作成しました。",
+            "added": "HubSpotに追加済み",
+            "columns": {
+                "name": "名前",
+                "company": "会社",
+                "title": "役職",
+                "status": "ステータス"
+            }
+        },
+        "done": {
+            "tab": "完了",
+            "title": "仕事を終わらせる。",
+            "line": "夜も週末も、ノートPCを閉じている間も働きます。",
+            "routine": "朝の受信トレイ",
+            "instructions": "未読メールを読み、返信の下書きを作成し、私の対応が必要なものに印をつけて、Slackにまとめを投稿して。",
+            "answer": "お目覚め前に完了しました：メール34通を確認、返信の下書き9件、あなたの対応が必要なもの1件。まとめはSlackにあります。",
+            "draftReady": "下書き完成",
+            "needsYou": "要対応",
+            "columns": {
+                "from": "差出人",
+                "subject": "件名",
+                "status": "ステータス"
+            },
+            "subjects": {
+                "invoice": "請求書#2214",
+                "renewal": "更新料金",
+                "delivery": "リヨンへの配送",
+                "call": "オンボーディングの打ち合わせ"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}人以上のユーザー</b>がビジネスに{brand}を活用しています"
+    }
+}

@@ -1,0 +1,68 @@
+{
+    "title": "Rerunデスクトップアプリをダウンロード",
+    "eyebrow": "デスクトップアプリ",
+    "headline": "デスクトップでRerunを",
+    "description": "コワーカー専用のウィンドウで、通知、メニューバーやシステムトレイのアイコン、クイック質問が使えます。",
+    "mac": "macOS版をダウンロード",
+    "windows": "Windows版をダウンロード",
+    "linux": "Linux版をダウンロード",
+    "allPlatforms": "すべてのプラットフォーム",
+    "alternatives": {
+        "macIntel": "Intel搭載Mac向けをダウンロード",
+        "macAppleSilicon": "Apple Silicon搭載Mac向けをダウンロード",
+        "windowsArm64": "Windows on Arm向けをダウンロード",
+        "windowsX64": "Windows x64向けをダウンロード"
+    },
+    "beta": "ベータ",
+    "webApp": "Rerunはブラウザでも使えます：<link>Webアプリを開く</link>。",
+    "platforms": {
+        "label": "ダウンロード",
+        "title": "macOS、Windows、Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13以降、Apple SiliconとIntelに対応。",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10以降、x64とArmに対応。",
+            "warning": "Windowsアプリはまだ署名されていません。「WindowsによってPCが保護されました」と表示された場合は、「詳細情報」をクリックしてから「実行」をクリックしてください。",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64対応。AppImageはほとんどのディストリビューションで動作し、自動で更新されます。",
+            "appImage": "AppImage",
+            "deb": ".deb（Debian、Ubuntu）",
+            "rpm": ".rpm（Fedora、openSUSE）"
+        }
+    },
+    "features": {
+        "label": "アプリでできること",
+        "title": "Rerunのすべてを、ショートカットひとつで",
+        "notifications": {
+            "title": "見逃さない通知",
+            "body": "ほかのアプリを使っていても、コワーカーからの連絡がすぐに届きます。クリックすると会話が開きます。"
+        },
+        "quickAsk": {
+            "title": "クイック質問",
+            "body": "Macでは⌘⇧Space、WindowsとLinuxではCtrl+Shift+Space：どのアプリからでもChief of Staffに質問でき、回答はRerunで待っています。"
+        },
+        "always": {
+            "title": "常に起動",
+            "body": "ウィンドウを閉じてもRerunはメニューバーやシステムトレイに残り、対応待ちの件数がアイコンに表示されます。"
+        }
+    },
+    "section": {
+        "title": "Rerunをダウンロード",
+        "lead": "コワーカーをパソコンにもポケットにも。ChatGPT、Claude、OpenCodeを一度つなげば、どこからでも様子を確認できます。",
+        "macMeta": "macOS 13以降 · Apple SiliconとIntel",
+        "windowsMeta": "Windows 10以降 · x64とArm",
+        "linuxMeta": "x64 · AppImage",
+        "iphone": "iPhone",
+        "android": "Android",
+        "phoneMeta": "コワーカーをポケットに"
+    }
+}

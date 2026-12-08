@@ -1,0 +1,734 @@
+{
+    "hero": {
+        "title": {
+            "lead": "<keep>AI <chip>コワーカー</chip></keep>に出会おう",
+            "tail": "人よりも頼れる存在に。"
+        },
+        "subtitle": "チャットボットはやるべきことを教えてくれるだけ。AIコワーカーは仕事を最後までやり遂げます。すでに契約しているLLMをRerunにつないで、仕事を任せましょう。",
+        "cta": "{price}で5日間のトライアルを開始",
+        "productHuntAlt": "Product HuntでRerunを応援する",
+        "trust": "{count, number}人以上のユーザーがビジネスにRerunを活用しています",
+        "pillLeads": {
+            "jobs": "採用：",
+            "tasks": "コワーカーに任せる：",
+            "sectors": "Rerunの活用："
+        },
+        "tiles": {
+            "tour-research": {
+                "job": "B2B営業担当",
+                "pill": "営業",
+                "task": "新規顧客の開拓"
+            },
+            "tour-social": {
+                "job": "コミュニティマネージャー",
+                "pill": "コミュニティマネージャー",
+                "task": "SNSへの投稿"
+            },
+            "tour-docs": {
+                "job": "カスタマーサポート",
+                "pill": "カスタマーサポート",
+                "task": "メールへの返信"
+            },
+            "tour-invoices": {
+                "job": "エグゼクティブアシスタント",
+                "pill": "エグゼクティブアシスタント",
+                "task": "事務作業の処理"
+            },
+            "tour-watch": {
+                "job": "市場アナリスト",
+                "pill": "市場アナリスト",
+                "task": "競合の監視"
+            },
+            "tour-writer": {
+                "job": "コンテンツマーケター"
+            },
+            "tour-desk": {
+                "job": "収益アナリスト"
+            }
+        },
+        "boxes": {
+            "tour-marketing": "マーケティング",
+            "tour-sales": "営業",
+            "tour-ops": "管理"
+        },
+        "handoffs": {
+            "handoff-marketing-sales": "昨日の投稿から14件の問い合わせがありました。うち4件は仕事用メールを残しています。",
+            "handoff-marketing-ops": "Acmeの導入事例は木曜日に公開です。請求書は届きましたか？"
+        },
+        "sources": {
+            "lead": "すでに契約しているサブスクリプションで使えます",
+            "router": "ほかのモデルも利用可能：<router></router>"
+        },
+        "tools": {
+            "title": "<chip>コワーカー</chip>はあなたのツールで働きます。",
+            "count": "{count, number}以上の連携"
+        },
+        "screen": {
+            "hint": {
+                "tap": "コワーカーをタップして、働く様子を見てみましょう",
+                "click": "コワーカーをクリックして働く様子を見るか、Chief of Staffに聞いてみましょう"
+            },
+            "inboxSettings": "設定：ご自身のワークスペースで利用できます",
+            "useCases": {
+                "find-leads": {
+                    "label": "見込み客を探す",
+                    "ask": "営業の採用を始めたばかりのフランスのSaaS企業を探して。",
+                    "request": "HubSpotにすでにある企業を除くと26社が残りました。どのように順位付けしますか？"
+                },
+                "post-on-social": {
+                    "label": "SNSに投稿する",
+                    "ask": "今週のブログ記事をXとInstagram向けの投稿にして。",
+                    "request": "スレッドの書き出しを2案用意しました。どちらがあなたらしいですか？"
+                },
+                "reply-to-customers": {
+                    "label": "顧客に返信する",
+                    "ask": "毎朝サポートの受信箱を確認して、書ける返信は下書きしておいて。",
+                    "request": "下書きした31件の返信を送信"
+                },
+                "handle-admin": {
+                    "label": "事務作業を処理する",
+                    "ask": "毎晩請求書を照合して。行き詰まったときだけ起こして。",
+                    "request": "昨夜、3件の請求書を照合できませんでした。合計$4,210です。AcmeとNorthwindはどちらもカードの有効期限が切れているため、新しい支払い方法がないと請求を再試行できません。"
+                },
+                "track-sales": {
+                    "label": "売上を追跡する",
+                    "ask": "売上を見守って、本当に動きがあったときだけ教えて。",
+                    "request": "停滞している2件の商談を#salesに投稿"
+                },
+                "watch-competitors": {
+                    "label": "競合を監視する",
+                    "ask": "競合3社が重要な変更をしたら教えて。",
+                    "request": "このような変更は、見つけた時点ですぐに知らせますか？それともまとめて知らせますか？"
+                },
+                "create-content": {
+                    "label": "コンテンツを作る",
+                    "ask": "上位表示にもっとも近いキーワードで、今週の記事を書いて。",
+                    "request": "「Agent orchestration」は月間2,400検索で11位です。既存の記事を書き直しますか？それとも新しく書きますか？"
+                }
+            },
+            "scripts": {
+                "find-leads": {
+                    "steps": {
+                        "1": "LinkedInの求人を確認中",
+                        "2": "ICPと照合中",
+                        "3": "CRMを確認中"
+                    },
+                    "say": "62件の求人から、すでにやり取りのある企業を除いて26社に絞りました。",
+                    "checks": {
+                        "linkedin": "62件の求人を確認",
+                        "apollo": "38社の情報を補完",
+                        "hubspot": "12社を除外 · 既存顧客"
+                    },
+                    "found": "26社、適合度の上位3社",
+                    "cards": {
+                        "forma": {
+                            "name": "Forma",
+                            "meta": "営業責任者",
+                            "line": "アカウントエグゼクティブを2名採用中"
+                        },
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "営業部長",
+                            "line": "パリに営業チームを新設"
+                        },
+                        "arc-labs": {
+                            "name": "Arc Labs",
+                            "meta": "営業担当VP",
+                            "line": "SDRを3名採用中"
+                        }
+                    },
+                    "relay": "Northstarは2時間前にエントリープランを$59に値下げしました。最初の話題にするとよさそうです。",
+                    "reply": "上位3社でよさそう。HubSpotに登録して、毎週月曜日に実行して。",
+                    "routine": "毎週月曜日9:00、新しい企業のみ"
+                },
+                "post-on-social": {
+                    "steps": {
+                        "1": "今週の記事を読み込み中",
+                        "2": "カルーセル用スライドを5枚作成中",
+                        "3": "2件の投稿を予約中"
+                    },
+                    "say": "1本の記事から2件の投稿を作りました。今日はX用のスレッド、明日9:00には5枚のカルーセルです。",
+                    "checks": {
+                        "canva": "5枚のスライドを作成",
+                        "buffer": "2件の投稿を予約"
+                    },
+                    "found": "2件の投稿、承認待ち",
+                    "cards": {
+                        "x": {
+                            "name": "Xのスレッド",
+                            "meta": "今日",
+                            "line": "誰もが繰り返す20件の問い合わせから始まる"
+                        },
+                        "instagram": {
+                            "name": "Instagram",
+                            "meta": "明日 9:00",
+                            "line": "5枚のスライド、1枚に1つのアイデア"
+                        }
+                    },
+                    "relay": "記事は1時間前に公開されました。カルーセルはそこから直接作りました。",
+                    "reply": "どちらもいいね。記事を出すたびにこれをやって。",
+                    "routine": "記事を公開するたびに"
+                },
+                "reply-to-customers": {
+                    "steps": {
+                        "1": "未読の34スレッドを確認中",
+                        "2": "ヘルプドキュメントを検索中",
+                        "3": "過去の返信を確認中"
+                    },
+                    "say": "34件中31件は過去の回答をもとに下書きしました。残りの3件はあなたの対応が必要です。",
+                    "checks": {
+                        "gmail": "34スレッドを確認 · 31件を下書き",
+                        "notion": "19件のヘルプドキュメントが一致",
+                        "intercom": "過去の会話7件を再利用"
+                    },
+                    "found": "対応が必要な3スレッド",
+                    "cards": {
+                        "refund": {
+                            "name": "返金 #1042",
+                            "meta": "2日間待機中",
+                            "line": "異議のある請求、ポリシー対象外"
+                        },
+                        "renewal": {
+                            "name": "契約更新",
+                            "meta": "1日間待機中",
+                            "line": "個別のSLAを希望"
+                        },
+                        "export": {
+                            "name": "データのエクスポート",
+                            "meta": "4時間待機中",
+                            "line": "法的な文言のため、推測では書きません"
+                        }
+                    },
+                    "relay": "#1042の返金はまだ銀行で処理されていません。私が完了させるまで保留にしてください。",
+                    "reply": "31件は送って。この3件は自分で対応する。",
+                    "routine": "毎朝7:30、難しいものだけ"
+                },
+                "handle-admin": {
+                    "steps": {
+                        "1": "支払い済みの請求書148件を確認中",
+                        "2": "銀行の入金と照合中",
+                        "3": "すべての領収書を整理中"
+                    },
+                    "say": "148件の領収書をすべて整理しました。照合できなかった請求書は3件だけで、合計$4,210です。",
+                    "checks": {
+                        "stripe": "148件の請求書を照合",
+                        "mercury": "141件の銀行振込を照合",
+                        "gmail": "148件の領収書を整理"
+                    },
+                    "found": "請求書3件、$4,210が未処理",
+                    "cards": {
+                        "acme": {
+                            "name": "Acme",
+                            "meta": "#1042",
+                            "line": "カードの有効期限切れ、請求を再試行できません"
+                        },
+                        "northwind": {
+                            "name": "Northwind",
+                            "meta": "#1057",
+                            "line": "カードの有効期限切れ、新しいカードの登録が必要"
+                        },
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "#1061",
+                            "line": "振込額が$120不足"
+                        }
+                    },
+                    "relay": "Haldenの$120の差額は先方の銀行手数料で、支払い不足ではありません。完了にして問題ありません。",
+                    "reply": "じゃあHaldenは完了に。ほかの2件は毎晩督促して。",
+                    "routine": "毎晩2:00、行き詰まったときだけ起こします"
+                },
+                "track-sales": {
+                    "steps": {
+                        "1": "過去30日間を集計中",
+                        "2": "進行中の商談54件を確認中",
+                        "3": "売上シートを更新中"
+                    },
+                    "say": "今月の売上は11%増の$482kですが、上位5件の商談のうち2件が後退しました。",
+                    "checks": {
+                        "stripe": "30日間で$482k",
+                        "hubspot": "進行中の商談54件を確認",
+                        "sheets": "3つのタブを更新"
+                    },
+                    "found": "3件の変化、うち2件は後退",
+                    "cards": {
+                        "halden": {
+                            "name": "Halden Group",
+                            "meta": "$84,000",
+                            "line": "提案段階に後退、成約予定日を経過"
+                        },
+                        "vessel": {
+                            "name": "Vessel",
+                            "meta": "$61,500",
+                            "line": "クロージングから交渉段階に後退"
+                        },
+                        "petra": {
+                            "name": "Petra",
+                            "meta": "$38,000",
+                            "line": "前進、提案からクロージングへ"
+                        }
+                    },
+                    "relay": "Petraが前進したのは、昨日先方の営業担当VPから返信があったからです。通話を予約しました。",
+                    "reply": "いいね。平日、動きがあったら知らせて。",
+                    "routine": "平日毎日8:00、動きがあったときだけ"
+                },
+                "watch-competitors": {
+                    "steps": {
+                        "1": "料金ページ3件を再確認中",
+                        "2": "新しいリリースを検索中",
+                        "3": "キーワードギャップ212件を比較中"
+                    },
+                    "say": "動きがあったのは3社中1社だけですが、影響の大きいものです：Northstarの料金です。",
+                    "checks": {
+                        "firecrawl": "料金ページ3件をクロール",
+                        "producthunt": "リリースを1件発見",
+                        "semrush": "キーワードギャップ212件を比較"
+                    },
+                    "found": "競合3社、実質的な変更は1件",
+                    "cards": {
+                        "northstar": {
+                            "name": "Northstar",
+                            "meta": "2時間前",
+                            "line": "エントリープランを$79から$59に、無料プランを追加"
+                        },
+                        "cobalt": {
+                            "name": "Cobalt",
+                            "meta": "昨日",
+                            "line": "連携ディレクトリを公開"
+                        },
+                        "tenley": {
+                            "name": "Tenley",
+                            "meta": "今日確認済み",
+                            "line": "変化なし、料金も据え置き"
+                        }
+                    },
+                    "relay": "先方の$59に対抗して、自社の料金ページをすでに書き直しています。今夜までに下書きを用意します。",
+                    "reply": "料金が変わったら1時間以内に教えて。",
+                    "routine": "料金は1時間以内、そのほかは金曜日"
+                },
+                "create-content": {
+                    "steps": {
+                        "1": "1,204件の検索クエリを確認中",
+                        "2": "上位3件の検索結果を確認中",
+                        "3": "記事を書き直し中"
+                    },
+                    "say": "新しい記事を書いて既存記事より下に表示されるよりも、既存の記事を書き直しました。",
+                    "checks": {
+                        "searchConsole": "1,204件のクエリを確認",
+                        "firecrawl": "上位3件の結果を確認",
+                        "notion": "1,850語を下書き"
+                    },
+                    "found": "下書き1件、1,850語",
+                    "cards": {
+                        "orchestration": {
+                            "name": "Orchestration",
+                            "meta": "11位",
+                            "line": "月間2,400検索、現在は2ページ目"
+                        },
+                        "rewrite": {
+                            "name": "書き直し",
+                            "meta": "1,850語",
+                            "line": "1ページ目の記事が答える3つの疑問をもとに構成"
+                        }
+                    },
+                    "relay": "Northstarが2日前からこのキーワードで順位を上げています。書き直す価値があります。",
+                    "reply": "公開して。毎週火曜日に同じことをお願い。",
+                    "routine": "毎週火曜日10:00、もっとも近いキーワード"
+                }
+            },
+            "chat": {
+                "customer": "顧客",
+                "routineCreated": "ルーティンを作成しました · {routine}",
+                "relayFrom": "{agent}からのメッセージ",
+                "wantTitle": "{name}のようなコワーカーがほしいですか？",
+                "wantBody": "あなた自身のアプリで動くコワーカーを、{price}の5日間トライアルで。",
+                "start": "このコワーカーで始める"
+            },
+            "panel": {
+                "chats": "チャット",
+                "card": "コワーカーカード",
+                "close": "コワーカーを閉じる",
+                "newConversation": "新しい会話"
+            },
+            "foreman": {
+                "newTask": "新しいタスク",
+                "unknown": "不明なコワーカー",
+                "running": {
+                    "prompt": "今、何が動いていますか？",
+                    "tool": "コワーカーを一覧表示",
+                    "toolResult": "{count}人のコワーカー",
+                    "answer": "現在、**3人のコワーカー**が作業中です。{writer}は今週の記事を下書き中、{research}は新しい見込み客40件の情報を補完中、{invoices}は延滞中の請求書を確認中です。"
+                },
+                "waiting": {
+                    "prompt": "誰が私を待っていますか？",
+                    "tool": "受信箱を確認",
+                    "toolResult": "{count}件の未対応",
+                    "answer": "**{count, plural, other {#人のコワーカー}}**があなたを待っています。いちばん長く待っているのは{name}です：{message}",
+                    "empty": "今は誰もいません。受信箱は空で、すべてのコワーカーが作業中か完了しています。"
+                },
+                "handoff": {
+                    "prompt": "{writer}から{social}に共有して",
+                    "ask": "今週の記事について、{writer}から{social}に共有して。",
+                    "plan": "記事は{writer}の仕事で、投稿は{social}の仕事です。自分で書き直すのではなく、引き継ぎます。",
+                    "tool": "{writer}にメッセージ",
+                    "toolResult": "送信済み",
+                    "answer": "完了しました。{writer}が下書きを{social}に渡し、{social}がLinkedInの投稿とX用のスレッドに仕上げます。"
+                },
+                "routines": {
+                    "chase-overdue": {
+                        "name": "延滞請求書の督促",
+                        "frequency": "4時間ごと"
+                    },
+                    "enrich-leads": {
+                        "name": "新しい見込み客の情報補完",
+                        "frequency": "1時間ごと"
+                    },
+                    "overnight-tickets": {
+                        "name": "夜間の問い合わせに回答",
+                        "frequency": "毎日午前7:00"
+                    },
+                    "competitor-digest": {
+                        "name": "競合の日次まとめ",
+                        "frequency": "毎日午前8:00"
+                    },
+                    "morning-thread": {
+                        "name": "朝のスレッドを投稿",
+                        "frequency": "毎日午前9:00"
+                    },
+                    "pipeline-digest": {
+                        "name": "パイプラインのまとめ",
+                        "frequency": "毎日午後5:00"
+                    },
+                    "weekly-seo": {
+                        "name": "週次SEOレポート",
+                        "frequency": "毎週午前8:00"
+                    },
+                    "churn-review": {
+                        "name": "月次解約レビュー",
+                        "frequency": "毎月1日午前9:00"
+                    }
+                }
+            },
+            "classic": {
+                "search": "検索",
+                "inbox": "受信箱",
+                "coworkers": "コワーカー",
+                "chiefOfStaff": "Chief of Staff",
+                "chiefOfStaffLine": "チームについて何でも質問できます",
+                "recent": "最近",
+                "byBox": "Box別",
+                "back": "戻る"
+            }
+        },
+        "lines": {
+            "plans": "<chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude>、<opencode>OpenCode</opencode>をつないで、あらゆるタスクをコワーカーに任せましょう。",
+            "team": "チームを無料で招待して、一緒に働き始めましょう。"
+        }
+    },
+    "cases": {
+        "title": "<keep>AI <chip>コワーカー</chip></keep>を採用しよう",
+        "industriesLead": "対象：",
+        "industries": {
+            "agency": "代理店",
+            "freelancer": "フリーランス",
+            "ecommerce": "EC",
+            "real-estate": "不動産",
+            "startup": "スタートアップ",
+            "other": "その他"
+        },
+        "create": "自分だけのコワーカーを作成",
+        "quoteByline": "<author>{name}</author>、{company} {role}",
+        "quoted": "「{quote}」",
+        "card": {
+            "tasks": "· {count, plural, other {#件のタスク}}",
+            "noApps": "アプリは不要",
+            "apps": "アプリ：{list}",
+            "run": "コワーカーを実行",
+            "priceMonthly": "{price}/月"
+        }
+    },
+    "coworker": {
+        "label": "コワーカーが強力な理由",
+        "title": "<keep><chip>コワーカー</chip></keep>は能力を拡張したチームメイトです。",
+        "traits": {
+            "delivers": {
+                "title": "実際の仕事をやり遂げます。",
+                "body": "{count, number}以上のツールと、ChatGPTやClaudeが標準では届かないデータにつながっています。"
+            },
+            "tools": {
+                "title": "人と同じようにコンピューターで働きます",
+                "body": "自分の画面でアプリを開いて操作します。連携手段のないアプリでも使えます。"
+            },
+            "always": {
+                "title": "専用のマシンで24時間365日稼働",
+                "body": "夜も週末も、ノートパソコンを閉じていても動き続けます。あなたのマシンがオフでも、コワーカーのマシンは止まりません。"
+            },
+            "asks": {
+                "title": "承認が必要になるまで自律的に",
+                "body": "単独で作業し、重要な操作の前には手を止めます。チームの誰でも承認できます。"
+            },
+            "together": {
+                "title": "コワーカー同士で協力",
+                "body": "1人が見込み客を探し、次の1人が連絡し、3人目がCRMに登録します。"
+            }
+        },
+        "subjectJob": "経理担当",
+        "delivers": {
+            "ask": "優良顧客に似た見込み客を50件探して、HubSpotに登録して。",
+            "steps": {
+                "deals": {
+                    "label": "成約済みの商談42件を確認",
+                    "elapsed": "6秒"
+                },
+                "screen": {
+                    "label": "312社を選別し、もっとも近い50社を抽出",
+                    "elapsed": "1分12秒"
+                },
+                "verify": {
+                    "label": "仕事用メール47件を検証、推測はゼロ",
+                    "elapsed": "48秒"
+                },
+                "create": {
+                    "label": "見込み客50件を作成、担当：あなた",
+                    "elapsed": "19秒"
+                }
+            },
+            "table": {
+                "name": "見込み客",
+                "noun": "件の見込み客",
+                "company": "会社",
+                "contact": "連絡先",
+                "fit": "適合する理由",
+                "rows": {
+                    "alvera": {
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
+                        "fit": "同じ規模、同じツール構成"
+                    },
+                    "northbay": {
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · 業務責任者",
+                        "fit": "Shopifyに移行したばかり"
+                    },
+                    "kerio": {
+                        "company": "Kerio Supply",
+                        "contact": "Lena Haas · 調達責任者",
+                        "fit": "1月に€4Mを調達"
+                    },
+                    "portside": {
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
+                        "fit": "競合から乗り換え"
+                    },
+                    "mairon": {
+                        "company": "Mairon & Co",
+                        "contact": "Sofia Lindqvist · CEO",
+                        "fit": "適合、メールは見つからず"
+                    }
+                }
+            },
+            "reply": "成約済みの商談42件をもとに選んだ見込み客50件をHubSpotに登録しました。47件は確認済みの仕事用メールがあります。確認できなかった3件は、推測せずに空欄にしています。"
+        },
+        "tools": {
+            "windowTitle": "受信トレイ - Gmail - Chromium",
+            "tab": "受信トレイ (12)",
+            "available": "<strong>{count, number}</strong>個のアプリを利用可能",
+            "gmail": {
+                "search": "メールを検索",
+                "compose": "作成",
+                "folders": {
+                    "inbox": "受信トレイ",
+                    "starred": "スター付き",
+                    "snoozed": "スヌーズ中",
+                    "sent": "送信済み",
+                    "drafts": "下書き"
+                },
+                "threads": {
+                    "invoice4412": {
+                        "subject": "請求書 #4412",
+                        "preview": "- 期限から14日経過、入金未確認",
+                        "at": "09:12"
+                    },
+                    "payment": {
+                        "subject": "入金を確認しました",
+                        "preview": "- ありがとうございます、#4408を精算しました",
+                        "at": "08:40"
+                    },
+                    "summary": {
+                        "subject": "週次サマリー",
+                        "preview": "- 62件の支払いで€14,208を回収",
+                        "at": "07:55"
+                    },
+                    "statement": {
+                        "subject": "明細書の準備ができました",
+                        "preview": "- 2026年9月分をダウンロードできます",
+                        "at": "10月1日"
+                    },
+                    "vat": {
+                        "subject": "VAT申告の下書き",
+                        "preview": "- 申告前に3件の項目にカテゴリが必要です",
+                        "at": "9月30日"
+                    },
+                    "invoice4390": {
+                        "subject": "請求書 #4390 支払い済み",
+                        "preview": "- 領収書を添付しました、ご利用ありがとうございます",
+                        "at": "9月28日"
+                    },
+                    "payout": {
+                        "subject": "入金処理中",
+                        "preview": "- €3,912が10月3日に着金予定",
+                        "at": "9月27日"
+                    },
+                    "card": {
+                        "subject": "カード明細",
+                        "preview": "- 9月に照合が必要な取引が48件",
+                        "at": "9月25日"
+                    },
+                    "invoice4377": {
+                        "subject": "請求書 #4377 精算済み",
+                        "preview": "- 対応不要、先週整理済み",
+                        "at": "9月24日"
+                    }
+                },
+                "newMessage": "新規メッセージ",
+                "to": "宛先",
+                "subject": "3回目のリマインド：請求書 #4412",
+                "typed1": "請求書#4412のお支払い期限から14日が経過しています。",
+                "typed2": "お支払い予定日をご確認いただけますか？",
+                "send": "送信",
+                "sent": "メッセージを送信しました",
+                "undo": "元に戻す",
+                "view": "メッセージを表示"
+            }
+        },
+        "always": {
+            "box": "オペレーション",
+            "desks": {
+                "invoices": "経理担当",
+                "inbox": "エグゼクティブアシスタント",
+                "nova": "サポート担当"
+            },
+            "lines": {
+                "prep": "午前9時のブリーフィングを作成中",
+                "tickets": "12件の問い合わせに回答",
+                "ready": "ブリーフィングの準備ができました"
+            },
+            "place": "box-4417 · ドイツ、ファルケンシュタイン",
+            "clock": "現地時間 {time}",
+            "theme": "テーマ",
+            "themes": {
+                "system": "システム",
+                "light": "ライト",
+                "dark": "ダーク"
+            }
+        },
+        "asks": {
+            "box": "財務",
+            "desk": "経理担当",
+            "requests": {
+                "figma": {
+                    "action": "Figmaのプランを更新、年額$144",
+                    "resumes": "更新しました。請求書の作業に戻ります"
+                },
+                "aws": {
+                    "action": "AWSの請求を支払う、$312",
+                    "resumes": "支払いました。残りの請求書は11件"
+                }
+            }
+        },
+        "together": {
+            "desks": {
+                "scout": "見込み客の発掘担当",
+                "quill": "コピーライター",
+                "ledger": "CRM管理担当"
+            },
+            "says": {
+                "scout": "新しい見込み客50件、どうぞ。",
+                "quill": "50件のメールを下書きしました。あとはお願いします。",
+                "ledger": "完了。50件すべてHubSpotに登録しました。"
+            }
+        },
+        "apps": {
+            "caption": "{count, number}以上のアプリと、あらゆるMCPサーバー",
+            "beyond": "+{count, number}"
+        }
+    },
+    "workspaces": {
+        "your-company": {
+            "name": "あなたの会社",
+            "crew": "コワーカー6人 · マーケティング、財務、管理"
+        },
+        "your-second-company": {
+            "name": "2社目の会社",
+            "crew": "コワーカー3人 · 営業、サポート"
+        },
+        "your-side-project": {
+            "name": "サイドプロジェクト",
+            "crew": "コワーカー1人 · コンテンツ"
+        }
+    },
+    "jobs": {
+        "title": "<chip>コワーカー</chip>それぞれに<end>仕事を任せよう。</end>",
+        "lead": "コワーカーは、あらゆるビジネスに合わせて形づくられるAIエージェントです。新しく入った人に任せるような仕事から始めましょう。"
+    },
+    "abilities": {
+        "title": "<chip>コワーカー</chip>は一人ひとりが独立しています。",
+        "items": {
+            "memory": {
+                "title": "専用のメモリ",
+                "line": "一度伝えたことを覚えています：顧客、トーン、二度としてはいけないこと。"
+            },
+            "skills": {
+                "title": "専用のスキル",
+                "line": "仕事の手順を文書化したもの。新しいスキルを教えれば、毎回同じやり方で実行します。"
+            },
+            "apps": {
+                "title": "専用のアプリ",
+                "line": "ツールは一度つなぐだけ。コワーカーが自分でサインインして作業します。"
+            },
+            "computer": {
+                "title": "専用のコンピューター",
+                "line": "クラウド上の専用画面で、人と同じようにアプリを開いて操作します。"
+            }
+        },
+        "card": {
+            "share": "共有",
+            "apps": "アプリ",
+            "skills": "スキル",
+            "knowledge": "ナレッジ",
+            "routines": "ルーティン",
+            "files": "ファイル",
+            "database": "データベース",
+            "working": "コンピューターで作業中",
+            "activity": "アクティビティ",
+            "settings": "設定",
+            "delete": "このコワーカーを削除"
+        },
+        "hubspot": {
+            "contacts": "コンタクト",
+            "search": "検索",
+            "create": "コンタクトを作成",
+            "name": "名前",
+            "company": "会社",
+            "jobTitle": "役職",
+            "stage": "ステージ",
+            "lead": "リード"
+        }
+    },
+    "everywhere": {
+        "title": "あなたのワークスペースを、クラウドでどこからでも。",
+        "lead": "コワーカーは専用のマシンで24時間365日働きます。ノートパソコンを閉じていても大丈夫。どの画面からでも様子を確認できます。",
+        "local": "自分で運用したいですか？Rerunはオープンソースです。<link>セルフホストする</link>",
+        "web": "Web",
+        "scene": {
+            "ask": "営業の採用を始めたばかりのフランスのSaaS企業を探して。",
+            "found": "26社が見つかりました。上位3社をHubSpotに登録しました。",
+            "routine": "毎週月曜日9:00",
+            "composer": "メッセージを送信…",
+            "online": "24時間365日オンライン · {time}"
+        }
+    },
+    "tools": {
+        "title": "<chip>コワーカー</chip>はあなたのツールで働きます。<even>社内ツールでも。</even>",
+        "count": "{count, number}以上の連携。<own>MCPやAPIで自社ツールもつなげます。</own>"
+    }
+}

@@ -1,0 +1,90 @@
+{
+    "access": {
+        "boxManage": "これを変更できるのは、このBoxの管理者またはマネージャーのみです。",
+        "aiProvidersAdminOnly": "AIプロバイダーを変更できるのは管理者のみです。",
+        "noManagedBox": "コワーカーを追加するには、管理しているBoxが必要です。{host}で作成するか、管理者に依頼してください。",
+        "boxesFailed": "Boxesを読み込めませんでした。しばらくしてから再試行してください。",
+        "noBoxYet": "このワークスペースにはまだBoxがありません。{host}で作成してください。",
+        "foremanAdminOnly": "Chief of Staffを変更できるのは管理者のみです。"
+    },
+    "page": {
+        "loadFailed": "読み込めませんでした。しばらくしてから再試行してください。"
+    },
+    "details": {
+        "back": "戻る",
+        "more": "その他",
+        "delete": "コワーカーを削除",
+        "edit": "編集",
+        "model": "モデル",
+        "files": "ファイル",
+        "apps": "アプリ",
+        "routines": "ルーティン",
+        "computer": "コンピューター",
+        "notifications": "通知",
+        "working": "作業中",
+        "idle": "待機中",
+        "off": "オフ",
+        "none": "なし",
+        "appsToConnect": "{count}件が未接続",
+        "appsConnected": "{count}件を接続済み",
+        "filesCount": "{count}",
+        "filesTruncated": "{count}+",
+        "routinesOn": "{count}件がオン",
+        "renameTitle": "名前を変更",
+        "save": "保存",
+        "renameFailed": "名前を変更できませんでした",
+        "deleteTitle": "{name}を削除しますか？",
+        "deleteMessage": "コワーカーとそのデータが完全に削除されます。この操作は元に戻せません。",
+        "deleteConfirm": "削除",
+        "deleteFailed": "削除できませんでした",
+        "openConversation": "会話を開く"
+    },
+    "apps": {
+        "title": "アプリ",
+        "status": {
+            "needsSignIn": "ログインが必要",
+            "needsSetup": "設定が必要",
+            "error": "エラー"
+        },
+        "connect": "接続",
+        "connectNew": "新しいアカウント",
+        "empty": "アプリはまだありません。",
+        "askInChat": "アプリを追加するには、チャットで{name}に依頼してください。",
+        "connectFailed": "{name}を接続できませんでした"
+    },
+    "files": {
+        "title": "ファイル",
+        "media": "メディア",
+        "docs": "ドキュメント",
+        "earlier": "それ以前",
+        "thisMonth": "今月",
+        "open": "{name}を開く",
+        "fileFallback": "file",
+        "noMedia": "メディアはありません",
+        "noDocs": "ドキュメントはありません",
+        "emptyHint": "{name}が作成したものがここに表示されます。",
+        "truncated": "最新のファイルのみ表示しています。すべてのファイルはWebで確認できます。"
+    },
+    "routines": {
+        "title": "ルーティン",
+        "once": "1回のみ、{date}",
+        "webhook": "Webhook",
+        "empty": "ルーティンはまだありません。",
+        "askInChat": "設定するには、チャットで{name}に依頼してください。",
+        "turnOnFailed": "{name}をオンにできませんでした",
+        "turnOffFailed": "{name}をオフにできませんでした"
+    },
+    "create": {
+        "title": "新しいコワーカー",
+        "nameLabel": "名前",
+        "namePlaceholder": "Scout",
+        "descriptionLabel": "何をしてほしいですか？",
+        "descriptionPlaceholder": "大阪のマーケティング会社を探して、各社への最初のメールを下書きする",
+        "descriptionHelp": "最初のタスクです。すぐに取りかかります。",
+        "boxLabel": "Box",
+        "submit": "作成",
+        "pausedTitle": "{name}は一時停止中です",
+        "pausedMessage": "ご利用のプランには空きのコワーカー枠がありません。rerun.buildでProを開始すると、コワーカーを無制限に使えます。",
+        "failed": "コワーカーを作成できませんでした"
+    }
+}

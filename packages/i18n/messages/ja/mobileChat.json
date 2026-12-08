@@ -1,0 +1,389 @@
+{
+    "composer": {
+        "attach": "添付",
+        "camera": "カメラ",
+        "coworkers": "コワーカー",
+        "people": "メンバー",
+        "coworkersAndPeople": "コワーカーとメンバー",
+        "cantSee": "{box}は見えません",
+        "discardRecording": "録音を破棄",
+        "files": "ファイル",
+        "modelLabel": "モデル、{model}",
+        "photos": "写真",
+        "recordVoice": "ボイスメッセージを録音",
+        "removeAttachment": "{name}を削除",
+        "retryRecording": "録音の送信を再試行",
+        "send": "送信",
+        "sendRecording": "録音を送信",
+        "skills": "スキル",
+        "stop": "停止",
+        "tooLargeBody": "{files}：最大{megabytes}MBまでです。",
+        "tooLargeTitle": "{count, plural, other {ファイルが大きすぎます}}",
+        "tooManyBody": "最大{max}件までです：{files}は除外されました。",
+        "tooManyTitle": "ファイルが多すぎます",
+        "computers": "コンピューター",
+        "offline": "オフライン",
+        "placeholder": "@ コワーカー、/ スキル、# コンピューター",
+        "placeholderNoSkill": "@ コワーカー、# コンピューター",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ コワーカーをメンション",
+                "description": "コワーカーをこの会話に呼ぶ",
+                "empty": "このワークスペースにはほかのコワーカーがまだいません",
+                "descriptionWithPeople": "コワーカーを呼ぶか、チームメンバーに通知",
+                "emptyWithPeople": "一致するコワーカーやチームメンバーがいません"
+            },
+            "skill": {
+                "menuLabel": "/ スキルを使う",
+                "description": "コワーカーが知っている保存済みの手順を実行",
+                "empty": "このコワーカーにはまだスキルがありません"
+            },
+            "computer": {
+                "menuLabel": "# コンピューターを使う",
+                "description": "リンクしたコンピューターでコワーカーに作業させる",
+                "empty": "リンクしたコンピューターはまだありません"
+            },
+            "side": {
+                "menuLabel": "/btw 横から質問",
+                "description": "ちょっとした質問。コワーカーは作業を続けます"
+            }
+        },
+        "defaultFor": "{name}のデフォルト"
+    },
+    "desktop": {
+        "connecting": "画面に接続しています…",
+        "dropping": "画面の接続が何度も切れています。しばらくしてからもう一度お試しください。",
+        "handingBack": "返却しています…",
+        "keys": {
+            "delete": "Delete",
+            "return": "Return",
+            "tab": "Tab"
+        },
+        "retry": "再試行",
+        "screen": "画面",
+        "screenOf": "{name}の画面",
+        "type": "入力",
+        "typePlaceholder": "画面に入力",
+        "unreachable": "画面に接続できませんでした。"
+    },
+    "empty": {
+        "asleep": "スリープ中です。メッセージを送ると起動します。",
+        "loading": "読み込み中",
+        "pulseCoworkers": "{count, plural, other {コワーカー#人}}",
+        "pulseWorking": "{count}人が作業中",
+        "sendToCoworker": "このコワーカーにメッセージを送信",
+        "startTitle": "会話を始める",
+        "starters": {
+            "capabilities": "何を手伝ってもらえますか？",
+            "recentWork": "最近の作業をまとめてください",
+            "projectFiles": "プロジェクトのファイルを確認してください",
+            "tools": "どんなツールにアクセスできますか？"
+        },
+        "team": {
+            "greeting": "{named, select, yes {こんにちは、{name}です} other {こんにちは、あなたのChief of Staffです}}",
+            "greetingNamed": "{named, select, yes {{firstName}さん、こんにちは。{name}です} other {{firstName}さん、こんにちは。あなたのChief of Staffです}}",
+            "greetingWithTeam": "{greeting}。こちらがあなたのチームです。",
+            "emptySubtitle": "コワーカーはまだいません。任せたい仕事を教えてください。最初のコワーカーをつくります。",
+            "buildPrompt": "次のようなコワーカーをつくって：",
+            "buildFirst": {
+                "title": "最初のコワーカーをつくる",
+                "description": "仕事をひと言で説明してください"
+            },
+            "template": {
+                "title": "テンプレートから始める",
+                "description": "あなたのビジネスに合わせた既製のコワーカー",
+                "send": "私のビジネスに合うテンプレートを見せて"
+            },
+            "guide": {
+                "title": "どういう仕組み？",
+                "description": "コワーカー、Boxes、ルーティンを2分で",
+                "send": "Rerunはどういう仕組みですか？"
+            },
+            "checkWorking": {
+                "title": "{name}は何をしていますか？",
+                "description": "作業中",
+                "send": "{mention}は今何をしていますか？"
+            },
+            "checkIdle": {
+                "title": "{name}は今日何をしましたか？",
+                "description": "最近の実行を確認",
+                "send": "{mention}は今日何をしましたか？"
+            },
+            "handOff": {
+                "title": "{name}にタスクを任せる",
+                "description": "私が指示を伝えて最後まで見届けます",
+                "prefill": "{mention}にお願いしたいこと："
+            },
+            "build": {
+                "title": "新しいコワーカーをつくる",
+                "description": "チームの誰もまだやっていない仕事のために"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "ChatGPTを接続",
+        "connectClaude": "Claudeを接続",
+        "creditsBody": "今期のRerunクレジットを使い切りました。すでにClaudeやChatGPTをお支払い中ですか？そのプランでコワーカーを動かせば、ここでの追加費用はかかりません。",
+        "creditsTitle": "Rerunクレジット",
+        "fallbackTitle": "問題が発生しました",
+        "reconnect": "再接続",
+        "switchModel": "モデルを切り替え",
+        "tryAgain": "再試行"
+    },
+    "feedback": {
+        "cancel": "キャンセル",
+        "categories": {
+            "did_not_follow": "依頼どおりにしなかった",
+            "incomplete": "回答が不完全",
+            "memory": "記憶に関する問題",
+            "not_factual": "事実と異なる",
+            "other": "その他",
+            "too_slow": "遅すぎる",
+            "tool_error": "ツールまたは接続のエラー",
+            "ui_bug": "UIの不具合",
+            "wrong_tool": "間違ったツールやアプリを使った"
+        },
+        "categoryLabel": "どのような問題を報告しますか？",
+        "disclaimer": "このレポートを送信すると、コワーカーの改善のため、この会話がRerunチームに共有されます。",
+        "negativePlaceholder": "この回答のどこが不満でしたか？",
+        "negativeTitle": "低評価のフィードバック",
+        "positivePlaceholder": "この回答のどこが良かったですか？",
+        "removeFailed": "フィードバックを削除できませんでした",
+        "saveFailed": "フィードバックを保存できませんでした",
+        "skip": "スキップ",
+        "submit": "送信"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "このワークスペースには現在マシンがありません。{host}で確認してください。",
+                "title": "Rerunは稼働していません"
+            },
+            "onboarding": {
+                "body": "{host}で設定を完了してください。",
+                "title": "Rerunがワークスペースを準備しています"
+            }
+        },
+        "retry": "再試行",
+        "role": "あなたのChief of Staff",
+        "unreachableBody": "接続を確認して、もう一度お試しください。",
+        "unreachableTitle": "Rerunに接続できませんでした"
+    },
+    "header": {
+        "archiveConversation": "アーカイブ",
+        "archiveFailed": "アーカイブできませんでした",
+        "back": "戻る",
+        "coworkerDetails": "コワーカーの詳細",
+        "deleteConversation": "削除",
+        "deleteFailed": "削除できませんでした",
+        "deleteMessage": "メッセージは完全に削除されます。残したい場合はアーカイブしてください。",
+        "deleteTitle": "このスレッドを削除しますか？",
+        "general": "全般",
+        "identityLabel": "{name}、{title}",
+        "newThread": "新しいスレッド",
+        "rename": "名前を変更",
+        "renameConversation": "会話の名前を変更",
+        "renameFailed": "名前を変更できませんでした",
+        "save": "保存",
+        "threadActions": "スレッドの操作",
+        "threads": "スレッド",
+        "threadsWaiting": "スレッド、{count}件があなたを待っています"
+    },
+    "markdown": {
+        "code": "コード",
+        "copied": "コピーしました",
+        "copy": "コピー",
+        "draft": "下書き",
+        "image": "画像"
+    },
+    "messages": {
+        "badResponse": "良くない回答",
+        "compacting": "圧縮中",
+        "copy": "コピー",
+        "goodResponse": "良い回答",
+        "open": "{name}を開く",
+        "photo": "写真",
+        "regenerate": "再生成",
+        "runningTool": "{tool}を実行中",
+        "scrollToLatest": "最新のメッセージへスクロール",
+        "sentBy": "送信者：{name}",
+        "relayedFor": "{named, select, yes {{person}さんの代わりに{name}} other {{person}さんの代わりにChief of Staff}}",
+        "share": "共有",
+        "showLess": "閉じる",
+        "showMore": "もっと見る",
+        "thinking": "考え中"
+    },
+    "origins": {
+        "copied": "コピーしました",
+        "copy": "コピー",
+        "installComplete": "インストール完了",
+        "installGuideOf": "{name}のインストールガイド",
+        "installStarted": "インストール開始",
+        "noPayload": "ペイロードなし",
+        "payload": "ペイロード",
+        "prompt": "プロンプト",
+        "promptOf": "{name}のプロンプト",
+        "scheduledRun": "スケジュール実行",
+        "startedBy": "このセッションは<strong>{name}</strong>が開始しました",
+        "truncated": "省略",
+        "viewDetails": "詳細を表示",
+        "viewGuide": "ガイドを表示",
+        "viewPayload": "ペイロードを表示",
+        "viewPrompt": "プロンプトを表示",
+        "webhookReceived": "Webhookを受信",
+        "jobEnded": "#{computer}でジョブが終了しました",
+        "viewReport": "レポートを表示",
+        "reportOf": "#{computer}からの報告"
+    },
+    "paidSources": {
+        "count": "{count, plural, other {#件のソース}}",
+        "emailsVerified": "{checked, plural, other {#件のメール}}のうち{valid}件を確認済み",
+        "title": "ソース"
+    },
+    "pane": {
+        "answerPlaceholder": "{name}に回答",
+        "attachFailed": "ファイルを添付できませんでした",
+        "defaultModel": "デフォルト・{model}",
+        "loadFailed": "この会話を読み込めませんでした。",
+        "loading": "会話を読み込んでいます",
+        "openBrowser": "ブラウザを開く",
+        "retry": "再試行",
+        "stopTaskFailed": "このタスクを停止できませんでした",
+        "stopRunFailed": "この実行を停止できませんでした",
+        "takeControl": "操作する"
+    },
+    "queued": {
+        "attachmentsOnly": "添付ファイルのみ",
+        "badge": "送信待ち",
+        "remove": "送信待ちのメッセージを削除",
+        "sendNow": "今すぐ送信",
+        "sendNowStops": "今すぐ送信（現在の実行を停止）",
+        "badgeCount": "送信待ち・{count}",
+        "order": "順番に1件ずつ送信されます",
+        "clear": "クリア",
+        "clearLabel": "送信待ちのメッセージをすべて削除"
+    },
+    "side": {
+        "strip": "{name}は作業を続けます・会話には追加されません",
+        "exit": "通常のメッセージに戻る",
+        "placeholder": "{name}を止めずに質問",
+        "badge": "横から質問",
+        "close": "閉じる",
+        "answering": "{name}が回答しています…",
+        "footer": "会話には追加されません",
+        "errors": {
+            "engineOutdated": "ワークスペースのマシンはまだ横からの質問に回答できません。自動で更新されるので、あとでもう一度お試しください。",
+            "budget": "{brand}のクレジットを使い切ったため、{name}は回答できませんでした。",
+            "planLimit": "このモデルのプランが利用上限に達しました。別のモデルを選んで、もう一度質問してください。",
+            "sessionNotFound": "この会話はもうありません。もう一度開いてから横から質問してください。",
+            "failed": "{name}は回答できませんでした。もう一度お試しください。"
+        }
+    },
+    "runPhase": {
+        "label": "{name}：{phase}",
+        "thinking": "考え中",
+        "waking": "起動中",
+        "working": "作業中"
+    },
+    "resume": {
+        "continue": "<name>{title}</name>を<verb>続ける</verb>",
+        "dismiss": "閉じる",
+        "untitled": "新しい会話"
+    },
+    "screen": {
+        "disconnected": "画面の接続が切れました",
+        "error": "画面を利用できません",
+        "handBackFailed": "ブラウザを返却できませんでした",
+        "resize": "画面のサイズを変更"
+    },
+    "skillUpdateFailed": "スキルを更新できませんでした",
+    "takeover": {
+        "closing": "閉じています…",
+        "done": "完了",
+        "openAgain": "もう一度開く",
+        "openBrowser": "ブラウザを開く",
+        "opened": "コワーカーのデスクトップでブラウザが開いています。終わったらここに戻ってください。",
+        "opensBrowser": "コワーカーのブラウザを開き、あなたが操作します。",
+        "opensSite": "コワーカーのブラウザで{site}を開き、あなたが操作します。",
+        "privacy": "ログインした情報は、あなたのマシン上のこのコワーカーのブラウザにとどまります。",
+        "skip": "スキップ",
+        "skipTakeover": "ブラウザの操作をスキップ"
+    },
+    "threadBranch": {
+        "needs": "要対応",
+        "error": "エラー",
+        "running": "実行中",
+        "open": "スレッド「{title}」を開く",
+        "opener": {
+            "schedule": "スケジュール実行・{name}",
+            "trigger": "Webhook・{name}",
+            "askedBy": "{name}からの依頼",
+            "askedByUnknown": "別のコワーカーからの依頼",
+            "started": "スレッドを開始しました"
+        }
+    },
+    "voice": {
+        "copyTranscript": "文字起こしをコピー",
+        "hideTranscript": "文字起こしを隠す",
+        "pause": "一時停止",
+        "play": "ボイスメッセージを再生",
+        "recording": "録音中",
+        "seek": "シーク",
+        "sendFailed": "録音を送信できませんでした。",
+        "sending": "録音を送信しています",
+        "silent": "録音から何も聞き取れませんでした。",
+        "transcript": "文字起こし",
+        "waitingForMicrophone": "マイクを待っています…"
+    },
+    "browser": {
+        "close": "閉じる",
+        "reload": "再読み込み",
+        "pageActions": "{host}の操作",
+        "share": "共有",
+        "openInBrowser": "ブラウザで開く",
+        "copyLink": "リンクをコピー",
+        "backToChat": "会話に戻る",
+        "brand": "Rerun"
+    },
+    "quote": {
+        "placeholder": "この部分に返信…",
+        "remove": "引用を削除",
+        "you": "あなた",
+        "showSource": "引用元のメッセージへ移動"
+    },
+    "messageActions": {
+        "edit": "編集",
+        "regenerate": "再生成",
+        "copy": "コピー",
+        "copyLink": "リンクをコピー",
+        "delete": "削除",
+        "cancel": "キャンセル",
+        "editing": "メッセージを編集中",
+        "editHint": "これ以降の返信は置き換えられます。",
+        "cancelEdit": "編集をキャンセル",
+        "deleteTitle": "このメッセージを削除しますか？",
+        "deleteUserDescription": "{name}にも表示されなくなります。返信は会話に残ります。",
+        "deleteReplyDescription": "会話から削除され、{name}にも表示されなくなります。",
+        "busy": "メッセージを変更する前に、返信が終わるまでお待ちください。",
+        "engineOutdated": "メッセージを編集するには、このワークスペースのマシンを更新してください。",
+        "notReady": "このメッセージはまだ保存中です。しばらくしてからもう一度お試しください。",
+        "failed": "メッセージを変更できませんでした。もう一度お試しください。"
+    },
+    "limitPause": {
+        "resumesAt": "{time}に再開",
+        "resumesOn": "{date} {time}に再開",
+        "resuming": "まもなく再開"
+    },
+    "threadsSheet": {
+        "close": "閉じる",
+        "emptyDescription": "スレッドは、あなたが開始したとき、またはルーティンや別のコワーカーがこのコワーカーに仕事を任せたときに開きます。",
+        "emptyTitle": "スレッドはまだありません",
+        "sections": {
+            "needsYou": "要対応",
+            "working": "作業中",
+            "done": "完了"
+        },
+        "showOlder": "以前のスレッドを表示",
+        "title": "スレッド"
+    }
+}

@@ -1,0 +1,1323 @@
+{
+    "credits": "{count, plural, other {#クレジット}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/月",
+            "yearly": "{price}/年"
+        },
+        "yourRenewal": "次回の更新日",
+        "status": {
+            "ends": "{date}に終了"
+        },
+        "success": {
+            "done": "完了",
+            "backOnTitle": "Proが再開されました",
+            "backOnBody": "プランは{date}に更新されます。"
+        },
+        "acceptTerms": "先に利用規約に同意してください",
+        "pleaseWait": "お待ちください",
+        "nextInvoice": "次回の請求",
+        "overview": {
+            "title": "請求",
+            "invoices": "請求書",
+            "viewAll": "すべて表示",
+            "creditUsage": "クレジットの使用状況",
+            "creditsLeft": "残り{credits}"
+        },
+        "referrals": {
+            "title": "友だちを紹介",
+            "pitch": "友だちがあなたのリンクから購読すると、お二人とも1か月無料になります。",
+            "linkLabel": "あなたの紹介リンク",
+            "copy": "コピー",
+            "copied": "コピーしました",
+            "capped": "{cap}か月分をすべて獲得しました。リンクからは引き続き友だちに1か月無料が付与されます。",
+            "freeMonths": "無料期間",
+            "monthsOf": "{earned}/{cap}",
+            "progressLabel": "無料期間{cap}か月中{earned}か月を獲得",
+            "firstPayment": "初回のお支払いに適用されます",
+            "friends": "友だち",
+            "empty": "あなたのリンクから登録した友だちがここに表示されます。",
+            "more": "ほか{count}人",
+            "loadFailed": "紹介情報を読み込めませんでした。",
+            "status": {
+                "subscribed": "+1か月",
+                "trial": "トライアル",
+                "signed_up": "登録済み",
+                "canceled": "解約済み"
+            }
+        },
+        "change": {
+            "changeScheduledTitle": "変更を予約しました",
+            "changeToSlots": "{count, plural, other {{provider}の枠を<n></n>枠に変更}}",
+            "changeAppSlots": "アプリの枠を変更",
+            "dueTodayTaxIncluded": "本日のお支払い（税込）",
+            "from": "{date}から",
+            "until": "{date}まで",
+            "keepMyPlan": "現在のプランを維持",
+            "confirmAndPay": "確定して支払う",
+            "scheduleFor": "{date}に予約",
+            "nothingToday": "本日の請求はありません。"
+        },
+        "cancelPending": {
+            "endOfPeriod": "期間の終了日",
+            "resumeFailed": "プランを再開できませんでした"
+        },
+        "card": {
+            "notSaved": "カードを保存できませんでした"
+        },
+        "pastDue": {
+            "declinedOn": "{date}の{amount}のお支払いが拒否されました。",
+            "lastDeclined": "前回のお支払いが拒否されました。",
+            "paused": "ワークスペースは一時停止中です。お支払いが完了するとすぐに再開されます。",
+            "keepRunning": "ワークスペースの稼働を続けるには、今すぐお支払いください。",
+            "cta": "カードを更新して支払う"
+        },
+        "invoices": {
+            "loadFailed": "請求書を読み込めませんでした",
+            "title": "請求書",
+            "empty": "請求書はまだありません。",
+            "status": {
+                "draft": "下書き",
+                "open": "未払い",
+                "uncollectible": "回収不能",
+                "void": "無効"
+            }
+        },
+        "credit": {
+            "addedTitle": "クレジットを追加しました",
+            "addedBody": "{count, plural, other {#クレジット}}がワークスペースに追加されました。有効期限はなく、コワーカーは中断したところから再開します。",
+            "title": "{brand}クレジットを購入",
+            "eachPack": "1パックで{count, plural, other {#クレジット}}が{price}で追加されます。お支払いは1回のみで、有効期限はありません。",
+            "packs": "{count, plural, other {#パック}}",
+            "packCredits": "{count, plural, other {#クレジット}}、有効期限なし",
+            "lessAria": "1パック減らす",
+            "moreAria": "1パック増やす",
+            "dueBeforeTax": "本日のお支払い（税抜）",
+            "buy": "クレジットを購入",
+            "payOnStripe": "Stripeで支払う",
+            "chargedOnce": "このカードに1回だけ請求されます。",
+            "checkoutFootnote": "安全なStripeのページでお支払い後、こちらに戻ります。"
+        }
+    },
+    "lifetime": {
+        "badge": "ライフタイム",
+        "title": "Rerun Lifetime",
+        "subtitle": "コワーカー無制限 · 1回払いでずっと使える",
+        "appsDescription": "コワーカーをさらに強化する追加機能。ライフタイムディールとは別に毎月請求されます。",
+        "overview": {
+            "deal": "ライフタイムディール",
+            "paidOnce": "1回払い",
+            "apps": "アプリ",
+            "aiProviders": "AIプロバイダー",
+            "machine": "マシン"
+        },
+        "slots": {
+            "oneOnCheckout": "初回のお支払いでは1枠、その後すぐに追加できます",
+            "oneDuringTrial": "無料トライアル中はアプリごとに1枠",
+            "slotLine": "{count, plural, other {{provider} #枠}}",
+            "freeThen": "{days}日間無料、その後{price}",
+            "monthlyBill": "アプリ（毎月）",
+            "billedToday": "今月の残り期間分を本日請求し、その後はほかの枠と一緒に毎月請求します。",
+            "freeDuringTrial": "トライアル終了までは無料、その後は毎月請求されます。",
+            "continueToPayment": "お支払いに進む",
+            "confirm": "確定",
+            "addedTitle": "枠を追加しました",
+            "addedBody": "アプリでアカウントを接続すると、使えるようになります。",
+            "scheduledBody": "返却した枠は{date}まで使え、その後は請求から外れます。"
+        }
+    },
+    "apps": {
+        "title": "アプリ",
+        "description": "コワーカーをさらに強化する追加機能。プランと同じ請求書に記載されます。",
+        "unit": {
+            "monthly": "/月",
+            "yearly": "/年"
+        },
+        "lessReason": {
+            "freeUntil": "{date}まで無料",
+            "loading": "アカウントを読み込み中",
+            "disconnectFirst": "先に{app}でアカウントを切断してください"
+        },
+        "free": "無料",
+        "slots": {
+            "none": "まだ枠はありません",
+            "used": "{total, plural, other {<n></n>枠中<used></used>枠を使用}}",
+            "count": "{total, plural, other {<n></n>枠}}",
+            "lineMonthly": "<slots></slots>、1枠{price}/月",
+            "lineYearly": "<slots></slots>、1枠{price}/年"
+        },
+        "trial": {
+            "free": "<b>{date}まで1枠無料</b>、その後{price}",
+            "withPaid": "{count, plural, other {<trial></trial>、さらに有料枠<n></n>枠}}",
+            "withPaidInUse": "{count, plural, other {<trial></trial>、さらに有料枠<n></n>枠（<inUse></inUse>枠を使用中）}}"
+        },
+        "lessAria": "{provider}の枠を1つ減らす",
+        "moreAria": "{provider}の枠を1つ増やす",
+        "leaving": "{count, plural, other {#枠が{date}に終了}}"
+    },
+    "business": {
+        "noAddress": "先にカードを追加してください",
+        "title": "事業者情報",
+        "add": "追加",
+        "saved": "事業者情報を保存しました",
+        "removeFailed": "番号を削除できませんでした",
+        "removed": "番号を削除しました",
+        "noTaxId": "Stripeは{country}の納税者番号に対応していません。",
+        "nameLabel": "事業者名",
+        "typeLabel": "種類",
+        "euVat": "EU VAT",
+        "field": {
+            "vat": "VAT番号",
+            "taxId": "納税者番号"
+        },
+        "confirm": {
+            "title": "この番号を削除しますか？",
+            "description": "今後の請求書には表示されなくなります。",
+            "confirm": "削除"
+        },
+        "removeNumber": "番号を削除",
+        "save": "保存",
+        "footnote": "今後の請求書に表示されます。",
+        "status": {
+            "verified": "確認済み",
+            "pending": "確認中",
+            "unverified": "未確認"
+        }
+    },
+    "dialog": {
+        "title": "請求",
+        "adminOnly": {
+            "title": "請求は管理者が管理しています",
+            "description": "プランの変更やクレジットの追加は、このワークスペースの管理者に依頼してください。",
+            "gotIt": "OK"
+        },
+        "error": {
+            "title": "プランを読み込めませんでした",
+            "description": "Stripeから応答がありませんでした。サブスクリプションに変更はありません。しばらくしてからもう一度お試しください。",
+            "retry": "再試行"
+        }
+    },
+    "postPayment": {
+        "title": "準備が整いました",
+        "ready": {
+            "place": "プランが有効になりました。「{title}」をボードに配置しましょう。",
+            "setUp": "プランが有効になりました。「{title}」をセットアップしますか？",
+            "first": "プランが有効になりました。最初のコワーカーを動かしてみませんか？"
+        },
+        "finalizing": "サブスクリプションを確定しています。少々お待ちください。",
+        "button": {
+            "placeOne": "コワーカーを配置",
+            "placeMany": "{count}人のコワーカーを配置",
+            "placingOne": "コワーカーを配置中",
+            "placingMany": "{count}人のコワーカーを配置中",
+            "startOne": "コワーカーを起動",
+            "startMany": "{count}人のコワーカーを起動",
+            "startingOne": "コワーカーを起動中",
+            "startingMany": "{count}人のコワーカーを起動中",
+            "finalizing": "サブスクリプションを確定中"
+        }
+    },
+    "templatePurchase": {
+        "title": "ご購入ありがとうございます",
+        "waiting": "ご購入を確定しています。少々お待ちください。",
+        "timeout": "お支払いは完了しました。表示まで通常より時間がかかっています。しばらくしてから再読み込みしてください。",
+        "fallbackTitle": "テンプレート",
+        "readyOne": "「{title}」を購入しました。コワーカーを配置しますか？",
+        "readyMany": "「{title}」を購入しました。{count}人のコワーカーを配置しますか？",
+        "needsPlan": "「{title}」を購入しました。インストールするには、有効な{brand}プランが必要です。",
+        "finalizing": "購入を確定中",
+        "close": "閉じる",
+        "placeOne": "コワーカーを配置",
+        "placeMany": "{count}人のコワーカーを配置",
+        "subscribe": "購読する"
+    },
+    "checkout": {
+        "trialEndFallback": "トライアル終了日",
+        "badge": {
+            "freeTrial": "無料トライアル",
+            "freeTrialEndsToday": "無料トライアル · 本日終了",
+            "freeTrialDaysLeft": "無料トライアル · {count, plural, other {残り#日}}",
+            "trialDays": "{days}日間の無料トライアル",
+            "complimentary": "無償提供",
+            "paused": "一時停止中",
+            "pausedUntil": "一時停止中 · {date}まで保存",
+            "yourCoworker": "あなたのコワーカー",
+            "parkedMany": "{title} · コワーカー{count}人"
+        },
+        "timeline": {
+            "today": "本日",
+            "anytime": "いつでも",
+            "cancelTitle": "ワンクリックで解約",
+            "noNotice": "事前通知は不要",
+            "reminderDayBefore": "前日にリマインド",
+            "proStarts": "Pro開始",
+            "unlimitedCoworkers": "コワーカー無制限",
+            "nextInvoice": "次回の請求",
+            "billedExclVat": "<billed></billed>（税抜）",
+            "trialEndsProStarts": "トライアル終了、Pro開始",
+            "chargedToday": "本日<billed></billed>を請求、コワーカー無制限",
+            "trialRunning": "トライアル中",
+            "zeroToday": "本日は$0",
+            "trialEnds": "トライアル終了",
+            "nothingCharged": "請求なし",
+            "reminder": "メールでリマインド",
+            "reminderDetail": "前日にお知らせするので、落ち着いて判断できます",
+            "firstCharge": "{charge}、それまでに解約すれば請求なし",
+            "trialStarts": "トライアル開始",
+            "trialStartsDetail": "本日は$0、コワーカー{agents}人とAI利用分の{credits, plural, other {#クレジット}}",
+            "proStartsDetail": "{charge}を請求、コワーカー無制限、毎月{credits, plural, other {#クレジット}}",
+            "restoreStarts": "復元開始",
+            "restoreDetail": "コワーカーは1分ほどで戻ります",
+            "installs": "インストール",
+            "placedCount": "{count, plural, other {コワーカー#人を配置}}",
+            "placedOnBoard": "ボードに配置"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "無料トライアルを開始",
+                "subtitle": "カードの登録が必要です。本日は$0です。それまでに解約しない限り、{date}に{price}が請求されます。",
+                "cta": "無料トライアルを開始",
+                "footnote": "本日は$0です。{date}より前に解約すれば請求されません。"
+            },
+            "trialCardless": {
+                "title": "Proにアップグレード",
+                "subtitle": "トライアル中に作成したものはすべてそのまま残り、稼働し続けます。",
+                "cta": "トライアルを終了して購読"
+            },
+            "trialCard": {
+                "title": "無料トライアル",
+                "subtitle": "本日のお支払いはありません。{date}に自動的にProが始まります。",
+                "subtitleWithReminder": "本日のお支払いはありません。{date}に自動的にProが始まり、前日にメールでお知らせします。",
+                "subtitleCancelled": "トライアルを解約しました。コワーカーは{date}まで稼働を続け、請求は発生しません。",
+                "cta": "今すぐProにアップグレード"
+            },
+            "trialCardPayNow": {
+                "title": "Proにアップグレード",
+                "subtitle": "トライアルではコワーカー{agents}人が稼働します。今すぐProを始めてコワーカーを無制限にするか、{date}にトライアルからProへ自動で切り替わるのを待つこともできます。",
+                "cta": "トライアルを終了してProを開始",
+                "footnote": "無料トライアルは本日で終了します。本日お支払いしない場合は、トライアルを続けてください。{date}に自動的にProが始まります。"
+            },
+            "creditLocked": {
+                "title": "{brand}クレジットはProに含まれます",
+                "titleCoworker": "Proで続ける",
+                "subtitle": "トライアルの{trialCredits, number}クレジットを使い切りました。Proには毎月{credits, plural, other {#クレジット}}が含まれ、いつでも追加できます。",
+                "subtitleCoworker": "{coworker}は中断したところから再開します。",
+                "cta": "トライアルを終了して購読",
+                "ctaCoworker": "支払って再開",
+                "payCta": "{amount}を支払って再開",
+                "footnote": "閉じても請求はされません。トライアルはそのまま続きます。"
+            },
+            "noPlan": {
+                "title": "Proを購読",
+                "subtitle": "コワーカー無制限、料金はひとつ。いつでも解約できます。",
+                "cta": "購読する"
+            },
+            "complimentary": {
+                "title": "Proを購読",
+                "subtitle": "このワークスペースは無償で提供されています。購読すると、さらにクレジットを追加できます。",
+                "cta": "購読する"
+            },
+            "paused": {
+                "title": "Proを再開",
+                "subtitle": "コワーカー、メモリ、ファイルはアーカイブされています。離れたときのままの状態で戻ります。",
+                "cta": "Proを再開"
+            },
+            "template": {
+                "title": "インストールするにはProが必要です",
+                "subtitle": "準備はできています。購読するとすぐにボードに追加されます。",
+                "cta": "購読する"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message}トライアルに変更はありません。",
+            "nothingCharged": "{message}請求は発生しておらず、トライアルに変更はありません。"
+        },
+        "usageBack": {
+            "trial": "トライアル",
+            "back": "戻る"
+        },
+        "pastInvoices": "過去の請求書",
+        "success": {
+            "plan": "プラン",
+            "planValue": "Pro · コワーカー無制限",
+            "nextInvoice": "次回の請求",
+            "backToBoard": "ボードに戻る",
+            "lastDayFallback": "トライアルの最終日",
+            "placeCoworkers": "{count}人のコワーカーを配置",
+            "placeOnBoard": "ボードに配置",
+            "startCoworker": "コワーカーを起動",
+            "paid": {
+                "title": "Proになりました",
+                "body": "領収書をメールでお送りします。"
+            },
+            "cardSaved": {
+                "title": "カードを保存しました",
+                "body": "トライアルは続きます。{date}にProが始まり、このカードに{charge}が請求されます。"
+            },
+            "trialStarted": {
+                "title": "トライアルが始まりました",
+                "body": "本日の請求はありません。それまでに解約しない限り、{date}に{charge}が請求されます。",
+                "cta": "コワーカーを作成"
+            },
+            "restoring": {
+                "title": "おかえりなさい",
+                "body": "ワークスペースを復元しています。コワーカーは1分ほどで起動します。"
+            },
+            "creditUnlocked": {
+                "body": "{coworker}はタスクを再開する準備ができています。領収書をメールでお送りします。",
+                "bodyNoCoworker": "コワーカーはタスクを再開する準備ができています。領収書をメールでお送りします。",
+                "credits": "クレジット",
+                "creditsValue": "毎月{credits, plural, other {#クレジット}}",
+                "coworkers": "コワーカー",
+                "coworkersValue": "無制限",
+                "resume": "タスクを再開"
+            }
+        },
+        "pay": {
+            "tryAgain": "再試行",
+            "trialRefused": "このカードはすでに無料トライアルを利用済みです",
+            "trialRefusedDescription": "購読は可能です。本日請求されます。",
+            "genericError": "問題が発生しました",
+            "acceptTerms": "先に利用規約に同意してください",
+            "updateFailed": "プランを更新できませんでした",
+            "stillUpdating": "プランを更新中です",
+            "pleaseWait": "お待ちください",
+            "freeFor": "{brand} Pro、{days}日間無料",
+            "subscribe": "{brand} Proを購読",
+            "dueToday": "本日のお支払い",
+            "perYear": "年額",
+            "perMonth": "月額",
+            "thenPerMonth": "その後は月額<amount></amount>（税抜）。",
+            "authorize": "購読することで、解約するまでRerunが請求することを承認したものとみなされます。"
+        },
+        "card": {
+            "exclVat": "税抜。税額はご住所から計算されます。",
+            "payLaterFootnote": "今お支払いいただくと無料トライアルは本日で終了し、解約するまでRerunが請求することを承認したものとみなされます。トライアルを最後まで続けますか？<later></later>",
+            "saving": "保存中…",
+            "payOn": "{date}に支払う",
+            "payOnLastDay": "最終日に支払う"
+        },
+        "cardOnFile": {
+            "back": "トライアル",
+            "title": "今日からProを開始",
+            "header": "トライアルを終了して{brand} Proを開始",
+            "tax": "税",
+            "taxFromAddress": "税（ご住所から計算）",
+            "dueToday": "本日のお支払い",
+            "change": "変更"
+        },
+        "cancelTrial": "トライアルを解約",
+        "referral": {
+            "trial": "トライアル",
+            "trialValue": "{days, plural, other {#日間無料}}",
+            "invitedBy": "{name}さんからの招待",
+            "invitedByFriend": "友だちからの招待",
+            "secondMonthFree": "2か月目無料"
+        },
+        "trial": {
+            "title": "無料トライアル",
+            "included": "含まれるもの",
+            "includedValue": "コワーカー{agents}人と{credits, plural, other {#クレジット}}",
+            "slots": "{count, plural, other {{provider}の枠 × #}}",
+            "slotPriceMonthly": "現在は$0、{date}から{amount}/月",
+            "slotPriceYearly": "現在は$0、{date}から{amount}/年",
+            "ends": "トライアル終了",
+            "reminder": "メールでリマインド",
+            "firstCharge": "初回請求",
+            "firstChargeValue": "{date}に<charge></charge>",
+            "cancelBefore": "{date}より前に解約すれば請求されません。それまでコワーカーは稼働を続けます。",
+            "continue": "トライアルを続ける"
+        },
+        "trialCancelled": {
+            "resumeFailed": "トライアルを再開できませんでした",
+            "title": "トライアル終了日",
+            "unit": "請求なし",
+            "body": "トライアルを解約しました。それまでコワーカーは稼働を続け、請求は発生しません。",
+            "resume": "トライアルを再開"
+        },
+        "paneError": "お支払いフォームを開けませんでした"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "月払い",
+            "yearly": "年払い",
+            "perYear": "<amount></amount>/年",
+            "perMonth": "<amount></amount>/月"
+        },
+        "features": {
+            "runs": "<b>実行回数無制限</b>、24時間365日",
+            "models": "<b>高性能なモデル</b>を利用可能",
+            "autopilot": "ビジネスを<b>自動運転</b>",
+            "trial": {
+                "agents": "トライアル中は<b>コワーカー{count}人</b>、Proでは無制限",
+                "teammates": "初日から<b>チーム</b>を招待",
+                "credit": "<b>AI利用分の{credits, plural, other {#クレジット}}</b>、その後は毎月{monthly, number}"
+            },
+            "pro": {
+                "agents": "<b>無制限のコワーカー</b>が稼働",
+                "teammates": "<b>チームメンバー全員</b>を招待",
+                "credit": "毎月<b>AI利用分の{credits, plural, other {#クレジット}}</b>"
+            },
+            "lifetime": {
+                "ownAi": "<b>お手持ちのAI</b>で稼働",
+                "credit": "必要なときに<b>{brand}クレジット</b>"
+            }
+        },
+        "plan": {
+            "title": "Proプラン",
+            "freeTrialLine": "無料トライアル、その後コワーカー無制限",
+            "freeTrialShort": "無料トライアル",
+            "unlimited": "コワーカー無制限",
+            "billedYearly": "年間<amount></amount>を一括請求",
+            "billedMonthly": "毎月請求",
+            "forDays": "{days}日間",
+            "perMonth": "月額"
+        },
+        "showTestimonial": "{company}を表示",
+        "quoted": "「{quote}」",
+        "cardOnFile": "登録済みのカード",
+        "promo": {
+            "add": "プロモーションコードを追加",
+            "label": "プロモーションコード",
+            "apply": "適用",
+            "remove": "プロモーションコードを削除"
+        },
+        "backToPlan": "プラン",
+        "terms": "<terms>利用規約</terms>に同意し、Rerunのサービスをすぐに開始することを依頼します。消費者である場合、サービスの開始をもって撤回権は消滅します。",
+        "lifetime": {
+            "title": "ライフタイムディール",
+            "line": "コワーカー無制限 · 1回払い",
+            "paidOnce": "1回払い",
+            "forGood": "ずっと使える"
+        },
+        "included": "含まれるもの（{count}）"
+    },
+    "stripe": {
+        "orPayWithCard": "またはカードで支払う",
+        "percentOff": "{percent}%オフ",
+        "amountOff": "{amount}オフ"
+    },
+    "perks": {
+        "feature": "機能",
+        "trial": "トライアル",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "AIの利用",
+                "trial": "{credits, plural, other {#クレジット}}（1回のみ）",
+                "pro": "毎月{credits, plural, other {#クレジット}}"
+            },
+            "coworkers": {
+                "title": "コワーカー",
+                "trial": "{count}人まで稼働",
+                "pro": "無制限"
+            },
+            "team": {
+                "title": "チームメンバー",
+                "trial": "あなたのみ",
+                "pro": "チーム全員を招待"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, other {#クレジット/月}}",
+            "coworkers": "コワーカー無制限",
+            "team": "チームを招待"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "解約画面を開けませんでした",
+            "remindFailed": "リマインダーを設定できませんでした",
+            "claimFailed": "特典を適用できませんでした",
+            "cancelFailed": "サブスクリプションを解約できませんでした",
+            "resumeFailed": "サブスクリプションを再開できませんでした",
+            "trialResumed": "トライアルを再開しました",
+            "subscriptionResumed": "サブスクリプションを再開しました"
+        },
+        "header": {
+            "goodbyeTitle": "まだ迷っていますか？{date}に決めましょう",
+            "goodbyeTrialDescription": "トライアルはそのまま続けてください。初回請求の前日にメールでお知らせします。",
+            "goodbyePaidDescription": "コワーカーの稼働を続けましょう。請求の1週間前にメールでお知らせするので、その時点でも解約できます。",
+            "sunkTrialTitle": "コワーカーのセットアップはもう完了しています",
+            "sunkTrialDescription": "大変な部分は終わりました。今やめると、コワーカーはその成果を使って働けなくなります。",
+            "sunkPaidTitle": "この期間の料金はお支払い済みです",
+            "sunkPaidDescription": "いずれにしても{date}まではご利用いただけます。使わなかったクレジットはそのまま失われます。",
+            "reasonTitle": "解約の理由を教えてください",
+            "reasonDescription": "ご自身の言葉でお聞かせください。何から改善すべきかの参考になります。",
+            "offerDescription": "プランとコワーカーは今のまま変わりません。",
+            "farewellTitle": "コワーカーは{date}に停止します",
+            "farewellDescription": "スケジュールは実行されなくなり、ワークスペースは一時停止されます。",
+            "claimedTitle": "続けていただきありがとうございます",
+            "claimedDescription": "コワーカーは一度も止まらずに働いています。",
+            "remindedTitle": "{date}にお知らせします",
+            "remindedDescription": "それまでは何も変わりません。コワーカーは働き続けます。",
+            "cancelledTitle": "解約が完了しました",
+            "cancelledDescription": "今後請求されることはありません。コワーカーは{date}まで働きます。"
+        },
+        "offerTitle": {
+            "too_expensive": "解約されるより、値下げさせてください",
+            "unused": "もう1か月試してみませんか",
+            "too_complex": "セットアップにもう1か月かけてみませんか",
+            "low_quality": "ご期待に沿えず申し訳ありません",
+            "missing_features": "毎週新しい機能をリリースしています",
+            "switched_service": "乗り換える前に",
+            "other": "解約する前に"
+        },
+        "comeback": {
+            "coming_back": "また戻ってきます！",
+            "maybe": "戻ってくるかもしれません。",
+            "not_coming_back": "たぶん戻りません。"
+        },
+        "reason": {
+            "field": "解約を決めた理由は何ですか？",
+            "placeholder": "一言で十分です",
+            "comebackField": "{brand}をまた使う予定はありますか？",
+            "missingComment": "解約の理由を簡単に教えてください",
+            "missingComeback": "また戻ってくる予定があるか教えてください",
+            "required": "解約の理由を簡単に教えてください。",
+            "tooLong": "{max, number}文字以内で入力してください。",
+            "notAReason": "理由として読み取れませんでした。解約を決めた理由は何ですか？"
+        },
+        "milestones": {
+            "youStay": "継続中",
+            "email": "メール",
+            "reminder": "リマインド",
+            "firstCharge": "初回請求",
+            "renewal": "更新"
+        },
+        "daysLeft": {
+            "trial": "トライアルは残り<days>{count, plural, other {#日}}</days>あります",
+            "paid": "プランは残り<days>{count, plural, other {#日}}</days>あります",
+            "runsSoFar": "{count, plural, other {これまでに<figure>#</figure>回実行}}",
+            "runsThisWeek": "{count, plural, other {今週<figure>#</figure>回実行}}"
+        },
+        "offerCard": {
+            "billedOn": "{date}に請求"
+        },
+        "offer": {
+            "trialHalf": {
+                "headline": "初月50%オフ",
+                "terms": "その後は{fullFrom}から月額{full}です。{endsOn}より前にメールでお知らせし、それまでは無料で解約できます。",
+                "claim": "50%オフを受け取る",
+                "claimed": "初回の請求は{endsOn}に{price}で、その後は月額{full}です。"
+            },
+            "nextMonth": {
+                "headline": "来月は$1",
+                "terms": "その後は{fullFrom}から月額{full}です。",
+                "termsWithAddons": "アドオンは月額{addons}のままです。その後は{fullFrom}から月額{full}です。",
+                "claim": "来月を$1で利用する",
+                "claimed": "次回の請求は{price}です。{fullFrom}から月額{full}に戻ります。"
+            }
+        },
+        "sunk": {
+            "paidCaption": "今月分、お支払い済み",
+            "creditsLeft": "残りのクレジット",
+            "runsThisMonth": "今月の実行回数",
+            "agents": "{count, plural, other {エージェント#体}}",
+            "agentsCaption": "セットアップ済みで、接続され、稼働中",
+            "creditsCaption": "{brand}クレジットの残り",
+            "runsSoFar": "これまでの実行回数",
+            "schedules": "スケジュール"
+        },
+        "remindMe": "{date}にリマインド",
+        "keepRunning": "コワーカーの稼働を続ける",
+        "keepCoworkers": "コワーカーを残す",
+        "saved": {
+            "title": "{date}まで保存されます",
+            "description": "メモリ、ファイル、スキルは保存されます。それまでに再度購読すれば、すべて元に戻ります。"
+        },
+        "done": {
+            "emailTitle": "{date}にメール",
+            "emailTrialDescription": "初回請求の前日にお送りします。必要であれば、そのメールから解約できます。",
+            "emailPaidDescription": "プランが{date}に更新される1週間前にお送りします。",
+            "activeTitle": "{date}まで有効",
+            "activeTrialDescription": "トライアルは最後まで続きます。請求は発生しません。",
+            "activePaidDescription": "それまではすべて通常どおり動きます。",
+            "changedMindTitle": "気が変わりましたか？",
+            "changedMindDescription": "{endsOn}より前に再開すれば、何も止まりません。それ以降も、ワークスペースは{keptUntil}まで保存されます。"
+        },
+        "buttons": {
+            "resumeTrial": "トライアルを再開",
+            "resumeSubscription": "サブスクリプションを再開",
+            "done": "完了",
+            "goBack": "戻る",
+            "continueToCancel": "解約を続ける",
+            "continue": "続ける",
+            "noThanks": "結構です",
+            "cancelTrial": "トライアルを解約",
+            "cancelSubscription": "サブスクリプションを解約"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "{brand}クレジット",
+            "subtitle": "コワーカーが{brand}のモデルと有料データに使用した分",
+            "addCredits": "クレジットを追加",
+            "startProNow": "今すぐProを開始",
+            "usedTrial": "使用済み · トライアルのクレジット",
+            "used": "使用済み",
+            "usedResets": "使用済み · {date}にリセット",
+            "usedOf": "{whole}クレジット中{used}",
+            "seeUsage": "使用状況を見る"
+        },
+        "outOfCredits": {
+            "trialTitle": "トライアルのクレジットを使い切りました",
+            "title": "クレジットを使い切りました",
+            "trialDescription": "コワーカーは{brand}のモデルや有料データを使用できません。Proには毎月{count, plural, other {#クレジット}}が含まれます。",
+            "description": "コワーカーは{brand}のモデルや有料データを使用できません。",
+            "descriptionUntil": "{date}まで、コワーカーは{brand}のモデルや有料データを使用できません。"
+        },
+        "switch": {
+            "label": "クレジットの使用を許可",
+            "on": "コワーカーは{brand}のモデルと有料データを使用できます。",
+            "off": "一時停止中です。コワーカーは{brand}のモデルや有料データを使用できません。"
+        },
+        "kind": {
+            "ai": "AIモデル",
+            "data": "有料データ"
+        },
+        "tier": {
+            "fast": "高速モデル",
+            "balanced": "バランスモデル",
+            "smart": "高性能モデル"
+        },
+        "bar": {
+            "aiSpent": "AIモデル · {figure}クレジット",
+            "dataSpent": "有料データ · {figure}クレジット",
+            "leftThisMonth": "今月の残り · {figure}クレジット",
+            "left": "残り · {figure}クレジット",
+            "topup": "追加分（有効期限なし） · {figure}クレジット"
+        },
+        "legendLeft": "残り",
+        "calls": "{count, plural, other {#回の呼び出し}}",
+        "otherCoworker": "その他",
+        "pace": {
+            "onTopup": "今月のクレジットを使い切りました。コワーカーは現在、追加分のクレジットを使用しています。残りは{figure}です。",
+            "runsOutBeforeTrialEnds": "このペースだと{date}ごろ、トライアル終了の{days, plural, other {#日}}前にクレジットがなくなります。",
+            "runsOutBeforeReset": "このペースだと{date}ごろ、リセットの{days, plural, other {#日}}前にクレジットがなくなります。"
+        },
+        "pane": {
+            "title": "クレジットの使用状況",
+            "loadFailed": "クレジットの使用状況を読み込めませんでした。しばらくしてからもう一度お試しください。",
+            "creditsUsed": "{figure}<muted>クレジット使用</muted>",
+            "periodLeft": "{start}から{end} · 残り{left}",
+            "perDay": "日別",
+            "pace": "ペース",
+            "nothingSpentTrial": "このトライアルではまだ使用していません。",
+            "nothingSpentPeriod": "この期間はまだ使用していません。",
+            "bySource": "ソース別",
+            "byCoworker": "コワーカー別",
+            "latestCharges": "最近の利用"
+        },
+        "chart": {
+            "spentSoFar": "これまでに<value>{figure}</value>を使用",
+            "ai": "AI <value>{figure}</value>",
+            "data": "データ<value>{figure}</value>",
+            "perDay": "1日あたりのクレジット",
+            "paceCaption": "これまでの使用量と、このペースでの見込み",
+            "monthly": "毎月{figure}",
+            "trialCredits": "トライアルのクレジット{figure}",
+            "topup": "+追加分{figure}",
+            "credits": "クレジット{figure}",
+            "today": "本日",
+            "trialEnds": "トライアル終了{date}",
+            "resets": "リセット{date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "プロフィール",
+                "email": {
+                    "find": "業務用メールアドレス",
+                    "verify": "メールアドレスの確認"
+                },
+                "phone": {
+                    "find": "電話番号"
+                },
+                "enrich": "人物プロフィール",
+                "identity": {
+                    "resolve": "LinkedInの照会"
+                }
+            },
+            "companies": {
+                "search": "企業",
+                "enrich": "企業プロフィール",
+                "similar": "類似企業の検索",
+                "jobs": {
+                    "search": "求人情報の検索"
+                },
+                "news": "企業ニュースの検索"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Googleの検索順位",
+                    "maps": "Googleマップの検索",
+                    "local": "ローカル検索順位",
+                    "news": "Googleニュースの検索"
+                },
+                "keywords": {
+                    "volume": "キーワードボリュームの確認",
+                    "ideas": "キーワード候補リスト",
+                    "trends": "トレンドグラフ"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "被リンクレポート",
+                    "list": "被リンクリスト"
+                },
+                "anchors": {
+                    "list": "アンカーテキストリスト"
+                },
+                "url": {
+                    "metrics": "ドメインオーソリティの確認"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "LinkedInのプロフィール",
+                    "posts": "LinkedInの投稿リスト"
+                },
+                "company": {
+                    "profile": "LinkedInの企業ページ"
+                },
+                "post": {
+                    "detail": "LinkedInの投稿",
+                    "comments": "LinkedInのコメントリスト",
+                    "reactions": "LinkedInのリアクションリスト"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "TikTokのプロフィール",
+                    "videos": "TikTokの動画リスト"
+                },
+                "search": {
+                    "users": "TikTokのアカウント検索",
+                    "videos": "TikTokの動画検索"
+                },
+                "video": {
+                    "detail": "TikTokの動画",
+                    "comments": "TikTokのコメントリスト"
+                },
+                "comment": {
+                    "replies": "TikTokの返信リスト"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Instagramのプロフィール",
+                    "posts": "Instagramの投稿リスト",
+                    "reels": "Instagramのリールリスト"
+                },
+                "search": {
+                    "users": "Instagramのアカウント検索",
+                    "reels": "Instagramのリール検索"
+                },
+                "hashtag": {
+                    "posts": "Instagramのハッシュタグ検索"
+                },
+                "post": {
+                    "detail": "Instagramの投稿",
+                    "comments": "Instagramのコメントリスト"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Xのプロフィール",
+                    "posts": "Xの投稿リスト"
+                },
+                "search": {
+                    "posts": "Xの検索"
+                },
+                "post": {
+                    "comments": "Xの返信リスト"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "YouTubeのチャンネル",
+                    "videos": "YouTubeの動画リスト"
+                },
+                "search": {
+                    "videos": "YouTubeの検索"
+                },
+                "video": {
+                    "detail": "YouTubeの動画",
+                    "comments": "YouTubeのコメントリスト"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Facebookページ",
+                    "posts": "Facebookの投稿リスト"
+                },
+                "post": {
+                    "comments": "Facebookのコメントリスト"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "サブレディットのフィード"
+                },
+                "post": {
+                    "detail": "Redditの投稿"
+                }
+            },
+            "video": {
+                "generate": "動画の秒数",
+                "sound": {
+                    "generate": "音声付き動画の秒数"
+                }
+            },
+            "music": {
+                "generate": "楽曲"
+            },
+            "image": {
+                "generate": "画像"
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "支払い情報を更新",
+            "freeTrial": "無料トライアル",
+            "upgrade": "アップグレード",
+            "daysLeft": "残り{count}日",
+            "underADayLeft": "残り1日未満"
+        },
+        "meter": {
+            "trialCredits": "トライアルのクレジット",
+            "credits": "クレジット",
+            "noTrialCreditsLeft": "トライアルのクレジットはありません",
+            "outOfCredits": "クレジットがありません",
+            "left": "残り{figure}",
+            "ariaUsed": "使用済みの{brand}クレジット"
+        }
+    },
+    "creditsBar": {
+        "used": "使用済みクレジット",
+        "resetsOn": "{date}にリセット"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "トライアル中はコワーカー{agents}人と{credits, plural, other {#クレジット}}。",
+        "chargeLine": "カードの登録が必要です。本日は$0です。それまでに解約しない限り、{date}に{price}が請求されます。",
+        "cardlessLine": "カードは不要、本日は$0です。月額{price}で続けるには、{date}より前にカードを追加してください。",
+        "startTrial": "{days}日間の無料トライアルを開始",
+        "subscribe": "月額{price}で購読",
+        "billedToday": "本日請求されます。いつでも解約できます。",
+        "trialUsed": "無料トライアルは利用済みです。本日請求され、いつでも解約できます。"
+    },
+    "startPlan": {
+        "trialFailed": "トライアルを開始できませんでした",
+        "trialStarted": "トライアルを開始しました"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "請求",
+            "home": {
+                "title": "請求",
+                "renews": "{brand} Pro · {date}に更新",
+                "ends": "{brand} Pro · {date}に終了",
+                "declined": "{brand} Pro · お支払いが拒否されました",
+                "trial": "無料トライアル · {count, plural, other {残り#日}}"
+            },
+            "plan": {
+                "title": "プランを管理",
+                "description": "請求方法とProに含まれるもの。",
+                "trialTitle": "{brand} Proを開始",
+                "trialDescription": "本日トライアルを終了し、設定したものはすべてそのまま使えます。"
+            },
+            "credits": {
+                "title": "{brand}クレジット",
+                "description": "{brand}のモデルと有料データの支払いに使われます。",
+                "trialDescription": "トライアルのクレジットはProの開始時に繰り越されます。"
+            },
+            "usage": {
+                "title": "クレジットの使用状況",
+                "description": "コワーカーが何にどれだけ使ったか。"
+            },
+            "machine": {
+                "title": "マシン",
+                "description": "ワークスペースに1台のマシンを、すべてのコワーカーで共有します。"
+            },
+            "apps": {
+                "title": "有料アプリ",
+                "description": "コワーカーが使うアカウントごとに1枠。"
+            },
+            "payment": {
+                "title": "お支払い",
+                "description": "請求先のカードと、請求書に記載される情報。"
+            },
+            "card": {
+                "replaceTitle": "カードを変更",
+                "addTitle": "カードを追加",
+                "payTitle": "カードを更新して支払う",
+                "description": "Stripeで保護されています。{brand}がカード情報を見ることはありません。"
+            },
+            "business": {
+                "title": "事業者情報",
+                "description": "今後のすべての請求書に記載されます。"
+            },
+            "invoices": {
+                "title": "請求書",
+                "description": "すべての請求をダウンロードできます。"
+            },
+            "referral": {
+                "title": "友だちを紹介",
+                "description": "友だちがProを購入すると、お二人とも1か月無料になります。"
+            },
+            "cancel": {
+                "title": "{brand} Proを解約",
+                "trialTitle": "トライアルを解約",
+                "description": "解約後の流れは以下のとおりです。"
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "有効期限：{date}",
+            "none": "登録済みのカードはありません"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "残り{count, plural, other {#クレジット}}です。",
+                "lowBody": "{brand}のモデルで動くコワーカーは、残高がゼロになると停止します。",
+                "addCredits": "クレジットを追加",
+                "endsTitle": "プランは{date}に終了します。",
+                "trialEndsTitle": "トライアルは{date}に終了します。",
+                "endsBody": "その後ワークスペースは一時停止され、{days}日間保存されます。",
+                "resumePro": "Proを再開",
+                "resumeTrial": "トライアルを再開",
+                "trialResumedTitle": "トライアルを再開しました",
+                "trialResumedBody": "{date}に自動的にProが始まります。",
+                "trialTitle": "{date}に{amount}、それまで請求はありません。",
+                "trialBody": "前日にメールでお知らせします。"
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "プランを管理",
+                "startPro": "今すぐProを開始",
+                "badge": {
+                    "monthly": "月払い",
+                    "yearly": "年払い",
+                    "trial": "トライアル",
+                    "declined": "お支払い拒否",
+                    "ends": "{date}に終了",
+                    "monthlyFrom": "{date}から月払い"
+                },
+                "monthlyRenews": "月額{amount} · {date}に更新",
+                "monthlyEnds": "月額{amount} · {date}に終了",
+                "yearlyRenews": "年額{amount} · {date}に更新",
+                "yearlyEnds": "年額{amount} · {date}に終了",
+                "trialLine": "{date}まで無料、その後は月額{amount}"
+            },
+            "credits": {
+                "title": "{brand}クレジット",
+                "add": "クレジットを追加",
+                "seeUsage": "使用状況を見る",
+                "details": "詳細",
+                "leftLabel": "残りのクレジット",
+                "month": "今月の{total}中{month}",
+                "monthAndPacks": "今月の{total}中{month} · パックから{packs}",
+                "trialLine": "トライアルのクレジット、Proの開始時に繰り越し",
+                "locked": {
+                    "pastDue": "先に拒否された請求をお支払いください。",
+                    "canceling": "クレジットを追加するにはProを再開してください。"
+                }
+            },
+            "machine": {
+                "title": "マシン",
+                "change": "サイズを変更",
+                "startPro": "今すぐProを開始",
+                "trialReason": "マシンサイズはProで選べます。選ぶには今すぐProを開始してください。",
+                "locked": {
+                    "pastDue": "先に拒否された請求をお支払いください。",
+                    "canceling": "マシンを変更するにはProを再開してください。"
+                },
+                "from": "{date}から{size}",
+                "usage": {
+                    "disk": "ディスク",
+                    "memory": "メモリ",
+                    "cpu": "CPU",
+                    "used": "{total}GB中{used}GB",
+                    "total": "{total}GB",
+                    "vcpus": "{count} vCPU"
+                }
+            },
+            "apps": {
+                "title": "有料アプリ",
+                "manage": "枠を管理",
+                "off": "オフ",
+                "slots": "{count} · {amount}"
+            },
+            "payment": {
+                "title": "お支払い",
+                "update": "更新",
+                "add": "カードを追加",
+                "noCard": "カードは未登録です"
+            },
+            "history": "履歴",
+            "allInvoices": "すべての請求書",
+            "noInvoice": "請求書はまだありません。",
+            "noInvoiceTrial": "請求書はまだありません。最初の請求書はProの開始時に発行されます。",
+            "refer": "友だちを紹介",
+            "referEarned": "友だちを紹介 · {count, plural, other {#か月分を獲得}}",
+            "cancelPlan": "プランを解約",
+            "cancelTrial": "トライアルを解約"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "毎月請求",
+            "billedYearly": "年間<amount></amount>を請求",
+            "perMonth": "<amount></amount><unit> / 月</unit>",
+            "included": {
+                "coworkers": "コワーカーもシートも無制限",
+                "machine": "専用のプライベートマシン",
+                "credits": "毎月{credits} {brand}クレジット",
+                "apps": "ライブラリのすべてのアプリ、お手持ちのAIまたは当社のAI",
+                "api": "{brand} API、実行回数無制限"
+            },
+            "yearlySaves": "年払いにすると、プラン料金が年間{amount}お得になります。アプリの枠の料金は変わりません。",
+            "proMonthly": "{brand} Pro（月払い）",
+            "proYearly": "{brand} Pro（年払い）",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "今期の未使用分",
+            "dueToday": "本日のお支払い（税込）",
+            "startPro": "トライアルを終了してProを開始",
+            "switchYearly": "年払いに切り替え",
+            "keepTrial": "またはトライアルを続ける：{date}に自動的にProが始まります。",
+            "yearStartsToday": "本日から1年間が始まります。今期の未使用分は差し引かれます。",
+            "acceptTerms": "先に利用規約に同意してください",
+            "until": "{date}まで",
+            "from": "{date}から",
+            "yearlyAt": "年払い · {amount}",
+            "monthlyAt": "月額{amount}",
+            "switchOn": "{date}に切り替え",
+            "nothingToday": "本日のお支払いはありません。お支払い済みの1年間は最後まで続きます。",
+            "pendingSwitch": "{date}から月払いに切り替わります。",
+            "keepYearly": "年払いを続ける",
+            "yourRenewal": "次回の更新日",
+            "locked": {
+                "pastDue": "請求方法を変更する前に、拒否された請求をお支払いください。",
+                "canceling": "請求方法を変更する前に、Proを再開してください。"
+            },
+            "success": {
+                "proTitle": "Proへようこそ",
+                "proBody": "トライアルが終了し、本日からProが始まりました。停止していたコワーカーも再び稼働します。",
+                "yearlyTitle": "年払いになりました",
+                "yearlyBody": "本日から1年間が始まり、{date}に更新されます。",
+                "monthlyTitle": "{date}から月払い",
+                "monthlyBody": "年間プランは最後まで続き、その後月払いに切り替わります。",
+                "keptYearlyTitle": "年払いを継続します",
+                "keptYearlyBody": "プランは{date}に年払いで更新されます。"
+            }
+        },
+        "credits": {
+            "leftLabel": "残りのクレジット",
+            "ownAi": "お手持ちのAIで動くコワーカーはクレジットを消費しません。",
+            "thisMonth": "今月",
+            "thisMonthResets": "今月、{date}にリセット",
+            "monthOf": "{total}中{left}",
+            "fromPacks": "パック分、有効期限なし",
+            "packs": "クレジットパック",
+            "packLine": "{count, plural, other {#クレジット}}で{price}、1回払い",
+            "lessAria": "1パック減らす",
+            "moreAria": "1パック増やす",
+            "addsCredits": "+<n></n>{count, plural, other {クレジット}}",
+            "seeUsage": "使用状況を見る",
+            "pay": "<amount></amount>を支払う",
+            "payOnStripe": "Stripeで支払う",
+            "chargedOnce": "1回のみの請求です。クレジットはすぐに追加されます。",
+            "checkoutFootnote": "安全なStripeのページでお支払い後、こちらに戻ります。",
+            "acceptTerms": "先に利用規約に同意してください",
+            "trialLeft": "トライアルの{trial}クレジットの残りです。Proでは毎月{monthly}クレジットが追加されます。",
+            "packsAfterTrial": "クレジットパックはProの開始後に購入できます。",
+            "startPro": "今すぐProを開始",
+            "locked": {
+                "pastDue": "先に拒否された請求をお支払いください。",
+                "canceling": "クレジットを追加するにはProを再開してください。"
+            },
+            "success": {
+                "title": "{count, plural, other {#クレジットを追加しました}}",
+                "body": "現在のクレジットは{count, plural, other {#クレジット}}です。",
+                "chargedTo": "{card}に請求"
+            }
+        },
+        "usage": {
+            "lastDays": "{count, plural, =1 {過去1日} other {過去#日間}} · {credits}クレジット",
+            "byCoworker": "コワーカー別",
+            "empty": "この期間はまだ使用していません。"
+        },
+        "apps": {
+            "inUse": "{count, plural, other {#枠}}中{used}枠を使用中",
+            "noSlotMonthly": "枠なし · 月額{price}",
+            "noSlotYearly": "枠なし · 年額{price}",
+            "freeUntil": "{date}まで1枠無料",
+            "lessAria": "{app}の枠を1つ減らす",
+            "moreAria": "{app}の枠を1つ増やす",
+            "loading": "使用中のアカウントを確認しています…",
+            "disconnectFirst": "先に{app}のアカウントを切断してください。",
+            "trialOneSlot": "トライアルでは1枠のみ使えます。追加するにはProを開始してください。",
+            "trialKeepsSlot": "トライアルの枠はProの開始まで残ります。",
+            "connectHint": "アカウントはアプリ自体から接続します。1アカウントで1枠を使います。",
+            "cantRemoveUsed": "アカウントが接続された枠は削除できません。先にアカウントを切断してください。",
+            "addedLine": "{app}、+{count, plural, other {#枠}}",
+            "removedLine": "{app}、-{count, plural, other {#枠}}",
+            "newTotal": "新しい合計",
+            "dueToday": "本日のお支払い（今期の残り期間分）",
+            "dueTodayTrial": "本日のお支払い（トライアル中）",
+            "removedNote": "削除した枠は{date}までプランに残ります。",
+            "addAndPay": "{count, plural, other {#枠}}を追加 · <amount></amount>を支払う",
+            "save": "保存",
+            "acceptTerms": "先に利用規約に同意してください",
+            "yourRenewal": "次回の更新日",
+            "locked": {
+                "pastDue": "枠を変更する前に、拒否された請求をお支払いください。",
+                "canceling": "枠を変更する前に、Proを再開してください。"
+            },
+            "success": {
+                "title": "枠を更新しました",
+                "addedBody": "アプリから新しいアカウントを接続すると、枠を使えるようになります。",
+                "removedBody": "この枠は{date}にプランから外れます。"
+            }
+        },
+        "payment": {
+            "card": "カード",
+            "replace": "変更",
+            "add": "追加",
+            "everyCharge": "すべての請求はこのカードに行われます。",
+            "onInvoices": "請求書の記載内容",
+            "edit": "編集",
+            "company": "会社名",
+            "country": "国",
+            "taxId": "VAT番号または納税者番号",
+            "saveCard": "カードを保存",
+            "saveAndPay": "カードを保存して{amount}を支払う",
+            "cardFootnote": "今後の請求はこのカードに行われます。",
+            "invoiceOf": "{date}の請求書",
+            "success": {
+                "cardTitle": "カードを保存しました",
+                "cardBody": "今後の請求はこのカードに行われます。",
+                "paidTitle": "お支払いを受け付けました",
+                "paidBody": "ワークスペースは通常どおりに戻りました。",
+                "detailsTitle": "情報を保存しました",
+                "numberRemovedTitle": "番号を削除しました",
+                "detailsBody": "今後の請求書に記載されます。"
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "{size}マシン",
+            "storage": "{count, plural, =1 {ストレージパック} other {ストレージパック × #}}",
+            "appSlots": "{count, plural, =1 {{app}} other {{app} × #}}",
+            "creditPacks": "{count, plural, =1 {クレジットパック} other {クレジットパック × #}}",
+            "prorated": "{items}（日割り）",
+            "other": "請求書",
+            "paid": "支払い済み",
+            "unpaid": "未払い",
+            "download": "請求書をダウンロード"
+        },
+        "invoices": {
+            "empty": "請求書はまだありません。",
+            "emptyTrial": "請求書はまだありません。最初の請求書はProの開始時に発行されます。"
+        },
+        "referral": {
+            "monthsEarned": "獲得した無料期間",
+            "takenOff": "次回のProの請求から差し引かれます。"
+        },
+        "cancel": {
+            "periodEnd": "期間の終了日",
+            "trial": {
+                "nothingCharged": "請求は発生しません。",
+                "keepRunning": "コワーカーはトライアル終了まで、あと{count, plural, other {#日}}稼働を続けます。",
+                "saved": "その後ワークスペースは一時停止され、{days}日間保存されます。"
+            },
+            "paid": {
+                "keepRunning": "コワーカーは{date}まで稼働を続けます。",
+                "pauses": "その後スケジュールは停止し、ワークスペースは一時停止されます。",
+                "saved": "コワーカー、メモリ、スキル、ファイルは{days}日間保存されます。",
+                "restart": "いつでもProを再開して、中断したところから続けられます。"
+            },
+            "keep": "現在のプランを維持",
+            "cancelPlan": "プランを解約",
+            "cancelTrial": "トライアルを解約"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "カードを追加、本日は{amount}",
+        "addCard": "カードを追加"
+    },
+    "machine": {
+        "sizes": {
+            "small": "スモール",
+            "medium": "ミディアム",
+            "large": "ラージ"
+        },
+        "current": "現在",
+        "included": "プランに含まれる",
+        "extraMonthly": "+{amount} / 月",
+        "extraYearly": "+{amount} / 月、年払い",
+        "specs": {
+            "disk": "ストレージ{gb}GB",
+            "memory": "メモリ{gb}GB",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {バックアップなし} other {#日分のバックアップ}}"
+        },
+        "storage": {
+            "title": "追加ストレージ",
+            "line": "1パックあたり+{gb}GB、月額{amount}",
+            "less": "ストレージパックを1つ減らす",
+            "more": "ストレージパックを1つ増やす",
+            "max": "最大{count}パックまで。"
+        },
+        "trialReason": "マシンサイズはProで選べます。選ぶには今すぐProを開始してください。",
+        "lifetimeTrialReason": "アプリのトライアルはまだ続いています。終了後にマシンサイズを選んでください。",
+        "startPro": "今すぐProを開始",
+        "locked": {
+            "pastDue": "先に拒否された請求をお支払いください。",
+            "canceling": "マシンを変更するにはProを再開してください。"
+        },
+        "yourRenewal": "次回の更新日",
+        "tooFull": "マシンには{used}GBのデータがあり、{size}GBには収まりません。",
+        "acceptTerms": "先に利用規約に同意してください",
+        "nothingToday": "本日のお支払いはありません。",
+        "rows": {
+            "storage": "ストレージ",
+            "memory": "メモリ",
+            "processor": "プロセッサ",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "本日のお支払い",
+            "until": "{date}まで",
+            "from": "{date}から",
+            "machine": "{size}、{disk}GB",
+            "monthly": "毎月",
+            "perMonth": "月額{amount}"
+        },
+        "notes": {
+            "restart": "コワーカーが稼働していないタイミングで、マシンが1回だけ再起動します（1分未満）。ファイル、コワーカー、チャットはそのまま残ります。",
+            "diskLive": "ディスクはその場で拡張されます。再起動はありません。",
+            "partLater": "減らした分は{date}まで使えます。",
+            "move": "{date}に、ワークスペースはそのサイズの新しいマシンに移動します。数分間オフラインになりますが、すべてがそのまま移行されます。",
+            "pending": "{date}に、マシンは{size}（{disk}GB）に変わります。維持するには、現在のサイズを選んでください。",
+            "resizing": "マシンのサイズを変更しています。数分で準備が整います。",
+            "diskUsed": "ディスク使用量：{total}GB中{used}GB。大きなマシンにすると、ファイル用の容量が増え、同時に稼働できるコワーカーも増えます。",
+            "lifetimeCheckout": "本日から、アプリの枠と一緒に毎月請求されます。",
+            "lifetimeProrated": "今月の残り期間分を本日請求し、その後はアプリの枠と一緒に毎月請求します。"
+        },
+        "cta": {
+            "upgrade": "アップグレード · <amount></amount>を支払う",
+            "upgradePlain": "アップグレード",
+            "keep": "{size}を維持",
+            "switchOn": "{date}に切り替え",
+            "subscribe": "購読する · 月額{amount}"
+        },
+        "success": {
+            "upTitle": "{size}マシンを準備中",
+            "upBody": "数分以内にマシンが拡張されます。",
+            "keptTitle": "{size}マシンを維持しました",
+            "keptBody": "請求額に変更はありません。",
+            "downTitle": "{date}から{size}マシン",
+            "downBody": "それまでは大きいマシンをご利用いただけます。"
+        },
+        "lifetimeTitle": "マシン"
+    }
+}

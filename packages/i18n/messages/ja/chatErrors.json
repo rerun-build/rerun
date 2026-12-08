@@ -1,0 +1,92 @@
+{
+    "generic": "問題が発生しました。メッセージをもう一度送信してください。",
+    "modelAtCapacity": {
+        "title": "モデルの処理能力が上限です",
+        "message": "現在このモデルには空きがありません。しばらくしてから再試行するか、別のモデルを選択してください。"
+    },
+    "opencodePrivacy": {
+        "title": "OpenCodeの設定によりブロックされました",
+        "region": "お使いのOpenCodeアカウントでは、ヨーロッパと米国でホストされているモデルしか使用できません。OpenCodeコンソールのPrivacyでGlobalを選択するか、別のモデルを選択してください。",
+        "training": "お使いのOpenCodeアカウントでは、送信された内容で学習するモデルが拒否されます。OpenCodeコンソールのPrivacyで許可するか、別のモデルを選択してください。"
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Anthropicキーがワークスペースに紐づいていません",
+        "message": "このキーは、Anthropic組織のすべてのワークスペースで有効です。Anthropic Consoleでいずれかのワークスペース内にキーを作成してから、再接続してください。"
+    },
+    "titles": {
+        "budget": "{brand}のクレジットを使い切りました",
+        "unauthorized": "接続がサインアウトされました",
+        "overloaded": "プロバイダーが過負荷です",
+        "context_window": "会話が長すぎます",
+        "provider_error": "モデルが応答できませんでした",
+        "thinking_replay": "実行を続行できませんでした",
+        "interrupted": "実行が中断されました",
+        "run_in_flight": "この会話はまだ処理中です",
+        "session_gone": "会話を利用できません",
+        "session_archived": "スレッドはアーカイブ済みです",
+        "machine_memory": "マシンのメモリ不足",
+        "machine_disk": "マシンのディスクがいっぱいです",
+        "machine_busy": "マシンが混み合っています",
+        "machine_starting": "マシンを起動中"
+    },
+    "messages": {
+        "budget": "今期の{brand}のクレジットを使い切りました。クレジットを追加するか、毎月のリセットをお待ちください。",
+        "unauthorized": "コワーカーが実行できるよう、この接続に再度サインインする必要があります。",
+        "overloaded": "現在プロバイダーが過負荷です。しばらくしてから再試行してください。",
+        "context_window": "この会話はもうモデルに収まりません。もう一度送信しても同じ制限にかかります。より大きなコンテキストウィンドウを持つモデルに切り替えるか、新しい会話を始めてください。",
+        "provider_error": "モデルプロバイダーがこのリクエストを拒否しました。もう一度送信しても同じ結果になります。続けるには別のモデルに切り替えてください。",
+        "thinking_replay": "エンジンがこのターンを、モデルプロバイダーが受け付けない形で再実行しました。これはモデルではなくエンジンの不具合のため、モデルを切り替えても解決しません。再試行し、繰り返し発生する場合はエンジンを更新してください。",
+        "interrupted": "実行が完了する前に中断されました。",
+        "session_gone": "このコワーカーはこの会話にアクセスできなくなったため、メッセージは送信されませんでした。続けるには新しい会話を始めてください。",
+        "session_archived": "このスレッドはアーカイブ済みのため、メッセージは送信されませんでした。ここで続けるには復元してください。",
+        "machine_memory": "マシンのメモリがいっぱいになり、コマンドが停止されました。コワーカーが不要になったブラウザを閉じるか、作業を小さなステップに分けるか、より大きなマシンに移行してください。",
+        "machine_disk": "マシンのディスクがいっぱいのため、これ以上保存できません。コワーカーが不要になったファイルを削除するか、ストレージを追加してください。",
+        "machine_busy": "マシンで同時に多くの処理が動いていたため、時間内に応答できませんでした。しばらくしてから再試行するか、より大きなマシンに移行してください。",
+        "machine_starting": "マシンを再起動中で、まだ準備ができていません。しばらくしてから再試行してください。"
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "使用量の上限に達しました",
+            "modelUnavailable": "{model}は利用できません",
+            "anyModelUnavailable": "モデルを利用できません",
+            "modelNotInPlan": "{model}は{plan}プランに含まれていません",
+            "anyModelNotInPlan": "このモデルは{plan}プランに含まれていません",
+            "credits": "{plan}の使用クレジットを使い切りました",
+            "spend": "{plan}の支出上限に達しました",
+            "window": "{plan}の{window, select, weekly {週間} other {月間}}上限に達しました",
+            "model": "{plan}の{model}の上限に達しました",
+            "claudeSession": "{plan}のセッション上限に達しました",
+            "usage": "{plan}の使用量上限に達しました",
+            "opencodeCredits": "OpenCodeのクレジットを使い切りました",
+            "opencodeNoGo": "OpenCode Goのサブスクリプションがありません",
+            "opencodeWindow": "OpenCode Goの{window, select, weekly {週間} other {月間}}上限に達しました",
+            "opencode": "OpenCode Goの上限に達しました",
+            "openaiCredits": "OpenAI APIのクレジットを使い切りました",
+            "anthropicCredits": "Anthropic APIのクレジットを使い切りました",
+            "grokNoSubscription": "Grokのサブスクリプションがありません"
+        },
+        "messages": {
+            "openaiCredits": "OpenAI APIアカウントのクレジットが残っていません。platform.openai.comでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
+            "anthropicCredits": "Anthropic APIアカウントのクレジットが残っていません。Anthropic ConsoleのBillingでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
+            "grokNoSubscription": "このxAIアカウントには、Grok Buildを含むGrokのサブスクリプションがありません。grok.comで登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
+            "chatgptCredits": "ChatGPTワークスペースのクレジットが残っていません。ChatGPTでクレジットを追加するかオーナーに依頼するか、このコワーカーを別のモデルに切り替えてください。",
+            "chatgptSpend": "ChatGPTワークスペースが支出上限に達しました。オーナーが上限を引き上げられます。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "opencodeCredits": "Consoleのクレジットが残っていません。opencode.aiでクレジットを追加するか、Goのモデルを選択して続けてください。",
+            "opencodeNoGo": "このOpenCodeキーには有効なGoのサブスクリプションがないため、無料のものも含めすべてのGoモデルが拒否されます。OpenCode Goに登録するか、Consoleのモデルまたは別のプロバイダーを選択してください。",
+            "opencodeWindowResets": "OpenCode Goプランが{window, select, weekly {週間} monthly {月間} other {5時間}}の上限に達しました。リセット日時は{resetsAt}です。それまではConsoleのモデルか別のプロバイダーに切り替えてください。",
+            "opencodeWindow": "OpenCode Goプランが{window, select, weekly {週間} monthly {月間} other {5時間}}の上限に達しました。リセットされるまで、Consoleのモデルか別のプロバイダーに切り替えてください。",
+            "modelUnavailable": "この接続では{model}を実行できません。続けるには別のモデルを選択してください。",
+            "anyModelUnavailable": "この接続ではこのモデルを実行できません。続けるには別のモデルを選択してください。",
+            "modelNotInPlan": "{plan}プランには{model}が含まれていません。続けるには別のモデルを選択してください。",
+            "anyModelNotInPlan": "{plan}プランにはこのモデルが含まれていません。続けるには別のモデルを選択してください。",
+            "usageLimit": "このサブスクリプションは使用量の上限に達しました。別のモデルに切り替えるか、上限がリセットされるまでお待ちください。",
+            "credits": "{plan}プランの使用クレジットを使い切りました。続けるには、プランに含まれるモデルを選択してください。",
+            "spend": "組織が{plan}の月間支出上限に達しました。管理者が上限を引き上げられます。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "weeklyResets": "{plan}プランが週間上限に達しました。リセット日時は{resetsAt}です。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "weekly": "{plan}プランが週間上限に達しました。週が切り替わるまで、このコワーカーを別のモデルに切り替えてください。",
+            "model": "{plan}プランが{model}の上限に達しました。{plan}の他のモデルは引き続き使えるので、そのいずれかに切り替えてください。",
+            "sessionResets": "{plan}プランの現在の使用枠を使い切りました。{resetsAt}に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "session": "{plan}プランの現在の使用枠を使い切りました。自動的に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。"
+        }
+    }
+}

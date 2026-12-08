@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "{name}のデスクトップ",
+        "titleFallback": "デスクトップ",
+        "description": "このコワーカーが作業する画面です。ここで行った操作は、あとでコワーカーが確認できます。",
+        "takeoverDescription": "コワーカーのブラウザを操作しています。コワーカーが作業を続けられるようになったら「完了」を押してください。",
+        "takeoverHoldsBrowser": "このリクエストのために、コワーカーのブラウザがすでに開いています。",
+        "clipboardDenied": "ブラウザが{brand}にクリップボードの読み取りを許可しませんでした。",
+        "disconnectedDescription": "マシンとの接続が切れました。マシン上のデータは失われていません。",
+        "reconnect": "再接続",
+        "tryAgain": "再試行"
+    },
+    "screen": {
+        "connecting": "画面に接続しています...",
+        "unavailable": "画面を利用できません",
+        "wentAway": "画面の接続が切れました",
+        "resize": "画面サイズを変更"
+    },
+    "notch": {
+        "browser": "ブラウザ",
+        "closeBrowser": "ブラウザを閉じる",
+        "files": "ファイル",
+        "terminal": "ターミナル",
+        "paste": "貼り付け",
+        "done": "完了",
+        "close": "閉じる"
+    },
+    "screenCard": {
+        "openBrowser": "ブラウザを開く",
+        "takeControl": "操作する"
+    },
+    "typing": {
+        "placeholder": "画面に入力",
+        "send": "入力",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Delete",
+            "return": "Return"
+        }
+    }
+}

@@ -1,0 +1,145 @@
+{
+    "menu": {
+        "app": {
+            "about": "{name}について",
+            "hide": "{name}を隠す",
+            "hideOthers": "ほかを隠す",
+            "showAll": "すべてを表示",
+            "quit": "{name}を終了",
+            "checkForUpdates": "アップデートを確認…",
+            "changeServer": "サーバーを変更…"
+        },
+        "file": {
+            "title": "ファイル",
+            "closeWindow": "ウインドウを閉じる",
+            "newWindow": "新規ウインドウ"
+        },
+        "edit": {
+            "title": "編集",
+            "undo": "取り消す",
+            "redo": "やり直す",
+            "cut": "カット",
+            "copy": "コピー",
+            "paste": "ペースト",
+            "pasteAndMatchStyle": "ペーストしてスタイルを合わせる",
+            "delete": "削除",
+            "selectAll": "すべてを選択",
+            "find": "検索…"
+        },
+        "view": {
+            "title": "表示",
+            "reload": "再読み込み",
+            "forceReload": "強制再読み込み",
+            "toggleDevTools": "開発者ツールの表示切り替え",
+            "actualSize": "実際のサイズ",
+            "zoomIn": "拡大",
+            "zoomOut": "縮小",
+            "toggleFullScreen": "フルスクリーンの切り替え"
+        },
+        "window": {
+            "title": "ウインドウ",
+            "minimize": "しまう",
+            "zoom": "拡大/縮小",
+            "front": "すべてを手前に移動"
+        },
+        "help": {
+            "title": "ヘルプ",
+            "docs": "ドキュメント"
+        }
+    },
+    "offline": {
+        "title": "Rerunに接続できません",
+        "body": "接続を確認してください。アプリは{host}に自動で再接続します。",
+        "unavailable": "{host}が現在応答していません。アプリが自動で再試行します。",
+        "retry": "再試行"
+    },
+    "incompatible": {
+        "title": "続けるにはRerunをアップデートしてください",
+        "body": "このバージョンのアプリは{host}に対して古すぎます。",
+        "download": "最新バージョンをダウンロード",
+        "downloading": "アップデートをダウンロード中… {percent}%",
+        "restart": "再起動してアップデート"
+    },
+    "unload": {
+        "message": "このページを離れますか？",
+        "detail": "コワーカーが作業中か、保存されていない変更のあるファイルがあります。",
+        "leave": "離れる",
+        "stay": "留まる"
+    },
+    "find": {
+        "placeholder": "ページ内を検索",
+        "matches": "{active}/{total}",
+        "noMatches": "結果なし",
+        "previous": "前の一致",
+        "next": "次の一致",
+        "close": "閉じる"
+    },
+    "server": {
+        "title": "サーバーに接続",
+        "description": "使用しているRerunサーバーのアドレスを入力してください。",
+        "label": "サーバーのアドレス",
+        "connect": "接続",
+        "invalid": "rerun.example.comのようなアドレスを入力してください。",
+        "unreachable": "このアドレスから応答がありません。",
+        "notRerun": "このアドレスはRerunサーバーではありません。",
+        "tooOld": "このサーバーにはバージョン{version}以降のアプリが必要です。",
+        "insecure": "このアドレスは暗号化されていません。サーバーがこのコンピューター上で動いている場合を除き、https://を使用してください。",
+        "useRerunCloud": "Rerun Cloudを使用",
+        "cancel": "キャンセル"
+    },
+    "updates": {
+        "upToDate": "最新の状態です",
+        "upToDateDetail": "Rerun {version}が最新バージョンです。",
+        "failed": "アップデートを確認できませんでした",
+        "readyToInstall": "Rerun {version}をインストールする準備ができました",
+        "readyDetail": "アップデートを完了するため、アプリが再起動します。",
+        "restartNow": "今すぐ再起動",
+        "later": "あとで"
+    },
+    "tray": {
+        "open": "{name}を開く",
+        "waiting": "{count, plural, other {#件があなたを待っています}}",
+        "openAtLogin": "ログイン時に開く",
+        "stillRunning": "{name}はここで動作し続けます。終了するにはこのアイコンから操作してください。",
+        "quickAsk": "クイック質問",
+        "quickAskVoice": "音声でクイック質問"
+    },
+    "context": {
+        "addToDictionary": "辞書に追加",
+        "openLink": "ブラウザでリンクを開く",
+        "copyLink": "リンクをコピー",
+        "copyImage": "画像をコピー",
+        "saveImage": "画像を保存"
+    },
+    "computer": {
+        "defaultName": "マイコンピューター",
+        "chooseFolder": "コワーカーが作業するフォルダを選択",
+        "trayOnline": "このコンピューター：オンライン",
+        "trayOffline": "このコンピューター：オフライン",
+        "trayPaused": "このコンピューター：一時停止中",
+        "trayJobs": "{count, plural, other {このコンピューター：#件のジョブを実行中}}",
+        "stopScreen": "画面操作を停止",
+        "pause": "このコンピューターでコワーカーを一時停止",
+        "resume": "このコンピューターでコワーカーを再開",
+        "quitWithJobs": "{count, plural, other {このコンピューターでコワーカーのジョブが#件実行中です}}",
+        "quitWithJobsDetail": "Rerunを終了すると停止します。実行を続けるには、代わりにウインドウを閉じてください。",
+        "quitAnyway": "終了する",
+        "keepRunning": "実行を続ける"
+    },
+    "screen": {
+        "using": "<name>{coworker}</name>が{app}を使用中",
+        "stop": "停止",
+        "takenBack": "操作を取り戻しました · {coworker}は停止しました",
+        "done": "{coworker}の作業が完了 · 画面を操作できます",
+        "hint": "マウスを動かすか<keys></keys>を押すと操作を取り戻せます"
+    },
+    "dock": {
+        "collapse": "折りたたむ",
+        "expand": "展開",
+        "moveLeft": "左端に移動",
+        "moveRight": "右端に移動",
+        "hide": "ドックを隠す",
+        "hideCoworker": "{name}をドックから隠す",
+        "showInDock": "ドックに表示"
+    }
+}

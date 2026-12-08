@@ -1,0 +1,145 @@
+{
+    "preferences": {
+        "title": "環境設定",
+        "close": "閉じる",
+        "yourAccount": "アカウント",
+        "workspace": "ワークスペース",
+        "aiProviders": "AIプロバイダー",
+        "appearance": "外観",
+        "appearanceSystem": "システム",
+        "appearanceLight": "ライト",
+        "appearanceDark": "ダーク",
+        "coworkers": "コワーカー",
+        "groupRecent": "最近",
+        "groupByBox": "Box別",
+        "openLinksIn": "リンクを開く場所",
+        "linksBrowser": "ブラウザ",
+        "linksRerun": "Rerun",
+        "language": "言語",
+        "notifications": "通知",
+        "pushOff": "プッシュオフ",
+        "support": "サポート",
+        "contactSupport": "サポートに連絡",
+        "privacy": "プライバシーポリシー",
+        "terms": "利用規約",
+        "about": "このアプリについて",
+        "version": "バージョン",
+        "environment": "環境",
+        "signOut": "サインアウト",
+        "deleteAccount": "アカウントを削除",
+        "server": "サーバー"
+    },
+    "notifications": {
+        "title": "通知",
+        "saveFailed": "保存できませんでした",
+        "tryAgainShortly": "しばらくしてからもう一度お試しください。",
+        "loadFailed": "設定を読み込めませんでした。しばらくしてからもう一度お試しください。",
+        "push": {
+            "label": "プッシュ通知",
+            "off": "オフ",
+            "turnOn": "オンにする",
+            "openSettings": "{platform, select, android {Androidの設定を開く} other {iOSの設定を開く}}",
+            "footnote": "{platform, select, android {プッシュがオンになるまで、以下の通知はこのスマートフォンに届きません。} other {プッシュがオンになるまで、以下の通知はこのiPhoneに届きません。}}",
+            "workspaceOn": "{platform, select, android {このスマートフォンは{workspace}の通知を受け取ります。ワークスペースごとに個別のスイッチがあります。} other {このiPhoneは{workspace}の通知を受け取ります。ワークスペースごとに個別のスイッチがあります。}}",
+            "workspaceOff": "{platform, select, android {ここでプッシュをオンにするまで、{workspace}の通知はこのスマートフォンに届きません。} other {ここでプッシュをオンにするまで、{workspace}の通知はこのiPhoneに届きません。}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "コワーカーからのメッセージ",
+                "description": "コワーカーがあなたを必要としているとき、または伝えたいことがあるとき。"
+            },
+            "silent": {
+                "name": "完了したタスク",
+                "description": "コワーカーがタスクを終えたとき。音は鳴りません。"
+            },
+            "crew": {
+                "name": "稼働中のチーム",
+                "description": "誰が作業中で、誰があなたを必要としているか。続いている間は上部に表示されます。"
+            }
+        },
+        "scopeTitle": "通知する内容",
+        "recommended": "おすすめ",
+        "scopes": {
+            "everything": {
+                "label": "すべて",
+                "detail": "誰が開始したかに関係なく、ワークスペース内のすべての実行。"
+            },
+            "mine": {
+                "label": "自分の実行とフォロー中のもの",
+                "detail": "自分が開始した実行、参加中の会話、フォロー中のコワーカー。"
+            },
+            "needed": {
+                "label": "自分が必要なときだけ",
+                "detail": "自分の実行での質問、承認、エラー。完了した実行は通知しません。"
+            },
+            "nothing": {
+                "label": "なし",
+                "detail": "受信トレイは自分で確認します。"
+            }
+        },
+        "email": {
+            "label": "メール",
+            "footnote": "不在中にあなたが必要になったとき。1件につきメール1通、1日3通までです。"
+        },
+        "perCoworker": {
+            "title": "コワーカーごと",
+            "add": "コワーカーを追加",
+            "pickTitle": "このコワーカーのすべての実行を通知します",
+            "cancel": "キャンセル",
+            "empty": "すべてのコワーカーが上のルールに従います。",
+            "detail": "各コワーカーの詳細からも設定できます。",
+            "rowLabel": "{name}、{value}",
+            "followsTasks": "タスクをフォロー",
+            "yourSetting": "あなたの設定"
+        },
+        "accountEmails": {
+            "title": "アカウントのメール",
+            "billing": "トライアルと請求",
+            "product": "製品のお知らせ"
+        },
+        "modes": {
+            "default": {
+                "label": "デフォルト",
+                "hint": "あなたの設定に従います。"
+            },
+            "everything": {
+                "label": "すべてのアクティビティ",
+                "hint": "誰が開始したかに関係なく、すべての実行。"
+            },
+            "muted": {
+                "label": "ミュート",
+                "hint": "通知しません。ボードには表示されます。"
+            }
+        },
+        "coworker": {
+            "title": "{name}について通知",
+            "yourSetting": "あなたの設定",
+            "quotedScope": "「{scope}」",
+            "follow": "スケジュールされたタスクをフォロー",
+            "nothingScheduled": "スケジュールされたタスクはまだありません。",
+            "scheduled": "{count}件がスケジュール済みです。自分の実行と同じように通知されます。",
+            "reachYou": "自分の実行と同じように通知されます。",
+            "tasksTitle": "スケジュールされたタスク",
+            "tasksFailed": "タスクを読み込めませんでした。しばらくしてからもう一度お試しください。",
+            "taskSwitch": "{name}について通知",
+            "muted": "{name}はミュート中です。"
+        },
+        "actions": {
+            "approve": "承認",
+            "deny": "拒否",
+            "answer": "回答",
+            "reply": "返信",
+            "open": "開く",
+            "replyPlaceholder": "回答を入力",
+            "send": "送信"
+        },
+        "receipts": {
+            "approve": "承認しました。{agent}が対応します。",
+            "deny": "却下しました。{agent}は実行しません。",
+            "reply": "送信しました。{agent}が対応します。",
+            "failed": "送信できませんでした：{reason}",
+            "signedOut": "Rerunを開いて再度サインインしてください。",
+            "fallbackAgent": "あなたのコワーカー"
+        }
+    }
+}

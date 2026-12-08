@@ -1,0 +1,1047 @@
+{
+    "account": {
+        "emailChangeNeedsCurrentAddress": "この変更は、現在のメールアドレスからの確認がまだ必要です。",
+        "emailUpdated": "メールアドレスを更新しました",
+        "phoneUpdated": "電話番号を更新しました",
+        "connectFailed": "{provider}を接続できませんでした。もう一度お試しください。",
+        "disconnectFailed": "{provider}の接続を解除できませんでした。もう一度お試しください。",
+        "onlySignInMethod": "{provider}は、このアカウントに接続されている唯一のサインイン方法です。",
+        "disconnected": "{provider}の接続を解除しました",
+        "changeEmail": "メールアドレスを変更",
+        "addEmail": "メールアドレスを追加",
+        "changePhone": "電話番号を変更",
+        "addPhone": "電話番号を追加",
+        "googleNeedsBrowser": "Googleを接続するには、ブラウザで{brand}を開いてください。"
+    },
+    "members": {
+        "title": "メンバー",
+        "description": "管理者は請求、メンバー、設定を管理します。メンバーはコワーカーを利用します。",
+        "adminOnly": "メンバーを管理できるのは管理者のみです",
+        "seatsFullOne": "このワークスペースのシート数は1つまでです。",
+        "seatsFull": "このワークスペースのシート数は{count, plural, other {#}}つまでです。",
+        "fallbackLabel": "メンバー",
+        "nowAdmin": "{name}を管理者にしました",
+        "nowMember": "{name}をメンバーにしました",
+        "removed": "{name}をワークスペースから削除しました",
+        "unknownUser": "不明なユーザー",
+        "lastAdmin": "ワークスペースには少なくとも1人の管理者が必要です",
+        "you": "あなた",
+        "adminBadge": "管理者",
+        "manage": "{email}を管理",
+        "makeAdmin": "管理者にする",
+        "makeMember": "メンバーにする",
+        "remove": "削除",
+        "removeConfirm": {
+            "title": "{email}を削除しますか？",
+            "description": "このワークスペースとその中のすべてに、すぐにアクセスできなくなります。後で再度招待できます。"
+        },
+        "revokeConfirm": {
+            "title": "{email}への招待を取り消しますか？",
+            "description": "招待リンクは使えなくなります。新しい招待はいつでも送れます。",
+            "confirm": "取り消す"
+        },
+        "invite": {
+            "assignLater": "後で割り当て",
+            "pending": "保留中",
+            "revoke": "招待を取り消す",
+            "linkHint": "このリンクを{email}に送ってください。本人のみ、1回だけ使用できます。",
+            "copyLink": "招待リンクをコピー",
+            "emailLabel": "メールで招待",
+            "emailPlaceholder": "teammate@{domain}",
+            "boxes": "Boxes",
+            "submit": "招待",
+            "sent": "{email}に招待を送信しました"
+        },
+        "scope": {
+            "all": {
+                "label": "すべてのBoxes",
+                "description": "ワークスペースに公開されているすべてのBox"
+            },
+            "assigned": {
+                "label": "なし、後で割り当て",
+                "description": "あなたが付与したBoxesのみ"
+            }
+        },
+        "boxes": {
+            "title": "{person}のBoxes",
+            "adminsSeeAll": "管理者はすべてのBoxにアクセスできます",
+            "sharedField": "ワークスペースで共有されているBoxes",
+            "sharedAll": "全員に公開されているすべてのBoxを利用",
+            "sharedAssigned": "下記のBoxesのみを利用",
+            "limit": {
+                "title": "{person}を指定したBoxesのみに制限しますか？",
+                "confirm": "制限する"
+            },
+            "group": "Boxes",
+            "empty": "まだBoxがありません",
+            "everyone": {
+                "label": "全員",
+                "description": "利用できます。このBoxはワークスペースに公開されています"
+            },
+            "coworkers": "{count, plural, other {#人のコワーカー}}",
+            "coworkersRestricted": "{count, plural, other {#人のコワーカー}} · 選択したユーザーのみ",
+            "accessTo": "{box}へのアクセス",
+            "restrictBox": "このBoxを制限",
+            "restrict": {
+                "title": "{box}を制限しますか？",
+                "description": "{person}、すでに指定されているユーザー、管理者のみがアクセスを維持します。",
+                "confirm": "制限する"
+            },
+            "removeAccess": {
+                "title": "{box}へのアクセスを削除しますか？",
+                "confirm": "削除"
+            }
+        },
+        "descriptionManaged": "管理者はメンバーと設定を管理します。メンバーはコワーカーを利用します。"
+    },
+    "createWorkspace": {
+        "nameRequired": "名前は必須です",
+        "invitesFailed": "ワークスペースを作成しましたが、{count, plural, other {#件の招待}}を送信できませんでした。チームメンバーを招待するには、プランをアップグレードしてください。",
+        "steps": {
+            "name": {
+                "title": "ワークスペースに名前を付ける",
+                "description": "ワークスペースには、Boxes、コワーカー、チームがまとまります。名前は後で変更できます。"
+            },
+            "icon": {
+                "title": "アイコンを選ぶ",
+                "description": "ワークスペースのイラストを選んでください。後で変更できます。"
+            },
+            "team": {
+                "title": "チームを招待",
+                "description": "このワークスペースで一緒に作業するチームメンバーを追加します。"
+            }
+        },
+        "name": "名前",
+        "namePlaceholder": "例：株式会社Acme",
+        "email": "メールアドレス",
+        "emailPlaceholder": "teammate@{domain}",
+        "emailHint": "ワークスペースを作成すると、チームメンバーに招待メールが届きます。招待にはTeamまたはScaleプランが必要です。",
+        "add": "追加",
+        "removeMember": "{email}を削除",
+        "open": "ワークスペースを開く",
+        "back": "戻る",
+        "continue": "続ける",
+        "creating": "作成中",
+        "create": "ワークスペースを作成",
+        "preview": {
+            "you": "あなた",
+            "namePlaceholder": "ワークスペース名",
+            "solo": "個人",
+            "members": "メンバー",
+            "owner": "オーナー"
+        }
+    },
+    "deleteAccount": {
+        "title": "アカウントを削除しますか？",
+        "description": "サインアウトされ、このアカウントには再度サインインできなくなります。あなただけが所属しているワークスペースは完全に停止します。この操作は元に戻せません。",
+        "typeToConfirm": "確認のため<strong>{word}</strong>と入力してください。",
+        "confirm": "削除"
+    },
+    "deleteBox": {
+        "title": "Boxを削除しますか？",
+        "holdsCoworkers": "このBoxにはまだ{count, plural, other {#人のコワーカーがいます。先に別のBoxに移動するか、削除してください。}}",
+        "description": "この操作は元に戻せません。Boxは完全に削除されます。",
+        "typeToConfirm": "確認のため<strong>{name}</strong>と入力してください。",
+        "confirm": "削除"
+    },
+    "claimBox": {
+        "title": "新しいBox",
+        "description": "Boxに名前を付けるか、候補から選んでください。",
+        "boxFirst": {
+            "heading": "まずBoxを作成",
+            "description": "新しいコワーカーはこのBoxに入り、あなたが管理します。"
+        }
+    },
+    "boxExplainer": {
+        "title": "Boxとは？",
+        "points": {
+            "room": {
+                "label": "ワークスペースの中の部屋",
+                "description": "チーム、クライアント、プロジェクトごとに1つ。"
+            },
+            "home": {
+                "label": "複数のコワーカーの拠点",
+                "description": "コワーカーはその中で並んで働きます。"
+            },
+            "shared": {
+                "label": "壁で仕切られていない",
+                "description": "すべてのコワーカーが、ワークスペースのファイルとデータを共有します。"
+            },
+            "free": {
+                "label": "無料ですぐに作成",
+                "description": "仕事に必要なだけ作れます。"
+            }
+        }
+    },
+    "phoneVerification": {
+        "title": "最後のステップ",
+        "subtitle": "電話番号を追加してください。"
+    },
+    "boxAccess": {
+        "title": "{box}へのアクセス",
+        "description": "アクセス権はこのBoxのすべてのコワーカーに適用されます",
+        "unnamedBox": "無題のBox",
+        "visibilityField": "このBoxを利用できるユーザー",
+        "visibility": {
+            "workspace": "ワークスペースの全員",
+            "restricted": "選択したユーザーのみ"
+        },
+        "people": "ユーザー",
+        "addPeople": "ユーザーを追加",
+        "emptyRestricted": "現在、このBoxを利用できるのは管理者のみです。",
+        "emptyOpen": "このBoxを管理できるユーザーを指定してください。",
+        "restrict": {
+            "title": "{box}を制限しますか？",
+            "descriptionWithPeople": "ここに表示されているユーザーと管理者のみがアクセスを維持します。",
+            "descriptionEmpty": "ユーザーを追加するまで、管理者のみがアクセスを維持します。",
+            "confirm": "制限する"
+        },
+        "admin": "管理者",
+        "createdBox": "このBoxの作成者",
+        "accessOf": "{person}のアクセス権",
+        "remove": {
+            "title": "{person}を削除しますか？",
+            "confirm": "削除",
+            "ariaLabel": "{person}を削除"
+        },
+        "add": {
+            "title": "ユーザーを追加",
+            "peopleField": "ユーザー",
+            "placeholder": "チームメンバーを選択",
+            "search": "名前またはメールアドレスで検索",
+            "empty": "追加できるユーザーはいません",
+            "accessField": "アクセス権",
+            "submit": "追加",
+            "submitMany": "{count, plural, other {#人を追加}}"
+        },
+        "levels": {
+            "none": {
+                "label": "アクセス不可",
+                "description": "このBoxは表示されません"
+            },
+            "use": {
+                "label": "利用可能",
+                "description": "コワーカーとチャットし、作業内容を確認できます"
+            },
+            "manage": {
+                "label": "管理可能",
+                "description": "コワーカーの編集、移動、削除もできます"
+            }
+        },
+        "teammate": "チームメンバー",
+        "adminOnly": "Boxにアクセスできるユーザーを変更できるのは管理者のみです",
+        "adminsAlways": "管理者は常にアクセスできます",
+        "manageReason": "変更できるのは、管理者またはこのBoxの管理者のみです",
+        "outcome": {
+            "admin": "管理者はすべてのBoxへのアクセスを維持します。この操作は行を削除するだけです。",
+            "restricted": "このBoxとそのコワーカーにすぐにアクセスできなくなります。",
+            "manage": "このBoxの管理者ではなくなります。Boxはワークスペースの全員に公開されたままです。",
+            "use": "このユーザー個人のアクセス権が削除されます。Boxはワークスペースの全員に公開されたままです。",
+            "scope": "下記のBoxesのみにアクセスできるようになります。全員に公開されているBoxには、すぐにアクセスできなくなります。",
+            "level": "このBoxとそのコワーカーにすぐにアクセスできなくなります。"
+        }
+    },
+    "newBox": {
+        "heading": "新しいBoxに名前を付ける",
+        "description": "Boxはボード上の名前で、コワーカーを部署ごとに整理する場所です。",
+        "creating": "作成中…",
+        "createNamed": "{name}を作成",
+        "create": "Boxを作成",
+        "nameLabel": "Box名",
+        "failed": "Boxを作成できませんでした",
+        "placeholderName": "マーケティング",
+        "suggestedNames": {
+            "clients": "クライアント",
+            "marketing": "マーケティング",
+            "newBusiness": "新規事業",
+            "operations": "オペレーション",
+            "finance": "財務",
+            "personal": "個人",
+            "store": "ストア",
+            "customerCare": "カスタマーケア",
+            "supplyChain": "サプライチェーン",
+            "product": "プロダクト",
+            "engineering": "エンジニアリング",
+            "support": "サポート",
+            "sales": "営業",
+            "accounts": "経理",
+            "recruiting": "採用",
+            "listings": "物件掲載",
+            "legal": "法務",
+            "compliance": "コンプライアンス",
+            "content": "コンテンツ",
+            "business": "ビジネス",
+            "community": "コミュニティ",
+            "sponsors": "スポンサー",
+            "work": "仕事",
+            "projects": "プロジェクト",
+            "admin": "総務",
+            "ops": "運用"
+        }
+    },
+    "renameBox": {
+        "title": "Box名を変更",
+        "description": "ボードに表示される名前です。ほかには何も影響しません。",
+        "nameLabel": "名前",
+        "placeholder": "無題のBox",
+        "submit": "名前を変更",
+        "nameRequired": "名前は必須です",
+        "nameTooLong": "{max}文字以内で入力してください"
+    },
+    "newAgent": {
+        "title": "新しいコワーカー",
+        "description": "仕事内容を説明するか、提案やテンプレートから始めてください。",
+        "headingNamed": "{name}に何をしてもらいますか？",
+        "heading": "新しいコワーカーに何をしてもらいますか？",
+        "suggestionsForBox": "または、{boxName}向けの提案から始める",
+        "model": "モデル：{model}"
+    },
+    "renameAgent": {
+        "title": "コワーカー名を変更",
+        "description": "ボードとチャットに表示される名前です。@ハンドルも連動します。",
+        "nameLabel": "名前",
+        "submit": "名前を変更",
+        "nameRequired": "名前は必須です",
+        "nameTooLong": "{max}文字以内で入力してください"
+    },
+    "deleteAgent": {
+        "title": "このコワーカーを削除しますか？",
+        "description": "コワーカーとエンジン上のデータが完全に削除されます。この操作は元に戻せません。",
+        "typeToConfirm": "確認のため<b>{name}</b>と入力してください。",
+        "confirm": "削除"
+    },
+    "importAgent": {
+        "title": "コワーカーをインポート",
+        "description": "あなたのエージェントが、スキル、タスク、メモリごと自分でここに移ってきます。",
+        "connectorUrl": "コネクタURL",
+        "copyConnectorUrl": "コネクタURLをコピー",
+        "pasteIn": "{source}に貼り付け",
+        "expires": "24時間後に期限切れになります。",
+        "copyPrompt": "プロンプトをコピー",
+        "otherSource": "その他",
+        "grokConnectorStep": "grok.com/connectorsでこのURLをカスタムコネクタとして追加してから、プロンプトを貼り付けてください。"
+    },
+    "agentShare": {
+        "unavailable": "この共有リンクは利用できなくなりました",
+        "titleNamed": "{name}を追加",
+        "title": "このコワーカーを追加",
+        "description": "このコワーカーの仕事内容を確認してから、ボードに配置してください。",
+        "sentBy": "{name}さんがこのコワーカーのコピーを送りました。あなた自身のBoxで動作します。",
+        "sentBySomeone": "このコワーカーのコピーが送られてきました。あなた自身のBoxで動作します。"
+    },
+    "templateDeepLink": {
+        "unavailable": "このテンプレートのリンクは利用できなくなりました",
+        "titleNamed": "「{title}」をインストール",
+        "title": "このテンプレートをインストール",
+        "description": "このテンプレートがインストールする内容を確認してから、コワーカーをボードに配置してください。"
+    },
+    "createTemplate": {
+        "defaultDescription": "サンドボックスからテンプレートの下書きを作成します。公開前にRerunチームが審査します。",
+        "title": "新しいテンプレート",
+        "doneLabel": "テンプレートを開く",
+        "titleField": "タイトル",
+        "titlePlaceholder": "例：アウトバウンドSDR",
+        "helperWithSlug": "{length}/{limit} · /templates/{slug}",
+        "helperEmpty": "{length}/{limit} · 公開アドレスはタイトルから生成されます。",
+        "titleRequired": "タイトルは必須です",
+        "continue": "続ける"
+    },
+    "expertProfile": {
+        "title": "公開プロフィール",
+        "submit": "保存して公開",
+        "submitting": "保存中…",
+        "saved": "公開プロフィールを更新しました。"
+    },
+    "apiKeys": {
+        "title": "APIキー",
+        "description": "Claude CodeやあらゆるMCPクライアントをこのワークスペースに接続します。",
+        "connectSection": "クライアントを接続",
+        "keysSection": "キー",
+        "docsLink": "APIキー",
+        "newKey": {
+            "open": "新しいキー",
+            "title": "新しいキー",
+            "description": "名前を付けて、アクセス権を設定してください。",
+            "name": "名前",
+            "namePlaceholder": "Claude Code、MacBook",
+            "type": "種類",
+            "create": "キーを作成",
+            "grantsNothing": "少なくとも1つのグループに、読み取りまたは書き込みの権限を付与してください。"
+        },
+        "types": {
+            "read_only": {
+                "label": "読み取り専用",
+                "summary": "一覧表示、読み取り、検索のみ。変更はすべて拒否されます。"
+            },
+            "full": {
+                "label": "フルアクセス",
+                "summary": "コワーカーの削除を含め、あなたができることすべて。"
+            },
+            "custom": {
+                "label": "カスタム",
+                "summary": "グループごとに選択します。"
+            },
+            "import": {
+                "label": "インポート"
+            }
+        },
+        "groups": {
+            "coworkers": "コワーカー",
+            "conversations": "会話",
+            "memory": "メモリとファイル",
+            "databases": "データベース",
+            "automations": "自動化",
+            "vault": "Vaultとアプリ"
+        },
+        "levels": {
+            "none": "なし",
+            "read": "読み取り",
+            "write": "書き込み"
+        },
+        "revoked": "{name}を無効にしました",
+        "adminOnly": "APIキーを管理できるのは管理者のみです",
+        "empty": "まだキーがありません。キーはパスワードと同様に扱ってください。あなたの権限で動作します。",
+        "lastUsed": "{time}に使用",
+        "neverUsed": "未使用",
+        "revokeThisKey": "このキーを無効にする",
+        "created": {
+            "warning": "今すぐこのキーをコピーしてください。二度と表示されません。",
+            "copyKey": "キーをコピー",
+            "dismiss": "コピーしました"
+        },
+        "revoke": {
+            "title": "このキーを無効にしますか？",
+            "description": "{name}はすぐに使えなくなり、このキーで動いているものはワークスペースにアクセスできなくなります。キーは復元できませんが、新しいキーを作成できます。",
+            "descriptionUnnamed": "このキーはすぐに使えなくなり、このキーで動いているものはワークスペースにアクセスできなくなります。キーは復元できませんが、新しいキーを作成できます。",
+            "confirm": "無効にする"
+        }
+    },
+    "webhooks": {
+        "title": "Webhook",
+        "description": "実行と承認のイベントを、お使いのツールに送信します。",
+        "adminOnly": "Webhookを管理できるのは管理者のみです",
+        "endpointsSection": "エンドポイント",
+        "emptyTitle": "まだWebhookがありません",
+        "emptyDescription": "実行が終わったときやコワーカーがあなたを必要としたときに、サーバー、Slack、スマートフォンにPOSTを受け取れます。",
+        "docsLink": "Webhookの仕組み",
+        "health": {
+            "ok": "正常",
+            "failing": "エラー",
+            "never": "まだ配信なし",
+            "paused": "一時停止中"
+        },
+        "rowSummary": "{host} · {count, plural, other {#件のイベント}} · {coworkers}",
+        "toggle": "{name}に送信",
+        "paused": "{name}を一時停止しました",
+        "resumed": "{name}を有効にしました",
+        "new": {
+            "open": "新しいWebhook",
+            "title": "新しいWebhook",
+            "description": "選択したイベントを{brand}があなたのURLにPOSTします。",
+            "name": "名前",
+            "namePlaceholder": "運用アラート",
+            "url": "URL",
+            "urlPlaceholder": "https://example.com/rerun",
+            "urlHelp": "2xxが返らない場合、{brand}は2時間かけて{attempts}回再試行します。",
+            "create": "Webhookを作成",
+            "created": "{name}を作成しました"
+        },
+        "detail": {
+            "secretSection": "署名シークレット",
+            "secretHelp": "Stripeと同じ方法で、このシークレットを使って{header}ヘッダーを検証してください。",
+            "showSecret": "シークレットを表示",
+            "hideSecret": "シークレットを隠す",
+            "copySecret": "シークレットをコピー",
+            "secretCopied": "シークレットをコピーしました",
+            "rotate": "再生成",
+            "deliveriesSection": "最近の配信",
+            "sendTest": "テストを送信",
+            "testSent": "テストイベントを送信しました",
+            "noDeliveries": "まだ何も送信されていません。テストイベントを送信すると、ここに表示されます。",
+            "retryIn": "{code} · {when}に再試行",
+            "timedOut": "タイムアウト",
+            "pending": "送信中",
+            "attempt": "{attempt}/{max}回目",
+            "answeredIn": "{attempt}/{max}回目 · {ms}ミリ秒で応答",
+            "nextAttempt": "次回の試行：{when}",
+            "redeliver": "再送信",
+            "redelivered": "再送信しました",
+            "testEvent": "テストイベント",
+            "coworkersSection": "コワーカー",
+            "eventsSection": "イベント",
+            "delete": "削除",
+            "save": "保存",
+            "saved": "Webhookを保存しました"
+        },
+        "delete": {
+            "title": "このWebhookを削除しますか？",
+            "description": "{name}はイベントを受け取らなくなり、配信ログも削除されます。",
+            "confirm": "削除",
+            "done": "{name}を削除しました"
+        },
+        "rotate": {
+            "title": "署名シークレットを再生成しますか？",
+            "description": "現在のシークレットはすぐに使えなくなります。サーバーを新しいシークレットに更新してください。",
+            "confirm": "再生成",
+            "done": "新しいシークレットの準備ができました"
+        },
+        "coworkers": {
+            "all": "すべてのコワーカー",
+            "search": "コワーカーを検索",
+            "empty": "コワーカーが見つかりません"
+        },
+        "events": {
+            "selectAll": "すべて選択",
+            "selectedCount": "{total}件中{count}件を選択",
+            "search": "イベントを検索",
+            "noMatch": "「{query}」に一致するイベントはありません。",
+            "groupSelected": "{count}件を選択",
+            "groupCount": "{count, plural, other {#件のイベント}}",
+            "selectGroup": "{group}のイベントをすべて選択",
+            "needsOne": "少なくとも1つのイベントを選んでください",
+            "groups": {
+                "run": "実行",
+                "message": "メッセージ",
+                "approval": "承認",
+                "question": "質問",
+                "access": "ログインと接続",
+                "spend": "支出",
+                "computer": "コンピューター",
+                "skill": "スキル",
+                "brain": "Brain",
+                "routine": "スケジュールとトリガー",
+                "coworker": "コワーカー",
+                "workspace": "ワークスペース"
+            },
+            "summaries": {
+                "run_started": "コワーカーが実行を開始したときに発生します。開始元は、人、スケジュール、トリガー、API、または別のコワーカーです。",
+                "run_completed": "実行が回答とともに終了したときに発生します。",
+                "run_failed": "実行がエラーで停止したときに発生します。",
+                "run_cancelled": "誰かが実行を途中で停止したときに発生します。",
+                "run_skipped": "ワークスペースのクレジット不足またはサブスクリプションの上限超過により、スケジュールされた実行が開始されなかったときに発生します。",
+                "conversation_created": "コワーカーとの新しい会話が始まったときに発生します。",
+                "message_created": "コワーカーが会話にメッセージを投稿したときに発生します。",
+                "mention_created": "コワーカーまたはチームメンバーがメンバーをメンションしたときに発生します。",
+                "approval_requested": "コワーカーが操作の前に承認を待っているときに発生します。",
+                "approval_approved": "誰かがリクエストを承認したときに発生します。",
+                "approval_refused": "誰かがリクエストを拒否したときに発生します。",
+                "question_asked": "コワーカーが作業を続ける前に人に質問したときに発生します。",
+                "question_answered": "誰かが質問に回答したときに発生します。",
+                "credential_requested": "コワーカーが作業を続けるためにログイン情報やキーを必要としたときに発生します。",
+                "credential_provided": "誰かがログイン情報やキーを提供したときに発生します。",
+                "connection_requested": "コワーカーがアプリやMCPサーバーの接続を求めたときに発生します。",
+                "connection_connected": "アプリやMCPサーバーが接続されたときに発生します。",
+                "connection_expired": "接続が機能しなくなり、再度サインインが必要になったときに発生します。",
+                "spend_requested": "コワーカーがお金や有料クレジットの支出を求めたときに発生します。",
+                "spend_answered": "誰かが支出を許可または拒否したときに発生します。",
+                "credit_low": "ワークスペースのクレジットが月の5分の1を下回ったときに発生します。",
+                "credit_exhausted": "ワークスペースのクレジットがなくなり、実行が一時停止したときに発生します。",
+                "takeover_requested": "コワーカーが人にコンピューターの操作の引き継ぎを求めたときに発生します。",
+                "takeover_ended": "人がコンピューターの操作を戻したときに発生します。",
+                "skill_proposal_created": "コワーカーが新しいスキルやスキルの変更を提案したときに発生します。",
+                "skill_proposal_accepted": "誰かが提案を承認し、スキルが適用されたときに発生します。",
+                "skill_proposal_dismissed": "誰かが提案を却下したときに発生します。",
+                "brain_proposal_created": "コワーカーがBrainページの追加や編集を提案したときに発生します。",
+                "brain_proposal_accepted": "誰かが変更を承認したときに発生します。",
+                "brain_proposal_dismissed": "誰かが変更を却下したときに発生します。",
+                "published_created": "コワーカーがページやファイルを公開リンクで公開したときに発生します。",
+                "schedule_fired": "スケジュールの時刻になり、コワーカーが起動したときに発生します。",
+                "trigger_received": "受信Webhookがトリガーに届いたときに発生します。",
+                "coworker_created": "コワーカーがワークスペースに加わったときに発生します。新規作成とテンプレートからのインストールが対象です。",
+                "coworker_updated": "名前、モデル、ソウル、Boxが変更されたときに発生します。",
+                "coworker_paused": "コワーカーがオフになったときに発生します。",
+                "coworker_resumed": "コワーカーが再びオンになったときに発生します。",
+                "coworker_deleted": "コワーカーが削除されたときに発生します。",
+                "member_joined": "誰かがワークスペースに参加したときに発生します。",
+                "member_removed": "メンバーが退出したとき、または削除されたときに発生します。",
+                "machine_alert": "マシンのディスク使用率が80 %または95 %を超えたときに発生します。",
+                "machine_recovered": "マシンのディスク使用率がアラートの基準を下回ったときに発生します。"
+            }
+        }
+    },
+    "copy": {
+        "snippet": "{label}をコピー",
+        "fullGuide": "セットアップガイド全文"
+    },
+    "servers": {
+        "title": "サーバー",
+        "description": "コワーカーが動作するマシンです。ワークスペースごとに1台。",
+        "connected": "接続済み",
+        "unreachable": "接続不可",
+        "runningSummary": "{address} · {count, plural, other {#人のコワーカーが稼働中}}",
+        "runningSummaryWithCommit": "{address} · {count, plural, other {#人のコワーカーが稼働中}} · {commit}",
+        "unreachableSummary": "{address} · 現在アプリから接続できません",
+        "thisWorkspace": "このワークスペースのサーバー",
+        "remove": "削除",
+        "manualSection": "サーバーを手動で入力",
+        "address": "アドレス",
+        "apiKey": "APIキー",
+        "apiKeyPlaceholder": "エンジンのRERUN_API_KEY",
+        "back": "戻る",
+        "connect": "接続",
+        "addSection": "サーバーを追加",
+        "addIntro": "コワーカーは、あなたが所有するマシンで動作します。Dockerをインストールしたマシンでこのコマンドを実行してください。自動で接続されます。",
+        "publicAddress": "アプリから接続するアドレス（任意）",
+        "copyCommand": "コマンドをコピー",
+        "waiting": "サーバーを待っています。このコマンドは15分間、1回だけ使用できます。",
+        "enterManually": "アドレスとキーを入力",
+        "add": "サーバーを追加",
+        "removed": "サーバーを削除しました",
+        "confirmRemove": {
+            "title": "このサーバーを削除しますか？",
+            "description": "サーバーを再接続するまで、コワーカーは応答しなくなります。コワーカーが覚えていることはすべてマシンに残るため、再接続すれば元に戻ります。",
+            "confirm": "削除"
+        }
+    },
+    "aiProviders": {
+        "title": "AIプロバイダー",
+        "description": "コワーカーが利用するプランとAPIキー。"
+    },
+    "knowledgeBase": {
+        "title": "Brain",
+        "description": "このワークスペースのすべてのコワーカーが知っている会社の情報と、共有するファイルやテーブル。"
+    },
+    "clearMemories": {
+        "title": "すべてのメモリを消去しますか？",
+        "description": "このコワーカーのメモリがすべて完全に削除されます。この操作は元に戻せません。",
+        "confirm": "すべて消去"
+    },
+    "deleteTable": {
+        "title": "テーブル「{table}」を削除しますか？",
+        "description": "テーブル全体とそのすべての行が完全に削除されます。この操作は元に戻せません。",
+        "confirm": "削除"
+    },
+    "purgeTable": {
+        "title": "テーブル「{table}」を空にしますか？",
+        "description": "現在の検索で非表示の行も含め、テーブルのすべての行が削除されます。テーブルと列は残ります。この操作は元に戻せません。",
+        "confirm": "空にする"
+    },
+    "notifications": {
+        "title": "通知",
+        "tabs": {
+            "coworkers": "コワーカー",
+            "alerts": "アラート",
+            "account": "アカウント"
+        },
+        "descriptions": {
+            "coworkers": "通知を受け取る価値があるもの。変更は自動で保存されます。",
+            "alerts": "実行の失敗や承認の滞留を知らせます。",
+            "account": "受け取るアカウントのメールを選びます。"
+        },
+        "pickCoworker": "コワーカーを選択"
+    },
+    "notificationPermission": {
+        "title": "コワーカーの作業完了時に通知を受け取りますか？",
+        "description": "このタブを閉じても作業は続きます。あなたの対応が必要になったらお知らせします。",
+        "enable": "通知を有効にする",
+        "later": "後で"
+    },
+    "confirm": {
+        "confirm": "削除"
+    },
+    "closeRunningTab": {
+        "title": "この会話を閉じますか？",
+        "description": "エージェントはまだこの会話で作業中です。タブを閉じても実行は停止せず、バックグラウンドで続きます。",
+        "confirm": "閉じる"
+    },
+    "shortcuts": {
+        "title": "キーボードショートカット",
+        "description": "これらのショートカットで、{brand}をすばやく操作できます。",
+        "groups": {
+            "general": "全般",
+            "chat": "チャット",
+            "files": "ファイル",
+            "board": "ボード"
+        },
+        "actions": {
+            "controlCenter": "コントロールセンターを開く",
+            "askRerun": "{named, select, yes {チャットの外から{name}に質問} other {チャットの外からChief of Staffに質問}}",
+            "holdToTalk": "{named, select, yes {長押しで{name}に話しかける} other {長押しでChief of Staffに話しかける}}",
+            "searchInPage": "ページ内を検索",
+            "newConversation": "新しい会話",
+            "closeTab": "アクティブなタブを閉じる",
+            "sendMessage": "メッセージを送信",
+            "newLine": "改行",
+            "selectMessage": "メッセージを選択",
+            "editMessage": "選択したメッセージを編集",
+            "regenerateReply": "選択した返信を再生成",
+            "quoteSelection": "選択したテキストに返信",
+            "copyMessage": "選択したメッセージをコピー",
+            "copyMessageLink": "選択したメッセージへのリンクをコピー",
+            "deleteMessage": "選択したメッセージを削除",
+            "deselectMessage": "選択を解除",
+            "previousFile": "前のファイル",
+            "nextFile": "次のファイル",
+            "zoomIn": "拡大",
+            "zoomOut": "縮小",
+            "fitBoard": "ボード全体を表示",
+            "fitBox": "Box 1〜9を表示"
+        }
+    },
+    "viewSettings": {
+        "layoutDescriptions": {
+            "table": "列ごとに値を比較します。",
+            "list": "名前で見分ける行：人、会社、メッセージ。",
+            "gallery": "画像で見分ける行：商品、物件。",
+            "board": "ステータスを進む行：パイプライン、タスク。"
+        },
+        "editTitle": "ビューを編集",
+        "newTitle": "新しいビュー",
+        "description": "<mono>{table}</mono>のビューです。このテーブルを開く全員に表示され、コワーカーはチャット内でこのビューを描画できます。",
+        "name": "名前",
+        "namePlaceholder": "例：パイプライン",
+        "layout": "レイアウト",
+        "columns": "列",
+        "columnsHint": "チェックを外した列はテーブルに残り、このビューでのみ非表示になります。",
+        "groupBy": "グループ化",
+        "roles": {
+            "title": "タイトル",
+            "subtitle": "サブタイトル",
+            "image": "画像",
+            "badge": "バッジ",
+            "value": "値",
+            "date": "日付"
+        },
+        "pictureShape": "画像の形",
+        "shapes": {
+            "square": "正方形",
+            "landscape": "横長",
+            "portrait": "縦長"
+        },
+        "sortBy": "並べ替え",
+        "insertionOrder": "追加順",
+        "ascending": "昇順",
+        "descending": "降順",
+        "formats": "表示形式",
+        "formatsHint": "各値の表示方法：価格、日付、評価、ステータス。",
+        "formatOf": "{column}の表示形式",
+        "plainFormat": "標準",
+        "colors": "色",
+        "colorsBoardHint": "ここに表示されている列が、この順番で先頭に並びます。",
+        "emptyValue": "空",
+        "colorOf": "{value}の色",
+        "colorOfEmpty": "空の値の色",
+        "automaticColor": "自動",
+        "create": "ビューを作成",
+        "none": "なし",
+        "pickColumn": "列を選択",
+        "preview": "プレビュー",
+        "nameRequired": "ビューに名前を付けてください",
+        "titleColumnRequired": "各項目の名前に使う列を選んでください",
+        "groupByRequired": "値が列になる列を選んでください"
+    },
+    "engineWaitlist": {
+        "title": "現在、定員に達しています",
+        "subtitle": "本日は多くのチームが参加したため、すべてのマシンが使用中です。ウェイトリストに登録されました。回答は保存されており、マシンが空き次第、このページは自動で利用可能になります。",
+        "signedInAs": "<b>{email}</b>でサインイン中",
+        "signOut": "サインアウト"
+    },
+    "sandboxReactivation": {
+        "title": "再開をリクエスト",
+        "description": "リクエストを承認すると、サンドボックスが戻ります。",
+        "asideTitle": "サンドボックスがアーカイブされた理由",
+        "points": {
+            "archived": {
+                "label": "30日間使用がなかったためアーカイブ",
+                "description": "サンドボックスはマシンを稼働させ続けるため、誰も開かないものはマシンを返却します。"
+            },
+            "kept": {
+                "label": "何も削除されていません",
+                "description": "コワーカー、そのメモリ、ファイルはアーカイブとともに保存されています。"
+            },
+            "reviewed": {
+                "label": "すべてのリクエストを確認します",
+                "description": "何を作っているか教えていただければ、サンドボックスを戻します。"
+            },
+            "restored": {
+                "label": "離れたときのままの状態で復元",
+                "description": "承認後、復元は数分で完了します。"
+            }
+        },
+        "noteLabel": "何を作る予定ですか？",
+        "noteHint": "1、2文で十分です。",
+        "submit": "リクエストを送信",
+        "failed": "リクエストを送信できませんでした。もう一度お試しください。"
+    },
+    "paidApp": {
+        "slotAdded": "プランに枠を追加しました。",
+        "slotAddedTrial": "枠を追加しました。トライアル中は{price}です。",
+        "slotRemoved": "枠を返却しました。次回の更新日までは引き続き使用できます。"
+    },
+    "linkedinPro": {
+        "description": "コワーカーが使用するLinkedInアカウント。",
+        "connectDescription": "コワーカーが使用するLinkedInアカウントを接続します。",
+        "approvalNotSeen": "LinkedInがまだ承認を確認できていません。アプリで「はい」をタップしてから、もう一度お試しください。",
+        "codeResent": "新しいコードを送信しました。",
+        "connect": {
+            "title": "LinkedInを接続",
+            "reconnectTitle": "LinkedInを再接続"
+        },
+        "checkpoint": {
+            "title": "本人確認",
+            "hint": "LinkedInが追加の確認を求めています"
+        }
+    },
+    "whatsappPro": {
+        "description": "コワーカーが使用するWhatsApp番号。",
+        "connectDescription": "コワーカーが使用するWhatsApp番号をリンクします。",
+        "connect": {
+            "title": "WhatsAppをリンク",
+            "reconnectTitle": "WhatsAppを再リンク"
+        },
+        "link": {
+            "title": "スマートフォンをリンク",
+            "hint": "WhatsAppが{brand}をリンク済みデバイスとして追加します"
+        },
+        "routing": {
+            "title": "応答するコワーカー",
+            "description": "{account}の送信者ごとに、担当のコワーカーが起動します",
+            "senders": "送信者",
+            "coworkerOf": "{name}に応答するコワーカー",
+            "remove": "{name}を削除",
+            "addSender": "送信者を追加",
+            "number": "番号",
+            "invalidNumber": "国番号を含めて番号を確認してください。",
+            "name": "名前",
+            "namePlaceholder": "この番号から送信する人",
+            "answeredBy": "応答するコワーカー",
+            "pickCoworker": "コワーカーを選択",
+            "coworkerMissing": "応答するコワーカーを選んでください。",
+            "cancel": "キャンセル",
+            "add": "追加",
+            "anyoneElse": "その他の人",
+            "unlistedTitle": "上記にない番号",
+            "unlistedHint": "顧客、仕入先、新しい相手",
+            "everyone": "この番号のすべてのコワーカー",
+            "nobody": "誰も応答しない（無視）"
+        }
+    },
+    "subscriptionOffer": {
+        "title": "ClaudeやChatGPTのプランでコワーカーを動かす",
+        "titleWithoutClaude": "ChatGPTのプランまたはAPIキーでコワーカーを動かす",
+        "back": "戻る",
+        "connect": "接続",
+        "or": "または",
+        "useApiKey": "APIキーを使用",
+        "plans": {
+            "claude": "Claude ProまたはMax",
+            "codex": "ChatGPT PlusまたはPro",
+            "grok": "SuperGrok"
+        },
+        "decline": {
+            "cloud": "{brand}のクレジットを使い続ける",
+            "selfHosted": "OpenRouterを使い続ける"
+        },
+        "offer": {
+            "title": "{brand}は、ClaudeやChatGPTのサブスクリプションでより快適に使えます",
+            "description": "接続すると、コワーカーはすでにお支払い中のプランで動作します。",
+            "titleWithoutClaude": "コワーカーはあなたのAIで動作します",
+            "descriptionWithoutClaude": "ChatGPTのプランまたはAPIキーを接続すると、コワーカーはそれを使って動作します。"
+        },
+        "arguments": {
+            "ownPlan": {
+                "label": "各自が自分のプランを使用",
+                "description": "チームメンバーはそれぞれ、自分が支払っているプランを接続します。アカウントを共有する必要はありません。"
+            },
+            "password": {
+                "label": "{brand}がパスワードを見ることはありません",
+                "description": "承認はプロバイダー自身のページでのみ行います。"
+            },
+            "unplug": {
+                "label": "いつでも接続を解除できます",
+                "descriptionCloud": "ワンクリックで接続を解除すると、コワーカーは{brand}のクレジットに切り替わります。",
+                "descriptionSelfHosted": "ワンクリックで接続を解除すると、コワーカーはお使いのOpenRouterキーに切り替わります。"
+            }
+        },
+        "board": {
+            "title": "すべてのコワーカーを、あなたの接続で",
+            "description": "2つのサブスクリプションとAPIキーを、同じボードに並べて。",
+            "crew": {
+                "sales": "営業",
+                "customer_support": "カスタマーサポート",
+                "accounting": "経理"
+            }
+        },
+        "plan": {
+            "title": "{name}のプランを接続",
+            "linked": "コワーカーは{name}で動作しています",
+            "switching": "コワーカーを{name}に切り替えています"
+        },
+        "key": {
+            "title": "APIキーを使用",
+            "detail": "コワーカーはあなたのキーで動作し、プロバイダーからトークン単位で請求されます。",
+            "opencodeTitle": "OpenCodeを接続",
+            "opencodeDetail": "OpenCodeのキーを貼り付けてください。Goのモデルはプランで、Consoleのモデルはクレジットで動作します。",
+            "field": "APIキー",
+            "placeholder": "キーを貼り付け",
+            "add": "キーを追加",
+            "connecting": "接続中…",
+            "failed": "キーを追加できませんでした",
+            "somethingWentWrong": "問題が発生しました。もう一度お試しください。"
+        },
+        "connected": {
+            "title": "{name}を接続しました",
+            "planDetail": "コワーカーは{name}のプランで動作するようになりました。",
+            "opencodeDetail": "コワーカーはOpenCode Goのプランで動作するようになりました。",
+            "keyDetail": "コワーカーはこのキーで動作するようになりました。",
+            "done": "完了"
+        }
+    },
+    "boxPicker": {
+        "title": "Boxを選択",
+        "description": "新しいコワーカーは、このBoxの空いている場所に加わります。",
+        "coworkers": "{count, plural, =0 {まだコワーカーなし} other {#人のコワーカー}}"
+    },
+    "mcpConnect": {
+        "otherClient": "その他",
+        "labels": {
+            "terminal": "ターミナル",
+            "shellProfile": "シェルプロファイル",
+            "coworkerPanel": "コワーカーパネル、MCP、新規",
+            "serverUrl": "サーバーURL",
+            "header": "ヘッダー",
+            "stdioClients": "stdioのみ対応のクライアント"
+        },
+        "hints": {
+            "codexCliOnly": "Codex CLI用です。ChatGPTアプリでは、サーバーURLだけでコネクタを追加してください。サインインは自動で行われます。",
+            "coworkerReach": "コワーカーの1人に、外部クライアントと同じ範囲でこのワークスペースへのアクセス権を付与します。",
+            "urlOnly": "このURLだけでカスタムコネクタを追加してください。サインインを求められた後、ワークスペースとアクセス権を選択します。"
+        }
+    },
+    "headerBar": {
+        "back": "戻る",
+        "backTo": "{page}に戻る"
+    },
+    "slackPro": {
+        "description": "Slackで、コワーカーがそれぞれ自分の名前で働きます。",
+        "connectedTo": "{team}に接続済みです。",
+        "tokenMissing": "コワーカーの追加、名前の変更、削除を行うには、新しいSlackトークンを貼り付けてください。すでにSlackにいるコワーカーは引き続き動作します。",
+        "tokenRenew": "トークンを貼り付け",
+        "allowed": "{name}がSlackに加わりました。",
+        "notAllowed": "コワーカーはSlackに追加されませんでした。",
+        "token": {
+            "title": "Slackを接続",
+            "description": "Slackごとに1回、そのSlackの管理者が行います。",
+            "renew": "コワーカーは{team}にいます。新しいトークンでそのまま利用を続けられます。",
+            "stepOpen": "Slackにサインインした状態で、Slackのアプリ設定を開きます。",
+            "stepGenerate": "ページ下部の「Your App Configuration Tokens」で「Generate Token」をクリックし、Slackを選択します。",
+            "stepPaste": "Refresh Token（または両方のトークン）をコピーして、下に貼り付けます。",
+            "label": "Slackトークン",
+            "helper": "暗号化して保存されます。コワーカーのアプリの作成、更新、削除にのみ使用します。",
+            "freePlan": "無料のSlackでは、Slack自身のものを含めて10個までアプリを追加できます。コワーカー1人につき1個です。",
+            "save": "Slackを接続",
+            "saved": "Slackを接続しました。"
+        },
+        "pick": {
+            "title": "コワーカーをSlackに追加",
+            "description": "独自のアプリとしてSlackに加わります。",
+            "empty": "このワークスペースのコワーカーはすべてSlackに追加済みです。",
+            "creating": "作成中…",
+            "freePlan": "Slackの誰でも、コワーカーをメンションしたりDMを送ったりできます。"
+        },
+        "allow": {
+            "header": "Slackで許可",
+            "description": "Slackでワンクリックするだけで、コワーカーが加わります。",
+            "title": "Slackで{name}を許可",
+            "hint": "Slackでは、アプリを追加する人が許可する必要があります。開いたページで「許可する」をクリックしてください。",
+            "open": "Slackを開く",
+            "waiting": "{name}が許可されると、このページは自動で進みます。Slackでアプリの承認に管理者が必要な場合は、管理者の承認を待ちます。"
+        }
+    },
+    "deleteWorkspace": {
+        "title": "{name}を削除しますか？",
+        "description": "この操作は元に戻せません。",
+        "consequences": {
+            "erased": "コワーカー、ファイル、会話が消去されます。",
+            "members": "メンバーはアクセスできなくなります。",
+            "stays": "あなたのアカウントとほかのワークスペースは残ります。"
+        },
+        "lifetime": "ライフタイムプランも一緒に削除されます。別のワークスペースには移行できません。",
+        "type": "確認のため<strong></strong>と入力してください。",
+        "confirm": "ワークスペースを削除"
+    },
+    "auditLog": {
+        "title": "監査ログ",
+        "description": "このワークスペースで、誰が、いつ、何を変更したか。",
+        "rerun": "{brand}",
+        "coworker": "コワーカー",
+        "truncated": "こことエクスポートには、最新の{limit, number}件のイベントのみが表示されます。",
+        "filters": {
+            "who": "ユーザー",
+            "type": "種類",
+            "box": "Box",
+            "noBox": "ワークスペース全体",
+            "search": "イベントを検索",
+            "export": "CSVをエクスポート",
+            "remove": "フィルターを削除",
+            "clearAll": "すべてクリア",
+            "shown": "{total, plural, other {#件のイベント}}中{shown}件"
+        },
+        "categories": {
+            "access": "アクセス",
+            "approval": "承認",
+            "publish": "公開",
+            "vault": "Vault",
+            "soul": "ソウル"
+        },
+        "table": {
+            "title": "イベント",
+            "when": "日時",
+            "who": "ユーザー",
+            "what": "内容",
+            "box": "Box",
+            "from": "経由",
+            "more": "さらに{count}件を表示",
+            "none": "これらのフィルターに一致するイベントはありません"
+        },
+        "sources": {
+            "app": "{brand}アプリ",
+            "api": "API",
+            "mobile": "モバイルアプリ",
+            "run": "コワーカーの実行"
+        },
+        "detail": {
+            "what": "アクション",
+            "who": "実行者",
+            "when": "日時",
+            "change": "変更内容",
+            "box": "Box",
+            "source": "経由",
+            "noBox": "ワークスペース全体"
+        },
+        "empty": {
+            "title": "まだ記録はありません",
+            "description": "ロールの変更、承認、公開、Vaultの変更がここに表示されます。"
+        },
+        "error": {
+            "noEngine": {
+                "title": "まだマシンがありません",
+                "description": "ワークスペースのマシンが最初のコワーカーを実行すると、監査ログが表示されます。"
+            },
+            "unreachable": {
+                "title": "現在、監査ログを利用できません",
+                "description": "ワークスペースのマシンが応答しませんでした。しばらくしてからもう一度開いてください。"
+            },
+            "outdated": {
+                "title": "監査ログには新しいマシンが必要です",
+                "description": "ワークスペースのマシンは古いバージョンで動作しています。アップデート後にログの記録が始まります。"
+            }
+        },
+        "actions": {
+            "memberInvited": "{target}を招待しました",
+            "inviteRevoked": "{target}への招待を取り消しました",
+            "memberRemoved": "{target}をワークスペースから削除しました",
+            "roleChanged": "{target}のロールを{before}から{after}に変更しました",
+            "boxAccessChanged": "{target}がアクセスできるBoxesを変更しました",
+            "boxVisibilityChanged": "Box {target}を開けるユーザーを変更しました",
+            "actionApproved": "{target}を承認しました",
+            "actionDenied": "{target}を拒否しました",
+            "pagePublished": "{target}を公開しました",
+            "pageUnpublished": "{target}の公開を停止しました",
+            "vaultAppAdded": "{target}をVaultに追加しました",
+            "vaultAppRemoved": "{target}をVaultから削除しました",
+            "vaultAccessChanged": "{target}を利用できるユーザーを変更しました",
+            "soulChanged": "{target}のソウルを編集しました"
+        }
+    }
+}

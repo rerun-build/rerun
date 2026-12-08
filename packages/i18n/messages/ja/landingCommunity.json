@@ -1,0 +1,510 @@
+{
+    "metadata": {
+        "layout": {
+            "title": "エキスパート",
+            "description": "RerunでAIエージェントを設計、構築、運用する、信頼できるビルダーやスタジオを見つけましょう。"
+        },
+        "directory": {
+            "title": "優れたAIエキスパートに依頼する",
+            "description": "成果を出すAIエージェントを設計、構築、運用する、審査済みのビルダー、フリーランス、スタジオと一緒に働きましょう。Rerunのエキスパートをスキルや地域で探せます。"
+        },
+        "program": {
+            "title": "Rerunエキスパートになる",
+            "description": "Rerunエキスパートプログラムに参加しましょう。ディレクトリに掲載され、無料のサンドボックスでクライアント向けのエージェントを構築でき、テンプレート売上の95%と20%の継続報酬を受け取れます。"
+        }
+    },
+    "jsonLd": {
+        "home": "ホーム",
+        "experts": "エキスパート"
+    },
+    "directory": {
+        "eyebrow": "{count, plural, other {審査済みのエキスパート#名}}",
+        "title": "AIエキスパートを見つける",
+        "description": "審査済みのビルダーやスタジオが、もっとも複雑なシステムを構築します。コワーカーを、ビジネスを支えるあらゆるツールとプロセスにつなぎます。",
+        "joinAside": "Rerunに掲載中のエキスパートに加わる",
+        "becomeExpert": "エキスパートになる",
+        "featured": {
+            "label": "注目",
+            "title": "まず相談したいエキスパート。",
+            "carousel": "注目のエキスパート"
+        },
+        "grid": {
+            "allLabel": "すべてのエキスパート",
+            "resultsLabel": "検索結果",
+            "title": "{count, plural, other {審査済みのビルダーとスタジオ#件。}}",
+            "clear": "フィルターをクリア",
+            "empty": "条件に一致するエキスパートはいません。"
+        }
+    },
+    "filters": {
+        "facets": {
+            "type": {
+                "label": "種類",
+                "search": "種類を検索"
+            },
+            "availability": {
+                "label": "対応状況",
+                "search": "対応状況を検索"
+            },
+            "budget": {
+                "label": "予算",
+                "search": "予算を検索"
+            },
+            "skill": {
+                "label": "スキル",
+                "search": "スキルを検索"
+            },
+            "language": {
+                "label": "言語",
+                "search": "言語を検索"
+            }
+        },
+        "types": {
+            "studio": "スタジオ",
+            "freelancer": "フリーランス",
+            "expert": "エキスパート"
+        },
+        "availabilities": {
+            "available": "対応可能",
+            "soon": "まもなく対応可能",
+            "unavailable": "対応不可"
+        },
+        "segment": "{label}：{value}",
+        "any": "指定なし",
+        "clear": "クリア",
+        "noResults": "結果がありません",
+        "skills": {
+            "agent-design": "エージェント設計",
+            "workflow-automation": "ワークフロー自動化",
+            "rag-knowledge-bases": "RAGとナレッジベース",
+            "integrations-apis": "連携とAPIs",
+            "mcp-servers": "MCPサーバー",
+            "prompt-engineering": "プロンプトエンジニアリング",
+            "data-pipelines": "データパイプライン",
+            "chatbots-support": "チャットボットとサポート",
+            "voice-agents": "音声エージェント",
+            "lead-gen-outreach": "リード獲得とアウトリーチ",
+            "crm-automation": "CRM自動化",
+            "web-scraping": "Webスクレイピング",
+            "e-commerce-automation": "EC自動化",
+            "analytics-reporting": "分析とレポート",
+            "fine-tuning": "ファインチューニング",
+            "no-code-automation": "ノーコード自動化"
+        }
+    },
+    "card": {
+        "hire": "依頼する"
+    },
+    "hire": {
+        "title": "{name}に依頼する",
+        "description": "プロジェクトについて伝えてください。エキスパートからメールで直接返信があります。",
+        "fields": {
+            "name": "お名前",
+            "namePlaceholder": "山田 花子",
+            "email": "メールアドレス",
+            "emailPlaceholder": "you@company.com",
+            "website": "会社のWebサイト",
+            "message": "メッセージ",
+            "messagePlaceholder": "何を構築していて、どんなサポートが必要ですか？"
+        },
+        "submit": "依頼を送信",
+        "sending": "送信中...",
+        "sent": {
+            "title": "依頼を送信しました",
+            "description": "{name}からメールで返信があります。通常24時間以内です。",
+            "close": "閉じる"
+        },
+        "validation": {
+            "nameRequired": "名前は必須です",
+            "emailRequired": "メールアドレスは必須です",
+            "emailInvalid": "メールアドレスが無効です",
+            "urlProtocol": "http://またはhttps://で始めてください",
+            "messageTooShort": "プロジェクトについてもう少し詳しく教えてください",
+            "messageTooLong": "メッセージが長すぎます"
+        },
+        "errors": {
+            "unavailable": "このエキスパートは現在対応できません。",
+            "invalid": "フォームを確認して、もう一度お試しください。",
+            "failed": "問題が発生しました。もう一度お試しください。"
+        }
+    },
+    "program": {
+        "hero": {
+            "eyebrow": "エキスパートプログラム",
+            "title": "<mark></mark>Rerunエキスパートプログラムに参加",
+            "promises": {
+                "listed": "エキスパートディレクトリに掲載され、クライアントとマッチング",
+                "workspace": "好きなものを構築できる無料のワークスペース",
+                "templates": "コワーカーを構築またはインポートしてテンプレートとして販売し、売上の95%を獲得",
+                "revenue": "紹介したクライアントのプランごとに20%の継続報酬"
+            },
+            "findExpert": "エキスパートを探す",
+            "joined": "Rerunに掲載中のエキスパートに加わる"
+        },
+        "showcase": {
+            "label": "ディレクトリ",
+            "title": "トップクラスの人材の仲間入りを。",
+            "lede": "Rerunに掲載中のエキスパートと、クライアントが連絡前に目にするプロフィールです。",
+            "carousel": "Rerunのエキスパート",
+            "browseAll": "すべてのエキスパートを見る"
+        },
+        "cta": {
+            "label": "エキスパートプログラム",
+            "title": "Rerunエキスパートになる",
+            "subtitle": "応募は一度だけ。すべての応募を手作業で審査し、次のステップをメールでお知らせします。"
+        },
+        "valueProps": {
+            "badge": "Rerunを選ぶ理由",
+            "title": "フリーランスやスタジオがRerunで構築する理由。",
+            "subtitle": "コワーカーを納品すれば、あとはクライアントが運用します。借りるインフラも、誰も読まない引き継ぎ資料も不要です。",
+            "cells": {
+                "ship": {
+                    "title": "数か月ではなく数日で納品",
+                    "desc": "すぐに動くコワーカーと{connectorCount}以上のアプリから、それぞれワンクリックで始められます。最初のデモまでに準備するものはありません。"
+                },
+                "harness": {
+                    "title": "プロンプトだけでなく、ハーネスを構築",
+                    "desc": "ファイル、シェル、Web、メモリ、専用データベース、スキルなど、コワーカーにできることを正確に選べます。すべての機能はスイッチひとつです。"
+                },
+                "board": {
+                    "title": "チャットログではなく、ライブボードを納品",
+                    "desc": "実行、コスト、成功率、人の対応が必要なものをボードでリアルタイムに表示。クライアントは進捗を聞かなくても、作業の様子を確認できます。"
+                },
+                "handoff": {
+                    "title": "付きっきりにならない引き継ぎ",
+                    "desc": "重要な操作の前に、コワーカーは手を止めてクライアントに確認します。クライアントはアプリやSlackから承認できるので、ずっとあなたが間に入る必要はありません。"
+                },
+                "running": {
+                    "title": "あなたが離れても動き続ける",
+                    "desc": "コワーカーはクライアント専用のマシンで、スケジュールやトリガーに従って24時間365日稼働します。見張る必要も、深夜2時の緊急連絡もありません。"
+                },
+                "improving": {
+                    "title": "販売したコワーカーが成長し続ける",
+                    "desc": "クライアントについて学んだことを記録するので、納品した成果物は古くなるどころか、自然と精度が上がっていきます。"
+                }
+            }
+        },
+        "benefits": {
+            "badge": "得られるもの",
+            "title": "Rerunエキスパートとして、もっと速く成長。",
+            "subtitle": "応募は一度だけ。すでに行っている仕事で報酬を得る4つの方法。",
+            "items": {
+                "listed": {
+                    "title": "エキスパートディレクトリに掲載",
+                    "desc": "クライアントが閲覧し、スキルや予算で絞り込み、ワンクリックで連絡できる公開プロフィール。届いた依頼はすべて受信箱に直接届きます。"
+                },
+                "sandbox": {
+                    "title": "サンドボックスで無料で構築",
+                    "desc": "エキスパートアカウントには、コワーカー数の上限も請求もないサンドボックスが付きます。試作してデモを行い、完成したコワーカーをクライアントに引き渡せます。"
+                },
+                "templates": {
+                    "title": "テンプレート売上の95%を獲得",
+                    "desc": "コワーカーをテンプレートにまとめてマーケットプレイスで公開し、インストールされるたびに報酬を受け取れます。価格はあなたが決め、売上の95%を獲得。支払い処理はRerunが行います。"
+                },
+                "revenue": {
+                    "title": "紹介したクライアントごとに20%を獲得",
+                    "desc": "あなたが導入したクライアントが契約すると、継続している限り、毎月そのRerunプランの20%を受け取れます。"
+                }
+            }
+        },
+        "perks": {
+            "badge": "エキスパートの特典",
+            "title": "すべてのRerunエキスパートが得られるもの。",
+            "subtitle": "ランクは1つだけ、ポイント集めも不要です。応募が承認された日から、次のことが変わります。",
+            "regular": {
+                "title": "通常のアカウント",
+                "subtitle": "すべてのRerunユーザー"
+            },
+            "expert": {
+                "title": "Rerunエキスパート",
+                "subtitle": "プログラムに承認済み"
+            },
+            "rows": {
+                "directory": {
+                    "label": "ディレクトリ掲載",
+                    "regular": "掲載されず、クライアントに見つけてもらえません",
+                    "expert": "検索エンジンに掲載され、クライアントが絞り込める公開プロフィール"
+                },
+                "matching": {
+                    "label": "クライアントとのマッチング",
+                    "regular": "見込み客は自分で探す",
+                    "expert": "スキルと予算に応じて、依頼が届きます"
+                },
+                "sandbox": {
+                    "label": "サンドボックス",
+                    "regular": "コワーカー数の上限があり、ワークスペースごとに請求",
+                    "expert": "無制限かつ無料で、クライアント向けコワーカーの構築とデモが可能"
+                },
+                "marketplace": {
+                    "label": "テンプレートマーケットプレイス",
+                    "regular": "テンプレートの閲覧とインストール",
+                    "expert": "コワーカーを公開し、売上の95%を獲得"
+                },
+                "revenue": {
+                    "label": "レベニューシェア",
+                    "regular": "なし",
+                    "expert": "紹介したクライアントのプランから20%の継続報酬"
+                },
+                "community": {
+                    "label": "コミュニティ",
+                    "regular": "ドキュメントと共有サポート窓口",
+                    "expert": "非公開チャンネルとチームへの直通窓口"
+                },
+                "earlyAccess": {
+                    "label": "早期アクセス",
+                    "regular": "一般公開時に新機能を利用",
+                    "expert": "一般公開前に新機能と新モデルを利用"
+                },
+                "coMarketing": {
+                    "label": "共同マーケティング",
+                    "regular": "なし",
+                    "expert": "プロフィールの特集、導入事例、ローンチ支援"
+                }
+            }
+        },
+        "apply": {
+            "button": "エキスパートとして応募",
+            "sent": {
+                "title": "応募を受け付けました",
+                "description": "すべての応募を手作業で審査しています。条件が合えば、クリエイターアカウントとサンドボックスを受け取るためのリンクをメールでお送りします。",
+                "close": "閉じる"
+            },
+            "title": "エキスパートプログラムに応募",
+            "description": "あなたについて教えてください。次のステップをメールでお知らせします。",
+            "fields": {
+                "name": "名前またはスタジオ名",
+                "namePlaceholder": "山田 花子",
+                "email": "メールアドレス",
+                "emailPlaceholder": "you@studio.com",
+                "type": "働き方",
+                "location": "所在地",
+                "locationPlaceholder": "東京、日本",
+                "website": "Webサイトまたはポートフォリオ",
+                "linkedin": "LinkedIn",
+                "x": "X"
+            },
+            "types": {
+                "freelancer": "フリーランス",
+                "studio": "スタジオ"
+            },
+            "submit": "応募を送信",
+            "sending": "送信中...",
+            "validation": {
+                "nameRequired": "名前は必須です",
+                "emailRequired": "メールアドレスは必須です",
+                "emailInvalid": "メールアドレスが無効です",
+                "locationTooLong": "所在地が長すぎます",
+                "urlProtocol": "http://またはhttps://で始めてください"
+            },
+            "errors": {
+                "alreadyApplied": "このメールアドレスはすでに登録されています。追ってご連絡します。",
+                "invalid": "フォームを確認して、もう一度お試しください。",
+                "failed": "問題が発生しました。もう一度お試しください。"
+            }
+        }
+    },
+    "visuals": {
+        "harness": {
+            "capabilities": {
+                "filesystem": {
+                    "label": "ファイルの読み書き",
+                    "blurb": "ワークスペース内のファイルを扱う"
+                },
+                "shell": {
+                    "label": "コマンドの実行",
+                    "blurb": "Box内でコマンドを実行"
+                },
+                "web": {
+                    "label": "Webの閲覧",
+                    "blurb": "Webページを検索して読む"
+                },
+                "memory": {
+                    "label": "記憶する",
+                    "blurb": "情報を保存して思い出す"
+                },
+                "db": {
+                    "label": "データへのアクセス",
+                    "blurb": "データベースにクエリを実行"
+                },
+                "skills": {
+                    "label": "スキルの使用",
+                    "blurb": "インストール済みのスキルを実行"
+                },
+                "self": {
+                    "label": "自己改善",
+                    "blurb": "自分の設定を調整"
+                },
+                "schedule": {
+                    "label": "タスクの予約",
+                    "blurb": "あとで行う作業を計画"
+                },
+                "callAgent": {
+                    "label": "ほかのコワーカーと協力",
+                    "blurb": "チームメイトに任せる"
+                },
+                "askUser": {
+                    "label": "あなたへの質問",
+                    "blurb": "一時停止して選択肢付きで質問"
+                },
+                "requestApproval": {
+                    "label": "承認のリクエスト",
+                    "blurb": "一時停止してあなたの許可を待つ"
+                }
+            }
+        },
+        "hitl": {
+            "agent": "Margo · 請求書の督促",
+            "question": "acme.comの請求書2件が20日延滞しています。どのように督促しますか？",
+            "options": {
+                "remind": "billing@acme.comにしっかりとリマインドを送る",
+                "call": "まず先方の支払い担当に電話する",
+                "escalate": "アカウント担当者にエスカレーションする"
+            },
+            "approval": {
+                "action": "Margoがacme.comに$230の返金を送ろうとしています",
+                "detail": "請求書#1042 · 異議のある請求"
+            },
+            "permission": {
+                "label": "メールを送信",
+                "message": "billing@acme.comに支払いのリマインドを送信",
+                "preview": "件名：請求書#1042：お支払い期限超過\n\nこんにちは。請求書#1042（$230）のお支払い期限は8月20日でした。"
+            },
+            "resume": {
+                "question": "支払い担当に電話中 · リマインドを予約済み",
+                "approval": "返金済み · 顧客に通知済み",
+                "permission": "billing@acme.comにメールを送信しました"
+            }
+        },
+        "monitor": {
+            "runs": {
+                "title": "今日の実行",
+                "subtitle": "ライブ"
+            },
+            "status": {
+                "title": "コワーカーのステータス",
+                "subtitle": "{count}人が稼働中"
+            },
+            "tokens": {
+                "title": "使用トークン",
+                "subtitle": "過去7日間"
+            },
+            "success": {
+                "title": "成功率",
+                "subtitle": "直近24時間"
+            },
+            "logs": {
+                "title": "実行ログ",
+                "subtitle": "Jules · インバウンド営業"
+            },
+            "revenue": {
+                "title": "成約した売上",
+                "subtitle": "今月"
+            },
+            "agents": {
+                "a1": "Jules · インバウンド営業",
+                "a2": "Margo · 請求書の督促",
+                "a3": "Sam · 受信箱の整理",
+                "a4": "Nora · サポート",
+                "a5": "Leo · レポート"
+            }
+        },
+        "triggers": {
+            "listening": "待機中",
+            "status": {
+                "triggered": "トリガー済み",
+                "running": "実行中",
+                "done": "完了"
+            },
+            "events": {
+                "morning": {
+                    "source": "毎朝7:00",
+                    "action": "Samが受信箱を整理しました"
+                },
+                "lead": {
+                    "source": "見込み客から新しいメール",
+                    "action": "Julesが返信を作成中"
+                },
+                "payment": {
+                    "source": "支払いが失敗しました",
+                    "action": "Margoが督促中"
+                },
+                "signup": {
+                    "source": "新規登録",
+                    "action": "オンボーディングを開始しました"
+                },
+                "meeting": {
+                    "source": "会議が終了しました",
+                    "action": "Samが議事録を作成中"
+                }
+            }
+        },
+        "memory": {
+            "files": "{count, plural, other {ファイル}}",
+            "updated": "たった今更新",
+            "kinds": {
+                "skill": "スキル",
+                "context": "コンテキスト",
+                "preference": "好み"
+            },
+            "cards": {
+                "invoiceChasing": {
+                    "name": "請求書の督促",
+                    "description": "クライアントとの関係を損なわずに延滞請求書を督促します。",
+                    "lines": {
+                        "1": "## 手順",
+                        "2": "1. 未払いの請求書をStripeから毎日取得する",
+                        "3": "2. 期限から7日後に1回目のリマインドを送る",
+                        "4": "3. 2回試しても未払いならアカウント担当者にエスカレーションする",
+                        "5": "4. すべての連絡をCRMのスレッドに記録する",
+                        "6": "## 例外",
+                        "7": "- $50未満の請求書は督促しない",
+                        "8": "- エスカレーションの前にreferences/tone.mdを読む"
+                    }
+                },
+                "acme": {
+                    "name": "Acme Corp",
+                    "description": "このアカウントについてコワーカーが知っていること。",
+                    "lines": {
+                        "1": "## 請求",
+                        "2": "- 支払いは30日前後、遅れることもある",
+                        "3": "- すべての請求書に発注番号が必要",
+                        "4": "- 請求書の送付先はDanaではなくap@acme.co",
+                        "5": "## 担当者",
+                        "6": "- Dana Reyesが業務を担当、1日以内に返信",
+                        "7": "- エスカレーションはCOO経由"
+                    }
+                },
+                "emailTone": {
+                    "name": "メールのトーン",
+                    "description": "見込み客へのメールの書き方に関するユーザーの希望。",
+                    "lines": {
+                        "1": "## 文体",
+                        "2": "- 英語、フォーマル、絵文字なし",
+                        "3": "- アシスタントではなく創業者として署名する",
+                        "4": "- 120語以内に収める",
+                        "5": "## タイミング",
+                        "6": "- フォローアップは2回まで",
+                        "7": "- 下書きができたらすぐに送る"
+                    }
+                }
+            },
+            "rounds": {
+                "confirmed": {
+                    "label": "確認済み",
+                    "text": "Acmeはまた44日目に支払った",
+                    "after": "- 支払いは45日後払い、3件の請求書で確認済み"
+                },
+                "preference": {
+                    "label": "好み",
+                    "text": "クライアントには午前9時前にメールしない",
+                    "after": "- 先方の現地時間で午前9時前には送らない"
+                },
+                "learned": {
+                    "label": "学習",
+                    "text": "Acmeのエスカレーションは先方のCOO経由",
+                    "after": "3. 2回試しても未払いなら先方のCOOにエスカレーションする"
+                }
+            }
+        }
+    }
+}

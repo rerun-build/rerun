@@ -1,0 +1,25 @@
+{
+    "price": {
+        "free": "無料",
+        "monthly": "{amount}/月",
+        "useForFree": "無料で使う",
+        "hire": "{count, plural, =1 {このコワーカーを採用・{price}} other {コワーカー#人を採用・{price}}}",
+        "hireCard": "採用・{price}"
+    },
+    "categories": {
+        "agencies": "代理店",
+        "ecommerce": "EC",
+        "saas": "SaaS",
+        "sales": "営業",
+        "recruiting": "採用",
+        "real-estate": "不動産",
+        "legal": "法務・コンプライアンス",
+        "creators": "クリエイター",
+        "productivity": "生産性",
+        "other": "その他"
+    },
+    "connectors": {
+        "none": "アプリ不要",
+        "label": "アプリ：{apps}"
+    }
+}

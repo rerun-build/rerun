@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "テーブルが見つかりません",
+        "deleteRowsFailed": "行を削除できませんでした",
+        "saveRowFailed": "この行を保存できませんでした",
+        "deleteTableFailed": "テーブルを削除できませんでした",
+        "purgeTableFailed": "テーブルを空にできませんでした",
+        "addViewFailed": "このビューを追加できませんでした",
+        "deleteViewFailed": "このビューを削除できませんでした",
+        "saveWidthFailed": "この列幅を保存できませんでした",
+        "unavailable": "データベースを利用できません",
+        "tryAgain": "再試行",
+        "rowCount": "{count, plural, other {{total}行}}",
+        "rowCountFound": "{count, plural, other {{total}行が見つかりました}}",
+        "noRows": "行がありません",
+        "noSearchMatch": "この検索に一致する行はありません。",
+        "tableEmpty": "このテーブルは空です。"
+    },
+    "pagination": {
+        "count": "件数<value>{count}</value>",
+        "rowsPerPage": "1ページあたりの行数",
+        "perPage": "{size}件/ページ",
+        "range": "{range}/{total}",
+        "firstPage": "最初のページ",
+        "previousPage": "前のページ",
+        "nextPage": "次のページ",
+        "lastPage": "最後のページ"
+    },
+    "toolbar": {
+        "selected": "{count, plural, other {#件選択中}}",
+        "deleteRowTitle": "この行を削除しますか？",
+        "deleteRowsTitle": "{count}行を削除しますか？",
+        "deleteRowDescription": "この行はテーブルから完全に削除されます。この操作は元に戻せません。",
+        "deleteRowsDescription": "これらの行はテーブルから完全に削除されます。この操作は元に戻せません。",
+        "delete": "削除",
+        "clearSelection": "選択を解除",
+        "search": "検索",
+        "searchRows": "行を検索",
+        "clearSearch": "検索をクリア",
+        "tableActions": "テーブルの操作",
+        "export": "エクスポート",
+        "purgeTable": "テーブルを空にする",
+        "deleteTable": "テーブルを削除"
+    },
+    "viewBar": {
+        "allRows": "すべての行",
+        "viewOptions": "{name}のオプション",
+        "editView": "ビューを編集",
+        "deleteView": "ビューを削除",
+        "addView": "ビューを追加",
+        "addNewView": "新しいビューを追加",
+        "expand": "拡大",
+        "deleteViewTitle": "ビュー「{name}」を削除しますか？",
+        "deleteViewDescription": "削除されるのはビューだけです。テーブルの行はそのまま残ります。"
+    },
+    "layouts": {
+        "table": "テーブル",
+        "list": "リスト",
+        "gallery": "ギャラリー",
+        "board": "ボード"
+    },
+    "table": {
+        "selectAllRows": "このページのすべての行を選択",
+        "selectRow": "行を選択",
+        "sources": "ソース",
+        "resizeColumn": "{column}の幅を変更",
+        "openRow": "この行を開く"
+    },
+    "cell": {
+        "yes": "はい",
+        "no": "いいえ"
+    },
+    "board": {
+        "moveFailed": "この行を移動できませんでした",
+        "unavailable": "ボードを利用できません",
+        "showMore": "さらに{count}件を表示"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "確認済み",
+                "detail": "メールボックスが存在します"
+            },
+            "unconfirmed": {
+                "label": "未確認",
+                "detail": "メールボックスを確認できません"
+            },
+            "invalid": {
+                "label": "無効",
+                "detail": "メールボックスが存在しません"
+            }
+        },
+        "openSource": "ソースを開く",
+        "verified": "確認済み",
+        "row": "行",
+        "cellLabel": "ソース：{names}"
+    },
+    "shared": {
+        "emptyTitle": "共有テーブルはまだありません",
+        "emptyDescription": "ワークスペースのすべてのコワーカーがこのデータベースを読み書きします。共通の記録（カタログ、キュー、複数のコワーカーで進めるリストなど）が必要になると、コワーカーがここにテーブルを作成します。いつでも閲覧できます。",
+        "unreachable": "このワークスペースのマシンに接続できませんでした。"
+    },
+    "attachments": {
+        "title": "ファイル",
+        "privacy": "これらのファイルはこのワークスペースのメンバーだけが閲覧できます",
+        "summary": "{verified}/{total}件確認済み · メンバー限定",
+        "request": "ファイルを依頼",
+        "requestPlaceholder": "依頼するファイルの名前",
+        "add": "追加",
+        "upload": "アップロード",
+        "drop": "画面録画、写真、PDFをドロップ",
+        "browse": "参照",
+        "dropOverlay": "ドロップしてこの行に添付",
+        "unsupported": "行に添付できるのは画面録画、写真、PDFのみです。",
+        "uploadFailed": "このファイルをアップロードできませんでした。",
+        "waiting": "ファイル待ち",
+        "uploading": "アップロード中 · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "ダウンロード",
+        "remove": "削除",
+        "more": "その他の操作",
+        "status": {
+            "requested": "依頼済み",
+            "received": "受領済み",
+            "verified": "確認済み",
+            "change": "ステータスを変更"
+        }
+    }
+}

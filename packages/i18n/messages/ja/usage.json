@@ -1,0 +1,154 @@
+{
+    "title": "使用量",
+    "description": "すべてのコワーカーのトークン、モデル、費用を実行ごとに表示します。",
+    "live": "ライブ",
+    "truncated": "この期間の最新の実行のみ表示しています。すべて見るには、期間を短くしてください。",
+    "lessThan": "<{amount}",
+    "noPrice": "価格なし",
+    "noPriceHint": "このモデルはプロバイダーが課金します（サブスクリプション、ご自身のAPIキー、またはカスタムエンドポイント）。{brand}はトークン数を集計しますが、価格は算出できません。",
+    "runsCount": "{count, plural, other {#回の実行}}",
+    "coworker": {
+        "gone": "削除されたコワーカー"
+    },
+    "model": {
+        "unknown": "不明なモデル",
+        "subscription": "{model}（サブスクリプション）"
+    },
+    "starter": {
+        "member": "メンバー",
+        "formerMember": "元メンバー",
+        "one": {
+            "coworker": "他のコワーカー",
+            "schedule": "スケジュール",
+            "webhook": "Webhook",
+            "checkin": "チェックイン",
+            "job": "コンピューターのジョブ",
+            "api": "API",
+            "unknown": "記録なし"
+        },
+        "many": {
+            "coworker": "他のコワーカー",
+            "schedule": "スケジュール",
+            "webhook": "Webhook",
+            "checkin": "チェックイン",
+            "job": "コンピューターのジョブ",
+            "api": "API",
+            "unknown": "記録なし"
+        },
+        "sub": {
+            "coworker": "委任された作業",
+            "schedule": "人の操作なし",
+            "webhook": "外部から開始",
+            "checkin": "Chief of Staffが自発的に開始",
+            "job": "コンピューターで終了したジョブ",
+            "api": "APIまたはMCPクライアント",
+            "unknown": "記録開始前の実行"
+        }
+    },
+    "pricing": {
+        "priced": "価格あり",
+        "unpriced": "価格なし"
+    },
+    "period": {
+        "today": "今日",
+        "7d": "過去7日間",
+        "30d": "過去30日間",
+        "90d": "過去90日間",
+        "mtd": "今月",
+        "range": "{from} - {to}",
+        "cancel": "キャンセル",
+        "apply": "適用"
+    },
+    "filters": {
+        "coworkers": "コワーカー",
+        "starters": "開始元",
+        "models": "モデル",
+        "pricing": "費用",
+        "export": "CSVをエクスポート",
+        "remove": "フィルターを削除",
+        "clearAll": "すべてクリア",
+        "shown": "{totalText}件中{shownText}件の{total, plural, other {実行}}"
+    },
+    "kpi": {
+        "runs": "実行",
+        "same": "前期間と同じ",
+        "vsPrevious": "{percent}%<muted>前期間比</muted>",
+        "tokens": "入力・出力",
+        "inOut": "{input} · {output}",
+        "tokensDetail": "読み込み・書き出しトークン",
+        "notPriced": "価格なし",
+        "notPricedDetail": "サブスクリプションまたはカスタムモデル",
+        "notRecorded": "記録なし",
+        "notRecordedDetail": "開始元が不明"
+    },
+    "chart": {
+        "spend": "費用",
+        "tokens": "トークン",
+        "total": {
+            "cost": "合計費用",
+            "tokens": "合計トークン"
+        },
+        "average": {
+            "hour": "1時間あたりの平均",
+            "day": "1日あたりの平均",
+            "week": "1週間あたりの平均"
+        },
+        "busiest": "{label} · 最多",
+        "soFar": "{label} · 現時点",
+        "before": "前期間<value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "その他",
+        "by": {
+            "coworker": "コワーカー別",
+            "starter": "開始元別",
+            "model": "モデル別"
+        },
+        "granularity": {
+            "hour": "時間別",
+            "day": "日別",
+            "week": "週別"
+        }
+    },
+    "rankings": {
+        "coworker": "コワーカー別",
+        "starter": "開始元",
+        "model": "モデル別"
+    },
+    "coverage": {
+        "unpriced": "{count, plural, other {#件の実行で{brand}が価格を算出できないモデル（サブスクリプション、ご自身のキー、またはカスタムエンドポイント）が使われました。トークンは集計されますが、費用には含まれません。}}",
+        "unattributed": "{count, plural, other {#件の実行は開始元が記録されておらず、個人に課金されることはありません。}}"
+    },
+    "runs": {
+        "title": "実行",
+        "search": "実行を検索",
+        "when": "日時",
+        "coworker": "コワーカー",
+        "startedBy": "開始元",
+        "model": "モデル",
+        "input": "入力",
+        "output": "出力",
+        "cost": "費用",
+        "running": "実行中",
+        "inOut": "入力{input} · 出力{output}",
+        "none": "条件に一致する実行はありません。",
+        "more": "さらに{count}件表示"
+    },
+    "empty": {
+        "short": "この期間の実行はありません。"
+    },
+    "error": {
+        "noEngine": {
+            "title": "マシンがまだありません",
+            "description": "ワークスペースのマシンが最初のコワーカーを実行すると、使用量が表示されます。"
+        },
+        "unreachable": {
+            "title": "現在、使用量を表示できません",
+            "description": "ワークスペースのマシンが応答しませんでした。復旧すると自動で更新されます。"
+        },
+        "outdated": {
+            "title": "使用量の表示には新しいマシンが必要です",
+            "description": "ワークスペースのマシンは古いバージョンで動作しています。更新後に使用量が表示されます。"
+        }
+    }
+}

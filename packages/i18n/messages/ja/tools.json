@@ -1,0 +1,415 @@
+{
+    "labels": {
+        "shell_exec": "ターミナル",
+        "fs_read": "ファイルを読み込み",
+        "fs_write": "ファイルを書き込み",
+        "fs_edit": "ファイルを編集",
+        "fs_list": "ファイル一覧",
+        "fs_search": "ファイルを検索",
+        "shared_read": "共有ファイルを読み込み",
+        "shared_write": "共有ファイルを書き込み",
+        "shared_edit": "共有ファイルを編集",
+        "shared_list": "共有ファイル一覧",
+        "shared_search": "共有ファイルを検索",
+        "browser_navigate": "Webを閲覧",
+        "computer": "自分のコンピューターを使用しました",
+        "computer_open_app": "アプリを開きました",
+        "web_fetch": "ページを取得",
+        "web_search": "Web検索",
+        "WebSearch": "Web検索",
+        "leads_people_search": "人物を検索",
+        "leads_email_find": "メールアドレスを検索",
+        "leads_email_verify": "メールアドレスを検証",
+        "leads_phone_find": "電話番号を検索",
+        "google_serp": "Googleの検索結果",
+        "google_maps_search": "Googleマップ",
+        "paid_data": "有料データ",
+        "paid_data_catalog": "有料データカタログ",
+        "paid_data_read": "有料データを読み込み",
+        "tool_result_read": "結果全体を読み込み",
+        "download": "ダウンロード",
+        "memory_write": "メモリに保存",
+        "memory_recall": "メモリを呼び出し",
+        "brain_search": "Brainを検索",
+        "brain_read": "Brainを読み込み",
+        "brain_propose": "Brainに提案",
+        "brain_write": "Brainに書き込み",
+        "brain_delete": "Brainから削除",
+        "brain_proposals": "Brainの変更を確認",
+        "brain_decide": "Brainの変更を判断",
+        "vision_analyze": "画像を分析",
+        "delegate_tasks": "タスクを委任",
+        "call_agent": "コワーカーを呼び出し",
+        "team_status": "チームの状況",
+        "team_list_schedules": "コワーカーのスケジュール一覧",
+        "team_list_triggers": "コワーカーのトリガー一覧",
+        "team_list_runs": "コワーカーの実行一覧",
+        "team_get_run": "コワーカーの実行を読み込み",
+        "ai_status": "AIプロバイダーを確認",
+        "schedule_list": "スケジュール一覧",
+        "schedule_create": "スケジュールを作成",
+        "schedule_update": "スケジュールを更新",
+        "schedule_delete": "スケジュールを削除",
+        "trigger_list": "トリガー一覧",
+        "trigger_create": "トリガーを作成",
+        "trigger_get": "トリガーを読み込み",
+        "trigger_update": "トリガーを更新",
+        "trigger_rotate_token": "トリガーのシークレットを再発行",
+        "trigger_delete": "トリガーを削除",
+        "skill_list": "スキル一覧",
+        "skill_read": "スキルを読み込み",
+        "skill_read_file": "スキルファイルを読み込み",
+        "skill_write_file": "スキルファイルを書き込み",
+        "skill_delete_file": "スキルファイルを削除",
+        "skill_create": "スキルを作成",
+        "skill_import": "スキルをインポート",
+        "skill_edit": "スキルを編集",
+        "skill_update": "スキルを更新",
+        "skill_delete": "スキルを削除",
+        "skill_propose": "スキルの提案",
+        "skill_brain_list": "Brainのスキル一覧",
+        "skill_brain_join": "Brainのスキルを使用",
+        "skill_share": "スキルをBrainに共有",
+        "soul_update": "パーソナリティを更新",
+        "verbosity_set": "回答の長さを調整",
+        "tool_install": "ツールをインストール",
+        "mcp_register": "連携を接続",
+        "mcp_login": "連携にサインイン",
+        "mcp_login_complete": "サインインを完了",
+        "mcp_status": "連携の状況",
+        "mcp_search": "ツールを検索",
+        "tool_search": "ツールを検索",
+        "ToolSearch": "ツールを検索",
+        "card_table": "表を表示",
+        "card_file": "ファイルを表示",
+        "image_generation": "画像を生成",
+        "table_view_save": "テーブルビューを保存",
+        "table_view_delete": "テーブルビューを削除",
+        "rerun_hub_service_search": "アプリを検索",
+        "rerun_hub_service_details": "アプリの詳細",
+        "rerun_hub_service_install": "アプリをインストール",
+        "rerun_hub_service_list_installed": "アプリ一覧",
+        "rerun_hub_service_uninstall": "アプリを削除",
+        "rerun_hub_publish_file": "ファイルを公開",
+        "rerun_hub_unpublish_file": "ファイルを非公開に",
+        "rerun_hub_list_published": "公開ファイル一覧",
+        "task_complete": "タスク完了",
+        "list_spaces": "Boxes一覧",
+        "list_agents": "コワーカー一覧",
+        "get_agent": "コワーカーを読み込み",
+        "create_agent": "コワーカーを作成",
+        "update_agent": "コワーカーを更新",
+        "delete_agent": "コワーカーを削除",
+        "list_ai_connections": "AIプロバイダー一覧",
+        "set_default_model": "デフォルトモデルを設定",
+        "list_skills": "スキル一覧",
+        "get_skill": "スキルを読み込み",
+        "upsert_skill": "スキルを書き込み",
+        "delete_skill": "スキルを削除",
+        "list_brain_skills": "Brainのスキル一覧",
+        "share_skill_to_brain": "スキルをBrainに共有",
+        "set_brain_skill_audience": "スキルの利用者を選択",
+        "delete_brain_skill": "Brainのスキルを削除",
+        "list_schedules": "予定タスク一覧",
+        "upsert_schedule": "タスクを予約",
+        "run_schedule_now": "タスクを今すぐ実行",
+        "delete_schedule": "予定タスクを削除",
+        "list_runs": "実行一覧",
+        "get_run": "実行を読み込み",
+        "cancel_run": "実行を停止",
+        "search_connectors": "アプリを検索",
+        "list_agent_connectors": "アプリ一覧",
+        "attach_connector": "アプリを追加",
+        "detach_connector": "アプリを削除",
+        "list_vault": "Vaultを読み込み",
+        "attach_vault_entry": "Vaultから貸し出し",
+        "detach_vault_entry": "Vaultに戻す",
+        "share_vault_entry": "Vaultの項目を共有",
+        "rename_vault_entry": "Vaultの項目の名前を変更",
+        "delete_vault_entry": "Vaultの項目を削除",
+        "add_vault_entry": "Vaultに追加",
+        "open_vault": "Vaultを開く",
+        "send_message": "コワーカーにメッセージ",
+        "list_pending_cards": "受信トレイを確認",
+        "answer_card": "カードに回答",
+        "create_boxes": "Boxesを作成",
+        "build_team": "チームを編成",
+        "write_agent": "SOULとインストールを作成中",
+        "rename_box": "Boxの名前を変更",
+        "delete_box": "Boxを削除",
+        "focus_agent": "コワーカーを開く",
+        "show_agents": "コワーカーを表示",
+        "open_connector_setup": "アプリの設定を開く",
+        "offer_subscription": "AIプランを提案",
+        "open_settings": "設定を開く",
+        "recenter_board": "ボードを中央に戻す",
+        "open_brain_page": "Brainを開く",
+        "read_attachment": "添付ファイルを読み込み",
+        "search_docs": "ドキュメントを検索",
+        "rerun_hub_search_docs": "ドキュメントを検索",
+        "analyze_website": "Webサイトを読み込み",
+        "save_company_website": "会社のWebサイトを保存",
+        "save_profile": "プロフィールを保存",
+        "save_needs": "ニーズを保存",
+        "list_templates": "テンプレートを閲覧",
+        "propose_plan": "プランを作成",
+        "install_template": "テンプレートをインストール",
+        "install_shared_agent": "共有コワーカーをインストール",
+        "open_template_card": "テンプレートを開く",
+        "start_agent_setup": "設定を引き継ぎ",
+        "open_checkout": "トライアルを開始",
+        "open_template_purchase": "テンプレートを購入",
+        "ask_choice": "ユーザーに質問しました",
+        "ask_either": "ユーザーに質問しました",
+        "ask_input": "ユーザーに質問しました",
+        "show_templates": "テンプレートを表示しました",
+        "show_plan": "プランを表示しました",
+        "show_starter_pack": "スターターパックを表示しました",
+        "contact_team": "チームへの連絡を提案しました",
+        "ask_user": "ユーザーに質問しました",
+        "request_approval": "承認を依頼しました",
+        "suggest_service": "アプリを提案しました",
+        "request_secret": "認証情報を依頼しました",
+        "request_mcp_sign_in": "MCPサーバーへのサインインを依頼しました",
+        "request_takeover": "ブラウザーの操作の引き継ぎを依頼しました",
+        "request_spend": "クレジットの使用を依頼しました",
+        "notify_user": "通知しました",
+        "install_complete": "セットアップを完了しました",
+        "remote_computers": "連携中のコンピューターを確認しました",
+        "remote_exec": "#{computer}で{program, select, none {コマンドを実行しました} other {{program}を実行しました}}",
+        "request_computer_access": "#{computer}の使用を依頼しました",
+        "request_computer_link": "コンピューターの連携を依頼しました",
+        "remote_job": "#{computer}のジョブを確認しました",
+        "remote_file_list": "#{computer}のファイルを一覧表示しました",
+        "remote_file_read": "#{computer}のファイルを読み込みました",
+        "remote_file_write": "#{computer}にファイルを書き込みました",
+        "remote_transfer": "#{computer}とファイルをコピーしました",
+        "remote_screen": "{action, select, look {#{computer}を確認しました} click {#{computer}でクリックしました} double_click {#{computer}でクリックしました} right_click {#{computer}でクリックしました} type {#{computer}で入力しました} key {#{computer}でキーを押しました} scroll {#{computer}でスクロールしました} done {#{computer}の画面を返しました} other {#{computer}の画面を使用しました}}",
+        "request_feature": "{brand}チームへのリクエストを作成しました"
+    },
+    "activities": {
+        "shell_exec": "コマンドを実行中",
+        "fs_read": "ファイルを読み込み中",
+        "fs_write": "ファイルを書き込み中",
+        "fs_edit": "ファイルを編集中",
+        "fs_list": "ファイルを一覧表示中",
+        "fs_search": "ファイルを検索中",
+        "shared_read": "共有ファイルを読み込み中",
+        "shared_write": "共有ファイルを書き込み中",
+        "shared_edit": "共有ファイルを編集中",
+        "shared_list": "共有ファイルを一覧表示中",
+        "shared_search": "共有ファイルを検索中",
+        "browser_navigate": "Webを閲覧中",
+        "computer": "自分のコンピューターを使用中",
+        "computer_open_app": "アプリを開いています",
+        "web_fetch": "ページを読み込み中",
+        "web_search": "Webを検索中",
+        "WebSearch": "Webを検索中",
+        "leads_people_search": "人物を検索中",
+        "leads_email_find": "メールアドレスを検索中",
+        "leads_email_verify": "メールアドレスを検証中",
+        "leads_phone_find": "電話番号を検索中",
+        "google_serp": "Googleで検索中",
+        "google_maps_search": "Googleマップで検索中",
+        "download": "ダウンロード中",
+        "memory_write": "メモリに保存中",
+        "memory_recall": "メモリを呼び出し中",
+        "brain_search": "Brainを検索中",
+        "brain_read": "Brainを読み込み中",
+        "brain_propose": "Brainへの変更を提案中",
+        "brain_write": "Brainに書き込み中",
+        "vision_analyze": "画像を確認中",
+        "image_generation": "画像を生成中",
+        "delegate_tasks": "タスクを委任中",
+        "call_agent": "コワーカーを呼び出し中",
+        "team_status": "チームを確認中",
+        "team_list_runs": "コワーカーの実行を確認中",
+        "team_get_run": "コワーカーの実行を読み込み中",
+        "ai_status": "AIプロバイダーを確認中",
+        "skill_read": "スキルを読み込み中",
+        "skill_read_file": "スキルを読み込み中",
+        "skill_create": "スキルを作成中",
+        "skill_edit": "スキルを編集中",
+        "skill_update": "スキルを更新中",
+        "skill_brain_join": "Brainからスキルを取得中",
+        "skill_share": "スキルをBrainに共有中",
+        "mcp_search": "ツールを検索中",
+        "tool_search": "ツールを検索中",
+        "ToolSearch": "ツールを検索中",
+        "rerun_hub_service_search": "アプリを検索中",
+        "rerun_hub_service_install": "アプリをインストール中",
+        "list_agents": "チームを確認中",
+        "create_agent": "コワーカーを作成中",
+        "update_agent": "コワーカーを更新中",
+        "send_message": "コワーカーにメッセージ中",
+        "list_pending_cards": "受信トレイを確認中",
+        "answer_card": "カードに回答中",
+        "build_team": "チームを編成中",
+        "search_docs": "ドキュメントを検索中",
+        "rerun_hub_search_docs": "ドキュメントを検索中",
+        "analyze_website": "Webサイトを読み込み中",
+        "save_company_website": "会社のWebサイトを読み込み中",
+        "list_templates": "テンプレートを閲覧中",
+        "propose_plan": "プランを作成中",
+        "install_template": "テンプレートをインストール中",
+        "remote_computers": "連携中のコンピューターを確認中",
+        "remote_exec": "#{computer}で{program, select, none {コマンドを実行中} other {{program}を実行中}}",
+        "remote_screen": "{action, select, look {#{computer}を確認中} type {#{computer}で入力中} done {#{computer}の画面を返却中} other {#{computer}の画面を使用中}}"
+    },
+    "paidData": {
+        "people": {
+            "search": "人物を検索中",
+            "email": {
+                "find": "メールアドレスを検索中",
+                "verify": "メールアドレスを検証中"
+            },
+            "phone": {
+                "find": "電話番号を検索中"
+            },
+            "enrich": "人物情報を補完中",
+            "identity": {
+                "resolve": "LinkedInプロフィールを検索中"
+            }
+        },
+        "companies": {
+            "search": "企業を検索中",
+            "enrich": "企業情報を補完中",
+            "similar": "類似企業を検索中",
+            "jobs": {
+                "search": "求人情報を読み込み中"
+            },
+            "news": "企業ニュースを読み込み中"
+        },
+        "google": {
+            "serp": {
+                "organic": "Googleの検索結果を読み込み中",
+                "maps": "Googleマップで検索中",
+                "local": "ローカル検索順位を読み込み中",
+                "news": "Googleニュースを読み込み中"
+            },
+            "keywords": {
+                "volume": "検索ボリュームを確認中",
+                "ideas": "キーワード候補を検索中",
+                "trends": "Googleトレンドを読み込み中"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "被リンクを読み込み中",
+                "list": "被リンクを一覧表示中"
+            },
+            "anchors": {
+                "list": "アンカーテキストを読み込み中"
+            },
+            "url": {
+                "metrics": "ドメインオーソリティを確認中"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "LinkedInを読み込み中",
+                "posts": "LinkedInの投稿を読み込み中"
+            },
+            "company": {
+                "profile": "LinkedInを読み込み中"
+            },
+            "post": {
+                "detail": "LinkedInの投稿を読み込み中",
+                "comments": "LinkedInのコメントを読み込み中",
+                "reactions": "LinkedInのリアクションを読み込み中"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "TikTokを読み込み中",
+                "videos": "TikTokの動画を読み込み中"
+            },
+            "search": {
+                "users": "TikTokを検索中",
+                "videos": "TikTokを検索中"
+            },
+            "video": {
+                "detail": "TikTokの動画を読み込み中",
+                "comments": "TikTokのコメントを読み込み中"
+            },
+            "comment": {
+                "replies": "TikTokのコメントを読み込み中"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Instagramを読み込み中",
+                "posts": "Instagramの投稿を読み込み中",
+                "reels": "Instagramのリールを読み込み中"
+            },
+            "search": {
+                "users": "Instagramを検索中",
+                "reels": "Instagramを検索中"
+            },
+            "hashtag": {
+                "posts": "Instagramのハッシュタグを読み込み中"
+            },
+            "post": {
+                "detail": "Instagramの投稿を読み込み中",
+                "comments": "Instagramのコメントを読み込み中"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Xを読み込み中",
+                "posts": "Xの投稿を読み込み中"
+            },
+            "search": {
+                "posts": "Xを検索中"
+            },
+            "post": {
+                "comments": "Xの返信を読み込み中"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "YouTubeを読み込み中",
+                "videos": "YouTubeの動画を読み込み中"
+            },
+            "search": {
+                "videos": "YouTubeを検索中"
+            },
+            "video": {
+                "detail": "YouTubeの動画を読み込み中",
+                "comments": "YouTubeのコメントを読み込み中"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Facebookを読み込み中",
+                "posts": "Facebookの投稿を読み込み中"
+            },
+            "post": {
+                "comments": "Facebookのコメントを読み込み中"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Redditを読み込み中"
+            },
+            "post": {
+                "detail": "Redditを読み込み中"
+            }
+        },
+        "video": {
+            "generate": "動画を作成中",
+            "sound": {
+                "generate": "音声付きの動画を作成中"
+            }
+        },
+        "music": {
+            "generate": "音楽を作成中"
+        },
+        "image": {
+            "generate": "画像を作成中"
+        }
+    },
+    "errors": {
+        "notFound": "ツールが見つかりません"
+    }
+}

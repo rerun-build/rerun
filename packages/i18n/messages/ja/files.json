@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "このファイルは読み取り専用です",
+        "stillLoading": "ファイルを読み込み中です",
+        "previousFile": "前のファイル",
+        "nextFile": "次のファイル",
+        "editNotText": "ここで編集できるのはテキストファイルのみです。",
+        "editTruncated": "このファイルは{limit}文字を超えるため、ここでは編集できません。ダウンロードするか、コワーカーに編集を依頼してください。",
+        "editBinary": "このファイルはテキストではないため、ここで編集すると破損します。"
+    },
+    "actions": {
+        "truncated": "一部のみ表示",
+        "edit": "編集",
+        "download": "ダウンロード",
+        "deleteFile": "ファイルを削除"
+    },
+    "delete": {
+        "title": "{name}を削除しますか？",
+        "file": "ファイルはBoxから削除されます。この操作は元に戻せません。",
+        "folder": "フォルダとその中身はすべてBoxから削除されます。この操作は元に戻せません。"
+    },
+    "editor": {
+        "unsaved": "未保存",
+        "cancel": "キャンセル",
+        "noChanges": "保存する変更はありません",
+        "save": "変更を保存",
+        "conflictTitle": "Box上の{name}が変更されました",
+        "conflictDescription": "このファイルを開いた後に、誰かまたはコワーカーが書き込みました。今保存すると、その内容があなたの版で置き換えられます。",
+        "overwrite": "上書き",
+        "keepTheirs": "相手の版を残す",
+        "discardTitle": "変更を破棄しますか？",
+        "discardDescription": "{name}への編集はまだ保存されていません。エディタを閉じると破棄されます。",
+        "discard": "変更を破棄",
+        "keepEditing": "編集を続ける"
+    },
+    "preview": {
+        "noPreview": "このファイル形式はプレビューできません",
+        "download": "ダウンロード",
+        "readFailed": "このファイルを読み込めませんでした",
+        "showSource": "ソースを表示",
+        "showRendered": "ページとして表示"
+    },
+    "publish": {
+        "publish": "公開",
+        "publishPublicly": "一般公開",
+        "publishedLink": "公開リンク",
+        "publicLink": "公開リンク",
+        "open": "開く",
+        "openPublicLink": "公開リンクを開く",
+        "copyLink": "リンクをコピー",
+        "copyPublicLink": "公開リンクをコピー",
+        "shareSettings": "共有設定",
+        "unpublish": "公開を停止",
+        "unshare": "共有を停止",
+        "unpublishTitle": "{name}の公開を停止しますか？",
+        "unshareTitle": "{name}の共有を停止しますか？",
+        "unpublishDescription": "リンクはすぐに無効になり、リンクを持つ全員が開けなくなります。",
+        "unshareDescription": "公開リンクはすぐに無効になります。リンクを開くと404が表示されます。"
+    },
+    "empty": {
+        "title": "空のフォルダ",
+        "goUp": "1つ上の階層へ"
+    },
+    "grid": {
+        "parentDirectory": "親フォルダ",
+        "openFolder": "フォルダを開く",
+        "open": "開く",
+        "download": "ダウンロード",
+        "downloadZip": "ZIPでダウンロード",
+        "rename": "名前を変更",
+        "delete": "削除",
+        "published": "公開中"
+    },
+    "list": {
+        "newName": "新しい名前",
+        "dropHere": "ここにファイルやフォルダをドロップしてアップロード",
+        "name": "名前",
+        "size": "サイズ",
+        "type": "種類",
+        "empty": "まだ何もありません。コワーカーがワークスペース全体のためにダウンロード、作成、編集したものはこのフォルダに入ります。このページにドロップしたものも同様です。",
+        "actionsFor": "{name}の操作",
+        "folder": "フォルダ",
+        "file": "ファイル"
+    },
+    "uploadOutcome": {
+        "allFailed": "アップロードに失敗しました",
+        "someFailed": "{total, plural, other {#件のファイル}}のうち{failed}件のアップロードに失敗しました",
+        "uploaded": "{count, plural, other {#件のファイル}}をアップロードしました",
+        "sessionExpired": "セッションの有効期限が切れました。ページを再読み込みして、もう一度お試しください。",
+        "tooLarge": "このファイルは大きすぎるためアップロードできません。",
+        "retryLater": "アップロードに失敗しました。しばらくしてから再試行してください。",
+        "networkFailed": "アップロードに失敗しました。接続を確認して再試行してください。",
+        "oversized": "{names}{more, plural, =0 {} other {ほか#件}}：{count, plural, other {#件のファイル}}が{limit}MBの上限を超えています。",
+        "machineUpdating": "このワークスペースのマシンが更新中でした。アップロードを再試行してください。",
+        "engineUpdateNeeded": "このワークスペースのマシンで{limit}MBを超えるファイルを受け付けるには、エンジンの更新が必要です。更新は自動で行われるため、数分後にもう一度お試しください。",
+        "machineUnreachable": "{name}をアップロードできませんでした。マシンに接続できない可能性があります。"
+    }
+}

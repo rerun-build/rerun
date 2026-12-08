@@ -1,0 +1,292 @@
+{
+    "seo": {
+        "title": "料金",
+        "headline": "プランはひとつ。すべて込み。",
+        "description": "Rerunのプランは月額{price}から。エージェント数無制限、シート数無制限、専用のプライベートマシン、すべてのアプリ、実行回数無制限。{trialDays}日間の無料トライアル付き。",
+        "breadcrumbHome": "ホーム"
+    },
+    "hero": {
+        "eyebrow": "料金",
+        "description": "Rerunを{trialDays}日間無料でお試しください。その後、必要なコワーカーの数を選び、チーム全員を招待できます。"
+    },
+    "price": {
+        "perMonth": "/月",
+        "perMonthBilledYearly": "/月、年額{total}で請求",
+        "once": "1回"
+    },
+    "billing": {
+        "label": "請求期間",
+        "monthly": "月払い",
+        "yearly": "年払い",
+        "discount": "-{percent}%"
+    },
+    "tiers": {
+        "trial": {
+            "name": "無料トライアル",
+            "description": "最初のコワーカーに仕事を任せて、何ができるかを確かめましょう。",
+            "control": "カードを登録するとトライアルが始まり、{trialDays}日間は請求されません。期間内に解約すれば料金はかかりません。",
+            "cta": "{trialDays}日間の無料トライアルを始める",
+            "featuresLabel": "無料トライアルの内容",
+            "features": {
+                "agents": "<b>最大{agents}人のコワーカー</b>に最初のタスクを任せられます",
+                "seats": "<b>シート数無制限</b>でチームと一緒に試せます",
+                "credits": "お試し用に<b>{credits, plural, other {#クレジット}}を無料</b>で提供",
+                "models": "Proと同じ<b>高性能なモデル</b>",
+                "privacy": "データは<b>安全なプライベートワークスペース</b>に保管されます",
+                "apps": "コワーカーが使える<b>{connectors}以上のアプリとMCP</b>",
+                "byom": "<b>ご自身のAIサブスクリプション</b>やAPIキーを接続できます"
+            }
+        },
+        "pro": {
+            "name": "Pro",
+            "description": "毎日コワーカーに仕事を任せるチームに。",
+            "cta": "今すぐ始める",
+            "featuresLabel": "無料トライアルの全機能に加えて",
+            "features": {
+                "coworkers": "<b>無制限のコワーカー</b>が並行してあなたのために働きます",
+                "seats": "<b>シート数無制限</b>、ユーザーごとの料金なし",
+                "team": "<b>チーム全員で</b>コワーカーを管理",
+                "credits": "毎月<b>{credits, plural, other {#クレジット}}をプレゼント</b>",
+                "autopilot": "ビジネスを<b>Autopilot</b>で運用"
+            },
+            "creditsNote": "いつでも追加可能"
+        }
+    },
+    "socialApps": {
+        "label": "アドオン",
+        "caption": "あなたと同じように、アカウントにフルアクセスできます。",
+        "lede": "あなたが手作業でしていることは、すべてコワーカーに任せられます。",
+        "details": "{app}でコワーカーができること",
+        "add": "{app}を追加",
+        "price": "<b>+{price}</b>/月",
+        "can": {
+            "linkedin_slot": {
+                "search": "人物の検索、プロフィールの閲覧",
+                "invite": "招待の送信と承認",
+                "message": "メッセージの送信、すべての会話の閲覧",
+                "post": "投稿、コメント、リアクション"
+            },
+            "whatsapp_slot": {
+                "send": "メッセージ、ファイル、ボイスメモの送信",
+                "reply": "すべてのチャットの閲覧と返信",
+                "check": "WhatsAppの番号を確認"
+            }
+        }
+    },
+    "enterprise": {
+        "name": "Enterprise",
+        "description": "独自の要件を持つ大規模な組織に",
+        "features": {
+            "everything": "Rerunのすべての機能",
+            "infrastructure": "カスタムインフラ",
+            "infrastructureDetail": "専用環境またはセルフホスト：組織が必要とする場所でコワーカーが動きます。",
+            "support": "専任サポート",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "cta": "営業に問い合わせる",
+        "ctaNote": "組織に合わせたカスタム料金"
+    },
+    "plan": {
+        "tagline": "コワーカーに仕事を任せるために必要なものがすべて",
+        "from": "最低料金",
+        "flexible": "コワーカーやクレジットは、必要なときにいつでも追加できます。",
+        "cta": "無料トライアルを始める",
+        "trialNote": "{trialDays}日間の無料トライアル · カード登録が必要、本日のお支払いは{free}",
+        "included": "含まれるもの",
+        "alsoIncluded": "その他の特典",
+        "features": {
+            "coworkers": {
+                "label": "コワーカー無制限",
+                "caption": "必要なだけのコワーカーが、それぞれの仕事とツールを持って並行して動きます。"
+            },
+            "machine": {
+                "label": "専用マシン",
+                "caption": "ワークスペースのすべてのコワーカーが暮らし、ファイルやデータを共有する、クラウド上のプライベートなコンピューター。あなた専用です。"
+            },
+            "seats": {
+                "label": "シート数無制限",
+                "caption": "チーム全員が同じワークスペースで。シートごとの料金はかかりません。"
+            },
+            "byoAi": {
+                "label": "自分のAIを持ち込み",
+                "caption": "任意：ご自身のキー、サブスクリプション、ローカルモデル。"
+            },
+            "apps": {
+                "label": "{connectors}以上のアプリ",
+                "caption": "すべてのツールをすぐに接続可能。MCPやAPIにも対応。"
+            },
+            "delegate": {
+                "label": "どんなタスクも任せられる",
+                "caption": "面倒な作業は手放しましょう。コワーカーが24時間こなします。"
+            },
+            "invite": {
+                "label": "チームメンバーを招待",
+                "caption": "ワークスペースを共有して、一緒にコワーカーを作りましょう。"
+            }
+        }
+    },
+    "addons": {
+        "label": "アドオン",
+        "title": "必要な分だけ、少しずつ拡張。",
+        "lede": "上位プランではありません。必要なときに必要な分だけ追加できます。",
+        "items": {
+            "machine_medium": {
+                "title": "Mediumマシン",
+                "unit": "{vcpus} vCPU、メモリ{memory} GB、ディスク{disk} GB",
+                "caption": "コワーカーがディスクを使い切る、または多くのブラウザーを開くワークスペース向け。付属のSmallの代わりに使います。"
+            },
+            "machine_large": {
+                "title": "Largeマシン",
+                "unit": "{vcpus} vCPU、メモリ{memory} GB、ディスク{disk} GB",
+                "caption": "多数のコワーカーの同時稼働、動画やデータ処理に。"
+            },
+            "storage_pack": {
+                "title": "追加ストレージ",
+                "unit": "1パックあたり+{gb} GB、最大{max}パック",
+                "caption": "どのマシンサイズにもディスクを追加。プランと一緒に請求されます。"
+            },
+            "credit_pack": {
+                "title": "Rerunクレジット",
+                "unit": "+{credits, plural, other {#クレジット}}、有効期限なし",
+                "caption": "当社がホストするモデル用のクレジットを、プランとは別に追加。1回払いです。"
+            }
+        }
+    },
+    "comparison": {
+        "badge": "比較",
+        "title": "Rerunに乗り換える理由。",
+        "compareWith": "Rerunと比較",
+        "fullComparison": "Rerunと{competitor}の詳しい比較を読む",
+        "allComparisons": "すべての比較",
+        "alsoCompared": "その他の比較",
+        "versus": "Rerun vs {competitor}"
+    },
+    "faq": {
+        "label": "料金に関するよくある質問",
+        "title": "請求についての質問。",
+        "items": {
+            "basePlan": {
+                "question": "基本プランには何が含まれますか？",
+                "answer": "無制限のコワーカー、クラウド上の専用プライベートマシン、無制限のシート、毎月{credits, plural, other {#クレジット}}に加え、すべてのアプリ、すべてのテンプレート、無制限の実行が含まれます。上位プランでしか使えない機能はありません。"
+            },
+            "trial": {
+                "question": "無料トライアルはありますか？",
+                "answer": "はい。{trialDays}日間、コワーカー{agents}人と{trialCredits, plural, other {#クレジット}}をご利用いただけます。カード登録が必要ですが、本日の請求額は{free}で、プランは{trialDays}日目に始まります。最初のチームを作り、その働きぶりを見てから決められます。トライアル終了前に解約すれば、料金はかかりません。"
+            },
+            "perTask": {
+                "question": "タスクごと、実行ごとに課金されますか？",
+                "answer": "いいえ。コワーカーをいくつ作っても、毎日24時間、同じ定額料金で動かせます。実行回数がカウントされることはありません。"
+            },
+            "ownAi": {
+                "question": "自分のAIサブスクリプションやAPIキーを使えますか？",
+                "answer": "はい。ClaudeやChatGPTのサブスクリプション、ご自身のAPIキー、ローカルモデルを接続すれば、当社側でモデルの費用はかかりません。付属のクレジットは、それらを使いたくないときのためのものです。"
+            },
+            "whereRun": {
+                "question": "コワーカーは実際にどこで動いていますか？",
+                "answer": "ワークスペースごとに1台用意される、クラウド上の専用プライベートコンピューターです。コワーカーはそこで動き、データもそこに保管されます。その中で、チーム別、クライアント別、プロジェクト別にBoxesで整理でき、数に制限はありません。"
+            },
+            "addons": {
+                "question": "アドオンの仕組みは？",
+                "answer": "アドオンは別のプランではありません。大きなマシンと追加ストレージは、プランと一緒に毎月請求されます。Rerunクレジットは1回払いで有効期限がなく、必要なときにいつでも追加購入できます。"
+            },
+            "removeAddon": {
+                "question": "アドオンを外すとどうなりますか？",
+                "answer": "支払い済みの分は請求期間の終わりまで使え、次回の請求書から減額された金額が適用されます。月の途中で使えなくなることはありません。"
+            },
+            "cancel": {
+                "question": "いつでも解約できますか？",
+                "answer": "はい。請求設定からワンクリックで解約でき、予告期間も、メールで連絡する必要もありません。詳しくは返金ポリシーをご覧ください。"
+            },
+            "taxes": {
+                "question": "料金に税金は含まれていますか？",
+                "answer": "表示価格は税抜きです。お住まいの国で消費税や売上税がかかる場合は、決済時に計算して加算されます。"
+            },
+            "enterprise": {
+                "question": "Enterprise向けの料金はありますか？",
+                "answer": "はい。専用またはセルフホストのインフラ、SSO、SLA、専任サポートを、組織に合わせた料金でご提供します。help@rerun.buildまでご相談ください。"
+            }
+        }
+    },
+    "lifetime": {
+        "seo": {
+            "title": "Rerunライフタイムプラン",
+            "description": "{price}を1回払うだけで、Rerunをずっと使えます。専用のプライベートマシンで、コワーカーもチームメンバーも無制限。AIはご自身のものを使います。"
+        },
+        "eyebrow": "ライフタイムプラン",
+        "headline": "1回の支払いで、Rerunをずっと",
+        "description": "専用のプライベートマシンで、コワーカーもチームメンバーも無制限。支払いは1回だけ、サブスクリプションなし。",
+        "price": {
+            "once": "1回払い",
+            "instead": "通常は<s>月額{monthly}</s>"
+        },
+        "cta": "ライフタイムプランを購入",
+        "tiers": {
+            "label": "料金",
+            "title": "{months, plural, other {#か月}}で元が取れます",
+            "lede": "月額プランは月{monthly}。ライフタイムプランは{price}を1回だけです。",
+            "pro": {
+                "description": "Rerunを使う限り、毎月お支払い。",
+                "control": "年間{yearly}、3年間で{threeYears}になります。",
+                "featuresLabel": "Proの内容"
+            },
+            "lifetime": {
+                "name": "ライフタイム",
+                "description": "1回の支払いで、Rerunをずっと使えます。",
+                "control": "{months, plural, other {#か月}}で元が取れます。更新は不要です。",
+                "featuresLabel": "ライフタイムプランの内容",
+                "features": {
+                    "coworkers": "<b>無制限のコワーカー</b>が並行してあなたのために働きます",
+                    "seats": "<b>シート数無制限</b>、ユーザーごとの料金なし",
+                    "machine": "24時間稼働する<b>専用のプライベートマシン</b>",
+                    "ownAi": "ご自身のAI：<b>APIキー</b>または<b>ChatGPTのサブスクリプション</b>",
+                    "noCredits": "Rerunクレジットは<b>含まれません</b>"
+                }
+            }
+        },
+        "plan": {
+            "label": "含まれるもの",
+            "title": "あなたのAI、あなたのチーム、あなたのペースで"
+        },
+        "steps": {
+            "label": "ご利用の流れ",
+            "title": "3ステップ、2分で完了",
+            "pay": {
+                "title": "1回お支払い",
+                "body": "Stripeで1分以内に決済できます。"
+            },
+            "code": {
+                "title": "コードを受け取る",
+                "body": "お支払い直後に表示され、メールでも届きます。"
+            },
+            "redeem": {
+                "title": "コードを使う",
+                "body": "サインインしてコードを貼り付けると、ワークスペースがライフタイムプランに切り替わります。"
+            }
+        },
+        "faq": {
+            "label": "よくある質問",
+            "title": "質問",
+            "subscribed": {
+                "question": "すでに月額プランを支払っています。切り替えられますか？",
+                "answer": "はい。コードを使う前にhelp@rerun.buildまでご連絡いただければ、ワークスペースをライフタイムプランに移行します。"
+            },
+            "workspaces": {
+                "question": "1つのコードで複数のワークスペースを利用できますか？",
+                "answer": "1つのコードで切り替えられるのは1つのワークスペースです。ワークスペースごとにコードを1つご購入ください。"
+            },
+            "ownAi": {
+                "question": "コワーカーはどのAIで動きますか？",
+                "answer": "ご自身のAIです。お好きなプロバイダーのAPIキー、またはChatGPTのサブスクリプションを使います。Rerunクレジットはこのプランに含まれません。"
+            },
+            "notIncluded": {
+                "question": "含まれないものは何ですか？",
+                "answer": "Rerunクレジット（使用量に応じて請求するAI）です。代わりに、コワーカーはご自身のAPIキーまたはChatGPTのサブスクリプションで動きます。"
+            },
+            "updates": {
+                "question": "新機能は使えますか？",
+                "answer": "はい。ライフタイムプランのワークスペースも、他のすべてのワークスペースと同じRerunで動き、アップデートも含まれます。"
+            }
+        }
+    }
+}

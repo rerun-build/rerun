@@ -1,0 +1,746 @@
+{
+    "actions": {
+        "copy": "コピー",
+        "copied": "コピーしました",
+        "connect": "接続",
+        "cancel": "キャンセル",
+        "continue": "続ける",
+        "notNow": "今はしない",
+        "copiedExclaim": "コピーしました！"
+    },
+    "messageActions": {
+        "edit": "編集",
+        "regenerate": "再生成",
+        "copy": "コピー",
+        "copyLink": "リンクをコピー",
+        "link": "リンク",
+        "delete": "削除",
+        "editHint": "このメッセージ以降の返信は置き換えられます。",
+        "cancel": "キャンセル",
+        "send": "送信",
+        "copied": "メッセージをコピーしました",
+        "selectionCopied": "選択範囲をコピーしました",
+        "linkCopied": "リンクをコピーしました",
+        "deleted": "メッセージを削除しました",
+        "deleteTitle": "このメッセージを削除しますか？",
+        "deleteUserDescription": "{name}にも表示されなくなります。返信は会話に残ります。",
+        "deleteReplyDescription": "会話から削除され、{name}にも表示されなくなります。",
+        "voiceNotEditable": "ボイスメッセージは編集できません。",
+        "busy": "メッセージを変更する前に、返信が終わるまでお待ちください。",
+        "engineOutdated": "メッセージを編集するには、このワークスペースのマシンを更新してください。",
+        "notReady": "このメッセージはまだ保存中です。しばらくしてからもう一度お試しください。",
+        "failed": "メッセージを変更できませんでした。もう一度お試しください。"
+    },
+    "sources": {
+        "used": "{count, plural, other {#件のソースを使用}}"
+    },
+    "draft": {
+        "label": "下書き"
+    },
+    "mcpServer": {
+        "failed": "{name}に接続できませんでした",
+        "notAdded": "未追加",
+        "added": "{name}を追加しました",
+        "custom": "カスタムMCPサーバー",
+        "customWithHost": "カスタムMCPサーバー・{host}"
+    },
+    "mcpSignIn": {
+        "title": "{name}にログイン"
+    },
+    "mentions": {
+        "coworkers": "コワーカー",
+        "people": "メンバー",
+        "coworkersAndPeople": "コワーカーとメンバー",
+        "commands": "コマンド",
+        "skills": "スキル",
+        "computers": "コンピューター",
+        "button": "コワーカー、スキル、コンピューターをメンション",
+        "coworker": {
+            "action": "コワーカーをメンション",
+            "description": "コワーカーをこの会話に呼ぶ",
+            "empty": "このワークスペースにはほかのコワーカーがまだいません",
+            "descriptionWithPeople": "コワーカーを呼ぶか、チームメンバーに通知",
+            "emptyWithPeople": "一致するコワーカーやチームメンバーがいません"
+        },
+        "skill": {
+            "action": "スキルを使う",
+            "description": "コワーカーが知っている保存済みの手順を実行",
+            "empty": "このコワーカーにはまだスキルがありません"
+        },
+        "computer": {
+            "action": "コンピューターを使う",
+            "description": "リンクしたコンピューターでコワーカーに作業させる",
+            "empty": "リンクしたコンピューターはまだありません"
+        },
+        "cantSee": "{box}は見えません",
+        "cantSeeReason": "{name}は{box} Boxを見られないため、通知は届きません"
+    },
+    "paidSources": {
+        "count": "{count, plural, other {#件のソース}}",
+        "emailsVerified": "{checked}件のメールのうち{valid}件を確認済み"
+    },
+    "tableCard": {
+        "openDisabledReason": "データベースを見るには、ボードからこのコワーカーを開いてください。"
+    },
+    "conversation": {
+        "emptyTitle": "メッセージはまだありません",
+        "emptyDescription": "会話を始めると、ここにメッセージが表示されます",
+        "scrollToLatest": "最新のメッセージへスクロール",
+        "loadOlderFailed": "以前のメッセージを読み込めませんでした。もう一度お試しください"
+    },
+    "brainProposal": {
+        "create": "新しいBrainページ：{title}",
+        "edit": "Brainの変更：{title}",
+        "description": "確認待ちの提案です。誰かが承認するまで何も変わりません。",
+        "review": "確認"
+    },
+    "attachments": {
+        "attach": "ファイルを添付",
+        "open": "{name}を開く",
+        "position": "{current} / {total}",
+        "previous": "前の添付ファイル",
+        "next": "次の添付ファイル",
+        "download": "ダウンロード",
+        "waiting": "待機中",
+        "finishing": "仕上げ中",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}%・{eta}",
+        "fileFallback": "ファイル",
+        "uploading": "{name}をアップロード中",
+        "retryUpload": "アップロードを再試行",
+        "cancelUpload": "アップロードをキャンセル",
+        "remove": "添付ファイルを削除",
+        "openMore": "ほか{count}件を開く",
+        "uploadFailed": "アップロードに失敗しました",
+        "uploadingProgress": "アップロード中・{percent}%",
+        "retryUploading": "{name}のアップロードを再試行",
+        "removeNamed": "{name}を削除"
+    },
+    "screen": {
+        "openBrowser": "ブラウザを開く",
+        "takeControl": "操作する"
+    },
+    "composer": {
+        "link": {
+            "open": "開く",
+            "unlink": "リンクを解除"
+        },
+        "subscriptionCta": "すでにAIのサブスクリプションをお支払い中ですか？このコワーカーをそのプランで動かせます。",
+        "placeholder": "@でコワーカー、/でスキル、#でコンピューターを指定",
+        "placeholderNoSkill": "@でコワーカー、#でコンピューターを指定",
+        "attachmentsMissing": "一部の添付ファイルがアップロードされていません。送信する前に削除して、もう一度添付してください。",
+        "attachmentsFailed": "{count, plural, other {#件の添付ファイルをアップロードできませんでした。送信する前に再試行するか削除してください。}}",
+        "noFiles": "このチャットではまだファイルを受け付けていません。",
+        "sendFailed": "メッセージを送信できませんでした",
+        "openEditor": "フルエディターを開く",
+        "stop": "現在の実行を停止",
+        "editor": {
+            "title": "メッセージを作成",
+            "description": "長いメッセージを整理して書けます。Enterで改行します。",
+            "hint": "Cmd + Enterで送信",
+            "cancel": "キャンセル",
+            "send": "送信"
+        },
+        "sidePlaceholder": "{name}を止めずに質問"
+    },
+    "message": {
+        "showLess": "閉じる",
+        "showMore": "もっと見る",
+        "openFile": "{path}を開く",
+        "goodResponse": "良い回答",
+        "badResponse": "良くない回答",
+        "regenerate": "再生成",
+        "relayedFor": "{named, select, yes {{person}さんの代わりに{name}} other {{person}さんの代わりにChief of Staff}}",
+        "notified": "{count, plural, other {{names}に通知しました}}"
+    },
+    "installGate": {
+        "title": "{name}をセットアップ",
+        "inProgressTitle": "{name}をセットアップ中",
+        "inProgressHint": "別の会話で進行中",
+        "facts": "{apps, plural, =0 {約{minutes}分} other {アプリ#個・約{minutes}分}}",
+        "continue": "セットアップを続ける",
+        "installing": "インストール中",
+        "install": "{name}をインストール",
+        "skip": "あとで"
+    },
+    "activity": {
+        "thinking": "考え中...",
+        "processing": "リクエストを処理しています...",
+        "crafting": "回答を作成しています...",
+        "writing": "書いています...",
+        "runningTool": "{tool}を実行中",
+        "waitingOn": "{name}を待っています",
+        "building": "{name}を作成中",
+        "buildingCoworkers": "{count, plural, other {コワーカー#人を作成中}}・{done}人完了",
+        "waitingOnSubCoworkers": "{count, plural, other {サブコワーカー#人を待っています}}・{done}人完了"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {回答待ちの質問} =1 {回答待ちの質問} other {回答待ちの質問#件}}",
+        "approval": "{count, plural, =0 {承認が必要} =1 {承認が必要} other {承認が必要#件}}",
+        "secret": "{count, plural, =0 {認証情報が必要} =1 {認証情報が必要} other {認証情報が必要#件}}",
+        "mcpNamed": "{name}にログイン",
+        "mcp": "ログインが必要",
+        "service": "{count, plural, =0 {接続するアプリ} =1 {接続するアプリ} other {接続するアプリ#個}}",
+        "takeover": "画面操作の番です",
+        "spend": "承認待ちの支出",
+        "computer": "#{computer}でのコマンドを承認",
+        "computerLink": "コンピューターをリンク",
+        "feature": "{brand}チームに送るリクエスト"
+    },
+    "pendingHitl": {
+        "goTo": "{label}、移動する"
+    },
+    "reasoning": {
+        "thinking": "考え中...",
+        "thought": "思考"
+    },
+    "secretRequest": {
+        "saveFailed": "認証情報を保存できませんでした"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Brainを更新しました：{title}",
+            "created": "新しいBrainページ：{title}",
+            "deleted": "Brainから削除しました：{title}",
+            "accepted": "変更を承認しました：{title}",
+            "acceptedBy": "{name}の変更を承認しました：{title}",
+            "dismissed": "変更を却下しました：{title}",
+            "dismissedBy": "{name}の変更を却下しました：{title}"
+        },
+        "notes": {
+            "saved": "保存しました。すべてのコワーカーが次の実行から参照します。",
+            "deleted": "どのコワーカーも参照しなくなります。履歴は保持されます。",
+            "accepted": "保存しました。すべてのコワーカーが次の実行から参照します。",
+            "dismissed": "ページは変更されていません。"
+        },
+        "undone": "元に戻しました：{title}",
+        "undoneNote": "以前のバージョンに戻りました。",
+        "undo": "元に戻す",
+        "open": "開く"
+    },
+    "compaction": {
+        "running": "コンテキストを圧縮しています…",
+        "failed": "コンテキストの圧縮に失敗しました",
+        "done": "コンテキストを圧縮しました",
+        "summarized": "{count, plural, other {以前のメッセージ#件を要約しました}}",
+        "recovered": "約{tokens}トークンを回収しました"
+    },
+    "providerSwitch": {
+        "limit": "{plan}の上限に到達・{model}",
+        "limitUntil": "{plan}の上限に到達・{time}まで{model}",
+        "limitUntilDate": "{plan}の上限に到達・{date} {time}まで{model}",
+        "back": "{plan}がリセットされました。{model}に戻りました。"
+    },
+    "limitPause": {
+        "resumesAt": "{time}に再開",
+        "resumesOn": "{date} {time}に再開",
+        "resuming": "まもなく再開",
+        "switch": "モデルを切り替え"
+    },
+    "scheduledRun": {
+        "label": "スケジュール実行",
+        "viewPrompt": "プロンプトを表示",
+        "promptTitle": "{name}のプロンプト"
+    },
+    "steps": {
+        "count": "{count, plural, other {#ステップ}}",
+        "countWithFailures": "{count, plural, other {#ステップ}}、{failed}件失敗",
+        "failed": "{failed}件失敗",
+        "thinking": "考え中",
+        "compacting": "圧縮中"
+    },
+    "subRun": {
+        "failuresInARow": "{count}回連続で失敗",
+        "idle": "{minutes}分間停止中",
+        "stopTask": "このタスクを停止",
+        "stopped": "停止しました。途中までの作業は保持されています",
+        "stoppedWithRun": "実行とともに停止しました",
+        "failed": "失敗",
+        "earlier": "ほか{count}件",
+        "verbs": {
+            "search": "検索中 {summary}",
+            "read": "読み込み中 {summary}",
+            "browse": "閲覧中 {summary}",
+            "run": "実行中 {summary}",
+            "write": "書き込み中 {summary}",
+            "edit": "編集中 {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "省略",
+        "empty": "ペイロードなし",
+        "payload": "ペイロード"
+    },
+    "voice": {
+        "sendFailed": "録音を送信できませんでした。",
+        "sendFailedHint": "再試行するか、破棄してください。",
+        "waitingForMicrophone": "マイクを待っています...",
+        "microphone": "マイク...",
+        "transcribing": "文字起こし中...",
+        "hideTranscript": "文字起こしを隠す",
+        "transcript": "文字起こし",
+        "copyTranscript": "文字起こしをコピー",
+        "pause": "一時停止",
+        "play": "ボイスメッセージを再生",
+        "seek": "シーク",
+        "record": "ボイスメッセージを録音",
+        "discard": "破棄",
+        "discardLabel": "録音を破棄",
+        "retry": "再試行",
+        "send": "送信",
+        "retryLabel": "録音の送信を再試行",
+        "sendLabel": "録音を送信",
+        "unsupported": "このブラウザはボイスメッセージに対応していません。",
+        "microphoneBlocked": "マイクへのアクセスがブロックされています。録音するにはブラウザの設定で許可してください。",
+        "noMicrophone": "利用できるマイクがありません。",
+        "startFailed": "録音を開始できませんでした。",
+        "nothingHeard": "録音から何も聞き取れませんでした。",
+        "voiceMessageFailed": "ボイスメッセージを送信できませんでした。",
+        "nothingRecorded": "何も録音されませんでした。"
+    },
+    "agentInstall": {
+        "started": "インストール開始",
+        "complete": "インストール完了",
+        "viewGuide": "ガイドを表示",
+        "guideTitle": "{name}のインストールガイド"
+    },
+    "setupEvents": {
+        "notificationSent": "通知を送信しました",
+        "read": "既読",
+        "schedulesOn": "{count, plural, other {#件のスケジュールがオン}}",
+        "triggersOn": "{count, plural, other {#件のトリガーがオン}}",
+        "setUp": "{name}のセットアップが完了しました",
+        "setupComplete": "セットアップ完了",
+        "connectedHint": "接続済み。コワーカーが使用できます",
+        "signInHint": "コワーカーが使えるように一度ログインしてください",
+        "connected": "接続済み",
+        "signIn": "ログイン"
+    },
+    "takeover": {
+        "opened": "コワーカーのデスクトップでブラウザが開いています。終わったらここに戻ってください。",
+        "opensSite": "コワーカーのブラウザで{site}を開き、あなたが操作します。",
+        "opens": "コワーカーのブラウザを開き、あなたが操作します。",
+        "skipLabel": "ブラウザの操作をスキップ",
+        "privacy": "ログインした情報は、あなたのマシン上のこのコワーカーのブラウザにとどまります。",
+        "openAgain": "もう一度開く",
+        "closing": "閉じています…",
+        "done": "完了",
+        "skip": "スキップ",
+        "openBrowser": "ブラウザを開く"
+    },
+    "video": {
+        "play": "{name}を再生",
+        "pause": "{name}を一時停止",
+        "previewUnavailable": "プレビューを利用できません",
+        "openFullScreen": "{name}を全画面で開く"
+    },
+    "tool": {
+        "error": "エラー",
+        "output": "出力",
+        "input": "入力",
+        "completedIn": "{duration}で完了"
+    },
+    "webhookRun": {
+        "label": "Webhookを受信",
+        "viewPrompt": "プロンプトを表示",
+        "viewPayload": "ペイロードを表示",
+        "promptTitle": "{name}のプロンプト",
+        "payloadTitle": "{name}のペイロード"
+    },
+    "question": {
+        "tooManyFiles": "添付できるファイルは最大{max}件です。{rejected}件は追加されませんでした。",
+        "uploadsFailed": "{count, plural, other {#件の添付ファイルをアップロードできませんでした。回答する前に再試行するか削除してください。}}"
+    },
+    "queued": {
+        "stopping": "現在の実行を停止しています",
+        "badge": "送信待ち",
+        "attachmentsOnly": "添付ファイルのみ",
+        "sendNowStops": "今すぐ送信（現在の実行を停止）",
+        "sendNow": "今すぐ送信",
+        "sendNowLabel": "送信待ちのメッセージを今すぐ送信",
+        "remove": "削除",
+        "removeLabel": "送信待ちのメッセージを削除",
+        "badgeCount": "送信待ち・{count}",
+        "order": "順番に1件ずつ送信されます",
+        "clear": "クリア",
+        "clearLabel": "送信待ちのメッセージをすべて削除"
+    },
+    "side": {
+        "command": "横から質問",
+        "commandDescription": "ちょっとした質問。{name}は作業を続けます",
+        "strip": "{name}は作業を続けます・会話には追加されません",
+        "exit": "通常のメッセージに戻る",
+        "badge": "横から質問",
+        "close": "閉じる（Esc）",
+        "closeLabel": "閉じる",
+        "answering": "{name}が回答しています…",
+        "footer": "会話には追加されません・Escで閉じる",
+        "errors": {
+            "engineOutdated": "ワークスペースのマシンはまだ横からの質問に回答できません。自動で更新されるので、あとでもう一度お試しください。",
+            "budget": "{brand}のクレジットを使い切ったため、{name}は回答できませんでした。",
+            "planLimit": "このモデルのプランが利用上限に達しました。別のモデルを選んで、もう一度質問してください。",
+            "sessionNotFound": "この会話はもうありません。もう一度開いてから横から質問してください。",
+            "failed": "{name}は回答できませんでした。もう一度お試しください。"
+        }
+    },
+    "quote": {
+        "reply": "返信",
+        "replyToBubble": "このメッセージに返信",
+        "placeholder": "この部分に返信…",
+        "remove": "引用を削除",
+        "you": "あなた",
+        "showSource": "引用元のメッセージへ移動"
+    },
+    "context": {
+        "usedLabel": "コンテキスト使用率：{percent}%",
+        "title": "コンテキスト",
+        "input": "入力",
+        "cached": "キャッシュ",
+        "reasoning": "推論",
+        "output": "出力",
+        "total": "合計"
+    },
+    "feedback": {
+        "negativeTitle": "低評価のフィードバック",
+        "positiveTitle": "高評価のフィードバック",
+        "categoryLabel": "どのような問題を報告しますか？",
+        "categoryPlaceholder": "選択…",
+        "detailsLabel": "詳細を入力してください",
+        "negativePlaceholder": "この回答のどこが不満でしたか？",
+        "positivePlaceholder": "この回答のどこが良かったですか？",
+        "disclaimer": "このレポートを送信すると、コワーカーの改善のため、この会話が{brand}チームに共有されます。",
+        "cancel": "キャンセル",
+        "submit": "送信",
+        "categories": {
+            "ui_bug": "UIの不具合",
+            "did_not_follow": "依頼どおりにしなかった",
+            "not_factual": "事実と異なる",
+            "incomplete": "回答が不完全",
+            "wrong_tool": "間違ったツールやアプリを使った",
+            "tool_error": "ツールまたは接続のエラー",
+            "too_slow": "遅すぎる",
+            "memory": "記憶に関する問題",
+            "other": "その他"
+        },
+        "removeFailed": "フィードバックを削除できませんでした",
+        "saveFailed": "フィードバックを保存できませんでした",
+        "thanks": "フィードバックありがとうございます"
+    },
+    "providerError": {
+        "fallbackTitle": "問題が発生しました",
+        "runInFlight": "以前に開始した実行がまだこの会話を使用しています。メッセージを送信するには停止してください。",
+        "stop": {
+            "title": "この実行を停止",
+            "cta": "実行を停止",
+            "description": "会話を空けてメッセージを送れるようにします。"
+        },
+        "newConversation": {
+            "title": "新しい会話を始める",
+            "cta": "新しい会話",
+            "description": "このコワーカーとの新しい会話を開きます。"
+        },
+        "restore": {
+            "title": "このスレッドを復元",
+            "cta": "復元",
+            "description": "一覧に戻し、メッセージをもう一度送信します。"
+        },
+        "continue": {
+            "title": "実行を続ける",
+            "cta": "続ける",
+            "description": "コワーカーが中断したところから再開します。"
+        },
+        "retry": {
+            "title": "もう一度試す",
+            "cta": "再試行",
+            "description": "最後のメッセージをもう一度送信します。"
+        },
+        "switch": {
+            "title": "別のモデルに切り替え",
+            "cta": "切り替え",
+            "descriptionModel": "このコワーカーに別のモデルを選びます。",
+            "descriptionConnection": "このワークスペースの別の接続を選びます。"
+        },
+        "reconnect": {
+            "title": "再接続",
+            "cta": "再接続",
+            "description": "このコワーカーが使用している接続にもう一度ログインします。",
+            "descriptionReplaceKey": "このコワーカーが使用している接続に新しいキーを貼り付けます。"
+        }
+    },
+    "budget": {
+        "title": "{brand}クレジット",
+        "paused": {
+            "title": "{brand}クレジットは一時停止中です",
+            "body": "誰かが再開するまで、コワーカーは{brand}のモデルや有料データを使えません。",
+            "actionTitle": "{brand}クレジットを再開",
+            "actionDescription": "すぐに支出が再開されます。",
+            "cta": "再開"
+        },
+        "preTrial": {
+            "body": "新規アカウントに付属する{credits, plural, other {#クレジット}}を使い切りました。続きを使うにはご契約が必要です。",
+            "actionDescription": "コワーカーは働き続けます。いつでも解約できます。"
+        },
+        "subscribe": {
+            "title": "今すぐ契約",
+            "cta": "契約",
+            "descriptionTrial": "今日でトライアルが終了します。毎月{credits, plural, other {#クレジット}}が含まれます。",
+            "description": "毎月{credits, plural, other {#クレジット}}が含まれます。"
+        },
+        "topUp": {
+            "title": "{brand}クレジットをチャージ",
+            "cta": "チャージ",
+            "description": "または、来月のリセットを待ちます。"
+        },
+        "usedUp": {
+            "noCredit": "このワークスペースにはまだ{brand}クレジットがありません。",
+            "trial": "無料トライアルの{credits, plural, other {#クレジット}}を使い切りました。",
+            "period": "今期の{brand}クレジットを使い切りました。"
+        },
+        "ownConnection": {
+            "body": "この会話は{brand}で実行されました。{plan}のプランは接続済みです。"
+        },
+        "runOn": "{plan}で実行",
+        "or": "または",
+        "connectProvider": {
+            "body": "すでにClaudeやChatGPTをお支払い中ですか？そのプランでコワーカーを動かせば、ここでの追加費用はかかりません。",
+            "claude": "Claudeを接続",
+            "chatgpt": "ChatGPTを接続"
+        },
+        "subscribeToKeepWorking": "コワーカーを働かせ続けるにはご契約ください。",
+        "resetsNextMonth": "来月リセットされます。",
+        "lifetime": {
+            "ownConnection": "ライフタイムプランはご自身のAIで動きます。{plan}のプランは接続済みです。",
+            "connectProvider": "ライフタイムプランはご自身のAIで動きます。コワーカーを働かせ続けるには、APIキーを追加するか、ChatGPTを接続してください。",
+            "connectProviderWithClaude": "ライフタイムプランはご自身のAIで動きます。コワーカーを働かせ続けるには、APIキーを追加するか、ClaudeまたはChatGPTを接続してください。",
+            "apiKeyTitle": "APIキーを使う",
+            "apiKeyDescription": "Anthropic、OpenAI、Google、OpenRouter、またはカスタムエンドポイント。",
+            "apiKeyCta": "キーを追加",
+            "body": "ライフタイムプランはご自身のAIで動きます。",
+            "connectTitle": "AIを接続",
+            "connectDescription": "APIキーまたはChatGPT。",
+            "connectDescriptionWithClaude": "APIキー、ClaudeまたはChatGPT。",
+            "connectCta": "接続"
+        },
+        "trial": {
+            "onPro": "Proプランをご利用中です。",
+            "resuming": "コワーカーがタスクを再開します。",
+            "resumingNamed": "{name}がタスクを再開します。",
+            "title": "トライアルのクレジットを使い切りました",
+            "stopped": "{name}は停止しました。",
+            "continueWithPro": "Proで続ける・{price}/月",
+            "useMyPlan": "または自分のプランを使う："
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "接続済み",
+            "skipped": "スキップ",
+            "notReconnected": "未再接続",
+            "notFound": "見つかりません",
+            "stored": "保存済み",
+            "approved": "承認済み",
+            "notNow": "今はしない"
+        },
+        "apps": {
+            "title": "アプリ",
+            "meta": "{total}件中{connected}件を接続済み",
+            "insteadOf": "{name}の代わり"
+        },
+        "answers": {
+            "title": {
+                "one": "回答",
+                "other": "回答"
+            },
+            "meta": "{total}件中{answered}件に回答済み"
+        },
+        "keys": {
+            "title": "キー",
+            "meta": "{total}件中{stored}件を保存済み",
+            "note": "Boxに保存されます。コワーカーには名前しか見えません。",
+            "vaultNote": "Vaultに保存されます。Chief of Staffには名前しか見えません。"
+        },
+        "approvals": {
+            "title": {
+                "one": "承認",
+                "other": "承認"
+            },
+            "metaBoth": "承認{approved}件、保留{declined}件",
+            "metaApproved": "承認{approved}件",
+            "metaDeclined": "保留{declined}件"
+        },
+        "mcp": {
+            "title": "MCPサーバー"
+        },
+        "takeover": {
+            "handedBackOn": "{url}でブラウザを返却しました",
+            "handedBack": "ブラウザを返却しました"
+        },
+        "dismissed": {
+            "service": "アプリのセットアップを閉じました",
+            "question": "質問をスキップしました",
+            "secret": "キーの共有を断りました",
+            "mcp": "ログインをスキップしました",
+            "takeover": "ブラウザをコワーカーに任せました",
+            "feature": "リクエストは送信されていません"
+        },
+        "computer": {
+            "status": {
+                "allowed": "許可済み",
+                "always": "常に許可",
+                "denied": "拒否"
+            },
+            "screen": "画面、マウス、キーボード"
+        },
+        "screen": {
+            "using": "{coworker}が{window}を使用中",
+            "used": "{end, select, taken_back {{coworker}が{window}を使用し、あなたが操作を取り戻しました} stopped {{coworker}が{window}を使用し、チャットから停止されました} done {{coworker}が{window}を使用し、その後返却しました} other {{coworker}が{window}を使用しました}}",
+            "stop": "停止",
+            "denied": "<computer></computer>の画面を拒否しました"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "現在の実行を停止できませんでした。実行が終わるとメッセージが送信されます。",
+        "selectModel": "始めるにはモデルを選んでください：下のモデルメニューを開きます。",
+        "emptyTitle": "会話を始める",
+        "emptyDescription": "このコワーカーにメッセージを送信",
+        "runStoppedResponding": "実行が応答しなくなりました。別のメッセージを送るには停止してください。",
+        "continueWhereLeftOff": "中断したところから続けてください。",
+        "alwaysAllowFailed": "「確認なしで支出」をオンにできませんでした。今回の承認は見積もりの範囲内で引き続き有効です。"
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, =1 {{names}は大きすぎて添付できません。} =2 {{names}は大きすぎて添付できません。} other {{names}ほか{more}件は大きすぎて添付できません。}}",
+        "noMatchingFiles": "対応する形式のファイルがありません。",
+        "tooManyFiles": "添付できるファイルは最大{max}件です。{rejected}件は追加されませんでした。",
+        "uploadFiles": "ファイルをアップロード",
+        "dropFiles": "ドロップしてファイルを添付",
+        "placeholder": "何を知りたいですか？",
+        "stop": "停止",
+        "submit": "送信"
+    },
+    "spend": {
+        "estimatedTotal": "見積もり合計",
+        "creditsUnit": "{count, plural, other {クレジット}}",
+        "creditsLeft": "残り{amount}{count, plural, other {クレジット}}",
+        "creditsMissing": "{amount}不足",
+        "notNow": "今はしない",
+        "alwaysAllow": "常に許可",
+        "approveOnce": "今回のみ承認",
+        "addCredits": "クレジットを追加",
+        "receipt": {
+            "approvedOnce": "今回のみ承認",
+            "alwaysAllowed": "常に許可",
+            "notNow": "今はしない",
+            "ofTotal": "/ {amount}{count, plural, other {クレジット}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "<computer></computer>でコマンドを実行",
+        "titleCommands": "<computer></computer>で{count}件のコマンドを実行",
+        "titleScreen": "<computer></computer>の画面を使用",
+        "deny": "拒否",
+        "allow": "許可",
+        "alwaysAllow": "{program}を常に許可",
+        "interpreterWarning": "{program}を常に許可すると、それが実行するあらゆるコードを許可することになります",
+        "alwaysFailed": "コンピューターにルールを保存できませんでした：今回のみ許可しました。",
+        "titleFiles": "{count, plural, =1 {<computer></computer>のファイルを使用} other {<computer></computer>のファイル#件を使用}}",
+        "alwaysAllowFolder": "このフォルダを常に許可",
+        "folderNote": "「常に許可」すると{folder}内のすべてのファイルが許可されます",
+        "inFolder": "{folder}内",
+        "titleWindow": "{coworker, select, none {<computer></computer>で{app}を使用} other {{coworker}が<computer></computer>で{app}の使用を求めています}}",
+        "onlyThisWindow": "このウィンドウのみ",
+        "screenNote": "完了するまでマウスとキーボードを使用します。マウスを動かすと操作を取り戻せます。"
+    },
+    "computerLink": {
+        "title": "コンピューターをリンク",
+        "askedBy": "{coworker}があなたのコンピューターを必要としています",
+        "name": "名前",
+        "handle": "チャットでの表示：<handle></handle>",
+        "guarded": "新しいプログラムは毎回まずあなたの承認を求めます。いつでも一時停止やリンク解除ができます。",
+        "webHint": "{brand}デスクトップアプリをインストールして、そこでこのチャットを開いてください。ワンクリックでリンクできます。",
+        "link": "このコンピューターをリンク",
+        "linking": "リンクしています…",
+        "getApp": "デスクトップアプリを入手",
+        "notNow": "今はしない",
+        "linked": "{coworker, select, none {<handle></handle>としてリンクしました} other {<handle></handle>としてリンクしました。{coworker}が作業を続けます}}",
+        "skipped": "今はリンクしていません"
+    },
+    "computerJob": {
+        "state": {
+            "running": "実行中",
+            "succeeded": "完了",
+            "failed": "失敗",
+            "stopped": "停止",
+            "lost": "中断",
+            "offline": "コンピューターがオフライン",
+            "gone": "利用不可"
+        },
+        "stop": "停止",
+        "offlineNote": "あちらでは実行が続いています。コンピューターがオンラインに戻ると、コワーカーに結果が届きます。",
+        "lostNote": "実行中にコンピューターで{brand}が終了しました。",
+        "goneNote": "このジョブはもう読み取れません：コンピューターが削除されたか、ジョブがコンピューターに残っていません。"
+    },
+    "jobEnd": {
+        "label": "<computer>#{handle}</computer>でジョブが終了しました",
+        "viewReport": "レポートを表示",
+        "reportTitle": "#{computer}からの報告"
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "機能",
+            "bug": "バグ",
+            "improvement": "改善"
+        },
+        "today": "<strong>現在の対処法：</strong>{workaround}",
+        "notNow": "今はしない",
+        "edit": "編集",
+        "done": "完了",
+        "send": "チームに送信",
+        "titleLabel": "タイトル",
+        "descriptionLabel": "説明",
+        "sent": "{brand}チームに送信しました：<muted>{title}</muted>",
+        "reviewIt": "確認する",
+        "sendFailed": "リクエストを送信できませんでした。もう一度お試しください。"
+    },
+    "screenStep": {
+        "label": {
+            "look": "#{computer}で{app}を確認しました",
+            "click": "{app}でクリックしました",
+            "clickOn": "{app}で「{target}」をクリックしました",
+            "doubleClick": "{app}でダブルクリックしました",
+            "rightClick": "{app}で右クリックしました",
+            "move": "{app}でポインターを移動しました",
+            "drag": "{app}でドラッグしました",
+            "type": "{app}で入力しました",
+            "typing": "{app}で入力中",
+            "key": "{app}で{keys}を押しました",
+            "scroll": "{app}で{direction, select, up {上} left {左} right {右} other {下}}にスクロールしました",
+            "gaveBack": "画面を返却しました",
+            "takenBack": "画面の操作が取り戻されました",
+            "stopped": "画面操作を停止しました",
+            "ended": "画面操作が終了しました",
+            "needsYes": "#{computer}の画面の使用を求めました",
+            "outsideWindow": "{app}の外でのクリックは拒否されました",
+            "locked": "#{computer}はロックされています",
+            "asleep": "#{computer}はスリープ中です",
+            "paused": "#{computer}は一時停止中です",
+            "offline": "#{computer}はオフラインです",
+            "screenRecordingOff": "#{computer}で画面収録がオフになっています",
+            "accessibilityOff": "#{computer}でアクセシビリティがオフになっています",
+            "notShared": "#{computer}は画面を共有していません",
+            "refused": "#{computer}で拒否されました",
+            "notDone": "{app}でステップが実行されませんでした"
+        },
+        "why": {
+            "outsideWindow": "選択したウィンドウのみ：{title}",
+            "locked": "ロックを解除してから、もう一度依頼してください",
+            "asleep": "スリープを解除してから、もう一度依頼してください",
+            "paused": "誰かがコンピューターから一時停止しました",
+            "offline": "{brand}アプリが起動していません",
+            "screenRecordingOff": "アカウントの「デスクトップアプリ」タブでオンにしてください",
+            "notShared": "{brand}デスクトップアプリで画面操作をオンにしてください",
+            "refused": "コワーカーはそこで停止しました"
+        },
+        "captureGone": "キャプチャはもう保存されていません",
+        "captureAlt": "コワーカーが見たウィンドウ"
+    }
+}

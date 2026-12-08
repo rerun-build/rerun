@@ -1,0 +1,435 @@
+{
+    "sources": {
+        "kinds": {
+            "included": "付属",
+            "plan": "プラン",
+            "key": "APIキー"
+        },
+        "pitch": {
+            "claude": {
+                "title": "Claude ProまたはMax",
+                "hint": "Claudeアカウントでサインイン"
+            },
+            "codex": {
+                "title": "ChatGPT PlusまたはPro",
+                "hint": "ChatGPTアカウントでサインイン"
+            },
+            "anthropic": {
+                "title": "Anthropic",
+                "hint": "Claudeモデル、トークン単位で課金"
+            },
+            "openai": {
+                "title": "OpenAI",
+                "hint": "GPTモデル、トークン単位で課金"
+            },
+            "google": {
+                "title": "Google",
+                "hint": "Geminiモデル、トークン単位で課金"
+            },
+            "openrouter": {
+                "title": "OpenRouter",
+                "hint": "1つのキーですべてのモデル"
+            },
+            "opencode": {
+                "title": "OpenCode GoまたはConsole",
+                "hint": "OpenCodeのキーを貼り付け"
+            },
+            "custom": {
+                "title": "カスタムエンドポイント",
+                "hint": "Ollama、LM Studio、vLLM、またはOpenAI互換の任意のサーバー"
+            },
+            "grok": {
+                "title": "SuperGrok",
+                "hint": "xAIアカウントでサインイン"
+            }
+        },
+        "summary": "{kind} · {count, plural, other {#モデル}}",
+        "summaryWindow": "{name} {percent}",
+        "creditPaused": "{brand}のクレジットは一時停止中です",
+        "creditNotIncluded": "ご利用のプランには含まれていません",
+        "creditUsed": "今月のクレジットを{percent}%使用",
+        "creditUsedUpOn": "今月のクレジットを使い切りました。{date}に復活します",
+        "creditUsedUpNextMonth": "今月のクレジットを使い切りました。来月に復活します",
+        "creditBackOn": "{date}に",
+        "creditBackNextMonth": "来月",
+        "windows": {
+            "session": "セッション",
+            "fiveHour": "5時間",
+            "weekly": "週間",
+            "monthly": "月間",
+            "modelWeekly": "{label}週間",
+            "modelWeeklyUnnamed": "モデル週間",
+            "monthlyCredit": "月間クレジット",
+            "credit": "クレジット"
+        },
+        "windowResets": "{when}にリセット",
+        "tiers": {
+            "fast": "速くて低コスト",
+            "smart": "最も賢い"
+        },
+        "opencodePlan": {
+            "go": "Goに含まれる",
+            "console": "Consoleのクレジット",
+            "free": "無料"
+        },
+        "unavailable": {
+            "opencodeRetired": "OpenCodeでの提供は終了しました",
+            "codexOutdated": "このBoxのCodex CLIが古くなっています",
+            "notInChatgptPlan": "ご利用のChatGPTプランには含まれていません",
+            "notInGrokPlan": "ご利用のGrokプランには含まれていません"
+        },
+        "pricePerMillion": "入力{input} · 出力{output} /M",
+        "guide": {
+            "anthropic": {
+                "title": "Anthropicのキーを取得する方法",
+                "step1": "[Anthropic Console](https://console.anthropic.com/settings/keys)を開いてサインインします。",
+                "step2": "**Create Key**をクリックし、「{brand}」などの名前を付けます。",
+                "step3": "キー（`sk-ant-`で始まります）をコピーし、上に貼り付けます。キーは一度しか表示されません。"
+            },
+            "openai": {
+                "title": "OpenAIのキーを取得する方法",
+                "step1": "[OpenAI API keys](https://platform.openai.com/api-keys)を開いてサインインします。",
+                "step2": "**Create new secret key**をクリックし、「{brand}」などの名前を付けます。",
+                "step3": "キー（`sk-`で始まります）をコピーし、上に貼り付けます。キーは一度しか表示されません。"
+            },
+            "google": {
+                "title": "Googleのキーを取得する方法",
+                "step1": "[Google AI Studio](https://aistudio.google.com/apikey)を開き、Googleアカウントでサインインします。",
+                "step2": "**Create API key**をクリックし、Google Cloudプロジェクトを選択します。",
+                "step3": "キーをコピーし、上に貼り付けます。"
+            },
+            "openrouter": {
+                "title": "OpenRouterのキーを取得する方法",
+                "step1": "[OpenRouter keys](https://openrouter.ai/keys)を開いてサインインします。",
+                "step2": "**Create API Key**をクリックし、残高がない場合はクレジットを追加します。",
+                "step3": "キー（`sk-or-`で始まります）をコピーし、上に貼り付けます。キーは一度しか表示されません。"
+            },
+            "opencode": {
+                "title": "OpenCodeのキーを取得する方法",
+                "step1": "[OpenCode](https://opencode.ai/auth)を開いてサインインします。",
+                "step2": "**OpenCode Go**に登録するか、Consoleのモデルを使うためにクレジットを追加します。",
+                "step3": "APIキーを作成してコピーし（`oc_sk_`で始まります）、上に貼り付けます。"
+            }
+        },
+        "creditManagedUsed": "クレジットを{percent}%使用",
+        "creditManagedUsedUp": "クレジットを使い切りました",
+        "creditBackManaged": "追加され次第"
+    },
+    "noPlan": {
+        "trialText": "無料トライアルを開始すると、ご自身のClaudeプラン、ChatGPTプラン、またはAPIキーを接続できます。",
+        "subscribeText": "登録すると、ご自身のClaudeプラン、ChatGPTプラン、またはAPIキーを接続できます。",
+        "startTrial": "無料トライアルを開始",
+        "subscribe": "登録"
+    },
+    "baseUrl": {
+        "label": "カスタムベースURL",
+        "helper": "ご自身のOpenRouter互換ルーターにリクエストを送信します",
+        "inputLabel": "OpenRouterのベースURL"
+    },
+    "planLimits": {
+        "title": "プランの使用量",
+        "empty": "このプランで次に実行すると、ここに使用量が表示されます。",
+        "updatedJustNow": "たった今更新",
+        "updatedAgo": "{age}前に更新",
+        "used": "{percent}使用",
+        "usedWithReset": "{percent}使用、{reset}",
+        "resetsToday": "{time}にリセット",
+        "resetsOn": "{day}の{time}にリセット"
+    },
+    "meter": {
+        "planLimit": "{name}の上限の使用量",
+        "monthlyCredits": "今月のクレジットの使用量"
+    },
+    "providerPicker": {
+        "added": "追加済み"
+    },
+    "status": {
+        "paused": "一時停止中",
+        "notIncluded": "含まれていません",
+        "creditsUsedUp": "クレジット切れ",
+        "signInAgain": "再サインインが必要",
+        "keyRejected": "キーが拒否されました",
+        "keyMissing": "キーがありません",
+        "ready": "利用可能"
+    },
+    "subtitle": {
+        "included": "ご利用のプランに含まれています",
+        "notIncluded": "ご利用のプランには含まれていません",
+        "apiKey": "{provider}のAPIキー"
+    },
+    "key": {
+        "label": "APIキー",
+        "placeholder": "キーを貼り付け"
+    },
+    "name": {
+        "label": "名前",
+        "helper": "すべてのコワーカーのモデル選択に表示されます"
+    },
+    "becomesDefault": "これがワークスペースのデフォルトになります。モデルを個別に設定していないコワーカーはすべてこのモデルで動作します。",
+    "connecting": "接続中…",
+    "errors": {
+        "nameRequired": "この接続に名前を付けてください",
+        "createFailed": "接続を作成できませんでした",
+        "renameFailed": "接続の名前を変更できませんでした",
+        "saveFailed": "保存できませんでした",
+        "startFailed": "接続を開始できませんでした",
+        "saveTokenFailed": "トークンを保存できませんでした",
+        "saveConnectionFailed": "接続を保存できませんでした",
+        "codeExpired": "コードの有効期限が切れました。最初からやり直してください",
+        "deleteFailed": "接続を削除できませんでした",
+        "defaultFailed": "デフォルトモデルを変更できませんでした",
+        "backupsFailed": "バックアップモデルを保存できませんでした"
+    },
+    "addProvider": {
+        "addKey": "キーを追加"
+    },
+    "remove": {
+        "button": "{name}を削除",
+        "confirmTitle": "{name}を削除しますか？",
+        "confirm": "削除",
+        "removed": "{name}を削除しました",
+        "checking": "この接続で動いているものを確認しています…",
+        "fallBack": {
+            "agents": "{agents}はワークスペースのデフォルトモデルに切り替わります。",
+            "automations": "{count, plural, other {#件のオートメーション}}はワークスペースのデフォルトモデルに切り替わります。",
+            "both": "{agents}と{count, plural, other {#件のオートメーション}}はワークスペースのデフォルトモデルに切り替わります。"
+        },
+        "holdsDefault": "この接続はワークスペースのデフォルトモデルを保持しているため、デフォルトは解除されます。モデルを選んでいないコワーカーはすべて{brand}に切り替わります。",
+        "nothingRuns": "認証情報はBoxから削除されます。この接続で動いているものはありません。",
+        "released": {
+            "agents": "{agents}は現在ワークスペースのデフォルトモデルで動作しています。",
+            "automations": "{count, plural, other {#件のオートメーション}}は現在ワークスペースのデフォルトモデルで動作しています。",
+            "both": "{agents}と{count, plural, other {#件のオートメーション}}は現在ワークスペースのデフォルトモデルで動作しています。"
+        },
+        "defaultCleared": "ワークスペースのデフォルトを解除しました。"
+    },
+    "customModels": {
+        "remove": "削除",
+        "add": "追加",
+        "addCustom": "カスタムモデルを追加",
+        "openrouterHint": "OpenRouterの任意のモデルIDを追加します（例：<mono>x-ai/grok-4</mono>）。",
+        "serverHint": "サーバーが提供しているものの一覧にないモデルを追加します（例：<mono>llama3.3:70b</mono>）。",
+        "idPlaceholder": "モデルID"
+    },
+    "models": {
+        "title": "モデル",
+        "defaultModel": "デフォルトモデル",
+        "turnOff": "{model}をオフにする",
+        "turnOn": "{model}をオンにする",
+        "lockDefault": "これはデフォルトモデルです。先に別のデフォルトを選んでください。",
+        "lockLast": "コワーカーにはこのソースのモデルが少なくとも1つ必要です。",
+        "lockCustom": "カスタムモデルです。下で削除してください。",
+        "availableEmpty": "コワーカーが使えるように、ここにモデルをドラッグしてください。",
+        "hidden": "オフ",
+        "hiddenEmpty": "コワーカーに使わせないモデルをここにドラッグしてください。",
+        "picker": {
+            "title": "モデル選択に表示",
+            "hint": "コワーカーにはこの順番で表示されます。"
+        },
+        "hiddenHint": "コワーカーはこれらを選べません。"
+    },
+    "opencode": {
+        "goTitle": "OpenCode Goに含まれる",
+        "goHint": "Goプランで支払われます。無料のモデルはオンにするまでオフのままです。",
+        "consoleTitle": "Console（クレジットで支払い）",
+        "consoleHint": "トークン単位で課金されます。オンにするまでオフのままです。",
+        "included": "含まれる",
+        "credits": "クレジット",
+        "free": "無料",
+        "new": "新規",
+        "noVision": "画像非対応",
+        "search": "モデルを検索",
+        "emptySection": "現在、OpenCodeはここにモデルを掲載していません。",
+        "noMatch": "「{query}」に一致するモデルはありません。"
+    },
+    "detail": {
+        "readOnly": "{reason}。",
+        "keyReplaced": "キーを置き換えました",
+        "signedInAgain": "再度サインインしました",
+        "creditsTitle": "今月のクレジット",
+        "topUp": "チャージ",
+        "creditsUsedUpOn": "{brand}で動作しているコワーカーは、{date}にクレジットが復活するまで一時停止します。動かし続けるには、チャージするか別のデフォルトモデルを選んでください。",
+        "creditsUsedUpNextMonth": "{brand}で動作しているコワーカーは、来月クレジットが復活するまで一時停止します。動かし続けるには、チャージするか別のデフォルトモデルを選んでください。",
+        "creditsIncluded": "{brand}のプランに含まれています。キーも設定も不要です。",
+        "creditsNotIncluded": "ご利用のプランには{brand}のクレジットが含まれていません。コワーカーを動かし続けるには、プランまたはAPIキーを追加してデフォルトに設定するか、{brand}のクレジットをチャージしてください。",
+        "signInRejected": "このサインインは拒否されました。再度サインインするまで、これを使うコワーカーは停止します。",
+        "signInExpired": "このサインインの有効期限が切れました。再度サインインするまで、これを使うコワーカーは停止します。",
+        "reconnected": "コワーカーが再び動き始めます",
+        "keyRejected": "このキーは拒否されました。新しいキーを貼り付けるまで、これを使うコワーカーは停止します。",
+        "keyMissing": "キーが登録されていません。キーを貼り付けるまで、これを使うコワーカーは停止します。"
+    },
+    "panel": {
+        "adminOnly": "AIプロバイダーを変更できるのは管理者のみです",
+        "groups": {
+            "default": "デフォルトモデル",
+            "backups": "バックアップ",
+            "included": "付属",
+            "plans": "ご利用中のサブスクリプション",
+            "keys": "ご自身のAPIキー",
+            "noPlan": "ご利用中のサブスクリプションとAPIキー"
+        },
+        "pitch": {
+            "plans": "すでに{tools}をお使いですか？コワーカーをそのプランで動かせます。",
+            "keysWithCustom": "プロバイダーにトークン単位で直接支払うか、ご自身のモデルを動かせます。",
+            "keys": "プロバイダーにトークン単位で直接支払えます。"
+        },
+        "default": {
+            "via": "{source}経由。モデルを個別に設定していないコワーカーはこのモデルで動作します。",
+            "pausedPick": "{brand}のクレジットが一時停止中のため、モデルを個別に設定していないコワーカーも一時停止しています。動かし続けるには、別のモデルを選んでください。",
+            "pausedAdd": "{brand}のクレジットが一時停止中のため、モデルを個別に設定していないコワーカーも一時停止しています。動かし続けるには、プランまたはAPIキーを追加してください。",
+            "notIncludedPick": "ご利用のプランには{brand}のクレジットが含まれていないため、モデルを個別に設定していないコワーカーは動作できません。動かし続けるには、別のモデルを選んでください。",
+            "notIncludedAdd": "ご利用のプランには{brand}のクレジットが含まれていないため、モデルを個別に設定していないコワーカーは動作できません。動かし続けるには、プランまたはAPIキーを追加してください。",
+            "usedUpOnPick": "{brand}のクレジットは{date}に復活するまで使い切った状態のため、モデルを個別に設定していないコワーカーは一時停止しています。動かし続けるには、別のモデルを選んでください。",
+            "usedUpOnAdd": "{brand}のクレジットは{date}に復活するまで使い切った状態のため、モデルを個別に設定していないコワーカーは一時停止しています。動かし続けるには、プランまたはAPIキーを追加してください。",
+            "usedUpNextMonthPick": "{brand}のクレジットは来月復活するまで使い切った状態のため、モデルを個別に設定していないコワーカーは一時停止しています。動かし続けるには、別のモデルを選んでください。",
+            "usedUpNextMonthAdd": "{brand}のクレジットは来月復活するまで使い切った状態のため、モデルを個別に設定していないコワーカーは一時停止しています。動かし続けるには、プランまたはAPIキーを追加してください。",
+            "stopped": "モデルを個別に設定していないコワーカーは停止しています。{source}を修正するか、別のモデルを選んでください。",
+            "noOtherModel": "利用できる他のモデルがありません。先にプランまたはAPIキーを追加してください。",
+            "change": "変更"
+        },
+        "backups": {
+            "add": "バックアップを追加",
+            "rank": "{rank, selectordinal, other {#番目}} · {source}経由",
+            "rankNotReady": "{rank, selectordinal, other {#番目}} · {source}が利用できないためスキップ",
+            "moveUp": "{model}を上に移動",
+            "moveDown": "{model}を下に移動",
+            "remove": "{model}を削除",
+            "full": "バックアップは最大{max}個まで",
+            "noneLeft": "利用できる他のモデルがありません。先にプランまたはAPIキーを追加してください。",
+            "credit": {
+                "title": "最後の手段として{brand}のクレジット",
+                "description": "すべてのプランが上限に達したときのみ"
+            }
+        },
+        "addSubscription": "サブスクリプションを追加",
+        "addApiKey": "APIキーを追加"
+    },
+    "chatgpt": {
+        "allowStep": "ChatGPTでコードによるサインインを許可",
+        "openSettings": "ChatGPTの設定を開く",
+        "alreadyOn": "すでにオンになっています",
+        "codeStep": "OpenAIでコードを入力",
+        "remarks": {
+            "connected": "準備完了です！",
+            "starting": "コードを取得しています",
+            "expired": "そのコードは期限切れです。",
+            "stuck": "OpenAIからまだ応答がありません。",
+            "waiting": "OpenAIを待っています",
+            "grabCode": "次はコードを取得しましょう。",
+            "turnOn": "一度だけこれをオンにしてください。"
+        },
+        "setting": {
+            "path": "ChatGPTでの設定の場所",
+            "settings": "設定",
+            "security": "セキュリティ",
+            "deviceCode": "Codexのデバイスコード認証を有効にする"
+        },
+        "adminSwitches": "ワークスペース全体での有効化は、ChatGPTの管理者が行います。<copy></copy>",
+        "plusOrPro": "PlusまたはProを利用中",
+        "businessQuestion": "ChatGPT BusinessまたはEnterpriseをご利用ですか？",
+        "copyCode": "コードをコピー",
+        "enterCode": "<link>OpenAIのページ</link>でコードを入力して承認してください。このウィンドウが自動で検知します。",
+        "opening": "OpenAIを新しいタブで開いています",
+        "gettingCode": "コードを取得中…",
+        "newCode": "新しいコードを取得",
+        "getCode": "コードを取得",
+        "stuck": {
+            "expiredAdmin": "コードの有効期限が切れました。管理者がまだコードによるサインインを許可していない可能性があります。<copy></copy>",
+            "errorAdmin": "OpenAIのページでエラーが出ましたか？管理者がまだコードによるサインインを許可していない可能性があります。<copy></copy>",
+            "expiredSelf": "コードの有効期限が切れました。コードによるサインインがまだオフになっている可能性があります。<link>設定 → セキュリティ</link>でオンにしてから、新しいコードを取得してください。",
+            "errorSelf": "OpenAIのページでエラーが出ましたか？コードによるサインインがまだオフになっている可能性があります。<link>設定 → セキュリティ</link>でオンにしてから、もう一度コードを入力してください。"
+        },
+        "copied": "コピーしました",
+        "copyMessage": "管理者へのメッセージをコピー",
+        "adminMessage": "こんにちは。ChatGPTのワークスペース設定で「Codexのデバイスコード認証」をオンにしていただけますか？ChatGPTのプランを{brand}に接続するために必要です。"
+    },
+    "claude": {
+        "remarks": {
+            "idle": "ここでお待ちしています。",
+            "waiting": "Claudeで表示された内容を貼り付けてください。",
+            "checking": "確認中",
+            "connected": "準備完了です！"
+        },
+        "approveStep": "Claudeで{brand}を承認",
+        "opening": "Claudeを新しいタブで開いています",
+        "openAgain": "Claudeをもう一度開く",
+        "open": "Claudeを開く",
+        "pasteStep": "コードを貼り付け",
+        "checkingCode": "コードを確認中…",
+        "codeAccepted": "コードを承認しました",
+        "codePlaceholder": "Claudeのコード",
+        "paste": "貼り付け",
+        "pasteHint": "⌘VまたはCtrl+Vで欄に貼り付けてください。"
+    },
+    "nameStep": {
+        "title": "名前を付ける",
+        "remark": "最後に名前を付けましょう。",
+        "fieldLabel": "接続名",
+        "saving": "保存中…",
+        "done": "完了",
+        "helper": "すべてのコワーカーのモデル選択に表示されます。"
+    },
+    "letsGo": "始めましょう",
+    "custom": {
+        "server": "サーバー",
+        "other": "その他",
+        "baseUrl": "ベースURL",
+        "checkingAddress": "このアドレスのサーバーを確認しています…",
+        "keyOptionalPlaceholder": "ローカルサーバーの場合は不要",
+        "modelId": "モデルID",
+        "connect": "接続",
+        "endpoint": "エンドポイント",
+        "contextWindow": "コンテキストウィンドウ",
+        "contextWindowHelper": "トークン数で指定。サーバーがサイズを示さないモデル向け",
+        "vision": "モデルが画像を認識できる",
+        "visionHelper": "スクリーンショットとコンピューター操作に必要です",
+        "responsesApi": "Responses APIを使用",
+        "responsesApiHelper": "Azure上のGPTのように、チャット経由ではツールを拒否する推論モデル向け",
+        "probe": {
+            "unreachableCloud": "{host}に接続できませんでした。応答する公開アドレスである必要があります。",
+            "unreachableLocal": "{host}に接続できませんでした。サーバーが起動していて、エンジンから到達できることを確認してください。",
+            "unauthorized": "サーバーがこのキーを拒否しました。キーが完全にコピーされているか確認してください。",
+            "forbiddenNoKey": "サーバーはキーなしのリクエストを拒否しました（{status}）。トンネル経由の場合、Ollamaにはトンネル側で--http-host-header localhost:11434が必要です。Cloudflare Accessを使っている場合は、そのサービストークンをヘッダーとして追加してください。それ以外の場合は、サーバーが求めるキーを貼り付けてください。",
+            "notListed": "このサーバーはモデルの一覧を公開していません。実行するモデルのIDを入力してください。",
+            "refused": "サーバーが{model}を拒否しました：{detail}",
+            "refusedPlain": "サーバーが{model}を拒否しました。",
+            "refusedUnnamedDetail": "サーバーがこのモデルを拒否しました：{detail}",
+            "refusedUnnamed": "サーバーがこのモデルを拒否しました。",
+            "unauthorizedHeaders": "サーバーがリクエストを拒否しました（{status}）。キーとヘッダーが完全にコピーされているか確認してください。",
+            "cloudflareAccess": "Cloudflare Accessがリクエストを拒否しました。サービストークンをヘッダーとして追加してください：CF-Access-Client-IdとCF-Access-Client-Secret。"
+        },
+        "headers": {
+            "add": "ヘッダーを追加",
+            "addOne": "ヘッダーを1つ追加",
+            "title": "ヘッダー",
+            "helper": "Cloudflare Accessのサービストークンなど、すべてのリクエストに付けて送信されます",
+            "name": "ヘッダー",
+            "value": "値",
+            "saved": "保存済み。入力すると置き換えます",
+            "saveFailed": "ヘッダーを保存できませんでした。",
+            "invalid": "ヘッダー{name}を確認してください。値は通常の文字で、名前は英字、数字、ハイフンのみで構成し、重複させず、Authorization、Host、Content-Type以外にする必要があります。",
+            "removeTitle": "ヘッダー{name}を削除しますか？",
+            "removeDescription": "サーバーへのリクエストにこのヘッダーが付かなくなります。これを必要とするサーバーはリクエストを拒否します。",
+            "remove": "削除"
+        }
+    },
+    "grok": {
+        "codeStep": "xAIからコードを取得",
+        "approveStep": "xAIで承認",
+        "getCode": "コードを取得",
+        "gettingCode": "コードを取得中…",
+        "newCode": "新しいコードを取得",
+        "copyCode": "コードをコピー",
+        "enterCode": "<link>xAIのページ</link>でコードを入力して承認してください。このウィンドウが自動で検知します。",
+        "opening": "xAIを新しいタブで開いています",
+        "plans": "SuperGrokなど、Grok Buildを含むGrokプランで利用できます。",
+        "remarks": {
+            "connected": "準備完了です！",
+            "starting": "コードを取得しています",
+            "waiting": "xAIを待っています",
+            "expired": "そのコードは期限切れです。",
+            "retry": "もう一度試しましょう。",
+            "grabCode": "まずはコードを取得しましょう。"
+        }
+    }
+}

@@ -1,0 +1,205 @@
+{
+    "title": "アカウント",
+    "tabs": {
+        "profile": {
+            "label": "プロフィール",
+            "description": "チームメンバーに表示される写真と名前です。"
+        },
+        "signIn": {
+            "label": "サインイン",
+            "description": "このアカウントにサインインする方法です。"
+        },
+        "security": {
+            "label": "セキュリティ",
+            "description": "2段階認証、パスキー、サインイン中の場所。"
+        },
+        "language": {
+            "label": "言語",
+            "description": "{brand}で使用する言語です。"
+        },
+        "display": {
+            "label": "表示",
+            "description": "このデバイスでの{brand}の表示です。"
+        },
+        "desktop": {
+            "label": "デスクトップアプリ",
+            "description": "このコンピューターでのRerunアプリの動作です。"
+        },
+        "delete": {
+            "label": "アカウントを削除",
+            "description": "{brand}アカウントを完全に削除します。"
+        }
+    },
+    "language": {
+        "field": "言語",
+        "automatic": "自動",
+        "automaticHint": "ブラウザの設定に従います：{language}",
+        "failed": "言語を変更できませんでした。もう一度お試しください。"
+    },
+    "display": {
+        "theme": "テーマ",
+        "chatTextSize": "チャットの文字サイズ",
+        "chatTextSizeHint": "チャットのメッセージだけサイズが変わります。",
+        "small": "小",
+        "default": "標準",
+        "large": "大",
+        "reduceMotion": "動きを減らす",
+        "reduceMotionHint": "このデバイスのみ",
+        "reduceMotionSystem": "システムで動きを減らす設定がすでにオンになっています"
+    },
+    "profile": {
+        "photo": "写真",
+        "photoHelp": "メッセージやカーソルの横に表示され、チームメンバーに見えます。",
+        "dropPhoto": "写真をドロップ",
+        "changePhoto": "写真を変更",
+        "uploadPhoto": "写真をアップロード",
+        "removePhoto": "削除",
+        "name": "名前",
+        "namePlaceholder": "例：山田 花子",
+        "save": "保存",
+        "notAnImage": "画像ファイルを選択してください。",
+        "nameUpdated": "名前を更新しました",
+        "failed": "問題が発生しました。もう一度お試しください。"
+    },
+    "signIn": {
+        "email": {
+            "title": "メール",
+            "empty": "未連携です。追加すると、受信箱に届くコードでサインインできます。"
+        },
+        "phone": {
+            "title": "電話",
+            "empty": "未連携です。電話番号を追加すると、WhatsAppまたはSMSで届くコードでサインインできます。",
+            "otherAccount": "この番号は別の{brand}アカウントのサインインに使われています。ここで電話番号でサインインするには、番号を変更してください。"
+        },
+        "change": "変更",
+        "add": "追加",
+        "connect": "連携",
+        "disconnect": "連携を解除",
+        "connected": "連携済み",
+        "notConnected": "未連携です。",
+        "onlyMethod": "{provider}はこのアカウントで唯一のサインイン方法です。",
+        "disconnectTitle": "{provider}の連携を解除しますか？",
+        "disconnectDescription": "{provider}でこのアカウントにサインインできなくなります。ほかのサインイン方法は引き続き使えます。",
+        "linkError": {
+            "identityTaken": "この{provider}アカウントは、すでに別の{brand}アカウントのサインインに使われています。",
+            "denied": "{provider}は連携されませんでした。",
+            "failed": "{provider}と連携できませんでした。もう一度お試しください。"
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "共有ワークスペース",
+                "description": "チームメンバーと共有しているすべてのワークスペースから退出します。ワークスペースはコワーカーやファイルとともにメンバーの手元に残ります。"
+            },
+            "own": {
+                "title": "自分だけのワークスペース",
+                "description": "自分しかいないワークスペースは完全に停止します。コワーカーはオフになり、マシンはファイルごと削除されます。"
+            },
+            "signIn": {
+                "title": "サインイン",
+                "description": "すべての場所からサインアウトされます。メールアドレス、Googleアカウント、電話番号は解放されるため、あとで再登録できます。"
+            }
+        },
+        "blocker": {
+            "current": "このワークスペースのサブスクリプションはまだ更新されます。アカウントを削除する前に、請求設定から解約してください。",
+            "other": "このワークスペースのサブスクリプションはまだ更新されます。アカウントを削除する前に、このワークスペースに切り替えて請求設定から解約してください。",
+            "openBilling": "請求設定を開く"
+        },
+        "submit": "アカウントを削除",
+        "failed": "アカウントを削除できませんでした。"
+    },
+    "security": {
+        "twoStep": "2段階認証",
+        "hint": "サインイン後にもう1つ確認を追加します。",
+        "on": "オン",
+        "remove": "削除",
+        "app": {
+            "title": "認証アプリ",
+            "description": "アプリに表示される6桁のコード。",
+            "added": "{date}に追加",
+            "setUp": "設定",
+            "removeTitle": "認証アプリを削除しますか？",
+            "removeDescription": "サインイン時にコードを求められなくなります。"
+        },
+        "passkeys": {
+            "title": "パスキー",
+            "description": "Touch ID、Face ID、またはセキュリティキー。",
+            "add": "追加",
+            "addInBrowser": "パスキーはブラウザから追加してください。このアプリからはTouch IDやWindows Helloを利用できません。",
+            "notHere": "このアドレスではパスキーを利用できません。",
+            "rename": "名前を変更",
+            "used": "{added}に追加 · {used}に使用",
+            "neverUsed": "{added}に追加 · 未使用",
+            "removeTitle": "{name}を削除しますか？",
+            "removeDescription": "このパスキーでアカウントを開けなくなります。",
+            "failed": "パスキーを追加できませんでした。もう一度お試しください。"
+        },
+        "lastMethod": "これが最後の方法です。削除すると2段階認証がオフになり、バックアップコードも使えなくなります。",
+        "backup": {
+            "title": "バックアップコード",
+            "description": "残り{left, number}/{total, number}件。",
+            "newCodes": "新しいコード",
+            "newTitle": "新しいバックアップコードを作成しますか？",
+            "newDescription": "保存済みのコードは使えなくなります。"
+        },
+        "sessions": {
+            "title": "サインイン中の場所",
+            "thisDevice": "このデバイス",
+            "signOut": "サインアウト",
+            "signOutOthers": "ほかのすべての場所からサインアウト",
+            "signOutOthersTitle": "ほかのすべての場所からサインアウトしますか？",
+            "signOutOthersDescription": "このアカウントにサインインしているほかのブラウザやアプリはすべて、再度サインインが必要になります。",
+            "signedOut": "サインアウトしました",
+            "activeNow": "現在アクティブ",
+            "device": {
+                "browserOn": "{os}の{browser}",
+                "browser": "{browser}",
+                "browserOnOs": "{os}のブラウザ",
+                "desktopOn": "{os}の{brand}デスクトップ",
+                "desktop": "{brand}デスクトップ",
+                "ios": "{brand} for iPhone",
+                "android": "{brand} for Android",
+                "unknown": "不明なデバイス"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "認証アプリを設定",
+                "scan": "アプリでスキャンするか、キーを入力してください。",
+                "copyKey": "キーをコピー",
+                "keyCopied": "キーをコピーしました",
+                "codeLabel": "アプリに表示される6桁のコード",
+                "confirm": "確認",
+                "wrong": "コードが一致しません。スマートフォンの時刻を確認し、次のコードをお試しください。",
+                "qrAlt": "認証アプリでスキャンするQRコード"
+            },
+            "codes": {
+                "title": "バックアップコードを保存",
+                "intro": "スマートフォンとパスキーを紛失した場合、各コードで1回だけアカウントを開けます。コードは再表示されません。",
+                "copy": "コピー",
+                "download": "ダウンロード",
+                "saved": "保存しました",
+                "copied": "コードをコピーしました",
+                "fileHeading": "{account}の{brand}バックアップコード。各コードで1回だけアカウントを開けます。"
+            },
+            "passkey": {
+                "title": "パスキーに名前を付ける",
+                "renameTitle": "パスキーの名前を変更",
+                "added": "パスキーを追加しました",
+                "hint": "一覧で見分けられる名前を付けてください。",
+                "save": "保存"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac（Touch ID）",
+            "iphone": "iPhone（Face ID）",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "セキュリティキー",
+            "passkey": "パスキー"
+        }
+    }
+}

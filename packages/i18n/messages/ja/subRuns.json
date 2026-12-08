@@ -1,0 +1,30 @@
+{
+    "untitledTask": "サブコワーカー {index}",
+    "untitledAgent": "コワーカー",
+    "trouble": {
+        "stalled": "{count}件停止中",
+        "failing": "{count}件失敗中"
+    },
+    "progress": {
+        "step": "ステップ{steps}",
+        "calls": "{count, plural, other {#回の呼び出し}}"
+    },
+    "headline": {
+        "messageSent": "{name}にメッセージを送信しました",
+        "calling": "{name}を呼び出し中",
+        "callFailed": "{name}が失敗しました",
+        "callStopped": "{name}を停止しました",
+        "callAnswered": "{name}が応答しました",
+        "building": "{name}を作成中",
+        "buildFailed": "{name}を作成できませんでした",
+        "built": "{name}を作成しました",
+        "buildingTeam": "チームを作成中 · {count, plural, other {#人のコワーカー}}",
+        "delegating": "委任中 · {count, plural, other {#件のタスク}}",
+        "doneOfTotal": "{done}/{total}件完了",
+        "coworkersBuilt": "{count, plural, other {#人のコワーカー}}を作成しました",
+        "openFromBoard": "ボードから開いてください",
+        "tasksDone": "{count, plural, other {#件のタスク}}が完了",
+        "doneAndFailed": "{done}件完了 · {failed}件失敗",
+        "doneAndStopped": "{done}件完了 · {stopped}件停止"
+    }
+}

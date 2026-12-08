@@ -1,0 +1,102 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {{name}のチャットを開く} actions {{name}の対応待ちを開く} services {{name}のアプリを開く} mcp {{name}のMCPを開く} skills {{name}のスキルを開く} data {{name}のデータベースを開く} memories {{name}のナレッジを開く} files {{name}のファイルを開く} scheduled {{name}のルーティンを開く} triggers {{name}のトリガーを開く} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name}を追加しました",
+        "connectedNote": "接続済み。コワーカーが使用できます",
+        "signInNote": "コワーカーが使えるように一度サインインしてください",
+        "connected": "接続済み",
+        "signingIn": "サインイン中…",
+        "signIn": "サインイン",
+        "connectNew": "新しいアカウント",
+        "signInNeeded": "サインインが必要",
+        "unreachable": "接続できません",
+        "couldNotConnect": "{name}に接続できませんでした",
+        "notAdded": "未追加",
+        "customServer": "カスタムMCPサーバー",
+        "customServerAt": "カスタムMCPサーバー · {host}",
+        "connecting": "接続中…",
+        "connect": "接続",
+        "installed": "{name}をインストールしました",
+        "availableNextTurn": "次のターンから使用できます：{tools}"
+    },
+    "event": {
+        "notification": "通知を送信しました",
+        "setUp": "{name}の設定が完了しました",
+        "setupComplete": "設定完了",
+        "schedules": "{count, plural, other {#件のスケジュールがオン}}",
+        "triggers": "{count, plural, other {#件のトリガーがオン}}",
+        "newBrainPage": "新しいBrainページ：{title}",
+        "brainChange": "Brainの変更：{title}",
+        "proposedNote": "レビュー用に提案されました。誰かが承認するまで何も変わりません。",
+        "undone": "元に戻しました：{title}",
+        "undoneNote": "以前のバージョンに戻りました。",
+        "undo": "元に戻す",
+        "undoFailed": "この変更を元に戻せませんでした",
+        "tryAgainShortly": "しばらくしてから再試行してください。"
+    },
+    "brain": {
+        "saved": "Brainを更新しました：{title}",
+        "created": "新しいBrainページ：{title}",
+        "deleted": "Brainから削除しました：{title}",
+        "accepted": "変更を承認しました：{title}",
+        "acceptedBy": "{name}の変更を承認しました：{title}",
+        "dismissed": "変更を却下しました：{title}",
+        "dismissedBy": "{name}の変更を却下しました：{title}",
+        "notes": {
+            "saved": "保存しました。すべてのコワーカーが次回の実行から参照します。",
+            "deleted": "どのコワーカーも参照しなくなりました。履歴は保持されます。",
+            "accepted": "保存しました。すべてのコワーカーが次回の実行から参照します。",
+            "dismissed": "ページは変更されていません。"
+        }
+    },
+    "file": {
+        "open": "{name}を開く",
+        "title": "{count, plural, =0 {ファイル} other {#件のファイル}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "記憶中",
+        "remembered": "記憶しました",
+        "failed": "記憶できませんでした",
+        "retry": "再試行",
+        "dismiss": "閉じる",
+        "notRemembered": "記憶しませんでした",
+        "remember": "記憶する",
+        "no": "いいえ",
+        "hideDetails": "詳細を隠す",
+        "showDetails": "詳細を表示"
+    },
+    "sources": {
+        "count": "{count, plural, other {#件のソース}}"
+    },
+    "table": {
+        "partial": "{shown}/{total}"
+    },
+    "published": {
+        "asksPublic": "{coworker}が、リンクを知っている全員が開けるようにしたいと求めています",
+        "keepPrivate": "非公開のままにする",
+        "makePublic": "公開する",
+        "madePublicByYou": "あなたが公開しました",
+        "madePublic": "公開済み",
+        "keptFor": "{workspace}のメンバーに限定",
+        "unpublished": "非公開",
+        "copy": "リンクをコピー",
+        "copied": "コピーしました",
+        "open": "開く",
+        "updateFailed": "リンクを更新できませんでした",
+        "fallbackCoworker": "あなたのコワーカー",
+        "fallbackWorkspace": "ワークスペース",
+        "access": {
+            "public": "リンクを知っている全員",
+            "workspace": "{workspace}のメンバー",
+            "password": "パスワードを知っている全員",
+            "invited": "招待した人のみ"
+        }
+    }
+}

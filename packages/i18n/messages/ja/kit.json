@@ -1,0 +1,551 @@
+{
+    "close": "閉じる",
+    "chat": {
+        "actionApproval": {
+            "title": "承認が必要です",
+            "previous": "前の承認",
+            "next": "次の承認",
+            "decline": "今はしない",
+            "explain": "理由を伝える",
+            "approve": "承認",
+            "approved": "承認済み"
+        },
+        "alert": {
+            "title": "通知",
+            "markAsRead": "既読にする",
+            "heldTitle": "メッセージを保留しました",
+            "heldMessage": "このメッセージはコワーカーへの仕込まれた指示のように読めるため、実行しませんでした。上の内容を確認し、送信者を信頼できる場合のみ実行してください。",
+            "runAnyway": "それでも実行"
+        },
+        "approval": {
+            "title": "承認が必要です：{label}",
+            "responded": "回答済み：<b>{choice}</b>",
+            "choices": {
+                "once": "今回のみ許可",
+                "session": "このセッション中",
+                "always": "常に許可",
+                "deny": "拒否"
+            }
+        },
+        "decline": {
+            "placeholder": "理由は？（任意）",
+            "back": "戻る",
+            "confirm": "確定"
+        },
+        "question": {
+            "typeAnswer": "回答を入力…",
+            "somethingElse": "その他",
+            "attachFiles": "ファイルを添付",
+            "dropFiles": "ドロップしてファイルを添付",
+            "record": "音声で回答",
+            "useRecording": "この録音を使う",
+            "discardRecording": "録音を破棄",
+            "selectAll": "当てはまるものをすべて選択",
+            "dismiss": "質問を閉じる",
+            "skip": "スキップ",
+            "submit": "回答を送信",
+            "next": "次の質問"
+        },
+        "reasoning": {
+            "thinking": "考え中...",
+            "thoughtFor": "{duration}考えました",
+            "thought": "思考済み"
+        },
+        "secret": {
+            "saveFailed": "認証情報を保存できませんでした",
+            "titleOne": "認証情報が必要です",
+            "titleMany": "認証情報が必要です",
+            "dismiss": "認証情報のリクエストを閉じる",
+            "storedAs": "{key}として保存",
+            "replacePlaceholder": "保存済みです。置き換える場合は値を入力してください",
+            "placeholder": "値を貼り付け",
+            "whereToFind": "取得方法",
+            "storageNote": "コワーカーの変数としてエンジンに保存されます。モデルには送信されません。",
+            "vaultNote": "ワークスペースのVaultに保存されます。モデルには送信されません。",
+            "skip": "スキップ",
+            "saving": "保存中…",
+            "save": "保存"
+        },
+        "skillProposal": {
+            "remembering": "記憶中",
+            "remembered": "記憶しました",
+            "failed": "記憶できませんでした",
+            "retry": "再試行",
+            "dismiss": "閉じる",
+            "notRemembered": "記憶しませんでした",
+            "remember": "記憶する",
+            "no": "いいえ",
+            "view": "表示",
+            "hideDetails": "詳細を隠す",
+            "showDetails": "詳細を表示"
+        },
+        "steps": {
+            "previous": "前のステップ",
+            "next": "次のステップ",
+            "goTo": "ステップ{step}に移動"
+        },
+        "table": {
+            "boxDatabase": "Boxのデータベース",
+            "coworkerDatabase": "コワーカーのデータベース",
+            "rows": "{count, plural, other {#行}}",
+            "columnsHidden": "一部の列を非表示",
+            "groupedBy": "{column}でグループ化",
+            "open": "データベースを開く",
+            "empty": "行はまだありません。",
+            "more": "他{count}件",
+            "rating": "5点中{value}点"
+        }
+    },
+    "canvas": {
+        "zoomIn": "拡大",
+        "zoomOut": "縮小",
+        "recenter": "中央に戻す",
+        "recenterView": "表示を中央に戻す"
+    },
+    "consent": {
+        "rejectAll": "すべて拒否",
+        "acceptAll": "すべて許可",
+        "region": "Cookieの同意",
+        "title": "Cookie",
+        "short": "{ads, select, true {分析用と広告用のCookieを使用しています。} other {分析用のCookieを使用しています。}}<policy>Cookieポリシー</policy>",
+        "long": "{ads, select, true {{brand}の利用状況を把握し、広告の効果を測定するため、分析用と広告用のCookieを使用しています。} other {{brand}の利用状況を把握するため、分析用のCookieを使用しています。}}ログイン、サポートチャット、設定の保存に必要なCookieは常に有効です。<policy>Cookieポリシー</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "プロフィール",
+                    "description": "写真、バナー、名前、働き方。"
+                },
+                "about": {
+                    "title": "あなたについて",
+                    "description": "拠点と仕事の内容。"
+                },
+                "pricing": {
+                    "title": "料金と稼働状況",
+                    "description": "稼働状況と料金の目安。"
+                },
+                "expertise": {
+                    "title": "専門分野",
+                    "description": "対応できるスキルと言語。任意です。"
+                },
+                "links": {
+                    "title": "リンクと公開",
+                    "description": "リンクを追加して、プロフィールを公開します。"
+                }
+            },
+            "name": "名前",
+            "namePlaceholder": "例：Mira Labs",
+            "email": "メールアドレス",
+            "emailHelper": "非公開です。Rerunチームのみが閲覧できます。",
+            "type": "種類",
+            "location": "拠点",
+            "locationPlaceholder": "例：東京",
+            "bio": "自己紹介",
+            "bioPlaceholder": "何を作っていて、誰を支援しているか。",
+            "availability": "稼働状況",
+            "budget": "予算",
+            "budgetPlaceholder": "範囲を選択",
+            "skills": "スキル",
+            "skillsPlaceholder": "スキルを選択",
+            "languages": "言語",
+            "languagesPlaceholder": "言語を選択",
+            "website": "Webサイト",
+            "back": "戻る",
+            "continue": "続ける"
+        },
+        "types": {
+            "studio": {
+                "title": "スタジオ",
+                "description": "クライアント向けに開発する代理店やチーム"
+            },
+            "freelancer": {
+                "title": "フリーランス",
+                "description": "一人で開発する個人"
+            },
+            "expert": {
+                "title": "エキスパート",
+                "description": "助言やサポートを提供する専門家"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}：{hint}",
+            "available": {
+                "label": "対応可能",
+                "hint": "新しい仕事を受付中"
+            },
+            "soon": {
+                "label": "まもなく対応可能",
+                "hint": "近日中に受付開始"
+            },
+            "unavailable": {
+                "label": "対応不可",
+                "hint": "現在は予定がいっぱいです"
+            }
+        },
+        "validation": {
+            "nameRequired": "名前は必須です",
+            "nameTooLong": "名前が長すぎます",
+            "nameInvalid": "名前に<や>は使用できません",
+            "emailRequired": "メールアドレスは必須です",
+            "emailInvalid": "メールアドレスが無効です",
+            "bioTooLong": "自己紹介が長すぎます",
+            "budgetInvalid": "予算が無効です",
+            "skillInvalid": "スキルが無効です",
+            "languageInvalid": "言語が無効です"
+        },
+        "images": {
+            "title": "写真とバナー",
+            "drop": "ドロップ",
+            "dropBanner": "バナーをドロップ",
+            "dropPhoto": "写真をドロップ",
+            "upload": "アップロード",
+            "uploading": "アップロード中…",
+            "changeBanner": "バナーを変更",
+            "uploadPhoto": "写真をアップロード",
+            "remove": "削除",
+            "notAnImage": "画像ファイルを選んでください。"
+        },
+        "card": {
+            "location": "拠点",
+            "status": "ステータス",
+            "links": "リンク",
+            "namePlaceholder": "あなたの名前",
+            "rolePlaceholder": "Rerunエキスパート"
+        },
+        "preview": {
+            "hire": "依頼する"
+        },
+        "skills": {
+            "agentDesign": "エージェント設計",
+            "workflowAutomation": "ワークフロー自動化",
+            "ragKnowledgeBases": "RAGとナレッジベース",
+            "integrationsApis": "連携とAPI",
+            "mcpServers": "MCPサーバー",
+            "promptEngineering": "プロンプトエンジニアリング",
+            "dataPipelines": "データパイプライン",
+            "chatbotsSupport": "チャットボットとサポート",
+            "voiceAgents": "音声エージェント",
+            "leadGenOutreach": "リード獲得とアウトリーチ",
+            "crmAutomation": "CRM自動化",
+            "webScraping": "Webスクレイピング",
+            "ecommerceAutomation": "EC自動化",
+            "analyticsReporting": "分析とレポート",
+            "fineTuning": "ファインチューニング",
+            "noCodeAutomation": "ノーコード自動化"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Chief of Staffに質問",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "ワークスペースについて何でも聞いてください",
+            "description": "Chief of Staffがあなたと一緒にコワーカーを作り、動かします"
+        },
+        "header": {
+            "closeChat": "チャットを閉じる",
+            "resize": "チャットのサイズを変更"
+        },
+        "tabs": {
+            "assistant": "質問",
+            "tasks": "タスク",
+            "routines": "ルーティン",
+            "card": "カード"
+        },
+        "periods": {
+            "running": "実行中",
+            "morning": "今朝",
+            "afternoon": "今日の午後",
+            "tonight": "今夜",
+            "tomorrow": "明日",
+            "week": "今週",
+            "later": "それ以降",
+            "paused": "一時停止中"
+        },
+        "routines": {
+            "setupFirst": "先にセットアップを完了してください",
+            "pause": "{name}を一時停止",
+            "resume": "{name}を再開",
+            "nameLabel": "ルーティン名",
+            "runningJustNow": "実行中 · 1分未満",
+            "runningMinutes": "実行中 · {minutes}分",
+            "runningHours": "実行中 · {hours}時間",
+            "startsNow": "まもなく開始",
+            "startsInMinutes": "{minutes}分後に開始",
+            "startsInHours": "{hours}時間後に開始"
+        },
+        "agentPicker": {
+            "openTab": "{name}の{tab}を開く"
+        }
+    },
+    "forms": {
+        "optional": "任意",
+        "hidePassword": "パスワードを隠す",
+        "showPassword": "パスワードを表示",
+        "select": "選択…",
+        "search": "入力して検索…",
+        "noResults": "結果がありません",
+        "dropFile": "ここにファイルをドロップ",
+        "remove": "{item}を削除",
+        "colorPicker": {
+            "saturationBrightness": "彩度と明度",
+            "saturationBrightnessValue": "彩度{saturation}%、明度{brightness}%",
+            "hue": "色相",
+            "hex": "16進カラー"
+        },
+        "combobox": {
+            "placeholder": "選択してください",
+            "placeholderMultiple": "選択してください（複数可）",
+            "search": "検索…",
+            "empty": "結果が見つかりません",
+            "selected": "選択済み",
+            "remove": "{option}を削除",
+            "reorder": "{option}を並べ替え"
+        },
+        "filter": {
+            "search": "{label}を検索…",
+            "empty": "一致なし",
+            "clear": "クリア"
+        }
+    },
+    "primitives": {
+        "loading": "読み込み中",
+        "scrollLeft": "左にスクロール",
+        "scrollRight": "右にスクロール",
+        "carousel": {
+            "previous": "前の{label}",
+            "next": "次の{label}",
+            "goTo": "{label} {index}に移動"
+        },
+        "intelligence": "知能：{tier, select, light {ライト} balanced {バランス} smart {スマート} other {最上位}}（{max}中{power}）",
+        "waveform": {
+            "live": "ライブ音声波形",
+            "processing": "音声を処理中",
+            "idle": "音声波形（待機中）"
+        },
+        "uploadProgress": "アップロードの進行状況"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "件数",
+            "totalTokens": "合計トークン",
+            "inputTokens": "入力トークン",
+            "outputTokens": "出力トークン",
+            "cachedInputTokens": "キャッシュ済みトークン",
+            "reasoningTokens": "推論トークン",
+            "cost": "コスト",
+            "avgDurationMs": "平均所要時間",
+            "errorCount": "エラー",
+            "errorRate": "エラー率"
+        },
+        "live": "ライブ",
+        "runStatus": {
+            "running": "実行中",
+            "done": "完了",
+            "error": "エラー",
+            "cancelled": "キャンセル済み"
+        },
+        "runs": {
+            "emptyTitle": "実行はまだありません",
+            "emptyDescription": "コワーカーのすべての実行がここに記録されます",
+            "steps": "{count, plural, other {#ステップ}}",
+            "tokens": "{tokens}トークン"
+        },
+        "agentStatus": {
+            "idle": "待機中",
+            "working": "作業中",
+            "error": "エラー",
+            "waiting_human": "人の対応待ち",
+            "offline": "オフライン",
+            "empty": "表示するコワーカーはいません。"
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count}件の実行",
+                "runSteps": "{count}件の実行ステップ",
+                "toolCalls": "{count}件のツール呼び出し",
+                "sessions": "{count}件のセッション"
+            },
+            "other": "その他",
+            "loading": "読み込み中...",
+            "noData": "この期間のデータはありません。"
+        },
+        "usage": {
+            "input": "入力",
+            "output": "出力",
+            "cached": "キャッシュ",
+            "cost": "コスト",
+            "tokens": "トークン",
+            "totalCost": "合計コスト",
+            "totalTokens": "合計トークン",
+            "runs": "{count, plural, other {#件の実行}}",
+            "noUsage": "この期間の使用はありません。"
+        }
+    },
+    "inbox": {
+        "title": "通知",
+        "resize": "通知のサイズを変更",
+        "close": "通知を閉じる",
+        "preferences": "通知設定",
+        "preferencesUnavailable": "ここでは通知設定を利用できません",
+        "markAllRead": "すべて既読にする",
+        "nothingToMark": "既読にするものはありません",
+        "markRead": "既読にする",
+        "noUpdates": "更新はありません",
+        "pillLabel": "通知：{summary}",
+        "pillLabelEmpty": "通知：更新なし",
+        "needsYouRow": "対応が必要",
+        "needsYouCount": "{count, plural, other {#件の対応が必要}}",
+        "doneCount": "{count, plural, other {#件完了}}",
+        "needsYouRich": "{count, plural, other {<b>#</b>件の対応が必要}}",
+        "doneRich": "{count, plural, other {<b>#</b>件完了}}",
+        "newUpdates": "{count, plural, other {<b>#</b>件の新しい更新}}",
+        "running": "{count, plural, other {<n>#</n>件のタスクを実行中}}",
+        "empty": {
+            "title": "対応するものはありません",
+            "description": "コワーカーがあなたを必要としたり、タスクを終えたりすると、ここに届きます。"
+        },
+        "sections": {
+            "needsYou": "対応が必要",
+            "headsUps": "お知らせ",
+            "errors": "エラー",
+            "done": "完了"
+        },
+        "sentences": {
+            "awaiting_question": "{agent}から質問があります",
+            "awaiting_approval": "{agent}があなたの承認を待っています",
+            "awaiting_connector": "{agent}がアプリの接続を必要としています",
+            "waiting_human": "{agent}があなたを待っています",
+            "awaiting_ack": "{agent}からお知らせがあります",
+            "error": "{agent}でエラーが発生しました",
+            "done": "{agent}が実行を完了しました"
+        }
+    },
+    "richText": {
+        "bold": "太字",
+        "italic": "斜体",
+        "heading": "見出し",
+        "subheading": "小見出し",
+        "bulletList": "箇条書き",
+        "numberedList": "番号付きリスト",
+        "quote": "引用",
+        "inlineCode": "インラインコード",
+        "codeBlock": "コードブロック",
+        "link": "リンク",
+        "linkPrompt": "リンクのURL"
+    },
+    "theme": {
+        "label": "テーマ",
+        "options": {
+            "system": "システム",
+            "light": "ライト",
+            "dark": "ダーク"
+        }
+    },
+    "newAgent": {
+        "create": "{name}を作成",
+        "createCoworker": "コワーカーを作成",
+        "createShort": "作成",
+        "apps": "アプリ",
+        "pickedApps": "アプリ：{apps}",
+        "or": "または",
+        "browseTemplates": "テンプレートを見る",
+        "job": {
+            "placeholder": "チームメイトに依頼するように、仕事の内容を説明してください。",
+            "label": "新しいコワーカーに何をしてもらいますか？"
+        },
+        "name": {
+            "placeholder": "コワーカーに名前を付ける",
+            "label": "コワーカー名"
+        },
+        "forYou": {
+            "heading": "または、おすすめから始める",
+            "closeToIdea": "アイデアに近いもの",
+            "otherIdeas": "その他のアイデア"
+        },
+        "appsPicker": {
+            "search": "アプリを検索",
+            "all": "すべて",
+            "empty": "その名前のアプリはありません。",
+            "limit": "最初に選べるアプリは{max}個までです。あとからエージェントが追加で接続できます。",
+            "categories": {
+                "payments": "決済",
+                "ecommerce": "EC",
+                "crm": "CRM",
+                "marketing": "マーケティング",
+                "seo": "SEO",
+                "analytics": "分析",
+                "dev": "開発",
+                "productivity": "生産性",
+                "other": "その他"
+            }
+        },
+        "schedule": {
+            "button": "スケジュール",
+            "readFromDescription": "説明から読み取りました",
+            "onASchedule": "スケジュールで実行",
+            "custom": "カスタム",
+            "noSchedule": "スケジュールなし",
+            "onDemand": "依頼したときのみ",
+            "timeOfDay": "時刻",
+            "presets": {
+                "weekday": {
+                    "label": "平日の毎日9:00",
+                    "detail": "月曜日から金曜日"
+                },
+                "monday": {
+                    "label": "毎週月曜日の9:00",
+                    "detail": "週に1回"
+                }
+            },
+            "everyDay": "毎日{time}",
+            "everyWeekday": "平日の毎日{time}",
+            "everyDays": "毎週{days}の{time}"
+        }
+    },
+    "isoGrid": {
+        "board": "コワーカーボード",
+        "addBlock": "この側にブロックを追加",
+        "status": {
+            "idle": "待機中",
+            "working": "作業中",
+            "error": "エラー",
+            "offline": "オフライン",
+            "waiting_human": "あなたの返信待ち",
+            "disabled": "無効",
+            "paused": "一時停止中",
+            "restoring": "復元中"
+        },
+        "countdown": {
+            "seconds": "{count}秒",
+            "minutes": "{count}分",
+            "hours": "{count}時間",
+            "days": "{count}日"
+        },
+        "untitledBox": "無題のBox",
+        "boxAria": "Box：{name}",
+        "tileAria": "{name}、{state}{toHandle, plural, =0 {} other {、対応待ち#件}}{results, plural, =0 {} other {、新しい結果#件}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "実行中",
+            "approval": "対応が必要",
+            "success": "完了",
+            "done": "完了"
+        },
+        "approve": "承認",
+        "edit": "編集"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "マーケティング",
+            "sales": "営業",
+            "ops": "業務"
+        },
+        "roles": {
+            "headOfGrowth": "グロース責任者",
+            "accountExecutive": "営業担当",
+            "operationsSpecialist": "業務担当"
+        }
+    }
+}

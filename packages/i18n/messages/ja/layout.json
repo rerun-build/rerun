@@ -1,0 +1,291 @@
+{
+    "loading": "読み込み中...",
+    "theme": "テーマ",
+    "language": "言語",
+    "signIn": "サインイン",
+    "purchaseCancelled": "購入をキャンセルしました",
+    "help": {
+        "label": "ヘルプ",
+        "contactSupport": "サポートに問い合わせる"
+    },
+    "menu": {
+        "whatsNew": "最新情報",
+        "gettingStarted": "はじめに",
+        "docs": "ドキュメント",
+        "community": "コミュニティ",
+        "shortcuts": "ショートカット",
+        "installApp": "アプリをインストール",
+        "desktopApp": "デスクトップアプリを入手",
+        "hireExpert": "エキスパートに依頼"
+    },
+    "power": {
+        "menuItem": "マシンを再起動",
+        "cancel": "キャンセル",
+        "failed": "問題が発生しました",
+        "restart": {
+            "title": "マシンを再起動しますか？",
+            "description": "このワークスペースのすべてのコワーカーが数分間利用できなくなります。",
+            "confirmLabel": "再起動",
+            "pending": "マシンを再起動中…",
+            "success": "再起動を開始しました。数分でマシンが復帰します。"
+        }
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers}で障害が発生しています。",
+            "many": "{providers}で障害が発生しています。"
+        },
+        "headlineLong": {
+            "one": "{providers}で障害が発生しています。コワーカーの動作が遅くなったり、失敗したりする可能性があります。",
+            "many": "{providers}で障害が発生しています。コワーカーの動作が遅くなったり、失敗したりする可能性があります。"
+        },
+        "viewStatus": "ステータスを見る",
+        "dismiss": "プロバイダーのステータスを閉じる"
+    },
+    "sidePanel": {
+        "close": "パネルを閉じる",
+        "resize": "パネルのサイズを変更"
+    },
+    "paused": {
+        "title": "ワークスペースは一時停止中です。",
+        "paymentFailed": "支払いに失敗したため、ワークスペースを一時停止しました。",
+        "saved": "コワーカーとそのデータは保存されています。",
+        "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
+        "updatePayment": "支払い情報を更新",
+        "subscribe": "登録して復元"
+    },
+    "sandboxArchived": {
+        "title": "30日間使用されなかったため、サンドボックスをアーカイブしました。",
+        "requested": "再開をリクエストしました。",
+        "declined": "再開のリクエストは承認されませんでした。",
+        "declinedHint": "誤りだと思われる場合はお問い合わせください。",
+        "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
+        "expired": "保存データの期限が切れたため、再開すると空のサンドボックスから始まります。",
+        "requestedReason": "リクエストを確認しています",
+        "request": "再開をリクエスト"
+    },
+    "restoring": {
+        "title": "ワークスペースを復元しています…",
+        "waitingApproved": "再開が承認されました。順番は最優先です。",
+        "waitingPaid": "お支払いを確認しました。順番は最優先です。",
+        "waitingHint": "数分以内に自動で復帰します。",
+        "failed": "復元には当社での確認が必要です。",
+        "failedApproved": "通知を受け、サンドボックスを手動で復旧しています。",
+        "failedPaid": "お支払いを確認しました。通知を受け、ワークスペースを手動で復旧しています。",
+        "steps": {
+            "machine": "マシンを割り当てました",
+            "machineActive": "マシンを割り当て中",
+            "data": "データを復元中",
+            "agents": "コワーカーを起動中"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "ワークスペース",
+        "summary": {
+            "sandbox": "エキスパート用サンドボックス",
+            "seats": "{count, plural, other {#席}}",
+            "unlimitedSeats": "席数無制限",
+            "limits": "コワーカー{agents}人 · {seats}",
+            "trial": "トライアル · {limits}",
+            "lifetime": "ライフタイム · {limits}",
+            "limitsUnlimited": "コワーカー無制限 · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "APIキーを管理できるのは管理者のみです",
+            "webhooks": "Webhookを管理できるのは管理者のみです",
+            "settings": "ワークスペースの設定を変更できるのは管理者のみです",
+            "servers": "サーバーを管理できるのは管理者のみです",
+            "billing": "請求を管理できるのは管理者のみです",
+            "auditLog": "監査ログを閲覧できるのは管理者のみです"
+        },
+        "needsPlan": "無料トライアル開始後に利用できます",
+        "apiKeys": "APIキーとMCP",
+        "webhooks": "Webhook",
+        "settings": "設定",
+        "members": "メンバー",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, other {確認待ちの提案#件}}",
+        "aiProviders": "AIプロバイダー",
+        "vault": "Vault",
+        "vaultSignedOut": "Vaultのアプリがログアウトしています",
+        "computers": "コンピューター",
+        "usage": "使用状況",
+        "auditLog": "監査ログ",
+        "servers": "サーバー",
+        "billing": "請求",
+        "inviteFriends": "友達を招待",
+        "freeMonth": "1か月無料",
+        "newWorkspace": "新しいワークスペース",
+        "templates": "テンプレート",
+        "myTemplates": "マイテンプレート",
+        "newTemplate": "新しいテンプレート",
+        "expert": "エキスパート",
+        "sandbox": "サンドボックス",
+        "preparingSandbox": "サンドボックスを準備中…",
+        "publicProfile": "公開プロフィール",
+        "admin": "管理",
+        "adminPanel": "管理パネル",
+        "notifications": "通知",
+        "account": "アカウント",
+        "signOut": "サインアウト"
+    },
+    "update": {
+        "reload": "再読み込み",
+        "available": {
+            "title": "新しいバージョンがあります",
+            "description": "再読み込みして最新の{brand}を利用してください。"
+        },
+        "required": {
+            "title": "{brand}が更新されました",
+            "description": "新しいバージョンが公開されています。続けるには再読み込みしてください。"
+        }
+    },
+    "controlCenter": {
+        "title": "コントロールセンター",
+        "description": "{named, select, yes {エージェント、設定、会話に移動するか、{name}に質問できます。} other {エージェント、設定、会話に移動するか、Chief of Staffに質問できます。}}",
+        "back": "戻る",
+        "askRerun": "{named, select, yes {{name}に質問} other {Chief of Staffに質問}}",
+        "quotedQuery": "「{query}」",
+        "unnamedBox": "無題のBox",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, other {#件のエージェント}}",
+        "status": {
+            "off": "オフ",
+            "waiting_human": "対応が必要",
+            "working": "作業中",
+            "error": "エラー",
+            "offline": "オフライン"
+        },
+        "headings": {
+            "actions": "アクション",
+            "settings": "設定",
+            "agents": "エージェント",
+            "needsYou": "対応が必要",
+            "recent": "最近",
+            "boxes": "Boxes",
+            "conversations": "会話",
+            "recentConversations": "最近の会話",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "開く",
+            "moveTo": "移動先",
+            "bestMatches": "最も一致する結果"
+        },
+        "agent": {
+            "desktop": "デスクトップ",
+            "desktopDetail": "このコワーカーの画面を操作します",
+            "move": "別のBoxに移動",
+            "notifications": "通知",
+            "notificationsDetail": "このエージェントから連絡が来るタイミング"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {検索するか、{name}に質問…} other {検索するか、Chief of Staffに質問…}}",
+            "root": "ワークスペース全体を検索…",
+            "agent": "{name}内を検索…",
+            "agentUnknown": "このエージェント内を検索…",
+            "box": "このBoxのエージェントを検索…",
+            "move": "Boxを選択…"
+        },
+        "empty": {
+            "box": "このBoxにはまだエージェントがいません。",
+            "noMatch": "一致するものはありません。",
+            "nothingMentions": "このワークスペースに「{query}」を含むものはありません。"
+        },
+        "notice": {
+            "unavailable": "ソウル、スキル、ファイル、Brain、テーブルは検索できませんでした。",
+            "partial": "検索が途中で終了したため、一部の結果が表示されていない可能性があります。"
+        },
+        "hints": {
+            "open": "開く",
+            "more": "その他",
+            "searchPage": "もう一度<keys></keys>でページ内を検索",
+            "nextSource": "次のソース"
+        },
+        "commands": {
+            "new_agent": "新しいエージェント",
+            "browse_templates": "テンプレートを見る",
+            "new_box": "新しいBox",
+            "ask_assistant": "{named, select, yes {{name}に質問} other {Chief of Staffに質問}}",
+            "contact_support": "サポートに問い合わせる",
+            "recenter_board": "ボードを中央に戻す",
+            "toggle_theme_light": "ライトテーマに切り替え",
+            "toggle_theme_dark": "ダークテーマに切り替え",
+            "workspace": "ワークスペースの設定",
+            "members": "メンバー",
+            "billing": "請求",
+            "ai_providers": "AIプロバイダー",
+            "api_keys": "APIキーとMCP",
+            "webhooks": "Webhook",
+            "company_brain": "Company Brain",
+            "shared_files": "共有ファイル",
+            "account": "アカウント",
+            "notifications": "通知",
+            "shortcuts": "キーボードショートカット",
+            "whats_new": "最新情報"
+        },
+        "sources": {
+            "all": "すべて",
+            "coworker": "コワーカー",
+            "skill": "スキル",
+            "file": "ファイル",
+            "brain": "Brain",
+            "table": "テーブル",
+            "conversation": "会話"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "共有",
+            "soul": "{box} · ソウル",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · {line}行目} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · {row}行目} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "または名前を選択",
+    "dashboard": {
+        "metaTitle": "ダッシュボード",
+        "metaDescription": "{brand}のBoxesとコワーカー。"
+    },
+    "site": {
+        "title": "{brand} | 寝ている間もAIがタスクを片付けます",
+        "description": "ライブラリから今すぐ使えるAIエージェントを選ぶか、自分で作成してツールを接続するだけ。クラウド上の専用マシンで24時間365日動きます。{trialDays}日間の無料トライアル付き。"
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "マシンのディスク使用率が{percent}に達しました",
+            "canAdd": "{total}GB中{used}GBを使用中。いっぱいになる前にストレージを追加してください。ディスクはすぐに拡張され、再起動は不要です。",
+            "cannotAdd": "{total}GB中{used}GBを使用中。いっぱいになる前に、コワーカーが不要になったファイルを削除してください。"
+        },
+        "full": {
+            "title": "マシンのディスクがほぼいっぱいです",
+            "canAdd": "{total}GB中{used}GBを使用中。いっぱいになると、コワーカーは作業を保存できなくなります。ストレージを追加してください。ディスクはすぐに拡張され、再起動は不要です。",
+            "cannotAdd": "{total}GB中{used}GBを使用中。いっぱいになると、コワーカーは作業を保存できなくなります。不要になったファイルを削除してください。"
+        },
+        "addStorage": "{gb}GBを追加 · {price}/月",
+        "dismiss": "ディスクの警告を閉じる",
+        "cleaned": "マシンがすでに{size}GBのキャッシュを自動で削除しました。"
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "マシンが飽和状態です",
+            "description": "同時に実行している処理が多すぎて、応答できません。負荷が下がれば自動で追いつきます。メッセージを書いた人が常に優先されます。"
+        },
+        "memory": {
+            "title": "マシンのメモリがいっぱいです",
+            "description": "コワーカーが共有する{limit}GBを使い切ると、コマンドは停止されます。不要になったブラウザを閉じるか、より小さなステップに分けて指示してください。",
+            "top": "最も多く使用しているのは{name}です：{size}GB。"
+        },
+        "cpu": {
+            "title": "マシンがフル稼働しています",
+            "description": "すべてのプロセッサーが使用中です。コワーカーの動作は遅くなり、メッセージを書いた人がルーティンより優先されます。"
+        },
+        "upgrade": "より大きなマシン",
+        "noUpgrade": "より大きなマシンについては、ワークスペースの管理者に依頼してください。"
+    },
+    "machineRecap": {
+        "summary": "<strong>マシン飽和 {duration}</strong><extra>（過去24時間）{count, plural, =0 {} other { · #件のタスクが失敗}}</extra>",
+        "action": "{size}に切り替え",
+        "dismiss": "閉じる"
+    }
+}
