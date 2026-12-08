@@ -19,6 +19,7 @@ import { noteRender } from '@/perf/renders'
 import { endTiming } from '@/perf/timing'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import type { FileOwner } from '@/api/files'
+import { useConversationDraft, useKeepDraft } from '@/chat/useConversationDraft'
 import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { useMessageActions } from '@/chat/useMessageActions'
 import { useMessageTimes } from '@/chat/useMessageTimes'
@@ -172,7 +173,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const skillProposals = useMemo(() => ({ proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: (proposalId: string, decision: 'accept' | 'dismiss') => decideProposal(proposalId, decision).then(statusChanged) }), [proposalsById, pinnedProposals, pinnedIds, pendingProposalId, decideProposal, statusChanged])
     const feedback = useMessageFeedback(chat.sessionId, coworker.kind === 'foreman' ? 'foreman' : 'agent')
     queueRef.current = queue
-    const [draft, setDraft] = useState('')
+    const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, chat.sessionId ?? (threadFeed ? 'general' : 'new'))
     const composer = useRef<ComposerHandle>(null)
     const [attachments, setAttachments] = useState<ComposerAttachment[]>([])
     const [uploading, setUploading] = useState(false)
@@ -310,7 +311,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const submit = async (text: string) => {
         const message = text.trim()
         if (messageActions.editingId) {
-            if (message && (await messageActions.sendEdit(message))) setDraft('')
+            if (message && (await messageActions.sendEdit(message))) setDraft(keptDraft?.read() ?? '')
             return
         }
         if (side.mode) {
@@ -405,8 +406,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     })
     const cancelEdit = () => {
         messageActions.cancelEdit()
-        setDraft('')
+        setDraft(keptDraft?.read() ?? '')
     }
+    useKeepDraft(keptDraft, draft, messageActions.editingId !== null)
     // A coworker's reply asked again replaces it in the engine; the Chief of Staff's route only appends.
     const regenerate = useStableCallback(() => {
         const lastReply = chat.messages.findLast(message => message.role === 'assistant')

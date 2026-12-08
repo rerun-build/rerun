@@ -29,6 +29,7 @@ const mockChat = {
     activeRunId: jest.fn((): string | null => null),
 }
 const mockQueue = { queue: [] as QueuedMessage[], restoredIds: [] as string[], enqueue: jest.fn(), remove: jest.fn(), promote: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
+const mockDrafts = new Map<string, string>()
 
 jest.mock('@/chat/useCoworkerChat', () => {
     const { useState } = jest.requireActual<typeof import('react')>('react')
@@ -104,7 +105,14 @@ jest.mock('@/data/useMentionMembers', () => {
 })
 jest.mock('@/data/useWorkspaceAgents', () => ({ useWorkspaceAgents: () => null }))
 jest.mock('@/data/InboxProvider', () => ({ useInbox: () => ({ state: 'loading', markRead: () => {} }) }))
-jest.mock('@/data/local-cache', () => ({ cachedBoard: () => ({ read: () => null }), cachedForeman: () => ({ read: () => null }) }))
+jest.mock('@/data/local-cache', () => ({
+    cachedBoard: () => ({ read: () => null }),
+    cachedForeman: () => ({ read: () => null }),
+    cachedDraft: (workspaceId: number, conversation: string) => {
+        const key = `${workspaceId}-${conversation}`
+        return { read: () => mockDrafts.get(key) ?? null, save: (text: string) => mockDrafts.set(key, text), forget: () => mockDrafts.delete(key) }
+    },
+}))
 jest.mock('@/components/chat/screen/useAgentScreen', () => {
     const screen = { status: 'idle', uri: null, attachWebView: () => {}, onMessage: () => {}, frames: null, mirror: () => {} }
     return { useAgentScreen: () => screen }
@@ -168,6 +176,7 @@ beforeEach(() => {
     mockChat.activeRunId.mockReturnValue(null)
     mockQueue.queue = []
     mockQueue.restoredIds = []
+    mockDrafts.clear()
     chatIs({})
 })
 
@@ -285,6 +294,49 @@ describeOnIos('sending', () => {
         await fireEvent.press(screen.getByLabelText('Send'))
         expect(mockChat.send).toHaveBeenCalledWith('Hello', undefined)
         expect(composerInput().props.value).toBe('')
+    })
+
+    it('keeps the draft when the conversation is left and opened again', async () => {
+        await openPane({ coworker: FOREMAN })
+        await type('Half a question for the Chief of Staff')
+        await screen.unmount()
+        await openPane({ coworker: FOREMAN })
+        expect(composerInput().props.value).toBe('Half a question for the Chief of Staff')
+    })
+
+    it('keeps each conversation’s own draft', async () => {
+        await openPane({ coworker: FOREMAN })
+        await type('For the Chief of Staff')
+        await screen.unmount()
+        await openPane({ coworker: PULSE })
+        expect(composerInput().props.value).toBe('')
+    })
+
+    it('forgets the draft once it is sent', async () => {
+        await openPane({ coworker: FOREMAN })
+        await type('Hello')
+        await fireEvent.press(screen.getByLabelText('Send'))
+        await screen.unmount()
+        await openPane({ coworker: FOREMAN })
+        expect(composerInput().props.value).toBe('')
+    })
+
+    it('takes along what is typed while a new conversation is being born, and leaves the next one empty', async () => {
+        chatIs({ messages: [], sessionId: null })
+        await openPane({ coworker: FOREMAN })
+        await type('Hello')
+        await fireEvent.press(screen.getByLabelText('Send'))
+        await type('And one more thing')
+        await act(async () => mockChat.set({ ...mockChat.state, sessionId: 's9' }))
+        await screen.unmount()
+
+        await openPane({ coworker: FOREMAN })
+        expect(composerInput().props.value).toBe('')
+        await screen.unmount()
+
+        chatIs({ sessionId: 's9' })
+        await openPane({ coworker: FOREMAN })
+        expect(composerInput().props.value).toBe('And one more thing')
     })
 
     it('sends what the search asked once the history is in, and only once', async () => {

@@ -67,31 +67,51 @@ function prune(family: string) {
         .forEach(file => file.delete())
 }
 
-// On the device after the frame: a long transcript takes a moment to write.
-function write(key: string, value: unknown) {
+const pendingWrites = new Map<string, ReturnType<typeof setTimeout>>()
+
+// On the device after the frame: a long transcript takes a moment to write. Only the last value of a
+// key reaches the disk, `settleMs` after it was given: a value written at each keystroke waits for a pause.
+function write(key: string, value: unknown, settleMs = 0) {
     remember(key, value)
     const writtenFor = generation
-    setTimeout(() => {
-        if (writtenFor !== generation) return
-        try {
-            folder().create({ intermediates: true, idempotent: true })
-            fileOf(key).write(JSON.stringify({ v: VERSION, value }))
-            prune(familyOf(key))
-        } catch {}
-    }, 0)
+    clearTimeout(pendingWrites.get(key))
+    pendingWrites.set(
+        key,
+        setTimeout(() => {
+            pendingWrites.delete(key)
+            if (writtenFor !== generation) return
+            try {
+                folder().create({ intermediates: true, idempotent: true })
+                fileOf(key).write(JSON.stringify({ v: VERSION, value }))
+                prune(familyOf(key))
+            } catch {}
+        }, settleMs)
+    )
+}
+
+function forget(key: string) {
+    clearTimeout(pendingWrites.get(key))
+    pendingWrites.delete(key)
+    remember(key, MISSING)
+    try {
+        const file = fileOf(key)
+        if (file.exists) file.delete()
+    } catch {}
 }
 
 export type CacheEntry<T> = {
     read: () => T | null
     save: (value: T) => void
+    forget: () => void
     // The hub's answer, kept unless the person signed out while it was on its way, or `keep` declines it.
     load: (fetch: () => Promise<T>, keep?: (value: T) => boolean) => Promise<T>
 }
 
-function entry<T>(key: string, parse: (value: unknown) => T): CacheEntry<T> {
+function entry<T>(key: string, parse: (value: unknown) => T, { settleMs = 0 }: { settleMs?: number } = {}): CacheEntry<T> {
     return {
         read: () => read(key, parse),
-        save: value => write(key, value),
+        save: value => write(key, value, settleMs),
+        forget: () => forget(key),
         load: (fetch, keep) => {
             const askedFor = generation
             return fetch().then(value => {
@@ -138,6 +158,19 @@ export const cachedMembers = (workspaceId: number): CacheEntry<MembersRead> =>
 export const cachedNotificationPrefs = (userId: string): CacheEntry<NotificationPrefs> => entry(`notifs-${userId}`, value => notificationPrefsSchema.parse(value))
 
 export const cachedAiConnections = (workspaceId: number): CacheEntry<AiConnectionsView> => entry(`ai-${workspaceId}`, value => aiConnectionsViewSchema.parse(value))
+
+const DRAFT_SETTLE_MS = 300
+
+// What the composer of a conversation held when the person left it, as the web keeps it.
+export const cachedDraft = (workspaceId: number, conversation: string): CacheEntry<string> =>
+    entry(
+        `draft-${workspaceId}-${conversation}`,
+        value => {
+            if (typeof value !== 'string') throw new Error('not a draft')
+            return value
+        },
+        { settleMs: DRAFT_SETTLE_MS }
+    )
 
 // `name`: what the workspace calls its Chief of Staff, absent from what an older app kept.
 export type ForemanRead = { surface: ForemanSurface; last: { sessionId: string; title: string | null } | null; name?: string | null }
@@ -282,6 +315,8 @@ export function clearLocalCache() {
     generation += 1
     memory.clear()
     inFlight.clear()
+    pendingWrites.forEach(timer => clearTimeout(timer))
+    pendingWrites.clear()
     try {
         const cache = folder()
         if (cache.exists) cache.delete()
