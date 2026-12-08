@@ -616,7 +616,11 @@ other than a tab (fetch could not send it).
   and the computer tools are not offered.
 - `wire` is the API the server is spoken to in: `chat` (the default, also when absent) or
   `responses`, for a server whose reasoning models refuse tools over chat (Azure's GPT reasoning
-  models). On `responses` nothing is stored on the server (`store: false`): a thought that comes back
+  models). On `chat`, a model the server refuses with a 400 or a 404 that points at `/responses` gets
+  the same call again over the Responses API. Once it answers there, every later call of that model at
+  that address goes there until the engine restarts; the other models stay on chat. A server that
+  answers `/responses` with a 404 or a 405 gets the refusal of chat back, and nothing is kept. On `responses` every model of the
+  connection goes over the Responses API. Nothing is stored on the server there (`store: false`): a thought that comes back
   encrypted is sent back with the next step, one that comes back without its encrypted content is
   left out of it.
 - A run that cannot reach the server fails with "Could not reach the custom endpoint at

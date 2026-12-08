@@ -461,7 +461,7 @@
         "vision": "Models see images",
         "visionHelper": "Screenshots and the computer need it",
         "responsesApi": "Use the Responses API",
-        "responsesApiHelper": "For reasoning models that refuse tools over chat, like GPT on Azure",
+        "responsesApiHelper": "For every model. Those that need it switch on their own",
         "probe": {
             "unreachableCloud": "Could not reach {host}. It has to be a public address that answers.",
             "unreachableLocal": "Could not reach {host}. Check the server is running and reachable from the engine.",

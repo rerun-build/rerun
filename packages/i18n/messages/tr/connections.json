@@ -384,7 +384,7 @@
         "vision": "Modeller görselleri görür",
         "visionHelper": "Ekran görüntüleri ve bilgisayar için gerekli",
         "responsesApi": "Responses API'yi kullan",
-        "responsesApiHelper": "Sohbet üzerinden araçları reddeden akıl yürütme modelleri için, Azure'daki GPT gibi",
+        "responsesApiHelper": "Tüm modeller için. İhtiyaç duyanlar kendiliğinden geçer",
         "probe": {
             "unreachableCloud": "{host} adresine ulaşılamadı. Yanıt veren herkese açık bir adres olmalı.",
             "unreachableLocal": "{host} adresine ulaşılamadı. Sunucunun çalıştığını ve motordan erişilebilir olduğunu kontrol edin.",

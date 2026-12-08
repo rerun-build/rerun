@@ -134,7 +134,7 @@ export const responsesStoreOffMiddleware: LanguageModelMiddleware = {
     transformParams: async ({ params }) => ({ ...params, providerOptions: { ...params.providerOptions, openai: { ...params.providerOptions?.openai, store: false } } }),
 }
 
-type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
+export type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
 
 export type OpencodeLanguageModel = { model: LanguageModelV3; entry: OpencodeModel; middleware: LanguageModelMiddleware[] }
 

@@ -384,7 +384,7 @@
         "vision": "Modelele văd imagini",
         "visionHelper": "Necesar pentru capturi de ecran și computer",
         "responsesApi": "Folosește API-ul Responses",
-        "responsesApiHelper": "Pentru modelele de raționament care refuză uneltele prin chat, ca GPT pe Azure",
+        "responsesApiHelper": "Pentru toate modelele. Cele care au nevoie trec singure",
         "probe": {
             "unreachableCloud": "{host} nu a putut fi accesat. Trebuie să fie o adresă publică ce răspunde.",
             "unreachableLocal": "{host} nu a putut fi accesat. Verificați dacă serverul rulează și poate fi accesat de motor.",

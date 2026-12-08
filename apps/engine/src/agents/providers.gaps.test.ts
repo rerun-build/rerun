@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -46,7 +46,7 @@ vi.mock('ai-sdk-provider-claude-code', async importOriginal => {
 })
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
-const { generateText, stepCountIs, tool } = await import('ai')
+const { generateText, stepCountIs, streamText, tool } = await import('ai')
 const { z } = await import('zod')
 const { agentConfigSchema, connectionConfigSchema } = await import('@rerun/contracts')
 const { CLAUDE_COMPACTION_ENV, CLAUDE_HARNESS_ENV, CODEX_HARNESS_OVERRIDES, CODEX_ONE_SHOT_INSTRUCTIONS, modelFor, resolveModel } = await import('./providers.js')
@@ -111,8 +111,8 @@ function respondWith(body: unknown): void {
     fetchMock.mockImplementation(async () => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } }))
 }
 
-function sent(): { url: string; headers: Headers; body: Record<string, any> } {
-    const [url, init] = fetchMock.mock.calls[0] as [string | URL, RequestInit]
+function sent(call = 0) {
+    const [url, init] = fetchMock.mock.calls[call] as [string | URL, RequestInit]
     return { url: String(url), headers: new Headers(init.headers), body: JSON.parse(String(init.body)) }
 }
 
@@ -233,10 +233,86 @@ describe('resolveModel on an Azure endpoint serving a reasoning model', () => {
         })
     })
 
-    it('is refused over chat completions, the API a custom endpoint is spoken to in by default', async () => {
-        const agent = agentOn('custom', 'gpt-6.2-sol', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+    // The endpoint remembers by model, so each test below runs a model of its own.
+    const urlsSent = () => fetchMock.mock.calls.map(([url]) => String(url))
+
+    it('moves to the Responses API on its own when chat completions refuses the model, and stays there for that model', async () => {
+        const agent = agentOn('custom', 'gpt-6.1-terra', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+
+        const { text } = await generateText({ model: resolveModel(agent).model, prompt: 'what day is it?', tools: { lookup }, maxRetries: 0 })
+
+        expect(text).toBe('hi')
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`, `${AZURE}/responses`])
+        expect(sent(1).body).toMatchObject({ model: 'gpt-6.1-terra', store: false })
+        expect(sent(1).body.tools).toEqual([expect.objectContaining({ type: 'function', name: 'lookup' })])
+
+        fetchMock.mockClear()
+        await generateText({ model: modelFor(agent), prompt: 'summarise', maxRetries: 0 })
+
+        expect(urlsSent()).toEqual([`${AZURE}/responses`])
+    })
+
+    it('keeps the other models of the same endpoint on chat completions', async () => {
+        await generateText({ model: resolveModel(agentOn('custom', 'gpt-6.2-sol-mini', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })).model, prompt: 'what day is it?', tools: { lookup }, maxRetries: 0 })
+        fetchMock.mockClear()
+
+        await generateText({ model: resolveModel(agentOn('custom', 'mistral-large-4-latest', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })).model, prompt: 'hello', maxRetries: 0 })
+
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`])
+    })
+
+    it('leaves any other refusal as it is, without trying the Responses API', async () => {
+        const unsupportedEffort = "reasoning_effort 'low' is not supported, use 'none' or 'high'"
+        fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: unsupportedEffort, type: 'invalid_request_error' } }), { status: 400, headers: { 'Content-Type': 'application/json' } }))
+        const agent = agentOn('custom', 'Mistral-Large-3', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+
+        await expect(generateText({ model: resolveModel(agent).model, prompt: 'hello', maxRetries: 0 })).rejects.toThrow(unsupportedEffort)
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`])
+    })
+
+    it('leaves a server error as it is, even one that names /responses', async () => {
+        fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: 'upstream /responses failed' } }), { status: 500, headers: { 'Content-Type': 'application/json' } }))
+        const agent = agentOn('custom', 'DeepSeek-V4-Flash', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+
+        await expect(generateText({ model: resolveModel(agent).model, prompt: 'hello', maxRetries: 0 })).rejects.toThrow('upstream /responses failed')
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`])
+    })
+
+    // The Responses API answers whatever the `beforeEach` does not: a stream, or a missing route.
+    const responsesAnswers = (answer: () => Response) => {
+        const chatOrJson = fetchMock.getMockImplementation() as (url: string | URL, init: RequestInit) => Promise<Response>
+        fetchMock.mockImplementation(async (url: string | URL, init: RequestInit) => (String(url).endsWith('/responses') ? answer() : chatOrJson(url, init)))
+    }
+
+    it('moves a streamed run to the Responses API, the way a coworker runs', async () => {
+        responsesAnswers(() => new Response(readFileSync(resolve(import.meta.dirname, '__fixtures__/opencode/responses-go.sse'), 'utf8'), { status: 200, headers: { 'Content-Type': 'text/event-stream' } }))
+        const agent = agentOn('custom', 'gpt-6.2-sol-stream', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+
+        const result = streamText({ model: resolveModel(agent).model, prompt: 'what day is it?', tools: { lookup }, maxRetries: 0 })
+
+        expect(await result.text).toBe('Hello from Luna.')
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`, `${AZURE}/responses`])
+    })
+
+    it('keeps the refusal of chat and stays on chat when the server has no /responses', async () => {
+        responsesAnswers(() => new Response('Not Found', { status: 404 }))
+        const agent = agentOn('custom', 'gpt-6.2-sol-gateway', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
 
         await expect(generateText({ model: resolveModel(agent).model, prompt: 'what day is it?', tools: { lookup }, maxRetries: 0 })).rejects.toThrow(AZURE_REFUSAL)
+        fetchMock.mockClear()
+        await generateText({ model: modelFor(agent), prompt: 'summarise', maxRetries: 0 })
+
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`])
+    })
+
+    it('also moves on a 404 that points at /responses, as OpenAI answers a Responses-only model', async () => {
+        fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: 'This model is only supported in v1/responses and not in v1/chat/completions.', type: 'invalid_request_error' } }), { status: 404, headers: { 'Content-Type': 'application/json' } }))
+        const agent = agentOn('custom', 'gpt-6.2-astra-pro', { CUSTOM_API_KEY: 'az-key' }, { baseUrl: AZURE })
+
+        const { text } = await generateText({ model: resolveModel(agent).model, prompt: 'hello', maxRetries: 0 })
+
+        expect(text).toBe('hi')
+        expect(urlsSent()).toEqual([`${AZURE}/chat/completions`, `${AZURE}/responses`])
     })
 
     it('runs with its tools over the Responses API, kept out of the provider store and at the effort the model picks', async () => {

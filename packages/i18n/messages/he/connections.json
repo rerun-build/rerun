@@ -384,7 +384,7 @@
         "vision": "המודלים רואים תמונות",
         "visionHelper": "צילומי מסך והמחשב צריכים את זה",
         "responsesApi": "שימוש ב-Responses API",
-        "responsesApiHelper": "למודלי היסק שדוחים כלים בצ'אט, כמו GPT ב-Azure",
+        "responsesApiHelper": "לכל המודלים. מודלים שצריכים אותו עוברים אליו לבד",
         "probe": {
             "unreachableCloud": "לא ניתן להגיע אל {host}. זו צריכה להיות כתובת ציבורית שעונה.",
             "unreachableLocal": "לא ניתן להגיע אל {host}. צריך לבדוק שהשרת פועל ונגיש מהמנוע.",

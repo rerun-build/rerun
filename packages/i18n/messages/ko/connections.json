@@ -384,7 +384,7 @@
         "vision": "모델이 이미지를 봄",
         "visionHelper": "스크린샷과 컴퓨터 사용에 필요해요",
         "responsesApi": "Responses API 사용",
-        "responsesApiHelper": "채팅에서 도구를 거부하는 추론 모델용 (예: Azure의 GPT)",
+        "responsesApiHelper": "모든 모델에 적용됩니다. 필요한 모델은 자동으로 전환됩니다",
         "probe": {
             "unreachableCloud": "{host}에 연결할 수 없어요. 응답하는 공개 주소여야 해요.",
             "unreachableLocal": "{host}에 연결할 수 없어요. 서버가 실행 중이고 엔진에서 접근할 수 있는지 확인하세요.",
