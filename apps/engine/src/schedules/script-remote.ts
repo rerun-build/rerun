@@ -6,10 +6,9 @@ import { getRun, SCRIPT_RUN_SESSION_ID } from '../db/repos/runs.js'
 import { listOpenScriptJobs, recordRemoteJob } from '../db/repos/remote-jobs.js'
 import { systemDbExists } from '../db/systemDb.js'
 import { logger } from '../lib/logger.js'
-import { refusedCommand } from '../remote/command-policy.js'
 import { RemoteCallError, type RemoteConnection } from '../remote/connection.js'
 import { jobContext, type JobContext } from '../remote/job-wake.js'
-import { commandVerdict } from '../remote/policy.js'
+import { computerRefusal } from '../remote/policy.js'
 import { listComputerViews, liveConnection } from '../remote/registry.js'
 import { getComputer } from '../remote/store.js'
 import { registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
@@ -82,28 +81,6 @@ export function stopOverdueScriptJobs(computerId: string, connection: RemoteConn
 export async function scriptComputer(ref: string): Promise<{ view: RemoteComputerView | null; known: RemoteComputerView[] }> {
     const { view, known } = await findComputer(ref)
     return { view: known.find(computer => computer.id === ref.trim()) ?? view, known }
-}
-
-// What the computer's owner has not let through without anyone in a chat, whether it is online or not.
-export function computerSettingsRefusal(view: RemoteComputerView, command: string): string | null {
-    const name = `#${view.handle}`
-    if (!view.settings.unattended) return `${name} only takes work while someone is in a chat: its owner switched off work without anyone there.`
-    const verdict = commandVerdict(view, command)
-    if (verdict.allowed) return null
-    if (verdict.analysis.opaque) return `${name} asks before running this command, since it hides what it runs (a substitution, a shell or a program named by its path). Write the program by its name, or give ${name} full access in its settings.`
-    const programs = verdict.analysis.programs.join(', ')
-    return `${name} asks before running ${programs || 'this command'}: allow ${programs ? 'it' : 'the program'} always in the settings of ${name}, or give it full access.`
-}
-
-// Why the computer cannot take the command now, said to whoever reads the run's output.
-export function computerRefusal(view: RemoteComputerView, command: string): string | null {
-    const name = `#${view.handle}`
-    const refused = refusedCommand(command)
-    if (refused) return `Not run on ${name}: ${refused}.`
-    if (!view.online) return `${name} was offline: the ${productName()} app is not running on it, or it is asleep. Nothing was run.`
-    if (view.paused) return `${name} is paused by its owner. Nothing was run.`
-    const refusal = computerSettingsRefusal(view, command)
-    return refusal ? `${refusal} Nothing was run.` : null
 }
 
 function callFailureText(view: RemoteComputerView, err: unknown): string {

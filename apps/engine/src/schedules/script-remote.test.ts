@@ -32,7 +32,8 @@ const { agentDir } = await import('../config/paths.js')
 const { failInterruptedRuns, getRun, startScriptRun } = await import('../db/repos/runs.js')
 const { recordRemoteJob } = await import('../db/repos/remote-jobs.js')
 const { abortRun, activeRunCount } = await import('../runtime/run-control.js')
-const { computerRefusal, jobResult, resumeScriptJobs, runOnComputer, settleScriptJob, stopOverdueScriptJobs, SCRIPT_STOP_GRACE_MS } = await import('./script-remote.js')
+const { computerRefusal } = await import('../remote/policy.js')
+const { jobResult, resumeScriptJobs, runOnComputer, settleScriptJob, stopOverdueScriptJobs, SCRIPT_STOP_GRACE_MS } = await import('./script-remote.js')
 const { writeSchedule } = await import('./loader.js')
 
 const agent = { id: 'remote-scripter' } as never

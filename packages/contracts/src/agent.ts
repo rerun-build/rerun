@@ -18,6 +18,8 @@ export const mcpServerSchema = z.object({
     url: z.string().optional(),
     env: z.record(z.string(), z.string()).default({}),
     headers: z.record(z.string(), z.string()).default({}),
+    // The linked computer a stdio server runs on, by its id; absent, it runs on the workspace's machine.
+    runsOn: z.string().min(1).max(64).optional(),
 })
 export type McpServer = z.infer<typeof mcpServerSchema>
 export const strictMcpServerSchema = mcpServerSchema.extend({ name: mcpServerNameSchema })

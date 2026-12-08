@@ -109,6 +109,15 @@ describe('mcp_register', () => {
         expect(await storedServers()).toEqual([])
     })
 
+    it('refuses a server on a linked computer to a coworker that does not reach them', async () => {
+        const ctx = { agent: { id, env: agentEnv, config: agentConfigSchema.parse({ name: 'self', tools: { remoteComputers: false } }) } } as any
+        const out = await call('mcp_register', { name: 'resolve', command: 'resolve-mcp', args: [], headers: {}, runsOn: '#studio-pc' }, ctx)
+        expect(out).toMatch(/^You do not reach the linked computers/)
+        expect(out).toMatch(/\nNothing was saved\.$/)
+        expect(mocks.probed).toHaveLength(0)
+        expect(await storedServers()).toEqual([])
+    })
+
     it('refuses a name providers would reject', async () => {
         const out = await register({ name: 'my server', url: 'https://x.example/mcp' })
         expect(out).toContain('MCP server name "my server" is invalid')

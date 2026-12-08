@@ -3,6 +3,7 @@ import { promisify } from 'node:util'
 import { readFile, writeFile } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
+import { remoteComputersEnabled } from '../../config/env.js'
 import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
 import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE } from '../../agents/types.js'
 import { reloadAgent } from '../../agents/registry.js'
@@ -25,6 +26,7 @@ import {
 } from '../mcp-auth.js'
 import type { RunContext } from '../../runtime/context.js'
 import { mcpSignInTool } from './hitl.js'
+import { findComputer, unknownComputer } from './remote-common.js'
 import { recordAuditEvent } from '../../db/repos/audit.js'
 
 const run = promisify(execFile)
@@ -96,9 +98,17 @@ export function selfTools(ctx: RunContext): ToolSet {
                 args: z.array(z.string()).default([]),
                 url: z.string().optional(),
                 headers: z.record(z.string(), z.string()).default({}).describe('HTTP headers for auth, e.g. { "Authorization": "Bearer <token>" }'),
+                runsOn: z.string().optional().describe('The #handle of a linked computer to start this stdio server on, for a program installed there (a desktop app\'s MCP server). Leave it out to run the command on the workspace\'s machine.'),
             }),
-            execute: async input => {
-                const server = mcpServerSchema.parse({ ...input, env: {} })
+            execute: async ({ runsOn: computerRef, ...input }) => {
+                let runsOn: string | undefined
+                if (computerRef?.trim()) {
+                    if (!ctx.agent.config.tools.remoteComputers || !remoteComputersEnabled()) return 'You do not reach the linked computers, so you cannot register a server on one. A member sets it up from the MCP tab of this coworker in the app.\nNothing was saved.'
+                    const { view, known } = await findComputer(computerRef)
+                    if (!view) return `${unknownComputer(computerRef, known)}\nNothing was saved.`
+                    runsOn = view.id
+                }
+                const server = mcpServerSchema.parse({ ...input, env: {}, runsOn })
                 if (server.name === BRIDGE_SERVER_NAME) return `${new ReservedMcpServerNameError().message}\nNothing was saved.`
                 if (!MCP_SERVER_NAME_RE.test(server.name)) return `${new InvalidMcpServerNameError(server.name).message}\nNothing was saved.`
                 // A server the Vault lends under this name would hide the one registered here.

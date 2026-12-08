@@ -2356,6 +2356,11 @@
                                                                     "name": {
                                                                         "type": "string"
                                                                     },
+                                                                    "runsOn": {
+                                                                        "maxLength": 64,
+                                                                        "minLength": 1,
+                                                                        "type": "string"
+                                                                    },
                                                                     "transport": {
                                                                         "enum": [
                                                                             "stdio",
