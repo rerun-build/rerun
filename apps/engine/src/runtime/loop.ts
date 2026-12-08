@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { RERUN_CONNECTION_ID, providerSwitchEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
+import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
@@ -39,6 +39,7 @@ import { partialResultsNote } from './partial-results.js'
 import { memoryNoteForTurn, workOomKills } from './resources/monitor.js'
 import { stoppedTurn } from './stopped-turn.js'
 import { streamedTurn } from './streamed-turn.js'
+import { toolLoopGuard } from './tool-loop.js'
 import { registerRunAbort, setRunCancel, setRunProgress, unregisterRunAbort } from './run-control.js'
 import { runCurator } from './curator.js'
 import { repairToolCall } from './tool-repair.js'
@@ -488,6 +489,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // Cut out of the text whoever wrote it; only a coworker that offers replies gets the buttons.
         if (offersQuickReplies(agent.config)) state.quickReplies = resolvedModel.quickReplies
 
+        const toolLoop = toolLoopGuard(loop => bestEffort(settle({ kind: 'error', error: loop, errorCode: null, messages: streamed.messages() }), 'tool loop stop failed', { agent: agent.id, run: run.id }), { agent: agent.id, run: run.id, provider, model })
         let lastStepAt = Date.now()
         let runCostMicros: number | null = null
         const result = streamText({
@@ -515,7 +517,11 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                     ...(!runtime.cli && hitlStepLacksMessage(steps) ? { toolChoice: 'none' as const } : {}),
                 }
             },
-            onChunk: ({ chunk }) => streamed.add(chunk),
+            onChunk: ({ chunk }) => {
+                streamed.add(chunk)
+                toolLoop.seen(chunk)
+            },
+            experimental_onToolCallFinish: event => toolLoop.onToolCallFinish(event),
             onStepFinish: async step => {
                 streamed.stepFinished(step.response.messages)
                 state.steps += 1

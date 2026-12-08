@@ -132,6 +132,10 @@ export const MACHINE_MEMORY = /memory of the machine (is full|filled up)|cannot 
 export const MACHINE_DISK = /disk of the machine is full|sqlite_full|database or disk is full|\bdisk_full\b/i
 export const MACHINE_BUSY = /machine was too busy/i
 
+// The engine's sentence for a run it stopped because the model kept sending the same call and
+// getting the same answer back (`ToolLoopError`).
+export const TOOL_LOOP = /times in a row with the same input/i
+
 // The API quotes the field names ("Invalid `signature` in `thinking` block"), a copy pasted out of a
 // chat often loses the backticks.
 const THINKING_REPLAY_REJECTED = /invalid `?signature`? in `?thinking`? block/i
