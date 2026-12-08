@@ -382,7 +382,7 @@ describe('resolveModel on the claude subscription', () => {
 
         expect(settings.systemPrompt).toBe('You are Rerun.')
         expect(settings.cwd).toBe(workspaceDir('agent-claude'))
-        expect(settings.tools).toEqual(['WebSearch'])
+        expect(settings.tools).toEqual(['ToolSearch', 'WebSearch'])
         expect(settings.persistSession).toBe(false)
         expect(settings.env).toMatchObject({ ...CLAUDE_HARNESS_ENV, ...CLAUDE_COMPACTION_ENV, CLAUDE_CODE_OAUTH_TOKEN: 'oauth-token', MCP_TOOL_TIMEOUT: '3600000', AGENT_SECRET: 's' })
         expect(settings.env.ANTHROPIC_API_KEY).toBeUndefined()
@@ -399,11 +399,11 @@ describe('resolveModel on the claude subscription', () => {
         expect(resolved.contextUsage?.()).toBeUndefined()
     })
 
-    it('opens no built-in at all for an agent without the web', () => {
+    it('opens only the tool search for an agent without the web', () => {
         const agent = agentOn('claude', 'opus', { CLAUDE_CODE_OAUTH_TOKEN: 't' })
         agent.config.tools.web = false
         resolveModel(agent)
-        expect(claudeCalls[0]!.defaultSettings.tools).toEqual([])
+        expect(claudeCalls[0]!.defaultSettings.tools).toEqual(['ToolSearch'])
     })
 
     it('sends an empty token rather than none for a claude agent without a connection', () => {

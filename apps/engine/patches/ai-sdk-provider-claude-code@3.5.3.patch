@@ -1,7 +1,8 @@
 diff --git a/dist/index.cjs b/dist/index.cjs
+index 8e572ced98de7afa60e7d74ba21729fe3e32353d..d7031354a3b88c62f22c4590dcf63c943c3cdb39 100644
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
-@@ -342,9 +342,15 @@
+@@ -342,9 +342,15 @@ ${joinedMessages}` : finalPrompt;
        accumulatedText = "";
        emittedText = true;
      };
@@ -17,10 +18,45 @@ diff --git a/dist/index.cjs b/dist/index.cjs
          if (!accumulatedText) {
            accumulatedText = emittedText ? `
  
+@@ -3987,7 +3993,8 @@ function createCustomMcpServer(config) {
+       def.annotations ? { annotations: def.annotations } : void 0
+     )
+   );
+-  return (0, import_claude_agent_sdk2.createSdkMcpServer)({ name: config.name, version: config.version, tools: defs });
++  // rerun patch: `alwaysLoad` keeps every tool of the server in the prompt, out of the CLI's tool search.
++  return (0, import_claude_agent_sdk2.createSdkMcpServer)({ name: config.name, version: config.version, tools: defs, alwaysLoad: config.alwaysLoad });
+ }
+ var AI_SDK_SCHEMA_SYMBOL = Symbol.for("vercel.ai.schema");
+ function isAiSdkJsonSchema(schema) {
+diff --git a/dist/index.d.cts b/dist/index.d.cts
+index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..712c35953d14072ef08f59004e679ea5b0003f03 100644
+--- a/dist/index.d.cts
++++ b/dist/index.d.cts
+@@ -1059,6 +1059,7 @@ declare function createCustomMcpServer<Tools extends Record<string, {
+     name: string;
+     version?: string;
+     tools: Tools;
++    alwaysLoad?: boolean;
+ }): McpSdkServerConfigWithInstance;
+ /**
+  * Minimal per-call options passed to an AI SDK tool's `execute` function
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..712c35953d14072ef08f59004e679ea5b0003f03 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -1059,6 +1059,7 @@ declare function createCustomMcpServer<Tools extends Record<string, {
+     name: string;
+     version?: string;
+     tools: Tools;
++    alwaysLoad?: boolean;
+ }): McpSdkServerConfigWithInstance;
+ /**
+  * Minimal per-call options passed to an AI SDK tool's `execute` function
 diff --git a/dist/index.js b/dist/index.js
+index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..7de24a237ac38855feea6eafca4352629fe59230 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -288,9 +288,15 @@
+@@ -288,9 +288,15 @@ ${joinedMessages}` : finalPrompt;
        accumulatedText = "";
        emittedText = true;
      };
@@ -36,3 +72,13 @@ diff --git a/dist/index.js b/dist/index.js
          if (!accumulatedText) {
            accumulatedText = emittedText ? `
  
+@@ -3952,7 +3958,8 @@ function createCustomMcpServer(config) {
+       def.annotations ? { annotations: def.annotations } : void 0
+     )
+   );
+-  return createSdkMcpServer({ name: config.name, version: config.version, tools: defs });
++  // rerun patch: `alwaysLoad` keeps every tool of the server in the prompt, out of the CLI's tool search.
++  return createSdkMcpServer({ name: config.name, version: config.version, tools: defs, alwaysLoad: config.alwaysLoad });
+ }
+ var AI_SDK_SCHEMA_SYMBOL = Symbol.for("vercel.ai.schema");
+ function isAiSdkJsonSchema(schema) {

@@ -13,15 +13,19 @@ find again in `node_modules/<package>/dist/`.
 
 ## `ai-sdk-provider-claude-code@3.5.3.patch`
 
-Touches `dist/index.js` and `dist/index.cjs`, in the function that turns the prompt into the text blocks of
-the first message streamed to the Claude CLI.
+Touches `dist/index.js` and `dist/index.cjs`, and the types `dist/index.d.ts`, `dist/index.d.cts`.
 
 - **The person's turns and the model's turns go in blocks of their own.** The provider glued every
   consecutive text segment of the history into one block. The patch flushes the block whenever the
   segment switches side (a segment that starts with `Human: ` is the person, any other is the model).
   Why: the next turn then opens on the very blocks the previous turn sent, so the prompt cache of the
   Claude CLI reads them back instead of writing the whole history again (#1681).
-- Covered by `src/agents/claude-history-blocks.test.ts`.
+  In the function that turns the prompt into the text blocks of the first message streamed to the CLI.
+  Covered by `src/agents/claude-history-blocks.test.ts`.
+- **`createCustomMcpServer` passes `alwaysLoad` on** to `createSdkMcpServer`, and its config type takes it.
+  Why: the engine opens the CLI's tool search (`CLAUDE_TOOL_SEARCH`), so the servers of the coworker and
+  of the Vault wait behind it instead of sending every schema on every call (RER-851); the bridge marks
+  Rerun's own tools `alwaysLoad`, so they stay in every call. Covered by `src/agents/providers.test.ts`.
 
 ## `ai-sdk-provider-codex-cli@1.3.1.patch`
 

@@ -22,6 +22,11 @@ describe('getToolMeta', () => {
         expect(isKnownTool('paid_data')).toBe(true)
     })
 
+    it("names the Claude CLI's tool search like Rerun's own", () => {
+        expect(getToolMeta('ToolSearch', undefined, t).label).toBe('Find Tools')
+        expect(isKnownTool('ToolSearch')).toBe(true)
+    })
+
     it('reads the English labels word for word', () => {
         expect(getToolMeta('team_list_schedules', undefined, t).label).toBe("List a Coworker's Schedules")
         expect(getToolMeta('write_agent', undefined, t).label).toBe('Writing its SOUL and install')

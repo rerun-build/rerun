@@ -37,7 +37,7 @@ overrides:
 
 patchedDependencies:
   ai-sdk-provider-claude-code@3.5.3:
-    hash: evtbiiz2wp2b3uikjgv76ifk7m
+    hash: srz6hevjxor3wivxeoqbjp7ree
     path: apps/engine/patches/ai-sdk-provider-claude-code@3.5.3.patch
   ai-sdk-provider-codex-cli@1.3.1:
     hash: nnwmg4ievpcmyereuqzhklgvuy
@@ -197,7 +197,7 @@ importers:
         version: 6.0.195(zod@4.6.7)
       ai-sdk-provider-claude-code:
         specifier: 3.5.3
-        version: 3.5.3(patch_hash=evtbiiz2wp2b3uikjgv76ifk7m)(@anthropic-ai/sdk@1.7.0)(@modelcontextprotocol/sdk@1.32.2)(zod@4.6.7)
+        version: 3.5.3(patch_hash=srz6hevjxor3wivxeoqbjp7ree)(@anthropic-ai/sdk@1.7.0)(@modelcontextprotocol/sdk@1.32.2)(zod@4.6.7)
       ai-sdk-provider-codex-cli:
         specifier: 1.3.1
         version: 1.3.1(patch_hash=nnwmg4ievpcmyereuqzhklgvuy)(zod@4.6.7)
@@ -11286,7 +11286,7 @@ packages:
     engines: {node: '>=18.18'}
     hasBin: true
 
-  /ai-sdk-provider-claude-code@3.5.3(patch_hash=evtbiiz2wp2b3uikjgv76ifk7m)(@anthropic-ai/sdk@1.7.0)(@modelcontextprotocol/sdk@1.32.2)(zod@4.6.7):
+  /ai-sdk-provider-claude-code@3.5.3(patch_hash=srz6hevjxor3wivxeoqbjp7ree)(@anthropic-ai/sdk@1.7.0)(@modelcontextprotocol/sdk@1.32.2)(zod@4.6.7):
     resolution: {integrity: sha512-+uzxoU4X3ldzi14jbNvQ9SIitEmjXUM8wYwBC9xb7nfF0W03OB+EvzGrFMwkiE9mVSkFijXIDFzKBhMQ5zkqcg==}
     engines: {node: '>=18'}
     peerDependencies:

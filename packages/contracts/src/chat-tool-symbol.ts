@@ -100,6 +100,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     mcp_status: 'plug',
     mcp_search: 'search',
     tool_search: 'search',
+    ToolSearch: 'search',
 
     card_table: 'database',
     card_file: 'file',

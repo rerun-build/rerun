@@ -59,7 +59,7 @@ const CODEX_MIN_VERSION = '0.144.0'
 // finishes fine and leaves the caller with no way to recover the result.
 const BRIDGE_TOOL_TIMEOUT_SEC = 3600
 
-// The CLI is a transport for the subscription and nothing more: no built-in tool but WebSearch
+// The CLI is a transport for the subscription and nothing more: no built-in tool but its tool search and WebSearch
 // (Rerun's reach it bridged over MCP), no settings file, no prompt of its own. What it still does
 // on its own initiative is switched off here so a run holds only what Rerun put in it. Every name exists in
 // the CLI the Agent SDK ships (2.1.322); the provider forwards any `CLAUDE_*` through its allowlist
@@ -208,8 +208,11 @@ export function claudeMcpConfig(tools?: ToolSet, mcpServers: RunMcpServer[] = []
     const servers: Record<string, McpServerConfig> = {}
     const allowedTools: string[] = []
     if (names.length) {
+        // Rerun's own tools stay in every prompt, as on the APIs: only the servers of the coworker and
+        // of the Vault wait behind the CLI's tool search (CLAUDE_TOOL_SEARCH).
         servers[BRIDGE_SERVER_NAME] = createCustomMcpServer({
             name: BRIDGE_SERVER_NAME,
+            alwaysLoad: true,
             tools: Object.fromEntries(names.map(name => [name, { description: bridged[name]!.description ?? '', inputSchema: bridged[name]!.inputSchema as ZodObject<ZodRawShape>, handler: claudeBridgeHandler(bridged[name]!, screenshots) }])),
         })
         allowedTools.push(...names.map(n => `mcp__${BRIDGE_SERVER_NAME}__${n}`))
@@ -272,7 +275,7 @@ export function codexRelayOverrides(mcpServers: RunMcpServer[]): CodexConfigOver
 // CLI takes through its settings rather than through the AI SDK message (see `applyCaching`): a
 // one-shot call (compaction, curator, vision) has none here and keeps passing its own to
 // generateText, where the provider folds it into the user turn. `claudeTools` reopens named Claude
-// built-ins for that call alone; a run has only CLAUDE_RUN_TOOLS.
+// built-ins for that call alone; a run has CLAUDE_TOOL_SEARCH and CLAUDE_RUN_TOOLS.
 //
 // `sessionId` is what an OpenCode request names its conversation by: a one-shot call inside a run
 // (compaction, vision) passes the run's own, the others one of their own making.
@@ -292,6 +295,11 @@ function oneShotSessionId(agent: LoadedAgent, options?: { sessionId?: string }):
 // The subscription pays for the CLI's own web search, where Rerun's web_search would bill its search provider to
 // Rerun. Its WebFetch stays closed: it hands back a summary of the page, web_fetch the page itself.
 export const CLAUDE_RUN_TOOLS = ['WebSearch'] as const
+
+// Without its tool search the CLI puts every tool of every MCP server of the coworker in every call:
+// 400K to 560K tokens a call for coworkers with a few services of the Vault (RER-851, 08/12/2026).
+// With it they wait, named, until the model looks one up. The APIs do the same with `mcp_search`.
+export const CLAUDE_TOOL_SEARCH = 'ToolSearch'
 
 // A token handed over by environment variable is read by the CLI as inference-only whatever it was
 // issued with, and the plan limits are only read with the profile scope. Only the sign-in flow asks
@@ -573,7 +581,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const capture = claudeContextCapture(agent.resolved.connection?.id, onClaudeCompaction)
         // `ultra` is Codex's alone: `runEffort` never hands it to a Claude model.
         const claudeEffort = effort === 'ultra' ? null : effort
-        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: agent.config.tools.web ? CLAUDE_RUN_TOOLS : [], historyAsBlocks: true }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
+        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: [CLAUDE_TOOL_SEARCH, ...(agent.config.tools.web ? CLAUDE_RUN_TOOLS : [])], historyAsBlocks: true }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
         return { model: wrapLanguageModel({ model: claude, middleware: [claudeScreenshotMiddleware, replies.middleware, cardTags, guard] }), close: noClose, contextUsage: capture.read, quickReplies: replies.read }
     }
     // OpenCode runs in Rerun's own loop, on the SDK of whichever format the model is served on.
