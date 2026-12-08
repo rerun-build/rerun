@@ -1,10 +1,11 @@
-import { agentIdOf, argsOf, readableToolError, stripUntrusted, toolHeadline, toolLabelOf, type CompactionData } from '@rerun/contracts'
+import { agentIdOf, argsOf, readableToolError, stripUntrusted, toolHeadline, toolImagePathOf, toolLabelOf, type CompactionData } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { useLocale, useTranslations } from 'use-intl'
 
+import { ownedFileUrl, type FileOwner } from '@/api/files'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { AppText } from '@/components/ui/AppText'
 import { EdgeFade } from '@/components/ui/EdgeFade'
@@ -13,6 +14,7 @@ import { TextShimmer } from '@/components/ui/TextShimmer'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
+import { ToolImageThumb } from './ToolImageThumb'
 import { toolIconOf } from './toolSymbols'
 import { formatElapsed, useElapsed } from './useElapsed'
 
@@ -170,7 +172,8 @@ export function StepGroup({ items, agentId }: { items: StepItem[]; agentId: stri
 /** One step of an agent's work on a single line, which opens on what went in and what came out. */
 // `defaultOpen`: a step that opens on its own while it runs (a delegation and its tasks), and folds
 // back once it settles.
-export function StepRow({ symbol, label, detail, status, elapsed, defaultOpen = false, children }: { symbol: IconName; label: string; detail?: string; status: StepStatus; elapsed?: ReactNode; defaultOpen?: boolean; children?: ReactNode }) {
+// `thumb`: the picture the step looked at, in place of the tool's icon, with its own tap.
+export function StepRow({ symbol, label, detail, status, elapsed, defaultOpen = false, thumb, children }: { symbol: IconName; label: string; detail?: string; status: StepStatus; elapsed?: ReactNode; defaultOpen?: boolean; thumb?: ReactNode; children?: ReactNode }) {
     const theme = useTheme()
     const [open, setOpen] = useState(defaultOpen)
     const wasOpenByDefault = useRef(defaultOpen)
@@ -187,7 +190,7 @@ export function StepRow({ symbol, label, detail, status, elapsed, defaultOpen = 
     return (
         <View>
             <Pressable disabled={!expandable} onPress={() => setOpen(current => !current)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: ROW_HEIGHT, paddingHorizontal: 6, borderRadius: radius.sm, backgroundColor: pressed ? theme.muted : 'transparent' })}>
-                <Icon name={symbol} size={13} color={theme.mutedForeground} />
+                {thumb ?? <Icon name={symbol} size={13} color={theme.mutedForeground} />}
                 <View style={{ flexShrink: 0, maxWidth: '60%' }}>{status === 'running' ? <TextShimmer>{title}</TextShimmer> : title}</View>
                 <AppText variant="footnote" tone="muted" numberOfLines={1} style={{ flex: 1 }}>
                     {detail}
@@ -252,11 +255,12 @@ function outputText(output: unknown, t: ToolTranslator, locale: string): string 
     return text.length > OUTPUT_MAX ? `${text.slice(0, OUTPUT_MAX)}…` : text
 }
 
-type ToolCallStepProps = { toolName: string; state: string | undefined; input?: unknown; inputText?: string; output?: unknown; errorText?: string; agentName?: (agentId: string) => string | undefined }
+type ToolCallStepProps = { toolName: string; state: string | undefined; input?: unknown; inputText?: string; output?: unknown; errorText?: string; agentName?: (agentId: string) => string | undefined; owner?: FileOwner | null }
 
 /** A tool call on one line of the folded steps: what it was called with, and the full exchange on a tap. */
-export function ToolCallStep({ toolName, state, input, inputText, output, errorText, agentName }: ToolCallStepProps) {
+export function ToolCallStep({ toolName, state, input, inputText, output, errorText, agentName, owner = null }: ToolCallStepProps) {
     const t = useTranslations('mobileSteps.tool')
+    const theme = useTheme()
     const tTools = useTranslations('tools')
     const locale = useLocale()
     const status = toolStatusOf(state)
@@ -264,8 +268,11 @@ export function ToolCallStep({ toolName, state, input, inputText, output, errorT
     const targetAgentId = agentIdOf(input)
     const detail = status === 'error' && errorText ? readableToolError(errorText, tTools) : toolHeadline(input, targetAgentId ? agentName?.(targetAgentId) : undefined)
     const hasDetails = Object.keys(args ?? {}).length > 0 || output !== undefined || !!inputText || !!errorText
+    const symbol = toolIconOf(toolName)
+    const image = owner ? toolImagePathOf(toolName, input, status === 'done') : null
+    const thumb = owner && image ? <ToolImageThumb url={ownedFileUrl(owner, image)} name={image.split('/').at(-1) ?? image} fallback={<Icon name={symbol} size={13} color={theme.mutedForeground} />} /> : undefined
     return (
-        <StepRow symbol={toolIconOf(toolName)} label={toolLabelOf(toolName, input, tTools)} detail={detail} status={status} elapsed={<Elapsed active={status === 'running'} />}>
+        <StepRow symbol={symbol} label={toolLabelOf(toolName, input, tTools)} detail={detail} status={status} elapsed={<Elapsed active={status === 'running'} />} thumb={thumb}>
             {hasDetails ? (
                 <>
                     {state === 'input-streaming' && inputText ? <Section label={t('input')}>{<Mono text={inputText} />}</Section> : null}
