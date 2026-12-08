@@ -1,4 +1,4 @@
-# Konductor flow for a Linear issue labeled Bug: move the card to In Progress, investigate, plan (approved by the flow), review, fix the review
+# Konductor flow for a Linear issue labeled Bug: move the card to In Progress, investigate, plan (approved by the flow), tidy (tidy-diff light), review, fix the review
 # (plan approved by the flow), summary on the issue, wait for the PR you open and merge, then close the card.
 # Format: https://github.com/ClementJanssens/konductor/blob/master/docs/flows.md
 name = "Bug"
@@ -44,12 +44,26 @@ Le plan s'ouvre sur quatre lignes, pour que je voie la direction avant le build 
 """
 
 [[steps]]
+id = "tidy"
+title = "Tidy"
+chat = "tidy"
+model = "opus-5-5-1m"
+# Nothing built (an issue closed without a change) leaves nothing to tidy: the run stops here.
+stop_if_no_changes = true
+prompt = """
+/tidy-diff light
+
+Le rapport de `pnpm hygiene:diff` va dans {{run.dir}}/hygiene.md. Un fix de bug reste le plus petit fix : ne range que ce qu'il a écrit.
+Ne crée ni commit, ni push, ni pull request.
+"""
+
+[[steps]]
 id = "review"
 title = "Review"
 kind = "review"
 # An issue closed without a fix (an "isolated bug" alert, /resolve-linear-issue) leaves nothing to review: the run stops.
 stop_if_no_changes = true
-prompt = "Lis le diff et le code autour. Ne relance ni tests, ni typecheck, ni verify:ui : ils ont tourné pendant le build."
+prompt = "Lis le diff et le code autour. Le ménage (`tidy-diff`) est passé : cherche d'abord les bugs. Ne relance ni tests, ni typecheck, ni verify:ui : ils ont tourné pendant le build."
 
 [[steps]]
 id = "fixes"

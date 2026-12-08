@@ -19,6 +19,13 @@ the text of a message), search for it first: `rg "function <name>\b|const <name>
 - Do not export a function nothing imports.
 - A helper called from a single place is fine where it is: naming a block is not the problem, copies are.
 
+## Tidy a change before its review
+
+A change of real size goes through the `tidy-diff` skill before its review: `pnpm hygiene:diff` runs the weekly
+audit's checks on the change alone, then a short checklist (reuse before creating, no second copy, no swallowed
+error, no file grown past 600 lines, nothing left without a reader). The Feature and Bug flows run it. Older debt
+met on the way stays out of the change: it becomes a `Tech Debt` card, paid by the weekly Code Health flow.
+
 # Skills
 
 Every file under `.claude/skills/` is written in English: the frontmatter, the body, the references,
