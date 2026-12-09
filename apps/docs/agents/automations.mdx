@@ -18,7 +18,7 @@ flowchart LR
   needs -.->|your answer| run
 ```
 
-Every automated run opens a thread of its own, so it never lands in the middle of your conversation. Open **Threads** from the pill at the top left of the coworker panel and filter on **Automations** to see them: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
+Every automated run opens a thread of its own, so it never lands in the middle of your conversation. The one exception is a trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue): its calls about the same piece of work, like one GitHub issue, share one thread. Open **Threads** from the pill at the top left of the coworker panel and filter on **Automations** to see them: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
 
 When the Claude, ChatGPT or Grok plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, a scheduled task does not start and waits for the reset. A webhook call is never lost: its run starts, pauses on the limit and carries on by itself once the plan is back.
 
@@ -132,6 +132,8 @@ A payload that reads as orders planted for the coworker, rather than an event to
 
 To make sure a call really comes from the service, pick a mode under **Verify the sender**: a **Signature (HMAC-SHA256)** of the body, or a **Token in the body**, checked against a secret of the coworker's [Vault](/vault). Set **Delivery ID header** to the header that names each delivery, and a delivery sent twice starts only one run. See [Verify the sender](/api/webhooks#verify-the-sender).
 
+To keep every call about one piece of work in one thread, set **Conversation key** to the fields of the payload that name it, like `{repository.full_name}#{issue.number}` for a GitHub issue. Calls with the same key continue the thread named after it, and a call that comes while the coworker is still working there waits for its turn. See [One conversation per issue](/api/webhooks#one-conversation-per-issue).
+
 Like a scheduled task, a trigger has **Enabled**, **Notify me** and **History**, and its list shows how many calls it received. See [Webhook triggers](/api/webhooks) for the full HTTP contract: methods, response codes, size limits and how link previews are filtered out.
 
 ### Wake on a reply
@@ -167,4 +169,4 @@ This is deliberate: a coworker should not skip an approval just because nobody i
 
 ## From the API
 
-[`upsert_schedule`](/api/tools/schedules#upsert_schedule) and [`upsert_trigger`](/api/tools/triggers#upsert_trigger) do everything on this page but a trigger's **Verify the sender** and **Delivery ID header**, which are set in the app. That is how you keep an automation setup in version control.
+[`upsert_schedule`](/api/tools/schedules#upsert_schedule) and [`upsert_trigger`](/api/tools/triggers#upsert_trigger) do everything on this page but a trigger's **Verify the sender**, **Delivery ID header** and **Conversation key**, which are set in the app. That is how you keep an automation setup in version control.

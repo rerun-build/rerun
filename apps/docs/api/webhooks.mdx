@@ -55,6 +55,21 @@ A service that signs with HMAC-SHA256 and names its deliveries, like Subscribr o
 
 A Mattermost outgoing webhook, which puts its token in the body: pick **Token in the body**, the Vault variable that holds the token Mattermost shows (`MATTERMOST_OUTGOING_TOKEN`) and keep the field `token`.
 
+## One conversation per issue
+
+By default each call opens its own thread. To keep everything about one piece of work in one thread (a GitHub issue, its comments, its pull request reviews, the CI runs on it), set **Conversation key** on the trigger. It is read from the JSON body of each call: `{field}` takes a field, dots go down into objects, a number picks an item of a list, and `|` names the field to read when the one before it is missing.
+
+```
+{repository.full_name}#{issue.number|pull_request.number}
+```
+
+With that key, every call about issue 123 of `acme/api` lands in the thread `acme/api#123`, and issue 123 of `acme/web` in another one. Comments on a pull request carry its number in `issue.number`, so they join the pull request's thread. A CI result can join it too with a second trigger whose key reads `{repository.full_name}#{workflow_run.pull_requests.0.number}`: keys are shared by every trigger of the coworker.
+
+- A call whose body lacks a field of the key, or is not JSON, opens its own thread, as without a key.
+- A call that arrives while the coworker is still working in that thread, or while a card there waits for you, answers at once with `"queued": true`. Its run starts in the thread as soon as it is free, after the calls that came before it. A restart of the machine drops a call still waiting, and so does a thread still busy 12 hours later.
+- Archive or delete the thread, and the next call with that key opens a new one.
+- A payload [held as planted orders](/prompt-injection#held-messages) still opens a thread of its own.
+
 ## Methods
 
 A trigger declares which HTTP methods it accepts. The default is `POST` alone.
@@ -84,7 +99,7 @@ The opening tag also carries `query="…"` when the URL had a query string, and 
 
 JSON is pretty-printed. The payload is truncated at 64 KB, with a closing line that gives its full size in bytes. Any closing tag inside the payload is escaped, so a caller cannot inject instructions by ending the block early.
 
-Each call opens a new session named `trigger: <slug>`. Two calls are two runs: nothing is collapsed or debounced, unless the trigger has a [Delivery ID header](#one-run-per-delivery) and both calls carry the same delivery.
+Each call opens a new session named `trigger: <slug>`, unless the trigger has a [Conversation key](#one-conversation-per-issue): then the calls with the same key share the session named after it. Two calls are two runs: nothing is collapsed or debounced, unless the trigger has a [Delivery ID header](#one-run-per-delivery) and both calls carry the same delivery.
 
 ## Response codes
 
@@ -117,6 +132,7 @@ sequenceDiagram
 | Code | Body | When |
 | --- | --- | --- |
 | `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…" }` | The run started |
+| `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…", "queued": true }` | The thread of the call's [Conversation key](#one-conversation-per-issue) is busy: the run starts there once it is free |
 | `200` | `{ "trigger": "…" }` | The payload reads as orders planted for the coworker: its thread was opened with nothing run, and the owner decides. See [Prompt injection](/prompt-injection#held-messages) |
 | `200` | `{ "trigger": "…" }` | The trigger already took in this delivery: nothing run again. See [One run per delivery](#one-run-per-delivery) |
 | `204` | empty | Passive visit, or `OPTIONS` |
@@ -145,6 +161,8 @@ A `POST`, `PUT`, `PATCH` or `DELETE` always goes through to your coworker, whate
 | Payload handed to the coworker | 64 KB, truncated |
 | Headers read for a check | 64, up to 8 KB each |
 | Delivery IDs remembered | 7 days, 200 characters each |
+| Conversation key | 200 characters |
+| Call waiting for its busy thread | 12 hours, dropped by a restart |
 | Time the front door waits for the machine to acknowledge | 15 seconds |
 | Rate limit | None |
 
