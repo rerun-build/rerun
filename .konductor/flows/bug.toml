@@ -113,13 +113,20 @@ La PR de {{issue.identifier}} est mergée. Passe la carte Linear en Done avec le
 puis écris sa mise à jour finale, postée telle quelle sur la carte : la PR mergée, la cause du bug, ce qui a été
 corrigé et comment c'est prouvé. Court, en français, sans clé, token ni contenu privé du client.
 
-Pour finir, un seul AskUserQuestion avec deux questions :
-- « Changelog ? » : « Fix » en premier, marqué recommandé (une puce dans les Fixes de /changelog), « Amélioration »
-  (une ligne courte sur /changelog), « Annonce » (la carte dans l'app et le menu What's new, visuel complet) et
-  « Rien ». Pour les trois premiers, écris l'entrée en brouillon avec le skill `add-changelog` à ce niveau (mode léger
-  pour Fix et Amélioration) ; `/release` la publie quand la PR est en prod. « Rien » quand le bug ne se voyait pas
-  pour l'utilisateur (infra, interne).
-- « Notion Launchs ? » : « Oui » (la carte pour que Theo communique dessus, ajoutée ou mise à jour) ou « Non ».
+Pour finir, un seul AskUserQuestion avec deux questions. Les options sont toujours dans cet ordre, quelle que soit
+la recommandation, et l'option recommandée garde sa place : seul « (Recommandé) » s'ajoute à la fin de son libellé, et
+sa description dit pourquoi en quelques mots. Une seule option recommandée par question, toujours une.
+- « Changelog ? » : 1. « Annonce » (la carte dans l'app et le menu What's new, visuel complet), 2. « Amélioration » (une
+  ligne courte sur /changelog), 3. « Fix » (une puce dans les Fixes de /changelog), 4. « Rien ». Recommande « Annonce »
+  pour une nouveauté que l'utilisateur découvre (un écran, un parcours, une capacité nouvelle), « Amélioration » pour
+  un changement visible de ce qui existait, « Fix » pour un bug visible corrigé, « Rien » quand le changement ne se voit
+  pas pour l'utilisateur (infra, interne, refactor).
+  Dans ce flow, le point de départ est « Fix » ; « Rien » si le bug ne se voyait pas pour l'utilisateur.
+  Pour les trois premiers, écris l'entrée en brouillon avec le skill `add-changelog` à ce niveau (mode léger pour
+  Amélioration et Fix) ; `/release` la publie quand la PR est en prod.
+- « Notion Launchs ? » : 1. « Oui » (la carte pour que Theo communique dessus, ajoutée ou mise à jour), 2. « Non ».
+  Recommande « Oui » quand « Annonce » est recommandé, ou pour une amélioration dont Theo peut parler aux clients ;
+  « Non » sinon.
 Fais ce qui est choisi. Une ligne de fix se lit sur une page publique : jamais le nom d'un client, et rien pour une
 faille de sécurité tant que son advisory n'est pas publié.
 """
