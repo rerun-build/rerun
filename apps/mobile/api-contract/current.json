@@ -2521,6 +2521,10 @@
                                                                     "default": true,
                                                                     "type": "boolean"
                                                                 },
+                                                                "createAgent": {
+                                                                    "default": false,
+                                                                    "type": "boolean"
+                                                                },
                                                                 "db": {
                                                                     "default": true,
                                                                     "type": "boolean"

@@ -2,20 +2,8 @@ import { FOREMAN_INTENT_PART, type ForemanToolGroup, type ForemanToolSpec } from
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import type { RunContext } from '../../runtime/context.js'
-import { callHub } from '../../runtime/hub.js'
+import { ACCOUNT_HUB_TIMEOUT_MS, callHub, runHubSerially } from '../../runtime/hub.js'
 import { HITL_TOOL_SET } from './hitl.js'
-
-// `send_message` waits on the agent it wrote to, and the first Box of a workspace claims a machine:
-// both routinely outlast the 20 s the service-catalog calls get.
-const FOREMAN_HUB_TIMEOUT_MS = 180_000
-
-let serialTail: Promise<unknown> = Promise.resolve()
-
-function runSerially<T>(task: () => Promise<T>): Promise<T> {
-    const next = serialTail.then(task, task)
-    serialTail = next.catch(() => {})
-    return next
-}
 
 // The CLI bridge only exposes tools whose input schema is zod, so the JSON Schema the hub sends
 // is converted rather than wrapped. A schema zod cannot read drops that one tool, not the run.
@@ -29,11 +17,11 @@ function inputSchemaOf(spec: ForemanToolSpec, ctx: RunContext): z.ZodType | null
 }
 
 function hubTool(spec: ForemanToolSpec, inputSchema: z.ZodType, ctx: RunContext) {
-    const call = (args: unknown) => callHub(ctx.agent, spec.name, (args ?? {}) as Record<string, unknown>, FOREMAN_HUB_TIMEOUT_MS)
+    const call = (args: unknown) => callHub(ctx.agent, spec.name, (args ?? {}) as Record<string, unknown>, ACCOUNT_HUB_TIMEOUT_MS)
     return tool({
         description: spec.description,
         inputSchema,
-        execute: args => (spec.serial ? runSerially(() => call(args)) : call(args)),
+        execute: args => (spec.serial ? runHubSerially(() => call(args)) : call(args)),
     })
 }
 

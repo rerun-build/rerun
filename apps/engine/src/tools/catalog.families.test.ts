@@ -37,7 +37,7 @@ describe('toolCatalog', () => {
     // Measured on a month of tool calls (RER-616): fewer than one run in ten uses one of these.
     it('marks on demand the families few runs use, and no other', () => {
         const onDemand = [...TOOL_KEYS, 'self' as const].filter(family => onDemandFamilyNote(family) !== null)
-        expect(onDemand.sort()).toEqual(['aiProviders', 'browser', 'delegate', 'hub', 'notify', 'paidData', 'schedule', 'self', 'trigger', 'vision'])
+        expect(onDemand.sort()).toEqual(['aiProviders', 'browser', 'createAgent', 'delegate', 'hub', 'notify', 'paidData', 'schedule', 'self', 'trigger', 'vision'])
         expect(onDemandFamilyNote('schedule')).toBe(toolCatalog().find(f => f.family === 'schedule')?.description)
     })
 
@@ -89,17 +89,19 @@ describe('agentToolCatalog', () => {
         const config = agentConfigSchema.parse({ name: 'x', tools: { web: false, cards: false }, selfImprovement: { enabled: false } })
         const catalog = agentToolCatalog(config)
         const disabled = catalog.filter(f => !f.enabled).map(f => f.family)
-        expect(disabled.sort()).toEqual(['cards', 'self', 'web'])
+        expect(disabled.sort()).toEqual(['cards', 'createAgent', 'self', 'web'])
         expect(catalog.find(f => f.family === 'web')?.tools.map(t => t.name)).toEqual(['web_fetch', 'web_search', 'download'])
     })
 
-    it('enables everything on a default config', () => {
-        expect(agentToolCatalog(agentConfigSchema.parse({ name: 'x' })).every(f => f.enabled)).toBe(true)
+    // Creating coworkers adds to the team and the plan: a person switches it on.
+    it('enables everything on a default config but creating coworkers', () => {
+        expect(agentToolCatalog(agentConfigSchema.parse({ name: 'x' })).filter(f => !f.enabled).map(f => f.family)).toEqual(['createAgent'])
     })
 
     it('follows each tool switch one by one', () => {
+        const allOn = Object.fromEntries(TOOL_KEYS.map(key => [key, true]))
         for (const key of TOOL_KEYS) {
-            const catalog = agentToolCatalog(agentConfigSchema.parse({ name: 'x', tools: { [key]: false } }))
+            const catalog = agentToolCatalog(agentConfigSchema.parse({ name: 'x', tools: { ...allOn, [key]: false } }))
             expect(catalog.filter(f => !f.enabled).map(f => f.family), key).toEqual([key])
         }
     })

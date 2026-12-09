@@ -2,6 +2,7 @@ import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
+import { dispatchCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { dispatchHubTool } from '@/app/api/_services/services.service'
 import { dispatchTeamHubTool } from '@/app/api/_services/team-hub.service'
@@ -17,6 +18,7 @@ vi.mock('@/app/api/_services/services.service', () => ({ dispatchHubTool: vi.fn(
 vi.mock('@/app/api/_services/team-hub.service', async () => ({ dispatchTeamHubTool: vi.fn(), isTeamHubTool: (name: string) => name.startsWith('team_') }))
 vi.mock('@/app/api/_services/ai-status-hub.service', () => ({ readRerunCredit: vi.fn(), isAiStatusHubTool: (name: string) => name === 'rerun_credit' }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
+vi.mock('@/app/api/_services/create-agent-hub.service', () => ({ dispatchCreateAgentHubTool: vi.fn(), isCreateAgentHubTool: (name: string) => name === 'create_agent' || name === 'list_spaces' }))
 vi.mock('@/app/api/_auth/ownership', () => ({ workspaceFounderUserId: vi.fn().mockResolvedValue('founder') }))
 vi.mock('@/lib/foreman/onboarding-tools', () => ({ dispatchWorkspaceOnboardingTool: vi.fn() }))
 vi.mock('@/lib/foreman/search-docs', () => ({ searchDocs: vi.fn() }))
@@ -118,6 +120,26 @@ describe('POST /api/hub', () => {
         expect(dispatchTeamHubTool).toHaveBeenCalledWith('agent-1', WORKSPACE_ID, 'team_status', {}, { kind: 'workspace', workspaceId: WORKSPACE_ID })
         expect(dispatchHubTool).not.toHaveBeenCalled()
         expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('routes a coworker creating a coworker to the dispatch that checks its switch', async () => {
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'agent-1' }, error: null })
+        vi.mocked(dispatchCreateAgentHubTool).mockResolvedValue({ agentId: 'new-1' })
+        const args = { name: 'Analyst', spaceId: 'box-2' }
+
+        const response = await POST(hubRequest({ agent: 'engine-agent', body: { tool: 'create_agent', args } }))
+
+        expect(await response.json()).toEqual({ agentId: 'new-1' })
+        expect(dispatchCreateAgentHubTool).toHaveBeenCalledWith('agent-1', WORKSPACE_ID, 'create_agent', args)
+        expect(dispatchHubTool).not.toHaveBeenCalled()
+        expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('keeps the foreman creating coworkers on its own belt', async () => {
+        const response = await POST(hubRequest({ agent: FOREMAN_AGENT_ID, foremanToken: mintForemanHubToken(WORKSPACE_ID), body: { tool: 'create_agent', args: { name: 'Analyst' } } }))
+
+        expect(response.status).toBe(200)
+        expect(dispatchCreateAgentHubTool).not.toHaveBeenCalled()
     })
 
     it('answers a coworker asking for the Rerun credit of the workspace its engine key names', async () => {

@@ -15,6 +15,7 @@ import { triggerTools } from './builtin/trigger.js'
 import { delegateTools } from './builtin/delegate.js'
 import { callAgentTools } from './builtin/call-agent.js'
 import { teamTools } from './builtin/team.js'
+import { createAgentTools } from './builtin/create-agent.js'
 import { aiStatusTools } from './builtin/ai-status.js'
 import { browserTools } from './builtin/browser.js'
 import { visionTools } from './builtin/vision.js'
@@ -170,6 +171,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.delegate) add('delegate', delegateTools(ctx))
     if (cfg.callAgent && ctx.callTargets?.length) add('callAgent', callAgentTools(ctx))
     if (cfg.team) add('team', teamTools(ctx))
+    // The Chief of Staff creates coworkers with its own account tools, which these would replace.
+    if (cfg.createAgent && ctx.agent.config.kind !== 'foreman') add('createAgent', createAgentTools(ctx))
     if (cfg.aiProviders) add('aiProviders', aiStatusTools(ctx))
     if (cfg.browser) add('browser', browserTools(ctx))
     if (offersTakeover(ctx.agent.config)) add('browser', requestTakeoverTool(ctx))

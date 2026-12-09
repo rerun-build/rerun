@@ -157,10 +157,10 @@ export function scrubConfig(config: AgentConfig, agentId?: string): { config: Ag
     // A connection id means nothing on the box that receives the copy. `provider` and `model` are
     // left alone because the capture review reads them off the plan, not because the copy runs on
     // them: the import drops all three and starts the copy on the receiving box's default.
-    // Letting a coworker spend credit without asking is a choice its owner made for their own
-    // workspace, never one a copy carries to someone else's. A pinned display names a screen of
-    // this machine.
-    return { config: { ...config, mcpServers, connectionId: null, paidDataAlwaysAllow: false, pinnedDisplay: null }, strippedKeys }
+    // Letting a coworker spend credit without asking, or create coworkers, are choices its owner made
+    // for their own workspace, never ones a copy carries to someone else's. A pinned display names a
+    // screen of this machine.
+    return { config: { ...config, mcpServers, connectionId: null, paidDataAlwaysAllow: false, pinnedDisplay: null, tools: { ...config.tools, createAgent: false } }, strippedKeys }
 }
 
 // The copy holds each connector's shape but neither its secrets nor its tokens, so leaving an
@@ -333,7 +333,7 @@ export async function planArchive(id: string, exclude: string[] = []): Promise<A
     const skills = await listSkills(id)
     const schedules = await listSchedules(id)
     const triggers = await listTriggers(id)
-    const { strippedKeys } = scrubConfig(agent.config, id)
+    const { config: scrubbed, strippedKeys } = scrubConfig(agent.config, id)
 
     return {
         agentId: id,
@@ -342,7 +342,7 @@ export async function planArchive(id: string, exclude: string[] = []): Promise<A
         description: agent.config.description,
         provider: agent.resolved.provider,
         model: agent.resolved.model,
-        tools: Object.entries(agent.config.tools)
+        tools: Object.entries(scrubbed.tools)
             .filter(([, enabled]) => enabled)
             .map(([key]) => key),
         files,

@@ -172,7 +172,7 @@ Creates a coworker and places it on the board. It is visible in the app immediat
 </ParamField>
 
 <ParamField body="tools" type="object">
-  Capability families, all on by default. Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: they said "no browser", pass `{"browser": false}`. See [Configure a coworker](/agents/configure) for the list.
+  Capability families, all on by default except `createAgent`. Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: they said "no browser", pass `{"browser": false}`. See [Configure a coworker](/agents/configure) for the list.
 </ParamField>
 
 <ParamField body="selfImprovement" type="object">
@@ -188,7 +188,7 @@ Creates a coworker and places it on the board. It is visible in the app immediat
 </ParamField>
 
 <Note>
-  A coworker created without `tools` and `selfImprovement` gets every capability, which is what a user expects. Switch one off only when the user asked for it, in `tools` or `selfImprovement` rather than with a rule in the soul: a coworker missing its shell or its browser cannot do part of its work, and does not say why.
+  A coworker created without `tools` and `selfImprovement` gets every capability but `createAgent`, which is what a user expects. Switch one off only when the user asked for it, in `tools` or `selfImprovement` rather than with a rule in the soul: a coworker missing its shell or its browser cannot do part of its work, and does not say why.
 </Note>
 
 ```json Response

@@ -69,7 +69,7 @@ type Written = { type: string; id: string; data: { tasks: Array<{ status: string
 function ctxWith(extra: Record<string, unknown> = {}) {
     const writes: Written[] = []
     const partialResults: Array<{ label: string; text: string }> = []
-    const config = agentConfigSchema.parse({ name: 'boss', model: null, tools: { cards: true, askUser: true }, selfImprovement: { enabled: true } })
+    const config = agentConfigSchema.parse({ name: 'boss', model: null, tools: { cards: true, askUser: true, createAgent: true }, selfImprovement: { enabled: true } })
     const ctx = {
         agent: { id: 'boss', config, soul: 'Boss soul', install: '', env: { API_KEY: 'k' }, resolved: { connection: { id: 'conn-1' } } },
         sessionId: 's',
@@ -109,7 +109,7 @@ describe('delegate_tasks', () => {
             connectionId: 'conn-1',
             provider: 'openrouter',
             model: 'acme/large',
-            tools: { delegate: false, cards: false, askUser: false, requestApproval: false, suggestService: false, requestSecret: false, hub: false, trigger: false, schedule: false, callAgent: false, notify: false, paidData: false, shell: true, web: true, brain: true },
+            tools: { delegate: false, cards: false, askUser: false, requestApproval: false, suggestService: false, requestSecret: false, hub: false, trigger: false, schedule: false, callAgent: false, createAgent: false, notify: false, paidData: false, shell: true, web: true, brain: true },
             selfImprovement: { enabled: false },
         })
         expect(child.soul).toBe('Boss soul')

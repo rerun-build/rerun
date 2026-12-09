@@ -352,6 +352,11 @@
                 "blurb": "Đọc tác vụ định kỳ và lượt chạy của họ",
                 "help": "Cho phép coworker xem các coworker khác trong workspace: trạng thái, tác vụ đã lên lịch, trigger và các lượt chạy gần đây, cùng các công cụ mà mỗi lượt chạy đã gọi khi cần tìm hiểu một lỗi. Nó không thể thay đổi gì. Một lượt chạy có thể chứa dữ liệu từ các ứng dụng đã kết nối của coworker kia."
             },
+            "createAgent": {
+                "label": "Tạo các coworker khác",
+                "blurb": "Thêm coworker vào một Box",
+                "help": "Cho phép coworker tạo coworker mới trong bất kỳ Box nào của workspace, với tên, vai trò và hướng dẫn. Các coworker mới nhận các khả năng của coworker này, trừ khả năng này. Nếu bạn không tự yêu cầu, nó sẽ xin bạn phê duyệt trước. Mặc định tắt."
+            },
             "aiProviders": {
                 "label": "Xem nhà cung cấp AI của nó",
                 "blurb": "Model đang dùng, credit và hạn mức",

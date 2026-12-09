@@ -352,6 +352,11 @@
                 "blurb": "Lê rotinas e execuções deles",
                 "help": "Permite que o coworker consulte os outros coworkers do workspace: status, tarefas agendadas, gatilhos e execuções recentes, com as ferramentas que cada execução chamou quando precisa entender uma falha. Ele não pode mudar nada. Uma execução pode conter dados dos apps conectados do outro coworker."
             },
+            "createAgent": {
+                "label": "Criar outros coworkers",
+                "blurb": "Adiciona coworkers a uma Box",
+                "help": "Permite que o coworker crie novos coworkers em qualquer Box do workspace, com um nome, uma função e instruções. Eles recebem as capacidades deste coworker, exceto esta. A menos que você tenha pedido, ele pede sua aprovação antes. Desativado por padrão."
+            },
             "aiProviders": {
                 "label": "Ver seus provedores de IA",
                 "blurb": "Modelo em uso, crédito e cotas",

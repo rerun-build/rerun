@@ -3,6 +3,7 @@ import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
 
 import { isAiStatusHubTool, readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
 import { withAuditCall } from '@/app/api/_services/audit.service'
+import { dispatchCreateAgentHubTool, isCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
 import { dispatchForemanHubTool } from '@/app/api/_services/foreman-hub.service'
 import { dispatchHubTool } from '@/app/api/_services/services.service'
 import { dispatchTeamHubTool, isTeamHubTool } from '@/app/api/_services/team-hub.service'
@@ -104,11 +105,13 @@ export async function POST(req: Request): Promise<Response> {
                 ? dispatchForemanHubTool(actor, tool, args)
                 : isTeamHubTool(tool)
                   ? dispatchTeamHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
-                  : isThreadHubTool(tool)
-                    ? dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args)
-                    : isAiStatusHubTool(tool)
-                      ? readRerunCredit(engine.workspaceId)
-                      : dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor),
+                  : !isForeman && isCreateAgentHubTool(tool)
+                    ? dispatchCreateAgentHubTool(callerAgentId, engine.workspaceId, tool, args)
+                    : isThreadHubTool(tool)
+                      ? dispatchThreadHubTool(callerAgentId, engine.workspaceId, tool, args)
+                      : isAiStatusHubTool(tool)
+                        ? readRerunCredit(engine.workspaceId)
+                        : dispatchHubTool(callerAgentId, tool, args, engine.workspaceId, actor),
         )
         return Response.json(out)
     } catch (err) {

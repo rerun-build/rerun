@@ -172,6 +172,11 @@ describe('scrubConfig', () => {
         const { config: scrubbed } = scrubConfig(agentConfigSchema.parse({ ...config, pinnedDisplay: ':0' }), AGENT_ID)
         expect(scrubbed.pinnedDisplay).toBeNull()
     })
+
+    it('switches creating coworkers off, and only that', () => {
+        const { config: scrubbed } = scrubConfig(agentConfigSchema.parse({ ...config, tools: { ...config.tools, createAgent: true } }), AGENT_ID)
+        expect(scrubbed.tools).toEqual({ ...config.tools, createAgent: false })
+    })
 })
 
 describe('planArchive', () => {

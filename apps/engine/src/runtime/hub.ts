@@ -4,6 +4,20 @@ import { HUB_ROUTES, hubRead, type HubCaller } from './hub-fetch.js'
 
 const TIMEOUT_MS = 20_000
 
+// `send_message` waits on the agent it wrote to, and the first Box of a workspace claims a machine:
+// the calls that act on the account routinely outlast the 20 s the service-catalog calls get.
+export const ACCOUNT_HUB_TIMEOUT_MS = 180_000
+
+let serialTail: Promise<unknown> = Promise.resolve()
+
+// One queue for the whole engine: two coworkers created at once, by the foreman or by a coworker,
+// would otherwise race for the same handle and the same cell.
+export function runHubSerially<T>(task: () => Promise<T>): Promise<T> {
+    const next = serialTail.then(task, task)
+    serialTail = next.catch(() => {})
+    return next
+}
+
 export async function callHub(caller: HubCaller, tool: string, args: Record<string, unknown>, timeoutMs = TIMEOUT_MS): Promise<unknown> {
     const answer = await hubRead(HUB_ROUTES.hub, { method: 'POST', body: JSON.stringify({ tool, args }) }, { caller, timeoutMs }, async res => {
         if (!res.ok) {

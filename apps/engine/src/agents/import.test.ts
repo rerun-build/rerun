@@ -177,6 +177,16 @@ describe('importAgent', () => {
         expect(config).toMatchObject({ connectionId: null, provider: null, model: null, pinnedDisplay: null })
     })
 
+    it('leaves creating coworkers off, whatever the archive says, and keeps its other switches', async () => {
+        const creator = agentConfigSchema.parse({ name: 'creator', tools: { createAgent: true, shell: false }, setup: { required: false, completedAt: null } })
+        const tarball = await tarballOf({ 'config.json': JSON.stringify(creator), 'SOUL.md': 'Ready to run.' })
+
+        const result = await importAgent({ body: bodyOf(tarball), name: 'source_creator' })
+        const config = JSON.parse(await readFile(resolve(agentDir(result.id), 'config.json'), 'utf8'))
+
+        expect(config.tools).toMatchObject({ createAgent: false, shell: false, web: true })
+    })
+
     // Templates captured before these settings were removed still carry them; they must not come back.
     it('drops the step limit and temperature an older template still carries', async () => {
         const legacy = { ...agentConfigSchema.parse({ name: 'legacy', setup: { required: false, completedAt: null } }), stepLimit: 40, temperature: 0.4 }

@@ -352,6 +352,11 @@
                 "blurb": "Ihre Routinen und Ausführungen lesen",
                 "help": "Erlaubt dem Coworker, die anderen Coworker des Workspace einzusehen: ihren Status, geplante Aufgaben, Auslöser und letzte Ausführungen, samt den Tools, die jede Ausführung aufgerufen hat, wenn er einen Fehler verstehen muss. Er kann nichts ändern. Eine Ausführung kann Daten aus den verbundenen Apps des anderen Coworkers enthalten."
             },
+            "createAgent": {
+                "label": "Andere Coworker erstellen",
+                "blurb": "Coworker zu einer Box hinzufügen",
+                "help": "Erlaubt dem Coworker, neue Coworker in jeder Box des Workspace zu erstellen, mit Namen, Rolle und Anweisungen. Sie erhalten die Fähigkeiten dieses Coworkers, außer dieser. Wenn du es nicht selbst verlangt hast, fragt er zuerst nach deiner Freigabe. Standardmäßig aus."
+            },
             "aiProviders": {
                 "label": "Eigene KI-Anbieter sehen",
                 "blurb": "Aktives Modell, Guthaben und Kontingente",

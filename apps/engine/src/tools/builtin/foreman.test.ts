@@ -15,7 +15,8 @@ const hub = vi.hoisted(() => ({
     failures: new Set<string>(),
 }))
 
-vi.mock('../../runtime/hub.js', () => ({
+vi.mock('../../runtime/hub.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../../runtime/hub.js')>()),
     callHub: async (caller: { id: string; brief?: { hubToken?: string } }, tool: string, args: Record<string, unknown>, timeoutMs?: number) => {
         hub.calls.push({ agentId: caller.id, hubToken: caller.brief?.hubToken, tool, args, timeoutMs })
         const label = String(args.label ?? tool)

@@ -352,6 +352,11 @@
                 "blurb": "Le citește rutinele și rulările",
                 "help": "Permite coworkerului să verifice ceilalți coworkeri din spațiul de lucru: starea lor, sarcinile programate, declanșatoarele și rulările recente, cu instrumentele apelate de fiecare rulare, atunci când trebuie să înțeleagă un eșec. Nu poate modifica nimic. O rulare poate conține date din aplicațiile conectate ale celuilalt coworker."
             },
+            "createAgent": {
+                "label": "Crearea altor coworkeri",
+                "blurb": "Adaugă coworkeri într-un Box",
+                "help": "Permite coworkerului să creeze coworkeri noi în orice Box al workspace-ului, cu un nume, un rol și instrucțiuni. Aceștia primesc capabilitățile acestui coworker, cu excepția acesteia. Dacă nu ați cerut-o dumneavoastră, vă cere mai întâi aprobarea. Dezactivat implicit."
+            },
             "aiProviders": {
                 "label": "Vizualizarea furnizorilor AI",
                 "blurb": "Modelul folosit, creditul și cotele",

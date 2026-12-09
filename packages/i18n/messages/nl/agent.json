@@ -352,6 +352,11 @@
                 "blurb": "Hun routines en runs lezen",
                 "help": "Laat de coworker de andere coworkers van de workspace bekijken: hun status, geplande taken, triggers en recente runs, met de tools die elke run aanriep als hij een fout moet begrijpen. Hij kan niets wijzigen. Een run kan data bevatten uit de gekoppelde apps van de andere coworker."
             },
+            "createAgent": {
+                "label": "Andere coworkers maken",
+                "blurb": "Coworkers toevoegen aan een Box",
+                "help": "Laat de coworker nieuwe coworkers maken in elke Box van de workspace, met een naam, een rol en instructies. Ze krijgen de mogelijkheden van deze coworker, behalve deze. Tenzij jij erom vroeg, vraagt hij eerst je goedkeuring. Standaard uit."
+            },
             "aiProviders": {
                 "label": "Zijn AI-providers zien",
                 "blurb": "Gebruikt model, tegoed en limieten",

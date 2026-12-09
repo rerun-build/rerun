@@ -352,6 +352,11 @@
                 "blurb": "Leer sus rutinas y runs",
                 "help": "Permite al coworker consultar a los demás coworkers del workspace: su estado, tareas programadas, triggers y runs recientes, con las herramientas que llamó cada run cuando necesita entender un fallo. No puede cambiar nada. Un run puede contener datos de las apps conectadas del otro coworker."
             },
+            "createAgent": {
+                "label": "Crear otros coworkers",
+                "blurb": "Añadir coworkers a una Box",
+                "help": "Permite al coworker crear nuevos coworkers en cualquier Box del workspace, con un nombre, un rol e instrucciones. Reciben las capacidades de este coworker, salvo esta. Salvo que tú lo hayas pedido, primero te pide aprobación. Desactivado por defecto."
+            },
             "aiProviders": {
                 "label": "Ver sus proveedores de IA",
                 "blurb": "Modelo en uso, crédito y cuotas",

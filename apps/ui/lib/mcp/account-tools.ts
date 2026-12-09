@@ -168,7 +168,7 @@ const AGENT_TOOL_DEFS = [
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
                 tools: {
                     type: 'object',
-                    description: 'Capability families, all on by default. Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: the user said "no browser", pass {"browser": false}.',
+                    description: 'Capability families, all on by default except createAgent (creating other coworkers). Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: the user said "no browser", pass {"browser": false}.',
                     additionalProperties: { type: 'boolean' },
                 },
                 selfImprovement: {

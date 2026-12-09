@@ -42,7 +42,7 @@ every route a coworker answers, plus `GET /checkins` (its check-ins and their se
 - a `PATCH` that carries a field the engine owns (`name`, `kind`, `ephemeral`, `enabled`,
   `displayName`, `description`, `selfImprovement`, `setup`), a `soul` or an `install`, or that
   switches off one of the tools its kind locks (`hub`, `cards`, `askUser`, `requestApproval`,
-  `requestSecret`, `suggestService`, `team`, `callAgent`, `notify`, `quickReplies`).
+  `requestSecret`, `suggestService`, `team`, `callAgent`, `createAgent`, `notify`, `quickReplies`).
 
 Those answer `403 { "error": "The foreman is managed by the engine and cannot be changed" }`. A box
 that answers this way announces `foreman.agent` in `GET /health`.

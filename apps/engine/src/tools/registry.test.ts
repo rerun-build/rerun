@@ -103,24 +103,33 @@ describe('tool payload', () => {
 })
 
 describe('buildTools', () => {
-    it('gives a default agent every family except the ones that need a roster or a pending setup', async () => {
+    it('gives a default agent every family except the ones that need a roster, a pending setup or a person to switch them on', async () => {
         const names = await namesOf(ctxWith())
         for (const [family, tools] of Object.entries(familyTools)) {
-            if (family === 'callAgent') continue
+            if (family === 'callAgent' || family === 'createAgent') continue
             expect(names, family).toEqual(expect.arrayContaining(tools))
         }
         expect(names).not.toContain('call_agent')
+        expect(names).not.toContain('create_agent')
         expect(names).not.toContain('install_complete')
         expect(names.some(name => name.startsWith('agent_files_'))).toBe(false)
     })
 
     it('drops a family when its switch is off, and nothing else', async () => {
-        const all = await namesOf(ctxWith({}, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
+        const allOn = Object.fromEntries(TOOL_KEYS.map(key => [key, true]))
+        const all = await namesOf(ctxWith({ tools: allOn }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
         // A family this build does not ship (paid data, in the open source one) has nothing to drop.
         for (const key of TOOL_KEYS.filter(key => familyTools[key])) {
-            const names = await namesOf(ctxWith({ tools: { [key]: false } }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
+            const names = await namesOf(ctxWith({ tools: { ...allOn, [key]: false } }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
             expect(all.filter(name => !names.includes(name)).sort(), key).toEqual([...familyTools[key]].sort())
         }
+    })
+
+    it('lets a coworker switched on create coworkers, never the Chief of Staff through these tools', async () => {
+        expect(await namesOf(ctxWith({ tools: { createAgent: true } }))).toEqual(expect.arrayContaining(['create_agent', 'list_spaces']))
+        const foreman = await namesOf(ctxWith({ kind: 'foreman', tools: { createAgent: true } }))
+        expect(foreman).not.toContain('create_agent')
+        expect(foreman).not.toContain('list_spaces')
     })
 
     it('offers request_feature only when the hub has a team behind it', async () => {

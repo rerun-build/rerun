@@ -62,7 +62,7 @@ export const AGENT_KIND_POLICY: Record<AgentKind, AgentKindPolicy> = {
         inTeamStatus: false,
         conversations: 'per-member',
         look: 'orb',
-        lockedTools: ['hub', 'cards', 'askUser', 'requestApproval', 'requestSecret', 'suggestService', 'team', 'callAgent', 'notify', 'quickReplies'],
+        lockedTools: ['hub', 'cards', 'askUser', 'requestApproval', 'requestSecret', 'suggestService', 'team', 'callAgent', 'createAgent', 'notify', 'quickReplies'],
     },
 }
 

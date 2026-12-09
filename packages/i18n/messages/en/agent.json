@@ -463,6 +463,11 @@
                 "blurb": "Read their routines and runs",
                 "help": "Lets the coworker check the other coworkers of the workspace: their status, scheduled tasks, triggers and recent runs, with the tools each run called when it needs to understand a failure. It cannot change anything. A run can hold data from the other coworker's connected apps."
             },
+            "createAgent": {
+                "label": "Create other coworkers",
+                "blurb": "Add coworkers to a Box",
+                "help": "Lets the coworker create new coworkers in any Box of the workspace, with a name, a role and instructions. They get the capabilities this coworker has, except this one. Unless you asked for it, it asks for your approval first. Off by default."
+            },
             "aiProviders": {
                 "label": "See its AI providers",
                 "blurb": "Model in use, credit and quotas",

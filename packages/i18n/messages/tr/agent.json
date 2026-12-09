@@ -352,6 +352,11 @@
                 "blurb": "Rutinlerini ve çalıştırmalarını okur",
                 "help": "Coworker'ın çalışma alanındaki diğer coworker'ları incelemesine izin verir: durumları, zamanlanmış görevleri, tetikleyicileri ve son çalıştırmaları; bir hatayı anlaması gerektiğinde her çalıştırmanın çağırdığı araçlar da dahil. Hiçbir şeyi değiştiremez. Bir çalıştırma, diğer coworker'ın bağlı uygulamalarından veriler içerebilir."
             },
+            "createAgent": {
+                "label": "Başka coworker'lar oluşturma",
+                "blurb": "Bir Box'a coworker ekler",
+                "help": "Coworker'ın workspace'in herhangi bir Box'ında ad, rol ve talimatlarla yeni coworker'lar oluşturmasını sağlar. Bunlar bu coworker'ın yetkilerini alır, bu yetki hariç. Siz istemediyseniz önce onayınızı ister. Varsayılan olarak kapalıdır."
+            },
             "aiProviders": {
                 "label": "AI sağlayıcılarını görme",
                 "blurb": "Kullanılan model, kredi ve kotalar",
