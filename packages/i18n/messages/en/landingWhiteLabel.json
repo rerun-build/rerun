@@ -47,11 +47,11 @@
         "workspace.team.mock.boxes": "Title of a small list: the groups of agents (Boxes) one member reaches. {email} is that member's address. Keep the word Box as it is.",
         "workspace.team.mock.free": "Small note beside the title of a members list: adding a person costs nothing.",
         "workspace.machine.mock.specs": "Size of a machine: processors, memory, disk. Keep vCPU and GB as they are.",
-        "workspace.also.languages.title": "{count} is the number of languages the app speaks, already formatted, such as 14.",
+        "workspace.also.languages.title": "{count} is the number of languages the app speaks, already formatted, such as 16.",
         "faq.categories.offer": "Label of a tab of the FAQ, two or three words. Same for the five others.",
         "faq.items.start.answer": "{min} and {max} are counts of client workspaces, already formatted, such as 5 and 60.",
         "faq.items.oneClient.answer": "{min} is a count of client workspaces and {minTotal} a price a month, both already formatted, such as 5 and $100.",
-        "faq.items.languages.answer": "{languages} is the number of languages, already formatted, such as 14: it opens the sentence, then the list follows.",
+        "faq.items.languages.answer": "{languages} is the number of languages, already formatted, such as 16: it opens the sentence, then the list follows.",
         "faq.items.mobile.answer": "\"Use your own server\" is the label of a button of the mobile app: translate it as the app does in this language, or keep it in English.",
         "workspace.approval.mock.detail": "Detail under the action of an approval card, in a narrow monospace block: keep the two lines, their line breaks and their shortness, the amount as it is.",
         "reviews.trustpilot": "Next to the Trustpilot logo, over the reviews. Trustpilot is a website: keep the name.",
@@ -311,7 +311,7 @@
             },
             "languages": {
                 "question": "Which languages does the app speak?",
-                "answer": "{languages}: English, French, Spanish, Portuguese, German, Turkish, Arabic, Simplified and Traditional Chinese, Hebrew, Korean, Romanian, Ukrainian and Dutch. Each person picks their own."
+                "answer": "{languages}: English, French, Spanish, Portuguese, German, Turkish, Arabic, Simplified and Traditional Chinese, Hebrew, Korean, Romanian, Ukrainian, Dutch, Vietnamese and Japanese. Each person picks their own."
             },
             "firstLogin": {
                 "question": "What does a client see the first time it signs in?",
@@ -399,19 +399,19 @@
             },
             "where": {
                 "question": "Where is the data hosted?",
-                "answer": "On private machines in data centers in Europe and North America. Accounts sit in a database in Frankfurt, and backups are kept in Germany. The AI models reached through Rerun credit run in the United States."
+                "answer": "On private machines in data centers in the European Union (Germany, Finland and France), Canada and the United States, and a client's machine may be placed in any of them. Accounts sit in a database in Frankfurt, and backups are kept in Germany. The AI models reached through Rerun credit run in the United States."
             },
             "gdpr": {
                 "question": "How does it work with GDPR?",
-                "answer": "Your client is the controller of its data, you are its processor and Rerun is yours, under the data processing agreement of the Partner Terms. Your domain carries no analytics, no advertising pixel and no cookie banner of ours."
+                "answer": "You are the controller of your clients' accounts and of the data in their workspaces, and Rerun processes it as your processor, under the Data Processing Agreement the Partner Terms refer to. Where you work on a client's data on its behalf, you are its processor and Rerun is your sub-processor. Rerun stays the controller of the product analytics it records on its own servers. On your domains, the app loads no browser analytics, no advertising pixel and no Rerun support chat."
             },
             "encryption": {
                 "question": "Is the data encrypted? Is Rerun certified?",
-                "answer": "Connections are encrypted, and so are the database and the backups. Passwords and keys stay on the client's machine and are never shown again. Rerun has no SOC 2 or ISO 27001 certification yet."
+                "answer": "Connections are encrypted, and so are the backups of the database and the archives of each machine. The disk a client's machine works on is not encrypted at rest. The passwords and keys a client saves in its Vault never leave its machine and are never shown again. Rerun has no SOC 2 or ISO 27001 certification yet."
             },
             "training": {
                 "question": "Do the AI providers train on my clients' data?",
-                "answer": "Rerun credit only goes through providers that do not train their models on it. With a subscription or a key of your own, the terms of that provider apply."
+                "answer": "Rerun credit goes through Rerun's OpenRouter account, set to reach only providers that do not train their models on what they receive. With a subscription or a key of your own, the terms of that provider apply."
             },
             "backups": {
                 "question": "Are the workspaces backed up?",
