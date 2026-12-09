@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
     "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele.",
-    "readOnlyNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citire. Va putea după următoarea actualizare."
+    "readOnlyNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citire. Va putea după următoarea actualizare.",
+    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe conturi. Deconectați mai întâi unul în workspace."
 }

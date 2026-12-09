@@ -730,6 +730,7 @@
         "change": "Thay đổi",
         "monthly": "{amount} mỗi tháng",
         "perWorkspace": "{amount} mỗi workspace, chưa gồm thuế",
+        "perWorkspaceAndApps": "{workspace} mỗi workspace và {apps} cho Ứng dụng Pro, chưa gồm thuế",
         "renews": "Gia hạn vào {date}",
         "pastDue": "Lần thanh toán gần nhất của bạn đã thất bại",
         "endsOn": "Kết thúc vào {date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {Cài} other {Cài # mẫu}}",
             "started": "Đang cài vào {name}…",
             "done": "Đã cài {count, plural, other {# coworker}} vào {name}"
+        }
+    },
+    "proApps": {
+        "title": "Ứng dụng Pro",
+        "perMonth": "{amount} mỗi tháng",
+        "save": "Lưu",
+        "discard": "Bỏ thay đổi",
+        "fewer": "Bớt một tài khoản cho {app}",
+        "more": "Thêm một tài khoản cho {app}",
+        "workspace": {
+            "connected": "Đã kết nối {accounts}/{slots, plural, other {# tài khoản}}",
+            "none": "Chưa kết nối tài khoản nào",
+            "hint": "{price} mỗi tài khoản mỗi tháng, cộng vào hóa đơn white label của bạn. Khách hàng của bạn kết nối tối đa số tài khoản này, dưới thương hiệu của bạn.",
+            "hintManual": "{price} mỗi tài khoản mỗi tháng, cộng vào hóa đơn hợp đồng của bạn. Khách hàng của bạn kết nối tối đa số tài khoản này, dưới thương hiệu của bạn."
         }
     }
 }

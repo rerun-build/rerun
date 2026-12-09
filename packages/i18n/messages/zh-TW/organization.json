@@ -730,6 +730,7 @@
         "change": "變更",
         "monthly": "每月 {amount}",
         "perWorkspace": "每個工作區 {amount}，不含稅",
+        "perWorkspaceAndApps": "每個工作區 {workspace}，Pro 應用程式 {apps}，不含稅",
         "renews": "於 {date} 續訂",
         "pastDue": "您上一筆付款失敗",
         "endsOn": "於 {date} 結束",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {安裝} other {安裝 # 個範本}}",
             "started": "正在安裝到 {name}…",
             "done": "已在 {name} 安裝 {count, plural, other {# 位同事}}"
+        }
+    },
+    "proApps": {
+        "title": "Pro 應用程式",
+        "perMonth": "每月 {amount}",
+        "save": "儲存",
+        "discard": "捨棄",
+        "fewer": "{app} 少一個帳號",
+        "more": "{app} 多一個帳號",
+        "workspace": {
+            "connected": "已連線 {accounts} / {slots, plural, other {# 個帳號}}",
+            "none": "尚未連線任何帳號",
+            "hint": "每個帳號每月 {price}，計入您的 White Label 帳單。您的客戶最多可連線這麼多帳號，使用您的品牌。",
+            "hintManual": "每個帳號每月 {price}，計入您的合約帳單。您的客戶最多可連線這麼多帳號，使用您的品牌。"
         }
     }
 }

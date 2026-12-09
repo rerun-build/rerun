@@ -730,6 +730,7 @@
         "change": "Alterar",
         "monthly": "{amount} por mês",
         "perWorkspace": "{amount} por workspace, sem impostos",
+        "perWorkspaceAndApps": "{workspace} por workspace e {apps} pelos Apps Pro, sem impostos",
         "renews": "Renova em {date}",
         "pastDue": "Seu último pagamento falhou",
         "endsOn": "Termina em {date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {Instalar} one {Instalar # template} other {Instalar # templates}}",
             "started": "Instalando em {name}…",
             "done": "{count, plural, one {# coworker instalado} other {# coworkers instalados}} em {name}"
+        }
+    },
+    "proApps": {
+        "title": "Apps Pro",
+        "perMonth": "{amount} por mês",
+        "save": "Salvar",
+        "discard": "Descartar",
+        "fewer": "Uma conta a menos para {app}",
+        "more": "Uma conta a mais para {app}",
+        "workspace": {
+            "connected": "{accounts} de {slots, plural, one {# conta conectada} other {# contas conectadas}}",
+            "none": "Nenhuma conta conectada ainda",
+            "hint": "{price} por conta por mês, somados à sua fatura white label. Seu cliente conecta até esse número de contas, com a sua marca.",
+            "hintManual": "{price} por conta por mês, somados à fatura do seu contrato. Seu cliente conecta até esse número de contas, com a sua marca."
         }
     }
 }

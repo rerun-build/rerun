@@ -730,6 +730,7 @@
         "change": "更改",
         "monthly": "每月 {amount}",
         "perWorkspace": "每个工作区 {amount}，不含税",
+        "perWorkspaceAndApps": "每个工作区 {workspace}，Pro 应用 {apps}，不含税",
         "renews": "将于 {date} 续订",
         "pastDue": "您上一次付款失败",
         "endsOn": "将于 {date} 结束",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {安装} other {安装 # 个模板}}",
             "started": "正在安装到 {name}…",
             "done": "已在 {name} 中安装 {count, plural, other {# 位同事}}"
+        }
+    },
+    "proApps": {
+        "title": "Pro 应用",
+        "perMonth": "每月 {amount}",
+        "save": "保存",
+        "discard": "放弃",
+        "fewer": "{app} 少一个账号",
+        "more": "{app} 多一个账号",
+        "workspace": {
+            "connected": "已连接 {accounts} / {slots, plural, other {# 个账号}}",
+            "none": "尚未连接任何账号",
+            "hint": "每个账号每月 {price}，计入您的白标账单。您的客户最多可连接这么多账号，使用您的品牌。",
+            "hintManual": "每个账号每月 {price}，计入您的合同账单。您的客户最多可连接这么多账号，使用您的品牌。"
         }
     }
 }

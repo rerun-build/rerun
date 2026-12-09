@@ -5,7 +5,7 @@ import type Stripe from 'stripe'
 
 import type { Database } from '@/app/api/database.types'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
-import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
+import { idOf, priceIdForAddon, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import {
     deletionDayOf,
     ENDED_SUBSCRIPTION_STATUSES,
@@ -19,11 +19,13 @@ import {
 } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME, START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
 import { savedCard, updateWithPayment, type SavedCard } from '@/ee/services/billing'
+import { proAppSlotsOf, proAppsMonthlyCents } from '@/ee/services/organization-pro-apps.service'
 import { noticeOrganizationPaymentFailed, noticeOrganizationSuspended } from '@/ee/services/organization-billing-notices.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { subscriptionColumns } from '@/ee/services/organization-signup.service'
 import { countActiveWorkspaces, resumeOrganization, suspendOrganization } from '@/ee/services/organization-workspaces.service'
 import { getAppOrigin } from '@/lib/app-origin'
+import { APP_ADDON_KEYS, ORGANIZATION_APP_SLUGS } from '@/lib/apps/types'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
 import { landingUrl } from '@/lib/site'
@@ -143,6 +145,8 @@ export type OrganizationBilling =
           seats: number
           activeWorkspaces: number
           workspaceCents: number
+          // The WhatsApp Pro and LinkedIn Pro accounts it gives its workspaces, inside `monthlyCents`.
+          proAppsCents: number
           monthlyCents: number
           periodEnd: string | null
           cancelAt: string | null
@@ -171,14 +175,15 @@ async function cardOf(row: BillingRow): Promise<SavedCard | null> {
 export async function loadOrganizationBilling({ supabase, organization }: OrganizationContext): Promise<OrganizationBilling> {
     const row = await readBillingRow(supabase, organization.id)
     if (row.billing !== 'stripe') return { mode: 'manual' }
-    const [activeWorkspaces, card] = await Promise.all([countActiveWorkspaces(supabase, row.id), cardOf(row)])
+    const [activeWorkspaces, card, proAppsCents] = await Promise.all([countActiveWorkspaces(supabase, row.id), cardOf(row), proAppsMonthlyCents(supabase, row.id)])
     return {
         mode: 'stripe',
         status: organizationBillingStatus({ subscriptionStatus: row.subscription_status, cancelAt: row.cancel_at, endedAt: row.ended_at }),
         seats: row.max_workspaces,
         activeWorkspaces,
         workspaceCents: whiteLabelWorkspaceCents(row.max_workspaces),
-        monthlyCents: whiteLabelMonthlyCents(row.max_workspaces),
+        proAppsCents,
+        monthlyCents: whiteLabelMonthlyCents(row.max_workspaces) + proAppsCents,
         periodEnd: row.current_period_end,
         cancelAt: row.cancel_at,
         endedAt: row.ended_at,
@@ -217,7 +222,7 @@ export type SeatsQuote = {
     direction: 'up' | 'down'
     // A raise is charged now, prorated, tax included; a cut charges nothing now.
     dueNowCents: number
-    // Before tax.
+    // Before tax, with the Pro apps accounts it gives.
     nextMonthlyCents: number
     periodEnd: string | null
 }
@@ -236,7 +241,7 @@ export async function quoteOrganizationSeats(ctx: OrganizationContext, seats: nu
         })
         dueNowCents = Math.max(preview.amount_due ?? preview.total, 0)
     }
-    return { seats, direction, dueNowCents, nextMonthlyCents: whiteLabelMonthlyCents(seats), periodEnd: row.current_period_end }
+    return { seats, direction, dueNowCents, nextMonthlyCents: whiteLabelMonthlyCents(seats) + (await proAppsMonthlyCents(ctx.supabase, row.id)), periodEnd: row.current_period_end }
 }
 
 export type SeatsChange = { paymentClientSecret: string | null }
@@ -311,13 +316,16 @@ export async function createOrganizationRenewalCheckout(ctx: OrganizationContext
     const floor = Math.max(WHITE_LABEL_MIN_WORKSPACES, activeWorkspaces)
     if (!Number.isInteger(workspaces) || workspaces < floor || workspaces > WHITE_LABEL_SELF_SERVE_MAX) throw new AppError('organizationWorkspaceCount', { min: floor, max: WHITE_LABEL_SELF_SERVE_MAX })
 
+    // The accounts it gave its workspaces come back with them, paid with the renewal.
+    const proApps = await proAppSlotsOf(supabase, row.id)
+    const proAppLines = ORGANIZATION_APP_SLUGS.filter(slug => proApps[slug] > 0).map(slug => ({ price: priceIdForAddon(APP_ADDON_KEYS[slug]), quantity: proApps[slug] }))
     const metadata = organizationCheckoutMetadata({ userId, name: row.name, slug: organization.slug, workspaces, termsVersion: WHITE_LABEL_TERMS_VERSION, locale: await requestLocale(), organizationId: row.id })
     const origin = await getAppOrigin()
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',
         ...(row.stripe_customer_id ? { customer: row.stripe_customer_id, customer_update: { address: 'auto', name: 'auto' } } : { customer_email: ctx.userEmail ?? undefined }),
         client_reference_id: userId,
-        line_items: [{ price: whiteLabelPriceId(), quantity: workspaces }],
+        line_items: [{ price: whiteLabelPriceId(), quantity: workspaces }, ...proAppLines],
         payment_method_types: ['card'],
         billing_address_collection: 'required',
         automatic_tax: { enabled: true },

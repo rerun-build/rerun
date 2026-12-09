@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "请至少允许一个模型。",
     "modelNotAllowed": "您的组织未在此工作区提供该模型。",
     "organizationModelUnknown": "OpenRouter 没有名为 {model} 的模型。请检查名称。",
-    "readOnlyNeedsUpdate": "您工作区的机器暂时无法将同事限制为只读，下次更新后即可。"
+    "readOnlyNeedsUpdate": "您工作区的机器暂时无法将同事限制为只读，下次更新后即可。",
+    "proAppsBelowAccounts": "此工作区已使用更多账号。请先在工作区中断开一个账号。"
 }

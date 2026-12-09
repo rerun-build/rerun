@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
     "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם.",
-    "readOnlyNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להגביל עמית לקריאה בלבד. היא תוכל בעדכון הבא שלה."
+    "readOnlyNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להגביל עמית לקריאה בלבד. היא תוכל בעדכון הבא שלה.",
+    "proAppsBelowAccounts": "ב-workspace הזה כבר יש יותר חשבונות. נתקו קודם חשבון אחד ב-workspace."
 }

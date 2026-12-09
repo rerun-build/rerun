@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "少なくとも1つのモデルを許可してください。",
     "modelNotAllowed": "組織はこのワークスペースでこのモデルを提供していません。",
     "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。",
-    "readOnlyNeedsUpdate": "このワークスペースのマシンは、まだコワーカーを読み取りだけに制限できません。次回のアップデートで可能になります。"
+    "readOnlyNeedsUpdate": "このワークスペースのマシンは、まだコワーカーを読み取りだけに制限できません。次回のアップデートで可能になります。",
+    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上のアカウントを使用しています。先にワークスペースでアカウントを1つ切断してください。"
 }

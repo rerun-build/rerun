@@ -1,6 +1,6 @@
 'use server'
 
-import { ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
+import { ADDON_MAX_QUANTITIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -17,6 +17,7 @@ import { loadOrganizationOverview, type OrganizationOverview } from '@/ee/servic
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess, type WorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
+import { loadWorkspaceProApps, saveWorkspaceProApps, type ProAppSlots, type WorkspaceProAppsView } from '@/ee/services/organization-pro-apps.service'
 import { RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { loadOrganizationBrandSettings, updateOrganizationBrand, type OrganizationBrandSettings } from '@/ee/services/organization-settings.service'
 import { hostCoworkerImage, ORGANIZATION_IMAGE_FOLDERS } from '@/ee/services/organization-coworker-images.service'
@@ -57,6 +58,8 @@ const hostnameSchema = z.string().max(300)
 const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATION_CREDIT_MIN_USD).max(ORGANIZATION_CREDIT_MAX_USD), workspaceId: workspaceIdSchema.optional() })
 const stripeIdSchema = z.string().trim().min(1).max(200)
 const seqSchema = z.number().int().positive().optional()
+const proAppSlotSchema = z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot)
+const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema })
 const newApiKeySchema = z.object({ name: z.string().max(1_000), access: z.enum(ORGANIZATION_API_ACCESS), expiresInDays: z.number().int().positive().nullable() })
 
 // What a person in an agency reads is one of ours: a database or a machine error stays in the logs.
@@ -520,6 +523,25 @@ export async function saveWorkspaceAccessAction(workspaceId: number, settings: W
     try {
         const ctx = await requireActiveOrganization()
         return { ok: true, access: await saveWorkspaceAccess(ctx, workspaceIdSchema.parse(workspaceId), workspaceSettingsSchema.nullable().parse(settings)) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function loadWorkspaceProAppsAction(workspaceId: number): Promise<Result<{ proApps: WorkspaceProAppsView }>> {
+    try {
+        return { ok: true, proApps: await loadWorkspaceProApps(await requireOrganizationContext(), workspaceIdSchema.parse(workspaceId)) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+// The accounts it gives a workspace are billed to the organization: owners only. `requestId` is minted
+// once per save, so a retry of the same click charges once.
+export async function saveWorkspaceProAppsAction(workspaceId: number, slots: ProAppSlots, requestId: string): Promise<Result<{ proApps: WorkspaceProAppsView }>> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        return { ok: true, proApps: await saveWorkspaceProApps(ctx, workspaceIdSchema.parse(workspaceId), proAppSlotsSchema.parse(slots), uuidSchema.parse(requestId)) }
     } catch (err) {
         return refused(err)
     }

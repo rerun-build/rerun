@@ -15,7 +15,7 @@ export function whiteLabelPriceId(): string {
     return id
 }
 
-export function isWhiteLabelPriceId(priceId: string | null | undefined): boolean {
+function isWhiteLabelPriceId(priceId: string | null | undefined): boolean {
     return !!priceId && priceId === process.env[PRICE_ENV]
 }
 
@@ -30,17 +30,19 @@ export function isOrganizationCheckoutSession(session: Pick<Stripe.Checkout.Sess
     return session.metadata?.kind === ORGANIZATION_SUBSCRIPTION_KIND
 }
 
+// The items of the WhatsApp Pro and LinkedIn Pro accounts an organization gives its workspaces, told
+// apart from its seats by their metadata (organization-pro-apps.service).
+export const PRO_APP_ITEM_KIND = 'organization_pro_app'
+
 // How many workspaces the subscription pays for: its white label item. A subscription opened by hand
-// with another price counts its first item.
+// with another price counts its first item that is not an app's accounts.
 export function seatsOfSubscription(subscription: Pick<Stripe.Subscription, 'items'>): number {
-    const items = subscription.items?.data ?? []
-    const item = items.find(candidate => isWhiteLabelPriceId(candidate.price?.id)) ?? items[0]
-    return item?.quantity ?? 0
+    return seatItemOf(subscription)?.quantity ?? 0
 }
 
 export function seatItemOf(subscription: Pick<Stripe.Subscription, 'items'>): Stripe.SubscriptionItem | null {
     const items = subscription.items?.data ?? []
-    return items.find(candidate => isWhiteLabelPriceId(candidate.price?.id)) ?? items[0] ?? null
+    return items.find(candidate => isWhiteLabelPriceId(candidate.price?.id)) ?? items.find(candidate => candidate.metadata?.kind !== PRO_APP_ITEM_KIND) ?? null
 }
 
 // A new organization, or the renewal of one whose subscription ended (`organizationId`).

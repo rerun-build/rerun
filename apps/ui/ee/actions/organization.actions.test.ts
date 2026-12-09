@@ -101,13 +101,15 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     saveOrganizationModelsAction: { args: () => [{ monthlyCapUsd: 50 }], min: 'owner', workspace: false },
     loadWorkspaceModelsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceModelsAction: { args: id => [id, { settings: null }], min: 'owner', workspace: true },
+    loadWorkspaceProAppsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
+    saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0 }, REQUEST], min: 'owner', workspace: true },
 }
 // Open to whoever holds the link, and to the person it was sent to.
 const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationInvitationAction']
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')

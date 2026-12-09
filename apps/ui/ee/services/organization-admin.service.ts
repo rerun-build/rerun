@@ -11,6 +11,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { slugProblem } from '@/ee/lib/organizations/slugs'
 import { readOrganization, requireOrganizationWorkspace, toOrganizationRole, type OrganizationContext, type OrganizationRow } from '@/ee/services/organization-context.service'
 import { reserveBalanceMicros, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
+import { clearGivenSlots, resyncOrganizationAppItems } from '@/ee/services/organization-pro-apps.service'
 import { removeStaffFromWorkspace } from '@/ee/services/organization-staff.service'
 import { inviteTeamMember, revokeTeamInvitation, setTeamMemberRole } from '@/ee/services/organization-team.service'
 import { assertMachineIdle } from '@/app/api/_services/workspace-deletion.service'
@@ -321,6 +322,7 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
         if (restoreError) console.error('[organizations] a refused workspace stayed in the organization', { workspaceId, restoreError })
         throw err
     }
+    await clearGivenSlots(supabase, workspaceId)
     await startRunning(before)
 }
 
@@ -351,5 +353,7 @@ export async function detachWorkspace(ctx: OrganizationContext, workspaceId: num
     if (error) throw new Error(error.message)
 
     await removeStaffFromWorkspace(supabase, workspaceId)
+    // The accounts it gave this workspace leave its bill.
+    await resyncOrganizationAppItems(supabase, organization.id)
     await requestAgentActivationSync(await reconcileAgentActivation(workspaceId))
 }

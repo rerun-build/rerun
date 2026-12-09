@@ -730,6 +730,7 @@
         "change": "Wijzigen",
         "monthly": "{amount} per maand",
         "perWorkspace": "{amount} per workspace, excl. btw",
+        "perWorkspaceAndApps": "{workspace} per workspace en {apps} voor Pro-apps, excl. btw",
         "renews": "Wordt verlengd op {date}",
         "pastDue": "Je laatste betaling is mislukt",
         "endsOn": "Eindigt op {date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {Installeren} one {# template installeren} other {# templates installeren}}",
             "started": "Installeren in {name}…",
             "done": "{count, plural, one {# coworker geïnstalleerd} other {# coworkers geïnstalleerd}} in {name}"
+        }
+    },
+    "proApps": {
+        "title": "Pro-apps",
+        "perMonth": "{amount} per maand",
+        "save": "Opslaan",
+        "discard": "Verwerpen",
+        "fewer": "Eén account minder voor {app}",
+        "more": "Eén account meer voor {app}",
+        "workspace": {
+            "connected": "{accounts} van {slots, plural, one {# account} other {# accounts}} gekoppeld",
+            "none": "Nog geen account gekoppeld",
+            "hint": "{price} per account per maand, bovenop je white label-factuur. Je klant koppelt tot dit aantal accounts, onder jouw merk.",
+            "hintManual": "{price} per account per maand, bovenop de factuur van je contract. Je klant koppelt tot dit aantal accounts, onder jouw merk."
         }
     }
 }

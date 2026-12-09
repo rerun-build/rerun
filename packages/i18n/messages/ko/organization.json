@@ -730,6 +730,7 @@
         "change": "변경",
         "monthly": "월 {amount}",
         "perWorkspace": "워크스페이스당 {amount}, 세금 별도",
+        "perWorkspaceAndApps": "워크스페이스당 {workspace}, Pro 앱 {apps}, 세금 별도",
         "renews": "{date} 갱신",
         "pastDue": "마지막 결제에 실패했어요",
         "endsOn": "{date} 종료",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {설치} other {템플릿 #개 설치}}",
             "started": "{name}에 설치 중…",
             "done": "{name}에 {count, plural, other {동료 #명 설치됨}}"
+        }
+    },
+    "proApps": {
+        "title": "Pro 앱",
+        "perMonth": "월 {amount}",
+        "save": "저장",
+        "discard": "버리기",
+        "fewer": "{app} 계정 1개 줄이기",
+        "more": "{app} 계정 1개 늘리기",
+        "workspace": {
+            "connected": "{slots, plural, other {계정 #개}} 중 {accounts}개 연결됨",
+            "none": "아직 연결된 계정이 없습니다",
+            "hint": "계정당 월 {price}이며 화이트 라벨 청구서에 추가됩니다. 고객은 이 수만큼의 계정을 귀사 브랜드로 연결할 수 있습니다.",
+            "hintManual": "계정당 월 {price}이며 계약 청구서에 추가됩니다. 고객은 이 수만큼의 계정을 귀사 브랜드로 연결할 수 있습니다."
         }
     }
 }

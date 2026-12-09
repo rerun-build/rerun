@@ -730,6 +730,7 @@
         "change": "تغيير",
         "monthly": "{amount} شهريًا",
         "perWorkspace": "{amount} لكل مساحة عمل، دون احتساب الضرائب",
+        "perWorkspaceAndApps": "{workspace} لكل مساحة عمل و{apps} لتطبيقات Pro، دون احتساب الضرائب",
         "renews": "يتجدد في {date}",
         "pastDue": "فشلت آخر دفعة لك",
         "endsOn": "ينتهي في {date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {تثبيت} zero {تثبيت} one {تثبيت قالب واحد} two {تثبيت قالبين} few {تثبيت # قوالب} many {تثبيت # قالبًا} other {تثبيت # قالب}}",
             "started": "جارٍ التثبيت في {name}…",
             "done": "{count, plural, zero {لم يُثبَّت أي زميل} one {ثُبّت زميل واحد} two {ثُبّت زميلان} few {ثُبّت # زملاء} many {ثُبّت # زميلًا} other {ثُبّت # زميل}} في {name}"
+        }
+    },
+    "proApps": {
+        "title": "تطبيقات Pro",
+        "perMonth": "{amount} شهريًا",
+        "save": "حفظ",
+        "discard": "تجاهل",
+        "fewer": "حساب أقل لـ {app}",
+        "more": "حساب أكثر لـ {app}",
+        "workspace": {
+            "connected": "{accounts} من {slots, plural, zero {# حساب} one {حساب واحد} two {حسابين} few {# حسابات} many {# حسابًا} other {# حساب}} متصل",
+            "none": "لا يوجد حساب متصل بعد",
+            "hint": "{price} لكل حساب شهريًا، يُضاف إلى فاتورة White label. يربط عميلك هذا العدد من الحسابات كحد أقصى، تحت علامتك.",
+            "hintManual": "{price} لكل حساب شهريًا، يُضاف إلى فاتورة عقدك. يربط عميلك هذا العدد من الحسابات كحد أقصى، تحت علامتك."
         }
     }
 }

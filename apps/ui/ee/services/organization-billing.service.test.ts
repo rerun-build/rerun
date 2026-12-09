@@ -145,6 +145,21 @@ describe('keeping the subscription in step', () => {
         await expect(billing.createOrganizationRenewalCheckout(ctx(), 10)).rejects.toMatchObject({ code: 'organizationSuspended' })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
     })
+
+    it('renews the Pro apps accounts its workspaces were given along with them', async () => {
+        open(paidOrganization({ subscription_status: 'canceled', ended_at: '2026-11-01T00:00:00.000Z' }))
+        world.rows('workspace_apps').push({ workspace_id: CLIENT, app_slug: 'whatsapp', slots: 2, status: 'active' }, { workspace_id: CLIENT, app_slug: 'linkedin', slots: 0, status: 'active' })
+        vi.mocked(mocks.stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.test/renew' } as never)
+
+        await billing.createOrganizationRenewalCheckout(ctx(), 10)
+
+        expect(vi.mocked(mocks.stripe.checkout.sessions.create).mock.calls[0][0]).toMatchObject({
+            line_items: [
+                { price: PRICE, quantity: 10 },
+                { price: 'price_whatsapp_slot', quantity: 2 },
+            ],
+        })
+    })
 })
 
 describe('the invoices', () => {

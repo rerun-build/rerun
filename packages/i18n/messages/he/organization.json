@@ -730,6 +730,7 @@
         "change": "לשנות",
         "monthly": "{amount} לחודש",
         "perWorkspace": "{amount} לכל סביבת עבודה, לא כולל מסים",
+        "perWorkspaceAndApps": "{workspace} לכל סביבת עבודה ו־{apps} לאפליקציות Pro, לא כולל מסים",
         "renews": "מתחדש ב-{date}",
         "pastDue": "התשלום האחרון שלך נכשל",
         "endsOn": "מסתיים ב-{date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {להתקין} one {להתקין תבנית אחת} two {להתקין # תבניות} other {להתקין # תבניות}}",
             "started": "ההתקנה ב-{name} מתבצעת…",
             "done": "{count, plural, one {עמית אחד הותקן} two {# עמיתים הותקנו} other {# עמיתים הותקנו}} ב-{name}"
+        }
+    },
+    "proApps": {
+        "title": "אפליקציות Pro",
+        "perMonth": "{amount} לחודש",
+        "save": "לשמור",
+        "discard": "לבטל",
+        "fewer": "חשבון אחד פחות עבור {app}",
+        "more": "חשבון אחד נוסף עבור {app}",
+        "workspace": {
+            "connected": "{accounts} מתוך {slots, plural, one {חשבון אחד} two {2 חשבונות} other {# חשבונות}} מחוברים",
+            "none": "עדיין אין חשבון מחובר",
+            "hint": "{price} לחשבון לחודש, נוסף לחשבונית ה-White label שלכם. הלקוח שלכם מחבר עד מספר החשבונות הזה, תחת המותג שלכם.",
+            "hintManual": "{price} לחשבון לחודש, נוסף לחשבונית החוזה שלכם. הלקוח שלכם מחבר עד מספר החשבונות הזה, תחת המותג שלכם."
         }
     }
 }

@@ -116,6 +116,13 @@ describe('opening a paid organization', () => {
         expect(mocks.announce).not.toHaveBeenCalled()
     })
 
+    it('puts the Pro apps accounts its workspaces were given back on the renewed subscription', async () => {
+        ended()
+        world.rows('workspace_apps').push({ workspace_id: CLIENT, app_slug: 'whatsapp', slots: 2, status: 'active' })
+        await renewal()
+        expect(mocks.stripe.subscriptions.update).toHaveBeenCalledWith('sub_new', { items: [{ price: 'price_whatsapp_slot', quantity: 2, metadata: { kind: 'organization_pro_app' } }], proration_behavior: 'none' }, undefined)
+    })
+
     it('takes the renewal of an organization Rerun holds, and leaves it suspended', async () => {
         ended({ suspended_by: 'rerun' })
         await renewal()

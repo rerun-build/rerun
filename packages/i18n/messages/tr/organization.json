@@ -730,6 +730,7 @@
         "change": "Değiştir",
         "monthly": "Aylık {amount}",
         "perWorkspace": "Çalışma alanı başına {amount}, vergiler hariç",
+        "perWorkspaceAndApps": "Çalışma alanı başına {workspace} ve Pro uygulamalar için {apps}, vergiler hariç",
         "renews": "{date} tarihinde yenilenir",
         "pastDue": "Son ödemeniz başarısız oldu",
         "endsOn": "{date} tarihinde sona erer",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {Yükle} one {# şablon yükle} other {# şablon yükle}}",
             "started": "Yükleniyor: {name}…",
             "done": "{count, plural, one {# coworker yüklendi} other {# coworker yüklendi}}: {name}"
+        }
+    },
+    "proApps": {
+        "title": "Pro uygulamalar",
+        "perMonth": "Ayda {amount}",
+        "save": "Kaydet",
+        "discard": "Vazgeç",
+        "fewer": "{app} için bir hesap az",
+        "more": "{app} için bir hesap fazla",
+        "workspace": {
+            "connected": "{slots, plural, one {# hesabın} other {# hesabın}} {accounts} tanesi bağlı",
+            "none": "Henüz bağlı hesap yok",
+            "hint": "Hesap başına ayda {price}, white label faturanıza eklenir. Müşteriniz bu sayıya kadar hesabı markanız altında bağlar.",
+            "hintManual": "Hesap başına ayda {price}, sözleşme faturanıza eklenir. Müşteriniz bu sayıya kadar hesabı markanız altında bağlar."
         }
     }
 }

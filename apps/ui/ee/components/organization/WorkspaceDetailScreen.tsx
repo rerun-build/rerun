@@ -12,6 +12,7 @@ import {
     inviteOrganizationWorkspaceMemberAction,
     listOrganizationWorkspaceMembersAction,
     loadOrganizationWorkspaceAction,
+    loadWorkspaceProAppsAction,
     openOrganizationWorkspaceAction,
     readOrganizationWorkspaceInvitationUrlAction,
     removeOrganizationWorkspaceMemberAction,
@@ -19,6 +20,7 @@ import {
     restartOrganizationWorkspaceAction,
     restoreOrganizationWorkspaceAction,
     revokeOrganizationWorkspaceInvitationAction,
+    saveWorkspaceProAppsAction,
     setOrganizationWorkspaceMemberRoleAction,
     takeBackOrganizationCreditAction,
 } from '@/ee/actions/organization.actions'
@@ -26,6 +28,11 @@ import { installOrganizationTemplatesAction } from '@/ee/actions/organization-te
 import { creditBalance, type CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
 import type { OrganizationWorkspaceDetail } from '@/ee/services/organization-workspaces.service'
+import { ReadError } from '@/components/ui/read-error'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useActionRead } from '@/hooks/useActionRead'
+import { RefusalError } from '@/hooks/useErrorText'
+import { randomUuid } from '@/lib/random-uuid'
 import { clearTabWorkspace, readTabWorkspace } from '@/lib/workspace/tab-workspace'
 import { enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 
@@ -33,6 +40,8 @@ import { attempt } from './attempt'
 import { consoleMachineOf, consoleMembersOf, consoleWorkspaceOf, type WorkspacePeople } from './console-data'
 import { useConsole, useWriteBlock } from './ConsoleProvider'
 import { useBlockReason } from './useBlockReason'
+import { WorkspaceProApps } from './ProApps'
+import { Section } from './parts'
 import { WorkspaceAccess } from './WorkspaceAccess'
 import { consoleStatusOf, isBusy, type CreditTransfer, type WriteBlock } from './types'
 import { useConsoleChange } from './useConsoleChange'
@@ -125,6 +134,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
             machine={consoleMachineOf(workspace)}
             access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
             models={<ModelsOfWorkspace workspaceId={workspace.id} />}
+            proApps={<ProAppsOfWorkspace workspaceId={workspace.id} />}
             usage={
                 <Suspense fallback={<WorkspaceUsage balance={null} usage={null} />}>
                     <SpentCredit usage={usage} usedMicros={workspace.usedMicros} leftMicros={workspace.leftMicros} />
@@ -182,4 +192,27 @@ function AccessOfWorkspace({ workspaceId, block }: { workspaceId: number; block:
 // Its models spend the organization's money: owners only, like the Models page.
 function ModelsOfWorkspace({ workspaceId }: { workspaceId: number }) {
     return <WorkspaceModels workspaceId={workspaceId} blockReason={useBlockReason(useWriteBlock('owner'))} />
+}
+
+// The accounts it gives the workspace are billed to the organization: owners only, like its models.
+function ProAppsOfWorkspace({ workspaceId }: { workspaceId: number }) {
+    const t = useTranslations('organization.proApps')
+    const blockReason = useBlockReason(useWriteBlock('owner'))
+    const read = useActionRead(String(workspaceId), async () => {
+        const result = await loadWorkspaceProAppsAction(workspaceId)
+        if (!result.ok) throw new RefusalError(result)
+        return result.proApps
+    })
+    if (!read.data)
+        return (
+            <Section title={t('title')}>
+                <div className="pt-4">{read.error ? <ReadError error={read.error} onRetry={read.retry} /> : <Skeleton className="h-28 w-full rounded-md" />}</div>
+            </Section>
+        )
+    const save = async (slots: Parameters<typeof saveWorkspaceProAppsAction>[1]) => {
+        const result = await saveWorkspaceProAppsAction(workspaceId, slots, randomUuid())
+        if (result.ok) read.update(() => result.proApps)
+        return result
+    }
+    return <WorkspaceProApps apps={read.data.apps} slotCents={read.data.slotCents} manual={read.data.manual} blockReason={blockReason} onSave={save} />
 }

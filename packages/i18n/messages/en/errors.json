@@ -88,7 +88,8 @@
         "organizationModelUnknown": "An agency typed the id of an AI model that OpenRouter does not list. {model} is that id, like anthropic/claude-sonnet-4.5: keep it as it is.",
         "twoStepSetupUncertain": "Shown when turning two-step verification on failed half way and could not be undone: the account may ask for a second step the person never got backup codes for, so they must reach support before signing out.",
         "coworkerSwitchedOffByHand": "Shown in the chat when someone sends a message to a coworker a member switched off by hand.",
-        "coworkerInactiveNoSlot": "Shown in the chat when someone sends a message to a coworker the plan switched off because it has no free coworker slot."
+        "coworkerInactiveNoSlot": "Shown in the chat when someone sends a message to a coworker the plan switched off because it has no free coworker slot.",
+        "proAppsBelowAccounts": "Said to an agency that tries to give a client workspace fewer WhatsApp/LinkedIn accounts than the client has already connected."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -841,5 +842,6 @@
     "organizationModelKeyMissing": "Add an OpenRouter key before using it.",
     "workspaceModelsNoneAllowed": "Allow at least one model.",
     "modelNotAllowed": "Your organization does not offer this model in this workspace.",
-    "organizationModelUnknown": "OpenRouter has no model named {model}. Check its name."
+    "organizationModelUnknown": "OpenRouter has no model named {model}. Check its name.",
+    "proAppsBelowAccounts": "This workspace already uses more accounts than that. Disconnect one in the workspace first."
 }

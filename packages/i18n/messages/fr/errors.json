@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "Autorisez au moins un modèle.",
     "modelNotAllowed": "Votre organisation ne propose pas ce modèle dans ce workspace.",
     "organizationModelUnknown": "OpenRouter n'a aucun modèle nommé {model}. Vérifiez son nom.",
-    "readOnlyNeedsUpdate": "La machine de votre workspace ne peut pas encore limiter un coworker à la lecture. Elle le pourra après sa prochaine mise à jour."
+    "readOnlyNeedsUpdate": "La machine de votre workspace ne peut pas encore limiter un coworker à la lecture. Elle le pourra après sa prochaine mise à jour.",
+    "proAppsBelowAccounts": "Ce workspace utilise déjà plus de comptes. Déconnectez-en un dans le workspace d'abord."
 }

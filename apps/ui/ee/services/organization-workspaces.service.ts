@@ -15,6 +15,7 @@ import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorksp
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { pendingInvitationUrl } from '@/ee/services/organization-members.service'
+import { resyncOrganizationAppItems } from '@/ee/services/organization-pro-apps.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
 import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
@@ -326,6 +327,7 @@ async function updateWorkspace(supabase: Client, workspaceId: number, update: Wo
 export async function archiveOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
     await requireOrganizationWorkspace(ctx, workspaceId)
     await updateWorkspace(ctx.supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: new Date().toISOString() })
+    await resyncOrganizationAppItems(ctx.supabase, ctx.organization.id)
     await stopRunning(workspaceId)
 }
 
@@ -343,6 +345,7 @@ export async function restoreOrganizationWorkspace(ctx: OrganizationContext, wor
         await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at })
         throw err
     }
+    await resyncOrganizationAppItems(supabase, organization.id)
     await startRunning(workspace)
 }
 
@@ -376,6 +379,7 @@ export async function deleteOrganizationWorkspace(ctx: OrganizationContext, work
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
     await assertMachineIdle(supabase, workspaceId)
     await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at ?? new Date().toISOString() })
+    await resyncOrganizationAppItems(supabase, ctx.organization.id)
 
     await shutDownWorkspace(supabase, workspace)
     // After the machine, which could still have spent some.

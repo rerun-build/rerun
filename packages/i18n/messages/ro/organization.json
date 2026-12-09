@@ -730,6 +730,7 @@
         "change": "Modificați",
         "monthly": "{amount} pe lună",
         "perWorkspace": "{amount} per spațiu de lucru, fără taxe",
+        "perWorkspaceAndApps": "{workspace} per spațiu de lucru și {apps} pentru Aplicații Pro, fără taxe",
         "renews": "Se reînnoiește pe {date}",
         "pastDue": "Ultima plată a eșuat",
         "endsOn": "Se încheie pe {date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {Instalați} one {Instalați # șablon} few {Instalați # șabloane} other {Instalați # de șabloane}}",
             "started": "Se instalează în {name}…",
             "done": "{count, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în {name}"
+        }
+    },
+    "proApps": {
+        "title": "Aplicații Pro",
+        "perMonth": "{amount} pe lună",
+        "save": "Salvați",
+        "discard": "Renunțați",
+        "fewer": "Un cont în minus pentru {app}",
+        "more": "Un cont în plus pentru {app}",
+        "workspace": {
+            "connected": "{accounts} din {slots, plural, one {# cont conectat} few {# conturi conectate} other {# de conturi conectate}}",
+            "none": "Niciun cont conectat încă",
+            "hint": "{price} pe cont pe lună, adăugat la factura white label. Clientul dvs. conectează până la acest număr de conturi, sub marca dvs.",
+            "hintManual": "{price} pe cont pe lună, adăugat la factura contractului dvs. Clientul dvs. conectează până la acest număr de conturi, sub marca dvs."
         }
     }
 }

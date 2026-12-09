@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { MinusIcon, PlusIcon } from '@/lib/icons'
 
-type CountStepperProps = { id?: string; value: number; min: number; max: number; labels: { fewer: string; more: string }; onChange: (value: number) => void }
+type CountStepperProps = { id?: string; value: number; min: number; max: number; disabled?: boolean; labels: { fewer: string; more: string }; onChange: (value: number) => void }
 
 // A whole number between two bounds: typed, or one at a time. What is typed out of bounds is brought
 // back in when the field is left.
-export function CountStepper({ id, value, min, max, labels, onChange }: CountStepperProps) {
+export function CountStepper({ id, value, min, max, disabled = false, labels, onChange }: CountStepperProps) {
     const [typed, setTyped] = useState<string | null>(null)
     const clamp = (count: number) => Math.min(max, Math.max(min, Math.round(count) || min))
     const set = (count: number) => {
@@ -19,12 +19,13 @@ export function CountStepper({ id, value, min, max, labels, onChange }: CountSte
     }
     return (
         <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" size="icon" aria-label={labels.fewer} disabled={value <= min} onClick={() => set(value - 1)}>
+            <Button type="button" variant="outline" size="icon" aria-label={labels.fewer} disabled={disabled || value <= min} onClick={() => set(value - 1)}>
                 <MinusIcon />
             </Button>
             <Input
                 id={id}
                 inputMode="numeric"
+                disabled={disabled}
                 className="w-20 text-center tabular-nums"
                 value={typed ?? String(value)}
                 onChange={event => {
@@ -35,7 +36,7 @@ export function CountStepper({ id, value, min, max, labels, onChange }: CountSte
                 }}
                 onBlur={() => set(Number(typed ?? value))}
             />
-            <Button type="button" variant="outline" size="icon" aria-label={labels.more} disabled={value >= max} onClick={() => set(value + 1)}>
+            <Button type="button" variant="outline" size="icon" aria-label={labels.more} disabled={disabled || value >= max} onClick={() => set(value + 1)}>
                 <PlusIcon />
             </Button>
         </div>

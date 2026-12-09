@@ -730,6 +730,7 @@
         "change": "Ändern",
         "monthly": "{amount} pro Monat",
         "perWorkspace": "{amount} pro Workspace, zzgl. Steuern",
+        "perWorkspaceAndApps": "{workspace} pro Workspace und {apps} für Pro-Apps, zzgl. Steuern",
         "renews": "Verlängert sich am {date}",
         "pastDue": "Deine letzte Zahlung ist fehlgeschlagen",
         "endsOn": "Endet am {date}",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {Installieren} one {# Vorlage installieren} other {# Vorlagen installieren}}",
             "started": "Wird in {name} installiert…",
             "done": "{count, plural, one {# Coworker installiert} other {# Coworker installiert}} in {name}"
+        }
+    },
+    "proApps": {
+        "title": "Pro-Apps",
+        "perMonth": "{amount} pro Monat",
+        "save": "Speichern",
+        "discard": "Verwerfen",
+        "fewer": "Ein Konto weniger für {app}",
+        "more": "Ein Konto mehr für {app}",
+        "workspace": {
+            "connected": "{accounts} von {slots, plural, one {# Konto} other {# Konten}} verbunden",
+            "none": "Noch kein Konto verbunden",
+            "hint": "{price} pro Konto und Monat, zusätzlich zu deiner White-Label-Rechnung. Dein Kunde verbindet bis zu so viele Konten, unter deiner Marke.",
+            "hintManual": "{price} pro Konto und Monat, zusätzlich zur Rechnung deines Vertrags. Dein Kunde verbindet bis zu so viele Konten, unter deiner Marke."
         }
     }
 }

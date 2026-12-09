@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "Hãy cho phép ít nhất một model.",
     "modelNotAllowed": "Tổ chức của bạn không cung cấp model này trong workspace này.",
     "organizationModelUnknown": "OpenRouter không có model nào tên {model}. Hãy kiểm tra lại tên.",
-    "readOnlyNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở chế độ chỉ đọc. Máy sẽ làm được sau bản cập nhật tiếp theo."
+    "readOnlyNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở chế độ chỉ đọc. Máy sẽ làm được sau bản cập nhật tiếp theo.",
+    "proAppsBelowAccounts": "Workspace này đang dùng nhiều tài khoản hơn mức đó. Hãy ngắt kết nối một tài khoản trong workspace trước."
 }

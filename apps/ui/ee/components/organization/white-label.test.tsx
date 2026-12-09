@@ -38,6 +38,7 @@ describe('the console’s Billing', () => {
         seats: 10,
         activeWorkspaces: 7,
         workspaceCents: 1500,
+        proAppsCents: 0,
         monthlyCents: 15_000,
         periodEnd: '2027-01-01T00:00:00.000Z',
         cancelAt: null,
@@ -56,6 +57,12 @@ describe('the console’s Billing', () => {
         expect(text()).toContain('Renews on')
         expect(text()).toContain('Visa ending in 4242')
         expect(button('Change')!.disabled).toBe(false)
+    })
+
+    it('splits the total between its workspaces and the Pro apps accounts it gives', async () => {
+        await render(<BillingView billing={stripe({ proAppsCents: 2_700, monthlyCents: 17_700 })} block={null} {...handlers()} />)
+        expect(text()).toContain('$177 per month')
+        expect(text()).toContain('$15 per workspace and $27 for Pro apps')
     })
 
     it('says an organization billed by hand is', async () => {

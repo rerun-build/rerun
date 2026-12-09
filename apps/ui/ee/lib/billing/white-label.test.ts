@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { organizationBillingStatus, readOrganizationCheckoutMetadata } from './white-label'
+import { organizationBillingStatus, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, seatsOfSubscription } from './white-label'
 
 describe('organizationBillingStatus', () => {
     it.each([
@@ -24,5 +24,15 @@ describe('the metadata of a checkout', () => {
 
     it.each([{ ...subscription, workspaces: '61' }, { ...subscription, kind: 'lifetime_deal' }, { ...subscription, user_id: '' }])('refuses %j', metadata => {
         expect(readOrganizationCheckoutMetadata(metadata)).toBeNull()
+    })
+})
+
+describe('seatsOfSubscription', () => {
+    const appItem = { price: { id: 'price_whatsapp_slot' }, quantity: 7, metadata: { kind: PRO_APP_ITEM_KIND } }
+    const seatItem = { price: { id: 'price_by_hand' }, quantity: 4, metadata: {} }
+
+    // Opened by hand with another price, then given accounts: the first item is no longer the seats.
+    it('never counts the accounts an organization gives as its workspaces', () => {
+        expect(seatsOfSubscription({ items: { data: [appItem, seatItem] } } as never)).toBe(4)
     })
 })

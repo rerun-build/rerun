@@ -16,6 +16,7 @@ const actions = vi.hoisted(() => Object.fromEntries(
         'takeBackOrganizationCreditAction', 'listOrganizationTeamAction', 'inviteOrganizationTeamMemberAction', 'revokeOrganizationTeamInvitationAction', 'setOrganizationTeamRoleAction', 'removeOrganizationTeamMemberAction',
         'loadOrganizationBrandAction', 'updateOrganizationBrandAction', 'listOrganizationDomainsAction', 'addOrganizationDomainAction', 'checkOrganizationDomainAction', 'removeOrganizationDomainAction',
         'buyOrganizationCreditAction', 'confirmOrganizationCreditCheckoutAction', 'loadWorkspaceAccessAction', 'saveWorkspaceAccessAction', 'loadWorkspaceModelsAction', 'saveWorkspaceModelsAction',
+        'loadWorkspaceProAppsAction', 'saveWorkspaceProAppsAction',
     ].map(name => [name, vi.fn()]),
 ))
 const place = vi.hoisted(() => ({ pathname: '/organization', search: new URLSearchParams() }))
@@ -27,6 +28,8 @@ vi.mock('@/ee/actions/organization.actions', () => actions)
 vi.mock('next/navigation', () => ({ useRouter: () => router, usePathname: () => place.pathname, useSearchParams: () => place.search }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), BILLING_ENABLED: true }))
 vi.mock('sonner', () => ({ toast }))
+// The app's logo reads the services catalog, which the console's screens do not need here.
+vi.mock('@/components/apps/PaidAppViews', () => ({ AppIcon: () => null }))
 vi.mock('@/lib/workspace/workspace-switch', () => ({ enterActiveWorkspace, abortWorkspaceSwitch: vi.fn() }))
 
 const { ConsoleLoading } = await import('./ConsoleFrame')
@@ -60,6 +63,10 @@ beforeEach(() => {
         ok: true,
         models: { settings: null, keyHint: null, keyError: null, spentThisMonthUsd: 0, catalog: RERUN_CATALOG_ENTRIES, defaultCapUsd: null, onKey: false },
         rerunModels: { fast: 'openai/fast', balanced: 'anthropic/balanced', smart: 'openai/smart' },
+    }))
+    actions.loadWorkspaceProAppsAction.mockImplementation(async () => ({
+        ok: true,
+        proApps: { apps: [{ slug: 'whatsapp', slots: 0, accounts: 0 }, { slug: 'linkedin', slots: 0, accounts: 0 }], slotCents: 900, manual: false },
     }))
     place.pathname = '/organization'
     place.search = new URLSearchParams()
@@ -230,6 +237,12 @@ describe('NewWorkspaceScreen', () => {
 })
 
 describe('WorkspaceDetailScreen', () => {
+    it('leaves the Pro apps accounts as they are for an admin, who is not the one paying for them', async () => {
+        await detail({}, { role: 'admin' })
+        const more = [...document.querySelectorAll<HTMLButtonElement>('button')].find(named('One more account for WhatsApp Pro'))!
+        expect(more.disabled).toBe(true)
+    })
+
     it('gives credit once however fast it is clicked, then shows both balances', async () => {
         const allocation = held<{ ok: true }>()
         actions.allocateOrganizationCreditAction.mockReturnValue(allocation.promise)

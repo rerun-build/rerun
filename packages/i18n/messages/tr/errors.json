@@ -750,5 +750,6 @@
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
-    "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek."
+    "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
+    "proAppsBelowAccounts": "Bu workspace zaten daha fazla hesap kullanıyor. Önce workspace içinde birini ayırın."
 }

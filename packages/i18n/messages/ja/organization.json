@@ -730,6 +730,7 @@
         "change": "変更",
         "monthly": "月額{amount}",
         "perWorkspace": "ワークスペースあたり{amount}、税抜",
+        "perWorkspaceAndApps": "ワークスペースあたり{workspace}、Proアプリ{apps}、税抜",
         "renews": "{date}に更新",
         "pastDue": "前回のお支払いに失敗しました",
         "endsOn": "{date}に終了",
@@ -1186,6 +1187,20 @@
             "submit": "{count, plural, =0 {インストール} other {#件のテンプレートをインストール}}",
             "started": "{name}にインストール中…",
             "done": "{name}に{count, plural, other {#人のコワーカーをインストールしました}}"
+        }
+    },
+    "proApps": {
+        "title": "Proアプリ",
+        "perMonth": "月額{amount}",
+        "save": "保存",
+        "discard": "破棄",
+        "fewer": "{app}のアカウントを1つ減らす",
+        "more": "{app}のアカウントを1つ増やす",
+        "workspace": {
+            "connected": "{slots, plural, other {#アカウント}}中{accounts}を接続済み",
+            "none": "接続済みのアカウントはまだありません",
+            "hint": "1アカウントあたり月額{price}で、ホワイトラベルの請求に加算されます。クライアントは、この数までのアカウントをあなたのブランドで接続できます。",
+            "hintManual": "1アカウントあたり月額{price}で、契約の請求書に加算されます。クライアントは、この数までのアカウントをあなたのブランドで接続できます。"
         }
     }
 }
