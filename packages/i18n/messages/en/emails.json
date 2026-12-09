@@ -61,6 +61,7 @@
         "signInCode": "Your {brand} code: {code}",
         "publishedAccessCode": "Your code to open {pageTitle}: {code}",
         "lifetimeCode": "Your Rerun lifetime code: {code}",
+        "partnerOffer": "Your {partner} offer on {brand} is paid",
         "workspaceInvite": "You're invited to {workspaceName} on {brand}",
         "appNotice": "{appName}: action needed",
         "budgetExhausted": "{workspace} is out of {brand} credits",
@@ -121,6 +122,13 @@
         "body": "Thanks for your purchase. Here is your code: redeem it on your Rerun workspace to switch it to the lifetime plan.",
         "button": "Redeem my code",
         "footnote": "The code works once, on one workspace. Keep this email: it is your proof of purchase. Questions? Reply to this email."
+    },
+    "partnerOffer": {
+        "preview": "Your {partner} offer is paid, activate it on your workspace",
+        "heading": "Your offer is paid",
+        "body": "Thanks for your purchase. Your first {months, plural, one {month} other {# months}} of {brand} are covered. Sign in or create your account to start your plan.",
+        "button": "Activate my offer",
+        "footnote": "The offer works once, on one workspace. After that, your plan renews every month at its usual price until you cancel. Questions? Reply to this email."
     },
     "workspaceInvite": {
         "preview": "You're invited to {workspaceName} on {brand}",

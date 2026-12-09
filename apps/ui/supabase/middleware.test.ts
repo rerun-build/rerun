@@ -375,7 +375,7 @@ describe('updateSession', () => {
         })
 
         it('opens the pages that bring someone to the sign-in, or let them leave', async () => {
-            for (const path of ['/auth', '/auth/confirm?token_hash=x', '/invite/abc', '/creator/join', '/creator/join/abc', '/redeem', '/unsubscribe?token=x']) {
+            for (const path of ['/auth', '/auth/confirm?token_hash=x', '/invite/abc', '/creator/join', '/creator/join/abc', '/redeem', '/offer/claim?session_id=cs_test_1', '/unsubscribe?token=x']) {
                 const response = await updateSession(new NextRequest(`https://app.rerun.build${path}`, { headers: DOCUMENT }))
                 expect(response.headers.get('location'), path).toBeNull()
             }
@@ -429,6 +429,8 @@ describe('isPublicPath', () => {
         expect(isPublicPath('/welcome')).toBe(false)
         expect(isPublicPath('/authors')).toBe(false)
         expect(isPublicPath('/redeemed')).toBe(false)
+        expect(isPublicPath('/offer/claim')).toBe(true)
+        expect(isPublicPath('/offers')).toBe(false)
     })
 })
 
@@ -457,6 +459,7 @@ describe('arrivesByInvite', () => {
         expect(arrivesByInvite(request('/invite/abc'))).toBe(true)
         expect(arrivesByInvite(request('/organization/invite/abc'))).toBe(true)
         expect(arrivesByInvite(request('/creator/join/abc'))).toBe(true)
+        expect(arrivesByInvite(request('/offer/claim?session_id=cs_test_1'))).toBe(true)
     })
 
     it('leaves a plain signup alone', () => {

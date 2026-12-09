@@ -2,6 +2,7 @@ import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { GET as lifetimeCheckout } from '@/app/(ee)/api/public/lifetime/checkout/route'
+import { GET as partnerOfferCheckout } from '@/app/(ee)/api/public/offer/[partner]/checkout/route'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
 import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
@@ -68,6 +69,12 @@ describe('a self-hosted install', () => {
 
     it('answers the lifetime deal button with a 404', async () => {
         const response = await lifetimeCheckout(new Request('https://app.rerun.test/api/public/lifetime/checkout?from=/lifetime'))
+        expect(response.status).toBe(404)
+        expect(mocks.stripeTouched).not.toHaveBeenCalled()
+    })
+
+    it('answers the partner offer button with a 404', async () => {
+        const response = await partnerOfferCheckout(new Request('https://app.rerun.test/api/public/offer/joinsecret/checkout?from=/offer/joinsecret'), { params: Promise.resolve({ partner: 'joinsecret' }) })
         expect(response.status).toBe(404)
         expect(mocks.stripeTouched).not.toHaveBeenCalled()
     })

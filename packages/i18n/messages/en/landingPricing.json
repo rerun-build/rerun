@@ -11,7 +11,13 @@
         "faq.items.trial.answer": "The argument \"free\" is a zero price in the plan currency, e.g. \"$0\".",
         "comparison.versus": "Link to the page comparing Rerun with a competitor, e.g. \"Rerun vs Zapier\".",
         "price.once": "Suffix right after a price paid a single time, e.g. \"$10 once\".",
-        "addons.items.machine_medium.unit": "{vcpus}, {memory} and {disk} are numbers: processor cores, gigabytes of memory, gigabytes of disk."
+        "addons.items.machine_medium.unit": "{vcpus}, {memory} and {disk} are numbers: processor cores, gigabytes of memory, gigabytes of disk.",
+        "offer.price.terms": "Next to the big price under the title: the months that amount covers.",
+        "offer.price.instead": "Under it: what those months cost at the usual price, struck through, e.g. \"instead of $87\".",
+        "offer.then": "Small line under the button: what the plan costs once the offer months are over.",
+        "offer.pair": "Screen-reader label of the two logos joined by a dotted line at the top of the page: the partner's ({partner}, e.g. JoinSecret) and Rerun's.",
+        "offer.headline.lead": "First line of the title of a page selling the first months of Rerun at a discount to a partner's members. <chip> wraps the word drawn as a coloured chip, <keep> keeps its words on one line, as on the home page.",
+        "offer.headline.tail": "Second line of the title: {months} is how many months, {price} the whole amount paid once, e.g. \"3 months for $9.\""
     },
     "seo": {
         "title": "Pricing",
@@ -300,6 +306,57 @@
             "updates": {
                 "question": "Do I get new features?",
                 "answer": "Yes. A lifetime workspace runs the same Rerun as every other workspace, updates included."
+            }
+        }
+    },
+    "offer": {
+        "seo": {
+            "title": "Rerun {partner} Offer: {months} Months for {price}",
+            "description": "{partner} members get their first {months} months of Rerun for {price}: AI coworkers on their own private machine. Then {monthly} a month."
+        },
+        "pair": "{partner} and Rerun",
+        "headline": {
+            "lead": "Hire <keep>AI <chip>Coworkers</chip></keep>",
+            "tail": "{months} months for {price}."
+        },
+        "description": "They run your business around the clock, on your own private machine.",
+        "price": {
+            "terms": "for {months} months",
+            "instead": "instead of <s>{regular}</s>"
+        },
+        "cta": "Get the offer",
+        "then": "Then {monthly} a month. Cancel anytime.",
+        "steps": {
+            "title": "Three steps, two minutes",
+            "pay": {
+                "title": "Pay {price}",
+                "body": "Check out on Stripe in under a minute."
+            },
+            "account": {
+                "title": "Create your account",
+                "body": "Sign up right after the payment: the plan lands on your workspace."
+            },
+            "work": {
+                "title": "Put your coworkers to work",
+                "body": "Pick coworkers from the library or build your own. They run around the clock."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "What happens after {months} months?",
+                "answer": "Your plan renews at {monthly} a month on the card you paid with. Cancel from Billing before then and you are not charged again."
+            },
+            "cancel": {
+                "question": "Can I cancel?",
+                "answer": "Yes, anytime, from Billing in the app. Your plan stays on until the end of the period you paid for."
+            },
+            "included": {
+                "question": "What is included?",
+                "answer": "The full monthly plan: unlimited coworkers and teammates on your own private machine, with the plan's Rerun credit every month."
+            },
+            "subscribed": {
+                "question": "I already pay for Rerun. Can I use the offer?",
+                "answer": "The offer starts a new subscription. Write to help@rerun.build and we sort it out."
             }
         }
     }

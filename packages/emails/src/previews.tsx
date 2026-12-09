@@ -14,6 +14,7 @@ import RunAlert from "../emails/run-alert";
 import CreatorInvite from "../emails/creator-invite";
 import CreatorPitch from "../emails/creator-pitch";
 import LifetimeCode from "../emails/lifetime-code";
+import PartnerOffer from "../emails/partner-offer";
 import OnboardingResume from "../emails/onboarding-resume";
 import PaymentFailed from "../emails/payment-failed";
 import RenewalReminder from "../emails/renewal-reminder";
@@ -454,6 +455,12 @@ export const EMAIL_PREVIEWS: EmailPreview[] = [
         appUrl={APP_URL}
       />
     ),
+  },
+  {
+    id: "partner-offer/default",
+    group: "Partner offer",
+    label: "Paid, to activate",
+    element: <PartnerOffer partner="JoinSecret" months={3} claimUrl={`${APP_URL}/offer/claim?session_id=cs_live_a1B2c3`} appUrl={APP_URL} />,
   },
   {
     id: "creator-invite/outreach",

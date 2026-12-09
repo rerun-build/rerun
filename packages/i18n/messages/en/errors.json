@@ -601,6 +601,8 @@
     "readBillingPeriodFailed": "Could not read your billing period.",
     "alreadyCancelling": "Your subscription is already set to cancel.",
     "offerUnavailable": "This offer is no longer available.",
+    "offerNotFound": "We could not find this payment. Open the link from your confirmation email again.",
+    "offerAlreadyClaimed": "This offer is already active on another workspace. Write to support if that is a mistake.",
     "onlyPaidPlanRenews": "Only a paid plan renews.",
     "renewsTooSoon": "Your plan renews too soon for a reminder.",
     "disconnectBeforeSlotRemoval": "Disconnect a {provider} account in {app} before removing its slot.",

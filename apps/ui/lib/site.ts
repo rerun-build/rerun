@@ -16,6 +16,14 @@ export function landingUrl(path: string): string {
     return `${base}${path}`
 }
 
+// A path of the landing, never a URL: an open redirect would let anyone send a buyer elsewhere.
+const LANDING_PATH = /^\/[\w-]+(\/[\w-]+)*$/
+
+// Where a buyer who leaves Checkout goes back to: the landing page that sent them, passed as `from`.
+export function landingReturnUrl(from: string | null, fallback = '/'): string {
+    return landingUrl(from && LANDING_PATH.test(from) ? from : fallback)
+}
+
 export function docsUrl(path = ''): string {
     return `https://docs.rerun.build${path}`
 }

@@ -35,6 +35,14 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
+
+  --animate-link-dot: link-dot 2s linear infinite;
+}
+
+/* One dot of a LinkedPair's dotted path lighting up as the signal passes over it. */
+@keyframes link-dot {
+  0%, 22%, 100% { background-color: color-mix(in oklab, var(--muted-foreground) 25%, transparent); box-shadow: none; }
+  6% { background-color: var(--foreground); box-shadow: 0 0 6px color-mix(in oklab, var(--foreground) 60%, transparent); }
 }
 
 /* Light mode has its own elevation scale, symmetric to the dark one: the page is an off-white and

@@ -88,6 +88,18 @@ export function basePriceCents(interval: BillingInterval = 'monthly'): number {
     return PLAN_PRICES_CENTS[interval].base
 }
 
+// The base plan sold through a partner's page: one charge for the first months, then the monthly plan.
+// Read by the landing for the figures it shows and by the app for what Stripe charges.
+export const PARTNER_OFFERS = {
+    joinsecret: { name: 'JoinSecret', priceCents: 900, months: 3 },
+} as const
+
+export type PartnerOfferSlug = keyof typeof PARTNER_OFFERS
+
+export function isPartnerOfferSlug(value: string): value is PartnerOfferSlug {
+    return Object.hasOwn(PARTNER_OFFERS, value)
+}
+
 // The plan runs as many coworkers as the workspace builds: there is no agent count to sell.
 export const BASE_PLAN = {
     priceCents: PLAN_PRICES_CENTS.monthly.base,

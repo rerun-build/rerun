@@ -47,6 +47,14 @@ export const LIFETIME_PURCHASE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams
     custom_text: { terms_of_service_acceptance: { message: IMMEDIATE_LIFETIME_NOTICE } },
 }
 
+const IMMEDIATE_PARTNER_OFFER_NOTICE =
+    'Your plan starts as soon as the payment succeeds. This payment covers your first months, then the plan renews every month at its usual price until you cancel. By continuing you ask for that immediate start and, if you are a consumer, you accept that your right of withdrawal ends with it.'
+
+export const PARTNER_OFFER_CONSENT: Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> = {
+    consent_collection: { terms_of_service: 'required' },
+    custom_text: { terms_of_service_acceptance: { message: IMMEDIATE_PARTNER_OFFER_NOTICE } },
+}
+
 const IMMEDIATE_SLOT_NOTICE =
     'Your slot opens as soon as you subscribe, and renews every month until you give it back from the app. By continuing you ask for that immediate start and, if you are a consumer, you accept that your right of withdrawal ends with it.'
 

@@ -68,7 +68,6 @@
   --animate-scroll: scroll var(--animation-duration, 40s)
     var(--animation-direction, forwards) linear infinite;
   --animate-gradient-text: gradient-text-pan 6s ease-in-out infinite;
-  --animate-link-dot: link-dot 2s linear infinite;
   --animate-panel-float: panel-float 5s ease-in-out infinite;
   --animate-accent-bob: accent-bob 3.4s ease-in-out infinite backwards;
   --animate-accent-spark: accent-spark 2.6s ease-in-out infinite backwards;
@@ -103,12 +102,6 @@
 @keyframes gradient-text-pan {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
-}
-
-/* One dot of a dotted path lighting up as the signal passes over it (LinkedinRerunLink). */
-@keyframes link-dot {
-  0%, 22%, 100% { background-color: color-mix(in oklab, var(--muted-foreground) 25%, transparent); box-shadow: none; }
-  6% { background-color: var(--foreground); box-shadow: 0 0 6px color-mix(in oklab, var(--foreground) 60%, transparent); }
 }
 
 /* Marquee pill: faint neutral fill (theme-aware via --foreground). */

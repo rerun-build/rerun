@@ -22,6 +22,7 @@ import { isTemplateCheckoutSession } from '@/ee/lib/billing/marketplace'
 import { isCreditCheckoutSession, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
 import { isOrganizationCreditCheckoutSession, recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } from '@/ee/services/organization-credit-purchase.service'
 import { deliverLifetimeCheckout, isLifetimeCheckoutSession, refundLifetimePurchase } from '@/ee/services/lifetime-deal.service'
+import { deliverPartnerOfferCheckout, isPartnerOfferCheckoutSession } from '@/ee/services/partner-offer.service'
 import { idOf, stripe, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { isLifetimeAddonsCheckoutSession } from '@/ee/lib/billing/lifetime-addons'
 import { applyLifetimeAddonsSubscription, finishPendingLifetimeMachineChange } from '@/ee/services/lifetime-addons.service'
@@ -83,6 +84,11 @@ export async function POST(req: Request) {
                 }
                 if (isLifetimeCheckoutSession(session)) {
                     await deliverLifetimeCheckout(session)
+                    break
+                }
+                // Its subscription belongs to no workspace until the buyer claims it on /offer/claim.
+                if (isPartnerOfferCheckoutSession(session)) {
+                    await deliverPartnerOfferCheckout(session)
                     break
                 }
                 if (isLifetimeAddonsCheckoutSession(session)) {

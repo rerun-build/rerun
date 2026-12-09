@@ -1,9 +1,6 @@
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { createLifetimeCheckoutUrl } from '@/ee/services/lifetime-deal.service'
-import { landingUrl } from '@/lib/site'
-
-// A path of the landing, never a URL: an open redirect would let anyone send a buyer elsewhere.
-const LANDING_PATH = /^\/[\w-]+(\/[\w-]+)*$/
+import { landingReturnUrl } from '@/lib/site'
 
 // The "Get lifetime access" button of the lifetime deal page: no account needed to pay, the code is
 // redeemed on a workspace afterwards. A link and not a form, so the landing stays a static page.
@@ -13,7 +10,6 @@ const LANDING_PATH = /^\/[\w-]+(\/[\w-]+)*$/
 // workspace for someone who is only on their way to Stripe.
 export async function GET(request: Request): Promise<Response> {
     if (!BILLING_ENABLED) return new Response(null, { status: 404 })
-    const from = new URL(request.url).searchParams.get('from') ?? ''
-    const cancelUrl = landingUrl(LANDING_PATH.test(from) ? from : '/')
+    const cancelUrl = landingReturnUrl(new URL(request.url).searchParams.get('from'))
     return Response.redirect(await createLifetimeCheckoutUrl(cancelUrl), 303)
 }

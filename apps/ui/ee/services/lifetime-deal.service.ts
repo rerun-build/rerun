@@ -8,6 +8,7 @@ import { sendLifetimeCodeEmail } from '@/app/api/_services/email.service'
 import { getAppOrigin } from '@/lib/app-origin'
 import { requestLocale } from '@/lib/i18n/request-locale'
 import { affiliateReferralMetadata } from '@/ee/lib/billing/affiliate'
+import { findCheckoutSession } from '@/ee/lib/billing/checkout-session'
 import { LIFETIME_PURCHASE_CONSENT } from '@/ee/lib/billing/consent'
 import { LIFETIME_PLAN_SLUG } from '@/ee/lib/billing/plans'
 import { idOf, lifetimePriceId, stripe } from '@/ee/lib/billing/stripe'
@@ -66,14 +67,8 @@ export function isLifetimeCheckoutSession(session: Stripe.Checkout.Session): boo
 }
 
 async function paidLifetimeSession(sessionId: string): Promise<Stripe.Checkout.Session | null> {
-    if (!sessionId.startsWith('cs_')) return null
-    try {
-        const session = await stripe.checkout.sessions.retrieve(sessionId)
-        return isLifetimeCheckoutSession(session) && session.payment_status === 'paid' ? session : null
-    } catch (err) {
-        if ((err as { code?: string }).code === 'resource_missing') return null
-        throw err
-    }
+    const session = await findCheckoutSession(sessionId)
+    return session && isLifetimeCheckoutSession(session) && session.payment_status === 'paid' ? session : null
 }
 
 // Written by whichever comes first, the buyer's browser back from Checkout or the webhook: the

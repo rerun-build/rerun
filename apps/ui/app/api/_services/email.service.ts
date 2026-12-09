@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -348,6 +348,36 @@ export async function sendLifetimeCodeEmail(input: { to: string; code: string; l
     )
     if (error) {
         console.error('[email] failed to send lifetime code email', error)
+        return { ok: false, error: error.message }
+    }
+    return { ok: true, id: data?.id ?? null }
+}
+
+// The link that puts a partner's paid offer on a workspace (/offer/claim), for the buyer who closed
+// the tab before signing in.
+export async function sendPartnerOfferEmail(input: { to: string; partner: string; months: number; claimUrl: string; locale?: Locale }): Promise<SendEmailResult> {
+    const resend = getClient()
+    if (!resend) {
+        if (IS_PRODUCTION_MAILER) console.error('[email] RESEND_API_KEY missing, skipping partner offer email')
+        else console.warn(`[email] RESEND_API_KEY missing, partner offer link for ${input.to}: ${input.claimUrl}`)
+        return { ok: true, id: null }
+    }
+
+    const element = React.createElement(PartnerOffer, { partner: input.partner, months: input.months, claimUrl: input.claimUrl, appUrl: APP_URL, locale: input.locale })
+    const { html, text } = await renderEmail(element)
+    const delivery = redirectDelivery(input.to, emailTranslator(input.locale)('subjects.partnerOffer', { partner: input.partner }))
+
+    const { data, error } = await sendThrottled(() =>
+        resend.emails.send({
+            ...emailSender(RERUN_BRAND),
+            to: delivery.to,
+            subject: delivery.subject,
+            html,
+            text,
+        }),
+    )
+    if (error) {
+        console.error('[email] failed to send partner offer email', error)
         return { ok: false, error: error.message }
     }
     return { ok: true, id: data?.id ?? null }

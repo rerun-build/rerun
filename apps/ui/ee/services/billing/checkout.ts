@@ -246,17 +246,19 @@ const LIVE_SUBSCRIPTION_STATUSES = new Set<Stripe.Subscription.Status>(['active'
 // Two passes, because either source can be the stale one: the workspace column is what the rest of
 // the billing code trusts, and the customer's own subscriptions catch a column that was never
 // written (a webhook that 500'd, a subscription created out of band).
-async function refuseSecondPlanSubscription(workspaceId: number, customerId: string): Promise<void> {
+//
+// `besides` are subscriptions the caller is about to adopt or to end, already live on the customer.
+export async function refuseSecondPlanSubscription(workspaceId: number, customerId: string, { besides = [] }: { besides?: string[] } = {}): Promise<void> {
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['stripe_subscription_id'] as const, { id: workspaceId })
 
-    if (workspace?.stripe_subscription_id) {
+    if (workspace?.stripe_subscription_id && !besides.includes(workspace.stripe_subscription_id)) {
         const current = await stripe.subscriptions.retrieve(workspace.stripe_subscription_id).catch(() => null)
         if (current && LIVE_SUBSCRIPTION_STATUSES.has(current.status)) throw new AppError('alreadySubscribed')
     }
 
     const { data: subscriptions } = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 100 })
-    if (subscriptions.some(subscription => !isTemplateSubscription(subscription) && !isLifetimeAddonsSubscription(subscription) && LIVE_SUBSCRIPTION_STATUSES.has(subscription.status))) {
+    if (subscriptions.some(subscription => !besides.includes(subscription.id) && !isTemplateSubscription(subscription) && !isLifetimeAddonsSubscription(subscription) && LIVE_SUBSCRIPTION_STATUSES.has(subscription.status))) {
         throw new AppError('alreadySubscribed')
     }
 }
