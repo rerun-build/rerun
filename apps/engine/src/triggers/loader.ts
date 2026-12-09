@@ -27,6 +27,8 @@ export type Trigger = {
     // write of the file keeps it until someone sets a verification again.
     unreadableVerification?: unknown
     deliveryHeader: string | null
+    // Read from each call's payload: calls that render the same key share one conversation.
+    conversationKey: string | null
     body: string
     createdAt: string
 }
@@ -43,6 +45,7 @@ export type TriggerInput = {
     effort?: ReasoningEffort | null
     verification?: TriggerVerification | null
     deliveryHeader?: string | null
+    conversationKey?: string | null
 }
 
 const PROVIDERS: Provider[] = providerSchema.options
@@ -101,6 +104,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         effort: asReasoningEffort(data.effort),
         ...toVerification(data.verification),
         deliveryHeader: str(data.deliveryHeader),
+        conversationKey: str(data.conversationKey),
         body: parsed.content.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     }
@@ -122,6 +126,7 @@ function serialize(trigger: Trigger): string {
         ...(trigger.effort ? { effort: trigger.effort } : {}),
         ...(trigger.verification ? { verification: trigger.verification } : trigger.unreadableVerification !== undefined ? { verification: trigger.unreadableVerification } : {}),
         ...(trigger.deliveryHeader ? { deliveryHeader: trigger.deliveryHeader } : {}),
+        ...(trigger.conversationKey ? { conversationKey: trigger.conversationKey } : {}),
         createdAt: trigger.createdAt,
     })
 }
@@ -195,6 +200,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             effort: input.effort !== undefined ? input.effort : (existing?.effort ?? null),
             ...(input.verification !== undefined ? { verification: input.verification } : { verification: existing?.verification ?? null, unreadableVerification: existing?.unreadableVerification }),
             deliveryHeader: input.deliveryHeader !== undefined ? input.deliveryHeader : (existing?.deliveryHeader ?? null),
+            conversationKey: input.conversationKey !== undefined ? input.conversationKey : (existing?.conversationKey ?? null),
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         }

@@ -155,7 +155,8 @@ Rules:
    first, remove in a later step. One exception so far: `brain.db` step 4 and `system.db` step 12
    drop the vector indexes, and an older engine that opens those files (a `rerun rollback`) finds
    no index, so its Brain search and memory recall fall back to keywords only.
-4. A step ships with a test that starts from the previous version.
+4. A step ships with a test that starts from the previous version (`src/db/system-steps.test.ts` for
+   `system.db`, `src/db/ladder.test.ts` for the other databases).
 
 An engine older than the data-dir it finds leaves it untouched and boots; `/health` reports
 `dataVersion` against `dataVersionTarget` and `GET /doctor` says what is wrong, read-only.

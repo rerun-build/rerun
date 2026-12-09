@@ -4,13 +4,14 @@ import { engineTriggerSchema, engineTriggersListSchema, type EngineConnection, t
 import { buildHeaders, DEFAULT_TIMEOUT_MS, fetchEngine, refusedRequest, request } from './http'
 
 // Triggers are the public webhook URLs of an agent.
-type TriggerCheckParams = { verification?: TriggerVerification | null; deliveryHeader?: string | null }
+type TriggerCheckParams = { verification?: TriggerVerification | null; deliveryHeader?: string | null; conversationKey?: string | null }
 export type TriggerCreateParams = TriggerCheckParams & { name: string; description?: string; body: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
 export type TriggerUpdateParams = TriggerCheckParams & { description?: string; body?: string; methods?: EngineTriggerMethod[]; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null }
 export type TriggerFirePayload = { token: string; method: EngineTriggerMethod; query: string; contentType: string; body: string; bodyBytes: number; headers?: Record<string, string> }
 // `held`: the screening read the payload as orders planted for the coworker, and nothing was run.
 // `duplicate`: the trigger already took this delivery in, and nothing was run again.
-export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string } | { fired: false; status: number; allow?: EngineTriggerMethod[]; held?: boolean; duplicate?: boolean; sessionId?: string }
+// `queued`: the call's conversation was busy, its run starts once the conversation is free.
+export type TriggerFireOutcome = { fired: true; status: number; runId: string; sessionId?: string; queued?: boolean } | { fired: false; status: number; allow?: EngineTriggerMethod[]; held?: boolean; duplicate?: boolean; sessionId?: string }
 
 const triggersPath = (agentId: string) => `/agents/${encodeURIComponent(agentId)}/triggers`
 const triggerPath = (agentId: string, slug: string) => `${triggersPath(agentId)}/${encodeURIComponent(slug)}`
@@ -49,13 +50,13 @@ export async function fireTrigger(conn: EngineConnection, agentId: string, slug:
         body: JSON.stringify(payload),
         signal: signal ?? AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
     })
-    const data = (await res.json().catch(() => ({}))) as { runId?: string | null; sessionId?: string | null; allow?: EngineTriggerMethod[]; held?: boolean; duplicate?: boolean }
+    const data = (await res.json().catch(() => ({}))) as { runId?: string | null; sessionId?: string | null; allow?: EngineTriggerMethod[]; held?: boolean; duplicate?: boolean; queued?: boolean }
     // The engine answers 202 to a fired trigger. A 200 counts too, so the engine can move to it later
     // without breaking a hub that is already deployed: the hub ships before the fleet updates.
     const accepted = res.status === 200 || res.status === 202
     if (accepted && data.held === true) return { fired: false, status: res.status, held: true, sessionId: data.sessionId ?? undefined }
     if (accepted && data.duplicate === true) return { fired: false, status: res.status, duplicate: true }
-    if (accepted && data.runId) return { fired: true, status: res.status, runId: data.runId, sessionId: data.sessionId ?? undefined }
+    if (accepted && data.runId) return { fired: true, status: res.status, runId: data.runId, sessionId: data.sessionId ?? undefined, ...(data.queued === true ? { queued: true } : {}) }
     return { fired: false, status: res.status, allow: data.allow }
 }
 

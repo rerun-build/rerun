@@ -45,6 +45,14 @@ describe('/api/t/[agentId]/[slug]/[token]', () => {
         )
     })
 
+    it('tells the caller a run queued behind its busy conversation', async () => {
+        vi.mocked(fireTrigger).mockResolvedValue({ status: 202, fired: true, runId: 'run-2', sessionId: 'session-1', queued: true })
+        const response = await POST(request({ body: '{}' }), context())
+
+        expect(await response.json()).toEqual({ runId: 'run-2', sessionId: 'session-1', trigger: 'new-lead', queued: true })
+        expect(emitCoworkerEvent).toHaveBeenCalledOnce()
+    })
+
     it('forwards the headers a trigger may verify, never the cookies', async () => {
         const headers = { 'content-type': 'application/json', 'x-subscribr-signature': 'sha256=abc', 'x-subscribr-delivery': 'del_1', cookie: 'sb-access-token=secret' }
         await POST(request({ body: '{}', headers }), context())

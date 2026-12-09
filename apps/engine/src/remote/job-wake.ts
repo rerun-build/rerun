@@ -1,16 +1,13 @@
-import type { ModelMessage } from 'ai'
-import { buildJobEndMessage, sleep, type RemoteJob } from '@rerun/contracts'
+import { buildJobEndMessage, type RemoteJob } from '@rerun/contracts'
 import { agentExists } from '../agents/loader.js'
 import { env } from '../config/env.js'
 import { signatureOf, signedWith } from '../lib/signed-ticket.js'
 import { getAgent } from '../agents/registry.js'
-import { listMessages } from '../db/repos/messages.js'
 import { getSession, isArchived } from '../db/repos/sessions.js'
 import { claimRemoteJobWake, getRemoteJob, recordRemoteJob, settleRemoteJob } from '../db/repos/remote-jobs.js'
 import { logger } from '../lib/logger.js'
 import { startHeadlessRun } from '../runtime/headless-run.js'
-import { sessionClaim } from '../runtime/run-control.js'
-import { findPendingHitl } from '../tools/builtin/hitl.js'
+import { waitForFreeConversation } from '../runtime/conversation-free.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from './codex-mcp-approval.js'
 import type { RemoteConnection } from './connection.js'
 import { liveConnection, onRemoteEvent } from './registry.js'
@@ -49,10 +46,6 @@ export function readJobContext(raw: string | undefined, computerId: string, key:
     }
 }
 
-const POLL_MS = 3_000
-// A conversation that stays busy this long is not waited on any more: the job's end stays readable
-// with remote_job.
-const GIVE_UP_MS = 12 * 60 * 60 * 1000
 const TAIL_BYTES = 3_000
 
 function duration(job: RemoteJob): string {
@@ -83,23 +76,13 @@ export function wakeMessage(handle: string, job: RemoteJob, tail: string): strin
     return buildJobEndMessage({ computer: handle, jobId: job.id, state: job.state, label: job.label ?? null, report })
 }
 
-async function conversationBusy(agentId: string, sessionId: string): Promise<boolean> {
-    if (sessionClaim(sessionId)) return true
-    const stored = await listMessages(agentId, sessionId)
-    const messages = stored.map(message => ({ role: message.role, content: JSON.parse(message.contentJson) })) as ModelMessage[]
-    return findPendingHitl(messages) !== null
-}
-
 export type ScriptJobSettler = (context: JobContext & { runId: string }, job: RemoteJob, connection: RemoteConnection) => Promise<void>
 
 export type WakeDeps = { pollMs?: number; giveUpMs?: number; start?: typeof startHeadlessRun; settleScript?: ScriptJobSettler }
 
 async function wakeWhenFree(context: JobContext, message: string, trigger: { computer: string; jobId: string }, deps: WakeDeps): Promise<void> {
-    const deadline = Date.now() + (deps.giveUpMs ?? GIVE_UP_MS)
-    while (await conversationBusy(context.agentId, context.sessionId)) {
-        if (Date.now() > deadline) return logger.warn({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation stayed busy')
-        await sleep(deps.pollMs ?? POLL_MS)
-    }
+    // Given up, the job's end stays readable with remote_job.
+    if (!(await waitForFreeConversation(context.agentId, context.sessionId, deps))) return logger.warn({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation stayed busy')
     if (!agentExists(context.agentId)) return
     if (isArchived(await getSession(context.agentId, context.sessionId))) return logger.info({ ...context, jobId: trigger.jobId }, 'job end not delivered: the conversation is archived')
     // Once, across restarts too: the end may be told again after a wake that was already delivered.

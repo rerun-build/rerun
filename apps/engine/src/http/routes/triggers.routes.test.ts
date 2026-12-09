@@ -6,12 +6,12 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-triggers-routes-'))
 process.env.RERUN_API_KEY = ''
 
-const fired = vi.hoisted(() => [] as { agentId: string; slug: string; message: string }[])
+const fired = vi.hoisted(() => [] as { agentId: string; slug: string; message: string; body?: string }[])
 
 vi.mock('../../runtime/trigger-runner.js', () => ({
-    fireTrigger: async (agentId: string, trigger: { slug: string }, message: string) => {
-        fired.push({ agentId, slug: trigger.slug, message })
-        return { runId: `run-${fired.length}`, sessionId: `session-${fired.length}` }
+    fireTrigger: async (agentId: string, trigger: { slug: string; conversationKey: string | null }, message: string, call?: { body: string }) => {
+        fired.push({ agentId, slug: trigger.slug, message, body: call?.body })
+        return { runId: `run-${fired.length}`, sessionId: `session-${fired.length}`, ...(trigger.conversationKey ? { queued: true } : {}) }
     },
 }))
 
@@ -222,6 +222,24 @@ describe('trigger routes', () => {
         const res = await send('PATCH', '/loose-hook', { verification: null, deliveryHeader: null })
         expect(await res.json()).toMatchObject({ verification: null, deliveryHeader: null })
         expect((await fire('loose-hook', trigger.token)).status).toBe(202)
+    })
+
+    it('keeps a conversation key, hands the call to the run, answers a queued call, and drops the key with null', async () => {
+        const trigger = await create({ name: 'Issue Hook', body: 'x', conversationKey: '{repository.full_name}#{issue.number}' })
+        expect(trigger).toMatchObject({ conversationKey: '{repository.full_name}#{issue.number}' })
+
+        const res = await fire('issue-hook', trigger.token, { body: '{"issue":{"number":3}}' })
+        expect(res.status).toBe(202)
+        expect(await res.json()).toMatchObject({ triggerSlug: 'issue-hook', queued: true })
+        expect(fired.at(-1)?.body).toBe('{"issue":{"number":3}}')
+
+        const cleared = await send('PATCH', '/issue-hook', { conversationKey: null })
+        expect(await cleared.json()).toMatchObject({ conversationKey: null })
+        expect(await (await fire('issue-hook', trigger.token)).json()).not.toHaveProperty('queued')
+    })
+
+    it('refuses a conversation key that reads no field of the payload', async () => {
+        expect((await send('POST', '', { name: 'Keyless Hook', body: 'x', conversationKey: 'acme' })).status).toBe(400)
     })
 
     it('refuses a verification that names no Vault variable or a header that is not one', async () => {

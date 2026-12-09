@@ -15,12 +15,19 @@ const state = vi.hoisted(() => ({
     connectionId: undefined as string | undefined,
     sent: [] as Array<Record<string, unknown>>,
     sessions: [] as Array<{ agentId: string; title: string; source: string }>,
+    archived: new Set<string>(),
     runs: [] as Array<{ agentId: string; sessionId: string; message: string; override: unknown; trigger: unknown; runId: string; finish: (o: Outcome) => void }>,
     markFired: vi.fn(async (_agentId: string, _slug: string, _at: string) => {}),
+    triggers: {} as Record<string, { slug: string; enabled: boolean; model: string | null }>,
+    deleted: new Set<string>(),
+    sessionReads: 0,
 }))
 
 vi.mock('../agents/availability.js', () => ({
-    automationModel: async () => ({ provider: state.provider, model: 'm', ...(state.connectionId ? { connectionId: state.connectionId } : {}) }),
+    automationModel: async (_agent: unknown, automation: { model?: string | null }) => ({ provider: state.provider, model: automation.model ?? 'm', ...(state.connectionId ? { connectionId: state.connectionId } : {}) }),
+}))
+vi.mock('../agents/loader.js', () => ({
+    agentExists: (id: string) => !state.deleted.has(id),
 }))
 vi.mock('../agents/registry.js', () => ({
     getAgent: async (id: string) => state.agents[id],
@@ -30,8 +37,18 @@ vi.mock('../db/repos/sessions.js', () => ({
         state.sessions.push({ agentId, title, source })
         return { id: `sess-${state.sessions.length}` }
     },
+    getSession: async (_agentId: string, id: string) => {
+        state.sessionReads++
+        const n = Number(id.replace('sess-', ''))
+        return n >= 1 && n <= state.sessions.length ? { id, status: state.archived.has(id) ? 'archived' : 'open' } : undefined
+    },
+    isArchived: (session: { status: string } | undefined) => session?.status === 'archived',
 }))
-vi.mock('../triggers/loader.js', () => ({ markFired: state.markFired }))
+vi.mock('../triggers/loader.js', () => ({
+    markFired: state.markFired,
+    triggerExists: (_agentId: string, slug: string) => slug in state.triggers,
+    readTrigger: async (_agentId: string, slug: string) => state.triggers[slug],
+}))
 vi.mock('./notify.js', () => ({
     sendNotification: async (input: Record<string, unknown>) => {
         state.sent.push(input)
@@ -39,10 +56,10 @@ vi.mock('./notify.js', () => ({
     },
 }))
 vi.mock('./headless-run.js', () => ({
-    startHeadlessRun: async (agent: { id: string }, sessionId: string, message: string, override: unknown, trigger: unknown) => {
+    startHeadlessRun: async (agent: { id: string }, sessionId: string, message: string, override: unknown, trigger: unknown, opts: { runId?: string } = {}) => {
         let finish!: (o: Outcome) => void
         const settled = new Promise<Outcome>(r => (finish = r))
-        const runId = `run-${state.runs.length + 1}`
+        const runId = opts.runId ?? `run-${state.runs.length + 1}`
         state.runs.push({ agentId: agent.id, sessionId, message, override, trigger, runId, finish })
         return { runId, settled }
     },
@@ -50,12 +67,13 @@ vi.mock('./headless-run.js', () => ({
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { fireTrigger } = await import('./trigger-runner.js')
+const { claimSession, releaseSession, sessionClaim } = await import('./run-control.js')
 const { armBudgetLatch, clearBudgetLatch } = await import('./budget-latch.js')
 const { armPlanLimitLatch, clearPlanLimitLatch } = await import('../connections/plan-limits.js')
 const { logger } = await import('../lib/logger.js')
 type Trigger = import('../triggers/loader.js').Trigger
 
-const hook: Trigger = { slug: 'inbound', name: 'Inbound mail', description: '', enabled: true, token: 't', methods: ['POST'], lastFiredAt: null, fireCount: 0, connectionId: null, provider: null, model: null, effort: null, verification: null, deliveryHeader: null, body: '', createdAt: '2026-01-01T00:00:00.000Z' }
+const hook: Trigger = { slug: 'inbound', name: 'Inbound mail', description: '', enabled: true, token: 't', methods: ['POST'], lastFiredAt: null, fireCount: 0, connectionId: null, provider: null, model: null, effort: null, verification: null, deliveryHeader: null, conversationKey: null, body: '', createdAt: '2026-01-01T00:00:00.000Z' }
 
 const flush = async () => {
     for (let i = 0; i < 10; i++) await Promise.resolve()
@@ -68,6 +86,10 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+    for (const run of state.runs) releaseSession(run.runId)
+    state.archived.clear()
+    state.deleted.clear()
+    state.triggers = {}
     state.runs = []
     state.sent = []
     state.sessions = []
@@ -153,5 +175,164 @@ describe('fireTrigger', () => {
         await flush()
 
         expect(errors).toHaveBeenCalledWith({ agent: 'on', trigger: 'inbound', err: 'model refused' }, 'triggered run failed')
+    })
+})
+
+describe('fireTrigger with a conversation key', () => {
+    const issues: Trigger = { ...hook, slug: 'github-issues', name: 'GitHub issues', conversationKey: '{repository.full_name}#{issue.number|pull_request.number}' }
+    const wait = { pollMs: 5, giveUpMs: 2_000 }
+    const call = (repo: string, number: number, action = 'opened') => ({ token: 't', method: 'POST' as const, query: '', contentType: 'application/json', body: JSON.stringify({ action, repository: { full_name: repo }, issue: { number } }), bodyBytes: 0, headers: {} })
+    const until = async (done: () => boolean) => {
+        for (let i = 0; i < 200 && !done(); i++) await new Promise(r => setTimeout(r, 5))
+    }
+    let repo = 0
+    const nextRepo = () => `acme/repo-${++repo}`
+
+    beforeEach(() => {
+        state.triggers[issues.slug] = issues
+    })
+
+    it('runs every call of one issue in one conversation titled by the key, announced once', async () => {
+        const name = nextRepo()
+        const first = await fireTrigger('on', issues, 'opened', call(name, 12), wait)
+        state.runs[0]!.finish({ kind: 'done' })
+        releaseSession(first.runId)
+        const second = await fireTrigger('on', issues, 'commented', call(name, 12, 'created'), wait)
+
+        expect(state.sessions).toEqual([{ agentId: 'on', title: `${name}#12`, source: 'trigger' }])
+        expect(state.sent).toHaveLength(1)
+        expect(second).toEqual({ runId: expect.any(String), sessionId: first.sessionId })
+        expect(second.runId).not.toBe(first.runId)
+        expect(state.runs.map(r => [r.sessionId, r.message])).toEqual([
+            [first.sessionId, 'opened'],
+            [first.sessionId, 'commented'],
+        ])
+    })
+
+    it('keeps the same number in another repository apart', async () => {
+        const a = await fireTrigger('on', issues, 'a', call(nextRepo(), 7), wait)
+        const b = await fireTrigger('on', issues, 'b', call(nextRepo(), 7), wait)
+
+        expect(a.sessionId).not.toBe(b.sessionId)
+    })
+
+    it('opens a fresh conversation, as without a key, when the payload lacks a field of the key', async () => {
+        const fired = await fireTrigger('on', issues, 'push', { ...call('x', 1), body: JSON.stringify({ ref: 'main' }) }, wait)
+
+        expect(state.sessions).toEqual([{ agentId: 'on', title: 'trigger: github-issues', source: 'trigger' }])
+        expect(fired).toEqual({ runId: 'run-1', sessionId: 'sess-1' })
+    })
+
+    it('queues a call behind the run of its conversation, then runs it there in order', async () => {
+        const name = nextRepo()
+        const first = await fireTrigger('on', issues, 'one', call(name, 3), wait)
+        const second = await fireTrigger('on', issues, 'two', call(name, 3), wait)
+        const third = await fireTrigger('on', issues, 'three', call(name, 3), wait)
+
+        expect(second).toMatchObject({ sessionId: first.sessionId, queued: true })
+        expect(third).toMatchObject({ sessionId: first.sessionId, queued: true })
+        expect(state.runs.map(r => r.message)).toEqual(['one'])
+
+        state.runs[0]!.finish({ kind: 'done' })
+        releaseSession(first.runId)
+        await until(() => state.runs.length === 2)
+        expect(state.runs[1]).toMatchObject({ message: 'two', runId: second.runId, sessionId: first.sessionId })
+        expect(sessionClaim(first.sessionId)?.runId).toBe(second.runId)
+
+        releaseSession(second.runId)
+        await until(() => state.runs.length === 3)
+        expect(state.runs.map(r => r.message)).toEqual(['one', 'two', 'three'])
+    })
+
+    it('waits for a chat run holding the conversation', async () => {
+        const name = nextRepo()
+        const first = await fireTrigger('on', issues, 'one', call(name, 4), wait)
+        releaseSession(first.runId)
+        expect(claimSession(first.sessionId, 'chat-run')).toBeNull()
+
+        const second = await fireTrigger('on', issues, 'two', call(name, 4), wait)
+        expect(second.queued).toBe(true)
+        expect(state.runs).toHaveLength(1)
+
+        releaseSession('chat-run')
+        await until(() => state.runs.length === 2)
+        expect(state.runs[1]).toMatchObject({ message: 'two', sessionId: first.sessionId })
+    })
+
+    it('opens a new conversation for a key whose conversation was archived', async () => {
+        const name = nextRepo()
+        const first = await fireTrigger('on', issues, 'one', call(name, 5), wait)
+        releaseSession(first.runId)
+        state.archived.add(first.sessionId)
+
+        const second = await fireTrigger('on', issues, 'two', call(name, 5), wait)
+
+        expect(second.sessionId).not.toBe(first.sessionId)
+        expect(state.sessions.map(s => s.title)).toEqual([`${name}#5`, `${name}#5`])
+    })
+
+    const settle = () => new Promise(r => setTimeout(r, 60))
+
+    // The first call holds the conversation, the second waits behind it, `change` happens meanwhile.
+    async function queueBehindARun(change: () => void) {
+        const name = nextRepo()
+        const first = await fireTrigger('on', issues, 'one', call(name, 6), wait)
+        const second = await fireTrigger('on', issues, 'two', call(name, 6), wait)
+        expect(second.queued).toBe(true)
+        change()
+        releaseSession(first.runId)
+        await settle()
+        return { first, second }
+    }
+
+    it('drops a queued call when the coworker was switched off meanwhile, and frees the conversation', async () => {
+        const { first } = await queueBehindARun(() => (state.agents.on = { id: 'on', config: { enabled: false } }))
+
+        expect(state.runs.map(r => r.message)).toEqual(['one'])
+        expect(claimSession(first.sessionId, 'probe')).toBeNull()
+        releaseSession('probe')
+    })
+
+    it.each([
+        ['switched off', () => (state.triggers[issues.slug] = { ...issues, enabled: false })],
+        ['deleted', () => delete state.triggers[issues.slug]],
+    ])('drops a queued call when its trigger was %s meanwhile', async (_, change) => {
+        await queueBehindARun(change)
+
+        expect(state.runs.map(r => r.message)).toEqual(['one'])
+    })
+
+    it('starts a queued call on the model its trigger has when it starts', async () => {
+        await queueBehindARun(() => (state.triggers[issues.slug] = { ...issues, model: 'newer' }))
+
+        expect(state.runs[1]).toMatchObject({ message: 'two', override: { model: 'newer' } })
+    })
+
+    it('drops a queued call of a deleted coworker without reading its conversation again', async () => {
+        let readsBefore = 0
+        await queueBehindARun(() => {
+            state.deleted.add('on')
+            readsBefore = state.sessionReads
+        })
+
+        expect(state.runs.map(r => r.message)).toEqual(['one'])
+        expect(state.sessionReads).toBe(readsBefore)
+    })
+
+    it('gives up on every queued call at its own deadline, counted from its arrival', async () => {
+        const dropped = vi.spyOn(logger, 'warn')
+        const short = { pollMs: 5, giveUpMs: 100 }
+        const name = nextRepo()
+        const startedAt = Date.now()
+        await fireTrigger('on', issues, 'one', call(name, 8), short)
+        await fireTrigger('on', issues, 'two', call(name, 8), short)
+        await fireTrigger('on', issues, 'three', call(name, 8), short)
+
+        const givenUp = () => dropped.mock.calls.filter(([, message]) => message === 'queued triggered run dropped: the conversation stayed busy').length
+        await until(() => givenUp() === 2)
+
+        expect(givenUp()).toBe(2)
+        expect(Date.now() - startedAt).toBeLessThan(180)
+        expect(state.runs.map(r => r.message)).toEqual(['one'])
     })
 })

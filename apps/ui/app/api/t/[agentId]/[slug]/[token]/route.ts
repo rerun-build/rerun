@@ -80,7 +80,7 @@ async function handle(req: Request, ctx: Params): Promise<Response> {
                     },
                 ),
             )
-        return Response.json({ runId: outcome.runId, sessionId: outcome.sessionId, trigger: slug }, { status: 200 })
+        return Response.json({ runId: outcome.runId, sessionId: outcome.sessionId, trigger: slug, ...(outcome.queued ? { queued: true } : {}) }, { status: 200 })
     } catch (err) {
         console.error(`[trigger] ${agentId}/${slug} failed:`, err instanceof Error ? err.message : err)
         return notFound()

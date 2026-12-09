@@ -53,6 +53,7 @@ triggerRoutes.patch('/:slug', async c => {
         // drop a block it could not read.
         verification: body.verification,
         deliveryHeader: body.deliveryHeader,
+        conversationKey: body.conversationKey,
     })
     return c.json(trigger)
 })
@@ -101,8 +102,8 @@ triggerRoutes.post('/:slug/fire', async c => {
             const { sessionId } = await holdTrigger(agentId, trigger, message)
             return c.json({ runId: null, sessionId, triggerSlug: slug, held: true }, 202)
         }
-        const { runId, sessionId } = await fireTrigger(agentId, trigger, message)
-        return c.json({ runId, sessionId, triggerSlug: slug }, 202)
+        const fired = await fireTrigger(agentId, trigger, message, call)
+        return c.json({ ...fired, triggerSlug: slug }, 202)
     } catch (err) {
         if (deliveryId) await releaseDelivery(agentId, slug, deliveryId)
         throw err

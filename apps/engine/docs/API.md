@@ -1828,7 +1828,7 @@ Returns the created trigger `201`, token included.
 
 ### `GET /agents/:id/triggers/:slug` · `PATCH` · `DELETE`
 
-Same shape as schedules, including the connection fallback. `PATCH` takes any subset of `{ "description"?, "body"?, "methods"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "verification"?, "deliveryHeader"? }`, never the name. `effort` works as on a schedule.
+Same shape as schedules, including the connection fallback. `PATCH` takes any subset of `{ "description"?, "body"?, "methods"?, "enabled"?, "connectionId"?, "provider"?, "model"?, "effort"?, "verification"?, "deliveryHeader"?, "conversationKey"? }`, never the name. `effort` works as on a schedule.
 
 `verification` (`null` by default, and `null` removes it) makes the trigger check its caller, with the value of a variable of the agent's Vault, read at each call:
 
@@ -1838,6 +1838,14 @@ Same shape as schedules, including the connection fallback. `PATCH` takes any su
 ```
 
 `hmac` compares the HMAC-SHA256 of `body` (the UTF-8 text the app forwards, so a byte order mark or invalid UTF-8 never matches), hex or base64, with the header after `prefix`. `body-token` compares a field of a JSON or form body, then takes the field out of the payload before anything reads it. `deliveryHeader` (`null` by default) names the header that identifies a delivery: a delivery already taken in starts no second run, for 7 days (`trigger_deliveries` of the agent's `system.db`). The delivery id is not signed, so it stops the sender's retries, not a replay. Both are written to the trigger file only when set.
+
+`conversationKey` (`null` by default, and `null` removes it) runs the calls that belong to one piece of work in one conversation. It is a template of at most 200 characters with at least one `{field}`, read from the JSON body: a dotted path (`repository.full_name`), an index into a list (`pull_requests.0.number`), and `|` for the field to read when the one before it is missing.
+
+```json
+{ "conversationKey": "{repository.full_name}#{issue.number|pull_request.number}" }
+```
+
+A call whose body renders the key (`acme/api#123`) runs in the conversation of that key, across every trigger of the agent, and the conversation opened for it takes the key as its title (`trigger_conversations` of the agent's `system.db`). A call whose body lacks a field of the key, or is not JSON, opens a new session as without a key. A key whose conversation was archived or deleted gets a new one at its next call. A call the screening holds opens its own session, never the key's. It is written to the trigger file only when set.
 
 A `verification` block of the file that the contract refuses (edited by hand) closes the trigger: every call answers `404`, the block stays in the file through every rewrite, and the trigger answers `unreadableVerification` with that block. Any `verification`, `null` included, sent by `POST` or `PATCH` replaces it.
 
@@ -1855,7 +1863,7 @@ Called by the Rerun app on behalf of an anonymous caller, never by a user direct
 
 `headers` are the caller's, lowercased, without cookies. The engine reads only the ones `verification` and `deliveryHeader` name, and never hands them to the run.
 
-Returns `202 { "runId": "...", "sessionId": "...", "triggerSlug": "..." }`, or `200 { "runId": null, "sessionId": null, "triggerSlug": "...", "duplicate": true }` for a delivery already taken in.
+Returns `202 { "runId": "...", "sessionId": "...", "triggerSlug": "..." }`. When the conversation of the call's key is busy (a run in flight, or a card waiting for a person), it answers `202 { ..., "queued": true }` at once: the run, under that `runId`, starts once the conversation is free, after the calls of the same key that came before it. A queued call lives in memory: an engine restart drops it, and so does a conversation still busy 12 hours later. Otherwise `200 { "runId": null, "sessionId": null, "triggerSlug": "...", "duplicate": true }` for a delivery already taken in.
 
 Every rejection answers **`404`** (unknown slug, unsafe slug, wrong token, disabled trigger, failed verification, unreadable verification, Vault variable missing) so an anonymous caller cannot probe which triggers exist. The one exception is a verb the trigger does not accept, which answers **`405`** with the allowed list. The token is compared in constant time, and the payload is truncated at 64 KB before it reaches the model.
 

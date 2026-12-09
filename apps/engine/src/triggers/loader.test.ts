@@ -51,7 +51,19 @@ describe('trigger files', () => {
         const kept = await writeTrigger(agentId, { name: 'Subscribr script', body: 'Write it again.' })
         expect(kept).toMatchObject({ verification, deliveryHeader: 'X-Subscribr-Delivery' })
         expect(await readTrigger(agentId, 'subscribr-script')).toMatchObject({ verification, deliveryHeader: 'X-Subscribr-Delivery' })
+    })
 
+    it('writes a conversation key only when given, keeps it on a rewrite and clears it on null', async () => {
+        await writeTrigger(agentId, { name: 'GitHub issues', body: 'Work the issue.' })
+        expect(await readFile(triggerFile(agentId, 'github-issues'), 'utf8')).not.toContain('conversationKey')
+
+        const conversationKey = '{repository.full_name}#{issue.number}'
+        await writeTrigger(agentId, { name: 'GitHub issues', body: 'Work the issue.', conversationKey })
+        expect(await writeTrigger(agentId, { name: 'GitHub issues', body: 'Work it again.' })).toMatchObject({ conversationKey })
+        expect(await readTrigger(agentId, 'github-issues')).toMatchObject({ conversationKey })
+
+        await writeTrigger(agentId, { name: 'GitHub issues', body: 'Work it again.', conversationKey: null })
+        expect((await readTrigger(agentId, 'github-issues')).conversationKey).toBeNull()
     })
 
     it('keeps a block it cannot read through every rewrite, until a verification replaces it', async () => {

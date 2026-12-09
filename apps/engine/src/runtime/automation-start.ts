@@ -23,8 +23,8 @@ export async function refuseLatchedAutomation(override: ModelOverride, own: OwnB
 
 type AutomationSource = 'schedule' | 'trigger'
 
-export async function openAutomationSession(agentId: string, source: AutomationSource, slug: string, announced: { message: string; title: string }): Promise<SessionRow> {
-    const session = await createSession(agentId, `${source}: ${slug}`, undefined, source)
+export async function openAutomationSession(agentId: string, source: AutomationSource, slug: string, announced: { message: string; title: string }, sessionTitle = `${source}: ${slug}`): Promise<SessionRow> {
+    const session = await createSession(agentId, sessionTitle, undefined, source)
     await sendNotification({ event: 'agent.session.created', kind: 'info', agentId, sessionId: session.id, runId: null, message: announced.message, title: announced.title, source })
     return session
 }

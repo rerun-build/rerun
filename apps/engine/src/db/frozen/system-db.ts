@@ -313,6 +313,16 @@ CREATE TABLE IF NOT EXISTS trigger_deliveries (
 CREATE INDEX IF NOT EXISTS trigger_deliveries_received_idx ON trigger_deliveries(received_at);
 `
 
+// The conversation each key a trigger renders from its payload runs in (`acme/api#123`), across
+// every trigger of the coworker. A row whose conversation is gone is written over by the next call.
+const TRIGGER_CONVERSATIONS_DDL = `
+CREATE TABLE IF NOT EXISTS trigger_conversations (
+    conversation_key TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+`
+
 export async function baseline(client: Client): Promise<void> {
     await client.executeMultiple(SYSTEM_DDL)
     await ensureSessionSourceColumn(client)
@@ -380,4 +390,8 @@ export async function triggerDeliveries(client: Client): Promise<void> {
 
 export async function limitResumes(client: Client): Promise<void> {
     await client.executeMultiple(LIMIT_RESUMES_DDL)
+}
+
+export async function triggerConversations(client: Client): Promise<void> {
+    await client.executeMultiple(TRIGGER_CONVERSATIONS_DDL)
 }

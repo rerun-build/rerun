@@ -8,6 +8,16 @@ export type TriggerMethod = z.infer<typeof triggerMethodSchema>
 
 const headerNameSchema = z.string().regex(/^[A-Za-z0-9_-]{1,100}$/, 'must be a header name')
 
+export const CONVERSATION_KEY_MAX_LENGTH = 200
+// `{path}` reads a field of the JSON body (`issue.number`, `pull_requests.0.number`), `|` gives the
+// field to read when the first is missing: `{repository.full_name}#{issue.number|pull_request.number}`.
+export const conversationKeyTemplateSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(CONVERSATION_KEY_MAX_LENGTH)
+    .refine(template => /\{[^{}]+\}/.test(template), 'must read at least one {field} of the payload')
+
 // How a trigger tells its sender from anyone else holding the URL. `secret` names a variable of the
 // coworker's Vault, never a value: the value is read on the box, when the call comes in.
 export const triggerVerificationSchema = z.discriminatedUnion('mode', [
@@ -39,6 +49,8 @@ export const triggerSchema = z.object({
     // it is there travels further. `false` is that answer read a second time.
     unreadableVerification: z.unknown().optional().transform(block => block !== undefined && block !== false),
     deliveryHeader: z.string().nullable().default(null),
+    // Calls whose payload renders the same key run in one conversation; null opens one per call.
+    conversationKey: z.string().nullable().default(null),
     createdAt: z.string(),
 })
 export type Trigger = z.infer<typeof triggerSchema>
@@ -61,6 +73,7 @@ export const createTriggerSchema = z.object({
     verification: triggerVerificationSchema.nullable().optional(),
     // The header whose value names one delivery: a delivery seen before starts no second run.
     deliveryHeader: headerNameSchema.nullable().optional(),
+    conversationKey: conversationKeyTemplateSchema.nullable().optional(),
 })
 
 // The slug is derived from the name and the public URL is built from the slug, so renaming
@@ -76,6 +89,7 @@ export const updateTriggerSchema = z.object({
     effort: reasoningEffortSchema.nullable().optional(),
     verification: triggerVerificationSchema.nullable().optional(),
     deliveryHeader: headerNameSchema.nullable().optional(),
+    conversationKey: conversationKeyTemplateSchema.nullable().optional(),
 })
 
 // What the UI forwards to the engine when the public URL is called. The caller's headers only serve
