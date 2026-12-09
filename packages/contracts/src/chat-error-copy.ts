@@ -123,7 +123,7 @@ type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' |
 type LimitMessageKey = 'grokNoSubscription' | 'openaiCredits' | 'anthropicCredits' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
 
 // The `chatErrors` namespace: next-intl's, use-intl's or the server's `t` of it fits as is.
-export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
+export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
 
 function opencodeLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.scope === 'credits') return t('limits.messages.opencodeCredits')
@@ -199,6 +199,19 @@ function isOpencodePrivacyRefusal(kind: ChatErrorKind, message: string): boolean
     return kind === 'provider_error' && OPENCODE_PRIVACY_REFUSAL.test(message)
 }
 
+// What the provider said when it turned the request down, as the engine kept it: the only way to tell a
+// size limit from an unsupported parameter (RER-848). A body quoted whole can run to pages. Only what
+// follows the marker is a reason: a retried 5xx reads "Failed after 3 attempts. Last error: Provider
+// returned error", with nothing after it.
+const REFUSAL_REASON_MAX_LENGTH = 300
+const PROVIDER_REFUSAL_REASON = /provider returned error:\s*(\S[\s\S]*)$/i
+
+function providerRefusalReason(message: string): string | null {
+    const reason = PROVIDER_REFUSAL_REASON.exec(stripErrorPrefix(message))?.[1]?.trim()
+    if (!reason) return null
+    return reason.length > REFUSAL_REASON_MAX_LENGTH ? `${reason.slice(0, REFUSAL_REASON_MAX_LENGTH)}…` : reason
+}
+
 // A generic error has no headline worth more than its own text, so it gets none.
 export function chatErrorTitle(kind: ChatErrorKind, message: string, t: ChatErrorCopy): string | null {
     if (kind === 'generic') return null
@@ -212,13 +225,16 @@ export function chatErrorTitle(kind: ChatErrorKind, message: string, t: ChatErro
 const isExplainedKind = (kind: ChatErrorKind): kind is ExplainedKind => (EXPLAINED_KINDS as readonly ChatErrorKind[]).includes(kind)
 
 // An error no kind explains reads as the provider wrote it, untranslated: it is all there is to say.
-export function friendlyError(message: string, t: ChatErrorCopy): string {
+// `quoteReason: false` keeps a refusal to its short sentence, for a push cut at a lock screen's length.
+export function friendlyError(message: string, t: ChatErrorCopy, { quoteReason = true }: { quoteReason?: boolean } = {}): string {
     if (!message) return t('generic')
     const kind = classifyChatError(message)
     if (kind === 'usage_limit') return subscriptionLimitMessage(describeSubscriptionLimit(message), t)
     if (isModelAtCapacity(kind, message)) return t('modelAtCapacity.message')
     if (isAnthropicKeyNotScoped(kind, message)) return t('anthropicKeyNotScoped.message')
     if (isOpencodePrivacyRefusal(kind, message)) return /trains on request data|privacy#training\b/i.test(message) ? t('opencodePrivacy.training') : t('opencodePrivacy.region')
+    const refusalReason = kind === 'provider_error' && quoteReason ? providerRefusalReason(message) : null
+    if (refusalReason) return t('providerRefusal.message', { reason: refusalReason })
     if (isExplainedKind(kind)) return t(`messages.${kind}`)
     return stripErrorPrefix(message) || t('generic')
 }

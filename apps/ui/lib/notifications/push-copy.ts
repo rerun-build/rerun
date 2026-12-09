@@ -35,7 +35,7 @@ function errorOf(notification: StoredNotification): string {
 }
 
 function bodyOf(notification: StoredNotification, tErrors: ChatErrorCopy): string | undefined {
-    if (notification.kind === 'error') return friendlyError(errorOf(notification), tErrors)
+    if (notification.kind === 'error') return friendlyError(errorOf(notification), tErrors, { quoteReason: false })
     // A finished schedule only says "completed", which the subtitle already does.
     if (notification.kind === 'done' && isScheduledEvent(notification.event)) return undefined
     return notification.message

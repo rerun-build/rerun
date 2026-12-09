@@ -164,11 +164,12 @@ describe('classifyChatError', () => {
         expect(friendlyError(fromApi)).toContain('switching models will not help')
     })
 
-    // The engine keeps the provider's reason in the run's error for the logs; the chat says what to do.
-    it('tells the user a refusal will repeat, without the technical reason', () => {
+    // The reason is the only thing that tells a size limit from a bad parameter (RER-848): the chat
+    // quotes it, and still says what to do.
+    it('tells the user a refusal will repeat, quoting the provider', () => {
         const message = friendlyError('ProviderRefusedError: Provider returned error: tools.0.custom.input_schema: invalid')
-        expect(message).toContain('sending it again will get the same answer')
-        expect(message).not.toContain('input_schema')
+        expect(message).toContain('Sending it again will get the same answer')
+        expect(message).toContain('tools.0.custom.input_schema: invalid')
     })
 
     // Codex's own sentence when the model has no room for the request: it used to fall through to
@@ -445,10 +446,48 @@ describe('OpenCode account refusals', () => {
         expect(friendlyError(noGo)).toBe('This OpenCode key has no active Go subscription, so every Go model is refused, free ones included. Subscribe to OpenCode Go, or pick a Console model or another provider.')
     })
 
-    it('leaves any other refusal on the generic copy', () => {
+    it('leaves any other refusal on the plain refusal title, with its own reason', () => {
         const other = 'ProviderRefusedError: Provider returned error: Upstream request failed: [invalid_request_error] Invalid request'
         expect(chatErrorTitle('provider_error', other)).toBe('The model could not answer')
-        expect(friendlyError(other)).toBe(genericRefusal)
+        expect(friendlyError(other)).toBe('The model provider refused this request: “Upstream request failed: [invalid_request_error] Invalid request” Sending it again will get the same answer, so switch to another model to keep going.')
+    })
+
+    it('keeps the generic copy when the refusal carries no reason', () => {
+        expect(friendlyError('ProviderRefusedError: Provider returned error')).toBe(genericRefusal)
+        expect(friendlyError('Provider returned error:  ')).toBe(genericRefusal)
+    })
+})
+
+// What 1min.ai answered every run of a custom endpoint (RER-848): the engine kept the reason, the notice
+// dropped it for "the provider refused", and nobody could tell a size limit from a bad key.
+describe('model refusals keep the provider’s reason', () => {
+    const sizeLimit = 'ProviderRefusedError: Provider returned error: Messages, tools and response format exceed the 100,000 character limit.'
+
+    it('shows the reason under the same title', () => {
+        expect(classifyChatError(sizeLimit)).toBe('provider_error')
+        expect(chatErrorTitle('provider_error', sizeLimit)).toBe('The model could not answer')
+        expect(friendlyError(sizeLimit)).toBe('The model provider refused this request: “Messages, tools and response format exceed the 100,000 character limit.” Sending it again will get the same answer, so switch to another model to keep going.')
+    })
+
+    // A 5xx the SDK retried is not turned into a refusal by the engine: it keeps the retry's own words.
+    it('quotes only what follows the marker, wherever it sits', () => {
+        const genericRefusal = 'The model provider refused this request, and sending it again will get the same answer. Switch to another model to keep going.'
+        expect(friendlyError('AI_RetryError: Failed after 3 attempts. Last error: Provider returned error')).toBe(genericRefusal)
+        const retried = friendlyError('AI_RetryError: Failed after 3 attempts. Last error: Provider returned error: Invalid request')
+        expect(retried).toContain('“Invalid request”')
+        expect(retried).not.toContain('Failed after')
+    })
+
+    it('cuts a long reason', () => {
+        const shown = friendlyError(`ProviderRefusedError: Provider returned error: ${'x'.repeat(1_000)}`)
+        expect(shown).toContain(`“${'x'.repeat(300)}…”`)
+        expect(shown).not.toContain('x'.repeat(301))
+    })
+
+    it('translates the sentence and leaves the reason as the provider wrote it', () => {
+        const shown = friendlyIn(sizeLimit, french)
+        expect(shown).toContain('Messages, tools and response format exceed the 100,000 character limit.')
+        expect(shown).not.toContain('The model provider refused')
     })
 })
 

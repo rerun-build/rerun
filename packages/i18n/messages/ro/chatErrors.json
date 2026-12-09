@@ -4,6 +4,9 @@
         "title": "Model la capacitate maximă",
         "message": "Acest model nu are capacitate disponibilă acum. Încercați din nou peste câteva momente sau alegeți alt model."
     },
+    "providerRefusal": {
+        "message": "Furnizorul modelului a refuzat această cerere: „{reason}” Retrimiterea ei va primi același răspuns, așa că treceți la alt model pentru a continua."
+    },
     "opencodePrivacy": {
         "title": "Blocat de setările OpenCode",
         "region": "Contul dumneavoastră OpenCode permite doar modele găzduite în Europa și Statele Unite. Selectați Global la Privacy în consola OpenCode sau alegeți alt model.",

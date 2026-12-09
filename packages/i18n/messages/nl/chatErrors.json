@@ -4,6 +4,9 @@
         "title": "Model zit vol",
         "message": "Dit model heeft nu geen ruimte. Probeer het zo opnieuw of kies een ander model."
     },
+    "providerRefusal": {
+        "message": "De modelprovider heeft dit verzoek geweigerd: ‘{reason}’ Opnieuw versturen geeft hetzelfde antwoord, dus stap over op een ander model om verder te gaan."
+    },
     "opencodePrivacy": {
         "title": "Geblokkeerd door je OpenCode-instellingen",
         "region": "Je OpenCode-account staat alleen modellen toe die in Europa en de Verenigde Staten worden gehost. Kies Global onder Privacy in de OpenCode-console, of kies een ander model.",

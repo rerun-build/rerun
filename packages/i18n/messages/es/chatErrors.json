@@ -4,6 +4,9 @@
         "title": "Modelo saturado",
         "message": "Este modelo no tiene capacidad ahora mismo. Inténtalo de nuevo en un momento o elige otro modelo."
     },
+    "providerRefusal": {
+        "message": "El proveedor del modelo rechazó esta solicitud: «{reason}» Enviarla de nuevo dará la misma respuesta, así que cambia a otro modelo para continuar."
+    },
     "opencodePrivacy": {
         "title": "Bloqueado por tu configuración de OpenCode",
         "region": "Tu cuenta de OpenCode solo permite modelos alojados en Europa y Estados Unidos. Selecciona Global en Privacy en la consola de OpenCode, o elige otro modelo.",

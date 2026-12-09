@@ -4,6 +4,9 @@
         "title": "模型已满载",
         "message": "此模型目前没有可用容量。请稍后重试，或选择其他模型。"
     },
+    "providerRefusal": {
+        "message": "模型提供方拒绝了此请求：“{reason}” 再次发送也会得到同样的回复，请切换到其他模型继续。"
+    },
     "opencodePrivacy": {
         "title": "被您的 OpenCode 设置阻止",
         "region": "您的 OpenCode 账号只允许使用托管在欧洲和美国的模型。请在 OpenCode console 的 Privacy 中选择 Global，或选择其他模型。",

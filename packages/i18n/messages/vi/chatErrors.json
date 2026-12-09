@@ -4,6 +4,9 @@
         "title": "Model đã quá tải",
         "message": "Model này hiện không còn chỗ. Hãy thử lại sau giây lát hoặc chọn model khác."
     },
+    "providerRefusal": {
+        "message": "Nhà cung cấp model đã từ chối yêu cầu này: “{reason}” Gửi lại sẽ nhận cùng kết quả, vì vậy hãy chuyển sang model khác để tiếp tục."
+    },
     "opencodePrivacy": {
         "title": "Bị chặn bởi cài đặt OpenCode của bạn",
         "region": "Tài khoản OpenCode của bạn chỉ cho phép các model được lưu trữ ở châu Âu và Hoa Kỳ. Hãy chọn Global trong mục Privacy của OpenCode console, hoặc chọn model khác.",

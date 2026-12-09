@@ -53,6 +53,13 @@ describe('pushCopyOf', () => {
         expect(copyOf({ event: 'agent.message.completed', kind: 'error', message: 'Message failed: AI_APICallError: Disk is full' }, french).body).toBe('Disk is full')
     })
 
+    // The push is cut at a lock screen's length: the provider's reason would push the way out off it.
+    it('keeps a refusal to its short sentence, without the provider reason', () => {
+        const refusal = 'ProviderRefusedError: Provider returned error: tools.0.custom.input_schema: input_schema does not support oneOf, allOf, or anyOf at the top level'
+        const copy = copyOf({ event: 'agent.message.completed', kind: 'error', message: `Message failed: ${refusal}`, metadata: { error: refusal } })
+        expect(copy.body).toBe('The model provider refused this request, and sending it again will get the same answer. Switch to another model to keep going.')
+    })
+
     it('reads the error from the message when the metadata has none', () => {
         const copy = copyOf({ event: 'agent.message.completed', kind: 'error', message: 'Message failed: AI_APICallError: Disk is full' })
         expect(copy).toMatchObject({ subtitle: 'Failed', body: 'Disk is full' })

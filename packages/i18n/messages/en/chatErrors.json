@@ -27,6 +27,9 @@
         "title": "Model at capacity",
         "message": "This model has no room right now. Try again in a moment or pick another model."
     },
+    "providerRefusal": {
+        "message": "The model provider refused this request: “{reason}” Sending it again will get the same answer, so switch to another model to keep going."
+    },
     "opencodePrivacy": {
         "title": "Blocked by your OpenCode settings",
         "region": "Your OpenCode account only allows models hosted in Europe and the United States. Select Global under Privacy in the OpenCode console, or pick another model.",

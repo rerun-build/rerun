@@ -4,6 +4,9 @@
         "title": "Modelo sem capacidade",
         "message": "Este modelo está sem espaço agora. Tente de novo em instantes ou escolha outro modelo."
     },
+    "providerRefusal": {
+        "message": "O provedor do modelo recusou esta solicitação: “{reason}” Enviá-la de novo vai dar a mesma resposta, então mude para outro modelo para continuar."
+    },
     "opencodePrivacy": {
         "title": "Bloqueado pelas suas configurações do OpenCode",
         "region": "Sua conta OpenCode só permite modelos hospedados na Europa e nos Estados Unidos. Selecione Global em Privacy no console do OpenCode ou escolha outro modelo.",

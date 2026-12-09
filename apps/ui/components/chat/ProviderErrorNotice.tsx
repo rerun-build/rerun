@@ -150,7 +150,7 @@ export function ProviderErrorNotice({ kind, message, onSwitchModel, switchDisabl
                 <Icon size="sm" tone="red" icon={icon} className="bg-destructive/10 text-foreground" />
                 <span className="font-medium">{title}</span>
             </div>
-            <p className="text-sm">{kind === 'run_in_flight' ? t('runInFlight') : friendlyError(message, tErrors)}</p>
+            <p className="text-sm break-words">{kind === 'run_in_flight' ? t('runInFlight') : friendlyError(message, tErrors)}</p>
             <NoticeActions actions={actions} />
         </div>
     )

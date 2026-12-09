@@ -4,6 +4,9 @@
         "title": "Modèle saturé",
         "message": "Ce modèle n'a plus de place pour le moment. Réessayez dans un instant ou choisissez un autre modèle."
     },
+    "providerRefusal": {
+        "message": "Le fournisseur du modèle a refusé cette demande : « {reason} » La renvoyer donnera la même réponse, passez donc à un autre modèle pour continuer."
+    },
     "opencodePrivacy": {
         "title": "Bloqué par vos réglages OpenCode",
         "region": "Votre compte OpenCode n'autorise que les modèles hébergés en Europe et aux États-Unis. Sélectionnez Global sous Privacy dans la console OpenCode, ou choisissez un autre modèle.",

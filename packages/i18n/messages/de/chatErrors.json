@@ -4,6 +4,9 @@
         "title": "Modell ausgelastet",
         "message": "Dieses Modell hat gerade keine Kapazität. Versuch es gleich noch einmal oder wähle ein anderes Modell."
     },
+    "providerRefusal": {
+        "message": "Der Modellanbieter hat diese Anfrage abgelehnt: „{reason}“ Ein erneutes Senden ergibt dieselbe Antwort, wechsle also zu einem anderen Modell, um weiterzumachen."
+    },
     "opencodePrivacy": {
         "title": "Durch deine OpenCode-Einstellungen blockiert",
         "region": "Dein OpenCode-Konto erlaubt nur Modelle, die in Europa und den USA gehostet werden. Wähle Global unter Privacy in der OpenCode-Konsole oder wähle ein anderes Modell.",

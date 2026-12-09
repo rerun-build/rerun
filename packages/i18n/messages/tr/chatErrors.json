@@ -4,6 +4,9 @@
         "title": "Model kapasitesi dolu",
         "message": "Bu modelde şu anda yer yok. Birazdan tekrar deneyin veya başka bir model seçin."
     },
+    "providerRefusal": {
+        "message": "Model sağlayıcısı bu isteği reddetti: “{reason}” Yeniden göndermek aynı yanıtı alacak, devam etmek için başka bir modele geçin."
+    },
     "opencodePrivacy": {
         "title": "OpenCode ayarlarınız tarafından engellendi",
         "region": "OpenCode hesabınız yalnızca Avrupa ve Amerika Birleşik Devletleri'nde barındırılan modellere izin veriyor. OpenCode konsolunda Privacy altında Global'i seçin veya başka bir model seçin.",
