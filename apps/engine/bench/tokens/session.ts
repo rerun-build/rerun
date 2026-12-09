@@ -15,7 +15,7 @@ const { writeSkill } = await import('../../src/skills/loader.js')
 const connectionId = await connect()
 const pin = { connectionId, provider: PROVIDER, model: MODEL }
 const agentId = `${SCENARIO}${Date.now().toString(36)}`
-await makeAgent(agentId, pin, spec.soul)
+await makeAgent(agentId, { ...pin, ...(spec.setup?.mcpServers ? { mcpServers: spec.setup.mcpServers } : {}) }, spec.soul)
 for (const skill of spec.setup?.skills ?? []) await writeSkill(agentId, skill.name, skill.description, skill.body)
 if (spec.setup?.memories?.length) {
     const agent = await getAgent(agentId)

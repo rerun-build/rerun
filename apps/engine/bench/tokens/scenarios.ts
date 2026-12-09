@@ -5,7 +5,12 @@ import { resolve } from 'node:path'
 
 export type CheckContext = { workspace: string; text: string }
 export type Check = { turn: number; name: string; pass: (ctx: CheckContext) => boolean }
-export type Setup = { skills?: { name: string; description: string; body: string }[]; memories?: string[]; callee?: { id: string; name: string; soul: string } }
+export type Setup = {
+    skills?: { name: string; description: string; body: string }[]
+    memories?: string[]
+    callee?: { id: string; name: string; soul: string }
+    mcpServers?: { name: string; command: string; args: string[] }[]
+}
 export type Scenario = { soul: string; turns: string[]; checks: Check[]; setup?: Setup }
 
 const has = (...patterns: RegExp[]) => (ctx: CheckContext) => patterns.every(p => p.test(ctx.text))
@@ -15,6 +20,9 @@ const fileHas = (path: string, ...patterns: RegExp[]) => (ctx: CheckContext) => 
     const content = readFileSync(file, 'utf8')
     return patterns.every(p => p.test(content))
 }
+
+// A Microsoft 365 connector as heavy as the real ones: its tools go through mcp_search.
+const GRAPH_MCP = { name: 'ms365', command: process.execPath, args: [resolve(import.meta.dirname, 'fixtures/graph-mcp.mjs')] }
 
 const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`
 
@@ -148,6 +156,13 @@ export const SCENARIOS: Record<string, Scenario> = {
             { turn: 0, name: 'skill created', pass: (ctx: CheckContext) => existsSync(resolve(ctx.workspace, '../skills/weekly-digest/SKILL.md')) },
             { turn: 1, name: 'model named', pass: has(/haiku|luna|sonnet|gpt|claude/i) },
         ],
+    },
+    // A coworker whose MCP tools weigh too much to be sent: it finds the calendar through mcp_search.
+    mcp: {
+        soul: 'You are Scout, the assistant of Alex Morgan. You read and manage their Microsoft 365 mail and calendar.',
+        setup: { mcpServers: [GRAPH_MCP] },
+        turns: ['What is on my calendar today? List each meeting with its time.'],
+        checks: [{ turn: 0, name: 'three meetings of the day', pass: has(/Marta/, /Nordlicht/, /retro/i) }],
     },
     // A coworker that calls another one, twice: every call opens a fresh session for the callee.
     call: {

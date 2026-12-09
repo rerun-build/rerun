@@ -19,6 +19,7 @@ records.
 | `skill` | `scenarios.ts` | a coworker with 2 skills and 10 memories, a task that needs one of the skills |
 | `ondemand` | `scenarios.ts` | a skill to create and a question on the model: tools reached through `tool_search` |
 | `call` | `scenarios.ts` | a coworker that calls another one twice, each call a new session |
+| `mcp` | `scenarios.ts` | a Microsoft 365 connector too heavy to send (`fixtures/graph-mcp.mjs`): the agenda of the day through `mcp_search` and `mcp_call` |
 | `routine` | `routine.ts` | the same routine run cold, 2 minutes later, then 10 minutes later |
 | `floor` | `floor.ts` | one "Hello": the request split by section of the prompt and by tool schema |
 
