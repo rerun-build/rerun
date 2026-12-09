@@ -29,34 +29,44 @@ type NotificationEmailInput = {
     brand?: Brand
 }
 
-export async function sendNotificationEmail(input: NotificationEmailInput): Promise<SendEmailResult> {
-    const brand = input.brand ?? RERUN_BRAND
+type Delivery = {
+    to: string
+    brand: Brand
+    // Names the email in the logs: "skipping <label> email", "failed to send <label> email".
+    label: string
+    // What a developer needs where no Resend key is set (a code, a link). Local dev and staging send no
+    // email at all, so this log is the only way through there; never on the production mailer, where a
+    // logged code would open a real account. Without it, the email is only said to be skipped.
+    devHint?: string
+    // The List-Unsubscribe headers, on the emails a member can turn off.
+    unsubscribe?: { url: string | undefined }
+    build: () => { element: React.ReactElement; subject: string }
+}
+
+async function deliverEmail({ to, brand, label, devHint, unsubscribe, build }: Delivery): Promise<SendEmailResult> {
     const resend = getClient()
     if (!resend) {
-        // No API key in this environment (e.g. local dev): skip sending, do not crash.
-        console.warn('[email] RESEND_API_KEY missing, skipping notification email')
+        if (devHint === undefined) console.warn(`[email] RESEND_API_KEY missing, skipping ${label} email`)
+        else if (IS_PRODUCTION_MAILER) console.error(`[email] RESEND_API_KEY missing, skipping ${label} email`)
+        else console.warn(`[email] RESEND_API_KEY missing, ${devHint}`)
         return { ok: true, id: null }
     }
 
-    const { element, subject } = buildNotificationEmail(input)
+    const { element, subject } = build()
     const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, subject)
-
+    const delivery = redirectDelivery(to, subject)
     const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(brand),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
-            headers: listUnsubscribeHeaders(input.unsubscribeUrl),
-        }),
+        resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, ...(unsubscribe && { headers: listUnsubscribeHeaders(unsubscribe.url) }) }),
     )
     if (error) {
-        console.error('[email] failed to send notification email', error)
+        console.error(`[email] failed to send ${label} email`, error)
         return { ok: false, error: error.message }
     }
     return { ok: true, id: data?.id ?? null }
+}
+
+export function sendNotificationEmail(input: NotificationEmailInput): Promise<SendEmailResult> {
+    return deliverEmail({ to: input.to, brand: input.brand ?? RERUN_BRAND, label: 'notification', unsubscribe: { url: input.unsubscribeUrl }, build: () => buildNotificationEmail(input) })
 }
 
 type BudgetExhaustedEmailInput = {
@@ -70,92 +80,64 @@ type BudgetExhaustedEmailInput = {
     brand?: Brand
 }
 
-export async function sendBudgetExhaustedEmail(input: BudgetExhaustedEmailInput): Promise<SendEmailResult> {
+export function sendBudgetExhaustedEmail(input: BudgetExhaustedEmailInput): Promise<SendEmailResult> {
     const brand = input.brand ?? RERUN_BRAND
-    const resend = getClient()
-    if (!resend) {
-        console.warn('[email] RESEND_API_KEY missing, skipping budget exhausted email')
-        return { ok: true, id: null }
-    }
-
-    const t = emailTranslator(input.locale, brand.name)
-    const element = React.createElement(BudgetExhausted, {
-        resetLabel: input.resetLabel,
-        creditsUrl: input.creditsUrl,
-        boardUrl: input.boardUrl,
-        appUrl: brandAppUrl(brand),
-        unsubscribeUrl: input.unsubscribeUrl,
-        locale: input.locale,
+    return deliverEmail({
+        to: input.to,
         brand,
+        label: 'budget exhausted',
+        unsubscribe: { url: input.unsubscribeUrl },
+        build: () => {
+            const t = emailTranslator(input.locale, brand.name)
+            return {
+                element: React.createElement(BudgetExhausted, {
+                    resetLabel: input.resetLabel,
+                    creditsUrl: input.creditsUrl,
+                    boardUrl: input.boardUrl,
+                    appUrl: brandAppUrl(brand),
+                    unsubscribeUrl: input.unsubscribeUrl,
+                    locale: input.locale,
+                    brand,
+                }),
+                subject: input.workspaceName ? t('subjects.budgetExhausted', { workspace: input.workspaceName }) : t('budgetExhausted.heading'),
+            }
+        },
     })
-    const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, input.workspaceName ? t('subjects.budgetExhausted', { workspace: input.workspaceName }) : t('budgetExhausted.heading'))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(brand),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
-            headers: listUnsubscribeHeaders(input.unsubscribeUrl),
-        }),
-    )
-    if (error) {
-        console.error('[email] failed to send budget exhausted email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
 }
 
 type MachineDiskEmailInput = Omit<MachineDiskProps, 'appUrl' | 'brand'> & { to: string; workspaceName: string | null; brand?: Brand }
 
-export async function sendMachineDiskEmail({ to, workspaceName, ...input }: MachineDiskEmailInput): Promise<SendEmailResult> {
+export function sendMachineDiskEmail({ to, workspaceName, ...input }: MachineDiskEmailInput): Promise<SendEmailResult> {
     const brand = input.brand ?? RERUN_BRAND
-    const resend = getClient()
-    if (!resend) {
-        console.warn('[email] RESEND_API_KEY missing, skipping machine disk email')
-        return { ok: true, id: null }
-    }
-
-    const t = emailTranslator(input.locale, brand.name)
-    const { html, text } = await renderEmail(React.createElement(MachineDisk, { ...input, appUrl: brandAppUrl(brand), brand }))
-    const subject = t('subjects.machineDisk', { level: input.level, workspace: workspaceName ?? t('common.yourWorkspace'), percent: input.percent })
-    const delivery = redirectDelivery(to, subject)
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, headers: listUnsubscribeHeaders(input.unsubscribeUrl) }),
-    )
-    if (error) {
-        console.error('[email] failed to send machine disk email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+    return deliverEmail({
+        to,
+        brand,
+        label: 'machine disk',
+        unsubscribe: { url: input.unsubscribeUrl },
+        build: () => {
+            const t = emailTranslator(input.locale, brand.name)
+            return {
+                element: React.createElement(MachineDisk, { ...input, appUrl: brandAppUrl(brand), brand }),
+                subject: t('subjects.machineDisk', { level: input.level, workspace: workspaceName ?? t('common.yourWorkspace'), percent: input.percent }),
+            }
+        },
+    })
 }
 
 type RunAlertEmailInput = Omit<RunAlertProps, 'appUrl' | 'brand'> & { to: string; brand: Brand }
 
 // An alert a member set for themselves, and asked to get by email too.
-export async function sendRunAlertEmail({ to, brand, ...input }: RunAlertEmailInput): Promise<SendEmailResult> {
-    const resend = getClient()
-    if (!resend) {
-        console.warn('[email] RESEND_API_KEY missing, skipping run alert email')
-        return { ok: true, id: null }
-    }
-
-    const t = emailTranslator(input.locale, brand.name)
-    const { html, text } = await renderEmail(React.createElement(RunAlert, { ...input, appUrl: brandAppUrl(brand), brand }))
-    const subject = t('subjects.runAlert', { sentence: input.sentence })
-    const delivery = redirectDelivery(to, subject)
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({ ...emailSender(brand), to: delivery.to, subject: delivery.subject, html, text, headers: listUnsubscribeHeaders(input.unsubscribeUrl) }),
-    )
-    if (error) {
-        console.error('[email] failed to send run alert email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+export function sendRunAlertEmail({ to, brand, ...input }: RunAlertEmailInput): Promise<SendEmailResult> {
+    return deliverEmail({
+        to,
+        brand,
+        label: 'run alert',
+        unsubscribe: { url: input.unsubscribeUrl },
+        build: () => ({
+            element: React.createElement(RunAlert, { ...input, appUrl: brandAppUrl(brand), brand }),
+            subject: emailTranslator(input.locale, brand.name)('subjects.runAlert', { sentence: input.sentence }),
+        }),
+    })
 }
 
 type OrganizationCreditOutEmailInput = {
@@ -168,26 +150,19 @@ type OrganizationCreditOutEmailInput = {
 }
 
 // To the team of an organization: one of the workspaces it runs has no credit left.
-export async function sendOrganizationCreditOutEmail(input: OrganizationCreditOutEmailInput): Promise<SendEmailResult> {
-    const resend = getClient()
-    if (!resend) {
-        console.warn('[email] RESEND_API_KEY missing, skipping organization credit email')
-        return { ok: true, id: null }
-    }
-
-    const { to, ...props } = input
-    const { html, text } = await renderEmail(React.createElement(OrganizationCreditOut, { ...props, appUrl: brandAppUrl(input.brand) }))
-    const t = emailTranslator(input.locale, input.brand.name)
-    const delivery = redirectDelivery(to, input.workspaceName ? t('subjects.organizationCreditOut', { workspaceName: input.workspaceName }) : t('organizationCreditOut.preview'))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({ ...emailSender(input.brand), to: delivery.to, subject: delivery.subject, html, text }),
-    )
-    if (error) {
-        console.error('[email] failed to send organization credit email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+export function sendOrganizationCreditOutEmail({ to, ...props }: OrganizationCreditOutEmailInput): Promise<SendEmailResult> {
+    return deliverEmail({
+        to,
+        brand: props.brand,
+        label: 'organization credit',
+        build: () => {
+            const t = emailTranslator(props.locale, props.brand.name)
+            return {
+                element: React.createElement(OrganizationCreditOut, { ...props, appUrl: brandAppUrl(props.brand) }),
+                subject: props.workspaceName ? t('subjects.organizationCreditOut', { workspaceName: props.workspaceName }) : t('organizationCreditOut.preview'),
+            }
+        },
+    })
 }
 
 type OrganizationBillingEmailInput = {
@@ -203,50 +178,31 @@ type OrganizationBillingEmailInput = {
 
 // To an owner of an organization, about what it pays Rerun: always in Rerun's own brand, since Rerun is
 // who bills the agency, whatever brand its clients see.
-export async function sendOrganizationBillingEmail({ to, ...props }: OrganizationBillingEmailInput): Promise<SendEmailResult> {
-    const resend = getClient()
-    if (!resend) {
-        if (IS_PRODUCTION_MAILER) console.error(`[email] RESEND_API_KEY missing, skipping organization ${props.kind} email`)
-        else console.warn(`[email] RESEND_API_KEY missing, organization ${props.kind} email for ${to}: ${props.actionUrl}`)
-        return { ok: true, id: null }
-    }
-
-    const { html, text } = await renderEmail(React.createElement(OrganizationBilling, { ...props, appUrl: APP_URL, brand: RERUN_BRAND }))
-    const delivery = redirectDelivery(to, organizationBillingSubject(props.kind, props.organizationName, props.locale, props.deletionLabel))
-    const { data, error } = await sendThrottled(() => resend.emails.send({ ...emailSender(RERUN_BRAND), to: delivery.to, subject: delivery.subject, html, text }))
-    if (error) {
-        console.error(`[email] failed to send organization ${props.kind} email`, error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+export function sendOrganizationBillingEmail({ to, ...props }: OrganizationBillingEmailInput): Promise<SendEmailResult> {
+    return deliverEmail({
+        to,
+        brand: RERUN_BRAND,
+        label: `organization ${props.kind}`,
+        devHint: `organization ${props.kind} email for ${to}: ${props.actionUrl}`,
+        build: () => ({
+            element: React.createElement(OrganizationBilling, { ...props, appUrl: APP_URL, brand: RERUN_BRAND }),
+            subject: organizationBillingSubject(props.kind, props.organizationName, props.locale, props.deletionLabel),
+        }),
+    })
 }
 
-export async function sendAccountSignedOutEmail({ to, ...input }: Omit<AccountSignedOutProps, 'appUrl'> & { to: string }): Promise<SendEmailResult> {
+export function sendAccountSignedOutEmail({ to, ...input }: Omit<AccountSignedOutProps, 'appUrl'> & { to: string }): Promise<SendEmailResult> {
     const brand = input.brand ?? RERUN_BRAND
-    const resend = getClient()
-    if (!resend) {
-        console.warn('[email] RESEND_API_KEY missing, skipping account signed out email')
-        return { ok: true, id: null }
-    }
-
-    const { html, text } = await renderEmail(React.createElement(AccountSignedOut, { ...input, brand, appUrl: brandAppUrl(brand) }))
-    const delivery = redirectDelivery(to, accountSignedOutSubject(input, emailTranslator(input.locale, brand.name)))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(brand),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
-            headers: listUnsubscribeHeaders(input.unsubscribeUrl),
+    return deliverEmail({
+        to,
+        brand,
+        label: 'account signed out',
+        unsubscribe: { url: input.unsubscribeUrl },
+        build: () => ({
+            element: React.createElement(AccountSignedOut, { ...input, brand, appUrl: brandAppUrl(brand) }),
+            subject: accountSignedOutSubject(input, emailTranslator(input.locale, brand.name)),
         }),
-    )
-    if (error) {
-        console.error('[email] failed to send account signed out email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+    })
 }
 
 type WorkspaceInviteEmailInput = {
@@ -259,159 +215,81 @@ type WorkspaceInviteEmailInput = {
     brand?: Brand
 }
 
-export async function sendWorkspaceInviteEmail(input: WorkspaceInviteEmailInput): Promise<SendEmailResult> {
+export function sendWorkspaceInviteEmail(input: WorkspaceInviteEmailInput): Promise<SendEmailResult> {
     const brand = input.brand ?? RERUN_BRAND
-    const resend = getClient()
-    if (!resend) {
-        console.warn('[email] RESEND_API_KEY missing, skipping workspace invite email')
-        return { ok: true, id: null }
-    }
-
-    const element = React.createElement(WorkspaceInvite, {
-        workspaceName: input.workspaceName,
-        inviteUrl: input.inviteUrl,
-        invitedByEmail: input.invitedByEmail,
-        boardUrl: input.boardUrl,
-        appUrl: brandAppUrl(brand),
-        locale: input.locale,
+    return deliverEmail({
+        to: input.to,
         brand,
+        label: 'workspace invite',
+        build: () => ({
+            element: React.createElement(WorkspaceInvite, {
+                workspaceName: input.workspaceName,
+                inviteUrl: input.inviteUrl,
+                invitedByEmail: input.invitedByEmail,
+                boardUrl: input.boardUrl,
+                appUrl: brandAppUrl(brand),
+                locale: input.locale,
+                brand,
+            }),
+            subject: emailTranslator(input.locale, brand.name)('subjects.workspaceInvite', { workspaceName: input.workspaceName }),
+        }),
     })
-    const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, emailTranslator(input.locale, brand.name)('subjects.workspaceInvite', { workspaceName: input.workspaceName }))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(brand),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
-        }),
-    )
-    if (error) {
-        console.error('[email] failed to send workspace invite email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
 }
 
-export async function sendPublishedAccessCodeEmail(input: { to: string; code: string; workspaceName: string; pageTitle: string; expiresInMinutes: number; locale?: Locale; brand?: Brand }): Promise<SendEmailResult> {
+export function sendPublishedAccessCodeEmail(input: { to: string; code: string; workspaceName: string; pageTitle: string; expiresInMinutes: number; locale?: Locale; brand?: Brand }): Promise<SendEmailResult> {
     const brand = input.brand ?? RERUN_BRAND
-    const resend = getClient()
-    if (!resend) {
-        if (IS_PRODUCTION_MAILER) console.error('[email] RESEND_API_KEY missing, skipping published access code email')
-        else console.warn(`[email] RESEND_API_KEY missing, published access code for ${input.to}: ${input.code}`)
-        return { ok: true, id: null }
-    }
-
-    const element = React.createElement(PublishedAccessCode, { ...input, brand, appUrl: brandAppUrl(brand) })
-    const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, emailTranslator(input.locale, brand.name)('subjects.publishedAccessCode', { pageTitle: input.pageTitle, code: input.code }))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(brand),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
+    return deliverEmail({
+        to: input.to,
+        brand,
+        label: 'published access code',
+        devHint: `published access code for ${input.to}: ${input.code}`,
+        build: () => ({
+            element: React.createElement(PublishedAccessCode, { ...input, brand, appUrl: brandAppUrl(brand) }),
+            subject: emailTranslator(input.locale, brand.name)('subjects.publishedAccessCode', { pageTitle: input.pageTitle, code: input.code }),
         }),
-    )
-    if (error) {
-        console.error('[email] failed to send published access code email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+    })
 }
 
-export async function sendLifetimeCodeEmail(input: { to: string; code: string; locale?: Locale }): Promise<SendEmailResult> {
-    const resend = getClient()
-    if (!resend) {
-        if (IS_PRODUCTION_MAILER) console.error('[email] RESEND_API_KEY missing, skipping lifetime code email')
-        else console.warn(`[email] RESEND_API_KEY missing, lifetime code for ${input.to}: ${input.code}`)
-        return { ok: true, id: null }
-    }
-
-    const redeemUrl = `${APP_URL}/redeem?code=${encodeURIComponent(input.code)}`
-    const element = React.createElement(LifetimeCode, { code: input.code, redeemUrl, appUrl: APP_URL, locale: input.locale })
-    const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, emailTranslator(input.locale)('subjects.lifetimeCode', { code: input.code }))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(RERUN_BRAND),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
+export function sendLifetimeCodeEmail(input: { to: string; code: string; locale?: Locale }): Promise<SendEmailResult> {
+    return deliverEmail({
+        to: input.to,
+        brand: RERUN_BRAND,
+        label: 'lifetime code',
+        devHint: `lifetime code for ${input.to}: ${input.code}`,
+        build: () => ({
+            element: React.createElement(LifetimeCode, { code: input.code, redeemUrl: `${APP_URL}/redeem?code=${encodeURIComponent(input.code)}`, appUrl: APP_URL, locale: input.locale }),
+            subject: emailTranslator(input.locale)('subjects.lifetimeCode', { code: input.code }),
         }),
-    )
-    if (error) {
-        console.error('[email] failed to send lifetime code email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+    })
 }
 
 // The link that puts a partner's paid offer on a workspace (/offer/claim), for the buyer who closed
 // the tab before signing in.
-export async function sendPartnerOfferEmail(input: { to: string; partner: string; months: number; claimUrl: string; locale?: Locale }): Promise<SendEmailResult> {
-    const resend = getClient()
-    if (!resend) {
-        if (IS_PRODUCTION_MAILER) console.error('[email] RESEND_API_KEY missing, skipping partner offer email')
-        else console.warn(`[email] RESEND_API_KEY missing, partner offer link for ${input.to}: ${input.claimUrl}`)
-        return { ok: true, id: null }
-    }
-
-    const element = React.createElement(PartnerOffer, { partner: input.partner, months: input.months, claimUrl: input.claimUrl, appUrl: APP_URL, locale: input.locale })
-    const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, emailTranslator(input.locale)('subjects.partnerOffer', { partner: input.partner }))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(RERUN_BRAND),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
+export function sendPartnerOfferEmail(input: { to: string; partner: string; months: number; claimUrl: string; locale?: Locale }): Promise<SendEmailResult> {
+    return deliverEmail({
+        to: input.to,
+        brand: RERUN_BRAND,
+        label: 'partner offer',
+        devHint: `partner offer link for ${input.to}: ${input.claimUrl}`,
+        build: () => ({
+            element: React.createElement(PartnerOffer, { partner: input.partner, months: input.months, claimUrl: input.claimUrl, appUrl: APP_URL, locale: input.locale }),
+            subject: emailTranslator(input.locale)('subjects.partnerOffer', { partner: input.partner }),
         }),
-    )
-    if (error) {
-        console.error('[email] failed to send partner offer email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+    })
 }
 
-export async function sendSignInCodeEmail(input: { to: string; code: string; signInUrl?: string; expiresInMinutes: number; locale?: Locale; brand?: Brand }): Promise<SendEmailResult> {
+export function sendSignInCodeEmail(input: { to: string; code: string; signInUrl?: string; expiresInMinutes: number; locale?: Locale; brand?: Brand }): Promise<SendEmailResult> {
     const brand = input.brand ?? RERUN_BRAND
-    const resend = getClient()
-    if (!resend) {
-        // Local dev and staging send no email at all, so the log is the only way to sign in there.
-        // Never on the production mailer, where a logged code would open a real account.
-        if (IS_PRODUCTION_MAILER) console.error('[email] RESEND_API_KEY missing, skipping sign-in code email')
-        else console.warn(`[email] RESEND_API_KEY missing, sign-in code for ${input.to}: ${input.code}`)
-        return { ok: true, id: null }
-    }
-
-    const element = React.createElement(SignInCode, { code: input.code, signInUrl: input.signInUrl, expiresInMinutes: input.expiresInMinutes, appUrl: brandAppUrl(brand), locale: input.locale, brand })
-    const { html, text } = await renderEmail(element)
-    const delivery = redirectDelivery(input.to, emailTranslator(input.locale, brand.name)('subjects.signInCode', { code: input.code }))
-
-    const { data, error } = await sendThrottled(() =>
-        resend.emails.send({
-            ...emailSender(brand),
-            to: delivery.to,
-            subject: delivery.subject,
-            html,
-            text,
+    return deliverEmail({
+        to: input.to,
+        brand,
+        label: 'sign-in code',
+        devHint: `sign-in code for ${input.to}: ${input.code}`,
+        build: () => ({
+            element: React.createElement(SignInCode, { code: input.code, signInUrl: input.signInUrl, expiresInMinutes: input.expiresInMinutes, appUrl: brandAppUrl(brand), locale: input.locale, brand }),
+            subject: emailTranslator(input.locale, brand.name)('subjects.signInCode', { code: input.code }),
         }),
-    )
-    if (error) {
-        console.error('[email] failed to send sign-in code email', error)
-        return { ok: false, error: error.message }
-    }
-    return { ok: true, id: data?.id ?? null }
+    })
 }
 
 function buildNotificationEmail({ kind, app, opensConversation, brand = RERUN_BRAND, ...input }: NotificationEmailInput): { element: React.ReactElement; subject: string } {
