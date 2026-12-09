@@ -347,6 +347,25 @@
         "promptTitle": "Prompt van {name}",
         "payloadTitle": "Payload van {name}"
     },
+    "triggerOrigin": {
+        "active": "Actief",
+        "paused": "Gepauzeerd",
+        "url": "URL",
+        "copyUrl": "URL kopiëren",
+        "calls": "Aanroepen",
+        "callsValue": "{count, plural, one {# aanroep} other {# aanroepen}}, laatste {when}",
+        "callsNever": "Nooit aangeroepen",
+        "when": "Wanneer",
+        "lastRun": "Laatste run",
+        "lastRunNever": "Nooit gedraaid",
+        "instruction": "Instructie",
+        "openInTriggers": "Openen in Triggers",
+        "openInScheduled": "Openen in Gepland",
+        "webhookDeleted": "Deze webhook bestaat niet meer",
+        "routineDeleted": "Deze routine bestaat niet meer",
+        "webhookDeletedDescription": "Hij is na deze run verwijderd.",
+        "routineDeletedDescription": "Ze is na deze run verwijderd."
+    },
     "question": {
         "tooManyFiles": "Je kunt maximaal {max} bestanden bijvoegen. {rejected} zijn niet toegevoegd.",
         "uploadsFailed": "{count, plural, one {# bijlage kon niet worden geüpload. Probeer het opnieuw of verwijder hem voordat je antwoordt.} other {# bijlagen konden niet worden geüpload. Probeer het opnieuw of verwijder ze voordat je antwoordt.}}"

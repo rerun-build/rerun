@@ -347,6 +347,25 @@
         "promptTitle": "{name}のプロンプト",
         "payloadTitle": "{name}のペイロード"
     },
+    "triggerOrigin": {
+        "active": "有効",
+        "paused": "一時停止中",
+        "url": "URL",
+        "copyUrl": "URLをコピー",
+        "calls": "呼び出し",
+        "callsValue": "{count, plural, other {#回}}、最終: {when}",
+        "callsNever": "呼び出しなし",
+        "when": "実行タイミング",
+        "lastRun": "前回の実行",
+        "lastRunNever": "未実行",
+        "instruction": "指示",
+        "openInTriggers": "トリガーで開く",
+        "openInScheduled": "スケジュールで開く",
+        "webhookDeleted": "このWebhookはもう存在しません",
+        "routineDeleted": "このルーティンはもう存在しません",
+        "webhookDeletedDescription": "この実行のあとに削除されました。",
+        "routineDeletedDescription": "この実行のあとに削除されました。"
+    },
     "question": {
         "tooManyFiles": "添付できるファイルは最大{max}件です。{rejected}件は追加されませんでした。",
         "uploadsFailed": "{count, plural, other {#件の添付ファイルをアップロードできませんでした。回答する前に再試行するか削除してください。}}"

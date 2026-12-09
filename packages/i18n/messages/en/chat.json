@@ -481,6 +481,25 @@
         "promptTitle": "{name} prompt",
         "payloadTitle": "{name} payload"
     },
+    "triggerOrigin": {
+        "active": "Active",
+        "paused": "Paused",
+        "url": "URL",
+        "copyUrl": "Copy URL",
+        "calls": "Calls",
+        "callsValue": "{count, plural, one {# call} other {# calls}}, last {when}",
+        "callsNever": "Never called",
+        "when": "When",
+        "lastRun": "Last run",
+        "lastRunNever": "Never run",
+        "instruction": "Instruction",
+        "openInTriggers": "Open in Triggers",
+        "openInScheduled": "Open in Scheduled",
+        "webhookDeleted": "This webhook no longer exists",
+        "routineDeleted": "This routine no longer exists",
+        "webhookDeletedDescription": "It was deleted after this run.",
+        "routineDeletedDescription": "It was deleted after this run."
+    },
     "question": {
         "tooManyFiles": "You can attach up to {max} files. {rejected} were not added.",
         "uploadsFailed": "{count, plural, one {# attachment could not be uploaded. Retry or remove it before answering.} other {# attachments could not be uploaded. Retry or remove them before answering.}}"

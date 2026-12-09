@@ -347,6 +347,25 @@
         "promptTitle": "تعليمات {name}",
         "payloadTitle": "بيانات {name}"
     },
+    "triggerOrigin": {
+        "active": "نشط",
+        "paused": "متوقف مؤقتًا",
+        "url": "URL",
+        "copyUrl": "نسخ URL",
+        "calls": "الاستدعاءات",
+        "callsValue": "{count, plural, zero {لا استدعاءات} one {استدعاء واحد} two {استدعاءان} few {# استدعاءات} many {# استدعاءً} other {# استدعاء}}، آخرها {when}",
+        "callsNever": "لم يُستدعَ أبدًا",
+        "when": "متى",
+        "lastRun": "آخر تشغيل",
+        "lastRunNever": "لم يُشغَّل أبدًا",
+        "instruction": "التعليمات",
+        "openInTriggers": "فتح في المشغّلات",
+        "openInScheduled": "فتح في المجدولة",
+        "webhookDeleted": "لم يعد هذا الـ Webhook موجودًا",
+        "routineDeleted": "لم تعد هذه المهمة الدورية موجودة",
+        "webhookDeletedDescription": "حُذف بعد هذا التشغيل.",
+        "routineDeletedDescription": "حُذفت بعد هذا التشغيل."
+    },
     "question": {
         "tooManyFiles": "يمكنك إرفاق {max} ملفات كحد أقصى. لم تتم إضافة {rejected}.",
         "uploadsFailed": "{count, plural, zero {تم رفع كل المرفقات.} one {تعذّر رفع مرفق واحد. أعد المحاولة أو أزله قبل الإجابة.} two {تعذّر رفع مرفقين. أعد المحاولة أو أزلهما قبل الإجابة.} few {تعذّر رفع # مرفقات. أعد المحاولة أو أزلها قبل الإجابة.} many {تعذّر رفع # مرفقًا. أعد المحاولة أو أزلها قبل الإجابة.} other {تعذّر رفع # مرفق. أعد المحاولة أو أزلها قبل الإجابة.}}"

@@ -347,6 +347,25 @@
         "promptTitle": "ההנחיה של {name}",
         "payloadTitle": "התוכן של {name}"
     },
+    "triggerOrigin": {
+        "active": "פעיל",
+        "paused": "מושהה",
+        "url": "URL",
+        "copyUrl": "להעתיק את ה-URL",
+        "calls": "קריאות",
+        "callsValue": "{count, plural, one {קריאה אחת} two {שתי קריאות} other {# קריאות}}, האחרונה {when}",
+        "callsNever": "לא נקרא אף פעם",
+        "when": "מתי",
+        "lastRun": "הרצה אחרונה",
+        "lastRunNever": "לא הורץ אף פעם",
+        "instruction": "הוראה",
+        "openInTriggers": "לפתוח בטריגרים",
+        "openInScheduled": "לפתוח במתוזמנות",
+        "webhookDeleted": "ה-Webhook הזה כבר לא קיים",
+        "routineDeleted": "המשימה המתוזמנת הזו כבר לא קיימת",
+        "webhookDeletedDescription": "הוא נמחק אחרי ההרצה הזו.",
+        "routineDeletedDescription": "היא נמחקה אחרי ההרצה הזו."
+    },
     "question": {
         "tooManyFiles": "אפשר לצרף עד {max} קבצים. {rejected} לא נוספו.",
         "uploadsFailed": "{count, plural, one {לא ניתן היה להעלות קובץ מצורף #. יש לנסות שוב או להסיר אותו לפני המענה.} two {לא ניתן היה להעלות # קבצים מצורפים. יש לנסות שוב או להסיר אותם לפני המענה.} other {לא ניתן היה להעלות # קבצים מצורפים. יש לנסות שוב או להסיר אותם לפני המענה.}}"

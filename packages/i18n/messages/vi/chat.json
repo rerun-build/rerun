@@ -347,6 +347,25 @@
         "promptTitle": "Prompt của {name}",
         "payloadTitle": "Payload của {name}"
     },
+    "triggerOrigin": {
+        "active": "Đang bật",
+        "paused": "Tạm dừng",
+        "url": "URL",
+        "copyUrl": "Sao chép URL",
+        "calls": "Lượt gọi",
+        "callsValue": "{count, plural, other {# lượt gọi}}, gần nhất {when}",
+        "callsNever": "Chưa được gọi lần nào",
+        "when": "Khi nào",
+        "lastRun": "Lượt chạy gần nhất",
+        "lastRunNever": "Chưa chạy lần nào",
+        "instruction": "Chỉ dẫn",
+        "openInTriggers": "Mở trong Trigger",
+        "openInScheduled": "Mở trong Theo lịch",
+        "webhookDeleted": "Webhook này không còn nữa",
+        "routineDeleted": "Tác vụ định kỳ này không còn nữa",
+        "webhookDeletedDescription": "Nó đã bị xóa sau lượt chạy này.",
+        "routineDeletedDescription": "Nó đã bị xóa sau lượt chạy này."
+    },
     "question": {
         "tooManyFiles": "Bạn có thể đính kèm tối đa {max} tệp. {rejected} tệp chưa được thêm.",
         "uploadsFailed": "{count, plural, other {# tệp đính kèm không tải lên được. Hãy thử lại hoặc gỡ chúng trước khi trả lời.}}"

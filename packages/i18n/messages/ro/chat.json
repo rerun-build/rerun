@@ -347,6 +347,25 @@
         "promptTitle": "Promptul {name}",
         "payloadTitle": "Conținutul {name}"
     },
+    "triggerOrigin": {
+        "active": "Activ",
+        "paused": "În pauză",
+        "url": "URL",
+        "copyUrl": "Copiați URL-ul",
+        "calls": "Apeluri",
+        "callsValue": "{count, plural, one {# apel} few {# apeluri} other {# de apeluri}}, ultimul {when}",
+        "callsNever": "Nu a fost apelat niciodată",
+        "when": "Când",
+        "lastRun": "Ultima rulare",
+        "lastRunNever": "Nu a rulat niciodată",
+        "instruction": "Instrucțiune",
+        "openInTriggers": "Deschideți în Declanșatoare",
+        "openInScheduled": "Deschideți în Programate",
+        "webhookDeleted": "Acest webhook nu mai există",
+        "routineDeleted": "Această rutină nu mai există",
+        "webhookDeletedDescription": "A fost șters după această rulare.",
+        "routineDeletedDescription": "A fost ștearsă după această rulare."
+    },
     "question": {
         "tooManyFiles": "Puteți atașa cel mult {max} fișiere. {rejected, plural, one {# fișier nu a fost adăugat.} few {# fișiere nu au fost adăugate.} other {# de fișiere nu au fost adăugate.}}",
         "uploadsFailed": "{count, plural, one {# atașament nu a putut fi încărcat. Reîncercați sau eliminați-l înainte de a răspunde.} few {# atașamente nu au putut fi încărcate. Reîncercați sau eliminați-le înainte de a răspunde.} other {# de atașamente nu au putut fi încărcate. Reîncercați sau eliminați-le înainte de a răspunde.}}"

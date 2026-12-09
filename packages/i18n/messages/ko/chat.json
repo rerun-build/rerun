@@ -347,6 +347,25 @@
         "promptTitle": "{name} 프롬프트",
         "payloadTitle": "{name} 페이로드"
     },
+    "triggerOrigin": {
+        "active": "활성",
+        "paused": "일시 중지됨",
+        "url": "URL",
+        "copyUrl": "URL 복사",
+        "calls": "호출",
+        "callsValue": "{count, plural, other {#회 호출}}, 마지막: {when}",
+        "callsNever": "호출된 적 없음",
+        "when": "실행 시점",
+        "lastRun": "마지막 실행",
+        "lastRunNever": "실행된 적 없음",
+        "instruction": "지시",
+        "openInTriggers": "트리거에서 열기",
+        "openInScheduled": "예약됨에서 열기",
+        "webhookDeleted": "이 웹훅은 더 이상 없어요",
+        "routineDeleted": "이 루틴은 더 이상 없어요",
+        "webhookDeletedDescription": "이 실행 이후에 삭제됐어요.",
+        "routineDeletedDescription": "이 실행 이후에 삭제됐어요."
+    },
     "question": {
         "tooManyFiles": "파일은 최대 {max}개까지 첨부할 수 있어요. {rejected}개는 추가되지 않았어요.",
         "uploadsFailed": "{count, plural, other {첨부 파일 #개를 업로드할 수 없어요. 답하기 전에 다시 시도하거나 삭제하세요.}}"

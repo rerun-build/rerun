@@ -347,6 +347,25 @@
         "promptTitle": "{name} 提示词",
         "payloadTitle": "{name} 负载"
     },
+    "triggerOrigin": {
+        "active": "已启用",
+        "paused": "已暂停",
+        "url": "URL",
+        "copyUrl": "复制 URL",
+        "calls": "调用",
+        "callsValue": "{count, plural, other {# 次调用}}，最近一次 {when}",
+        "callsNever": "从未调用",
+        "when": "时间",
+        "lastRun": "上次运行",
+        "lastRunNever": "从未运行",
+        "instruction": "指令",
+        "openInTriggers": "在触发器中打开",
+        "openInScheduled": "在定时任务中打开",
+        "webhookDeleted": "此 Webhook 已不存在",
+        "routineDeleted": "此定时任务已不存在",
+        "webhookDeletedDescription": "它在这次运行之后被删除了。",
+        "routineDeletedDescription": "它在这次运行之后被删除了。"
+    },
     "question": {
         "tooManyFiles": "最多可附加 {max} 个文件。有 {rejected} 个未添加。",
         "uploadsFailed": "{count, plural, other {# 个附件无法上传。请在回答前重试或移除。}}"

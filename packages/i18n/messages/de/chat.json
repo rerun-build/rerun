@@ -347,6 +347,25 @@
         "promptTitle": "Prompt von {name}",
         "payloadTitle": "Nutzdaten von {name}"
     },
+    "triggerOrigin": {
+        "active": "Aktiv",
+        "paused": "Pausiert",
+        "url": "URL",
+        "copyUrl": "URL kopieren",
+        "calls": "Aufrufe",
+        "callsValue": "{count, plural, one {# Aufruf} other {# Aufrufe}}, zuletzt {when}",
+        "callsNever": "Nie aufgerufen",
+        "when": "Wann",
+        "lastRun": "Letzte Ausführung",
+        "lastRunNever": "Nie ausgeführt",
+        "instruction": "Anweisung",
+        "openInTriggers": "In Auslöser öffnen",
+        "openInScheduled": "In Geplant öffnen",
+        "webhookDeleted": "Dieser Webhook existiert nicht mehr",
+        "routineDeleted": "Diese Routine existiert nicht mehr",
+        "webhookDeletedDescription": "Er wurde nach dieser Ausführung gelöscht.",
+        "routineDeletedDescription": "Sie wurde nach dieser Ausführung gelöscht."
+    },
     "question": {
         "tooManyFiles": "Du kannst bis zu {max} Dateien anhängen. {rejected} wurden nicht hinzugefügt.",
         "uploadsFailed": "{count, plural, one {# Anhang konnte nicht hochgeladen werden. Wiederhole oder entferne ihn, bevor du antwortest.} other {# Anhänge konnten nicht hochgeladen werden. Wiederhole oder entferne sie, bevor du antwortest.}}"

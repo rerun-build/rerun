@@ -347,6 +347,25 @@
         "promptTitle": "Prompt de {name}",
         "payloadTitle": "Contenido de {name}"
     },
+    "triggerOrigin": {
+        "active": "Activo",
+        "paused": "En pausa",
+        "url": "URL",
+        "copyUrl": "Copiar URL",
+        "calls": "Llamadas",
+        "callsValue": "{count, plural, one {# llamada} other {# llamadas}}, la última {when}",
+        "callsNever": "Nunca llamado",
+        "when": "Cuándo",
+        "lastRun": "Última ejecución",
+        "lastRunNever": "Nunca ejecutada",
+        "instruction": "Instrucción",
+        "openInTriggers": "Abrir en Disparadores",
+        "openInScheduled": "Abrir en Programadas",
+        "webhookDeleted": "Este webhook ya no existe",
+        "routineDeleted": "Esta rutina ya no existe",
+        "webhookDeletedDescription": "Se eliminó después de esta ejecución.",
+        "routineDeletedDescription": "Se eliminó después de esta ejecución."
+    },
     "question": {
         "tooManyFiles": "Puedes adjuntar hasta {max} archivos. {rejected} no se añadieron.",
         "uploadsFailed": "{count, plural, one {# adjunto no se pudo subir. Reinténtalo o quítalo antes de responder.} other {# adjuntos no se pudieron subir. Reinténtalos o quítalos antes de responder.}}"

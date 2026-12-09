@@ -347,6 +347,25 @@
         "promptTitle": "Prompt: {name}",
         "payloadTitle": "İçerik: {name}"
     },
+    "triggerOrigin": {
+        "active": "Etkin",
+        "paused": "Duraklatıldı",
+        "url": "URL",
+        "copyUrl": "URL'yi kopyala",
+        "calls": "Çağrılar",
+        "callsValue": "{count, plural, one {# çağrı} other {# çağrı}}, sonuncusu {when}",
+        "callsNever": "Hiç çağrılmadı",
+        "when": "Ne zaman",
+        "lastRun": "Son çalıştırma",
+        "lastRunNever": "Hiç çalıştırılmadı",
+        "instruction": "Talimat",
+        "openInTriggers": "Tetikleyiciler'de aç",
+        "openInScheduled": "Zamanlanmış'ta aç",
+        "webhookDeleted": "Bu webhook artık yok",
+        "routineDeleted": "Bu rutin artık yok",
+        "webhookDeletedDescription": "Bu çalıştırmadan sonra silindi.",
+        "routineDeletedDescription": "Bu çalıştırmadan sonra silindi."
+    },
     "question": {
         "tooManyFiles": "En fazla {max} dosya ekleyebilirsiniz. Eklenmeyen: {rejected}.",
         "uploadsFailed": "{count, plural, one {# ek yüklenemedi. Yanıtlamadan önce yeniden deneyin veya kaldırın.} other {# ek yüklenemedi. Yanıtlamadan önce yeniden deneyin veya kaldırın.}}"

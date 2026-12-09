@@ -347,6 +347,25 @@
         "promptTitle": "{name} 提示詞",
         "payloadTitle": "{name} 承載資料"
     },
+    "triggerOrigin": {
+        "active": "已啟用",
+        "paused": "已暫停",
+        "url": "URL",
+        "copyUrl": "複製 URL",
+        "calls": "呼叫",
+        "callsValue": "{count, plural, other {# 次呼叫}}，最近一次 {when}",
+        "callsNever": "從未呼叫",
+        "when": "時間",
+        "lastRun": "上次執行",
+        "lastRunNever": "從未執行",
+        "instruction": "指示",
+        "openInTriggers": "在觸發條件中開啟",
+        "openInScheduled": "在排程中開啟",
+        "webhookDeleted": "此 Webhook 已不存在",
+        "routineDeleted": "此排程已不存在",
+        "webhookDeletedDescription": "它在這次執行之後被刪除了。",
+        "routineDeletedDescription": "它在這次執行之後被刪除了。"
+    },
     "question": {
         "tooManyFiles": "最多可附加 {max} 個檔案。有 {rejected} 個未加入。",
         "uploadsFailed": "{count, plural, other {有 # 個附件無法上傳。回答前請重試或移除。}}"

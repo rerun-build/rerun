@@ -35,6 +35,7 @@ import { SubRunBlock } from '@/components/chat/SubRunBlock'
 import { ToolCallStep, toolStatusOf, type ToolState } from '@/components/chat/ToolCallBlock'
 import { VoiceUserMessage } from '@/components/chat/VoiceUserMessage'
 import { WebhookRunBlock } from '@/components/chat/WebhookRunBlock'
+import { RunOriginLink } from '@/components/chat/trigger-origin/RunOriginLink'
 import { ServiceInstalledBlock } from '@/components/services/ServiceInstalledBlock'
 import { PublishedChatCard } from '@/components/published/PublishedChatCard'
 import { QuoteInBubble } from '@/components/chat/quote/QuoteCards'
@@ -375,8 +376,8 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     // Not the user speaking, so no bubble: a divider across the thread marks where the install, the
     // routine or the webhook began.
     if (install) return <AgentInstallBlock agentId={agentId} agentName={install.agentName} guide={install.guide} installing={installing} />
-    if (scheduledRun) return <ScheduledRunBlock agentId={agentId} run={scheduledRun} />
-    if (triggerPayload) return <WebhookRunBlock agentId={agentId} payload={triggerPayload} />
+    if (scheduledRun) return <ScheduledRunBlock agentId={agentId} run={scheduledRun} name={<RunOriginLink agentId={agentId} kind="routine" slug={scheduledRun.slug} name={scheduledRun.name} />} />
+    if (triggerPayload) return <WebhookRunBlock agentId={agentId} payload={triggerPayload} name={<RunOriginLink agentId={agentId} kind="webhook" slug={triggerPayload.slug} name={triggerPayload.slug} />} />
     if (jobEnd) return <JobEndBlock agentId={agentId} end={jobEnd} />
 
     // A setup block answered: what the user decided, not the reply written for the agent.

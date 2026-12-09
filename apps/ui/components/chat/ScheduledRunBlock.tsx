@@ -6,19 +6,19 @@ import { ThreadDividerDot, ThreadDividerLine, ThreadDividerLink } from '@/compon
 import { CalendarClockIcon } from '@/lib/icons'
 import { type ScheduledRun } from '@/lib/schedules/scheduled-run'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 
 // The routine speaks, not the user: a divider marks where it fired, its prompt one click away.
-export function ScheduledRunBlock({ agentId, run }: { agentId: string | undefined; run: ScheduledRun }) {
+export function ScheduledRunBlock({ agentId, run, name }: { agentId: string | undefined; run: ScheduledRun; name?: ReactNode }) {
     const t = useTranslations('chat.scheduledRun')
     const [promptOpen, setPromptOpen] = useState(false)
 
     return (
         <>
-            <ThreadDividerLine icon={<CalendarClockIcon className="size-3.5" />}>
+            <ThreadDividerLine wrap icon={<CalendarClockIcon className="size-3.5" />}>
                 {t('label')}
                 <ThreadDividerDot />
-                <span className="min-w-0 truncate font-medium text-foreground">{run.name}</span>
+                {name ?? <span className="min-w-0 truncate font-medium text-foreground">{run.name}</span>}
                 <ThreadDividerDot />
                 <ThreadDividerLink onClick={() => setPromptOpen(true)}>{t('viewPrompt')}</ThreadDividerLink>
             </ThreadDividerLine>
