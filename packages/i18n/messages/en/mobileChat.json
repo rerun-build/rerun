@@ -352,6 +352,7 @@
         "showSource": "Go to the quoted message"
     },
     "messageActions": {
+        "reply": "Reply",
         "edit": "Edit",
         "regenerate": "Regenerate",
         "copy": "Copy",

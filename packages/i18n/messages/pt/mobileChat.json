@@ -352,6 +352,7 @@
         "showSource": "Ir para a mensagem citada"
     },
     "messageActions": {
+        "reply": "Responder",
         "edit": "Editar",
         "regenerate": "Regenerar",
         "copy": "Copiar",

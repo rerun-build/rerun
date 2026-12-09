@@ -352,6 +352,7 @@
         "showSource": "Đi tới tin nhắn được trích dẫn"
     },
     "messageActions": {
+        "reply": "Trả lời",
         "edit": "Sửa",
         "regenerate": "Tạo lại",
         "copy": "Sao chép",

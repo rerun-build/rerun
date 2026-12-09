@@ -352,6 +352,7 @@
         "showSource": "인용한 메시지로 이동"
     },
     "messageActions": {
+        "reply": "답장",
         "edit": "수정",
         "regenerate": "다시 생성",
         "copy": "복사",

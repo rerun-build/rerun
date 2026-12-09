@@ -352,6 +352,7 @@
         "showSource": "跳转到被引用的消息"
     },
     "messageActions": {
+        "reply": "回复",
         "edit": "编辑",
         "regenerate": "重新生成",
         "copy": "复制",

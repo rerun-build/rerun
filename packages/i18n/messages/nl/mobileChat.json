@@ -352,6 +352,7 @@
         "showSource": "Naar het geciteerde bericht"
     },
     "messageActions": {
+        "reply": "Antwoorden",
         "edit": "Bewerken",
         "regenerate": "Opnieuw genereren",
         "copy": "Kopiëren",

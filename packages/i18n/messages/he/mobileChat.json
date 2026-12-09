@@ -352,6 +352,7 @@
         "showSource": "למעבר להודעה המצוטטת"
     },
     "messageActions": {
+        "reply": "להשיב",
         "edit": "לערוך",
         "regenerate": "ליצור מחדש",
         "copy": "להעתיק",

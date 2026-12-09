@@ -393,6 +393,15 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         const runId = chat.activeRunId()
         if (caller && runId) cancelSubRun(caller, coworker.id, runId, taskId).catch(() => Alert.alert(t('stopTaskFailed'), tc('tryAgainShortly')))
     })
+    // A passage of the person is theirs; one of another member of a shared conversation is named.
+    const quotedAuthorOf = (side: QuoteSide, messageId: string) => {
+        if (side === 'assistant') return coworker.name
+        const message = chat.messages.find(item => item.id === messageId)
+        const authorId = message ? authorIdOf(message) : undefined
+        if (!authorId || authorId === me?.user.id) return QUOTE_FROM_USER
+        return authorShortName(authorOf(authorId) ?? FORMER_MEMBER)
+    }
+    const { quote, setQuote, showSource: showQuoteSource, replyTo, context: quoteReply } = useQuoteReply({ enabled: !isForeman, sessionId: chat.sessionId, authorOf: quotedAuthorOf, scroll, scrollOffset: thread.scrollOffset, onLeaveEnd: () => stick(false), focusComposer: () => composer.current?.focus() })
     const messageActions = useMessageActions({
         chat,
         caller,
@@ -403,6 +412,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             setDraft(text)
             composer.current?.focus()
         },
+        replyTo,
     })
     const cancelEdit = () => {
         messageActions.cancelEdit()
@@ -415,21 +425,6 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         if (isForeman || !lastReply) return void chat.regenerate()
         void messageActions.regenerateReply(lastReply.id)
     })
-    // A passage of the person is theirs; one of another member of a shared conversation is named.
-    const quotedAuthorOf = (side: QuoteSide, messageId: string) => {
-        if (side === 'assistant') return coworker.name
-        const message = chat.messages.find(item => item.id === messageId)
-        const authorId = message ? authorIdOf(message) : undefined
-        if (!authorId || authorId === me?.user.id) return QUOTE_FROM_USER
-        return authorShortName(authorOf(authorId) ?? FORMER_MEMBER)
-    }
-    const { quote, setQuote, showSource: showQuoteSource, context: quoteReply } = useQuoteReply({ enabled: !isForeman, authorOf: quotedAuthorOf, scroll, scrollOffset: thread.scrollOffset, onLeaveEnd: () => stick(false), focusComposer: () => composer.current?.focus() })
-    // A quote belongs to the conversation it was taken in.
-    const [quoteSession, setQuoteSession] = useState(chat.sessionId)
-    if (quoteSession !== chat.sessionId) {
-        setQuoteSession(chat.sessionId)
-        setQuote(null)
-    }
     const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open, focusMessageId, focusRef: thread.focusRef }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 

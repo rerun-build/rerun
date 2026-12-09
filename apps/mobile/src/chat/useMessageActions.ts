@@ -35,11 +35,13 @@ type MessageActionsOptions = {
     coworkerName: string
     // Puts the words of the message being edited in the composer.
     onEdit: (text: string) => void
+    // Quotes the bubble of this message under the finger, or null when the press landed on nothing quotable.
+    replyTo?: (message: UIMessage) => (() => void) | null
 }
 
 // The long press of a message: the same actions as the web's menu. An edit goes through the composer,
 // with a line above it saying so.
-export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit }: MessageActionsOptions) {
+export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit, replyTo }: MessageActionsOptions) {
     const t = useTranslations('mobileChat.messageActions')
     const [editingId, setEditingId] = useState<string | null>(null)
     const live = useRef(chat)
@@ -144,6 +146,8 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
         const editable = isUser ? editableTextOf(message) : null
         const changing = (run: () => void) => () => (live.current.busy ? failed('busy') : run())
         const actions: { label: string; run: () => void }[] = []
+        const reply = replyTo?.(message)
+        if (reply) actions.push({ label: t('reply'), run: reply })
         if (editable)
             actions.push({
                 label: t('edit'),

@@ -352,6 +352,7 @@
         "showSource": "前往被引用的訊息"
     },
     "messageActions": {
+        "reply": "回覆",
         "edit": "編輯",
         "regenerate": "重新產生",
         "copy": "複製",

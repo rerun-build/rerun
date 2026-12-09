@@ -352,6 +352,7 @@
         "showSource": "Alıntılanan mesaja git"
     },
     "messageActions": {
+        "reply": "Yanıtla",
         "edit": "Düzenle",
         "regenerate": "Yeniden oluştur",
         "copy": "Kopyala",

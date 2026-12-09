@@ -352,6 +352,7 @@
         "showSource": "الانتقال إلى الرسالة المقتبسة"
     },
     "messageActions": {
+        "reply": "رد",
         "edit": "تعديل",
         "regenerate": "إعادة الإنشاء",
         "copy": "نسخ",

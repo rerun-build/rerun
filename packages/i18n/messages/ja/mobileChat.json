@@ -352,6 +352,7 @@
         "showSource": "引用元のメッセージへ移動"
     },
     "messageActions": {
+        "reply": "返信",
         "edit": "編集",
         "regenerate": "再生成",
         "copy": "コピー",

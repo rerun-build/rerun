@@ -1,4 +1,5 @@
 import { QUOTE_FROM_USER, quotePreview, type MessageQuote } from '@rerun/contracts'
+import type { UIMessage } from 'ai'
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Pressable, StyleSheet, View, type DimensionValue, type ScrollViewInstance, type ViewInstance } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
@@ -29,10 +30,15 @@ export type QuoteSide = 'user' | 'assistant'
 /** A bubble on screen, as a sent quote looks for its source. */
 export type QuoteSourceEntry = { messageId: string; text: string; view: ViewInstance | null; flash: () => void }
 
+/** The bubble a finger rests on, so a long press on its message can quote that bubble alone. `read`
+ * gives its words as drawn now: a streamed bubble grows between the press and the pick in the sheet. */
+type TouchedBubble = { side: QuoteSide; read: () => { messageId: string; text: string } }
+
 type QuoteReply = {
     quote: (side: QuoteSide, messageId: string, text: string) => void
     showSource: (quote: MessageQuote) => void
     register: (key: string, entry: () => QuoteSourceEntry) => () => void
+    touch: (bubble: TouchedBubble | null) => void
 }
 
 // What the bubbles of a conversation reach to start a reply. Absent in the Chief of Staff's thread:
@@ -57,6 +63,8 @@ export function findQuoteSource(entries: QuoteSourceEntry[], quote: MessageQuote
 type UseQuoteReplyOptions = {
     /** Off in the Chief of Staff's thread: its bubbles offer nothing. */
     enabled: boolean
+    /** A quote belongs to the conversation it was taken in: another one drops it. */
+    sessionId: string | null
     /** Who wrote the passage, as the coworker reads it: QUOTE_FROM_USER for the person who quotes it. */
     authorOf: (side: QuoteSide, messageId: string) => string
     scroll: RefObject<ScrollViewInstance | null>
@@ -69,9 +77,15 @@ type UseQuoteReplyOptions = {
 
 // The one passage the next message replies to: swiped from a bubble, replaced by the next one, sent
 // at the head of the message. Its sources are the bubbles on screen, registered by SwipeToQuote.
-export function useQuoteReply({ enabled, authorOf, scroll, scrollOffset, onLeaveEnd, focusComposer }: UseQuoteReplyOptions) {
+export function useQuoteReply({ enabled, sessionId, authorOf, scroll, scrollOffset, onLeaveEnd, focusComposer }: UseQuoteReplyOptions) {
     const [quote, setQuote] = useState<MessageQuote | null>(null)
+    const [quoteSession, setQuoteSession] = useState(sessionId)
+    if (quoteSession !== sessionId) {
+        setQuoteSession(sessionId)
+        setQuote(null)
+    }
     const sources = useRef(new Map<string, () => QuoteSourceEntry>())
+    const touched = useRef<TouchedBubble | null>(null)
 
     // Back to the bubble a sent quote came from, centred, then marked for a moment. A bubble outside
     // the stretch of the thread drawn is not found: nothing moves.
@@ -93,6 +107,17 @@ export function useQuoteReply({ enabled, authorOf, scroll, scrollOffset, onLeave
         setQuote({ from: authorOf(side, messageId), messageId, text })
         focusComposer()
     })
+    // Read when a long press opens the actions of a message, before the finger lifts: the bubble pressed
+    // is quoted, never the whole answer. A code block, a table or a step quotes nothing, as with a swipe.
+    const replyTo = useStableCallback((message: UIMessage): (() => void) | null => {
+        const bubble = touched.current
+        const pressed = bubble?.read()
+        if (!enabled || !bubble || !pressed || pressed.messageId !== message.id || !pressed.text.trim()) return null
+        return () => {
+            const { messageId, text } = bubble.read()
+            take(bubble.side, messageId, text)
+        }
+    })
     const context = useMemo<QuoteReply | null>(
         () =>
             enabled
@@ -103,11 +128,14 @@ export function useQuoteReply({ enabled, authorOf, scroll, scrollOffset, onLeave
                           sources.current.set(key, entry)
                           return () => void sources.current.delete(key)
                       },
+                      touch: bubble => {
+                          touched.current = bubble
+                      },
                   }
                 : null,
         [enabled, take, showSource]
     )
-    return { quote, setQuote, showSource, context }
+    return { quote, setQuote, showSource, replyTo, context }
 }
 
 // `maxWidth` caps the bubble here, against the full-width row: a percentage set on the bubble itself
@@ -146,6 +174,8 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
     }, [reply, key])
 
     const quote = () => messageId && reply?.quote(side, messageId, text)
+    const touchStart = () => reply?.touch({ side, read: () => latest.current })
+    const touchEnd = () => reply?.touch(null)
     const armedTick = () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
 
     // Started on a bubble, a swipe to the right quotes it rather than turning the pager back to the
@@ -192,7 +222,7 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
                 </Animated.View>
             )}
             <GestureDetector gesture={pan}>
-                <Animated.View ref={viewRef} collapsable={false} style={[{ maxWidth }, bubbleStyle]}>
+                <Animated.View ref={viewRef} collapsable={false} onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={touchEnd} style={[{ maxWidth }, bubbleStyle]}>
                     {children}
                     {flashing && <Animated.View entering={FadeIn.duration(150)} exiting={FadeOut.duration(400)} pointerEvents="none" style={{ ...StyleSheet.absoluteFill, borderRadius: radius.xl, backgroundColor: withAlpha(brand.base, 0.12) }} />}
                 </Animated.View>

@@ -352,6 +352,7 @@
         "showSource": "Mergeți la mesajul citat"
     },
     "messageActions": {
+        "reply": "Răspundeți",
         "edit": "Editați",
         "regenerate": "Regenerați",
         "copy": "Copiați",
