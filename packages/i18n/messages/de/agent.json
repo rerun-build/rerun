@@ -1310,5 +1310,27 @@
         "helper": "Wie der Chief of Staff dich ansprechen und mit dir arbeiten soll. Nur du siehst sie, und er befolgt sie in jedem deiner Gespräche. Bis zu {max, number} Zeichen.",
         "dialogTitle": "Deine Anweisungen an den Chief of Staff",
         "placeholder": "Sprich mich nie mit meinem Vornamen an. Kurze Antworten."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Workspace-Kette",
+        "ownChain": "Eigene Kette",
+        "editWorkspace": "Workspace-Kette bearbeiten",
+        "path": {
+            "title": "Wenn {model} ausgeschöpft ist",
+            "main": "Hauptmodell",
+            "via": "über {source}",
+            "notReady": "{source} ist nicht bereit, übersprungen",
+            "noBackup": "Kein Ausweichmodell: Die Ausführung wartet, bis das Limit zurückgesetzt wird",
+            "credit": "{brand}-Guthaben",
+            "creditNote": "Letzter Ausweg, für den Workspace festgelegt",
+            "customize": "Anpassen",
+            "reset": "Workspace-Kette verwenden",
+            "add": "Ausweichmodell hinzufügen",
+            "full": "Bis zu {max} Ausweichmodelle",
+            "noneLeft": "Kein weiteres Modell ist bereit. Füge zuerst einen Tarif oder einen API-Schlüssel hinzu.",
+            "moveUp": "{model} nach oben",
+            "moveDown": "{model} nach unten",
+            "remove": "{model} entfernen"
+        }
     }
 }

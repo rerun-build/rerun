@@ -42,12 +42,13 @@ You do not have to write it yourself. A coworker created from a description writ
 - **Name**: what you see on the board. See [Name and handle](#name-and-handle).
 - **Soul (system prompt)**: see [The soul](#the-soul).
 - **Verbosity**: how long its replies are, not how much work it does. Pick **Minimal**, **Concise**, **Normal** or **Detailed**. **Normal** is the default and adds no instruction to the prompt.
+- **Backups**, titled after its model (**When Opus 5.5 runs out**): the path its runs take when the plan they run on hits its limit, from its model through each backup to the Rerun credit. See [Its own backups](#its-own-backups).
 - **Variables**: the keys the coworker keeps on its machine, by name only, with the apps or servers that read each one. See [Its variables](/agents/apps#its-variables).
 - **Share links**: the links you created to [share the coworker](#share-a-coworker), with how many times each was used. Shown once there is one.
 - **Access**: who can use and manage the coworker, through its Box. **Manage access** changes it.
 - **Notifications**: **Choose what reaches you** opens your notification settings for this coworker. See [Human in the loop](/agents/human-in-the-loop#notifications).
 
-Click **Save changes** to save the name, the soul and the verbosity. **Delete coworker** removes it for good, after you type its name (click the name to copy it, then paste it); **Delete** in its right-click menu, on the board or in the list of the classic view, does the same. Deleting a coworker first stops its running conversations, and those its calls started on other coworkers, so nothing it set off keeps running after it is gone.
+Click **Save changes** to save the name, the soul and the verbosity; the backups are saved as you change them. **Delete coworker** removes it for good, after you type its name (click the name to copy it, then paste it); **Delete** in its right-click menu, on the board or in the list of the classic view, does the same. Deleting a coworker first stops its running conversations, and those its calls started on other coworkers, so nothing it set off keeps running after it is gone.
 
 <Shot src="/images/agents/configure/settings" alt="The General settings of Lead Scout: its name, the Switched on switch, its soul, the verbosity, its access and Save changes" />
 
@@ -159,12 +160,24 @@ A plan that includes no Rerun credit shows **Rerun** as **Not included**: its mo
 When the Claude, ChatGPT or Grok plan a coworker runs on hits its usage limit (the 5-hour or the weekly limit), or its ChatGPT workspace runs out of credits or reaches its spend cap, the coworker carries on with the first backup in the list, in the same conversation, without losing what it already did. A line in the chat says which model took over, and until when if the plan already gave its reset time, for example **Claude limit reached · GPT-6 Sol until 4:40 PM** or **Claude limit reached · GPT-6 Sol**. Once the plan resets, the next message runs on it again and the chat says **Claude reset. Back on Opus 5.5.**
 
 - Backups are tried in their order. One on the plan that ran out, one at its own limit, one that is not connected or one whose provider turned its key or sign-in away is skipped.
-- They apply to every coworker, whether it follows the default model or has one of its own, and to automated runs: a scheduled task, a webhook trigger or a check-in of the Chief of Staff starts on a backup instead of waiting for the reset. With no backup free, a scheduled task or a check-in does not start and waits for the reset, while the run of a webhook call starts and pauses until then, so the call is not lost.
+- They apply to every coworker that has no backups of its own, whether it follows the default model or has one of its own, and to automated runs: a scheduled task, a webhook trigger or a check-in of the Chief of Staff starts on a backup instead of waiting for the reset. With no backup free, a scheduled task or a check-in does not start and waits for the reset, while the run of a webhook call starts and pauses until then, so the call is not lost.
 - They also write a skill you accepted with **Remember** when the plan the conversation ran on is out, unless you moved the coworker to another model since: that model writes it. A coworker that follows a **Rerun** workspace default does not spend the credit for it.
-- You can add up to 5 backups.
-- **Rerun credit as last resort** is off by default. Switched on, the coworker moves to Rerun only once every plan in the list is out, and the credit is never spent otherwise.
+- You can add up to 5 backups, for the workspace and for each coworker.
+- **Rerun credit as last resort** is off by default. It is set for the whole workspace, and a coworker with backups of its own falls back on it too. Switched on, the coworker moves to Rerun only once every plan in the list is out, and the credit is never spent otherwise.
 - With no backup free, the run pauses instead of failing, and carries on by itself from where it stopped as soon as its plan or one of its backups resets, without you sending anything. A line in the chat says until when, for example **ChatGPT usage limit reached · resumes at 4:40 PM · Switch model**. When the plan gave no reset time, the coworker tries again after 30 minutes, and waits again if the plan is still out. The same goes for scheduled runs and webhooks that hit the limit midway. A run that waited a week in all stops on the limit after all.
 - Sending a message during the pause, or clicking **Switch model**, takes its place: pick a model and the coworker carries on from where it stopped right away. **Switch model** is greyed for someone who cannot change the coworker's model: an admin or a manager of its Box picks one. A ChatGPT workspace out of credits or at its spend cap does not refill with the plan's window: there, the run stops and the chat offers **Switch**.
+
+#### Its own backups
+
+A coworker can have backups of its own instead of the workspace's: your developer can move from Claude Opus to GPT, then to Grok, while simpler coworkers fall back on cheaper models. Open the coworker, then **Settings** > **General**: the section titled after its model, for example **When Opus 5.5 runs out**, shows the whole path its runs take, with a **Workspace chain** or **Own chain** badge.
+
+- **Customize** starts its own chain from the workspace's, without its own model. Move a backup up or down, remove it, or add one with **Add backup**, up to 5. Each change is saved at once.
+- **Use the workspace chain** drops its own chain and follows the workspace's again. An own chain left empty means no backup: the run waits for its plan to reset, or moves to the Rerun credit if the workspace switched it on.
+- A backup that is not connected shows **not ready, skipped** and is passed over.
+- **Edit the workspace chain** opens the AI providers dialog, for an admin.
+- An admin or a manager of its Box changes it; everyone else sees it greyed. You can also ask the Chief of Staff, which reads and sets the backups of any coworker and the workspace's.
+- Removing a connection takes it out of every chain, and a chain it leaves empty follows the workspace again. A coworker copied into another workspace or imported starts on the workspace chain.
+- The mobile app shows its backups under **Model**, without changing them.
 
 On a ChatGPT plan, a coworker also generates and edits images with the image tool built into Codex. On a self-hosted install, the models and providers are set up as described in [AI models](/self-host/models).
 

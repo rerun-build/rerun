@@ -1310,5 +1310,27 @@
         "helper": "Comment le Chief of Staff doit s'adresser à vous et travailler avec vous. Vous seul les voyez, et il les suit dans chacune de vos conversations. Jusqu'à {max, number} caractères.",
         "dialogTitle": "Vos instructions au Chief of Staff",
         "placeholder": "Ne m'appelez jamais par mon prénom. Réponses courtes."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Chaîne du workspace",
+        "ownChain": "Chaîne propre",
+        "editWorkspace": "Modifier la chaîne du workspace",
+        "path": {
+            "title": "Quand {model} atteint sa limite",
+            "main": "Modèle principal",
+            "via": "via {source}",
+            "notReady": "{source} n’est pas prêt, ignoré",
+            "noBackup": "Aucun secours : l’exécution attend la réinitialisation de la limite",
+            "credit": "Crédit {brand}",
+            "creditNote": "Dernier recours, défini pour le workspace",
+            "customize": "Personnaliser",
+            "reset": "Utiliser la chaîne du workspace",
+            "add": "Ajouter un secours",
+            "full": "Jusqu’à {max} secours",
+            "noneLeft": "Aucun autre modèle n’est prêt. Ajoutez d’abord un forfait ou une clé d’API.",
+            "moveUp": "Monter {model}",
+            "moveDown": "Descendre {model}",
+            "remove": "Retirer {model}"
+        }
     }
 }

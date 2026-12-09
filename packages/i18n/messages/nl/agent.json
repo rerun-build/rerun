@@ -1310,5 +1310,27 @@
         "helper": "Hoe de Chief of Staff je moet aanspreken en met je moet werken. Alleen jij ziet ze, en hij volgt ze in al je gesprekken. Maximaal {max, number} tekens.",
         "dialogTitle": "Jouw instructies voor de Chief of Staff",
         "placeholder": "Noem me nooit bij mijn voornaam. Houd antwoorden kort."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Workspace-keten",
+        "ownChain": "Eigen keten",
+        "editWorkspace": "De workspace-keten bewerken",
+        "path": {
+            "title": "Als {model} op is",
+            "main": "Hoofdmodel",
+            "via": "via {source}",
+            "notReady": "{source} is niet klaar, overgeslagen",
+            "noBackup": "Geen reserve: de run wacht tot de limiet reset",
+            "credit": "{brand}-tegoed",
+            "creditNote": "Laatste redmiddel, ingesteld voor de workspace",
+            "customize": "Aanpassen",
+            "reset": "De workspace-keten gebruiken",
+            "add": "Reservemodel toevoegen",
+            "full": "Tot {max} reservemodellen",
+            "noneLeft": "Er is geen ander model klaar. Voeg eerst een abonnement of API-sleutel toe.",
+            "moveUp": "{model} omhoog",
+            "moveDown": "{model} omlaag",
+            "remove": "{model} verwijderen"
+        }
     }
 }

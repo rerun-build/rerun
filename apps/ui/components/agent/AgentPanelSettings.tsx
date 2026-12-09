@@ -3,6 +3,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { activateAgentAction, deactivateAgentAction, getAgentDetailAction, listAgentVariablesAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
 import { AgentVariables } from '@/components/agent/AgentVariables'
+import { CoworkerBackupsSection } from '@/components/agent/backups/CoworkerBackupsSection'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorShell } from '@/components/ui/panel-editor'
 import { AgentAccessRow } from '@/components/agent/AgentAccessRow'
@@ -26,7 +27,7 @@ import { MEMBER_INSTRUCTIONS_MAX, VERBOSITY_LEVELS, agentKindPolicy } from '@rer
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
 import { useForemanStore } from '@/stores/foreman.store'
 import { canSwitchBackOnReason, type IsoAgent } from '@/lib/board/types'
-import type { EngineVerbosity } from '@/lib/engine/types'
+import type { EngineAgentDetail, EngineVerbosity } from '@/lib/engine/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { BellIcon, CheckIcon } from '@/lib/icons'
@@ -103,6 +104,7 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     const [error, setError] = useState<string | null>(null)
     // The person's own instructions to the Chief of Staff, shown once its machine has read them.
     const [ownInstructions, setOwnInstructions] = useState(false)
+    const [detail, setDetail] = useState<EngineAgentDetail | null>(null)
 
     const form = useForm<ConfigValues>({ defaultValues: { soul: '', verbosity: 'normal', instructions: '' } })
     const {
@@ -140,6 +142,7 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
             return
         }
         setOwnInstructions(instructions !== null)
+        setDetail(detail)
         form.reset({
             soul: detail.soul,
             verbosity: detail.config.verbosity,
@@ -280,6 +283,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                         )}
                     </form>
                 </Form>
+
+                {!agent.disabledAt && detail && <CoworkerBackupsSection key={agent.id} agentId={agent.id} detail={detail} manageReason={manageReason} />}
 
                 {!agent.disabledAt && <AgentVariablesSection agentId={agent.id} disabledReason={manageReason} />}
 

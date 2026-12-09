@@ -33,18 +33,13 @@ export function BackupsGroup({ connections, backups, current, credit, onChange, 
     const { name: brandName } = useBrand()
     const list = backups.backups
     const taken = new Set([pickKey(current), ...list.map(pickKey)])
-    const anyLeft = connections.some(c => c.id !== RERUN_CONNECTION_ID && isUsable(c, credit) && enabledModels(c).some(model => !taken.has(pickKey({ connectionId: c.id, model: model.id }))))
-    const addDisabledReason = readOnlyReason ?? (list.length >= MAX_BOX_BACKUPS ? t('panel.backups.full', { max: MAX_BOX_BACKUPS }) : anyLeft ? undefined : t('panel.backups.noneLeft'))
+    const addDisabledReason = readOnlyReason ?? (list.length >= MAX_BOX_BACKUPS ? t('panel.backups.full', { max: MAX_BOX_BACKUPS }) : backupModelsLeft(connections, credit, taken) ? undefined : t('panel.backups.noneLeft'))
     // An organization that gave the workspace no credit leaves nothing to fall back on.
     const hasCredit = connections.some(c => c.id === RERUN_CONNECTION_ID) && !(credit.managed && credit.none && !backups.rerunCreditLastResort)
     const creditReason = readOnlyReason ?? (credit.none && !backups.rerunCreditLastResort ? tShared('creditNotIncluded') : undefined)
 
     const write = (next: Partial<BoxBackupModels>) => onChange({ ...backups, ...next })
-    const move = (index: number, by: -1 | 1) => {
-        const next = [...list]
-        ;[next[index], next[index + by]] = [next[index + by], next[index]]
-        write({ backups: next })
-    }
+    const move = (index: number, by: -1 | 1) => write({ backups: swapBackups(list, index, by) })
 
     const addMenu = addDisabledReason ? (
         <TooltipDisabledReason reason={addDisabledReason}>
@@ -100,7 +95,18 @@ export function BackupsGroup({ connections, backups, current, credit, onChange, 
     )
 }
 
-function RowButton({ label, readOnlyReason, disabled, ...props }: ComponentProps<typeof Button> & { label: string; readOnlyReason?: string }) {
+// Whether a usable connection still serves a model that neither the chain nor the main model takes.
+export function backupModelsLeft(connections: BoxConnection[], credit: RerunCredit, taken: ReadonlySet<string>): boolean {
+    return connections.some(c => c.id !== RERUN_CONNECTION_ID && isUsable(c, credit) && enabledModels(c).some(model => !taken.has(pickKey({ connectionId: c.id, model: model.id }))))
+}
+
+export function swapBackups(list: readonly BoxDefault[], index: number, by: -1 | 1): BoxDefault[] {
+    const next = [...list]
+    ;[next[index], next[index + by]] = [next[index + by], next[index]]
+    return next
+}
+
+export function RowButton({ label, readOnlyReason, disabled, ...props }: ComponentProps<typeof Button> & { label: string; readOnlyReason?: string }) {
     return (
         <TooltipDisabledReason reason={readOnlyReason}>
             <Button size="icon-xs" variant="ghost" aria-label={label} disabled={disabled || !!readOnlyReason} {...props} />

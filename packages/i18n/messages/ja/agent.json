@@ -1310,5 +1310,27 @@
         "helper": "Chief of Staffがあなたをどう呼び、どう一緒に働くか。あなたにだけ表示され、あなたのすべての会話でChief of Staffが従います。最大{max, number}文字です。",
         "dialogTitle": "Chief of Staffへのあなたの指示",
         "placeholder": "下の名前で呼ばないでください。回答は短くしてください。"
+    },
+    "coworkerBackups": {
+        "workspaceChain": "ワークスペースのチェーン",
+        "ownChain": "独自のチェーン",
+        "editWorkspace": "ワークスペースのチェーンを編集",
+        "path": {
+            "title": "{model}を使い切ったとき",
+            "main": "メインモデル",
+            "via": "{source}経由",
+            "notReady": "{source}が利用できないためスキップ",
+            "noBackup": "バックアップなし：制限がリセットされるまで実行を待機",
+            "credit": "{brand}のクレジット",
+            "creditNote": "最後の手段、ワークスペース用に設定",
+            "customize": "カスタマイズ",
+            "reset": "ワークスペースのチェーンを使用",
+            "add": "バックアップを追加",
+            "full": "バックアップは最大{max}個まで",
+            "noneLeft": "利用できる他のモデルがありません。先にプランまたはAPIキーを追加してください。",
+            "moveUp": "{model}を上に移動",
+            "moveDown": "{model}を下に移動",
+            "remove": "{model}を削除"
+        }
     }
 }

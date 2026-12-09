@@ -1310,5 +1310,27 @@
         "helper": "Chief of Staff 應如何稱呼您、如何與您合作。只有您看得到，它會在您的每一次對話中遵循。最多 {max, number} 個字元。",
         "dialogTitle": "您給 Chief of Staff 的指示",
         "placeholder": "不要用我的名字稱呼我。回答要簡短。"
+    },
+    "coworkerBackups": {
+        "workspaceChain": "工作區鏈",
+        "ownChain": "專屬鏈",
+        "editWorkspace": "編輯工作區鏈",
+        "path": {
+            "title": "{model} 用完時",
+            "main": "主要模型",
+            "via": "透過 {source}",
+            "notReady": "{source} 尚未就緒，已略過",
+            "noBackup": "沒有備用：執行會等到額度重置",
+            "credit": "{brand} 點數",
+            "creditNote": "最後備援，依工作區設定",
+            "customize": "自訂",
+            "reset": "使用工作區鏈",
+            "add": "新增備用模型",
+            "full": "最多 {max} 個備用模型",
+            "noneLeft": "沒有其他可用的模型。請先新增方案或 API 金鑰。",
+            "moveUp": "將 {model} 上移",
+            "moveDown": "將 {model} 下移",
+            "remove": "移除 {model}"
+        }
     }
 }

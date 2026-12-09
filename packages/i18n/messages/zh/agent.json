@@ -1310,5 +1310,27 @@
         "helper": "Chief of Staff 应如何称呼您、如何与您合作。只有您能看到，它会在您的每一次对话中遵循。最多 {max, number} 个字符。",
         "dialogTitle": "您给 Chief of Staff 的指示",
         "placeholder": "不要用我的名字称呼我。回答要简短。"
+    },
+    "coworkerBackups": {
+        "workspaceChain": "工作区链",
+        "ownChain": "专属链",
+        "editWorkspace": "编辑工作区链",
+        "path": {
+            "title": "{model} 用完时",
+            "main": "主模型",
+            "via": "通过 {source}",
+            "notReady": "{source} 未就绪，已跳过",
+            "noBackup": "没有备用：运行将等待额度重置",
+            "credit": "{brand} 积分",
+            "creditNote": "最后备选，按工作区设置",
+            "customize": "自定义",
+            "reset": "使用工作区链",
+            "add": "添加备用模型",
+            "full": "最多 {max} 个备用模型",
+            "noneLeft": "没有其他就绪的模型。请先添加订阅方案或 API 密钥。",
+            "moveUp": "上移 {model}",
+            "moveDown": "下移 {model}",
+            "remove": "移除 {model}"
+        }
     }
 }

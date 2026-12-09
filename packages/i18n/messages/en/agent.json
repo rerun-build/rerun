@@ -1421,5 +1421,27 @@
         "helper": "How the Chief of Staff should address you and work with you. Only you see them, and it follows them in every one of your conversations. Up to {max, number} characters.",
         "dialogTitle": "Your instructions to the Chief of Staff",
         "placeholder": "Never call me by my first name. Keep answers short."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Workspace chain",
+        "ownChain": "Own chain",
+        "editWorkspace": "Edit the workspace chain",
+        "path": {
+            "title": "When {model} runs out",
+            "main": "Main model",
+            "via": "via {source}",
+            "notReady": "{source} is not ready, skipped",
+            "noBackup": "No backup: the run waits for the limit to reset",
+            "credit": "{brand} credit",
+            "creditNote": "Last resort, set for the workspace",
+            "customize": "Customize",
+            "reset": "Use the workspace chain",
+            "add": "Add backup",
+            "full": "Up to {max} backups",
+            "noneLeft": "No other model is ready. Add a plan or an API key first.",
+            "moveUp": "Move {model} up",
+            "moveDown": "Move {model} down",
+            "remove": "Remove {model}"
+        }
     }
 }

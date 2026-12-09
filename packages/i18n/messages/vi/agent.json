@@ -1310,5 +1310,27 @@
         "helper": "Cách Chief of Staff nên xưng hô và làm việc với bạn. Chỉ bạn thấy các hướng dẫn này, và Chief of Staff sẽ làm theo trong mọi cuộc trò chuyện của bạn. Tối đa {max, number} ký tự.",
         "dialogTitle": "Hướng dẫn của bạn cho Chief of Staff",
         "placeholder": "Đừng gọi tôi bằng tên riêng. Hãy trả lời ngắn gọn."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Chuỗi workspace",
+        "ownChain": "Chuỗi riêng",
+        "editWorkspace": "Sửa chuỗi workspace",
+        "path": {
+            "title": "Khi {model} hết",
+            "main": "Model chính",
+            "via": "qua {source}",
+            "notReady": "{source} chưa sẵn sàng, đã bỏ qua",
+            "noBackup": "Không có dự phòng: lượt chạy chờ giới hạn được đặt lại",
+            "credit": "Credit {brand}",
+            "creditNote": "Phương án cuối cùng, đặt cho workspace",
+            "customize": "Tùy chỉnh",
+            "reset": "Dùng chuỗi workspace",
+            "add": "Thêm dự phòng",
+            "full": "Tối đa {max} dự phòng",
+            "noneLeft": "Chưa có model nào khác sẵn sàng. Hãy thêm một gói hoặc một API key trước.",
+            "moveUp": "Chuyển {model} lên",
+            "moveDown": "Chuyển {model} xuống",
+            "remove": "Xóa {model}"
+        }
     }
 }

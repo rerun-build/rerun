@@ -1310,5 +1310,27 @@
         "helper": "Chief of Staff가 나를 어떻게 부르고 어떻게 함께 일할지 정해요. 나만 볼 수 있고, 모든 대화에서 이 지침을 따라요. 최대 {max, number}자.",
         "dialogTitle": "Chief of Staff에게 주는 내 지침",
         "placeholder": "이름으로 부르지 마세요. 답은 짧게 해 주세요."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "워크스페이스 체인",
+        "ownChain": "자체 체인",
+        "editWorkspace": "워크스페이스 체인 편집",
+        "path": {
+            "title": "{model} 소진 시",
+            "main": "메인 모델",
+            "via": "연결: {source}",
+            "notReady": "{source} 준비 안 됨, 건너뜀",
+            "noBackup": "백업 없음: 한도가 초기화될 때까지 실행이 대기해요",
+            "credit": "{brand} 크레딧",
+            "creditNote": "최후의 수단, 워크스페이스 단위 설정",
+            "customize": "맞춤 설정",
+            "reset": "워크스페이스 체인 사용",
+            "add": "백업 추가",
+            "full": "백업은 최대 {max}개",
+            "noneLeft": "준비된 다른 모델이 없어요. 먼저 요금제나 API 키를 추가하세요.",
+            "moveUp": "{model} 위로 이동",
+            "moveDown": "{model} 아래로 이동",
+            "remove": "{model} 제거"
+        }
     }
 }

@@ -1310,5 +1310,27 @@
         "helper": "Cum ar trebui să vi se adreseze Chief of Staff și cum să lucreze cu dumneavoastră. Doar dumneavoastră le vedeți, iar el le urmează în fiecare conversație a dumneavoastră. Până la {max, number} de caractere.",
         "dialogTitle": "Instrucțiunile dumneavoastră pentru Chief of Staff",
         "placeholder": "Nu mi te adresa niciodată pe prenume. Răspunde scurt."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Lanțul spațiului",
+        "ownChain": "Lanț propriu",
+        "editWorkspace": "Modificați lanțul spațiului de lucru",
+        "path": {
+            "title": "Când {model} se epuizează",
+            "main": "Modelul principal",
+            "via": "prin {source}",
+            "notReady": "{source} nu este pregătit, omis",
+            "noBackup": "Fără rezervă: rularea așteaptă resetarea limitei",
+            "credit": "Credit {brand}",
+            "creditNote": "Ultima soluție, setată pentru spațiul de lucru",
+            "customize": "Personalizați",
+            "reset": "Folosiți lanțul spațiului",
+            "add": "Adăugați o rezervă",
+            "full": "Cel mult {max} rezerve",
+            "noneLeft": "Niciun alt model nu este pregătit. Adăugați mai întâi un plan sau o cheie API.",
+            "moveUp": "Mutați {model} mai sus",
+            "moveDown": "Mutați {model} mai jos",
+            "remove": "Eliminați {model}"
+        }
     }
 }

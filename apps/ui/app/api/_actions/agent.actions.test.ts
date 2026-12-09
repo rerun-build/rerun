@@ -69,6 +69,7 @@ vi.mock('@/lib/engine/client', () => ({
     supportsBrowserAllowedSites: vi.fn(async () => true),
     supportsBrowserKeepConsentBanners: vi.fn(async () => true),
     supportsBrowserFreshSession: vi.fn(async () => true),
+    supportsAgentBackups: vi.fn(async () => true),
     createSchedule: vi.fn(async () => ({ slug: 'sync', kind: 'script' })),
     updateSchedule: vi.fn(async () => ({ slug: 'sync', name: 'Sync', kind: 'script' })),
 }))
@@ -76,6 +77,7 @@ vi.mock('@/lib/engine/client', () => ({
 const engine = await import('@/lib/engine/client')
 const actions = await import('./agent.actions')
 const browserSites = await import('./browser-sites.actions')
+const agentBackups = await import('./agent-backups.actions')
 
 const conn = { baseUrl: 'https://engine.test', apiKey: 'key' }
 const MEMBER: Actor = { kind: 'user', userId: 'user-2', workspaceId: 7, role: 'member', boxScope: 'all' }
@@ -230,6 +232,26 @@ describe('how a coworker\'s browser handles cookies (RER-842)', () => {
         expect(engine.patchAgent).not.toHaveBeenCalled()
         await expect(browserSites.getBrowserSettingsSupportAction(AGENT)).resolves.toEqual({ allowedSites: true, keepConsentBanners: false, freshSession: true })
         vi.mocked(engine.supportsBrowserKeepConsentBanners).mockResolvedValue(true)
+    })
+})
+
+describe('the backup models of a coworker (RER-747)', () => {
+    it('saves its own chain, and null to follow the workspace again, on a box that keeps it', async () => {
+        const chain = [{ connectionId: 'codex-1', model: 'gpt-6-sol' }]
+        await expect(agentBackups.updateAgentBackupsAction(AGENT, chain)).resolves.toEqual({ success: true })
+        expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { backups: chain })
+        await expect(agentBackups.updateAgentBackupsAction(AGENT, null)).resolves.toEqual({ success: true })
+        expect(engine.patchAgent).toHaveBeenLastCalledWith(conn, 'engine-1', { backups: null })
+        await expect(agentBackups.getAgentBackupsSupportAction(AGENT)).resolves.toBe(true)
+    })
+
+    it('says the machine needs its update rather than a save an older box would drop', async () => {
+        vi.mocked(engine.supportsAgentBackups).mockResolvedValue(false)
+        vi.mocked(engine.patchAgent).mockClear()
+        await expect(agentBackups.updateAgentBackupsAction(AGENT, [])).resolves.toMatchObject({ success: false, code: 'backupsNeedUpdate' })
+        expect(engine.patchAgent).not.toHaveBeenCalled()
+        await expect(agentBackups.getAgentBackupsSupportAction(AGENT)).resolves.toBe(false)
+        vi.mocked(engine.supportsAgentBackups).mockResolvedValue(true)
     })
 })
 

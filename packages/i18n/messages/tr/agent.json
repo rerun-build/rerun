@@ -1310,5 +1310,27 @@
         "helper": "Chief of Staff'in size nasıl hitap edip sizinle nasıl çalışacağı. Bunları yalnızca siz görürsünüz ve tüm konuşmalarınızda bunlara uyar. En fazla {max, number} karakter.",
         "dialogTitle": "Chief of Staff'e talimatlarınız",
         "placeholder": "Bana asla adımla hitap etme. Kısa yanıtlar ver."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Çalışma alanı zinciri",
+        "ownChain": "Kendi zinciri",
+        "editWorkspace": "Çalışma alanı zincirini düzenle",
+        "path": {
+            "title": "{model} tükendiğinde",
+            "main": "Ana model",
+            "via": "{source} üzerinden",
+            "notReady": "{source} hazır değil, atlandı",
+            "noBackup": "Yedek yok: çalıştırma, sınırın sıfırlanmasını bekler",
+            "credit": "{brand} kredisi",
+            "creditNote": "Son çare, çalışma alanı için ayarlanır",
+            "customize": "Özelleştir",
+            "reset": "Çalışma alanı zincirini kullan",
+            "add": "Yedek ekle",
+            "full": "En fazla {max} yedek",
+            "noneLeft": "Hazır başka model yok. Önce bir plan veya API anahtarı ekleyin.",
+            "moveUp": "{model} modelini yukarı taşı",
+            "moveDown": "{model} modelini aşağı taşı",
+            "remove": "{model} modelini kaldır"
+        }
     }
 }
