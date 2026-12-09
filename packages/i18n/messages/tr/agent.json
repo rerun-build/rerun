@@ -20,7 +20,11 @@
         "customizeMe": "Beni özelleştirin!",
         "customizeName": "Özelleştir: {name}",
         "lookTitle": "Görünüm: {name}",
-        "lookDescription": "Rengi, malzemesi ve yüzü"
+        "lookDescription": "Rengi, malzemesi ve yüzü",
+        "presets": {
+            "readOnly": "Salt okunur",
+            "chatOnly": "Yalnızca sohbet"
+        }
     },
     "agentChatsList": {
         "title": "Konular",
@@ -401,6 +405,11 @@
                 "label": "Kimlik bilgisi isteme",
                 "blurb": "Güvenle girilen bir anahtar için bekler",
                 "help": "Coworker'ın durup sizden maskelenmiş bir formda API anahtarı veya token istemesine izin verir. Değer bir coworker değişkeni olarak saklanır ve sohbete asla girmez."
+            },
+            "shared": {
+                "label": "Paylaşılan dosyalar",
+                "blurb": "Tüm coworker'ların paylaştığı dosyalarla çalışır",
+                "help": "Coworker'ın, çalışma alanındaki tüm coworker'ların paylaştığı klasörün dosyalarını açmasına, oluşturmasına ve düzenlemesine izin verir."
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "Herhangi bir site",
             "modeOnly": "Yalnızca bu siteler",
             "invalid": "yorby.ai gibi bir site girin."
+        },
+        "presets": {
+            "label": "Ön ayar",
+            "full": {
+                "label": "Tam erişim",
+                "description": "Tüm yetenekler açık: okur, yazar, çalıştırır ve sizin için iş yapar."
+            },
+            "readOnly": {
+                "label": "Salt okunur",
+                "description": "Dosyaları, web'i ve uygulamalarını okur. Hiçbir şey yazmaz, göndermez ya da çalıştırmaz.",
+                "needsUpdate": "Çalışma alanınızın makinesi bunu bir sonraki güncellemeyle sunabilecek.",
+                "notForKind": "Chief of Staff araçlarını korur: çalışma alanını sizin için yönetir."
+            },
+            "chatOnly": {
+                "label": "Yalnızca sohbet",
+                "description": "Konuşmada belleği ve skill'leriyle yanıt verir. Dosya, web ya da komut yok."
+            },
+            "custom": {
+                "label": "Özel",
+                "description": "Yetenekler aşağıda tek tek ayarlanır."
+            },
+            "readsOnly": "Yalnızca okur"
         }
     },
     "agentPanelTriggers": {

@@ -20,7 +20,11 @@
         "customizeMe": "来装扮我吧！",
         "customizeName": "自定义 {name}",
         "lookTitle": "{name} 的外观",
-        "lookDescription": "颜色、材质和面部"
+        "lookDescription": "颜色、材质和面部",
+        "presets": {
+            "readOnly": "只读",
+            "chatOnly": "仅聊天"
+        }
     },
     "agentChatsList": {
         "title": "对话",
@@ -401,6 +405,11 @@
                 "label": "索取凭据",
                 "blurb": "暂停等待安全输入密钥",
                 "help": "允许同事暂停，并通过隐藏输入的表单向您索取 API 密钥或令牌。该值会保存为同事变量，绝不会进入对话。"
+            },
+            "shared": {
+                "label": "共享文件",
+                "blurb": "处理所有同事共享的文件",
+                "help": "允许同事打开、创建和编辑工作区中所有同事共享的文件夹里的文件。"
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "任何网站",
             "modeOnly": "仅限这些网站",
             "invalid": "请输入类似 yorby.ai 的网站。"
+        },
+        "presets": {
+            "label": "预设",
+            "full": {
+                "label": "完全访问",
+                "description": "所有能力均已开启，可以读取、写入、运行并替您执行操作。"
+            },
+            "readOnly": {
+                "label": "只读",
+                "description": "可读取文件、网页和其应用，不写入、不发送、不运行任何内容。",
+                "needsUpdate": "您工作区的机器下次更新后即可提供此选项。",
+                "notForKind": "Chief of Staff 会保留它的工具：它为你运营整个工作区。"
+            },
+            "chatOnly": {
+                "label": "仅聊天",
+                "description": "凭借记忆和技能在对话中回答，不使用文件、网页或命令。"
+            },
+            "custom": {
+                "label": "自定义",
+                "description": "在下方逐项设置能力。"
+            },
+            "readsOnly": "只读"
         }
     },
     "agentPanelTriggers": {

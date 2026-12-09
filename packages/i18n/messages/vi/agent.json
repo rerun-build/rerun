@@ -20,7 +20,11 @@
         "customizeMe": "Hãy tùy chỉnh tôi!",
         "customizeName": "Tùy chỉnh {name}",
         "lookTitle": "Diện mạo của {name}",
-        "lookDescription": "Màu sắc, chất liệu và gương mặt"
+        "lookDescription": "Màu sắc, chất liệu và gương mặt",
+        "presets": {
+            "readOnly": "Chỉ đọc",
+            "chatOnly": "Chỉ chat"
+        }
     },
     "agentChatsList": {
         "title": "Cuộc trò chuyện",
@@ -401,6 +405,11 @@
                 "label": "Yêu cầu thông tin xác thực",
                 "blurb": "Tạm dừng để nhận khóa, nhập an toàn",
                 "help": "Cho phép coworker tạm dừng và yêu cầu bạn nhập khóa API hoặc token trong một ô được ẩn. Giá trị được lưu thành biến của coworker và không bao giờ xuất hiện trong cuộc trò chuyện."
+            },
+            "shared": {
+                "label": "Tệp dùng chung",
+                "blurb": "Làm việc với các tệp mà mọi coworker dùng chung",
+                "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong thư mục mà mọi coworker của workspace dùng chung."
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "Mọi trang",
             "modeOnly": "Chỉ các trang này",
             "invalid": "Nhập một trang như yorby.ai."
+        },
+        "presets": {
+            "label": "Cài sẵn",
+            "full": {
+                "label": "Toàn quyền",
+                "description": "Bật mọi thứ: đọc, ghi, chạy lệnh và hành động thay bạn."
+            },
+            "readOnly": {
+                "label": "Chỉ đọc",
+                "description": "Đọc tệp, web và các ứng dụng của nó. Không ghi, gửi hay chạy gì cả.",
+                "needsUpdate": "Máy của workspace bạn sẽ hỗ trợ tính năng này sau bản cập nhật tiếp theo.",
+                "notForKind": "Chief of Staff giữ nguyên công cụ của mình: nó vận hành workspace cho bạn."
+            },
+            "chatOnly": {
+                "label": "Chỉ chat",
+                "description": "Trả lời trong cuộc trò chuyện bằng bộ nhớ và skill của nó. Không có tệp, web hay lệnh."
+            },
+            "custom": {
+                "label": "Tùy chỉnh",
+                "description": "Đặt từng quyền một ở bên dưới."
+            },
+            "readsOnly": "Chỉ đọc"
         }
     },
     "agentPanelTriggers": {

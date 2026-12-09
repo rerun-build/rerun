@@ -14,6 +14,7 @@ export {
     supportsBrowserFreshSession,
     supportsBrowserKeepConsentBanners,
     supportsAgentBackups,
+    supportsReadOnly,
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,

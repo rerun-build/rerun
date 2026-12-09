@@ -745,5 +745,6 @@
     "organizationModelKeyMissing": "Додайте ключ OpenRouter, перш ніж його використовувати.",
     "workspaceModelsNoneAllowed": "Дозвольте хоча б одну модель.",
     "modelNotAllowed": "Ваша організація не пропонує цю модель у цьому робочому просторі.",
-    "organizationModelUnknown": "В OpenRouter немає моделі з назвою {model}. Перевірте назву."
+    "organizationModelUnknown": "В OpenRouter немає моделі з назвою {model}. Перевірте назву.",
+    "readOnlyNeedsUpdate": "Машина вашого робочого простору ще не вміє обмежувати колегу лише читанням. Зможе з наступним оновленням."
 }

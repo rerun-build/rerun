@@ -131,7 +131,11 @@
         "customizeMe": "Customize me!",
         "customizeName": "Customize {name}",
         "lookTitle": "{name}’s look",
-        "lookDescription": "Its color, material and face"
+        "lookDescription": "Its color, material and face",
+        "presets": {
+            "readOnly": "Read only",
+            "chatOnly": "Chat only"
+        }
     },
     "agentChatsList": {
         "title": "Threads",
@@ -398,6 +402,11 @@
                 "blurb": "Work with files in its workspace",
                 "help": "Lets the coworker open, create and edit files in its own workspace."
             },
+            "shared": {
+                "label": "Shared files",
+                "blurb": "Work with the files every coworker shares",
+                "help": "Lets the coworker open, create and edit the files of the folder every coworker of the workspace shares."
+            },
             "shell": {
                 "label": "Run commands",
                 "blurb": "Execute commands on its machine",
@@ -535,6 +544,28 @@
             "modeAny": "Any site",
             "modeOnly": "Only these sites",
             "invalid": "Enter a site like yorby.ai."
+        },
+        "presets": {
+            "label": "Preset",
+            "full": {
+                "label": "Full access",
+                "description": "Every capability on: it reads, writes, runs and acts for you."
+            },
+            "readOnly": {
+                "label": "Read only",
+                "description": "Reads files, the web and its apps. Writes, sends and runs nothing.",
+                "needsUpdate": "Your workspace's machine can offer this with its next update.",
+                "notForKind": "The Chief of Staff keeps its tools: it runs the workspace for you."
+            },
+            "chatOnly": {
+                "label": "Chat only",
+                "description": "Answers in the conversation with its memory and skills. No files, web or commands."
+            },
+            "custom": {
+                "label": "Custom",
+                "description": "Capabilities set one by one below."
+            },
+            "readsOnly": "Reads only"
         }
     },
     "agentPanelTriggers": {

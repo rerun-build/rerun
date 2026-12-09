@@ -394,6 +394,7 @@
     "browserSitesNeedUpdate": "Your workspace's machine can't hold a browser to a list of sites yet. It can with its next update.",
     "browserSettingNeedsUpdate": "Your workspace's machine can't change how its browser handles cookies yet. It can with its next update.",
     "backupsNeedUpdate": "Your workspace's machine can't keep backup models per coworker yet. It can with its next update.",
+    "readOnlyNeedsUpdate": "Your workspace's machine can't keep a coworker to reading yet. It can with its next update.",
     "describeSchedule": "Describe when the task should run",
     "scheduleNotUnderstood": "Couldn't understand that schedule. Try rephrasing.",
     "runScheduleFailed": "Failed to run schedule",

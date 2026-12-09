@@ -745,5 +745,6 @@
     "organizationModelKeyMissing": "Adicione uma chave do OpenRouter antes de usá-la.",
     "workspaceModelsNoneAllowed": "Permita pelo menos um modelo.",
     "modelNotAllowed": "Sua organização não oferece este modelo neste workspace.",
-    "organizationModelUnknown": "O OpenRouter não tem nenhum modelo chamado {model}. Verifique o nome."
+    "organizationModelUnknown": "O OpenRouter não tem nenhum modelo chamado {model}. Verifique o nome.",
+    "readOnlyNeedsUpdate": "A máquina do seu workspace ainda não consegue limitar um coworker à leitura. Vai conseguir depois da próxima atualização."
 }

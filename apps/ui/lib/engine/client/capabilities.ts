@@ -6,6 +6,7 @@ import {
     ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
     ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
     ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
+    ENGINE_CAPABILITY_READ_ONLY,
     ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
     ENGINE_CAPABILITY_CUSTOM,
     ENGINE_CAPABILITY_CUSTOM_HEADERS,
@@ -114,6 +115,8 @@ const CAPABILITY_CHECKS = {
     supportsBrowserFreshSession: ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
     // The coworker keeps a backup chain of its own: an older box drops it from the PATCH without a word.
     supportsAgentBackups: ENGINE_CAPABILITY_AGENT_BACKUPS,
+    // A read-only coworker only reads on a box that lists this: an older one keeps every tool.
+    supportsReadOnly: ENGINE_CAPABILITY_READ_ONLY,
 } as const
 
 type CapabilityCheck = (conn: EngineConnection) => Promise<boolean>
@@ -157,6 +160,7 @@ export const {
     supportsBrowserKeepConsentBanners,
     supportsBrowserFreshSession,
     supportsAgentBackups,
+    supportsReadOnly,
 } = capabilityChecks(CAPABILITY_CHECKS)
 
 // A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as

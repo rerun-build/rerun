@@ -183,12 +183,12 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 
 ## Capabilities
 
-**Settings** > **Capabilities** lists the families of tools the coworker can use, all switched on by default except **Create other coworkers**. Turn off what it has no business doing. Changes apply on the next run. Hover the info icon of a card to see the tools it includes.
+**Settings** > **Capabilities** lists the families of tools the coworker can use, all switched on by default except **Create other coworkers**. Turn off what it has no business doing, one by one or with a [preset](#presets). Changes apply on the next run. Hover the info icon of a card to see the tools it includes.
 
 | On screen | Key | What it allows |
 | --- | --- | --- |
 | **Read & write files** | `filesystem` | Read, write, edit and search files in its own folder. An image it opens (PNG, JPEG, GIF, WebP) reaches its model as the image itself, when that model sees images |
-| **Shared** | `shared` | The same, on the folder every coworker of the workspace shares |
+| **Shared files** | `shared` | The same, on the folder every coworker of the workspace shares |
 | **Run commands** | `shell` | Run shell commands in its folder, behind a denylist of destructive commands |
 | **Browse the web** | `web` | Search the web, fetch pages, download files |
 | **Remember things** | `memory` | Write durable facts and recall them later |
@@ -219,6 +219,27 @@ On a ChatGPT plan, a coworker also generates and edits images with the image too
 | **Improve itself** | `self` | See [Self-improvement](#self-improvement) |
 
 See [Human in the loop](/agents/human-in-the-loop) for the families that pause the run.
+
+### Presets
+
+**Preset**, at the top of **Capabilities**, sets every switch at once. The switches stay yours: change one by hand and the preset reads **Custom**.
+
+| Preset | What the coworker does |
+| --- | --- |
+| **Full access** | Every capability on: it reads, writes, runs and acts for you. **Create other coworkers** stays as you set it |
+| **Read only** | Reads files, the web and its apps. Writes, sends and runs nothing |
+| **Chat only** | Answers in the conversation with its memory, skills and the Brain. No files, web or commands |
+
+**Read only** is held by the coworker's machine, not by its instructions:
+
+- **Run commands**, **Use its computer**, **Use linked computers**, **Access shared data**, **Schedule tasks**, **React to webhooks**, **Work with other coworkers**, **Create other coworkers**, **Delegate**, **Leads, data & media**, **Hub** and **Improve itself** are off, and stay off even if a switch says otherwise.
+- **Read & write files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
+- Of its apps, it only gets the actions that read: listing commits or fetching emails, never sending, creating or deleting. An app's own description of an action decides when it gives one, its name otherwise. An app that the machine cannot sort is left out.
+- Turning on one of the capabilities it turns off leaves **Read only**.
+
+The Chief of Staff has no **Read only**: it runs the workspace, so it keeps its tools.
+
+A coworker in **Read only** or **Chat only** shows it on its card. **Chat only** leaves its apps as they are: manage them in its **Apps** tab. **Read only** needs a machine up to date: an older one offers it with its next update.
 
 When a coworker or the Chief of Staff looks at an image (with **Vision**, a screenshot of its **Browser** once taken, or an image file it reads), its step in the chat shows a small thumbnail of that image in place of the tool's icon, on the web, the desktop app and the mobile app. Click or tap it to open the image full screen. If the file is gone or cannot be read, the step shows the tool's icon instead. The thumbnail shows the file as it is now: if the coworker writes another image at the same path later, the earlier steps show the newer one.
 

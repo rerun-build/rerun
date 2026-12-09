@@ -20,7 +20,11 @@
         "customizeMe": "Pas me aan!",
         "customizeName": "{name} aanpassen",
         "lookTitle": "Uiterlijk van {name}",
-        "lookDescription": "Kleur, materiaal en gezicht"
+        "lookDescription": "Kleur, materiaal en gezicht",
+        "presets": {
+            "readOnly": "Alleen lezen",
+            "chatOnly": "Alleen chat"
+        }
     },
     "agentChatsList": {
         "title": "Threads",
@@ -401,6 +405,11 @@
                 "label": "Om inloggegevens vragen",
                 "blurb": "Pauzeren voor een sleutel, veilig ingevuld",
                 "help": "Laat de coworker pauzeren en je via een afgeschermd formulier om een API-sleutel of token vragen. De waarde wordt opgeslagen als coworker-variabele en komt nooit in het gesprek."
+            },
+            "shared": {
+                "label": "Gedeelde bestanden",
+                "blurb": "Werken met de bestanden die elke coworker deelt",
+                "help": "Laat de coworker bestanden openen, aanmaken en bewerken in de map die elke coworker van de workspace deelt."
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "Elke site",
             "modeOnly": "Alleen deze sites",
             "invalid": "Voer een site in zoals yorby.ai."
+        },
+        "presets": {
+            "label": "Preset",
+            "full": {
+                "label": "Volledige toegang",
+                "description": "Alles aan: leest, schrijft, voert uit en handelt voor je."
+            },
+            "readOnly": {
+                "label": "Alleen lezen",
+                "description": "Leest bestanden, het web en zijn apps. Schrijft, verstuurt en voert niets uit.",
+                "needsUpdate": "De machine van je workspace kan dit aanbieden na de volgende update.",
+                "notForKind": "De Chief of Staff houdt zijn tools: hij runt de workspace voor je."
+            },
+            "chatOnly": {
+                "label": "Alleen chat",
+                "description": "Antwoordt in het gesprek met zijn geheugen en skills. Geen bestanden, web of commando's."
+            },
+            "custom": {
+                "label": "Aangepast",
+                "description": "Mogelijkheden die je hieronder één voor één instelt."
+            },
+            "readsOnly": "Alleen lezen"
         }
     },
     "agentPanelTriggers": {

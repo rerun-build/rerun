@@ -745,5 +745,6 @@
     "organizationModelKeyMissing": "使用する前にOpenRouterのキーを追加してください。",
     "workspaceModelsNoneAllowed": "少なくとも1つのモデルを許可してください。",
     "modelNotAllowed": "組織はこのワークスペースでこのモデルを提供していません。",
-    "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。"
+    "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。",
+    "readOnlyNeedsUpdate": "このワークスペースのマシンは、まだコワーカーを読み取りだけに制限できません。次回のアップデートで可能になります。"
 }

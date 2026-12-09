@@ -745,5 +745,6 @@
     "organizationModelKeyMissing": "Kullanmadan önce bir OpenRouter anahtarı ekleyin.",
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
-    "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin."
+    "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
+    "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek."
 }

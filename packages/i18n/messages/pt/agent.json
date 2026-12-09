@@ -20,7 +20,11 @@
         "customizeMe": "Me personalize!",
         "customizeName": "Personalizar {name}",
         "lookTitle": "Aparência de {name}",
-        "lookDescription": "A cor, o material e o rosto"
+        "lookDescription": "A cor, o material e o rosto",
+        "presets": {
+            "readOnly": "Somente leitura",
+            "chatOnly": "Somente chat"
+        }
     },
     "agentChatsList": {
         "title": "Tópicos",
@@ -401,6 +405,11 @@
                 "label": "Pedir uma credencial",
                 "blurb": "Pausa por uma chave, digitada com segurança",
                 "help": "Permite que o coworker pause e peça uma chave de API ou token em um formulário mascarado. O valor é guardado como variável do coworker e nunca entra na conversa."
+            },
+            "shared": {
+                "label": "Arquivos compartilhados",
+                "blurb": "Trabalha com os arquivos que todos os coworkers compartilham",
+                "help": "Permite que o coworker abra, crie e edite os arquivos da pasta que todos os coworkers do workspace compartilham."
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "Qualquer site",
             "modeOnly": "Somente estes sites",
             "invalid": "Digite um site como yorby.ai."
+        },
+        "presets": {
+            "label": "Predefinição",
+            "full": {
+                "label": "Acesso total",
+                "description": "Todas as capacidades ativadas: lê, grava, executa e age por você."
+            },
+            "readOnly": {
+                "label": "Somente leitura",
+                "description": "Lê arquivos, a web e seus apps. Não grava, envia nem executa nada.",
+                "needsUpdate": "A máquina do seu workspace poderá oferecer isso depois da próxima atualização.",
+                "notForKind": "O Chief of Staff mantém suas ferramentas: ele administra o workspace para você."
+            },
+            "chatOnly": {
+                "label": "Somente chat",
+                "description": "Responde na conversa com sua memória e suas skills. Sem arquivos, web nem comandos."
+            },
+            "custom": {
+                "label": "Personalizado",
+                "description": "Capacidades ajustadas uma a uma abaixo."
+            },
+            "readsOnly": "Somente leitura"
         }
     },
     "agentPanelTriggers": {

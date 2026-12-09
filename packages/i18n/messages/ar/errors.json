@@ -745,5 +745,6 @@
     "organizationModelKeyMissing": "أضف مفتاح OpenRouter قبل استخدامه.",
     "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
     "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
-    "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه."
+    "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه.",
+    "readOnlyNeedsUpdate": "لا يستطيع جهاز مساحة العمل بعد حصر الزميل في القراءة فقط. سيتمكن من ذلك مع تحديثه القادم."
 }

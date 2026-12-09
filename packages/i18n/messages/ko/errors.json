@@ -745,5 +745,6 @@
     "organizationModelKeyMissing": "사용하기 전에 OpenRouter 키를 추가하세요.",
     "workspaceModelsNoneAllowed": "모델을 하나 이상 허용하세요.",
     "modelNotAllowed": "조직에서 이 워크스페이스에 이 모델을 제공하지 않아요.",
-    "organizationModelUnknown": "OpenRouter에 {model}(이)라는 모델이 없어요. 이름을 확인하세요."
+    "organizationModelUnknown": "OpenRouter에 {model}(이)라는 모델이 없어요. 이름을 확인하세요.",
+    "readOnlyNeedsUpdate": "워크스페이스의 머신은 아직 동료를 읽기만 하도록 제한할 수 없어요. 다음 업데이트 후 가능해요."
 }

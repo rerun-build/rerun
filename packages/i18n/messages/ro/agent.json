@@ -20,7 +20,11 @@
         "customizeMe": "Personalizați-mă!",
         "customizeName": "Personalizați {name}",
         "lookTitle": "Aspectul coworkerului {name}",
-        "lookDescription": "Culoarea, materialul și fața"
+        "lookDescription": "Culoarea, materialul și fața",
+        "presets": {
+            "readOnly": "Doar citire",
+            "chatOnly": "Doar chat"
+        }
     },
     "agentChatsList": {
         "title": "Conversații",
@@ -401,6 +405,11 @@
                 "label": "Cerere de date de acces",
                 "blurb": "Așteaptă o cheie, introdusă în siguranță",
                 "help": "Permite coworkerului să se oprească și să vă ceară o cheie API sau un token într-un formular mascat. Valoarea este stocată ca variabilă a coworkerului și nu ajunge niciodată în conversație."
+            },
+            "shared": {
+                "label": "Fișiere partajate",
+                "blurb": "Lucrează cu fișierele partajate de toți coworkerii",
+                "help": "Permite coworkerului să deschidă, să creeze și să editeze fișierele din dosarul partajat de toți coworkerii spațiului de lucru."
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "Orice site",
             "modeOnly": "Doar aceste site-uri",
             "invalid": "Introduceți un site precum yorby.ai."
+        },
+        "presets": {
+            "label": "Presetare",
+            "full": {
+                "label": "Acces complet",
+                "description": "Totul activat: citește, scrie, execută și acționează pentru dumneavoastră."
+            },
+            "readOnly": {
+                "label": "Doar citire",
+                "description": "Citește fișiere, web și aplicațiile sale. Nu scrie, nu trimite și nu execută nimic.",
+                "needsUpdate": "Mașina spațiului dumneavoastră de lucru poate oferi asta după următoarea actualizare.",
+                "notForKind": "Chief of Staff își păstrează instrumentele: el administrează workspace-ul pentru tine."
+            },
+            "chatOnly": {
+                "label": "Doar chat",
+                "description": "Răspunde în conversație cu memoria și skill-urile sale. Fără fișiere, web sau comenzi."
+            },
+            "custom": {
+                "label": "Personalizat",
+                "description": "Funcții setate una câte una, mai jos."
+            },
+            "readsOnly": "Doar citire"
         }
     },
     "agentPanelTriggers": {

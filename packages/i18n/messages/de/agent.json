@@ -20,7 +20,11 @@
         "customizeMe": "Pass mich an!",
         "customizeName": "{name} anpassen",
         "lookTitle": "Aussehen von {name}",
-        "lookDescription": "Farbe, Material und Gesicht"
+        "lookDescription": "Farbe, Material und Gesicht",
+        "presets": {
+            "readOnly": "Nur lesen",
+            "chatOnly": "Nur Chat"
+        }
     },
     "agentChatsList": {
         "title": "Threads",
@@ -401,6 +405,11 @@
                 "label": "Nach Zugangsdaten fragen",
                 "blurb": "Sicher nach einem Schlüssel fragen",
                 "help": "Erlaubt dem Coworker, anzuhalten und dich in einem maskierten Formular nach einem API-Schlüssel oder Token zu fragen. Der Wert wird als Coworker-Variable gespeichert und gelangt nie in die Unterhaltung."
+            },
+            "shared": {
+                "label": "Geteilte Dateien",
+                "blurb": "Mit den Dateien arbeiten, die alle Coworker teilen",
+                "help": "Erlaubt dem Coworker, die Dateien im Ordner zu öffnen, zu erstellen und zu bearbeiten, den alle Coworker des Workspace teilen."
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "Jede Website",
             "modeOnly": "Nur diese Websites",
             "invalid": "Gib eine Website wie yorby.ai ein."
+        },
+        "presets": {
+            "label": "Voreinstellung",
+            "full": {
+                "label": "Voller Zugriff",
+                "description": "Alle Fähigkeiten an: Er liest, schreibt, führt aus und handelt für dich."
+            },
+            "readOnly": {
+                "label": "Nur lesen",
+                "description": "Liest Dateien, das Web und seine Apps. Schreibt, sendet und führt nichts aus.",
+                "needsUpdate": "Die Maschine deines Workspace kann das mit dem nächsten Update anbieten.",
+                "notForKind": "Der Chief of Staff behält seine Tools: Er führt den Workspace für dich."
+            },
+            "chatOnly": {
+                "label": "Nur Chat",
+                "description": "Antwortet im Gespräch mit seinem Gedächtnis und seinen Skills. Keine Dateien, kein Web, keine Befehle."
+            },
+            "custom": {
+                "label": "Benutzerdefiniert",
+                "description": "Fähigkeiten unten einzeln eingestellt."
+            },
+            "readsOnly": "Nur lesend"
         }
     },
     "agentPanelTriggers": {

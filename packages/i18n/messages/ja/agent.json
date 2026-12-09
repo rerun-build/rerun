@@ -20,7 +20,11 @@
         "customizeMe": "カスタマイズしてね！",
         "customizeName": "{name}をカスタマイズ",
         "lookTitle": "{name}の見た目",
-        "lookDescription": "色、素材、顔"
+        "lookDescription": "色、素材、顔",
+        "presets": {
+            "readOnly": "読み取り専用",
+            "chatOnly": "チャット専用"
+        }
     },
     "agentChatsList": {
         "title": "スレッド",
@@ -401,6 +405,11 @@
                 "label": "認証情報のリクエスト",
                 "blurb": "一時停止してキーを安全に入力してもらう",
                 "help": "コワーカーが一時停止し、マスクされたフォームでAPIキーやトークンを求められるようにします。値はコワーカーの変数として保存され、会話には含まれません。"
+            },
+            "shared": {
+                "label": "共有ファイル",
+                "blurb": "すべてのコワーカーが共有するファイルを扱う",
+                "help": "コワーカーが、ワークスペースの全コワーカーで共有するフォルダ内のファイルを開き、作成し、編集できるようにします。"
             }
         },
         "paidDataAlwaysAllow": {
@@ -424,6 +433,28 @@
             "modeAny": "すべてのサイト",
             "modeOnly": "これらのサイトのみ",
             "invalid": "yorby.aiのようなサイトを入力してください。"
+        },
+        "presets": {
+            "label": "プリセット",
+            "full": {
+                "label": "フルアクセス",
+                "description": "すべてオン：読み取り、書き込み、実行、操作をあなたの代わりに行います。"
+            },
+            "readOnly": {
+                "label": "読み取り専用",
+                "description": "ファイル、Web、アプリを読み取ります。書き込み、送信、実行はしません。",
+                "needsUpdate": "このワークスペースのマシンは、次回のアップデートでこれに対応します。",
+                "notForKind": "Chief of Staff はツールをそのまま保持します。ワークスペースを代わりに運営するためです。"
+            },
+            "chatOnly": {
+                "label": "チャット専用",
+                "description": "メモリとスキルを使って会話の中で答えます。ファイル、Web、コマンドは使いません。"
+            },
+            "custom": {
+                "label": "カスタム",
+                "description": "下で機能を1つずつ設定します。"
+            },
+            "readsOnly": "読み取りのみ"
         }
     },
     "agentPanelTriggers": {
