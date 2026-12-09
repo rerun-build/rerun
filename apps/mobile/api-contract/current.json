@@ -3969,6 +3969,15 @@
                                                     "planWindows": {
                                                         "items": {
                                                             "properties": {
+                                                                "kind": {
+                                                                    "enum": [
+                                                                        "session",
+                                                                        "weekly",
+                                                                        "model",
+                                                                        "monthly"
+                                                                    ],
+                                                                    "type": "string"
+                                                                },
                                                                 "name": {
                                                                     "type": "string"
                                                                 },
@@ -6084,6 +6093,15 @@
                                                     "planWindows": {
                                                         "items": {
                                                             "properties": {
+                                                                "kind": {
+                                                                    "enum": [
+                                                                        "session",
+                                                                        "weekly",
+                                                                        "model",
+                                                                        "monthly"
+                                                                    ],
+                                                                    "type": "string"
+                                                                },
                                                                 "name": {
                                                                     "type": "string"
                                                                 },

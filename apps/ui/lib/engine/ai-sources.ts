@@ -4,7 +4,7 @@ import type { BoxConnection, BoxConnectionsList, BoxDefault } from '@/lib/engine
 import { shortUntil } from '@/lib/time'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { formatNumber, shortDate } from '@rerun/i18n/format'
-import { PROVIDER_LABELS, RERUN_BRAND, RERUN_CONNECTION_ID, RERUN_MODEL, RERUN_MODELS, RERUN_TIERS, OPENCODE_SNAPSHOT, canonicalModelId, cliServesModel, isFreeOpencodeModel, isWhiteLabel, opencodePlanOf, opencodeServesModel, toProviderModel, type Brand, type OpencodePlan, type ProviderModel, type PlanLimitWindow, type PlanWindowView, type Provider, type RerunTier } from '@rerun/contracts'
+import { PROVIDER_LABELS, RERUN_BRAND, RERUN_CONNECTION_ID, RERUN_MODEL, RERUN_MODELS, RERUN_TIERS, OPENCODE_SNAPSHOT, canonicalModelId, cliServesModel, isFreeOpencodeModel, isWhiteLabel, opencodePlanOf, opencodeServesModel, toProviderModel, type Brand, type OpencodePlan, type ProviderModel, type PlanLimitWindow, type PlanRings, type PlanWindowView, type Provider, type RerunTier, planRings } from '@rerun/contracts'
 
 // The AI providers dialog sorts every connection by who pays for it: the credit included with
 // Rerun, the user's own subscription, or the user's own API key.
@@ -344,27 +344,15 @@ export function livePlanWindows(source: Pick<BoxConnection, 'planLimits'>, now =
     return (source.planLimits?.windows ?? []).map(window => (window.resetsAt && Date.parse(window.resetsAt) <= now ? { ...window, usedPercent: 0, resetsAt: null } : window))
 }
 
-// The window that runs out first is the one a single gauge has to show.
-export function tightestPlanWindow(windows: PlanLimitWindow[]): PlanLimitWindow | null {
-    return windows.reduce<PlanLimitWindow | null>((tightest, window) => (!tightest || window.usedPercent > tightest.usedPercent ? window : tightest), null)
-}
-
-// What the model pill draws around its logo: the session inside, and outside the longer window that
-// runs out first. A plan with a single window, or the Rerun credit, fills one ring on its own.
-// `windows` are the plan windows the rings stand for, empty for the Rerun credit.
-export type PillUsage = { inner: number; outer: number | null; windows: PlanLimitWindow[] }
+// The model pill's rings: the plan's, or for the Rerun credit a single ring with no window behind it.
+export type PillUsage = PlanRings<PlanLimitWindow>
 
 export function pillUsage(group: { connectionId: string; planWindows: PlanLimitWindow[] }, credit: RerunCredit): PillUsage | null {
     if (group.connectionId === RERUN_CONNECTION_ID) {
         if (credit.paused || credit.budgetMicros <= 0) return null
         return { inner: credit.percent, outer: null, windows: [] }
     }
-    const session = group.planWindows.find(window => window.kind === 'session')
-    const longest = tightestPlanWindow(group.planWindows.filter(window => window.kind !== 'session'))
-    const inner = session ?? longest
-    if (!inner) return null
-    const outer = session ? longest : null
-    return { inner: inner.usedPercent, outer: outer?.usedPercent ?? null, windows: outer ? [inner, outer] : [inner] }
+    return planRings(group.planWindows)
 }
 
 export type PlanLimitTone = 'brand' | 'warning' | 'destructive'
@@ -392,7 +380,7 @@ export function planWindowReset(window: PlanLimitWindow, t: SourceCopy, locale: 
 }
 
 export function planWindowView(window: PlanLimitWindow, t: SourceCopy, provider: string, locale: string): PlanWindowView {
-    return { name: planWindowName(window, t, provider), usedPercent: window.usedPercent, reset: planWindowReset(window, t, locale) }
+    return { name: planWindowName(window, t, provider), usedPercent: window.usedPercent, reset: planWindowReset(window, t, locale), kind: window.kind }
 }
 
 // The Rerun credit as one more gauge, shown where the web picker's RerunCreditHint shows it. The credit an

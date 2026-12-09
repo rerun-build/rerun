@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { RERUN_CONNECTION_ID, type PlanLimitWindow } from '@rerun/contracts'
-import { creditResetPhrase, creditWindowView, isCreditUsedUp, isUsable, livePlanWindows, pillUsage, planLimitTone, planWindowName, providerPitch, rerunCreditOf, sourceSummary, tightestPlanWindow, type RerunCredit } from './ai-sources'
+import { RERUN_CONNECTION_ID, tightestPlanWindow, type PlanLimitWindow } from '@rerun/contracts'
+import { creditResetPhrase, creditWindowView, isCreditUsedUp, isUsable, livePlanWindows, pillUsage, planLimitTone, planWindowName, providerPitch, rerunCreditOf, sourceSummary, type RerunCredit } from './ai-sources'
 import { englishTranslator } from '@/lib/i18n/english-translator'
 import type { BoxConnection } from './types'
 

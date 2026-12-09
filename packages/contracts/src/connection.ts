@@ -48,6 +48,27 @@ export const planLimitWindowSchema = z.object({
 })
 export type PlanLimitWindow = z.infer<typeof planLimitWindowSchema>
 
+type MeteredWindow = { kind?: PlanLimitWindow['kind']; usedPercent: number }
+
+// The window that runs out first is the one a single gauge has to show.
+export function tightestPlanWindow<W extends MeteredWindow>(windows: W[]): W | null {
+    return windows.reduce<W | null>((tightest, window) => (!tightest || window.usedPercent > tightest.usedPercent ? window : tightest), null)
+}
+
+// What the model chip draws around its logo, on the web and in the app: the session inside, and outside
+// the longer window that runs out first. A plan with a single window, or whose kinds are not named, fills
+// one ring on its own. `windows` are the windows the rings stand for.
+export type PlanRings<W> = { inner: number; outer: number | null; windows: W[] }
+
+export function planRings<W extends MeteredWindow>(windows: W[]): PlanRings<W> | null {
+    const session = windows.find(window => window.kind === 'session')
+    const longest = tightestPlanWindow(windows.filter(window => window.kind !== 'session'))
+    const inner = session ?? longest
+    if (!inner) return null
+    const outer = session ? longest : null
+    return { inner: inner.usedPercent, outer: outer?.usedPercent ?? null, windows: outer ? [inner, outer] : [inner] }
+}
+
 // Where a subscription stands against its plan, as last reported by its own CLI. Named "limits"
 // because "usage" on a connection already means what points at it.
 export const planLimitsSchema = z.object({
@@ -346,7 +367,8 @@ export const pinnedModelSchema = modelChoiceSchema.extend({ effort: reasoningEff
 export type PinnedModel = z.infer<typeof pinnedModelSchema>
 
 // One window of a subscription's usage (or the Rerun credit), named and dated in words by the hub.
-export const planWindowViewSchema = z.object({ name: z.string(), usedPercent: z.number(), reset: z.string().nullable() })
+// `kind` lets the composer's chip ring the session apart from the longer windows; the credit has none.
+export const planWindowViewSchema = z.object({ name: z.string(), usedPercent: z.number(), reset: z.string().nullable(), kind: planLimitWindowSchema.shape.kind.optional() })
 export type PlanWindowView = z.infer<typeof planWindowViewSchema>
 
 export const agentModelsSchema = z.object({

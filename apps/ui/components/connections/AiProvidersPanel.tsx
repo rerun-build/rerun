@@ -38,7 +38,6 @@ import {
     planWindowName,
     sourceKind,
     sourceSummary,
-    tightestPlanWindow,
     type AddableProvider,
     type RerunCredit,
     type SourceKind,
@@ -47,7 +46,7 @@ import { ProviderIcon, providerGlyph } from '@/lib/engine/provider-icons'
 import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/types'
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon, Settings2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, tightestPlanWindow } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { Stripes } from '@rerun/ui/primitives'
 import { formatList, shortDate } from '@rerun/i18n/format'

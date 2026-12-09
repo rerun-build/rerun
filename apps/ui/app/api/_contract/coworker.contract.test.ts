@@ -365,23 +365,12 @@ describe('a coworker in the mobile app', () => {
 
         it('shows how much of each subscription and of the Rerun credit of the month is used, and when it resets', async () => {
             const inTwoHours = new Date(Date.now() + 2 * 3_600_000).toISOString()
-            const withUsage = connectionsListSchema.parse({
-                ...connections,
-                connections: connections.connections.map(connection =>
-                    connection.id === 'cnx-oc'
-                        ? {
-                              ...connection,
-                              planLimits: {
-                                  windows: [
-                                      { kind: 'session', label: null, usedPercent: 42, resetsAt: inTwoHours },
-                                      { kind: 'weekly', label: null, usedPercent: 68, resetsAt: null },
-                                  ],
-                                  capturedAt: new Date().toISOString(),
-                              },
-                          }
-                        : connection
-                ),
-            })
+            const windows = [
+                { kind: 'session', label: null, usedPercent: 42, resetsAt: inTwoHours },
+                { kind: 'weekly', label: null, usedPercent: 68, resetsAt: null },
+            ]
+            const planLimits = { windows, capturedAt: new Date().toISOString() }
+            const withUsage = connectionsListSchema.parse({ ...connections, connections: connections.connections.map(connection => (connection.id === 'cnx-oc' ? { ...connection, planLimits } : connection)) })
             engine.listConnections.mockResolvedValue(withUsage)
             state.ctx = contractContext(state.db as FakeSupabase, { workspace: { ...CONTRACT_WORKSPACE, rerun_budget_micros: 10_000_000, rerun_used_micros: 2_300_000 } })
             const { GET } = await import('@/app/api/v1/agents/[id]/models/route')
@@ -389,10 +378,12 @@ describe('a coworker in the mobile app', () => {
             expect(models.groups.map(group => group.planWindows)).toEqual([
                 [{ name: 'Monthly credit', usedPercent: 23, reset: 'resets Dec 19' }],
                 [
-                    { name: '5-hour', usedPercent: 42, reset: expect.stringMatching(/^resets in /) },
-                    { name: 'Weekly', usedPercent: 68, reset: null },
+                    { name: '5-hour', usedPercent: 42, reset: expect.stringMatching(/^resets in /), kind: 'session' },
+                    { name: 'Weekly', usedPercent: 68, reset: null, kind: 'weekly' },
                 ],
             ])
+            const shipped = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
+            expect(shippedIosAgentModelsSchema.safeParse(await shipped.json()).success).toBe(true)
         })
 
         it('shows no gauge for a paused credit nor for a plan not read yet', async () => {
