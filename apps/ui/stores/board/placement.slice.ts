@@ -406,18 +406,13 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
     },
 
     cancelPlacement: () => {
-        const { placingAgentId, placement } = get()
-
         // A queue: nothing was created before the last drop, the whole batch is simply dropped.
-        if (placement) {
+        if (get().placement) {
             set({ placement: null })
             return
         }
 
-        if (!placingAgentId) return
-
-        boardDb.from('agents').delete().eq('id', placingAgentId).then()
-
+        // An unplaced coworker already exists, on the engine too: cancelling only leaves it waiting.
         set({ placingAgentId: null })
     },
 })

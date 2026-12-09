@@ -201,6 +201,16 @@ describe('cancelPlacement', () => {
         expect(useBoardStore.getState().placement).toBeNull()
         expect(actions.installTemplateAction).not.toHaveBeenCalled()
     })
+
+    it('leaves an unplaced coworker picked from the toolbar in place, without deleting it', () => {
+        useBoardStore.setState({ spaces: [space('s1', 0, 7)], agents: [agent('waiting', 's1', UNPLACED_COL, UNPLACED_COL)], placingAgentId: 'waiting' })
+
+        useBoardStore.getState().cancelPlacement()
+
+        expect(useBoardStore.getState().placingAgentId).toBeNull()
+        expect(useBoardStore.getState().agents.map(a => a.id)).toEqual(['waiting'])
+        expect(db.fake.chainsOn('agents')).toEqual([])
+    })
 })
 
 describe('moveSpace', () => {
