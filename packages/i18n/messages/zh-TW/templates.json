@@ -35,18 +35,7 @@
         "label": "應用程式：{names}"
     },
     "creator": {
-        "templateCount": "{count, plural, other {# 個範本}}",
-        "rerunTeam": "{brand} 團隊",
-        "verified": "已驗證的創作者"
-    },
-    "spotlight": {
-        "viewProfile": "檢視 {name} 的個人檔案",
-        "workWith": "與 {name} 合作",
-        "badge": "本週創作者",
-        "website": "網站",
-        "socialLabel": "{name} 的 {network}",
-        "openTemplate": "開啟範本",
-        "recognizedFor": "代表作"
+        "rerunTeam": "{brand} 團隊"
     },
     "about": {
         "showMore": "顯示更多",
@@ -82,7 +71,6 @@
         "hideDetails": "隱藏詳細資料",
         "newCoworker": "新同事",
         "createCoworker": "建立新同事",
-        "viewProfile": "檢視個人檔案",
         "filters": {
             "app": "應用程式",
             "status": "狀態"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, other {# 個使用情境}}",
             "results": "「{query}」的搜尋結果",
             "discoverEmpty": "您建立的範本會出現在這裡。",
-            "discover": "現成的同事，由實際使用他們的人打造。",
-            "creator": "創作者"
+            "discover": "現成的同事，由實際使用他們的人打造。"
         },
         "discover": {
             "seeAll": "查看全部",
-            "creators": "創作者",
-            "creatorsSubtitle": "範本背後的人。",
-            "allCreators": "所有創作者",
             "forYou": "為您推薦",
             "forYouSubtitle": "依據您的產業和使用的應用程式推薦。",
             "featured": "精選",
@@ -523,11 +507,6 @@
         "published": "已發布",
         "unlisted": "不公開列出",
         "archived": "已封存"
-    },
-    "creatorKind": {
-        "studio": "工作室",
-        "freelancer": "自由工作者",
-        "expert": "專家"
     },
     "cta": {
         "place": "{count, plural, other {放置 # 位同事}}",

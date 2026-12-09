@@ -35,18 +35,7 @@
         "label": "אפליקציות: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {תבנית אחת} two {שתי תבניות} other {# תבניות}}",
-        "rerunTeam": "צוות {brand}",
-        "verified": "יוצר מאומת"
-    },
-    "spotlight": {
-        "viewProfile": "לצפות בפרופיל של {name}",
-        "workWith": "לעבוד עם {name}",
-        "badge": "יוצר השבוע",
-        "website": "אתר",
-        "socialLabel": "{name} ב-{network}",
-        "openTemplate": "לפתוח תבנית",
-        "recognizedFor": "ידוע בזכות"
+        "rerunTeam": "צוות {brand}"
     },
     "about": {
         "showMore": "להציג עוד",
@@ -82,7 +71,6 @@
         "hideDetails": "להסתיר פרטים",
         "newCoworker": "עמית חדש",
         "createCoworker": "ליצור עמית חדש",
-        "viewProfile": "לצפות בפרופיל",
         "filters": {
             "app": "אפליקציה",
             "status": "סטטוס"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {שימוש אחד} two {שני שימושים} other {# שימושים}}",
             "results": "תוצאות עבור “{query}”",
             "discoverEmpty": "התבניות שאתה יוצר מופיעות כאן.",
-            "discover": "עמיתים מוכנים, שנבנו על ידי אנשים שמפעילים אותם.",
-            "creator": "יוצר"
+            "discover": "עמיתים מוכנים, שנבנו על ידי אנשים שמפעילים אותם."
         },
         "discover": {
             "seeAll": "לראות הכול",
-            "creators": "יוצרים",
-            "creatorsSubtitle": "האנשים שמאחורי התבניות.",
-            "allCreators": "כל היוצרים",
             "forYou": "בשבילך",
             "forYouSubtitle": "מותאמות לתחום שלך ולאפליקציות שבהן אתה משתמש.",
             "featured": "מומלצות",
@@ -523,11 +507,6 @@
         "published": "פורסמה",
         "unlisted": "לא רשומה",
         "archived": "בארכיון"
-    },
-    "creatorKind": {
-        "studio": "סטודיו",
-        "freelancer": "פרילנסר",
-        "expert": "מומחה"
     },
     "cta": {
         "place": "{count, plural, one {להציב עמית אחד} two {להציב שני עמיתים} other {להציב # עמיתים}}",

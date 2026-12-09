@@ -35,18 +35,7 @@
         "label": "Apps: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# template} other {# templates}}",
-        "rerunTeam": "Equipe {brand}",
-        "verified": "Criador verificado"
-    },
-    "spotlight": {
-        "viewProfile": "Ver o perfil de {name}",
-        "workWith": "Trabalhe com {name}",
-        "badge": "Criador da semana",
-        "website": "Site",
-        "socialLabel": "{name} no {network}",
-        "openTemplate": "Abrir template",
-        "recognizedFor": "Reconhecido por"
+        "rerunTeam": "Equipe {brand}"
     },
     "about": {
         "showMore": "Mostrar mais",
@@ -82,7 +71,6 @@
         "hideDetails": "Ocultar detalhes",
         "newCoworker": "Novo coworker",
         "createCoworker": "Criar novo coworker",
-        "viewProfile": "Ver perfil",
         "filters": {
             "app": "App",
             "status": "Status"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# caso de uso} other {# casos de uso}}",
             "results": "Resultados para “{query}”",
             "discoverEmpty": "Os templates que você cria aparecem aqui.",
-            "discover": "Coworkers prontos, criados por quem os usa.",
-            "creator": "Criador"
+            "discover": "Coworkers prontos, criados por quem os usa."
         },
         "discover": {
             "seeAll": "Ver tudo",
-            "creators": "Criadores",
-            "creatorsSubtitle": "As pessoas por trás dos templates.",
-            "allCreators": "Todos os criadores",
             "forYou": "Para você",
             "forYouSubtitle": "Escolhidos pelo seu setor e pelos apps que você usa.",
             "featured": "Destaques",
@@ -523,11 +507,6 @@
         "published": "Publicado",
         "unlisted": "Não listado",
         "archived": "Arquivado"
-    },
-    "creatorKind": {
-        "studio": "Estúdio",
-        "freelancer": "Freelancer",
-        "expert": "Especialista"
     },
     "cta": {
         "place": "{count, plural, one {Colocar # coworker} other {Colocar # coworkers}}",

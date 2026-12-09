@@ -35,18 +35,7 @@
         "label": "Aplicații: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# șablon} few {# șabloane} other {# de șabloane}}",
-        "rerunTeam": "Echipa {brand}",
-        "verified": "Creator verificat"
-    },
-    "spotlight": {
-        "viewProfile": "Vedeți profilul lui {name}",
-        "workWith": "Lucrați cu {name}",
-        "badge": "Creatorul săptămânii",
-        "website": "Site web",
-        "socialLabel": "{name} pe {network}",
-        "openTemplate": "Deschideți șablonul",
-        "recognizedFor": "Cunoscut pentru"
+        "rerunTeam": "Echipa {brand}"
     },
     "about": {
         "showMore": "Afișați mai mult",
@@ -82,7 +71,6 @@
         "hideDetails": "Ascundeți detaliile",
         "newCoworker": "Coworker nou",
         "createCoworker": "Creați un coworker nou",
-        "viewProfile": "Vedeți profilul",
         "filters": {
             "app": "Aplicație",
             "status": "Stare"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# caz de utilizare} few {# cazuri de utilizare} other {# de cazuri de utilizare}}",
             "results": "Rezultate pentru „{query}”",
             "discoverEmpty": "Șabloanele pe care le creați ajung aici.",
-            "discover": "Coworkeri gata făcuți, construiți de oameni care îi folosesc.",
-            "creator": "Creator"
+            "discover": "Coworkeri gata făcuți, construiți de oameni care îi folosesc."
         },
         "discover": {
             "seeAll": "Vedeți tot",
-            "creators": "Creatori",
-            "creatorsSubtitle": "Oamenii din spatele șabloanelor.",
-            "allCreators": "Toți creatorii",
             "forYou": "Pentru dumneavoastră",
             "forYouSubtitle": "Potrivite domeniului și aplicațiilor pe care le folosiți.",
             "featured": "Recomandate",
@@ -523,11 +507,6 @@
         "published": "Publicat",
         "unlisted": "Nelistat",
         "archived": "Arhivat"
-    },
-    "creatorKind": {
-        "studio": "Studio",
-        "freelancer": "Freelancer",
-        "expert": "Expert"
     },
     "cta": {
         "place": "{count, plural, one {Plasați # coworker} few {Plasați # coworkeri} other {Plasați # de coworkeri}}",

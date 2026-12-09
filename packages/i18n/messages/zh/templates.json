@@ -35,18 +35,7 @@
         "label": "应用：{names}"
     },
     "creator": {
-        "templateCount": "{count, plural, other {# 个模板}}",
-        "rerunTeam": "{brand} 团队",
-        "verified": "认证创作者"
-    },
-    "spotlight": {
-        "viewProfile": "查看 {name} 的主页",
-        "workWith": "与 {name} 合作",
-        "badge": "本周创作者",
-        "website": "网站",
-        "socialLabel": "{name} 的 {network}",
-        "openTemplate": "打开模板",
-        "recognizedFor": "代表作"
+        "rerunTeam": "{brand} 团队"
     },
     "about": {
         "showMore": "显示更多",
@@ -82,7 +71,6 @@
         "hideDetails": "隐藏详情",
         "newCoworker": "新同事",
         "createCoworker": "创建新同事",
-        "viewProfile": "查看主页",
         "filters": {
             "app": "应用",
             "status": "状态"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, other {# 个使用场景}}",
             "results": "“{query}”的搜索结果",
             "discoverEmpty": "您创建的模板会出现在这里。",
-            "discover": "现成的同事，由亲自使用它们的人打造。",
-            "creator": "创作者"
+            "discover": "现成的同事，由亲自使用它们的人打造。"
         },
         "discover": {
             "seeAll": "查看全部",
-            "creators": "创作者",
-            "creatorsSubtitle": "模板背后的人。",
-            "allCreators": "全部创作者",
             "forYou": "为您推荐",
             "forYouSubtitle": "匹配您的行业和您使用的应用。",
             "featured": "精选",
@@ -523,11 +507,6 @@
         "published": "已发布",
         "unlisted": "不公开列出",
         "archived": "已归档"
-    },
-    "creatorKind": {
-        "studio": "工作室",
-        "freelancer": "自由职业者",
-        "expert": "专家"
     },
     "cta": {
         "place": "{count, plural, other {放置 # 位同事}}",

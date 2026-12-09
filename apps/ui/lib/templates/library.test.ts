@@ -55,7 +55,7 @@ describe('toLibraryTemplates', () => {
     })
 
     it('credits the published fiche of the author, and the Rerun team otherwise', () => {
-        const fiche = { slug: 'ada', name: 'Ada', kind: 'freelancer' as const, avatarUrl: null, bannerUrl: null, location: null, bio: null, links: { x: null, linkedin: null, github: null, website: null }, verified: true }
+        const fiche = { slug: 'ada', name: 'Ada', avatarUrl: null }
         const [signed, unsigned] = toLibraryTemplates([row({ id: 'a' }), row({ id: 'b', creator_id: 'stranger' })], null, undefined, new Map([['author', fiche]]))
         expect(signed.creator).toEqual(fiche)
         expect(unsigned.creator).toBeNull()

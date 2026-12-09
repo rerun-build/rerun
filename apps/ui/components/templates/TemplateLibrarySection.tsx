@@ -20,25 +20,11 @@ export function TemplateLibrarySection({ title, subtitle, action, children, clas
     )
 }
 
-export function TemplateLibrarySectionLink({ children, onClick, href }: { children: ReactNode; onClick?: () => void; href?: string }) {
-    const content = (
-        <>
-            {children}
-            <ArrowRightIcon className="size-3.5 transition-transform group-hover/link:translate-x-0.5 rtl:group-hover/link:-translate-x-0.5" />
-        </>
-    )
-    if (href) {
-        return (
-            <Button asChild variant="outline" size="sm" className="group/link shrink-0 text-muted-foreground hover:text-foreground">
-                <a href={href} target="_blank" rel="noreferrer">
-                    {content}
-                </a>
-            </Button>
-        )
-    }
+export function TemplateLibrarySectionLink({ children, onClick }: { children: ReactNode; onClick: () => void }) {
     return (
         <Button type="button" variant="outline" size="sm" onClick={onClick} className="group/link shrink-0 text-muted-foreground hover:text-foreground">
-            {content}
+            {children}
+            <ArrowRightIcon className="size-3.5 transition-transform group-hover/link:translate-x-0.5 rtl:group-hover/link:-translate-x-0.5" />
         </Button>
     )
 }

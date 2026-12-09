@@ -35,18 +35,7 @@
         "label": "Apps : {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# template} other {# templates}}",
-        "rerunTeam": "Équipe {brand}",
-        "verified": "Créateur vérifié"
-    },
-    "spotlight": {
-        "viewProfile": "Voir le profil de {name}",
-        "workWith": "Travailler avec {name}",
-        "badge": "Créateur de la semaine",
-        "website": "Site web",
-        "socialLabel": "{name} sur {network}",
-        "openTemplate": "Ouvrir le template",
-        "recognizedFor": "Reconnu pour"
+        "rerunTeam": "Équipe {brand}"
     },
     "about": {
         "showMore": "Afficher plus",
@@ -82,7 +71,6 @@
         "hideDetails": "Masquer les détails",
         "newCoworker": "Nouveau coworker",
         "createCoworker": "Créer un coworker",
-        "viewProfile": "Voir le profil",
         "filters": {
             "app": "App",
             "status": "Statut"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# cas d’usage} other {# cas d’usage}}",
             "results": "Résultats pour « {query} »",
             "discoverEmpty": "Les templates que vous créez arrivent ici.",
-            "discover": "Des coworkers prêts à l’emploi, conçus par ceux qui les utilisent.",
-            "creator": "Créateur"
+            "discover": "Des coworkers prêts à l’emploi, conçus par ceux qui les utilisent."
         },
         "discover": {
             "seeAll": "Tout voir",
-            "creators": "Créateurs",
-            "creatorsSubtitle": "Les personnes derrière les templates.",
-            "allCreators": "Tous les créateurs",
             "forYou": "Pour vous",
             "forYouSubtitle": "Adaptés à votre secteur et aux apps que vous utilisez.",
             "featured": "À la une",
@@ -523,11 +507,6 @@
         "published": "Publié",
         "unlisted": "Non répertorié",
         "archived": "Archivé"
-    },
-    "creatorKind": {
-        "studio": "Studio",
-        "freelancer": "Freelance",
-        "expert": "Expert"
     },
     "cta": {
         "place": "{count, plural, one {Placer # coworker} other {Placer # coworkers}}",

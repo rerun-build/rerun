@@ -1,6 +1,6 @@
 import { visit } from '../steps.mjs'
 
-// The library's front page lists the creators of the real catalog: the scene opens one of the demo's
+// The library's front page lists the templates of the real catalog: the scene opens one of the demo's
 // own templates, and frames that.
 export default {
     page: 'templates/install',

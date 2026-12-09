@@ -7,7 +7,6 @@ import { TemplateUseCasePanel } from '@/components/templates/TemplateUseCasePane
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { useIsAdmin } from '@/hooks/useIsAdmin'
-import { useLibraryCreators } from '@/hooks/useLibraryCreators'
 import { useLibraryTemplates } from '@/hooks/useLibraryTemplates'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import { ChevronLeftIcon, PanelRightCloseIcon } from '@/lib/icons'
@@ -50,7 +49,6 @@ export function TemplateLibraryDialog({
     const reduceMotion = usePrefersReducedMotion()
 
     const templates = useLibraryTemplates(open)
-    const directory = useLibraryCreators(open)
     const [selection, setSelection] = useState<LibrarySelection>(null)
     // Under sm the two columns become one track the width of two screens that slides between the
     // gallery and the detail. `view` is its own state rather than something derived from
@@ -62,7 +60,6 @@ export function TemplateLibraryDialog({
     // Bumped on every open so the browser comes back on Discover with an empty search, rather than
     // on wherever the last visit left it.
     const [openCount, setOpenCount] = useState(0)
-    const [now, setNow] = useState(() => new Date())
 
     // Resolved against the full list, not the filtered one, so a filter change does not drop
     // the panel out from under the selection.
@@ -98,7 +95,6 @@ export function TemplateLibraryDialog({
             setSelection(initialSlug ? { slug: initialSlug, useCaseId: null } : null)
             setView(initialSlug ? 'detail' : 'list')
             setOpenCount(count => count + 1)
-            setNow(new Date())
         }
     }
 
@@ -176,10 +172,8 @@ export function TemplateLibraryDialog({
                         <TemplateLibraryBrowser
                             key={openCount}
                             templates={templates}
-                            directory={directory}
                             isAdmin={isAdmin}
                             signals={signals}
-                            now={now}
                             selectedSlug={selection && !selection.useCaseId ? selection.slug : null}
                             selectedUseCaseId={selection?.useCaseId ?? null}
                             onSelectTemplate={selectTemplate}

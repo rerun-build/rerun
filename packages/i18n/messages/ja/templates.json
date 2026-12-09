@@ -35,18 +35,7 @@
         "label": "アプリ：{names}"
     },
     "creator": {
-        "templateCount": "{count, plural, other {#件のテンプレート}}",
-        "rerunTeam": "{brand}チーム",
-        "verified": "認証済みクリエイター"
-    },
-    "spotlight": {
-        "viewProfile": "{name}のプロフィールを見る",
-        "workWith": "{name}に依頼",
-        "badge": "今週のクリエイター",
-        "website": "ウェブサイト",
-        "socialLabel": "{network}の{name}",
-        "openTemplate": "テンプレートを開く",
-        "recognizedFor": "代表作"
+        "rerunTeam": "{brand}チーム"
     },
     "about": {
         "showMore": "もっと見る",
@@ -82,7 +71,6 @@
         "hideDetails": "詳細を隠す",
         "newCoworker": "新しいコワーカー",
         "createCoworker": "新しいコワーカーを作成",
-        "viewProfile": "プロフィールを見る",
         "filters": {
             "app": "アプリ",
             "status": "ステータス"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, other {#件のユースケース}}",
             "results": "「{query}」の検索結果",
             "discoverEmpty": "作成したテンプレートはここに表示されます。",
-            "discover": "実際に運用している人が作った、既製のコワーカー。",
-            "creator": "クリエイター"
+            "discover": "実際に運用している人が作った、既製のコワーカー。"
         },
         "discover": {
             "seeAll": "すべて表示",
-            "creators": "クリエイター",
-            "creatorsSubtitle": "テンプレートを作っている人たち。",
-            "allCreators": "すべてのクリエイター",
             "forYou": "おすすめ",
             "forYouSubtitle": "あなたの業界と使っているアプリに合わせて選びました。",
             "featured": "注目",
@@ -523,11 +507,6 @@
         "published": "公開済み",
         "unlisted": "限定公開",
         "archived": "アーカイブ済み"
-    },
-    "creatorKind": {
-        "studio": "スタジオ",
-        "freelancer": "フリーランス",
-        "expert": "エキスパート"
     },
     "cta": {
         "place": "{count, plural, other {コワーカー#人を配置}}",

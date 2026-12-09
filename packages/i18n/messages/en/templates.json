@@ -27,7 +27,6 @@
         "price.hireCard": "Short button revealed on a paid template card. {price} is its price like \"$29\" or \"$29/mo\".",
         "status.in_review": "A template its author submitted to the Rerun team, not published yet.",
         "status.unlisted": "A template reachable by its link but shown in no listing.",
-        "creatorKind.studio": "The kind of creator who sells templates: a small agency.",
         "cta.place": "Button: drop the template's coworkers on the board.",
         "cta.trialThenSubscribe": "Button. {price} is the template's monthly price like \"$29\".",
         "cta.planInstall": "Button. {plan} is the plan's monthly price like \"$49\".",
@@ -38,10 +37,6 @@
         "price.renew": "Call to action on a card of a paid template whose subscription lapsed.",
         "price.install": "Call to action on a card of a template the workspace already bought.",
         "connectors.label": "Accessible label of the row of app logos on a template card. {names} is the list of app names, separated by commas.",
-        "creator.templateCount": "Under a template creator's name on their card.",
-        "spotlight.workWith": "Button that opens the creator's contact form. {name} is the creator's first name.",
-        "spotlight.socialLabel": "{network} is LinkedIn, X, GitHub or spotlight.website.",
-        "spotlight.recognizedFor": "Small heading above the title of the template the creator of the week is known for.",
         "agentCard.comesWith": "Section of a coworker card: what travels with a shared copy (memories, files, keys).",
         "agentCard.more": "Under a list cut short: how many more items it holds.",
         "detail.minutes": "Setup time of a template, in minutes.",
@@ -99,18 +94,7 @@
         "label": "Apps: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# template} other {# templates}}",
-        "rerunTeam": "{brand} team",
-        "verified": "Verified creator"
-    },
-    "spotlight": {
-        "viewProfile": "View {name}’s profile",
-        "workWith": "Work with {name}",
-        "badge": "Creator of the week",
-        "website": "Website",
-        "socialLabel": "{name} on {network}",
-        "openTemplate": "Open template",
-        "recognizedFor": "Recognized for"
+        "rerunTeam": "{brand} team"
     },
     "about": {
         "showMore": "Show more",
@@ -146,7 +130,6 @@
         "hideDetails": "Hide details",
         "newCoworker": "New coworker",
         "createCoworker": "Create New Coworker",
-        "viewProfile": "View profile",
         "filters": {
             "app": "App",
             "status": "Status"
@@ -168,14 +151,10 @@
             "useCases": "{count, plural, one {# use case} other {# use cases}}",
             "results": "Results for “{query}”",
             "discoverEmpty": "The templates you create land here.",
-            "discover": "Ready-made coworkers, built by people who run them.",
-            "creator": "Creator"
+            "discover": "Ready-made coworkers, built by people who run them."
         },
         "discover": {
             "seeAll": "See all",
-            "creators": "Creators",
-            "creatorsSubtitle": "The people behind the templates.",
-            "allCreators": "All creators",
             "forYou": "For you",
             "forYouSubtitle": "Matched to your industry and the apps you use.",
             "featured": "Featured",
@@ -587,11 +566,6 @@
         "published": "Published",
         "unlisted": "Unlisted",
         "archived": "Archived"
-    },
-    "creatorKind": {
-        "studio": "Studio",
-        "freelancer": "Freelancer",
-        "expert": "Expert"
     },
     "cta": {
         "place": "{count, plural, one {Place # coworker} other {Place # coworkers}}",

@@ -35,18 +35,7 @@
         "label": "Uygulamalar: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# şablon} other {# şablon}}",
-        "rerunTeam": "{brand} ekibi",
-        "verified": "Doğrulanmış creator"
-    },
-    "spotlight": {
-        "viewProfile": "Profili görüntüle: {name}",
-        "workWith": "{name} ile çalışın",
-        "badge": "Haftanın creator'ı",
-        "website": "Web sitesi",
-        "socialLabel": "{network} üzerinde {name}",
-        "openTemplate": "Şablonu aç",
-        "recognizedFor": "Öne çıktığı şablon"
+        "rerunTeam": "{brand} ekibi"
     },
     "about": {
         "showMore": "Daha fazla göster",
@@ -82,7 +71,6 @@
         "hideDetails": "Ayrıntıları gizle",
         "newCoworker": "Yeni coworker",
         "createCoworker": "Yeni coworker oluştur",
-        "viewProfile": "Profili görüntüle",
         "filters": {
             "app": "Uygulama",
             "status": "Durum"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# kullanım alanı} other {# kullanım alanı}}",
             "results": "“{query}” için sonuçlar",
             "discoverEmpty": "Oluşturduğunuz şablonlar buraya gelir.",
-            "discover": "Onları kullanan kişilerin hazırladığı hazır coworker'lar.",
-            "creator": "Creator"
+            "discover": "Onları kullanan kişilerin hazırladığı hazır coworker'lar."
         },
         "discover": {
             "seeAll": "Tümünü gör",
-            "creators": "Creator'lar",
-            "creatorsSubtitle": "Şablonların arkasındaki kişiler.",
-            "allCreators": "Tüm creator'lar",
             "forYou": "Size özel",
             "forYouSubtitle": "Sektörünüze ve kullandığınız uygulamalara göre eşleştirildi.",
             "featured": "Öne çıkanlar",
@@ -523,11 +507,6 @@
         "published": "Yayınlandı",
         "unlisted": "Liste dışı",
         "archived": "Arşivlendi"
-    },
-    "creatorKind": {
-        "studio": "Stüdyo",
-        "freelancer": "Serbest çalışan",
-        "expert": "Uzman"
     },
     "cta": {
         "place": "{count, plural, one {# coworker yerleştir} other {# coworker yerleştir}}",

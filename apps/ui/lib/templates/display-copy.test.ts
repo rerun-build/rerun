@@ -2,7 +2,6 @@ import { formatAmount, priceCtaLabel, priceLabel, templateCardCtaLabel, template
 import { describe, expect, it } from 'vitest'
 
 import { englishTranslator } from '@/lib/i18n/english-translator'
-import { creatorKindLabel } from './library-view'
 import { templateStatusLabel } from './status'
 
 const FREE: TemplatePricing = { model: 'free', amountCents: 0, currency: 'usd' }
@@ -43,11 +42,5 @@ describe('template labels', () => {
         expect(templateStatusLabel('in_review', t)).toBe('In review')
         expect(templateStatusLabel('published', t)).toBe('Published')
         expect(templateStatusLabel('retired', t)).toBe('Retired')
-    })
-
-    it('names the kind of creator', () => {
-        const t = englishTranslator('templates.creatorKind')
-        expect(creatorKindLabel('freelancer', t)).toBe('Freelancer')
-        expect(creatorKindLabel('studio', t)).toBe('Studio')
     })
 })

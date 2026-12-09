@@ -7,8 +7,8 @@ import { assertSpaceAccess } from '@/app/api/_auth/access'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { loadServiceCatalog, type CatalogEntry } from '@/lib/templates/catalog'
 import { templateAccessByWorkspace } from '@/lib/templates/entitlement'
-import { loadCreatorDirectory, loadLibraryCreators } from '@/lib/templates/library-creators'
-import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryCreator, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
+import { loadLibraryCreators } from '@/lib/templates/library-creators'
+import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
 import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/install'
 import { assertTemplateInstallable } from '@/lib/templates/install-guard'
 import { isInLibraryScope, libraryRowsInScope, sessionLibraryScope } from '@/lib/templates/library-scope'
@@ -56,12 +56,6 @@ export async function listLibraryTemplatesAction(): Promise<LibraryTemplate[]> {
     const creators = await loadLibraryCreators(supabase, rows.flatMap(row => (row.creator_id ? [row.creator_id] : [])))
     const templates = toLibraryTemplates(rows, user?.id, access, creators)
     return isManagedWorkspace(workspace) ? templates.filter(template => template.owned) : templates
-}
-
-// The creators the library introduces on Discover. Published fiches are public, but the read goes
-// through the service role like the rest of the library: `accepted_at` sits outside the anon grant.
-export async function listLibraryCreatorsAction(): Promise<LibraryCreator[]> {
-    return loadCreatorDirectory(createServiceRoleClient())
 }
 
 // The New agent dialog draws its logos and searches by name over the whole catalog. Nothing here is

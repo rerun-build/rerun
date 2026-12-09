@@ -35,18 +35,7 @@
         "label": "Ứng dụng: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, other {# mẫu}}",
-        "rerunTeam": "Đội ngũ {brand}",
-        "verified": "Nhà sáng tạo đã xác minh"
-    },
-    "spotlight": {
-        "viewProfile": "Xem hồ sơ của {name}",
-        "workWith": "Làm việc với {name}",
-        "badge": "Nhà sáng tạo của tuần",
-        "website": "Website",
-        "socialLabel": "{name} trên {network}",
-        "openTemplate": "Mở mẫu",
-        "recognizedFor": "Được biết đến với"
+        "rerunTeam": "Đội ngũ {brand}"
     },
     "about": {
         "showMore": "Xem thêm",
@@ -82,7 +71,6 @@
         "hideDetails": "Ẩn chi tiết",
         "newCoworker": "Coworker mới",
         "createCoworker": "Tạo coworker mới",
-        "viewProfile": "Xem hồ sơ",
         "filters": {
             "app": "Ứng dụng",
             "status": "Trạng thái"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, other {# trường hợp sử dụng}}",
             "results": "Kết quả cho “{query}”",
             "discoverEmpty": "Các mẫu bạn tạo sẽ xuất hiện ở đây.",
-            "discover": "Coworker làm sẵn, được tạo bởi những người đang vận hành chúng.",
-            "creator": "Nhà sáng tạo"
+            "discover": "Coworker làm sẵn, được tạo bởi những người đang vận hành chúng."
         },
         "discover": {
             "seeAll": "Xem tất cả",
-            "creators": "Nhà sáng tạo",
-            "creatorsSubtitle": "Những người đứng sau các mẫu.",
-            "allCreators": "Tất cả nhà sáng tạo",
             "forYou": "Dành cho bạn",
             "forYouSubtitle": "Phù hợp với ngành của bạn và các ứng dụng bạn dùng.",
             "featured": "Nổi bật",
@@ -523,11 +507,6 @@
         "published": "Đã xuất bản",
         "unlisted": "Không công khai",
         "archived": "Đã lưu trữ"
-    },
-    "creatorKind": {
-        "studio": "Studio",
-        "freelancer": "Freelancer",
-        "expert": "Chuyên gia"
     },
     "cta": {
         "place": "{count, plural, other {Đặt # coworker}}",

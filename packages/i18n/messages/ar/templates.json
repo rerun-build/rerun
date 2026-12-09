@@ -35,18 +35,7 @@
         "label": "التطبيقات: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, zero {لا قوالب} one {قالب واحد} two {قالبان} few {# قوالب} many {# قالبًا} other {# قالب}}",
-        "rerunTeam": "فريق {brand}",
-        "verified": "منشئ موثّق"
-    },
-    "spotlight": {
-        "viewProfile": "عرض ملف {name}",
-        "workWith": "اعمل مع {name}",
-        "badge": "منشئ الأسبوع",
-        "website": "الموقع الإلكتروني",
-        "socialLabel": "{name} على {network}",
-        "openTemplate": "فتح القالب",
-        "recognizedFor": "معروف بـ"
+        "rerunTeam": "فريق {brand}"
     },
     "about": {
         "showMore": "عرض المزيد",
@@ -82,7 +71,6 @@
         "hideDetails": "إخفاء التفاصيل",
         "newCoworker": "زميل جديد",
         "createCoworker": "إنشاء زميل جديد",
-        "viewProfile": "عرض الملف",
         "filters": {
             "app": "التطبيق",
             "status": "الحالة"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, zero {لا حالات استخدام} one {حالة استخدام واحدة} two {حالتا استخدام} few {# حالات استخدام} many {# حالة استخدام} other {# حالة استخدام}}",
             "results": "نتائج «{query}»",
             "discoverEmpty": "تظهر هنا القوالب التي تنشئها.",
-            "discover": "زملاء جاهزون، بناهم أشخاص يستخدمونهم فعلًا.",
-            "creator": "المنشئ"
+            "discover": "زملاء جاهزون، بناهم أشخاص يستخدمونهم فعلًا."
         },
         "discover": {
             "seeAll": "عرض الكل",
-            "creators": "المنشئون",
-            "creatorsSubtitle": "الأشخاص وراء القوالب.",
-            "allCreators": "كل المنشئين",
             "forYou": "لك",
             "forYouSubtitle": "مختارة حسب قطاعك والتطبيقات التي تستخدمها.",
             "featured": "مميّزة",
@@ -523,11 +507,6 @@
         "published": "منشور",
         "unlisted": "غير مُدرج",
         "archived": "مؤرشف"
-    },
-    "creatorKind": {
-        "studio": "استوديو",
-        "freelancer": "مستقل",
-        "expert": "خبير"
     },
     "cta": {
         "place": "{count, plural, zero {ضع الزملاء} one {ضع زميلًا واحدًا} two {ضع زميلين} few {ضع # زملاء} many {ضع # زميلًا} other {ضع # زميل}}",

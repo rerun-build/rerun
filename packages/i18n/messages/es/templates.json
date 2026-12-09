@@ -35,18 +35,7 @@
         "label": "Apps: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# plantilla} other {# plantillas}}",
-        "rerunTeam": "Equipo de {brand}",
-        "verified": "Creador verificado"
-    },
-    "spotlight": {
-        "viewProfile": "Ver el perfil de {name}",
-        "workWith": "Trabajar con {name}",
-        "badge": "Creador de la semana",
-        "website": "Sitio web",
-        "socialLabel": "{name} en {network}",
-        "openTemplate": "Abrir plantilla",
-        "recognizedFor": "Reconocido por"
+        "rerunTeam": "Equipo de {brand}"
     },
     "about": {
         "showMore": "Ver más",
@@ -82,7 +71,6 @@
         "hideDetails": "Ocultar detalles",
         "newCoworker": "Nuevo coworker",
         "createCoworker": "Crear un coworker",
-        "viewProfile": "Ver perfil",
         "filters": {
             "app": "App",
             "status": "Estado"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# caso de uso} other {# casos de uso}}",
             "results": "Resultados para “{query}”",
             "discoverEmpty": "Las plantillas que crees aparecerán aquí.",
-            "discover": "Coworkers listos para usar, creados por quienes los usan.",
-            "creator": "Creador"
+            "discover": "Coworkers listos para usar, creados por quienes los usan."
         },
         "discover": {
             "seeAll": "Ver todo",
-            "creators": "Creadores",
-            "creatorsSubtitle": "Las personas detrás de las plantillas.",
-            "allCreators": "Todos los creadores",
             "forYou": "Para ti",
             "forYouSubtitle": "Pensadas para tu sector y las apps que usas.",
             "featured": "Destacadas",
@@ -523,11 +507,6 @@
         "published": "Publicada",
         "unlisted": "No listada",
         "archived": "Archivada"
-    },
-    "creatorKind": {
-        "studio": "Estudio",
-        "freelancer": "Freelance",
-        "expert": "Experto"
     },
     "cta": {
         "place": "{count, plural, one {Colocar # coworker} other {Colocar # coworkers}}",

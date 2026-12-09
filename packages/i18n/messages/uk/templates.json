@@ -35,18 +35,7 @@
         "label": "Застосунки: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# шаблон} few {# шаблони} many {# шаблонів} other {# шаблону}}",
-        "rerunTeam": "Команда {brand}",
-        "verified": "Перевірений автор"
-    },
-    "spotlight": {
-        "viewProfile": "Переглянути профіль {name}",
-        "workWith": "Працювати з {name}",
-        "badge": "Автор тижня",
-        "website": "Вебсайт",
-        "socialLabel": "{name}: {network}",
-        "openTemplate": "Відкрити шаблон",
-        "recognizedFor": "Найвідоміша робота"
+        "rerunTeam": "Команда {brand}"
     },
     "about": {
         "showMore": "Показати більше",
@@ -82,7 +71,6 @@
         "hideDetails": "Сховати деталі",
         "newCoworker": "Новий колега",
         "createCoworker": "Створити нового колегу",
-        "viewProfile": "Переглянути профіль",
         "filters": {
             "app": "Застосунок",
             "status": "Статус"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# сценарій} few {# сценарії} many {# сценаріїв} other {# сценарію}}",
             "results": "Результати для «{query}»",
             "discoverEmpty": "Тут зʼявляться шаблони, які ви створите.",
-            "discover": "Готові колеги від людей, які з ними працюють.",
-            "creator": "Автор"
+            "discover": "Готові колеги від людей, які з ними працюють."
         },
         "discover": {
             "seeAll": "Усі",
-            "creators": "Автори",
-            "creatorsSubtitle": "Люди, які створюють шаблони.",
-            "allCreators": "Усі автори",
             "forYou": "Для вас",
             "forYouSubtitle": "Підібрано під вашу галузь і ваші застосунки.",
             "featured": "Рекомендовані",
@@ -523,11 +507,6 @@
         "published": "Опубліковано",
         "unlisted": "Прихований",
         "archived": "Архівовано"
-    },
-    "creatorKind": {
-        "studio": "Студія",
-        "freelancer": "Фрилансер",
-        "expert": "Експерт"
     },
     "cta": {
         "place": "{count, plural, one {Розмістити # колегу} few {Розмістити # колеги} many {Розмістити # колег} other {Розмістити # колеги}}",

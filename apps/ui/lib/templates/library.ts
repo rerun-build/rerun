@@ -73,15 +73,7 @@ export type LibraryRow = {
 export type LibraryCreator = {
     slug: string
     name: string
-    kind: 'studio' | 'freelancer' | 'expert'
     avatarUrl: string | null
-    bannerUrl: string | null
-    location: string | null
-    bio: string | null
-    links: { x: string | null; linkedin: string | null; github: string | null; website: string | null }
-    // The person behind the fiche confirmed it themselves, rather than it being a profile we
-    // imported for them.
-    verified: boolean
 }
 
 export type LibraryTemplate = {

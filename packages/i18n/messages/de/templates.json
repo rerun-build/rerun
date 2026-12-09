@@ -35,18 +35,7 @@
         "label": "Apps: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# Vorlage} other {# Vorlagen}}",
-        "rerunTeam": "{brand}-Team",
-        "verified": "Verifizierter Creator"
-    },
-    "spotlight": {
-        "viewProfile": "Profil von {name} ansehen",
-        "workWith": "Mit {name} arbeiten",
-        "badge": "Creator der Woche",
-        "website": "Website",
-        "socialLabel": "{name} auf {network}",
-        "openTemplate": "Vorlage öffnen",
-        "recognizedFor": "Bekannt für"
+        "rerunTeam": "{brand}-Team"
     },
     "about": {
         "showMore": "Mehr anzeigen",
@@ -82,7 +71,6 @@
         "hideDetails": "Details ausblenden",
         "newCoworker": "Neuer Coworker",
         "createCoworker": "Neuen Coworker erstellen",
-        "viewProfile": "Profil ansehen",
         "filters": {
             "app": "App",
             "status": "Status"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# Anwendungsfall} other {# Anwendungsfälle}}",
             "results": "Ergebnisse für „{query}“",
             "discoverEmpty": "Die Vorlagen, die du erstellst, landen hier.",
-            "discover": "Fertige Coworker, gebaut von Leuten, die sie selbst nutzen.",
-            "creator": "Creator"
+            "discover": "Fertige Coworker, gebaut von Leuten, die sie selbst nutzen."
         },
         "discover": {
             "seeAll": "Alle ansehen",
-            "creators": "Creator",
-            "creatorsSubtitle": "Die Leute hinter den Vorlagen.",
-            "allCreators": "Alle Creator",
             "forYou": "Für dich",
             "forYouSubtitle": "Passend zu deiner Branche und deinen Apps.",
             "featured": "Empfohlen",
@@ -523,11 +507,6 @@
         "published": "Veröffentlicht",
         "unlisted": "Nicht gelistet",
         "archived": "Archiviert"
-    },
-    "creatorKind": {
-        "studio": "Studio",
-        "freelancer": "Freelancer",
-        "expert": "Experte"
     },
     "cta": {
         "place": "{count, plural, one {# Coworker platzieren} other {# Coworker platzieren}}",

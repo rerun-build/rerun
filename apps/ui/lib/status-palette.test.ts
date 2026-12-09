@@ -18,7 +18,6 @@ const DECORATIVE = new Set([
     'apps/ui/components/onboarding/TrustStrip.tsx',
     'apps/ui/components/onboarding/panels/MembersPanel.tsx',
     'apps/ui/components/builder/discoveries/DiscoveryCard.tsx',
-    'apps/ui/components/templates/TemplateVerifiedBadge.tsx',
     'packages/ui/src/chat/table-card/CardMedia.tsx',
     'packages/ui/src/chat/table-card/format-cell.tsx',
     'packages/ui/src/experts/options.ts',

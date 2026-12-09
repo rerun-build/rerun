@@ -35,18 +35,7 @@
         "label": "Apps: {names}"
     },
     "creator": {
-        "templateCount": "{count, plural, one {# template} other {# templates}}",
-        "rerunTeam": "{brand}-team",
-        "verified": "Geverifieerde maker"
-    },
-    "spotlight": {
-        "viewProfile": "Profiel van {name} bekijken",
-        "workWith": "Werk samen met {name}",
-        "badge": "Maker van de week",
-        "website": "Website",
-        "socialLabel": "{name} op {network}",
-        "openTemplate": "Template openen",
-        "recognizedFor": "Bekend om"
+        "rerunTeam": "{brand}-team"
     },
     "about": {
         "showMore": "Meer tonen",
@@ -82,7 +71,6 @@
         "hideDetails": "Details verbergen",
         "newCoworker": "Nieuwe coworker",
         "createCoworker": "Nieuwe coworker maken",
-        "viewProfile": "Profiel bekijken",
         "filters": {
             "app": "App",
             "status": "Status"
@@ -104,14 +92,10 @@
             "useCases": "{count, plural, one {# use case} other {# use cases}}",
             "results": "Resultaten voor “{query}”",
             "discoverEmpty": "De templates die je maakt, komen hier terecht.",
-            "discover": "Kant-en-klare coworkers, gebouwd door mensen die ze zelf gebruiken.",
-            "creator": "Maker"
+            "discover": "Kant-en-klare coworkers, gebouwd door mensen die ze zelf gebruiken."
         },
         "discover": {
             "seeAll": "Alles bekijken",
-            "creators": "Makers",
-            "creatorsSubtitle": "De mensen achter de templates.",
-            "allCreators": "Alle makers",
             "forYou": "Voor jou",
             "forYouSubtitle": "Afgestemd op je branche en de apps die je gebruikt.",
             "featured": "Uitgelicht",
@@ -523,11 +507,6 @@
         "published": "Gepubliceerd",
         "unlisted": "Niet vermeld",
         "archived": "Gearchiveerd"
-    },
-    "creatorKind": {
-        "studio": "Studio",
-        "freelancer": "Freelancer",
-        "expert": "Expert"
     },
     "cta": {
         "place": "{count, plural, one {# coworker plaatsen} other {# coworkers plaatsen}}",
