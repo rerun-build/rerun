@@ -385,6 +385,16 @@
             "done": "Finalizate"
         },
         "showOlder": "Afișați firele mai vechi",
-        "title": "Fire"
+        "title": "Fire",
+        "origins": {
+            "all": "Toate firele",
+            "chat": "Discuții",
+            "routine": "Rutine",
+            "webhook": "Webhook-uri",
+            "coworker": "Coworkeri",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Filtrează firele după origine, {current}",
+            "empty": "Niciun fir din această origine"
+        }
     }
 }

@@ -385,6 +385,16 @@
             "done": "Klaar"
         },
         "showOlder": "Oudere threads tonen",
-        "title": "Threads"
+        "title": "Threads",
+        "origins": {
+            "all": "Alle threads",
+            "chat": "Chats",
+            "routine": "Routines",
+            "webhook": "Webhooks",
+            "coworker": "Coworkers",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Threads filteren op herkomst, {current}",
+            "empty": "Geen threads van deze herkomst"
+        }
     }
 }

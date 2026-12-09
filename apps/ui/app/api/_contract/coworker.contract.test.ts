@@ -485,6 +485,14 @@ describe('a coworker in the mobile app', () => {
         expect(await expectContract(mobileApi.listGeneralThreads, older)).toEqual({ threads: [], before: null })
     })
 
+    it('lists only the threads of the origin asked for', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/threads/route')
+        const chats = await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT }, query: { origin: 'chat' } })
+        expect(await expectContract(mobileApi.listGeneralThreads, chats)).toMatchObject({ threads: [{ id: THREAD }], before: null })
+        const webhooks = await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT }, query: { origin: 'webhook' } })
+        expect(await expectContract(mobileApi.listGeneralThreads, webhooks)).toEqual({ threads: [], before: null })
+    })
+
     it('lists its files, newest first, without the hidden folders nor the dependencies', async () => {
         const { GET } = await import('@/app/api/v1/agents/[id]/files/route')
         expect(await expectContract(mobileApi.listAgentFiles, await callRoute(GET, mobileApi.listAgentFiles, { params: { id: SCOUT } }))).toEqual({

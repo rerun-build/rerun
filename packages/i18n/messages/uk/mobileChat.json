@@ -385,6 +385,16 @@
             "done": "Завершені"
         },
         "showOlder": "Показати старіші треди",
-        "title": "Треди"
+        "title": "Треди",
+        "origins": {
+            "all": "Усі треди",
+            "chat": "Чати",
+            "routine": "Рутини",
+            "webhook": "Вебхуки",
+            "coworker": "Колеги",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Фільтрувати треди за джерелом, {current}",
+            "empty": "Немає тредів із цього джерела"
+        }
     }
 }

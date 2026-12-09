@@ -1,4 +1,4 @@
-import { needsHuman, type Conversation, type SessionStatus } from '@rerun/contracts'
+import { needsHuman, threadOriginOf, threadOriginSchema, type Conversation, type SessionStatus, type ThreadOrigin } from '@rerun/contracts'
 
 export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName'> & { id: string; createdAt: string; firstMessage?: string | null }
 
@@ -51,5 +51,24 @@ function groupOf(thread: ThreadItem): ThreadGroupKey {
 export function threadGroups(threads: readonly ThreadItem[]): { key: ThreadGroupKey; threads: ThreadItem[] }[] {
     return GROUP_ORDER.map(key => ({ key, threads: threads.filter(thread => groupOf(thread) === key) })).filter(group => group.threads.length > 0)
 }
+
+export type OriginChoice = ThreadOrigin | 'all'
+
+// `count` is null while the hub still holds threads the list has not read: how many each origin
+// started is then unknown.
+export type OriginEntry = { origin: ThreadOrigin; count: number | null }
+
+// The origins the list holds, with how many threads each started, in a fixed order.
+export function threadOrigins(threads: readonly ThreadItem[]): { origin: ThreadOrigin; count: number }[] {
+    return threadOriginSchema.options.map(origin => ({ origin, count: threads.filter(thread => threadOriginOf(thread.source) === origin).length })).filter(entry => entry.count > 0)
+}
+
+// What the Threads sheet's filter offers: the origins of the threads when the list holds them all,
+// every origin, uncounted, when older ones are left on the hub.
+export function originChoices(threads: readonly ThreadItem[], complete: boolean): OriginEntry[] {
+    return complete ? threadOrigins(threads) : threadOriginSchema.options.map(origin => ({ origin, count: null }))
+}
+
+export const threadsFrom = (threads: readonly ThreadItem[], origin: OriginChoice) => (origin === 'all' ? [...threads] : threads.filter(thread => threadOriginOf(thread.source) === origin))
 
 export const waitingThreadCount = (threads: readonly ThreadItem[]) => threads.filter(thread => groupOf(thread) === 'needsYou').length

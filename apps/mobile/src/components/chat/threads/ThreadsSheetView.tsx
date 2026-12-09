@@ -10,12 +10,14 @@ import { PillButton } from '@/components/ui/PillButton'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-import { threadGroups, type ThreadItem } from './general-threads'
+import { threadGroups, type OriginChoice, type OriginEntry, type ThreadItem } from './general-threads'
+import { ThreadOriginFilter } from './ThreadOriginFilter'
 import { ThreadRow } from './ThreadRow'
 
-type ThreadsSheetViewProps = { name: string; threads: ThreadItem[]; loaded: boolean; olderLeft: boolean; loadingOlder: boolean; onLoadOlder: () => void; onOpen: (threadId: string) => void; onNew: () => void; onClose: () => void }
+// `threads`: those of the origin picked already, `origins` what the filter offers.
+type ThreadsSheetViewProps = { name: string; threads: ThreadItem[]; loaded: boolean; origins: OriginEntry[]; origin: OriginChoice; onOriginChange: (origin: OriginChoice) => void; olderLeft: boolean; loadingOlder: boolean; onLoadOlder: () => void; onOpen: (threadId: string) => void; onNew: () => void; onClose: () => void }
 
-export function ThreadsSheetView({ name, threads, loaded, olderLeft, loadingOlder, onLoadOlder, onOpen, onNew, onClose }: ThreadsSheetViewProps) {
+export function ThreadsSheetView({ name, threads, loaded, origins, origin, onOriginChange, olderLeft, loadingOlder, onLoadOlder, onOpen, onNew, onClose }: ThreadsSheetViewProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileChat.threadsSheet')
@@ -40,9 +42,23 @@ export function ThreadsSheetView({ name, threads, loaded, olderLeft, loadingOlde
                 <GlassButton symbol="plus" label={tHeader('newThread')} onPress={onNew} />
             </View>
 
+            {origins.length > 1 && (
+                <View style={{ marginBottom: spacing.md }}>
+                    <ThreadOriginFilter origins={origins} value={origin} onChange={onOriginChange} />
+                </View>
+            )}
+
             {!loaded && threads.length === 0 && <HomeSkeleton rows={4} />}
 
-            {loaded && threads.length === 0 && (
+            {loaded && threads.length === 0 && origin !== 'all' && (
+                <View style={{ alignItems: 'center', paddingHorizontal: spacing.xl, paddingTop: spacing.xxl }}>
+                    <AppText variant="callout" tone="muted" style={{ textAlign: 'center' }}>
+                        {t('origins.empty')}
+                    </AppText>
+                </View>
+            )}
+
+            {loaded && threads.length === 0 && origin === 'all' && (
                 <View style={{ alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.xl, paddingTop: spacing.xxl }}>
                     <Icon name="messages-square" size={28} color={theme.mutedForeground} />
                     <AppText variant="headline">{t('emptyTitle')}</AppText>

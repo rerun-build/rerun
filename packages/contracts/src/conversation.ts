@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { sessionSourceSchema } from './session.js'
+import { sessionSourceSchema, type SessionSource } from './session.js'
 
 export const sessionStatusSchema = z.enum(['idle', 'working', 'error', 'waiting_human', 'awaiting_question', 'awaiting_approval', 'awaiting_connector', 'awaiting_ack'])
 export type SessionStatus = z.infer<typeof sessionStatusSchema>
@@ -153,7 +153,21 @@ export const generalThreadSchema = z.object({
     firstMessage: z.string().nullable(),
 })
 
-export const generalThreadPageQuerySchema = z.object({ before: z.string().optional() })
+// What started a thread, as the app's Threads sheet filters them.
+export const threadOriginSchema = z.enum(['chat', 'routine', 'webhook', 'coworker'])
+export type ThreadOrigin = z.infer<typeof threadOriginSchema>
+
+export function threadOriginOf(source: SessionSource): ThreadOrigin {
+    if (source === 'schedule') return 'routine'
+    if (source === 'trigger') return 'webhook'
+    if (source === 'agent' || source === 'delegate') return 'coworker'
+    return 'chat'
+}
+
+export const sourcesOfThreadOrigin = (origin: ThreadOrigin): SessionSource[] => sessionSourceSchema.options.filter(source => threadOriginOf(source) === origin)
+
+// `origin` keeps the threads one kind of event started; a hub older than it lists them all.
+export const generalThreadPageQuerySchema = z.object({ before: z.string().optional(), origin: threadOriginSchema.optional() })
 
 // The newest threads first. `before` reads the next page, the threads opened at or before it: the one
 // on the edge comes back on both. Null once there is nothing older.

@@ -385,6 +385,16 @@
             "done": "已完成"
         },
         "showOlder": "显示更早的话题",
-        "title": "话题"
+        "title": "话题",
+        "origins": {
+            "all": "全部话题",
+            "chat": "聊天",
+            "routine": "例行任务",
+            "webhook": "Webhook",
+            "coworker": "同事",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "按来源筛选话题：{current}",
+            "empty": "没有来自此来源的话题"
+        }
     }
 }

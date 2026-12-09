@@ -35,6 +35,8 @@ const SYSTEM_SYMBOLS = {
     folder: 'folder',
     book: 'book',
     users: 'person.2',
+    'calendar-clock': 'calendar.badge.clock',
+    webhook: 'point.3.connected.trianglepath.dotted',
     monitor: 'desktopcomputer',
     share: 'square.and.arrow.up',
     globe: 'globe',

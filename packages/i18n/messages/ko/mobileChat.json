@@ -385,6 +385,16 @@
             "done": "완료"
         },
         "showOlder": "이전 스레드 보기",
-        "title": "스레드"
+        "title": "스레드",
+        "origins": {
+            "all": "모든 스레드",
+            "chat": "채팅",
+            "routine": "루틴",
+            "webhook": "웹훅",
+            "coworker": "동료",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "출처별로 스레드 필터링, {current}",
+            "empty": "이 출처의 스레드가 없어요"
+        }
     }
 }

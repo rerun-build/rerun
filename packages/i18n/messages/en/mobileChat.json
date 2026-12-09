@@ -385,7 +385,17 @@
             "done": "Done"
         },
         "showOlder": "Show older threads",
-        "title": "Threads"
+        "title": "Threads",
+        "origins": {
+            "all": "All threads",
+            "chat": "Chats",
+            "routine": "Routines",
+            "webhook": "Webhooks",
+            "coworker": "Coworkers",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Filter threads by origin, {current}",
+            "empty": "No threads from this origin"
+        }
     },
     "_context": {
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",

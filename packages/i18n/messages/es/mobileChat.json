@@ -385,6 +385,16 @@
             "done": "Terminados"
         },
         "showOlder": "Ver hilos anteriores",
-        "title": "Hilos"
+        "title": "Hilos",
+        "origins": {
+            "all": "Todos los hilos",
+            "chat": "Chats",
+            "routine": "Rutinas",
+            "webhook": "Webhooks",
+            "coworker": "Coworkers",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Filtrar hilos por origen, {current}",
+            "empty": "No hay hilos de este origen"
+        }
     }
 }

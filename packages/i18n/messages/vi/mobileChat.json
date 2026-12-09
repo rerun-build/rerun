@@ -385,6 +385,16 @@
             "done": "Xong"
         },
         "showOlder": "Hiện các luồng cũ hơn",
-        "title": "Luồng"
+        "title": "Luồng",
+        "origins": {
+            "all": "Tất cả luồng",
+            "chat": "Chat",
+            "routine": "Tác vụ định kỳ",
+            "webhook": "Webhook",
+            "coworker": "Coworker",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Lọc luồng theo nguồn, {current}",
+            "empty": "Không có luồng nào từ nguồn này"
+        }
     }
 }

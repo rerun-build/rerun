@@ -385,6 +385,16 @@
             "done": "הסתיימו"
         },
         "showOlder": "להציג שרשורים ישנים יותר",
-        "title": "שרשורים"
+        "title": "שרשורים",
+        "origins": {
+            "all": "כל השרשורים",
+            "chat": "צ'אטים",
+            "routine": "שגרות",
+            "webhook": "וובהוקים",
+            "coworker": "עמיתים",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "סינון שרשורים לפי מקור, {current}",
+            "empty": "אין שרשורים ממקור זה"
+        }
     }
 }

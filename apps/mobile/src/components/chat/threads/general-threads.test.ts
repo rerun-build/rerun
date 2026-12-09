@@ -1,6 +1,6 @@
 import type { Conversation } from '@rerun/contracts'
 
-import { generalThreadsOf, threadGroups, waitingThreadCount, withOlderThreads, type ThreadItem } from '@/components/chat/threads/general-threads'
+import { generalThreadsOf, originChoices, threadGroups, threadOrigins, threadsFrom, waitingThreadCount, withOlderThreads, type ThreadItem } from '@/components/chat/threads/general-threads'
 
 const conversation = (id: string | null, createdAt: string | undefined, extra: Partial<Conversation> = {}): Conversation => ({ id, agentId: 'a', engineSessionId: `engine-${id}`, title: `${id} title`, status: 'idle', source: 'dashboard', updatedAt: '2026-11-10T09:00:00Z', originAgentName: null, kind: 'thread', createdAt, ...extra })
 
@@ -38,5 +38,44 @@ describe('threadGroups', () => {
         expect(threadGroups(threads).map(group => group.key)).toEqual(['needsYou', 'done'])
         expect(waitingThreadCount(threads)).toBe(1)
         expect(threadGroups([])).toEqual([])
+    })
+})
+
+describe('the origin of a thread', () => {
+    const from = (id: string, source: ThreadItem['source']): ThreadItem => ({ id, title: id, status: 'idle', source, automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z' })
+
+    it('tells a chat, a routine, a webhook and another coworker apart', () => {
+        const threads = (['dashboard', 'builder', 'api', 'schedule', 'trigger', 'agent', 'delegate'] as const).map(source => from(source, source))
+        expect(threadsFrom(threads, 'chat').map(thread => thread.id)).toEqual(['dashboard', 'builder', 'api'])
+        expect(threadsFrom(threads, 'routine').map(thread => thread.id)).toEqual(['schedule'])
+        expect(threadsFrom(threads, 'webhook').map(thread => thread.id)).toEqual(['trigger'])
+        expect(threadsFrom(threads, 'coworker').map(thread => thread.id)).toEqual(['agent', 'delegate'])
+    })
+
+    it('lists the origins the threads hold, in a fixed order, with how many each started', () => {
+        const threads = [from('w1', 'trigger'), from('c1', 'dashboard'), from('w2', 'trigger'), from('a1', 'delegate')]
+        expect(threadOrigins(threads)).toEqual([
+            { origin: 'chat', count: 1 },
+            { origin: 'webhook', count: 2 },
+            { origin: 'coworker', count: 1 },
+        ])
+        expect(threadOrigins([])).toEqual([])
+    })
+
+    it('offers every origin, uncounted, while the list does not hold every thread', () => {
+        const threads = [from('w1', 'trigger'), from('w2', 'trigger')]
+        expect(originChoices(threads, true)).toEqual([{ origin: 'webhook', count: 2 }])
+        expect(originChoices(threads, false)).toEqual([
+            { origin: 'chat', count: null },
+            { origin: 'routine', count: null },
+            { origin: 'webhook', count: null },
+            { origin: 'coworker', count: null },
+        ])
+    })
+
+    it('keeps the threads of one origin, or all of them', () => {
+        const threads = [from('w1', 'trigger'), from('r1', 'schedule'), from('w2', 'trigger')]
+        expect(threadsFrom(threads, 'webhook').map(thread => thread.id)).toEqual(['w1', 'w2'])
+        expect(threadsFrom(threads, 'all').map(thread => thread.id)).toEqual(['w1', 'r1', 'w2'])
     })
 })

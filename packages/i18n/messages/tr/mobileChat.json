@@ -385,6 +385,16 @@
             "done": "Tamamlandı"
         },
         "showOlder": "Eski konuları göster",
-        "title": "Konular"
+        "title": "Konular",
+        "origins": {
+            "all": "Tüm konular",
+            "chat": "Sohbetler",
+            "routine": "Rutinler",
+            "webhook": "Webhook'lar",
+            "coworker": "Coworker'lar",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Konuları kaynağa göre filtrele, {current}",
+            "empty": "Bu kaynaktan konu yok"
+        }
     }
 }

@@ -5,4 +5,4 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const GET = apiRoute(mobileApi.listGeneralThreads, { auth: 'member' }, async ({ params, ctx, query }) => listGeneralThreads(ctx, params.id, historyCursorSchema.parse(query.before)))
+export const GET = apiRoute(mobileApi.listGeneralThreads, { auth: 'member' }, async ({ params, ctx, query }) => listGeneralThreads(ctx, params.id, historyCursorSchema.parse(query.before), query.origin))

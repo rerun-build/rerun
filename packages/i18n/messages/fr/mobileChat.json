@@ -385,6 +385,16 @@
             "done": "Terminés"
         },
         "showOlder": "Voir les fils plus anciens",
-        "title": "Fils"
+        "title": "Fils",
+        "origins": {
+            "all": "Tous les fils",
+            "chat": "Discussions",
+            "routine": "Routines",
+            "webhook": "Webhooks",
+            "coworker": "Coworkers",
+            "withCount": "{origin} · {count}",
+            "filterLabel": "Filtrer les fils par origine, {current}",
+            "empty": "Aucun fil de cette origine"
+        }
     }
 }

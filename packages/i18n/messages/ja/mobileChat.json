@@ -385,6 +385,16 @@
             "done": "完了"
         },
         "showOlder": "以前のスレッドを表示",
-        "title": "スレッド"
+        "title": "スレッド",
+        "origins": {
+            "all": "すべてのスレッド",
+            "chat": "チャット",
+            "routine": "ルーティン",
+            "webhook": "Webhook",
+            "coworker": "コワーカー",
+            "withCount": "{origin}・{count}",
+            "filterLabel": "スレッドを発生元で絞り込む：{current}",
+            "empty": "この発生元のスレッドはありません"
+        }
     }
 }

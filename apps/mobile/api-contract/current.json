@@ -5622,6 +5622,20 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "origin",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "chat",
+                                "routine",
+                                "webhook",
+                                "coworker"
+                            ],
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
