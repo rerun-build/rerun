@@ -1,0 +1,897 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the delivery of every email > gives back the error of Resend on account signed out 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send account signed out email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on budget exhausted 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send budget exhausted email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on lifetime code 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send lifetime code email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on machine disk 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send machine disk email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on notification 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send notification email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on organization billing 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send organization paymentFailed email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on organization credit out 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send organization credit email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on partner offer 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send partner offer email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on published access code 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send published access code email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on run alert 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send run alert email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on sign-in code 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send sign-in code email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > gives back the error of Resend on workspace invite 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] failed to send workspace invite email",
+        {
+          "message": "rate limited",
+        },
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "error": "rate limited",
+    "ok": false,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends account signed out once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "headers": {
+      "List-Unsubscribe": "<https://app.example/api/unsubscribe?token=t>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+    "replyTo": "help@nordlys.no",
+    "subject": "Claude is signed out: 1 coworker stopped",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends budget exhausted once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": "Rerun <hey@notifications.rerun.build>",
+    "headers": {
+      "List-Unsubscribe": "<https://app.example/api/unsubscribe?token=t>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+    "replyTo": "help@rerun.build",
+    "subject": "Acme is out of Rerun credits",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends lifetime code once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": "Rerun <hey@notifications.rerun.build>",
+    "replyTo": "help@rerun.build",
+    "subject": "Your Rerun lifetime code: LIFE-123",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends machine disk once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "headers": {
+      "List-Unsubscribe": "<https://app.example/api/unsubscribe?token=t>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+    "replyTo": "help@nordlys.no",
+    "subject": "The disk of Acme is 84% full",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends notification once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "headers": {
+      "List-Unsubscribe": "<https://app.example/api/unsubscribe?token=t>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+    "replyTo": "help@nordlys.no",
+    "subject": "Atlas has a question",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends organization billing once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": "Rerun <hey@notifications.rerun.build>",
+    "replyTo": "help@rerun.build",
+    "subject": "Payment declined for Nordlys",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends organization credit out once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "replyTo": "help@nordlys.no",
+    "subject": "Acme is out of credits",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends partner offer once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": "Rerun <hey@notifications.rerun.build>",
+    "replyTo": "help@rerun.build",
+    "subject": "Your JoinSecret offer on Rerun is paid",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends published access code once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "replyTo": "help@nordlys.no",
+    "subject": "Your code to open Report: 123456",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends run alert once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "headers": {
+      "List-Unsubscribe": "<https://app.example/api/unsubscribe?token=t>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+    "replyTo": "help@nordlys.no",
+    "subject": "Alert: 3 runs failed in the last 24 hours.",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends sign-in code once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "replyTo": "help@nordlys.no",
+    "subject": "Your Nordlys code: 654321",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > sends workspace invite once, to Resend 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [],
+  },
+  "payload": {
+    "from": ""Nordlys" <hey@notifications.rerun.build>",
+    "replyTo": "help@nordlys.no",
+    "subject": "You're invited to Acme on Nordlys",
+    "to": "ada@acme.com",
+  },
+  "result": {
+    "id": "email_1",
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips account signed out without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping account signed out email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips account signed out without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping account signed out email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips budget exhausted without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping budget exhausted email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips budget exhausted without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping budget exhausted email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips lifetime code without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] RESEND_API_KEY missing, skipping lifetime code email",
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips lifetime code without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, lifetime code for ada@acme.com: LIFE-123",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips machine disk without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping machine disk email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips machine disk without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping machine disk email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips notification without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping notification email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips notification without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping notification email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips organization billing without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] RESEND_API_KEY missing, skipping organization paymentFailed email",
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips organization billing without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, organization paymentFailed email for ada@acme.com: https://app.example/organization/billing",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips organization credit out without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping organization credit email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips organization credit out without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping organization credit email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips partner offer without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] RESEND_API_KEY missing, skipping partner offer email",
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips partner offer without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, partner offer link for ada@acme.com: https://app.example/offer/claim?t=x",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips published access code without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] RESEND_API_KEY missing, skipping published access code email",
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips published access code without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, published access code for ada@acme.com: 123456",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips run alert without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping run alert email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips run alert without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping run alert email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips sign-in code without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [
+      [
+        "[email] RESEND_API_KEY missing, skipping sign-in code email",
+      ],
+    ],
+    "warn": [],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips sign-in code without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, sign-in code for ada@acme.com: 654321",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips workspace invite without a Resend key, on the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping workspace invite email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
+
+exports[`the delivery of every email > skips workspace invite without a Resend key, outside the production mailer 1`] = `
+{
+  "logged": {
+    "error": [],
+    "warn": [
+      [
+        "[email] RESEND_API_KEY missing, skipping workspace invite email",
+      ],
+    ],
+  },
+  "result": {
+    "id": null,
+    "ok": true,
+  },
+}
+`;
