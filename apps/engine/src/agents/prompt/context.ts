@@ -11,6 +11,7 @@ import { buildSkillIndex } from '../../skills/index.js'
 import { runOffersComputer } from '../../tools/builtin/computer.js'
 import { offersTakeover } from '../../tools/builtin/hitl.js'
 import { buildMcpIndex } from '../../tools/mcp-index.js'
+import { runToolsConfig } from '../../tools/read-only.js'
 import type { McpCatalogEntry } from '../../tools/mcp-search.js'
 import type { HeldGroup } from '../../tools/tool-search.js'
 import { buildTriggerIndex } from '../../triggers/index.js'
@@ -67,7 +68,9 @@ function readBrain(kind: PromptKind, agentId: string, calledByCoworker: boolean)
 }
 
 export async function readPromptContext(kind: PromptKind, { agent, trigger, provider, order, heldBack }: PromptRun): Promise<PromptContext> {
-    const tools = agent.config.tools
+    // What the run holds to: a read-only coworker is never told of a tool it does not get.
+    const config = runToolsConfig(agent.config)
+    const tools = config.tools
     const checkin = kind === 'checkin'
     const calledByCoworker = trigger.source === 'chat' && trigger.calledBy !== undefined
     const conversational = kind !== 'coworker' || !agent.config.ephemeral
@@ -97,11 +100,11 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         order,
         tools,
         calledByCoworker,
-        learns: agent.config.selfImprovement.enabled,
+        learns: config.selfImprovement.enabled,
         conversational,
-        computer: runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection),
+        computer: runOffersComputer(config, provider, agent.resolved.model, agent.resolved.connection),
         seesImages: modelSeesImages(provider, agent.resolved.model, agent.resolved.connection),
-        takeover: offersTakeover(agent.config),
+        takeover: offersTakeover(config),
         paidDataShown,
         computers,
         computerLink,

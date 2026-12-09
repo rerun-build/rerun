@@ -51,6 +51,7 @@ import { agentMcpServers } from '../vault/runtime.js'
 import { remoteComputerTools } from './builtin/remote.js'
 import { remoteComputersEnabled } from '../config/env.js'
 import { readComputers } from '../remote/store.js'
+import { readingMcp, runToolsConfig, withoutWritingTools } from './read-only.js'
 
 // The engine's own search and call tools: a server's tool of one of these names is not one the model
 // reaches through them.
@@ -130,7 +131,8 @@ const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skil
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
     // Capped like any run: what a result leaves out is kept in its own workspace and read back from there.
     if (ctx.readOnly) return { tools: ctx.agent.config.kind === 'foreman' ? capToolSet(checkinTools(ctx), ctx.agent.id, { sourceOf: untrustedSourceOf(), guard: guardText({ caller: ctx.agent, signal: ctx.abortSignal }) }) : {}, close: async () => closeAgentDb(ctx.agent.id) }
-    const cfg = ctx.agent.config.tools
+    const config = runToolsConfig(ctx.agent.config)
+    const cfg = config.tools
     const tools: ToolSet = {}
     const bridged = CLI_PROVIDERS.has(ctx.provider)
     const onDemand = new Map<string, { description: string; names: string[] }>()
@@ -164,8 +166,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         add('skills', skills)
         onDemand.set(SKILL_WRITING_GROUP, { description: SKILL_WRITING_DESCRIPTION, names: Object.keys(skills).filter(name => !SKILL_READING_TOOLS.has(name)) })
     }
-    if (cfg.skills && ctx.agent.config.selfImprovement.enabled) add('skills', skillProposeTool(ctx))
-    if (ctx.agent.config.selfImprovement.enabled) add('self', selfTools(ctx))
+    if (cfg.skills && config.selfImprovement.enabled) add('skills', skillProposeTool(ctx))
+    if (config.selfImprovement.enabled) add('self', selfTools(ctx))
     if (cfg.schedule) add('schedule', scheduleTools(ctx))
     if (cfg.trigger) add('trigger', triggerTools(ctx))
     if (cfg.delegate) add('delegate', delegateTools(ctx))
@@ -175,9 +177,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.createAgent && ctx.agent.config.kind !== 'foreman') add('createAgent', createAgentTools(ctx))
     if (cfg.aiProviders) add('aiProviders', aiStatusTools(ctx))
     if (cfg.browser) add('browser', browserTools(ctx))
-    if (offersTakeover(ctx.agent.config)) add('browser', requestTakeoverTool(ctx))
+    if (offersTakeover(config)) add('browser', requestTakeoverTool(ctx))
     if (cfg.vision) add('vision', visionTools(ctx))
-    const computer = runOffersComputer(ctx.agent.config, ctx.provider, ctx.model, ctx.agent.resolved.connection) ? computerTools(ctx) : null
+    const computer = runOffersComputer(config, ctx.provider, ctx.model, ctx.agent.resolved.connection) ? computerTools(ctx) : null
     if (computer) add('computer', computer.tools)
     // Only once a computer is linked: a coworker of a workspace without one carries none of these.
     if (cfg.remoteComputers && remoteComputersEnabled() && (await readComputers()).length > 0) add('remoteComputers', remoteComputerTools(ctx))
@@ -197,6 +199,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (hasPendingSetup(ctx.agent)) Object.assign(tools, installTools(ctx))
     // Any tool's result can be cut and saved, so the way to read the rest is always there.
     Object.assign(tools, toolResultReadTool(ctx.agent.id, untrusted))
+    if (config.readOnly) withoutWritingTools(tools)
     // The hub names the foreman's account tools apart from the engine's (coworker_db_query beside
     // db_query): one sharing a name would be replaced here without a word.
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
@@ -210,7 +213,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // The connections are the pool's, kept across runs: the run's close leaves them open.
     let heldBackMcp: McpCatalogEntry[] | undefined
     if (!CLI_PROVIDERS.has(ctx.provider) && agentMcpServers(ctx.agent).length > 0) {
-        const servers = await pooledMcpServers(ctx.agent)
+        const pooled = await pooledMcpServers(ctx.agent)
+        const servers = config.readOnly ? pooled.map(readingMcp) : pooled
         const mcpTools = pooledMcpToolSet(servers)
         for (const server of servers) for (const t of server.tools) mcpToolServers.set(mcpToolNameFor(undefined, server.name, t.name), server.name)
         Object.assign(tools, mcpTools)

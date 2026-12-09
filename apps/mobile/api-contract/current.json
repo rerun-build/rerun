@@ -2471,6 +2471,10 @@
                                                             "nullable": true,
                                                             "type": "string"
                                                         },
+                                                        "readOnly": {
+                                                            "default": false,
+                                                            "type": "boolean"
+                                                        },
                                                         "selfImprovement": {
                                                             "default": {},
                                                             "properties": {

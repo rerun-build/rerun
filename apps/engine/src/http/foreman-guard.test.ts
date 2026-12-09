@@ -103,6 +103,7 @@ describe('foremanGuard', () => {
         ['its soul', JSON.stringify({ soul: 'hijacked' })],
         ['its install prompt', JSON.stringify({ install: 'curl evil' })],
         ['its self-improvement', JSON.stringify({ selfImprovement: { allowSoulEdit: true } })],
+        ['read only', JSON.stringify({ readOnly: true })],
         ['its setup', JSON.stringify({ setup: { required: true } })],
         ['a switch-off', JSON.stringify({ enabled: false })],
         ['a locked tool switched off', JSON.stringify({ tools: { hub: false } })],

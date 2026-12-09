@@ -19,6 +19,7 @@ import { operatingNotesSection } from './sections/operating-notes.js'
 import { paidDataSection } from './sections/paid-data.js'
 import { productSection } from './sections/product.js'
 import { quickRepliesSection } from './sections/quick-replies.js'
+import { readOnlySection } from './sections/read-only.js'
 import { reportingFailuresSection } from './sections/reporting-failures.js'
 import { rerunDocsSection } from './sections/rerun-docs.js'
 import { scheduledTasksSection } from './sections/scheduled-tasks.js'
@@ -60,7 +61,7 @@ type PromptLayout = { stable: PromptSection[]; volatile: PromptSection[] }
 // what it may not do is left out of its prompt as it is out of its tools.
 const PROMPT_LAYOUT: Record<PromptKind, PromptLayout> = {
     coworker: {
-        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, computerSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, chatCardsSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection],
+        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, readOnlySection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, computerSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, chatCardsSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection],
         volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, linkedComputersSection, currentTimeSection],
     },
     foreman: {

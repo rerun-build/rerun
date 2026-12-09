@@ -19,14 +19,14 @@ function turnOrderNote(order: TurnOrder, { cards, skillPropose }: TurnClosers): 
     return `A turn ends in this order, your message first: ${numbered([message, ...calls])}. When the turn ends on one of these calls, make it in the same reply as your message, right after it: a reply that stops at the message never sends the card you meant to send. Nothing comes after the last of them: your message has already reached the user, and writing it again shows it twice.`
 }
 
-function turnClosers(agent: LoadedAgent, takeover: boolean, computersLinked: boolean, computerLink: boolean, teamRequests: boolean): TurnClosers {
-    const { tools, selfImprovement, paidDataAlwaysAllow } = agent.config
+function turnClosers(agent: LoadedAgent, tools: LoadedAgent['config']['tools'], learns: boolean, takeover: boolean, computersLinked: boolean, computerLink: boolean, teamRequests: boolean): TurnClosers {
+    const { selfImprovement, paidDataAlwaysAllow } = agent.config
     const offered: Record<HitlToolName, boolean> = {
         ask_user: tools.askUser,
         request_approval: tools.requestApproval,
         suggest_service: tools.suggestService,
         request_secret: tools.requestSecret,
-        request_mcp_sign_in: selfImprovement.enabled && selfImprovement.allowToolInstall,
+        request_mcp_sign_in: learns && selfImprovement.allowToolInstall,
         request_takeover: takeover,
         request_spend: tools.paidData && tools.requestApproval && !paidDataAlwaysAllow,
         request_computer_access: computersLinked,
@@ -35,12 +35,12 @@ function turnClosers(agent: LoadedAgent, takeover: boolean, computersLinked: boo
     }
     return {
         cards: HITL_TOOL_NAMES.filter(name => offered[name]),
-        skillPropose: tools.skills && selfImprovement.enabled,
+        skillPropose: tools.skills && learns,
     }
 }
 
-export const turnOrderSection: PromptSection = ({ agent, order, conversational, takeover, computers, computerLink, teamRequests }) => {
+export const turnOrderSection: PromptSection = ({ agent, tools, learns, order, conversational, takeover, computers, computerLink, teamRequests }) => {
     if (!conversational) return ''
-    const closers = turnClosers(agent, takeover, computers !== null, computerLink, teamRequests)
+    const closers = turnClosers(agent, tools, learns, takeover, computers !== null, computerLink, teamRequests)
     return closers.cards.length > 0 || closers.skillPropose ? section('turn_order', turnOrderNote(order, closers)) : ''
 }

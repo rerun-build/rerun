@@ -77,6 +77,10 @@ export type SelfImprovement = z.infer<typeof selfImprovementSchema>
 export type SelfImprovementKey = keyof SelfImprovement
 export const SELF_IMPROVEMENT_KEYS = Object.keys(selfImprovementSchema.shape) as SelfImprovementKey[]
 
+// The capabilities an agent in `readOnly` never has, whatever its switches say: what runs commands,
+// acts outside or writes beyond its own notes. `self` is `selfImprovement.enabled`.
+export const READ_ONLY_OFF_TOOLS: readonly (ToolKey | 'self')[] = ['shell', 'computer', 'remoteComputers', 'sharedDb', 'schedule', 'trigger', 'callAgent', 'createAgent', 'delegate', 'paidData', 'hub', 'self']
+
 export const providerSchema = z.enum(['rerun', 'anthropic', 'claude', 'codex', 'openai', 'google', 'openrouter', 'opencode', 'custom', 'grok'])
 export type Provider = z.infer<typeof providerSchema>
 
@@ -229,6 +233,9 @@ export const agentConfigSchema = z.object({
     // an empty list gives it none of its own. The Rerun credit stays the box's switch either way.
     backups: z.array(boxDefaultModelSchema).max(MAX_BOX_BACKUPS).nullable().default(null),
     proactive: proactiveSchema.prefault({}),
+    // Reads and writes nothing outside: the families of READ_ONLY_OFF_TOOLS are off, its file tools
+    // only read, and an app it is connected to only answers the actions that read.
+    readOnly: z.boolean().default(false),
     // A self-hosted setting: the X display this agent always draws on (":0", the machine's own
     // screen, or a fixed ":N" the engine starts an Xvfb on). Null takes the engine's DISPLAY, or an
     // Xvfb on the first free number. It names this machine, so a copy never carries it.

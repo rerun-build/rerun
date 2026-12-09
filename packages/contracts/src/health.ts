@@ -166,6 +166,10 @@ export const ENGINE_CAPABILITY_BROWSER_FRESH_SESSION = 'browser.freshSession'
 // once their subscription is out. An older engine drops the field from a PATCH without a word.
 export const ENGINE_CAPABILITY_AGENT_BACKUPS = 'agent.backups'
 
+// An agent's config keeps `readOnly`, and its runs hold to it. An older engine drops the field from a
+// PATCH without a word, so the hub only offers the read-only preset to a box that lists this.
+export const ENGINE_CAPABILITY_READ_ONLY = 'agent.readOnly'
+
 // The engine accepts linked computers on `/remote/ws` and answers `/remote/computers`.
 export const ENGINE_CAPABILITY_REMOTE_COMPUTERS = 'remote.computers'
 

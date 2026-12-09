@@ -28,9 +28,9 @@ vi.mock('./mcp-pool.js', () => ({
         const prefix = `${state.mcpServer}_`
         return [{ agentId: agent.id, name: state.mcpServer, tools: Object.entries(state.mcpTools).map(([name, t]) => ({ name: name.slice(prefix.length), description: (t as { description?: string }).description, inputSchema: { type: 'object' } })), call: async () => ({ content: [] }) }]
     },
-    pooledMcpToolSet: (_servers: unknown, schemaOnError = false) => {
+    pooledMcpToolSet: (servers: { name: string; tools: { name: string }[] }[], schemaOnError = false) => {
         state.schemaOnError.push(schemaOnError)
-        return state.mcpTools
+        return Object.fromEntries(Object.entries(state.mcpTools).filter(([name]) => servers.some(server => server.tools.some(t => `${server.name}_${t.name}` === name))))
     },
 }))
 
@@ -135,6 +135,25 @@ describe('buildTools', () => {
         const foreman = await namesOf(ctxWith({ kind: 'foreman', tools: { createAgent: true } }))
         expect(foreman).not.toContain('create_agent')
         expect(foreman).not.toContain('list_spaces')
+    })
+
+    it('gives a read-only coworker its reading tools and nothing that writes or acts, whatever its switches say', async () => {
+        const names = await namesOf(ctxWith({ readOnly: true }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
+        expect(names).toEqual(expect.arrayContaining(['fs_read', 'fs_list', 'fs_search', 'shared_read', 'web_fetch', 'memory_recall', 'brain_search', 'brain_propose', 'team_status']))
+        for (const name of ['fs_write', 'fs_edit', 'shared_write', 'shared_edit', 'download', 'brain_write', 'skill_propose']) expect(names, name).not.toContain(name)
+        expect(await namesOf(ctxWith({ readOnly: true, tools: { createAgent: true } }))).not.toContain('create_agent')
+        for (const family of ['shell', 'sharedDb', 'schedule', 'trigger', 'hub', 'computer', 'callAgent', 'delegate', 'self']) for (const name of familyTools[family] ?? []) expect(names, name).not.toContain(name)
+    })
+
+    it('keeps of a read-only coworker\'s apps only the actions that read', async () => {
+        state.mcpServer = 'gmail'
+        state.mcpTools = { gmail_GMAIL_FETCH_EMAILS: { description: 'read' }, gmail_GMAIL_SEND_EMAIL: { description: 'send' }, gmail_list_labels: { description: 'list' }, gmail_frobnicate: { description: 'unknown' } }
+        const servers = [{ name: 'gmail', url: 'https://gmail.example/mcp' }]
+        const names = await namesOf(ctxWith({ readOnly: true, mcpServers: servers }))
+        expect(names).toEqual(expect.arrayContaining(['gmail_GMAIL_FETCH_EMAILS', 'gmail_list_labels']))
+        expect(names).not.toContain('gmail_GMAIL_SEND_EMAIL')
+        expect(names).not.toContain('gmail_frobnicate')
+        expect(await namesOf(ctxWith({ mcpServers: servers }))).toContain('gmail_GMAIL_SEND_EMAIL')
     })
 
     it('offers request_feature only when the hub has a team behind it', async () => {

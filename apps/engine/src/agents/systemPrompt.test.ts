@@ -72,6 +72,20 @@ describe('company brain section', () => {
     })
 })
 
+describe('read-only section', () => {
+    it('tells a read-only coworker it only reads, and nothing of the families it does not get', async () => {
+        const prompt = await buildSystemPrompt({ ...agent, config: agentConfigSchema.parse({ name: 'Prompt test', provider: 'rerun', readOnly: true }) }, { source: 'chat' })
+        expect(prompt).toContain('<read_only>')
+        expect(prompt).not.toContain('<shared_database>')
+        expect(prompt).not.toContain('<service_catalog>')
+        expect(prompt).not.toContain('skill_propose')
+    })
+
+    it('leaves the section out of a coworker that is not read-only', async () => {
+        expect(await buildSystemPrompt(agentWith({}), { source: 'chat' })).not.toContain('<read_only>')
+    })
+})
+
 describe('variables section', () => {
     it('names the variables the coworker holds itself, never their values', async () => {
         const prompt = await buildSystemPrompt({ ...agentWith({ requestSecret: true }), env: { FASTMOSS_API_KEY: 'own-value' } }, { source: 'chat' })

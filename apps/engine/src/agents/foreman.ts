@@ -13,8 +13,8 @@ You are the Chief of Staff of this Rerun workspace: the assistant that sets up a
 `
 
 // Who it is and what is installed on the box stay with the code: these fields are rewritten at every
-// boot and refused over HTTP. Everything else of its configuration is set like a coworker's.
-export const FOREMAN_OWNED_FIELDS = ['name', 'kind', 'ephemeral', 'enabled', 'displayName', 'description', 'selfImprovement', 'setup'] as const satisfies ReadonlyArray<keyof AgentConfig>
+// boot and refused over HTTP. Read only too: it runs the workspace, and its account tools write. Everything else of its configuration is set like a coworker's.
+export const FOREMAN_OWNED_FIELDS = ['name', 'kind', 'ephemeral', 'enabled', 'displayName', 'description', 'selfImprovement', 'setup', 'readOnly'] as const satisfies ReadonlyArray<keyof AgentConfig>
 
 type OwnedField = (typeof FOREMAN_OWNED_FIELDS)[number]
 type KeptSettings = Omit<AgentConfig, OwnedField>

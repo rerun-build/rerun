@@ -93,6 +93,15 @@ describe('agentToolCatalog', () => {
         expect(catalog.find(f => f.family === 'web')?.tools.map(t => t.name)).toEqual(['web_fetch', 'web_search', 'download'])
     })
 
+    it('shows a read-only agent as its runs hold it: the families it turns off off, its file tools reading only', () => {
+        const catalog = agentToolCatalog(agentConfigSchema.parse({ name: 'x', readOnly: true }))
+        const family = (name: string) => catalog.find(f => f.family === name)
+        for (const name of ['shell', 'schedule', 'trigger', 'delegate', 'callAgent', 'createAgent', 'self']) expect(family(name)?.enabled, name).toBe(false)
+        expect(family('filesystem')?.enabled).toBe(true)
+        expect(family('filesystem')?.tools.map(t => t.name)).toEqual(['fs_read', 'fs_list', 'fs_search'])
+        expect(family('web')?.tools.map(t => t.name)).toEqual(['web_fetch', 'web_search'])
+    })
+
     // Creating coworkers adds to the team and the plan: a person switches it on.
     it('enables everything on a default config but creating coworkers', () => {
         expect(agentToolCatalog(agentConfigSchema.parse({ name: 'x' })).filter(f => !f.enabled).map(f => f.family)).toEqual(['createAgent'])

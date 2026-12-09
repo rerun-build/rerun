@@ -542,6 +542,18 @@ describe('resolveModel on the codex subscription', () => {
         expect(checkin.serverRequests.onCommandExecutionApproval).toBeUndefined()
     })
 
+    it('runs a read-only coworker in the sandbox that writes nowhere, its relayed apps approved with the Rerun tools', async () => {
+        const agent = agentOn('codex', 'gpt-5.5', { CODEX_OAUTH_TOKEN: 't' })
+        agent.config.readOnly = true
+        const relay = { agentId: agent.id, name: 'github', tools: [], call: async () => ({ content: [] }) }
+        resolveModel(agent, undefined, undefined, [{ name: 'github', args: [], env: {}, headers: {}, relay, relayHttp: { url: 'http://127.0.0.1:1/github', bearerToken: 'b' } }])
+        const settings = codexAppServerCalls[0]!.defaultSettings
+        expect(settings).toMatchObject({ sandboxPolicy: 'read-only', approvalPolicy: 'on-request', autoApprove: false })
+        const elicitation = (serverName: string) => ({ id: 1, method: 'mcpServer/elicitation/request' as const, params: { threadId: 't', serverName, _meta: { codex_approval_kind: 'mcp_tool_call' } } })
+        await expect(settings.serverRequests.onMcpElicitation(elicitation('github'))).resolves.toEqual({ action: 'accept', content: {} })
+        await expect(settings.serverRequests.onMcpElicitation(elicitation('other'))).resolves.toBeUndefined()
+    })
+
     it('keeps the web search off for an agent without the web', () => {
         const agent = agentOn('codex', 'gpt-5.5', { CODEX_OAUTH_TOKEN: 't' })
         agent.config.tools.web = false

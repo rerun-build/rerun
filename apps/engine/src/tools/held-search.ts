@@ -17,7 +17,7 @@ const DESCRIPTION_SCORE = 1
 export type SearchableTool = { name: string; description: string }
 
 // `listIssues` and `list_issues` are the same two words, and `issues` finds `issue`.
-function wordsOf(text: string): string[] {
+export function wordsOf(text: string): string[] {
     return text
         .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
         .toLowerCase()

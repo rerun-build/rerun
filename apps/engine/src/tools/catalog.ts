@@ -31,6 +31,7 @@ import type { RunContext } from '../runtime/context.js'
 import { desktopEnabled, remoteComputersEnabled } from '../config/env.js'
 import { productText } from '../brand/brand.js'
 import { remoteComputerTools } from './builtin/remote.js'
+import { isWritingTool, runToolsConfig } from './read-only.js'
 
 export type CapabilityKey = keyof AgentConfig['tools'] | 'self'
 
@@ -106,6 +107,8 @@ export function toolCatalog(): FamilyInfo[] {
     return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), tools: toolsOf(def) }))
 }
 
+// What the agent's runs get: a read-only agent's families as it holds them, its file tools reading only.
 export function agentToolCatalog(config: AgentConfig): AgentFamilyInfo[] {
-    return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), enabled: def.enabled(config), tools: toolsOf(def) }))
+    const held = runToolsConfig(config)
+    return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), enabled: def.enabled(held), tools: toolsOf(def).filter(info => !(held.readOnly && isWritingTool(info.name))) }))
 }
