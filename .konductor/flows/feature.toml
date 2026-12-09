@@ -153,7 +153,11 @@ prompt = """
 La PR de {{issue.identifier}} est mergée. Passe la carte Linear en Done si elle n'y est pas déjà, puis écris sa mise à
 jour finale : la PR, ce qui a été livré. Court, en français, sans clé ni contenu privé du client.
 
-Pour finir, une seule question AskUserQuestion en multiSelect, « On publie où ? », avec trois options : « Notion Launchs »
-(la carte pour que Theo communique dessus, ajoutée ou mise à jour), « What's new » (une entrée dans l'app, skill
-`add-changelog`) et « Rien ». Fais ce qui est coché.
+Pour finir, un seul AskUserQuestion avec deux questions :
+- « Changelog ? » : « Annonce » (la carte dans l'app et le menu What's new, visuel complet), « Amélioration » (une ligne
+  courte sur /changelog), « Fix » (une puce dans les Fixes de /changelog) et « Rien ». Pour les trois premiers,
+  écris l'entrée en brouillon avec le skill `add-changelog` à ce niveau (mode léger pour Amélioration et Fix) ; `/release`
+  la publie quand la PR est en prod. Rien quand le changement ne se voit pas pour l'utilisateur (infra, interne).
+- « Notion Launchs ? » : « Oui » (la carte pour que Theo communique dessus, ajoutée ou mise à jour) ou « Non ».
+Fais ce qui est choisi.
 """
