@@ -1,28 +1,10 @@
 // @vitest-environment happy-dom
-import { act, createElement, type ComponentProps } from 'react'
-import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { InboxSurface, type InboxEntry } from '@rerun/ui/inbox'
+import { act, createElement } from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import { mountsInboxSurface, render } from './InboxSurface.harness'
 
-const item: InboxEntry = { id: 's1', agentId: 'a1', agentName: 'Scout', status: 'awaiting_question', title: 'Task', message: null, updatedAt: null }
+mountsInboxSurface()
 
-let container: HTMLDivElement
-let root: Root
-
-beforeEach(() => {
-    ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-    container = document.createElement('div')
-    document.body.appendChild(container)
-    root = createRoot(container)
-})
-
-afterEach(() => {
-    act(() => root.unmount())
-    container.remove()
-})
-
-const render = (props: Partial<ComponentProps<typeof InboxSurface>>) =>
-    act(() => root.render(createElement(InboxSurface, { items: [item], open: true, onOpenChange: () => {}, onOpenItem: () => {}, onMarkRead: () => {}, showSettings: false, ...props })))
 const action = createElement('button', { 'data-quick-reply-start': true })
 const closeButton = () => document.querySelector<HTMLButtonElement>('[aria-label="Close notifications"]')
 

@@ -12,31 +12,7 @@ const { calls } = vi.hoisted(() => ({ calls: [] as Array<{ prompt: unknown; tool
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
 vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
 
-vi.mock('../agents/providers.js', async importOriginal => {
-    const actual = await importOriginal<typeof import('../agents/providers.js')>()
-    const { MockLanguageModelV3 } = await import('ai/test')
-    const usage = { inputTokens: { total: 3, noCache: 3, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 2, text: 2, reasoning: 0 } }
-    return {
-        ...actual,
-        resolveModel: () => ({
-            model: new MockLanguageModelV3({
-                doStream: async options => {
-                    calls.push({ prompt: options.prompt, tools: options.tools })
-                    const parts = [
-                        { type: 'stream-start', warnings: [] },
-                        { type: 'text-start', id: '0' },
-                        { type: 'text-delta', id: '0', delta: 'Hello.' },
-                        { type: 'text-end', id: '0' },
-                        { type: 'finish', finishReason: { unified: 'stop', raw: 'stop' }, usage },
-                    ]
-                    return { stream: new ReadableStream({ start: controller => (parts.forEach(part => controller.enqueue(part as never)), controller.close()) }) }
-                },
-            }),
-            close: async () => {},
-            quickReplies: () => [],
-        }),
-    }
-})
+vi.mock('../agents/providers.js', async importOriginal => (await import('./__fixtures__/text-model.js')).providersWithTextModel(await importOriginal<object>(), options => void calls.push({ prompt: options.prompt, tools: options.tools }), () => 'Hello.'))
 
 const { beforeAll, describe, expect, it } = await import('vitest')
 const { mkdir } = await import('node:fs/promises')

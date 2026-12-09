@@ -1,0 +1,30 @@
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, vi } from 'vitest'
+
+import { TooltipProvider } from '@/components/ui/tooltip'
+
+// A screen of the organization console mounted alone, and how its tests read and click it.
+
+let container: HTMLDivElement
+let root: Root
+
+export function mountsConsoleView(): void {
+    beforeEach(() => {
+        ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+        container = document.createElement('div')
+        document.body.appendChild(container)
+        root = createRoot(container)
+    })
+
+    afterEach(() => {
+        act(() => root.unmount())
+        document.body.innerHTML = ''
+        vi.useRealTimers()
+    })
+}
+
+export const render = (node: ReactNode) => act(async () => root.render(<TooltipProvider>{node}</TooltipProvider>))
+export const text = () => document.body.textContent ?? ''
+export const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
+export const button = (name: string) => buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name)

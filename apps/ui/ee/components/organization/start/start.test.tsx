@@ -1,9 +1,8 @@
 // @vitest-environment happy-dom
-import { act, type ReactNode } from 'react'
-import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act } from 'react'
+import { describe, expect, it, vi } from 'vitest'
 
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { mountsConsoleView, button, buttons, render, text } from '../console-view.harness'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), replace: vi.fn() }), usePathname: () => '/organization', useSearchParams: () => new URLSearchParams() }))
 
@@ -22,26 +21,7 @@ vi.mock('@/ee/actions/organization-billing.actions', () => actions)
 const { StartView } = await import('./StartView')
 const { StartDoneScreen, StartDoneView } = await import('./StartScreens')
 
-let container: HTMLDivElement
-let root: Root
-
-beforeEach(() => {
-    ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-    container = document.createElement('div')
-    document.body.appendChild(container)
-    root = createRoot(container)
-})
-
-afterEach(() => {
-    act(() => root.unmount())
-    document.body.innerHTML = ''
-    vi.useRealTimers()
-})
-
-const render = (node: ReactNode) => act(async () => root.render(<TooltipProvider>{node}</TooltipProvider>))
-const text = () => document.body.textContent ?? ''
-const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
-const button = (name: string) => buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name)
+mountsConsoleView()
 const input = (id: string) => document.getElementById(id) as HTMLInputElement
 // A stop of the bar reads its count, then its price: `10$15`.
 const stop = (count: number) => buttons().find(candidate => new RegExp(`^${count}\\D`).test(candidate.textContent ?? ''))

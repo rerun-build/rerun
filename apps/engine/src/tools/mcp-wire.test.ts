@@ -2,32 +2,13 @@ import { asSchema } from 'ai'
 import { describe, expect, it } from 'vitest'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpToolCatalog } from './mcp-search.js'
 import { heldCallMiddleware } from './held-wire.js'
+import { wireOf } from './__fixtures__/wire.js'
 import { mcpCallTool, mcpWire } from './mcp-wire.js'
 
 const tool = (name: string) => ({ name, inputSchema: { type: 'object' as const } })
 const wire = heldCallMiddleware([mcpWire(mcpToolCatalog([{ name: 'linear', tools: [tool('list_issues'), tool('create_issue')] }]))])
 
-// What the loop receives of the parts a model streamed.
-async function received(parts: unknown[]): Promise<unknown[]> {
-    const doStream = async () => ({
-        stream: new ReadableStream({
-            start(controller) {
-                for (const part of parts) controller.enqueue(part)
-                controller.close()
-            },
-        }),
-    })
-    const { stream } = await (wire.wrapStream as unknown as (options: { doStream: typeof doStream }) => Promise<{ stream: ReadableStream<unknown> }>)({ doStream })
-    const out: unknown[] = []
-    for await (const part of stream as unknown as AsyncIterable<unknown>) out.push(part)
-    return out
-}
-
-// What the model is sent of a conversation.
-async function sent(prompt: unknown[]): Promise<unknown[]> {
-    const transform = wire.transformParams as unknown as (options: { params: { prompt: unknown[] } }) => Promise<{ prompt: unknown[] }>
-    return (await transform({ params: { prompt } })).prompt
-}
+const { received, sent } = wireOf(wire)
 
 const call = (input: unknown, toolName = MCP_CALL_TOOL) => ({ type: 'tool-call', toolCallId: 'c1', toolName, input: typeof input === 'string' ? input : JSON.stringify(input) })
 

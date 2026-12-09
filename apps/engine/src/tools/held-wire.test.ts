@@ -1,30 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { heldCallMiddleware } from './held-wire.js'
+import { wireOf } from './__fixtures__/wire.js'
 
 const wire = heldCallMiddleware([
     { callTool: 'mcp_call', names: ['linear_list_issues'] },
     { callTool: 'tool_call', names: ['trigger_create', 'request_mcp_sign_in'] },
 ])
 
-async function received(parts: unknown[]): Promise<unknown[]> {
-    const doStream = async () => ({
-        stream: new ReadableStream({
-            start(controller) {
-                for (const part of parts) controller.enqueue(part)
-                controller.close()
-            },
-        }),
-    })
-    const { stream } = await (wire.wrapStream as unknown as (options: { doStream: typeof doStream }) => Promise<{ stream: ReadableStream<unknown> }>)({ doStream })
-    const out: unknown[] = []
-    for await (const part of stream as unknown as AsyncIterable<unknown>) out.push(part)
-    return out
-}
-
-async function sent(prompt: unknown[]): Promise<unknown[]> {
-    const transform = wire.transformParams as unknown as (options: { params: { prompt: unknown[] } }) => Promise<{ prompt: unknown[] }>
-    return (await transform({ params: { prompt } })).prompt
-}
+const { received, sent } = wireOf(wire)
 
 const call = (toolName: string, input: unknown, toolCallId = 'c1') => ({ type: 'tool-call', toolCallId, toolName, input: JSON.stringify(input) })
 
