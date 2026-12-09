@@ -1,7 +1,7 @@
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
 import { deserializeMessage, serializeMessage } from '@modelcontextprotocol/sdk/shared/stdio.js'
 import type { JSONRPCMessage } from '@modelcontextprotocol/sdk/types.js'
-import { errorMessage } from '@rerun/contracts'
+import { bestEffort, errorMessage } from '@rerun/contracts'
 import { productName } from '../brand/brand.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
@@ -64,7 +64,7 @@ export class RemoteStdioTransport implements Transport {
         } catch (err) {
             this.ended()
             // A start that timed out may still have spawned the server there.
-            connection.call('mcp.stop', { procId: this.procId }).catch(() => {})
+            bestEffort(connection.call('mcp.stop', { procId: this.procId }), 'stopping an MCP server after its failed start failed', { server: this.server.name })
             throw new Error(`${this.server.name} could not start on #${view.handle}: ${(err as Error).message}`)
         }
     }

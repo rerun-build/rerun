@@ -20,7 +20,6 @@ export function PortraitFace({ imageUrl, initials, className }: PortraitFaceProp
     if (imageUrl && brokenUrl !== imageUrl) {
         return (
             <span className={fill}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- the organization's own bucket, sized at upload */}
                 <img src={imageUrl} alt="" draggable={false} onError={() => setBrokenUrl(imageUrl)} className="size-full object-cover" />
             </span>
         )
