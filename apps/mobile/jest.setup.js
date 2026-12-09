@@ -37,6 +37,10 @@ jest.mock('expo-haptics', () => ({
     performAndroidHapticsAsync: jest.fn(async () => {}),
 }))
 
+// The web view is a native module Jest cannot register, and every message may hold a published page
+// that renders one: it renders nothing in tests.
+jest.mock('react-native-webview', () => ({ WebView: () => null }))
+
 // Jest cannot load expo-router (its navigators ship as ESM), and every link opened from a message may
 // push Rerun's browser: the router is stubbed for every test, and a test that checks navigation mocks
 // its own.
