@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "Faturalandırma döneminiz okunamadı.",
     "alreadyCancelling": "Aboneliğiniz zaten iptal edilecek şekilde ayarlandı.",
     "offerUnavailable": "Bu teklif artık geçerli değil.",
+    "offerNotFound": "Bu ödemeyi bulamadık. Onay e-postanızdaki bağlantıyı yeniden açın.",
+    "offerAlreadyClaimed": "Bu teklif zaten başka bir çalışma alanında etkin. Bir hata olduğunu düşünüyorsanız destek ekibine yazın.",
     "onlyPaidPlanRenews": "Yalnızca ücretli planlar yenilenir.",
     "renewsTooSoon": "Planınız hatırlatıcı için çok yakında yenileniyor.",
     "disconnectBeforeSlotRemoval": "Yerini kaldırmadan önce {app} içinde bir {provider} hesabının bağlantısını kesin.",

@@ -288,5 +288,56 @@
                 "answer": "Da. Un spațiu de lucru pe viață rulează același Rerun ca orice alt spațiu de lucru, cu actualizări incluse."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Oferta {partner} Rerun: {months} luni cu {price}",
+            "description": "Membrii {partner} primesc primele {months} luni de Rerun cu {price}: coworkeri AI pe propria mașină privată. Apoi {monthly} pe lună."
+        },
+        "pair": "{partner} și Rerun",
+        "headline": {
+            "lead": "Angajați <keep><chip>coworkeri</chip> AI</keep>",
+            "tail": "{months, plural, one {# lună} few {# luni} other {# de luni}} cu {price}."
+        },
+        "description": "Vă conduc afacerea non-stop, pe propria mașină privată.",
+        "price": {
+            "terms": "{months, plural, one {pentru # lună} few {pentru # luni} other {pentru # de luni}}",
+            "instead": "în loc de <s>{regular}</s>"
+        },
+        "cta": "Obțineți oferta",
+        "then": "Apoi {monthly} pe lună. Anulați oricând.",
+        "steps": {
+            "title": "Trei pași, două minute",
+            "pay": {
+                "title": "Plătiți {price}",
+                "body": "Finalizați plata pe Stripe în mai puțin de un minut."
+            },
+            "account": {
+                "title": "Creați-vă contul",
+                "body": "Înscrieți-vă imediat după plată: planul ajunge pe spațiul dumneavoastră de lucru."
+            },
+            "work": {
+                "title": "Puneți coworkerii la treabă",
+                "body": "Alegeți coworkeri din bibliotecă sau creați-i pe ai dumneavoastră. Lucrează non-stop."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "Ce se întâmplă după {months, plural, one {# lună} few {# luni} other {# de luni}}?",
+                "answer": "Planul se reînnoiește la {monthly} pe lună, pe cardul cu care ați plătit. Anulați din Facturare înainte și nu veți mai fi taxat."
+            },
+            "cancel": {
+                "question": "Pot anula?",
+                "answer": "Da, oricând, din Facturare în aplicație. Planul rămâne activ până la sfârșitul perioadei plătite."
+            },
+            "included": {
+                "question": "Ce include?",
+                "answer": "Planul lunar complet: coworkeri și colegi nelimitați pe propria mașină privată, cu creditul Rerun al planului în fiecare lună."
+            },
+            "subscribed": {
+                "question": "Plătesc deja pentru Rerun. Pot folosi oferta?",
+                "answer": "Oferta începe un abonament nou. Scrieți la help@rerun.build și rezolvăm."
+            }
+        }
     }
 }

@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "تعذّرت قراءة فترة الفوترة.",
     "alreadyCancelling": "اشتراكك مُعدّ للإلغاء بالفعل.",
     "offerUnavailable": "لم يعد هذا العرض متاحًا.",
+    "offerNotFound": "لم نعثر على هذه الدفعة. افتح الرابط من رسالة التأكيد مرة أخرى.",
+    "offerAlreadyClaimed": "هذا العرض مفعّل بالفعل على مساحة عمل أخرى. راسل الدعم إن كان ذلك خطأً.",
     "onlyPaidPlanRenews": "لا تتجدد إلا الخطة المدفوعة.",
     "renewsTooSoon": "تتجدد خطتك قريبًا جدًا لضبط تذكير.",
     "disconnectBeforeSlotRemoval": "افصل حساب {provider} في {app} قبل إزالة خانته.",

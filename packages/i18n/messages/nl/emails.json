@@ -37,6 +37,7 @@
         "signInCode": "Je {brand}-code: {code}",
         "publishedAccessCode": "Je code om {pageTitle} te openen: {code}",
         "lifetimeCode": "Je Rerun lifetime-code: {code}",
+        "partnerOffer": "Je {partner}-aanbieding op {brand} is betaald",
         "workspaceInvite": "Je bent uitgenodigd voor {workspaceName} op {brand}",
         "appNotice": "{appName}: actie nodig",
         "budgetExhausted": "{workspace} heeft geen {brand}-tegoed meer",
@@ -97,6 +98,13 @@
         "body": "Bedankt voor je aankoop. Hier is je code: wissel hem in op je Rerun-workspace om die over te zetten naar het lifetime-abonnement.",
         "button": "Mijn code inwisselen",
         "footnote": "De code werkt één keer, op één workspace. Bewaar deze e-mail: dit is je aankoopbewijs. Vragen? Beantwoord deze e-mail."
+    },
+    "partnerOffer": {
+        "preview": "Je {partner}-aanbieding is betaald, activeer hem op je workspace",
+        "heading": "Je aanbieding is betaald",
+        "body": "Bedankt voor je aankoop. Je eerste {months, plural, one {maand} other {# maanden}} van {brand} is gedekt. Log in of maak een account aan om je abonnement te starten.",
+        "button": "Mijn aanbieding activeren",
+        "footnote": "De aanbieding werkt één keer, op één workspace. Daarna wordt je abonnement elke maand verlengd tegen de gewone prijs, tot je opzegt. Vragen? Beantwoord deze e-mail."
     },
     "workspaceInvite": {
         "preview": "Je bent uitgenodigd voor {workspaceName} op {brand}",

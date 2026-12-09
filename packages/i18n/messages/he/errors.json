@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "לא ניתן היה לקרוא את תקופת החיוב שלך.",
     "alreadyCancelling": "המינוי שלך כבר מוגדר להתבטל.",
     "offerUnavailable": "ההצעה הזו כבר לא זמינה.",
+    "offerNotFound": "לא מצאנו את התשלום הזה. יש לפתוח שוב את הקישור מאימייל האישור.",
+    "offerAlreadyClaimed": "ההצעה הזו כבר פעילה בסביבת עבודה אחרת. אם זו טעות, אפשר לכתוב לתמיכה.",
     "onlyPaidPlanRenews": "רק תוכנית בתשלום מתחדשת.",
     "renewsTooSoon": "התוכנית שלך מתחדשת מוקדם מדי בשביל תזכורת.",
     "disconnectBeforeSlotRemoval": "יש לנתק חשבון {provider} ב-{app} לפני הסרת המשבצת שלו.",

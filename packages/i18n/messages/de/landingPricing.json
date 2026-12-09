@@ -288,5 +288,56 @@
                 "answer": "Ja. Ein Lifetime-Workspace läuft auf demselben Rerun wie jeder andere Workspace, Updates inklusive."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Rerun {partner}-Angebot: {months} Monate für {price}",
+            "description": "{partner}-Mitglieder bekommen ihre ersten {months} Monate Rerun für {price}: KI-Coworker auf deiner eigenen privaten Maschine. Danach {monthly} im Monat."
+        },
+        "pair": "{partner} und Rerun",
+        "headline": {
+            "lead": "Stell <keep>KI-<chip>Coworker</chip></keep> ein",
+            "tail": "{months} Monate für {price}."
+        },
+        "description": "Sie halten dein Business rund um die Uhr am Laufen, auf deiner eigenen privaten Maschine.",
+        "price": {
+            "terms": "für {months} Monate",
+            "instead": "statt <s>{regular}</s>"
+        },
+        "cta": "Angebot sichern",
+        "then": "Danach {monthly} im Monat. Jederzeit kündbar.",
+        "steps": {
+            "title": "Drei Schritte, zwei Minuten",
+            "pay": {
+                "title": "Zahle {price}",
+                "body": "Bezahle in unter einer Minute über Stripe."
+            },
+            "account": {
+                "title": "Erstelle dein Konto",
+                "body": "Registriere dich direkt nach der Zahlung: Der Plan landet in deinem Workspace."
+            },
+            "work": {
+                "title": "Setze deine Coworker ein",
+                "body": "Wähle Coworker aus der Bibliothek oder baue deine eigenen. Sie arbeiten rund um die Uhr."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "Was passiert nach {months} Monaten?",
+                "answer": "Dein Plan verlängert sich für {monthly} im Monat über die Karte, mit der du bezahlt hast. Kündige vorher unter Abrechnung, dann wird nichts mehr abgebucht."
+            },
+            "cancel": {
+                "question": "Kann ich kündigen?",
+                "answer": "Ja, jederzeit, unter Abrechnung in der App. Dein Plan läuft bis zum Ende des bezahlten Zeitraums weiter."
+            },
+            "included": {
+                "question": "Was ist enthalten?",
+                "answer": "Der komplette Monatsplan: unbegrenzt Coworker und Teammitglieder auf deiner eigenen privaten Maschine, mit dem Rerun-Guthaben des Plans jeden Monat."
+            },
+            "subscribed": {
+                "question": "Ich zahle schon für Rerun. Kann ich das Angebot nutzen?",
+                "answer": "Das Angebot startet ein neues Abo. Schreibe an help@rerun.build, dann klären wir das."
+            }
+        }
     }
 }

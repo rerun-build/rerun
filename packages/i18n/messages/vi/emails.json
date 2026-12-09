@@ -37,6 +37,7 @@
         "signInCode": "Mã {brand} của bạn: {code}",
         "publishedAccessCode": "Mã để mở {pageTitle}: {code}",
         "lifetimeCode": "Mã lifetime Rerun của bạn: {code}",
+        "partnerOffer": "Ưu đãi {partner} của bạn trên {brand} đã được thanh toán",
         "workspaceInvite": "Bạn được mời vào {workspaceName} trên {brand}",
         "appNotice": "{appName}: cần bạn xử lý",
         "budgetExhausted": "{workspace} đã hết credit {brand}",
@@ -97,6 +98,13 @@
         "body": "Cảm ơn bạn đã mua hàng. Đây là mã của bạn: hãy nhập mã trên workspace Rerun để chuyển sang gói lifetime.",
         "button": "Nhập mã của tôi",
         "footnote": "Mã chỉ dùng được một lần, cho một workspace. Hãy giữ email này: đây là bằng chứng mua hàng của bạn. Có câu hỏi? Hãy trả lời email này."
+    },
+    "partnerOffer": {
+        "preview": "Ưu đãi {partner} đã được thanh toán, hãy kích hoạt trên workspace của bạn",
+        "heading": "Ưu đãi của bạn đã được thanh toán",
+        "body": "Cảm ơn bạn đã mua hàng. {months, plural, other {# tháng}} đầu tiên của {brand} đã được chi trả. Hãy đăng nhập hoặc tạo tài khoản để bắt đầu gói của bạn.",
+        "button": "Kích hoạt ưu đãi",
+        "footnote": "Ưu đãi chỉ dùng được một lần, cho một workspace. Sau đó, gói tự động gia hạn hằng tháng theo giá thông thường cho đến khi bạn hủy. Có câu hỏi? Hãy trả lời email này."
     },
     "workspaceInvite": {
         "preview": "Bạn được mời vào {workspaceName} trên {brand}",

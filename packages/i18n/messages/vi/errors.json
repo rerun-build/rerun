@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "Không thể đọc kỳ thanh toán của bạn.",
     "alreadyCancelling": "Gói đăng ký của bạn đã được đặt để hủy.",
     "offerUnavailable": "Ưu đãi này không còn nữa.",
+    "offerNotFound": "Chúng tôi không tìm thấy khoản thanh toán này. Hãy mở lại liên kết trong email xác nhận.",
+    "offerAlreadyClaimed": "Ưu đãi này đã được kích hoạt trên một workspace khác. Nếu có nhầm lẫn, hãy liên hệ bộ phận hỗ trợ.",
     "onlyPaidPlanRenews": "Chỉ gói trả phí mới được gia hạn.",
     "renewsTooSoon": "Gói của bạn gia hạn quá sớm để gửi lời nhắc.",
     "disconnectBeforeSlotRemoval": "Hãy ngắt kết nối một tài khoản {provider} trong {app} trước khi gỡ slot của nó.",

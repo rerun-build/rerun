@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "No se pudo leer tu periodo de facturación.",
     "alreadyCancelling": "Tu suscripción ya está programada para cancelarse.",
     "offerUnavailable": "Esta oferta ya no está disponible.",
+    "offerNotFound": "No encontramos este pago. Vuelve a abrir el enlace de tu email de confirmación.",
+    "offerAlreadyClaimed": "Esta oferta ya está activa en otro workspace. Escribe a soporte si es un error.",
     "onlyPaidPlanRenews": "Solo un plan de pago se renueva.",
     "renewsTooSoon": "Tu plan se renueva demasiado pronto para un recordatorio.",
     "disconnectBeforeSlotRemoval": "Desconecta una cuenta de {provider} en {app} antes de quitar su espacio.",

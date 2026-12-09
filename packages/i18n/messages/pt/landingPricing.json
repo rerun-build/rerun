@@ -288,5 +288,56 @@
                 "answer": "Sim. Um workspace vitalício roda o mesmo Rerun que todos os outros workspaces, atualizações incluídas."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Oferta Rerun {partner}: {months} meses por {price}",
+            "description": "Quem é membro de {partner} leva os primeiros {months} meses de Rerun por {price}: coworkers de IA na sua própria máquina privada. Depois, {monthly} por mês."
+        },
+        "pair": "{partner} e Rerun",
+        "headline": {
+            "lead": "Contrate <keep><chip>Coworkers</chip> de IA</keep>",
+            "tail": "{months} meses por {price}."
+        },
+        "description": "Eles cuidam do seu negócio 24 horas por dia, na sua própria máquina privada.",
+        "price": {
+            "terms": "por {months} meses",
+            "instead": "em vez de <s>{regular}</s>"
+        },
+        "cta": "Quero a oferta",
+        "then": "Depois, {monthly} por mês. Cancele quando quiser.",
+        "steps": {
+            "title": "Três passos, dois minutos",
+            "pay": {
+                "title": "Pague {price}",
+                "body": "Finalize no Stripe em menos de um minuto."
+            },
+            "account": {
+                "title": "Crie sua conta",
+                "body": "Cadastre-se logo após o pagamento: o plano chega ao seu workspace."
+            },
+            "work": {
+                "title": "Coloque seus coworkers para trabalhar",
+                "body": "Escolha coworkers da biblioteca ou crie os seus. Eles trabalham 24 horas por dia."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "O que acontece depois de {months} meses?",
+                "answer": "Seu plano renova por {monthly} por mês no cartão usado no pagamento. Cancele em Faturamento antes disso e você não será cobrado de novo."
+            },
+            "cancel": {
+                "question": "Posso cancelar?",
+                "answer": "Sim, a qualquer momento, em Faturamento no app. Seu plano continua ativo até o fim do período pago."
+            },
+            "included": {
+                "question": "O que está incluído?",
+                "answer": "O plano mensal completo: coworkers e colegas de equipe ilimitados na sua própria máquina privada, com o crédito Rerun do plano todo mês."
+            },
+            "subscribed": {
+                "question": "Já pago o Rerun. Posso usar a oferta?",
+                "answer": "A oferta inicia uma nova assinatura. Escreva para help@rerun.build e a gente resolve."
+            }
+        }
     }
 }

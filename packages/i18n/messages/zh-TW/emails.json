@@ -37,6 +37,7 @@
         "signInCode": "您的 {brand} 驗證碼：{code}",
         "publishedAccessCode": "開啟 {pageTitle} 的驗證碼：{code}",
         "lifetimeCode": "您的 Rerun 終身方案代碼：{code}",
+        "partnerOffer": "您的 {partner} 優惠已在 {brand} 付款完成",
         "workspaceInvite": "您受邀加入 {brand} 上的 {workspaceName}",
         "appNotice": "{appName}：需要您處理",
         "budgetExhausted": "{workspace} 的 {brand} 點數已用完",
@@ -97,6 +98,13 @@
         "body": "感謝您的購買。這是您的代碼：在您的 Rerun 工作區兌換，即可切換為終身方案。",
         "button": "兌換我的代碼",
         "footnote": "代碼只能使用一次，且僅限一個工作區。請保留這封郵件：這是您的購買證明。有問題嗎？直接回覆這封郵件即可。"
+    },
+    "partnerOffer": {
+        "preview": "您的 {partner} 優惠已付款，請在您的工作區啟用",
+        "heading": "您的優惠已付款",
+        "body": "感謝您的購買。您在 {brand} 的前 {months, plural, other {# 個月}}已全額涵蓋。請登入或建立帳號，開始您的方案。",
+        "button": "啟用我的優惠",
+        "footnote": "優惠只能在一個工作區使用一次。之後，您的方案會每月以一般價格自動續訂，直到您取消。有問題嗎？直接回覆這封郵件即可。"
     },
     "workspaceInvite": {
         "preview": "您受邀加入 {brand} 上的 {workspaceName}",

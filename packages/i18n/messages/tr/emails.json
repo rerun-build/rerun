@@ -37,6 +37,7 @@
         "signInCode": "{brand} kodunuz: {code}",
         "publishedAccessCode": "{pageTitle} için açma kodunuz: {code}",
         "lifetimeCode": "Rerun ömür boyu kodunuz: {code}",
+        "partnerOffer": "{partner} teklifiniz {brand} için ödendi",
         "workspaceInvite": "{brand}'da {workspaceName} çalışma alanına davet edildiniz",
         "appNotice": "{appName}: işlem gerekiyor",
         "budgetExhausted": "{workspace} çalışma alanının {brand} kredisi bitti",
@@ -97,6 +98,13 @@
         "body": "Satın alımınız için teşekkürler. Kodunuz burada: çalışma alanınızı ömür boyu plana geçirmek için onu Rerun çalışma alanınızda kullanın.",
         "button": "Kodumu kullan",
         "footnote": "Kod yalnızca bir kez, tek bir çalışma alanında çalışır. Bu e-postayı saklayın: satın alma kanıtınızdır. Sorunuz mu var? Bu e-postayı yanıtlayın."
+    },
+    "partnerOffer": {
+        "preview": "{partner} teklifiniz ödendi, çalışma alanınızda etkinleştirin",
+        "heading": "Teklifiniz ödendi",
+        "body": "Satın alımınız için teşekkürler. {brand} için ilk {months, plural, one {# ay} other {# ay}} karşılandı. Planınızı başlatmak için giriş yapın veya hesabınızı oluşturun.",
+        "button": "Teklifimi etkinleştir",
+        "footnote": "Teklif bir kez, tek bir çalışma alanında geçerlidir. Sonrasında planınız, siz iptal edene kadar her ay olağan fiyatından yenilenir. Sorunuz mu var? Bu e-postayı yanıtlayın."
     },
     "workspaceInvite": {
         "preview": "{brand}'da {workspaceName} çalışma alanına davet edildiniz",

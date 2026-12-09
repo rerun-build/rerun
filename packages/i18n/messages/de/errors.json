@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "Dein Abrechnungszeitraum konnte nicht gelesen werden.",
     "alreadyCancelling": "Dein Abo ist bereits zur Kündigung vorgemerkt.",
     "offerUnavailable": "Dieses Angebot ist nicht mehr verfügbar.",
+    "offerNotFound": "Wir haben diese Zahlung nicht gefunden. Öffne den Link aus deiner Bestätigungs-E-Mail noch einmal.",
+    "offerAlreadyClaimed": "Dieses Angebot ist bereits in einem anderen Workspace aktiv. Schreibe dem Support, falls das ein Irrtum ist.",
     "onlyPaidPlanRenews": "Nur ein bezahlter Tarif verlängert sich.",
     "renewsTooSoon": "Dein Tarif verlängert sich zu bald für eine Erinnerung.",
     "disconnectBeforeSlotRemoval": "Trenne ein {provider}-Konto in {app}, bevor du seinen Slot entfernst.",

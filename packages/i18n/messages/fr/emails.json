@@ -37,6 +37,7 @@
         "signInCode": "Votre code {brand} : {code}",
         "publishedAccessCode": "Votre code pour ouvrir {pageTitle} : {code}",
         "lifetimeCode": "Votre code Rerun à vie : {code}",
+        "partnerOffer": "Votre offre {partner} sur {brand} est payée",
         "workspaceInvite": "Vous êtes invité à rejoindre {workspaceName} sur {brand}",
         "appNotice": "{appName} : action requise",
         "budgetExhausted": "{workspace} n'a plus de crédits {brand}",
@@ -97,6 +98,13 @@
         "body": "Merci pour votre achat. Voici votre code : utilisez-le sur votre workspace Rerun pour le passer au plan à vie.",
         "button": "Utiliser mon code",
         "footnote": "Le code fonctionne une fois, sur un seul workspace. Gardez cet email : c'est votre preuve d'achat. Une question ? Répondez à cet email."
+    },
+    "partnerOffer": {
+        "preview": "Votre offre {partner} est payée, activez-la sur votre workspace",
+        "heading": "Votre offre est payée",
+        "body": "Merci pour votre achat. Vos {months, plural, one {# premier mois} other {# premiers mois}} de {brand} sont couverts. Connectez-vous ou créez votre compte pour démarrer votre plan.",
+        "button": "Activer mon offre",
+        "footnote": "L'offre fonctionne une fois, sur un seul workspace. Ensuite, votre plan se renouvelle chaque mois à son tarif habituel jusqu'à résiliation. Une question ? Répondez à cet email."
     },
     "workspaceInvite": {
         "preview": "Vous êtes invité à rejoindre {workspaceName} sur {brand}",

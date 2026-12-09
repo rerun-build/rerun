@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "无法读取您的计费周期。",
     "alreadyCancelling": "您的订阅已设置为取消。",
     "offerUnavailable": "此优惠已不可用。",
+    "offerNotFound": "未找到这笔付款。请重新打开确认邮件中的链接。",
+    "offerAlreadyClaimed": "此优惠已在另一个工作区生效。如有误，请联系支持团队。",
     "onlyPaidPlanRenews": "只有付费套餐会续订。",
     "renewsTooSoon": "您的套餐即将续订，来不及设置提醒。",
     "disconnectBeforeSlotRemoval": "移除名额前，请先在 {app} 中断开一个 {provider} 账户。",

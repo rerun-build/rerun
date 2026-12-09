@@ -288,5 +288,56 @@
                 "answer": "はい。ライフタイムプランのワークスペースも、他のすべてのワークスペースと同じRerunで動き、アップデートも含まれます。"
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Rerun {partner}特典：{months}か月が{price}",
+            "description": "{partner}の会員は、Rerunの最初の{months}か月を{price}で利用できます。専用のプライベートマシンで動くAIコワーカー付き。その後は月{monthly}です。"
+        },
+        "pair": "{partner}とRerun",
+        "headline": {
+            "lead": "<keep>AI <chip>コワーカー</chip></keep>を雇おう",
+            "tail": "{months}か月で{price}。"
+        },
+        "description": "専用のプライベートマシンで、ビジネスを24時間動かします。",
+        "price": {
+            "terms": "{months}か月分",
+            "instead": "通常は<s>{regular}</s>"
+        },
+        "cta": "オファーを受け取る",
+        "then": "その後は月{monthly}。いつでも解約できます。",
+        "steps": {
+            "title": "3ステップ、2分で完了",
+            "pay": {
+                "title": "{price}を支払う",
+                "body": "Stripeで1分もかからず決済できます。"
+            },
+            "account": {
+                "title": "アカウントを作成",
+                "body": "支払い直後に登録すると、プランがワークスペースに反映されます。"
+            },
+            "work": {
+                "title": "コワーカーを働かせる",
+                "body": "ライブラリからコワーカーを選ぶか、自分で作成します。24時間稼働します。"
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "{months}か月後はどうなりますか？",
+                "answer": "プランは、お支払いに使ったカードで月{monthly}で更新されます。それまでに請求から解約すれば、再び請求されることはありません。"
+            },
+            "cancel": {
+                "question": "解約できますか？",
+                "answer": "はい、アプリの請求からいつでも解約できます。プランはお支払い済みの期間の終わりまで続きます。"
+            },
+            "included": {
+                "question": "何が含まれますか？",
+                "answer": "月額プランのすべてです。専用のプライベートマシンで、コワーカーもチームメンバーも無制限。毎月プラン分のRerunクレジットが付きます。"
+            },
+            "subscribed": {
+                "question": "すでにRerunを支払っています。オファーを使えますか？",
+                "answer": "このオファーは新しいサブスクリプションを開始します。help@rerun.buildまでご連絡ください。こちらで対応します。"
+            }
+        }
     }
 }

@@ -37,6 +37,7 @@
         "signInCode": "Codul dumneavoastră {brand}: {code}",
         "publishedAccessCode": "Codul pentru a deschide {pageTitle}: {code}",
         "lifetimeCode": "Codul dumneavoastră Rerun cu acces pe viață: {code}",
+        "partnerOffer": "Oferta {partner} pe {brand} este plătită",
         "workspaceInvite": "Sunteți invitat în {workspaceName} pe {brand}",
         "appNotice": "{appName}: acțiune necesară",
         "budgetExhausted": "{workspace} a rămas fără credite {brand}",
@@ -97,6 +98,13 @@
         "body": "Vă mulțumim pentru achiziție. Iată codul dumneavoastră: folosiți-l în spațiul de lucru Rerun pentru a-l trece pe planul pe viață.",
         "button": "Folosiți codul",
         "footnote": "Codul funcționează o singură dată, pentru un singur spațiu de lucru. Păstrați acest e-mail: este dovada achiziției. Întrebări? Răspundeți la acest e-mail."
+    },
+    "partnerOffer": {
+        "preview": "Oferta {partner} este plătită, activați-o pe spațiul dumneavoastră de lucru",
+        "heading": "Oferta dumneavoastră este plătită",
+        "body": "Vă mulțumim pentru achiziție. {months, plural, one {Prima lună de {brand} este acoperită} few {Primele # luni de {brand} sunt acoperite} other {Primele # de luni de {brand} sunt acoperite}}. Conectați-vă sau creați-vă contul pentru a începe planul.",
+        "button": "Activați oferta",
+        "footnote": "Oferta funcționează o singură dată, pe un singur spațiu de lucru. După aceea, planul se reînnoiește lunar la prețul obișnuit, până îl anulați. Întrebări? Răspundeți la acest e-mail."
     },
     "workspaceInvite": {
         "preview": "Sunteți invitat în {workspaceName} pe {brand}",

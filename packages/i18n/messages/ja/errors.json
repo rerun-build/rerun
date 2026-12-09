@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "請求期間を読み込めませんでした。",
     "alreadyCancelling": "サブスクリプションはすでに解約予定です。",
     "offerUnavailable": "このオファーは利用できなくなりました。",
+    "offerNotFound": "このお支払いが見つかりませんでした。確認メールのリンクをもう一度開いてください。",
+    "offerAlreadyClaimed": "このオファーはすでに別のワークスペースで有効になっています。誤りの場合はサポートにご連絡ください。",
     "onlyPaidPlanRenews": "更新されるのは有料プランのみです。",
     "renewsTooSoon": "プランの更新日が近すぎるため、リマインダーを設定できません。",
     "disconnectBeforeSlotRemoval": "枠を削除する前に、{app}で{provider}アカウントの接続を解除してください。",

@@ -288,5 +288,56 @@
                 "answer": "Evet. Ömür boyu çalışma alanı, güncellemeler dahil, diğer tüm çalışma alanlarıyla aynı Rerun'ı çalıştırır."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Rerun {partner} Teklifi: {months} Ay, {price}",
+            "description": "{partner} üyeleri Rerun'ın ilk {months} ayını {price} karşılığında alır: kendi özel makinenizde yapay zeka coworker'ları. Sonra ayda {monthly}."
+        },
+        "pair": "{partner} ve Rerun",
+        "headline": {
+            "lead": "<keep>AI <chip>Coworker'lar</chip></keep> işe alın",
+            "tail": "{months} ay {price}."
+        },
+        "description": "İşinizi gece gündüz yürütürler, kendi özel makinenizde.",
+        "price": {
+            "terms": "{months} ay için",
+            "instead": "<s>{regular}</s> yerine"
+        },
+        "cta": "Teklifi al",
+        "then": "Sonra ayda {monthly}. İstediğiniz zaman iptal edin.",
+        "steps": {
+            "title": "Üç adım, iki dakika",
+            "pay": {
+                "title": "{price} ödeyin",
+                "body": "Stripe üzerinden bir dakikadan kısa sürede ödeyin."
+            },
+            "account": {
+                "title": "Hesabınızı oluşturun",
+                "body": "Ödemeden hemen sonra kaydolun: plan çalışma alanınıza gelir."
+            },
+            "work": {
+                "title": "Coworker'larınızı işe koyun",
+                "body": "Kütüphaneden coworker seçin veya kendinizinkini oluşturun. Gece gündüz çalışırlar."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "{months} ay sonra ne olur?",
+                "answer": "Planınız, ödeme yaptığınız kartta ayda {monthly} olarak yenilenir. Bundan önce Faturalandırma'dan iptal ederseniz yeniden ücretlendirilmezsiniz."
+            },
+            "cancel": {
+                "question": "İptal edebilir miyim?",
+                "answer": "Evet, istediğiniz zaman, uygulamadaki Faturalandırma'dan. Planınız, ödediğiniz dönemin sonuna kadar açık kalır."
+            },
+            "included": {
+                "question": "Neler dahil?",
+                "answer": "Tam aylık plan: kendi özel makinenizde sınırsız coworker ve ekip arkadaşı, her ay planın Rerun kredisiyle."
+            },
+            "subscribed": {
+                "question": "Zaten Rerun için ödeme yapıyorum. Teklifi kullanabilir miyim?",
+                "answer": "Teklif yeni bir abonelik başlatır. help@rerun.build adresine yazın, birlikte çözelim."
+            }
+        }
     }
 }

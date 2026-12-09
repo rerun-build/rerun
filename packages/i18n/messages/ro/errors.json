@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "Perioada de facturare nu a putut fi citită.",
     "alreadyCancelling": "Abonamentul este deja programat pentru anulare.",
     "offerUnavailable": "Această ofertă nu mai este disponibilă.",
+    "offerNotFound": "Nu am găsit această plată. Deschideți din nou linkul din e-mailul de confirmare.",
+    "offerAlreadyClaimed": "Această ofertă este deja activă pe un alt spațiu de lucru. Dacă este o greșeală, scrieți-ne la asistență.",
     "onlyPaidPlanRenews": "Doar un plan plătit se reînnoiește.",
     "renewsTooSoon": "Planul se reînnoiește prea curând pentru un memento.",
     "disconnectBeforeSlotRemoval": "Deconectați un cont {provider} din {app} înainte de a elimina locul acestuia.",

@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "Kan je factuurperiode niet lezen.",
     "alreadyCancelling": "Je abonnement staat al op opzeggen.",
     "offerUnavailable": "Deze aanbieding is niet meer beschikbaar.",
+    "offerNotFound": "We konden deze betaling niet vinden. Open de link uit je bevestigingsmail opnieuw.",
+    "offerAlreadyClaimed": "Deze aanbieding is al actief op een andere workspace. Neem contact op met support als dat een vergissing is.",
     "onlyPaidPlanRenews": "Alleen een betaald abonnement wordt verlengd.",
     "renewsTooSoon": "Je abonnement wordt te snel verlengd voor een herinnering.",
     "disconnectBeforeSlotRemoval": "Koppel een {provider}-account los in {app} voordat je het slot verwijdert.",

@@ -37,6 +37,7 @@
         "signInCode": "رمزك في {brand}: {code}",
         "publishedAccessCode": "رمزك لفتح {pageTitle}: {code}",
         "lifetimeCode": "رمز Rerun مدى الحياة الخاص بك: {code}",
+        "partnerOffer": "تم دفع عرضك من {partner} على {brand}",
         "workspaceInvite": "أنت مدعو إلى {workspaceName} على {brand}",
         "appNotice": "{appName}: مطلوب إجراء",
         "budgetExhausted": "نفد رصيد {brand} في {workspace}",
@@ -97,6 +98,13 @@
         "body": "شكرًا على شرائك. هذا رمزك: استخدمه في مساحة العمل على Rerun لنقلها إلى خطة مدى الحياة.",
         "button": "استخدم رمزي",
         "footnote": "يعمل الرمز مرة واحدة، على مساحة عمل واحدة. احتفظ بهذه الرسالة: إنها إثبات الشراء. لديك أسئلة؟ رد على هذه الرسالة."
+    },
+    "partnerOffer": {
+        "preview": "تم دفع عرضك من {partner}، فعّله على مساحة عملك",
+        "heading": "تم دفع عرضك",
+        "body": "شكرًا على شرائك. أول {months, plural, zero {# شهر} one {شهر} two {شهرين} few {# أشهر} many {# شهرًا} other {# شهر}} من {brand} مغطاة. سجّل الدخول أو أنشئ حسابك لبدء خطتك.",
+        "button": "فعّل عرضي",
+        "footnote": "يعمل العرض مرة واحدة، على مساحة عمل واحدة. بعد ذلك تتجدد خطتك كل شهر بسعرها المعتاد حتى تلغيها. لديك أسئلة؟ رد على هذه الرسالة."
     },
     "workspaceInvite": {
         "preview": "أنت مدعو إلى {workspaceName} على {brand}",

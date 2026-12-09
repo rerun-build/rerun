@@ -288,5 +288,56 @@
                 "answer": "能。终身工作区运行的 Rerun 与其他所有工作区相同，包括更新。"
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Rerun {partner} 优惠：{months} 个月仅需 {price}",
+            "description": "{partner} 会员可用 {price} 获得 Rerun 的前 {months} 个月：AI 同事在您专属的私有机器上工作。之后每月 {monthly}。"
+        },
+        "pair": "{partner} 与 Rerun",
+        "headline": {
+            "lead": "聘请 <keep>AI <chip>同事</chip></keep>",
+            "tail": "{months} 个月仅需 {price}。"
+        },
+        "description": "他们全天候运转您的业务，就在您专属的私有机器上。",
+        "price": {
+            "terms": "{months} 个月",
+            "instead": "原价 <s>{regular}</s>"
+        },
+        "cta": "获取优惠",
+        "then": "之后每月 {monthly}。可随时取消。",
+        "steps": {
+            "title": "三步，两分钟",
+            "pay": {
+                "title": "支付 {price}",
+                "body": "在 Stripe 上结账，不到一分钟。"
+            },
+            "account": {
+                "title": "创建账户",
+                "body": "付款后立即注册：套餐会直接加到您的工作区。"
+            },
+            "work": {
+                "title": "让同事开始工作",
+                "body": "从库中挑选同事，或自己创建。他们全天候运行。"
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "{months} 个月之后会怎样？",
+                "answer": "您的套餐将按每月 {monthly} 续订，从您付款所用的银行卡扣款。在此之前于“账单”中取消，就不会再被扣款。"
+            },
+            "cancel": {
+                "question": "可以取消吗？",
+                "answer": "可以，随时在应用的“账单”中取消。您的套餐会保持有效，直到已付费周期结束。"
+            },
+            "included": {
+                "question": "包含什么？",
+                "answer": "完整的月度套餐：在您专属的私有机器上，不限数量的同事和队友，每月附带套餐的 Rerun 积分。"
+            },
+            "subscribed": {
+                "question": "我已经在为 Rerun 付费，可以使用这个优惠吗？",
+                "answer": "此优惠会开启一个新订阅。请写信至 help@rerun.build，我们来处理。"
+            }
+        }
     }
 }

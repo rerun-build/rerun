@@ -37,6 +37,7 @@
         "signInCode": "{brand} 코드: {code}",
         "publishedAccessCode": "{pageTitle} 열기 코드: {code}",
         "lifetimeCode": "Rerun 평생 이용 코드: {code}",
+        "partnerOffer": "{partner} 혜택 결제가 완료됐어요 ({brand})",
         "workspaceInvite": "{brand}의 {workspaceName}에 초대받았어요",
         "appNotice": "{appName}: 조치가 필요해요",
         "budgetExhausted": "{workspace}의 {brand} 크레딧이 모두 소진됐어요",
@@ -97,6 +98,13 @@
         "body": "구매해 주셔서 감사해요. 코드는 다음과 같아요. Rerun 워크스페이스에서 코드를 등록하면 평생 요금제로 바뀌어요.",
         "button": "코드 등록",
         "footnote": "코드는 워크스페이스 한 곳에서 한 번만 쓸 수 있어요. 구매 증빙이니 이 이메일을 보관하세요. 궁금한 점은 이 이메일에 답장해 주세요."
+    },
+    "partnerOffer": {
+        "preview": "{partner} 혜택 결제가 완료됐어요. 워크스페이스에서 활성화하세요",
+        "heading": "혜택 결제가 완료됐어요",
+        "body": "구매해 주셔서 감사해요. {brand} 첫 {months, plural, other {#개월}}은 이미 결제됐어요. 로그인하거나 계정을 만들어 요금제를 시작하세요.",
+        "button": "혜택 활성화",
+        "footnote": "혜택은 워크스페이스 한 곳에서 한 번만 쓸 수 있어요. 이후에는 해지하기 전까지 매달 정상 요금으로 요금제가 갱신돼요. 궁금한 점은 이 이메일에 답장해 주세요."
     },
     "workspaceInvite": {
         "preview": "{brand}의 {workspaceName}에 초대받았어요",

@@ -288,5 +288,56 @@
                 "answer": "Có. Workspace trọn đời chạy cùng một phiên bản Rerun như mọi workspace khác, gồm cả các bản cập nhật."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Ưu đãi {partner} Rerun: {months} tháng chỉ {price}",
+            "description": "Thành viên {partner} nhận {months} tháng đầu Rerun chỉ {price}: coworker AI trên máy riêng của bạn. Sau đó {monthly} mỗi tháng."
+        },
+        "pair": "{partner} và Rerun",
+        "headline": {
+            "lead": "Thuê <keep>các <chip>coworker</chip> AI</keep>",
+            "tail": "{months, plural, other {# tháng}} chỉ {price}."
+        },
+        "description": "Họ vận hành doanh nghiệp của bạn suốt ngày đêm, trên máy riêng của bạn.",
+        "price": {
+            "terms": "cho {months, plural, other {# tháng}}",
+            "instead": "thay vì <s>{regular}</s>"
+        },
+        "cta": "Nhận ưu đãi",
+        "then": "Sau đó {monthly} mỗi tháng. Hủy bất cứ lúc nào.",
+        "steps": {
+            "title": "Ba bước, hai phút",
+            "pay": {
+                "title": "Thanh toán {price}",
+                "body": "Thanh toán qua Stripe trong chưa đầy một phút."
+            },
+            "account": {
+                "title": "Tạo tài khoản",
+                "body": "Đăng ký ngay sau khi thanh toán: gói sẽ có trên workspace của bạn."
+            },
+            "work": {
+                "title": "Giao việc cho coworker",
+                "body": "Chọn coworker từ thư viện hoặc tự tạo. Họ làm việc suốt ngày đêm."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "Chuyện gì xảy ra sau {months, plural, other {# tháng}}?",
+                "answer": "Gói gia hạn với giá {monthly} mỗi tháng trên thẻ bạn đã dùng để thanh toán. Hãy hủy trong Thanh toán trước đó để không bị tính phí nữa."
+            },
+            "cancel": {
+                "question": "Tôi có thể hủy không?",
+                "answer": "Có, bất cứ lúc nào, trong mục Thanh toán của ứng dụng. Gói vẫn dùng được đến hết kỳ bạn đã thanh toán."
+            },
+            "included": {
+                "question": "Gồm những gì?",
+                "answer": "Toàn bộ gói hằng tháng: coworker và đồng đội không giới hạn trên máy riêng của bạn, kèm credit Rerun của gói mỗi tháng."
+            },
+            "subscribed": {
+                "question": "Tôi đã trả tiền cho Rerun. Tôi có dùng được ưu đãi không?",
+                "answer": "Ưu đãi sẽ bắt đầu một gói đăng ký mới. Hãy viết đến help@rerun.build, chúng tôi sẽ xử lý."
+            }
+        }
     }
 }

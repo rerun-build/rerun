@@ -37,6 +37,7 @@
         "signInCode": "您的 {brand} 验证码：{code}",
         "publishedAccessCode": "打开 {pageTitle} 的验证码：{code}",
         "lifetimeCode": "您的 Rerun 终身兑换码：{code}",
+        "partnerOffer": "您的 {partner} 优惠已在 {brand} 付款成功",
         "workspaceInvite": "您受邀加入 {brand} 上的 {workspaceName}",
         "appNotice": "{appName}：需要操作",
         "budgetExhausted": "{workspace} 的 {brand} 积分已用完",
@@ -97,6 +98,13 @@
         "body": "感谢您的购买。这是您的兑换码：在您的 Rerun 工作区中兑换，即可将其切换为终身套餐。",
         "button": "兑换我的兑换码",
         "footnote": "兑换码仅能在一个工作区使用一次。请保留此邮件，它是您的购买凭证。有疑问？直接回复此邮件即可。"
+    },
+    "partnerOffer": {
+        "preview": "您的 {partner} 优惠已付款，请在您的工作区激活",
+        "heading": "您的优惠已付款",
+        "body": "感谢您的购买。您在 {brand} 的前 {months, plural, other {# 个月}}已全额覆盖。请登录或创建账户，开始您的套餐。",
+        "button": "激活我的优惠",
+        "footnote": "优惠仅可在一个工作区使用一次。之后，您的套餐将每月按常规价格自动续订，直到您取消。有疑问？直接回复此邮件即可。"
     },
     "workspaceInvite": {
         "preview": "您受邀加入 {brand} 上的 {workspaceName}",

@@ -510,6 +510,8 @@
     "readBillingPeriodFailed": "無法讀取您的計費週期。",
     "alreadyCancelling": "您的訂閱已設定為取消。",
     "offerUnavailable": "此優惠已不再提供。",
+    "offerNotFound": "找不到這筆付款。請重新開啟確認郵件中的連結。",
+    "offerAlreadyClaimed": "此優惠已在另一個工作區生效。如有誤，請聯絡支援團隊。",
     "onlyPaidPlanRenews": "只有付費方案會續訂。",
     "renewsTooSoon": "您的方案即將續訂，來不及設定提醒。",
     "disconnectBeforeSlotRemoval": "移除名額前，請先在 {app} 中中斷一個 {provider} 帳號的連結。",

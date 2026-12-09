@@ -37,6 +37,7 @@
         "signInCode": "{brand}のコード：{code}",
         "publishedAccessCode": "{pageTitle}を開くためのコード：{code}",
         "lifetimeCode": "Rerunのライフタイムコード：{code}",
+        "partnerOffer": "{brand}の{partner}オファーのお支払いが完了しました",
         "workspaceInvite": "{brand}の{workspaceName}に招待されました",
         "appNotice": "{appName}：対応が必要です",
         "budgetExhausted": "{workspace}の{brand}クレジットがなくなりました",
@@ -97,6 +98,13 @@
         "body": "ご購入ありがとうございます。コードはこちらです。Rerunのワークスペースで引き換えると、ライフタイムプランに切り替わります。",
         "button": "コードを引き換える",
         "footnote": "コードは1つのワークスペースで1回のみ使用できます。購入の証明になるため、このメールは保管してください。ご質問はこのメールに返信してください。"
+    },
+    "partnerOffer": {
+        "preview": "{partner}オファーのお支払いが完了しました。ワークスペースで有効にしてください",
+        "heading": "オファーのお支払いが完了しました",
+        "body": "ご購入ありがとうございます。{brand}の最初の{months, plural, other {#か月}}分はお支払い済みです。サインインするかアカウントを作成して、プランを開始してください。",
+        "button": "オファーを有効にする",
+        "footnote": "オファーは1つのワークスペースで1回のみ使えます。その後、プランは解約するまで毎月通常料金で更新されます。ご質問はこのメールに返信してください。"
     },
     "workspaceInvite": {
         "preview": "{brand}の{workspaceName}に招待されました",

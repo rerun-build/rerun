@@ -288,5 +288,56 @@
                 "answer": "Ja. Een lifetime-workspace draait dezelfde Rerun als elke andere workspace, updates inbegrepen."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Rerun-aanbieding {partner}: {months} maanden voor {price}",
+            "description": "Leden van {partner} krijgen hun eerste {months} maanden Rerun voor {price}: AI-coworkers op je eigen privémachine. Daarna {monthly} per maand."
+        },
+        "pair": "{partner} en Rerun",
+        "headline": {
+            "lead": "Neem <keep>AI-<chip>Coworkers</chip></keep> aan",
+            "tail": "{months, plural, one {# maand} other {# maanden}} voor {price}."
+        },
+        "description": "Ze houden je bedrijf dag en nacht draaiende, op je eigen privémachine.",
+        "price": {
+            "terms": "{months, plural, one {voor # maand} other {voor # maanden}}",
+            "instead": "in plaats van <s>{regular}</s>"
+        },
+        "cta": "Aanbieding pakken",
+        "then": "Daarna {monthly} per maand. Altijd opzegbaar.",
+        "steps": {
+            "title": "Drie stappen, twee minuten",
+            "pay": {
+                "title": "Betaal {price}",
+                "body": "Reken af via Stripe in minder dan een minuut."
+            },
+            "account": {
+                "title": "Maak je account aan",
+                "body": "Meld je direct na de betaling aan: het abonnement komt op je workspace."
+            },
+            "work": {
+                "title": "Zet je coworkers aan het werk",
+                "body": "Kies coworkers uit de bibliotheek of bouw je eigen. Ze werken dag en nacht."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "Wat gebeurt er na {months, plural, one {# maand} other {# maanden}}?",
+                "answer": "Je abonnement wordt verlengd voor {monthly} per maand op de kaart waarmee je betaalde. Zeg het op via Facturering voordat het zover is, dan betaal je niet opnieuw."
+            },
+            "cancel": {
+                "question": "Kan ik opzeggen?",
+                "answer": "Ja, altijd, via Facturering in de app. Je abonnement blijft actief tot het einde van de periode die je hebt betaald."
+            },
+            "included": {
+                "question": "Wat zit erin?",
+                "answer": "Het volledige maandabonnement: onbeperkt coworkers en teamgenoten op je eigen privémachine, met elke maand het Rerun-tegoed van het abonnement."
+            },
+            "subscribed": {
+                "question": "Ik betaal al voor Rerun. Kan ik de aanbieding gebruiken?",
+                "answer": "De aanbieding start een nieuw abonnement. Stuur een mail naar help@rerun.build, dan lossen we het op."
+            }
+        }
     }
 }

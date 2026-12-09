@@ -288,5 +288,56 @@
                 "answer": "Oui. Un workspace à vie fait tourner le même Rerun que tous les autres workspaces, mises à jour comprises."
             }
         }
+    },
+    "offer": {
+        "seo": {
+            "title": "Offre Rerun {partner} : {months} mois pour {price}",
+            "description": "Les membres de {partner} ont leurs {months} premiers mois de Rerun pour {price} : des coworkers IA sur leur propre machine privée. Puis {monthly} par mois."
+        },
+        "pair": "{partner} et Rerun",
+        "headline": {
+            "lead": "Recrutez des <keep><chip>Coworkers</chip> IA</keep>",
+            "tail": "{months} mois pour {price}."
+        },
+        "description": "Ils font tourner votre activité jour et nuit, sur votre propre machine privée.",
+        "price": {
+            "terms": "pour {months} mois",
+            "instead": "au lieu de <s>{regular}</s>"
+        },
+        "cta": "Profiter de l'offre",
+        "then": "Puis {monthly} par mois. Résiliable à tout moment.",
+        "steps": {
+            "title": "Trois étapes, deux minutes",
+            "pay": {
+                "title": "Payez {price}",
+                "body": "Réglez via Stripe en moins d'une minute."
+            },
+            "account": {
+                "title": "Créez votre compte",
+                "body": "Inscrivez-vous juste après le paiement : le plan arrive sur votre workspace."
+            },
+            "work": {
+                "title": "Mettez vos coworkers au travail",
+                "body": "Choisissez des coworkers dans la bibliothèque ou créez les vôtres. Ils travaillent jour et nuit."
+            }
+        },
+        "faq": {
+            "after": {
+                "question": "Que se passe-t-il après {months} mois ?",
+                "answer": "Votre plan se renouvelle à {monthly} par mois sur la carte utilisée pour payer. Résiliez depuis Facturation avant cette date et vous ne serez plus débité."
+            },
+            "cancel": {
+                "question": "Puis-je résilier ?",
+                "answer": "Oui, à tout moment, depuis Facturation dans l'app. Votre plan reste actif jusqu'à la fin de la période payée."
+            },
+            "included": {
+                "question": "Qu'est-ce qui est inclus ?",
+                "answer": "Le plan mensuel complet : coworkers et coéquipiers illimités sur votre propre machine privée, avec le crédit Rerun du plan chaque mois."
+            },
+            "subscribed": {
+                "question": "Je paie déjà Rerun. Puis-je utiliser l'offre ?",
+                "answer": "L'offre démarre un nouvel abonnement. Écrivez à help@rerun.build et nous trouverons une solution."
+            }
+        }
     }
 }
