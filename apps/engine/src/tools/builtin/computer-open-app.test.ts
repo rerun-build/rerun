@@ -12,7 +12,7 @@ vi.mock('../../desktop/apps.js', async () => (await import('./__fixtures__/compu
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { resetComputerState } = await import('./__fixtures__/computer-fakes.js')
-const { build, ctxWith, openApp, releaseAll, settled } = await import('./__fixtures__/computer-calls.js')
+const { build, ctxWith, openApp, releaseAll, settled, toolOf } = await import('./__fixtures__/computer-calls.js')
 
 beforeEach(() => resetComputerState(state))
 afterEach(releaseAll)
@@ -37,7 +37,7 @@ describe('computer_open_app', () => {
     })
 
     it('takes only an http(s) page for the browser', () => {
-        const schema = (build(ctxWith()).tools.computer_open_app as any).inputSchema
+        const schema = toolOf(build(ctxWith()), 'computer_open_app').inputSchema
         expect(schema.safeParse({ app: 'browser', url: 'https://site.example/' }).success).toBe(true)
         expect(schema.safeParse({ app: 'browser' }).success).toBe(true)
         expect(schema.safeParse({ app: 'browser', url: 'file:///etc/passwd' }).success).toBe(false)

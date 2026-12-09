@@ -15,7 +15,7 @@ vi.mock('../../desktop/apps.js', async () => (await import('./__fixtures__/compu
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { resetComputerState } = await import('./__fixtures__/computer-fakes.js')
-const { act, build, ctxWith, openApp, releaseAll, settled } = await import('./__fixtures__/computer-calls.js')
+const { act, build, ctxWith, openApp, releaseAll, settled, toolOf } = await import('./__fixtures__/computer-calls.js')
 const { agentConfigSchema } = await import('../../agents/types.js')
 const { ControlRefusal } = await import('../../desktop/control.js')
 const { agentsOnScreen, offersComputer } = await import('./computer.js')
@@ -44,7 +44,7 @@ describe('computer', () => {
         const ctx = ctxWith()
         const result = await settled(act(build(ctx), { action: 'screenshot' }))
         expect(result).toEqual({ status: 'done', screenshotId: expect.any(String), screen: [1280, 720] })
-        expect(ctx.screenshots.get(result.screenshotId).image.toString()).toBe('shot-1')
+        expect(ctx.screenshots!.get(result.screenshotId!)!.image.toString()).toBe('shot-1')
         expect(state.calls).toEqual([])
         expect(state.sleeps).toEqual([])
     })
@@ -330,7 +330,7 @@ describe('computer', () => {
         })
 
         it('takes nothing that needs a look at the screen first, and ten at most', () => {
-            const schema = (build(ctxWith()).tools.computer as any).inputSchema
+            const schema = toolOf(build(ctxWith()), 'computer').inputSchema
             const series = (followed_by: unknown[]) => schema.safeParse({ action: 'left_click', coordinate: [1, 1], followed_by }).success
             expect(series([{ action: 'key', text: 'Tab' }])).toBe(true)
             expect(series([{ action: 'left_click', coordinate: [2, 2] }])).toBe(false)
@@ -368,11 +368,11 @@ describe('computer', () => {
         const first = await settled(act(built, { action: 'screenshot' }))
         const second = await settled(act(built, { action: 'screenshot' }))
         expect(first).toEqual({ status: 'done', screen: [1280, 720], screenshotPath: expect.stringMatching(/rerun-desktop\/screens\/codex-agent\/.+\.jpg$/), next: expect.stringContaining('view_image') })
-        expect(readFileSync(first.screenshotPath).toString()).toBe('shot-1')
+        expect(readFileSync(first.screenshotPath!).toString()).toBe('shot-1')
         expect(second.screenshotPath).not.toBe(first.screenshotPath)
         expect(ctx.screenshots).toBeUndefined()
         built.release()
-        await vi.waitFor(() => expect(existsSync(first.screenshotPath)).toBe(false))
+        await vi.waitFor(() => expect(existsSync(first.screenshotPath!)).toBe(false))
     })
 
     it('drops the files of a stretch codex is done with at the first screenshot of the next one', async () => {
@@ -380,10 +380,10 @@ describe('computer', () => {
         const built = build(ctx)
         const before = await settled(act(built, { action: 'screenshot' }))
         const alsoBefore = await settled(act(built, { action: 'screenshot' }))
-        ctx.screenBudget.nextStretch()
+        ctx.screenBudget!.nextStretch()
         const after = await settled(act(built, { action: 'screenshot' }))
         const alsoAfter = await settled(act(built, { action: 'screenshot' }))
-        expect([before, alsoBefore, after, alsoAfter].map(shot => existsSync(shot.screenshotPath))).toEqual([false, false, true, true])
+        expect([before, alsoBefore, after, alsoAfter].map(shot => existsSync(shot.screenshotPath!))).toEqual([false, false, true, true])
     })
 
     it('tells a run on a CLI to note where it got to once a stretch is used up, since it carries on by itself', async () => {
@@ -392,7 +392,7 @@ describe('computer', () => {
         const built = build(ctx)
         for (let i = 0; i < 60; i++) expect((await settled(act(built, { action: 'screenshot' }))).status).toBe('done')
         expect(await settled(act(built, { action: 'screenshot' }))).toMatchObject({ status: 'refused', reason: expect.stringMatching(/60 screenshots of this stretch.*you carry on by yourself/) })
-        expect(ctx.screenBudget.carriesOn()).toBe(true)
+        expect(ctx.screenBudget!.carriesOn()).toBe(true)
     })
 
     it('tells a run on a CLI whose screen stopped moving to stop there', async () => {
@@ -400,7 +400,7 @@ describe('computer', () => {
         const built = build(ctx)
         for (let i = 0; i < 60; i++) expect((await settled(act(built, { action: 'screenshot' }))).status).toBe('done')
         expect(await settled(act(built, { action: 'screenshot' }))).toMatchObject({ status: 'refused', reason: expect.stringContaining('going in circles') })
-        expect(ctx.screenBudget.carriesOn()).toBe(false)
+        expect(ctx.screenBudget!.carriesOn()).toBe(false)
     })
 
     it('ends a run that would click forever', async () => {

@@ -12,7 +12,7 @@ vi.mock('../../desktop/apps.js', async () => (await import('./__fixtures__/compu
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { resetComputerState } = await import('./__fixtures__/computer-fakes.js')
-const { act, build, ctxWith, releaseAll, settled } = await import('./__fixtures__/computer-calls.js')
+const { act, build, ctxWith, releaseAll, settled, toolOf } = await import('./__fixtures__/computer-calls.js')
 
 beforeEach(() => resetComputerState(state))
 afterEach(releaseAll)
@@ -77,7 +77,7 @@ describe('computer', () => {
     })
 
     it('takes an empty secret in the schema, in a series too', () => {
-        const schema = (build(ctxWith()).tools.computer as any).inputSchema
+        const schema = toolOf(build(ctxWith()), 'computer').inputSchema
         expect(schema.safeParse({ action: 'type', text: 'hello', secret: '' }).success).toBe(true)
         expect(schema.safeParse({ action: 'left_click', coordinate: [1, 1], followed_by: [{ action: 'type', text: 'hello', secret: '' }] }).success).toBe(true)
     })

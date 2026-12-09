@@ -1,3 +1,4 @@
+// Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { catalog, entry, paidApps, resetCatalog, useRegistry } from './services.harness'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
