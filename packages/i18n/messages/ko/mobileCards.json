@@ -97,6 +97,7 @@
             "workspace": "{workspace} 멤버",
             "password": "비밀번호를 아는 모든 사람",
             "invited": "초대한 사람만"
-        }
+        },
+        "reload": "새로고침"
     }
 }

@@ -137,5 +137,10 @@
         "turnOffTitle": "关闭公开链接？",
         "turnOffDescription": "{count, plural, other {保存后，# 个公开链接将改为仅限 {workspace} 的成员访问。}}",
         "turnOff": "关闭"
+    },
+    "embed": {
+        "reload": "重新加载",
+        "fullScreen": "全屏",
+        "openInTab": "在新标签页中打开"
     }
 }

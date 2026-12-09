@@ -137,5 +137,10 @@
         "turnOffTitle": "Öffentliche Links deaktivieren?",
         "turnOffDescription": "{count, plural, one {# öffentlicher Link wird nach dem Speichern auf Mitglieder von {workspace} umgestellt.} other {# öffentliche Links werden nach dem Speichern auf Mitglieder von {workspace} umgestellt.}}",
         "turnOff": "Deaktivieren"
+    },
+    "embed": {
+        "reload": "Neu laden",
+        "fullScreen": "Vollbild",
+        "openInTab": "In neuem Tab öffnen"
     }
 }

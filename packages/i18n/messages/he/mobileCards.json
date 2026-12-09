@@ -97,6 +97,7 @@
             "workspace": "חברי {workspace}",
             "password": "כל מי שיש לו את הסיסמה",
             "invited": "רק אנשים שהזמנת"
-        }
+        },
+        "reload": "טעינה מחדש"
     }
 }

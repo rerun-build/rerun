@@ -97,6 +97,7 @@
             "workspace": "Membros de {workspace}",
             "password": "Qualquer pessoa com a senha",
             "invited": "Só pessoas que você convidar"
-        }
+        },
+        "reload": "Recarregar"
     }
 }

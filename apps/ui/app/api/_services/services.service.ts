@@ -1,8 +1,8 @@
 import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type VaultItemSummary, reportBestEffortFailure } from '@rerun/contracts'
 
-import { requireLightSessionActor, signerIdOf, workspaceActor, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
+import { requireLightSessionActor, signerIdOf, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
-import { auditByOf, auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
+import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncAppConnector, unbindAgent } from '@rerun/cloud/apps.server'
 import { isAppSlug } from '@rerun/cloud/apps'
@@ -26,13 +26,6 @@ import { compileService, decompileService } from '@/lib/services/compiler'
 import { embedText, toVectorLiteral } from '@/lib/services/embed'
 import { type AuthMethod, type ServiceManifest, defaultMethod, getMethod, goesThroughThirdParty, isPaidApp, missingRequiredInputs, predictInstall, requiredSecretInputs, serviceManifestSchema, takesSeveralAccounts, usesInstances } from '@/lib/services/manifest'
 import { type ServiceInstanceSeed, heldAccounts, instanceServerName, nextServiceInstance, ordinalInstanceLabel } from '@/lib/services/instances'
-import { isPublishedAccess } from '@/lib/published/access'
-import { brandDescriptions, brandText } from '@/lib/brand/text'
-import { workspaceBrand } from '@/lib/brand/workspace'
-import { searchDocs } from '@/lib/foreman/search-docs'
-import { listPublished, publishWithThumbnail, unpublishFile } from '@/lib/services/publish-thumbnail'
-import type { PageTableRequest } from '@/lib/published/page-tables'
-import { isDataGrantLevel } from '@/lib/published/data-grants'
 import {
     type ServiceRegistry,
     entriesOfSlug,
@@ -50,11 +43,8 @@ import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { ALTERNATIVE_THRESHOLD, MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
 import type { AgentServiceStatus, AuthMethodSummary, InstallResult, InstalledService, ResetConnectionResult, ServiceAlternative, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
-import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
-import { assertToolAllowed } from '@/lib/workspace/features.server'
-import { asCsvList, asStringOrEmpty, requireString } from '@/lib/mcp/args'
 
 // Recall floor for the vector retrieval. Kept low on purpose: pgvector only shortlists
 // candidates, and the Haiku re-rank (lib/services/rerank.ts) does the actual relevance
@@ -850,70 +840,5 @@ async function recordSignedIn(agentId: string, key: string, vaultItemId: string 
         recordVaultAdded(ctx, await readItem(ctx, vaultItemId), auditByOfCaller(actor, { agentId }))
     } catch (err) {
         console.error('[audit] app sign-in not written to the audit log', err)
-    }
-}
-
-// --- Hub dispatch (called by app/api/hub/route.ts) ---
-
-function pageTableRequests(v: unknown): PageTableRequest[] | undefined {
-    if (!Array.isArray(v)) return undefined
-    return v.flatMap(entry => {
-        if (!entry || typeof entry !== 'object') return []
-        const { name, database, access } = entry as Record<string, unknown>
-        if (typeof name !== 'string' || !name.trim() || !isDataGrantLevel(access)) return []
-        return [{ name: name.trim(), database: database === 'own' ? 'own' : 'shared', access }]
-    })
-}
-
-function asStringRecord(v: unknown): Record<string, string> {
-    if (!v || typeof v !== 'object') return {}
-    const out: Record<string, string> = {}
-    for (const [k, val] of Object.entries(v as Record<string, unknown>)) if (typeof val === 'string') out[k] = val
-    return out
-}
-
-// The caller is the engine, authenticated by its Box key, so there is no browser session to
-// resolve a workspace from: the route hands over the one it authenticated. Without it every
-// registry read below fails authorization and the agent is told its live connectors are absent.
-// `actor` is the workspace for a coworker of the box, and the member a foreman's turn speaks for.
-export async function dispatchHubTool(agentId: string, name: string, args: Record<string, unknown>, workspaceId: number, actor: Actor = workspaceActor(workspaceId)): Promise<unknown> {
-    await assertToolAllowed(actor, name, args)
-    switch (name) {
-        case 'service_search': {
-            const [{ results }, brand] = await Promise.all([searchServices(agentId, asStringOrEmpty(args.query), asStringOrEmpty(args.category), actor), workspaceBrand(workspaceId)])
-            return { results: results.map(result => ({ ...result, setupReason: brandText(result.setupReason, brand) })) }
-        }
-        case 'service_details':
-            return brandDescriptions(await getServiceDetails(agentId, requireString(args.slug, 'slug'), actor), await workspaceBrand(workspaceId))
-        case 'service_install':
-            return installService(agentId, requireString(args.slug, 'slug'), asStringRecord(args.values), asStringOrEmpty(args.authMethodId), actor)
-        case 'service_list_installed':
-            return listInstalledServices(agentId, actor)
-        case 'service_uninstall': {
-            const slug = requireString(args.slug, 'slug')
-            await uninstallService(agentId, slug, actor)
-            return { status: 'uninstalled', slug }
-        }
-        // A published file belongs to a row: the Chief of Staff's, which the engine calls by its name.
-        case 'publish_file':
-            return publishWithThumbnail(await agentRowIdOf(agentId, workspaceId), requireString(args.path, 'path'), asStringOrEmpty(args.slug), {
-                access: isPublishedAccess(args.access) ? args.access : undefined,
-                invite: asCsvList(args.invite),
-                password: asStringOrEmpty(args.password),
-                tables: pageTableRequests(args.tables),
-                audit: auditByOf(actor, { agentId }),
-            })
-        case 'unpublish_file':
-            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asStringOrEmpty(args.path), slug: asStringOrEmpty(args.slug) }, auditByOf(actor, { agentId }))
-        case 'list_published':
-            return listPublished(await agentRowIdOf(agentId, workspaceId))
-        // The engine addresses agents by its own local ids, so only the hub can build a trigger's
-        // public URL. No DB read: the caller already proved it owns this agent's engine.
-        case 'trigger_url':
-            return { url: await triggerWebhookUrl(agentId, workspaceId, requireString(args.slug, 'slug'), requireString(args.token, 'token')) }
-        case 'search_docs':
-            return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId))
-        default:
-            throw new Error(`Unknown Hub tool: ${name}`)
     }
 }

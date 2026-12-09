@@ -103,6 +103,7 @@
         "rerun_hub_publish_file": "Publish File",
         "rerun_hub_unpublish_file": "Unpublish File",
         "rerun_hub_list_published": "List Published Files",
+        "rerun_hub_show_published": "Show Published Page",
         "task_complete": "Task Complete",
         "list_spaces": "List Boxes",
         "list_agents": "List Coworkers",

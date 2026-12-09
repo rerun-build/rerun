@@ -137,5 +137,10 @@
         "turnOffTitle": "Désactiver les liens publics ?",
         "turnOffDescription": "{count, plural, one {# lien public passera aux membres de {workspace} à l'enregistrement.} other {# liens publics passeront aux membres de {workspace} à l'enregistrement.}}",
         "turnOff": "Désactiver"
+    },
+    "embed": {
+        "reload": "Recharger",
+        "fullScreen": "Plein écran",
+        "openInTab": "Ouvrir dans un nouvel onglet"
     }
 }

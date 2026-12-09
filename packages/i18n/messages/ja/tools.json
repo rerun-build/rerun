@@ -188,7 +188,8 @@
         "remote_file_write": "#{computer}にファイルを書き込みました",
         "remote_transfer": "#{computer}とファイルをコピーしました",
         "remote_screen": "{action, select, look {#{computer}を確認しました} click {#{computer}でクリックしました} double_click {#{computer}でクリックしました} right_click {#{computer}でクリックしました} type {#{computer}で入力しました} key {#{computer}でキーを押しました} scroll {#{computer}でスクロールしました} done {#{computer}の画面を返しました} other {#{computer}の画面を使用しました}}",
-        "request_feature": "{brand}チームへのリクエストを作成しました"
+        "request_feature": "{brand}チームへのリクエストを作成しました",
+        "rerun_hub_show_published": "公開ページを表示"
     },
     "activities": {
         "shell_exec": "コマンドを実行中",

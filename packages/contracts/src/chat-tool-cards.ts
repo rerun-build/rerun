@@ -99,18 +99,35 @@ export function connectCardOf(part: ToolCallPart): ConnectCard | null {
     return null
 }
 
-export type PublishCard = { slug: string; url: string; path: string; title: string; access: PublishedAccessMode; requestedAccess: 'public' | null }
+// `shown`: a coworker brought back a page published earlier (`rerun_hub_show_published`), rather than
+// publishing it now. Either way a page or a site is drawn live, any other file as its card.
+export type PublishCard = { slug: string; url: string; path: string; title: string; access: PublishedAccessMode; requestedAccess: 'public' | null; shown?: boolean }
 
-// What a coworker published, as the tool output told it at the time: the card reads the link again by
-// its slug. A call made before links had an access carries neither its title nor its access: it was
-// public.
+const PUBLISH_CARD_CALLS: Record<string, string> = { rerun_hub_publish_file: 'published', rerun_hub_show_published: 'shown' }
+
+// What a coworker published or showed, as the tool output told it at the time: the card reads the link
+// again by its slug. A call made before links had an access carries neither its title nor its access:
+// it was public.
 export function publishCardOf(part: ToolCallPart): PublishCard | null {
-    if (doneCallName(part) !== 'rerun_hub_publish_file') return null
+    const name = doneCallName(part)
+    const status = name ? PUBLISH_CARD_CALLS[name] : undefined
+    if (!status) return null
     const out = outputOf(publishFileOutputSchema, part.output)
-    if (out?.status !== 'published' || !out.slug) return null
+    if (out?.status !== status || !out.slug) return null
     const access = publishedAccessModeSchema.safeParse(out.access ?? 'public')
     const path = out.path ?? ''
-    return { slug: out.slug, url: out.url ?? '', path, title: out.title || path || out.slug, access: access.success ? access.data : 'public', requestedAccess: out.requestedAccess === 'public' ? 'public' : null }
+    const card: PublishCard = { slug: out.slug, url: out.url ?? '', path, title: out.title || path || out.slug, access: access.success ? access.data : 'public', requestedAccess: out.requestedAccess === 'public' ? 'public' : null }
+    return status === 'shown' ? { ...card, shown: true } : card
+}
+
+// A page or a site is drawn live in the chat, any other file as its card. Before the link is read back,
+// what the call named decides: a page shown again, an HTML file or a folder (a site), so the window
+// does not replace a thumbnail once the link loads.
+export function publishedShowsLive(card: PublishCard, link: { kind: string; contentType: string } | null | undefined): boolean {
+    if (link) return link.kind === 'site' || link.contentType.startsWith('text/html')
+    if (card.shown) return true
+    const name = card.path.split('/').pop() ?? ''
+    return /\.html?$/i.test(name) || (name !== '' && !name.includes('.'))
 }
 
 type TranscriptMessage = { id: string; role: string; parts: ({ type: string; text?: string } & Partial<ToolCallPart>)[] }
@@ -118,7 +135,7 @@ type TranscriptMessage = { id: string; role: string; parts: ({ type: string; tex
 // Where each published link is drawn: under the first text the coworker writes after publishing it, as
 // the coworker says "the card below". A reloaded transcript splits a turn into one message per step,
 // so the text can be in a later message of the same turn; a turn that writes nothing after keeps the
-// card on its last message. A link published again keeps its slug: only its latest call is drawn.
+// card on its last message. A link published or shown again keeps its slug: only its latest call is drawn.
 export function publishCardsByMessage(messages: TranscriptMessage[]): Map<string, PublishCard[]> {
     const placed = new Map<string, PublishCard[]>()
     let waiting: PublishCard[] = []

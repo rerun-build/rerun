@@ -97,6 +97,7 @@
             "workspace": "{workspace} 成員",
             "password": "任何擁有密碼的人",
             "invited": "僅限您邀請的人"
-        }
+        },
+        "reload": "重新載入"
     }
 }

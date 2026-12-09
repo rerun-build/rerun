@@ -5,7 +5,7 @@ import { readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
 import { dispatchBoardHubTool } from '@/app/api/_services/board-hub.service'
 import { dispatchCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
-import { dispatchHubTool } from '@/app/api/_services/services.service'
+import { dispatchHubTool } from '@/app/api/_services/hub-dispatch.service'
 import { dispatchTeamHubTool } from '@/app/api/_services/team-hub.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { mintForemanHubToken } from '@/lib/foreman/hub-token'
@@ -15,7 +15,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { POST } from './route'
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
-vi.mock('@/app/api/_services/services.service', () => ({ dispatchHubTool: vi.fn() }))
+vi.mock('@/app/api/_services/hub-dispatch.service', () => ({ dispatchHubTool: vi.fn() }))
 vi.mock('@/app/api/_services/team-hub.service', async () => ({ dispatchTeamHubTool: vi.fn(), isTeamHubTool: (name: string) => name.startsWith('team_') }))
 vi.mock('@/app/api/_services/ai-status-hub.service', () => ({ readRerunCredit: vi.fn(), isAiStatusHubTool: (name: string) => name === 'rerun_credit' }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))

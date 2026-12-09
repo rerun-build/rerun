@@ -188,7 +188,8 @@
         "remote_file_write": "A scris un fișier pe #{computer}",
         "remote_transfer": "A copiat un fișier cu #{computer}",
         "remote_screen": "{action, select, look {S-a uitat la #{computer}} click {A făcut clic pe #{computer}} double_click {A făcut clic pe #{computer}} right_click {A făcut clic pe #{computer}} type {A scris pe #{computer}} key {A apăsat taste pe #{computer}} scroll {A derulat pe #{computer}} done {A returnat ecranul de pe #{computer}} other {A folosit ecranul de pe #{computer}}}",
-        "request_feature": "A redactat o cerere pentru echipa {brand}"
+        "request_feature": "A redactat o cerere pentru echipa {brand}",
+        "rerun_hub_show_published": "Afișează pagina publicată"
     },
     "activities": {
         "shell_exec": "Rulează o comandă",

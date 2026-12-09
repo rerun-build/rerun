@@ -6,7 +6,7 @@ import { withAuditCall } from '@/app/api/_services/audit.service'
 import { dispatchBoardHubTool, isBoardHubTool } from '@/app/api/_services/board-hub.service'
 import { dispatchCreateAgentHubTool, isCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
 import { dispatchForemanHubTool } from '@/app/api/_services/foreman-hub.service'
-import { dispatchHubTool } from '@/app/api/_services/services.service'
+import { dispatchHubTool } from '@/app/api/_services/hub-dispatch.service'
 import { dispatchTeamHubTool, isTeamHubTool } from '@/app/api/_services/team-hub.service'
 import { dispatchThreadHubTool, isThreadHubTool } from '@/app/api/_services/thread-hub.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
@@ -30,7 +30,7 @@ export const dynamic = 'force-dynamic'
 // or a webhook run of the foreman, which carries no brief and so no token, still reach them, as the
 // workspace. A turn whose token names a member still acts with that member's access. Its published
 // files belong to its agent row, as a coworker's to its own.
-const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published'])
+const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published'])
 
 // A coworker's run calls a tool every few seconds at most: past these, it is a loop, and it is held
 // back before it loads the hub for everyone. Counted per coworker first, so one that loops does not

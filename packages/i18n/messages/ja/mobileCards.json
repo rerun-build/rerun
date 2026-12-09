@@ -97,6 +97,7 @@
             "workspace": "{workspace}のメンバー",
             "password": "パスワードを知っている全員",
             "invited": "招待した人のみ"
-        }
+        },
+        "reload": "再読み込み"
     }
 }

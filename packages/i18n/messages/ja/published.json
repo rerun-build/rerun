@@ -137,5 +137,10 @@
         "turnOffTitle": "公開リンクをオフにしますか？",
         "turnOffDescription": "{count, plural, other {保存すると、#件の公開リンクが{workspace}のメンバー限定に切り替わります。}}",
         "turnOff": "オフにする"
+    },
+    "embed": {
+        "reload": "再読み込み",
+        "fullScreen": "全画面表示",
+        "openInTab": "新しいタブで開く"
     }
 }

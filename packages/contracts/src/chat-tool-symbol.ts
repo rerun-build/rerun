@@ -118,6 +118,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     rerun_hub_publish_file: 'globe',
     rerun_hub_unpublish_file: 'trash',
     rerun_hub_list_published: 'list',
+    rerun_hub_show_published: 'globe',
 
     task_complete: 'send',
 

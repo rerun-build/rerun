@@ -1,4 +1,4 @@
-import { cardToneOf, chatCardOf, connectCardOf, eventCardOf, publishCardOf, publishCardsByMessage, startedComputerJobOf } from '@rerun/contracts'
+import { cardToneOf, chatCardOf, connectCardOf, eventCardOf, publishCardOf, publishCardsByMessage, publishedShowsLive, startedComputerJobOf } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 // The classifiers of @rerun/contracts, read alike by the web's transcript and the mobile app's.
@@ -110,6 +110,30 @@ describe('publishCardOf', () => {
         expect(publishCardOf({ type: 'tool-rerun_hub_publish_file', state: 'input-available' })).toBeNull()
         expect(publishCardOf(done('tool-rerun_hub_publish_file', { output: { status: 'error', message: 'File not found' } }))).toBeNull()
         expect(publishCardOf(done('tool-rerun_hub_unpublish_file', { output: published }))).toBeNull()
+    })
+
+    it('draws a page a coworker brings back, marked as shown', () => {
+        const shown = { status: 'shown', slug: 'command-center', url: 'https://command-center.rerun.site/', path: 'sites/command', title: 'Command center', access: 'workspace', requestedAccess: null, message: 'Shown.' }
+        expect(publishCardOf(done('tool-rerun_hub_show_published', { output: shown }))).toEqual({ slug: 'command-center', url: 'https://command-center.rerun.site/', path: 'sites/command', title: 'Command center', access: 'workspace', requestedAccess: null, shown: true })
+        expect(publishCardOf(done('tool-rerun_hub_show_published', { output: published }))).toBeNull()
+        expect(publishCardOf(done('tool-rerun_hub_publish_file', { output: shown }))).toBeNull()
+    })
+})
+
+describe('publishedShowsLive', () => {
+    const card = (path: string, shown?: boolean) => ({ slug: 's', url: '', path, title: 't', access: 'workspace' as const, requestedAccess: null, shown })
+
+    it('draws a page or a site live, any other file as its card', () => {
+        expect(publishedShowsLive(card('x.pdf'), { kind: 'site', contentType: 'text/html' })).toBe(true)
+        expect(publishedShowsLive(card('x.pdf'), { kind: 'file', contentType: 'text/html; charset=utf-8' })).toBe(true)
+        expect(publishedShowsLive(card('x.html'), { kind: 'file', contentType: 'application/pdf' })).toBe(false)
+    })
+
+    it('guesses from the call until the link is read back', () => {
+        expect(publishedShowsLive(card('pages/pricing.html'), undefined)).toBe(true)
+        expect(publishedShowsLive(card('sites/launch'), undefined)).toBe(true)
+        expect(publishedShowsLive(card('reports/q3.pdf'), undefined)).toBe(false)
+        expect(publishedShowsLive(card('reports/q3.pdf', true), undefined)).toBe(true)
     })
 })
 

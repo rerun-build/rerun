@@ -188,7 +188,8 @@
         "remote_file_write": "Đã ghi một tệp trên #{computer}",
         "remote_transfer": "Đã sao chép một tệp với #{computer}",
         "remote_screen": "{action, select, look {Đã xem #{computer}} click {Đã bấm trên #{computer}} double_click {Đã bấm trên #{computer}} right_click {Đã bấm trên #{computer}} type {Đã gõ trên #{computer}} key {Đã nhấn phím trên #{computer}} scroll {Đã cuộn trên #{computer}} done {Đã trả lại màn hình của #{computer}} other {Đã dùng màn hình của #{computer}}}",
-        "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}"
+        "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}",
+        "rerun_hub_show_published": "Hiển thị trang đã xuất bản"
     },
     "activities": {
         "shell_exec": "Đang chạy một lệnh",

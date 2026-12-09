@@ -188,7 +188,8 @@
         "remote_file_write": "Escribió un archivo en #{computer}",
         "remote_transfer": "Copió un archivo con #{computer}",
         "remote_screen": "{action, select, look {Miró #{computer}} click {Hizo clic en #{computer}} double_click {Hizo clic en #{computer}} right_click {Hizo clic en #{computer}} type {Escribió en #{computer}} key {Pulsó teclas en #{computer}} scroll {Se desplazó en #{computer}} done {Devolvió la pantalla de #{computer}} other {Usó la pantalla de #{computer}}}",
-        "request_feature": "Redactó una solicitud para el equipo de {brand}"
+        "request_feature": "Redactó una solicitud para el equipo de {brand}",
+        "rerun_hub_show_published": "Mostrar página publicada"
     },
     "activities": {
         "shell_exec": "Ejecutando un comando",

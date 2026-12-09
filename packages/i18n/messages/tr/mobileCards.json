@@ -97,6 +97,7 @@
             "workspace": "{workspace} üyeleri",
             "password": "Parolaya sahip herkes",
             "invited": "Yalnızca davet ettiğiniz kişiler"
-        }
+        },
+        "reload": "Yeniden yükle"
     }
 }

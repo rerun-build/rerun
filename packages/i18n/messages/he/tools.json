@@ -188,7 +188,8 @@
         "remote_file_write": "כתב קובץ ב-#{computer}",
         "remote_transfer": "העתיק קובץ עם #{computer}",
         "remote_screen": "{action, select, look {הציץ ב-#{computer}} click {לחץ ב-#{computer}} double_click {לחץ ב-#{computer}} right_click {לחץ ב-#{computer}} type {הקליד ב-#{computer}} key {הקיש מקשים ב-#{computer}} scroll {גלל ב-#{computer}} done {החזיר את המסך של #{computer}} other {השתמש במסך של #{computer}}}",
-        "request_feature": "ניסח בקשה לצוות של {brand}"
+        "request_feature": "ניסח בקשה לצוות של {brand}",
+        "rerun_hub_show_published": "הצגת דף שפורסם"
     },
     "activities": {
         "shell_exec": "מריץ פקודה",

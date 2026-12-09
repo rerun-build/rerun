@@ -137,5 +137,10 @@
         "turnOffTitle": "Openbare links uitschakelen?",
         "turnOffDescription": "{count, plural, one {# openbare link gaat na het opslaan naar leden van {workspace}.} other {# openbare links gaan na het opslaan naar leden van {workspace}.}}",
         "turnOff": "Uitschakelen"
+    },
+    "embed": {
+        "reload": "Opnieuw laden",
+        "fullScreen": "Volledig scherm",
+        "openInTab": "Openen in een nieuw tabblad"
     }
 }

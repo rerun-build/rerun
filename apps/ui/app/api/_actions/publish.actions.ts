@@ -22,6 +22,7 @@ import { auditByOfCaller } from '@/app/api/_services/audit.service'
 import { publishWithThumbnail } from '@/lib/services/publish-thumbnail'
 import { getPageData, updatePageData, type PageData } from '@/lib/services/published-data'
 import type { DataGrant } from '@/lib/published/data-grants'
+import { loadPublished, memberTicketUrl } from '@/lib/published/gate'
 import type { PublishedFile } from '@/lib/services/types'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { failure, failureOf, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
@@ -65,6 +66,21 @@ export async function listWorkspacePublishedAction(): Promise<PublishedFile[]> {
 export async function getPublishedAction(slug: string): Promise<PublishedFile | null> {
     try {
         return await getPublishedInWorkspace(await reachablePublishedWorkspaceId(slug), slug)
+    } catch {
+        return null
+    }
+}
+
+// Where the chat's window loads a page: straight on its host with the member's ticket, so no page of
+// the app (and its session) ever runs inside the frame. Null when the link is gone or out of reach, and
+// where pages have no host of their own: the chat then shows the link as its card.
+export async function openPublishedFrameAction(slug: string): Promise<string | null> {
+    try {
+        const { workspaceId, actor } = await reachablePublishedLink(slug)
+        if (actor.kind !== 'user') return null
+        const entry = await loadPublished(slug)
+        if (!entry || entry.workspace_id !== workspaceId) return null
+        return memberTicketUrl(entry, actor.userId, { framed: true })
     } catch {
         return null
     }

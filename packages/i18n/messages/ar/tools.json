@@ -188,7 +188,8 @@
         "remote_file_write": "كتب ملفًا على #{computer}",
         "remote_transfer": "نسخ ملفًا مع #{computer}",
         "remote_screen": "{action, select, look {نظر إلى #{computer}} click {نقر على #{computer}} double_click {نقر على #{computer}} right_click {نقر على #{computer}} type {كتب على #{computer}} key {ضغط على مفاتيح في #{computer}} scroll {مرّر على #{computer}} done {أعاد شاشة #{computer}} other {استخدم شاشة #{computer}}}",
-        "request_feature": "صاغ طلبًا لفريق {brand}"
+        "request_feature": "صاغ طلبًا لفريق {brand}",
+        "rerun_hub_show_published": "عرض صفحة منشورة"
     },
     "activities": {
         "shell_exec": "ينفّذ أمرًا",

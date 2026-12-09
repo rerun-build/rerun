@@ -137,5 +137,10 @@
         "turnOffTitle": "Tắt liên kết công khai?",
         "turnOffDescription": "{count, plural, other {# liên kết công khai sẽ chuyển sang chỉ dành cho thành viên của {workspace} sau khi bạn lưu.}}",
         "turnOff": "Tắt"
+    },
+    "embed": {
+        "reload": "Tải lại",
+        "fullScreen": "Toàn màn hình",
+        "openInTab": "Mở trong thẻ mới"
     }
 }

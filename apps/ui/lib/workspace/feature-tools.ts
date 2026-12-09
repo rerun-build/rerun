@@ -92,6 +92,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     unpublish_page: feature('publish'),
     unpublish_file: feature('publish'),
     list_published: feature('publish'),
+    show_published: feature('publish'),
 }
 
 // Choosing a model rides along a call that is otherwise allowed: creating a coworker, a routine.

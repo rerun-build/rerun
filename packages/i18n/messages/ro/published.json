@@ -137,5 +137,10 @@
         "turnOffTitle": "Dezactivați linkurile publice?",
         "turnOffDescription": "{count, plural, one {# link public va trece la membrii {workspace} după salvare.} few {# linkuri publice vor trece la membrii {workspace} după salvare.} other {# de linkuri publice vor trece la membrii {workspace} după salvare.}}",
         "turnOff": "Dezactivați"
+    },
+    "embed": {
+        "reload": "Reîncarcă",
+        "fullScreen": "Ecran complet",
+        "openInTab": "Deschide într-o filă nouă"
     }
 }

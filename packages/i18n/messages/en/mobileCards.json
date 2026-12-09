@@ -89,6 +89,7 @@
         "copy": "Copy link",
         "copied": "Copied",
         "open": "Open",
+        "reload": "Reload",
         "updateFailed": "Could not update the link",
         "fallbackCoworker": "Your coworker",
         "fallbackWorkspace": "Workspace",

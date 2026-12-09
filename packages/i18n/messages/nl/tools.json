@@ -188,7 +188,8 @@
         "remote_file_write": "Schreef een bestand op #{computer}",
         "remote_transfer": "Kopieerde een bestand met #{computer}",
         "remote_screen": "{action, select, look {Keek naar #{computer}} click {Klikte op #{computer}} double_click {Klikte op #{computer}} right_click {Klikte op #{computer}} type {Typte op #{computer}} key {Drukte toetsen in op #{computer}} scroll {Scrolde op #{computer}} done {Gaf het scherm van #{computer} terug} other {Gebruikte het scherm van #{computer}}}",
-        "request_feature": "Schreef een verzoek voor het {brand}-team"
+        "request_feature": "Schreef een verzoek voor het {brand}-team",
+        "rerun_hub_show_published": "Gepubliceerde pagina tonen"
     },
     "activities": {
         "shell_exec": "Voert een opdracht uit",

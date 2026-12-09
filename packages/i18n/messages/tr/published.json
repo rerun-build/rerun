@@ -137,5 +137,10 @@
         "turnOffTitle": "Herkese açık bağlantılar kapatılsın mı?",
         "turnOffDescription": "{count, plural, one {Kaydettiğinizde # herkese açık bağlantı yalnızca {workspace} üyelerine açık olur.} other {Kaydettiğinizde # herkese açık bağlantı yalnızca {workspace} üyelerine açık olur.}}",
         "turnOff": "Kapat"
+    },
+    "embed": {
+        "reload": "Yeniden yükle",
+        "fullScreen": "Tam ekran",
+        "openInTab": "Yeni sekmede aç"
     }
 }

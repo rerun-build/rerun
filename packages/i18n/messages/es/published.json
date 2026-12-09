@@ -137,5 +137,10 @@
         "turnOffTitle": "¿Desactivar los enlaces públicos?",
         "turnOffDescription": "{count, plural, one {# enlace público pasará a los miembros de {workspace} al guardar.} other {# enlaces públicos pasarán a los miembros de {workspace} al guardar.}}",
         "turnOff": "Desactivar"
+    },
+    "embed": {
+        "reload": "Recargar",
+        "fullScreen": "Pantalla completa",
+        "openInTab": "Abrir en una pestaña nueva"
     }
 }

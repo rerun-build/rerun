@@ -188,7 +188,8 @@
         "remote_file_write": "在 #{computer} 上寫入了檔案",
         "remote_transfer": "與 #{computer} 複製了檔案",
         "remote_screen": "{action, select, look {查看了 #{computer}} click {點擊了 #{computer}} double_click {點擊了 #{computer}} right_click {點擊了 #{computer}} type {在 #{computer} 上輸入了} key {在 #{computer} 上按了按鍵} scroll {在 #{computer} 上捲動了} done {交還了 #{computer} 的螢幕} other {使用了 #{computer} 的螢幕}}",
-        "request_feature": "為 {brand} 團隊草擬了需求"
+        "request_feature": "為 {brand} 團隊草擬了需求",
+        "rerun_hub_show_published": "顯示已發佈頁面"
     },
     "activities": {
         "shell_exec": "正在執行指令",

@@ -14,7 +14,7 @@ const LABELLED_TOOLS = [
     'skill_delete_file', 'skill_create', 'skill_import', 'skill_edit', 'skill_update', 'skill_delete', 'skill_propose', 'skill_brain_list', 'skill_brain_join', 'skill_share', 'soul_update',
     'verbosity_set', 'tool_install', 'mcp_register', 'mcp_login', 'mcp_login_complete', 'mcp_status', 'mcp_search', 'tool_search', 'ToolSearch', 'card_table', 'card_file', 'image_generation', 'table_view_save',
     'table_view_delete', 'rerun_hub_service_search', 'rerun_hub_service_details', 'rerun_hub_service_install', 'rerun_hub_service_list_installed',
-    'rerun_hub_service_uninstall', 'rerun_hub_board_look', 'rerun_hub_board_move', 'rerun_hub_publish_file', 'rerun_hub_unpublish_file', 'rerun_hub_list_published', 'rerun_hub_search_docs',
+    'rerun_hub_service_uninstall', 'rerun_hub_board_look', 'rerun_hub_board_move', 'rerun_hub_publish_file', 'rerun_hub_unpublish_file', 'rerun_hub_list_published', 'rerun_hub_show_published', 'rerun_hub_search_docs',
     'task_complete', 'list_spaces',
     'list_agents', 'get_agent', 'create_agent', 'update_agent', 'delete_agent', 'list_ai_connections', 'set_default_model', 'set_backup_models', 'list_skills',
     'get_skill', 'upsert_skill', 'delete_skill', 'list_brain_skills', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill', 'list_schedules', 'upsert_schedule', 'run_schedule_now', 'delete_schedule', 'list_runs', 'get_run', 'cancel_run',

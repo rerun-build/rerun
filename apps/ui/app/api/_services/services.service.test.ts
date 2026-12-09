@@ -13,7 +13,8 @@ import { withServiceRole } from '@/test/service-role'
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { fetchPublic } from '@/lib/net/public-fetch'
 import { RERUN_BRAND } from '@rerun/contracts'
-import { dispatchHubTool, getServiceDetails, installService, installedFromRegistry, listCatalogServices, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
+import { dispatchHubTool } from './hub-dispatch.service'
+import { getServiceDetails, installService, installedFromRegistry, listCatalogServices, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: {}, engineAgentId: 'engine-agent' })) }))

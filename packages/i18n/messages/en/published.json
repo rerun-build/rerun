@@ -171,5 +171,10 @@
         "turnOffTitle": "Turn off public links?",
         "turnOffDescription": "{count, plural, one {# public link will switch to {workspace} members once you save.} other {# public links will switch to {workspace} members once you save.}}",
         "turnOff": "Turn off"
+    },
+    "embed": {
+        "reload": "Reload",
+        "fullScreen": "Full screen",
+        "openInTab": "Open in a new tab"
     }
 }

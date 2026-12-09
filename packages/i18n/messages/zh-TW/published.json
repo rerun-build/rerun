@@ -137,5 +137,10 @@
         "turnOffTitle": "要關閉公開連結嗎？",
         "turnOffDescription": "{count, plural, other {儲存後，# 個公開連結將改為僅限 {workspace} 的成員開啟。}}",
         "turnOff": "關閉"
+    },
+    "embed": {
+        "reload": "重新載入",
+        "fullScreen": "全螢幕",
+        "openInTab": "在新分頁中開啟"
     }
 }

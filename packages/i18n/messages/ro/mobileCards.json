@@ -97,6 +97,7 @@
             "workspace": "Membrii din {workspace}",
             "password": "Oricine are parola",
             "invited": "Doar persoanele invitate"
-        }
+        },
+        "reload": "Reîncarcă"
     }
 }

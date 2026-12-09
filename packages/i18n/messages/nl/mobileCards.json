@@ -97,6 +97,7 @@
             "workspace": "Leden van {workspace}",
             "password": "Iedereen met het wachtwoord",
             "invited": "Alleen mensen die je uitnodigt"
-        }
+        },
+        "reload": "Opnieuw laden"
     }
 }

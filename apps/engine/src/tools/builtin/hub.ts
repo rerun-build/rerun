@@ -96,6 +96,14 @@ export function hubTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({}),
             execute: () => call('list_published', {}),
         }),
+        rerun_hub_show_published: tool({
+            description:
+                'Show the user a published page live in the conversation: the real page, clickable, in a small browser window, so they use it (its buttons, forms, live data) without leaving the chat. Use it when they ask to see, open or use a page that is already published, theirs or another coworker\'s. A page you just published already shows on its own: do not call this right after rerun_hub_publish_file.',
+            inputSchema: z.object({
+                slug: z.string().describe('The slug of the page (from rerun_hub_list_published), or the URL the user gave.'),
+            }),
+            execute: ({ slug }) => call('show_published', { slug }),
+        }),
         rerun_hub_search_docs: tool({
             description:
                 boxBrand().whiteLabel

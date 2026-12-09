@@ -97,6 +97,7 @@
             "workspace": "Thành viên {workspace}",
             "password": "Bất kỳ ai có mật khẩu",
             "invited": "Chỉ những người bạn mời"
-        }
+        },
+        "reload": "Tải lại"
     }
 }

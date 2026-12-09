@@ -137,5 +137,10 @@
         "turnOffTitle": "공개 링크를 끌까요?",
         "turnOffDescription": "{count, plural, other {저장하면 공개 링크 #개가 {workspace} 멤버 전용으로 바뀌어요.}}",
         "turnOff": "끄기"
+    },
+    "embed": {
+        "reload": "새로고침",
+        "fullScreen": "전체 화면",
+        "openInTab": "새 탭에서 열기"
     }
 }

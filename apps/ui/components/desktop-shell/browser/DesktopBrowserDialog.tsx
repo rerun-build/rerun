@@ -80,7 +80,8 @@ export function DesktopBrowserDialog(props: DesktopBrowserDialogProps) {
     )
 }
 
-function AddressBar({ url, favicon, className }: { url: string; favicon?: string; className?: string }) {
+// `leading` stands in for the padlock: a page of Rerun shows who may open it instead.
+export function AddressBar({ url, favicon, leading, className }: { url: string; favicon?: string; leading?: ReactNode; className?: string }) {
     const t = useTranslations('desktopShell.browser')
     const { host, rest, secure } = splitUrl(url)
     const Glyph = secure ? LockIcon : GlobeIcon
@@ -90,17 +91,17 @@ function AddressBar({ url, favicon, className }: { url: string; favicon?: string
                 {favicon && (
                     <img src={favicon} alt="" className="size-4 shrink-0 rounded-sm" />
                 )}
-                <Glyph aria-label={secure ? t('secure') : t('notSecure')} className={cn('size-3.5 shrink-0', secure ? 'text-muted-foreground' : 'text-warning')} />
-                <span className="flex min-w-0 items-baseline">
-                    <span className="shrink-0 font-medium text-foreground">{host}</span>
-                    <span className="truncate text-muted-foreground">{rest}</span>
+                {leading ?? <Glyph aria-label={secure ? t('secure') : t('notSecure')} className={cn('size-3.5 shrink-0', secure ? 'text-muted-foreground' : 'text-warning')} />}
+                <span className="flex min-w-0 items-baseline overflow-hidden">
+                    <span className="min-w-0 truncate font-medium text-foreground">{host}</span>
+                    <span className="min-w-0 shrink-[999] truncate text-muted-foreground">{rest}</span>
                 </span>
             </div>
         </TooltipLabeled>
     )
 }
 
-function IconAction({ label, icon: Glyph, onClick, disabled, className }: { label: string; icon: typeof GlobeIcon; onClick: () => void; disabled?: boolean; className?: string }) {
+export function IconAction({ label, icon: Glyph, onClick, disabled, className }: { label: string; icon: typeof GlobeIcon; onClick: () => void; disabled?: boolean; className?: string }) {
     return (
         <TooltipLabeled label={label}>
             <Button variant="ghost" size="icon-sm" aria-label={label} onClick={onClick} disabled={disabled} className={cn('shrink-0', className)}>

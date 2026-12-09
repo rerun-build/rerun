@@ -137,5 +137,10 @@
         "turnOffTitle": "לכבות קישורים ציבוריים?",
         "turnOffDescription": "{count, plural, one {קישור ציבורי אחד יעבור לחברי {workspace} לאחר השמירה.} two {שני קישורים ציבוריים יעברו לחברי {workspace} לאחר השמירה.} other {# קישורים ציבוריים יעברו לחברי {workspace} לאחר השמירה.}}",
         "turnOff": "לכבות"
+    },
+    "embed": {
+        "reload": "טעינה מחדש",
+        "fullScreen": "מסך מלא",
+        "openInTab": "פתיחה בכרטיסייה חדשה"
     }
 }
