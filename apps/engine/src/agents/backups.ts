@@ -1,4 +1,4 @@
-import { RERUN_CONNECTION_ID, type ProviderSwitch } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, type BoxDefaultModel, type ProviderSwitch } from '@rerun/contracts'
 import { readBoxBackups } from '../connections/backups.js'
 import { isCredentialRejected } from '../connections/credential-rejections.js'
 import { isPlanLimitLatched, spentPlanWindow } from '../connections/plan-limits.js'
@@ -8,12 +8,21 @@ import { defaultModelOf, isUsable, resolveRunModel, type RunModel } from './avai
 import type { ModelOverride } from './providers.js'
 import type { LoadedAgent } from './types.js'
 
+// A coworker's own chain when it set one (empty included: it wants none), the box's otherwise. The
+// Rerun credit stays the box's switch whichever chain is read.
+export type OwnBackups = readonly BoxDefaultModel[] | null
+
+async function chainOf(own: OwnBackups): Promise<{ backups: readonly BoxDefaultModel[]; rerunCreditLastResort: boolean }> {
+    const box = await readBoxBackups()
+    return { backups: own ?? box.backups, rerunCreditLastResort: box.rerunCreditLastResort }
+}
+
 // The next model a turn can move to once the subscription it ran on is out: the listed backups in
 // their order, then the Rerun credit when the owner switched it on. A backup on a connection already
 // tried is skipped whatever its model, since the limit belongs to the subscription, and so is one whose
 // provider turned its credential away: the turn would only fail on another error.
-export async function pickBackup(tried: ReadonlySet<string>): Promise<RunModel | null> {
-    const { backups, rerunCreditLastResort } = await readBoxBackups()
+export async function pickBackup(tried: ReadonlySet<string>, own: OwnBackups): Promise<RunModel | null> {
+    const { backups, rerunCreditLastResort } = await chainOf(own)
     for (const backup of backups) {
         if (tried.has(backup.connectionId) || isPlanLimitLatched(backup.connectionId) || isCredentialRejected(backup.connectionId)) continue
         const connection = await findConnection(backup.connectionId)
@@ -26,8 +35,8 @@ export async function pickBackup(tried: ReadonlySet<string>): Promise<RunModel |
     return isUsable(rerun, model) ? { connection: rerun, provider: rerun.config.provider, model } : null
 }
 
-export async function hasBackups(): Promise<boolean> {
-    const { backups, rerunCreditLastResort } = await readBoxBackups()
+export async function hasBackups(own: OwnBackups): Promise<boolean> {
+    const { backups, rerunCreditLastResort } = await chainOf(own)
     return backups.length > 0 || rerunCreditLastResort
 }
 
@@ -37,7 +46,7 @@ export async function servedRunModel(agent: LoadedAgent, override?: ModelOverrid
     const asked = await resolveRunModel(agent, override)
     const connectionId = asked.connection?.id
     if (!connectionId || connectionId === RERUN_CONNECTION_ID || !isPlanLimitLatched(connectionId)) return { served: asked, asked, askedOut: false }
-    const backup = await pickBackup(new Set([connectionId]))
+    const backup = await pickBackup(new Set([connectionId]), agent.config.backups)
     return { served: backup ?? asked, asked, askedOut: true }
 }
 

@@ -4,7 +4,7 @@ import { configPath } from '../config/paths.js'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { withAgentLock } from '../agents/lock.js'
 import { writeAgentConfig } from '../agents/config-write.js'
-import { agentConfigSchema } from '../agents/types.js'
+import { agentConfigSchema, type AgentConfig } from '../agents/types.js'
 import { clearScheduleModel, listSchedules } from '../schedules/loader.js'
 import { clearTriggerModel, listTriggers } from '../triggers/loader.js'
 import { clearBoxDefault, readBoxDefault } from './default.js'
@@ -31,6 +31,13 @@ export async function connectionUsage(id: string): Promise<ConnectionUsage> {
     return usage
 }
 
+// A chain the delete leaves empty follows the box again: nobody chose to have no backup at all.
+function withoutConnection(backups: AgentConfig['backups'], id: string): AgentConfig['backups'] {
+    if (!backups) return null
+    const kept = backups.filter(backup => backup.connectionId !== id)
+    return kept.length === backups.length ? backups : kept.length > 0 ? kept : null
+}
+
 // Cuts every pointer to a connection before it is removed, so the delete never has to refuse.
 // `null` on all three fields is the one setting that means "run whatever the box runs", and the
 // resolution ladder in `agents/availability.ts` answers for them from there.
@@ -41,10 +48,11 @@ export async function releaseConnection(id: string): Promise<ConnectionUsage> {
     const usage = await connectionUsage(id)
     for (const agentId of await listAgentIdsOnDisk()) {
         const config = await readAgentConfig(agentId)
-        if (config.connectionId === id) {
+        if (config.connectionId === id || config.backups?.some(backup => backup.connectionId === id)) {
             await withAgentLock(agentId, async () => {
                 const current = await readAgentConfig(agentId)
-                await writeAgentConfig(agentId, { ...current, connectionId: null, provider: null, model: null })
+                const pin = current.connectionId === id ? { connectionId: null, provider: null, model: null } : {}
+                await writeAgentConfig(agentId, { ...current, ...pin, backups: withoutConnection(current.backups, id) })
             })
         }
         for (const schedule of await listSchedules(agentId)) {

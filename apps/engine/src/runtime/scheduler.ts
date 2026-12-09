@@ -50,7 +50,7 @@ export async function fireSchedule(agentId: string, schedule: Schedule, opts?: {
     // Resolved before markFired so a budget or subscription skip leaves the schedule due: it resumes
     // on the first tick after the latch clears, with no session, no run and no notification meanwhile.
     const override = await automationModel(agent, schedule, 'schedule')
-    if (!opts?.manual) await refuseLatchedAutomation(override)
+    if (!opts?.manual) await refuseLatchedAutomation(override, agent.config.backups)
     // Stamped before the launch, not after: a schedule whose run preparation keeps throwing would
     // otherwise stay due forever and re-fire on every 30s tick. The trade-off is at-most-once — a
     // crash mid-run costs that occurrence instead of replaying work that may already be done.

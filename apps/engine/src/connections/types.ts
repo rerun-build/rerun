@@ -1,6 +1,6 @@
 import type { ConnectionConfig } from '@rerun/contracts'
 
-export { connectionConfigSchema, RERUN_CONNECTION_ID } from '@rerun/contracts'
+export { connectionConfigSchema } from '@rerun/contracts'
 export type { ConnectionConfig, ConnectionSummary } from '@rerun/contracts'
 
 // The credentials live in `env`, never in `config` — nothing that reaches the API carries them.

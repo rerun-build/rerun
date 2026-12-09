@@ -5,7 +5,7 @@ import { findConnection, getConnection, listConnections } from '../../connection
 import { assertConnectionDeletable, createConnection, deleteConnection, patchConnection, updateConnectionKeys } from '../../connections/store.js'
 import { connectionUsage, releaseConnection } from '../../connections/release.js'
 import { clearBoxDefault, readBoxDefault, writeBoxDefault } from '../../connections/default.js'
-import { dropConnectionBackups, readBoxBackups, writeBoxBackups } from '../../connections/backups.js'
+import { dropConnectionBackups, readBoxBackups, refuseBackupChain, writeBoxBackups } from '../../connections/backups.js'
 import { servesModel } from '../../connections/resolve.js'
 import { defaultModelOf, repairBoxDefault } from '../../agents/availability.js'
 import { refreshRerunCatalog, rerunCatalog } from '../../agents/rerun-upstream.js'
@@ -19,7 +19,6 @@ import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refr
 import type { LoadedConnection } from '../../connections/types.js'
 import { sendNotification } from '../../runtime/notify.js'
 import { logger } from '../../lib/logger.js'
-import { productText } from '../../brand/brand.js'
 
 export const connectionRoutes = new Hono()
 
@@ -70,16 +69,8 @@ connectionRoutes.delete('/default', async c => {
 // The whole list at once: the order is the setting, so a reorder is a write of the list.
 connectionRoutes.put('/backups', async c => {
     const next = boxBackupsSchema.parse(await c.req.json())
-    const seen = new Set<string>()
-    for (const { connectionId, model } of next.backups) {
-        if (connectionId === RERUN_CONNECTION_ID) return c.json({ error: productText('The Rerun credit is its own switch, not a backup') }, 400)
-        const key = `${connectionId}\n${model}`
-        if (seen.has(key)) return c.json({ error: `${model} is already a backup` }, 400)
-        seen.add(key)
-        const connection = await findConnection(connectionId)
-        if (!connection) return c.json({ error: 'connection not found' }, 404)
-        if (!servesModel(connection, model)) return c.json({ error: `This connection does not offer ${model}` }, 400)
-    }
+    const refused = await refuseBackupChain(next.backups)
+    if (refused) return c.json({ error: refused.error }, refused.status)
     return c.json(await writeBoxBackups(next))
 })
 

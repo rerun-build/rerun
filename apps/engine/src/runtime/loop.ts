@@ -330,7 +330,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             // A turn that failed mid-flight still said things worth keeping; without this the user
             // loses everything the agent had already produced.
             await writeSidecar(await storeSwitches(await storeMessages(canonicalizeHitlNames(settlement.messages ?? []))))
-            const backup = errorCode === RUN_ERROR_CODES.usageLimit && state.connection && !controller.signal.aborted ? await pickBackup(tried) : null
+            const backup = errorCode === RUN_ERROR_CODES.usageLimit && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups) : null
             if (backup) return handOver(backup)
             // No backup to take over: a plan that refills on its own is waited for rather than failed on.
             // Credits or a spend cap that ran out do not come back with the plan's window.

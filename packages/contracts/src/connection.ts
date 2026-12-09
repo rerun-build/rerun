@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { RERUN_MODELS, providerSchema, type Provider } from './agent.js'
+import { MAX_BOX_BACKUPS, RERUN_MODELS, boxDefaultModelSchema, providerSchema, type Provider } from './agent.js'
 import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type ProviderModel } from './opencode.js'
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
@@ -123,14 +123,6 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     organizationCatalog: z.array(organizationCatalogModelSchema).optional(),
 })
 export type ConnectionSummary = z.infer<typeof connectionSummarySchema>
-
-// The pair a box runs when an agent names no model of its own. One record for the whole box rather
-// than a flag on each connection.json: "exactly one of them is true" is an invariant nothing can
-// hold across N independent writes, and the default is a pair anyway.
-export const boxDefaultModelSchema = z.object({ connectionId: z.string(), model: z.string() })
-export type BoxDefaultModel = z.infer<typeof boxDefaultModelSchema>
-
-export const MAX_BOX_BACKUPS = 5
 
 // Where a run goes when the subscription it runs on hits its usage limit, in order. The Rerun credit
 // is never one of them: spending it is its own switch, tried only once every listed plan is out.
@@ -374,6 +366,9 @@ export const agentModelsSchema = z.object({
     // What it runs today, pin or box default; null on an engine too old to say.
     resolved: modelChoiceSchema.nullable(),
     boxDefault: modelChoiceSchema.nullable(),
+    // Where its runs move, in order, once their subscription is out: its own chain, or the workspace's
+    // it follows; then the Rerun credit when the workspace switched it on. Absent from an older hub.
+    backups: z.object({ own: z.boolean(), chain: z.array(modelChoiceSchema), rerunCredit: z.boolean() }).optional(),
 })
 export type AgentModels = z.infer<typeof agentModelsSchema>
 

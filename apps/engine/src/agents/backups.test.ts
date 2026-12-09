@@ -26,7 +26,7 @@ vi.mock('./availability.js', () => ({
     resolveRunModel: async () => null,
 }))
 
-const { pickBackup, switchOpeningTurn, limitReached } = await import('./backups.js')
+const { hasBackups, pickBackup, switchOpeningTurn, limitReached } = await import('./backups.js')
 const { forgetCredentialRejected, recordCredentialRejected } = await import('../connections/credential-rejections.js')
 
 function connect(id: string, usable = true, provider = 'claude') {
@@ -41,7 +41,7 @@ describe('pickBackup', () => {
         state.latched = new Set(['latched'])
         state.backups = { backups: ['tried', 'latched', 'broken', 'ok', 'later'].map(connectionId => ({ connectionId, model: 'm' })), rerunCreditLastResort: false }
 
-        expect(await pickBackup(new Set(['tried']))).toMatchObject({ connection: { id: 'ok' }, model: 'm' })
+        expect(await pickBackup(new Set(['tried']), null)).toMatchObject({ connection: { id: 'ok' }, model: 'm' })
     })
 
     it('skips a backup whose provider turned its key away, until it is renewed', async () => {
@@ -50,24 +50,48 @@ describe('pickBackup', () => {
         state.backups = { backups: ['refused', 'ok'].map(connectionId => ({ connectionId, model: 'm' })), rerunCreditLastResort: false }
 
         recordCredentialRejected('refused')
-        expect(await pickBackup(new Set())).toMatchObject({ connection: { id: 'ok' } })
+        expect(await pickBackup(new Set(), null)).toMatchObject({ connection: { id: 'ok' } })
 
         forgetCredentialRejected('refused')
-        expect(await pickBackup(new Set())).toMatchObject({ connection: { id: 'refused' } })
+        expect(await pickBackup(new Set(), null)).toMatchObject({ connection: { id: 'refused' } })
     })
 
     it('falls back on the Rerun credit only when it is switched on and the budget is not spent', async () => {
         connect('rerun', true, 'rerun')
         state.latched = new Set()
         state.backups = { backups: [], rerunCreditLastResort: false }
-        expect(await pickBackup(new Set())).toBeNull()
+        expect(await pickBackup(new Set(), null)).toBeNull()
 
         state.backups = { backups: [], rerunCreditLastResort: true }
-        expect(await pickBackup(new Set())).toMatchObject({ connection: { id: 'rerun' }, model: 'rerun-max' })
+        expect(await pickBackup(new Set(), null)).toMatchObject({ connection: { id: 'rerun' }, model: 'rerun-max' })
 
         state.budgetLatched = true
-        expect(await pickBackup(new Set())).toBeNull()
+        expect(await pickBackup(new Set(), null)).toBeNull()
         state.budgetLatched = false
+    })
+})
+
+describe('a coworker with its own chain', () => {
+    it('moves along its own chain rather than the box one', async () => {
+        for (const id of ['box', 'own']) connect(id)
+        state.latched = new Set()
+        state.backups = { backups: [{ connectionId: 'box', model: 'luna' }], rerunCreditLastResort: false }
+
+        expect(await pickBackup(new Set(), [{ connectionId: 'own', model: 'sol' }])).toMatchObject({ connection: { id: 'own' }, model: 'sol' })
+        expect(await pickBackup(new Set(), null)).toMatchObject({ connection: { id: 'box' }, model: 'luna' })
+    })
+
+    it('takes no box backup when it chose none, but still the Rerun credit the box switched on', async () => {
+        connect('box')
+        connect('rerun', true, 'rerun')
+        state.latched = new Set()
+        state.backups = { backups: [{ connectionId: 'box', model: 'luna' }], rerunCreditLastResort: false }
+        expect(await pickBackup(new Set(), [])).toBeNull()
+        expect(await hasBackups([])).toBe(false)
+
+        state.backups = { backups: [{ connectionId: 'box', model: 'luna' }], rerunCreditLastResort: true }
+        expect(await pickBackup(new Set(), [])).toMatchObject({ connection: { id: 'rerun' } })
+        expect(await hasBackups([])).toBe(true)
     })
 })
 

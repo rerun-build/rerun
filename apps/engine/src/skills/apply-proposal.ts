@@ -90,7 +90,7 @@ async function freeWriter(agent: LoadedAgent, writer: LoadedAgent, picked: Loade
     const spentId = writer.resolved.connection!.id
     if (picked && takesOver(picked.resolved, spentId, true)) return picked
     if (takesOver(agent.resolved, spentId, false)) return agent
-    const backup = await pickBackup(new Set([spentId]))
+    const backup = await pickBackup(new Set([spentId]), agent.config.backups)
     return backup ? { ...agent, resolved: backup } : writer
 }
 

@@ -83,7 +83,7 @@ async function createClaude(name = 'Claude Clement'): Promise<Summary> {
     return (await res.json()) as Summary
 }
 
-async function writeAgent(id: string, pair: { connectionId: string | null; provider: string | null; model: string | null }): Promise<void> {
+async function writeAgent(id: string, pair: { connectionId: string | null; provider: string | null; model: string | null; backups?: Array<{ connectionId: string; model: string }> | null }): Promise<void> {
     await mkdir(agentDir(id), { recursive: true })
     await writeFile(configPath(id), JSON.stringify({ name: id, description: '', ...pair, tools: {}, mcpServers: [], selfImprovement: {} }), 'utf8')
 }
@@ -539,5 +539,36 @@ describe('backup models', () => {
         await put('/backups', { backups: [{ connectionId: first.id, model: 'opus' }, { connectionId: second.id, model: 'sonnet' }], rerunCreditLastResort: true })
         expect((await connectionRoutes.request(`/${first.id}`, { method: 'DELETE' })).status).toBe(200)
         expect(await readBoxBackups()).toEqual({ backups: [{ connectionId: second.id, model: 'sonnet' }], rerunCreditLastResort: true })
+    })
+
+    it("drops a deleted connection from each coworker's own chain, and a chain it empties follows the box again", async () => {
+        const first = await createClaude('First')
+        const second = await createClaude('Second')
+        await writeAgent('mixed', { connectionId: null, provider: null, model: null, backups: [{ connectionId: first.id, model: 'opus' }, { connectionId: second.id, model: 'sonnet' }] })
+        await writeAgent('only', { connectionId: null, provider: null, model: null, backups: [{ connectionId: first.id, model: 'opus' }] })
+        await writeAgent('none', { connectionId: null, provider: null, model: null, backups: [] })
+
+        expect((await connectionRoutes.request(`/${first.id}`, { method: 'DELETE' })).status).toBe(200)
+
+        expect((await readAgent('mixed')).backups).toEqual([{ connectionId: second.id, model: 'sonnet' }])
+        expect((await readAgent('only')).backups).toBeNull()
+        expect((await readAgent('none')).backups).toEqual([])
+    })
+
+    it("checks a coworker's own chain with the rules of the box's", async () => {
+        const created = await createClaude()
+        await writeAgent('own', { connectionId: null, provider: null, model: null })
+        const app = createServer()
+        const patchAgent = (backups: unknown) => app.request('/agents/own', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ backups }) })
+
+        expect((await patchAgent([{ connectionId: RERUN_CONNECTION_ID, model: 'rerun' }])).status).toBe(400)
+        expect((await patchAgent([{ connectionId: created.id, model: 'opus' }, { connectionId: created.id, model: 'opus' }])).status).toBe(400)
+        expect((await patchAgent([{ connectionId: created.id, model: 'haiku' }])).status).toBe(400)
+        expect((await patchAgent([{ connectionId: 'nope', model: 'opus' }])).status).toBe(404)
+        expect((await readAgent('own')).backups).toBeUndefined()
+
+        const saved = (await (await patchAgent([{ connectionId: created.id, model: 'sonnet' }])).json()) as { config: { backups: unknown } }
+        expect(saved.config.backups).toEqual([{ connectionId: created.id, model: 'sonnet' }])
+        expect(((await (await patchAgent(null)).json()) as { config: { backups: unknown } }).config.backups).toBeNull()
     })
 })

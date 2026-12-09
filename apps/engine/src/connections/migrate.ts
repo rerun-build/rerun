@@ -1,5 +1,5 @@
 import { mkdir } from 'node:fs/promises'
-import { canonicalModelId, canonicalModelIds, type Provider } from '@rerun/contracts'
+import { canonicalModelId, canonicalModelIds, type BoxDefaultModel, type Provider } from '@rerun/contracts'
 import { connectionsDir } from '../config/paths.js'
 import { listAgentIdsOnDisk, readAgentConfig } from '../agents/loader.js'
 import { withAgentLock } from '../agents/lock.js'
@@ -61,9 +61,10 @@ async function renameAliasedPins(): Promise<void> {
             await withAgentLock(agentId, async () => {
                 const config = await readAgentConfig(agentId)
                 const model = await renamedPin(config)
-                if (!model) return
-                await writeAgentConfig(agentId, { ...config, model })
-                logger.info({ agent: agentId, from: config.model, to: model }, 'renamed aliased model on agent')
+                const backups = config.backups && (await renamedBackups(config.backups))
+                if (!model && !backups) return
+                await writeAgentConfig(agentId, { ...config, ...(model ? { model } : {}), ...(backups ? { backups } : {}) })
+                if (model) logger.info({ agent: agentId, from: config.model, to: model }, 'renamed aliased model on agent')
             })
             for (const schedule of await listSchedules(agentId)) {
                 const model = await renamedPin(schedule)
@@ -79,8 +80,14 @@ async function renameAliasedPins(): Promise<void> {
     }
 
     const current = await readBoxBackups()
-    const backups = await Promise.all(current.backups.map(async backup => ({ ...backup, model: canonicalModelId(backup.model, await connectionProvider(backup.connectionId)) })))
-    if (backups.some((backup, i) => backup.model !== current.backups[i].model)) await writeBoxBackups({ ...current, backups })
+    const backups = await renamedBackups(current.backups)
+    if (backups) await writeBoxBackups({ ...current, backups })
+}
+
+// The chain with today's ids, or null when it already names them.
+async function renamedBackups(chain: readonly BoxDefaultModel[]): Promise<BoxDefaultModel[] | null> {
+    const backups = await Promise.all(chain.map(async backup => ({ ...backup, model: canonicalModelId(backup.model, await connectionProvider(backup.connectionId)) })))
+    return backups.some((backup, i) => backup.model !== chain[i].model) ? backups : null
 }
 
 // Brings the connections in line with today's code on every boot, after the migration ladder:

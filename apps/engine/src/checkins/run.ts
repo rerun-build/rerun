@@ -54,7 +54,8 @@ function modelOf(foreman: LoadedAgent, schedule: Promised | undefined): Promise<
 // Asked before a promise is stamped as fired, so one the credit or the subscription holds back stays
 // due like any schedule.
 export async function refuseLatchedCheckin(schedule: Promised): Promise<void> {
-    await refuseLatchedAutomation(await modelOf(await getAgent(FOREMAN_AGENT_ID), schedule))
+    const foreman = await getAgent(FOREMAN_AGENT_ID)
+    await refuseLatchedAutomation(await modelOf(foreman, schedule), foreman.config.backups)
 }
 
 async function launch(reason: CheckinReason, schedule: Promised | undefined, manual: boolean): Promise<StartedCheckin> {
@@ -65,7 +66,7 @@ async function launch(reason: CheckinReason, schedule: Promised | undefined, man
     const override = await modelOf(foreman, schedule)
     // Nobody asked for an automatic one: it waits for the credit or the subscription to come back,
     // with nothing created meanwhile. Someone who pressed the button is told why instead.
-    if (!manual) await refuseLatchedAutomation(override)
+    if (!manual) await refuseLatchedAutomation(override, foreman.config.backups)
 
     const [brief, members, reports] = await Promise.all([fetchCheckinBrief(reason), listMembers().catch(() => []), listReports().catch(() => [])])
     const session = await createSession(FOREMAN_AGENT_ID, `${CHECKIN_SLUG}: ${slug}`, undefined, 'schedule')

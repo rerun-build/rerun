@@ -2279,6 +2279,27 @@
                                             "properties": {
                                                 "config": {
                                                     "properties": {
+                                                        "backups": {
+                                                            "default": null,
+                                                            "items": {
+                                                                "properties": {
+                                                                    "connectionId": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "model": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "connectionId",
+                                                                    "model"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "maxItems": 5,
+                                                            "nullable": true,
+                                                            "type": "array"
+                                                        },
                                                         "browserAllowedSites": {
                                                             "default": [],
                                                             "items": {
@@ -3855,6 +3876,40 @@
                             "application/json": {
                                 "schema": {
                                     "properties": {
+                                        "backups": {
+                                            "properties": {
+                                                "chain": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "connectionId": {
+                                                                "type": "string"
+                                                            },
+                                                            "model": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "connectionId",
+                                                            "model"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "own": {
+                                                    "type": "boolean"
+                                                },
+                                                "rerunCredit": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "own",
+                                                "chain",
+                                                "rerunCredit"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "boxDefault": {
                                             "nullable": true,
                                             "properties": {

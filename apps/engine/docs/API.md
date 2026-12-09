@@ -123,7 +123,8 @@ version the folder is at against the one this build takes it to.
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
-  its card connects the apps to, the hub's id that `get_team_status` gives), and `desktop`
+  its card connects the apps to, the hub's id that `get_team_status` gives), `agent.backups` (an agent's
+  config keeps its own `backups`, see [`PATCH /agents/:id`](#patch-agentsid)), and `desktop`
   only when the desktop packages are installed.
 - `commit` is the short commit of the build, `null` when unknown. `layout` is `release`,
   `monorepo` or `image`. `lastUpdate` is what the last `rerun update` did (`status` `running`,
@@ -476,7 +477,9 @@ written at once, so a reorder is a `PUT` of the new order.
 
 Up to 5 backups. `400` for the `rerun` connection (the credit is the `rerunCreditLastResort` switch,
 tried only once every listed backup is out), a duplicate pair or a model the connection does not
-offer; `404` for an unknown connection. Deleting a connection drops its backups.
+offer; `404` for an unknown connection. Deleting a connection drops its backups. A coworker may
+keep a chain of its own instead (`backups` in its config, see [`PATCH /agents/:id`](#patch-agentsid));
+the `rerunCreditLastResort` switch stays this one's for every coworker.
 
 When a run fails on a usage limit and a backup is free (not the subscription that ran out, not
 itself at its limit, usable), the same run carries on there: same run id, same stream, the user
@@ -746,6 +749,13 @@ The `resolved*` fields are what the engine would actually run this agent on once
 ### `PATCH /agents/:id`
 
 Partially update `config.json` and hot-reload the agent. Body = any subset of `config` fields, plus `soul` and `install`. The nested `tools`, `selfImprovement` and `setup` objects are deep-merged, so you can toggle a single flag without resetting the others. `mcpServers` is refused here (`400`): use `PATCH /agents/:id/mcp-servers`. A `timezone` Intl cannot read is refused (`400`). A `pinnedDisplay` that is not `:N` (or null) is refused (`400`).
+
+`backups` is the coworker's own chain of backup models, checked with the rules of
+[`PUT /connections/backups`](#put-connectionsbackups) (`400` for the `rerun` connection, a duplicate or a
+model the connection does not offer, `404` for an unknown connection, up to 5). `null`, the default,
+follows the engine's chain; `[]` gives the coworker no backup of its own, only the Rerun credit when
+`rerunCreditLastResort` is on. Deleting a connection drops it from every chain, and a chain left empty
+goes back to `null`. An exported or imported coworker starts on `null`.
 
 ```json
 { "model": "claude-opus-4-8", "tools": { "shell": false } }

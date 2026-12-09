@@ -370,6 +370,40 @@ describe('a turn whose subscription runs out moves to a backup', () => {
         expect(stuck.outcome).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
         expect(storedSwitches(await listMessages(id, first.sessionId)).map(change => change?.kind)).toEqual(['switch'])
     })
+
+    it('moves each coworker along its own chain when they both run out on the same subscription', async () => {
+        const runOut = async (agentId: string, backups: Array<{ connectionId: string; model: string }>) => {
+            await mkdir(agentDir(agentId), { recursive: true })
+            await writeAgentConfig(agentId, agentConfigSchema.parse({ name: agentId, connectionId: primary, provider: 'anthropic', model: 'claude-opus-4-8', backups }))
+            const session = (await createSession(agentId, 'draft the report')).id
+            // Each one runs into the limit itself rather than finding the subscription already out.
+            clearPlanLimitLatch(primary)
+            const run = await runAgent(await getAgent(agentId), session, 'draft the report', undefined, undefined, undefined, { source: 'chat' })
+            const attempts = await chain(run)
+            return { outcome: await run.settled, attempts, rows: await listMessages(agentId, session) }
+        }
+        answers.set(primary, 'limit')
+
+        const developer = await runOut('developer', [{ connectionId: second, model: 'claude-opus-4-8' }])
+        const writer = await runOut('writer', [{ connectionId: backup, model: 'claude-sonnet-4-8' }])
+
+        expect(developer.outcome.kind).toBe('done')
+        expect(developer.attempts[1]).toMatchObject({ providerSwitch: { to: { connectionId: second, model: 'claude-opus-4-8' } } })
+        expect(writer.outcome.kind).toBe('done')
+        expect(writer.attempts[1]).toMatchObject({ providerSwitch: { to: { connectionId: backup, model: 'claude-sonnet-4-8' } } })
+        expect(writer.rows.at(-1)?.contentJson).toContain('answered by claude-sonnet-4-8')
+    })
+
+    it('ends the turn on the limit for a coworker that chose no backup, whatever the box lists', async () => {
+        await mkdir(agentDir('nobackup'), { recursive: true })
+        await writeAgentConfig('nobackup', agentConfigSchema.parse({ name: 'nobackup', connectionId: primary, provider: 'anthropic', model: 'claude-opus-4-8', backups: [] }))
+        answers.set(primary, 'limit')
+
+        const session = (await createSession('nobackup', 'draft the report')).id
+        const run = await runAgent(await getAgent('nobackup'), session, 'draft the report', undefined, undefined, undefined, { source: 'chat' })
+
+        expect(await run.settled).toMatchObject({ kind: 'error', errorCode: 'provider_usage_limit' })
+    })
 })
 
 describe('a turn whose subscription runs out with no backup waits for the plan to come back', () => {

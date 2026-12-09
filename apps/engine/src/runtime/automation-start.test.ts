@@ -9,13 +9,15 @@ process.env.RERUN_LOG_LEVEL = 'fatal'
 const state = vi.hoisted(() => ({
     backupFree: false,
     backupAsked: [] as string[][],
+    ownAsked: [] as unknown[],
     sessions: [] as Array<{ agentId: string; title: string; source: string }>,
     sent: [] as Array<Record<string, unknown>>,
 }))
 
 vi.mock('../agents/backups.js', () => ({
-    pickBackup: async (tried: ReadonlySet<string>) => {
+    pickBackup: async (tried: ReadonlySet<string>, own: unknown) => {
         state.backupAsked.push([...tried])
+        state.ownAsked.push(own)
         return state.backupFree ? { connection: { id: 'codex-sub' }, provider: 'codex', model: 'gpt-6-sol' } : null
     },
 }))
@@ -42,41 +44,50 @@ afterEach(() => {
     clearPlanLimitLatch('claude-sub')
     state.backupFree = false
     state.backupAsked = []
+    state.ownAsked = []
     state.sessions = []
     state.sent = []
 })
 
 describe('refuseLatchedAutomation', () => {
     it('lets a run start when nothing is latched', async () => {
-        await expect(refuseLatchedAutomation({ provider: 'rerun', model: 'm' })).resolves.toBeUndefined()
-        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' })).resolves.toBeUndefined()
+        await expect(refuseLatchedAutomation({ provider: 'rerun', model: 'm' }, null)).resolves.toBeUndefined()
+        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' }, null)).resolves.toBeUndefined()
     })
 
     it('refuses a run on the Rerun models while the budget is latched, with a 402', async () => {
         armBudgetLatch()
-        await expect(refuseLatchedAutomation({ provider: 'rerun', model: 'm' })).rejects.toMatchObject({ status: 402, code: 'budget_latched' })
+        await expect(refuseLatchedAutomation({ provider: 'rerun', model: 'm' }, null)).rejects.toMatchObject({ status: 402, code: 'budget_latched' })
     })
 
     it('lets a run on its own key through while the budget is latched', async () => {
         armBudgetLatch()
-        await expect(refuseLatchedAutomation({ provider: 'anthropic', connectionId: 'own-key', model: 'm' })).resolves.toBeUndefined()
+        await expect(refuseLatchedAutomation({ provider: 'anthropic', connectionId: 'own-key', model: 'm' }, null)).resolves.toBeUndefined()
     })
 
     it('refuses a run on a spent subscription with no backup free, with a 429', async () => {
         armPlanLimitLatch('claude-sub')
-        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' })).rejects.toMatchObject({ status: 429, code: 'subscription_limited' })
+        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' }, null)).rejects.toMatchObject({ status: 429, code: 'subscription_limited' })
         expect(state.backupAsked).toEqual([['claude-sub']])
     })
 
     it('lets a run on a spent subscription start when a backup is free', async () => {
         armPlanLimitLatch('claude-sub')
         state.backupFree = true
-        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' })).resolves.toBeUndefined()
+        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' }, null)).resolves.toBeUndefined()
+    })
+
+    it("looks for the backup along the coworker's own chain", async () => {
+        armPlanLimitLatch('claude-sub')
+        state.backupFree = true
+        const own = [{ connectionId: 'codex-sub', model: 'gpt-6-sol' }]
+        await refuseLatchedAutomation({ provider: 'claude', connectionId: 'claude-sub', model: 'opus' }, own)
+        expect(state.ownAsked).toEqual([own])
     })
 
     it('asks for no backup when the subscription is not the latched one', async () => {
         armPlanLimitLatch('claude-sub')
-        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'other-sub', model: 'opus' })).resolves.toBeUndefined()
+        await expect(refuseLatchedAutomation({ provider: 'claude', connectionId: 'other-sub', model: 'opus' }, null)).resolves.toBeUndefined()
         expect(state.backupAsked).toEqual([])
     })
 })

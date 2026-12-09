@@ -155,9 +155,10 @@ async function readConfig(staging: string, id: string, name: string, displayName
     // copy exactly where an agent created from scratch starts.
     // Spending credit without asking and creating coworkers are the source owner's choices for their
     // own workspace: the copy waits for its new owner, whatever an archive made before the scrub
-    // says. A pinned display names a screen of the author's machine.
+    // says. A pinned display names a screen of the author's machine, and its own backups connections
+    // of the author's box.
     return rebindAgentId(
-        { ...parsed, kind: 'user', name, displayName: displayName || parsed.displayName, setup, connectionId: null, provider: null, model: null, effort: null, paidDataAlwaysAllow: false, pinnedDisplay: null, tools: { ...parsed.tools, createAgent: false } },
+        { ...parsed, kind: 'user', name, displayName: displayName || parsed.displayName, setup, connectionId: null, provider: null, model: null, effort: null, paidDataAlwaysAllow: false, pinnedDisplay: null, backups: null, tools: { ...parsed.tools, createAgent: false } },
         id,
     )
 }

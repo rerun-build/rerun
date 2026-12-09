@@ -165,6 +165,14 @@ export type Proactive = z.infer<typeof proactiveSchema>
 
 export const PINNED_DISPLAY_PATTERN = /^:\d+$/
 
+// The pair a box runs when an agent names no model of its own. One record for the whole box rather
+// than a flag on each connection.json: "exactly one of them is true" is an invariant nothing can
+// hold across N independent writes, and the default is a pair anyway.
+export const boxDefaultModelSchema = z.object({ connectionId: z.string(), model: z.string() })
+export type BoxDefaultModel = z.infer<typeof boxDefaultModelSchema>
+
+export const MAX_BOX_BACKUPS = 5
+
 export const agentConfigSchema = z.object({
     name: z.string(),
     // `foreman` is the one built-in agent each engine writes for itself at boot. Never settable
@@ -217,6 +225,9 @@ export const agentConfigSchema = z.object({
     // Every visit of its browser starts from a throwaway profile, without the cookies and sign-ins its own
     // profile keeps, which stays untouched. A call of browser_navigate may still say otherwise.
     browserFreshSession: z.boolean().default(false),
+    // Where its runs go once the subscription they run on is out, in order. Null follows the box's chain;
+    // an empty list gives it none of its own. The Rerun credit stays the box's switch either way.
+    backups: z.array(boxDefaultModelSchema).max(MAX_BOX_BACKUPS).nullable().default(null),
     proactive: proactiveSchema.prefault({}),
     // A self-hosted setting: the X display this agent always draws on (":0", the machine's own
     // screen, or a fixed ":N" the engine starts an Xvfb on). Null takes the engine's DISPLAY, or an

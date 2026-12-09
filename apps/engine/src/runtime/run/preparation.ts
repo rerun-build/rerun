@@ -84,7 +84,7 @@ async function unansweredRepeatId(agentId: string, sessionId: string, userText: 
 async function servedOpening(state: AttemptState, { baseAgent, override, sessionId, onBackup }: AttemptSetup): Promise<RunModel> {
     const { served, asked, askedOut } = await servedRunModel(baseAgent, override)
     if (served !== asked) state.runOverride = onBackup(served)
-    if (served !== asked || (await hasBackups())) {
+    if (served !== asked || (await hasBackups(baseAgent.config.backups))) {
         const last = await lastProviderSwitch(baseAgent.id, sessionId).catch(() => null)
         state.providerSwitch = switchOpeningTurn(asked, served, last, askedOut)
         if (state.providerSwitch) state.unstoredSwitches.push(state.providerSwitch)

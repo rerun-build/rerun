@@ -1,6 +1,6 @@
 import type { SessionRow } from '../db/schema.js'
 import type { ModelOverride } from '../agents/providers.js'
-import { pickBackup } from '../agents/backups.js'
+import { pickBackup, type OwnBackups } from '../agents/backups.js'
 import { isPlanLimitLatched } from '../connections/plan-limits.js'
 import { createSession } from '../db/repos/sessions.js'
 import { budgetExhausted, subscriptionLimited } from '../lib/errors.js'
@@ -16,9 +16,9 @@ export function refuseSpentBudget(override: ModelOverride): void {
 // again, so neither starts on a subscription that ran out, unless a backup is free for the run to move
 // to. A webhook call and a held message only check the budget: nothing would bring them back, so
 // their run starts and waits for the plan (`pausesOnLimit`).
-export async function refuseLatchedAutomation(override: ModelOverride): Promise<void> {
+export async function refuseLatchedAutomation(override: ModelOverride, own: OwnBackups): Promise<void> {
     refuseSpentBudget(override)
-    if (override.connectionId && isPlanLimitLatched(override.connectionId) && !(await pickBackup(new Set([override.connectionId])))) throw subscriptionLimited()
+    if (override.connectionId && isPlanLimitLatched(override.connectionId) && !(await pickBackup(new Set([override.connectionId]), own))) throw subscriptionLimited()
 }
 
 type AutomationSource = 'schedule' | 'trigger'
