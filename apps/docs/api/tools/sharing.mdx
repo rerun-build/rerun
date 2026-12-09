@@ -68,7 +68,7 @@ Returns `shareId`, `url`, the `include` actually applied, `reused`, `warnings` a
 Three behaviours worth knowing before the first call:
 
 - **The confirmation is about data, not about sharing.** Sending a coworker needs no ceremony. Sending someone's memories, database or files out of the workspace does, so the second case comes back as a tool error until you call again with `confirm: true`. Ask the account owner first: that is the point of the gate.
-- **Calling it twice is free.** The same coworker with the same `include` and a link that is still alive hands back the existing link with `reused: true`, rather than taking a second snapshot.
+- **Calling it twice is free.** The same coworker with the same `include` and a link that is still alive hands back the existing link with `reused: true`, rather than taking a second snapshot. Once what the link's card shows has changed (an app added, connected or not, a skill, a scheduled task, a webhook, a tool, a key to fill in, or data the link carries), the call takes a new snapshot and returns a new link; the older one stays alive until you revoke it. An edit the card does not show (the instructions, the body of a skill, the model) still hands back the existing link: revoke it first to send a fresh copy.
 - **It is not instant.** The call streams the whole coworker folder off its machine and uploads it. Give it time rather than retrying.
 
 ## list_agent_shares

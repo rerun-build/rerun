@@ -1,12 +1,23 @@
+import { isDeepStrictEqual } from 'node:util'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { agentKindPolicy, shareContents, shareExcludePaths, type AgentArchivePlan, type AgentShareContents, type AgentShareInclude, type AgentSharePreview } from '@rerun/contracts'
+import {
+    agentKindPolicy,
+    agentSharePreviewSchema,
+    shareContents,
+    shareExcludePaths,
+    templateAgentSchema,
+    type AgentArchivePlan,
+    type AgentShareContents,
+    type AgentShareInclude,
+    type AgentSharePreview,
+} from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { planAgentArchive } from '@/lib/engine/client'
 import { connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { appOriginOf } from '@/lib/app-origin'
 import { opaqueToken } from '@/lib/opaque-token'
-import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { uploadPrivateFile } from '@/lib/storage/private'
 import { projectAgent } from '@/lib/templates/archives'
 import { resolveAgentConnectors } from '@/lib/templates/connectors'
@@ -68,6 +79,32 @@ export async function planAgentShare(supabase: SupabaseClient<Database>, agentRo
     }
 }
 
+// What the recipient's card shows of the coworker itself, before the names and the dates around it.
+type ShareSnapshot = Pick<AgentSharePreview, 'agent' | 'envKeyCount' | 'mcpAuthCount' | 'contents'>
+
+function snapshotOf(plan: AgentArchivePlan, connectorSkills: Set<string>): ShareSnapshot {
+    // `projectAgent` is the same editorial filter a template card goes through: connector skills
+    // dropped, one-shot schedules dropped, disabled webhooks dropped. The key it needs is inert
+    // here, a share holds exactly one agent.
+    return { agent: projectAgent(plan, 'agent', connectorSkills), envKeyCount: plan.envKeys.length, mcpAuthCount: plan.mcpAuth.length, contents: shareContents(plan) }
+}
+
+// An existing link is handed back only while its card still tells the coworker as it is now: one made
+// before an app was added would go on showing, and carrying, the coworker without it. Only the
+// buckets the link carries count, a memory written since changes nothing for a link without them.
+export function previewUnchanged(stored: unknown, fresh: ShareSnapshot, include: AgentShareInclude): boolean {
+    const parsed = agentSharePreviewSchema.safeParse(stored)
+    const current = templateAgentSchema.safeParse(fresh.agent)
+    if (!parsed.success || !current.success) return false
+    const carried = (contents: AgentShareContents) => (Object.keys(include) as (keyof AgentShareInclude)[]).filter(bucket => include[bucket]).map(bucket => contents[bucket])
+    return (
+        isDeepStrictEqual(parsed.data.agent, current.data) &&
+        parsed.data.envKeyCount === fresh.envKeyCount &&
+        parsed.data.mcpAuthCount === fresh.mcpAuthCount &&
+        isDeepStrictEqual(carried(parsed.data.contents), carried(fresh.contents))
+    )
+}
+
 async function buildPreview(
     supabase: SupabaseClient<Database>,
     plan: AgentArchivePlan,
@@ -75,21 +112,9 @@ async function buildPreview(
     include: AgentShareInclude,
     sharedBy: string | null,
 ): Promise<AgentSharePreview> {
-    // `projectAgent` is the same editorial filter a template card goes through: connector skills
-    // dropped, one-shot schedules dropped, disabled webhooks dropped. The key it needs is inert
-    // here, a share holds exactly one agent.
-    const agent = projectAgent(plan, 'agent', connectorSkills)
-    const { connectors } = await resolveAgentConnectors(supabase, [agent])
-    return {
-        agent,
-        connectors,
-        envKeyCount: plan.envKeys.length,
-        mcpAuthCount: plan.mcpAuth.length,
-        include,
-        contents: shareContents(plan),
-        capturedAt: new Date().toISOString(),
-        sharedBy,
-    }
+    const snapshot = snapshotOf(plan, connectorSkills)
+    const { connectors } = await resolveAgentConnectors(supabase, [snapshot.agent])
+    return { ...snapshot, connectors, include, capturedAt: new Date().toISOString(), sharedBy }
 }
 
 export type CreatedShare = { token: string; url: string; warnings: string[]; reused: boolean }
@@ -100,13 +125,18 @@ export async function createAgentShare(
 ): Promise<CreatedShare> {
     const { agentRowId, workspaceId, userId, include } = input
 
+    const { agent, conn, plan: fullPlan } = await planFor(supabase, agentRowId, workspaceId)
+    const connectorSkills = connectorSkillSlugs(await readRegistry(conn, agent.engine_agent_id as string))
+
     // A capture streams up to 150 MB off the source box, so clicking Share twice on the same agent
     // with the same answers hands back the link that already exists instead of taking a second
-    // snapshot. Same reflex as `inviteToWorkspaceAction` with a pending invitation.
-    const { data: existing } = await selectMaybeSingle(
+    // snapshot, as long as its card still tells the agent as it is. Same reflex as
+    // `inviteToWorkspaceAction` with a pending invitation. Only the newest link counts: an older one,
+    // left alive when the agent changed, may sit beside it.
+    const { data: live } = await selectMany(
         supabase,
         'agent_shares',
-        ['token'] as const,
+        ['token', 'preview'] as const,
         {
             source_agent_id: agentRowId,
             workspace_id: workspaceId,
@@ -116,14 +146,16 @@ export async function createAgentShare(
             include_files: include.files,
         },
         { column: 'created_at', ascending: false },
+        1,
     )
-    if (existing) return { token: existing.token, url: await shareUrl(existing.token, workspaceId), warnings: [], reused: true }
+    const existing = live?.[0]
+    if (existing && previewUnchanged(existing.preview, snapshotOf(fullPlan, connectorSkills), include)) {
+        return { token: existing.token, url: await shareUrl(existing.token, workspaceId), warnings: [], reused: true }
+    }
 
-    const { agent, conn, plan: fullPlan } = await planFor(supabase, agentRowId, workspaceId)
     const exclude = shareExcludePaths(fullPlan, include)
     const { plan, bytes } = await captureAgentArchive(conn, agent.engine_agent_id as string, exclude)
 
-    const connectorSkills = connectorSkillSlugs(await readRegistry(conn, agent.engine_agent_id as string))
     const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId })
     const preview = await buildPreview(supabase, plan, connectorSkills, include, workspace?.name?.trim() || null)
 
