@@ -1,208 +1,480 @@
 {
-    "metaTitle": "White label AI-Coworkers voor bureaus",
-    "metaDescription": "Verkoop AI-Coworkers onder je eigen merk: jouw URL, jouw kleuren en jouw logo. Eén keer bouwen, elke klant vanaf één plek beheren.",
+    "metaTitle": "White label AI-agents platform voor bureaus",
+    "metaDescription": "Het white label AI-platform voor bureaus: bouw AI-agents één keer, zet ze onder jouw merk bij elke klant in en beheer ze allemaal vanuit één console.",
     "hero": {
-        "lead": "Verkoop <keep>AI-<chip>Agents</chip></keep>",
-        "tail": "Onder je eigen merk.",
-        "first": "Een plug-and-play AI-app voor je klanten, met jouw URL, kleuren en logo.",
-        "second": "Beheer elke klant vanaf één plek, op het web en mobiel.",
+        "lead": "White label <keep>AI-<chip>agents</chip></keep>",
+        "tail": "platform voor bureaus.",
+        "first": "Geef elke klant eigen AI-agents, in een app met jouw merk en jouw domein.",
         "sound": "Kijk met geluid",
         "mute": "Geluid uit",
-        "productHuntAlt": "Rerun White Label - Verkoop AI-coworkers aan je klanten, onder je eigen merk | Product Hunt"
+        "productHuntAlt": "Rerun White Label - Verkoop AI-coworkers aan je klanten, onder je eigen merk | Product Hunt",
+        "sources": {
+            "lead": "Werkt met het AI-abonnement dat je al betaalt, of dat van je klant",
+            "more": "of<openrouter></openrouter><opencode></opencode>en open-sourcemodellen zoals<ollama></ollama>"
+        }
     },
     "partner": "Word partner",
-    "perks": {
-        "title": "Plug-and-play. <fade>Kant-en-klaar geserveerd.</fade>",
-        "lead": "Geef je klanten een eenvoudige AI-app die vanaf dag één werkt, en beheer ze allemaal vanaf één plek, onder jouw merk.",
-        "items": {
-            "plug": {
-                "title": "Plug-and-play",
-                "line": "Je klanten loggen in en hun Coworkers staan al klaar. Niets te installeren, niets in te stellen."
-            },
-            "onePlace": {
-                "title": "Elke klant op één plek",
-                "line": "Ga van de ene klant naar de volgende en zie wie op wie wacht, vanuit één account."
-            },
-            "brand": {
-                "title": "Jouw merk, niet het onze",
-                "line": "Jouw URL, jouw kleuren en jouw logo. Je klanten zien Rerun nooit."
-            },
-            "mobile": {
-                "title": "Een mobiele app op jouw naam",
-                "line": "Je klanten volgen hun Coworkers en antwoorden ze vanaf hun telefoon, in jouw app."
-            },
-            "library": {
-                "title": "Jouw bibliotheek, slepen en neerzetten",
-                "line": "Bouw een Coworker één keer en zet hem bij elke klant neer die om hetzelfde werk vraagt."
-            },
-            "simple": {
-                "title": "Eenvoudig voor je klanten",
-                "line": "Een chat en een bord. Zij vragen, hun Coworkers doen het werk, geen training nodig."
+    "control": {
+        "title": "Eén console <fade>voor al je klanten.</fade>",
+        "lead": "Je white label AI-platform komt met een console: zie elke klant in één oogopslag, bepaal wat ze allemaal mogen en op welke AI ze draaien.",
+        "console": {
+            "title": "Beheer elke klant op één plek",
+            "body": "Geen tegoed meer, een uitnodiging die nog wacht, een machine om te controleren: jij ziet het vóór je klant en lost het op met één klik.",
+            "mock": {
+                "title": "Workspaces",
+                "count": "{count} van {max}",
+                "search": "Workspace zoeken",
+                "new": "Nieuwe workspace",
+                "outOfCredit": "Tegoed op, coworkers gepauzeerd",
+                "lowCredit": "{days, plural, one {Tegoed voor nog # dag} other {Tegoed voor nog # dagen}}",
+                "invite": "Wachten op {email}",
+                "credit": "{amount} tegoed, {days, plural, one {# dag} other {# dagen}}",
+                "addCredit": "Tegoed toevoegen",
+                "resend": "Uitnodiging opnieuw sturen"
+            }
+        },
+        "growth": {
+            "title": "Een prijs die zakt naarmate je groeit",
+            "body": "Voeg een workspace toe zodra je een klant binnenhaalt: elke extra workspace verlaagt de prijs van alle andere, tot {floor}.",
+            "mock": {
+                "label": "Prijs per klantworkspace",
+                "axis": "Klantworkspaces",
+                "tooltip": "{count, plural, one {# workspace} other {# workspaces}}: {price} per stuk, {total} per maand"
+            }
+        },
+        "access": {
+            "title": "Bepaal wat elke klant mag",
+            "body": "De ene klant praat alleen met de agents die jij bouwde, een andere bouwt zelf. Zet elke functie aan of uit, voor al je klanten of voor één.",
+            "mock": {
+                "title": "Toegang",
+                "everyClient": "Alle klanten",
+                "full": "Volledige toegang",
+                "standard": "Standaard",
+                "useOnly": "Alleen gebruiken",
+                "create": "Eigen agents bouwen",
+                "apps": "Eigen apps koppelen",
+                "invite": "Eigen team uitnodigen",
+                "ownAi": "Eigen AI koppelen",
+                "billing": "Facturatie bekijken",
+                "apiKeys": "API-sleutels maken"
+            }
+        },
+        "models": {
+            "title": "Laat je klanten het model kiezen dat ze willen",
+            "body": "Claude, GPT, Gemini, Grok of open-sourcemodellen: jij bouwt de catalogus op je OpenRouter-sleutel, elke klant kiest eruit, binnen het maandelijkse maximum dat jij instelt.",
+            "mock": {
+                "catalog": "Jouw catalogus",
+                "paidBy": "Op jouw OpenRouter-sleutel",
+                "workspace": "{name} kiest uit",
+                "default": "Standaard",
+                "cap": "Maandelijks maximum"
             }
         }
     },
-    "compare": {
-        "before": {
-            "title": "Vroeger",
-            "agents": "Eigen agents op Hermes, voor elke klant opnieuw gebouwd",
-            "servers": "Scripts, servers en sleutels om te onderhouden",
-            "unused": "Een tool die je klanten nooit openen"
-        },
-        "after": {
-            "title": "Met Rerun white label",
-            "library": "Eén bibliotheek met Coworkers, bij elke klant neer te zetten",
-            "cloud": "Niets te hosten: het draait in de cloud, 24/7",
-            "app": "Een eenvoudige app die je klanten gebruiken, op het web en op hun telefoon"
+    "customize": {
+        "title": "Een app die eruitziet als <fade>jouw merk.</fade>",
+        "lead": "Jouw naam, jouw kleuren, jouw domein: je klanten openen jouw product, nooit het onze.",
+        "theme": {
+            "title": "100% aanpasbaar",
+            "body": "Jouw naam, jouw logo en jouw kleuren in licht en donker, je lettertypen, de vorm van elke hoek, zelfs je eigen css: de app van je klanten ziet eruit alsof jij hem bouwde."
         }
     },
-    "jobs": {
-        "title": "Bouw één keer een <chip>Coworker</chip>-<end>bibliotheek.</end>",
-        "lead": "Je klanten vragen steeds om hetzelfde werk. Bouw elke Coworker één keer en sleep hem naar elke klant."
-    },
-    "clients": {
-        "title": "Elke <chip>Coworker</chip> werkt voor één klant.",
-        "items": {
-            "workspace": {
-                "title": "Een eigen workspace",
-                "line": "Een eigen bord, bestanden en data, gescheiden van elke andere klant."
-            },
-            "memory": {
-                "title": "Een eigen geheugen",
-                "line": "Elke Coworker onthoudt deze klant: zijn klanten, zijn toon, wat niet nog eens moet."
-            },
-            "skills": {
-                "title": "Jouw werkwijze",
-                "line": "Schrijf je methode één keer als skill en installeer hem bij elke klant."
-            },
-            "apps": {
-                "title": "Eigen apps",
-                "line": "De tools van de klant, gekoppeld met zijn eigen accounts, nooit de jouwe."
+    "library": {
+        "title": "Bouw een agent één keer, <fade>zet hem bij elke klant neer.</fade>",
+        "lead": "Bewaar je beste agents in één bibliotheek. Open een nieuwe klant en sleep de agents erin die hij nodig heeft: elk komt op zijn bord terecht met zijn skills, bestanden en routines, en gaat aan de slag met de eigen apps en data van die klant.",
+        "mock": {
+            "title": "Bibliotheek",
+            "search": "Templates zoeken",
+            "work": "Eerste gesprek beantwoord",
+            "agents": {
+                "receptionist": "Receptionist",
+                "reports": "Rapportschrijver",
+                "invoices": "Factuurachtervolger",
+                "content": "Contentschrijver",
+                "leads": "Leadzoeker"
             }
         }
     },
-    "everywhere": {
-        "title": "Jouw merk, op elk scherm.",
-        "lead": "Jouw URL, jouw kleuren en jouw logo, op het web en in een mobiele app op jouw naam. Hun Coworkers werken 24/7 in de cloud, zonder server die jij moet draaien.",
-        "local": "Liever op je eigen servers? Rerun is open source. <link>Host het zelf</link>"
-    },
-    "plan": {
-        "model": {
-            "title": "Draait op de AI van je klanten, of de jouwe",
-            "body": "Koppel het <chatgpt>ChatGPT</chatgpt>-, <claude>Claude</claude>- of <opencode>OpenCode</opencode>-abonnement van de klant, je eigen API-sleutels of Rerun-tegoed dat je koopt en uitdeelt."
-        },
-        "team": {
-            "title": "Jouw team en het hunne",
-            "body": "Nodig elke klant en zijn hele team gratis uit in zijn workspace."
-        },
-        "runs": {
-            "title": "Terugkerend werk, terugkerende omzet",
-            "body": "Elke ochtend, elke maandag of wanneer een app belt."
+    "consoleMock": {
+        "reserve": "<b>{amount}</b> in reserve",
+        "nav": {
+            "workspaces": "Workspaces",
+            "templates": "Templates",
+            "access": "Toegang",
+            "models": "Modellen",
+            "credit": "Tegoed",
+            "brand": "Merk",
+            "domains": "Domeinen",
+            "team": "Team",
+            "api": "API"
         }
     },
     "tools": {
-        "title": "<chip>Coworkers</chip> werken met de tools van je klanten, <even>zelfs hun interne.</even>",
+        "title": "<chip>Agents</chip> werken met de tools van je klanten, <even>ook de interne.</even>",
         "count": "{count, number}+ integraties, <own>en hun eigen tools via MCP of API.</own>"
     },
     "steps": {
-        "title": "Plug-and-play, <br></br>in drie stappen.",
+        "title": "Je eerste klant live, <br></br>in drie stappen.",
         "items": {
             "connect": {
-                "title": "Koppel de AI van de klant",
-                "body": "Zijn Claude- of ChatGPT-account, één keer inloggen. Of jouw sleutel, of Rerun-tegoed dat je koopt en hem geeft."
+                "title": "Zet je merk erop",
+                "body": "Abonneer je en je console opent binnen een paar seconden. Voeg je logo, je kleuren en je eigen domein toe."
             },
             "hire": {
-                "title": "Zet je Coworkers neer",
-                "body": "Kies ze uit je bibliotheek of uit de kant-en-klare, en beantwoord hun vragen voor deze klant."
+                "title": "Voeg je eerste klant toe",
+                "body": "Maak zijn workspace aan, nodig zijn beheerder uit en sleep daarna je agents uit je bibliotheek naar zijn bord."
             },
             "run": {
-                "title": "Factureer het werk elke maand",
-                "body": "Volgens schema, via een trigger of op verzoek: het werk waarvoor je klant je betaalt."
+                "title": "Beheer elke klant vanaf één plek",
+                "body": "Tegoed, gebruik, mensen en meldingen van elke klant in één console. Jij factureert het werk elke maand."
             }
         }
     },
-    "download": {
-        "title": "Probeer het voordat je het verkoopt",
-        "lead": "Download Rerun en zet je eerste Coworkers aan het werk voor je eigen bureau. Leveren ze, zet er dan jouw merk op."
+    "reviews": {
+        "title": "Bureaus laten hun klanten al op Rerun draaien.",
+        "lead": "Wat bureaus en kleine teams ermee bouwden, in hun eigen woorden: openbare reviews van AppSumo en Trustpilot.",
+        "rating": "{rating}/5 op AppSumo, uit {count} reviews",
+        "users": "{count}+ gebruikers",
+        "stars": "Beoordeeld met {rating} van de 5",
+        "on": "{source}, {date}",
+        "anonymous": "AppSumo-reviewer",
+        "quotedAs": "Woordelijk geciteerd, in de taal waarin elke review is geschreven.",
+        "trustpilot": "Beoordeeld op Trustpilot",
+        "open": "Lees de review op {source}"
     },
     "faq": {
-        "sub": "Alles wat bureaus vragen voordat ze hun eerste Coworker verkopen. Staat jouw vraag er niet bij, de oprichters zitten hieronder.",
+        "sub": "Alles wat bureaus ons vroegen voordat ze hun eerste AI-agent verkochten, helder beantwoord. Staat je vraag er niet bij, dan zitten de oprichters er vlak onder.",
+        "categories": {
+            "offer": "Het aanbod",
+            "pricing": "Prijzen en facturatie",
+            "brand": "Je merk",
+            "clients": "Je klanten",
+            "agents": "Agents en AI",
+            "security": "Beveiliging en data"
+        },
         "items": {
             "what": {
-                "question": "Wat is de white label van Rerun?",
-                "answer": "Een plug-and-play-versie van Rerun onder jouw merk: jouw URL, jouw kleuren, jouw logo en een mobiele app op jouw naam. Je geeft hem aan je klanten en beheert ze allemaal vanaf één plek."
+                "question": "Wat is de Rerun white label?",
+                "answer": "Een white label AI-platform: Rerun onder jouw merk, op jouw domein, met jouw thema en jouw logo. Elke klant krijgt een eigen workspace en eigen AI-agents, en jij beheert ze allemaal vanuit één console."
             },
             "who": {
                 "question": "Voor wie is het?",
-                "answer": "Bureaus, consultants en freelancers die AI-Coworkers als dienst aan hun klanten willen verkopen: prospectie, support, social media, facturatie of werving."
+                "answer": "AI-bureaus, AI-freelancers en consultants die AI-agents als dienst aan hun klanten verkopen: prospectie, directieassistentie, support, social media, projectmanagement of elke klus die je zelf bouwt."
             },
             "custom": {
-                "question": "Wat is het verschil met eigen agents bouwen?",
-                "answer": "Met Hermes of eigen code begin je bij elke nieuwe klant opnieuw, en moet je daarna hosten en repareren wat je bouwde. Hier bouw je een Coworker één keer, zet je hem bij elke klant neer en draait Rerun hem voor je."
+                "question": "Hoe verschilt het van zelf agents op maat bouwen?",
+                "answer": "Met Hermes, OpenClaw of eigen code betekent elke klant een nieuwe opzet om te hosten en draaiende te houden, vaak met een Telegram- of WhatsApp-groep als app. Hier bouw je een agent één keer, installeer je hem bij elke klant en laat je Rerun hem voor je draaien, 24/7."
             },
             "start": {
                 "question": "Hoe begin ik?",
-                "answer": "Kies hoeveel klant-workspaces je nodig hebt, van 5 tot 60, en neem een abonnement: je organisatie opent meteen, klaar voor je merk en je eerste klant. Boven de 60 plan je een gesprek met de oprichters."
+                "answer": "Vertel ons hoeveel klanten je hebt, van {min} tot {max}, en abonneer je: je organisatie opent meteen, klaar voor je merk en je eerste klant. Boven {max} schrijf je ons, dan zetten we het samen met je op."
             },
-            "brand": {
-                "question": "Kan ik mijn eigen domein, kleuren en logo gebruiken?",
-                "answer": "Ja. Je klanten openen de app op een adres van jou, zoals app.youragency.com, in jouw kleuren en met jouw logo. Ze zien Rerun nooit."
+            "trial": {
+                "question": "Kan ik het proberen voordat ik me abonneer?",
+                "answer": "De white label zelf heeft geen gratis proefperiode. Om te zien hoe de agents werken, start je een gewone Rerun-workspace met de gratis proefperiode: abonneer je daarna op de white label, dan verplaatsen we die workspace op verzoek naar je organisatie."
             },
-            "reuse": {
-                "question": "Kan ik een Coworker bij meerdere klanten hergebruiken?",
-                "answer": "Ja. Bouw hem één keer met zijn skills en apps, bewaar hem in je bibliotheek en sleep hem naar de workspace van elke klant."
+            "oneClient": {
+                "question": "Kan ik met één klant beginnen?",
+                "answer": "De white label begint bij {min} klantworkspaces, {minTotal} per maand. Met minder klanten betaal je nog steeds voor {min}, en de overige gebruik je voor je eigen team of voor demo's. Er is geen verplichting: je stopt wanneer je wilt."
             },
-            "mobile": {
-                "question": "Krijgen mijn klanten een mobiele app?",
-                "answer": "Ja. Ze volgen hun Coworkers en antwoorden ze vanuit een mobiele app op jouw naam en met jouw logo."
-            },
-            "manage": {
-                "question": "Kan ik al mijn klanten vanaf één plek beheren?",
-                "answer": "Ja. Elke klant heeft een eigen workspace, met eigen Coworkers, geheugen, bestanden en apps, en je gaat van de ene naar de volgende vanuit één account."
-            },
-            "team": {
-                "question": "Kunnen mijn klanten hun team uitnodigen?",
-                "answer": "Ja, zoveel teamleden als ze willen, zonder extra kosten. Iedereen in hun team kan een Coworker antwoorden die wacht."
-            },
-            "bill": {
-                "question": "Hoe factureer ik mijn klanten?",
-                "answer": "Je bepaalt zelf je prijs en factureert je klanten zelf. Rerun factureert jou, nooit hen."
+            "support": {
+                "question": "Welke hulp krijg ik bij het opzetten?",
+                "answer": "De documentatie over organisaties beschrijft elk scherm van de console, en jouw verzoeken worden als eerste behandeld. Er is geen gegarandeerde reactietijd: een schriftelijke SLA hoort bij een Enterprise-overeenkomst, op offerte."
             },
             "cost": {
-                "question": "Wat kost de white label?",
-                "answer": "Dat hangt af van hoeveel klanten je erop draait. Plan een gesprek met de oprichters en we geven je een prijs."
+                "question": "Hoeveel kost de white label?",
+                "answer": "Dat hangt af van hoeveel klanten je erop laat draaien. Plan een gesprek met de oprichters en we geven je een prijs."
+            },
+            "seats": {
+                "question": "Geldt de prijs per gebruiker of per workspace?",
+                "answer": "Per klantworkspace, nooit per gebruiker. Een klant nodigt gratis zoveel mensen uit als hij wil, en je eigen team telt niet mee onder zijn leden."
+            },
+            "covers": {
+                "question": "Wat dekt de prijs van een workspace?",
+                "answer": "Alles wat een Rerun Pro-workspace heeft, op een eigen privémachine (2 vCPU, 8 GB geheugen, 20 GB schijfruimte, groter als een klant dat nodig heeft): onbeperkt agents en leden, nachtelijke back-ups, bescherming tegen prompt injection, spraaktranscriptie. AI-tegoed is niet inbegrepen."
             },
             "ai": {
                 "question": "Wie betaalt de AI?",
-                "answer": "Elke workspace draait op de AI die je ervoor kiest: het ChatGPT- of Claude-abonnement van de klant, je eigen API-sleutels of Rerun-tegoed. Dat tegoed koop je eenmalig, zonder abonnement, en je verdeelt het zelf over je workspaces. In de white-labelprijs zit geen tegoed."
+                "answer": "Jij kiest per workspace. De klant koppelt zijn eigen ChatGPT-, Claude- of Grok-abonnement; of je koopt eenmalig Rerun-tegoed, zonder abonnement en zonder vervaldatum, en verdeelt het over je workspaces; of je zet je OpenRouter-sleutel achter je eigen modelcatalogus. De prijs van de white label bevat geen tegoed."
+            },
+            "cap": {
+                "question": "Kan ik beperken wat elke klant aan AI uitgeeft?",
+                "answer": "Ja. Met Rerun-tegoed geeft een workspace uit wat jij hem gaf en niet meer: je kunt meer geven of iets terugnemen, en je krijgt een e-mail als een workspace door zijn tegoed heen is. Op je OpenRouter-sleutel stel je per workspace een maandelijks maximum in."
+            },
+            "commitment": {
+                "question": "Is er een verplichting of een opzetvergoeding?",
+                "answer": "Nee. De white label wordt maandelijks gefactureerd, zonder minimale looptijd en zonder opzetvergoeding."
+            },
+            "change": {
+                "question": "Wat gebeurt er als ik een klant toevoeg of verwijder?",
+                "answer": "Verhoog je je aantal, dan worden de extra workspaces dezelfde dag in rekening gebracht, voor de resterende dagen van de maand. Verlaag je het, dan geldt het nieuwe aantal vanaf je volgende factuur, zonder terugbetaling voor de lopende maand, nooit onder {min} en nooit onder het aantal workspaces dat je draait. Een gearchiveerde workspace telt niet mee."
+            },
+            "bill": {
+                "question": "Hoe factureer ik mijn klanten?",
+                "answer": "Je bepaalt zelf je prijs en factureert je klanten zelf. Rerun factureert jou, nooit hen, en zij zien nooit wat jij betaalt. Je kunt je eigen betaalpagina vanuit de app koppelen."
+            },
+            "late": {
+                "question": "Een klant betaalt te laat of pauzeert een maand. Wat kan ik doen?",
+                "answer": "Archiveer zijn workspace. Er wordt niets verwijderd, zijn plek is intussen vrij voor een andere klant, en je zet hem zelf terug als de klant terugkomt."
+            },
+            "more": {
+                "question": "Wat als ik meer dan {max} klanten heb?",
+                "answer": "Schrijf ons. Boven {max} klantworkspaces spreken we met je een volumeprijs af, en kunnen we je klanten op een server draaien die alleen van jou is."
+            },
+            "cancel": {
+                "question": "Hoe zeg ik op?",
+                "answer": "Vanuit je console, op elk moment. De white label blijft aan tot het einde van de maand die je betaalde, die niet wordt terugbetaald. Je workspaces worden daarna gearchiveerd en 90 dagen bewaard, je krijgt 14 dagen voordat er iets wordt verwijderd een e-mail, en als je je opnieuw abonneert, wordt alles hersteld."
+            },
+            "brand": {
+                "question": "Kan ik mijn eigen domein, kleuren en logo gebruiken?",
+                "answer": "Ja. Je klanten loggen in op een adres van jou, zoals app.youragency.com, met jouw naam, jouw logo en jouw thema, en hun inlogcodes en uitnodigingen komen van je eigen e-maildomein."
+            },
+            "domain": {
+                "question": "Hoe werkt mijn eigen domein?",
+                "answer": "Je organisatie komt met een adres dat eindigt op rerun.work. Je kunt tot 10 eigen adressen toevoegen, elk een subdomein zoals app.youragency.com, met twee dns-records die de console je geeft. Rerun regelt HTTPS."
+            },
+            "visible": {
+                "question": "Is de naam Rerun ergens te zien?",
+                "answer": "Je naam, je icoon, je kleur, je links (support, helpcentrum, voorwaarden, privacy, betaling), de afbeeldingen van de agents en de achtergrond van hun computer zijn allemaal van jou. Rerun is nog op drie plekken te zien: in de mobiele app, in het rerun.work-adres waarmee je start en in de e-mails die worden verstuurd voordat je je eigen verzenddomein hebt ingesteld."
+            },
+            "theme": {
+                "question": "Hoe ver kan ik de look aanpassen?",
+                "answer": "Helemaal. De thema-editor stelt elke kleur in licht en donker in, de lettertypen (een Google-lettertype of je eigen bestand), de vorm van hoeken en knoppen, en je eigen css. Een thema van shadcn of tweakcn importeer je zoals het is. Het geldt in de browser, in de desktop-app en in de e-mails."
+            },
+            "emails": {
+                "question": "Van welk adres komen de e-mails aan mijn klanten?",
+                "answer": "Verifieer een verzendsubdomein met drie dns-records en inlogcodes en uitnodigingen komen van hey@ dat domein, onder jouw naam. Zolang het niet is ingesteld, komen ze van een gedeeld rerun.work-adres."
+            },
+            "mobile": {
+                "question": "Krijgen mijn klanten een mobiele app?",
+                "answer": "Ja, op twee manieren. Hun workspace opent in de browser van hun telefoon op jouw adres, met jouw merk, en kan aan het beginscherm worden toegevoegd. Ze kunnen ook de Rerun-app voor iPhone of Android installeren, \"Je eigen server gebruiken\" kiezen en jouw adres invoeren: die app draagt nog steeds de naam en de personages van Rerun. Een app in de stores onder je eigen naam is een betaalde optie, op offerte."
+            },
+            "languages": {
+                "question": "Welke talen spreekt de app?",
+                "answer": "{languages}: Engels, Frans, Spaans, Portugees, Duits, Turks, Arabisch, vereenvoudigd en traditioneel Chinees, Hebreeuws, Koreaans, Roemeens, Oekraïens, Nederlands, Vietnamees en Japans. Iedereen kiest zijn eigen taal."
+            },
+            "firstLogin": {
+                "question": "Wat ziet een klant bij de eerste keer inloggen?",
+                "answer": "Hij voert een code in die per e-mail van jouw domein komt, en wordt welkom geheten door zijn Chief of Staff, de assistent die het team aanstuurt, met jouw naam en jouw afbeelding."
+            },
+            "manage": {
+                "question": "Kan ik al mijn klanten vanaf één plek beheren?",
+                "answer": "Ja. Eén console toont elke klantworkspace, de workspaces die jou nodig hebben eerst: tegoed op, een volle schijf, een machine om te controleren, een uitnodiging die nog niet is geaccepteerd. Je team opent ze allemaal zonder in de ledenlijst te verschijnen."
+            },
+            "access": {
+                "question": "Kan ik bepalen wat elke klant mag?",
+                "answer": "Ja, functie voor functie. Begin met Volledige toegang, Standaard of Alleen gebruiken, en zet dan facturatie, AI-providers, modelkeuze, uitnodigingen, agents bouwen, apps, routines, API-sleutels en meer aan of uit. Stel het in voor al je klanten, of geef één workspace eigen instellingen."
+            },
+            "tiers": {
+                "question": "Kan ik meerdere abonnementen met verschillende functies verkopen?",
+                "answer": "Ja, met de toegangsinstellingen: geef elke workspace de functies van het abonnement dat zijn klant kocht. Er is geen vast maximum aan agents: zet het maken van agents uit voor een klant en installeer de agents die zijn abonnement bevat."
+            },
+            "hide": {
+                "question": "Kan ik verbergen hoe mijn agents zijn opgebouwd?",
+                "answer": "Ja. Stel een workspace in om de opzet van zijn agents te verbergen: je klanten praten met ze maar kunnen hun instructies, skills of tools niet openen, en de agents krijgen te horen ze niet te verklappen. Zoals elke instructie aan een AI beschermt het je werk zonder een absoluut slot te zijn."
+            },
+            "team": {
+                "question": "Kunnen mijn klanten hun team uitnodigen?",
+                "answer": "Ja, zoveel teamgenoten als ze willen, zonder extra kosten. Iedereen in hun team kan een agent antwoorden die wacht."
+            },
+            "roles": {
+                "question": "Welke rollen en rechten zijn er?",
+                "answer": "In een klantworkspace beheert een beheerder leden en instellingen, en een lid gebruikt de agents van de Boxes die hij bereikt, met \"Kan gebruiken\" of \"Kan beheren\" op elke Box. In je organisatie kan een eigenaar alles en beheert een beheerder workspaces, leden en tegoed. Een klant kan geen lid verwijderen: dat doe jij voor hem."
+            },
+            "waiting": {
+                "question": "Wie krijgt bericht als een agent op een antwoord wacht?",
+                "answer": "De leden van de workspace van die klant, in hun inbox en op hun telefoon. Je eigen team krijgt voor hen geen melding: de console laat je zien wat een workspace blokkeert, zoals tegoed of zijn machine."
+            },
+            "models": {
+                "question": "Kan ik de AI-modellen van elke klant kiezen?",
+                "answer": "Ja. Bouw op je eigen OpenRouter-sleutel een catalogus van modellen onder de namen die je klanten lezen, en kies dan per workspace de modellen die hij mag gebruiken, zijn standaardmodel en een maandelijks bestedingsmaximum. Met Rerun-tegoed kiezen je klanten uit de niveaus Snel, Gebalanceerd en Slim. Je kunt een klant de modelkeuze ook helemaal afnemen."
+            },
+            "move": {
+                "question": "Kan een bestaande Rerun-workspace naar mijn organisatie verhuizen?",
+                "answer": "Ja. Vraag het ons en we verplaatsen hem, met zijn agents, zijn data en zijn tegoed."
+            },
+            "leave": {
+                "question": "Wat gebeurt er als een klant vertrekt?",
+                "answer": "Archiveer of verwijder zijn workspace: zijn plek is meteen vrij. Je kunt zijn bestanden, tabellen en skills exporteren, en op verzoek maken we een volledige export. Om de workspace aan de klant over te dragen op zijn eigen Rerun-abonnement, schrijf je ons."
+            },
+            "limits": {
+                "question": "Is er een limiet op agents of runs per klant?",
+                "answer": "Geen quotum. Een workspace draait zoveel agents als zijn machine aankan, en de machine kan groter worden gemaakt. De overige limieten zijn die van het AI-abonnement of de sleutel erachter."
+            },
+            "reuse": {
+                "question": "Kan ik een agent bij meerdere klanten hergebruiken?",
+                "answer": "Ja. Bewaar hem in je bibliotheek met zijn instructies, skills, bestanden, routines en tools (wachtwoorden en sleutels reizen nooit mee) en installeer hem dan bij elke klant, of laat gekozen klanten hem zelf installeren. Elke installatie is een kopie: als je de agent in je bibliotheek bijwerkt, verandert dat niets bij klanten die hem al hebben."
+            },
+            "subscriptions": {
+                "question": "Kan een klant draaien op zijn eigen ChatGPT-, Claude- of Grok-abonnement?",
+                "answer": "Ja, als je AI-providers voor hem aan laat staan: ChatGPT Plus of Pro, Claude Pro of Max, SuperGrok en OpenCode Go koppel je met een login. Rerun stelt geen eigen limiet in, alleen de gebruikslimieten van het abonnement gelden."
+            },
+            "allowed": {
+                "question": "Staan de AI-providers dat toe?",
+                "answer": "Rerun verbindt via de officiële tools van elke provider, ingelogd op het account van de persoon die het abonnement bezit. Elke provider bepaalt zijn eigen voorwaarden en limieten, en daar kunnen wij niet voor instaan: een klant die geen twijfel wil, kan in plaats daarvan op een API-sleutel of op Rerun-tegoed draaien."
+            },
+            "providers": {
+                "question": "Werkt het met OpenRouter of een andere provider?",
+                "answer": "Ja. OpenRouter is ingebouwd, sleutels van Anthropic, OpenAI en Google koppel je rechtstreeks, en elke provider die het OpenAI-formaat spreekt, verbindt als eigen endpoint."
+            },
+            "openSource": {
+                "question": "Kunnen agents draaien op open-sourcemodellen, zoals Ollama?",
+                "answer": "Ja. OpenRouter biedt open-sourcemodellen zoals Llama, Mistral, DeepSeek en Qwen. Een model dat je zelf host, bijvoorbeeld op Ollama, verbindt als eigen endpoint, zolang het adres vanaf het internet bereikbaar is: de machine van de klant staat in de cloud, niet op jouw computer."
+            },
+            "tools": {
+                "question": "Met welke tools werken de agents?",
+                "answer": "De apps uit de Rerun-bibliotheek koppel je met een klik, en elke tool met een API of een MCP-server kun je toevoegen. Voor een tool met geen van beide gebruikt een agent zijn eigen browser, zoals een mens dat zou doen."
+            },
+            "approvals": {
+                "question": "Stoppen agents voor een gevoelige actie?",
+                "answer": "Ja. Agents gaan zelfstandig aan de slag en wachten alleen op een akkoord waar het ertoe doet. Rerun vraagt altijd eerst toestemming voordat het uitgeeft aan betaalde data, voordat het een commando op een gekoppelde computer uitvoert en voordat het een pagina publiceert. Voor de rest, zoals een betaling, een e-mail aan klanten of een verwijdering, geef je in de instructies van de agent aan wat op goedkeuring wacht. Het team van de klant keurt goed in de app of op een telefoon."
+            },
+            "api": {
+                "question": "Is er een API?",
+                "answer": "Ja. Met een REST-API en een MCP-server maakt je eigen code of je AI-agents in één aanroep de workspace van een klant aan, met zijn mensen en agents, geeft ze tegoed, stelt in wat hij mag en volgt wat hij uitgeeft, met webhooks voor alles wat erin gebeurt."
+            },
+            "machine": {
+                "question": "Heeft elke klant een eigen machine?",
+                "answer": "Ja. Elke klantworkspace draait op een privémachine die geen andere klant deelt, met eigen bestanden, databases en wachtwoorden. Binnen een workspace groeperen Boxes alleen agents en isoleren ze niets: daarom krijgt elke klant een eigen workspace."
+            },
+            "where": {
+                "question": "Waar wordt de data gehost?",
+                "answer": "Op privémachines in datacenters in de Europese Unie (Duitsland, Finland en Frankrijk), Canada en de Verenigde Staten, en de machine van een klant kan in elk ervan staan. Accounts staan in een database in Frankfurt, en back-ups worden in Duitsland bewaard. De AI-modellen die je via Rerun-tegoed bereikt, draaien in de Verenigde Staten."
+            },
+            "gdpr": {
+                "question": "Hoe werkt het met de AVG?",
+                "answer": "Jij bent de verwerkingsverantwoordelijke voor de accounts van je klanten en de data in hun workspaces, en Rerun verwerkt die als jouw verwerker, onder de verwerkersovereenkomst waarnaar de partnervoorwaarden verwijzen. Waar je namens een klant met zijn data werkt, ben jij zijn verwerker en is Rerun jouw subverwerker. Rerun blijft de verwerkingsverantwoordelijke voor de productanalyses die het op zijn eigen servers vastlegt. Op jouw domeinen laadt de app geen browseranalyses, geen advertentiepixel en geen Rerun-supportchat."
+            },
+            "encryption": {
+                "question": "Is de data versleuteld? Is Rerun gecertificeerd?",
+                "answer": "Verbindingen zijn versleuteld, net als de back-ups van de database en de archieven van elke machine. De schijf waarop de machine van een klant werkt, is in rust niet versleuteld. De wachtwoorden en sleutels die een klant in zijn Vault bewaart, verlaten zijn machine nooit en worden nooit meer getoond. Rerun heeft nog geen SOC 2- of ISO 27001-certificering."
+            },
+            "training": {
+                "question": "Trainen de AI-providers op de data van mijn klanten?",
+                "answer": "Rerun-tegoed loopt via het OpenRouter-account van Rerun, ingesteld om alleen providers te bereiken die hun modellen niet trainen op wat ze ontvangen. Bij een eigen abonnement of sleutel gelden de voorwaarden van die provider."
+            },
+            "backups": {
+                "question": "Worden de workspaces geback-upt?",
+                "answer": "Elke nacht. Back-ups zijn versleuteld en los van de machine opgeslagen, 7 dagen bewaard, die van zondag 4 weken, en we herstellen er op verzoek een."
+            },
+            "twoStep": {
+                "question": "Werkt inloggen in twee stappen op mijn domein?",
+                "answer": "Ja: een authenticator-app en back-upcodes werken op je eigen domein. Passkeys nog niet."
+            },
+            "closes": {
+                "question": "Wat als Rerun stopt?",
+                "answer": "We waarschuwen je vooraf en geven je een volledige export van elke workspace. De code van Rerun is open source, dus waar je agents op draaien, verdwijnt niet met ons."
+            },
+            "selfHost": {
+                "question": "Kan ik de white label zelf hosten?",
+                "answer": "Rerun is open source en gratis zelf te hosten, maar organisaties en de white label draaien op Rerun Cloud. Een zelf gehoste white label onder een commerciële licentie is op offerte mogelijk: schrijf ons."
             }
         }
     },
     "pricing": {
-        "title": "Prijs per klant-workspace.",
-        "lead": "Hoe meer klanten je erop draait, hoe minder elke klant kost. Kies je aantal en begin: je organisatie opent zodra je een abonnement neemt.",
-        "costAnswer": "Een prijs per klant-workspace, maandelijks gefactureerd, vanaf {min} workspaces: {start} per stuk bij {min}, {firstStep} minder voor elke workspace die je toevoegt tot {breakPrice} bij {breakAt}, daarna {secondStep} minder voor elke extra, tot {floor} vanaf {floorFrom}. Elke workspace betaalt de prijs van het aantal dat je bereikt: {exampleCount} workspaces kosten {examplePrice} per stuk, {exampleTotal} per maand.",
+        "title": "White label-prijzen, per klant.",
+        "lead": "Hoe meer klanten je erop laat draaien, hoe minder elke klant kost. Kies hoeveel je er hebt en begin: je organisatie opent zodra je je abonneert.",
+        "costAnswer": "Een prijs per klantworkspace, maandelijks gefactureerd, vanaf {min} workspaces: {start} per stuk bij {min}, {firstStep} minder voor elke workspace die je toevoegt tot {breakPrice} bij {breakAt}, daarna {secondStep} minder voor elke extra workspace, tot {floor} vanaf {floorFrom}. Elke workspace betaalt de prijs van het aantal dat je bereikt: {exampleCount} workspaces kosten {examplePrice} per stuk, {exampleTotal} per maand.",
         "card": {
             "title": "White label",
             "line": "Rerun onder jouw merk, een workspace voor elk van je klanten.",
-            "workspaces": "Klant-workspaces",
-            "rule": "Elke workspace die je toevoegt verlaagt de prijs van allemaal: {firstStep} minder tot {breakAt} workspaces, daarna {secondStep} minder, nooit onder {floor}.",
-            "valueText": "{count, plural, one {# klant-workspace} other {# klant-workspaces}}",
-            "valueTextAtLeast": "{count, plural, one {#+ klant-workspace} other {#+ klant-workspaces}}",
-            "perWorkspace": "Per klant-workspace",
+            "question": "Hoeveel klanten heb je?",
+            "rule": "Elke klant die je toevoegt verlaagt de prijs voor alle klanten: {firstStep} minder tot {breakAt} klanten, daarna {secondStep} minder, nooit onder {floor}.",
+            "valueText": "{count, plural, one {# klant} other {# klanten}}",
+            "valueTextAtLeast": "{count, plural, one {#+ klant} other {#+ klanten}}",
+            "perWorkspace": "Per klantworkspace",
             "save": "Bespaar {percent}",
             "perMonth": "/maand",
-            "total": "<total></total> per maand voor {count, plural, one {# workspace} other {# workspaces}}",
-            "totalAtLeast": "<total></total> per maand voor {count, plural, one {# workspace} other {# workspaces}}, daarna {price} voor elke extra",
+            "total": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}",
+            "totalAtLeast": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}, daarna {price} voor elke extra klant",
             "start": "Aan de slag",
             "included": {
                 "label": "Wat je krijgt",
-                "brand": "<b>Jouw URL, kleuren en logo</b>: je klanten zien Rerun nooit",
-                "mobile": "Een <b>mobiele app op jouw naam</b>",
-                "library": "<b>Eén bibliotheek met Coworkers</b>, bij elke klant neer te zetten",
+                "brand": "<b>Jouw url, kleuren en logo</b>: je klanten zien Rerun nooit",
+                "library": "<b>Eén bibliotheek met agents</b>, bij elke klant neer te zetten",
+                "control": "<b>Toegang en AI-modellen</b> per klant ingesteld",
+                "cloud": "<b>Voor je gehost</b>, 24/7 draaiend in de cloud",
                 "clients": "<b>Elke klant</b> beheerd vanaf één plek"
             },
             "talk": "Praat met het team",
             "orTalk": "Of plan een kort gesprek met de oprichters"
+        }
+    },
+    "yourBrand": "Jouw merk",
+    "clients": {
+        "dental": "Tandartspraktijk",
+        "realEstate": "Makelaarskantoor",
+        "fitness": "Fitnessstudio",
+        "law": "Advocatenkantoor"
+    },
+    "workspace": {
+        "title": "Elke klant krijgt <fade>een eigen workspace.</fade>",
+        "lead": "Geen map in je account: een echte workspace, met een eigen team, een eigen machine en een eigen geheugen. Dit is wat elk van je klanten opent.",
+        "team": {
+            "title": "Het hele team, elk met een rol",
+            "body": "Een klant nodigt zoveel mensen uit als hij wil, zonder extra kosten. Beheerders runnen de workspace, leden gebruiken hem, en elke Box bepaalt wie haar agents mag gebruiken en wie ze mag beheren.",
+            "mock": {
+                "title": "Leden",
+                "free": "Geen plek om te betalen",
+                "invite": "Uitnodigen via e-mail",
+                "send": "Uitnodigen",
+                "admin": "Beheerder",
+                "member": "Lid",
+                "pending": "Uitgenodigd",
+                "boxes": "Boxes van {email}",
+                "sales": "Sales",
+                "support": "Support",
+                "finance": "Financiën",
+                "manage": "Kan beheren",
+                "use": "Kan gebruiken",
+                "noAccess": "Geen toegang"
+            }
+        },
+        "machine": {
+            "title": "Een privémachine voor elke klant",
+            "body": "Elke workspace draait op zijn eigen machine in de cloud. Zijn bestanden, zijn databases en zijn wachtwoorden staan nooit naast die van een andere klant.",
+            "mock": {
+                "specs": "{cpu} vCPU · {memory} GB · {disk} GB",
+                "private": "Privé"
+            }
+        },
+        "approval": {
+            "title": "Goedkeuring vóór gevoelige acties",
+            "body": "Agents werken zelfstandig en stoppen alleen waar het ertoe doet: vóór een betaling, een e-mail aan klanten of een verwijdering wachten ze op het akkoord van de klant, in de app of op een telefoon.",
+            "mock": {
+                "action": "Betaalherinneringen sturen naar 12 klanten",
+                "detail": "12 facturen, 30+ dagen te laat\nTotaal: $8,460"
+            }
+        },
+        "runs": {
+            "title": "Werk dat elke week draait",
+            "body": "Agents starten elke ochtend, elke maandag of wanneer een app ze aanroept: terugkerend werk waarvoor je klanten je elke maand betalen."
+        },
+        "also": {
+            "brain": {
+                "title": "Een Brain",
+                "body": "Wat het bedrijf van de klant is, verkoopt en hoe het klinkt, bekend bij al zijn agents."
+            },
+            "vault": {
+                "title": "Een Vault",
+                "body": "De klant logt één keer in bij zijn apps en kiest welke agents ze mogen gebruiken."
+            },
+            "backups": {
+                "title": "Nachtelijke back-ups",
+                "body": "Versleuteld en los van de machine bewaard, op verzoek hersteld."
+            },
+            "audit": {
+                "title": "Een auditlog",
+                "body": "Wie een rol wijzigde, een verzoek goedkeurde of de Vault opende, een jaar bewaard."
+            },
+            "twoStep": {
+                "title": "Inloggen in twee stappen",
+                "body": "Een authenticator-app en back-upcodes, op je eigen domein."
+            },
+            "languages": {
+                "title": "{count} talen",
+                "body": "Iedereen leest de app in zijn eigen taal, ook van rechts naar links."
+            }
         }
     }
 }

@@ -1,208 +1,480 @@
 {
-    "metaTitle": "Ajanslar için beyaz etiketli AI Coworker'lar",
-    "metaDescription": "AI Coworker'ları kendi markanızla satın: URL'niz, renkleriniz, logonuz. Bir kez kurun, tüm müşterilerinizi tek yerden yönetin.",
+    "metaTitle": "Ajanslar için beyaz etiketli AI agent platformu",
+    "metaDescription": "Ajanslar için beyaz etiketli AI platformu: AI agent'ları bir kez kurun, markanızla her müşteriye dağıtın, hepsini tek bir konsoldan yönetin.",
     "hero": {
-        "lead": "<keep>AI <chip>Agent'lar</chip></keep> satın",
-        "tail": "Kendi markanızla.",
-        "first": "Müşterileriniz için tak çalıştır bir AI uygulaması: sizin URL'niz, renkleriniz ve logonuzla.",
-        "second": "Tüm müşterilerinizi web'de ve mobilde tek yerden yönetin.",
+        "lead": "Beyaz etiketli <keep>AI <chip>Agent'lar</chip></keep>",
+        "tail": "platformu, ajanslar için.",
+        "first": "Her müşteriye kendi AI agent'larını verin: markanızı ve alan adınızı taşıyan bir uygulamada.",
         "sound": "Sesli izle",
         "mute": "Sesi kapat",
-        "productHuntAlt": "Rerun White Label - Müşterilerinize kendi markanızla yapay zeka coworker'ları satın | Product Hunt"
+        "productHuntAlt": "Rerun White Label - Müşterilerinize kendi markanızla yapay zeka coworker'ları satın | Product Hunt",
+        "sources": {
+            "lead": "Zaten ödediğiniz AI aboneliğiyle ya da müşterinizinkiyle çalışır",
+            "more": "veya<openrouter></openrouter><opencode></opencode>ve açık kaynak modellerle, örneğin<ollama></ollama>"
+        }
     },
     "partner": "İş ortağı olun",
-    "perks": {
-        "title": "Tak çalıştır. <fade>Her şey hazır önünüzde.</fade>",
-        "lead": "Müşterilerinize ilk günden çalışan basit bir AI uygulaması sunun, hepsini kendi markanızla tek yerden yönetin.",
-        "items": {
-            "plug": {
-                "title": "Tak çalıştır",
-                "line": "Müşterileriniz giriş yapar, Coworker'ları onları bekliyordur. Yükleme yok, kurulum yok."
-            },
-            "onePlace": {
-                "title": "Tüm müşteriler tek yerde",
-                "line": "Tek bir hesapla müşteriden müşteriye geçin, kimin kimi beklediğini görün."
-            },
-            "brand": {
-                "title": "Bizim değil, sizin markanız",
-                "line": "Sizin URL'niz, renkleriniz ve logonuz. Müşterileriniz Rerun'ı hiç görmez."
-            },
-            "mobile": {
-                "title": "Sizin adınızla mobil uygulama",
-                "line": "Müşterileriniz Coworker'larını sizin uygulamanızda, telefonlarından takip eder ve yanıtlar."
-            },
-            "library": {
-                "title": "Sürükle bırak kitaplığınız",
-                "line": "Bir Coworker'ı bir kez kurun, aynı işi isteyen her müşteriye sürükleyip bırakın."
-            },
-            "simple": {
-                "title": "Müşterileriniz için basit",
-                "line": "Bir sohbet ve bir pano. Onlar ister, Coworker'ları yapar. Eğitim gerekmez."
+    "control": {
+        "title": "Tüm müşterileriniz için <fade>tek bir konsol.</fade>",
+        "lead": "Beyaz etiketli AI platformunuz bir konsolla gelir: her müşteriyi tek bakışta görün, her birinin neler yapabileceğine ve hangi AI üzerinde çalışacağına siz karar verin.",
+        "console": {
+            "title": "Tüm müşterileri tek bir yerden yönetin",
+            "body": "Kredisi biten, hâlâ bekleyen bir davet, kontrol edilecek bir makine: müşteriniz görmeden siz görür, tek tıkla çözersiniz.",
+            "mock": {
+                "title": "Workspace'ler",
+                "count": "{count} / {max}",
+                "search": "Workspace bul",
+                "new": "Yeni workspace",
+                "outOfCredit": "Kredi bitti, coworker'lar duraklatıldı",
+                "lowCredit": "{days, plural, one {# gün daha yetecek kredi} other {# gün daha yetecek kredi}}",
+                "invite": "{email} bekleniyor",
+                "credit": "{amount} kredi, {days, plural, one {# gün} other {# gün}}",
+                "addCredit": "Kredi ekle",
+                "resend": "Daveti yeniden gönder"
+            }
+        },
+        "growth": {
+            "title": "Büyüdükçe düşen fiyat",
+            "body": "Müşteri kazandıkça bir workspace ekleyin: her biri diğerlerinin fiyatını {floor} seviyesine kadar düşürür.",
+            "mock": {
+                "label": "Müşteri workspace'i başına fiyat",
+                "axis": "Müşteri workspace'leri",
+                "tooltip": "{count, plural, one {# workspace} other {# workspace}}: tanesi {price}, ayda {total}"
+            }
+        },
+        "access": {
+            "title": "Her müşterinin neler yapabileceğine siz karar verin",
+            "body": "Bir müşteri yalnızca sizin kurduğunuz agent'larla konuşur, bir başkası kendi agent'larını kurar. Her özelliği tüm müşterileriniz için ya da yalnızca biri için açın veya kapatın.",
+            "mock": {
+                "title": "Erişim",
+                "everyClient": "Tüm müşteriler",
+                "full": "Tam erişim",
+                "standard": "Standart",
+                "useOnly": "Yalnızca kullanım",
+                "create": "Kendi agent'larını kurar",
+                "apps": "Kendi uygulamalarını bağlar",
+                "invite": "Ekibini davet eder",
+                "ownAi": "Kendi AI'ını bağlar",
+                "billing": "Faturalandırmayı görür",
+                "apiKeys": "API anahtarı oluşturur"
+            }
+        },
+        "models": {
+            "title": "Müşterileriniz istedikleri modeli seçsin",
+            "body": "Claude, GPT, Gemini, Grok ya da açık kaynak modeller: kataloğu OpenRouter anahtarınızla siz oluşturursunuz, her müşteri belirlediğiniz aylık limit içinde bu katalogdan seçer.",
+            "mock": {
+                "catalog": "Kataloğunuz",
+                "paidBy": "OpenRouter anahtarınızla",
+                "workspace": "{name} şunlardan seçer",
+                "default": "Varsayılan",
+                "cap": "Aylık limit"
             }
         }
     },
-    "compare": {
-        "before": {
-            "title": "Önce",
-            "agents": "Hermes üzerinde her müşteri için sıfırdan kurulan özel ajanlar",
-            "servers": "Bakım isteyen script'ler, sunucular, anahtarlar",
-            "unused": "Müşterilerinizin hiç açmadığı bir araç"
-        },
-        "after": {
-            "title": "Rerun beyaz etiketiyle",
-            "library": "Her müşteriye bırakılabilen tek bir Coworker kitaplığı",
-            "cloud": "Barındırma derdi yok: bulutta 7/24 çalışır",
-            "app": "Müşterilerinizin web'de ve telefonda gerçekten kullandığı basit bir uygulama"
+    "customize": {
+        "title": "Markanıza benzeyen <fade>bir uygulama.</fade>",
+        "lead": "Adınız, renkleriniz, alan adınız: müşterileriniz sizin ürününüzü açar, bizimkini asla.",
+        "theme": {
+            "title": "%100 özelleştirilebilir",
+            "body": "Açık ve koyu temada adınız, işaretiniz ve renkleriniz, yazı tipleriniz, her köşenin biçimi, hatta kendi CSS'iniz: müşterilerinizin uygulaması sizin kurduğunuz gibi görünür."
         }
     },
-    "jobs": {
-        "title": "<chip>Coworker</chip> kitaplığınızı <end>bir kez kurun.</end>",
-        "lead": "Müşterileriniz hep aynı işleri ister. Her Coworker'ı bir kez kurun, sonra istediğiniz müşteriye sürükleyip bırakın."
-    },
-    "clients": {
-        "title": "Her <chip>Coworker</chip> tek bir müşteri için çalışır.",
-        "items": {
-            "workspace": {
-                "title": "Kendi çalışma alanı",
-                "line": "Panosu, dosyaları ve verileri diğer tüm müşterilerden ayrı tutulur."
-            },
-            "memory": {
-                "title": "Kendi belleği",
-                "line": "Her Coworker bu müşteriyi hatırlar: kime sattığını, üslubunu, bir daha yapılmaması gerekenleri."
-            },
-            "skills": {
-                "title": "Sizin yönteminiz",
-                "line": "Yönteminizi bir kez skill olarak yazın, her müşteriye yükleyin."
-            },
-            "apps": {
-                "title": "Kendi uygulamaları",
-                "line": "Müşterinin araçları, sizin değil, kendi hesaplarıyla bağlanır."
+    "library": {
+        "title": "Bir agent'ı bir kez kurun, <fade>her müşteriye bırakın.</fade>",
+        "lead": "En iyi agent'larınızı tek bir kitaplıkta tutun. Yeni bir müşteri açın, ihtiyacı olanları sürükleyip bırakın: her biri becerileri, dosyaları ve rutinleriyle müşterinin panosuna iner ve o müşterinin kendi uygulamaları ve verileri üzerinde işe koyulur.",
+        "mock": {
+            "title": "Kitaplık",
+            "search": "Şablon ara",
+            "work": "İlk aramayı yanıtladı",
+            "agents": {
+                "receptionist": "Resepsiyonist",
+                "reports": "Rapor yazarı",
+                "invoices": "Fatura takipçisi",
+                "content": "İçerik yazarı",
+                "leads": "Potansiyel müşteri bulucu"
             }
         }
     },
-    "everywhere": {
-        "title": "Markanız her ekranda.",
-        "lead": "URL'niz, renkleriniz ve logonuz, web'de ve sizin adınızı taşıyan bir mobil uygulamada. Coworker'lar bulutta 7/24 çalışır, sizin yöneteceğiniz bir sunucu olmaz.",
-        "local": "Kendi sunucularınızda mı kalsın? Rerun açık kaynaktır. <link>Kendiniz barındırın</link>"
-    },
-    "plan": {
-        "model": {
-            "title": "Müşterinizin AI'ıyla veya sizinkiyle",
-            "body": "Müşterinin <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> veya <opencode>OpenCode</opencode> planını, kendi API anahtarlarınızı ya da satın alıp dağıttığınız Rerun kredisini kullanın."
-        },
-        "team": {
-            "title": "Sizin ekibiniz ve onlarınki",
-            "body": "Her müşteriyi tüm ekibiyle birlikte kendi çalışma alanına ücretsiz davet edin."
-        },
-        "runs": {
-            "title": "Düzenli iş, düzenli gelir",
-            "body": "Her sabah, her pazartesi ya da bir uygulama çağırdığında."
+    "consoleMock": {
+        "reserve": "Rezervde <b>{amount}</b>",
+        "nav": {
+            "workspaces": "Workspace'ler",
+            "templates": "Şablonlar",
+            "access": "Erişim",
+            "models": "Modeller",
+            "credit": "Kredi",
+            "brand": "Marka",
+            "domains": "Alan adları",
+            "team": "Ekip",
+            "api": "API"
         }
     },
     "tools": {
-        "title": "<chip>Coworker'lar</chip> müşterilerinizin araçlarıyla çalışır, <even>şirket içi olanlarla bile.</even>",
-        "count": "{count, number}+ entegrasyon, <own>MCP veya API ile kendi araçları da dahil.</own>"
+        "title": "<chip>Agent'lar</chip> müşterilerinizin araçlarıyla çalışır, <even>şirket içi olanlarla bile.</even>",
+        "count": "{count, number}+ entegrasyon, <own>ve MCP ya da API ile müşterilerin kendi araçları.</own>"
     },
     "steps": {
-        "title": "Tak çalıştır, <br></br>üç adımda.",
+        "title": "İlk müşteriniz yayında, <br></br>üç adımda.",
         "items": {
             "connect": {
-                "title": "Müşterinin AI'ını bağlayın",
-                "body": "Claude veya ChatGPT hesabı, tek bir oturum açma. Ya da sizin anahtarınız veya satın alıp ona verdiğiniz Rerun kredisi."
+                "title": "Markanızı ekleyin",
+                "body": "Abone olun, konsolunuz birkaç saniyede açılır. Logonuzu, renklerinizi ve kendi alan adınızı ekleyin."
             },
             "hire": {
-                "title": "Coworker'larınızı yerleştirin",
-                "body": "Kitaplığınızdan ya da hazır olanlardan seçin, sonra bu müşteri için sorularını yanıtlayın."
+                "title": "İlk müşterinizi ekleyin",
+                "body": "Workspace'ini oluşturun, yöneticisini davet edin, ardından agent'larınızı kitaplığınızdan panosuna sürükleyin."
             },
             "run": {
-                "title": "İşi her ay faturalayın",
-                "body": "Bir zamanlamayla, bir tetikleyiciyle ya da istek üzerine: müşterinizin size para ödediği iş."
+                "title": "Tüm müşterileri tek yerden yönetin",
+                "body": "Her müşterinin kredisi, kullanımı, kişileri ve uyarıları tek bir konsolda. İşi her ay siz faturalandırırsınız."
             }
         }
     },
-    "download": {
-        "title": "Satmadan önce deneyin",
-        "lead": "Rerun'ı indirin ve ilk Coworker'larınızı kendi ajansınızda çalıştırın. Sonuç verdiklerinde markanızı ekleyin."
+    "reviews": {
+        "title": "Ajanslar müşterilerini şimdiden Rerun üzerinde yönetiyor.",
+        "lead": "Ajansların ve küçük ekiplerin onunla neler kurduğu, kendi sözleriyle: AppSumo ve Trustpilot'taki herkese açık yorumlar.",
+        "rating": "AppSumo'da {rating}/5, {count} yorumdan",
+        "users": "{count}+ kullanıcı",
+        "stars": "5 üzerinden {rating} puan",
+        "on": "{source}, {date}",
+        "anonymous": "AppSumo yorumcusu",
+        "quotedAs": "Her yorum, yazıldığı dilde, kelimesi kelimesine alıntılanmıştır.",
+        "trustpilot": "Trustpilot'ta değerlendirildi",
+        "open": "Yorumu {source} üzerinde okuyun"
     },
     "faq": {
-        "sub": "Ajansların ilk Coworker'larını satmadan önce sorduğu her şey. Sorunuz burada yoksa kurucular hemen aşağıda.",
+        "sub": "Ajansların ilk AI agent'larını satmadan önce bize sorduğu her şey, açıkça yanıtlandı. Sorunuz burada yoksa kurucular hemen aşağıda.",
+        "categories": {
+            "offer": "Teklif",
+            "pricing": "Fiyat ve faturalandırma",
+            "brand": "Markanız",
+            "clients": "Müşterileriniz",
+            "agents": "Agent'lar ve AI",
+            "security": "Güvenlik ve veri"
+        },
         "items": {
             "what": {
-                "question": "Rerun beyaz etiketi (white label) nedir?",
-                "answer": "Rerun'ın sizin markanızı taşıyan tak çalıştır sürümü: URL'niz, renkleriniz, logonuz ve sizin adınızla bir mobil uygulama. Müşterilerinize sunar, hepsini tek yerden yönetirsiniz."
+                "question": "Rerun white label nedir?",
+                "answer": "Beyaz etiketli bir AI platformu: Rerun, sizin markanız altında, sizin alan adınızda, sizin temanız ve logonuzla. Her müşteri kendi workspace'ini ve kendi AI agent'larını alır, hepsini tek bir konsoldan siz yönetirsiniz."
             },
             "who": {
                 "question": "Kimler için?",
-                "answer": "Müşterilerine AI Coworker'ları hizmet olarak satmak isteyen ajanslar, danışmanlar ve serbest çalışanlar için: müşteri arama, destek, sosyal medya, faturalama veya işe alım."
+                "answer": "Müşterilerine AI agent'larını hizmet olarak satan AI ajansları, serbest çalışanlar ve danışmanlar için: potansiyel müşteri bulma, yönetici asistanlığı, destek, sosyal medya, proje yönetimi ya da kurduğunuz herhangi bir iş."
             },
             "custom": {
-                "question": "Özel ajanlar geliştirmekten farkı ne?",
-                "answer": "Hermes ya da özel kodla her yeni müşteride baştan başlar, sonra kurduğunuzu barındırıp onarırsınız. Burada bir Coworker'ı bir kez kurar, istediğiniz müşteriye bırakırsınız, Rerun da onu sizin yerinize çalıştırır."
+                "question": "Özel agent kurmaktan farkı nedir?",
+                "answer": "Hermes, OpenClaw ya da özel kodla her müşteri, barındırmanız ve ayakta tutmanız gereken yeni bir kurulum demektir, üstelik müşterinin uygulaması çoğu zaman bir Telegram ya da WhatsApp grubudur. Burada bir agent'ı bir kez kurarsınız, her müşteriye yüklersiniz ve Rerun onu sizin için 7/24 çalıştırır."
             },
             "start": {
                 "question": "Nasıl başlarım?",
-                "answer": "5 ile 60 arasında ihtiyacınız olan müşteri çalışma alanı sayısını seçin ve abone olun: kuruluşunuz hemen açılır, markanız ve ilk müşteriniz için hazır olur. 60'ın üzerinde, kurucularla bir görüşme ayarlayın."
+                "answer": "Kaç müşteriniz olduğunu, {min} ile {max} arasında, bize söyleyin ve abone olun: organizasyonunuz hemen açılır, markanıza ve ilk müşterinize hazır. {max} üzerinde bize yazın, birlikte kuralım."
+            },
+            "trial": {
+                "question": "Abone olmadan önce deneyebilir miyim?",
+                "answer": "White label'ın kendisinin ücretsiz denemesi yok. Agent'ların nasıl çalıştığını görmek için ücretsiz denemesiyle normal bir Rerun workspace'i başlatın: sonradan white label'a abone olursanız, bu workspace'i isteğiniz üzerine organizasyonunuza taşırız."
+            },
+            "oneClient": {
+                "question": "Tek bir müşteriyle başlayabilir miyim?",
+                "answer": "White label {min} müşteri workspace'inden başlar, ayda {minTotal}. Daha az müşteriyle de {min} için ödersiniz, boşta kalanları kendi ekibiniz ya da demolar için kullanabilirsiniz. Taahhüt yok: istediğiniz zaman bırakırsınız."
+            },
+            "support": {
+                "question": "Kurulumda nasıl yardım alırım?",
+                "answer": "Organizasyonlar belgeleri konsolun her ekranını anlatır ve talepleriniz öncelikli ele alınır. Garantili bir yanıt süresi yok: yazılı bir SLA, teklif üzerine Enterprise sözleşmesiyle gelir."
+            },
+            "cost": {
+                "question": "White label ne kadar?",
+                "answer": "Üzerinde kaç müşteri çalıştırdığınıza bağlı. Kurucularla bir görüşme ayarlayın, size bir fiyat verelim."
+            },
+            "seats": {
+                "question": "Fiyat kullanıcı başına mı, workspace başına mı?",
+                "answer": "Müşteri workspace'i başına, asla kullanıcı başına değil. Bir müşteri istediği kadar kişiyi ücretsiz davet eder, sizin kendi ekibiniz de üyeleri arasında sayılmaz."
+            },
+            "covers": {
+                "question": "Bir workspace'in fiyatı neleri kapsar?",
+                "answer": "Rerun Pro workspace'inin sahip olduğu her şey, kendi özel makinesinde (2 vCPU, 8 GB bellek, 20 GB disk, müşteri isterse daha büyük): sınırsız agent ve üye, gece yedekleri, prompt injection'a karşı koruma, ses yazıya dökme. AI kredisi dahil değildir."
+            },
+            "ai": {
+                "question": "AI'ı kim öder?",
+                "answer": "Her workspace için siz seçersiniz. Müşteri kendi ChatGPT, Claude ya da Grok aboneliğini bağlar; ya da abonelik ve son kullanma tarihi olmadan bir kez Rerun kredisi satın alıp workspace'lerinize dağıtırsınız; ya da OpenRouter anahtarınızı kendi model kataloğunuzun arkasına koyarsınız. White label fiyatına kredi dahil değildir."
+            },
+            "cap": {
+                "question": "Her müşterinin AI'a harcadığını sınırlayabilir miyim?",
+                "answer": "Evet. Rerun kredisinde bir workspace, ona verdiğinizi harcar, fazlasını değil: daha fazla verebilir ya da bir kısmını geri alabilirsiniz, biri bittiğinde e-posta alırsınız. OpenRouter anahtarınızda her workspace için aylık bir limit belirlersiniz."
+            },
+            "commitment": {
+                "question": "Taahhüt ya da kurulum ücreti var mı?",
+                "answer": "Hayır. White label aylık faturalandırılır, asgari süre ve kurulum ücreti yoktur."
+            },
+            "change": {
+                "question": "Bir müşteri eklediğimde ya da çıkardığımda ne olur?",
+                "answer": "Sayınızı artırırsanız ek workspace'ler aynı gün, ayın kalan günleri için ücretlendirilir. Azaltırsanız yeni sayı bir sonraki faturanızdan itibaren geçerli olur, içinde bulunulan ay için iade yapılmaz, hiçbir zaman {min} altına ya da çalıştırdığınız workspace sayısının altına inmez. Arşivlenmiş bir workspace sayılmaz."
+            },
+            "bill": {
+                "question": "Müşterilerimi nasıl faturalandırırım?",
+                "answer": "Kendi fiyatınızı belirler, müşterilerinizi kendiniz faturalandırırsınız. Rerun size fatura keser, onlara asla, onlar da sizin ne ödediğinizi görmez. Uygulamadan kendi ödeme sayfanızı bağlayabilirsiniz."
+            },
+            "late": {
+                "question": "Bir müşteri geç ödüyor ya da bir ay ara veriyor. Ne yapabilirim?",
+                "answer": "Workspace'ini arşivleyin. Hiçbir şey silinmez, bu arada yeri başka bir müşteriye açıktır, müşteri geri döndüğünde kendiniz geri yüklersiniz."
+            },
+            "more": {
+                "question": "{max} üzerinde müşterim olursa?",
+                "answer": "Bize yazın. {max} üzerindeki müşteri workspace'leri için sizinle bir hacim fiyatı belirleriz ve müşterilerinizi yalnızca size ayrılmış bir sunucuda çalıştırabiliriz."
+            },
+            "cancel": {
+                "question": "Nasıl iptal ederim?",
+                "answer": "Konsolunuzdan, istediğiniz zaman. White label, ödediğiniz ayın sonuna kadar açık kalır, bu süre iade edilmez. Ardından workspace'leriniz arşivlenir ve 90 gün saklanır, herhangi bir şey silinmeden 14 gün önce e-posta alırsınız, yeniden abone olmak her şeyi geri getirir."
             },
             "brand": {
-                "question": "Kendi alan adım, renklerim ve logom olur mu?",
-                "answer": "Evet. Müşterileriniz uygulamayı app.ajansiniz.com gibi size ait bir adreste, sizin renkleriniz ve logonuzla açar. Rerun'ı hiç görmezler."
+                "question": "Kendi alan adımı, renklerimi ve logomu kullanabilir miyim?",
+                "answer": "Evet. Müşterileriniz sizin adresinizden, örneğin app.youragency.com, sizin adınız, logonuz ve temanızla giriş yapar; giriş kodları ve davetler de kendi e-posta alan adınızdan gelir."
             },
-            "reuse": {
-                "question": "Aynı Coworker birçok müşteride kullanılır mı?",
-                "answer": "Evet. Skill'leri ve uygulamalarıyla bir kez kurun, kitaplığınızda saklayın, sonra istediğiniz müşterinin çalışma alanına sürükleyip bırakın."
+            "domain": {
+                "question": "Kendi alan adım nasıl çalışır?",
+                "answer": "Organizasyonunuz rerun.work ile biten bir adresle gelir. Her biri app.youragency.com gibi bir alt alan adı olan 10 adede kadar kendi adresinizi, konsolun verdiği iki DNS kaydıyla ekleyebilirsiniz. HTTPS'i Rerun halleder."
+            },
+            "visible": {
+                "question": "Rerun adı bir yerde görünüyor mu?",
+                "answer": "Adınız, simgeniz, renginiz, bağlantılarınız (destek, yardım merkezi, koşullar, gizlilik, ödeme), agent'ların görselleri ve bilgisayarlarının arka planı tamamen sizindir. Rerun yine de üç yerde görünür: mobil uygulamada, başlangıçta aldığınız rerun.work adresinde ve kendi gönderim alan adınızı kurmadan önce gönderilen e-postalarda."
+            },
+            "theme": {
+                "question": "Görünümü ne kadar özelleştirebilirim?",
+                "answer": "Sonuna kadar. Tema düzenleyici açık ve koyu temada her rengi, yazı tiplerini (bir Google yazı tipi ya da kendi dosyanız), köşelerin ve düğmelerin biçimini ve kendi CSS'inizi belirler. shadcn veya tweakcn'den bir tema olduğu gibi içe aktarılır. Tarayıcıda, masaüstü uygulamasında ve e-postalarda geçerlidir."
+            },
+            "emails": {
+                "question": "Müşterilerime giden e-postalar hangi adresten gelir?",
+                "answer": "Üç DNS kaydıyla bir gönderim alt alan adını doğrulayın, giriş kodları ve davetler o alan adının hey@ adresinden, sizin adınızla çıkar. Kurulana kadar ortak bir rerun.work adresinden çıkar."
             },
             "mobile": {
-                "question": "Müşterilerimin mobil uygulaması olacak mı?",
-                "answer": "Evet. Coworker'larını sizin adınızı ve logonuzu taşıyan bir mobil uygulamadan takip eder ve yanıtlarlar."
+                "question": "Müşterilerim mobil uygulama alır mı?",
+                "answer": "Evet, iki yolla. Workspace'leri telefonlarının tarayıcısında sizin adresinizde, sizin markanızla açılır ve ana ekrana eklenebilir. Ayrıca iPhone ya da Android için Rerun uygulamasını yükleyip \"Kendi sunucunuzu kullanın\" seçeneğini seçerek adresinizi girebilirler: bu uygulama yine Rerun'ın adını ve karakterlerini taşır. Mağazalarda kendi adınızla yayımlanan bir uygulama, teklif üzerine ücretli bir seçenektir."
+            },
+            "languages": {
+                "question": "Uygulama hangi dilleri konuşuyor?",
+                "answer": "{languages} dil: İngilizce, Fransızca, İspanyolca, Portekizce, Almanca, Türkçe, Arapça, Basitleştirilmiş ve Geleneksel Çince, İbranice, Korece, Romence, Ukraynaca, Felemenkçe, Vietnamca ve Japonca. Herkes kendi dilini seçer."
+            },
+            "firstLogin": {
+                "question": "Bir müşteri ilk girişte ne görür?",
+                "answer": "Alan adınızdan e-postayla gelen bir kod girer ve ekibi yöneten asistan Chief of Staff tarafından, sizin adınız ve görselinizle karşılanır."
             },
             "manage": {
                 "question": "Tüm müşterilerimi tek yerden yönetebilir miyim?",
-                "answer": "Evet. Her müşterinin kendi Coworker'ları, belleği, dosyaları ve uygulamalarıyla ayrı bir çalışma alanı vardır, siz tek bir hesapla birinden diğerine geçersiniz."
+                "answer": "Evet. Tek bir konsol tüm müşteri workspace'lerini listeler, size ihtiyacı olanlar önce gelir: kredisi biten, diski dolan, kontrol edilecek makinesi olan, daveti henüz kabul edilmemiş olanlar. Ekibiniz bunlardan herhangi birini, üye listesinde görünmeden açar."
+            },
+            "access": {
+                "question": "Her müşterinin neler yapabileceğini denetleyebilir miyim?",
+                "answer": "Evet, özellik özellik. Tam erişim, Standart ya da Yalnızca kullanım ile başlayın, ardından faturalandırmayı, AI sağlayıcılarını, model seçimini, davetleri, agent kurmayı, uygulamaları, rutinleri, API anahtarlarını ve daha fazlasını açın ya da kapatın. Tüm müşterileriniz için ayarlayın ya da bir workspace'e kendi ayarlarını verin."
+            },
+            "tiers": {
+                "question": "Farklı özelliklere sahip birkaç plan satabilir miyim?",
+                "answer": "Evet, Erişim ayarlarıyla: her workspace'e müşterisinin satın aldığı planın özelliklerini verin. Agent sayısında sayısal bir üst sınır yok: bir müşteri için agent oluşturmayı kapatın ve planının içerdiği agent'ları yükleyin."
+            },
+            "hide": {
+                "question": "Agent'larımın nasıl kurulduğunu gizleyebilir miyim?",
+                "answer": "Evet. Bir workspace'i agent'larının kurulumunu gizleyecek şekilde ayarlayın: müşterileriniz onlarla konuşur ama talimatlarını, becerilerini ya da araçlarını açamaz, agent'lara da bunları açıklamamaları söylenir. Bir AI'a verilen her talimat gibi, işinizi korur ama mutlak bir kilit değildir."
             },
             "team": {
                 "question": "Müşterilerim ekiplerini davet edebilir mi?",
-                "answer": "Evet, ek ücret olmadan istedikleri kadar ekip arkadaşını. Bekleyen bir Coworker'a ekiplerinden herkes yanıt verebilir."
+                "answer": "Evet, istedikleri kadar ekip arkadaşını, ek ücret olmadan. Ekibindeki herkes bekleyen bir agent'ı yanıtlayabilir."
             },
-            "bill": {
-                "question": "Müşterilerime nasıl fatura keserim?",
-                "answer": "Fiyatınızı siz belirler, müşterilerinize faturayı siz kesersiniz. Rerun yalnızca size fatura keser, onlara asla."
+            "roles": {
+                "question": "Hangi roller ve izinler var?",
+                "answer": "Bir müşteri workspace'inde yönetici üyeleri ve ayarları yönetir, üye ise ulaştığı Boxes içindeki agent'ları, her Box için \"Kullanabilir\" veya \"Yönetebilir\" ile kullanır. Organizasyonunuzda sahip her şeyi yapar, yönetici workspace'leri, üyeleri ve krediyi yönetir. Bir müşteri üye çıkaramaz: bunu onun yerine siz yaparsınız."
             },
-            "cost": {
-                "question": "Beyaz etiketin fiyatı ne kadar?",
-                "answer": "Kaç müşteriyle kullandığınıza bağlı. Kurucularla bir görüşme ayarlayın, size bir fiyat verelim."
+            "waiting": {
+                "question": "Bir agent yanıt beklerken kime haber verilir?",
+                "answer": "O müşterinin workspace üyelerine, gelen kutularında ve telefonlarında. Sizin ekibinize onlar için bildirim gitmez: konsol size bir workspace'i neyin engellediğini, örneğin kredi ya da makinesini gösterir."
             },
-            "ai": {
-                "question": "AI'ın ücretini kim öder?",
-                "answer": "Her çalışma alanı seçtiğiniz AI ile çalışır: müşterinin ChatGPT veya Claude planı, kendi API anahtarlarınız ya da Rerun kredisi. Bu krediyi abonelik olmadan tek seferde satın alır ve çalışma alanlarınıza kendiniz dağıtırsınız. Beyaz etiket fiyatına kredi dahil değildir."
+            "models": {
+                "question": "Her müşterinin AI modellerini seçebilir miyim?",
+                "answer": "Evet. Kendi OpenRouter anahtarınızla müşterilerinizin okuyacağı adlarla bir model kataloğu oluşturun, ardından her workspace için kullanabileceği modelleri, varsayılan modelini ve aylık harcama limitini seçin. Rerun kredisinde müşterileriniz Hızlı, Dengeli ve Akıllı seviyelerinden seçer. Bir müşteriden model seçimini tamamen de alabilirsiniz."
+            },
+            "move": {
+                "question": "Mevcut bir Rerun workspace'i organizasyonuma taşınabilir mi?",
+                "answer": "Evet. Bize söyleyin, agent'ları, verileri ve kredisiyle birlikte taşıyalım."
+            },
+            "leave": {
+                "question": "Bir müşteri ayrılınca ne olur?",
+                "answer": "Workspace'ini arşivleyin ya da silin: yeri hemen boşalır. Dosyalarını, tablolarını ve becerilerini dışa aktarabilirsiniz, isteğiniz üzerine tam bir dışa aktarım da yaparız. Workspace'i müşteriye kendi Rerun planıyla devretmek için bize yazın."
+            },
+            "limits": {
+                "question": "Müşteri başına agent ya da çalıştırma sınırı var mı?",
+                "answer": "Kota yok. Bir workspace, makinesinin taşıyabildiği kadar agent çalıştırır, makine de büyütülebilir. Kalan sınırlar, arkasındaki AI planının ya da anahtarının sınırlarıdır."
+            },
+            "reuse": {
+                "question": "Bir agent'ı müşteriler arasında yeniden kullanabilir miyim?",
+                "answer": "Evet. Talimatları, becerileri, dosyaları, rutinleri ve araçlarıyla kitaplığınıza kaydedin (parolalar ve anahtarlar asla taşınmaz), sonra her müşteriye yükleyin ya da seçtiğiniz müşterilerin kendilerinin yüklemesine izin verin. Her yükleme bir kopyadır: kitaplığınızdaki agent'ı güncellemek, onu zaten kullanan müşterileri değiştirmez."
+            },
+            "subscriptions": {
+                "question": "Bir müşteri kendi ChatGPT, Claude ya da Grok aboneliğiyle çalışabilir mi?",
+                "answer": "Evet, onun için AI sağlayıcılarını açık bıraktığınızda: ChatGPT Plus veya Pro, Claude Pro veya Max, SuperGrok ve OpenCode Go bir girişle bağlanır. Rerun kendi limitini koymaz, yalnızca planın kullanım limitleri geçerlidir."
+            },
+            "allowed": {
+                "question": "AI sağlayıcıları buna izin veriyor mu?",
+                "answer": "Rerun, her sağlayıcının resmi araçlarıyla, planın sahibi kişinin hesabında oturum açarak bağlanır. Her sağlayıcı kendi koşullarını ve limitlerini belirler, onlar adına cevap veremeyiz: hiç şüphe istemeyen bir müşteri bunun yerine bir API anahtarıyla ya da Rerun kredisiyle çalışabilir."
+            },
+            "providers": {
+                "question": "OpenRouter veya başka bir sağlayıcıyla çalışır mı?",
+                "answer": "Evet. OpenRouter yerleşiktir, Anthropic, OpenAI ve Google anahtarları doğrudan bağlanır, OpenAI biçimini konuşan her sağlayıcı özel uç nokta olarak bağlanır."
+            },
+            "openSource": {
+                "question": "Agent'lar Ollama gibi açık kaynak modellerle çalışabilir mi?",
+                "answer": "Evet. OpenRouter, Llama, Mistral, DeepSeek ve Qwen gibi açık kaynak modelleri sunar. Kendi barındırdığınız bir model, örneğin Ollama üzerinde, adresine internetten ulaşılabildiği sürece özel uç nokta olarak bağlanır: müşterinin makinesi bulutta, sizin bilgisayarınızda değil."
+            },
+            "tools": {
+                "question": "Agent'lar hangi araçlarla çalışır?",
+                "answer": "Rerun kitaplığındaki uygulamalar tek tıkla bağlanır, API'si ya da MCP sunucusu olan her araç eklenebilir. İkisi de olmayan bir araç için agent, bir insan gibi kendi tarayıcısını kullanır."
+            },
+            "approvals": {
+                "question": "Agent'lar hassas bir işlemden önce durur mu?",
+                "answer": "Evet. Agent'lar işi tek başına yürütür, yalnızca önemli yerlerde onay bekler. Rerun ücretli veriye harcama yapmadan, bağlı bir bilgisayarda komut çalıştırmadan ve bir sayfa yayımlamadan önce her zaman sorar. Gerisi için, örneğin bir ödeme, müşterilere e-posta ya da bir silme için, hangi işlerin onay beklediğini agent'ın talimatlarına yazarsınız. Müşterinin ekibi uygulamada ya da telefonda onaylar."
+            },
+            "api": {
+                "question": "API var mı?",
+                "answer": "Evet. Bir REST API'si ve bir MCP sunucusu, kendi kodunuzun ya da AI agent'larınızın bir müşterinin workspace'ini kişileri ve agent'larıyla tek çağrıda oluşturmasını, ona kredi vermesini, neler yapabileceğini ayarlamasını ve ne harcadığını izlemesini sağlar, içinde olan her şey için webhook'larla."
+            },
+            "machine": {
+                "question": "Her müşterinin kendi makinesi var mı?",
+                "answer": "Evet. Her müşteri workspace'i, başka hiçbir müşterinin paylaşmadığı özel bir makinede, kendi dosyaları, veritabanları ve parolalarıyla çalışır. Bir workspace içinde Boxes yalnızca agent'ları gruplar, hiçbir şeyi yalıtmaz: bu yüzden her müşteri kendi workspace'ini alır."
+            },
+            "where": {
+                "question": "Veriler nerede barındırılıyor?",
+                "answer": "Avrupa Birliği (Almanya, Finlandiya ve Fransa), Kanada ve Amerika Birleşik Devletleri'ndeki veri merkezlerinde bulunan özel makinelerde; bir müşterinin makinesi bunlardan herhangi birine yerleştirilebilir. Hesaplar Frankfurt'taki bir veritabanında durur, yedekler Almanya'da saklanır. Rerun kredisiyle ulaşılan AI modelleri Amerika Birleşik Devletleri'nde çalışır."
+            },
+            "gdpr": {
+                "question": "GDPR ile nasıl çalışır?",
+                "answer": "Müşterilerinizin hesaplarının ve workspace'lerindeki verilerin veri sorumlusu sizsiniz, Rerun bunları Ortaklık Koşulları'nın atıfta bulunduğu Veri İşleme Sözleşmesi uyarınca sizin veri işleyeniniz olarak işler. Bir müşterinin verileri üzerinde onun adına çalıştığınız yerde, onun veri işleyeni sizsiniz, Rerun ise sizin alt veri işleyeninizdir. Rerun, kendi sunucularında kaydettiği ürün analitiğinin veri sorumlusu olmaya devam eder. Alan adlarınızda uygulama tarayıcı analitiği, reklam pikseli ya da Rerun destek sohbeti yüklemez."
+            },
+            "encryption": {
+                "question": "Veriler şifreli mi? Rerun sertifikalı mı?",
+                "answer": "Bağlantılar şifrelidir, veritabanı yedekleri ve her makinenin arşivleri de öyle. Bir müşterinin makinesinin çalıştığı disk, beklemedeyken şifreli değildir. Bir müşterinin Vault'unda kaydettiği parolalar ve anahtarlar makinesinden asla çıkmaz ve bir daha gösterilmez. Rerun'ın henüz SOC 2 veya ISO 27001 sertifikası yoktur."
+            },
+            "training": {
+                "question": "AI sağlayıcıları müşterilerimin verileriyle eğitim yapıyor mu?",
+                "answer": "Rerun kredisi, Rerun'ın OpenRouter hesabı üzerinden geçer ve yalnızca modellerini aldıkları verilerle eğitmeyen sağlayıcılara ulaşacak şekilde ayarlıdır. Kendi aboneliğinizde ya da anahtarınızda o sağlayıcının koşulları geçerlidir."
+            },
+            "backups": {
+                "question": "Workspace'ler yedekleniyor mu?",
+                "answer": "Her gece. Yedekler şifrelidir ve makineden ayrı saklanır, 7 gün tutulur, pazar günküsü 4 hafta, isteğiniz üzerine birini geri yükleriz."
+            },
+            "twoStep": {
+                "question": "İki adımlı giriş benim alan adımda çalışır mı?",
+                "answer": "Evet: bir kimlik doğrulama uygulaması ve yedek kodlar kendi alan adınızda çalışır. Geçiş anahtarları henüz çalışmaz."
+            },
+            "closes": {
+                "question": "Rerun kapanırsa ne olur?",
+                "answer": "Sizi önceden uyarır ve her workspace'in tam bir dışa aktarımını veririz. Rerun'ın kodu açık kaynaktır, yani agent'larınızın üzerinde çalıştığı şey bizimle birlikte yok olmaz."
+            },
+            "selfHost": {
+                "question": "White label'ı kendim barındırabilir miyim?",
+                "answer": "Rerun açık kaynaktır ve kendi sunucunuzda ücretsiz barındırılabilir, ancak organizasyonlar ve white label Rerun Cloud üzerinde çalışır. Ticari lisansla kendi sunucunuzda barındırılan bir white label teklif üzerine mümkündür: bize yazın."
             }
         }
     },
     "pricing": {
-        "title": "Müşteri çalışma alanı başına fiyat.",
-        "lead": "Üzerinde ne kadar çok müşteri yönetirseniz, her biri o kadar az maliyetli olur. Sayınızı seçin ve başlayın: kuruluşunuz abone olur olmaz açılır.",
-        "costAnswer": "Müşteri çalışma alanı başına aylık faturalanan bir fiyat, {min} çalışma alanından başlar: {min} çalışma alanında tanesi {start}, eklediğiniz her çalışma alanı için {firstStep} düşer ve {breakAt} çalışma alanında {breakPrice} olur; sonrasında her ek çalışma alanı için {secondStep} düşer ve {floorFrom} çalışma alanından itibaren {floor} olur. Her çalışma alanı, ulaşılan sayının fiyatını öder: {exampleCount} çalışma alanında her biri {examplePrice}, ayda toplam {exampleTotal}.",
+        "title": "Beyaz etiket fiyatlandırması, müşteri başına.",
+        "lead": "Üzerinde ne kadar çok müşteri çalıştırırsanız, her biri o kadar ucuza gelir. Kaç müşteriniz olduğunu seçin ve başlayın: abone olur olmaz organizasyonunuz açılır.",
+        "costAnswer": "Müşteri workspace'i başına, aylık faturalandırılan, {min} workspace'ten başlayan bir fiyat: {min} workspace'te tanesi {start}, eklediğiniz her workspace için {breakAt} workspace'te {breakPrice} olana kadar {firstStep} daha az, ardından her ek workspace için {secondStep} daha az, {floorFrom} workspace'ten itibaren {floor} olana kadar. Her workspace, ulaştığınız sayının fiyatını öder: {exampleCount} workspace'in tanesi {examplePrice}, ayda {exampleTotal}.",
         "card": {
-            "title": "Beyaz etiket",
-            "line": "Kendi markanızla Rerun, her müşteriniz için bir çalışma alanı.",
-            "workspaces": "Müşteri çalışma alanları",
-            "rule": "Eklediğiniz her çalışma alanı hepsinin fiyatını düşürür: {breakAt} çalışma alanına kadar {firstStep}, sonra {secondStep} daha az; fiyat hiçbir zaman {floor} altına inmez.",
-            "valueText": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
-            "valueTextAtLeast": "{count, plural, one {#+ müşteri çalışma alanı} other {#+ müşteri çalışma alanı}}",
-            "perWorkspace": "Müşteri çalışma alanı başına",
+            "title": "White label",
+            "line": "Markanızla Rerun, her müşteriniz için bir workspace.",
+            "question": "Kaç müşteriniz var?",
+            "rule": "Eklediğiniz her müşteri hepsinin fiyatını düşürür: {breakAt} müşteriye kadar {firstStep} daha az, sonra {secondStep} daha az, hiçbir zaman {floor} altına inmez.",
+            "valueText": "{count, plural, one {# müşteri} other {# müşteri}}",
+            "valueTextAtLeast": "{count, plural, one {#+ müşteri} other {#+ müşteri}}",
+            "perWorkspace": "Müşteri workspace'i başına",
             "save": "{percent} tasarruf",
             "perMonth": "/ay",
-            "total": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}} için ayda <total></total>",
-            "totalAtLeast": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}} için ayda <total></total>, sonra her ek çalışma alanı için {price}",
+            "total": "{count, plural, one {# müşteri} other {# müşteri}} için ayda <total></total>",
+            "totalAtLeast": "{count, plural, one {# müşteri} other {# müşteri}} için ayda <total></total>, sonrası her ek müşteri için {price}",
             "start": "Başlayın",
             "included": {
                 "label": "Neler alırsınız",
-                "brand": "<b>URL'niz, renkleriniz ve logonuz</b>: müşterileriniz Rerun'ı hiç görmez",
-                "mobile": "<b>Sizin adınızla bir mobil uygulama</b>",
-                "library": "Her müşteriye bırakılabilen <b>tek bir Coworker kitaplığı</b>",
-                "clients": "<b>Tüm müşteriler</b> tek yerden yönetilir"
+                "brand": "<b>Sizin URL'niz, renkleriniz ve logonuz</b>: müşterileriniz Rerun'ı hiç görmez",
+                "library": "<b>Tek bir agent kitaplığı</b>, her müşteriye bırakılır",
+                "control": "<b>Erişim ve AI modelleri</b> müşteri müşteri ayarlanır",
+                "cloud": "<b>Sizin için barındırılır</b>, bulutta 7/24 çalışır",
+                "clients": "<b>Her müşteri</b> tek yerden yönetilir"
             },
-            "talk": "Ekiple görüşün",
+            "talk": "Ekiple konuşun",
             "orTalk": "Ya da kurucularla kısa bir görüşme ayarlayın"
+        }
+    },
+    "yourBrand": "Markanız",
+    "clients": {
+        "dental": "Diş kliniği",
+        "realEstate": "Emlak ajansı",
+        "fitness": "Fitness stüdyosu",
+        "law": "Hukuk bürosu"
+    },
+    "workspace": {
+        "title": "Her müşteri <fade>kendi workspace'ini alır.</fade>",
+        "lead": "Hesabınızdaki bir klasör değil: kendi ekibi, kendi makinesi ve kendi belleği olan gerçek bir workspace. Her müşterinizin açtığı budur.",
+        "team": {
+            "title": "Tüm ekibi, her biri bir rolle",
+            "body": "Bir müşteri istediği kadar kişiyi, ek ücret olmadan davet eder. Yöneticiler workspace'i yönetir, üyeler kullanır, her Box de agent'larını kimin kullanabileceğini ve kimin yönetebileceğini belirler.",
+            "mock": {
+                "title": "Üyeler",
+                "free": "Ödenecek kullanıcı yok",
+                "invite": "E-postayla davet et",
+                "send": "Davet et",
+                "admin": "Yönetici",
+                "member": "Üye",
+                "pending": "Davet edildi",
+                "boxes": "{email} için Boxes",
+                "sales": "Satış",
+                "support": "Destek",
+                "finance": "Finans",
+                "manage": "Yönetebilir",
+                "use": "Kullanabilir",
+                "noAccess": "Erişim yok"
+            }
+        },
+        "machine": {
+            "title": "Her müşteri için özel bir makine",
+            "body": "Her workspace, bulutta kendi makinesinde çalışır. Dosyaları, veritabanları ve parolaları hiçbir zaman başka bir müşterininkilerin yanında durmaz.",
+            "mock": {
+                "specs": "{cpu} vCPU · {memory} GB · {disk} GB",
+                "private": "Özel"
+            }
+        },
+        "approval": {
+            "title": "Hassas işlemlerden önce onay",
+            "body": "Agent'lar tek başına çalışır, yalnızca önemli yerlerde durur: bir ödemeden, müşterilere gidecek bir e-postadan ya da bir silmeden önce, uygulamada ya da telefonda müşterinin onayını beklerler.",
+            "mock": {
+                "action": "12 müşteriye ödeme hatırlatması gönder",
+                "detail": "12 fatura, 30+ gün gecikmiş\nToplam: $8,460"
+            }
+        },
+        "runs": {
+            "title": "Her hafta çalışan iş",
+            "body": "Agent'lar her sabah, her pazartesi ya da bir uygulama çağırdığında başlar: müşterilerinizin her ay size ödeme yaptığı tekrarlayan iş."
+        },
+        "also": {
+            "brain": {
+                "title": "Bir Brain",
+                "body": "Müşterinin işinin ne olduğu, neyi sattığı ve nasıl konuştuğu, tüm agent'ları tarafından bilinir."
+            },
+            "vault": {
+                "title": "Bir Vault",
+                "body": "Müşteri uygulamalarında bir kez oturum açar ve hangi agent'ların kullanabileceğini seçer."
+            },
+            "backups": {
+                "title": "Gece yedekleri",
+                "body": "Şifreli ve makineden ayrı saklanır, isteğe bağlı geri yüklenir."
+            },
+            "audit": {
+                "title": "Bir denetim günlüğü",
+                "body": "Kimin bir rolü değiştirdiği, bir talebi onayladığı ya da Vault'u açtığı, bir yıl saklanır."
+            },
+            "twoStep": {
+                "title": "İki adımlı giriş",
+                "body": "Kendi alan adınızda bir kimlik doğrulama uygulaması ve yedek kodlar."
+            },
+            "languages": {
+                "title": "{count} dil",
+                "body": "Herkes uygulamayı kendi dilinde okur, sağdan sola yazılanlar dahil."
+            }
         }
     }
 }
