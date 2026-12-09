@@ -1,7 +1,7 @@
 import type { AgentModels } from '@rerun/contracts'
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native'
 import { router } from 'expo-router'
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Text } from 'react-native'
 
 import type { CoworkerAccess } from '@/auth/access'
@@ -9,33 +9,44 @@ import { useModelConfirmation } from '@/data/model-confirmation'
 
 import { AgentModelSheet } from './AgentModelSheet'
 
-const mocks = { fetchAgentModels: jest.fn(), setAgentModel: jest.fn(), access: { access: 'manage', known: true } as CoworkerAccess }
+const mocks = { fetchAgentModels: jest.fn(), setAgentModel: jest.fn(), setModelPin: jest.fn(), access: { access: 'manage', known: true } as CoworkerAccess }
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() }, useFocusEffect: (effect: () => void) => jest.requireActual('react').useEffect(effect, [effect]) }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }))
-jest.mock('@/api/models', () => ({ fetchAgentModels: (...args: unknown[]) => mocks.fetchAgentModels(...args), setAgentModel: (...args: unknown[]) => mocks.setAgentModel(...args) }))
+jest.mock('@/api/models', () => ({ fetchAgentModels: (...args: unknown[]) => mocks.fetchAgentModels(...args), setAgentModel: (...args: unknown[]) => mocks.setAgentModel(...args), setModelPin: (...args: unknown[]) => mocks.setModelPin(...args) }))
 jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 'token' }, me: { workspace: { id: 7, role: 'owner' } } }), useIsWorkspaceAdmin: () => true }))
 jest.mock('@/data/useCoworkerAccess', () => ({ useCoworkerAccess: () => mocks.access }))
 jest.mock('@/components/ui/NativeMenu', () => {
-    const { Pressable, Text } = jest.requireActual('react-native')
-    const Pass = ({ children }: { children?: ReactNode }) => children ?? null
-    const Menu = ({ trigger, children }: { trigger: ReactNode; children?: ReactNode }) => (
+    const { Pressable, Text, View } = jest.requireActual('react-native')
+    const Section = ({ title, children }: { title?: string; children?: ReactNode }) => (
         <>
-            {trigger}
+            {title ? <Text>{title}</Text> : null}
             {children}
         </>
+    )
+    // The rows of a menu sit under `<trigger id>-items`, so a test reaches the menu of one row.
+    const Menu = ({ trigger, children }: { trigger: ReactElement<{ testID?: string }>; children?: ReactNode }) => (
+        <>
+            {trigger}
+            <View testID={`${trigger.props.testID}-items`}>{children}</View>
+        </>
+    )
+    const Item = ({ label, onPress }: { label: string; onPress: () => void }) => (
+        <Pressable onPress={onPress}>
+            <Text>{label}</Text>
+        </Pressable>
     )
     const Toggle = ({ label, isOn, onChange }: { label: string; isOn: boolean; onChange: () => void }) => (
         <Pressable onPress={onChange} accessibilityState={{ checked: isOn }}>
             <Text>{label}</Text>
         </Pressable>
     )
-    return { NativeMenu: Menu, MenuToggle: Toggle, MenuSection: Pass }
+    return { NativeMenu: Menu, MenuToggle: Toggle, MenuSection: Section, MenuItem: Item }
 })
 
 const CLAUDE = 'cnx-claude'
-const models = (pinned: AgentModels['pinned']): AgentModels => ({
+const models = (pinned: AgentModels['pinned'], pinnedToTop?: AgentModels['pinnedToTop']): AgentModels => ({
     groups: [
         { connectionId: 'rerun', label: 'Rerun', provider: 'rerun', defaultModel: 'rerun-smart', models: [{ id: 'rerun-smart', label: 'Rerun' }] },
         {
@@ -52,10 +63,11 @@ const models = (pinned: AgentModels['pinned']): AgentModels => ({
     pinned,
     resolved: pinned,
     boxDefault: { connectionId: CLAUDE, model: 'claude-opus-5-5' },
+    pinnedToTop,
 })
 
-const open = async (pinned: AgentModels['pinned']) => {
-    mocks.fetchAgentModels.mockResolvedValue(models(pinned))
+const open = async (pinned: AgentModels['pinned'], pinnedToTop?: AgentModels['pinnedToTop']) => {
+    mocks.fetchAgentModels.mockResolvedValue(models(pinned, pinnedToTop))
     await render(<AgentModelSheet agentId="scout" />)
     await act(async () => {})
 }
@@ -69,9 +81,9 @@ describe('the reasoning effort of the model sheet', () => {
 
     it('offers it on a model that takes one, never on Haiku 4.5 nor on Rerun', async () => {
         await open(null)
-        expect(screen.getByTestId(`model-effort-${CLAUDE}-claude-opus-5-5`)).toBeTruthy()
-        expect(screen.queryByTestId(`model-effort-${CLAUDE}-claude-haiku-4-5`)).toBeNull()
-        expect(screen.queryByTestId('model-effort-rerun-rerun-smart')).toBeNull()
+        expect(within(screen.getByTestId(`model-menu-${CLAUDE}-claude-opus-5-5-items`)).getByText('Reasoning')).toBeTruthy()
+        expect(within(screen.getByTestId(`model-menu-${CLAUDE}-claude-haiku-4-5-items`)).queryByText('Reasoning')).toBeNull()
+        expect(within(screen.getByTestId('model-menu-rerun-rerun-smart-items')).queryByText('Reasoning')).toBeNull()
     })
 
     it('pins the model with the level picked for it', async () => {
@@ -112,13 +124,13 @@ describe('the reasoning effort of the model sheet', () => {
     it('reaches the setting beside the row, not inside its button', async () => {
         await open(null)
         const row = screen.getByTestId(`model-${CLAUDE}-claude-opus-5-5`)
-        expect(within(row).queryByTestId(`model-effort-${CLAUDE}-claude-opus-5-5`)).toBeNull()
+        expect(within(row).queryByTestId(`model-menu-${CLAUDE}-claude-opus-5-5`)).toBeNull()
     })
 
-    it('greys the setting for someone who only uses the coworker', async () => {
+    it('leaves no level to someone who only uses the coworker', async () => {
         mocks.access = { access: 'use', known: true }
         await open(null)
-        expect(screen.getByTestId(`model-effort-${CLAUDE}-claude-opus-5-5`).props.accessibilityState).toEqual({ disabled: true })
+        expect(screen.queryByText('Reasoning')).toBeNull()
         expect(screen.queryByText('High')).toBeNull()
     })
 })
@@ -159,5 +171,89 @@ describe('the model sheet once a model is picked', () => {
         await act(async () => {})
         expect(router.back).not.toHaveBeenCalled()
         expect(screen.getByText(/not answering/)).toBeTruthy()
+    })
+})
+
+// RER-763: the models a person pins sit in a section of their own at the top, whatever their provider,
+// and are saved on the hub so the web reads the same list.
+describe('the pinned models of the model sheet', () => {
+    const OPUS = { connectionId: CLAUDE, model: 'claude-opus-5-5' }
+    const HAIKU = { connectionId: CLAUDE, model: 'claude-haiku-4-5' }
+    const pinIn = (testID: string, label: string) => fireEvent.press(within(screen.getByTestId(`${testID}-items`)).getByText(label))
+
+    beforeEach(() => {
+        mocks.fetchAgentModels.mockReset()
+        mocks.setAgentModel.mockReset().mockResolvedValue(undefined)
+        mocks.setModelPin.mockReset()
+        mocks.access = { access: 'manage', known: true }
+    })
+
+    it('shows no section while nothing is pinned', async () => {
+        await open(null)
+        expect(screen.queryByText('Pinned')).toBeNull()
+    })
+
+    it('lifts a pinned model out of its group, and skips a pin whose connection is gone', async () => {
+        await open(null, [{ connectionId: 'cnx-gone', model: 'gpt-5' }, HAIKU])
+        expect(screen.getByText('Pinned')).toBeTruthy()
+        expect(screen.getByTestId(`model-pinned-${CLAUDE}-claude-haiku-4-5`)).toBeTruthy()
+        expect(screen.queryByTestId(`model-${CLAUDE}-claude-haiku-4-5`)).toBeNull()
+        expect(screen.getByTestId(`model-${CLAUDE}-claude-opus-5-5`)).toBeTruthy()
+    })
+
+    it('pins a model from its menu, at once, without touching the coworker', async () => {
+        mocks.setModelPin.mockResolvedValue([OPUS])
+        await open(null)
+        await pinIn(`model-menu-${CLAUDE}-claude-opus-5-5`, 'Pin to top')
+        await act(async () => {})
+        expect(mocks.setModelPin).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, { ...OPUS, pinned: true })
+        expect(screen.getByTestId(`model-pinned-${CLAUDE}-claude-opus-5-5`)).toBeTruthy()
+        expect(mocks.setAgentModel).not.toHaveBeenCalled()
+    })
+
+    it('unpins it and puts it back in its group', async () => {
+        mocks.setModelPin.mockResolvedValue([])
+        await open(null, [OPUS])
+        await pinIn(`model-menu-pinned-${CLAUDE}-claude-opus-5-5`, 'Unpin')
+        await act(async () => {})
+        expect(mocks.setModelPin).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, { ...OPUS, pinned: false })
+        expect(screen.queryByText('Pinned')).toBeNull()
+        expect(screen.getByTestId(`model-${CLAUDE}-claude-opus-5-5`)).toBeTruthy()
+    })
+
+    it('lets someone who only uses the coworker pin for themselves', async () => {
+        mocks.access = { access: 'use', known: true }
+        mocks.setModelPin.mockResolvedValue([HAIKU])
+        await open(null)
+        await pinIn(`model-menu-${CLAUDE}-claude-haiku-4-5`, 'Pin to top')
+        await act(async () => {})
+        expect(mocks.setModelPin).toHaveBeenCalled()
+    })
+
+    it('puts the list back and says why the hub refused the pin, until the next one goes through', async () => {
+        mocks.setModelPin.mockRejectedValueOnce(new Error('You can pin up to 20 models. Unpin one first.')).mockResolvedValueOnce([HAIKU])
+        await open(null)
+        await pinIn(`model-menu-${CLAUDE}-claude-opus-5-5`, 'Pin to top')
+        await act(async () => {})
+        expect(screen.queryByText('Pinned')).toBeNull()
+        expect(screen.getByText('You can pin up to 20 models. Unpin one first.')).toBeTruthy()
+        expect(screen.queryByText(/not answering/)).toBeNull()
+        await pinIn(`model-menu-${CLAUDE}-claude-haiku-4-5`, 'Pin to top')
+        await act(async () => {})
+        expect(screen.queryByText('You can pin up to 20 models. Unpin one first.')).toBeNull()
+    })
+
+    it('keeps Unpin alone on a pinned model the workspace may no longer pick', async () => {
+        const RERUN = { connectionId: 'rerun', model: 'rerun-smart' }
+        const locked = models(null, [RERUN])
+        mocks.fetchAgentModels.mockResolvedValue({ ...locked, groups: locked.groups.map(group => (group.connectionId === 'rerun' ? { ...group, models: group.models.map(model => ({ ...model, locked: true })) } : group)) })
+        mocks.setModelPin.mockResolvedValue([])
+        await render(<AgentModelSheet agentId="scout" />)
+        await act(async () => {})
+        expect(within(screen.getByTestId('model-menu-pinned-rerun-rerun-smart-items')).queryByText('Pin to top')).toBeNull()
+        await pinIn('model-menu-pinned-rerun-rerun-smart', 'Unpin')
+        await act(async () => {})
+        expect(mocks.setModelPin).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, { ...RERUN, pinned: false })
+        expect(screen.queryByTestId('model-menu-rerun-rerun-smart')).toBeNull()
     })
 })

@@ -1,4 +1,4 @@
-import { mobileApi, type AgentModels, type Provider, type SetAgentModelInput } from '@rerun/contracts'
+import { mobileApi, type AgentModels, type ModelChoice, type ModelPinInput, type Provider, type SetAgentModelInput } from '@rerun/contracts'
 
 import { hub } from '@/api/client'
 import type { ModelProvider } from '@/types/model'
@@ -11,6 +11,11 @@ export async function fetchAgentModels(caller: Caller, agentId: string): Promise
 
 export async function setAgentModel(caller: Caller, agentId: string, choice: SetAgentModelInput): Promise<void> {
     await hub(mobileApi.setAgentModel, { ...caller, params: { id: agentId }, body: choice })
+}
+
+// The caller's own pins, for every picker of the workspace: answers the whole list once saved.
+export async function setModelPin(caller: Caller, input: ModelPinInput): Promise<ModelChoice[]> {
+    return (await hub(mobileApi.setModelPin, { ...caller, body: input })).pins
 }
 
 // The mark a connection's provider shows under: seven logos cover every provider the engine runs.
