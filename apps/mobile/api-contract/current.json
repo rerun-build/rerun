@@ -2286,6 +2286,14 @@
                                                             },
                                                             "type": "array"
                                                         },
+                                                        "browserFreshSession": {
+                                                            "default": false,
+                                                            "type": "boolean"
+                                                        },
+                                                        "browserKeepConsentBanners": {
+                                                            "default": false,
+                                                            "type": "boolean"
+                                                        },
                                                         "connectionId": {
                                                             "default": null,
                                                             "nullable": true,

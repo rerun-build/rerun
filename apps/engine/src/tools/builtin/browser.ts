@@ -9,7 +9,7 @@ import { HostBreaker, hostOf, isFailureStatus, withHostBreaker, type HostAttempt
 import { detectBotWall, type BotWall } from '../bot-wall.js'
 import { holdDisplay, type DisplayHold } from '../virtual-display.js'
 import { offersTakeover } from './hitl.js'
-import { browserProfileDir, workspaceDir } from '../../config/paths.js'
+import { browserFreshProfileDir, browserProfileDir, workspaceDir } from '../../config/paths.js'
 import { memoryIsFull } from '../../runtime/resources/monitor.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { withKeyedLock } from '../../lib/lock.js'
@@ -301,7 +301,7 @@ async function settle(page: Page): Promise<void> {
     await page.waitForLoadState('networkidle', { timeout: RENDER_SETTLE_MS }).catch(() => {})
 }
 
-type Visit = { url: string; screenshotPath?: string; links?: boolean; timeoutMs: number }
+type Visit = { url: string; screenshotPath?: string; links?: boolean; timeoutMs: number; keepConsentBanners?: boolean; freshSession?: boolean }
 
 async function readLinks(page: Page): Promise<string> {
     const anchors = await page.$$eval('a[href]', elements => elements.map(a => ({ href: (a as HTMLAnchorElement).href, text: (a as HTMLElement).innerText ?? '' })))
@@ -318,7 +318,7 @@ async function readLinks(page: Page): Promise<string> {
 }
 
 // `reload: false` reads a tab already showing the page as it is: it has no status of its own to report.
-async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, links, timeoutMs }: Visit, { reload = true } = {}): Promise<HostAttempt> {
+async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, links, timeoutMs, keepConsentBanners }: Visit, { reload = true } = {}): Promise<HostAttempt> {
     let documentStatus: number | undefined
     // Detached once read: a tab reused for every visit to its site would pile one up per visit.
     const onResponse = (response: PageResponse) => {
@@ -341,7 +341,7 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
         const wall = await waitOutBotWall(page, timeoutMs)
         if (!wall) {
             await settle(page)
-            if (await acceptCookieBanner(page, timeoutMs)) await settle(page)
+            if (!(keepConsentBanners ?? ctx.agent.config.browserKeepConsentBanners) && (await acceptCookieBanner(page, timeoutMs))) await settle(page)
         }
         const outsideOnceSettled = landedOutside()
         if (outsideOnceSettled) return refusedVisit(outsideOnceSettled)
@@ -377,6 +377,37 @@ const BROWSER_URL_MESSAGE = 'only http and https URLs are accepted; to open a fi
 const browserUrl = z.string().url().refine(isHttpUrl, { message: BROWSER_URL_MESSAGE })
 
 type NavigateInput = Omit<Visit, 'url'> & { url?: string; path?: string }
+
+// A visit without cookies starts from an empty profile, deleted once read: it never joins the window
+// already open on the screen nor touches the agent's own profile. It takes the lock of its own profile,
+// not the one a window open on the screen holds for as long as it lives.
+async function readInNewBrowser(ctx: RunContext, visit: Visit, allowedSites: readonly string[], { fresh }: { fresh: boolean }): Promise<HostAttempt> {
+    const id = ctx.agent.id
+    const profileDir = fresh ? browserFreshProfileDir(id) : browserProfileDir(id)
+    const dropFreshProfile = () => rm(profileDir, { recursive: true, force: true })
+    return withKeyedLock(fresh ? `browser-fresh:${id}` : `browser:${id}`, async (): Promise<HostAttempt> => {
+        let context: BrowserContext | undefined
+        let screen: DisplayHold | undefined
+        try {
+            if (fresh) await dropFreshProfile()
+            screen = await holdDisplay(id)
+            context = await launchContext(profileDir, screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id, allowedSites })
+            return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
+        } catch (e) {
+            return navigationFailed(e)
+        } finally {
+            await context?.close().catch(() => {})
+            screen?.release()
+            await (fresh ? dropFreshProfile() : dropProfileCaches(id))
+        }
+    })
+}
+
+function cookieBehaviour({ browserKeepConsentBanners, browserFreshSession }: RunContext['agent']['config']): string {
+    const banners = browserKeepConsentBanners ? 'Cookie banners are left on the page as they are, nothing is accepted for you (keepConsentBanners: false accepts them for one call).' : 'Cookie banners are accepted for you (keepConsentBanners: true leaves them on the page, nothing accepted, e.g. to see a site as a first visitor does).'
+    const session = browserFreshSession ? 'Each visit starts without cookies or sign-ins, from a throwaway profile, and leaves your own profile untouched (freshSession: false uses your profile, whose cookies persist between calls). A page a person signed you in to or cleared with request_takeover is only there with freshSession: false.' : 'Cookies persist between your calls (freshSession: true opens one visit without any cookie or sign-in, leaving your profile untouched).'
+    return `${banners} ${session}`
+}
 
 // Whatever form the path comes in, the address is the file's place in the workspace; one outside it is null.
 // A folder ends in a slash, so the styles and images next to its index.html resolve inside it.
@@ -419,13 +450,15 @@ export function browserTools(ctx: RunContext): ToolSet {
     const screenshotNote = runSeesImages(ctx) ? 'then open it with fs_read to look at it' : 'to inspect with vision_analyze'
     return {
         browser_navigate: tool({
-            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace, ${screenshotNote}.${onlySites}`,
+            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges), and return the visible text, plus the links on the page when you ask for them. ${cookieBehaviour(ctx.agent.config)} Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace, ${screenshotNote}.${onlySites}`,
             inputSchema: z.object({
                 url: browserUrl.optional().describe('The page to open. Give url or path, not both'),
                 path: z.string().optional().describe('Workspace-relative path of an HTML file to open privately in your own browser, never published'),
                 screenshotPath: z.string().optional().describe('Workspace-relative path to save a full-page PNG screenshot'),
                 links: z.boolean().default(false).describe('Also list the links on the page (text and URL), e.g. to open the results of a search'),
                 timeoutMs: z.number().int().positive().max(120_000).default(30_000),
+                keepConsentBanners: z.boolean().optional().describe('true leaves a cookie banner on the page and accepts nothing, false accepts it; left out, your setting decides'),
+                freshSession: z.boolean().optional().describe('true opens this visit without any cookie or sign-in, your own profile untouched; left out, your setting decides'),
             }),
             execute: async ({ url, path, ...rest }: NavigateInput) => {
                 if (!url === !path) return 'Give url (a web page) or path (a file of your workspace), one of the two.'
@@ -442,9 +475,10 @@ export function browserTools(ctx: RunContext): ToolSet {
                     }
                     const outside = outsideAllowedSites(allowedSites, visit.url)
                     if (outside) return refusedVisit(outside)
+                    const fresh = visit.freshSession ?? ctx.agent.config.browserFreshSession ?? false
                     // Nothing is awaited when there is no window to join, so the lock below is
                     // taken before a session opening right now can take it and be missed.
-                    const joining = joinableBrowser(id)
+                    const joining = fresh ? null : joinableBrowser(id)
                     const open = joining && (await joining)
                     if (open) {
                         // Held for the read: a window kept for the next turn could otherwise close under it.
@@ -457,21 +491,7 @@ export function browserTools(ctx: RunContext): ToolSet {
                     }
                     // A new browser on a machine whose memory is full would be the first thing the kernel kills.
                     if (memoryIsFull()) return { text: MEMORY_FULL_BROWSER, failed: null }
-                    return withKeyedLock(`browser:${id}`, async (): Promise<HostAttempt> => {
-                        let context: BrowserContext | undefined
-                        let screen: DisplayHold | undefined
-                        try {
-                            screen = await holdDisplay(id)
-                            context = await launchContext(browserProfileDir(id), screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id, allowedSites })
-                            return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
-                        } catch (e) {
-                            return navigationFailed(e)
-                        } finally {
-                            await context?.close().catch(() => {})
-                            screen?.release()
-                            await dropProfileCaches(id)
-                        }
-                    })
+                    return readInNewBrowser(ctx, visit, allowedSites, { fresh })
                 })
             },
         }),

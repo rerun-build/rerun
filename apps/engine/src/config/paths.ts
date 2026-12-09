@@ -156,6 +156,9 @@ export const agentDataDir = (id: string) => resolve(agentDir(id), 'data')
 // agent's sessions never leave the box in an export, a duplicate or a template.
 export const browserProfileDir = (id: string) => resolve(agentDir(id), 'browser-profile')
 
+// The profile of a visit that starts without cookies: emptied before it opens and deleted once it closes.
+export const browserFreshProfileDir = (id: string) => resolve(agentDir(id), 'browser-fresh-profile')
+
 export const agentDataDbPath = (id: string) => resolve(agentDataDir(id), 'agent.db')
 
 export const systemDbPath = (id: string) => resolve(agentDataDir(id), 'system.db')

@@ -154,6 +154,14 @@ export const ENGINE_CAPABILITY_FOREMAN_AGENT = 'foreman.agent'
 // the field from a PATCH without a word, so the hub only offers the setting to a box that lists this.
 export const ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES = 'browser.allowedSites'
 
+// An agent's config keeps `browserKeepConsentBanners`, and its browser then leaves cookie banners alone.
+// An older engine drops the field from a PATCH without a word and keeps accepting them.
+export const ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS = 'browser.keepConsentBanners'
+
+// An agent's config keeps `browserFreshSession`, and its browser then opens each visit on a throwaway
+// profile. An older engine drops the field from a PATCH without a word and keeps the agent's cookies.
+export const ENGINE_CAPABILITY_BROWSER_FRESH_SESSION = 'browser.freshSession'
+
 // The engine accepts linked computers on `/remote/ws` and answers `/remote/computers`.
 export const ENGINE_CAPABILITY_REMOTE_COMPUTERS = 'remote.computers'
 

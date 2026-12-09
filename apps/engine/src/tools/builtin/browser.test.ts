@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { vi } from 'vitest'
+import type { RunContext } from '../../runtime/context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-browser-'))
 process.env.RERUN_API_KEY = ''
@@ -143,14 +144,15 @@ vi.mock('../../runtime/resources/monitor.js', () => ({ memoryIsFull: () => memor
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { HostBreaker, BLOCKED_SOURCE_PREFIX } = await import('../host-breaker.js')
-const { browserProfileDir, workspaceDir } = await import('../../config/paths.js')
+const { browserFreshProfileDir, browserProfileDir, workspaceDir } = await import('../../config/paths.js')
 const { browserTools, launchContext, MEMORY_FULL_BROWSER, publicRequestsOnly } = await import('./browser.js')
 const { chromium } = await import('patchright')
+const { withKeyedLock } = await import('../../lib/lock.js')
 
 const agentId = 'browsing-agent'
 
-function ctxWith(id = agentId) {
-    return { agent: { id, config: { tools: { browser: true }, ephemeral: false, kind: 'user' } }, sessionId: 's', logger: { warn() {} }, hostBreaker: new HostBreaker() } as any
+function ctxWith(id = agentId, config: Record<string, unknown> = {}): RunContext {
+    return { agent: { id, config: { tools: { browser: true }, ephemeral: false, kind: 'user', ...config } }, sessionId: 's', logger: { warn() {} }, hostBreaker: new HostBreaker() } as unknown as RunContext
 }
 
 // The line saying where the whole page is saved is asserted on its own, in the saved-page tests.
@@ -542,6 +544,64 @@ describe('browser_navigate', () => {
         expect(await navigate(ctxWith(), { url: 'https://www.youtube.com/@NASA' })).toBe('[200] https://www.youtube.com/@NASA\n\nNASA channel')
     })
 
+    it('leaves the cookie banner on the page for a coworker set to keep it', async () => {
+        pw.page.consentBanner = true
+        pw.page.views = showing('We use cookies')
+        expect(await navigate(ctxWith(agentId, { browserKeepConsentBanners: true }), { url: 'https://example.com/' })).toBe('[200] https://example.com/\n\nWe use cookies')
+        expect(pw.consentClicks).toBe(0)
+    })
+
+    it('lets one call keep or accept the banner, whatever the coworker is set to', async () => {
+        pw.page.consentBanner = true
+        await navigate(ctxWith(), { url: 'https://example.com/', keepConsentBanners: true })
+        expect(pw.consentClicks).toBe(0)
+        await navigate(ctxWith(agentId, { browserKeepConsentBanners: true }), { url: 'https://example.com/', keepConsentBanners: false })
+        expect(pw.consentClicks).toBe(1)
+    })
+
+    it('tells the coworker what it does with cookie banners and cookies', () => {
+        const describe = (config: Record<string, unknown>) => browserTools(ctxWith(agentId, config)).browser_navigate.description ?? ''
+        expect(describe({})).toContain('Cookie banners are accepted for you')
+        expect(describe({})).toContain('Cookies persist between your calls')
+        expect(describe({ browserKeepConsentBanners: true })).toContain('Cookie banners are left on the page as they are, nothing is accepted for you')
+        expect(describe({ browserFreshSession: true })).toContain('Each visit starts without cookies or sign-ins')
+        expect(describe({ browserFreshSession: true })).toContain('cleared with request_takeover is only there with freshSession: false')
+    })
+
+    it('opens a visit without cookies on a throwaway profile, deleted afterwards, and leaves the agent profile alone', async () => {
+        const profile = browserProfileDir(agentId)
+        mkdirSync(resolve(profile, 'Default'), { recursive: true })
+        writeFileSync(resolve(profile, 'Default/Cookies'), 'session')
+        const fresh = browserFreshProfileDir(agentId)
+        mkdirSync(resolve(fresh, 'Default'), { recursive: true })
+        writeFileSync(resolve(fresh, 'Default/Cookies'), 'left by a killed visit')
+        pw.page.views = showing('First visit')
+        expect(await navigate(ctxWith(agentId, { browserFreshSession: true }), { url: 'https://example.com/' })).toBe('[200] https://example.com/\n\nFirst visit')
+        expect(pw.launches.map(launch => launch.dir)).toEqual([fresh])
+        expect(existsSync(fresh)).toBe(false)
+        expect(readFileSync(resolve(profile, 'Default/Cookies'), 'utf8')).toBe('session')
+        expect(pw.closes).toBe(1)
+    })
+
+    it('opens a visit without cookies while a window on the screen holds the agent profile', async () => {
+        let closeWindow!: () => void
+        const windowOpen = withKeyedLock(`browser:${agentId}`, () => new Promise<void>(done => (closeWindow = done)))
+        pw.page.views = showing('First visit')
+        try {
+            expect(await navigate(ctxWith(agentId, { browserFreshSession: true }), { url: 'https://example.com/' })).toBe('[200] https://example.com/\n\nFirst visit')
+            expect(pw.launches.map(launch => launch.dir)).toEqual([browserFreshProfileDir(agentId)])
+        } finally {
+            closeWindow()
+            await windowOpen
+        }
+    })
+
+    it('lets one call start without cookies, or keep them, whatever the coworker is set to', async () => {
+        await navigate(ctxWith(), { url: 'https://example.com/', freshSession: true })
+        await navigate(ctxWith(agentId, { browserFreshSession: true }), { url: 'https://example.com/', freshSession: false })
+        expect(pw.launches.map(launch => launch.dir)).toEqual([browserFreshProfileDir(agentId), browserProfileDir(agentId)])
+    })
+
     it('runs the calls of one agent one browser at a time, and different agents side by side', async () => {
         await Promise.all([navigate(ctxWith(), { url: 'https://a.example/' }), navigate(ctxWith(), { url: 'https://b.example/' })])
         expect(pw.maxOpen).toBe(1)
@@ -676,6 +736,15 @@ describe('browser_navigate', () => {
             expect(await navigate(ctxWith(), { url: 'http://10.0.0.5:3000/' })).toMatch(/^Navigation refused: 10\.0\.0\.5:3000 is not a public host/)
             expect(pw.newPages).toBe(0)
             expect(pw.gotos).toEqual([])
+        })
+
+        it('opens a visit without cookies in a browser of its own, never in that window', async () => {
+            const context = await openWindow()
+            pw.joinable = async () => context
+            pw.page.views = showing('First visit')
+            expect(await navigate(ctxWith(), { url: 'https://app.example/', freshSession: true })).toBe('[200] https://app.example/\n\nFirst visit')
+            expect(pw.newPages).toBe(0)
+            expect(pw.launches.map(launch => launch.dir)).toEqual([browserFreshProfileDir(agentId)])
         })
 
         it('reads the page in a new tab of that window and leaves the window as it is', async () => {

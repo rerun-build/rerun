@@ -211,6 +211,12 @@ export const agentConfigSchema = z.object({
     // The sites its browser may open, each with its subdomains (`siteAllows`); empty opens every site.
     // Only the browser: web_fetch, download and the shell are not held to it.
     browserAllowedSites: z.array(z.string().refine(site => siteOfInput(site) === site, 'must be a site like yorby.ai')).default([]),
+    // Its browser leaves a cookie banner on the page instead of accepting it, for whoever must see a site
+    // as a first visitor does (a privacy audit). A call of browser_navigate may still say otherwise.
+    browserKeepConsentBanners: z.boolean().default(false),
+    // Every visit of its browser starts from a throwaway profile, without the cookies and sign-ins its own
+    // profile keeps, which stays untouched. A call of browser_navigate may still say otherwise.
+    browserFreshSession: z.boolean().default(false),
     proactive: proactiveSchema.prefault({}),
     // A self-hosted setting: the X display this agent always draws on (":0", the machine's own
     // screen, or a fixed ":N" the engine starts an Xvfb on). Null takes the engine's DISPLAY, or an
