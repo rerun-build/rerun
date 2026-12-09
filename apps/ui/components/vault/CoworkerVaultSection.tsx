@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl'
 
 import { AppsHeading } from '@/components/agent/AppTiles'
 import { attachVaultEntryAction, coworkerVaultAction, detachVaultEntryAction } from '@/app/api/_actions/vault.actions'
-import type { CoworkerVault } from '@/app/api/_services/vault.service'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { PanelList } from '@/components/ui/panel-list'
@@ -15,7 +14,7 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useErrorText } from '@/hooks/useErrorText'
 import { KeyIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
-import { vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
+import { type CoworkerVault, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
 
 type Change = (item: VaultItemSummary, attach: boolean) => Promise<void>
 

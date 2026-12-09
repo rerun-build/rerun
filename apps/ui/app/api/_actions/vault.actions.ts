@@ -1,6 +1,6 @@
 'use server'
 
-import type { VaultItemHealth, VaultItemSummary } from '@rerun/contracts'
+import type { CoworkerVault, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
 
 import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultMcpInput, type EditVaultMcpInput, type AddVaultSecretInput, type AddVaultServiceInput, type VaultAddResult, type VaultCatalogApp } from '@/app/api/_services/vault-install.service'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
@@ -18,9 +18,6 @@ import {
     vaultEntryUsage,
     vaultSignedOutCount,
     coworkerVault,
-    type CoworkerVault,
-    type VaultCoworker,
-    type VaultListing,
 } from '@/app/api/_services/vault.service'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import type { ConnectionTest } from '@/lib/services/connection-test'

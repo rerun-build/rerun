@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ScrollFade } from '@rerun/ui/primitives'
+import type { VaultListing } from '@rerun/contracts'
 
 import { vaultCatalogAction } from '@/app/api/_actions/vault.actions'
 import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
-import type { VaultListing } from '@/app/api/_services/vault.service'
 import type { AppSlug } from '@/lib/apps/types'
 import { ServiceConfigForm } from '@/components/services/ServiceConfigForm'
 import type { ConnectionTestState } from '@/components/services/ConnectionTestSteps'

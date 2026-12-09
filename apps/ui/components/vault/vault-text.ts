@@ -1,4 +1,4 @@
-import type { VaultEntryView } from '@/app/api/_services/vault.service'
+import type { VaultEntryView } from '@rerun/contracts'
 
 type VaultGroup = 'apps' | 'mcp' | 'secrets'
 

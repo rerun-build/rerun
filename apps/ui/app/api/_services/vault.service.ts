@@ -2,7 +2,7 @@ import 'server-only'
 
 import { after } from 'next/server'
 
-import { errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type UpdateVaultItemHealthInput, type VaultConflict, type VaultItemHealth, type VaultItemSummary, type VaultSkill } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, serviceRegistryKey, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultItemHealthSchema, type CoworkerVault, type UpdateVaultItemHealthInput, type VaultConflict, type VaultCoworker, type VaultItemHealth, type VaultItemSummary, type VaultListing, type VaultSkill } from '@rerun/contracts'
 
 import { AccessDeniedError, assertAgentAccess, isAdminActor, manageableSpaceIds, requireLightSessionActor, visibleSpaceIds, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -58,9 +58,6 @@ export class VaultConflictError extends AppError {
         this.name = 'VaultConflictError'
     }
 }
-
-// A coworker as the Vault shows it: the hub's id, the box's id the engine knows it by, and its Box.
-export type VaultCoworker = { id: string; engineAgentId: string; name: string; spaceId: string }
 
 export type VaultContext = { actor: Actor; conn: EngineConnection; coworkers: VaultCoworker[]; byEngineId: Map<string, VaultCoworker> }
 
@@ -156,23 +153,6 @@ export async function readItem(ctx: VaultContext, id: string): Promise<VaultItem
         if (err instanceof EngineRequestError && err.status === 404) throw new AuthorizationError('vaultItemNotFound')
         throw err
     }
-}
-
-export type VaultEntryView = VaultItemSummary & {
-    // The attached coworkers the caller can see; the others are only counted.
-    coworkers: VaultCoworker[]
-    hiddenCoworkers: number
-    canChange: boolean
-}
-
-export type VaultListing = {
-    entries: VaultEntryView[]
-    // Every coworker the caller can see, and which of them it may attach things to.
-    coworkers: Array<VaultCoworker & { canManage: boolean }>
-    canAdd: boolean
-    isAdmin: boolean
-    // The box keeps the name given to an account; an older one would drop it.
-    canRename: boolean
 }
 
 // The box names an app it moved into the Vault on its own by its slug: it has no catalog to read.
@@ -486,14 +466,6 @@ export async function vaultSignedOutCount(actor?: Actor): Promise<number> {
     } catch {
         return 0
     }
-}
-
-// The Vault as one coworker's Apps tab shows it: the custom servers and secrets attached to it (its
-// catalog apps already come through its registry), and the entries it could be attached to.
-export type CoworkerVault = {
-    attached: VaultItemSummary[]
-    available: VaultItemSummary[]
-    canAttach: boolean
 }
 
 export async function coworkerVault(agentId: string, actor?: Actor): Promise<CoworkerVault | null> {

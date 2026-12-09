@@ -142,6 +142,34 @@ export const vaultItemSummarySchema = vaultItemConfigSchema.extend({
 })
 export type VaultItemSummary = z.infer<typeof vaultItemSummarySchema>
 
+// A coworker as the Vault shows it: the hub's id, the box's id the engine knows it by, and its Box.
+export type VaultCoworker = { id: string; engineAgentId: string; name: string; spaceId: string }
+
+export type VaultEntryView = VaultItemSummary & {
+    // The attached coworkers the caller can see; the others are only counted.
+    coworkers: VaultCoworker[]
+    hiddenCoworkers: number
+    canChange: boolean
+}
+
+export type VaultListing = {
+    entries: VaultEntryView[]
+    // Every coworker the caller can see, and which of them it may attach things to.
+    coworkers: Array<VaultCoworker & { canManage: boolean }>
+    canAdd: boolean
+    isAdmin: boolean
+    // The box keeps the name given to an account; an older one would drop it.
+    canRename: boolean
+}
+
+// The Vault as one coworker's Apps tab shows it: the custom servers and secrets attached to it (its
+// catalog apps already come through its registry), and the entries it could be attached to.
+export type CoworkerVault = {
+    attached: VaultItemSummary[]
+    available: VaultItemSummary[]
+    canAttach: boolean
+}
+
 const strictServers = z
     .array(strictMcpServerSchema)
     .refine(servers => new Set(servers.map(server => server.name)).size === servers.length, 'two servers of one item cannot share a name')

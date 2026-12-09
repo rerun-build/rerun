@@ -1,11 +1,10 @@
 'use client'
 
-import { vaultAccountLabel } from '@rerun/contracts'
+import { vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
 
-import type { VaultEntryView, VaultListing } from '@/app/api/_services/vault.service'
 import { AddButton } from '@/components/connections/AiProvidersPanel'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Icon } from '@/components/ui/icon'

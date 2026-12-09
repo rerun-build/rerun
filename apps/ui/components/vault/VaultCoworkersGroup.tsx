@@ -3,8 +3,8 @@
 import { CoworkerFace } from '@rerun/ui/inbox'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
+import type { VaultListing } from '@rerun/contracts'
 
-import type { VaultListing } from '@/app/api/_services/vault.service'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { PanelRow } from '@/components/ui/panel-row'

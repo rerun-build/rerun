@@ -1,12 +1,12 @@
 import 'server-only'
 
-import { vaultAccountLabel } from '@rerun/contracts'
+import { vaultAccountLabel, type VaultCoworker, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 
 import { isAdminActor, type Actor } from '@/app/api/_auth/access'
 import { asString, asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { dispatchShareTool } from './mcp-shares.service'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts, type VaultPaidAccount } from './vault-apps.service'
-import { attachVaultEntry, deleteVaultEntry, detachVaultEntry, listVault, renameVaultEntry, shareVaultEntry, VaultConflictError, VaultUnavailableError, type VaultCoworker, type VaultEntryView, type VaultListing } from './vault.service'
+import { attachVaultEntry, deleteVaultEntry, detachVaultEntry, listVault, renameVaultEntry, shareVaultEntry, VaultConflictError, VaultUnavailableError } from './vault.service'
 import { addVaultMcp, addVaultService } from './vault-install.service'
 import { NoEngineError } from './workspace-engine.service'
 

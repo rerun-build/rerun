@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import type { VaultEntryView } from '@rerun/contracts'
 
 import { editVaultMcpAction } from '@/app/api/_actions/vault.actions'
-import type { VaultEntryView } from '@/app/api/_services/vault.service'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { CONNECTION_REVEAL_MS } from '@/components/services/ConnectionTestSteps'
 import { Button } from '@/components/ui/button'

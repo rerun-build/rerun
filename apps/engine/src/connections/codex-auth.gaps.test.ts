@@ -8,7 +8,7 @@ const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest
 const { ensureCodexAuth, jwtExpiresAt } = await import('./codex-auth.js')
 const { forgetCredentialRejected, isCredentialRejected, recordCredentialRejected } = await import('./credential-rejections.js')
 const { readEnvFile, writeEnvFile } = await import('../lib/env-file.js')
-const { connectionConfigSchema } = await import('./types.js')
+const { connectionConfigSchema } = await import('@rerun/contracts')
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { codexAuthPath, codexHomeDir, connectionDir, connectionEnvPath } = await import('../config/paths.js')
 

@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-cx-'))
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { ensureCodexAuth, syncCodexAuth, jwtExpiresAt } = await import('./codex-auth.js')
 const { readEnvFile } = await import('../lib/env-file.js')
-const { connectionConfigSchema } = await import('./types.js')
+const { connectionConfigSchema } = await import('@rerun/contracts')
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { codexAuthPath, codexHomeDir, connectionDir, connectionEnvPath } = await import('../config/paths.js')
 
